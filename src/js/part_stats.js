@@ -266,7 +266,7 @@ function checkTopics(lang){
   });
   return out;
 }
-const trapLabel = (lang, id) => { const tr = trapMeta(lang, id); if (tr) return tr.label; return { genus:lang === 'sv' ? 'en oder ett' : 'el oder la', zeit:'Uhrzeiten', zahl:'Zahlen', eigene:'Eigene Sätze' }[id] || id; };
+const trapLabel = (lang, id) => { const tr = trapMeta(lang, id); if (tr) return tr.label; return id === 'eigene' ? 'Eigene Sätze' : id; };
 // Hartnäckige Sätze: bei späteren Wiederholungen mindestens zweimal nicht gewusst (lapses; der erste Kontakt zählt nicht),
 // noch nicht gefestigt und in den letzten 30 Tagen geübt. Wer einen Satz inzwischen kann, sieht ihn hier nicht mehr.
 function hardSentences(lang){
@@ -311,10 +311,9 @@ const modelKeyHtml = (mu, o = {}) => `<span class="mkey"><span><i class="mk-dot"
 const changeKeyHtml = () => `<p class="legend akey"><span class="nobr">${arrowSvg(true, 3)}${arrowSvg(true, 1)} besser,</span> <span class="nobr">${arrowSvg(false, 3)} schlechter</span> als die vier Wochen davor; kräftiger = sicherer</p>`;
 // Fehlerquoten teilen eine Skala: bis 50, 75 oder 100 %
 const rateScale = top => (top <= 0.5 ? 0.5 : top <= 0.75 ? 0.75 : 1);
-// Themen ohne Themenblatt führen zu ihrer Übung (Uhrzeiten und Zahlen, Genus); „Eigene Sätze“ hat keine.
+// Jedes Thema mit Eintrag in TRAPS öffnet sein Themenblatt (seit 24.109.0 auch Genus, Uhrzeiten und Zahlen); „Eigene Sätze“ hat keins.
 // num: das Themenblatt öffnet auf „Deine Zahlen“ (aus der Themenliste in Fortschritt)
-const topicOpen = (lang, id, num) => trapMeta(lang, id) ? `button type="button" data-a="topic" data-t="${id}"${num ? ' data-z="1"' : ''}`
-  : id === 'zeit' || id === 'zahl' ? `button type="button" data-a="form" data-g="time_${lang}"` : id === 'genus' ? `button type="button" data-a="form" data-g="genus_${lang}"` : '';
+const topicOpen = (lang, id, num) => trapMeta(lang, id) ? `button type="button" data-a="topic" data-t="${id}"${num ? ' data-z="1"' : ''}` : '';
 // Themen im Sprach-Tab (seit 24.75 statt Themenraster und Reiter „Thema“ der Karte „Fehler“): alle Themen mit Schätzung, nach
 // Schätzung sortiert, je Zeile Quote, Streifen und Veränderungspfeil. Die Themen ohne Schätzung folgen als Verweise.
 // „Geübt“ und „gefestigt“ je Thema stehen im Themenblatt und in „Thema üben“: Sie sagen, was der Plan schon gebracht hat,

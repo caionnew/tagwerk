@@ -33,7 +33,7 @@ function topicExamples(lang, trap){
 function openTopic(lang, trap, tab){
   const tr = trapMeta(lang, trap); if (!tr) return;
   let examples;
-  if (tr.kind === 'gen' && tr.gen) examples = Array.from({ length:3 }, () => { const d = GENS[tr.gen].make(); return { target:d.full || d.answers[0], de:d.deLine || (d.gap ? '' : d.prompt) }; });
+  if (tr.kind === 'gen' && tr.gen) examples = Array.from({ length:3 }, () => { const d = GENS[tr.gen].make(); return { target:d.full || d.answers[0], de:d.deLine || d.clock || (d.num != null ? String(d.num) : '') || (d.gap ? '' : d.prompt) || '' }; });
   else examples = topicExamples(lang, trap);
   S.pop = { type:'topic', lang, trap, examples, err:typicalError(lang, trap), tab:tab || 'rule' };
   renderPopup();

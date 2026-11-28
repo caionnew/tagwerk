@@ -324,8 +324,9 @@ function numWords(lang, n){
   if (ES_TEENS[n]) return ES_TEENS[n];
   return ES_TENS[Math.floor(n / 10)] + (n % 10 ? ' y ' + ES_UNITS[n % 10] : '');
 }
-function genTime(lang){
-  const isTime = Math.random() < 0.65;
+// only: 'zeit' oder 'zahl' für „Thema üben“ (seit 24.109.0), sonst gemischt wie im Tagwerk
+function genTime(lang, only){
+  const isTime = only ? only === 'zeit' : Math.random() < 0.65;
   const canHear = canSpeak() && voiceFor(lang);
   const dirRoll = Math.random(), dir = dirRoll < 0.5 ? 'read' : dirRoll < 0.72 && canHear ? 'hear' : 'write';
   if (isTime) {
@@ -419,5 +420,10 @@ Object.assign(GENS, {
   time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('sv') },
   time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('es') },
   genus_sv:{ lang:'sv', form:true, label:'en oder ett?', make:() => genGenus('sv') },
-  genus_es:{ lang:'es', form:true, label:'el oder la?', make:() => genGenus('es') }
+  genus_es:{ lang:'es', form:true, label:'el oder la?', make:() => genGenus('es') },
+  // Nur für „Thema üben“ bei Uhrzeiten und Zahlen (nicht im Tagwerk, nicht in den Listen)
+  zeit_sv:{ lang:'sv', form:true, label:'Uhrzeiten', make:() => genTime('sv', 'zeit') },
+  zahl_sv:{ lang:'sv', form:true, label:'Zahlen', make:() => genTime('sv', 'zahl') },
+  zeit_es:{ lang:'es', form:true, label:'Uhrzeiten', make:() => genTime('es', 'zeit') },
+  zahl_es:{ lang:'es', form:true, label:'Zahlen', make:() => genTime('es', 'zahl') }
 });

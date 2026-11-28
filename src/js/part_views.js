@@ -874,7 +874,7 @@ function viewRunDone(){
     return `<p class="sits"><b>Nächste Wiederholung:</b> ${sits.length === 1 ? '1 Satz kommt' : `${sits.length} Sätze kommen`} ${when} wieder.</p>`;
   })() : '';
   const sk = daily && !(r.miles || []).some(e => e.k === 'streak') ? (() => { const n = streak(); return n >= 2 ? `<p class="hint">Tag ${n} in Folge.</p>` : ''; })() : '';
-  const tomorrow = daily ? (() => { const n = forecast(lang)[1].n; return n ? `<p class="hint">Morgen ${n === 1 ? 'kommt 1 Satz' : `kommen ${n} Sätze`} zur Wiederholung.</p>` : ''; })() : '';
+  const tomorrow = daily ? (() => { const n = reviewPlan(lang, addDays(today(), 1), 1)[0].n; return n ? `<p class="hint">Morgen ${n === 1 ? 'kommt 1 Satz' : `kommen ${n} Sätze`} zur Wiederholung.</p>` : ''; })() : '';
   // Fehler stehen bei ihrem Thema; was keins hat, hier, so wie aufgeklappt
   const inTopics = new Set(roundTopics(r).flatMap(t => t.list)), wrong = res.filter(x => !x.good && !inTopics.has(x));
   const missedHtml = wrong.length ? `<h2 class="grp">${inTopics.size ? 'Weitere Fehler' : 'Noch nicht sicher'}</h2><div class="rows rkbox">${roundTasksHtml(wrong.slice(0, 8), lang)}</div>
@@ -1125,13 +1125,26 @@ function minutesHtml(){
     ${sel ? dayCard(sel) : none ? '<p class="legend mhint">In den letzten 14 Tagen nicht geübt.</p>' : ''}
   </div>`;
 }
+// Säulen der nächsten sieben Tagwerke: kräftig, was drankommt, blass darüber, was noch wartet; die Zahlen darüber in derselben
+// Reihenfolge (blass „+25“ über der kräftigen 20). Gestrichelt die Obergrenze der Wiederholungen je Tagwerk, nur wenn etwas
+// wartet. Skala bis höchstens zur dreifachen Obergrenze, darüber abgeschnitten; die Zahl der Wartenden steht ja da.
+function forecastHtml(fc){
+  if (fc.every(f => !f.n && !f.wait)) return '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>';
+  const max = fc[0].max, waits = fc.some(f => f.wait), top = Math.max(1, waits ? max : 0, Math.min(3 * max, Math.max(...fc.map(f => f.n + f.wait))));
+  const h = v => `${(Math.min(v, top) / top * 100).toFixed(1)}%`;
+  return `<div class="chart"><div class="fc" role="list">${fc.map(f => {
+    const wait = Math.min(f.wait, top - f.n);
+    const aria = `${f.long}: ${f.n === 1 ? '1 Wiederholung' : `${f.n} Wiederholungen`}${f.wait ? `, ${f.wait} ${f.wait === 1 ? 'wartet' : 'warten'}` : ''}`;
+    return `<div class="fcd" role="listitem" aria-label="${aria}">${waits ? `<span class="fcx" aria-hidden="true">${f.wait ? `+${f.wait}` : ''}</span>` : ''}<span class="fcn" aria-hidden="true">${f.n}</span><span class="fcb" aria-hidden="true">${waits ? `<i class="fccap" style="bottom:${h(max)}"></i>` : ''}${wait > 0 ? `<span class="fcw" style="height:${h(wait)}"></span>` : ''}${f.n ? `<span class="fcv" style="height:${h(f.n)}"></span>` : ''}</span><span class="fcl" aria-hidden="true">${f.label}</span></div>`;
+  }).join('')}</div></div>`;
+}
+// Die nächsten sieben Tagwerke (reviewPlan): ab heute, ist das heutige erledigt, ab morgen. n kommt dran, wait wartet.
 function forecast(lang){
-  const t = today();
-  return Array.from({ length:7 }, (_, k) => {
-    const ds = addDays(t, k);
-    const n = BANK[lang].filter(i => { const s = stOf(i.id); return s && (k === 0 ? s.due <= t : s.due === ds); }).length;
-    return { label:k === 0 ? 'heute' : WDAYS[dateOf(ds).getDay()], n };
-  });
+  const t = today(), from = doneIn(t, lang) ? addDays(t, 1) : t;
+  return reviewPlan(lang, from, 7).map(p => Object.assign(p, {
+    label:p.ds === t ? 'heute' : p.ds === addDays(t, 1) ? 'morgen' : WDAYS[dateOf(p.ds).getDay()],
+    long:p.ds === t ? 'Heute' : p.ds === addDays(t, 1) ? 'Morgen' : WDAYS_FULL[dateOf(p.ds).getDay()]
+  }));
 }
 // Behalten pro Woche, damit man Trends sieht (etwa wenn zu viel Neues dazukam)
 function retTrend(lang){
@@ -1170,7 +1183,7 @@ function viewProgress(){
   const known = Math.round(knownEstimate(lang));
   const secs14 = sumLog(lang, 14, 'secs');
   const rev30 = sumLog(lang, 30, 'rev'), revOk30 = sumLog(lang, 30, 'revOk'), revM30 = sumLog(lang, 30, 'revM'), revMOk30 = sumLog(lang, 30, 'revMOk');
-  const fc = forecast(lang), fcMax = Math.max(1, ...fc.map(f => f.n));
+  const fc = forecast(lang);
   const collected = DB.own[lang].map(o => ({ id:o.id, de:o.de, target:o.target })).concat(DB.tat[lang].filter(o => !o.auto).map(o => ({ id:o.id, de:o.de, target:o.target })));
   const firstDate = tot.first ? dateOf(tot.first) : null;
   const ret = rev30 >= 10 ? revOk30 / rev30 : null;
@@ -1223,8 +1236,7 @@ function viewProgress(){
   ${revM30 >= 10 ? `<p class="legend">Bei gefestigten Sätzen: ${pct(revMOk30 / revM30)} (${revMOk30} von ${revM30}).</p>` : ''}
   ${ret != null ? `<p class="legend">Ziel: etwa 90 %. ${ret < 0.8 && retSure ? 'Du liegst deutlich darunter. Meist heißt das: zu viel Neues auf einmal. Ein kürzeres Tagwerk hilft.' : ret > 0.95 && retSure ? ((DB.settings.niveau || 'mittel') === 'fort' ? 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern.' : 'Du liegst deutlich darüber. Wenn dir die Sätze leicht fallen: Das Niveau <button type="button" class="link inl" data-a="settings">„Fortgeschritten“</button> bringt längere und schwerere.') : ret < 0.8 || ret > 0.95 ? `Für ein sicheres Urteil sind ${rev30} Wiederholungen noch zu wenige.` : 'Du liegst im Plan.'}</p>` : ''}</div>
   <h2 class="grp">Wiederholungen der nächsten Tage</h2>
-  <div class="chart">${fc.every(f => !f.n) ? '<p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p>' : ''}<div class="fc${fc.every(f => !f.n) ? ' empty' : ''}">${fc.map(f => `<div class="fcd"><span class="fcn">${f.n}</span><span class="fcb"><span style="height:${Math.round(f.n / fcMax * 100)}%"></span></span><span class="fcl">${f.label}</span></div>`).join('')}</div>
-  </div>
+  ${forecastHtml(fc)}
   ${topicListHtml(lang)}
   ${errorWaysHtml(lang)}
   ${writingTrendHtml(lang)}

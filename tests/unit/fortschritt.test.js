@@ -171,10 +171,10 @@ test('Heute, „Höchste Fehlerquoten“: immer die drei höchsten Schätzungen 
   assert.equal(run(`weakHtml('es')`), '');
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[40, 16], 'p:prep':[24, 10], 'p:perfecto':[20, 9], 'p:porpara':[30, 1], 'p:serestar':[30, 1], 'p:pasado':[30, 2], 'p:genus':[20, 9], 'p:subjuntivo':[2, 2], 't:gap':[196, 50] } } };`);
   const M = run(`topicModel('es')`), ids = run(`weakTopics('es').map(x => x.id)`);
-  // Drei höchste Schätzungen in der Reihenfolge des Modells; Genus (nicht übbar) und unter 3 Aufgaben nicht
-  const expect = M.topics.filter(x => !['genus', 'subjuntivo'].includes(x.id) && x.n >= 3).slice(0, 3).map(x => x.id);
+  // Drei höchste Schätzungen in der Reihenfolge des Modells; unter 3 Aufgaben nicht. Genus ist seit 24.109.0 ein Thema mit Themenblatt.
+  const expect = M.topics.filter(x => x.id !== 'subjuntivo' && x.n >= 3).slice(0, 3).map(x => x.id);
   assert.deepEqual(ids, expect);
-  assert.deepEqual(ids, ['perfecto', 'prep', 'condicional']);
+  assert.ok(ids.includes('genus'));
   const html = run(`weakHtml('es')`), clear = run(`[...clearSet('es')]`);
   assert.match(text(html), /^Höchste Fehlerquoten /);
   assert.equal((html.match(/class="mstrip"/g) || []).length, 3);
@@ -233,14 +233,15 @@ test('Schwerpunkt der Woche: auf „Heute“ als Begriff erklärt; „Alle Begri
 });
 
 // Runde 2b (24.74): Fehlerquoten zeigen, nur bei „klar über Schnitt“ handeln; Karte „Fehler“
-test('Themenliste und Karte „Wie du Fehler machst“: Legende unter der Grafik, Uhrzeiten führen zur Übung, Übungsart vorgewählt', () => {
+test('Themenliste und Karte „Wie du Fehler machst“: Legende unter der Grafik, Uhrzeiten öffnen ihr Themenblatt, Übungsart vorgewählt', () => {
   run(`DB = freshDB(); DB.st = {}; DB.clear = {}; S.errTab = null; S.lang = 'sv';
     DB.tlog = { [today()]: { sv: { 'p:species':[20, 9], 'p:bisats':[30, 4], 'p:inversion':[30, 3], 'p:zeit':[20, 4], 't:gap':[60, 5], 't:free':[20, 2], 't:tiles':[20, 1] } } };`);
   let html = run(`topicListHtml('sv')`);
   const legendAt = html.indexOf('<span class="mkey">'), axisAt = html.indexOf('class="maxis"');
   assert.ok(axisAt > 0 && legendAt > axisAt, 'Legende unter Streifen und Achse');
   assert.doesNotMatch(text(html), /Tipp auf ein Thema/);
-  assert.match(html, /<button type="button" data-a="form" data-g="time_sv" class="mrow[^"]*" aria-label="Uhrzeiten: geschätzt/);
+  // Uhrzeiten haben seit 24.109.0 ein Themenblatt wie die anderen Themen
+  assert.match(html, /<button type="button" data-a="topic" data-t="zeit" data-z="1" class="mrow[^"]*" aria-label="Uhrzeiten: geschätzt/);
   // Themen mit Themenblatt öffnen auf „Deine Zahlen“
   assert.match(html, /<button type="button" data-a="topic" data-t="species" data-z="1" class="mrow/);
   const clear = run(`[...clearSet('sv')]`);

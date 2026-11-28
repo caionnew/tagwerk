@@ -210,3 +210,72 @@ test('Verbformen: Der Generator baut ganze Sätze, vivir nie mit „ayer“; ser
     assert.match(s.full, /^[A-ZÁÉÍÓÚ¿¡]/, s.full);
   }
 });
+/* ---------- Vorschau der nächsten Tagwerke (24.109.0) ---------- */
+// Erwartungswert über viele Läufe: Tag für Tag die Auswahl des Tagwerks; was nicht drankommt, wartet. Wer drankommt, kommt
+// nach FSRS wieder (vergessen meist am nächsten Tag), neue Sätze kommen nach ein bis zwei Tagen zum ersten Mal wieder.
+const fresh = () => run('planMemo.es = null; planMemo.sv = null');
+test('Vorschau: erster Tag genau wie das Tagwerk, danach mit Wiederkehrern; fester Zufall, also bei jedem Aufruf gleich', () => {
+  setup(mixDB(T)); fresh();
+  const P = run(`reviewPlan('es', today(), 7)`);
+  assert.deepEqual([P[0].n, P[0].wait], [15, 11], '16 eines Themas: 5 kommen, 11 warten');
+  assert.equal(P[0].n, run(`pickDue('es', size().maxRev).length`));
+  // Morgen: die 11 wartenden und die heute vergessenen; nie mehr als die Obergrenze
+  assert.ok(P[1].n + P[1].wait >= 11 && P.every(p => p.n <= 20 && p.max === 20), JSON.stringify(P));
+  // Mindestens alles, was schon geplant ist: jeder in der Woche fällige Satz kommt dran oder wartet am Ende noch (± Rundung)
+  const due = run(`BANK.es.filter(i => { const s = stOf(i.id); return s && s.due <= addDays(today(), 6); }).length`);
+  assert.ok(P.reduce((a, p) => a + p.n, 0) + P[6].wait >= due - 4, JSON.stringify(P));
+  fresh();
+  assert.deepEqual(run(`reviewPlan('es', today(), 7)`), P, 'gleich beim zweiten Mal');
+  run(`DB.settings.size = 'kurz'`); fresh();
+  assert.ok(run(`reviewPlan('es', today(), 7)`).every(p => p.n <= 10 && p.max === 10));
+});
+test('Vorschau: neue Sätze kommen wieder, auch wenn heute nichts fällig ist; falsch beim ersten Mal schon morgen', () => {
+  setup(blank()); fresh();
+  const P = run(`reviewPlan('es', today(), 7)`), mu = run(`topicModel('es').mu`);
+  assert.equal(P[0].n + P[0].wait, 0, 'heute keine Wiederholung');
+  // Morgen die beim ersten Mal falschen (Anteil: dein Schnitt) von sechs neuen; übermorgen die richtigen und mehr
+  assert.ok(Math.abs(P[1].n - 6 * mu) <= 1, `${P[1].n} vs ${6 * mu}`);
+  assert.ok(P[2].n >= 5 && P.slice(1).every(p => p.n > 0), JSON.stringify(P));
+  // Alle Sätze gesehen und nichts fällig: nichts kommt
+  const d = blank(); BANK.es.forEach(i => { d.st[i.id] = { s:60, d:5, ivl:60, last:ds(10), due:ds(-50), reps:4, ok:4, bad:0, alts:[] }; });
+  setup(d); fresh();
+  assert.ok(run(`reviewPlan('es', today(), 7)`).every(p => !p.n && !p.wait));
+});
+test('Vorschau in Fortschritt: kräftig, was kommt, blass, was wartet, Obergrenze gestrichelt nur, wenn etwas wartet', () => {
+  setup(mixDB(T)); fresh();
+  let fc = run(`forecast('es')`), h = run(`forecastHtml(forecast('es'))`);
+  assert.equal(fc[0].label, 'heute'); assert.equal(fc[1].label, 'morgen');
+  assert.deepEqual(fc.map(f => [f.n, f.wait]), run(`reviewPlan('es', today(), 7).map(p => [p.n, p.wait])`));
+  assert.equal((h.match(/class="fccap"/g) || []).length, 7);
+  assert.equal((h.match(/class="fcw"/g) || []).length, fc.filter(f => f.wait).length);
+  assert.match(h, /aria-label="Heute: 15 Wiederholungen, 11 warten"/);
+  assert.equal((h.match(/role="listitem" aria-label="(Heute|Morgen|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag): \d+ Wiederholungen?(, \d+ (wartet|warten))?"/g) || []).length, 7);
+  // Die Skala reicht höchstens bis zur dreifachen Obergrenze; die Linie sitzt bei 20 von höchstens 60
+  assert.ok([...h.matchAll(/height:([\d.]+)%/g)].every(m => +m[1] <= 100));
+  const top = Math.max(20, Math.min(60, Math.max(...fc.map(f => f.n + f.wait))));
+  assert.ok(h.includes(`class="fccap" style="bottom:${(20 / top * 100).toFixed(1)}%"`));
+  // Heute erledigt: ab morgen
+  run(`DB.doneLang = { [today()]: { es:true } }`); fresh();
+  fc = run(`forecast('es')`);
+  assert.equal(fc[0].label, 'morgen'); assert.equal(fc[0].ds, run(`addDays(today(), 1)`));
+  // Nichts wartet: keine Obergrenze
+  const d = mixDB(ds(-3));
+  Object.keys(d.st).slice(0, 4).forEach(id => { d.st[id].due = T; });
+  Object.keys(d.st).slice(4).forEach(id => { d.st[id].due = ds(-30); });
+  setup(d); fresh();
+  h = run(`forecastHtml(forecast('es'))`);
+  assert.doesNotMatch(h, /fccap|fcw/);
+  assert.match(h, /aria-label="Heute: 4 Wiederholungen"/);
+  // Alles gesehen, nichts fällig: ein Satz statt Säulen
+  const e = blank(); BANK.es.forEach(i => { e.st[i.id] = { s:60, d:5, ivl:60, last:ds(10), due:ds(-50), reps:4, ok:4, bad:0, alts:[] }; });
+  setup(e); fresh();
+  assert.equal(run(`forecastHtml(forecast('es'))`), '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>');
+});
+test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen bringt, nicht alles, was fällig ist', () => {
+  setup(mixDB(ds(-1)));
+  // Morgen dran wären 26: 16 eines Themas, morgen fällig, und 10 von heute übrig. Das Tagwerk bringt davon 15 (5 + 10).
+  const tom = () => run(`(() => { S.run = { kind:'daily', lang:'es', queue:[], idx:0, ok:5, bad:0, res:Array.from({ length:5 }, () => ({ good:true })), combo:0, best:0, stamped:true };
+    S.view = 'runDone'; return viewRunDone().replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' '); })()`).match(/Morgen (kommt|kommen) [^.]*\./);
+  assert.equal(tom()[0], 'Morgen kommen 15 Sätze zur Wiederholung.');
+  assert.equal(run(`BANK.es.filter(i => { const s = stOf(i.id); return s && s.due <= addDays(today(), 1); }).length`), 26);
+});

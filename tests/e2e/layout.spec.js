@@ -99,3 +99,38 @@ for (const lang of ['sv', 'es']) test(`Kopf von „Heute“ (${lang}): zwei Zeil
   await page.click('.wkc');
   await expect(page.locator('.ptabs')).toBeVisible();
 });
+// 28.11. (24.109.0): Über und unter dem Zuruf am Rundenende gleich viel Luft, von der Unterlänge der Schrift (gemessen an „g“)
+// bis zur Versalhöhe der nächsten Zeile; vorher 2 und 10 px. Säulen der Vorschau gleich breit, auch unter „morgen“ (vorher breiter, weil die Beschriftung länger ist).
+const baseGaps = page => page.evaluate(() => {
+  const cv = document.createElement('canvas').getContext('2d');
+  const m = ['.done-st', '.done-z', '.done-r'].map(sel => {
+    const el = document.querySelector(sel), cs = getComputedStyle(el), probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(probe, el.firstChild); const base = probe.getBoundingClientRect().top; probe.remove();
+    cv.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    return { desc:base + cv.measureText('g').actualBoundingBoxDescent, capTop:base - cv.measureText('H').actualBoundingBoxAscent };
+  });
+  return [m[1].capTop - m[0].desc, m[2].capTop - m[1].desc];
+});
+test('Rundenende: Zuruf mit gleichem Abstand nach oben und unten', async ({ page }) => {
+  const db = richDB('sv'), t = new Date(), pad = n => String(n).padStart(2, '0'), today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  db.run = { date:today, lang:'sv', queue:[{ type:'free', id:Object.keys(db.st)[0] }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 };
+  await seed(page, db);
+  await page.goto(APP);
+  await page.click('[data-a=daily]');
+  for (let k = 0; k < 6 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
+  await expect(page.locator('.done-z')).toBeVisible();
+  const [above, below] = await baseGaps(page);
+  expect(Math.abs(above - below)).toBeLessThanOrEqual(1);
+  expect(above).toBeGreaterThan(2);
+});
+test('Vorschau der Wiederholungen: alle Säulen gleich breit', async ({ page }) => {
+  await seed(page, richDB('sv'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=progress]');
+  await page.click('.ptabs [role=tab]:has-text("Schwedisch")');
+  await expect(page.locator('.fcl').nth(1)).toHaveText('morgen');
+  const w = await page.locator('.fcb').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
+  expect(w).toHaveLength(7);
+  expect(Math.max(...w) - Math.min(...w)).toBeLessThan(0.5);
+});

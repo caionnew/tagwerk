@@ -38,21 +38,22 @@ const FSRS = (() => {
     const lo = Math.max(2, Math.round(ivl - delta)), hi = Math.min(Math.round(ivl + delta), MAX_IVL);
     return Math.min(hi, Math.max(lo, Math.floor(Math.random() * (hi - lo + 1)) + lo));
   }
+  // Ein Schritt ohne Kalender: Stabilität s und Schwierigkeit d nach Note g, elapsed Tage nach der letzten Wiederholung.
+  // Ohne s oder d der erste Kontakt. Die Vorschau (reviewPlan) rechnet damit in Tagesnummern.
+  function step(s, d, g, elapsed){
+    if (s == null || d == null) return { s:clampS(W[g - 1]), d:d0(g, true) };
+    const e = Math.max(0, elapsed);
+    return { s:e < 1 ? shortTerm(s, g) : g === 1 ? forget(d, s, R(e, s)) : recall(d, s, R(e, s), g), d:nextD(d, g) };
+  }
   // g: 1 = nicht gewusst, 2 = knapp, 3 = gewusst
   function review(card, g, todayStr, noFuzz){
     const c = Object.assign({}, card);
-    if (c.s == null || c.d == null) { c.s = clampS(W[g - 1]); c.d = d0(g, true); }
-    else {
-      const elapsed = Math.max(0, dayDiff(todayStr, c.last));
-      if (elapsed < 1) c.s = shortTerm(c.s, g);
-      else c.s = g === 1 ? forget(c.d, c.s, R(elapsed, c.s)) : recall(c.d, c.s, R(elapsed, c.s), g);
-      c.d = nextD(c.d, g);
-    }
+    Object.assign(c, step(c.s, c.d, g, c.s == null || c.d == null ? 0 : dayDiff(todayStr, c.last)));
     let ivl = interval(c.s);
     if (!noFuzz) ivl = fuzz(ivl);
     c.ivl = ivl; c.last = todayStr; c.due = addDays(todayStr, ivl);
     return c;
   }
   const retrievability = (card, todayStr) => (card && card.s && card.last ? R(Math.max(0, dayDiff(todayStr, card.last)), card.s) : 0);
-  return { review, retrievability, interval };
+  return { review, retrievability, interval, step, recallP:R };
 })();

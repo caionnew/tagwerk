@@ -24,7 +24,11 @@ const TRAPS = {
     { id:'passiv', label:'s-Passiv, „man“ & „det finns“', kind:'form', short:'Passiv mit -s (öppnas, byggdes). „es gibt“ heißt det finns.', rule:'Allgemeine Aussagen oft mit man: Här talar man svenska.' },
     { id:'kollok', vocab:true, label:'Feste Verbindungen', kind:'form', short:'Verb und Nomen gehören fest zusammen: fatta ett beslut, ta körkort, vidta åtgärder. Das deutsche Verb führt oft in die Irre.', rule:'Als Ganzes lernen, mit Präposition: eine Entscheidung treffen = fatta ett beslut, Maßnahmen ergreifen = vidta åtgärder, den Führerschein machen = ta körkort, stattfinden = äga rum, Rücksicht nehmen auf = ta hänsyn till.' },
     { id:'idiom', vocab:true, label:'Redewendungen', kind:'form', short:'Feste Bilder, die man nicht Wort für Wort übersetzt: ta det lugnt, kosta skjortan, ha tummen mitt i handen.', rule:'Manche Bilder gibt es in beiden Sprachen (slå två flugor i en smäll), andere nur im Schwedischen (ingen ko på isen, inte ha alla hästar hemma). Am besten als Ganzes lernen.' },
-    { id:'falska', vocab:true, label:'Falsche Freunde', kind:'form', short:FALSE_FRIEND, rule:'bleiben = stanna, lustig = rolig, Urlaub = semester, Semester = termin, Fahrt = resa, Rock = kjol, brav = snäll, bekommen = få, Termin = tid.' }
+    { id:'falska', vocab:true, label:'Falsche Freunde', kind:'form', short:FALSE_FRIEND, rule:'bleiben = stanna, lustig = rolig, Urlaub = semester, Semester = termin, Fahrt = resa, Rock = kjol, brav = snäll, bekommen = få, Termin = tid.' },
+    // Seit 24.109.0 eigene Zeilen: Die Aufgaben zählten schon vorher im Fehlermodell (und damit im Schnitt), nur ohne Zeile
+    { id:'genus', label:'en oder ett', kind:'gen', gen:'genus_sv', short:'Etwa drei von vier Nomen sind en-Wörter. Das Genus lernt man am besten mit dem Wort: en bil, ett hus.', rule:'Personen meist en (en lärare). Auf -het, -ing und -ion fast immer en (en frihet, en tidning, en station), auf -eri und -um fast immer ett (ett bageri, ett museum), ebenso auf -ande für eine Handlung (ett leende; Personen aber en: en sökande). Das Genus bestimmt die bestimmte Form (bilen, huset) und die Adjektivendung (en stor bil, ett stort hus).' },
+    { id:'zeit', label:'Uhrzeiten', kind:'gen', gen:'zeit_sv', short:'halv tre ist 2:30: halv zählt wie im Deutschen zur nächsten Stunde.', rule:'kvart över tre (3:15), kvart i tre (2:45), fem i halv tre (2:25), fem över halv tre (2:35). Im Alltag zwölf Stunden, in Fahrplänen 24: klockan 14.30.' },
+    { id:'zahl', label:'Zahlen', kind:'gen', gen:'zahl_sv', short:'tjugoett, trettiofem: erst die Zehner, dann die Einer, ohne „und“, anders als im Deutschen.', rule:'Zehner: tjugo, trettio, fyrtio, femtio, sextio, sjuttio, åttio, nittio. Gesprochen oft kürzer: fyrtio wie „förti“, sjuttio wie „sjutti“. 100 = (ett) hundra, 1 000 = (ett) tusen.' },
   ],
   es:[
     { id:'prep', label:'Verben mit Präposition', kind:'gen', gen:'prep_es', short:'Viele Verben und Adjektive haben eine feste Präposition, oft eine andere als im Deutschen.', rule:'Am besten als Ganzes lernen: soñar con, pensar en, acordarse de, dejar de, empezar a, confiar en, tener ganas de.' },
@@ -58,7 +62,11 @@ const TRAPS = {
     { id:'preposiciones', label:'Präpositionen & „a“', kind:'form', short:'Feste Präposition oder persönliches „a“, nicht wörtlich aus dem Deutschen.', rule:'veo a mi hermana, pienso en ti, sueño con, depende de, se casó con, se enamoró de, tarda en. desde hace = seit, hace = vor.' },
     { id:'kollok', vocab:true, label:'Feste Verbindungen', kind:'form', short:'Verb und Nomen gehören fest zusammen: tomar una decisión, dar un paso, cometer un error. Das deutsche Verb führt oft in die Irre.', rule:'Als Ganzes lernen: eine Entscheidung treffen = tomar una decisión, einen Fehler machen = cometer un error, einen Schritt machen = dar un paso, Schlüsse ziehen = sacar conclusiones, stattfinden = tener lugar.' },
     { id:'idiom', vocab:true, label:'Redewendungen', kind:'form', short:'Feste Bilder, die man nicht Wort für Wort übersetzt: costar un ojo de la cara, meter la pata, tomar el pelo.', rule:'Manche Bilder gibt es in beiden Sprachen (tirar la toalla), andere nur im Spanischen (no tener pelos en la lengua, hablar por los codos). Am besten als Ganzes lernen.' },
-    { id:'falsos', vocab:true, label:'Falsche Freunde', kind:'form', short:FALSE_FRIEND, rule:'Firma = empresa (firma = Unterschrift), Mantel = abrigo (mantel = Tischdecke), Gymnasium = instituto, Rente = pensión, Konkurrenz = competencia, Prospekt = folleto.' }
+    { id:'falsos', vocab:true, label:'Falsche Freunde', kind:'form', short:FALSE_FRIEND, rule:'Firma = empresa (firma = Unterschrift), Mantel = abrigo (mantel = Tischdecke), Gymnasium = instituto, Rente = pensión, Konkurrenz = competencia, Prospekt = folleto.' },
+    // Seit 24.109.0 eigene Zeilen: Die Aufgaben zählten schon vorher im Fehlermodell (und damit im Schnitt), nur ohne Zeile
+    { id:'genus', label:'el oder la', kind:'gen', gen:'genus_es', short:'Auf -o meist männlich, auf -a meist weiblich, aber nicht immer: el día, el mapa, el problema, la mano.', rule:'Auf -ción, -sión, -dad, -tad und -tud fast immer weiblich (la canción, la ciudad), auf -aje und -or meist männlich (el viaje, el color; aber la flor). Vor betontem a- steht el, das Wort bleibt weiblich: el agua fría.' },
+    { id:'zeit', label:'Uhrzeiten', kind:'gen', gen:'zeit_es', short:'Es la una, aber son las dos, son las tres: Die Stunde steht mit Artikel, ab zwei im Plural.', rule:'y cuarto (:15), y media (:30), menos cuarto (:45, zur nächsten Stunde): son las tres menos cuarto = 2:45. Ab :35 zählt man meist von der nächsten Stunde zurück: las cuatro menos diez = 3:50.' },
+    { id:'zahl', label:'Zahlen', kind:'gen', gen:'zahl_es', short:'Bis 29 zusammengeschrieben (dieciséis, veintitrés), ab 31 getrennt mit y (treinta y cinco).', rule:'Mit Akzent: dieciséis, veintidós, veintitrés, veintiséis. Vor einem männlichen Nomen veintiún: veintiún años. 100 = cien, aber 101 = ciento uno.' },
   ]
 };
 const SIZES = {
@@ -645,15 +653,53 @@ function taskTopic(ex){
 // Wiederholungen fürs Tagwerk: je Thema höchstens ein Viertel der Plätze, damit nicht ein Thema das Tagwerk füllt und man
 // vorher weiß, was kommt. Was darüber hinausgeht, bleibt fällig und kommt am nächsten Tag zuerst. Ist danach noch Platz,
 // kommen Sätze, die schon zwei Tage überfällig sind, auch über die Grenze hinaus dran.
-function pickDue(lang, max){
-  const t = today(), cap = Math.max(3, Math.ceil(max / 4)), n = {}, out = [], over = [];
-  dueItems(lang).forEach(i => {
-    const k = taskTopic({ id:i.id });
+function pickDue(lang, max){ const t = today(); return pickFrom(dueItems(lang), max, i => taskTopic({ id:i.id }), i => dayDiff(t, stOf(i.id).due)); }
+// list: fällige Sätze, nach Fälligkeit sortiert; topicOf: Thema, late: Tage überfällig (auch für die Vorschau, reviewPlan)
+function pickFrom(list, max, topicOf, late){
+  const cap = Math.max(3, Math.ceil(max / 4)), n = {}, out = [], over = [];
+  list.forEach(i => {
+    const k = topicOf(i);
     if (k.startsWith('eigene:') || (n[k] || 0) < cap) { if (out.length < max) { out.push(i); n[k] = (n[k] || 0) + 1; } }
     else over.push(i);
   });
-  over.filter(i => dayDiff(t, stOf(i.id).due) >= 2).forEach(i => { if (out.length < max) out.push(i); });
+  over.filter(i => late(i) >= 2).forEach(i => { if (out.length < max) out.push(i); });
   return out;
+}
+// Wiederholungen der nächsten Tagwerke (seit 24.109.0), ab from für days Tage: Erwartungswert über PLAN_SIMS Läufe mit festem
+// Startwert, damit die Säulen beim Neuzeichnen stehen bleiben. Jeder Tag wählt wie pickDue (Obergrenze, je Thema ein Viertel,
+// zwei Tage Überfällige auch darüber); was nicht drankommt, wartet (wait). Was drankommt, plant FSRS neu: gewusst mit der
+// Abrufwahrscheinlichkeit des Tages, sonst vergessen (dann meist am nächsten Tag wieder). Dazu jeden Tag die neuen Sätze des
+// Tagwerks, beim ersten Mal richtig mit 1 − dein Schnitt; sie kommen nach ein bis zwei Tagen wieder. Neue Sätze zählen im
+// Lauf zu keinem Thema: Das Tagwerk nimmt höchstens zwei neue je Thema, die Grenze je Thema liegt bei drei und mehr.
+// Angenommen ist ein Tagwerk an jedem Tag. Der erste Tag hängt von keinem Zufall ab: Er ist genau, was das Tagwerk bringt.
+const PLAN_SIMS = 64, planMemo = {};
+function reviewPlan(lang, from, days){
+  const sz = size(), max = sz.maxRev, last = addDays(from, days - 1), M = topicModel(lang);
+  const pNew = 1 - (M.mu != null ? M.mu : 0.2);
+  const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= last; });
+  const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
+  // Gleiche Eingaben, gleiches Ergebnis: Fortschritt zeichnet oft neu, ohne dass sich etwas geändert hat
+  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d; }).join();
+  if (planMemo[lang] && planMemo[lang].sig === sig) return planMemo[lang].v.map(x => Object.assign({}, x));
+  // Tagesnummern ab from (negativ: vorher); FSRS.step rechnet ohne Kalender
+  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from) }; });
+  const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0]), topicOf = x => x.k;
+  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last); x.s = y.s; x.d = y.d; x.last = d; x.due = d + FSRS.interval(y.s); return x; };
+  for (let r = 0; r < PLAN_SIMS; r++) {
+    const pool = base.map(x => Object.assign({}, x));
+    let fresh = unseen;
+    for (let d = 0; d < days; d++) {
+      const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf, x => d - x.due);
+      sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
+      pick.forEach(x => review(x, rnd() < (x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d));
+      const nn = Math.min(sz.newPer, fresh); fresh -= nn;
+      for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null }, rnd() < pNew ? 3 : 1, d));
+    }
+  }
+  const dates = Array.from({ length:days }, (_, d) => addDays(from, d));
+  const v = sum.map(([n, w], d) => ({ ds:dates[d], n:Math.round(n / PLAN_SIMS), wait:Math.round(w / PLAN_SIMS), max }));
+  planMemo[lang] = { sig, v };
+  return v.map(x => Object.assign({}, x));
 }
 // Reihenfolge im Tagwerk: eine Zufallsreihe, in der das Thema der letzten Aufgabe nur mit halbem Gewicht weiterkommt
 // (REPEAT_DAMP, dieselbe Regel wie bei den Fehlerarten von „Fehler finden“). Blöcke werden selten, verboten ist nichts:

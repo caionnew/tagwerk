@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.109.0
+**Vorschau der Wiederholungen mit allem, was wiederkommt; Genus, Uhrzeiten und Zahlen als eigene Themen.**
+- **Wiederholungen der nächsten Tage:** Die Säulen zeigen, was die nächsten sieben Tagwerke bringen: höchstens die Obergrenze (bei „Normal“ 20), je Thema höchstens ein Viertel, wie das Tagwerk wählt. Was nicht drankommt, steht blass darüber und wartet auf den nächsten Tag, mit der Zahl („+25“); die Obergrenze ist gestrichelt, sobald etwas wartet. Mitgerechnet wird, was in diesen Tagen erst fällig wird: Sätze, die wiederholt werden und nach FSRS wiederkommen (vergessen meist am nächsten Tag), und die neuen Sätze jedes Tagwerks, die nach ein bis zwei Tagen zum ersten Mal wiederkommen. Vorher zählten nur die heute geplanten Fälligkeiten, das lag bei vollem Plan schon nach drei Tagen weit zu niedrig. Erwartungswert aus 64 Läufen mit festem Zufall (gewusst mit der Abrufwahrscheinlichkeit aus FSRS, neue Sätze beim ersten Mal mit 1 − dein Schnitt); der erste Tag ist genau. Ist das heutige Tagwerk erledigt, beginnt die Vorschau morgen.
+- **„Morgen kommen … Sätze zur Wiederholung“** nach dem Tagwerk nennt, was das Tagwerk morgen bringt (vorher alles Fällige, etwa 45 statt 20).
+- **Genus, Uhrzeiten und Zahlen** sind eigene Themen mit Themenblatt (Regel, Beispiele, bei Uhrzeiten und Zahlen mit Ziffern), „10 Aufgaben üben“ nur aus diesem Thema und eigener Zeile am Rundenende. Ihre Aufgaben zählten schon vorher im Fehlermodell und standen in der Themenliste; jetzt öffnet die Zeile das Themenblatt statt sofort eine gemischte Übung, und sie können unter „Höchste Fehlerquoten“ stehen. Im Tagwerk bleiben Uhrzeiten und Zahlen gemischt.
+- **Säulen gleich breit:** Die Spalte „morgen“ war breiter als die anderen, weil die Beschriftung länger ist.
+- **Rundenende, Kopf:** Unter dem Zuruf („¡Genial!“) war fast dreimal so viel Luft wie darüber. Jetzt beidseits gleich, gemessen von der Unterlänge der Schrift bis zur Versalhöhe der nächsten Zeile.
+- Tests: Vorschau (erster Tag wie das Tagwerk, Wiederkehrer, neue Sätze, fester Zufall, Obergrenze), Säulen, Zeile nach dem Tagwerk, die drei Themen in beiden Sprachen; im Browser gleich breite Säulen und gleicher Abstand um den Zuruf.
+
 ## 24.108.0
 **Norm auch am Rundenende, Länge des Tagwerks vollständig, Firefox-Test stabil.**
 - **„wie in Lateinamerika“ am Rundenende:** Die Liste der Aufgaben zeigte bei richtigen Antworten den Zielsatz aus Spanien (Perfecto). Jetzt steht dort, wie in der Rückmeldung, der Satz der gefragten Norm, beim Übersetzen und bei der Lücke. Eine Stelle (`taskTarget`) liefert ihn für Lösung, Vorlesen und Liste. Geprüft, ohne weiteren Fehler: Lücke, Vorlesen nach dem Prüfen, Korrektur bei falscher Antwort, zweiter Versuch in der Runde.

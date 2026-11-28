@@ -187,12 +187,12 @@ test('Runde mit einem Thema: Schätzung mit Stand vor der Runde, falsche Aufgabe
   assert.equal(run('topicsHtml(S.run)'), '');
 });
 
-test('Runde mit einem Thema ohne Themenblatt (Genus): Schätzung aus dem Thema der Aufgaben, Zeile ohne Tipp', () => {
+test('Runde mit Genus (seit 24.109.0 mit Themenblatt): Schätzung aus dem Thema der Aufgaben, Zeile führt zum Thema', () => {
   app.run(`DB.tlog = {}; for (let k = 1; k <= 20; k++) DB.tlog[addDays(today(), -k)] = { sv:{ 'p:inversion':[3, k % 3 ? 0 : 1], 'p:bisats':[3, k % 2], 'p:genus':[2, k % 4 ? 0 : 1], 'p:tempus':[2, 0] } };`);
   const g = { gen:'genus_sv', trap:'genus', good:true, target:'ett hus' };
   app.run(`S.run = { kind:'form', lang:'sv', ok:3, bad:1, est0:${JSON.stringify(run(`estSnap('sv')`))}, res:${JSON.stringify([g, g, { ...g, good:false, ans:'en', target:'ett bord' }, g])} }`);
   const h = run('topicsHtml(S.run)');
-  assert.match(h, /<div class="row mrowh"/); assert.doesNotMatch(h, /data-a="topic"/);
+  assert.match(h, /data-t="genus"/); assert.match(h, /en oder ett/);
   assert.match(h, /vor der Runde/);
   app.run('DB.tlog = {}');
 });

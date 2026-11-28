@@ -338,6 +338,7 @@ document.addEventListener('click', e => {
     case 'pctab': S.pcTab = b.dataset.t; S.pcEnter = true; render(); break;
     case 'focusnext': { const c = focusCandidates(S.lang), cur = focusTrap(S.lang), nx = c[(c.indexOf(cur) + 1) % c.length]; DB.focus[S.lang] = { trap:nx, week:mondayOf(today()) }; S.dailyPlanCache = null; save(); render(); break; }
     case 'errtab': S.errTab = b.dataset.t; render(); break;
+    case 'wcopen': S.wcOpen = S.wcOpen === b.dataset.t ? null : b.dataset.t; render(); break;
     case 'kultadd': {
       const lang = S.lang, e = KULTUR[lang].find(x => x.id === b.dataset.id); if (!e) break;
       const id = lang + ':own:' + hash(e.ex[0]);

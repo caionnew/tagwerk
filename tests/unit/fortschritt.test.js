@@ -253,7 +253,8 @@ test('Themenliste und Karte „Wie du Fehler machst“: Legende unter der Grafik
   html = run(`errorWaysHtml('sv')`);
   assert.match(html, /^<h2 class="grp">Wie du Fehler machst<\/h2>/);
   assert.ok(html.includes('aria-checked="true" data-a="errtab" data-t="t"'));
-  assert.deepEqual([...html.matchAll(/data-a="errtab" data-t="(\w)"/g)].map(m => m[1]), ['t', 'e', 's']);
+  // „Wortart“ erst mit Schätzungen je Wortart (w:), hier keine
+  assert.deepEqual([...html.matchAll(/data-a="errtab" data-t="(\w)"/g)].map(m => m[1]), ['t', 's']);
   assert.ok(html.indexOf('class="maxis"') < html.indexOf('<span class="mkey">'));
   // Ohne Daten: keine Karte
   run(`DB.tlog = {}`);

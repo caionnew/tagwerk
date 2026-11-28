@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.112.0
+**Fehlerquote je Wortart statt Fehlerarten als Anzahl.** Der Reiter „Fehlerart“ zeigte, wie sich die getippten Fehler verteilen; in den echten Daten vom 28.11. waren 83 bis 85 % „Form oder Funktionswort“, und die Anzahlen spiegelten vor allem, welche Aufgaben kamen (Lücken fragen meist eine Form ab). Der Reiter heißt jetzt „Wortart“ und zeigt eine Fehlerquote mit Nenner: Verbformen, Präpositionen, Artikel & Pronomen, Endungen (Nomen und Adjektive), Wortwahl (in den Wortschatz-Themen), Konjunktionen & kleine Wörter, Wortstellung, mit Schätzung und Bereich wie Themen und Übungsarten. Gewertet wird wie beim Thema, gruppiert nach der Wortart der geprüften Wörter: Bei „på flera år“ zählt die Aufgabe für Präposition und Endung, falsch ist nur die Wortart, deren Wort fehlt. Wortkästchen und getippte Sätze zählen für die Wortstellung, „en oder ett?“ für die Artikel; Uhrzeiten, Zahlen und „Fehler finden“ nicht. Eine Zeile mit Fehlern in den letzten 30 Tagen klappt auf und nennt die Themen, in denen die Wortart am häufigsten falsch war („Präteritum oder Perfekt 9 von 25“), mit Weg zum Themenblatt.
+- Erfasst ab dieser Fassung; der Reiter erscheint, sobald mindestens drei Wortarten genug Aufgaben haben. Die alten Fehlerarten lassen sich nicht nachträglich aufteilen.
+- Wortart: Wortlisten je Sprache (Präpositionen, Artikel und Pronomen, Hilfs- und Modalverben, kleine Wörter), Verben über das Wörterbuch; in Themen mit Verbformen gilt ein unbekanntes Wort als Verb, in Konnektoren und Modalpartikeln die ganze Lücke als kleines Wort.
+- Tests: Wortart je Wort, Erfassung (Lücke, Übersetzung, „Weiß ich nicht“, Wortkästchen, Genus), Karte mit Aufklappen; im Browser der Reiter.
+
 ## 24.111.0
 **Feinschliff: weniger Text, ein Rahmen weniger, Thema antippbar.**
 - **Rückmeldung:** „Thema: …“ öffnet das Themenblatt, wenn nicht schon „Regel und Beispiele“ dasteht (also vor allem bei Grammatik-Aufgaben). In der Runde ohne „10 Aufgaben üben“, wie bisher.

@@ -700,12 +700,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .find .kmore .link{ margin:0; font-size:var(--fs-4); }
 /* Fehlerquellen */
 .errseg{ margin-bottom:12px; }
-.legend.elead{ margin:0 0 6px; }
 /* Fehlerart: Anteile in Grau (keine Fehlerquote) */
-.stack.kinds{ height:10px; margin:0 0 4px; }
-.kd0{ background:color-mix(in srgb, var(--ink) 70%, var(--surface)); } .kd1{ background:color-mix(in srgb, var(--ink) 50%, var(--surface)); }
-.kd2{ background:color-mix(in srgb, var(--ink) 34%, var(--surface)); } .kd3{ background:color-mix(in srgb, var(--ink) 22%, var(--surface)); }
-.kd4{ background:color-mix(in srgb, var(--ink) 13%, var(--surface)); }
 .mname > .sq{ margin-right:7px; vertical-align:0; }
 /* Themenblatt, Reiter „Deine Zahlen“ */
 .dseg{ margin:8px 0 6px; }
@@ -732,6 +727,9 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .mrow{ display:block; width:100%; padding:10px 0 11px; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); text-align:left; font:inherit; }
 .mrow.mlast{ border-bottom:0; }
 button.mrow:active{ background:var(--accent-soft); }
+/* Wortart aufgeklappt: Themen mit den meisten Fehlern (seit 24.112.0) */
+.wcdet{ margin:0; padding:2px 0 12px; border-bottom:1px solid var(--line); font-size:var(--fs-4); line-height:1.5; color:var(--muted); }
+.wcdet.mlast{ border-bottom:0; }
 .mtop{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 .mname{ flex:1; min-width:0; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
 .msub{ display:block; font-size:var(--fs-3); color:var(--muted); }

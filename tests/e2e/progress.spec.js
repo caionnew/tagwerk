@@ -36,14 +36,17 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   // Legende unter der Achse, innerhalb der Karte
   const ly = await page.evaluate(() => { const c = document.querySelector('.mrow[data-z="1"]').closest('.chart'), k = c.querySelector('.mkey'), a = c.querySelector('.maxis'); return { k:k.getBoundingClientRect().top, a:a.getBoundingClientRect().bottom, inside:c.contains(k) }; });
   expect(ly.inside).toBe(true); expect(ly.k).toBeGreaterThanOrEqual(ly.a - 1);
-  // Karte „Wie du Fehler machst“: Übungsart als Schätzung mit Streifen, Fehlerart grau gestapelt
+  // Karte „Wie du Fehler machst“: Übungsart und Wortart als Schätzung mit Streifen; Wortart aufklappbar mit Themen
   await expect(page.locator('h2.grp', { hasText:'Wie du Fehler machst' })).toHaveCount(1);
   await expect(page.locator('h2.grp', { hasText:/^Fehler$/ })).toHaveCount(0);
   const card = page.locator('.errseg').locator('xpath=..');
   await expect(card.locator('.mstrip').first()).toBeVisible();
   await page.click('[data-a=errtab][data-t=e]');
-  await expect(page.locator('.stack.kinds')).toBeVisible();
-  expect(await page.locator('.errseg ~ .erows .mrow').count()).toBeGreaterThan(0);
+  await expect(card.locator('.mname', { hasText:'Verbformen' })).toBeVisible();
+  expect(await page.locator('.errseg ~ .erows .mrow').count()).toBeGreaterThan(2);
+  await page.click('[data-a=wcopen][data-t=verb]');
+  await expect(page.locator('.wcdet')).toContainText('Am häufigsten falsch: Präteritum oder Perfekt');
+  await expect(page.locator('[data-a=wcopen][data-t=verb]')).toHaveAttribute('aria-expanded', 'true');
   // Tipp auf ein Thema: Themenblatt auf „Deine Zahlen“ mit Verlauf; „Regel“ zeigt die Erklärung
   await rows.first().click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');

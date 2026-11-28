@@ -121,7 +121,10 @@ test('Rundenende: Zuruf mit gleichem Abstand nach oben und unten', async ({ page
   for (let k = 0; k < 6 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
   await expect(page.locator('.done-z')).toBeVisible();
   const [above, below] = await baseGaps(page);
-  expect(Math.abs(above - below)).toBeLessThanOrEqual(1);
+  // Mit text-box (Chrome, Safari) bis auf die Unterlängen der Schriften genau; Firefox kann das nicht, dort hängt es an den Ersatzschriften
+  // (CI 28.11.: 2,3 px). Der behobene Fehler waren 8 px.
+  const exact = await page.evaluate(() => CSS.supports('text-box', 'trim-both cap alphabetic'));
+  expect(Math.abs(above - below)).toBeLessThanOrEqual(exact ? 1.5 : 3);
   expect(above).toBeGreaterThan(2);
 });
 test('Vorschau der Wiederholungen: alle Säulen gleich breit', async ({ page }) => {

@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.109.1
+**Abstand um den Zuruf unabhängig von der Schrift.** Chrome und Safari beschneiden die drei Zeilen des Kopfs am Rundenende auf Versalhöhe und Grundlinie (`text-box`); unter jeder Zeile stehen 4 px Luft plus ihre Unterlänge. Vorher hing die Balance an den Maßen der Schrift: In Firefox in der CI (andere Ersatzschriften) lagen 2,3 px zwischen oben und unten, der neue Test schlug fehl. Firefox kann `text-box` noch nicht und behält die festen Ränder; der Test erlaubt dort 3 px (der behobene Fehler waren 8 px). README mit aktuellen Testzahlen.
+
 ## 24.109.0
 **Vorschau der Wiederholungen mit allem, was wiederkommt; Genus, Uhrzeiten und Zahlen als eigene Themen.**
 - **Wiederholungen der nächsten Tage:** Die Säulen zeigen, was die nächsten sieben Tagwerke bringen: höchstens die Obergrenze (bei „Normal“ 20), je Thema höchstens ein Viertel, wie das Tagwerk wählt. Was nicht drankommt, steht blass darüber und wartet auf den nächsten Tag, mit der Zahl („+25“); die Obergrenze ist gestrichelt, sobald etwas wartet. Mitgerechnet wird, was in diesen Tagen erst fällig wird: Sätze, die wiederholt werden und nach FSRS wiederkommen (vergessen meist am nächsten Tag), und die neuen Sätze jedes Tagwerks, die nach ein bis zwei Tagen zum ersten Mal wiederkommen. Vorher zählten nur die heute geplanten Fälligkeiten, das lag bei vollem Plan schon nach drei Tagen weit zu niedrig. Erwartungswert aus 64 Läufen mit festem Zufall (gewusst mit der Abrufwahrscheinlichkeit aus FSRS, neue Sätze beim ersten Mal mit 1 − dein Schnitt); der erste Tag ist genau. Ist das heutige Tagwerk erledigt, beginnt die Vorschau morgen.

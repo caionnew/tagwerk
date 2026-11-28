@@ -96,10 +96,34 @@ for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): höchstens 5 Wiederhol
     p.q.forEach(x => { if (x.rev) n[x.k] = (n[x.k] || 0) + 1; else if (x.id) nNew[x.k] = (nNew[x.k] || 0) + 1; });
     assert.equal(n[BIG[lang]], 5, JSON.stringify(n));
     assert.ok(Object.values(n).every(v => v <= 5));
-    assert.ok(Object.values(nNew).every(v => v <= 2), 'höchstens zwei neue Sätze je Thema: ' + JSON.stringify(nNew));
     assert.ok(p.q[0].rev, 'zuerst eine Wiederholung');
-    assert.equal(p.due, 15); assert.equal(p.fresh, 6);
+    // 11 Wiederholungen warten: keine neuen Sätze (je 2 wartende einer weniger)
+    assert.equal(p.due, 15); assert.equal(p.fresh, 0);
   }
+  // Ohne Rückstand: sechs neue, höchstens zwei je Thema
+  setupL(mixDB(ds(-3), lang), lang);
+  for (let k = 0; k < 150; k++) {
+    const p = plan(lang), nNew = {};
+    p.q.forEach(x => { if (!x.rev && x.id) nNew[x.k] = (nNew[x.k] || 0) + 1; });
+    assert.equal(p.fresh, 6);
+    assert.ok(Object.values(nNew).every(v => v <= 2), 'höchstens zwei neue Sätze je Thema: ' + JSON.stringify(nNew));
+  }
+});
+test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger, bis keiner', () => {
+  const withWait = w => { const d = mixDB(T); Object.keys(d.st).filter(id => BANK.es.find(i => i.id === id).trap === BIG.es).slice(5 + w).forEach(id => { d.st[id].due = ds(-3); }); return d; };
+  for (const [w, n] of [[0, 6], [1, 5], [3, 4], [4, 4], [10, 1], [11, 0]]) {
+    setup(withWait(w));
+    assert.equal(run(`dueItems('es').length - pickDue('es', 20).length`), w);
+    assert.equal(plan().fresh, n, `${w} wartend`);
+  }
+  // Ohne Rückstand bei Kurz 3, bei Lang 10
+  setup(mixDB(ds(-3))); run(`DB.settings.size = 'kurz'`);
+  assert.equal(run(`dueItems('es').length - pickDue('es', 10).length`), 0); assert.equal(plan().fresh, 3);
+  run(`DB.settings.size = 'lang'`); assert.equal(plan().fresh, 10);
+  // „Neue Sätze extra“ bleibt, wie gewählt
+  setup(withWait(11)); run(`startRun('extraNew', { n:5 })`);
+  assert.equal(run('S.run.queue.length'), 5);
+  run('S.run = null');
 });
 // Zufall von außen festlegen: feste Zahl (Math.random = () => x) oder feste Folge (LCG), danach wieder der echte
 const withRandom = (rnd, code) => run(`(() => { const orig = Math.random; Math.random = ${rnd}; try { return ${code}; } finally { Math.random = orig; } })()`);

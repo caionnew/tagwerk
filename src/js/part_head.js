@@ -669,8 +669,8 @@ function pickFrom(list, max, topicOf, late){
 // Startwert, damit die Säulen beim Neuzeichnen stehen bleiben. Jeder Tag wählt wie pickDue (Obergrenze, je Thema ein Viertel,
 // zwei Tage Überfällige auch darüber); was nicht drankommt, wartet (wait). Was drankommt, plant FSRS neu: gewusst mit der
 // Abrufwahrscheinlichkeit des Tages, sonst vergessen (dann meist am nächsten Tag wieder). Dazu jeden Tag die neuen Sätze des
-// Tagwerks, beim ersten Mal richtig mit 1 − dein Schnitt; sie kommen nach ein bis zwei Tagen wieder. Neue Sätze zählen im
-// Lauf zu keinem Thema: Das Tagwerk nimmt höchstens zwei neue je Thema, die Grenze je Thema liegt bei drei und mehr.
+// Tagwerks (newToday, nach dem Rückstand des Tages), beim ersten Mal richtig mit 1 − dein Schnitt; sie kommen nach ein bis
+// zwei Tagen wieder. Neue Sätze zählen im Lauf zu keinem Thema: Das Tagwerk nimmt höchstens zwei neue je Thema, die Grenze je Thema liegt bei drei und mehr.
 // Angenommen ist ein Tagwerk an jedem Tag. Der erste Tag hängt von keinem Zufall ab: Er ist genau, was das Tagwerk bringt.
 const PLAN_SIMS = 64, planMemo = {};
 function reviewPlan(lang, from, days){
@@ -692,7 +692,7 @@ function reviewPlan(lang, from, days){
       const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf, x => d - x.due);
       sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
       pick.forEach(x => review(x, rnd() < (x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d));
-      const nn = Math.min(sz.newPer, fresh); fresh -= nn;
+      const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn;
       for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null }, rnd() < pNew ? 3 : 1, d));
     }
   }
@@ -713,10 +713,17 @@ function spreadTopics(tasks){
   while (rest.length) take(pickWeighted(rest, ex => (topic.get(ex) === last ? REPEAT_DAMP : 1)));
   return out;
 }
+// Neue Sätze nach dem Rückstand (seit 24.110.0): je NEW_PER_WAIT Wiederholungen, die heute nicht ins Tagwerk passen, ein neuer
+// Satz weniger, bis keiner. Bei fester Zahl wächst die Last über jede Obergrenze: Ein Satz kommt im ersten halben Jahr gut
+// sechsmal wieder, die Last ist Zufluss mal diese Zahl und wächst mit dem Alter der Sätze weiter. So pendeln sich die
+// Wiederholungen bei der Obergrenze ein, die neuen je Sprache nach Fehlerquote (Simulation mit echten Daten vom 28.11.:
+// Schwedisch 3 bis 4, Spanisch 1 bis 3 am Tag, um 10 wartend).
+const NEW_PER_WAIT = 2;
+const newToday = (max, wait) => Math.max(0, max - Math.ceil(wait / NEW_PER_WAIT));
 function dailyPlan(lang){
   const sz = size();
   const due = pickDue(lang, sz.maxRev);
-  const fresh = pickNew(lang, sz.newPer);
+  const fresh = pickNew(lang, newToday(sz.newPer, dueItems(lang).length - due.length));
   const g = dayGen(lang);
   const base = due.map(exFor).concat(fresh.map(exFor));
   // Die Hälfte der Grammatik-Aufgaben aus dem Generator des Tages, der Rest aus den anderen Übungsformen, täglich wechselnd

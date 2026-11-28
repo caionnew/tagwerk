@@ -98,7 +98,7 @@ test('Norm bis zum Rundenende: Liste der Aufgaben zeigt bei „wie in Lateinamer
 test('Länge des Tagwerks: Obergrenze aller Aufgaben und woraus sie besteht', () => {
   run(`(() => { DB = freshDB(); DB.settings.size = 'normal'; S.view = 'settings'; })()`);
   const h = text(run('viewSettings()'));
-  assert.match(h, /Kurz bis 17 Aufgaben Normal bis 32 Aufgaben Lang bis 53 Aufgaben 6 neue Sätze, bis zu 20 Wiederholungen und bis zu 6 Grammatik-Aufgaben\. Was falsch war, kommt in der Runde noch einmal\./);
+  assert.match(h, /Kurz bis 17 Aufgaben Normal bis 32 Aufgaben Lang bis 53 Aufgaben Bis zu 6 neue Sätze, bis zu 20 Wiederholungen und bis zu 6 Grammatik-Aufgaben\. Was falsch war, kommt in der Runde noch einmal\./);
 });
 
 test('Rundenende: „x von y auf Anhieb richtig“ zählt nur erste Versuche; der zweite Versuch eines falschen Satzes zählt nicht mit', () => {

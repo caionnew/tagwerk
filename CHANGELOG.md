@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.110.0
+**Neue Sätze nach dem Rückstand.** Je zwei Wiederholungen, die heute nicht ins Tagwerk passen, kommt ein neuer Satz weniger, bis keiner. Mit festen 6 neuen am Tag wuchs der Rückstand bei jeder Länge: Ein Satz kommt im ersten halben Jahr gut sechsmal wieder, bei 6 neuen am Tag braucht das nach drei Monaten etwa 26 (Schwedisch) bis über 40 (Spanisch) Wiederholungen am Tag. Mit der Regel bleiben es in der Simulation mit echten Daten 19 bis 20, um 10 warten, die neuen pendeln sich je Sprache ein (Schwedisch 3 bis 4, Spanisch 1 bis 3), am Anfang mehr. Die Vorschau rechnet die Regel mit. Einstellungen nennen „bis zu 6 neue Sätze“, unter dem Startknopf steht „Länge: Normal, bis zu 6 neue Sätze Ändern“ (wie beim Schwerpunkt der Woche, passt in eine Zeile). „Neue Sätze extra“ bleibt, wie gewählt.
+- Tests: Zahl der neuen je Rückstand und Länge, ohne Rückstand höchstens zwei je Thema.
+
 ## 24.109.1
 **Abstand um den Zuruf unabhängig von der Schrift.** Chrome und Safari beschneiden die drei Zeilen des Kopfs am Rundenende auf Versalhöhe und Grundlinie (`text-box`); unter jeder Zeile stehen 4 px Luft plus ihre Unterlänge. Vorher hing die Balance an den Maßen der Schrift: In Firefox in der CI (andere Ersatzschriften) lagen 2,3 px zwischen oben und unten, der neue Test schlug fehl. Firefox kann `text-box` noch nicht und behält die festen Ränder; der Test erlaubt dort 3 px (der behobene Fehler waren 8 px). README mit aktuellen Testzahlen.
 

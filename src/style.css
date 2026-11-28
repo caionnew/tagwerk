@@ -624,7 +624,10 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .ptabs button{ border:0; background:none; border-radius:var(--r-s); padding:9px 0; font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--muted); }
 .ptabs button[aria-selected="true"]{ background:var(--accent-soft); color:var(--accent-ink); }
 .langsums{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.langsum{ text-align:left; display:flex; flex-direction:column; gap:2px; padding:14px; border-radius:var(--r-l); border:1px solid var(--line); background:var(--surface); color:var(--ink); }
+.langsums.one{ grid-template-columns:1fr; }
+/* Antippbar wie eine Zeile: Pfeil oben rechts (seit 24.111.0) */
+.langsum::after{ content:''; position:absolute; top:20px; right:18px; width:8px; height:8px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
+.langsum{ position:relative; text-align:left; display:flex; flex-direction:column; gap:2px; padding:14px; border-radius:var(--r-l); border:1px solid var(--line); background:var(--surface); color:var(--ink); }
 .ls-h{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
 .ls-n{ font-size:var(--fs-12); font-weight:var(--fw-bold); line-height:1.1; font-variant-numeric:tabular-nums; }
 .ls-l{ font-size:var(--fs-4); color:var(--muted); }
@@ -955,7 +958,9 @@ button.mrow:active{ background:var(--accent-soft); }
 .tq-b[disabled]{ cursor:default; }
 .tdone{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:16px; }
 .tdone-h{ font-size:var(--fs-9); font-weight:var(--fw-bold); margin:0; }
-.tdone .rows{ border-radius:var(--r-m); }
+/* Zum Merken ohne eigenen Rahmen in der Karte (seit 24.111.0): nur Trennlinien */
+.tdone .rows{ border:0; border-radius:0; background:none; overflow:visible; }
+.tdone .rows .row{ padding-left:0; padding-right:0; }
 .wtray{ display:flex; flex-wrap:wrap; gap:8px; }
 .wchip{ display:inline-flex; gap:6px; align-items:baseline; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:var(--r-m); padding:6px 12px; font-family:var(--serif); font-size:var(--fs-6); }
 .wchip span{ font-family:var(--sans); font-size:var(--fs-4); }
@@ -1208,7 +1213,6 @@ button.tag{ font-family:inherit; cursor:pointer; }
 .shlanes{ display:flex; flex-direction:column; gap:2px; margin:-2px 0 10px; }
 .shlane{ position:relative; display:block; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; border-radius:var(--r-s); }
 .shl{ position:absolute; left:0; top:0; font-size:var(--fs-2); font-weight:var(--fw-semibold); color:var(--muted); line-height:1; }
-.shnone{ display:block; font-size:var(--fs-4); color:var(--muted); padding:18px 0 8px; }
 .shtiles{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .sht{ display:flex; flex-direction:column; gap:1px; border-radius:var(--r-m); padding:9px 12px 10px; background:var(--bg); }
 .sht.ok{ background:var(--ok-soft); }

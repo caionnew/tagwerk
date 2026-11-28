@@ -85,7 +85,7 @@ test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, der zweit
   // LanguageTool findet nichts: kein grünes „Keine Fehler gefunden“ neben „Falsch“
   await page.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
   await page.click('[data-a=ltfree]');
-  await expect(page.locator('#fb .lt-none')).toHaveText('LanguageTool hat nichts gefunden.');
+  await expect(page.locator('#fb .lt-none')).toHaveText('Geprüft von LanguageTool: nichts gefunden.');
   await expect(page.locator('#fb .lt-ok')).toHaveCount(0);
   await page.click('[data-a=next]');
   // Die Lücke („se puso“) stimmte schon: noch einmal der ganze Satz statt „La reunión ___ tensa …“

@@ -502,12 +502,14 @@ function feedbackHtml(r, ex, c){
       else if (c.lt === 'loading') out += `<p class="hint"><span class="dots">Prüfe</span></p>`;
       else if (typeof c.lt === 'string') out += `<p class="hint">${esc(c.lt)}</p>`;
       // Nichts gefunden heißt nicht richtig (neben „Falsch“ las sich das grüne „Keine Fehler gefunden“ so): neutral, mit der Grenze dazu
-      else out += (c.lt.length ? ltHtml(c.input, c.lt, lang, false) : '<p class="hint lt-none">LanguageTool hat nichts gefunden.</p>') + `<p class="src">Geprüft von <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>.</p>`;
+      // Ohne Fund eine Zeile (seit 24.111.0): Ergebnis und Quelle zusammen
+      else out += (c.lt.length ? ltHtml(c.input, c.lt, lang, false) : '') + `<p class="src${c.lt.length ? '' : ' lt-none'}">Geprüft von <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>${c.lt.length ? '' : ': nichts gefunden'}.</p>`;
     }
   }
   // Beim ersten Kontakt auch bei richtiger Antwort: Die Geschichte hinter dem Bild hilft beim Merken
   if (!originShown) out += originLine;
-  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form')) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') out += `<p class="src">Thema: ${esc(tl)}</p>`; }
+  // Thema öffnet das Themenblatt (seit 24.111.0), außer „Regel und Beispiele“ steht schon da
+  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form')) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
   if (item && item.tat) out += `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>`;
   return out;
 }
@@ -1213,7 +1215,7 @@ function viewProgress(){
   ${minutesHtml()}
   ${hoursHtml()}
 
-  ${summary ? `<h2 class="grp">Sprachen</h2><div class="langsums">${summary}</div>` : ''}
+  ${summary ? `<h2 class="grp">Sprachen</h2><div class="langsums${(summary.match(/class="langsum"/g) || []).length === 1 ? ' one' : ''}">${summary}</div>` : ''}
   ${wayHtml()}${yearsHtml()}`;
   }
   return `<div class="topline"><h1 class="vt">Fortschritt</h1>${gearBtn()}</div>${noticeHtml()}${tabs}
@@ -1230,11 +1232,11 @@ function viewProgress(){
       </div>`; })() : ''}
   </section>
   ${progressChart(lang)}
-  <h2 class="grp">Behalten, letzte 30 Tage</h2>
-  <div class="chart"><p class="stat">${ret != null ? `<b>${pct(ret)}</b> Von ${rev30} fälligen Sätzen wusstest du ${revOk30} beim ersten Versuch noch.` : rev30 ? `Erst ${plural(rev30, 'Wiederholung', 'Wiederholungen')}. Ab 10 gibt es hier eine Quote.` : 'Noch keine Wiederholungen.'}</p>
+  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>
+  <div class="chart"><p class="stat"><b>${pct(ret)}</b> Von ${rev30} fälligen Sätzen wusstest du ${revOk30} beim ersten Versuch noch.</p>
   ${retTrend(lang)}
   ${revM30 >= 10 ? `<p class="legend">Bei gefestigten Sätzen: ${pct(revMOk30 / revM30)} (${revMOk30} von ${revM30}).</p>` : ''}
-  ${ret != null ? `<p class="legend">Ziel: etwa 90 %. ${ret < 0.8 && retSure ? 'Du liegst deutlich darunter. Meist heißt das: zu viel Neues auf einmal. Ein kürzeres Tagwerk hilft.' : ret > 0.95 && retSure ? ((DB.settings.niveau || 'mittel') === 'fort' ? 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern.' : 'Du liegst deutlich darüber. Wenn dir die Sätze leicht fallen: Das Niveau <button type="button" class="link inl" data-a="settings">„Fortgeschritten“</button> bringt längere und schwerere.') : ret < 0.8 || ret > 0.95 ? `Für ein sicheres Urteil sind ${rev30} Wiederholungen noch zu wenige.` : 'Du liegst im Plan.'}</p>` : ''}</div>
+  <p class="legend">Ziel: etwa 90 %. ${ret < 0.8 && retSure ? 'Du liegst deutlich darunter. Meist heißt das: zu viel Neues auf einmal. Ein kürzeres Tagwerk hilft.' : ret > 0.95 && retSure ? ((DB.settings.niveau || 'mittel') === 'fort' ? 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern.' : 'Du liegst deutlich darüber. Wenn dir die Sätze leicht fallen: Das Niveau <button type="button" class="link inl" data-a="settings">„Fortgeschritten“</button> bringt längere und schwerere.') : ret < 0.8 || ret > 0.95 ? `Für ein sicheres Urteil sind ${rev30} Wiederholungen noch zu wenige.` : 'Du liegst im Plan.'}</p></div>` : ''}
   <h2 class="grp">Wiederholungen der nächsten Tage</h2>
   ${forecastHtml(fc)}
   ${topicListHtml(lang)}

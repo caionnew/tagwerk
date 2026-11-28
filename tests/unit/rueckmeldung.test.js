@@ -60,7 +60,8 @@ test('LanguageTool ohne Fund: neutral statt grün, mit Quelle', () => {
   const fb = run(`(() => { DB = freshDB(); const ex = { type:'free', id:${JSON.stringify(SITZUNG.id)} }; S.run = { kind:'quick', lang:'es', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 };
     S.run.cur = { input:'La sesión se puso tenso cuando surgió el tema de los sueldos', state:'answer' }; check(); S.run.cur.lt = []; return feedbackHtml(S.run, ex, S.run.cur); })()`);
   assert.doesNotMatch(fb, /lt-ok|Keine Fehler gefunden/);
-  assert.match(text(fb), /LanguageTool hat nichts gefunden\. Geprüft von LanguageTool\./);
+  assert.match(text(fb), /Geprüft von LanguageTool: nichts gefunden\./);
+  assert.doesNotMatch(text(fb), /LanguageTool hat nichts gefunden/);
 });
 
 test('Lücke: Der Satz steht nach dem Prüfen nur oben (antippbar), in der Rückmeldung nur der Knopf zum Vorlesen', () => {

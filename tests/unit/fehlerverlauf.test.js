@@ -77,6 +77,7 @@ test('Rückmeldung: kein „wann wieder“, Thema nur bei falscher Antwort; Lös
   assert.equal(la.sol, 'Hoy trabajé mucho.', 'wie in Lateinamerika: die Lösung im Indefinido');
   const bad = answer('Hoy he trabajado mucho.', 'Hoy he comido mucho', `{ norm:'es' }`);
   assert.equal(bad.result, 'bad');
+  // „Regel und Beispiele“ führt schon zum Themenblatt: Thema als Text, nicht zweimal derselbe Weg
   assert.match(bad.fb, /<p class="src">Thema: Perfecto vs. Indefinido<\/p>/);
   assert.doesNotMatch(bad.fb, /wieder/);
   const R = 'La reunión será en la sala grande, que ya está reservada.';

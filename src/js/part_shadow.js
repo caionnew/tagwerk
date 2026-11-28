@@ -576,13 +576,13 @@ function shResultHtml(sh){
   const origLane = oe ? shTrack(shWaveSvg(oe.bins, { t0:oe.an.onset - 0.15, t1:oe.an.onset - 0.15 + T, cls:'orig' }), oe.an.onset - 0.15, T)
     : o ? shTrack(shWaveSvg([], { t0:0, t1:T, pill:[0.15, 0.15 + od], cls:'orig' }), 0, T, ' data-pill="1"') : '';
   const lanes = `<div class="shlanes">
-      <div class="shlane orig"><span class="shl">Original</span>${origLane || '<span class="shnone">Hör es dir an, dann steht es hier zum Vergleich.</span>'}</div>
+      ${origLane ? `<div class="shlane orig"><span class="shl">Original</span>${origLane}</div>` : ''}
       <button type="button" class="shlane me" data-a="shseek" aria-label="Deine Aufnahme ab dieser Stelle abspielen"><span class="shl">Du</span>${shTrack(shWaveSvg(tk.bins, { t0:a0, t1:a0 + T, pz:an.pauses, cls:'me' }), a0, T)}</button>
     </div>`;
   const tp = o && !o.approx ? shTempo(an.speech, od) : null;
   const tiles = [
     tp ? [SH_TEMPO[tp.tempo][0], 'Tempo', SH_TEMPO[tp.tempo][1], `${fmtSec(an.speech)} · Original ${fmtSec(od)}`]
-      : o ? ['mute', 'Tempo', fmtSec(an.speech), `Original ca. ${fmtSec(od)}`] : ['mute', 'Tempo', fmtSec(an.speech), 'Original anhören zum Vergleich'],
+      : o ? ['mute', 'Tempo', fmtSec(an.speech), `Original ca. ${fmtSec(od)}`] : ['mute', 'Tempo', fmtSec(an.speech), ''],
     an.extra ? ['warn', 'Fluss', an.extra === 1 ? '1 Stockung' : `${an.extra} Stockungen`, 'in deiner Spur markiert'] : ['ok', 'Fluss', 'ohne Stocken', an.pauses.length ? (an.pauses.length === 1 ? 'Pause am Satzzeichen' : 'Pausen an Satzzeichen') : 'in einem Zug']
   ];
   const level = an.clip ? 'Zu laut: Die Aufnahme übersteuert. Halt das Handy etwas weiter weg.' : an.quiet ? 'Sehr leise aufgenommen. Halt das Handy näher an den Mund.' : '';
@@ -595,7 +595,7 @@ function shResultHtml(sh){
   }
   sh.doneTip = `Versuch ${tk.n}${cmp.length ? `: ${cmp.join(', ')}.` : '.'}`;
   return `${lanes}
-    <div class="shtiles">${tiles.map(([c, l, v, s]) => `<div class="sht ${c}"><span class="shtl">${l}</span><b>${v}</b><span class="shts">${s}</span></div>`).join('')}</div>
+    <div class="shtiles">${tiles.map(([c, l, v, s]) => `<div class="sht ${c}"><span class="shtl">${l}</span><b>${v}</b>${s ? `<span class="shts">${s}</span>` : ''}</div>`).join('')}</div>
     ${level ? `<p class="shmsg warn">${level}</p>` : ''}
     ${play}<p class="shtip" id="shtip" aria-live="polite">${shTip(sh)}</p>${pron}`;
 }

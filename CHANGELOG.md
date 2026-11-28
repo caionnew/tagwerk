@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.111.0
+**Feinschliff: weniger Text, ein Rahmen weniger, Thema antippbar.**
+- **Rückmeldung:** „Thema: …“ öffnet das Themenblatt, wenn nicht schon „Regel und Beispiele“ dasteht (also vor allem bei Grammatik-Aufgaben). In der Runde ohne „10 Aufgaben üben“, wie bisher.
+- **LanguageTool ohne Fund:** eine Zeile „Geprüft von LanguageTool: nichts gefunden.“ statt zweier.
+- **„Behalten, letzte 30 Tage“** erscheint erst mit Quote (ab 10 Wiederholungen); vorher stand dort „Noch keine Wiederholungen.“ oder „Ab 10 gibt es hier eine Quote.“
+- **Lesetext, „Zum Merken“:** ohne eigenen Rahmen in der Karte „Verstanden?“, nur Trennlinien.
+- **Sprachen im Überblick:** Die Kachel zeigt mit einem Pfeil, dass sie zur Sprache führt; allein steht sie in voller Breite.
+- **Ohne Bedienhinweise:** Land & Leute ohne „‚Ins Tagwerk‘ übernimmt …“; Nachsprechen ohne „Hör es dir an, dann steht es hier zum Vergleich.“ (die Spur des Originals erscheint, sobald es da ist) und ohne „Original anhören zum Vergleich“.
+- Tests: Thema-Knopf, Behalten erst mit Quote, Kachel, Land & Leute.
+
 ## 24.110.0
 **Neue Sätze nach dem Rückstand.** Je zwei Wiederholungen, die heute nicht ins Tagwerk passen, kommt ein neuer Satz weniger, bis keiner. Mit festen 6 neuen am Tag wuchs der Rückstand bei jeder Länge: Ein Satz kommt im ersten halben Jahr gut sechsmal wieder, bei 6 neuen am Tag braucht das nach drei Monaten etwa 26 (Schwedisch) bis über 40 (Spanisch) Wiederholungen am Tag. Mit der Regel bleiben es in der Simulation mit echten Daten 19 bis 20, um 10 warten, die neuen pendeln sich je Sprache ein (Schwedisch 3 bis 4, Spanisch 1 bis 3), am Anfang mehr. Die Vorschau rechnet die Regel mit. Einstellungen nennen „bis zu 6 neue Sätze“, unter dem Startknopf steht „Länge: Normal, bis zu 6 neue Sätze Ändern“ (wie beim Schwerpunkt der Woche, passt in eine Zeile). „Neue Sätze extra“ bleibt, wie gewählt.
 - Tests: Zahl der neuen je Rückstand und Länge, ohne Rückstand höchstens zwei je Thema.

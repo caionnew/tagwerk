@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.116.0
+**Postkarten: Feinschliff.**
+- **Ohne „Auf Deutsch“.** Jedes Wort der Karte lässt sich antippen; die ganze Übersetzung daneben verführte zum Mitlesen statt zum Lesen. Der Satz zum Mitnehmen behält seine Übersetzung.
+- **Ankunft, wenn man hinsieht:** Steht die Karte am Rundenende weiter unten, landet sie erst, wenn sie ins Bild kommt; vorher lief die Bewegung ungesehen ab. Danach drückt der Poststempel auf die Karte, wie der Stempel am Tagesende.
+- **Umdrehen:** Vorn reicht ein Tipp aufs Bild, um zurückzudrehen. Nur die sichtbare Seite nimmt Tipps an. Der Knopf meldet Screenreadern, welche Seite oben liegt.
+- **Bedienung unter der Karte rechts,** über dem Vorlesen des Satzes: beide Lautsprecher in einer Spalte.
+- **„Heute“:** Am Tag der Ankunft steht unter „Tagwerk erledigt“ eine Zeile „Post von Elin“ mit dem Ort, falls das Rundenende schnell weggetippt wurde.
+- **Album über Jahre:** eine Seite je Jahr, sobald es Karten aus mehr als einem Jahr gibt. Karten im Album geben beim Antippen nach wie Land-&-Leute-Karten, im Dunkeln mit demselben Papier wie die Karte selbst.
+- **Tests:** ohne Übersetzung der Karte, Zurückdrehen per Tipp, Wort nachschlagen auf der Rückseite, Zeile auf „Heute“, Album je Jahr.
+
 ## 24.115.0
 **Postkarten werden zur Geschichte.**
 - **Zwei Geschichten statt loser Karten:** Elin schreibt aus Schweden, Marta aus Spanien, jede mit einem Anfang, einem roten Faden und offenen Fragen. Kapitel 1 ist da (je acht Karten), die weiteren folgen, bevor jemand dort ankommt.

@@ -89,7 +89,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.a;
   if (!['coldel', 'reset'].includes(a)) S.armed = null;
   if (a === 'reset' && S.armed && S.armed !== 'reset:' + (b.dataset.l || S.lang)) S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postde', 'postadd'].includes(a)) { S.pop = null; renderPopup(); }
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postadd'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   switch (a) {
     case 'tab': {
@@ -344,11 +344,14 @@ document.addEventListener('click', e => {
       const id = b.dataset.id, side = S.postSide && S.postSide[id] === 'front' ? 'back' : 'front';
       S.postSide = Object.assign({}, S.postSide, { [id]:side });
       const card = b.closest('.ppost, .postpop'); const el = card && card.querySelector(`.pcard[data-id="${id}"]`);
-      if (el) { el.classList.toggle('flipped', side === 'front'); el.classList.remove('arrive', 'turn-f', 'turn-b'); el.classList.add(side === 'front' ? 'turn-f' : 'turn-b'); const f = el.querySelector('.pf'), k = el.querySelector('.pb'); if (f) f.setAttribute('aria-hidden', String(side !== 'front')); if (k) k.setAttribute('aria-hidden', String(side === 'front')); }
+      if (el) {
+        el.classList.toggle('flipped', side === 'front'); el.classList.remove('arrive', 'go', 'turn-f', 'turn-b'); el.classList.add(side === 'front' ? 'turn-f' : 'turn-b');
+        const f = el.querySelector('.pf'), k = el.querySelector('.pb'), btn = card.querySelector(`.pflip[data-id="${id}"]`);
+        if (f) f.setAttribute('aria-hidden', String(side !== 'front')); if (k) k.setAttribute('aria-hidden', String(side === 'front')); if (btn) btn.setAttribute('aria-pressed', String(side === 'front'));
+      }
       else render();
       break;
     }
-    case 'postde': S.postDe = Object.assign({}, S.postDe, { [b.dataset.id]:!(S.postDe && S.postDe[b.dataset.id]) }); if (!postCtlRedraw(b)) render(); break;
     case 'postopen': S.pop = { type:'post', lang:S.lang, id:b.dataset.id }; renderPopup(); break;
     case 'posttab': S.postTab = b.dataset.t; render(); break;
     case 'postadd': {

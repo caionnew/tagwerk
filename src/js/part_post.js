@@ -50,7 +50,6 @@ function postSeason(map, d){
   return '';
 }
 const postText = (c, d) => (c.s ? c.text.replace('{}', postSeason(c.s, d)) : c.text);
-const postDeText = (c, d) => (c.sd ? c.de.replace('{}', postSeason(c.sd, d)) : c.de);
 const postImgOf = (c, d) => (c.imgs ? postSeason(c.imgs, d) : c.img);
 // Nach dem Tagwerk: kommt heute Post? Gibt die Kennung der Karte zurück oder null.
 function postAfterDaily(lang, t = today()){
@@ -147,21 +146,22 @@ function postmarkSvg(place, d){
 // Neigung je Karte, klein und immer gleich
 const postTilt = id => ((parseInt(hash(id), 36) % 5) - 2) * 0.35;
 const fmtPostDay = d => { const [, m, dd] = d.split('-').map(Number); return `${dd}. ${MONTHS_FULL[m - 1]}`; };
+const postYear = d => d.slice(0, 4);
 // Die Karte: zuerst die Rückseite mit Text, Briefmarke und Stempel; umgedreht das Bild. Beide Seiten liegen im selben Rasterfeld,
 // die Vorderseite ist so groß wie die Rückseite. g: Ankunft { id, d, at } (Jahreszeit, Ort im Stempel).
 function postcardHtml(lang, c, g, arrive){
   const P = POST[lang], front = !!(S.postSide && S.postSide[c.id] === 'front'), img = postImgOf(c, g.d), cred = postCredit(img);
-  const f = `<div class="pf" aria-hidden="${!front}"><div class="pmat"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="${esc(cred)}" decoding="async"><span class="pnone">${stampArt(c.stamp)}<span>${esc(c.place)}</span></span></div></div>`;
+  const f = `<div class="pf" aria-hidden="${!front}" data-a="postflip" data-id="${c.id}"><div class="pmat"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="${esc(cred)}" decoding="async"><span class="pnone">${stampArt(c.stamp)}<span>${esc(c.place)}</span></span></div></div>`;
   const b = `<div class="pb" aria-hidden="${front}"><div class="pcorner">${postStampSvg(lang, c)}${postmarkSvg(c.pt || g.at || c.place, g.d)}<span class="pto" lang="${lang}">${esc(P.to)}</span></div>
     <p class="ptext wordrow" lang="${lang}">${linkWords(postText(c, g.d), lang)}</p><p class="psign" lang="${lang}">${esc(c.sign || P.sign)}</p><p class="pcred">${esc(cred)}</p></div>`;
   return `<div class="pcard${front ? ' flipped' : ''}${arrive ? ' arrive' : ''}" data-id="${c.id}" style="--tilt:${postTilt(c.id)}deg"><div class="pin">${b}${f}</div></div>`;
 }
-// Unter der Karte: umdrehen, vorlesen, auf Deutsch; der Satz zum Mitnehmen wie in Land & Leute
+// Unter der Karte: umdrehen (vorn umgedreht tippt man auch aufs Bild) und vorlesen; der Satz zum Mitnehmen wie in Land & Leute.
+// Übersetzt wird nicht: Jedes Wort lässt sich antippen.
 function postCtlHtml(lang, c, g){
-  const de = !!(S.postDe && S.postDe[c.id]), owned = (DB.own[lang] || []).some(o => o.target === c.ex[0]);
+  const owned = (DB.own[lang] || []).some(o => o.target === c.ex[0]), front = !!(S.postSide && S.postSide[c.id] === 'front');
   const add = owned ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="postadd" data-id="${c.id}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`;
-  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen">${POST_FLIP}</button>${speakBtn(postText(c, g.d), lang)}<button type="button" class="link dim" data-a="postde" data-id="${c.id}" aria-expanded="${de}">Auf Deutsch</button></div>
-    ${de ? `<p class="pde" lang="de">${esc(postDeText(c, g.d))}</p>` : ''}
+  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen" aria-pressed="${front}">${POST_FLIP}</button>${speakBtn(postText(c, g.d), lang)}</div>
     <div class="pex"><div class="pex-s"><span class="wordrow" lang="${lang}">${linkWords(c.ex[0], lang)}</span>${speakBtn(c.ex[0], lang)}</div><div class="pex-g"><span class="find-g">${esc(c.ex[1])}</span>${add}</div></div></div>`;
 }
 // Im Blatt nur die Leiste unter der Karte neu zeichnen: Das Blatt bleibt stehen, ohne erneutes Einblenden und mit seiner Scrollposition
@@ -173,6 +173,19 @@ function postCtlRedraw(b){
   return true;
 }
 const POST_FLIP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>';
+// Ankunft erst, wenn die Karte ins Bild kommt: Steht sie am Rundenende weiter unten, liefe die Bewegung sonst ungesehen ab
+function armPost(){
+  const els = document.querySelectorAll('.pcard.arrive:not(.go)');
+  if (!els.length) return;
+  if (typeof IntersectionObserver === 'undefined') { els.forEach(el => el.classList.add('go')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }), { threshold:0.35 });
+  els.forEach(el => io.observe(el));
+}
+// Auf „Heute“, am Tag der Ankunft: der Weg zurück zur Karte, falls das Rundenende schnell weggetippt wurde
+function postHomeHtml(lang){
+  const g = postGot(lang).slice().reverse().find(x => x.d === today()), c = g && postCard(lang, g.id);
+  return c ? `<div class="choices ptoday">${row('postopen', `Post von ${POST[lang].from}`, c.place, ` data-id="${c.id}"`, 'post')}</div>` : '';
+}
 // Am Ende des Tagwerks, wenn Post kam
 function postDoneHtml(r){
   if (!r.post) return '';
@@ -210,13 +223,15 @@ function postMapHtml(lang){
     return `<svg class="map pmap map-${m}" viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Reise: ${esc(names)}"><path d="${g.base}" class="mland"/>${g.frame ? `<path d="${g.frame}" class="mframe"/>` : ''}${Object.keys(g.c).map(k => `<path d="${g.c[k]}" class="${own(k) ? 'mctx' : 'mland'}"/>`).join('')}${legs}${pts}</svg>`;
   }).join('');
 }
-// Album: Vorderseiten wie eingeklebt, neueste zuerst; daneben die Reise auf der Karte
+// Album: Vorderseiten wie eingeklebt, neueste zuerst, über mehrere Jahre je Jahr eine Seite; daneben die Reise auf der Karte
 function viewPost(back){
-  const lang = S.lang, P = POST[lang], got = postGot(lang);
+  const lang = S.lang, P = POST[lang], got = postGot(lang), list = got.slice().reverse();
   const tab = S.postTab === 'map' ? 'map' : 'cards';
   const chip = (k, l) => `<button type="button" role="radio" aria-checked="${tab === k}" data-a="posttab" data-t="${k}">${l}</button>`;
-  const tiles = got.slice().reverse().map(g => { const c = postCard(lang, g.id), img = c && postImgOf(c, g.d); return c ? `<button type="button" class="ptile" data-a="postopen" data-id="${c.id}" style="--tilt:${postTilt(c.id) * 2}deg" aria-label="${esc(c.place)}, ${fmtPostDay(g.d)}"><span class="ptimg"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="" loading="lazy" decoding="async"><span class="pnone">${stampArt(c.stamp)}</span></span><span class="ptcap"><span>${esc(c.place)}</span><span class="ptd">${fmtPostDay(g.d)}</span></span></button>` : ''; }).join('');
+  const tile = g => { const c = postCard(lang, g.id), img = c && postImgOf(c, g.d); return c ? `<button type="button" class="ptile" data-a="postopen" data-id="${c.id}" style="--tilt:${postTilt(c.id) * 2}deg" aria-label="${esc(c.place)}, ${fmtPostDay(g.d)} ${postYear(g.d)}"><span class="ptimg"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="" loading="lazy" decoding="async"><span class="pnone">${stampArt(c.stamp)}</span></span><span class="ptcap"><span>${esc(c.place)}</span><span class="ptd">${fmtPostDay(g.d)}</span></span></button>` : ''; };
+  const years = [...new Set(list.map(g => postYear(g.d)))];
+  const album = years.length > 1 ? years.map(y => `<h2 class="grp">${y}</h2><div class="palbum">${list.filter(g => postYear(g.d) === y).map(tile).join('')}</div>`).join('') : `<div class="palbum">${list.map(tile).join('')}</div>`;
   return backBar('Postkarten', back) + `<p class="lead-s">${plural(got.length, 'Karte', 'Karten')} von ${esc(P.from)}.</p>
     <div class="kchips" role="radiogroup" aria-label="Ansicht">${chip('cards', 'Karten')}${chip('map', 'Reise')}</div>
-    ${tab === 'map' ? `<div class="pmaps">${postMapHtml(lang)}</div>` : `<div class="palbum">${tiles}</div>`}`;
+    ${tab === 'map' ? `<div class="pmaps">${postMapHtml(lang)}</div>` : album}`;
 }

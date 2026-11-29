@@ -37,9 +37,10 @@ const mockWiki = p => p.route('https://sv.wikipedia.org/w/api.php**', r => r.ful
 const PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a6b"/><stop offset=".55" stop-color="#8fa9bf"/><stop offset="1" stop-color="#e8dcc0"/></linearGradient></defs><rect width="960" height="760" fill="url(#s)"/><path d="M0 520 C160 440 300 470 430 430 S700 360 960 420 V760 H0Z" fill="#5c6b4f"/><path d="M0 610 C200 560 420 600 620 560 S860 540 960 570 V760 H0Z" fill="#3e4a36"/><circle cx="720" cy="190" r="46" fill="#f3e6c4" opacity=".85"/></svg>';
 const mockPics = p => p.route('https://upload.wikimedia.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:PIC }));
 const atDay = iso => async p => { await p.clock.setFixedTime(new Date(iso)); await p.reload(); };
-const POST_IDS = { sv:['goteborg', 'arvika', 'orebro', 'f-lucia', 'falun', 'mora', 'ostersund', 'umea', 'lulea'], es:['barcelona', 'tarragona', 'f-reyes', 'peniscola', 'valencia', 'javea', 'cartagena', 'almeria', 'malaga'] };
-const POST_DAYS = ['2026-11-04', '2026-12-10', '2027-01-02', '2027-01-06', '2027-02-11', '2027-03-20', '2027-05-02', '2027-06-30', '2027-08-15'];
-const postDB = lang => () => { const db = richDB(lang); db.settings.lang = lang; db.post = { [lang]:{ v:2, n:2, got:POST_IDS[lang].map((id, i) => Object.assign({ id:`${lang}-${id}`, d:POST_DAYS[i] }, id.startsWith('f-') ? { at:POST_IDS[lang][i - 1] === 'orebro' ? 'Örebro' : 'Tarragona' } : {})) } }; return db; };
+// Ankunftstage über zwei Jahre, Festkarten an ihrem Tag
+const POST_IDS = { sv:[['goteborg', '2026-11-04'], ['arvika', '2026-12-10'], ['f-lucia', '2026-12-13'], ['orebro', '2027-01-21'], ['falun', '2027-03-02'], ['mora', '2027-04-11'], ['ostersund', '2027-05-28'], ['umea', '2027-07-15'], ['lulea', '2027-09-03']],
+  es:[['barcelona', '2026-11-08'], ['tarragona', '2026-12-02'], ['peniscola', '2026-12-28'], ['f-reyes', '2027-01-06'], ['valencia', '2027-02-14'], ['javea', '2027-03-19'], ['cartagena', '2027-05-04'], ['almeria', '2027-06-20'], ['malaga', '2027-08-11']] };
+const postDB = lang => () => { const db = richDB(lang); db.settings.lang = lang; db.post = { [lang]:{ v:2, n:2, got:POST_IDS[lang].map(([id, d]) => Object.assign({ id:`${lang}-${id}`, d }, id.startsWith('f-') ? { at:lang === 'sv' ? 'Arvika' : 'Peñíscola' } : {})) } }; return db; };
 // Feste Tage, an denen der Zufall eine Karte bringt (wie in tests/e2e/postkarten.spec.js): 10.12.2026 Arvika, 13.12.2027 Lucia
 const storyDB = () => { const db = rich(); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return db; };
 const luciaDB = () => { const db = rich(); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return db; };
@@ -126,8 +127,9 @@ const SCENES = [
   ['bonus', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll, click('[data-a=bonus]'), p => p.fill('#bonusText', 'Jag tycker att det är skönt att jobba hemma.'), click('[data-a=bonuscheck]'), p => p.evaluate(() => document.querySelector('.bonus').scrollIntoView({ block:'end' }))]],
   // Postkarte am Ende des Tagwerks (Geschichte, umgedreht, Festkarte); Album, Blatt und Reise
   ['postkarte', storyDB, postArrive('2026-12-10T18:00:00')],
-  ['postkarte-bild', storyDB, [...postArrive('2026-12-10T18:00:00'), click('.ppost [data-a=postflip]'), p => p.waitForTimeout(600)]],
+  ['postkarte-bild', storyDB, [...postArrive('2026-12-10T18:00:00'), click('.ppost .pflip'), p => p.waitForTimeout(600)]],
   ['postkarte-fest', luciaDB, postArrive('2027-12-13T18:00:00')],
+  ['postkarte-heute', storyDB, [...postArrive('2026-12-10T18:00:00'), click('.actionbar [data-a=tab][data-v=home]'), p => p.waitForTimeout(400)]],
   ['postkarten-album', postDB('sv'), postAlbum],
   ['postkarte-blatt', postDB('es'), [...postAlbum, click('.ptile >> nth=2'), p => p.waitForTimeout(600)]],
   ['postkarten-reise', postDB('sv'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],

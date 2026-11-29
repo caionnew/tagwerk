@@ -142,12 +142,10 @@ test('Daten: Felder, Längen jeder Zusammensetzung, Jahreszeiten lückenlos, Sat
       assert.ok(!ids.has(c.id), c.id); ids.add(c.id);
       assert.ok(c.id.startsWith(lang + '-'), c.id);
       for (const t of variants(c, 's', 'text')) { const n = words(t); assert.ok(n >= 50 && n <= 70, `${c.id}: ${n} Wörter`); assert.ok(!t.includes('{}'), c.id); }
-      for (const t of variants(c, 'sd', 'de')) assert.ok(words(t) >= 40 && !t.includes('{}'), c.id);
       assert.equal(c.text.split('{}').length - 1, c.s ? 1 : 0, `${c.id}: Stelle im Text`);
-      assert.equal(c.de.split('{}').length - 1, c.sd ? 1 : 0, `${c.id}: Stelle im Deutschen`);
+      assert.equal(c.de, undefined, `${c.id}: keine Übersetzung der Karte, jedes Wort lässt sich antippen`);
       if (c.s) {
         assert.deepEqual(months(Object.keys(c.s)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], `${c.id}: Jahreszeiten`);
-        assert.deepEqual(Object.keys(c.sd), Object.keys(c.s), c.id);
       }
       assert.ok(c.text.replace('{}', '').toLowerCase().includes(c.ex[0].toLowerCase().replace(/[.!?]$/, '')), `${c.id}: Satz zum Mitnehmen im festen Teil`);
       assert.ok(c.ex[1], c.id);
@@ -166,8 +164,8 @@ test('Daten: Felder, Längen jeder Zusammensetzung, Jahreszeiten lückenlos, Sat
   assert.equal(run(`postCredit(POST.sv.story[7].img)`), 'Ferdinand Boberg · Gammelstad · Nordiska museet');
 });
 
-test('Jahreszeit nach dem Monat der Ankunft: Text, Deutsch und Vorlesen passen zusammen', () => {
-  const r = run(`(() => { DB = freshDB(); S.postSide = {}; S.postDe = { 'sv-arvika':true };
+test('Jahreszeit nach dem Monat der Ankunft: Text und Vorlesen passen zusammen', () => {
+  const r = run(`(() => { DB = freshDB(); S.postSide = {};
     const c = postCard('sv', 'sv-arvika'), at = d => postcardHtml('sv', c, { id:c.id, d }, false), ctl = d => postCtlHtml('sv', c, { id:c.id, d });
     const plain = h => h.replace(/<[^>]+>/g, '');
     return { jan:plain(at('2027-01-20')), jul:plain(at('2027-07-20')), dec:plain(at('2027-12-01')), deJul:ctl('2027-07-20'), map:postSeason({ '12-02':'w', '03-05':'f', '06-08':'s', '09-11':'h' }, '2027-02-28') };
@@ -176,7 +174,7 @@ test('Jahreszeit nach dem Monat der Ankunft: Text, Deutsch und Vorlesen passen z
   assert.match(r.dec, /ligger under snö/);
   assert.match(r.jul, /med gräs mellan brädorna/);
   assert.doesNotMatch(r.jul, /\{\}/);
-  assert.match(r.deJul, /mit Gras zwischen den Brettern/);
+  assert.doesNotMatch(r.deJul, /postde|Auf Deutsch/);
   assert.match(r.deJul, /data-a="speak"[^>]*data-text="[^"]*med gräs mellan brädorna/);
   assert.equal(r.map, 'w');
 });
@@ -198,12 +196,14 @@ test('Karte: Rückseite mit Text, Marke, Stempel, Unterschrift; Festkarte mit de
   assert.match(r.f, />PEÑÍSCOLA<\/textPath>/);
   assert.match(r.f, /<p class="psign" lang="es">Un saludo, Marta<\/p>/);
   assert.match(r.b, /class="pcard flipped"/);
+  // Vorn tippt man aufs Bild, um zurückzudrehen
+  assert.match(r.b, /<div class="pf" aria-hidden="false" data-a="postflip" data-id="sv-goteborg">/);
   assert.match(r.small, /<text font-size="5">/);
 });
 
 test('Rundenende und Üben: Karte nur, wenn Post kam; Album mit Festkarte, neueste zuerst; Reise ohne Festkarten', () => {
   const r = run(`(() => {
-    DB = freshDB(); S.postSide = {}; S.postDe = {}; S.lang = 'es';
+    DB = freshDB(); S.postSide = {}; S.lang = 'es';
     const before = viewExtra().includes('data-r="post"');
     DB.post = { es:{ v:2, n:0, got:[{ id:'es-barcelona', d:'2026-12-01' }, { id:'es-tarragona', d:'2027-01-02' }, { id:'es-f-reyes', d:'2027-01-06', at:'Tarragona' }, { id:'es-peniscola', d:'2027-02-20' }] } };
     const done = postDoneHtml({ lang:'es', post:'es-peniscola', stamped:true }), none = postDoneHtml({ lang:'es', post:null });
@@ -218,8 +218,20 @@ test('Rundenende und Üben: Karte nur, wenn Post kam; Album mit Festkarte, neues
   assert.match(r.row, /Postkarten<\/span><span class="rd">4 Karten von Marta<\/span>/);
   const order = [...r.cards.matchAll(/data-a="postopen" data-id="([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual(order, ['es-peniscola', 'es-f-reyes', 'es-tarragona', 'es-barcelona']);
-  assert.match(r.cards, /aria-label="Reyes, 6\. Januar"/);
+  assert.match(r.cards, /aria-label="Reyes, 6\. Januar 2027"/);
+  // Über zwei Jahre: je Jahr eine Seite, neueste zuerst
+  assert.deepEqual([...r.cards.matchAll(/<h2 class="grp">(\d{4})<\/h2>/g)].map(m => m[1]), ['2027', '2026']);
   assert.equal((r.map.match(/class="proute"/g) || []).length, 2);
   assert.match(r.map, /aria-label="Reise: Barcelona, Tarragona, Peñíscola"/);
   assert.match(r.map, /class="mpt pcur"/);
+});
+
+test('Heute: am Tag der Ankunft der Weg zurück zur Karte, sonst nichts', () => {
+  const r = run(`(() => { DB = freshDB(); S.lang = 'sv';
+    DB.post = { sv:{ v:2, n:0, got:[{ id:'sv-goteborg', d:addDays(today(), -40) }, { id:'sv-arvika', d:today() }] } };
+    const on = postHomeHtml('sv'); DB.post.sv.got[1].d = addDays(today(), -1); const off = postHomeHtml('sv');
+    return { on, off }; })()`);
+  assert.match(r.on, /data-a="postopen" data-id="sv-arvika"/);
+  assert.match(r.on, /<span class="rt">Post von Elin<\/span><span class="rd">Arvika<\/span>/);
+  assert.equal(r.off, '');
 });

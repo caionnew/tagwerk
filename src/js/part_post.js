@@ -1,19 +1,24 @@
-/* ---------- Postkarten (seit 24.114.0) ---------- */
-// Je Sprache schreibt ein Absender aus dem Land ab und zu eine Karte (Daten in data/post.js). Sie kommt nur nach dem Tagwerk und
-// unabhängig davon, wie die Runde lief.
-// Rhythmus: Gezählt werden erledigte Tagwerke je Sprache seit der letzten Karte (n), keine Kalendertage. Pausen schieben also nichts
-// an und bringen keine Karte. Ziel: kein erkennbares Muster, auch lange Stille ist erlaubt.
-// - Bis zum dritten Tagwerk nach einer Karte kommt keine (POST_MIN).
-// - Danach ist die Wahrscheinlichkeit je Tagwerk konstant (gedächtnislos): Wie lange es schon still ist, sagt nichts über morgen.
-// - Diese Wahrscheinlichkeit p wird je Abstand neu gezogen, p ~ Beta(4, 27), fest aus Sprache und Tag der letzten Karte
-//   („Reiselaune“: mal schreibt sie bald wieder, mal wochenlang nicht). Der Abstand ist damit 4 + beta-geometrisch verteilt:
-//   P(Abstand ≥ 4 + k) = Π_{i<k} (27 + i) / (31 + i).
-// Abstand in Tagwerken: Mittel 13, Median 9, höchstens 5 in 24 %, 21 oder mehr in 15 %, 30 oder mehr in 7,5 %, 60 oder mehr in
-// 1,3 %, 90 oder mehr in 0,4 % (Rand wie k^−4, keine Obergrenze). Aufeinanderfolgende Abstände sind unabhängig. Bei täglichem Üben
-// rund 28 Karten im Jahr je Sprache, dazu die Feste. Ein Fest (fest) kommt an seinem Tag, wenn an dem Tag ein Tagwerk erledigt
-// wird, sonst im nächsten Jahr. Die erste Karte kommt mit dem ersten Tagwerk, sofern gerade eine passt.
-const POST_MIN = 4, POST_A = 4, POST_B = 27;
-const postP = (lang, last) => betaQ(postRand(lang, 'p|' + (last || '')), POST_A, POST_B);
+/* ---------- Postkarten (seit 24.114.0, als Geschichte seit 24.115.0) ---------- */
+// Je Sprache schreibt eine Absenderin eine Geschichte in Postkarten (Daten in data/post.js): story in fester Reihenfolge, dazu
+// Festkarten (fests) als seltene Extras. Eine Karte kommt nur nach dem Tagwerk und unabhängig davon, wie die Runde lief.
+// Gezählt werden erledigte Tagwerke je Sprache (n), keine Kalendertage: Pausen schieben nichts an und bringen keine Karte.
+// - Beginn: Die Geschichte hat noch nicht angefangen. Ab dem dritten Tagwerk (seit dem ersten nach dem Update) beginnt sie mit
+//   Wahrscheinlichkeit 0,1 je Tagwerk, im Mittel nach 12. Beide Sprachen unabhängig.
+// - Danach Etappe für Etappe: Bis zum dritten Tagwerk nach der letzten Karte kommt keine (POST_MIN), dann mit konstanter
+//   Wahrscheinlichkeit p je Tagwerk (gedächtnislos). p wird je Etappe gezogen, p ~ Beta(4, b), fest aus Sprache und Tag der letzten
+//   Karte. b folgt aus dem Gewicht w der nächsten Karte (Entfernung, Aufenthalt, Umweg): Abstand im Mittel 45·w Tagwerke,
+//   b = (45·w − 4)·3, denn der Abstand ist 4 + beta-geometrisch mit Erwartung 4 + b/3. Über die ganze Geschichte ist w im Mittel
+//   etwa 1. Bei w = 1: Median 23, 90 und mehr in 11 % (Rand wie k^−4, keine Obergrenze). Aufeinanderfolgende Etappen sind unabhängig.
+// - Festkarten: am Tag des Festes, nur während die Geschichte läuft, mit Wahrscheinlichkeit 0,4, jede höchstens einmal. Sie
+//   ändern den Abstand der Geschichte nicht. Ihr Poststempel zeigt den Ort der letzten Karte.
+// - Jahreszeit: Eine Karte kann im Text eine Stelle {} haben, die je nach Monat der Ankunft anders lautet (s, Deutsch in sd;
+//   Schlüssel 'MM-MM', auch über Neujahr), ebenso das Bild (imgs). Die Fassungen laufen auf dieselbe Lage zu, der feste Teil knüpft
+//   daran an. So stimmt jede Karte, egal wann die Geschichte beginnt und wie lange Pausen dauern.
+// - Höchstens eine Karte je Sprache und Tag. Ist die nächste Karte noch nicht geschrieben, wartet die Geschichte.
+// Stand je Sprache: DB.post[lang] = { v:2, n, t, got:[{ id, d, at }] } (at: Ort einer Festkarte). Stände aus 24.114 (ohne v)
+// werden zurückgesetzt, weil es ihre Karten nicht mehr gibt.
+const POST_MIN = 4, POST_A = 4, POST_MEAN = 45, POST_START_MIN = 3, POST_START_P = 0.1, POST_FEST_P = 0.4;
+const postP = (lang, last, w = 1) => betaQ(postRand(lang, 'p|' + last), POST_A, (POST_MEAN * w - POST_MIN) * (POST_A - 1));
 const postHazard = (n, p) => (n < POST_MIN ? 0 : p);
 // Zufall je Sprache und Tag: fest (dieselbe Antwort bei jedem Aufruf), gleichverteilt in [0, 1). hash ist djb2, darum noch gemischt.
 function postRand(lang, t){
@@ -21,32 +26,51 @@ function postRand(lang, t){
   x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16;
   return (x >>> 0) / 4294967296;
 }
-const postCard = (lang, id) => (POST[lang] && POST[lang].cards.find(c => c.id === id)) || null;
-const postGot = lang => (DB.post && DB.post[lang] && DB.post[lang].got) || [];
-// Liegt der Tag im Zeitraum der Karte? win darf über den Jahreswechsel gehen ('12-14' bis '01-02').
-function postInWin(c, t){
-  const md = t.slice(5);
-  if (c.fest) return md === c.fest;
-  if (c.win) { const [a, b] = c.win; return a <= b ? md >= a && md <= b : md >= a || md <= b; }
-  if (c.easter) { const d = dayDiff(t, ymd(easter(Number(t.slice(0, 4))))); return d >= c.easter[0] && d <= c.easter[1]; }
-  return true;
+const postCard = (lang, id) => (POST[lang] && (POST[lang].story.find(c => c.id === id) || POST[lang].fests.find(c => c.id === id))) || null;
+const postIsStory = (lang, id) => !!(POST[lang] && POST[lang].story.some(c => c.id === id));
+const postGot = lang => { const s = DB.post && DB.post[lang]; return (s && s.v === 2 && s.got) || []; };
+const postGotOf = (lang, id) => postGot(lang).find(g => g.id === id) || null;
+function postState(lang){
+  DB.post = DB.post || {};
+  if (!DB.post[lang] || DB.post[lang].v !== 2) DB.post[lang] = { v:2, n:0, got:[] };
+  return DB.post[lang];
 }
-// Nach dem Tagwerk: kommt heute Post? Gibt die Kennung der Karte zurück oder null. Höchstens eine Karte je Sprache und Tag.
+// Ist heute das Fest? when: 'MM-TT', 'E-46' (Tage um Ostersonntag) oder 'midsommar' (Freitag zwischen 19. und 25. Juni)
+function postFestOn(c, t){
+  const w = c.when, md = t.slice(5);
+  if (/^\d\d-\d\d$/.test(w)) return md === w;
+  if (w[0] === 'E') return dayDiff(t, ymd(easter(Number(t.slice(0, 4))))) === Number(w.slice(1));
+  if (w === 'midsommar') return md >= '06-19' && md <= '06-25' && new Date(t + 'T12:00:00Z').getUTCDay() === 5;
+  return false;
+}
+// Fassung nach Monat: Schlüssel 'MM-MM' (von, bis; darf über Neujahr gehen)
+function postSeason(map, d){
+  const m = Number(d.slice(5, 7));
+  for (const k of Object.keys(map)) { const [a, b] = k.split('-').map(Number); if (a <= b ? m >= a && m <= b : m >= a || m <= b) return map[k]; }
+  return '';
+}
+const postText = (c, d) => (c.s ? c.text.replace('{}', postSeason(c.s, d)) : c.text);
+const postDeText = (c, d) => (c.sd ? c.de.replace('{}', postSeason(c.sd, d)) : c.de);
+const postImgOf = (c, d) => (c.imgs ? postSeason(c.imgs, d) : c.img);
+// Nach dem Tagwerk: kommt heute Post? Gibt die Kennung der Karte zurück oder null.
 function postAfterDaily(lang, t = today()){
   const P = POST[lang]; if (!P) return null;
-  DB.post = DB.post || {};
-  const s = DB.post[lang] = DB.post[lang] || { n:0, got:[] };
+  const s = postState(lang);
   // Ein Tag zählt einmal, auch bei einem zweiten Tagwerk in derselben Sprache
   if (s.t === t) return null;
-  s.t = t;
-  const have = new Set(s.got.map(g => g.id)), open = P.cards.filter(c => !have.has(c.id));
-  s.n++;
-  const fest = open.find(c => c.fest && postInWin(c, t));
-  const last = s.got.length ? s.got[s.got.length - 1].d : null;
-  const due = fest || (!last || postRand(lang, t) < postHazard(s.n, postP(lang, last)) ? open.find(c => !c.fest && postInWin(c, t)) : null);
-  if (!due) return null;
-  s.got.push({ id:due.id, d:t }); s.n = 0;
-  return due.id;
+  s.t = t; s.n++;
+  const have = new Set(s.got.map(g => g.id)), last = s.got.slice().reverse().find(g => postIsStory(lang, g.id));
+  const i = last ? P.story.findIndex(c => c.id === last.id) : -1, cur = P.story[i];
+  if (cur && !cur.end) {
+    const f = P.fests.find(c => !have.has(c.id) && postFestOn(c, t));
+    if (f && postRand(lang, 'f|' + t) < POST_FEST_P) { s.got.push({ id:f.id, d:t, at:cur.pt }); return f.id; }
+  }
+  const next = P.story[i + 1];
+  if (!next || (cur && cur.end)) return null;
+  const go = cur ? postRand(lang, t) < postHazard(s.n, postP(lang, last.d, next.w)) : s.n >= POST_START_MIN && postRand(lang, 's|' + t) < POST_START_P;
+  if (!go) return null;
+  s.got.push({ id:next.id, d:t }); s.n = 0;
+  return next.id;
 }
 
 // Bild von Wikimedia Commons: 960 px breit (eine der Standardgrößen), bei kleineren Originalen das Original selbst
@@ -85,7 +109,15 @@ const STAMP_ART = {
   orange:'M12 21.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM12 6.5V4M12 4c1.5-1.8 3.8-2 5.5-1.2-.9 1.9-3.3 2.6-5.5 1.2ZM9 11.5h0M14.5 15h0M11 16.5h0',
   shell:'M12 20.5 3.5 9a9.5 9.5 0 0 1 17 0L12 20.5ZM12 20.5V4.5M12 20.5 7.8 5.6M12 20.5l4.2-14.9M12 20.5 5 7.5M12 20.5l7-13',
   mask:'M2.5 8c3-1.3 6.3-1.1 9.5 1 3.2-2.1 6.5-2.3 9.5-1 0 5-2 8.5-5.2 8.5-2 0-3-2-4.3-2s-2.3 2-4.3 2C4.5 16.5 2.5 13 2.5 8ZM6.5 11.2l2.5.6M17.5 11.2l-2.5.6',
-  film:'M3.5 10h17v10.5h-17V10ZM3.5 10 4.6 5.6 19.4 2.7l1.1 4.2M8 5l2.6 3.8M13.2 4l2.6 3.8'
+  film:'M3.5 10h17v10.5h-17V10ZM3.5 10 4.6 5.6 19.4 2.7l1.1 4.2M8 5l2.6 3.8M13.2 4l2.6 3.8',
+  anchor:'M12 7.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4ZM12 7.5V21M8 10.5h8M4.5 14c0 4 3.4 7 7.5 7s7.5-3 7.5-7M4.5 14 3 16M4.5 14l2.2.9M19.5 14l1.5 2M19.5 14l-2.2.9',
+  letter:'M3 6h18v12H3V6ZM3 6l9 7 9-7M3 18l6.6-6.1M21 18l-6.6-6.1',
+  record:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6.5 12A5.5 5.5 0 0 1 12 6.5M17.5 12a5.5 5.5 0 0 1-5.5 5.5',
+  photo:'M3 8h4l1.6-2.5h6.8L17 8h4v11H3V8ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM18.2 10.5h0',
+  lighthouse:'M9.2 21 10.6 9h2.8l1.4 12M9.5 9h5M10.5 9V6.2L12 5l1.5 1.2V9M10.3 13.5h3.4M9.8 17.5h4.4M5 21h14M16.5 6.5l4-1.5M16.5 8l4 1.5M7.5 6.5l-4-1.5M7.5 8l-4 1.5',
+  flower:'M12 21v-9M12 12c-3.5 0-5.2-2.6-4.6-5 1.5 1 2.6.5 3.1-1 .4 1.4 1.5 2.4 1.5 2.4s1.1-1 1.5-2.4c.5 1.5 1.6 2 3.1 1 .6 2.4-1.1 5-4.6 5ZM12 17c-1.8-1.6-3.8-1.8-5.5-.8M12 18.5c1.8-1.6 3.8-1.8 5.5-.8',
+  wave:'M2.5 15.5c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2 2.4 2 4.6 2M2.5 19.5c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2 2.4 2 4.6 2M5.5 11c0-4 3-6.5 6.8-6.5 2.4 0 3.9 1.4 3.9 3.3s-1.4 3-2.9 3-2.4-1-2.4-2.1',
+  fire:'M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3.2 2-4 0 1.5.5 2.5 1.5 3 0-3 .5-5.5.5-7.5ZM5 21.5l14-4M19 21.5 5 17.5'
 };
 const stampArt = k => `<svg class="pmo" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAMP_ART[k] || STAMP_ART.star}"/></svg>`;
 const POST_LAND = { sv:'SVERIGE', es:'ESPAÑA' };
@@ -116,49 +148,49 @@ function postmarkSvg(place, d){
 const postTilt = id => ((parseInt(hash(id), 36) % 5) - 2) * 0.35;
 const fmtPostDay = d => { const [, m, dd] = d.split('-').map(Number); return `${dd}. ${MONTHS_FULL[m - 1]}`; };
 // Die Karte: zuerst die Rückseite mit Text, Briefmarke und Stempel; umgedreht das Bild. Beide Seiten liegen im selben Rasterfeld,
-// die Karte ist so hoch wie die längere Seite.
-function postcardHtml(lang, c, d, arrive){
-  const P = POST[lang], front = !!(S.postSide && S.postSide[c.id] === 'front'), cred = postCredit(c.img);
-  const f = `<div class="pf" aria-hidden="${!front}"><div class="pmat"><img class="pimg" src="${postImg(c.img, 960)}" data-full="${postImg(c.img)}" alt="${esc(cred)}" decoding="async"><span class="pnone">${stampArt(c.stamp)}<span>${esc(c.place)}</span></span></div></div>`;
-  const b = `<div class="pb" aria-hidden="${front}"><div class="pcorner">${postStampSvg(lang, c)}${postmarkSvg(c.pt, d)}<span class="pto" lang="${lang}">${esc(P.to)}</span></div>
-    <p class="ptext wordrow" lang="${lang}">${linkWords(c.text, lang)}</p><p class="psign" lang="${lang}">${esc(P.sign)}</p><p class="pcred">${esc(cred)}</p></div>`;
+// die Vorderseite ist so groß wie die Rückseite. g: Ankunft { id, d, at } (Jahreszeit, Ort im Stempel).
+function postcardHtml(lang, c, g, arrive){
+  const P = POST[lang], front = !!(S.postSide && S.postSide[c.id] === 'front'), img = postImgOf(c, g.d), cred = postCredit(img);
+  const f = `<div class="pf" aria-hidden="${!front}"><div class="pmat"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="${esc(cred)}" decoding="async"><span class="pnone">${stampArt(c.stamp)}<span>${esc(c.place)}</span></span></div></div>`;
+  const b = `<div class="pb" aria-hidden="${front}"><div class="pcorner">${postStampSvg(lang, c)}${postmarkSvg(c.pt || g.at || c.place, g.d)}<span class="pto" lang="${lang}">${esc(P.to)}</span></div>
+    <p class="ptext wordrow" lang="${lang}">${linkWords(postText(c, g.d), lang)}</p><p class="psign" lang="${lang}">${esc(c.sign || P.sign)}</p><p class="pcred">${esc(cred)}</p></div>`;
   return `<div class="pcard${front ? ' flipped' : ''}${arrive ? ' arrive' : ''}" data-id="${c.id}" style="--tilt:${postTilt(c.id)}deg"><div class="pin">${b}${f}</div></div>`;
 }
 // Unter der Karte: umdrehen, vorlesen, auf Deutsch; der Satz zum Mitnehmen wie in Land & Leute
-function postCtlHtml(lang, c){
+function postCtlHtml(lang, c, g){
   const de = !!(S.postDe && S.postDe[c.id]), owned = (DB.own[lang] || []).some(o => o.target === c.ex[0]);
   const add = owned ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="postadd" data-id="${c.id}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`;
-  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen">${POST_FLIP}</button>${speakBtn(c.text, lang)}<button type="button" class="link dim" data-a="postde" data-id="${c.id}" aria-expanded="${de}">Auf Deutsch</button></div>
-    ${de ? `<p class="pde" lang="de">${esc(c.de)}</p>` : ''}
+  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen">${POST_FLIP}</button>${speakBtn(postText(c, g.d), lang)}<button type="button" class="link dim" data-a="postde" data-id="${c.id}" aria-expanded="${de}">Auf Deutsch</button></div>
+    ${de ? `<p class="pde" lang="de">${esc(postDeText(c, g.d))}</p>` : ''}
     <div class="pex"><div class="pex-s"><span class="wordrow" lang="${lang}">${linkWords(c.ex[0], lang)}</span>${speakBtn(c.ex[0], lang)}</div><div class="pex-g"><span class="find-g">${esc(c.ex[1])}</span>${add}</div></div></div>`;
 }
 // Im Blatt nur die Leiste unter der Karte neu zeichnen: Das Blatt bleibt stehen, ohne erneutes Einblenden und mit seiner Scrollposition
 function postCtlRedraw(b){
   const w = b.closest('.pctlw'), pop = b.closest('.postpop');
   if (!w || !pop || !S.pop) return false;
-  const c = postCard(S.pop.lang, S.pop.id); if (!c) return false;
-  w.outerHTML = postCtlHtml(S.pop.lang, c);
+  const c = postCard(S.pop.lang, S.pop.id), g = postGotOf(S.pop.lang, S.pop.id); if (!c || !g) return false;
+  w.outerHTML = postCtlHtml(S.pop.lang, c, g);
   return true;
 }
 const POST_FLIP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>';
 // Am Ende des Tagwerks, wenn Post kam
 function postDoneHtml(r){
   if (!r.post) return '';
-  const lang = r.lang, c = postCard(lang, r.post), g = postGot(lang).find(x => x.id === r.post);
+  const lang = r.lang, c = postCard(lang, r.post), g = postGotOf(lang, r.post);
   if (!c || !g) return '';
-  return `<h2 class="grp">Post von ${esc(POST[lang].from)}</h2><section class="ppost">${postcardHtml(lang, c, g.d, !r.stamped)}${postCtlHtml(lang, c)}</section>`;
+  return `<h2 class="grp">Post von ${esc(POST[lang].from)}</h2><section class="ppost">${postcardHtml(lang, c, g, !r.stamped)}${postCtlHtml(lang, c, g)}</section>`;
 }
 // Im Album als Blatt über der Seite
 function postSheetHtml(P){
-  const c = postCard(P.lang, P.id), g = postGot(P.lang).find(x => x.id === P.id);
+  const c = postCard(P.lang, P.id), g = postGotOf(P.lang, P.id);
   if (!c || !g) return '';
-  return `<div class="popov" data-a="popclose"></div><div class="pop postpop" role="dialog" aria-label="Postkarte aus ${esc(c.place)}">${postcardHtml(P.lang, c, g.d, false)}${postCtlHtml(P.lang, c)}
+  return `<div class="popov" data-a="popclose"></div><div class="pop postpop" role="dialog" aria-label="Postkarte, ${esc(c.place)}">${postcardHtml(P.lang, c, g, false)}${postCtlHtml(P.lang, c, g)}
     <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button></div></div>`;
 }
 
-// Reisekarte: Orte der angekommenen Karten, verbunden in der Reihenfolge der Ankunft; der letzte Ort hervorgehoben
+// Reisekarte: Orte der Geschichte, verbunden in der Reihenfolge der Ankunft; der letzte Ort hervorgehoben (Festkarten ohne Ort)
 function postMapHtml(lang){
-  const list = postGot(lang).map(g => postCard(lang, g.id)).filter(c => c && GEO[c.m] && GEO[c.m].pts[c.pt]);
+  const list = postGot(lang).filter(g => postIsStory(lang, g.id)).map(g => postCard(lang, g.id)).filter(c => c && GEO[c.m] && GEO[c.m].pts[c.pt]);
   return [...new Set(list.map(c => c.m))].map(m => {
     const g = GEO[m], cs = list.filter(c => c.m === m), xy = cs.map(c => g.pts[c.pt]);
     // Jede Strecke ein flacher Bogen (abwechselnd links und rechts), ältere blasser: So bleibt die Reise lesbar, auch wenn sie sich kreuzt
@@ -183,7 +215,7 @@ function viewPost(back){
   const lang = S.lang, P = POST[lang], got = postGot(lang);
   const tab = S.postTab === 'map' ? 'map' : 'cards';
   const chip = (k, l) => `<button type="button" role="radio" aria-checked="${tab === k}" data-a="posttab" data-t="${k}">${l}</button>`;
-  const tiles = got.slice().reverse().map(g => { const c = postCard(lang, g.id); return c ? `<button type="button" class="ptile" data-a="postopen" data-id="${c.id}" style="--tilt:${postTilt(c.id) * 2}deg" aria-label="${esc(c.place)}, ${fmtPostDay(g.d)}"><span class="ptimg"><img class="pimg" src="${postImg(c.img, 960)}" data-full="${postImg(c.img)}" alt="" loading="lazy" decoding="async"><span class="pnone">${stampArt(c.stamp)}</span></span><span class="ptcap"><span>${esc(c.place)}</span><span class="ptd">${fmtPostDay(g.d)}</span></span></button>` : ''; }).join('');
+  const tiles = got.slice().reverse().map(g => { const c = postCard(lang, g.id), img = c && postImgOf(c, g.d); return c ? `<button type="button" class="ptile" data-a="postopen" data-id="${c.id}" style="--tilt:${postTilt(c.id) * 2}deg" aria-label="${esc(c.place)}, ${fmtPostDay(g.d)}"><span class="ptimg"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="" loading="lazy" decoding="async"><span class="pnone">${stampArt(c.stamp)}</span></span><span class="ptcap"><span>${esc(c.place)}</span><span class="ptd">${fmtPostDay(g.d)}</span></span></button>` : ''; }).join('');
   return backBar('Postkarten', back) + `<p class="lead-s">${plural(got.length, 'Karte', 'Karten')} von ${esc(P.from)}.</p>
     <div class="kchips" role="radiogroup" aria-label="Ansicht">${chip('cards', 'Karten')}${chip('map', 'Reise')}</div>
     ${tab === 'map' ? `<div class="pmaps">${postMapHtml(lang)}</div>` : `<div class="palbum">${tiles}</div>`}`;

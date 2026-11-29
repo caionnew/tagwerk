@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.115.0
+**Postkarten werden zur Geschichte.**
+- **Zwei Geschichten statt loser Karten:** Elin schreibt aus Schweden, Marta aus Spanien, jede mit einem Anfang, einem roten Faden und offenen Fragen. Kapitel 1 ist da (je acht Karten), die weiteren folgen, bevor jemand dort ankommt.
+- **Beginn irgendwann nach dem Update,** auch bei schon laufendem Lernen: nicht vor dem dritten Tagwerk, dann mit Wahrscheinlichkeit 0,1 je Tagwerk, im Mittel nach 12. Schwedisch und Spanisch unabhängig. Bisher angekommene Karten aus 24.114 entfallen, die Geschichte beginnt neu.
+- **Seltener und an die Reise gekoppelt:** im Mittel 45 Tagwerke zwischen zwei Karten, je Etappe länger oder kürzer nach Entfernung und Handlung (Aufenthalt, Wetter, Suche), dazu Zufall: Auch eine kurze Etappe kann dauern. Ohne Obergrenze, ohne erkennbares Muster. Bei täglichem Üben in beiden Sprachen etwa alle drei Wochen eine Karte.
+- **Jede Karte passt zur Jahreszeit,** egal wann die Geschichte beginnt und wie lange Pausen dauern: Eine Stelle im Text gibt es in mehreren Fassungen, die aus der Jahreszeit heraus zur selben Lage führen; der Rest der Karte knüpft daran an.
+- **Festkarten als seltene Extras:** Lucia, Heiligabend, Walpurgis, Mittsommer; Silvester, Dreikönig, Aschermittwoch, Gründonnerstag. Nur am Tag selbst, nur während die Geschichte läuft, mit Wahrscheinlichkeit 0,4, jede einmal; der Poststempel zeigt den Ort der letzten Karte.
+- **Neue Briefmarken:** Anker, Brief, Schallplatte, Kamera, Leuchtturm, Blume, Welle, Feuer.
+- **Tests:** Abstand gegen die exakte Verteilung bei Gewicht 1 (500 000 Tage), Unabhängigkeit, Wochentage, Beginn, Festkarten (Tage, Anteil, einmal, Zähler), alter Stand, drei Jahre in Reihenfolge, jede Zusammensetzung 50 bis 70 Wörter mit lückenlosen Jahreszeiten; im Browser Karte der Geschichte und Festkarte am Rundenende, Album, Blatt, ohne Bild, erster Tag.
+
 ## 24.114.1
 **Postkarte verrutscht nicht mehr beim Laden des Bildes; Browser-Tests in Firefox wieder grün.**
 - **Vorder- und Rückseite gleich groß.** Das Gemälde lag bisher im Fluss und durfte bis 64 % der Bildschirmhöhe hoch werden: Kam es nach dem Rundenende an, wuchs die Karte von 350 auf 575 px, und alles darunter rutschte nach unten, auch ein gerade aufgeklapptes Thema. Jetzt passt sich das Bild in die Fläche der Rückseite ein. So fiel in Firefox „Tagwerk-Ende: Themen der Runde“ durch (dort luden in der CI die echten Bilder).

@@ -53,7 +53,8 @@ const GEO = {
     proj:() => d3.geoTransverseMercator().rotate([-15, 0]),
     pts:{ Kiruna:[20.2253, 67.8558], Stockholm:[18.0686, 59.3293], Göteborg:[11.9746, 57.7089], Malmö:[13.0038, 55.605], Helsingfors:[24.9384, 60.1699], Mariehamn:[19.9348, 60.0973], Oslo:[10.7522, 59.9139], Köpenhamn:[12.5683, 55.6761],
       // Orte der Postkarten (seit 24.114.0)
-      Falun:[15.6355, 60.6065], Arvika:[12.5871, 59.6553], Jokkmokk:[19.8283, 66.6066], Sälen:[13.2667, 61.1597], Mora:[14.5373, 61.005] },
+      Falun:[15.6355, 60.6065], Arvika:[12.5871, 59.6553], Jokkmokk:[19.8283, 66.6066], Sälen:[13.2667, 61.1597], Mora:[14.5373, 61.005],
+      Örebro:[15.2134, 59.2753], Östersund:[14.6357, 63.1792], Umeå:[20.263, 63.8258], Luleå:[22.1567, 65.5848], Visby:[18.2948, 57.6348], Abisko:[18.8312, 68.3495] },
     extra:proj => ({
       polar:pathOf(proj, { type:'LineString', coordinates:Array.from({ length:61 }, (_, i) => [0 + i * 0.6, 66.5634]) }),
       norrClip:pathOf(proj, band(60.6, 72, 5, 31)),
@@ -91,7 +92,10 @@ function iberView(){
   const c = {}, base = [];
   keys.forEach(k => { const g = shape(k); const p = k === 'ES-CN' ? pathOf(ins, g) : pathOf(main, g); if (!p) return; if (k.startsWith('ES-') || k === 'AND') c[k] = p; else base.push(p); });
   const pts = {}; Object.entries({ Madrid:[-3.7038, 40.4168], Barcelona:[2.1734, 41.3851], Sevilla:[-5.9845, 37.3891], Ceuta:[-5.3213, 35.8894], Melilla:[-2.9381, 35.2923],
-    Toledo:[-4.0273, 39.8628], Granada:[-3.5986, 37.1773], 'San Sebastián':[-1.9812, 43.3183], Valencia:[-0.3763, 39.4699], Santiago:[-8.5448, 42.8782], Cádiz:[-6.2886, 36.5271] }).forEach(([n, ll]) => { const p = main(ll); pts[n] = [r1(p[0]), r1(p[1])]; });
+    Toledo:[-4.0273, 39.8628], Granada:[-3.5986, 37.1773], 'San Sebastián':[-1.9812, 43.3183], Valencia:[-0.3763, 39.4699], Santiago:[-8.5448, 42.8782], Cádiz:[-6.2886, 36.5271],
+    // Häfen der spanischen Postkarten (seit 24.115.0)
+    Tarragona:[1.2445, 41.1189], 'Peñíscola':[0.4066, 40.3593], 'Jávea':[0.1663, 38.7896], Cartagena:[-0.9864, 37.6057], 'Almería':[-2.4637, 36.834], 'Málaga':[-4.4214, 36.7213],
+    Tarifa:[-5.6045, 36.0143], Baiona:[-8.851, 42.1185], 'A Coruña':[-8.4115, 43.3623], 'Gijón':[-5.6615, 43.5453], Santander:[-3.8044, 43.4623], Bilbao:[-2.935, 43.263], Pasaia:[-1.9216, 43.3247] }).forEach(([n, ll]) => { const p = main(ll); pts[n] = [r1(p[0]), r1(p[1])]; });
   return { w, h, base:base.join(''), c, pts, frame:`M2 ${r1(h - 2 - bh)}h${r1(bw)}v${r1(bh)}h${r1(-bw)}Z` };
 }
 GEO.iber = iberView();

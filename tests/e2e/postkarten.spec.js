@@ -1,4 +1,4 @@
-// Postkarten: Ankunft am Ende des Tagwerks (Lucia am 13. Dezember), umdrehen, auf Deutsch, Satz ins Tagwerk, Album und Reise.
+// Postkarten: Ankunft am Ende des Tagwerks (Geschichte und Festkarte), umdrehen, auf Deutsch, Satz ins Tagwerk, Album und Reise.
 // Bilder von upload.wikimedia.org werden abgefangen. Ohne Service Worker, weil Firefox dessen Anfragen nicht an route() gibt.
 const { test, expect, APP, seed, richDB, freshDB, answerWrong, stored } = require('./helpers');
 test.use({ serviceWorkers:'block' });
@@ -9,20 +9,23 @@ async function daily(page){
   for (let k = 0; k < 90 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
   await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt');
 }
-const luciaDB = () => { const db = richDB('sv'); db.post = { sv:{ n:1, got:[{ id:'sv-stockholm', d:'2026-12-08' }] } }; return db; };
+// Fest gewählte Tage, an denen der Zufall eine Karte bringt: 10.12.2026 die zweite Karte der Geschichte (Arvika), 13.12.2027 Lucia
+const storyDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return db; };
+const luciaDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return db; };
 
-test('Lucia: Karte am Tag, auch kurz nach der letzten; umdrehen, Deutsch, Satz ins Tagwerk', async ({ page, context }) => {
+test('Karte am Rundenende: Winterfassung, umdrehen, Deutsch, Satz ins Tagwerk', async ({ page, context }) => {
   await pics(context);
-  await page.clock.setFixedTime(new Date('2026-12-13T18:00:00'));
-  await seed(page, luciaDB());
+  await page.clock.setFixedTime(new Date('2026-12-10T18:00:00'));
+  await seed(page, storyDB());
   await page.goto(APP);
   await daily(page);
   await expect(page.locator('h2.grp', { hasText:'Post von Elin' })).toBeVisible();
   const card = page.locator('.ppost .pcard');
-  await expect(card).toHaveAttribute('data-id', 'sv-lucia');
+  await expect(card).toHaveAttribute('data-id', 'sv-arvika');
   await expect(card.locator('.pb')).toHaveAttribute('aria-hidden', 'false');
+  await expect(card.locator('.ptext')).toContainText('ligger under snö');
   await expect(card.locator('.psign')).toHaveText('Kram, Elin');
-  await expect(card.locator('.pmark textPath').first()).toHaveText('GÖTEBORG');
+  await expect(card.locator('.pmark textPath').first()).toHaveText('ARVIKA');
   // Umdrehen ohne neues Zeichnen: das Bild vorn, die Rückseite für Screenreader verborgen
   await page.click('.ppost [data-a=postflip]');
   await expect(card).toHaveClass(/flipped/);
@@ -32,30 +35,45 @@ test('Lucia: Karte am Tag, auch kurz nach der letzten; umdrehen, Deutsch, Satz i
   await page.click('.ppost [data-a=postflip]');
   await expect(card).not.toHaveClass(/flipped/);
   await page.click('.ppost [data-a=postde]');
-  await expect(page.locator('.ppost .pde')).toContainText('Lucia');
+  await expect(page.locator('.ppost .pde')).toContainText('liegt unter Schnee');
   await page.click('.ppost [data-a=postadd]');
   await expect(page.locator('.ppost .kadd.on')).toHaveText('✓ Im Tagwerk');
   await page.waitForTimeout(300);
   const db = await stored(page);
-  expect(db.post.sv.got.map(g => g.id)).toEqual(['sv-stockholm', 'sv-lucia']);
+  expect(db.post.sv.got.map(g => g.id)).toEqual(['sv-goteborg', 'sv-arvika']);
   expect(db.post.sv.n).toBe(0);
-  const own = db.own.sv.find(o => o.src === 'post');
-  expect(own.target).toMatch(/lussekatter/);
+  expect(db.own.sv.find(o => o.src === 'post').target).toBe('Det måste vara A:s band!');
+});
+
+test('Festkarte an Lucia: Stempel vom Ort der letzten Karte, der Abstand der Geschichte läuft weiter', async ({ page, context }) => {
+  await pics(context);
+  await page.clock.setFixedTime(new Date('2027-12-13T18:00:00'));
+  await seed(page, luciaDB());
+  await page.goto(APP);
+  await daily(page);
+  const card = page.locator('.ppost .pcard');
+  await expect(card).toHaveAttribute('data-id', 'sv-f-lucia');
+  await expect(card.locator('.pmark textPath').first()).toHaveText('ARVIKA');
+  await page.waitForTimeout(300);
+  const s = (await stored(page)).post.sv;
+  expect(s.n).toBe(4);
+  expect(s.got[2]).toEqual({ id:'sv-f-lucia', d:'2027-12-13', at:'Arvika' });
 });
 
 test('Album: neueste zuerst, Blatt mit Rückweg, Reise mit Strecke', async ({ page, context }) => {
   await pics(context);
   await page.clock.setFixedTime(new Date('2026-12-20T10:00:00'));
-  const db = richDB('sv'); db.post = { sv:{ n:2, got:[{ id:'sv-stockholm', d:'2026-11-29' }, { id:'sv-lucia', d:'2026-12-13' }] } };
+  const db = richDB('sv'); db.post = { sv:{ v:2, n:2, got:[{ id:'sv-goteborg', d:'2026-11-29' }, { id:'sv-arvika', d:'2026-12-10' }, { id:'sv-f-lucia', d:'2026-12-13', at:'Arvika' }] } };
   await seed(page, db);
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=ref][data-r=post]');
-  await expect(page.locator('.lead-s')).toHaveText('2 Karten von Elin.');
-  await expect(page.locator('.ptile')).toHaveCount(2);
-  await expect(page.locator('.ptile').first()).toHaveAttribute('data-id', 'sv-lucia');
+  await expect(page.locator('.lead-s')).toHaveText('3 Karten von Elin.');
+  await expect(page.locator('.ptile')).toHaveCount(3);
+  await expect(page.locator('.ptile').first()).toHaveAttribute('data-id', 'sv-f-lucia');
+  await expect(page.locator('.ptile .ptcap').first()).toContainText('Lucia');
   await page.click('.ptile >> nth=1');
-  await expect(page.locator('.postpop .pcard')).toHaveAttribute('data-id', 'sv-stockholm');
+  await expect(page.locator('.postpop .pcard')).toHaveAttribute('data-id', 'sv-arvika');
   // Umdrehen, Deutsch und Übernehmen im Blatt: Das Blatt bleibt offen
   await page.click('.postpop [data-a=postflip]');
   await expect(page.locator('.postpop .pcard')).toHaveClass(/flipped/);
@@ -79,7 +97,7 @@ test('Album: neueste zuerst, Blatt mit Rückweg, Reise mit Strecke', async ({ pa
 test('Ohne Bild (offline, noch nicht geladen): Ort und Motiv statt eines leeren Rahmens', async ({ page, context }) => {
   await pics(context, false);
   await page.clock.setFixedTime(new Date('2026-12-20T10:00:00'));
-  const db = richDB('sv'); db.post = { sv:{ n:2, got:[{ id:'sv-lucia', d:'2026-12-13' }] } };
+  const db = richDB('sv'); db.post = { sv:{ v:2, n:2, got:[{ id:'sv-goteborg', d:'2026-12-13' }] } };
   await seed(page, db);
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
@@ -91,7 +109,7 @@ test('Ohne Bild (offline, noch nicht geladen): Ort und Motiv statt eines leeren 
   await expect(page.locator('.postpop .pnone')).toContainText('Göteborg');
 });
 
-test('Keine Karte im Sommer, kein Album ohne Karten', async ({ page, context }) => {
+test('Erstes Tagwerk: noch keine Karte (die Geschichte beginnt frühestens beim dritten), kein Album ohne Karten', async ({ page, context }) => {
   await pics(context);
   await page.clock.setFixedTime(new Date('2027-06-15T10:00:00'));
   await seed(page, freshDB('es'));
@@ -102,15 +120,15 @@ test('Keine Karte im Sommer, kein Album ohne Karten', async ({ page, context }) 
   await daily(page);
   await expect(page.locator('.ppost')).toHaveCount(0);
   await page.waitForTimeout(300);
-  expect((await stored(page)).post.es).toEqual({ n:1, got:[], t:'2027-06-15' });
+  expect((await stored(page)).post.es).toEqual({ v:2, n:1, got:[], t:'2027-06-15' });
 });
 
 test('Bild verschiebt nichts: Karte vor und nach dem Laden gleich hoch, auch bei einem Hochformat', async ({ page, context }) => {
   const tall = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1200"><rect width="600" height="1200" fill="#7a8fa6"/></svg>';
   let release; const gate = new Promise(r => { release = r; });
   await context.route('https://upload.wikimedia.org/**', async r => { await gate; await r.fulfill({ status:200, headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:tall }); });
-  await page.clock.setFixedTime(new Date('2026-12-13T18:00:00'));
-  await seed(page, luciaDB());
+  await page.clock.setFixedTime(new Date('2026-12-10T18:00:00'));
+  await seed(page, storyDB());
   await page.goto(APP);
   await daily(page);
   const size = () => page.evaluate(() => [document.querySelector('.ppost .pin').offsetHeight, document.querySelector('.ppost .pex').offsetTop]);

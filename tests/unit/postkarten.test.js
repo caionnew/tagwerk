@@ -1,4 +1,4 @@
-// Postkarten (24.114.0): Rhythmus nach Tagwerken, Feste am Tag, Zeiträume, Daten, Karte, Album und Reisekarte.
+// Postkarten als Geschichte (24.115.0): Beginn, Etappen mit Gewicht, Festkarten, Jahreszeit-Fassungen, Daten, Darstellung.
 const test = require('node:test'), assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const { loadApp } = require('../helpers/load.js');
@@ -6,199 +6,220 @@ const app = loadApp({ voices:true });
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 const POST = app.get('POST');
 const words = s => s.split(/\s+/).filter(x => /\p{L}|\d/u.test(x)).length;
+const allCards = l => POST[l].story.concat(POST[l].fests);
+const variants = (c, key, base) => (c[key] ? Object.values(c[key]).map(v => c[base].replace('{}', v)) : [c[base]]);
+// Exakte Verteilung des Abstands: G = 4 + H, H beta-geometrisch mit p ~ Beta(4, b), b = (45·w − 4)·3
+const tail = (w, g) => { const b = (45 * w - 4) * 3; let s = 1; for (let i = 0; i < g - 4; i++) s *= (b + i) / (4 + b + i); return s; };
+const rank = a => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = new Array(a.length); for (let i = 0; i < o.length;) { let j = i; while (j < o.length && o[j][0] === o[i][0]) j++; for (let k = i; k < j; k++) r[o[k][1]] = (i + j - 1) / 2; i = j; } return r; };
+const corr = (x, y) => { const mx = x.reduce((a, b) => a + b, 0) / x.length, my = y.reduce((a, b) => a + b, 0) / y.length; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy); };
 
-test('Rhythmus: Abstand 4 + beta-geometrisch (Beta(4, 27)), Mittel 13, Median 9, langer Rand ohne Obergrenze', () => {
-  // Simulation über 400 000 Tage mit täglichem Tagwerk, mit denselben Funktionen wie in der App
+test('Etappe mit Gewicht 1: Abstand 4 + beta-geometrisch, Mittel 45, ohne Obergrenze, ohne Muster', () => {
   const r = run(`(() => {
-    const gaps = [], wd = [0, 0, 0, 0, 0, 0, 0]; let n = 0, last = '2027-01-01', p = postP('sv', last);
-    for (let i = 1; i <= 400000; i++) {
+    const gaps = [], wd = [0, 0, 0, 0, 0, 0, 0]; let n = 0, last = '2027-01-01', p = postP('sv', last, 1);
+    for (let i = 1; i <= 500000; i++) {
       const t = addDays('2027-01-01', i); n++;
-      if (postRand('sv', t) < postHazard(n, p)) { gaps.push(n); wd[new Date(t + 'T12:00:00Z').getUTCDay()]++; n = 0; last = t; p = postP('sv', last); }
+      if (postRand('sv', t) < postHazard(n, p)) { gaps.push(n); wd[new Date(t + 'T12:00:00Z').getUTCDay()]++; n = 0; last = t; p = postP('sv', last, 1); }
     }
     return { gaps, wd };
   })()`);
-  const g = r.gaps, N = g.length, share = k => g.filter(x => x >= k).length / N;
-  // Theorie: P(G ≥ 4 + k) = Π_{i<k} (27 + i) / (31 + i)
-  const P = gg => { let s = 1; for (let i = 0; i < gg - 4; i++) s *= (27 + i) / (31 + i); return s; };
-  const mean = g.reduce((x, y) => x + y, 0) / N, sorted = g.slice().sort((x, y) => x - y);
-  assert.ok(Math.abs(mean - 13) < 0.4, `Mittel ${mean}`);                       // Standardfehler etwa 0,08
-  assert.equal(sorted[Math.floor(N / 2)], 9);
+  const g = r.gaps, N = g.length, share = k => g.filter(x => x >= k).length / N, sorted = g.slice().sort((a, b) => a - b);
+  const mean = g.reduce((a, b) => a + b, 0) / N;
+  // Standardabweichung je Abstand etwa 59, Standardfehler des Mittels etwa 0,6
+  assert.ok(Math.abs(mean - 45) < 2.5, `Mittel ${mean}`);
   assert.equal(sorted[0], 4);
-  assert.ok(sorted[N - 1] > 120, 'sehr lange Stille bleibt möglich');
-  for (const k of [6, 21, 30, 45, 60]) {
-    const se = Math.sqrt(P(k) * (1 - P(k)) / N);
-    assert.ok(Math.abs(share(k) - P(k)) < 4 * se + 0.002, `P(G ≥ ${k}): ${share(k).toFixed(4)} gegen ${P(k).toFixed(4)}`);
+  let med = 4; while (tail(1, med + 1) > 0.5) med++;
+  assert.ok(Math.abs(sorted[Math.floor(N / 2)] - med) <= 1, `Median ${sorted[Math.floor(N / 2)]} gegen ${med}`);
+  for (const k of [6, 23, 45, 90, 180]) {
+    const P = tail(1, k), se = Math.sqrt(P * (1 - P) / N);
+    assert.ok(Math.abs(share(k) - P) < 4 * se + 0.003, `P(G ≥ ${k}): ${share(k).toFixed(4)} gegen ${P.toFixed(4)}`);
   }
-  // Kein Muster: aufeinanderfolgende Abstände unabhängig (Rangkorrelation), Ankunft gleich verteilt über die Wochentage
-  const rank = a => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), rk = new Array(a.length); for (let i = 0; i < o.length;) { let j = i; while (j < o.length && o[j][0] === o[i][0]) j++; for (let k = i; k < j; k++) rk[o[k][1]] = (i + j - 1) / 2; i = j; } return rk; };
-  const x = rank(g.slice(0, -1)), y = rank(g.slice(1)), mx = x.reduce((u, v) => u + v, 0) / x.length, my = y.reduce((u, v) => u + v, 0) / y.length;
-  let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
-  const rho = sxy / Math.sqrt(sxx * syy);
+  assert.ok(sorted[N - 1] > 300, 'sehr lange Stille bleibt möglich');
+  const rho = corr(rank(g.slice(0, -1)), rank(g.slice(1)));
   assert.ok(Math.abs(rho) < 4 / Math.sqrt(N), `Rangkorrelation ${rho}`);
-  const chi = r.wd.reduce((u, o) => u + (o - N / 7) ** 2 / (N / 7), 0);
-  assert.ok(chi < 22.46, `Wochentage χ² = ${chi.toFixed(1)} (6 Freiheitsgrade, 99,9 %)`);
-  assert.deepEqual(run('[1, 2, 3, 4, 5, 13, 50].map(n => postHazard(n, 0.2))'), [0, 0, 0, 0.2, 0.2, 0.2, 0.2]);
-  // Rate je Abstand: im Mittel 4/31, je Sprache unabhängig
-  const ps = run(`(() => { const a = []; for (let i = 0; i < 4000; i++) a.push([postP('sv', addDays('2026-01-01', i)), postP('es', addDays('2026-01-01', i))]); return a; })()`);
-  const m = ps.reduce((u, v) => u + v[0], 0) / ps.length;
-  assert.ok(Math.abs(m - 4 / 31) < 0.004, `mittlere Rate ${m}`);
-  assert.ok(ps.filter(v => v[0] === v[1]).length < 5);
-  // Der Tageszufall gleichverteilt
-  const u = run(`(() => { const b = [0, 0, 0, 0]; for (let i = 0; i < 40000; i++) b[Math.floor(postRand('es', addDays('2026-01-01', i)) * 4)]++; return b; })()`);
-  u.forEach(k => assert.ok(Math.abs(k - 10000) < 400, JSON.stringify(u)));
+  const chi = r.wd.reduce((a, o) => a + (o - N / 7) ** 2 / (N / 7), 0);
+  assert.ok(chi < 22.46, `Wochentage χ² = ${chi.toFixed(1)}`);
+  // Gewicht skaliert das Mittel; Rate je Etappe im Mittel 4/(4 + b)
+  const half = run(`(() => { let s = 0; for (let i = 0; i < 3000; i++) s += postP('es', addDays('2026-01-01', i), 0.5); return s / 3000; })()`);
+  assert.ok(Math.abs(half - 4 / (4 + (22.5 - 4) * 3)) < 0.006, `Rate bei w = 0,5: ${half}`);
+  assert.deepEqual(run('[1, 2, 3, 4, 5, 50].map(n => postHazard(n, 0.2))'), [0, 0, 0, 0.2, 0.2, 0.2]);
 });
 
-test('Erste Karte mit dem ersten Tagwerk; danach mindestens drei Tagwerke ohne Post; höchstens eine Karte am Tag', () => {
+test('Beginn: nicht vor dem dritten Tagwerk, dann 0,1 je Tagwerk, im Mittel nach 12', () => {
+  // Unabhängige Ströme (je Lauf ein eigener Schlüssel statt der Sprache), damit sich die Läufe nicht überlappen
+  const starts = run(`(() => { const out = []; for (let s = 0; s < 6000; s++) { let n = 0; for (let i = 0; ; i++) { const t = addDays('2026-01-01', i); n++; if (n >= POST_START_MIN && postRand('x' + s, 's|' + t) < POST_START_P) { out.push(n); break; } } } return out; })()`);
+  const mean = starts.reduce((a, b) => a + b, 0) / starts.length;
+  assert.equal(Math.min(...starts), 3);
+  assert.ok(Math.abs(mean - 12) < 0.5, `Mittel ${mean}`);
+  const at3 = starts.filter(x => x === 3).length / starts.length;
+  assert.ok(Math.abs(at3 - 0.1) < 0.025, `P(Beginn beim dritten) ${at3}`);
+  // Über postAfterDaily: erste Karte ist der Anfang der Geschichte, der Zähler beginnt neu
+  const r = run(`(() => { DB = freshDB(); let first = null, d = null; for (let i = 0; i < 400 && !first; i++) { d = addDays('2026-11-29', i); first = postAfterDaily('sv', d); } return { first, s:DB.post.sv, d }; })()`);
+  assert.equal(r.first, 'sv-goteborg');
+  assert.equal(r.s.v, 2);
+  assert.equal(r.s.n, 0);
+  assert.deepEqual(r.s.got, [{ id:'sv-goteborg', d:r.d }]);
+});
+
+test('Ein Tag zählt einmal; höchstens eine Karte am Tag; nach der letzten geschriebenen Karte wartet die Geschichte', () => {
   const r = run(`(() => {
-    DB = freshDB();
-    const first = postAfterDaily('sv', '2026-11-29'), again = postAfterDaily('sv', '2026-11-29');
-    const next = [1, 2, 3].map(i => postAfterDaily('sv', addDays('2026-11-29', i)));
-    return { first, again, next, s:DB.post.sv };
+    DB = freshDB(); DB.post = { sv:{ v:2, n:0, got:[] } };
+    postAfterDaily('sv', '2027-03-01'); postAfterDaily('sv', '2027-03-01');
+    const once = DB.post.sv.n;
+    DB.post.sv = { v:2, n:500, got:POST.sv.story.map((c, i) => ({ id:c.id, d:addDays('2026-01-01', i) })) };
+    const ids = []; for (let i = 0; i < 400; i++) { const id = postAfterDaily('sv', addDays('2027-01-02', i)); if (id) ids.push(id); }
+    return { once, ids, n:DB.post.sv.n };
   })()`);
-  assert.equal(r.first, 'sv-stockholm');
-  assert.equal(r.again, null);
-  assert.deepEqual(r.next, [null, null, null]);
-  assert.equal(r.s.n, 3);
-  assert.deepEqual(r.s.got, [{ id:'sv-stockholm', d:'2026-11-29' }]);
-  // Ein zweites Tagwerk am selben Tag zählt nicht noch einmal
-  assert.equal(run(`(() => { postAfterDaily('sv', '2026-12-02'); return DB.post.sv.n; })()`), 3);
+  assert.equal(r.once, 1);
+  assert.ok(r.ids.every(id => id.startsWith('sv-f-')), 'nur Festkarten: ' + r.ids.join(', '));
+  assert.ok(r.n > 500, 'der Zähler läuft weiter');
 });
 
-test('Pausen zählen nicht: Nach drei Wochen ohne Tagwerk ist die Karte nicht sicher, gezählt wird ab der letzten', () => {
+test('Festkarten: am Tag, nur während die Geschichte läuft, mit Wahrscheinlichkeit 0,4, je einmal; der Abstand bleibt', () => {
   const r = run(`(() => {
-    DB = freshDB(); postAfterDaily('es', '2026-11-29');
-    // 21 Tage Pause, dann ein Tagwerk: das erste seit der Karte, also keine Post
-    return { after:postAfterDaily('es', '2026-12-20'), n:DB.post.es.n };
-  })()`);
-  assert.equal(r.after, null);
-  assert.equal(r.n, 1);
-});
-
-test('Feste kommen an ihrem Tag, auch kurz nach einer Karte; verpasst, im selben Winter nicht mehr', () => {
-  const r = run(`(() => {
-    DB = freshDB(); postAfterDaily('sv', '2026-12-11');
-    const lucia = postAfterDaily('sv', '2026-12-13');
-    DB = freshDB(); postAfterDaily('es', '2026-11-29');
-    const days = []; for (let i = 0; i < 40; i++) { const t = addDays('2026-12-01', i); if (t === '2026-12-31') continue; const id = postAfterDaily('es', t); if (id) days.push(id); }
-    return { lucia, es:days };
-  })()`);
-  assert.equal(r.lucia, 'sv-lucia');
-  assert.ok(!r.es.includes('es-nochevieja'), 'Silvester ohne Tagwerk: keine Silvesterkarte danach');
-  assert.ok(r.es.includes('es-reyes'), 'Dreikönig am Tag');
-});
-
-test('Zeiträume: über den Jahreswechsel, um Ostern, sonst nicht', () => {
-  const r = run(`(() => {
-    const c = id => POST.sv.cards.concat(POST.es.cards).find(x => x.id === id);
+    const on = (w, t) => postFestOn({ when:w }, t);
     return {
-      winter:[postInWin({ win:['12-14', '01-02'] }, '2026-12-31'), postInWin({ win:['12-14', '01-02'] }, '2027-01-02'), postInWin({ win:['12-14', '01-02'] }, '2027-01-03')],
-      kiruna:[postInWin(c('sv-kiruna'), '2026-12-13'), postInWin(c('sv-kiruna'), '2026-12-14'), postInWin(c('sv-kiruna'), '2027-01-01')],
-      // Ostern 2027 am 28. März: Karneval in Cádiz vom 4. bis 14. Februar
-      cadiz:[postInWin(c('es-cadiz'), '2027-02-03'), postInWin(c('es-cadiz'), '2027-02-04'), postInWin(c('es-cadiz'), '2027-02-14'), postInWin(c('es-cadiz'), '2027-02-15')],
-      fest:[postInWin(c('sv-julafton'), '2026-12-24'), postInWin(c('sv-julafton'), '2026-12-23')]
+      lucia:[on('12-13', '2027-12-13'), on('12-13', '2027-12-14')],
+      // Mittsommerabend: Freitag zwischen 19. und 25. Juni (2027: 25. Juni, 2026: 19. Juni)
+      mids:[on('midsommar', '2027-06-25'), on('midsommar', '2027-06-18'), on('midsommar', '2026-06-19'), on('midsommar', '2026-06-26')],
+      // Ostern 2027 am 28. März: Aschermittwoch 10. Februar, Gründonnerstag 25. März
+      ostern:[on('E-46', '2027-02-10'), on('E-46', '2027-02-11'), on('E-3', '2027-03-25'), on('E-3', '2027-03-28')],
+      share:(() => { let k = 0; for (let y = 2027; y < 2827; y++) if (postRand('sv', 'f|' + y + '-12-13') < POST_FEST_P) k++; return k / 800; })(),
+      before:(() => { DB = freshDB(); return postAfterDaily('sv', '2027-12-13'); })()
     };
   })()`);
-  assert.deepEqual(r.winter, [true, true, false]);
-  assert.deepEqual(r.kiruna, [false, true, false]);
-  assert.deepEqual(r.cadiz, [false, true, true, false]);
-  assert.deepEqual(r.fest, [true, false]);
+  assert.deepEqual(r.lucia, [true, false]);
+  assert.deepEqual(r.mids, [true, false, true, false]);
+  assert.deepEqual(r.ostern, [true, false, true, false]);
+  assert.ok(Math.abs(r.share - 0.4) < 0.06, `Anteil ${r.share}`);
+  assert.equal(r.before, null, 'vor dem Beginn keine Festkarte');
+  // Ein Jahr, in dem die Lucia-Karte kommt: Sie trägt den Ort der letzten Karte, der Zähler läuft weiter, im Jahr darauf nicht noch einmal
+  const y = run(`(() => { for (let y = 2027; ; y++) if (postRand('sv', 'f|' + y + '-12-13') < POST_FEST_P) return y; })()`);
+  const f = run(`(() => {
+    DB = freshDB(); DB.post = { sv:{ v:2, n:7, got:[{ id:'sv-goteborg', d:'${y}-01-01' }, { id:'sv-arvika', d:'${y}-02-01' }] } };
+    const id = postAfterDaily('sv', '${y}-12-13'), s = JSON.parse(JSON.stringify(DB.post.sv));
+    DB.post.sv.t = null; const again = postAfterDaily('sv', '${y + 1}-12-13');
+    return { id, s, again };
+  })()`);
+  assert.equal(f.id, 'sv-f-lucia');
+  assert.equal(f.s.n, 8);
+  assert.deepEqual(f.s.got[2], { id:'sv-f-lucia', d:`${y}-12-13`, at:'Arvika' });
+  assert.notEqual(f.again, 'sv-f-lucia');
 });
 
-test('Ein Winter mit täglichem Tagwerk: Karten in der Reihenfolge der Reise, jede im eigenen Zeitraum', () => {
+test('Alte Stände aus 24.114 werden zurückgesetzt', () => {
+  const r = run(`(() => { DB = freshDB(); DB.post = { sv:{ n:5, t:'2026-11-29', got:[{ id:'sv-stockholm', d:'2026-11-29' }] } };
+    const before = postGot('sv').length; postAfterDaily('sv', '2026-12-01'); return { before, s:DB.post.sv }; })()`);
+  assert.equal(r.before, 0);
+  assert.equal(r.s.v, 2);
+  assert.equal(r.s.n, 1);
+  assert.deepEqual(r.s.got, []);
+});
+
+test('Drei Jahre tägliches Tagwerk: Geschichte in Reihenfolge, Festkarten nur an ihrem Tag', () => {
   const r = run(`(() => { DB = freshDB(); const got = { sv:[], es:[] };
-    for (let i = 0; i < 120; i++) { const t = addDays('2026-11-29', i); for (const l of ['sv', 'es']) { const id = postAfterDaily(l, t); if (id) got[l].push([id, t]); } }
+    for (let i = 0; i < 3 * 365; i++) { const t = addDays('2026-11-29', i); for (const l of ['sv', 'es']) { const id = postAfterDaily(l, t); if (id) got[l].push([id, t]); } }
     return got; })()`);
   for (const l of ['sv', 'es']) {
-    const order = POST[l].cards.map(c => c.id), idx = r[l].map(([id]) => order.indexOf(id));
-    assert.ok(r[l].length >= 6, `${l}: ${r[l].length} Karten`);
-    for (const [id, t] of r[l]) assert.ok(run(`postInWin(postCard('${l}', '${id}'), '${t}')`), `${id} am ${t}`);
-    assert.deepEqual(idx.filter(i => !POST[l].cards[i].fest), idx.filter(i => !POST[l].cards[i].fest).slice().sort((a, b) => a - b), `${l}: Reihenfolge`);
+    const story = r[l].filter(([id]) => POST[l].story.some(c => c.id === id)).map(([id]) => id);
+    assert.deepEqual(story, Array.from(POST[l].story.slice(0, story.length), c => c.id), `${l}: Reihenfolge`);
+    assert.ok(story.length >= 5, `${l}: ${story.length} Karten der Geschichte`);
+    for (const [id, t] of r[l].filter(([id]) => id.includes('-f-'))) assert.ok(run(`postFestOn(postCard('${l}', '${id}'), '${t}')`), `${id} am ${t}`);
   }
 });
 
-test('Daten: Felder, Längen, Satz im Text, Briefmarke, Ort auf der Karte, Bildpfad', () => {
-  const STAMP_ART = app.get('STAMP_ART'), GEO = app.get('GEO');
-  const ids = new Set();
+test('Daten: Felder, Längen jeder Zusammensetzung, Jahreszeiten lückenlos, Satz im festen Teil, Bildpfad', () => {
+  const STAMP_ART = app.get('STAMP_ART'), GEO = app.get('GEO'), ids = new Set();
+  const months = keys => { const m = []; for (const k of keys) { const [a, b] = k.split('-').map(Number); for (let i = a; ; i = i % 12 + 1) { m.push(i); if (i === b) break; } } return m.sort((x, y) => x - y); };
   for (const lang of ['sv', 'es']) {
     const P = POST[lang];
     assert.ok(P.from && P.sign && P.to, lang);
-    for (const c of P.cards) {
+    const ws = P.story.slice(1).map(c => c.w);
+    assert.equal(P.story[0].w, undefined, 'die erste Karte ist der Beginn');
+    ws.forEach(w => assert.ok(w >= 0.3 && w <= 3, `${lang}: Gewicht ${w}`));
+    const mw = ws.reduce((a, b) => a + b, 0) / ws.length;
+    assert.ok(mw > 0.7 && mw < 1.3, `${lang}: mittleres Gewicht ${mw}`);
+    for (const c of allCards(lang)) {
       assert.ok(!ids.has(c.id), c.id); ids.add(c.id);
       assert.ok(c.id.startsWith(lang + '-'), c.id);
-      const n = words(c.text);
-      assert.ok(n >= 50 && n <= 70, `${c.id}: ${n} Wörter`);
-      assert.ok(words(c.de) >= 40, c.id);
-      assert.ok(c.text.toLowerCase().includes(c.ex[0].toLowerCase().replace(/[.!?]$/, '')), `${c.id}: Satz zum Mitnehmen steht im Text`);
+      for (const t of variants(c, 's', 'text')) { const n = words(t); assert.ok(n >= 50 && n <= 70, `${c.id}: ${n} Wörter`); assert.ok(!t.includes('{}'), c.id); }
+      for (const t of variants(c, 'sd', 'de')) assert.ok(words(t) >= 40 && !t.includes('{}'), c.id);
+      assert.equal(c.text.split('{}').length - 1, c.s ? 1 : 0, `${c.id}: Stelle im Text`);
+      assert.equal(c.de.split('{}').length - 1, c.sd ? 1 : 0, `${c.id}: Stelle im Deutschen`);
+      if (c.s) {
+        assert.deepEqual(months(Object.keys(c.s)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], `${c.id}: Jahreszeiten`);
+        assert.deepEqual(Object.keys(c.sd), Object.keys(c.s), c.id);
+      }
+      assert.ok(c.text.replace('{}', '').toLowerCase().includes(c.ex[0].toLowerCase().replace(/[.!?]$/, '')), `${c.id}: Satz zum Mitnehmen im festen Teil`);
       assert.ok(c.ex[1], c.id);
       assert.ok(STAMP_ART[c.stamp], `${c.id}: Briefmarke ${c.stamp}`);
-      assert.ok(GEO[c.m] && GEO[c.m].pts[c.pt], `${c.id}: Ort ${c.pt} auf ${c.m}`);
-      assert.ok(['l', 'r', 't'].includes(c.lab), c.id);
-      assert.equal([c.win, c.fest, c.easter].filter(Boolean).length, 1, `${c.id}: genau ein Zeitraum`);
-      if (c.win) c.win.forEach(x => assert.match(x, /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, c.id));
-      if (c.fest) assert.match(c.fest, /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, c.id);
-      // Pfad auf upload.wikimedia.org: die ersten zwei Zeichen des MD5 des Dateinamens (Leerzeichen als _)
-      const md5 = crypto.createHash('md5').update(c.img.f.normalize('NFC').replace(/ /g, '_'), 'utf8').digest('hex');
-      assert.equal(c.img.h, md5.slice(0, 2), `${c.id}: ${c.img.f}`);
-      assert.ok(c.img.by || c.img.t, c.id);
+      assert.ok(c.place, c.id);
+      for (const img of c.imgs ? Object.values(c.imgs) : [c.img]) {
+        const md5 = crypto.createHash('md5').update(img.f.normalize('NFC').replace(/ /g, '_'), 'utf8').digest('hex');
+        assert.equal(img.h, md5.slice(0, 2), `${c.id}: ${img.f}`);
+        assert.ok(img.by || img.t, c.id);
+      }
     }
+    for (const c of P.story) { assert.ok(GEO[c.m] && GEO[c.m].pts[c.pt], `${c.id}: Ort ${c.pt}`); assert.ok(['l', 'r', 't'].includes(c.lab), c.id); }
+    for (const c of P.fests) assert.match(c.when, /^(\d\d-\d\d|E-\d+|midsommar)$/, c.id);
   }
-  assert.equal(run(`postImg(POST.es.cards[0].img, 960)`), 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/El_Greco_View_of_Toledo.jpg/960px-El_Greco_View_of_Toledo.jpg');
-  assert.equal(run(`postImg(POST.sv.cards[9].img)`), 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Girl_from_Mora_Skiing_).jpg');
-  assert.equal(run(`postCredit(POST.sv.cards[0].img)`), 'Eugène Jansson · Riddarfjärden, Stockholm');
-  assert.equal(run(`postCredit(POST.es.cards[5].img)`), 'Darío de Regoyos · Museo Reina Sofía');
+  assert.equal(run(`postImg(POST.es.story[0].img, 960)`), 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Meifr%C3%A9n_-_El_puerto_de_barcelona.jpg/960px-Meifr%C3%A9n_-_El_puerto_de_barcelona.jpg');
+  assert.equal(run(`postCredit(POST.sv.story[7].img)`), 'Ferdinand Boberg · Gammelstad · Nordiska museet');
 });
 
-test('Karte: Rückseite zuerst mit Text, Marke, Stempel und Bildangabe; umgedreht das Bild', () => {
-  const html = run(`(() => { S.postSide = {}; return postcardHtml('sv', postCard('sv', 'sv-lucia'), '2026-12-13', true); })()`);
-  assert.match(html, /class="pcard arrive"/);
-  assert.match(html, /<div class="pb" aria-hidden="false">/);
-  assert.match(html, /<div class="pf" aria-hidden="true">/);
-  assert.match(html, />GÖTEBORG<\/textPath>/);
-  assert.match(html, />13\.12\.26<\/textPath>/);
-  assert.match(html, />SVERIGE<\/text>/);
-  assert.match(html, /<p class="psign" lang="sv">Kram, Elin<\/p>/);
-  assert.match(html, /<p class="pcred">Lucia på Göteborgs barnsjukhus · 1910<\/p>/);
-  assert.match(html, /data-a="lookup" data-w="lussekatter"/);
-  assert.match(html, /src="https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/7\/7d\/Lucia_at_childrens_hospital_1910\.jpg\/960px-Lucia_at_childrens_hospital_1910\.jpg" data-full="https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/7\/7d\/Lucia_at_childrens_hospital_1910\.jpg"/);
-  const flipped = run(`(() => { S.postSide = { 'sv-lucia':'front' }; const h = postcardHtml('sv', postCard('sv', 'sv-lucia'), '2026-12-13', false); S.postSide = {}; return h; })()`);
-  assert.match(flipped, /class="pcard flipped"/);
-  // Lange Ortsnamen passen in den Stempel: kleinere Schrift
-  assert.match(run(`postmarkSvg('San Sebastián', '2027-01-12')`), /<text font-size="5">/);
-  assert.match(run(`postmarkSvg('Toledo', '2026-12-01')`), /<text font-size="6.6">/);
+test('Jahreszeit nach dem Monat der Ankunft: Text, Deutsch und Vorlesen passen zusammen', () => {
+  const r = run(`(() => { DB = freshDB(); S.postSide = {}; S.postDe = { 'sv-arvika':true };
+    const c = postCard('sv', 'sv-arvika'), at = d => postcardHtml('sv', c, { id:c.id, d }, false), ctl = d => postCtlHtml('sv', c, { id:c.id, d });
+    const plain = h => h.replace(/<[^>]+>/g, '');
+    return { jan:plain(at('2027-01-20')), jul:plain(at('2027-07-20')), dec:plain(at('2027-12-01')), deJul:ctl('2027-07-20'), map:postSeason({ '12-02':'w', '03-05':'f', '06-08':'s', '09-11':'h' }, '2027-02-28') };
+  })()`);
+  assert.match(r.jan, /ligger under snö/);
+  assert.match(r.dec, /ligger under snö/);
+  assert.match(r.jul, /med gräs mellan brädorna/);
+  assert.doesNotMatch(r.jul, /\{\}/);
+  assert.match(r.deJul, /mit Gras zwischen den Brettern/);
+  assert.match(r.deJul, /data-a="speak"[^>]*data-text="[^"]*med gräs mellan brädorna/);
+  assert.equal(r.map, 'w');
 });
 
-test('Rundenende und Üben: Karte nur, wenn Post kam; Album erst ab der ersten Karte', () => {
+test('Karte: Rückseite mit Text, Marke, Stempel, Unterschrift; Festkarte mit dem Ort der letzten Karte im Stempel', () => {
+  const r = run(`(() => { DB = freshDB(); S.postSide = {};
+    const a = postcardHtml('sv', postCard('sv', 'sv-goteborg'), { id:'sv-goteborg', d:'2026-12-03' }, true);
+    const f = postcardHtml('es', postCard('es', 'es-f-reyes'), { id:'es-f-reyes', d:'2027-01-06', at:'Peñíscola' }, false);
+    S.postSide = { 'sv-goteborg':'front' }; const b = postcardHtml('sv', postCard('sv', 'sv-goteborg'), { id:'sv-goteborg', d:'2026-12-03' }, false); S.postSide = {};
+    return { a, f, b, small:postmarkSvg('San Sebastián', '2027-01-12') };
+  })()`);
+  assert.match(r.a, /class="pcard arrive"/);
+  assert.match(r.a, /<div class="pb" aria-hidden="false">/);
+  assert.match(r.a, />GÖTEBORG<\/textPath>/);
+  assert.match(r.a, />3\.12\.26<\/textPath>/);
+  assert.match(r.a, /<p class="psign" lang="sv">Hälsningar, Elin<\/p>/);
+  assert.match(r.a, /data-w="skridskor"/);
+  assert.match(r.a, /<p class="pcred">Vilhelm Hammershøi · Ida læser et brev<\/p>/);
+  assert.match(r.f, />PEÑÍSCOLA<\/textPath>/);
+  assert.match(r.f, /<p class="psign" lang="es">Un saludo, Marta<\/p>/);
+  assert.match(r.b, /class="pcard flipped"/);
+  assert.match(r.small, /<text font-size="5">/);
+});
+
+test('Rundenende und Üben: Karte nur, wenn Post kam; Album mit Festkarte, neueste zuerst; Reise ohne Festkarten', () => {
   const r = run(`(() => {
-    DB = freshDB(); S.postSide = {}; S.postDe = {};
+    DB = freshDB(); S.postSide = {}; S.postDe = {}; S.lang = 'es';
     const before = viewExtra().includes('data-r="post"');
-    const id = postAfterDaily('es', '2026-12-31');
-    const done = postDoneHtml({ lang:'es', post:id, stamped:false }), none = postDoneHtml({ lang:'es', post:null });
-    S.lang = 'es'; const row = viewExtra();
-    return { before, id, done, none, row };
+    DB.post = { es:{ v:2, n:0, got:[{ id:'es-barcelona', d:'2026-12-01' }, { id:'es-tarragona', d:'2027-01-02' }, { id:'es-f-reyes', d:'2027-01-06', at:'Tarragona' }, { id:'es-peniscola', d:'2027-02-20' }] } };
+    const done = postDoneHtml({ lang:'es', post:'es-peniscola', stamped:true }), none = postDoneHtml({ lang:'es', post:null });
+    const row = viewExtra(); S.postTab = 'cards'; const cards = viewPost('extra'); S.postTab = 'map'; const map = viewPost('extra'); S.postTab = 'cards';
+    return { before, done, none, row, cards, map };
   })()`);
   assert.equal(r.before, false);
-  assert.equal(r.id, 'es-nochevieja');
   assert.match(r.done, /<h2 class="grp">Post von Marta<\/h2>/);
-  assert.match(r.done, /data-a="postflip"/);
-  assert.match(r.done, /data-a="postadd" data-id="es-nochevieja"/);
-  assert.match(r.done, /Dicen que trae suerte para todo el año\./);
+  assert.match(r.done, /data-a="postadd" data-id="es-peniscola"/);
+  assert.match(r.done, /nos tiene amarrados en el puerto/);
   assert.equal(r.none, '');
-  assert.match(r.row, /Postkarten<\/span><span class="rd">1 Karte von Marta<\/span>/);
-});
-
-test('Album: neueste zuerst; Reise verbindet die Orte in der Reihenfolge der Ankunft, der letzte hervorgehoben', () => {
-  const r = run(`(() => {
-    DB = freshDB(); S.lang = 'sv'; S.postTab = 'cards'; S.ref = 'post';
-    DB.post = { sv:{ n:0, got:[{ id:'sv-stockholm', d:'2026-11-29' }, { id:'sv-lucia', d:'2026-12-13' }, { id:'sv-kiruna', d:'2026-12-20' }] } };
-    const cards = viewPost('extra'); S.postTab = 'map'; const map = viewPost('extra'); S.postTab = 'cards';
-    return { cards, map };
-  })()`);
+  assert.match(r.row, /Postkarten<\/span><span class="rd">4 Karten von Marta<\/span>/);
   const order = [...r.cards.matchAll(/data-a="postopen" data-id="([\w-]+)"/g)].map(m => m[1]);
-  assert.deepEqual(order, ['sv-kiruna', 'sv-lucia', 'sv-stockholm']);
-  assert.match(r.cards, /3 Karten von Elin\./);
-  assert.match(r.cards, /aria-label="Kiruna, 20\. Dezember"/);
+  assert.deepEqual(order, ['es-peniscola', 'es-f-reyes', 'es-tarragona', 'es-barcelona']);
+  assert.match(r.cards, /aria-label="Reyes, 6\. Januar"/);
   assert.equal((r.map.match(/class="proute"/g) || []).length, 2);
-  assert.match(r.map, /aria-label="Reise: Stockholm, Göteborg, Kiruna"/);
+  assert.match(r.map, /aria-label="Reise: Barcelona, Tarragona, Peñíscola"/);
   assert.match(r.map, /class="mpt pcur"/);
-  assert.match(r.map, /class="mctx"/, 'Schweden hervorgehoben');
 });

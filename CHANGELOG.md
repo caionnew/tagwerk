@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.118.0
+**Postkarten: Kapitel 2 beider Geschichten.**
+- **Je neun neue Karten** für Elin und Marta, im selben Rhythmus wie Kapitel 1 (im Mittel 45 Tagwerke je Etappe, nach Entfernung und Handlung gewichtet). Jede Karte in vier Jahreszeit-Fassungen, gemeinfreie Bilder, sieben neue Briefmarken, ein neuer Ort auf der Karte.
+- **Rechtzeitig:** Simuliert mit den Gewichten erreicht 1 % der Leser das Ende von Kapitel 1 schon nach etwa 90 Tagwerken (Median 250). Für Kapitel 2 liegt diese Schwelle bei 320 Tagwerken (Median 650); bis dahin kommt Kapitel 3.
+- **Tests:** jede Zusammensetzung 50 bis 70 Wörter, Jahreszeiten lückenlos, Bildpfade, Orte und Marken; Sichtprüfung einer Karte aus Kapitel 2 und der Reise in beiden Sprachen.
+
 ## 24.117.0
 **Uhrzeit und Preis hören: spielt von selbst, geht auch ohne Ton. Drei richtige Antworten galten als falsch.**
 - **Von selbst abspielen,** wenn „Lösung nach dem Prüfen vorlesen“ an ist: Dann spricht die App ohnehin nach jedem Prüfen, und die Hörvariante wird nicht lauter als der Rest. Ist es aus, bleibt es still bis zum Antippen, wie bisher.

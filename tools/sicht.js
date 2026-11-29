@@ -40,6 +40,10 @@ const atDay = iso => async p => { await p.clock.setFixedTime(new Date(iso)); awa
 // Ankunftstage über zwei Jahre, Festkarten an ihrem Tag
 const POST_IDS = { sv:[['goteborg', '2026-11-04'], ['arvika', '2026-12-10'], ['f-lucia', '2026-12-13'], ['orebro', '2027-01-21'], ['falun', '2027-03-02'], ['mora', '2027-04-11'], ['ostersund', '2027-05-28'], ['umea', '2027-07-15'], ['lulea', '2027-09-03']],
   es:[['barcelona', '2026-11-08'], ['tarragona', '2026-12-02'], ['peniscola', '2026-12-28'], ['f-reyes', '2027-01-06'], ['valencia', '2027-02-14'], ['javea', '2027-03-19'], ['cartagena', '2027-05-04'], ['almeria', '2027-06-20'], ['malaga', '2027-08-11']] };
+// Kapitel 2 (seit 24.118.0): beide Geschichten bis zur letzten geschriebenen Karte
+const POST_IDS_K2 = { sv:POST_IDS.sv.concat([['kiruna', '2027-10-20'], ['kiruna2', '2027-11-12'], ['abisko', '2027-12-30'], ['jokkmokk', '2028-02-14'], ['jokkmokk2', '2028-03-01'], ['lulea2', '2028-04-20'], ['goteborg2', '2028-07-02'], ['goteborg3', '2028-08-30'], ['goteborg4', '2028-10-11']]),
+  es:POST_IDS.es.concat([['malaga2', '2027-09-05'], ['tarifa', '2027-11-30'], ['tarifa2', '2027-12-20'], ['cadiz', '2028-02-04'], ['cadiz2', '2028-03-10'], ['cadiz3', '2028-04-08'], ['huelva', '2028-05-26'], ['mar', '2028-09-14'], ['baiona', '2028-10-06']]) };
+const postDBK2 = lang => () => { const db = postDB(lang)(); db.post[lang].got = POST_IDS_K2[lang].map(([id, d]) => Object.assign({ id:`${lang}-${id}`, d }, id.startsWith('f-') ? { at:lang === 'sv' ? 'Arvika' : 'Peñíscola' } : {})); return db; };
 const postDB = lang => () => { const db = richDB(lang); db.settings.lang = lang; db.post = { [lang]:{ v:2, n:2, got:POST_IDS[lang].map(([id, d]) => Object.assign({ id:`${lang}-${id}`, d }, id.startsWith('f-') ? { at:lang === 'sv' ? 'Arvika' : 'Peñíscola' } : {})) } }; return db; };
 // Feste Tage, an denen der Zufall eine Karte bringt (wie in tests/e2e/postkarten.spec.js): 10.12.2026 Arvika, 13.12.2027 Lucia
 const storyDB = () => { const db = rich(); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return db; };
@@ -138,6 +142,10 @@ const SCENES = [
   ['postkarte-blatt', postDB('es'), [...postAlbum, click('.ptile >> nth=2'), p => p.waitForTimeout(600)]],
   ['postkarten-reise', postDB('sv'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
   ['postkarten-reise-es', postDB('es'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
+  ['postkarte-k2-sv', postDBK2('sv'), [...postAlbum, click('.ptile >> nth=0'), p => p.waitForTimeout(600)]],
+  ['postkarte-k2-es', postDBK2('es'), [...postAlbum, click('.ptile >> nth=0'), p => p.waitForTimeout(600)]],
+  ['postkarten-reise-k2-sv', postDBK2('sv'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
+  ['postkarten-reise-k2-es', postDBK2('es'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
   ['einstellungen', rich, [click('[data-a=settings] >> nth=0')]],
   ['einstellungen-unten', rich, [click('[data-a=settings] >> nth=0'), bottom]],
   ['fundstueck', rich, [mockWiki, click('[data-a=tab][data-v=extra]'), click('[data-a=wiki] >> nth=0'), bottom]],

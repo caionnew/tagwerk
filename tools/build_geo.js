@@ -95,7 +95,7 @@ function iberView(){
     Toledo:[-4.0273, 39.8628], Granada:[-3.5986, 37.1773], 'San Sebastián':[-1.9812, 43.3183], Valencia:[-0.3763, 39.4699], Santiago:[-8.5448, 42.8782], Cádiz:[-6.2886, 36.5271],
     // Häfen der spanischen Postkarten (seit 24.115.0)
     Tarragona:[1.2445, 41.1189], 'Peñíscola':[0.4066, 40.3593], 'Jávea':[0.1663, 38.7896], Cartagena:[-0.9864, 37.6057], 'Almería':[-2.4637, 36.834], 'Málaga':[-4.4214, 36.7213],
-    Tarifa:[-5.6045, 36.0143], Baiona:[-8.851, 42.1185], 'A Coruña':[-8.4115, 43.3623], 'Gijón':[-5.6615, 43.5453], Santander:[-3.8044, 43.4623], Bilbao:[-2.935, 43.263], Pasaia:[-1.9216, 43.3247] }).forEach(([n, ll]) => { const p = main(ll); pts[n] = [r1(p[0]), r1(p[1])]; });
+    Huelva:[-6.9447, 37.2614], Tarifa:[-5.6045, 36.0143], Baiona:[-8.851, 42.1185], 'A Coruña':[-8.4115, 43.3623], 'Gijón':[-5.6615, 43.5453], Santander:[-3.8044, 43.4623], Bilbao:[-2.935, 43.263], Pasaia:[-1.9216, 43.3247] }).forEach(([n, ll]) => { const p = main(ll); pts[n] = [r1(p[0]), r1(p[1])]; });
   return { w, h, base:base.join(''), c, pts, frame:`M2 ${r1(h - 2 - bh)}h${r1(bw)}v${r1(bh)}h${r1(-bw)}Z` };
 }
 GEO.iber = iberView();

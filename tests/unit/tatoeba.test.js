@@ -58,3 +58,15 @@ test('Nachschub: nimmt brauchbare Sätze, lässt Tom, Dubletten und Bekanntes we
   assert.deepEqual(tat.map(t => t.target).sort(), ['Hon hade redan lämnat festen när vi kom fram.', 'Regeringen presenterade i går en ny plan för landsbygden.']);
   assert.ok(tat.every(t => t.auto && t.de.startsWith('Übersetzung')));
 });
+test('Immer nur ein Ton: Die Aufnahme beendet die Sprachausgabe und umgekehrt', () => {
+  const a = loadApp({ voices:true });
+  a.run(`globalThis.__log = []; navigator.onLine = true;
+    speechSynthesis.cancel = () => __log.push('cancel'); speechSynthesis.speak = () => __log.push('speak');
+    globalThis.Audio = function(){ this.pause = () => __log.push('pause'); this.play = () => { __log.push('play'); return Promise.resolve(); }; };`);
+  a.run(`speak('Det kostar fyrtio kronor.', 'sv')`);
+  assert.deepEqual(Array.from(a.run('__log.splice(0)')), ['cancel', 'speak']);
+  a.run(`playItem({ target:'Hej.', lang:'sv', tat:{ audio:{ url:'https://audio.tatoeba.org/x.mp3' } } }, 0.9, true)`);
+  assert.deepEqual(Array.from(a.run('__log.splice(0)')), ['cancel', 'play']);
+  a.run(`speak('Hej.', 'sv')`);
+  assert.deepEqual(Array.from(a.run('__log.splice(0)')), ['pause', 'cancel', 'speak']);
+});

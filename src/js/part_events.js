@@ -128,7 +128,7 @@ document.addEventListener('click', e => {
     case 'pickt': {
       const ex = r.queue[r.idx]; const i = Number(b.dataset.i), from = b.getBoundingClientRect();
       ex.picked.push(i); render(); flyFrom(from, `.tiles-ans [data-i="${i}"]`);
-      if (DB.settings.autoplay) { const p = ex.pool.find(x => x.i === i); if (p) speak(p.t, r.lang); }
+      if (DB.settings.autoplay && !r.quiet) { const p = ex.pool.find(x => x.i === i); if (p) speak(p.t, r.lang); }
       break;
     }
     case 'unpick': { const ex = r.queue[r.idx]; const i = Number(b.dataset.i), from = b.getBoundingClientRect(); ex.picked = ex.picked.filter(x => x !== i); render(); flyFrom(from, `.tiles-pool [data-a=pickt][data-i="${i}"]`); break; }
@@ -314,6 +314,7 @@ document.addEventListener('click', e => {
     case 'spotnone': choose('none'); break;
     case 'genuspick': choose(b.dataset.v); break;
     case 'tplay': { const ex = r && r.queue[r.idx]; if (ex && ex.data) speak(ex.data.say, r.lang, Number(b.dataset.rate)); break; }
+    case 'tquiet': if (r) { goQuiet(r); S.focus = true; render(); } break;
     case 'ptab': { const t = b.dataset.t; S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; render(); window.scrollTo(0, 0); break; }
     case 'term': S.pop = { type:'term', k:b.dataset.k, lang:(S.view === 'run' && S.run && S.run.lang) || S.lang }; renderPopup(); break;
     case 'topic': openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); break;

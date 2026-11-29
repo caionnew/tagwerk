@@ -5,11 +5,13 @@ function voiceFor(lang){
   const vs = speechSynthesis.getVoices();
   return vs.find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang)) || null;
 }
+// Jeden laufenden Ton beenden, Aufnahme wie Sprachausgabe
+function stopSound(){ pauseClip(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
 // ev (optional): start(), end(fehler), word(Zeichenposition) für Messung und Mitlesen
 function speak(text, lang, rate, ev){
   if (!canSpeak()) { if (ev) ev.end(true); return; }
   try {
-    speechSynthesis.cancel();
+    stopSound();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = LANG[lang].tts; u.rate = rate || 0.9;
     const v = voiceFor(lang); if (v) u.voice = v;

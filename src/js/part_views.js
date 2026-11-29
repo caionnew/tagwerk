@@ -349,6 +349,7 @@ function viewRun(){
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
       <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && !d.clock ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : d.clock ? 'z. B. 7.45' : 'z. B. 47'}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && !d.clock ? `<span class="unit" aria-hidden="true">${lang === 'sv' ? 'kr' : '€'}</span></div>` : ''}
       ${d.mode !== 'write' && d.clock && !done ? '<p class="vocab mt-12">Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.</p>' : ''}
+      ${d.mode === 'hear' && !done ? '<p class="mt-12"><button type="button" class="link" data-a="tquiet">Ohne Ton</button></p>' : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'trans') {
     const d = ex.data;
@@ -1356,11 +1357,18 @@ function render(){
   document.body.classList.toggle('has-actions', !!$('#app .actionbar'));
   if (S.view === 'tat') { const w = $('#tatWord'); if (w) w.addEventListener('input', ev => { S.tat.word = ev.target.value; }); }
   sizeGap($('#answer'));
-  // Hördiktat: Satz beim Erscheinen einmal abspielen. render() läuft im Klick auf „Weiter“ bzw. „Hördiktat“,
-  // daher erlaubt der Browser den Ton; nach einem Neustart mitten in der Runde bleibt es ggf. still.
+  // Aufgaben, die selbst abspielen (selfPlays): render() läuft im Klick auf „Weiter“, daher erlaubt der Browser den Ton; nach einem
+  // Neustart mitten in der Runde bleibt es ggf. still. Ein noch laufender Ton, etwa die vorgelesene Lösung davor, endet sofort, der neue
+  // kommt nach einer kurzen Pause: So ist klar, welcher Ton zur Aufgabe gehört. Vor anderen Aufgaben läuft die Lösung zu Ende.
   if (S.view === 'run' && S.run && S.run.cur && S.run.cur.intro && S.run.cur.state === 'answer') {
-    const ex = S.run.queue[S.run.idx], run = S.run;
-    if (ex && ex.type === 'dict') setTimeout(() => { if (S.run === run && run.queue[run.idx] === ex && run.cur.state === 'answer') playItem(itemById(ex.id), 0.9, true); }, 300);
+    const ex = S.run.queue[S.run.idx], run = S.run, how = selfPlays(run, ex);
+    if (how) {
+      stopSound();
+      setTimeout(() => {
+        if (S.run !== run || run.queue[run.idx] !== ex || run.cur.state !== 'answer' || selfPlays(run, ex) !== how) return;
+        if (how === 'item') playItem(itemById(ex.id), 0.9, true); else speak(ex.data.say, run.lang, 0.9);
+      }, 400);
+    }
   }
   if (S.run && S.run.cur) { S.run.cur.enter = false; S.run.cur.intro = false; }
   const cs = $('#calscroll');

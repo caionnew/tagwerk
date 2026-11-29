@@ -15,11 +15,18 @@ const NUM_EQUIV = {
   sv:{ noll:0, två:2, tre:3, fyra:4, fem:5, sex:6, sju:7, åtta:8, nio:9, tio:10, elva:11, tolv:12, tretton:13, fjorton:14, femton:15, sexton:16, sjutton:17, arton:18, nitton:19, tjugo:20 },
   es:{ cero:0, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12, trece:13, catorce:14, quince:15, dieciséis:16, diecisiete:17, dieciocho:18, diecinueve:19, veinte:20 }
 };
+// Mutter und Vater: mor und mamma, far und pappa, madre und mamá, padre und papá gelten gleich (padres bleibt Eltern).
+const KIN_EQUIV = { sv:{ mor:'mamma', mors:'mammas', far:'pappa', fars:'pappas' }, es:{ madre:'mamá', padre:'papá' } };
+// spazieren gehen: ta oder gå en promenad (auch på promenad) gilt wie promenera, in jeder Zeit. Dazwischen höchstens zwei Wörter
+// (tar vi, tar aldrig, tog han ofta). Steht ein Satzadverb erst hinter „en promenad“, bleibt der Satz, wie er ist: Das ist die falsche Stellung.
+const PROMENERA = { tar:'promenerar', går:'promenerar', tog:'promenerade', gick:'promenerade', tagit:'promenerat', gått:'promenerat', ta:'promenera', gå:'promenera' };
 function equiv(t, lang){
-  let x = t.split(' ').map(w => (NUM_EQUIV[lang] && w in NUM_EQUIV[lang] ? String(NUM_EQUIV[lang][w]) : w)).join(' ');
+  const N = NUM_EQUIV[lang] || {}, K = KIN_EQUIV[lang] || {}, own = (o, w) => Object.prototype.hasOwnProperty.call(o, w);
+  let x = t.split(' ').map(w => (own(N, w) ? String(N[w]) : own(K, w) ? K[w] : w)).join(' ');
   if (lang === 'sv') {
     x = x.replace(/\barbet(a|ar|ade|at)\b/g, 'jobb$1').replace(/\b(m|d|s)ej\b/g, '$1ig').replace(/\bmail(et|en|a|ar|ade|at)?\b/g, 'mejl$1')
-      .replace(/\bsen dess\b/g, 'sedan dess').replace(/\b(för \S+ \S+) sen\b/g, '$1 sedan').replace(/^sen /, 'sedan ');
+      .replace(/\bsen dess\b/g, 'sedan dess').replace(/\b(för \S+ \S+) sen\b/g, '$1 sedan').replace(/^sen /, 'sedan ')
+      .replace(/\b(tar|går|tog|gick|tagit|gått|ta|gå)((?: \S+){0,2}?) (?:en|på) promenad\b(?! (?:inte|aldrig|alltid|ofta|sällan|redan|också|bara|nog|gärna|kanske|ju|väl)\b)/g, (m, v, mid) => PROMENERA[v] + mid);
   }
   // „wohl“, „wahrscheinlich“: seguramente gilt wie probablemente
   if (lang === 'es') x = x.replace(/\bseguramente\b/g, 'probablemente');
@@ -33,9 +40,14 @@ const OWN_WORDS = { sv:[
   ['\\bmig\\b', '\\bmej\\b', 'mej'], ['\\bdig\\b', '\\bdej\\b', 'dej'], ['\\bsig\\b', '\\bsej\\b', 'sej'],
   ['\\bmejl(?=(?:et|en|a|ar|ade|at)?\\b)', '\\bmail', 'mail'],
   // „Kleider“ heißt auch Kleidung: Wer kläder schreibt, sieht die Lösung mit kläder (de billiga kläderna)
-  ['\\bklänningar(?=(?:na)?\\b)', '\\bkläder', 'kläder']
+  ['\\bklänningar(?=(?:na)?\\b)', '\\bkläder', 'kläder'],
+  ['\\bmamma(?=s?\\b)', '\\bmors?\\b', 'mor'], ['\\bmor(?=s?\\b)', '\\bmammas?\\b', 'mamma'],
+  ['\\bpappa(?=s?\\b)', '\\bfars?\\b', 'far'], ['\\bfar(?=s?\\b)', '\\bpappas?\\b', 'pappa']
 ], es:[
-  ['\\bprobablemente\\b', '\\bseguramente\\b', 'seguramente']
+  ['\\bprobablemente\\b', '\\bseguramente\\b', 'seguramente'],
+  // ohne u-Flag: Wortgrenzen um á von Hand
+  ['(?<![a-záéíóúñü])mamá(?![a-záéíóúñü])', '(?<![a-záéíóúñü])madre(?![a-záéíóúñü])', 'madre'], ['(?<![a-záéíóúñü])madre(?![a-záéíóúñü])', '(?<![a-záéíóúñü])mamá(?![a-záéíóúñü])', 'mamá'],
+  ['(?<![a-záéíóúñü])papá(?![a-záéíóúñü])', '(?<![a-záéíóúñü])padre(?![a-záéíóúñü])', 'padre'], ['(?<![a-záéíóúñü])padre(?![a-záéíóúñü])', '(?<![a-záéíóúñü])papá(?![a-záéíóúñü])', 'papá']
 ] };
 function ownWords(lang, input, text){
   let out = String(text);
@@ -496,8 +508,21 @@ function answered(r, c){
   c.took = Math.min(120, Math.max(0, Math.round((Date.now() - (r.shownAt || Date.now())) / 1000)));
   if (r.kind === 'daily') persistRun();
 }
+// Spielt die Aufgabe beim Erscheinen selbst ab? Das Hördiktat immer (man hat es gewählt). Uhrzeit und Preis hören nur bei „Lösung
+// vorlesen“: Dann spricht die App ohnehin nach jedem Prüfen, und das Abspielen macht es nicht lauter. Nach „Ohne Ton“ nie.
+function selfPlays(r, ex){
+  if (!r || !ex) return '';
+  if (ex.type === 'dict') return 'item';
+  return ex.type === 'gen' && ex.data && ex.data.kind === 'time' && ex.data.mode === 'hear' && DB.settings.autoplay && !r.quiet ? 'say' : '';
+}
+// „Ohne Ton“ (unterwegs, ohne Kopfhörer): diese Aufgabe als Lesevariante, für den Rest der Runde keine Hörvarianten und kein Vorlesen
+function goQuiet(r){
+  r.quiet = true; stopSound();
+  const ex = r.queue[r.idx]; if (ex && ex.type === 'gen') timeQuiet(ex.data);
+  persistRun();
+}
 function autoSpeak(r, ex){
-  if (!DB.settings.autoplay || ex.type === 'dict') return;
+  if (!DB.settings.autoplay || r.quiet || ex.type === 'dict') return;
   // Vorlesen, was als Lösung dasteht: immer der ganze Satz, nie nur die Lücke (vorher bei „fast richtig“ in Lückenaufgaben)
   const sol = solShown(r.lang, ex, r.cur || {}), item = ex.id ? itemById(ex.id) : null;
   if (item && sol === item.target) playItem(item); else speak(sol, r.lang);

@@ -84,6 +84,8 @@ const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = a
 const swapOpen = [click('[data-a=tab][data-v=extra]'), click('[data-a=forms]'), click('[data-a=gengo][data-g=det_es]')];
 // Ein offenes Tagwerk mit einem bestimmten Satz der Satzbank, gefunden über den Zielsatz: die Fälle aus den Screenshots vom 25.11.
 const runDB = (lang, type, target) => () => { const db = richDB(lang), id = `${lang}:${hash(target)}`; db.run = { date:TODAY, lang, queue:[{ type, id }, { type:'cloze', id }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Preis hören im Tagwerk (mit „Ohne Ton“), danach die Lesevariante
+const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kronor.'; db.run = { date:TODAY, lang:'sv', queue:[{ type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say, num:47, answers:['47'], full:say, note:'', label:'Hör zu und schreib den Preis als Zahl', trap:'zahl' } }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
@@ -111,6 +113,8 @@ const SCENES = [
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],
   ['uebersetzung-falsch', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [mockLT, click('[data-a=daily]'), answer('La sesión se puso tenso cuando surgió el tema de los sueldos'), click('[data-a=ltfree]'), p => p.waitForSelector('#fb a[href="https://languagetool.org"]')]],
   ['uebersetzung-teil-richtig', runDB('es', 'free', 'Después de la mudanza, los libros siguen en las cajas.'), [click('[data-a=daily]'), answer('Después de la mudanza los libros todavía quedan en las cajas')]],
+  ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
+  ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],
   ['nomen-tauschen-falsch', () => richDB('es'), [...swapOpen, swapNaive]],
   ['rundenende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll]],

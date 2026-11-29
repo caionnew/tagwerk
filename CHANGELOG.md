@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.117.0
+**Uhrzeit und Preis hören: spielt von selbst, geht auch ohne Ton. Drei richtige Antworten galten als falsch.**
+- **Von selbst abspielen,** wenn „Lösung nach dem Prüfen vorlesen“ an ist: Dann spricht die App ohnehin nach jedem Prüfen, und die Hörvariante wird nicht lauter als der Rest. Ist es aus, bleibt es still bis zum Antippen, wie bisher.
+- **„Ohne Ton“** unter dem Eingabefeld, für unterwegs: Die Aufgabe wird zur Lesevariante mit derselben Zahl, ohne Fehler. Für den Rest dieses Tagwerks gibt es keine Hörvarianten und kein Vorlesen mehr, auch nach einem Neustart der App. Das nächste Tagwerk beginnt wieder mit Ton: Unterwegs ist eine Lage, keine Vorliebe. Ob gerade Ton geht, verrät der Browser nicht (weder stumm noch Kopfhörer).
+- **Ein Ton zur Zeit:** Spielt die nächste Aufgabe selbst ab (Hörvariante, Hördiktat), endet die noch laufende vorgelesene Lösung beim Tipp auf „Weiter“ sofort, der neue Ton kommt nach 0,4 s. So ist klar, welcher Ton zur Aufgabe gehört. Vor anderen Aufgaben läuft die Lösung zu Ende. Tatoeba-Aufnahme und Computerstimme beendeten sich bisher nicht gegenseitig; im Hördiktat lief dann beides übereinander.
+- **ta oder gå en promenad = promenera,** in jeder Zeit: „Jag tar aldrig en promenad i skogen“ und „Efter maten promenerar vi“ galten als falsch. Die Stellung von „aldrig“ bleibt geprüft (falsch bleibt „tar en promenad aldrig“).
+- **Mutter und Vater:** mor und mamma, far und pappa gelten überall gleich, im Spanischen madre und mamá, padre und papá (padres bleibt „Eltern“). „Anna ringer sin mor“ galt als falsch. Die Lösung zeigt dann dein Wort.
+- **„Den här filmen har jag redan sett“** für „Den Film habe ich schon gesehen“, dazu „Filmen har jag redan sett“.
+- **Tests:** Abspielen je nach Einstellung, Stille sofort bei „Weiter“, „Ohne Ton“ für die ganze Runde und über einen Neustart, kein Vorlesen danach; promenera in allen Zeiten mit falscher Adverbstellung als Gegenprobe, Verwandtschaftswörter in beide Richtungen, Aufnahme und Vorlesen stoppen einander.
+
 ## 24.116.0
 **Postkarten: Feinschliff.**
 - **Ohne „Auf Deutsch“.** Jedes Wort der Karte lässt sich antippen; die ganze Übersetzung daneben verführte zum Mitlesen statt zum Lesen. Der Satz zum Mitnehmen behält seine Übersetzung.

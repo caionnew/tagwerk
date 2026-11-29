@@ -138,13 +138,16 @@ async function languageTool(text, lang){
 }
 const offlineMsg = 'Keine Verbindung. Das hier braucht Internet, alles andere geht auch offline.';
 let audioEl = null;
+// Immer nur ein Ton: Aufnahme und Sprachausgabe beenden sich gegenseitig. Vorher lief z. B. die vorgelesene Lösung
+// der letzten Aufgabe weiter, während das Hördiktat schon die Aufnahme des nächsten Satzes spielte.
+function pauseClip(){ if (audioEl) { try { audioEl.pause(); } catch (e) {} } }
 // auto: von der App selbst gestartet (Hördiktat). Verweigert der Browser das ohne Antippen, bleibt es still.
 function playItem(item, rate, auto){ playItemEv(item, rate, null, auto); }
 // ev (optional, siehe speak): start('native' oder 'tts'), end(fehler), word(Zeichenposition, nur beim Vorlesen)
 function playItemEv(item, rate, ev, auto){
   if (item && item.tat && item.tat.audio && !item.tat.audio.blocked && navigator.onLine !== false) {
     try {
-      if (audioEl) audioEl.pause();
+      stopSound();
       const el = audioEl = new Audio(item.tat.audio.url);
       el.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
       if (ev) { el.onplaying = () => ev.start('native'); el.onended = () => ev.end(false); }

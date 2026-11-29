@@ -344,6 +344,12 @@ function genTime(lang, only){
   if (dir === 'write') return { kind:'time', mode:'write', num:n, cur, answers:variants.concat(variants.map(x => `${x} ${cur}`)), full:say, note:lang === 'es' && n >= 31 ? 'Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.' : lang === 'sv' && n > 20 ? 'Zusammengeschrieben, Zehner zuerst: fyrtiosju.' : '', label:'Schreib den Preis in Worten', trap:'zahl' };
   return { kind:'time', mode:dir, say, num:n, answers:[String(n)], full:say, note:'', label:dir === 'hear' ? 'Hör zu und schreib den Preis als Zahl' : 'Schreib den Preis als Zahl', trap:'zahl' };
 }
+// „Ohne Ton“: aus der Hörvariante wird die Lesevariante mit derselben Uhrzeit oder Zahl
+function timeQuiet(d){
+  if (!d || d.kind !== 'time' || d.mode !== 'hear') return d;
+  d.mode = 'read'; d.label = d.clock ? 'Schreib die Uhrzeit als Zahl' : 'Schreib den Preis als Zahl';
+  return d;
+}
 // Uhrzeit-Eingabe tolerant prüfen: 7:45, 7.45, 7,45, „7 45“, 7h45 und 745 oder 0745 ohne Trennzeichen sind gleich.
 // Die Zifferntastatur auf dem Handy hat oft keinen Doppelpunkt, darum zählt jedes übliche Trennzeichen.
 function timeMatches(input, h, m){

@@ -109,3 +109,43 @@ test('Übersetzen: betontes Subjektpronomen im Spanischen ist richtig, wenn der 
   assert.equal(res('Quiero que tú vengas.', [q.target], 'es', judgeOpts({ type:'free', id:q.id })), 'ok');
   assert.equal(res('Quiero que tú vengas.', [q.target], 'es'), 'bad', 'ohne deutschen Satz (Diktat) nicht');
 });
+test('Mutter, Vater: mor und mamma, far und pappa, madre und mamá gelten gleich; die Lösung steht in deinem Wort', () => {
+  const ownWords = app.get('ownWords');
+  const cases = [
+    ['Anna ringer sin mor.', 'Anna ringer sin mamma.', 'sv', true],
+    ['Anna ringer till sin mor.', 'Anna ringer till sin mamma.', 'sv', true],
+    ['Min far jobbar i Malmö.', 'Min pappa jobbar i Malmö.', 'sv', true],
+    ['Det är min mors bil.', 'Det är min mammas bil.', 'sv', true],
+    ['Anna ringer hennes mor.', 'Anna ringer sin mamma.', 'sv', false],
+    ['Le regalo flores a mi madre.', 'Le regalo flores a mi mamá.', 'es', true],
+    ['A mi padre no le gusta el fútbol.', 'A mi papá no le gusta el fútbol.', 'es', true],
+    ['Mis papás viven en Sevilla.', 'Mis padres viven en Sevilla.', 'es', false]
+  ];
+  for (const [input, answer, lang, ok] of cases) assert.equal(res(input, [answer], lang) === 'ok', ok, input);
+  assert.equal(ownWords('sv', 'Anna ringer hennes mor', 'Anna ringer sin mamma.'), 'Anna ringer sin mor.');
+  assert.equal(ownWords('sv', 'Mammas bil', 'Det är min mors bil.'), 'Det är min mammas bil.');
+  assert.equal(ownWords('es', 'a mi mamá', 'He comprado este libro para mi madre.'), 'He comprado este libro para mi mamá.');
+  assert.equal(ownWords('es', 'mi padre', 'Mamá y papá.'), 'Mamá y padre.');
+});
+test('spazieren gehen: ta oder gå en promenad gilt wie promenera, in jeder Zeit; Stellung von Verb und „aldrig“ bleibt geprüft', () => {
+  const it = BANK.sv.find(i => i.target === 'Efter maten tar vi en promenad.'), A = [it.target].concat(it.alts);
+  const cases = [
+    ['Efter maten promenerar vi', A, true],
+    ['Vi promenerar efter maten.', A, true],
+    ['Efter maten vi promenerar', A, false],
+    ['Jag tar aldrig en promenad i skogen', ['Jag promenerar aldrig i skogen.'], true],
+    ['Jag går aldrig på promenad i skogen.', ['Jag promenerar aldrig i skogen.'], true],
+    ['Jag tar en promenad aldrig i skogen', ['Jag promenerar aldrig i skogen.'], false],
+    ['att jag aldrig tar en promenad i skogen', ['att jag aldrig promenerar i skogen'], true],
+    ['att jag tar aldrig en promenad i skogen', ['att jag aldrig promenerar i skogen'], false],
+    ['I går tog vi en promenad.', ['I går promenerade vi.'], true],
+    ['Vi har gått en promenad.', ['Vi har promenerat.'], true],
+    ['Vi tar en promenad om det inte regnar.', ['Vi promenerar om det inte regnar.'], true]
+  ];
+  for (const [input, answers, ok] of cases) assert.equal(res(input, answers, 'sv') === 'ok', ok, input);
+});
+test('Satzbank: „Den här filmen“ für „Den Film“ (Fall aus dem Screenshot)', () => {
+  const it = BANK.sv.find(i => i.target === 'Den filmen har jag redan sett.');
+  assert.equal(res('Den här filmen har jag redan sett', [it.target].concat(it.alts), 'sv'), 'ok');
+  assert.equal(res('Den här filmen jag har redan sett', [it.target].concat(it.alts), 'sv') === 'ok', false);
+});

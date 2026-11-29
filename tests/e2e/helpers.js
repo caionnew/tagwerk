@@ -144,11 +144,13 @@ function speechWav(file, parts, gain = 0.4){
 }
 // Chromium mit vorgetäuschtem Mikrofon, das die WAV-Datei einmal abspielt
 const fakeMicArgs = wav => ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${wav}%noloop`];
-// Jeder Test schlägt fehl, wenn die Seite einen JavaScript-Fehler wirft. Bilder der Postkarten kommen nie aus dem Netz (auch nicht
-// über den Service Worker): ohne Antwort wie offline, Tests mit Bild setzen eine eigene Route, die vorgeht.
+// Jeder Test schlägt fehl, wenn die Seite einen JavaScript-Fehler wirft. Bilder der Postkarten kommen in Chromium nie aus dem Netz
+// (auch nicht über den Service Worker): ohne Antwort wie offline. In Firefox nicht: Dort sieht route() die Anfragen des Service
+// Workers nicht, und eine Route im Kontext leitet das Neuladen am Service Worker vorbei (Offline-Start schlug so fehl, CI am 29.11.).
+// Tests mit Bild setzen eine eigene Route und schalten den Service Worker ab (postkarten.spec.js).
 const test = base.test.extend({
-  page:async ({ page }, use) => {
-    await page.context().route('https://upload.wikimedia.org/**', r => r.abort());
+  page:async ({ page, browserName }, use) => {
+    if (browserName === 'chromium') await page.context().route('https://upload.wikimedia.org/**', r => r.abort());
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await use(page);

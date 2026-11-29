@@ -1,6 +1,7 @@
 // Postkarten: Ankunft am Ende des Tagwerks (Lucia am 13. Dezember), umdrehen, auf Deutsch, Satz ins Tagwerk, Album und Reise.
-// Bilder von upload.wikimedia.org werden abgefangen (auch die Anfragen des Service Workers, darum context.route).
+// Bilder von upload.wikimedia.org werden abgefangen. Ohne Service Worker, weil Firefox dessen Anfragen nicht an route() gibt.
 const { test, expect, APP, seed, richDB, freshDB, answerWrong, stored } = require('./helpers');
+test.use({ serviceWorkers:'block' });
 const PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640"><rect width="960" height="640" fill="#7a8fa6"/></svg>';
 const pics = (ctx, ok = true) => ctx.route('https://upload.wikimedia.org/**', r => ok ? r.fulfill({ status:200, headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:PIC }) : r.abort());
 async function daily(page){
@@ -102,4 +103,19 @@ test('Keine Karte im Sommer, kein Album ohne Karten', async ({ page, context }) 
   await expect(page.locator('.ppost')).toHaveCount(0);
   await page.waitForTimeout(300);
   expect((await stored(page)).post.es).toEqual({ n:1, got:[], t:'2027-06-15' });
+});
+
+test('Bild verschiebt nichts: Karte vor und nach dem Laden gleich hoch, auch bei einem Hochformat', async ({ page, context }) => {
+  const tall = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1200"><rect width="600" height="1200" fill="#7a8fa6"/></svg>';
+  let release; const gate = new Promise(r => { release = r; });
+  await context.route('https://upload.wikimedia.org/**', async r => { await gate; await r.fulfill({ status:200, headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:tall }); });
+  await page.clock.setFixedTime(new Date('2026-12-13T18:00:00'));
+  await seed(page, luciaDB());
+  await page.goto(APP);
+  await daily(page);
+  const size = () => page.evaluate(() => [document.querySelector('.ppost .pin').offsetHeight, document.querySelector('.ppost .pex').offsetTop]);
+  const before = await size();
+  release();
+  await expect(page.locator('.ppost .pimg')).toHaveClass(/on/);
+  expect(await size()).toEqual(before);
 });

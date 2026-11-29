@@ -35,7 +35,7 @@ npm install                 # Entwicklungswerkzeuge (Playwright, ESLint, Kartenw
 npm run build               # → dist/
 npm test                    # Einheitstests samt ESLint-Prüfung, ohne Browser (559 Tests)
 npx playwright install chromium
-npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server (123 Tests)
+npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server (124 Tests)
 npm run serve               # lokal unter http://localhost:8080 ansehen
 npm run sicht -- --vs origin/main   # Bildschirmfotos aller Ansichten, vorher/nachher
 npm run sicht -- --niveau fort      # dieselben Ansichten mit Niveau „Fortgeschritten“

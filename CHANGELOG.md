@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.114.1
+**Postkarte verrutscht nicht mehr beim Laden des Bildes; Browser-Tests in Firefox wieder grün.**
+- **Vorder- und Rückseite gleich groß.** Das Gemälde lag bisher im Fluss und durfte bis 64 % der Bildschirmhöhe hoch werden: Kam es nach dem Rundenende an, wuchs die Karte von 350 auf 575 px, und alles darunter rutschte nach unten, auch ein gerade aufgeklapptes Thema. Jetzt passt sich das Bild in die Fläche der Rückseite ein. So fiel in Firefox „Tagwerk-Ende: Themen der Runde“ durch (dort luden in der CI die echten Bilder).
+- **Tests:** In Firefox gibt `route()` die Anfragen des Service Workers nicht weiter, und eine Route im Kontext leitet das Neuladen am Service Worker vorbei; daran scheiterten der Offline-Start und „Ohne Bild“. Bilder werden darum nur in Chromium für alle Tests abgefangen; die Postkarten-Tests laufen ohne Service Worker. Neu: Die Karte ist vor und nach dem Laden eines Hochformats gleich hoch (schlug mit 24.114.0 fehl).
+
 ## 24.114.0
 **Postkarten: Elin schreibt aus Schweden, Marta aus Spanien.**
 - **Ab und zu Post am Ende des Tagwerks,** unabhängig davon, wie die Runde lief, ohne erkennbares Muster. Nie vor dem vierten Tagwerk nach einer Karte, danach jeden Tag mit derselben Wahrscheinlichkeit; die ist je Abstand anders (mal schreibt sie bald wieder, mal wochenlang nicht). Im Schnitt nach 13 Tagwerken, Median 9, 30 und mehr in 7,5 % der Abstände, ohne Obergrenze; Pausen zählen nicht. Feste wie Lucia, Heiligabend, Silvester oder Dreikönig kommen am Tag, wenn an dem Tag ein Tagwerk gemacht wird. Bei täglichem Üben um 28 Karten im Jahr, sobald es für jede Jahreszeit Karten gibt.

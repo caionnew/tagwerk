@@ -1306,3 +1306,66 @@ button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4
 .rk-links .link{ padding:6px 0; }
 .rkbox{ padding:2px 16px; }
 .tdots .d-off{ background:transparent; box-shadow:inset 0 0 0 2px var(--bad); }
+/* Postkarten (seit 24.114.0): Papier bleibt auch dunkel hell, die Karte ist ein Gegenstand. Rückseite zuerst (Text, Marke, Stempel),
+   umgedreht das Bild. Beide Seiten im selben Rasterfeld: Die Karte ist so hoch wie die längere Seite. */
+.ppost{ margin:4px 0 10px; }
+body[data-lang="sv"] .pcard, body[data-lang="sv"] .ptimg{ --pacc:#1D5689; --ptint:#E4EDF6; }
+body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptint:#FAEFD7; }
+.pcard{ --paper:#F8F4EA; --pink:#2A2622; perspective:1400px; margin:8px 4px 12px; transform:rotate(var(--tilt, 0deg)); }
+:root[data-theme="dark"] .pcard{ --paper:#E9E3D6; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pcard{ --paper:#E9E3D6; } }
+.pcard .pin{ display:grid; transform-style:preserve-3d; }
+.pcard .pin > div{ grid-area:1 / 1; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--paper); color:var(--pink); border-radius:var(--r-mark); box-shadow:0 1px 2px rgba(0,0,0,.14), 0 8px 22px rgba(0,0,0,.10); }
+.pcard.flipped .pin{ transform:rotateY(180deg); }
+.pcard.turn-f .pin{ animation:pTurnF .6s var(--ease); }
+.pcard.turn-b .pin{ animation:pTurnB .6s var(--ease); }
+@keyframes pTurnF{ from{ transform:rotateY(0); } to{ transform:rotateY(180deg); } }
+@keyframes pTurnB{ from{ transform:rotateY(180deg); } to{ transform:rotateY(0); } }
+.pcard.arrive{ animation:pArrive .75s var(--ease-spring) .6s both; }
+@keyframes pArrive{ from{ opacity:0; transform:translateY(36px) rotate(calc(var(--tilt, 0deg) - 7deg)); } to{ opacity:1; transform:rotate(var(--tilt, 0deg)); } }
+.pcard .pf{ transform:rotateY(180deg); display:flex; padding:10px; }
+.pmat{ flex:1; position:relative; display:flex; align-items:center; justify-content:center; min-height:200px; }
+.pimg{ display:block; max-width:100%; max-height:64vh; opacity:0; transition:opacity .5s var(--ease); box-shadow:0 0 0 1px rgba(0,0,0,.08); }
+.pimg.on{ opacity:1; }
+.pnone{ display:none; }
+.noimg .pimg{ display:none; }
+.noimg .pnone{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-family:var(--serif); font-size:var(--fs-8); color:var(--pacc); }
+.pnone .pmo{ width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
+.pb{ padding:14px 16px 10px; }
+.pcorner{ float:right; position:relative; width:112px; margin:0 0 4px 12px; display:flex; flex-direction:column; align-items:flex-end; }
+.pstamp{ width:54px; height:64px; display:block; transform:rotate(2deg); filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
+.pst-p{ fill:var(--ptint, #FFFDF8); }
+.pst-f{ fill:none; stroke:var(--pacc); stroke-width:1; opacity:.45; }
+.pst-m{ fill:none; stroke:var(--pacc); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.pst-t{ fill:var(--pacc); letter-spacing:.08em; font-family:var(--sans); font-weight:var(--fw-semibold); }
+.pmark{ position:absolute; top:28px; right:30px; width:96px; height:56px; transform:rotate(-13deg); fill:none; stroke:rgba(42,38,34,.55); stroke-width:1.2; }
+.pmark text{ fill:rgba(42,38,34,.62); stroke:none; font-family:var(--sans); font-weight:var(--fw-semibold); letter-spacing:.06em; }
+.pmark .pmw{ stroke-linecap:round; }
+.pto{ display:block; width:100%; margin-top:24px; padding:0 2px 3px; border-bottom:1px solid rgba(42,38,34,.28); font-family:var(--serif); font-style:italic; font-size:var(--fs-5); }
+.ptext{ margin:0; font-family:var(--serif); font-style:italic; font-size:var(--fs-6); line-height:1.5; }
+.psign{ margin:6px 0 0; text-align:right; font-family:var(--serif); font-style:italic; font-size:var(--fs-6); }
+.pcred{ clear:both; margin:10px 0 0; padding-top:6px; border-top:1px solid rgba(42,38,34,.14); font-size:var(--fs-1); color:rgba(42,38,34,.62); }
+.pctl{ display:flex; align-items:center; gap:10px; margin:4px 4px 0; }
+.pflip{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); display:grid; place-items:center; padding:0; }
+.pde{ margin:10px 4px 0; font-size:var(--fs-5); color:var(--muted); }
+.pex{ margin:14px 4px 0; }
+.pex-s{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.pex-s .wordrow{ font-family:var(--serif); font-size:var(--fs-7); color:var(--accent-ink); }
+.pex-g{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px; }
+.postpop{ max-height:calc(100vh - 24px); overflow:auto; }
+.postpop .pcard{ margin:4px 2px 10px; }
+.palbum{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px 16px; margin:16px 4px 8px; }
+.ptile{ border:0; background:none; padding:0; text-align:left; color:var(--ink); }
+.ptimg{ --paper:#F8F4EA; position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:4 / 3; padding:7px; background:var(--paper); border-radius:var(--r-mark); transform:rotate(var(--tilt, 0deg)); box-shadow:0 1px 2px rgba(0,0,0,.14), 0 6px 16px rgba(0,0,0,.10); }
+.ptimg .pimg{ max-height:100%; object-fit:contain; }
+.ptimg::before, .ptimg::after{ content:''; position:absolute; width:16px; height:16px; }
+.ptimg::before{ left:-3px; top:-3px; background:linear-gradient(135deg, rgba(42,38,34,.78) 50%, transparent 50%); }
+.ptimg::after{ right:-3px; bottom:-3px; background:linear-gradient(-45deg, rgba(42,38,34,.78) 50%, transparent 50%); }
+.ptimg.noimg .pnone{ font-size:var(--fs-4); }
+.ptimg .pnone .pmo{ width:36px; height:36px; }
+.ptcap{ display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-top:10px; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
+.ptd{ color:var(--muted); font-weight:var(--fw-regular); white-space:nowrap; }
+.pmaps .map{ max-width:420px; margin:16px auto 6px; }
+.pmap .proute{ fill:none; stroke:var(--accent); stroke-width:1.6; stroke-dasharray:3 3; stroke-linecap:round; }
+.pmap .pcur{ fill:var(--accent); stroke:var(--surface); stroke-width:1.5; }
+@media (prefers-reduced-motion: reduce){ .pcard.arrive, .pcard.turn-f .pin, .pcard.turn-b .pin{ animation:none; } }

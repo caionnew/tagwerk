@@ -213,7 +213,7 @@ function viewExtra(){
   <h2 class="grp">Grammatik</h2>
   <div class="rows">${row('pickTopic', 'Thema üben', '10 Aufgaben zu einem Thema')}${row('forms', 'Grammatik-Training', `Endlos neue Aufgaben, ${genIds(lang).length} Bereiche`)}${g('spot', 'Fehler finden', 'Richtig oder falsch?', 'spot')}${g('trans', 'Umbauen', 'Sätze umformen, ganz ohne Deutsch', 'trans')}</div>
   <h2 class="grp">Lesen und Hören</h2>
-  <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein ausgezeichneter Artikel'), '')}</div>
+  <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein ausgezeichneter Artikel'), '')}${postGot(lang).length ? row('ref', 'Postkarten', `${plural(postGot(lang).length, 'Karte', 'Karten')} von ${POST[lang].from}`, ' data-r="post"', 'post') : ''}</div>
   <h2 class="grp">Hören und Sprechen</h2>
   <div class="rows">${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : 'Hören und aufschreiben', off)}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören, ohne Antippen', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
   <h2 class="grp">Schreiben und Sammeln</h2>
@@ -896,6 +896,7 @@ function viewRunDone(){
     ${r.ended && r.kind === 'extraNew' && r.leftNew ? `<p class="hint mt0">${plural(r.leftNew, 'neuer Satz bleibt', 'neue Sätze bleiben')} für später.</p>` : ''}
     ${strip}
     ${mileHtml(r)}
+    ${postDoneHtml(r)}
     ${kpis}${span}
     ${sk}${tomorrow}
     ${monthHtml(r.month)}
@@ -1254,6 +1255,7 @@ function popupHtml(){
   const P = S.pop; if (!P) return '';
   if (P.type === 'topic') return topicSheetHtml(P);
   if (P.type === 'term') return termSheetHtml(P);
+  if (P.type === 'post') return postSheetHtml(P);
   const e = P.entry;
   let body;
   const exs = examplesFor(P.lang, P.w);

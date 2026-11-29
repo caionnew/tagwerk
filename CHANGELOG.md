@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.114.0
+**Postkarten: Elin schreibt aus Schweden, Marta aus Spanien.**
+- **Ab und zu Post am Ende des Tagwerks,** unabhängig davon, wie die Runde lief, ohne erkennbares Muster. Nie vor dem vierten Tagwerk nach einer Karte, danach jeden Tag mit derselben Wahrscheinlichkeit; die ist je Abstand anders (mal schreibt sie bald wieder, mal wochenlang nicht). Im Schnitt nach 13 Tagwerken, Median 9, 30 und mehr in 7,5 % der Abstände, ohne Obergrenze; Pausen zählen nicht. Feste wie Lucia, Heiligabend, Silvester oder Dreikönig kommen am Tag, wenn an dem Tag ein Tagwerk gemacht wird. Bei täglichem Üben um 28 Karten im Jahr, sobald es für jede Jahreszeit Karten gibt.
+- **Die Karte:** hinten Text in der Zielsprache (50 bis 70 Wörter) mit Briefmarke, Poststempel mit Ort und Datum, Unterschrift und Bildangabe; Wörter antippbar, Vorlesen, „Auf Deutsch“. Umdrehen zeigt vorn ein gemeinfreies Gemälde von Wikimedia Commons. Darunter ein Satz aus der Karte mit „Ins Tagwerk“.
+- **Album** unter Üben, „Lesen und Hören“, sobald die erste Karte da ist: Karten mit Fotoecken, neueste zuerst, Antippen öffnet die Karte; Reiter „Reise“ mit den Orten auf der Karte, verbunden in der Reihenfolge der Ankunft.
+- **Bilder offline:** einmal geladen, bleiben sie im Service Worker (eigener Cache, übersteht Updates). Ohne Netz und noch nicht geladen stehen Ort und Motiv da.
+- **Für den Anfang** je 10 Karten von November bis Februar.
+- **Gespeichert** wird `post` je Sprache (Zähler und angekommene Karten); ältere Stände und Backups bleiben lesbar.
+- **Tests:** Rhythmus über 400 000 Tage gegen die exakte Verteilung, unabhängige Abstände (Rangkorrelation), Wochentage (χ²), Pausen, erste Karte, Feste, Zeiträume über Neujahr und um Ostern, ein ganzer Winter, Daten (Länge, Satz im Text, Bildpfad per MD5), Karte, Album, Reise; im Browser Ankunft an Lucia, Umdrehen, Deutsch, Übernehmen, Album, Blatt mit Rückweg, Bild ohne Netz, Sommer ohne Karte.
+
 ## 24.113.1
 **Stimmt der geprüfte Teil, zählt ein Fehler daneben nicht beim Thema.**
 - **Statistik passt zur Rückmeldung.** „Nach dem Umzug sind die Bücher immer noch in den Kartons“ mit „… todavía quedan en las cajas“: „cajas“ (Falsche Freunde) stimmt, die Rückmeldung sagt „Der knifflige Teil stimmt“. Gebucht wurde der Fehler trotzdem bei „Falsche Freunde“, weil „están“ ein Funktionswort ist und der Fehler darum als Grammatik galt. Jetzt zählt er wie bei der richtig gesetzten Stellung (seit 24.34.1) außerhalb des Themas, am Rundenende als „Fehler außerhalb des Themas“. Gilt ebenso für „Die Zeitform stimmt“ und „Die Anpassung stimmt“ bei erzeugten Aufgaben. Ältere Tage bleiben, wie sie gebucht sind.

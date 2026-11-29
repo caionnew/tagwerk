@@ -125,6 +125,7 @@ function viewRef(){
     return backBar('Grammatik kurz erklärt', back) + `<div class="rows">${TRAPS[lang].map(tr => `<button type="button" class="row" data-a="topic" data-t="${tr.id}"><span class="txt"><span class="rt">${esc(tr.label)}</span><span class="rd">${esc(tr.short.length > 90 ? tr.short.slice(0, 88).replace(/\s\S*$/, '') + ' …' : tr.short)}</span></span></button>`).join('')}</div>`;
   }
   if (kind === 'kultur') return viewKultur(back);
+  if (kind === 'post') return viewPost(back);
   if (kind === 'terms') {
     return backBar('Grammatik-Begriffe', back) + `<div class="rows">${termsFor(lang).sort((a, b) => a.t.localeCompare(b.t, 'de')).map(t => `<button type="button" class="row" data-a="term" data-k="${t.k}"><span class="txt"><span class="rt">${esc(t.t)}</span><span class="rd">${esc(t[lang][0].split('. ')[0].replace(/\.$/, ''))}.</span></span></button>`).join('')}</div>
       <h2 class="grp">Begriffe der App</h2><div class="rows">${TERMS.filter(t => t.app).sort((a, b) => a.t.localeCompare(b.t, 'de')).map(t => `<button type="button" class="row" data-a="term" data-k="${t.k}"><span class="txt"><span class="rt">${esc(t.t)}</span><span class="rd">${esc(t.app[0].split(/[.:] /)[0].replace(/\.$/, ''))}.</span></span></button>`).join('')}</div>`;

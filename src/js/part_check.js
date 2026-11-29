@@ -633,7 +633,7 @@ function next(){
 function finishRun(){
   const r = S.run;
   r.finished = true;
-  if (r.kind === 'daily') { DB.done[today()] = true; DB.doneLang = DB.doneLang || {}; DB.doneLang[today()] = Object.assign({}, DB.doneLang[today()], { [r.lang]:true }); S.justDone = today(); S.dailyRun = null; DB.run = null; setTimeout(() => refill(r.lang), 500); }
+  if (r.kind === 'daily') { r.post = postAfterDaily(r.lang); DB.done[today()] = true; DB.doneLang = DB.doneLang || {}; DB.doneLang[today()] = Object.assign({}, DB.doneLang[today()], { [r.lang]:true }); S.justDone = today(); S.dailyRun = null; DB.run = null; setTimeout(() => refill(r.lang), 500); }
   snapshot();
   // Etappen dieser Runde: was nach der Runde in „Dein Weg“ steht und vorher nicht (A2), dazu Themen-Etappen und die Sätze,
   // die in dieser Runde gefestigt oder verankert wurden. Einmal berechnet, damit die Ansicht beim Neuzeichnen gleich bleibt.

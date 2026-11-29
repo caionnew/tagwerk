@@ -33,7 +33,17 @@ const bottom = async p => {
 // Wikipedia-Fundstück ohne Netz: feste Antwort statt echter Abfrage
 const WIKI_BODY = 'Allmänna skyddsrum i Stockholm byggdes under det kalla kriget för att skydda befolkningen. De flesta skyddsrummen ligger djupt under jorden och används i dag som garage eller förråd. Kommunen kontrollerar regelbundet att dörrarna fungerar och att ventilationen är intakt. Under en kris ska skyddsrummen kunna öppnas inom fyrtioåtta timmar. Många stockholmare vet inte var det närmaste skyddsrummet finns, trots att skyltarna sitter på husväggarna.';
 const mockWiki = p => p.route('https://sv.wikipedia.org/w/api.php**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ query:{ pages:[{ title:'Allmänna skyddsrum i Stockholm', extract:WIKI_BODY, fullurl:'https://sv.wikipedia.org/wiki/Skyddsrum' }] } } }));
-const answerAll = async p => { for (let k = 0; k < 40 && await p.$('.runbar'); k++) { await answerWrong(p); await p.click('[data-a=next]'); } };
+// Postkarten: statt der Gemälde von Commons eine schlichte Landschaft (ohne Netz), Datum auf einen Tag mit Karte
+const PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a6b"/><stop offset=".55" stop-color="#8fa9bf"/><stop offset="1" stop-color="#e8dcc0"/></linearGradient></defs><rect width="960" height="760" fill="url(#s)"/><path d="M0 520 C160 440 300 470 430 430 S700 360 960 420 V760 H0Z" fill="#5c6b4f"/><path d="M0 610 C200 560 420 600 620 560 S860 540 960 570 V760 H0Z" fill="#3e4a36"/><circle cx="720" cy="190" r="46" fill="#f3e6c4" opacity=".85"/></svg>';
+const mockPics = p => p.route('https://upload.wikimedia.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:PIC }));
+const atDay = iso => async p => { await p.clock.setFixedTime(new Date(iso)); await p.reload(); };
+const POST_IDS = { sv:['stockholm', 'lucia', 'kiruna', 'julafton', 'nyar', 'arvika', 'jokkmokk', 'semla', 'salen', 'mora'], es:['toledo', 'loteria', 'nochevieja', 'reyes', 'granada', 'donostia', 'valencia', 'santiago', 'cadiz', 'goya'] };
+const POST_DAYS = ['2026-11-29', '2026-12-13', '2026-12-20', '2026-12-24', '2027-01-03', '2027-01-15', '2027-02-04', '2027-02-12', '2027-02-18', '2027-02-24'];
+const postDB = lang => () => { const db = richDB(lang); db.settings.lang = lang; db.post = { [lang]:{ n:2, got:POST_IDS[lang].map((id, i) => ({ id:`${lang}-${id}`, d:POST_DAYS[i] })) } }; return db; };
+const luciaDB = () => { const db = rich(); db.post = { sv:{ n:1, got:[{ id:'sv-stockholm', d:'2026-12-08' }] } }; return db; };
+const postArrive = [mockPics, atDay('2026-12-13T18:00:00'), click('[data-a=daily]'), p => answerAll(p), p => toHead('Post von Elin')(p)];
+const postAlbum = [mockPics, click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=post]'), p => p.waitForTimeout(600)];
+const answerAll = async p => { for (let k = 0; k < 90 && await p.$('.runbar'); k++) { await answerWrong(p); await p.click('[data-a=next]'); } };
 // „Thema üben“: Adjektivendungen (zehn erzeugte Aufgaben)
 const speciesOpen = [click('[data-a=tab][data-v=extra]'), click('[data-a=pickTopic]'), click('[data-a=trapgo][data-t=species]')];
 // Adjektivendungen richtig beantworten: Die App läuft im Browser abgekapselt, die Lösung steht erst nach dem Prüfen da. Darum die
@@ -112,6 +122,13 @@ const SCENES = [
   ['rundenende-thema', rich, [...speciesOpen, answerOneWrong(8)]],
   ['rundenende-thema-fehlerfrei', rich, [...speciesOpen, answerOneWrong(-1)]],
   ['bonus', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll, click('[data-a=bonus]'), p => p.fill('#bonusText', 'Jag tycker att det är skönt att jobba hemma.'), click('[data-a=bonuscheck]'), p => p.evaluate(() => document.querySelector('.bonus').scrollIntoView({ block:'end' }))]],
+  // Postkarte am Ende des Tagwerks (Lucia), umgedreht; Album, Blatt und Reise
+  ['postkarte', luciaDB, postArrive],
+  ['postkarte-bild', luciaDB, [...postArrive, click('.ppost [data-a=postflip]'), p => p.waitForTimeout(600)]],
+  ['postkarten-album', postDB('sv'), postAlbum],
+  ['postkarte-blatt', postDB('es'), [...postAlbum, click('.ptile >> nth=2'), p => p.waitForTimeout(600)]],
+  ['postkarten-reise', postDB('sv'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
+  ['postkarten-reise-es', postDB('es'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
   ['einstellungen', rich, [click('[data-a=settings] >> nth=0')]],
   ['einstellungen-unten', rich, [click('[data-a=settings] >> nth=0'), bottom]],
   ['fundstueck', rich, [mockWiki, click('[data-a=tab][data-v=extra]'), click('[data-a=wiki] >> nth=0'), bottom]],

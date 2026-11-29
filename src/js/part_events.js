@@ -89,7 +89,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.a;
   if (!['coldel', 'reset'].includes(a)) S.armed = null;
   if (a === 'reset' && S.armed && S.armed !== 'reset:' + (b.dataset.l || S.lang)) S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term'].includes(a)) { S.pop = null; renderPopup(); }
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postde', 'postadd'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   switch (a) {
     case 'tab': {
@@ -339,6 +339,25 @@ document.addEventListener('click', e => {
     case 'focusnext': { const c = focusCandidates(S.lang), cur = focusTrap(S.lang), nx = c[(c.indexOf(cur) + 1) % c.length]; DB.focus[S.lang] = { trap:nx, week:mondayOf(today()) }; S.dailyPlanCache = null; save(); render(); break; }
     case 'errtab': S.errTab = b.dataset.t; render(); break;
     case 'wcopen': S.wcOpen = S.wcOpen === b.dataset.t ? null : b.dataset.t; render(); break;
+    // Postkarten (seit 24.114.0): Umdrehen ohne Neuzeichnen, damit die Drehung zu sehen ist; die Seite bleibt gemerkt
+    case 'postflip': {
+      const id = b.dataset.id, side = S.postSide && S.postSide[id] === 'front' ? 'back' : 'front';
+      S.postSide = Object.assign({}, S.postSide, { [id]:side });
+      const card = b.closest('.ppost, .postpop'); const el = card && card.querySelector(`.pcard[data-id="${id}"]`);
+      if (el) { el.classList.toggle('flipped', side === 'front'); el.classList.remove('arrive', 'turn-f', 'turn-b'); el.classList.add(side === 'front' ? 'turn-f' : 'turn-b'); const f = el.querySelector('.pf'), k = el.querySelector('.pb'); if (f) f.setAttribute('aria-hidden', String(side !== 'front')); if (k) k.setAttribute('aria-hidden', String(side === 'front')); }
+      else render();
+      break;
+    }
+    case 'postde': S.postDe = Object.assign({}, S.postDe, { [b.dataset.id]:!(S.postDe && S.postDe[b.dataset.id]) }); if (!postCtlRedraw(b)) render(); break;
+    case 'postopen': S.pop = { type:'post', lang:S.lang, id:b.dataset.id }; renderPopup(); break;
+    case 'posttab': S.postTab = b.dataset.t; render(); break;
+    case 'postadd': {
+      const lang = (S.view === 'runDone' && S.run && S.run.lang) || (S.pop && S.pop.type === 'post' && S.pop.lang) || S.lang;
+      const c = postCard(lang, b.dataset.id); if (!c) break;
+      const id = lang + ':own:' + hash(c.ex[0]);
+      if (!DB.own[lang].some(o => o.id === id)) DB.own[lang].push({ id, de:c.ex[1].replace(/\s*\([^)]*\)\s*$/, ''), target:c.ex[0], created:today(), src:'post' });
+      save(); buildBank(); if (!postCtlRedraw(b)) render(); break;
+    }
     case 'kultadd': {
       const lang = S.lang, e = KULTUR[lang].find(x => x.id === b.dataset.id); if (!e) break;
       const id = lang + ':own:' + hash(e.ex[0]);
@@ -352,16 +371,18 @@ document.addEventListener('click', e => {
     case 'moreNew': startRun('extraNew', { n:Number(b.dataset.n) || 0 }); break;
     case 'lookup': {
       const w = (b.dataset.w || '').trim(); if (!w || /^\d+$/.test(w)) break;
-      const lang = (S.view === 'run' && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
+      const card = S.pop && S.pop.type === 'post' ? S.pop : null;
+      const lang = (card && card.lang) || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
       const sent = S.view === 'text' && b.closest('.rs-s[data-i]');
       if (S.view === 'text' && S.text && S.text.looked && !S.text.looked.includes(w)) { S.text.looked.push(w); setTimeout(render, 0); }
       // Für Lesetext-Lücken merken (nur eingebaute Texte, Wikipedia-Fundstücke haben keine feste Kennung)
       if (S.view === 'text' && S.text && S.text.id) rememberLooked(lang, S.text.id, w);
       save();
-      S.pop = { lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '' };
+      S.pop = { lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '', back:card };
       renderPopup(); break;
     }
-    case 'popclose': S.pop = null; renderPopup(); break;
+    // Aus dem Wörterbuch zurück zur Postkarte, wenn es von dort geöffnet wurde
+    case 'popclose': S.pop = (S.pop && S.pop.back) || null; renderPopup(); break;
     // Anweisung in der Zielsprache: Tipp zeigt sie für diese Aufgabe deutsch
     case 'kickde': {
       if (S.view === 'write' && S.write) { const wt = $('#wtext'); if (wt) S.write.text = wt.value; S.write.kickDe = true; }

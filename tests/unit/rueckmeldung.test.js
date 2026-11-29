@@ -152,3 +152,43 @@ test('Lücke richtig mit einer Alternative: „Auch richtig“ mit der Hauptlös
   const f = answer(COSTUMBRE, 'free', 'Con el tiempo te acostumbras al ritmo de la ciudad.', 'trap');
   assert.equal(f.result, 'ok'); assert.doesNotMatch(f.fb, /Auch richtig/); assert.match(f.fb, /class="sol"/);
 });
+
+// 29.11., Screenshot „quedan en las cajas“: „cajas“ (Falsche Freunde) stimmte, falsch war „quedan“ statt „están“. Die Rückmeldung sagte
+// „Der knifflige Teil stimmt“, die Statistik buchte den Fehler trotzdem beim Thema, weil „están“ ein Funktionswort ist. Seit 24.113.1
+// zählt er außerhalb des Themas, und die Zeile „Thema:“ fehlt.
+const UMZUG = item('es', 'Después de la mudanza, los libros siguen en las cajas.');
+const POCO = item('es', 'Pienso a menudo en mi época en Sevilla.');
+const scored = (it, input) => run(`(() => { DB = freshDB(); const ex = { type:'free', id:${JSON.stringify(it.id)} };
+  S.run = { kind:'daily', lang:'es', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
+  S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); const c = S.run.cur;
+  const out = { result:c.result, kind:c.kind || null, keyOk:c.keyOk || null, fb:feedbackHtml(S.run, ex, c) };
+  next(); const L = DB.tlog[today()].es; out.topic = L['p:' + ${JSON.stringify(it.trap)}]; out.off = !!S.run.res[0].off; return out; })()`);
+test('Geprüfter Teil richtig, Fehler daneben: Rückmeldung und Statistik sagen dasselbe', () => {
+  const a = scored(UMZUG, 'Después de la mudanza los libros todavía quedan en las cajas');
+  assert.equal(a.result, 'bad'); assert.equal(a.kind, 'word');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „cajas“\. Der Unterschied liegt woanders\./);
+  assert.doesNotMatch(text(a.fb), /Thema:/);
+  assert.deepEqual(a.topic, [1, 0], 'Falsche Freunde ohne Fehler');
+  assert.ok(a.off, 'im Rundenende: Fehler außerhalb des Themas');
+  // Das falsche Wort selbst ist der Fehler des Themas
+  const b = scored(UMZUG, 'Después de la mudanza los libros todavía están en los cartones');
+  assert.equal(b.keyOk, null); assert.deepEqual(b.topic, [1, 1]); assert.ok(!b.off);
+  assert.match(text(b.fb), /Thema: Falsche Freunde/);
+});
+test('Geprüfter Teil zählt erst, wenn er so oft dasteht wie in der Lösung', () => {
+  // „en“ steht in der Lösung zweimal; das „en“ aus „en Sevilla“ trifft die Lücke nicht
+  const a = scored(POCO, 'Pienso a menudo de mi época en Sevilla');
+  assert.equal(a.result, 'bad'); assert.equal(a.keyOk, null);
+  assert.deepEqual(a.topic, [1, 1]);
+  const b = scored(POCO, 'Pienso a menudo en mi casa en Sevilla');
+  assert.equal(b.keyOk, 'Der knifflige Teil stimmt: „en“');
+  assert.equal(run(`seqCount(['a', 'en', 'b', 'en'], ['en'])`), 2);
+  assert.equal(run(`seqCount(['se', 'puso', 'se', 'puso'], ['se', 'puso'])`), 2);
+});
+test('Erzeugte Aufgabe: Stimmt die Zeitform, belastet ein anderer Fehler das Thema nicht', () => {
+  const k = run(`(() => { DB = freshDB(); const ex = { type:'gen', gen:'tempus', data:{ prompt:'x', answers:['Jag har bott här i tre år.'], key:['har', 'bott'], keyLabel:'Die Zeitform stimmt' } };
+    const a = recordAnswer('sv', ex, { input:'Jag har bott där i tre år', keyOk:'Die Zeitform stimmt' }, false);
+    const b = recordAnswer('sv', ex, { input:'Jag bodde här i tre år' }, false);
+    return [a.topicOk, b.topicOk]; })()`);
+  assert.deepEqual(k, [true, false]);
+});

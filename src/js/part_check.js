@@ -248,6 +248,12 @@ function diffHtml(target, typed, lang){
   return { html:T.map((w, k) => `<span class="w-${st[k]}" data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>`).join(' '), score:m ? hit / m : 0 };
 }
 // Kommt die Wortfolge pat (mit * als beliebigem Wort) zusammenhängend in den Wörtern t vor?
+// Wie oft eine Wortfolge in einer Wortliste vorkommt (Wörter wie aus norm)
+function seqCount(t, pat){
+  let n = 0;
+  for (let i = 0; i + pat.length <= t.length; i++) if (pat.every((p, k) => t[i + k] === p)) n++;
+  return n;
+}
 function seqIn(t, pat){
   for (let i = 0; i + pat.length <= t.length; i++) if (pat.every((p, k) => p === '*' || deacc(t[i + k]) === deacc(p))) return true;
   return false;
@@ -414,7 +420,13 @@ function check(){
       const toks = ' ' + norm(c.input, r.lang) + ' ';
       if (ex.type === 'gen' && ex.data.key) c.keyOk = ex.data.key.every(k => toks.includes(' ' + norm(k, r.lang) + ' ')) ? ex.data.keyLabel : '';
       if (ex.type === 'gen' && ex.data.pos && seqIn(toks.trim().split(' '), ex.data.pos.map(w => (w === '*' ? w : norm(w, r.lang))))) { c.keyOk = ex.data.posLabel; c.posOk = true; }
-      if (ex.type === 'free') { const item = itemById(ex.id), o = otherNorm(ex); const g = item.gapAlts.find(x => (!o || normOf(item, x) !== o) && toks.includes(' ' + norm(x, r.lang) + ' ')); if (g) c.keyOk = `Der knifflige Teil stimmt: „${g}“`; }
+      // Der geprüfte Teil gilt als getroffen, wenn er mindestens so oft dasteht wie in der Lösung: In „Pienso a menudo en mi época
+      // en Sevilla“ steht „en“ zweimal, ein einzelnes „en“ (das aus „en Sevilla“) sagt nichts über die Lücke
+      if (ex.type === 'free') {
+        const item = itemById(ex.id), o = otherNorm(ex), words = x => norm(x, r.lang).split(' ').filter(Boolean), mine = words(c.input), sol = words(best);
+        const g = item.gapAlts.find(x => { if (o && normOf(item, x) === o) return false; const p = words(x); return seqCount(mine, p) >= Math.max(1, seqCount(sol, p)); });
+        if (g) c.keyOk = `Der knifflige Teil stimmt: „${g}“`;
+      }
       // Ganzer Satz getippt: fehlt nur ein Reflexivpronomen, sagt der Hinweis, was das Verb ohne es bedeutet; steht im si-Satz
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {

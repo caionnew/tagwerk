@@ -97,6 +97,7 @@ const SCENES = [
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],
   ['uebersetzung-falsch', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [mockLT, click('[data-a=daily]'), answer('La sesión se puso tenso cuando surgió el tema de los sueldos'), click('[data-a=ltfree]'), p => p.waitForSelector('#fb a[href="https://languagetool.org"]')]],
+  ['uebersetzung-teil-richtig', runDB('es', 'free', 'Después de la mudanza, los libros siguen en las cajas.'), [click('[data-a=daily]'), answer('Después de la mudanza los libros todavía quedan en las cajas')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],
   ['nomen-tauschen-falsch', () => richDB('es'), [...swapOpen, swapNaive]],
   ['rundenende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll]],

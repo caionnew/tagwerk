@@ -508,8 +508,9 @@ function feedbackHtml(r, ex, c){
   }
   // Beim ersten Kontakt auch bei richtiger Antwort: Die Geschichte hinter dem Bild hilft beim Merken
   if (!originShown) out += originLine;
-  // Thema öffnet das Themenblatt (seit 24.111.0), außer „Regel und Beispiele“ steht schon da
-  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form')) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
+  // Thema öffnet das Themenblatt (seit 24.111.0), außer „Regel und Beispiele“ steht schon da. Stimmt der geprüfte Teil, fehlt die Zeile:
+  // Der Fehler gehört dann nicht zum Thema und zählt dort auch nicht
+  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form') && !c.keyOk && !c.posOk) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
   if (item && item.tat) out += `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>`;
   return out;
 }

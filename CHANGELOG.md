@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.113.1
+**Stimmt der geprüfte Teil, zählt ein Fehler daneben nicht beim Thema.**
+- **Statistik passt zur Rückmeldung.** „Nach dem Umzug sind die Bücher immer noch in den Kartons“ mit „… todavía quedan en las cajas“: „cajas“ (Falsche Freunde) stimmt, die Rückmeldung sagt „Der knifflige Teil stimmt“. Gebucht wurde der Fehler trotzdem bei „Falsche Freunde“, weil „están“ ein Funktionswort ist und der Fehler darum als Grammatik galt. Jetzt zählt er wie bei der richtig gesetzten Stellung (seit 24.34.1) außerhalb des Themas, am Rundenende als „Fehler außerhalb des Themas“. Gilt ebenso für „Die Zeitform stimmt“ und „Die Anpassung stimmt“ bei erzeugten Aufgaben. Ältere Tage bleiben, wie sie gebucht sind.
+- **Keine Zeile „Thema:“, wenn der geprüfte Teil stimmt.** Sie las sich wie die Zuordnung des Fehlers.
+- **„Der knifflige Teil stimmt“ nur bei sicherem Treffer.** Steht das Lückenwort in der Lösung zweimal („Pienso a menudo en mi época en Sevilla“), muss es auch in der Antwort zweimal stehen; ein einzelnes „en“ aus „en Sevilla“ sagt nichts über „pensar en“. Betrifft 4 von 1 177 Sätzen.
+- **Tests:** Fall aus dem Screenshot (Rückmeldung, Thema, Rundenende), falsches Wort im geprüften Teil, doppeltes Lückenwort, erzeugte Aufgabe mit richtiger Zeitform.
+
 ## 24.113.0
 **Reiter „Wortart“: gleiche Zeilen, genaue Namen, Aufklappen ohne Umbruchsalat; Test unabhängig vom Tag.**
 - **Nur echte Wortarten:** Verben, Präpositionen, Artikel & Pronomen, Nomen & Adjektive, Konjunktionen & Partikeln. Wortwahl und Wortstellung (24.112.0) sind keine Wortarten und fallen weg: Wortschatz-Themen fragen das Wort, Wortkästchen die Reihenfolge; beides steht schon bei den Themen und Übungsarten.

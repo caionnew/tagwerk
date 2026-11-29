@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.113.0
+**Reiter „Wortart“: gleiche Zeilen, genaue Namen, Aufklappen ohne Umbruchsalat; Test unabhängig vom Tag.**
+- **Nur echte Wortarten:** Verben, Präpositionen, Artikel & Pronomen, Nomen & Adjektive, Konjunktionen & Partikeln. Wortwahl und Wortstellung (24.112.0) sind keine Wortarten und fallen weg: Wortschatz-Themen fragen das Wort, Wortkästchen die Reihenfolge; beides steht schon bei den Themen und Übungsarten.
+- **Gleiche Zeilen:** keine Unterzeilen mehr (vorher bei zwei von vier Zeilen, „Feste Wendungen, falsche Freunde, Lesetext-Lücken“ brach um), jede Zeile gleich hoch, Namen passen auch bei 360 px in eine Zeile.
+- **Jede Zeile klappt auf**, mit Pfeil wie am Rundenende (› zu, ˅ offen), auch ohne Fehler; vorher nur manche, ohne Hinweis. Aufgeklappt ohne Linie zwischen Zeile und Inhalt: „Letzte 30 Tage: 12 von 40 falsch“ und darunter bis zu drei Themen als Zeilen, Name links (bricht dort um), Anzahl rechts. Vorher ein Satz, der nach „Am häufigsten falsch:“ und vor „letzte 30 Tage.“ umbrach.
+- **CI:** Der Test „Reihenfolge über viele Tagwerke“ schlug seit 24.110.0 je nach Tag fehl (am 29.11. mit 0,77 statt höchstens 0,75): Mit dem Rückstand im Testbestand kamen keine neuen Sätze mehr, das Tagwerk war kürzer, und das Verhältnis hing an der Grammatik-Aufgabe des Tages. Jetzt ohne Rückstand wie vorher; über 30 Tage geprüft 0,53 bis 0,63.
+
 ## 24.112.0
 **Fehlerquote je Wortart statt Fehlerarten als Anzahl.** Der Reiter „Fehlerart“ zeigte, wie sich die getippten Fehler verteilen; in den echten Daten vom 28.11. waren 83 bis 85 % „Form oder Funktionswort“, und die Anzahlen spiegelten vor allem, welche Aufgaben kamen (Lücken fragen meist eine Form ab). Der Reiter heißt jetzt „Wortart“ und zeigt eine Fehlerquote mit Nenner: Verbformen, Präpositionen, Artikel & Pronomen, Endungen (Nomen und Adjektive), Wortwahl (in den Wortschatz-Themen), Konjunktionen & kleine Wörter, Wortstellung, mit Schätzung und Bereich wie Themen und Übungsarten. Gewertet wird wie beim Thema, gruppiert nach der Wortart der geprüften Wörter: Bei „på flera år“ zählt die Aufgabe für Präposition und Endung, falsch ist nur die Wortart, deren Wort fehlt. Wortkästchen und getippte Sätze zählen für die Wortstellung, „en oder ett?“ für die Artikel; Uhrzeiten, Zahlen und „Fehler finden“ nicht. Eine Zeile mit Fehlern in den letzten 30 Tagen klappt auf und nennt die Themen, in denen die Wortart am häufigsten falsch war („Präteritum oder Perfekt 9 von 25“), mit Weg zum Themenblatt.
 - Erfasst ab dieser Fassung; der Reiter erscheint, sobald mindestens drei Wortarten genug Aufgaben haben. Die alten Fehlerarten lassen sich nicht nachträglich aufteilen.

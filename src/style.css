@@ -727,9 +727,17 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .mrow{ display:block; width:100%; padding:10px 0 11px; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); text-align:left; font:inherit; }
 .mrow.mlast{ border-bottom:0; }
 button.mrow:active{ background:var(--accent-soft); }
-/* Wortart aufgeklappt: Themen mit den meisten Fehlern (seit 24.112.0) */
-.wcdet{ margin:0; padding:2px 0 12px; border-bottom:1px solid var(--line); font-size:var(--fs-4); line-height:1.5; color:var(--muted); }
+/* Wortart (seit 24.112.0): jede Zeile klappt auf, Pfeil wie am Rundenende (› zu, ˅ offen); aufgeklappt ohne Linie zwischen Zeile
+   und Inhalt, darin Anzahl der letzten 30 Tage und Themen als Zeilen (Name links, Anzahl rechts, lange Namen umbrechen links) */
+.mrow[aria-expanded] .mright::after{ content:''; flex:none; width:7px; height:7px; margin:0 3px 0 10px; align-self:center; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); transition:transform var(--dur-2) var(--ease); }
+.mrow[aria-expanded="true"] .mright::after{ transform:translateY(-2px) rotate(135deg); }
+.mrow.open{ border-bottom:0; }
+.wcdet{ padding:0 0 10px; border-bottom:1px solid var(--line); }
 .wcdet.mlast{ border-bottom:0; }
+.wccap{ margin:0 0 2px; font-size:var(--fs-3); color:var(--muted); }
+.wct{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0; padding:3px 0; font-size:var(--fs-4); line-height:1.4; }
+.wct .link{ min-width:0; text-align:left; }
+.wct span{ flex:none; color:var(--muted); font-variant-numeric:tabular-nums; }
 .mtop{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 .mname{ flex:1; min-width:0; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
 .msub{ display:block; font-size:var(--fs-3); color:var(--muted); }

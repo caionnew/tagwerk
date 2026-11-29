@@ -140,7 +140,11 @@ test('Reihenfolge: dasselbe Thema direkt danach nur mit halbem Gewicht, aber nie
   assert.equal(app.get('REPEAT_DAMP'), 0.5);
 });
 for (const lang of ['es', 'sv']) test(`Reihenfolge über viele Tagwerke (${lang}): deutlich weniger direkte Wiederholungen als reiner Zufall, aber nicht keine`, () => {
-  setupL(mixDB(T, lang), lang);
+  // Ohne Rückstand (nur 5 des großen Themas fällig), damit sechs neue Sätze dabei sind wie vor 24.110.0: Mit 11 wartenden kamen
+  // keine neuen, das Tagwerk war kürzer und das Verhältnis hing am Tag (Grammatik-Aufgabe des Tages); am 29.11. lag es bei 0,77
+  const d = mixDB(T, lang); Object.keys(d.st).filter(id => BANK[lang].find(i => i.id === id).trap === BIG[lang]).slice(5).forEach(id => { d.st[id].due = ds(-3); });
+  setupL(d, lang);
+  assert.equal(run(`dailyPlan('${lang}').fresh`), 6);
   const res = withRandom(LCG, `(() => { let adj = 0, exp = 0; const N = 400; for (let k = 0; k < N; k++) {
     const keys = dailyPlan('${lang}').queue.map(taskTopic), c = {};
     keys.forEach((x, i) => { c[x] = (c[x] || 0) + 1; if (i && x === keys[i - 1]) adj++; });

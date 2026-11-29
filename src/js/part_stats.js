@@ -130,12 +130,13 @@ function recordAnswer(lang, ex, c, good){
 }
 // Fehlerquote je Wortart (seit 24.112.0): dieselbe Wertung wie beim Thema (topicOk), gruppiert nach der Wortart der geprüften
 // Wörter (testedPart) statt nach dem Thema. Je Aufgabe zählt jede Wortart, die im geprüften Teil vorkommt, einmal (w:); falsch ist
-// sie, wenn eines ihrer Wörter in der Antwort fehlt (bei „Weiß ich nicht“ alle). Wortkästchen und getippte Sätze zählen für die
-// Wortstellung, „en oder ett?“ und „el oder la?“ für die Artikel. Uhrzeiten, Zahlen und „Fehler finden“ zählen nicht: Dort ist
-// die Wortart nicht die Frage. Dazu je Wortart und Thema (y:, „Wortart|Thema“) für „Am häufigsten falsch in“.
+// sie, wenn eines ihrer Wörter in der Antwort fehlt (bei „Weiß ich nicht“ alle). „en oder ett?“ und „el oder la?“ zählen für die
+// Artikel. Nicht gezählt: Wortschatz-Themen (gefragt ist das Wort, nicht seine Art), Wortkästchen (gefragt ist die Reihenfolge),
+// Uhrzeiten, Zahlen und „Fehler finden“. Dazu je Wortart und Thema (y:, „Wortart|Thema“) für die aufgeklappte Zeile.
 // Anders als die Fehlerarten (e:, nur Anzahlen) mit Nenner: Anzahlen spiegeln vor allem, welche Aufgaben kamen.
-const WC_LABEL = { verb:['Verbformen', 'Zeit, Person, Modus'], prep:['Präpositionen', ''], art:['Artikel & Pronomen', ''], form:['Endungen', 'Nomen und Adjektive'],
-  lex:['Wortwahl', 'Feste Wendungen, falsche Freunde, Lesetext-Lücken'], func:['Konjunktionen & kleine Wörter', ''], order:['Wortstellung', 'Übersetzen und Wortkästchen'] };
+// 24.113.0: nur noch echte Wortarten (vorher auch Wortwahl und Wortstellung, die keine sind; deren w:lex und w:order bleiben
+// unbeachtet im Protokoll, bis es verfällt)
+const WC_LABEL = { verb:'Verben', prep:'Präpositionen', art:'Artikel & Pronomen', form:'Nomen & Adjektive', func:'Konjunktionen & Partikeln' };
 const WC_WORDS = {
   prep:{ sv:'i på om till med av för från ur hos vid efter före under över mellan utan genom mot kring runt bland enligt trots inom utom längs bakom framför bredvid åt',
     es:'a en de del al con por para sin sobre entre desde hasta hacia según contra tras ante bajo durante mediante excepto salvo' },
@@ -161,9 +162,9 @@ function wcSets(lang){
 // Konnektoren und Modalpartikeln: Die ganze Lücke ist ein kleines Wort, auch wo sie wie eine Präposition aussieht (för att, i stället)
 const WC_FUNC_TOPICS = new Set(['verbind', 'modal']);
 const WC_VERB_TOPICS = new Set('tempus framtid passiv partikel konjugation serestar pasado perfecto subjuntivo perifrasis condicional conjetura cambio reflexivo gustar'.split(' '));
-// Präposition vor Artikel/Pronomen vor Hilfsverb vor kleinem Wort; dann in Wortschatz-Themen Wortwahl, sonst Verb laut Wörterbuch
-// (Hilfsverben stehen auch unter den kleinen Wörtern, sind aber Verben); übrige Wörter in Verb-Themen Verben, sonst Endungen
-function wordClassOf(lang, w, vocab, verbTopic){
+// Präposition vor Artikel/Pronomen vor Hilfsverb vor kleinem Wort vor Verb laut Wörterbuch (Hilfsverben stehen auch unter den
+// kleinen Wörtern, sind aber Verben); übrige Wörter in Verb-Themen Verben, sonst Nomen und Adjektive
+function wordClassOf(lang, w, verbTopic){
   const k = wordCore(String(w).toLowerCase());
   if (!k || /\d/.test(k)) return '';
   const S = wcSets(lang);
@@ -171,30 +172,25 @@ function wordClassOf(lang, w, vocab, verbTopic){
   if (S.art.has(k)) return 'art';
   if (S.aux.has(k)) return 'verb';
   if (S.funcX.has(k)) return 'func';
-  // In Wortschatz-Themen ist auch ein Verb die Frage nach dem Wort (fatta ett beslut, cometer un error), nicht nach der Form
-  if (vocab) return S.func.has(k) ? 'func' : 'lex';
   // Mehrdeutige Formen (casas: casa oder casarse): die erste Lesart, meist die von Hand eingetragene
   const e = lookupWord(lang, k), m = e && e.multi ? /^([^:;]+):/.exec(String(e.de)) : null;
   if (S.num.has(k) || (e && /^\d+$/.test(String(e.de).trim()))) return '';
   const lem = (m ? m[1].trim() : e ? e.l || k : '').toLowerCase().replace(/([aeií]r)se$/, '$1');
   if (lem && S.verbs.has(lem)) return 'verb';
   if (S.func.has(k)) return 'func';
-  return verbTopic ? 'verb' : vocab ? 'lex' : 'form';
+  return verbTopic ? 'verb' : 'form';
 }
 const wcTokens = s => String(s || '').toLowerCase().split(/\s+/).map(wordCore).filter(Boolean);
 function wordClassAdd(lang, ex, c, topicOk, k, trap, add){
   const both = (cls, ok) => { add('w:' + cls, ok); if (trap && trap !== 'eigene') add('y:' + cls + '|' + trap, ok); };
   const d = ex.type === 'gen' ? ex.data || {} : null;
-  if (ex.type === 'tiles') { both('order', topicOk); return; }
   if (d && d.kind === 'genus') { both('art', topicOk); return; }
-  if (d && (d.kind === 'spot' || d.kind === 'time')) return;
-  const typedSentence = ex.type === 'free' || ex.type === 'dict' || (d && !d.gap);
-  if (typedSentence && c.input && !c.gaveUp) both('order', k !== 'order');
+  if (ex.type === 'tiles' || vocabTrap(ex) || (d && (d.kind === 'spot' || d.kind === 'time'))) return;
   const alts = (testedPart(ex) || []).map(wcTokens).filter(a => a.length);
   if (!alts.length) return;
   const inp = wcTokens(c.input).map(deacc), has = t => inp.includes(deacc(t));
   const alt = alts.slice().sort((a, b) => b.filter(has).length / b.length - a.filter(has).length / a.length)[0];
-  const vocab = vocabTrap(ex), vt = WC_VERB_TOPICS.has(trap), cls = alt.map(t => (WC_FUNC_TOPICS.has(trap) ? 'func' : wordClassOf(lang, t, vocab, vt)));
+  const vt = WC_VERB_TOPICS.has(trap), cls = alt.map(t => (WC_FUNC_TOPICS.has(trap) ? 'func' : wordClassOf(lang, t, vt)));
   const present = [...new Set(cls.filter(Boolean))];
   if (topicOk) { present.forEach(x => both(x, true)); return; }
   const wrong = new Set(c.gaveUp || !inp.length ? present : cls.filter((x, i) => x && !has(alt[i])));
@@ -425,21 +421,23 @@ function topicListHtml(lang){
 // Karte „Wie du Fehler machst“ im Sprach-Tab (bis 24.74 „Fehler“ mit dem Reiter „Thema“, der jetzt die Themenliste ist).
 // Übungsart: Fehlerquote mit demselben Modell wie die Themen (Vergessen, Schnitt der Übungsarten, rot wie jede Fehlerquote).
 // Fehlerart: Aufteilung der getippten Fehler, also Anteile in Grau, keine Quote. Sätze: hartnäckige Sätze.
-// Je Wortart die Themen der letzten 30 Tage mit [Aufgaben, Fehler] aus y:Wortart|Thema, nach Fehlern, dann Quote
+// Je Wortart die Summe der letzten 30 Tage (tot) und die Themen mit [Aufgaben, Fehler] aus y:Wortart|Thema (top), nach Fehlern,
+// dann Quote
 function wcByTopic(lang){
-  const t = today(), by = {};
+  const t = today(), by = {}, tot = {};
   Object.keys(DB.tlog || {}).forEach(d => {
     const L = DB.tlog[d] && DB.tlog[d][lang], age = dayDiff(t, d); if (!L || age < 0 || age >= 30) return;
     Object.keys(L).forEach(key => {
+      if (key.startsWith('w:') && Array.isArray(L[key])) { const x = tot[key.slice(2)] = tot[key.slice(2)] || { n:0, k:0 }; x.n += L[key][0]; x.k += L[key][1]; return; }
       if (!key.startsWith('y:') || !Array.isArray(L[key])) return;
       const [cls, id] = key.slice(2).split('|'); if (!id || !trapMeta(lang, id)) return;
       const m = by[cls] = by[cls] || {}, x = m[id] = m[id] || { id, n:0, k:0 };
       x.n += L[key][0]; x.k += L[key][1];
     });
   });
-  const out = {};
-  Object.keys(by).forEach(c => { out[c] = Object.values(by[c]).sort((a, b) => b.k - a.k || b.k / b.n - a.k / a.n); });
-  return out;
+  const top = {};
+  Object.keys(by).forEach(c => { top[c] = Object.values(by[c]).sort((a, b) => b.k - a.k || b.k / b.n - a.k / a.n); });
+  return { tot, top };
 }
 function errorWaysHtml(lang){
   const hard = hardSentences(lang), T = typeModel(lang), W = rateModel(lang, 'w');
@@ -465,14 +463,15 @@ function errorWaysHtml(lang){
       body = `<div class="erows">${types.map((x, i) => `<div class="mrow${last(i, types.length)}" aria-label="${esc(modelAria(ERR_TYPES[x.id], x))}">${mLine(esc(ERR_TYPES[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, T.mu, max)}</div>`).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(T.mu, { mu:'Schnitt der Übungsarten' })}</p>`;
     }
   } else {
-    // Wortart: Fehlerquote mit Bereich wie bei Übungsart; mit Fehlern in den letzten 30 Tagen zum Aufklappen, darin die Themen,
-    // in denen sie am häufigsten falsch war (Anzahlen, mit Nenner)
+    // Wortart: Fehlerquote mit Bereich wie bei Übungsart. Jede Zeile klappt auf (Pfeil wie am Rundenende): die Anzahl der letzten
+    // 30 Tage und bis zu drei Themen, in denen die Wortart am häufigsten falsch war, je Zeile Thema links, Anzahl rechts
     const max = modelScale(classes, W.mu), Y = wcByTopic(lang);
     body = `<div class="erows">${classes.map((x, i) => {
-      const top = (Y[x.id] || []).filter(y => y.k).slice(0, 3), open = S.wcOpen === x.id && top.length;
-      const tag = top.length ? `button type="button" data-a="wcopen" data-t="${x.id}" aria-expanded="${!!open}"` : 'div';
-      const row = `<${tag} class="mrow${last(i, classes.length) && !open ? ' mlast' : ''}" aria-label="${esc(modelAria(WC_LABEL[x.id][0], x))}">${mLine(esc(WC_LABEL[x.id][0]), `<span class="mval">${pctPill(x.mean)}</span>`, WC_LABEL[x.id][1])}${modelStripHtml(x, W.mu, max)}</${tag.split(' ')[0]}>`;
-      return row + (open ? `<p class="wcdet${last(i, classes.length) ? ' mlast' : ''}">Am häufigsten falsch: ${top.map(y => nobr(`<button type="button" class="link inl" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button> ${y.k} von ${y.n}`)).join(', ')}, letzte 30 Tage.</p>` : '');
+      const open = S.wcOpen === x.id, lastRow = last(i, classes.length), t30 = Y.tot[x.id] || { n:0, k:0 };
+      const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="wcopen" data-t="${x.id}" aria-expanded="${open}" aria-controls="wcd-${x.id}" aria-label="${esc(modelAria(WC_LABEL[x.id], x))}">${mLine(esc(WC_LABEL[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, W.mu, max)}</button>`;
+      if (!open) return row;
+      const top = (Y.top[x.id] || []).filter(y => y.k).slice(0, 3);
+      return row + `<div class="wcdet${lastRow ? ' mlast' : ''}" id="wcd-${x.id}"><p class="wccap">${t30.n ? `Letzte 30 Tage: ${t30.k} von ${t30.n} falsch` : 'Letzte 30 Tage: keine Aufgaben'}</p>${top.map(y => `<p class="wct"><button type="button" class="link" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button><span>${y.k} von ${y.n}</span></p>`).join('')}</div>`;
     }).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(W.mu, { mu:'Schnitt der Wortarten' })}</p>`;
   }
   return `${head}<div class="chart">${seg}${body}${note ? `<p class="legend">${note}</p>` : ''}</div>`;

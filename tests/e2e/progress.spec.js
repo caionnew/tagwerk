@@ -42,10 +42,11 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   const card = page.locator('.errseg').locator('xpath=..');
   await expect(card.locator('.mstrip').first()).toBeVisible();
   await page.click('[data-a=errtab][data-t=e]');
-  await expect(card.locator('.mname', { hasText:'Verbformen' })).toBeVisible();
+  await expect(card.locator('.mname', { hasText:'Verben' })).toBeVisible();
   expect(await page.locator('.errseg ~ .erows .mrow').count()).toBeGreaterThan(2);
   await page.click('[data-a=wcopen][data-t=verb]');
-  await expect(page.locator('.wcdet')).toContainText('Am häufigsten falsch: Präteritum oder Perfekt');
+  await expect(page.locator('.wcdet .wccap')).toContainText('Letzte 30 Tage:');
+  await expect(page.locator('.wcdet .wct').first()).toContainText('Präteritum oder Perfekt');
   await expect(page.locator('[data-a=wcopen][data-t=verb]')).toHaveAttribute('aria-expanded', 'true');
   // Tipp auf ein Thema: Themenblatt auf „Deine Zahlen“ mit Verlauf; „Regel“ zeigt die Erklärung
   await rows.first().click();

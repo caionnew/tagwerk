@@ -64,13 +64,10 @@ So entsteht ein Paket:
 1. **Neue Sätze beim ersten Mal richtig, je Thema und Monat (B+, Anzeige ab Januar):** „Konditional, neue B2-Sätze: November 14 von 20, Januar 26 von 30.“ Misst, ob die Grammatik bei Sätzen sitzt, die du noch nie gesehen hast; „gefestigt“ zählt dagegen das Gedächtnis für bekannte Sätze und wächst vor allem mit der Zeit. Gezählt wird seit 24.61.0 (`DB.first`, unsichtbar), immer in derselben Übungsform und getrennt nach Stufe. Anzeige gestalten, wenn zwei Monate Daten da sind, mit echtem Backup: nur gleiche Stufe im Vergleich (bei „Fortgeschritten“ B2), Anzahlen statt Prozent bei kleinen Mengen. Ersetzt die Wochenbilanz zum Schwerpunkt, die an wechselnden Übungsarten und Niveaus gescheitert wäre.
 
 2. **Reihen, Inhaltspakete (A):** Rahmen steht seit 24.97.0; Natten på Sveavägen seit 24.98.0, Los 33 seit 24.99.0, La noche de los transistores und Två mammor seit 24.101.0, Beredskap und El crimen de Cuenca seit 24.102.0, Från hvad till hen und La guerra en casa seit 24.103.0. Weitere Pakete auf Wunsch, je Paket eine Reihe aus [Reihen](#reihen-lesen-in-fortsetzungen-konzept-vom-2811-rahmen-seit-24970).
-   Seit 24.119.0 gelten die Regeln „Tiefe vor Handlung“ und die neuen Fragen-Regeln (docs/REIHEN.md); alle 123 Fragen der acht Reihen
-   sind danach neu geschrieben.
+   Leitlinien zu Tiefe und Fragen in docs/REIHEN.md (seit 24.119.0, als Leitlinien statt Regeln seit 24.120.0); alle 123 Fragen der
+   acht Reihen (24.119.0) und alle 144 der Lesetexte (24.120.0) sind danach neu geschrieben, der Längentest gilt für beide.
 
-3. **Fragen der 48 Einzeltexte nach denselben Regeln (A):** richtige Antwort in 100 von 144 Fragen die längste, meist Fundstellen.
-   Danach gilt der Längentest auch für die Lesetexte.
-
-4. **Bestehende Reihen vertiefen (B):** Rückfrage vom 30.11. Gut in der Tiefe: Beredskap (Zugeständnisse, Zensur, Schuldfrage),
+3. **Bestehende Reihen vertiefen (B):** Rückfrage vom 30.11. Gut in der Tiefe: Beredskap (Zugeständnisse, Zensur, Schuldfrage),
    El crimen de Cuenca (Folter, Papierwahrheit, niemand verurteilt), La guerra en casa (Archive, Lager durch den Wohnort, Schweigen).
    Mittel: La noche de los transistores (es fehlt der Streit um die Rolle des Königs und Armadas Doppelspiel), Från hvad till hen.
    Am meisten Handlung, am wenigsten Warum: Natten på Sveavägen (die verlorene erste Nacht ohne Absperrung, der Palmehass, das Urteil

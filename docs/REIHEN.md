@@ -1,6 +1,6 @@
 # Reihen: Lesetexte in Fortsetzungen
 
-Stand: 30. November 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0). Ideen und Themen mit Noten in IDEEN.md.
+Stand: 30. November 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0, als Leitlinien seit 24.120.0). Ideen und Themen mit Noten in IDEEN.md.
 
 ## Was eine Reihe ist
 
@@ -58,11 +58,11 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
 ## Regeln für den Inhalt
 
 - **Länge:** 200 bis 300 Wörter je Teil (zwei bis drei Minuten), 4 bis 7 Teile, eine Reihe auf einem Niveau.
-- **Tiefe vor Handlung:** Die Erzählform trägt den Stoff, sie ersetzt ihn nicht. Jeder Teil erklärt mindestens ein Warum: Ursachen
-  und Motive, wer verantwortlich war und wer welches Interesse hatte, die Stimmung der Zeit, was damals umstritten war. Jede Reihe
-  sagt irgendwo, was man heute darüber denkt: was sich als falsch herausgestellt hat, wo man sich etwas schöngeredet hat
-  (Selbstbild gegen Befund), welche verbreitete Annahme nicht stimmt. Erfundene Szenen nur, wenn sie Inhalt tragen; eine Szene,
-  die nur Spannung macht, fliegt raus. Ein Teil darf essayhaft, nacherzählend oder reine Chronik sein, wenn er so mehr erklärt.
+- **Tiefe (Leitlinie, keine Checkliste):** Die Erzählform trägt den Stoff. Gut ist, wenn die Teile auch erklären: warum etwas
+  geschah, wer welches Interesse hatte, wie die Stimmung war, was damals umstritten war. Viele Stoffe gewinnen, wenn die Reihe
+  irgendwo sagt, was man heute darüber denkt, wo man sich etwas schöngeredet hat oder welche verbreitete Annahme nicht stimmt.
+  Spannung darf sein, auch eine Szene nur um der Spannung willen; sie soll nur nicht verdrängen, was der Stoff zu erzählen hat. Ein
+  Teil darf essayhaft, nacherzählend oder reine Chronik sein. Was davon passt, entscheidet der Stoff, nicht ein Schema.
 - **Spannend, nicht lexikalisch:** jede Reihe in einer Erzählform; Teile enden mit einer offenen Frage oder einem Wendepunkt.
   Die Form ist eine kreative Entscheidung je Reihe, kein Standard: mit oder ohne Figur, Stimmen, Dokumente, was der Stoff trägt.
   Die Reihen sollen sich unterscheiden: möglichst jede in einer Form, die noch keine hat, nie zweimal dieselbe hintereinander.
@@ -74,17 +74,14 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
 - **Umstrittenes** (Bürgerkrieg, Katalonien, Samen) aus mehreren Perspektiven. Gewalt benennen, nicht ausmalen.
 - **Wortschatz:** Schlüsselwörter kommen in mehreren Teilen wieder (dasselbe Thema über viele Texte ist der eigentliche Lerngewinn);
   sie stehen in `words`. Jedes Wort aus Titel, Text, Vorschau, „Bisher“ und Einleitung ist nachschlagbar (wie bei Lesetexten).
-- **Fragen:** drei je Teil, erste Antwort richtig, Textstelle wörtlich; gleich in beiden Sprachen schreiben. Gefragt wird nach
-  Verständnis, nicht nach Fundstellen:
-  - mindestens eine Warum-Frage (Ursache, Motiv, Zweck) und eine zur Einordnung (Verantwortung, Interessen, Stimmung, was ein Satz
-    meint, was der Text nahelegt, ohne es auszusprechen, was sich später als falsch erwies); höchstens eine reine Detailfrage.
-  - Falsche Antworten sind plausibel: Dinge, die im Text (oder in früheren Teilen) vorkommen, aber nicht passen (andere Person,
-    andere Zeit, die spätere Wendung), verbreitete Fehlannahmen, das Naheliegende, das nicht stimmt. Nichts Absurdes.
-  - Die richtige Antwort sagt es mit eigenen Worten, nicht im Wortlaut der Textstelle, und verrät sich nicht durch die Länge: Sie
-    ist mal die längste, mal die kürzeste, mal dazwischen, nie deutlich länger als beide anderen (Test je Sprache über alle Reihen;
-    bis 24.118 war sie in 101 von 123 Fragen die längste).
-  - Ab Teil 3 darf eine Frage je Teil einen früheren Teil abfragen („Erinnerst du dich?“); die Textstelle steht dann im früheren
-    Teil, nach der Antwort zeigt die App sie mit „In Teil …“.
+- **Fragen:** drei je Teil, erste Antwort richtig, Textstelle wörtlich; gleich in beiden Sprachen schreiben. Fest ist nur, was die
+  Tests prüfen: Die richtige Antwort verrät sich nicht durch ihre Länge (über alle Fragen einer Sprache mal die längste, mal die
+  kürzeste, mal dazwischen, nie deutlich länger als beide anderen; bis 24.118 war sie in 101 von 123 Fragen die längste), und ab
+  Teil 3 fragt höchstens eine Frage je Teil nach einem früheren Teil („Erinnerst du dich?“, nach der Antwort mit „In Teil …“).
+  Sonst Leitlinien: lieber nach Verständnis fragen als nach Fundstellen, etwa warum, was ein Satz meint oder was der Text
+  nahelegt; eine Detailfrage ist gut, wenn das Detail zählt. Falsche Antworten sind plausibel: etwas aus dem Text, das hier nicht
+  passt, eine verbreitete Fehlannahme, das Naheliegende, das nicht stimmt. Die richtige Antwort sagt es gern mit eigenen Worten
+  statt im Wortlaut der Textstelle.
 - **Sprache:** idiomatisch, alle Fassungen lesen. Spanisch neutral, wo es geht (casa statt piso, teléfono statt móvil).
 
 ## Ablauf je Paket
@@ -93,6 +90,5 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
 2. Gliederung: Teile, Wendepunkte, wer wann auftritt, Schlüsselwörter.
 3. Text je Teil, dann „Bisher“, Vorschau, Einleitung.
 4. Faktenprüfung gegen die Quellen, Sprachprüfung, Niveau.
-5. Fragen in beiden Sprachen nach den Regeln oben (Warum, Einordnung, plausible Ablenker, Längen gemischt), Sätze zum Übernehmen,
-   Wörterbuch ergänzen.
+5. Fragen in beiden Sprachen (siehe „Fragen“), Sätze zum Übernehmen, Wörterbuch ergänzen.
 6. Tests (Aufbau, Länge, Textstellen, Nachschlagbarkeit) und Sichtprüfung.

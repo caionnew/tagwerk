@@ -1,6 +1,7 @@
 // Lesetexte: Aufbau, Fragen, übernehmbare Sätze stehen wörtlich im Text, Sätze lassen sich sauber trennen.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
+const { assertNoLengthTell } = require('../helpers/fragen.js');
 const app = loadApp();
 const TEXTS = app.get('TEXTS'), textSentences = app.get('textSentences');
 test('je Sprache mindestens sechs Texte mit eindeutiger Kennung, Thema und Niveau', () => {
@@ -28,6 +29,9 @@ test('drei Fragen mit drei verschiedenen Antworten und belegender Textstelle, ü
     const sents = textSentences(t.body).flat();
     for (const [s, de] of t.keep) { assert.ok(sents.includes(s), `${t.id}: „${s}“ ist kein ganzer Satz im Text`); assert.ok(de.length > 5); }
   }
+});
+test('Fragen: Die richtige Antwort verrät sich nicht durch ihre Länge', () => {
+  for (const lang of ['sv', 'es']) assertNoLengthTell(TEXTS[lang].flatMap(t => t.q.map(q => q[1])), `Lesetexte ${lang}`);
 });
 test('Antworten gemischt, aber für denselben Text stabil; die richtige steht nicht immer oben', () => {
   const optionOrder = app.get('optionOrder');

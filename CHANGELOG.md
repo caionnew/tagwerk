@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.120.0
+**Fragen der Lesetexte: Verständnis statt Fundstellen.**
+- **Alle 144 Fragen der 48 Lesetexte neu,** nach denselben Leitlinien wie die Reihen: lieber warum, was ein Satz meint, was ein Klischee nicht trifft, als Zahlen und Namen. Falsche Antworten sind plausibel, oft aus dem Text selbst oder eine verbreitete Annahme. Auch bei den A2-Texten bleibt es einfach genug.
+- **Die richtige Antwort verrät sich nicht mehr durch ihre Länge.** Bisher war sie in 100 von 144 Fragen die längste. Jetzt ist sie je Sprache etwa gleich oft die längste, die kürzeste oder dazwischen. Derselbe Test wie bei den Reihen (gemeinsamer Helfer `tests/helpers/fragen.js`).
+- **Leitlinien statt Regeln** in docs/REIHEN.md: Spannung darf sein, auch eine Szene nur um der Spannung willen. Tiefe, Warum-Fragen und spätere Einordnung sind Richtschnur, keine Checkliste. Fest ist nur, was die Tests prüfen.
+
 ## 24.119.0
 **Fragen der Reihen: Verständnis statt Fundstellen. Gelesen zählt als geübt.**
 - **Alle 123 Fragen der acht Reihen neu,** deutsch und in der Zielsprache: Warum etwas geschah, wer verantwortlich war, wer welches Interesse hatte, was ein Satz meint, was sich später als falsch herausstellte. Falsche Antworten sind jetzt plausibel: Dinge, die im Text vorkommen, aber nicht passen, oder verbreitete Fehlannahmen.

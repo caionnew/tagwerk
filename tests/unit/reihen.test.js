@@ -4,6 +4,7 @@
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const FIX = require('../fixtures/reihe.js');
+const { assertNoLengthTell } = require('../helpers/fragen.js');
 const app = loadApp();
 const run = code => app.run(code);
 // Erzählformen (nur intern, die App zeigt sie nicht); dieselbe Liste in docs/REIHEN.md
@@ -66,23 +67,11 @@ test('Inhalte: jede Reihe hält die Regeln aus docs/REIHEN.md ein, Kennungen ein
     assert.equal(new Set(SHIPPED[lang].map(s => s.id)).size, SHIPPED[lang].length);
   }
 });
-// Die richtige Antwort (immer die erste) darf sich nicht an ihrer Länge verraten. Rang der Länge unter den drei Antworten:
-// ohne Absicht je etwa ein Drittel; geprüft je Sprache über alle Reihen, deutsch und in der Zielsprache. Dazu kein Ausreißer, der
-// mindestens ein Viertel länger ist als beide anderen (bis 24.118 war die richtige in 101 von 123 Fragen die längste).
-function lengthTells(qs){
-  const r = { long:0, short:0, clear:0, n:0 };
-  qs.forEach(o => { const [a, b, c] = o.map(x => x.length); r.n++; if (a > Math.max(b, c)) r.long++; if (a < Math.min(b, c)) r.short++; if (a >= 1.25 * Math.max(b, c)) r.clear++; });
-  return r;
-}
 test('Fragen: Die richtige Antwort verrät sich nicht durch ihre Länge', () => {
   for (const lang of ['sv', 'es']) {
     const qs = SHIPPED[lang].flatMap(s => s.parts.flatMap(p => p.q));
     for (const [k, name] of [[1, 'deutsch'], [4, 'Zielsprache']]) {
-      const r = lengthTells(qs.filter(q => q[k]).map(q => q[k]));
-      assert.ok(r.long <= 0.45 * r.n, `${lang} ${name}: richtige Antwort ${r.long} von ${r.n} mal die längste`);
-      assert.ok(r.short <= 0.45 * r.n, `${lang} ${name}: richtige Antwort ${r.short} von ${r.n} mal die kürzeste`);
-      assert.ok(r.long + r.short >= 0.4 * r.n, `${lang} ${name}: richtige Antwort fast immer mittellang`);
-      assert.equal(r.clear, 0, `${lang} ${name}: richtige Antwort deutlich länger als beide anderen`);
+      assertNoLengthTell(qs.filter(q => q[k]).map(q => q[k]), `Reihen ${lang} ${name}`);
     }
   }
 });

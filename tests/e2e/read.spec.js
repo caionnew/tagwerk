@@ -30,7 +30,7 @@ test('Lesen: Fragen erst nach dem Text, einzeln mit Textstelle, Wörter in „Na
   // Die Fragekarte blendet bei einer neuen Frage ein, nicht beim Antippen einer Antwort
   await expect(page.locator('.tq.enter')).toHaveCount(1);
   await page.click('[data-a=tpick][data-k="0"][data-i="0"]');
-  await expect(page.locator('.tq-src')).toContainText('Skeppet var helt enkelt för smalt och för högt.');
+  await expect(page.locator('.tq-src')).toContainText('Kungen, Gustav II Adolf, ville visa hela Europa hur mäktigt Sverige var.');
   await expect(page.locator('.tq')).not.toHaveClass(/\benter\b/);
   await page.click('[data-a=tqnext]');
   await expect(page.locator('.tq.enter')).toHaveCount(1);

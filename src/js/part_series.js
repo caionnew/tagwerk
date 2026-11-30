@@ -100,6 +100,13 @@ function seriesEnd(t, lang){
     <div class="btnrow">${gap}<button type="button" class="primary" data-a="snext" data-s="${s.id}" data-i="${t.part + 1}" aria-label="Weiter mit Teil ${t.part + 2}">Weiter</button></div></section>${src}`;
 }
 // Fragen eines Teils bei „Fortgeschritten“ in der Zielsprache, wenn der Teil sie mitbringt (q[3] Frage, q[4] Antworten)
+// „Erinnerst du dich?“ (seit 24.119.0): Ab Teil 3 darf eine Frage einen früheren Teil abfragen. Steht die Textstelle nicht im Teil
+// selbst, wird sie in den früheren Teilen gesucht (der nächstliegende zuerst); k ist der Index des Teils
+function earlierSource(lang, t, src){
+  const s = t.series && seriesById(lang, t.series); if (!s || !(t.part > 0)) return null;
+  for (let k = t.part - 1; k >= 0; k--) { const x = textSentences(s.parts[k].body).flat().find(y => y.includes(src)); if (x) return { k, s:x }; }
+  return null;
+}
 const seriesQ = (t, q) => (t.series && niveau() === 'fort' && q[3] && q[4] ? { q:q[3], opts:q[4], tl:true } : { q:q[0], opts:q[1], tl:false });
 
 /* Heute: Fortsetzung statt Fundstück, solange eine Reihe offen ist, in den letzten sieben Tagen gelesen wurde und heute noch kein

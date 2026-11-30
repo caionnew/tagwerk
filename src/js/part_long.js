@@ -46,7 +46,7 @@ function matureHigh(l){
 // Gesamtsummen über alles Geübte, mit den herausgefallenen Tagen aus logArch: Übungstage (days als Liste, dayCount mit Archiv),
 // Aufgaben, Sekunden, erster Übungstag. Die einzige Stelle dafür (Fortschritt, Lernminuten, Kalender, Dein Weg).
 function lifeTotals(){
-  const A = DB.logArch || {}, days = Object.keys(DB.log || {}).filter(d => ['sv', 'es'].some(l => (dayLog(d, l).n || 0) > 0)).sort();
+  const A = DB.logArch || {}, days = Object.keys(DB.log || {}).filter(d => ['sv', 'es'].some(l => dayPracticed(d, l))).sort();
   const sum = k => archSum(k) + days.reduce((a, d) => a + (dayLog(d, 'sv')[k] || 0) + (dayLog(d, 'es')[k] || 0), 0);
   return { days, n:sum('n'), secs:sum('secs'), dayCount:archSum('days') + days.length, first:A.first && (!days[0] || A.first < days[0]) ? A.first : days[0] || null };
 }
@@ -221,7 +221,7 @@ function wayGapText(n, pause){
   if (pause) return `${wayDur(n)}, davon ${pause >= 21 ? wayDur(pause) : wayDays(pause)} Pause`;
   return n >= 14 ? wayDur(n) : '';
 }
-const wayAct = { sv:d => (dayLog(d, 'sv').n || 0) > 0, es:d => (dayLog(d, 'es').n || 0) > 0, x:d => wayAct.sv(d) || wayAct.es(d) };
+const wayAct = { sv:d => dayPracticed(d, 'sv'), es:d => dayPracticed(d, 'es'), x:d => wayAct.sv(d) || wayAct.es(d) };
 // Tage ohne Übung, mindestens 3 in Folge, zwischen older und newer (beide ausgeschlossen). Tage vor dem Protokoll (seit 24.63
 // als Monatssumme archiviert) sind unbekannt und zählen nicht als Pause.
 function wayRuns(older, newer, act, from){
@@ -253,7 +253,7 @@ function wayEta(x){
 }
 function wayHtml(){
   const w = wayEvents(); if (!w.done.length) return '';
-  const firstOf = l => { const d = Object.keys(DB.log || {}).filter(x => (dayLog(x, l).n || 0) > 0).sort()[0], e = (w.done.find(x => x.l === l) || {}).d; return [d, e].filter(Boolean).sort()[0] || null; };
+  const firstOf = l => { const d = Object.keys(DB.log || {}).filter(x => dayPracticed(x, l)).sort()[0], e = (w.done.find(x => x.l === l) || {}).d; return [d, e].filter(Boolean).sort()[0] || null; };
   const start = { sv:firstOf('sv'), es:firstOf('es'), x:w.done[0].d };
   const lanes = WAY_LANES.filter(k => start[k]), RW = lanes.length * 16, LX = k => 8 + lanes.indexOf(k) * 16;
   const logFrom = Object.keys(DB.log || {}).sort()[0] || today();

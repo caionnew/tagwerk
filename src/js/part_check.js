@@ -685,7 +685,7 @@ function monthCard(){
   if ((DB.used.monthShown || '') >= ym) return null;
   if (Object.keys(DB.done || {}).some(d => DB.done[d] && d.slice(0, 7) === ym && d < t)) return null;
   const [Y, M] = ym.split('-').map(Number), pm = M === 1 ? `${Y - 1}-12` : `${Y}-${String(M - 1).padStart(2, '0')}`;
-  const all = Object.keys(DB.log || {}).sort(), days = all.filter(d => d.slice(0, 7) === pm && ['sv', 'es'].some(l => (dayLog(d, l).n || 0) > 0));
+  const all = Object.keys(DB.log || {}).sort(), days = all.filter(d => d.slice(0, 7) === pm && ['sv', 'es'].some(l => dayPracticed(d, l)));
   if (!days.length) return null;
   DB.used.monthShown = ym;
   const tw = Object.keys(DB.done || {}).filter(d => DB.done[d] && d.slice(0, 7) === pm).length;
@@ -693,7 +693,7 @@ function monthCard(){
   const gain = l => { const by = matureByDay(all, l), inM = all.filter(d => d.slice(0, 7) === pm), before = all.filter(d => d.slice(0, 7) < pm); return Math.max(0, (inM.length ? by[inM[inM.length - 1]] : 0) - (before.length ? by[before[before.length - 1]] : 0)); };
   const out = { ym:pm, tw, days:days.length, gain:{ sv:gain('sv'), es:gain('es') }, et:wayEvents().done.filter(e => e.d.slice(0, 7) === pm).length };
   if (M === 1) {
-    const yd = all.filter(d => d.slice(0, 4) === String(Y - 1) && ['sv', 'es'].some(l => (dayLog(d, l).n || 0) > 0));
+    const yd = all.filter(d => d.slice(0, 4) === String(Y - 1) && ['sv', 'es'].some(l => dayPracticed(d, l)));
     const sumY = k => yd.reduce((a, d) => a + (dayLog(d, 'sv')[k] || 0) + (dayLog(d, 'es')[k] || 0), 0);
     if (yd.length) out.year = { y:Y - 1, days:yd.length, n:sumY('n'), secs:sumY('secs') };
   }

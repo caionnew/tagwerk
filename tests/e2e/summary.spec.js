@@ -73,8 +73,7 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
   await expect(page.locator('[data-a=topicsall]')).toHaveCount(0);
   expect(await page.locator('.tdots i.d-bad, .tdots i.d-off').count()).toBe(await page.locator('.rstrip .rs-bad').count());
   // Punkte bündig rechts, auch in Zeilen ohne Regel (ohne Pfeil)
-  const rights = await page.$$eval('.trow .tdots', els => els.map(e => Math.round(e.getBoundingClientRect().right)));
-  expect(new Set(rights).size).toBe(1);
+  await expect.poll(() => page.$$eval('.trow .tdots', els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size)).toBe(1);
   // Antippen klappt auf: deine Antwort, die Lösung, ins Bild geholt über den Knöpfen; nochmal tippen klappt zu
   const first = page.locator('button.trow').first();
   await first.click();

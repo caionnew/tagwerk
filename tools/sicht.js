@@ -8,8 +8,12 @@
 //   node tools/sicht.js --nur heute,aufgabe     nur diese Ansichten
 //   node tools/sicht.js --ganz                  ganze Seite statt nur Bildschirmhöhe
 //   node tools/sicht.js --niveau fort           alle Ansichten mit diesem Niveau (grund, mittel, fort)
-// Eigenes Chromium: CHROMIUM_PATH=/pfad/zu/chrome. Zufall ist im Browser festgelegt, damit beide Stände dasselbe zeigen.
-const path = require('path'), fs = require('fs'), os = require('os'), { execFileSync } = require('child_process');
+// Eigenes Chromium: CHROMIUM_PATH=/pfad/zu/chrome. Zufall und Datum sind festgelegt (18.11.2026, 14 Uhr; Postkarten an ihrem
+// Tag), damit beide Stände dasselbe zeigen und die Bilder nicht vom heutigen Tag abhängen.
+// Zwischenspeicher (seit 24.119.0) in ~/.cache/tagwerk-sicht: je Bild ein Schlüssel aus dem gebauten Stand, der Ansicht (ihre
+// Zeile in SCENES), dem übrigen Code dieser Datei, den Testdaten und der Browser-Version. Gleicher Schlüssel, gleiches Bild:
+// Der alte Stand wird meist nicht neu fotografiert, und eine neue Ansicht kostet nur sich selbst.
+const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
 const { freshDB, richDB, longDB, klarDB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
@@ -17,7 +21,10 @@ const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? proce
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
 const SIZES = [[390, 844], [411, 923]], SCHEMES = ['light', 'dark'];
 
-const pad = n => String(n).padStart(2, '0'), now = new Date();
+// Fester Tag für Testdaten (in Node) und App (im Browser)
+const FIXED_NOW = new Date(2026, 10, 18, 14, 0, 0).getTime();
+const fixedDate = (fn, t = FIXED_NOW) => { const R = Date; global.Date = class extends R { constructor(...a){ super(...(a.length ? a : [t])); } static now(){ return t; } }; try { return fn(); } finally { global.Date = R; } };
+const pad = n => String(n).padStart(2, '0'), now = new Date(FIXED_NOW);
 const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const rich = () => richDB('sv'), long = () => longDB('sv');
 const doneDB = () => { const db = rich(); db.done[TODAY] = true; db.doneLang = { [TODAY]:{ sv:true } }; db.log[TODAY] = { sv:{ n:31, ok:26, secs:742, fresh:5, rev:22, revOk:20, mat:2 } }; return db; };
@@ -36,7 +43,6 @@ const mockWiki = p => p.route('https://sv.wikipedia.org/w/api.php**', r => r.ful
 // Postkarten: statt der Gemälde von Commons eine schlichte Landschaft (ohne Netz), Datum auf einen Tag mit Karte
 const PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a6b"/><stop offset=".55" stop-color="#8fa9bf"/><stop offset="1" stop-color="#e8dcc0"/></linearGradient></defs><rect width="960" height="760" fill="url(#s)"/><path d="M0 520 C160 440 300 470 430 430 S700 360 960 420 V760 H0Z" fill="#5c6b4f"/><path d="M0 610 C200 560 420 600 620 560 S860 540 960 570 V760 H0Z" fill="#3e4a36"/><circle cx="720" cy="190" r="46" fill="#f3e6c4" opacity=".85"/></svg>';
 const mockPics = p => p.route('https://upload.wikimedia.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*', 'Content-Type':'image/svg+xml' }, body:PIC }));
-const atDay = iso => async p => { await p.clock.setFixedTime(new Date(iso)); await p.reload(); };
 // Ankunftstage über zwei Jahre, Festkarten an ihrem Tag
 const POST_IDS = { sv:[['goteborg', '2026-11-04'], ['arvika', '2026-12-10'], ['f-lucia', '2026-12-13'], ['orebro', '2027-01-21'], ['falun', '2027-03-02'], ['mora', '2027-04-11'], ['ostersund', '2027-05-28'], ['umea', '2027-07-15'], ['lulea', '2027-09-03']],
   es:[['barcelona', '2026-11-08'], ['tarragona', '2026-12-02'], ['peniscola', '2026-12-28'], ['f-reyes', '2027-01-06'], ['valencia', '2027-02-14'], ['javea', '2027-03-19'], ['cartagena', '2027-05-04'], ['almeria', '2027-06-20'], ['malaga', '2027-08-11']] };
@@ -46,9 +52,13 @@ const POST_IDS_K2 = { sv:POST_IDS.sv.concat([['kiruna', '2027-10-20'], ['kiruna2
 const postDBK2 = lang => () => { const db = postDB(lang)(); db.post[lang].got = POST_IDS_K2[lang].map(([id, d]) => Object.assign({ id:`${lang}-${id}`, d }, id.startsWith('f-') ? { at:lang === 'sv' ? 'Arvika' : 'Peñíscola' } : {})); return db; };
 const postDB = lang => () => { const db = richDB(lang); db.settings.lang = lang; db.post = { [lang]:{ v:2, n:2, got:POST_IDS[lang].map(([id, d]) => Object.assign({ id:`${lang}-${id}`, d }, id.startsWith('f-') ? { at:lang === 'sv' ? 'Arvika' : 'Peñíscola' } : {})) } }; return db; };
 // Feste Tage, an denen der Zufall eine Karte bringt (wie in tests/e2e/postkarten.spec.js): 10.12.2026 Arvika, 13.12.2027 Lucia
-const storyDB = () => { const db = rich(); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return db; };
-const luciaDB = () => { const db = rich(); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return db; };
-const postArrive = day => [mockPics, atDay(day), click('[data-a=daily]'), p => answerAll(p), p => toHead('Post von Elin')(p)];
+// Das Tagwerk des Tages ist bis auf zwei Aufgaben erledigt: Die Karte kommt am Rundenende wie nach einem ganzen Tagwerk, ohne es
+// für jedes Bild durchzuspielen (vorher ein Drittel der Laufzeit)
+const shortRun = (db, day) => { db.run = { date:day, lang:'sv', queue:[{ type:'gen', gen:'time_sv' }, { type:'gen', gen:'time_sv' }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+const storyDB = () => { const db = rich(); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return shortRun(db, '2026-12-10'); };
+const luciaDB = () => { const db = rich(); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return shortRun(db, '2027-12-13'); };
+// Mit dem Tag der Ankunft als Startzeit (viertes Feld der Ansicht), sonst verwirft die App das offene Tagwerk als von gestern
+const postArrive = [mockPics, click('[data-a=daily]'), p => answerAll(p), p => toHead('Post von Elin')(p)];
 const postAlbum = [mockPics, click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=post]'), p => p.waitForTimeout(600)];
 const answerAll = async p => { for (let k = 0; k < 90 && await p.$('.runbar'); k++) { await answerWrong(p); await p.click('[data-a=next]'); } };
 // „Thema üben“: Adjektivendungen (zehn erzeugte Aufgaben)
@@ -134,10 +144,10 @@ const SCENES = [
   ['rundenende-thema-fehlerfrei', rich, [...speciesOpen, answerOneWrong(-1)]],
   ['bonus', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll, click('[data-a=bonus]'), p => p.fill('#bonusText', 'Jag tycker att det är skönt att jobba hemma.'), click('[data-a=bonuscheck]'), p => p.evaluate(() => document.querySelector('.bonus').scrollIntoView({ block:'end' }))]],
   // Postkarte am Ende des Tagwerks (Geschichte, umgedreht, Festkarte); Album, Blatt und Reise
-  ['postkarte', storyDB, postArrive('2026-12-10T18:00:00')],
-  ['postkarte-bild', storyDB, [...postArrive('2026-12-10T18:00:00'), click('.ppost .pflip'), p => p.waitForTimeout(600)]],
-  ['postkarte-fest', luciaDB, postArrive('2027-12-13T18:00:00')],
-  ['postkarte-heute', storyDB, [...postArrive('2026-12-10T18:00:00'), click('.actionbar [data-a=tab][data-v=home]'), p => p.waitForTimeout(400)]],
+  ['postkarte', storyDB, postArrive, '2026-12-10T18:00:00'],
+  ['postkarte-bild', storyDB, [...postArrive, click('.ppost .pflip'), p => p.waitForTimeout(600)], '2026-12-10T18:00:00'],
+  ['postkarte-fest', luciaDB, postArrive, '2027-12-13T18:00:00'],
+  ['postkarte-heute', storyDB, [...postArrive, click('.actionbar [data-a=tab][data-v=home]'), p => p.waitForTimeout(400)], '2026-12-10T18:00:00'],
   ['postkarten-album', postDB('sv'), postAlbum],
   ['postkarte-blatt', postDB('es'), [...postAlbum, click('.ptile >> nth=2'), p => p.waitForTimeout(600)]],
   ['postkarten-reise', postDB('sv'), [...postAlbum, click('[data-a=posttab][data-t=map]')]],
@@ -170,15 +180,34 @@ const SCENES = [
 // Fester Zufall (mulberry32), vor dem Laden der App gesetzt
 const SEED_RANDOM = () => { let a = 20261116; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 
+// Zwischenspeicher: Schlüssel je Bild
+const CACHE = path.join(os.homedir(), '.cache', 'tagwerk-sicht');
+const sha = (...xs) => crypto.createHash('sha256').update(xs.map(String).join('\0')).digest('hex').slice(0, 24);
+const SOURCE = (() => {
+  const lines = fs.readFileSync(__filename, 'utf8').split('\n'), a = lines.findIndex(l => l.startsWith('const SCENES = [')), b = lines.findIndex((l, i) => i > a && l.startsWith('].filter('));
+  const scenes = {}; let cur = null;
+  for (let i = a + 1; i < b; i++) { const m = lines[i].match(/^  \['([^']+)'/); if (m) { cur = m[1]; scenes[cur] = ''; } if (cur && !/^\s*\/\//.test(lines[i])) scenes[cur] += lines[i] + '\n'; }
+  return { scenes, rest:lines.slice(0, a).concat(lines.slice(b)).join('\n') };
+})();
+const distHash = dir => sha(...fs.readdirSync(dir, { recursive:true }).sort().map(f => path.join(dir, f)).filter(f => fs.statSync(f).isFile()).map(f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')));
+let BASE = '';
+const fmtTime = ms => `${Math.floor(ms / 60000)}:${pad(Math.round(ms / 1000) % 60)}`;
+
 async function tour(browser, html, dir, label){
-  fs.mkdirSync(dir, { recursive:true });
-  const files = [];
-  for (const [name, db, steps] of SCENES) for (const [w, h] of SIZES) for (const scheme of SCHEMES) {
+  fs.mkdirSync(dir, { recursive:true }); fs.mkdirSync(CACHE, { recursive:true });
+  const files = [], dist = distHash(path.dirname(html)), t0 = Date.now(), slow = {};
+  let hits = 0;
+  for (const [name, db, steps, start] of SCENES) for (const [w, h] of SIZES) for (const scheme of SCHEMES) {
     const file = path.join(dir, `${name}-${w}-${scheme === 'light' ? 'hell' : 'dunkel'}.png`);
+    const cached = path.join(CACHE, sha(BASE, dist, SOURCE.scenes[name] || name, w, h, scheme) + '.png');
+    if (fs.existsSync(cached)) { fs.copyFileSync(cached, file); fs.utimesSync(cached, new Date(), new Date()); files.push(file); hits++; continue; }
+    const ts = Date.now();
     const ctx = await browser.newContext({ viewport:{ width:w, height:h }, deviceScaleFactor:2, colorScheme:scheme, reducedMotion:'reduce' });
+    const t = start ? new Date(start).getTime() : FIXED_NOW;
+    await ctx.clock.setFixedTime(t);
     await ctx.addInitScript(SEED_RANDOM);
     await ctx.addInitScript(fakeVoice);
-    await ctx.addInitScript(v => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.setItem('tagwerk-offline-v1', v); } }, JSON.stringify((d => { if (NIV) d.settings = Object.assign({}, d.settings, { niveau:NIV }); return d; })(db())));
+    await ctx.addInitScript(v => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.setItem('tagwerk-offline-v1', v); } }, JSON.stringify((d => { if (NIV) d.settings = Object.assign({}, d.settings, { niveau:NIV }); return d; })(fixedDate(db, t))));
     const page = await ctx.newPage();
     page.setDefaultTimeout(5000);
     try {
@@ -186,10 +215,14 @@ async function tour(browser, html, dir, label){
       for (const s of steps) await s(page);
       await page.waitForTimeout(300);
       await page.screenshot({ path:file, fullPage:FULL });
+      fs.copyFileSync(file, cached);
       files.push(file);
     } catch (e) { console.log(`  ${label}: ${path.basename(file)} nicht möglich (${e.message.split('\n')[0]})`); }
     await ctx.close();
+    slow[name] = (slow[name] || 0) + Date.now() - ts;
   }
+  const top = Object.entries(slow).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([n, t]) => `${n} ${Math.round(t / 1000)} s`).join(', ');
+  console.log(`${label}: ${files.length} Bilder in ${fmtTime(Date.now() - t0)}, ${hits} aus dem Zwischenspeicher${top ? `; am längsten: ${top}` : ''}`);
   return files;
 }
 
@@ -215,8 +248,8 @@ async function compare(browser, a, b, out, label){
   execFileSync('node', ['tools/build.js'], { cwd:ROOT, stdio:'ignore' });
   fs.rmSync(OUT, { recursive:true, force:true });
   const browser = await chromium.launch(LAUNCH);
+  BASE = sha(SOURCE.rest, fs.readFileSync(path.join(ROOT, 'tests', 'e2e', 'helpers.js'), 'utf8'), browser.version(), FULL, NIV || '');
   const now = await tour(browser, path.join(ROOT, 'dist', 'index.html'), OUT, 'jetzt');
-  console.log(`${now.length} Bilder in sicht/`);
   if (VS) {
     const before = await tour(browser, buildRef(VS), path.join(OUT, 'vorher'), `vorher (${VS})`);
     const changed = [];
@@ -227,6 +260,8 @@ async function compare(browser, a, b, out, label){
       await compare(browser, old, f, path.join(OUT, 'vergleich', path.basename(f)), VS);
     }
     fs.rmSync(path.join(OUT, '.vs-dist'), { recursive:true, force:true });
+    // Alte Einträge (zwei Wochen nicht gebraucht) räumen
+    for (const f of fs.readdirSync(CACHE)) { const p = path.join(CACHE, f); if (Date.now() - fs.statSync(p).mtimeMs > 14 * 864e5) fs.rmSync(p, { force:true }); }
     console.log(before.length ? (changed.length ? `Geändert gegenüber ${VS} (${changed.length}), Vergleich in sicht/vergleich/:\n  ${changed.join('\n  ')}` : `Keine Änderung gegenüber ${VS}.`) : `Vergleich mit ${VS} nicht möglich.`);
   }
   await browser.close();

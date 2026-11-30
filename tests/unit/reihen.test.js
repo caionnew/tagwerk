@@ -37,11 +37,16 @@ function problems(lang, s, { length = true, lookup = true } = {}){
     if (i > 0 && (!p.hook || !Array.isArray(p.recap) || p.recap.length !== 2)) bad(`${at}: Vorschau oder „Bisher“ fehlt`);
     if (!p.src || !p.src.length) bad(`${at}: Quellen fehlen`);
     if (!p.q || p.q.length !== 3) bad(`${at}: drei Fragen`);
+    // „Erinnerst du dich?“: ab Teil 3 höchstens eine Frage, deren Textstelle in einem früheren Teil steht
+    let back = 0;
     (p.q || []).forEach(([q, opts, src, qt, ot]) => {
       if (!q.endsWith('?') || opts.length !== 3 || new Set(opts).size !== 3) bad(`${at}: Frage „${q}“`);
-      if (!src || !sents.some(x => x.includes(src))) bad(`${at}: Textstelle zu „${q}“ fehlt im Text`);
+      const earlier = i >= 2 && src && !sents.some(x => x.includes(src)) && s.parts.slice(0, i).some(e => textSentences(e.body || '').flat().some(x => x.includes(src)));
+      if (earlier) back++;
+      else if (!src || !sents.some(x => x.includes(src))) bad(`${at}: Textstelle zu „${q}“ fehlt im Text`);
       if (qt != null && (!/\?$/.test(qt) || !ot || ot.length !== 3 || new Set(ot).size !== 3)) bad(`${at}: Frage in der Zielsprache zu „${q}“`);
     });
+    if (back > 1) bad(`${at}: ${back} Fragen zu früheren Teilen (höchstens eine)`);
     if (!p.keep || p.keep.length < 2) bad(`${at}: zwei Sätze zum Übernehmen`);
     (p.keep || []).forEach(([x, de]) => { if (!sents.includes(x) || !de) bad(`${at}: „${x}“ ist kein ganzer Satz im Text`); });
   });
@@ -61,11 +66,33 @@ test('Inhalte: jede Reihe hält die Regeln aus docs/REIHEN.md ein, Kennungen ein
     assert.equal(new Set(SHIPPED[lang].map(s => s.id)).size, SHIPPED[lang].length);
   }
 });
+// Die richtige Antwort (immer die erste) darf sich nicht an ihrer Länge verraten. Rang der Länge unter den drei Antworten:
+// ohne Absicht je etwa ein Drittel; geprüft je Sprache über alle Reihen, deutsch und in der Zielsprache. Dazu kein Ausreißer, der
+// mindestens ein Viertel länger ist als beide anderen (bis 24.118 war die richtige in 101 von 123 Fragen die längste).
+function lengthTells(qs){
+  const r = { long:0, short:0, clear:0, n:0 };
+  qs.forEach(o => { const [a, b, c] = o.map(x => x.length); r.n++; if (a > Math.max(b, c)) r.long++; if (a < Math.min(b, c)) r.short++; if (a >= 1.25 * Math.max(b, c)) r.clear++; });
+  return r;
+}
+test('Fragen: Die richtige Antwort verrät sich nicht durch ihre Länge', () => {
+  for (const lang of ['sv', 'es']) {
+    const qs = SHIPPED[lang].flatMap(s => s.parts.flatMap(p => p.q));
+    for (const [k, name] of [[1, 'deutsch'], [4, 'Zielsprache']]) {
+      const r = lengthTells(qs.filter(q => q[k]).map(q => q[k]));
+      assert.ok(r.long <= 0.45 * r.n, `${lang} ${name}: richtige Antwort ${r.long} von ${r.n} mal die längste`);
+      assert.ok(r.short <= 0.45 * r.n, `${lang} ${name}: richtige Antwort ${r.short} von ${r.n} mal die kürzeste`);
+      assert.ok(r.long + r.short >= 0.4 * r.n, `${lang} ${name}: richtige Antwort fast immer mittellang`);
+      assert.equal(r.clear, 0, `${lang} ${name}: richtige Antwort deutlich länger als beide anderen`);
+    }
+  }
+});
 test('Die Prüfung greift: Testreihe im Aufbau fehlerfrei, kaputte Fassung mit Mängeln', () => {
   assert.deepEqual(problems('sv', FIX, { length:false, lookup:false }), []);
   const broken = JSON.parse(JSON.stringify(FIX)); delete broken.parts[1].recap; broken.parts[2].q[0][2] = 'Steht nicht im Text.'; broken.form = 'roman'; broken.words.push(['älg', 1]);
+  // Teil 2 darf noch nicht zurückfragen, Teil 3 nur einmal
+  broken.parts[1].q[0][2] = FIX.parts[0].q[0][2]; broken.parts[2].q[2][2] = FIX.parts[0].q[0][2];
   const p = problems('sv', broken, { length:false, lookup:false });
-  for (const m of ['Erzählform', 'Teil 2: Vorschau oder „Bisher“', 'Teil 3: Textstelle', 'Wort älg']) assert.ok(p.some(x => x.includes(m)), m);
+  for (const m of ['Erzählform', 'Teil 2: Vorschau oder „Bisher“', 'Teil 2: Textstelle', 'Teil 3: Textstelle', 'Teil 3: 2 Fragen zu früheren Teilen', 'Wort älg']) assert.ok(p.some(x => x.includes(m)), m);
 });
 
 run(`SERIES.sv.push(${JSON.stringify(FIX)})`);
@@ -162,6 +189,14 @@ test('Fragen eines Teils bei „Fortgeschritten“ in der Zielsprache, sonst deu
   assert.match(h, /lang="sv">På bio<\/button>/);
   reset('mittel'); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 0); S.text.quiz = true;`);
   assert.match(run('viewText()'), /<p class="tq-q">Wo waren Olof und Lisbet Palme an diesem Abend\?<\/p>/);
+});
+test('„Erinnerst du dich?“: Textstelle aus einem früheren Teil steht nach der Antwort mit „In Teil …“', () => {
+  reset('mittel', readPart(1) + readPart(2)); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 2); Object.assign(S.text, { quiz:true, qi:1 });`);
+  assert.doesNotMatch(run('viewText()'), /In Teil/, 'vor der Antwort keine Textstelle');
+  run('S.text.picks[1] = 1');
+  assert.match(run('viewText()'), /<p class="tq-src"><span class="lbl-s">In Teil 2<\/span> <span lang="sv">En taxichaufför som står vid rödljuset har sett allt\.<\/span>/);
+  run('Object.assign(S.text, { qi:0 }); S.text.picks[0] = 0');
+  assert.match(run('viewText()'), /<span class="lbl-s">Im Text<\/span>/);
 });
 
 test('Heute: Fortsetzung statt Fundstück, wenn eine Reihe offen ist, kürzlich gelesen und heute noch nicht', () => {

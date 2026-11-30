@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.119.0
+**Fragen der Reihen: Verständnis statt Fundstellen. Gelesen zählt als geübt.**
+- **Alle 123 Fragen der acht Reihen neu,** deutsch und in der Zielsprache: Warum etwas geschah, wer verantwortlich war, wer welches Interesse hatte, was ein Satz meint, was sich später als falsch herausstellte. Falsche Antworten sind jetzt plausibel: Dinge, die im Text vorkommen, aber nicht passen, oder verbreitete Fehlannahmen.
+- **Die richtige Antwort verrät sich nicht mehr durch ihre Länge.** Bisher war sie in 101 von 123 Fragen die längste. Jetzt ist sie etwa gleich oft die längste, die kürzeste oder dazwischen, und nie deutlich länger als beide anderen. Ein Test hält das je Sprache fest.
+- **„Erinnerst du dich?“:** Ab Teil 3 fragt höchstens eine Frage je Teil nach einem früheren Teil. Die Textstelle steht nach der Antwort mit „In Teil …“.
+- **Regeln für neue Reihen** (docs/REIHEN.md): Tiefe vor Handlung. Jeder Teil erklärt mindestens ein Warum, jede Reihe sagt, was man heute darüber denkt. Szenen, die nur Spannung machen, fallen weg.
+- **Gelesen zählt als geübt:** Ein Tag mit mindestens einer halben Minute Lesen oder Hören, aber ohne Aufgaben, hieß in der Tageskarte „Noch nicht geübt“. Er fehlte auch bei „Tagen geübt“ unter den Lernminuten, obwohl der Kalender ihn als „nur etwas geübt“ zeigte. Jetzt zählt er überall gleich: Tageskarte (Minuten, 0 Aufgaben), Lernminuten, Kalender, Woche auf „Heute“, Monatsbilanz, Pausen in „Dein Weg“. Die Serie hängt weiter am Tagwerk.
+- **Testsuite durchgesehen:** Der Wortkästchen-Test übersprang sich, wenn im Zufallstagwerk keine Wortkästchen kamen; jetzt gibt er seine Runde fest vor. Postkarten- und Monatsbilanz-Tests spielen kein ganzes Tagwerk mehr, sondern ein fast fertiges. Die Browser-Tests laufen mit zwei Browsern gleichzeitig, 1:50 statt 3:40 Minuten. Keine Einheitstests ohne Prüfung, keine mit einem Datum, das abläuft (geprüft mit +200, +400 und +1100 Tagen), keine doppelten.
+- **Sichtprüfung schneller:** festes Datum und ein Zwischenspeicher je Ansicht. Unveränderte Stände kommen in Sekunden. Ein Durchlauf ohne Speicher dauert 4 bis 5 statt über 7 Minuten, weil die Postkarten-Ansichten kein ganzes Tagwerk mehr durchspielen.
+- **Tests:** nur gelesen in Tageskarte, Lernminuten und Kalender, unter 30 Sekunden nicht; Längen der Antworten je Sprache; frühere Textstelle im Leser und in der Prüfung (höchstens eine je Teil, nicht vor Teil 3).
+
 ## 24.118.0
 **Postkarten: Kapitel 2 beider Geschichten.**
 - **Je neun neue Karten** für Elin und Marta, im selben Rhythmus wie Kapitel 1 (im Mittel 45 Tagwerke je Etappe, nach Entfernung und Handlung gewichtet). Jede Karte in vier Jahreszeit-Fassungen, gemeinfreie Bilder, sieben neue Briefmarken, ein neuer Ort auf der Karte.

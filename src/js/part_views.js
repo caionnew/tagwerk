@@ -48,7 +48,7 @@ function weekStrip(){
   // Die letzten sieben Tage bis heute (statt Kalenderwoche): auch montags aussagekräftig
   const sd = streakData(), t = today(), y = addDays(t, -1);
   const cells = Array.from({ length:7 }, (_, i) => addDays(t, i - 6)).map(ds => {
-    const sv = (dayLog(ds, 'sv').n || 0) > 0, es = (dayLog(ds, 'es').n || 0) > 0;
+    const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es');
     let cls = '';
     if (DB.done[ds]) { const a = doneIn(ds, 'sv'), b = doneIn(ds, 'es'); cls = a && b ? 'db' : a ? 'ds' : b ? 'de' : sv && es ? 'db' : sv ? 'ds' : 'de'; }
     else if (sv || es) cls = sv && es ? 'pb' : sv ? 'ps' : 'pe';
@@ -801,7 +801,7 @@ function monthHtml(mo){
   let out = ['M', 'D', 'M', 'D', 'F', 'S', 'S'].map((w, i) => `<text x="${i * step + cell / 2}" y="10" text-anchor="middle">${w}</text>`).join('') + '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>';
   for (let i = 0; i < nDays; i++) {
     const ds = addDays(first, i), pos = lead + i, x = (pos % 7) * step, y = top + Math.floor(pos / 7) * step;
-    const sv = dayLog(ds, 'sv').n || 0, es = dayLog(ds, 'es').n || 0, n = sv + es, ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
+    const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es, ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
     const lang = kind === 'd' ? (ts && te ? 'b' : ts ? 's' : te ? 'e' : sv && es ? 'b' : sv ? 's' : 'e') : sv && es ? 'b' : sv ? 's' : es ? 'e' : '';
     if (kind === 'd' && lang === 'b') out += `<g><rect class="ds" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4"/><path class="de" d="M${x + cell} ${y + 2}V${y + cell - 4}Q${x + cell} ${y + cell} ${x + cell - 4} ${y + cell}H${x + 2}Z"/></g>`;
     else out += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="4" class="${kind ? kind + lang : 'c0'}${free.has(ds) && !n ? ' fr' : ''}"/>`;
@@ -991,7 +991,7 @@ function calendarSvg(){
     for (let k = 0; k < 7; k++) {
       const ds = addDays(start, w * 7 + k);
       if (ds > t) continue;
-      const sv = dayLog(ds, 'sv').n || 0, es = dayLog(ds, 'es').n || 0, n = sv + es;
+      const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es;
       // Heute zählt erst, wenn geübt wurde: Der Tag läuft noch (wie in den Lernminuten)
       if (first && ds >= first && (ds !== t || n)) { total++; if (n) active++; }
       // Form = Einsatz (gefüllt: Tagwerk, Umriss: etwas geübt, gestrichelt: Pausetag), Farbe = Sprache, beide Sprachen geteilt
@@ -1086,7 +1086,7 @@ function detailCard(title, sub, rows, empty, extra){
   return `<div class="dcard" aria-live="polite"><p class="dc-h">${title}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${rows.length ? actTable(rows) + errLine(rows) : `<p class="dc-n">${empty}</p>`}${extra || ''}</div>`;
 }
 function dayCard(ds){
-  const rows = MIN_LANGS.map(l => ({ l, a:actOf([ds], l) })).filter(r => r.a.n).map(r => Object.assign(r, { tw:r.a.tw > 0 }));
+  const rows = MIN_LANGS.filter(l => dayPracticed(ds, l)).map(l => ({ l, a:actOf([ds], l) })).map(r => Object.assign(r, { tw:r.a.tw > 0 }));
   const rel = relDay(ds), hours = rows.length ? hourSpans(DB.tlog && DB.tlog[ds] && DB.tlog[ds].h) : '';
   const title = rel ? rel[0].toUpperCase() + rel.slice(1) : fmtDayLong(ds);
   const sub = [rel ? fmtDayLong(ds) : '', hours].filter(Boolean).join(' · ');
@@ -1104,12 +1104,12 @@ function minutesHtml(){
   // Summe aus den angezeigten Tageswerten. Es zählen die Tage ab dem ersten Übungstag (wie im Kalender), heute erst,
   // wenn schon geübt wurde: Der Tag läuft noch. Der Schnitt teilt durch alle diese Tage, auch die ohne Übung.
   const total = data.reduce((a, x) => a + minShown(x), 0) * 60, big = bigTime;
-  const span = data.filter(x => !x.pre && (x.key !== t || minTasks(x) > 0 || minSecs(x) > 0)).length;
-  const practiced = data.filter(x => minTasks(x) > 0).length, measured = data.some(x => minSecs(x) > 0);
+  const span = data.filter(x => !x.pre && (x.key !== t || minTasks(x) > 0 || minShown(x) > 0)).length;
+  const prDays = data.filter(x => minTasks(x) > 0 || minShown(x) > 0).length, measured = data.some(x => minSecs(x) > 0);
   const avg = span ? total / span : 0, ch = minChart(data, sel, span >= 3 && total ? avg / 60 : 0);
   const [tv, tu] = big(total), [av, au] = big(avg);
-  const none = !practiced && !measured;
-  const kp = [[measured || none ? tv : '–', tu], [`${practiced} von ${span}`, span === 1 ? 'Tag geübt' : 'Tagen geübt'], [measured || none ? av : '–', `${au} pro Tag`]];
+  const none = !prDays && !measured;
+  const kp = [[measured || none ? tv : '–', tu], [`${prDays} von ${span}`, span === 1 ? 'Tag geübt' : 'Tagen geübt'], [measured || none ? av : '–', `${au} pro Tag`]];
   // Vergleich mit den 14 Tagen davor, wenn damals schon geübt wurde
   let prevTxt = '';
   const f = first, pStart = addDays(t, -27);
@@ -1201,7 +1201,7 @@ function viewProgress(){
     const summary = ['sv', 'es'].map(l => {
       const n = BANK[l].filter(i => stOf(i.id)).length; if (!n) return '';
       const r30 = sumLog(l, 30, 'rev'), ok30 = sumLog(l, 30, 'revOk');
-      const lastDay = Object.keys(DB.log).filter(k => (dayLog(k, l).n || 0) > 0).sort().pop();
+      const lastDay = Object.keys(DB.log).filter(k => dayPracticed(k, l)).sort().pop();
       const ago = lastDay ? dayDiff(today(), lastDay) : null;
       return `<button type="button" class="langsum" data-a="ptab" data-t="${l}"><span class="ls-h">${LANG[l].deName}</span><span class="ls-n">${matureCount(l)}</span><span class="ls-l">gefestigte Sätze</span><span class="ls-s">${r30 >= 10 ? `Behalten ${pct(ok30 / r30)}` : `${n} Sätze geübt`}${ago != null ? `<br>${ago === 0 ? 'heute geübt' : ago === 1 ? 'gestern geübt' : `vor ${ago} Tagen geübt`}` : ''}</span></button>`;
     }).filter(Boolean).join('');

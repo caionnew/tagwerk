@@ -450,7 +450,7 @@ function pruneLog(){
   const A = DB.logArch = DB.logArch || { m:{} };
   while (keys.length > 400) {
     const k = keys.shift(), M = A.m[k.slice(0, 7)] = A.m[k.slice(0, 7)] || { days:0 };
-    if (['sv', 'es'].some(l => (dayLog(k, l).n || 0) > 0)) { M.days++; if (!A.first || k < A.first) A.first = k; }
+    if (['sv', 'es'].some(l => dayPracticed(k, l))) { M.days++; if (!A.first || k < A.first) A.first = k; }
     ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = (a[f] || 0) + x[f]; }); });
     delete DB.log[k];
   }
@@ -535,6 +535,9 @@ const noteOf = item => (item && item.note ? item.note.replace(/\s*\(Herkunft: [^
 // zur Tagwerk-Länge, dazu Tage seit dem letzten Üben). Bleibt für den Tag fest; ein Wechsel von Hand gilt bis morgen.
 // Tagwerk je Sprache: DB.doneLang[datum][sprache]. Die Serie zählt weiter je Tag (DB.done), egal in welcher Sprache.
 // Ältere Tage ohne Angabe: Sprache aus dem Tagesprotokoll (die mit den meisten Aufgaben).
+// Ein Tag zählt als geübt, wenn Aufgaben gelöst oder mindestens eine halbe Minute gelernt wurde (Lesetext, Hörrunde): wie die
+// Lernminuten, die unter 30 s „<1“ zeigen. Bis 24.118 zählten nur Aufgaben, ein gelesener Text hieß „Noch nicht geübt“.
+const dayPracticed = (ds, l) => { const x = dayLog(ds, l); return (x.n || 0) > 0 || (x.secs || 0) >= 30; };
 function doneIn(ds, l){
   const x = DB.doneLang && DB.doneLang[ds];
   if (x) return !!x[l];
@@ -543,7 +546,7 @@ function doneIn(ds, l){
   return (a >= b ? 'sv' : 'es') === l;
 }
 function tagwerkCount(l, from, to){ return Object.keys(DB.done || {}).filter(d => DB.done[d] && (!from || d >= from) && (!to || d <= to) && doneIn(d, l)).length; }
-function activeLangs(){ return ['sv', 'es'].filter(l => BANK[l].some(i => stOf(i.id)) || Object.keys(DB.log || {}).some(d => (dayLog(d, l).n || 0) > 0)); }
+function activeLangs(){ return ['sv', 'es'].filter(l => BANK[l].some(i => stOf(i.id)) || Object.keys(DB.log || {}).some(d => dayPracticed(d, l))); }
 function langNeed(l){
   const t = today(), due = dueItems(l).length, cap = Math.max(1, size().maxRev);
   const last = Object.keys(DB.log || {}).filter(d => d < t && (dayLog(d, l).n || 0) > 0).sort().pop();

@@ -37,7 +37,7 @@ Snart kommer polis och ambulans. Olof Palme förs till Sabbatsbergs sjukhus. Str
 
 Ingvar Carlsson leder nu regeringen. Polisen söker efter en man i mörk rock.`,
       q:[['Worüber spricht man im Radio?', ['Über den Mord', 'Über das Wetter', 'Über Sport'], 'I radio och tv talar man inte om något annat.'],
-         ['Wer leitet jetzt die Regierung?', ['Ingvar Carlsson', 'Lisbet Palme', 'Die Polizei'], 'Ingvar Carlsson leder nu regeringen.'],
+         ['Erinnerst du dich: Wer hat alles gesehen?', ['Ein Taxifahrer', 'Ein Polizist', 'Ein Arzt'], 'En taxichaufför som står vid rödljuset har sett allt.'],
          ['Wen sucht die Polizei?', ['Einen Mann in dunklem Mantel', 'Einen Taxifahrer', 'Eine Frau'], 'Polisen söker efter en man i mörk rock.']],
       keep:[['Polisen söker efter en man i mörk rock.', 'Die Polizei sucht einen Mann in dunklem Mantel.'], ['I radio och tv talar man inte om något annat.', 'Im Radio und Fernsehen spricht man über nichts anderes.']],
       src:['Wikipedia, „Mordet på Olof Palme“'] }

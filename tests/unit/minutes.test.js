@@ -156,3 +156,19 @@ test('Skala mindestens eine Viertelstunde, kleine Anteile mindestens 3 px', () =
   assert.match(h, /<i class="m-sv" style="height:38\.4px"><\/i>/, '6 von 15 Minuten: 40 % von 96 px');
   assert.match(h, /<i class="m-es" style="height:3\.0px"><\/i>/);
 });
+test('Nur gelesen zählt als geübt: Tageskarte, Kennzahl, Kalender; unter einer halben Minute nicht', () => {
+  const d = db(); delete d.tlog[T]; delete d.done[T]; delete d.doneLang[T];
+  d.log[T] = { sv:{ secs:148 } };
+  app.setDB(d); run('buildBank(); S.minDay = null; S.calDay = null');
+  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Min\. Aufgaben richtig neu Schwedisch 2 0 – 0$/);
+  assert.match(text(run('minutesHtml()')), /13 von 14 Tagen geübt/, '13 Tage plus heute, ohne den Pausetag');
+  let c = run('calendarSvg()');
+  assert.equal(c.total - c.active, 1, 'nur der Pausetag fehlt');
+  assert.match(c.svg, new RegExp(`data-d="${T}"[^>]*class="ps now"`), 'Rand wie „nur etwas geübt“');
+  d.log[T] = { sv:{ secs:20 } };
+  app.setDB(d); run('buildBank(); S.minDay = null; S.calDay = null');
+  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Noch nicht geübt\.$/);
+  assert.match(text(run('minutesHtml()')), /12 von 13 Tagen geübt/);
+  c = run('calendarSvg()');
+  assert.equal(c.total - c.active, 1);
+});

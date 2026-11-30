@@ -9,9 +9,11 @@ async function daily(page){
   for (let k = 0; k < 90 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
   await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt');
 }
-// Fest gewählte Tage, an denen der Zufall eine Karte bringt: 10.12.2026 die zweite Karte der Geschichte (Arvika), 13.12.2027 Lucia
-const storyDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return db; };
-const luciaDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return db; };
+// Fest gewählte Tage, an denen der Zufall eine Karte bringt: 10.12.2026 die zweite Karte der Geschichte (Arvika), 13.12.2027 Lucia.
+// Ein fast fertiges Tagwerk (zwei Aufgaben) statt eines ganzen: Die Karte hängt nur am Abschluss, nicht an der Länge der Runde.
+const shortRun = (db, day) => { db.run = { date:day, lang:'sv', queue:[{ type:'gen', gen:'time_sv' }, { type:'gen', gen:'time_sv' }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+const storyDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:20, got:[{ id:'sv-goteborg', d:'2026-11-01' }] } }; return shortRun(db, '2026-12-10'); };
+const luciaDB = () => { const db = richDB('sv'); db.post = { sv:{ v:2, n:3, got:[{ id:'sv-goteborg', d:'2027-10-01' }, { id:'sv-arvika', d:'2027-11-20' }] } }; return shortRun(db, '2027-12-13'); };
 
 test('Karte am Rundenende: Winterfassung, umdrehen, Wort nachschlagen, Satz ins Tagwerk', async ({ page, context }) => {
   await pics(context);

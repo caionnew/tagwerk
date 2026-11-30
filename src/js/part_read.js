@@ -160,14 +160,15 @@ function viewText(){
       : `<button type="button" class="primary" data-a="tquiz">Gelesen, zu den Fragen</button>`}</div>` : '';
   const score = Object.values(T.picks).filter(i => i === 0).length;
   const qi = Math.min(T.qi, t.q.length - 1), src = t.q[qi][2], picked = T.picks[qi], { q, opts, tl:qtl } = seriesQ(t, t.q[qi]);
-  const srcSent = picked != null ? flatSents(T)[srcIndex(T, src)] : '';
+  const at = picked != null ? srcIndex(T, src) : -1, prev = picked != null && at < 0 ? earlierSource(lang, t, src) : null;
+  const srcSent = at >= 0 ? flatSents(T)[at] : prev ? prev.s : '';
   // Einblenden nur bei einer neuen Frage oder dem Ergebnis, nicht bei jedem Antippen einer Antwort
   const enter = T.enter ? ' enter' : ''; T.enter = false;
   const quiz = !T.quiz || finished ? '' : `<section class="tq${picked == null ? '' : ' answered'}${enter}" aria-live="polite">
       <div class="tq-head"><span>Frage ${qi + 1} von ${t.q.length}</span><span class="sdots">${t.q.map((_, i) => `<i class="${T.picks[i] == null ? (i === qi ? 'on' : '') : T.picks[i] === 0 ? 'ok' : 'bad'}"></i>`).join('')}</span></div>
       <p class="tq-q"${qtl ? ` lang="${lang}"` : ''}>${esc(q)}</p>
       <div class="tq-o">${optionOrder(t.id, qi, opts.length).map(i => `<button type="button" class="tq-b${picked != null ? (i === 0 ? ' right' : i === picked ? ' wrong' : ' dim') : ''}" data-a="tpick" data-k="${qi}" data-i="${i}"${picked != null ? ' disabled' : ''}${qtl ? ` lang="${lang}"` : ''}>${esc(opts[i])}</button>`).join('')}</div>
-      ${picked != null ? `<p class="tq-src"><span class="lbl-s">Im Text</span> <span lang="${lang}">${esc(srcSent)}</span></p>` : ''}
+      ${picked != null ? `<p class="tq-src"><span class="lbl-s">${prev ? `In Teil ${prev.k + 1}` : 'Im Text'}</span> <span lang="${lang}">${esc(srcSent)}</span></p>` : ''}
     </section>`;
   const own = new Set((DB.own[lang] || []).map(o => o.id));
   const after = finished ? `<section class="tdone${enter}">

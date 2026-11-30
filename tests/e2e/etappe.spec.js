@@ -3,6 +3,9 @@
 const { test, expect, APP, seed, richDB, answerWrong } = require('./helpers');
 const pad = n => String(n).padStart(2, '0');
 const ds = k => { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+// Fast fertiges Tagwerk (zwei Aufgaben) für die Monatsbilanz, die am Abschluss hängt. Die Etappe braucht eine echte Runde: Ihr
+// Vorher-Stand entsteht beim Anlegen des Tagwerks.
+const shortRun = db => { const [a, b] = Object.keys(db.st); db.run = { date:ds(0), lang:'sv', queue:[{ type:'free', id:a }, { type:'free', id:b }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 test('Tagwerk mit Etappe: Siegel, Ausschnitt unter dem Titel, Link zu „Dein Weg“', async ({ page }) => {
   const db = richDB('sv');
   // Gestern auf 499 Aufgaben auffüllen: die erste Aufgabe heute erreicht 500
@@ -40,7 +43,7 @@ test('Tagwerk mit Etappe: Siegel, Ausschnitt unter dem Titel, Link zu „Dein We
 test('Erstes Tagwerk im Monat: Vormonat als Bilanz mit Kalender, danach nicht noch einmal', async ({ page }) => {
   const db = richDB('sv'), ym = ds(0).slice(0, 7);
   Object.keys(db.done).forEach(d => { if (d.slice(0, 7) === ym) delete db.done[d]; });
-  await seed(page, db);
+  await seed(page, shortRun(db));
   await page.goto(APP);
   await page.click('[data-a=daily]');
   for (let k = 0; k < 80 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }

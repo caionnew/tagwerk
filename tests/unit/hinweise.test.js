@@ -27,7 +27,7 @@ test('Periphrasen bei „Fortgeschritten“: Muster verdeckt, auf Tipp und nach 
   assert.match(g.hint, /^\(.+\)$/);
   const ex = genEx('___ de empezar a nevar.');
   const k = show(ex).kicker;
-  assert.ok(k.includes('data-a="showtip">Muster zeigen</button>'), k);
+  assert.ok(k.includes('data-a="showtip"><span lang="es">Ver patrón</span></button>'), k);
   assert.ok(!k.includes('acabar de'), 'Muster erst auf Tipp');
   assert.ok(show(ex, { tip:true }).kicker.includes('(acabar de + Infinitiv)'));
   const done = show(ex, { input:'acaba', check:true });

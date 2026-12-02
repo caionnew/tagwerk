@@ -1,5 +1,6 @@
-// Zielsprache je Niveau (24.92.0): Ab „Mittel“ die Serie im Kopf („5 dagar i rad“, „5 días seguidos“), bei „Fortgeschritten“ dazu
-// die Anweisungen der Aufgaben, Deutsch auf Tipp. „Grundlagen“ bleibt deutsch.
+// Zielsprache je Niveau (24.92.0, Regel seit 24.123.0): „Grundlagen“ Inhalte und Gruß; „Mittel“ dazu Datum, Serie im Kopf („5 dagar
+// i rad“), Zuruf; „Fortgeschritten“ dazu die ganze Aufgabe (Anweisung, Knöpfe, Urteil, Kopf des Rundenendes), Deutsch auf Tipp.
+// Immer deutsch: Erklärungen, Zahlen und Auswertung, Leiste unten, Einstellungen.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
@@ -114,4 +115,63 @@ test('Schreibaufgabe bei „Fortgeschritten“: Aufgabe und Anweisung in der Zie
   assert.match(run(`(() => { DB.settings.niveau = 'fort'; return kick('Schreib einen eigenen Satz mit', 'sv', {}); })()`), />Skriv en egen mening med</);
   assert.match(run(`kick('Schreib einen eigenen Satz mit', 'es', {})`), />Escribe una frase propia con</);
   run('S.write = null; S.view = "home"');
+});
+
+// Regel seit 24.123.0 (Screenshots vom 2.12.: „Incorrecto“ neben „Meine ist auch richtig“, „Felfritt!“ zwischen „Runde beendet“ und
+// „Alle 10 auf Anhieb richtig“): Grundlagen Inhalte und Gruß; Mittel dazu Datum, Serie, Zuruf; Fortgeschritten dazu die ganze Aufgabe.
+const runView = (lang, niv, ex, cur, extra = '') => run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv}'; ${extra};
+  S.run = { kind:'daily', lang:'${lang}', queue:[${ex}], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
+  S.run.cur = Object.assign({ input:'', state:'answer' }, ${JSON.stringify(cur)}); const h = viewRun(); S.run = null; S.view = 'home'; return h; })()`);
+const freeEx = lang => `{ type:'free', id:BANK.${lang}.find(i => !i.own && !i.tat && !i.norms).id }`;
+const bar = h => text((h.match(/<div class="actionbar">[\s\S]*$/) || [''])[0]);
+const top = h => text((h.match(/<div class="runbar">[\s\S]*?<\/div>/) || [''])[0]);
+
+test('Aufgabe bei „Fortgeschritten“: Knöpfe und Pause in der Zielsprache, nach Tipp auf die Anweisung deutsch, bei „Mittel“ deutsch', () => {
+  assert.equal(bar(runView('sv', 'fort', freeEx('sv'), {})), 'Vet inte Kontrollera');
+  assert.equal(bar(runView('es', 'fort', freeEx('es'), {})), 'No lo sé Comprobar');
+  assert.match(top(runView('sv', 'fort', freeEx('sv'), {})), /^Paus(\s|$)/);
+  assert.match(top(runView('es', 'fort', freeEx('es'), {})), /^Pausa(\s|$)/);
+  // Nach dem Prüfen, falsch: eigene Antwort anerkennen und weiter
+  assert.equal(bar(runView('sv', 'fort', freeEx('sv'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'Mitt är också rätt Fortsätt');
+  assert.equal(bar(runView('es', 'fort', freeEx('es'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'La mía también vale Continuar');
+  assert.equal(bar(runView('es', 'fort', freeEx('es'), { kickDe:true })), 'Weiß ich nicht Prüfen');
+  assert.equal(bar(runView('sv', 'mittel', freeEx('sv'), {})), 'Weiß ich nicht Prüfen');
+  assert.match(top(runView('sv', 'mittel', freeEx('sv'), {})), /^Pause(\s|$)/);
+});
+
+test('Fehler finden: Die Anweisung nennt den Knopf so, wie er dasteht („Inget fel“, nicht „Kein Fehler“)', () => {
+  for (const [lang, none] of [['sv', 'Inget fel'], ['es', 'No hay error']]) {
+    const d = JSON.stringify(run(`(() => { for (let i = 0; i < 50; i++) { const d = GENS.spot_${lang}.make(); if (d) return d; } })()`));
+    const h = runView(lang, 'fort', `{ type:'gen', gen:'spot_${lang}', data:${d} }`, {});
+    assert.ok(bar(h).includes(none), bar(h));
+    assert.ok(text(h.match(/<p class="kicker">[\s\S]*?<\/p>/)[0]).includes(none));
+    assert.doesNotMatch(h, /Kein Fehler(?!“)/);
+  }
+});
+
+test('Rundenende: Kopf je Niveau. Fortgeschritten Titel, Zuruf, Ergebnis zielsprachig; Mittel nur der Zuruf; Grundlagen deutsch', () => {
+  const head = (lang, niv, ok, bad, daily = true) => text(run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv}';
+    S.run = { kind:'${daily ? 'daily' : 'quick'}', lang:'${lang}', queue:[], idx:0, ok:${ok}, bad:${bad}, res:[], combo:0, best:0, stamped:true }; S.view = 'runDone';
+    const h = viewRunDone(); S.run = null; S.view = 'home'; return h.match(/<div class="done-tt">[\\s\\S]*?<\\/div>/)[0]; })()`));
+  assert.match(head('sv', 'fort', 10, 0), /^Dagsverket klart (Felfritt!|Klockrent!) Alla 10 rätt på första försöket\.$/);
+  assert.match(head('es', 'fort', 7, 3, false), /^Ronda terminada \S.* 7 de 10 bien a la primera\.$/);
+  assert.match(head('sv', 'mittel', 10, 0), /^Tagwerk erledigt (Felfritt!|Klockrent!) Alle 10 auf Anhieb richtig\.$/);
+  assert.match(head('sv', 'grund', 10, 0), /^Tagwerk erledigt (Fehlerfrei!|Makellos!) Alle 10 auf Anhieb richtig\.$/);
+});
+
+test('Datum im Kopf: ab „Mittel“ in der Zielsprache, bei „Grundlagen“ deutsch; der Gruß immer', () => {
+  const hello = niv => run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv}'; S.lang = 'sv'; S.view = 'home'; return viewHome().match(/<header class="hello">[\\s\\S]*?<\\/header>/)[0]; })()`);
+  const wd = run("WDAYS_FULL[new Date().getDay()]"), sv = run("DATE_WORDS.sv.d[new Date().getDay()]");
+  assert.match(hello('grund'), new RegExp(`<p class="hello-d">${wd}, `));
+  assert.match(hello('mittel'), new RegExp(`<p class="hello-d" lang="sv">.*${sv}`));
+  assert.match(hello('grund'), /<p class="hello-g wordrow" lang="sv">/);
+});
+
+test('jedes zielsprachige Wort der Aufgabe und des Rundenendes ist nachschlagbar', () => {
+  const U = app.get('UI_TL'), D = app.get('DONE_TL'), miss = [];
+  for (const lang of ['sv', 'es']) {
+    const all = Object.values(U[lang]).filter(v => typeof v === 'string').concat([U[lang].count(1, 2)], Object.values(D[lang]).map(v => (typeof v === 'string' ? v : v(3, 5, 1))));
+    for (const t of all) for (const w of t.toLowerCase().split(/[\s.,:!?¡¿«»”]+/).filter(x => x && !/^\d+$/.test(x))) if (!run(`lookupWord('${lang}', ${JSON.stringify(w)})`)) miss.push(`${lang}: ${w}`);
+  }
+  assert.deepEqual(miss, []);
 });

@@ -10,6 +10,7 @@ sv arbeta (Gruppe 1): arbetar, arbetade, arbetat; arbetad, arbetat, arbetade; ar
 sv avgå (unregelmäßig): avgår, avgick, avgått
 sv avgöra (unregelmäßig): avgör, avgjorde, avgjort; avgjord, avgjort, avgjorda; avgörs, avgjordes
 sv avskaffa (Gruppe 1): avskaffar, avskaffade, avskaffat; avskaffad, avskaffat, avskaffade; avskaffas, avskaffades
+sv avsluta (Gruppe 1): avslutar, avslutade, avslutat; avslutad, avslutat, avslutade; avslutas, avslutades
 sv avslöja (Gruppe 1): avslöjar, avslöjade, avslöjat; avslöjad, avslöjat, avslöjade; avslöjas, avslöjades
 sv bada (Gruppe 1): badar, badade, badat; badad, badat, badade; badas, badades
 sv baka (Gruppe 1): bakar, bakade, bakat; bakad, bakat, bakade; bakas, bakades

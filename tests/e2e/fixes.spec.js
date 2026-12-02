@@ -20,10 +20,11 @@ test('Fortgeschritten: Grundform verdeckt, Tipp zeigt sie, Eingabe bleibt; Leset
     await expect(page.locator('.ex .de')).not.toBeEmpty();
     expect(await page.locator('#answer').getAttribute('placeholder')).toMatch(/^[a-zà-ÿ]…$/);
     if (await tip.count()) {
-      await expect(page.locator('.kicker')).not.toContainText('Grundform:');
+      // Etikett bei „Fortgeschritten“ spanisch (seit 24.123.0)
+      await expect(page.locator('.kicker')).not.toContainText('Forma base:');
       await page.fill('#answer', 'abc');
       await tip.click();
-      await expect(page.locator('.kicker .hintw')).toContainText('Grundform');
+      await expect(page.locator('.kicker .hintw')).toContainText('Forma base');
       await expect(page.locator('#answer')).toHaveValue('abc');
       checked = true;
     } else { await page.fill('#answer', 'zzz'); await page.click('[data-a=check]'); await page.click('[data-a=next]'); }
@@ -86,7 +87,7 @@ test('Fortgeschritten: Periphrasen-Muster verdeckt, Tipp zeigt es, Eingabe bleib
   if (await page.$('[data-a=form][data-g=perifrasis]')) await page.click('[data-a=form][data-g=perifrasis]');
   else { await page.click('[data-a=forms]'); await page.click('[data-a=gengo][data-g=perifrasis]'); }
   const tip = page.locator('.kicker [data-a=showtip]');
-  await expect(tip).toHaveText('Muster zeigen');
+  await expect(tip).toHaveText('Ver patrón');
   await expect(page.locator('.kicker')).not.toContainText('Infinitiv');
   await page.fill('#answer', 'abc');
   await tip.click();

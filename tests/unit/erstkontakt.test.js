@@ -16,15 +16,16 @@ function kicker(id, { niveau = 'fort', seen = false, requeue = false, tip = fals
   return app.run('viewRun()').match(/<p class="kicker">[\s\S]*?<\/p>/)[0];
 }
 
-test('Wendung beim ersten Kontakt: bei „Fortgeschritten“ „Wörtlich zeigen“, auf Tipp das Bild', () => {
+// Seit 24.123.0 stehen Knopf und Etikett bei „Fortgeschritten“ in der Zielsprache, das Bild selbst bleibt deutsch
+test('Wendung beim ersten Kontakt: bei „Fortgeschritten“ „Visa ordagrant“, auf Tipp das Bild', () => {
   assert.equal(world.note.includes('(wörtlich: nicht die ganze Welt)'), true);
   const k = kicker(world.id);
-  assert.ok(k.includes('data-a="showtip">Wörtlich zeigen</button>'), k);
+  assert.ok(k.includes('data-a="showtip"><span lang="sv">Visa ordagrant</span></button>'), k);
   assert.ok(!k.includes('nicht die ganze Welt'), 'Bild erst auf Tipp');
   const shown = kicker(world.id, { tip:true });
-  assert.ok(shown.includes('<span class="hintw" lang="de">wörtlich: nicht die ganze Welt</span>'), shown);
+  assert.ok(shown.includes('<span class="hintw" lang="de">ordagrant: nicht die ganze Welt</span>'), shown);
   // Nach dem Prüfen steht es da, damit die Zeile nicht springt
-  assert.ok(kicker(world.id, { done:true }).includes('wörtlich: nicht die ganze Welt'));
+  assert.ok(kicker(world.id, { done:true }).includes('ordagrant: nicht die ganze Welt'));
 });
 test('Wendung beim ersten Kontakt, Niveau „Mittel“: das Bild steht gleich da', () => {
   assert.ok(kicker(world.id, { niveau:'mittel' }).includes('wörtlich: nicht die ganze Welt'));
@@ -36,8 +37,9 @@ test('Kein Bild ab dem zweiten Kontakt, beim zweiten Versuch in derselben Runde 
 });
 test('Grundform bleibt wie bisher: bei „Fortgeschritten“ auf Tipp', () => {
   const it = BANK.sv.find(i => /^\([a-zåäö ]+\)$/.test(i.hint));
-  assert.ok(kicker(it.id).includes('>Grundform zeigen</button>'));
+  assert.ok(kicker(it.id).includes('><span lang="sv">Visa grundform</span></button>'));
   assert.ok(kicker(it.id, { tip:true }).includes(`Grundform: ${it.hint.replace(/[()]/g, '')}`));
+  assert.ok(kicker(it.id, { niveau:'mittel' }).includes(`Grundform: ${it.hint.replace(/[()]/g, '')}`));
 });
 
 // „Weiß ich nicht“ setzte vorher nicht, ob der Satz schon bekannt und fällig war: Eine aufgegebene Wiederholung zählte im

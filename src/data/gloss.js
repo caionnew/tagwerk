@@ -4075,6 +4075,24 @@ berg||Berg (ett-Wort); auch Nachname (Fridtjuv Berg)
 låter|låta|lässt; klingt (det låter bra = das klingt gut)
 stava||buchstabieren, schreiben (Rechtschreibung)
 reform||Reform (en-Wort)
+avsluta||beenden, abschließen
+långsamt|långsam|langsam (Adverb)
+långsam||langsam
+ljud||Ton, Laut, Geräusch (ett-Wort); utan ljud = ohne Ton
+försöket|försök|der Versuch
+nedan||unten (im Text), weiter unten
+ordning||Ordnung, Reihenfolge (en-Wort); i rätt ordning = in der richtigen Reihenfolge
+punkt||Punkt (en-Wort)
+mellanslag||Leerzeichen (ett-Wort)
+kolon||Doppelpunkt (ett-Wort)
+grundform||Grundform (en-Wort)
+ordagrant||wörtlich, Wort für Wort
+mönster||Muster (ett-Wort)
+uttryck||Ausdruck (ett-Wort)
+dagsverke||Tagwerk, Arbeit eines Tages (ett-Wort)
+dagsverket|dagsverke|das Tagwerk
+omgång||Runde, Durchgang (en-Wort)
+omgången|omgång|die Runde
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -7785,6 +7803,12 @@ juntos|junto|zusammen
 juntas|junto|zusammen (weiblich)
 llamaban|llamar|nannten; riefen an (Imperfecto, ellos, ellas)
 llamaron|llamar|riefen an; riefen (zum Militär) ein; nannten (Indefinido, ellos, ellas)
+despacio||langsam
+literal||wörtlich
+literalmente||wörtlich
+patrón||Muster; auch: Chef, Arbeitgeber
+expresión||Ausdruck
+ronda||Runde
 `
 };
 

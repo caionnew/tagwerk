@@ -161,8 +161,13 @@ function dateIn(lang, dt){
 }
 // Antippbar sind die Wörter, nicht die Zahl (das Wörterbuch kennt Zahlen als Wort)
 const dateHtml = (lang, dt) => dateIn(lang, dt).split(/( \d+ )/).map(x => (/^ \d+ $/.test(x) ? x : linkWords(x, lang))).join('');
-// Zielsprache je Niveau (seit 24.92.0): Ab „Mittel“ steht auch die Serie im Kopf in der Zielsprache, bei „Fortgeschritten“ dazu die
-// Anweisungen der Aufgaben (Deutsch auf Tipp). Deutsch bleibt, wo es aufs Verstehen ankommt: Leiste, Knöpfe, Statistik, Regeln.
+// Zielsprache je Niveau (Regel seit 24.123.0, je Stufe ein Satz):
+// - Grundlagen: Inhalte (Sätze, Texte) und der Gruß.
+// - Mittel: dazu der Rahmen: Datum, Serie im Kopf, Zuruf am Rundenende, Einleitungen der Reihen.
+// - Fortgeschritten: dazu die ganze Aufgabe: Anweisung, Hinweis-Etiketten, Knöpfe und Leiste oben, Urteil, Kopf des Rundenendes
+//   (Titel und Ergebnis), Bonus-Satz, Fragen der Reihen. Tipp auf die Anweisung zeigt die Aufgabe deutsch.
+// Immer deutsch: Erklärungen, Zahlen und Auswertung, die Leiste unten, Einstellungen. Bis 24.122 blieben Knöpfe und Rundenende
+// auch bei „Fortgeschritten“ deutsch; die Grenze lief mitten durch die Aufgabe („Incorrecto“ neben „Meine ist auch richtig“).
 const niveau = () => DB.settings.niveau || 'mittel';
 const STREAK_TL = {
   sv:{ n:n => `${n} ${n === 1 ? 'dag' : 'dagar'} i rad`, start:'Serien börjar i dag', risk:'Öva i dag!' },
@@ -173,7 +178,7 @@ const KICK_TL = {
   sv:{ 'Schreib 4 bis 6 Sätze auf Schwedisch':'Skriv 4–6 meningar på svenska', 'Schreib einen eigenen Satz mit':'Skriv en egen mening med',
     'Ergänze die Lücke':'Fyll i luckan', 'Übersetze ins Schwedische':'Översätt till svenska', 'Bring die Wörter in die richtige Reihenfolge':'Sätt orden i rätt ordning',
     'Ein Wort bleibt übrig':'Ett ord blir över', 'Hör zu und schreib den Satz auf':'Lyssna och skriv meningen', 'echte Aufnahme':'riktig inspelning',
-    'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Tryck på ordet som är fel. Stämmer meningen: ”Kein Fehler”.', 'Gefunden. Wie heißt es richtig?':'Hittat! Hur ska det vara?',
+    'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Tryck på ordet som är fel. Stämmer meningen: ”Inget fel”.', 'Gefunden. Wie heißt es richtig?':'Hittat! Hur ska det vara?',
     'Finde den Fehler':'Hitta felet', 'Bau den Satz um':'Skriv om meningen', 'Welches Wort passt?':'Vilket ord passar?', 'Welche Präposition?':'Vilken preposition?',
     'Welches Possessivpronomen?':'Vilket possessivpronomen?', 'Welche Form nach dem Possessivpronomen?':'Vilken form efter possessivpronomenet?', 'Welche Form nach den/det här?':'Vilken form efter den/det här?',
     'den, det oder de?':'den, det eller de?', 'en oder ett?':'en eller ett?', 'Setz die Mehrzahl ein':'Skriv pluralformen', 'Setz die bestimmte Mehrzahl ein':'Skriv bestämd form plural',
@@ -182,7 +187,7 @@ const KICK_TL = {
   es:{ 'Schreib 4 bis 6 Sätze auf Spanisch':'Escribe de 4 a 6 frases en español', 'Schreib einen eigenen Satz mit':'Escribe una frase propia con',
     'Ergänze die Lücke':'Completa el hueco', 'Übersetze ins Spanische':'Traduce al español', 'Bring die Wörter in die richtige Reihenfolge':'Ordena las palabras',
     'Ein Wort bleibt übrig':'Sobra una palabra', 'Hör zu und schreib den Satz auf':'Escucha y escribe la frase', 'echte Aufnahme':'grabación real',
-    'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Toca la palabra incorrecta. Si la frase está bien: «Kein Fehler».', 'Gefunden. Wie heißt es richtig?':'¡Bien visto! ¿Cómo se dice correctamente?',
+    'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Toca la palabra incorrecta. Si la frase está bien: «No hay error».', 'Gefunden. Wie heißt es richtig?':'¡Bien visto! ¿Cómo se dice correctamente?',
     'Finde den Fehler':'Encuentra el error', 'Bau den Satz um':'Transforma la frase', 'Tausch das Nomen aus und pass den Satz an':'Cambia el sustantivo y adapta la frase',
     'Welches Wort passt?':'¿Qué palabra encaja?', 'Welche Präposition?':'¿Qué preposición?', 'el oder la?':'¿el o la?', 'Setz die passende Form ein':'Escribe la forma correcta',
     'Setz die passende Verbform ein':'Escribe la forma verbal correcta', 'Setz por oder para ein':'Escribe por o para', 'Setz ser oder estar ein':'Escribe ser o estar',
@@ -212,6 +217,39 @@ function verdictPill(cls, de, lang, c){
   return `<span class="verdict ${cls}"${tl ? ` lang="${lang}" title="${de}"` : ''}>${tl || de}</span>`;
 }
 const comboText = (n, lang, c) => (tlTask(c) && VERDICT_TL[lang] ? `<span lang="${lang}">${VERDICT_TL[lang].combo(n)}</span>` : `${n} in Folge`);
+// Was sonst auf dem Aufgabenbildschirm steht (seit 24.123.0): Knöpfe, Leiste oben, Platzhalter, Etiketten der Hinweise, Norm.
+// Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
+const UI_TL = {
+  sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
+    'Meine ist auch richtig':'Mitt är också rätt', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud',
+    'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
+    'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
+    'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
+    'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
+    q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel` },
+  es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
+    'Meine ist auch richtig':'La mía también vale', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
+    'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
+    'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
+    'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',
+    'statt':'en lugar de', 'Statt':'En lugar de', 'Mit':'Con', 'Beginne mit':'Empieza con', 'Anderer Ausdruck':'Otra expresión', 'Dein Satz':'Tu frase',
+    'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
+    q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal` }
+};
+// Text (ohne HTML) und HTML mit lang-Angabe; c wie bei tlTask (Tipp auf die Anweisung: deutsch)
+const uiText = (de, lang, c) => (tlTask(c) && UI_TL[lang] && typeof UI_TL[lang][de] === 'string' ? UI_TL[lang][de] : de);
+const ui = (de, lang, c) => { const t = uiText(de, lang, c); return t === de ? esc(de) : `<span lang="${lang}">${esc(t)}</span>`; };
+// Zwei Wahlmöglichkeiten („ser oder estar“): spanisch „u“ vor o- und ho- (siete u ocho)
+const uiOr = (a, b, lang, c) => { const o = uiText('oder', lang, c); return `${a} ${o === 'o' && /^h?o/i.test(b) ? 'u' : o} ${b}`; };
+// Anführung in der Sprache des umgebenden Satzes
+const uiQ = (t, lang, c) => (tlTask(c) && UI_TL[lang] ? UI_TL[lang].q(t) : `„${t}“`);
+// Kopf des Rundenendes: Titel und Ergebnis (bei „Fortgeschritten“ in der Zielsprache; der Zuruf ist es ab „Mittel“)
+const DONE_TL = {
+  sv:{ daily:'Dagsverket klart', round:'Omgången klar', none:'Ingen uppgift besvarad.', one:'Rätt på första försöket.', all:n => `Alla ${n} rätt på första försöket.`,
+    some:(k, n) => `${k} av ${n} rätt på första försöket.` },
+  es:{ daily:'Jornada cumplida', round:'Ronda terminada', none:'Ninguna tarea respondida.', one:'Bien a la primera.', all:n => `${n} de ${n} bien a la primera.`,
+    some:(k, n, m) => `${k} de ${n} bien a la primera${m ? `, ${m} en la otra norma` : ''}.` }
+};
 function kick(de, lang, c){
   const tl = tlTask(c) ? kickTL(lang, de) : '';
   return tl ? `<button type="button" class="kick-tl" data-a="kickde" lang="${lang}" title="${esc(de)}">${esc(tl)}</button>` : esc(de);

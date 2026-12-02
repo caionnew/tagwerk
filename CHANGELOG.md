@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.123.0
+**Zielsprache je Niveau: eine Regel, je Stufe ein Satz.** Bisher lief die Grenze bei „Fortgeschritten“ mitten durch die Aufgabe: „Uppslaget i …“ über „Weiß ich nicht“ und „Prüfen“, „Incorrecto“ neben „Meine ist auch richtig“, „Felfritt!“ zwischen „Runde beendet“ und „Alle 10 auf Anhieb richtig“, und bei „Fehler finden“ verwies die schwedische Anweisung auf einen deutschen Knopf („Stämmer meningen: ”Kein Fehler”“).
+- **Grundlagen:** Inhalte (Sätze, Texte) und der Gruß in der Zielsprache. Datum und Zuruf am Rundenende jetzt deutsch („Mittwoch, 2. Dezember“, „Fehlerfrei!“).
+- **Mittel:** dazu Datum, Serie im Kopf, Zuruf und die Einleitungen der Reihen (wie bisher).
+- **Fortgeschritten:** dazu die ganze Aufgabe. Neu in der Zielsprache: Knöpfe (Kontrollera, Vet inte, Fortsätt, Inget fel, Mitt är också rätt, Börja om, Spela upp, Långsamt; Comprobar, No lo sé, Continuar, No hay error, La mía también vale), Pause und Beenden, „Andra försöket“, der Zähler in endlosen Runden, Platzhalter bei den Wortkästchen, Etiketten der Hinweise (Visa grundform, ordagrant, Ver patrón, Forma base), die Norm („como en España“), „Statt …“ beim Verbessern, „Mit … statt …“ und „Beginne mit …“ beim Umbauen, der Hinweis zur Uhrzeit, Knöpfe des Bonus-Satzes, und im Kopf des Rundenendes Titel und Ergebnis („Dagsverket klart“, „Alla 10 rätt på första försöket.“, „Ronda terminada“, „7 de 10 bien a la primera.“). Tipp auf die Anweisung zeigt wie bisher alles deutsch.
+- **Immer deutsch:** Erklärungen, Zahlen und Auswertung (auch alles unter dem Kopf des Rundenendes), Namen der Themen, die Leiste unten, Einstellungen.
+- **Wörterbuch:** die neuen Wörter (avsluta, ljud, ordning, mellanslag, ordagrant, mönster, dagsverke, omgång; despacio, literal, patrón, expresión, ronda und andere) sind nachschlagbar.
+- **Tests:** Knöpfe je Niveau und nach Tipp auf die Anweisung, „Fehler finden“ nennt den Knopf, wie er dasteht, Kopf des Rundenendes und Datum je Niveau, jedes neue Wort nachschlagbar; die Tests zu Hinweisen, Norm und Rundenende auf die neuen Texte angepasst.
+
 ## 24.122.0
 **Lesetext-Lücken: keine Wörter mehr, die man nicht braucht; richtige Hinweise.** Aus dem Screenshot vom 2.12. („Rechtschreib-Ukas“).
 - **Nie als Lücke, auch nicht nachgeschlagen:** der Spottname stavningsukasen, das Ministeramt ecklesiastikministern (gibt es seit 1967 nicht mehr), die finnischen Wörter in „Två mammor“ (äiti, hyvää, yötä) und alle alten Schreibungen. Aus „Från hvad till hen“ kamen hvad, hvem, hvit, lefva und godt bisher als gewöhnliche Lücke mit dem Hinweis „alte Schreibung für leva“: Damit übte man, falsch zu schreiben. Alte Schreibungen erkennt die App am Wörterbuch, auch in künftigen Texten. Nachschlagen geht weiter; nachgeschlagen gemerkt werden sie nicht, und schon Gemerktes kommt nicht mehr dran.

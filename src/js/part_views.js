@@ -135,7 +135,7 @@ function viewHome(){
   }
   const dnow = dateOf(today());
   const ws = weekStrip();
-  const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>${ws.count}</header>`;
+  const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}${niveau() === 'grund' ? `<p class="hello-d">${fmtDayLong(fmt(dnow))}</p>` : `<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>`}${ws.count}</header>`;
   return `${topLine()}${hello}${noticeHtml() || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero">${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
@@ -241,14 +241,16 @@ function runBar(r){
   if (ex.type === 'gen') topic = GENS[ex.gen].label;
   else if (ex.type === 'dict') topic = 'Hördiktat';
   else topic = trapMeta(r.lang, itemById(ex.id).trap).label;
+  const c = r.cur, T = UI_TL[r.lang];
   const prog = r.endless
-    ? `<span class="count grow">${r.ok} richtig, ${r.bad} falsch</span>`
+    ? `<span class="count grow">${tlTask(c) && T ? `<span lang="${r.lang}">${T.count(r.ok, r.bad)}</span>` : `${r.ok} richtig, ${r.bad} falsch`}</span>`
     : progressBar(r);
   const x = r.kind === 'daily'
-    ? `<button type="button" class="x xt" data-a="quit" aria-label="Pausieren, später an derselben Stelle weitermachen">Pause</button>`
-    : `<button type="button" class="x xt" data-a="${r.endless ? 'endrun' : 'quit'}" aria-label="Runde jetzt beenden, Antworten bleiben gespeichert">Beenden</button>`;
+    ? `<button type="button" class="x xt" data-a="quit" aria-label="Pausieren, später an derselben Stelle weitermachen">${ui('Pause', r.lang, c)}</button>`
+    : `<button type="button" class="x xt" data-a="${r.endless ? 'endrun' : 'quit'}" aria-label="Runde jetzt beenden, Antworten bleiben gespeichert">${ui('Beenden', r.lang, c)}</button>`;
   const chosen = r.kind === 'trap' || r.kind === 'gen';
-  const line = chosen ? esc(topic) + (ex.requeue ? ', zweiter Versuch' : '') : (ex.requeue ? 'Zweiter Versuch' : '');
+  // Der Name des Themas bleibt deutsch (wie in Statistik und Erklärung)
+  const line = chosen ? esc(topic) + (ex.requeue ? ', ' + ui('zweiter Versuch', r.lang, c) : '') : (ex.requeue ? ui('Zweiter Versuch', r.lang, c) : '');
   return `<div class="runbar">${x}${prog}</div>${line ? `<p class="topic">${line}</p>` : '<div class="topic-sp"></div>'}`;
 }
 // Stand je Aufgabe der Runde: ok, near, bad (beantwortet), done (Ergebnis unbekannt), cur (offen), '' (kommt noch). Farben wie in der Auswertung am Ende.
@@ -275,10 +277,12 @@ function progressBar(r){
 }
 // Hinweis als Chip. Bei „Fortgeschritten“ bleiben Grundform, wörtliches Bild und das Muster einer Periphrase (acabar de + Infinitiv)
 // verdeckt, bis man sie antippt: Sie verraten, welches Wort gesucht ist. Auswahl-Hinweise (ser oder estar, Optionen) bleiben sichtbar.
+// Text kommt deutsch („Grundform: hacer“, „wörtlich: …“); das Etikett steht bei „Fortgeschritten“ in der Zielsprache (seit 24.123.0).
 function tipChip(text, lang, c, kind0){
   const kind = kind0 || (/^Grundform/.test(text) ? 'Grundform' : /^wörtlich/.test(text) ? 'Wörtlich' : '');
   const hide = (DB.settings.niveau || 'mittel') === 'fort' && kind && !c.tip && c.state !== 'done';
-  return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${kind} zeigen</button>` : `<span class="hintw" lang="${lang}">${esc(text)}</span>`;
+  const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`);
+  return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }
 // Lücke nach dem Prüfen als Text statt Eingabefeld: richtig grün; fast richtig zeigt die richtige Form (zählt ja als richtig);
 // falsch zeigt deine Antwort durchgestrichen und die Lösung daneben. So steht nie dasselbe Wort doppelt da.
@@ -301,7 +305,7 @@ function viewRun(){
     const rows = tileRows(ex.pool.filter(p => !p.extra).map(p => p.t));
     const ans = picked.length
       ? picked.map((p, k) => `<button type="button" class="tile${done ? (marks ? ' ' + marks[k] : ' ok') : ''}" data-a="unpick" data-i="${p.i}" lang="${lang}"${done ? ' disabled' : ''}>${esc(p.t)}</button>`).join('')
-      : '<span class="ph">Tipp die Wörter unten der Reihe nach an</span>';
+      : `<span class="ph">${ui('Tipp die Wörter unten der Reihe nach an', lang, c)}</span>`;
     // Die Kästchen behalten ihren Platz: Gewählte bleiben als leerer Umriss stehen, damit nichts verrutscht
     const pool = ex.pool.map(p => ex.picked.includes(p.i) ? `<button type="button" class="tile ghost" disabled tabindex="-1" aria-hidden="true" lang="${lang}">${esc(p.t)}</button>` : `<button type="button" class="tile" data-a="pickt" data-i="${p.i}" lang="${lang}">${esc(p.t)}</button>`).join('');
     body = `<p class="kicker">${kick('Bring die Wörter in die richtige Reihenfolge', lang, c)}${ex.extra ? `<span class="hintw">${kick('Ein Wort bleibt übrig', lang, c)}</span>` : ''}</p><p class="de" lang="de">${esc(item.de)}</p>
@@ -313,15 +317,15 @@ function viewRun(){
     const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
     const field = done ? gapDone(c, cz.gap, lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`;
     const h = item.hint.replace(/[()]/g, '').trim();
-    const hintTxt = !h ? '' : h.includes('/') ? h.split('/').map(x => x.trim()).join(' oder ') : `Grundform: ${h}`;
+    const hintTxt = !h ? '' : h.includes('/') ? h.split('/').map(x => x.trim()).reduce((a, b) => uiOr(a, b, lang, c)) : `Grundform: ${h}`;
     // Feste Wendung beim ersten Kontakt: das wörtliche Bild als Hinweis, danach nicht mehr (dann ist es Abruf)
     const lit = !ex.requeue && !stOf(item.id) ? literalOf(item) : '';
-    body = `<p class="kicker">${kick('Ergänze die Lücke', lang, c)}${normChip(ex)}${hintTxt ? tipChip(hintTxt, lang, c) : ''}${lit ? tipChip(`wörtlich: ${lit}`, 'de', c) : ''}</p><p class="de" lang="de">${esc(item.de)}</p>
+    body = `<p class="kicker">${kick('Ergänze die Lücke', lang, c)}${normChip(ex, lang, c)}${hintTxt ? tipChip(hintTxt, lang, c) : ''}${lit ? tipChip(`wörtlich: ${lit}`, 'de', c) : ''}</p><p class="de" lang="de">${esc(item.de)}</p>
       <div class="ex-a"><p class="cloze" lang="${lang}">${pos >= 0 ? `${gapText(cz.target.slice(0, pos), lang, done)}${field}${gapText(cz.target.slice(pos + cz.gap.length), lang, done)}` : field}</p>
       ${done ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'free') {
     const item = itemById(ex.id);
-    body = `<p class="kicker">${kick(`Übersetze ${L.deAcc}`, lang, c)}${normChip(ex)}</p><p class="de" lang="de">${esc(item.de)}</p>
+    body = `<p class="kicker">${kick(`Übersetze ${L.deAcc}`, lang, c)}${normChip(ex, lang, c)}</p><p class="de" lang="de">${esc(item.de)}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="3" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="${esc(L.ph)}">${esc(c.input)}</textarea>`}
       ${done ? '' : `<div class="inrow">${charbar(lang)}${canListen() ? `<button type="button" class="micbtn${S.listening ? ' on' : ''}" data-a="dictate" aria-label="Antwort sprechen">${ICONS.mic}</button>` : ''}</div>`}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'spot') {
@@ -333,7 +337,7 @@ function viewRun(){
       <div class="ex-a"><p class="spot${c.intro ? ' enter' : ''}" lang="${lang}">${d.words.map((w, i) => {
         const cls = c.fixing ? (d.wrong.includes(i) ? (done && c.result !== 'bad' ? ' hit' : ' found') : '') : !done ? '' : i === c.pick ? (d.wrong.includes(i) ? ' hit' : ' alarm') : d.wrong.includes(i) ? ' was' : '';
         return `<button type="button" class="sw-w${cls}" data-a="spotpick" data-i="${i}"${locked ? ' disabled' : ''}>${esc(w)}</button>`;
-      }).join(' ')}</p>${c.fixing ? `<label class="fixlbl" for="answer">Statt <span lang="${lang}">„${esc(wrongText)}“</span>:</label>
+      }).join(' ')}</p>${c.fixing ? `<label class="fixlbl" for="answer">${ui('Statt', lang, c)} <span lang="${lang}">${esc(uiQ(wrongText, lang, c))}</span>:</label>
       <input type="text" id="answer" class="tw" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Richtige Form">
       ${done ? '' : charbar(lang)}` : ''}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'genus') {
@@ -344,18 +348,18 @@ function viewRun(){
   } else if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
     const shown = d.mode === 'write' ? `<p class="clockbig">${d.clock ? esc(d.clock) : `${d.num} ${lang === 'sv' ? 'kr' : '€'}`}</p>`
-      : d.mode === 'hear' ? `<div class="btnrow tight mb-16"><button type="button" class="ghost icon" data-a="tplay" data-rate="0.9">${ICON} Abspielen</button><button type="button" class="ghost icon" data-a="tplay" data-rate="0.65">${PICO.slow} Langsam</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
+      : d.mode === 'hear' ? `<div class="btnrow tight mb-16"><button type="button" class="ghost icon" data-a="tplay" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="tplay" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
       : `<p class="de" lang="${lang}">${esc(d.say)}</p>`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
       <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && !d.clock ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : d.clock ? 'z. B. 7.45' : 'z. B. 47'}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && !d.clock ? `<span class="unit" aria-hidden="true">${lang === 'sv' ? 'kr' : '€'}</span></div>` : ''}
-      ${d.mode !== 'write' && d.clock && !done ? '<p class="vocab mt-12">Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.</p>' : ''}
-      ${d.mode === 'hear' && !done ? '<p class="mt-12"><button type="button" class="link" data-a="tquiet">Ohne Ton</button></p>' : ''}
+      ${d.mode !== 'write' && d.clock && !done ? `<p class="vocab mt-12">${ui('Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.', lang, c)}</p>` : ''}
+      ${d.mode === 'hear' && !done ? `<p class="mt-12"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>` : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'trans') {
     const d = ex.data;
     // Nomen tauschen: das alte Nomen im Satz fett, darunter das neue (antippbar für die Bedeutung). Kein Satzanfang vorgegeben.
     const src = d.swap ? d.src.split(' ').map(t => { const m = wordParts(t); return m.core === d.swap[0] ? `${esc(m.pre)}<b>${esc(m.core)}</b>${esc(m.post)}` : esc(t); }).join(' ') : esc(d.src);
-    const how = d.swap ? `Mit <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> statt <span lang="${lang}">${esc(d.swap[0])}</span>` : `Beginne mit „${esc(d.start.trim())} …“${d.aim ? `. ${esc(d.aim)}` : ''}`;
+    const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} <span lang="${lang}">${esc(uiQ(d.start.trim() + ' …', lang, c))}</span>${d.aim ? `. ${esc(d.aim)}` : ''}`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Umgebauter Satz">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
@@ -376,19 +380,20 @@ function viewRun(){
   } else if (ex.type === 'dict') {
     const item = itemById(ex.id);
     body = `<p class="kicker">${kick('Hör zu und schreib den Satz auf', lang, c)}${item.tat && item.tat.audio ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : ''}</p>
-      <div class="ex-a"><div class="btnrow m0 mb-16"><button type="button" class="ghost icon" data-a="play" data-rate="0.9">${ICON} Abspielen</button><button type="button" class="ghost icon" data-a="play" data-rate="0.65">${PICO.slow} Langsam</button></div>
+      <div class="ex-a"><div class="btnrow m0 mb-16"><button type="button" class="ghost icon" data-a="play" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="play" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>
       ${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
   }
   let actions;
   if (!done) {
-    actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? '<button type="button" class="ghost" data-a="giveup">Weiß ich nicht</button><button type="button" class="ghost wide" data-a="spotnone">Kein Fehler</button>'
-      : ex.type === 'gen' && ex.data.kind === 'genus' ? '<button type="button" class="ghost" data-a="giveup">Weiß ich nicht</button>' : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>Zurücksetzen</button>` : '<button type="button" class="ghost" data-a="giveup">Weiß ich nicht</button>'}<button type="button" class="primary" data-a="check">Prüfen</button>`;
+    const giveup = `<button type="button" class="ghost" data-a="giveup">${ui('Weiß ich nicht', lang, c)}</button>`;
+    actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
+      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui('Prüfen', lang, c)}</button>`;
   } else {
     // Eindeutige Aufgaben: Auswahl (Fehler finden, Genus, ser/estar, por/para), Verbform in der Lücke, Uhrzeit als Zahl
     const fixedAnswer = ex.type === 'gen' && (['spot', 'genus'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
     const canAccept = c.result === 'bad' && !c.gaveUp && !!c.input && ex.type !== 'dict' && ex.type !== 'tiles' && !fixedAnswer;
-    actions = `${canAccept ? '<button type="button" class="ghost" data-a="accept">Meine ist auch richtig</button>' : ''}<button type="button" class="primary" data-a="next">Weiter</button>`;
+    actions = `${canAccept ? `<button type="button" class="ghost" data-a="accept">${ui('Meine ist auch richtig', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
   body = body.replace('<div class="ex-a">', '<div class="ex-sp" aria-hidden="true"></div><div class="ex-a">');
   return runBar(r) + `<section class="ex">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
@@ -400,7 +405,7 @@ function viewRun(){
 const doneAnswer = (c, lang) => (String(c.input || '').trim() ? `<p class="tw-done" lang="${lang}">${c.mine && c.result !== 'ok' && !c.gaveUp ? c.mine : esc(c.input)}</p>` : '');
 // Norm der Aufgabe sichtbar neben der Anweisung („wie in Spanien“), immer offen: Sie gehört zur Frage, nicht zur Hilfe,
 // darum mit Rahmen statt Fläche wie die Hinweise
-const normChip = ex => { const n = exNorm(ex); return n ? `<span class="hintw norm">${NORM_LABEL[n]}</span>` : ''; };
+const normChip = (ex, lang, c) => { const n = exNorm(ex); return n ? `<span class="hintw norm">${ui(NORM_LABEL[n], lang, c)}</span>` : ''; };
 // Rückmeldung bei der Form der anderen Norm: beide Formen untereinander, die gefragte vorn und kräftig, dann ein Satz mit dem Signalwort
 function normPairHtml(ex, c, lang){
   const f = normForms(ex, c), n = c.why.norm, o = n === 'es' ? 'la' : 'es';
@@ -755,10 +760,10 @@ function bonusHtml(r){
     <p class="bq">${kick('Schreib einen eigenen Satz mit', lang, b)} ${ex}</p>
     ${tr && tr.id !== 'eigene' ? `<p class="legend">Thema: ${esc(keepHyph(tr.label))}</p>` : ''}
     ${item ? `<p class="bmodel"><span class="rt wordrow" lang="${lang}">${linkWords(item.target, lang)}</span>${item.de ? `<span class="rd">${esc(item.de)}</span>` : ''}</p>` : ''}
-    <textarea id="bonusText" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Dein Satz">${esc(b.text || '')}</textarea>
+    <textarea id="bonusText" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="${esc(uiText('Dein Satz', lang, b))}">${esc(b.text || '')}</textarea>
     ${charbar(lang)}
     ${res}${lt}
-    <div class="btnrow">${cands.length > 1 ? '<button type="button" class="ghost" data-a="bonusnext">Anderer Ausdruck</button>' : ''}<button type="button" class="ghost" data-a="bonuscheck">Prüfen</button></div>
+    <div class="btnrow">${cands.length > 1 ? `<button type="button" class="ghost" data-a="bonusnext">${ui('Anderer Ausdruck', lang, b)}</button>` : ''}<button type="button" class="ghost" data-a="bonuscheck">${ui('Prüfen', lang, b)}</button></div>
   </section>`;
 }
 // Etappe am Rundenende: Ausschnitt aus „Dein Weg“ mit der vorigen, der heutigen und der nächsten Etappe derselben Art.
@@ -835,12 +840,14 @@ function stampSvg(r, daily, sealed, burst){
   if (!sealed) return `<svg class="stamp${draw}" viewBox="0 0 56 56" aria-hidden="true"${tilt}><circle cx="28" cy="28" r="25"/><path d="M17 29.5l7.5 7.5L40 21"/>${burst && draw ? stampBurst(30) : ''}</svg>`;
   return `<svg class="stamp seal${daily ? '' : ' nd'}${draw}" viewBox="-10 -10 76 76" aria-hidden="true"${tilt}><path class="sl" pathLength="100" d="${SEAL_PATH}"/><circle cx="28" cy="28" r="25"/>${daily ? '<path d="M17 29.5l7.5 7.5L40 21"/>' : '<circle class="dot" cx="28" cy="28" r="7"/>'}${draw ? stampBurst(39) : ''}</svg>`;
 }
-// Zuruf in der Zielsprache am Rundenende (seit 24.93.0): nach dem Ergebnis auf Anhieb, nicht nach Etappen (die haben ihre Karte).
-// Er ist Zuspruch, keine Auskunft, darum steht er nur einmal da und in der Zielsprache; deutsch bleiben das Ergebnis („1 von 12
-// auf Anhieb richtig.“) und klein, ob Tagwerk oder Runde. Je Tag und Ergebnis fest, damit er beim Neuzeichnen nicht wechselt.
+// Zuruf am Rundenende (seit 24.93.0): nach dem Ergebnis auf Anhieb, nicht nach Etappen (die haben ihre Karte). Er ist Zuspruch,
+// keine Auskunft, darum steht er nur einmal da; in der Zielsprache ab „Mittel“, bei „Grundlagen“ deutsch (seit 24.123.0). Titel
+// und Ergebnis darunter sind es bei „Fortgeschritten“ (DONE_TL). Je Tag und Ergebnis fest, damit er beim Neuzeichnen nicht wechselt.
 const ZURUF = {
   sv:{ perfect:['Felfritt!', 'Klockrent!'], good:['Bra jobbat!', 'Snyggt!', 'Starkt!'], mid:['Det går framåt!', 'Helt okej!'], low:['Bra kämpat!', 'Ge inte upp!'] },
-  es:{ perfect:['¡Impecable!', '¡De diez!'], good:['¡Bien hecho!', '¡Muy bien!', '¡Genial!'], mid:['¡Vas bien!', '¡Poco a poco!'], low:['¡Ánimo!', '¡A seguir!'] }
+  es:{ perfect:['¡Impecable!', '¡De diez!'], good:['¡Bien hecho!', '¡Muy bien!', '¡Genial!'], mid:['¡Vas bien!', '¡Poco a poco!'], low:['¡Ánimo!', '¡A seguir!'] },
+  // „Grundlagen“ (seit 24.123.0): Zuruf deutsch, die Zielsprache bleibt bei Inhalten und Gruß
+  de:{ perfect:['Fehlerfrei!', 'Makellos!'], good:['Gut gemacht!', 'Sauber!', 'Stark!'], mid:['Es geht voran!', 'Ganz ordentlich!'], low:['Gut gekämpft!', 'Dranbleiben!'] }
 };
 function zurufFor(lang, ok, total, perfect){
   const share = total ? ok / total : 0, k = perfect && total >= 3 ? 'perfect' : share >= 0.8 ? 'good' : share >= 0.5 ? 'mid' : 'low';
@@ -854,11 +861,15 @@ function viewRunDone(){
   // Antworten in der anderen Norm (Perfecto/Indefinido) sind richtiges Spanisch, aber nicht das Gefragte: kein „Fehlerfrei“
   const nNorm = res.filter(x => x.nrm).length;
   const perfect = total > 0 && !r.bad && !nNorm;
-  // Kopf: Titel klein und deutsch (Tagwerk oder Runde), groß der Zuruf, darunter das Ergebnis, auf das der Zuruf antwortet (seit
+  // Kopf: Titel klein (Tagwerk oder Runde), groß der Zuruf, darunter das Ergebnis, auf das der Zuruf antwortet (seit
   // 24.95.0 im Kopf, eine Textspalte neben dem Stempel; vorher stand es unter der Etappe an der Seitenkante). „Fehlerfrei“ sagen
   // schon Ergebnis und Zuruf.
-  const title = daily ? 'Tagwerk erledigt' : 'Runde beendet';
-  const lead = !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${r.ok - nNorm} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
+  // Bei „Fortgeschritten“ Titel und Ergebnis in der Zielsprache (DONE_TL, seit 24.123.0); Zahlen und Auswertung darunter bleiben deutsch
+  const D = tlTask(null) && DONE_TL[lang];
+  const title = D ? (daily ? D.daily : D.round) : daily ? 'Tagwerk erledigt' : 'Runde beendet';
+  const lead = D ? (!total ? D.none : perfect ? (total === 1 ? D.one : D.all(total)) : D.some(r.ok - nNorm, total, nNorm))
+    : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${r.ok - nNorm} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
+  const zl = niveau() === 'grund' ? 'de' : lang, la = D ? ` lang="${lang}"` : '';
   // Ergebnis je Aufgabe als Leiste: auf einen Blick, wo es gehakt hat
   const nOk = res.filter(x => x.good && !x.near).length, nNear = res.filter(x => x.near).length, nBad = res.length - nOk - nNear;
   const strip = res.length > 1 ? `<div class="rstrip${r.stamped ? '' : ' anim'}" role="img" aria-label="Ergebnis je Aufgabe: ${nOk} richtig${nNear - nNorm ? `, ${nNear - nNorm} fast richtig` : ''}${nNorm ? `, ${nNorm} andere Norm` : ''}${nBad ? `, ${nBad} falsch` : ''}">${res.map((x, k) => `<i class="rs ${x.good ? (x.near ? 'rs-near' : 'rs-ok') : 'rs-bad'}" style="--i:${k}"></i>`).join('')}</div>` : '';
@@ -892,8 +903,9 @@ function viewRunDone(){
     : '<button type="button" class="ghost" data-a="tab" data-v="extra">Fertig</button><button type="button" class="primary" data-a="again">Noch eine Runde</button>';
   const reading = daily ? `<p class="hint readtip">Zum Lesen: ${READING[lang].map(readLink).join(', ').replace(/, ([^,]*)$/, ' oder $1')}.</p>` : '';
   const st = stampSvg(r, daily, !!(r.miles && r.miles.length), perfect && total >= 3);
-  const head = total ? `<div class="done-top">${st}<div class="done-tt"><h1 class="done-h done-st">${title}</h1><p class="done-z wordrow" lang="${lang}">${hangLead(linkWords(zurufFor(lang, r.ok - nNorm, total, perfect), lang))}</p><p class="done-r">${lead}</p></div></div>`
-    : `${st}<h1 class="done-h">${title}</h1><p class="lead">${lead}</p>`;
+  const z = zurufFor(zl, r.ok - nNorm, total, perfect);
+  const head = total ? `<div class="done-top">${st}<div class="done-tt"><h1 class="done-h done-st"${la}>${title}</h1><p class="done-z wordrow" lang="${zl}">${zl === 'de' ? esc(z) : hangLead(linkWords(z, lang))}</p><p class="done-r"${la}>${lead}</p></div></div>`
+    : `${st}<h1 class="done-h"${la}>${title}</h1><p class="lead"${la}>${lead}</p>`;
   // Reihenfolge: Ergebnis (Kopf, Leiste je Aufgabe), dann die Etappe, dann Zahlen und Plan
   return `<div class="donebox">
     ${head}

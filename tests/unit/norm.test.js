@@ -58,8 +58,8 @@ test('Jede Fassung jedes markierten Satzes: in ihrer Norm richtig, in der andere
 test('„wie in Spanien“: perdí ist „Andere Norm“, beide Formen mit Grund, und zählt beim Thema als Fehler', () => {
   const it = item('Esta mañana he perdido el autobús.');
   const r = show({ type:'free', id:it.id, norm:'es' }, { input:'Esta mañana perdí el autobús', check:true, next:true });
-  // Bei „Fortgeschritten“ die Anweisung spanisch (24.92.0), die Norm bleibt deutsch
-  assert.match(r.kicker, /Traduce al español<\/button><span class="hintw norm">wie in Spanien<\/span>/);
+  // Bei „Fortgeschritten“ die Anweisung spanisch (24.92.0), seit 24.123.0 auch die Norm; die Erklärung bleibt deutsch
+  assert.match(r.kicker, /Traduce al español<\/button><span class="hintw norm"><span lang="es">como en España<\/span><\/span>/);
   assert.equal(r.result, 'near');
   assert.deepEqual(r.why, { kind:'norm', norm:'es' });
   assert.match(r.fb, /Andere Norm/);
@@ -80,7 +80,7 @@ test('„wie in Spanien“: perdí ist „Andere Norm“, beide Formen mit Grund
 test('„wie in Lateinamerika“: Lücke im Satz dieser Norm, he discutido ist fast richtig, discutí richtig', () => {
   const it = item('Hoy he discutido con mi socio y he cancelado dos reuniones.');
   const r = show({ type:'cloze', id:it.id, norm:'la' });
-  assert.match(r.kicker, /wie in Lateinamerika/);
+  assert.match(r.kicker, /como en Latinoamérica/);
   assert.equal(r.cloze, 'Hoy ___ con mi socio y cancelé dos reuniones.');
   assert.equal(show({ type:'cloze', id:it.id, norm:'la' }, { input:'discutí', check:true }).result, 'ok');
   const near = show({ type:'cloze', id:it.id, norm:'la' }, { input:'he discutido', check:true });
@@ -163,6 +163,7 @@ test('Rundenende: Antwort in der anderen Norm ist kein „Fehlerfrei“', () => 
   assert.doesNotMatch(done, /Fehlerfrei/);
   // Seit 24.93.0 kein „Fehlerfrei“-Titel mehr; auch der Zuruf ist nicht der für eine fehlerfreie Runde
   for (const z of app.get('ZURUF').es.perfect) assert.ok(!done.includes(z.replace(/[¡!]/g, '')), z);
-  assert.match(done, /2 von 3 auf Anhieb richtig, 1 in der anderen Norm\./);
+  // Kopf bei „Fortgeschritten“ spanisch (seit 24.123.0), die Auswertung darunter deutsch
+  assert.match(done, /Ronda terminada .* 2 de 3 bien a la primera, 1 en la otra norma\./);
   assert.match(done, /Andere Norm, gefragt war Spanien/);
 });

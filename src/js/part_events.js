@@ -288,7 +288,8 @@ document.addEventListener('click', e => {
             if (bo.text !== text) { bo.lt = undefined; const d = document.querySelector('.bonus .dots'); if (d) d.closest('p').remove(); return; }
             bo.lt = v; bo.ltText = text; render();
           };
-          languageTool(text, r.lang).then(apply).catch(() => apply('LanguageTool ist gerade nicht erreichbar. Tipp in einer Minute noch einmal auf Prüfen.'));
+          // Die Meldung bleibt deutsch, nennt den Knopf aber so, wie er dasteht (bei „Fortgeschritten“ „Kontrollera“, „Comprobar“)
+          languageTool(text, r.lang).then(apply).catch(() => apply(`LanguageTool ist gerade nicht erreichbar. Tipp in einer Minute noch einmal auf „${uiText('Prüfen', r.lang, bo)}“.`));
         }
       }
       render(); break;

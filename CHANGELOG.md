@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.122.0
+**Lesetext-Lücken: keine Wörter mehr, die man nicht braucht; richtige Hinweise.** Aus dem Screenshot vom 2.12. („Rechtschreib-Ukas“).
+- **Nie als Lücke, auch nicht nachgeschlagen:** der Spottname stavningsukasen, das Ministeramt ecklesiastikministern (gibt es seit 1967 nicht mehr), die finnischen Wörter in „Två mammor“ (äiti, hyvää, yötä) und alle alten Schreibungen. Aus „Från hvad till hen“ kamen hvad, hvem, hvit, lefva und godt bisher als gewöhnliche Lücke mit dem Hinweis „alte Schreibung für leva“: Damit übte man, falsch zu schreiben. Alte Schreibungen erkennt die App am Wörterbuch, auch in künftigen Texten. Nachschlagen geht weiter; nachgeschlagen gemerkt werden sie nicht, und schon Gemerktes kommt nicht mehr dran.
+- **Durchgesehen:** alle 783 Lückenwörter, die nur in einer der acht Reihen vorkommen. Fachwörter, die es heute gibt (Totschlag, Untersuchungshaft, Einberufungsbefehl, Bataillon), bleiben: Sie sind seltener, aber echt.
+- **Falsche Hinweise behoben:** „droger“ hatte den Hinweis „zog“ (über drog, das auch Präteritum von dra ist), jetzt „Drogen“; „känns“ hatte „kennen“, jetzt „fühlt sich an“. Wo im Wörterbuch ein Etikett vor der Bedeutung steht, war das Etikett der Hinweis: „Mannschaft, auch“ für lagen, „Kamin, Schornstein, im Bergbau“ für chimeneas, „Taube, in der Mine San José“, „Fräulein, in der Schule“, „Wächter, auch“. Jetzt die Bedeutung: „Mannschaft, Gesetz“, „Kamin, Schornstein, Schacht“, „Fräulein, Lehrerin“ und so weiter, an 22 Wörtern. „cambio“ war im Wörterbuch nur „ich ziehe mich um; auch: Wechsel“ und hatte den Hinweis „ändern, wechseln“; jetzt Wechsel, Änderung, Wandel, mit „en cambio = dagegen, hingegen“ und „a cambio = dafür“.
+- **Tests:** keine dieser Lücken in allen Texten, jede alte Schreibung im Wörterbuch ausgeschlossen, die Liste ohne Tippfehler, Nachgeschlagenes nicht gemerkt und nicht mehr dran; Hinweise mit Etikett, Grundform als Form, „en cambio“.
+
 ## 24.121.0
 **Prüfung: richtige Fassungen, Pronomen, eine Rückmeldung statt zwei. Themenblatt ohne Ankündigungen.** Fälle aus den Screenshots vom 2.12.
 - **Auch richtig:** „Sería guay verte“ (auch „Estaría guay“, „Sería fantástico“) zu „Es wäre toll, dich zu sehen“; „Sería mejor salir mañana“, „irse“ und „marcharse“ zu „Es wäre besser, morgen zu gehen“ (gehen heißt dort auch weggehen); „por favor“ an jeder richtigen Stelle in „¿Me diría qué hora es?“ (auch mit podría) und in „Firma aquí“. „Me diría por favor que hora es“ ist jetzt fast richtig (Akzent auf qué), nicht falsch. Keine allgemeine Regel für „por favor“: Sie ließe auch falsche Stellen durch.

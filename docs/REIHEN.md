@@ -90,5 +90,7 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
 2. Gliederung: Teile, Wendepunkte, wer wann auftritt, Schlüsselwörter.
 3. Text je Teil, dann „Bisher“, Vorschau, Einleitung.
 4. Faktenprüfung gegen die Quellen, Sprachprüfung, Niveau.
-5. Fragen in beiden Sprachen (siehe „Fragen“), Sätze zum Übernehmen, Wörterbuch ergänzen.
+5. Fragen in beiden Sprachen (siehe „Fragen“), Sätze zum Übernehmen, Wörterbuch ergänzen. Den Wortschatz durchsehen, der nur in dieser Reihe
+   vorkommt: Was niemand braucht (alte Schreibungen, Wörter einer anderen Sprache, Namen für genau eine Sache wie stavningsukasen),
+   kommt in `GAP_NEVER` (generators.js), damit es nie als Lücke kommt.
 6. Tests (Aufbau, Länge, Textstellen, Nachschlagbarkeit) und Sichtprüfung.

@@ -131,3 +131,37 @@ test('Rundenende: bei verpasster Lücke das Wort mit Bedeutung, nicht die Bedeut
   assert.equal(list[0].q, `${d.answers[0]} = ${d.mean}`);
   assert.equal(list[0].ans, 'zzz');
 });
+
+// Screenshot vom 2.12.: „stavningsukasen“ als Lücke. Seit 24.122.0 nie als Lücke: alte Schreibungen, Finnisch im schwedischen Text,
+// Namen für genau eine Sache. Nachschlagen geht weiter, gemerkt wird es nicht, und schon Gemerktes kommt nicht mehr dran.
+test('nie als Lücke: Spottname, alte Schreibungen, finnische Wörter; auch nicht nachgeschlagen', () => {
+  fresh('sv', read('sv', 'hvad-1', 'tvamammor-2'));
+  const never = ['stavningsukasen', 'ecklesiastikministern', 'hvad', 'hvem', 'hvit', 'lefva', 'godt', 'äiti'];
+  const seen = run(`(() => { const out = new Set();
+    for (const t of allTexts('sv')) for (const s of gapSentences(t)) { const toks = s.split(' ');
+      toks.forEach((tok, i) => { const w = gapToken(tok); if (gapWordOk(w, i) && (gapInfo('sv', w, i, false, toks) || gapInfo('sv', w, i, true, toks))) out.add(w.toLowerCase()); }); }
+    return [...out]; })()`);
+  for (const w of never) assert.ok(!seen.includes(w), w);
+  // Jede alte Schreibung im Wörterbuch zählt, auch künftige
+  assert.deepEqual(run(`Object.keys(GLOSS.sv).filter(w => /^alte Schreibung/.test(GLOSS.sv[w].de) && !gapNever('sv', w))`), []);
+  // Was in der Liste steht, gibt es im Wörterbuch (kein Tippfehler)
+  assert.deepEqual(run(`['sv', 'es'].flatMap(l => [...GAP_NEVER[l]].filter(w => !lookupWord(l, w)))`), []);
+  // Nachgeschlagen: nicht gemerkt; schon Gemerktes (ältere Stände) kommt nicht dran, die anderen Wörter schon
+  app.run("rememberLooked('sv', 'hvad-1', 'stavningsukasen'); rememberLooked('sv', 'hvad-1', 'lefva');");
+  assert.deepEqual(run('DB.used.looked || {}'), {});
+  app.run("DB.used.looked = { 'sv:hvad-1':{ stavningsukasen:'2026-11-30', psalmbok:'2026-11-30' } }");
+  const ds = withSeed(3, () => run("Array.from({ length:40 }, () => GENS.textgap_sv.make())"));
+  assert.ok(ds.every(d => !never.includes(d.answers[0])), ds.map(d => d.answers[0]).join(' '));
+  assert.ok(ds.some(d => d.looked && d.looked.w === 'psalmbok'));
+});
+
+test('Hinweis: Etikett vor dem Doppelpunkt zählt nicht als Bedeutung; Grundform, die selbst eine Form ist', () => {
+  const mean = (lang, s, w) => run(`(() => { const toks = ${JSON.stringify(s)}.split(' '), i = toks.findIndex(t => gapToken(t).toLowerCase() === '${w}'); return gapInfo('${lang}', gapToken(toks[i]), i, true, toks).mean; })()`);
+  assert.equal(run("gapMeaning('Mannschaft; auch: Gesetz')"), 'Mannschaft, Gesetz');
+  assert.equal(run("gapMeaning('Kamin, Schornstein; im Bergbau: Schacht')"), 'Kamin, Schornstein, Schacht');
+  assert.equal(run("gapMeaning('Sameby: Gemeinschaft für Rentierzucht')"), 'Sameby');
+  // droger → drog, und „drog“ heißt auch „zog“: die Bedeutung von droger
+  assert.equal(mean('sv', 'Han har länge haft problem med alkohol och droger.', 'droger'), 'Drogen');
+  assert.equal(mean('sv', 'Det känns ändå konstigt att gå hem.', 'känns'), 'fühlt sich an');
+  assert.equal(mean('es', 'Canarias, en cambio, va una hora por detrás.', 'cambio'), 'dagegen, hingegen');
+});

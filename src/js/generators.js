@@ -633,8 +633,10 @@ const GAP_NOUNCUE = {
 // Bedeutungen ohne Grammatik-Angaben und Artikel: „verteidigen (Indefinido, él)“ → „verteidigen“, „Dorf; Volk“ → „Dorf, Volk“.
 // Alle Bedeutungen (bis 40 Zeichen), damit auch die im Satz gemeinte dabei ist; Wendungen mit „=“ fallen weg.
 function gapMeaning(de){
-  // Erklärungen nach Doppelpunkt fallen weg („Sameby: Gemeinschaft für …“ → „Sameby“)
-  const seg = [...new Set(String(de || '').split(';').filter(x => !x.includes('=')).map(x => x.replace(/\([^)]*\)/g, '').split(': ')[0].replace(/^\s*(der|die|das) /, '').replace(/\s+/g, ' ').replace(/\s+,/g, ',').trim()).filter(Boolean))];
+  // Erklärungen nach Doppelpunkt fallen weg („Sameby: Gemeinschaft für …“ → „Sameby“). Klein geschrieben steht vor dem Doppelpunkt
+  // ein Etikett, die Bedeutung folgt („auch: Gesetz“, „im Bergbau: Schacht“, „umgangssprachlich: …“ → Gesetz, Schacht).
+  const head = x => { const [a, ...b] = x.split(': '); return b.length && /^[a-zäöüß]/.test(a.trim()) ? b.join(': ') : a; };
+  const seg = [...new Set(String(de || '').split(';').filter(x => !x.includes('=')).map(x => head(x.replace(/\([^)]*\)/g, '').trim()).replace(/^\s*(der|die|das) /, '').replace(/\s+/g, ' ').replace(/\s+,/g, ',').trim()).filter(Boolean))];
   let out = '';
   for (const x of seg) { const next = out ? out + ', ' + x : x; if (out && next.length > 40) break; out = next; }
   return out;
@@ -649,15 +651,24 @@ function gapA2(lang){
   }));
   return GAP_A2[lang] = s;
 }
+// Nie als Lücke, auch nicht nachgeschlagen (seit 24.122.0): Wörter, die man so nicht braucht. Alte Schreibungen (die Bedeutung im
+// Wörterbuch beginnt mit „alte Schreibung“: hvad, lefva; wer sie übt, lernt falsch schreiben), Wörter einer anderen Sprache
+// (finnisch in „Två mammor“) und Namen für genau eine Sache (der Spottname stavningsukasen, ein Ministeramt, das es seit 1967 nicht
+// mehr gibt). Nachschlagen geht weiter. Neue Kandidaten: Wortschatz einer Reihe durchsehen, der nur dort vorkommt (docs/REIHEN.md).
+const GAP_NEVER = { sv:new Set(['stavningsukasen', 'ecklesiastikministern', 'äiti', 'hyvää', 'yötä']), es:new Set() };
+const gapNever = (lang, w) => GAP_NEVER[lang].has(w) || /^alte Schreibung/.test((lookupWord(lang, w) || {}).de || '');
 const gapToken = t => punctKey(t);
 const gapWordOk = (w, i) => w.length >= 4 && /^[a-zà-ÿ]+$/i.test(w) && (i === 0 || w[0] === w[0].toLowerCase());
 // Ein Wort als mögliche Lücke: Bedeutung, Grundform, ob gebeugtes Verb. own = nachgeschlagen (kommt auch ohne Bedeutung dran).
 function gapInfo(lang, w, i, own, toks){
   const prev = i && toks ? gapToken(toks[i - 1]) : '';
-  const lw = w.toLowerCase(), e = lookupWord(lang, lw);
-  const bare = own ? { w, i, own, mean:'', lemma:null, verb:false } : null;
+  const lw = w.toLowerCase();
+  if (gapNever(lang, lw)) return null;
+  const e = lookupWord(lang, lw), bare = own ? { w, i, own, mean:'', lemma:null, verb:false } : null;
   if (!e || e.multi) return bare;
-  const lemma = (e.l || lw).toLowerCase(), base = e.l ? lookupWord(lang, e.l) : e;
+  // Ist die Grundform selbst eine Form eines anderen Wortes (droger → drog, das auch „zog“ heißt; känns → kännas → känna), gilt die
+  // Bedeutung des Eintrags selbst: „Drogen“, nicht „zog“
+  const lemma = (e.l || lw).toLowerCase(), lb = e.l ? lookupWord(lang, e.l) : e, base = lb && !lb.multi && lb.l && lb.l.toLowerCase() !== lemma && !e.gen ? e : lb;
   // Ohne Eintrag der Grundform wäre die Bedeutung die einer Einzelform („trato“ = ich versuche): lieber keine Lücke
   if (!base || base.multi) return bare;
   // Spanische Partizipien als Adjektiv (querida, conocidas) bedeuten oft etwas anderes als das Verb
@@ -711,7 +722,7 @@ function lookedDue(lang, texts, recent){
   const all = (DB.used && DB.used.looked) || {}, t0 = today(), out = [];
   texts.forEach(t => {
     const key = lang + ':' + t.id, m = all[key]; if (!m) return;
-    Object.keys(m).filter(w => m[w] < t0).forEach(w => {
+    Object.keys(m).filter(w => m[w] < t0 && !gapNever(lang, w)).forEach(w => {
       const s = gapSentences(t).find(x => x.split(' ').some((tok, i) => gapToken(tok).toLowerCase() === w && gapWordOk(gapToken(tok), i)));
       if (s && !recent.includes(s.toLowerCase())) out.push({ t, s, w, key });
     });
@@ -740,7 +751,7 @@ function lookedDone(lk){
 // Beim Lesen nachgeschlagen: merken (höchstens 300 je Sprache, die ältesten fallen heraus)
 function rememberLooked(lang, id, w){
   const lw = wordCore(String(w || '').toLowerCase());
-  if (!id || !gapWordOk(lw, 0)) return;
+  if (!id || !gapWordOk(lw, 0) || gapNever(lang, lw)) return;
   DB.used = DB.used || {}; const all = DB.used.looked = DB.used.looked || {};
   const m = all[lang + ':' + id] = all[lang + ':' + id] || {};
   if (!m[lw]) m[lw] = today();

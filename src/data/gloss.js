@@ -1009,7 +1009,7 @@ bada||baden
 tälta||zelten
 dygn||Tag und Nacht, 24 Stunden (ett-Wort)
 ställe||Stelle, Ort (ett-Wort)
-rätten||das Recht; auch: das Gericht, das Gericht (Speise)
+rätten||das Recht; auch: das Gericht (Gerichtshof oder Speise)
 ansvar||Verantwortung (ett-Wort)
 störa||stören
 människor|människa|Menschen (Plural)
@@ -1587,7 +1587,7 @@ folkvald||vom Volk gewählt
 organ||Organ (ett-Wort)
 inrättades|inrätta|eingerichtet werden (Präteritum Passiv)
 inrätta||einrichten, gründen
-dom||Urteil (en-Wort); umgangssprachlich auch: sie
+dom||Urteil (en-Wort); dom = umgangssprachlich auch für de, dem (sie, ihnen)
 betydelse||Bedeutung (en-Wort)
 högsta|hög|höchste (Superlativ); Högsta domstolen = der Oberste Gerichtshof
 domstolen|domstol|das Gericht
@@ -4513,7 +4513,7 @@ irías|ir|würdest gehen (ir)
 conmigo||mit mir
 lesionó|lesionarse|verletzte sich (lesionarse)
 jugando|jugar|spielend, beim Spielen (jugar)
-cambio|cambiarse|ich ziehe mich um (cambiarse); auch: Wechsel
+cambio||Wechsel, Änderung, Wandel; en cambio = dagegen, hingegen; a cambio = dafür, im Gegenzug; auch: ich ändere (cambiar), ich ziehe mich um (cambiarse)
 alegré|alegrarse|ich freute mich (alegrarse)
 aguacate|aguacate|Avocado (Mexiko, Mittelamerika, Spanien u. a.; aus dem Nahuatl)
 guacamole|guacamole|Guacamole (Avocadocreme; aus dem Nahuatl)

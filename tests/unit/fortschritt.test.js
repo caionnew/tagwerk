@@ -296,12 +296,13 @@ test('Pfeile: die vier Wochen bis Sonntag gegen die vier davor, Stufen nach Sich
   const z = text(run(`topicNumbersHtml('sv', 'species')`));
   assert.match(z, new RegExp(`Vier Wochen bis \\d+\\. \\S+( \\d{4})?: \\d+\u00a0% \\(${sp.A.k} von 84\\) falsch, die vier davor \\d+\u00a0% \\(${sp.B.k} von 84\\): besser mit ${run(`probPct(${sp.p})`)} Wahrscheinlichkeit ?\\.`));
   assert.match(text(run(`topicNumbersHtml('sv', 'tempus')`)), /\(0 von 28\): besser und schlechter gleich wahrscheinlich, kein Pfeil\./);
-  // Unter acht Wochen: kein Pfeil, Datum ab wann
+  // Unter acht Wochen: kein Pfeil, kein Abschnitt „Veränderung“, keine Ankündigung
   run(`Object.keys(DB.tlog).filter(d => d < addDays(today(), -40)).forEach(d => delete DB.tlog[d])`);
   const C2 = run(`topicChange('sv')`);
   assert.ok(!C2.ready);
   assert.equal(C2.from, run(`(() => { const f = Object.keys(DB.tlog).sort()[0], d = addDays(f, 56); return mondayOf(d) === d ? d : addDays(mondayOf(d), 7); })()`));
-  assert.match(text(run(`topicNumbersHtml('sv', 'species')`)), /Ab \d+\. \S+ vergleicht die App jeden Montag die letzten vier Wochen mit den vier davor\./);
+  const z2 = text(run(`topicNumbersHtml('sv', 'species')`));
+  assert.doesNotMatch(z2, /Veränderung|vergleicht|Ab \d+\./); assert.match(z2, /In den letzten 30 Tagen \d+ von \d+ Aufgaben falsch\./);
 });
 
 test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Verlauf über 12 Wochen, Etappen, nicht gewusste Sätze', () => {
@@ -329,9 +330,9 @@ test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Verlauf 
   // Umschalten bleibt im Blatt
   run(`S.pop.tab = 'rule'`);
   assert.match(run('topicSheetHtml(S.pop)'), /Typischer Fehler|Beispiele/);
-  // Keine Etappe: wie weit die Blöcke sind
+  // Keine Etappe: kein Abschnitt, auch nicht, wie weit die Blöcke sind (Verfahren, keine Auskunft)
   run(`DB.etap = []; DB.tblk = { sv: { inversion: { b:[5], cn:14, cb:2 } } }`);
-  assert.match(text(run(`topicNumbersHtml('sv', 'inversion')`)), /Etappen Noch keine\. Geprüft wird alle 60 Aufgaben im Thema, zuerst nach 120; bisher 74\./);
+  assert.doesNotMatch(text(run(`topicNumbersHtml('sv', 'inversion')`)), /Etappen|Geprüft wird|Noch keine/);
 });
 
 test('Sprach-Tab: Minuten der letzten 14 Tage wie im Überblick; Lernminuten erklären den gestrichelten Pausetag', () => {

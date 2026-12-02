@@ -127,6 +127,7 @@ const SCENES = [
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],
   ['uebersetzung-falsch', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [mockLT, click('[data-a=daily]'), answer('La sesión se puso tenso cuando surgió el tema de los sueldos'), click('[data-a=ltfree]'), p => p.waitForSelector('#fb a[href="https://languagetool.org"]')]],
   ['uebersetzung-teil-richtig', runDB('es', 'free', 'Después de la mudanza, los libros siguen en las cajas.'), [click('[data-a=daily]'), answer('Después de la mudanza los libros todavía quedan en las cajas')]],
+  ['uebersetzung-ein-wort', runDB('es', 'free', 'Sería mejor ir mañana.'), [click('[data-a=daily]'), answer('Sería mejor volver mañana')]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],

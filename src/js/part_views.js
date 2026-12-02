@@ -480,18 +480,21 @@ function feedbackHtml(r, ex, c){
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
   if (gapTask) out = vrow(sBtn) + (altGap ? `<p class="legend also">Auch richtig: <span lang="${lang}">${linkWords(cz.gap, lang)}</span></p>` : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
-  const vocabLine = c.vocab && c.vocab.length ? `<p class="expl">Die Grammatik passt, nur ${c.vocab.length === 1 ? 'ein Wort ist' : 'Wörter sind'} anders: ${c.vocab.slice(0, 2).map(([x, w]) => `<span lang="${lang}">„${esc(x)}“</span> statt <span lang="${lang}">„${esc(w)}“</span>`).join(', ')}.</p>` : '';
+  const vocabPairs = c.vocab && c.vocab.length ? `${c.vocab.length === 1 ? 'ein Wort ist' : 'Wörter sind'} anders: ${c.vocab.slice(0, 2).map(([x, w]) => `<span lang="${lang}">„${esc(x)}“</span> statt <span lang="${lang}">„${esc(w)}“</span>`).join(', ')}.` : '';
+  const vocabLine = vocabPairs ? `<p class="expl">Die Grammatik passt, nur ${vocabPairs}</p>` : '';
+  // Stimmt der geprüfte Teil und ist nur ein Wort anders, sagt das ein Satz: kein „Die Grammatik passt“ und „Der Unterschied liegt woanders“ dazu
+  const keyVocab = c.result === 'bad' && c.keyOk && !c.refl && !c.form && vocabPairs;
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += vocabLine;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? `Zählt als richtig, nur ein Tippfehler: <span lang="${lang}">„${esc(c.why.typed)}“</span> statt <span lang="${lang}">„${esc(c.why.want)}“</span>.` : near}</p>`;
-  if (c.result === 'bad' && vocabLine) out += vocabLine;
+  if (c.result === 'bad' && vocabLine && !keyVocab) out += vocabLine;
   if (c.result === 'bad') {
     // Fehlt ein Reflexivpronomen (quedamos statt nos quedamos), steht das zuerst: Es ist der konkrete Fehler, die Erklärung des Satzes kommt danach.
     if (c.refl && !c.keyOk) out += `<p class="expl">${termify(c.refl)}</p>`;
     // Falsche Form desselben Wortes: zuerst beim Namen genannt („arbeta“ ist die Grundform …), die Regel des Satzes folgt
     if (c.form && !c.keyOk && !c.refl) out += `<p class="expl">${esc(c.form[0].toUpperCase() + c.form.slice(1))}.</p>`;
     // Stimmt der geprüfte Teil, sagt die Erklärung, was stattdessen falsch ist, sonst nur „woanders“
-    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : 'Der Unterschied liegt woanders.'}</p>`;
+    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : 'Der Unterschied liegt woanders.'}</p>`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
     else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;

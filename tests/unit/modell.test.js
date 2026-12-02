@@ -55,7 +55,9 @@ test('Kein kurzfristiger Trend (seit 24.72.1): ein starker Rückgang in drei Woc
   // Nur die Zahlen prüfen: Die Beispielsätze im Themenblatt sind zufällig und dürfen „besser“ enthalten
   // („Jag hoppas att du snart mår bättre.“), daran ist 24.72.1 auf GitHub gescheitert.
   assert.match(h, /geschätzt falsch/); assert.doesNotMatch(h, /class="mtr|class="arw|Letzte 14 Tage|als die 28 davor|>besser<|>schlechter</);
-  assert.match(h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '), /Ab \d+\. \S+ vergleicht die App jeden Montag die letzten vier Wochen mit den vier davor\./);
+  // Vor acht Wochen keine Ankündigung, ab wann verglichen wird, und kein Abschnitt „Veränderung“; die rohe Zahl steht unter der Schätzung
+  const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.doesNotMatch(t, /vergleicht|Veränderung/); assert.match(t, /In den letzten 30 Tagen \d+ von \d+ Aufgaben falsch\./);
 });
 
 test('Thompson-Sampling: Thema vorn so oft, wie es wahrscheinlich das schwächste ist; fester Startwert je Woche', () => {
@@ -113,7 +115,7 @@ test('Themenblatt „Deine Zahlen“: Schätzung mit Bereich, Abstand zum Schnit
   run(SYN); run(`S.view = 'progress'; openTopic('sv', 'species', 'num')`);
   const t = run(`topicSheetHtml(S.pop)`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(t, /43 % geschätzt falsch .*Wahrscheinlich 14 % bis 76 %; mit 77 % Wahrscheinlichkeit über deinem Schnitt ?von 31 %\./);
-  assert.match(t, /Veränderung Letzte 30 Tage 4 von 7 falsch\. /);
+  assert.match(t, /31 %\. In den letzten 30 Tagen 4 von 7 Aufgaben falsch\. /); assert.doesNotMatch(t, /Veränderung|vergleicht/);
   run(`openTopic('sv', 'framtid', 'num')`);
   assert.match(run(`topicSheetHtml(S.pop)`), /Noch zu wenige Aufgaben für eine Schätzung\./, 'ohne Daten keine Schätzung');
 });

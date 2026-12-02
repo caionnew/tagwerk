@@ -192,3 +192,28 @@ test('Erzeugte Aufgabe: Stimmt die Zeitform, belastet ein anderer Fehler das The
     return [a.topicOk, b.topicOk]; })()`);
   assert.deepEqual(k, [true, false]);
 });
+
+// Screenshots vom 2.12.: auch richtige Fassungen, eine Rückmeldung statt zwei, Thema des Fehlers
+test('Auch richtig: guay, salir oder irse für „gehen“, por favor an jeder Stelle', () => {
+  const cases = [['Sería genial verte.', 'Sería guay verte'], ['Sería genial verte.', 'Estaría guay verte'], ['Sería mejor ir mañana.', 'Sería mejor salir mañana'],
+    ['Sería mejor ir mañana.', 'Sería mejor irse mañana'], ['¿Me diría qué hora es, por favor?', '¿Me diría, por favor, qué hora es?'],
+    ['¿Me diría qué hora es, por favor?', 'Por favor, ¿podría decirme qué hora es?'], ['Firma aquí, por favor.', 'Por favor, firma aquí.']];
+  for (const [t, v] of cases) assert.equal(answer(item('es', t), 'free', v).result, 'ok', v);
+  // Ohne Kommas und mit „que“ statt „qué“: fast richtig wegen des Akzents, nicht falsch wegen der Stellung
+  const a = answer(item('es', '¿Me diría qué hora es, por favor?'), 'free', 'Me diría por favor que hora es');
+  assert.equal(a.result, 'near'); assert.equal(a.best, '¿Me diría, por favor, qué hora es?');
+});
+
+test('Geprüfter Teil richtig, nur ein Wort anders: ein Satz, ohne „Die Grammatik passt“ und „Der Unterschied liegt woanders“', () => {
+  const a = answer(item('es', 'Sería mejor ir mañana.'), 'free', 'Sería mejor volver mañana');
+  assert.equal(a.result, 'bad');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „Sería“\. Nur ein Wort ist anders: „volver“ statt „ir“\./);
+  assert.doesNotMatch(text(a.fb), /Die Grammatik passt|Der Unterschied liegt woanders/);
+});
+
+test('„Ayer he visitado“: Thema Perfecto vs. Indefinido, die Erklärung nennt he visitado', () => {
+  const it = item('es', 'Ayer visité a mi abuela.');
+  assert.equal(it.trap, 'perfecto');
+  const t = text(answer(it, 'free', 'Ayer he visitado a mi abuela').fb);
+  assert.match(t, /nicht he visitado/); assert.match(t, /Thema: Perfecto vs\. Indefinido/);
+});

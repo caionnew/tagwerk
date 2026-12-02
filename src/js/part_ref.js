@@ -64,13 +64,14 @@ function topicNumbersHtml(lang, trap){
     h += `<p class="dbig">${pctPill(x.mean, clear)}<span>geschätzt falsch${clear ? ', klar über Schnitt' : ''}</span></p>${modelStripHtml(x, M.mu, max)}${modelAxisHtml(max)}
       <p class="dsub">Wahrscheinlich ${pct(x.lo)} bis ${pct(x.hi)}; mit ${probPct(x.pAbove)} Wahrscheinlichkeit über deinem <button type="button" class="term" data-a="term" data-k="schaetzung">Schnitt</button> von ${pct(M.mu)}.</p>`;
   } else h += `<p class="dtxt">Noch zu wenige Aufgaben für eine Schätzung${x && x.n30 ? `; letzte 30 Tage ${x.k30} von ${x.n30} falsch` : ''}.</p>`;
-  // Veränderung: dieselben Zahlen wie der Pfeil, montags neu
+  // Veränderung: dieselben Zahlen wie der Pfeil, montags neu. Erst, wenn es sie gibt (acht Wochen); bis dahin unter der Schätzung
+  // die rohe Zahl der letzten 30 Tage. Keine Ankündigung, ab wann verglichen wird (CLAUDE.md: was noch nicht geht, fehlt).
   const C = topicChange(lang), c = C.topics[trap], cnt = v => (v && v.n ? `${pct(v.k / v.n)} (${v.k} von ${v.n})` : 'keine Aufgaben');
-  h += '<p class="pop-sub">Veränderung</p>';
-  if (!C.ready) h += `<p class="dtxt">${x && x.n30 ? `Letzte 30 Tage ${x.k30} von ${x.n30} falsch. ` : ''}${C.from ? `Ab ${fmtDayShort(C.from)} vergleicht` : 'Sobald acht Wochen Aufgaben da sind, vergleicht'} die App jeden Montag die letzten vier Wochen mit den vier davor.</p>`;
+  if (!C.ready) { if (M.fitted && x && x.n >= MODEL.MIN_N && x.n30) h += `<p class="dtxt">In den letzten 30 Tagen ${x.k30} von ${x.n30} Aufgaben falsch.</p>`; }
   else {
+    h += '<p class="pop-sub">Veränderung</p>';
     const head = `Vier Wochen bis ${fmtDM(addDays(C.mon, -1))}: ${cnt(c && c.A)} falsch, die vier davor ${cnt(c && c.B)}`;
-    const tail = !c || c.p == null ? '. Zu wenige für einen Vergleich, es braucht je 5 Aufgaben.'
+    const tail = !c || c.p == null ? '. Zu wenige Aufgaben für einen Vergleich.'
       : c.lvl ? `: <b class="dchg"><span class="nobr">${arrowSvg(c.better, c.lvl)}${changeWord(c).replace(' ', '</span> ')}</b>.`
       : Math.round(Math.max(c.p, 1 - c.p) * 100) === 50 ? ': besser und schlechter gleich wahrscheinlich, kein Pfeil.' : `: ${changeWord(c)}, zu unsicher für einen Pfeil.`;
     h += `<p class="dtxt">${head}${tail}</p>`;
@@ -83,10 +84,9 @@ function topicNumbersHtml(lang, trap){
     const seen = items.filter(i => stOf(i.id)).length, mat = items.filter(i => stOf(i.id) && (stOf(i.id).ivl || 0) >= MATURE).length, ago = snapAgo(lang, 30), d = ago && ago.t ? mat - (ago.t[trap] || 0) : 0;
     h += `<p class="pop-sub">Stand</p><p class="dtxt">${items.length} Sätze im Thema, ${seen} geübt, ${mat} <button type="button" class="term" data-a="term" data-k="gefestigt">gefestigt</button>${d > 0 ? `, ${d} mehr als vor 30 Tagen` : ''}.</p>`;
   }
-  // Etappen des Themas (part_stats.js): erreichte und, solange keine da ist, wie weit die Blöcke sind
-  const et = (Array.isArray(DB.etap) ? DB.etap : []).filter(e => e.l === lang && e.k === trap), bl = ((DB.tblk || {})[lang] || {})[trap], done = bl ? bl.b.length * TOPIC_BLOCK + bl.cn : 0;
-  h += `<p class="pop-sub">Etappen</p>${et.length ? `<ul class="dlist">${et.map(e => `<li><span class="dl-d">${fmtDM(e.d)}</span>${e.s === 2 ? 'Thema sitzt' : 'Fehler halbiert'}${e.b && e.c ? `: ${pct(e.b[1] / e.b[0], true)} → ${pct(e.c[1] / e.c[0], true)}` : ''}</li>`).join('')}</ul>`
-    : `<p class="dtxt">Noch keine. Geprüft wird alle ${TOPIC_BLOCK} Aufgaben im Thema, zuerst nach ${2 * TOPIC_BLOCK}${done ? `; bisher ${done}` : ''}.</p>`}`;
+  // Etappen des Themas (part_stats.js), erst wenn es eine gibt. Wie oft geprüft wird, ist ein Verfahren und steht nicht hier.
+  const et = (Array.isArray(DB.etap) ? DB.etap : []).filter(e => e.l === lang && e.k === trap);
+  if (et.length) h += `<p class="pop-sub">Etappen</p><ul class="dlist">${et.map(e => `<li><span class="dl-d">${fmtDM(e.d)}</span>${e.s === 2 ? 'Thema sitzt' : 'Fehler halbiert'}${e.b && e.c ? `: ${pct(e.b[1] / e.b[0], true)} → ${pct(e.c[1] / e.c[0], true)}` : ''}</li>`).join('')}</ul>`;
   // Sätze des Themas, die du bei Wiederholungen nicht wusstest (lapses), die häufigsten zuerst
   const miss = items.filter(i => (stOf(i.id) || {}).lapses >= 1).sort((p, q) => stOf(q.id).lapses - stOf(p.id).lapses || String(stOf(q.id).last || '').localeCompare(String(stOf(p.id).last || ''))).slice(0, 3);
   if (miss.length) h += `<p class="pop-sub">Bei Wiederholungen nicht gewusst</p><ul class="exl">${miss.map(i => `<li><span class="wordrow" lang="${lang}">${linkWords(i.target, lang)}</span><span class="exg">${esc(i.de)} · ${stOf(i.id).lapses}×</span></li>`).join('')}</ul>`;

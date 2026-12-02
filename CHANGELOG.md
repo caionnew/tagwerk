@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.121.0
+**Prüfung: richtige Fassungen, Pronomen, eine Rückmeldung statt zwei. Themenblatt ohne Ankündigungen.** Fälle aus den Screenshots vom 2.12.
+- **Auch richtig:** „Sería guay verte“ (auch „Estaría guay“, „Sería fantástico“) zu „Es wäre toll, dich zu sehen“; „Sería mejor salir mañana“, „irse“ und „marcharse“ zu „Es wäre besser, morgen zu gehen“ (gehen heißt dort auch weggehen); „por favor“ an jeder richtigen Stelle in „¿Me diría qué hora es?“ (auch mit podría) und in „Firma aquí“. „Me diría por favor que hora es“ ist jetzt fast richtig (Akzent auf qué), nicht falsch. Keine allgemeine Regel für „por favor“: Sie ließe auch falsche Stellen durch.
+- **Betontes Pronomen im Spanischen:** „¿Qué harías tú?“ galt als falsch, weil das Pronomen am Satzende stand; jetzt gilt es direkt nach dem Verb (¿Me diría usted …?, Lo hizo él), vor dem Verb im Satz auch über Adverbien hinweg (Cuando yo por fin encontré …), und „vosotros“ am Anfang wie die anderen.
+- **Falsches Pronomen galt als richtig:** Am Satzanfang wurde jedes Pronomen gestrichen, auch das falsche: „Tú estoy cansado“ zu „Ich bin müde“, „Ella es inteligente“ zu „Er ist intelligent“, „Yo me gusta el libro“. Und das höfliche „Sie“ zählte wie „sie“: „¿Me diría ella …?“ zu „Würden Sie …“. Jetzt muss der deutsche Satz die Person nennen und die Verbform passen. „Sie“ am Satzanfang ist mit einem Verb auf -en Plural oder Höflichkeitsform (Sie sind), sonst ella (Sie ist). Am Anfang zählen auch Objekt und Possessiv als Person (Mir ist kalt = Yo tengo frío).
+- **Eine Rückmeldung statt zwei:** Stimmt der geprüfte Teil und ist nur ein Wort anders, hieß es „Die Grammatik passt, nur ein Wort ist anders: …“ und darunter noch „Der knifflige Teil stimmt: „Sería“. Der Unterschied liegt woanders.“ Jetzt in einem: „Der knifflige Teil stimmt: „Sería“. Nur ein Wort ist anders: „volver“ statt „ir“.“ Ebenso im Rundenende.
+- **„Ayer visité a mi abuela“ im Thema Perfecto vs. Indefinido** statt Indefinido vs. Imperfecto: Der Fehler, den der deutsche Satz nahelegt, ist „he visitado“, und dort zählt er jetzt auch. Die Erklärung nennt ihn. Dein Lernstand bleibt.
+- **Themenblatt „Deine Zahlen“:** Etappen stehen erst da, wenn es eine gibt; „Geprüft wird alle 60 Aufgaben …“ war ein Verfahren, keine Auskunft. Vor acht Wochen fehlt „Veränderung“ samt Ankündigung („Ab 11. Januar vergleicht die App …“); unter der Schätzung steht stattdessen „In den letzten 30 Tagen 0 von 13 Aufgaben falsch.“ Ohne genug Aufgaben für den Vergleich: „Zu wenige Aufgaben für einen Vergleich.“
+- **Tests:** Pronomen vor, nach und am Anfang, mit falscher Person, Verbform und Sie/sie (`tests/unit/pronomen.test.js`); die neuen Fassungen, eine Zeile Rückmeldung, Thema des Abuela-Satzes, Themenblatt ohne Etappen und Ankündigung; Sichtprüfung „uebersetzung-ein-wort“.
+
 ## 24.120.0
 **Fragen der Lesetexte: Verständnis statt Fundstellen.**
 - **Alle 144 Fragen der 48 Lesetexte neu,** nach denselben Leitlinien wie die Reihen: lieber warum, was ein Satz meint, was ein Klischee nicht trifft, als Zahlen und Namen. Falsche Antworten sind plausibel, oft aus dem Text selbst oder eine verbreitete Annahme. Auch bei den A2-Texten bleibt es einfach genug.

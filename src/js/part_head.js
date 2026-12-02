@@ -118,12 +118,13 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-function norm(s, lang){
+// keep: das spanische Pronomen am Anfang stehen lassen (Prüfung, ob es passt: esLeadPro)
+function norm(s, lang, keep){
   let t = unpunct(String(s || '').toLowerCase().replace(/[’`´]/g, "'")).replace(/\s+/g, ' ').trim();
   if (lang === 'sv') t = t.replace(/\bi (dag|morgon|går|kväll|morse|natt)\b/g, 'i$1');
   // Spanisch: betontes Subjektpronomen am Anfang zählt nicht (Yo tengo = Tengo). Nicht „tu“ ohne Akzent: das ist das Possessiv
-  // (Tu prima …); und nicht in „yo que tú“, wo das Pronomen zur Wendung gehört.
-  else if (lang === 'es') t = t.replace(/^(yo|tú|él|ella|nosotros|nosotras|ellos|ellas|usted|ustedes) (?!que )(?=\S+ \S)/, '');
+  // (Tu prima …); und nicht in „yo que tú“, wo das Pronomen zur Wendung gehört. Ob es zur Person passt, prüft judgeX (esLeadPro).
+  else if (lang === 'es' && !keep) t = t.replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|usted|ustedes) (?!que )(?=\S+ \S)/, '');
   return t;
 }
 // Niveau eines Satzes, grob geschätzt: Länge, Nebensätze, anspruchsvolle Formen (Plusquamperfekt, Konditional, Subjuntivo, Passiv).

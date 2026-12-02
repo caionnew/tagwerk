@@ -133,12 +133,95 @@ function svHaDrop(ans){
   }
   return out;
 }
-// Spanisch: ein betontes Subjektpronomen vor dem Verb ist auch richtig (Creo que él tiene razón), wenn der deutsche Satz dieselbe Person nennt.
-// Am Satzanfang erledigt das schon norm().
-const ES_SUBJ_DE = { yo:'ich', tú:'du', él:'er', ella:'sie', nosotros:'wir', nosotras:'wir', vosotros:'ihr', vosotras:'ihr', ellos:'sie', ellas:'sie' };
+// Spanisch: ein betontes Subjektpronomen ist auch richtig, wenn der deutsche Satz dieselbe Person nennt (er, nicht sie; das große
+// Sie mitten im Satz ist usted, nicht ella) und die Verbform passt (nicht „Tú estoy“). Wo es stehen darf:
+// - am Satzanfang (Yo creo, Tú qué harías): Das streicht norm(); esLeadPro prüft danach die Person. Als Person zählen dort auch
+//   Objekt und Possessiv (Mir ist kalt = Yo tengo frío); ohne erkennbares Verb danach entscheidet der deutsche Satz allein,
+//   dann nur mit dem Subjekt (ich, du, er …).
+// - im Satz vor dem Verb (Creo que él tiene razón, Quiero que tú vengas), nur über no, Objektpronomen und Adverbien hinweg,
+//   nicht nach no, Objektpronomen, Artikel oder Präposition (nicht „No tú te preocupes“);
+// - direkt nach dem Verb (¿Qué harías tú?, Lo hizo él, ¿Me diría usted …?).
+// Personen wie in esConj: 0 yo, 1 tú, 2 él/ella/usted, 3 nosotros, 4 vosotros, 5 ellos/ellas/ustedes.
+const ES_PRO_P = { yo:0, tú:1, él:2, ella:2, usted:2, nosotros:3, nosotras:3, vosotros:4, vosotras:4, ellos:5, ellas:5, ustedes:5 };
+// Deutsche Wörter je Pronomen: zuerst das Subjekt, danach Objekt und Possessiv (* = auch mit Endung: meine, Ihrem).
+// f: Höflichkeitsform, groß geschrieben; s: sie, ihr klein. Am Satzanfang ist beides möglich (Sie kommen = sie oder Sie).
+const ES_PRO_DE = { yo:['ich', 'mich', 'mir', 'mein*'], tú:['du', 'dich', 'dir', 'dein*'], él:['er', 'ihn', 'ihm'], ella:['s:sie', 's:ihr*'],
+  nosotros:['wir', 'uns', 'unser*'], vosotros:['s:ihr', 'euch', 'euer', 'eure*'], ellos:['s:sie', 's:ihnen', 's:ihr*'], usted:['f:sie', 'f:ihnen', 'f:ihr*'],
+  ustedes:['f:sie', 's:ihr', 'f:ihnen', 'f:ihr*', 'euch', 'euer', 'eure*'] };
+ES_PRO_DE.nosotras = ES_PRO_DE.nosotros; ES_PRO_DE.vosotras = ES_PRO_DE.vosotros; ES_PRO_DE.ellas = ES_PRO_DE.ellos;
+// subj: nur das Subjekt (ich, du, er, sie, wir, ihr, Sie). „Sie“ am Satzanfang: mit Verb auf -en (Sie sind, Sie haben) Plural
+// oder Höflichkeitsform, sonst sie = ella (Sie ist, Sie kann). Gedankenstriche zählen nicht als Wort (Wo ist Marta? – Sie …).
+function esProDe(p, de, subj){
+  const toks = String(de || '').split(/\s+/).filter(t => /\p{L}/u.test(t)), forms = (ES_PRO_DE[p] || []).slice(0, subj ? (p === 'ustedes' ? 2 : 1) : undefined);
+  return toks.some((tok, i) => {
+    const w = wordCore(tok), lw = w.toLowerCase(), start = i === 0 || endsSentence(toks[i - 1]), big = w[0] !== lw[0];
+    const pl = /^sind$|(en|rn|ln)$/.test(wordCore(toks[i + 1] || '').toLowerCase());
+    return forms.some(x => {
+      const [k, f] = x.includes(':') ? x.split(':') : ['', x], form = f.replace('*', '');
+      if (!(f.endsWith('*') ? lw.startsWith(form) : lw === form)) return false;
+      if (form === 'sie' && start && big) return p === 'ella' ? !pl : pl;
+      return k === 'f' ? big : k === 's' ? start || !big : true;
+    });
+  });
+}
+// Personen einer spanischen Verbform (Menge von 0 bis 5) oder null, wenn das Wort keine gebeugte Form ist. Grundlage: alle Verben
+// des Wörterbuchs (auch fue: ser oder ir). Führt das Wörterbuch das Wort (auch) als Nomen, Adjektiv oder Präposition (casa, nada,
+// enferma, para), ist es kein Verb.
+let ES_FORM_P = null;
+const esVerbBase = l => String(l || '').toLowerCase().replace(/([aeií]r)se$/, '$1');
+function esFormAdd(m, inf){ const c = esConj(inf); ES_TENSES.forEach(t => (c[t] || []).forEach((f, k) => { if (f) { if (!m.has(f)) m.set(f, new Set()); m.get(f).add(k); } })); }
+function esPersons(w){
+  if (!ES_FORM_P) { glossForms(); ES_FORM_P = new Map(); GLOSS_VERBS.es.forEach(v => esFormAdd(ES_FORM_P, esVerbBase(v[0]))); }
+  const e = lookupWord('es', w);
+  if (e && !e.multi) {
+    const l = esVerbBase(e.l);
+    if (/[aeií]r$/.test(l)) { const m = new Map(); esFormAdd(m, l); if (m.has(w)) return m.get(w); }
+    else return null;
+  }
+  if (e && e.multi && !String(e.de).split(';').every(x => /\((Präsens|Indefinido|Imperfecto|Futur|Konditional|Subjuntivo)/.test(x))) return null;
+  return ES_FORM_P.get(w) || null;
+}
+// Zwischen Pronomen und Verb: no, Objektpronomen, Adverbien (Cuando yo por fin encontré …, Yo de niño tenía …)
+const ES_PRO_SKIP = /^(no|me|te|se|lo|la|le|nos|os|los|las|les|ya|siempre|nunca|jamás|también|tampoco|todavía|aún|solo|casi|apenas|por|fin|a|de|veces|repente|ahora|hoy|ayer|mañana|luego|entonces|sí|\S+mente)$/;
+// Davor nicht: no, Objektpronomen, Artikel, Possessiv, Präposition (nicht „No tú te preocupes“, „la nosotros sala“, „de yo niño“)
+const ES_PRO_NOT_AFTER = /^(no|me|te|se|lo|la|le|nos|os|los|las|les|el|un|una|unos|unas|mi|mis|tu|tus|su|sus|de|a|en|con|por|para|sin|sobre|entre)$/;
+// Verbform nach Stelle i, über no, Objektpronomen und kleine Adverbien hinweg. far (am Satzanfang): auch über bis zu drei
+// andere Wörter (Tú qué harías, Yo hace un año dejé de fumar: hace, hay unpersönlich), nicht über einen Nebensatz hinaus.
+function esVerbAfter(w, i, far){
+  let other = 0;
+  for (let j = i; j < w.length; j++) {
+    if (ES_PRO_SKIP.test(w[j]) || (far && /^(hace|hacía|hay|había)$/.test(w[j]))) continue;
+    if (far && /^(que|cuando|si|porque|aunque|mientras|donde|como|y|o|pero|para|sin)$/.test(w[j])) return null;
+    const v = esPersons(w[j]);
+    if (v || !far || ++other > 3) return v;
+  }
+  return null;
+}
+// Pronomen p an Stelle i im Satz ohne es (Wörter w)
+function esProOk(p, w, i, de){
+  const k = ES_PRO_P[p];
+  if (i === 0) { const v = esVerbAfter(w, 0, true); return esProDe(p, de, !v) && (!v || v.has(k)); }
+  if (!esProDe(p, de, true)) return false;
+  const before = esPersons(w[i - 1]);
+  if (before) return before.has(k);
+  if (ES_PRO_NOT_AFTER.test(w[i - 1])) return false;
+  const after = esVerbAfter(w, i);
+  return !!after && after.has(k);
+}
 function esProDrop(n, de){
   const w = n.split(' ');
-  return w.map((t, i) => (i > 0 && i < w.length - 1 && ES_SUBJ_DE[t] && new RegExp(`(^|[^a-zäöüß])${ES_SUBJ_DE[t]}([^a-zäöüß]|$)`, 'i').test(de) ? w.slice(0, i).concat(w.slice(i + 1)).join(' ') : null)).filter(Boolean);
+  return w.map((t, i) => {
+    if (i === 0 || !(t in ES_PRO_P)) return null;
+    const rest = w.slice(0, i).concat(w.slice(i + 1));
+    return esProOk(t, rest, i, de) ? rest.join(' ') : null;
+  }).filter(Boolean);
+}
+// Am Satzanfang hat norm() das Pronomen gestrichen. Passt es nicht (Tú estoy cansado, Ella es … zu „Er ist …“), zählt die Antwort
+// mit Pronomen: Rückgabe die Antwort samt Pronomen, sonst ''.
+function esLeadPro(input, n, de){
+  const full = norm(input, 'es', true);
+  if (full === n) return '';
+  return esProOk(full.split(' ')[0], n.split(' '), 0, de) ? '' : full;
 }
 // Spanisch: Reflexivpronomen vergessen (quedamos statt nos quedamos). Reflexiv ist das Verb, wenn das Wörterbuch die Form unter
 // einer Grundform auf -se führt; bei nos, os und te muss zudem die Person passen (nos llamó = er rief uns an, nicht reflexiv).
@@ -217,9 +300,15 @@ function esCondWhy(input, solution){
 }
 function judgeX(input, answers, lang, opt){
   const o = Object.assign({ equiv:true, typo:true, protect:[] }, opt || {});
-  const n = norm(input, lang);
+  let n = norm(input, lang);
   if (!n) return null;
   const E = t => (o.equiv ? equiv(t, lang) : t);
+  // Pronomen am Satzanfang, das nicht passt (Tú estoy cansado): Es zählt mit, gilt also nur, wenn eine Lösung genau so beginnt
+  const lead = lang === 'es' && o.de && o.equiv ? esLeadPro(input, n, o.de) : '';
+  if (lead) {
+    if (answers.some(a => E(norm(a, lang, true)) === E(lead))) return { res:'ok' };
+    n = lead;
+  }
   const ne = E(n);
   if (answers.some(a => norm(a, lang) === n || E(norm(a, lang)) === ne)) return { res:'ok' };
   if (o.de && o.equiv) {
@@ -583,7 +672,7 @@ function roundWhy(c, kind, lang){
   if (c.result === 'near' && c.why && c.why.kind === 'norm') return `Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}`;
   if (c.result === 'near') return c.why && c.why.kind === 'typo' ? `Tippfehler: „${c.why.typed}“ statt „${c.why.want}“` : c.vocab && c.vocab[0] ? other(c.vocab[0]) : lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   if (c.gaveUp) return '';
-  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : 'Der Unterschied liegt woanders.'}`;
+  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : 'Der Unterschied liegt woanders.'}`;
   if (c.refl) return c.refl;
   if (c.form) return cap(c.form) + '.';
   if (c.vocab && c.vocab[0]) return other(c.vocab[0]);

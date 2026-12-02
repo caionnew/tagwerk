@@ -4508,6 +4508,7 @@ edad||Alter
 pasas|pasar|reichst, gibst (pasar); ¿me pasas …? = gibst du mir …?
 les|les|ihnen (indirektes Objekt)
 genial||toll, genial
+fantástico||fantastisch, toll
 irías|ir|würdest gehen (ir)
 conmigo||mit mir
 lesionó|lesionarse|verletzte sich (lesionarse)

@@ -84,7 +84,10 @@ function mixDB(condDue, lang = 'es'){
   BANK[lang].filter(i => i.trap === big).slice(0, 16).forEach(i => { d.st[i.id] = { s:3, d:5, ivl:3, last:ds(3), due:condDue, reps:2, ok:2, bad:0, alts:[] }; });
   const by = {}; BANK[lang].filter(i => i.trap !== big).forEach(i => (by[i.trap] = by[i.trap] || []).push(i));
   const rr = []; for (let r = 0; rr.length < 80 && Object.values(by).some(l => l[r]); r++) Object.values(by).forEach(l => { if (l[r] && rr.length < 80) rr.push(l[r]); });
-  rr.forEach((i, k) => { d.st[i.id] = { s:10, d:5, ivl:10, last:ds(10), due:(k + 1) % 8 === 0 ? T : ds(-5), reps:3, ok:3, bad:0, alts:[] }; });
+  // Heute fällig: je ein Satz aus zehn verschiedenen Themen. Bis 24.123 jeder achte der Reihe; mit 16 Themen fielen die dann
+  // auf nur zwei Themen, und die Obergrenze je Thema griff.
+  const dueIds = new Set(Object.values(by).slice(0, 10).map(l => l[0].id));
+  rr.forEach(i => { d.st[i.id] = { s:10, d:5, ivl:10, last:ds(10), due:dueIds.has(i.id) ? T : ds(-5), reps:3, ok:3, bad:0, alts:[] }; });
   return d;
 }
 const setupL = (d, lang) => { app.setDB(d); run(`buildBank(); S.lang = "${lang}"; S.run = null; S.dailyRun = null;`); };

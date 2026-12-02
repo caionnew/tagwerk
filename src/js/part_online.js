@@ -16,7 +16,8 @@ const TAT_Q = {
     passiv:['"det finns"', '"finns det"', '"man kan"', '"man måste"', 'byggdes', 'såldes', 'kallas'],
     kollok:['"fatta ett beslut"', '"ställa en fråga"', '"tog examen"', '"ta hänsyn"', '"spelar ingen roll"', '"ta en paus"', '"gick i pension"'],
     idiom:['"ta det lugnt"', '"ingen fara"', '"kostar skjortan"', '"samma båt"', '"fullt upp"', '"bita ihop"'],
-    falska:ffQuery('sv')
+    falska:ffQuery('sv'),
+    relativ:['"som jag"', '"som bor"', 'vars', '", vilket"', '"vad som"', '"den som"', '"där jag"', '"allt som"']
   },
   es:{
     serestar:['estoy', 'está', '"es muy"', 'estamos', '"está lleno"', '"es importante"', '"estaba cansado"'],
@@ -34,7 +35,8 @@ const TAT_Q = {
     preposiciones:['"pienso en"', '"depende de"', '"desde hace"', '"se casó con"', '"sueño con"', '"tarda en"', '"se olvidó de"'],
     kollok:['"tomar una decisión"', '"hacer una pregunta"', '"dar un paseo"', '"tener razón"', '"hacer cola"', '"me da miedo"', '"echo de menos"'],
     idiom:['"no pasa nada"', '"una mano"', '"la pata"', '"el pelo"', '"pan comido"', '"hecho polvo"'],
-    falsos:ffQuery('es')
+    falsos:ffQuery('es'),
+    relativ:['"lo que"', '"en el que"', '"con quien"', '"en la que"', '"todo lo que"', '"donde vive"', '"el que"', '"del que"']
   }
 };
 const TAT_ADV = {
@@ -49,7 +51,8 @@ const TAT_ADV = {
     modal:['"ju inte"', '"väl ändå"', '"nog ändå"', '"nu en gång"', 'minsann', '"har ju"'],
     kollok:['"vidta åtgärder"', '"äger rum"', '"dra slutsatser"', '"utgör ett hot"', '"ta ansvar"', '"väckte uppmärksamhet"', '"ta ställning"'],
     idiom:['"över en kam"', '"ko på isen"', '"het gröt"', '"skinn på näsan"', '"i klistret"', '"mitt i handen"'],
-    passiv:['"har byggts"', '"måste göras"', 'anses', 'sägs', '"har hittats"', 'diskuterades']
+    passiv:['"har byggts"', '"måste göras"', 'anses', 'sägs', '"har hittats"', 'diskuterades'],
+    relativ:['vars', 'varav', 'varpå', '"vilket innebär"', '"något som"', '"som man"', '"dit"']
   },
   es:{
     serestar:['"está claro que"', '"es evidente"', '"estar de acuerdo"', '"está a punto de"', '"es probable que"', '"estaba convencido"'],
@@ -66,7 +69,8 @@ const TAT_ADV = {
     conjetura:['"se habrá olvidado"', '"habrá pasado"', '"se habrá metido"', '"serían las"', '"lo que habrá"', '"habrá sido"'],
     reflexivo:['"se dio cuenta"', '"me quedé"', '"se puso"', '"nos llevamos"', '"se atrevió"', '"se arrepintió"'],
     cambio:['"llegó a ser"', '"se ha vuelto"', '"se quedó sin"', '"se ha convertido en"', '"se me hace"', '"se puso tenso"'],
-    preposiciones:['"consiste en"', '"se trata de"', '"cuenta con"', '"se fía de"', '"insistió en"', '"se negó a"']
+    preposiciones:['"consiste en"', '"se trata de"', '"cuenta con"', '"se fía de"', '"insistió en"', '"se negó a"'],
+    relativ:['cuyo', 'cuya', 'cuyos', '"lo cual"', '"el cual"', '"por lo que"', '"de los cuales"', '"según el cual"']
   }
 };
 // Statt reinem Zufall: Wörter aus Gesellschaft, Natur, Sport und Kultur, damit nicht immer Kaffee und Schlüssel vorkommen

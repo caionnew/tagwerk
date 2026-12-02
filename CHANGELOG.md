@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.124.0
+**Paket 9: neues Thema „Relativsätze“, je 48 Sätze (16 B1, 32 B2).** Schwedisch: som (als Objekt auch weggelassen), die Präposition am Ende (staden som hon bor i), vars, vilket für einen ganzen Satz, där, dit und då, det som, den som, vad som und vem som, varav, varpå. Spanisch: que, mit Präposition el que oder quien (para la que, con quien), lo que und lo cual, cuyo in der Form des Besessenen (cuya mujer), donde und adonde, el cual nach längeren Präpositionen (según el cual), quien und el que für „wer“.
+- **Auch richtig:** jedes andere passende Relativwort (que, en el que, el cual, donde; som mit Präposition am Ende, als Objekt ohne som) und übliche Varianten der Sätze. Alle 322 erzeugten Fassungen gelesen.
+- **Typischer Fehler** in 8 schwedischen und 9 spanischen Sätzen: vad statt vilket oder som („Det vad du säger“), vem ringde ohne som; quien statt que, que ohne Präposition („El pueblo que nací“), cuyo nach dem Besitzer („cuya jardín“). Er gilt beim Übersetzen nie und kommt als „Finde den Fehler“, wo er gleich viele Wörter hat (5 und 9 Aufgaben).
+- **Themenblatt** mit Tabelle (9 und 8 Zeilen) und Regel, Nachschub von Tatoeba mit eigenen Suchmustern. Bei cuyo kein Hinweis: „Grundform: cuyo“ hätte bei cuyo jardín die Lösung verraten.
+- **Wortschatz:** 40 % neue Inhaltswörter (106 und 104 neue Grundformen), im Schnitt 10,2 und 12,1 Wörter; alle Wörter samt Alternativen nachschlagbar.
+- **Verbformen:** criar, guiar und fiar nach der Ortografía von 2010 ohne Akzent (crie, crio, criais statt crié, crió, criáis); crié gilt weiter und steht im Wörterbuch als alte Schreibung. Schwedisch: Passiv von stödja jetzt stöds statt „stödjs“, von sprida auch spreds; tiga (teg) und undvika (undvek) als starke Verben, skälla, söka und uppröra in Gruppe 2, misstro in Gruppe 3.
+- **Tests:** `tests/unit/relativ.test.js` (Zahl und Niveau, Lücke eindeutig, kein Hinweis mit der Lösung, typischer Fehler, Fehler finden, Alternativen, Wörterbuch), Verbformen (crie, stöds, spreds), der Test zur Mischung der Wiederholungen hängt nicht mehr an der Zahl der Themen; Sichtprüfung „thema-relativ“, „thema-relativ-es“, „luecke-relativ“.
+- Doku: CONTENT.md (Lehren aus Paket 9), IDEEN.md (Lagebild, Paket 9 erledigt), ARCHITECTURE.md, CLAUDE.md.
+
 ## 24.123.0
 **Zielsprache je Niveau: eine Regel, je Stufe ein Satz.** Bisher lief die Grenze bei „Fortgeschritten“ mitten durch die Aufgabe: „Uppslaget i …“ über „Weiß ich nicht“ und „Prüfen“, „Incorrecto“ neben „Meine ist auch richtig“, „Felfritt!“ zwischen „Runde beendet“ und „Alle 10 auf Anhieb richtig“, und bei „Fehler finden“ verwies die schwedische Anweisung auf einen deutschen Knopf („Stämmer meningen: ”Kein Fehler”“).
 - **Grundlagen:** Inhalte (Sätze, Texte) und der Gruß in der Zielsprache. Datum und Zuruf am Rundenende jetzt deutsch („Mittwoch, 2. Dezember“, „Fehlerfrei!“).

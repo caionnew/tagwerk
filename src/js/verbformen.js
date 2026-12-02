@@ -14,7 +14,9 @@ const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostr
   'morder soler torcer cocer dormir morir').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
-const ES_ACC_IAR = new Set('enviar confiar desconfiar vaciar esquiar ampliar criar guiar fiar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar'.split(' '));
+const ES_ACC_IAR = new Set('enviar confiar desconfiar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar'.split(' '));
+// Einsilbige Formen schreibt die Ortografía von 2010 ohne Akzent: crie, crio, criais, crieis (früher crié, crió)
+const ES_MONO = new Set('criar guiar fiar liar piar'.split(' '));
 // betontes u/i vor dem letzten Konsonanten des Stamms (reúno, prohíbe)
 const ES_ACC_STEM = new Set('reunir prohibir cohibir rehusar aislar aunar ahumar'.split(' '));
 // Zusammensetzungen: nur diese Grundverben (contestar ist kein estar, compensar kein pensar, conjugar kein jugar)
@@ -122,6 +124,7 @@ function esConjSimple(inf){
   out.part = esPart(inf);
   out.ger = ES_GER_IRR[inf] || (cls === 'ar' ? stem + 'ando' : vowelStem || uir ? stem + 'yendo' : weak + 'iendo');
   out.impv = inf === 'haber' ? ['', ''] : [ES_IMPV_IRR[inf] || out.pres[2], inf.slice(0, -1) + 'd'];
+  if (ES_MONO.has(inf)) [['indef', 0], ['indef', 2], ['pres', 4], ['subj', 4]].forEach(([t, p]) => { out[t][p] = out[t][p].replace(/[áéó]/, c => ({ á:'a', é:'e', ó:'o' })[c]); });
   return out;
 }
 // vosotros zu einer Tabelle mit fünf Personen (IRR_ES)
@@ -179,16 +182,16 @@ const SV_STRONG = {
   sälja:'säljer sålde sålt såld', välja:'väljer valde valt vald', dölja:'döljer dolde dolt dold', heta:'heter hette hetat -', känna:'känner kände känt känd',
   försvinna:'försvinner försvann försvunnit -', glömma:'glömmer glömde glömt glömd', kliva:'kliver klev klivit -', tåla:'tål tålde tålt -', dyka:'dyker dök/dykte dykt -', sprida:'sprider spred/spridde spritt spridd',
   skilja:'skiljer skilde skilt skild', glädja:'gläder gladde glatt -', stödja:'stöder stödde stött stödd', svälja:'sväljer svalde svalt -', vänja:'vänjer vande vant van',
-  frikänna:'frikänner frikände frikänt frikänd',
+  frikänna:'frikänner frikände frikänt frikänd', tiga:'tiger teg tigit -', undvika:'undviker undvek undvikit undviken',
   // Deponens: nur Aktivformen auf -s
   lyckas:'lyckas lyckades lyckats -', hoppas:'hoppas hoppades hoppats -', låtsas:'låtsas låtsades låtsats -', andas:'andas andades andats -',
   kallas:'kallas kallades kallats -', trivas:'trivs trivdes trivts -', minnas:'minns mindes mints -', finnas:'finns fanns funnits -', synas:'syns syntes synts -',
   hämnas:'hämnas hämnades hämnats -', kännas:'känns kändes känts -', skämmas:'skäms skämdes skämts -', födas:'föds föddes fötts -', ses:'ses sågs setts -', umgås:'umgås umgicks umgåtts -'
 };
-const SV_G2 = new Set('vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva'.split(' '));
+const SV_G2 = new Set('vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra'.split(' '));
 const SV_INTRANS = new Set(('vakna regna ösregna spöregna ramla trilla pendla emigrera invandra härstamma hamna skratta funka köa tälta forsa rusa protestera ' +
   'improvisera samarbeta förvärvsarbeta jobba vandra dröja gälla lysa betyda bo ske bry snöa rasa').split(' '));
-const SV_G3 = new Set('bo tro nå ske fly må gro sy klä spå bry bete'.split(' '));
+const SV_G3 = new Set('bo tro misstro nå ske fly må gro sy klä spå bry bete'.split(' '));
 const SV_NO_COMPOUND = new Set('vara ha kunna vilja böra veta heta be le dö fara'.split(' '));
 const SV_PREFIX = 'an av be bi bort del efter er fort fram för före god ifråga in inne med miss ned ner om på samman till tillbaka under undan upp ut vid åter över'.split(' ');
 function svStrong(inf){
@@ -207,14 +210,16 @@ function svConj(inf, g){
     if (/s$/.test(inf)) return { pres:add(pres), past:pastL, sup:supL[0], sups:supL, part:[], pass:[], passPast:[], passSup:'', impv:'' };
     // Passiv nur bei Verben mit Partizip (ohne: vara, gå, sova, kunna …); Präsens Passiv vom Stamm (skrivs, äts, läses), bei kurzen Verben -s (tas, ses)
     const en = add(part), base = inf.slice(st.pre.length), short = /^[^aeiouyåäö]*[aeiouyåäö]$/.test(base);
-    const stem = (short || !/a$/.test(base) ? base : base.slice(0, -1)).replace(/mm$/, 'm');
+    // Stamm aus dem Präsens, wo es auf -er endet (stöder → stöds, nicht „stödjs“)
+    const stem = (short || !/a$/.test(base) ? base : /er$/.test(pres) ? pres.slice(0, -2) : base.slice(0, -1)).replace(/mm$/, 'm');
     const longest = pastL.reduce((a, b) => (b.length > a.length ? b : a));
     // Partizip: skriven, skrivet, skrivna; vunnen, vunnet, vunna; sagd, sagt, sagda; satt, satt, satta; van, vant, vana
     const part3 = !en ? [] : /en$/.test(en) ? [en, en.slice(0, -1) + 't', en.slice(0, -2) + (/n$/.test(en.slice(0, -2)) ? 'a' : 'na')] : /d$/.test(en) ? [en, supL[0], en + 'a'] : [en, /t$/.test(en) ? en : en + 't', en + 'a'];
     return { pres:add(pres), past:pastL, sup:supL[0], sups:supL, part:part3,
       pass:en ? [add(stem) + (/s$/.test(stem) && !short ? 'es' : 's'), inf + 's'] : [],
-      // Präteritum auf -s (frös) ohne Passiv-Präteritum: „fröss“ gibt es nicht
-      passPast:en && !/s$/.test(longest) ? [longest + 's'] : [], passSup:en ? supL[0] + 's' : '', impv:add(short || !/a$/.test(base) ? base : base.slice(0, -1)) };
+      // Präteritum auf -s (frös) ohne Passiv-Präteritum: „fröss“ gibt es nicht. Bei zwei Formen auch die kürzere, außer auf Vokal
+      // (spreds und spriddes, aber nur sades, nicht „sas“)
+      passPast:en ? pastL.filter(f => !/s$/.test(f) && (f === longest || !/[aeiouyåäö]$/.test(f))).map(f => f + 's') : [], passSup:en ? supL[0] + 's' : '', impv:add(short || !/a$/.test(base) ? base : base.slice(0, -1)) };
   }
   const c = svWeak(inf, g);
   // Ohne Objekt (vakna, regna, dröja): kein Partizip, kein Passiv

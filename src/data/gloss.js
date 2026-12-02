@@ -4093,6 +4093,154 @@ dagsverke||Tagwerk, Arbeit eines Tages (ett-Wort)
 dagsverket|dagsverke|das Tagwerk
 omgång||Runde, Durchgang (en-Wort)
 omgången|omgång|die Runde
+kvinnan|kvinna|die Frau
+barnmorska||Hebamme (en-Wort)
+skälla||bellen; skälla på = ausschimpfen
+kofta||Strickjacke (en-Wort)
+koftan|kofta|die Strickjacke
+stickade|sticka|strickte (Präteritum)
+stickat|sticka|gestrickt (Supinum)
+kaféet|kafé|das Café
+caféet|café|das Café
+oftast|ofta|meistens, am häufigsten
+sommarens|sommar|des Sommers (Genitiv)
+varmaste|varm|wärmste (Superlativ)
+hetaste|het|heißeste (Superlativ)
+publicera||veröffentlichen
+utsätta||aussetzen; utsättas för = ausgesetzt sein
+hat||Hass (ett-Wort)
+hata||hassen
+nät||Netz (ett-Wort)
+nätet|nät|das Netz; på nätet = im Netz, online
+simhall||Schwimmhalle, Hallenbad (en-Wort)
+simhallen|simhall|die Schwimmhalle, das Hallenbad
+badhus||Hallenbad (ett-Wort)
+badhuset|badhus|das Hallenbad
+uppröra||empören, aufbringen
+barnfamiljer|barnfamilj|Familien mit Kindern (Plural)
+skuld||Schuld (en-Wort)
+skulder|skuld|Schulden (Plural)
+skulderna|skuld|die Schulden (Plural)
+ämne||Thema; Fach; Stoff (ett-Wort)
+separera||sich trennen; trennen
+stabilitet||Stabilität (en-Wort)
+trygghet||Geborgenheit, Sicherheit (en-Wort)
+kirurg||Chirurg, Chirurgin (en-Wort)
+kirurgen|kirurg|der Chirurg, die Chirurgin
+tacka||danken; ha någon att tacka för = jemandem etwas verdanken
+pensionerad||pensioniert, im Ruhestand
+piano||Klavier (ett-Wort)
+söka||suchen; sich bewerben (söka en tjänst = sich um eine Stelle bewerben)
+misstro||misstrauen
+förvåna||überraschen, wundern
+lugna|lugn|ruhig (Plural)
+människorna|människa|die Menschen
+via||über, per; via mejl = per Mail
+tjänsten|tjänst|die Stelle; der Dienst
+varav||wovon, von denen; tio sökande, varav tre = zehn Bewerber, davon drei
+skattepengarna|skattepengar|die Steuergelder (Plural)
+spendera||ausgeben (Geld); verbringen (Zeit)
+barndom||Kindheit (en-Wort)
+varpå||worauf, woraufhin
+sal||Saal (en-Wort)
+salen|sal|der Saal
+vattenskada||Wasserschaden (en-Wort)
+bråka||streiten; Ärger machen
+gräla||streiten, sich zanken
+löjlig||lächerlich
+löjligt|löjlig|lächerlich (ett-Form)
+byggande||das Bauen, der Bau (ett-Wort)
+ifrån||von, aus (betont, oft am Satzende: flytt ifrån = geflohen aus)
+sanning||Wahrheit (en-Wort)
+sanningen|sanning|die Wahrheit
+tiga||schweigen
+stödja||stützen, unterstützen; stödja sig på = sich stützen auf
+stödjer|stödja|stützen (Präsens, Nebenform von stöder)
+experter|expert|Experten (Plural)
+dessa||diese (Plural)
+läkemedel||Medikament, Arzneimittel (ett-Wort; auch Plural)
+läkemedlen|läkemedel|die Medikamente (Plural)
+medicin||Medizin, Medikament (en-Wort)
+medicinerna|medicin|die Medikamente (Plural)
+avstå||verzichten; avstå från = verzichten auf
+undvika||vermeiden
+härifrån||von hier; en timme härifrån = eine Stunde von hier
+skatt||Steuer; auch: Schatz (en-Wort)
+skatten|skatt|die Steuer; auch: der Schatz
+krögare||Gastwirt, Gastwirtin (en-Wort)
+krögaren|krögare|der Gastwirt, die Gastwirtin
+krog||Kneipe, Restaurant (en-Wort)
+sextioåring||Sechzigjähriger, Sechzigjährige (en-Wort)
+upprörd||aufgebracht, aufgeregt
+strängaste|sträng|strengste (Superlativ)
+nyheter|nyhet|Nachrichten (Plural)
+plattform||Plattform (en-Wort)
+plattformen|plattform|die Plattform
+falsk||falsch
+falska|falsk|falsche (bestimmte Form, Plural)
+desinformation||Desinformation (en-Wort)
+desinformationen|desinformation|die Desinformation
+deckare||Krimi (en-Wort)
+deckaren|deckare|der Krimi
+ända||bis; ända till = bis ganz zu, bis zum
+förorten|förort|der Vorort
+flytande||fließend; flüssig
+uppväxt||Aufwachsen, Kindheit und Jugend (en-Wort)
+fastighetsägare||Hausbesitzer, Hausbesitzerin (en-Wort)
+fastighetsägaren|fastighetsägare|der Hausbesitzer, die Hausbesitzerin
+målningen|målning|das Gemälde
+schäfer||Schäferhund (en-Wort)
+frisersalong||Friseursalon (en-Wort)
+ordförråd||Wortschatz (ett-Wort)
+rikare|rik|reicher (Komparativ)
+dokumentär||Dokumentarfilm, Doku (en-Wort)
+dokumentären|dokumentär|die Doku, der Dokumentarfilm
+jordbävning||Erdbeben (en-Wort)
+jordbävningen|jordbävning|das Erdbeben
+bokförlag||Buchverlag (ett-Wort)
+bokförlaget|bokförlag|der Buchverlag
+orkester||Orchester (en-Wort)
+orkestern|orkester|das Orchester
+öva||üben; öva på = üben, proben
+elavbrott||Stromausfall (ett-Wort)
+tunnel||Tunnel (en-Wort)
+tunneln|tunnel|der Tunnel
+kosta||kosten
+miljard||Milliarde (en-Wort)
+miljarder|miljard|Milliarden (Plural)
+utredare||Ermittler, Ermittlerin (en-Wort; auch Plural)
+utredarna|utredare|die Ermittler (Plural)
+skogsbrand||Waldbrand (en-Wort)
+skogsbranden|skogsbrand|der Waldbrand
+favorit||Favorit, Favoritin (en-Wort)
+favoriten|favorit|der Favorit, die Favoritin
+fastboende||ständige Einwohner (auch Plural)
+svärson||Schwiegersohn (en-Wort)
+ambulanshelikopter||Rettungshubschrauber (en-Wort)
+mattlärare||Mathelehrer, Mathelehrerin (en-Wort)
+mattläraren|mattlärare|der Mathelehrer, die Mathelehrerin
+matteläraren|mattlärare|der Mathelehrer, die Mathelehrerin
+nyhetssajt||Nachrichtenseite (en-Wort)
+dödsbädd||Sterbebett (en-Wort)
+farfar||Opa (Vater des Vaters)
+morfar||Opa (Vater der Mutter)
+radhuset|radhus|das Reihenhaus
+intill||nebenan, daneben; intill något = direkt neben etwas
+brudgum||Bräutigam (en-Wort)
+brudgummen|brudgum|der Bräutigam
+arbetsrum||Arbeitszimmer, Büro (ett-Wort)
+flyttbil||Umzugswagen (en-Wort)
+flyttbilen|flyttbil|der Umzugswagen
+fjällsjö||Bergsee (en-Wort)
+fjällsjöar|fjällsjö|Bergseen (Plural)
+kulturminister||Kulturminister, Kulturministerin (en-Wort)
+kulturministern|kulturminister|der Kulturminister, die Kulturministerin
+klimatforskare||Klimaforscher, Klimaforscherin (en-Wort; auch Plural)
+efternamn||Nachname (ett-Wort)
+efternamnet|efternamn|der Nachname
+skämt||Witz, Scherz (ett-Wort)
+rättvis||gerecht
+rättvisaste|rättvis|gerechteste (Superlativ)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -6404,7 +6552,7 @@ considera|considerar|halten für, betrachten (Präsens); considerarse = gelten a
 considerarse||gelten als
 conservación||Erhaltung, Naturschutz
 criaron|criar|züchten, aufziehen (Indefinido)
-criar||züchten, aufziehen
+criar||züchten, aufziehen; criarse = aufwachsen
 linces|lince|Luchse
 cautividad||Gefangenschaft
 soltaron|soltar|freilassen, loslassen (Indefinido)
@@ -7809,6 +7957,111 @@ literalmente||wörtlich
 patrón||Muster; auch: Chef, Arbeitgeber
 expresión||Ausdruck
 ronda||Runde
+señora||Frau, Dame; la señora de al lado = die Frau von nebenan
+comadrona||Hebamme
+matrona||Hebamme; auch: Matrone
+partera||Hebamme (vor allem Lateinamerika)
+molestar||stören, ärgern; me molesta = es stört mich
+cuyo||dessen, deren (richtet sich nach dem folgenden Nomen)
+cuya|cuyo|dessen, deren (vor weiblichem Nomen)
+cuyos|cuyo|dessen, deren (vor männlichem Plural)
+cuyas|cuyo|dessen, deren (vor weiblichem Plural)
+esposa||Ehefrau
+amable||freundlich, nett
+amables|amable|freundlich, nett (Plural)
+lyon||Lyon
+adonde||wohin (als Relativwort: la ciudad adonde vamos)
+misterio||Rätsel, Geheimnis
+motivo||Grund, Anlass
+autora||Autorin
+traducir||übersetzen
+encuesta||Umfrage
+encuestas|encuesta|Umfragen (Plural)
+crié|criar|alte Schreibung von crie (wuchs auf; zog auf)
+criarse||aufwachsen
+recetar||verschreiben (ein Medikament)
+antibiótico||Antibiotikum
+antibióticos|antibiótico|Antibiotika (Plural)
+frecuencia||Häufigkeit; con frecuencia = oft
+investigar||ermitteln (gegen), untersuchen; forschen
+fiscalía||Staatsanwaltschaft
+acusación||Anschuldigung, Anklage
+acusaciones|acusación|Anschuldigungen (Plural)
+alquilar||mieten; vermieten
+rentar||mieten (Lateinamerika)
+filial||Tochtergesellschaft, Niederlassung
+filiales|filial|Tochtergesellschaften (Plural)
+colección||Sammlung
+fotografía||Fotografie, Foto
+fotografías|fotografía|Fotografien (Plural)
+abarcar||umfassen
+cual||welcher, welche; el cual, la cual = der, die; lo cual = was
+cuales|cual|welche (Plural); los cuales = die
+parcial||Teil-; a tiempo parcial = in Teilzeit
+cabecera||Kopfende; médico de cabecera = Hausarzt
+jubilar||in den Ruhestand versetzen; jubilarse = in Rente gehen
+jubilarse||in Rente gehen
+prensa||Presse
+ciencia||Wissenschaft
+matrimonio||Ehe; Ehepaar
+emisión||Ausstoß, Emission; Sendung
+emisiones|emisión|Emissionen, Ausstoß (Plural)
+rebajar||senken, reduzieren
+vigor||Kraft; entrar en vigor = in Kraft treten
+suprimir||streichen, abschaffen
+eliminar||streichen, beseitigen
+calificar||bezeichnen, einstufen; calificar de = bezeichnen als
+traición||Verrat
+accesible||erreichbar, zugänglich
+barco||Schiff, Boot
+filmar||filmen, drehen
+depresión||Depression
+bosque||Wald
+testimonio||Aussage, Zeugnis
+falso||falsch
+panadero||Bäcker
+fracasar||scheitern
+musical||Musical
+testamento||Testament
+cerrajero||Schlosser; Schlüsseldienst
+electricista||Elektriker, Elektrikerin
+crucero||Kreuzfahrt; Kreuzfahrtschiff
+marear||schwindlig machen; marearse = seekrank werden
+marearse||seekrank werden; schwindlig werden
+conexión||Verbindung; vuelo de conexión = Anschlussflug
+ferretería||Eisenwarenladen
+encender||anzünden, einschalten; encender la calefacción = die Heizung anmachen
+faro||Leuchtturm; Scheinwerfer
+rastro||Flohmarkt; Spur
+mercadillo||Flohmarkt, Wochenmarkt
+entrenador||Trainer
+mirador||Aussichtspunkt
+iva||Mehrwertsteuer (IVA)
+portal||Hauseingang; Portal
+peluquera||Friseurin
+diagnóstico||Diagnose
+suspender||ausfallen lassen, absagen; aussetzen
+desprendimiento||Erdrutsch, Steinschlag
+sirena||Sirene
+sirenas|sirena|Sirenen (Plural)
+buzón||Briefkasten
+posparto||nach der Geburt; depresión posparto = Wochenbettdepression
+urbanización||Wohnsiedlung, Neubaugebiet
+beca||Stipendium
+tertuliano||Talkshowgast, Diskussionsteilnehmer (Radio, Fernsehen)
+comentarista||Kommentator, Kommentatorin
+cumbre||Gipfel (auch politisch)
+fusión||Fusion, Zusammenschluss
+cursi||kitschig
+difunto||verstorben
+pediatra||Kinderarzt, Kinderärztin
+caldera||Heizkessel; Kessel
+madrina||Patin, Patentante
+bodega||Kellerei, Weingut; Weinkeller
+exportar||exportieren
+continente||Kontinent
+continentes|continente|Kontinente (Plural)
+menorca||Menorca
 `
 };
 

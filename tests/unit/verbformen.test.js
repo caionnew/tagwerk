@@ -35,6 +35,11 @@ test('Spanisch: Rechtschreibung vor der Endung und betontes i/u', () => {
   assert.equal(row('coger', 'subj'), 'coja cojas coja cojamos cojáis cojan');
   assert.equal(row('construir', 'pres'), 'construyo construyes construye construimos construís construyen');
   assert.equal(row('enviar', 'pres'), 'envío envías envía enviamos enviáis envían');
+  // Einsilbig nach der Ortografía von 2010 ohne Akzent (seit 24.124.0), mehrsilbig weiter mit (envié, confió)
+  assert.equal(row('criar', 'indef'), 'crie criaste crio criamos criasteis criaron');
+  assert.equal(row('criar', 'pres'), 'crío crías cría criamos criais crían');
+  assert.equal(row('guiar', 'subj').split(' ')[4], 'guieis');
+  assert.equal(row('confiar', 'indef').split(' ')[2], 'confió');
   assert.equal(row('continuar', 'subj').split(' ')[2], 'continúe');
   assert.equal(row('reunir', 'pres'), 'reúno reúnes reúne reunimos reunís reúnen');
   assert.equal(row('prohibir', 'subj').split(' ')[3], 'prohibamos');
@@ -79,6 +84,10 @@ test('Schwedisch: Formen je Gruppe, starke Verben und Zusammensetzungen', () => 
   assert.equal(svConj('bestämma', 2).pass[0], 'bestäms');
   assert.equal(svConj('läsa', 2).pass[0], 'läses');
   assert.equal(svConj('vakna', 1).part.length, 0);
+  // Passiv-Präsens vom Präsens-Stamm (stöds), Passiv-Präteritum zu beiden Formen (spreds, spriddes; seit 24.124.0)
+  assert.equal(svConj('stödja').pass[0], 'stöds');
+  assert.deepEqual([...svConj('sprida').passPast], ['spreds', 'spriddes']);
+  assert.deepEqual([...svConj('säga').passPast], ['sades']);
 });
 
 test('Schwedisch: Gruppe aus den Formen im Wörterbuch, sonst aus den Listen', () => {

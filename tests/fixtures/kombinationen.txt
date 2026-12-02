@@ -591,6 +591,177 @@ Många försök har gjorts att förbättra resultaten i skolan.
 Inget får ändras utan styrelsens godkännande.
 # sv passiv | Det finns fortfarande mycket som kan förenklas.
 Det finns ännu mycket som skulle kunna förenklas.
+# sv relativ | Deckaren som du lånade ut till mig var spännande ända till sista sidan.
+Deckaren du lånade mig var spännande ända till sista sidan.
+Deckaren du lånade mig var spännande ända till slutet.
+Deckaren du lånade ut till mig var spännande ända till slutet.
+Deckaren som du lånade mig var spännande ända till slutet.
+# sv relativ | Det är förorten där jag växte upp.
+Det här är förorten som jag växte upp i.
+Det här är förorten jag växte upp i.
+# sv relativ | Allt som han berättade om sin uppväxt i Norrland stämde.
+Allt han berättade om sin uppväxt i Norrland var sant.
+Allt vad han berättade om sin uppväxt i Norrland var sant.
+# sv relativ | Det som du säger om fastighetsägaren stämmer inte riktigt.
+Det du säger om fastighetsägaren stämmer inte helt.
+Vad du säger om fastighetsägaren stämmer inte helt.
+# sv relativ | Ingen vet vad som hände med den stulna målningen.
+Ingen vet vad som har hänt med den stulna tavlan.
+# sv relativ | Var är koftan som mormor stickade åt dig?
+Var är koftan mormor har stickat åt dig?
+# sv relativ | Kollegan som jag delar arbetsrum med kommer från Chile.
+Kollegan jag delar rum med kommer från Chile.
+# sv relativ | Kaféet där vi träffades är numera en frisersalong.
+Kaféet som vi träffades på är nu en frisersalong.
+Caféet där vi träffades är nu en frisersalong.
+Caféet där vi lärde känna varandra är nu en frisersalong.
+Caféet där vi lärde känna varandra är numera en frisersalong.
+Kaféet där vi lärde känna varandra är nu en frisersalong.
+# sv relativ | Den som läser mycket har oftast ett större ordförråd.
+Den som läser mycket har ofta ett rikare ordförråd.
+Den som läser mycket brukar ha ett rikare ordförråd.
+# sv relativ | Dagen då flyttbilen kom var sommarens varmaste.
+Dagen när flyttbilen kom var sommarens hetaste.
+Dagen flyttbilen kom var sommarens hetaste.
+# sv relativ | Har du sett dokumentären som alla pratar om?
+Har du sett dokumentären alla talar om?
+# sv relativ | Forskaren vars studie publicerades förra veckan utsätts nu för hat på nätet.
+Forskaren vars studie kom ut förra veckan hatas nu på nätet.
+# sv relativ | Kommunen har stängt simhallen, vilket upprör många barnfamiljer.
+Kommunen har stängt simhallen, något som upprör många familjer.
+Kommunen har stängt badhuset, vilket upprör många familjer.
+# sv relativ | Skulderna var ett ämne som man aldrig pratade om i familjen.
+Skulderna var ett ämne man aldrig talade om i familjen.
+# sv relativ | Barn vars föräldrar har separerat behöver framför allt stabilitet.
+Barn vars föräldrar har skilt sig behöver framför allt trygghet.
+Barn vars föräldrar har gått isär behöver framför allt trygghet.
+# sv relativ | Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.
+Kirurgen patienten har att tacka för sitt liv har gått i pension.
+Kirurgen patienten har att tacka för sitt liv är nu pensionär.
+# sv relativ | Vi letar efter en lägenhet där det också finns plats för ett piano.
+Vi söker en lägenhet där det även finns plats för ett piano.
+Vi söker en lägenhet där det också får plats ett piano.
+# sv relativ | Många ungdomar som vi har pratat med misstror de politiska partierna.
+Många ungdomar vi har talat med misstror de politiska partierna.
+Många ungdomar vi har talat med litar inte på de politiska partierna.
+Många ungdomar vi har pratat med litar inte på de politiska partierna.
+Många unga som vi har talat med misstror de politiska partierna.
+Många unga som vi har talat med litar inte på de politiska partierna.
+Många unga som vi har pratat med litar inte på de politiska partierna.
+Många ungdomar som vi har talat med litar inte på de politiska partierna.
+# sv relativ | Det som förvånade mig mest efter jordbävningen var hur lugna människorna var.
+Vad som överraskade mig mest efter jordbävningen var hur lugna människorna var.
+Vad som överraskade mig mest efter jordbävningen var hur lugna folk var.
+Det som överraskade mig mest efter jordbävningen var hur lugna folk var.
+Vad som förvånade mig mest efter jordbävningen var hur lugna folk var.
+# sv relativ | Bokförlaget som hon hade jobbat på i tjugo år sa upp henne via mejl.
+Bokförlaget där hon hade arbetat i tjugo år sade upp henne via mejl.
+Bokförlaget där hon hade arbetat i tjugo år sade upp henne per mejl.
+Bokförlaget där hon hade arbetat i tjugo år sa upp henne per mejl.
+Bokförlaget hon hade jobbat för i tjugo år sa upp henne via mejl.
+Bokförlaget hon hade jobbat för i tjugo år sade upp henne via mejl.
+Bokförlaget hon hade jobbat för i tjugo år sade upp henne per mejl.
+Bokförlaget hon hade jobbat för i tjugo år sa upp henne per mejl.
+Bokförlaget hon hade jobbat på i tjugo år sade upp henne via mejl.
+Bokförlaget hon hade jobbat på i tjugo år sade upp henne per mejl.
+Bokförlaget hon hade jobbat på i tjugo år sa upp henne per mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sade upp henne via mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sade upp henne per mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sa upp henne per mejl.
+Bokförlaget som hon hade jobbat på i tjugo år sade upp henne per mejl.
+# sv relativ | Tolv personer sökte tjänsten, varav tre kom från Norge.
+Tolv personer har sökt tjänsten, av vilka tre kom från Norge.
+# sv relativ | Kulturministern avgick efter att det blivit känt vad hon hade lagt skattepengarna på.
+Kulturministern avgick sedan det hade blivit känt vad hon hade lagt skattepengarna på.
+Kulturministern avgick sedan det hade blivit känt vad hon hade använt skattepengarna till.
+Kulturministern avgick sedan det hade blivit känt vad hon hade spenderat skattepengarna på.
+Kulturministern avgick efter att det hade blivit känt vad hon hade använt skattepengarna till.
+Kulturministern avgick efter att det hade blivit känt vad hon hade spenderat skattepengarna på.
+Kulturministern avgick sedan det blivit känt vad hon hade använt skattepengarna till.
+Kulturministern avgick sedan det blivit känt vad hon hade spenderat skattepengarna på.
+# sv relativ | Konserten som orkestern hade repeterat i månader ställdes in på grund av ett strömavbrott.
+Konserten orkestern hade repeterat i månader blev inställd på grund av ett strömavbrott.
+Konserten orkestern hade övat på i månader blev inställd på grund av ett strömavbrott.
+Konserten orkestern hade övat på i månader blev inställd på grund av ett elavbrott.
+Konserten orkestern hade repeterat i månader blev inställd på grund av ett elavbrott.
+Konserten orkestern hade övat på i månader ställdes in på grund av ett strömavbrott.
+Konserten orkestern hade övat på i månader ställdes in på grund av ett elavbrott.
+Konserten orkestern hade repeterat i månader ställdes in på grund av ett elavbrott.
+Konserten som orkestern hade övat på i månader blev inställd på grund av ett strömavbrott.
+Konserten som orkestern hade övat på i månader blev inställd på grund av ett elavbrott.
+Konserten som orkestern hade repeterat i månader blev inställd på grund av ett elavbrott.
+Konserten som orkestern hade övat på i månader ställdes in på grund av ett elavbrott.
+# sv relativ | Allt som vi bråkade om verkar löjligt i dag.
+Allt vi grälade om verkar löjligt i dag.
+Allt vi grälade om känns löjligt i dag.
+Allt vi bråkade om känns löjligt i dag.
+Allt som vi grälade om känns löjligt i dag.
+# sv relativ | Tunneln vars bygge tog tolv år och kostade miljarder invigs äntligen i morgon.
+Tunneln vars byggande tog tolv år och kostade miljarder invigs till slut i morgon.
+Tunneln vars bygge pågick i tolv år och kostade miljarder invigs till slut i morgon.
+# sv relativ | Landet som hennes föräldrar hade flytt från kände hon bara genom berättelser.
+Landet hennes föräldrar hade flytt ifrån kände hon bara genom berättelser.
+Landet hennes föräldrar hade flytt ifrån kände hon bara till genom berättelser.
+Landet hennes föräldrar hade flytt från kände hon bara till genom berättelser.
+Landet som hennes föräldrar hade flytt ifrån kände hon bara till genom berättelser.
+# sv relativ | Den enda som kände till sanningen teg.
+Den enda som visste sanningen höll tyst.
+# sv relativ | Rapporten som regeringen stöder sig på ifrågasätts av flera klimatforskare.
+Rapporten regeringen stödjer sig på ifrågasätts av flera klimatforskare.
+Rapporten regeringen stödjer sig på kritiseras av flera klimatforskare.
+Rapporten som regeringen stödjer sig på kritiseras av flera klimatforskare.
+Rapporten regeringen lutar sig mot ifrågasätts av flera klimatforskare.
+Rapporten regeringen stöder sig på kritiseras av flera klimatforskare.
+# sv relativ | Den som tar de här läkemedlen bör avstå från alkohol.
+Den som tar dessa läkemedel bör undvika alkohol.
+Den som tar de här medicinerna bör undvika alkohol.
+# sv relativ | Utredarna vet fortfarande inte vem som anlade skogsbranden.
+Utredarna vet ännu inte vem som har anlagt skogsbranden.
+# sv relativ | Favoriten förlorade redan i första omgången, vilket ingen hade räknat med.
+Favoriten åkte ut redan i första omgången, något som ingen hade räknat med.
+Favoriten åkte ut redan i första omgången, något som ingen hade väntat sig.
+Favoriten förlorade redan i första omgången, något som ingen hade väntat sig.
+Favoriten åkte ut redan i första omgången, vilket ingen hade väntat sig.
+# sv relativ | I byn där min mormor föddes bor det i dag bara fyrtio fastboende.
+I byn där min farmor föddes bor det numera bara fyrtio fastboende.
+Byn där min farmor föddes har i dag bara fyrtio fastboende.
+# sv relativ | Hon har en svärson vars efternamn jag alltid glömmer.
+Hon har en svärson som jag hela tiden glömmer efternamnet på.
+# sv relativ | Sjukhuset som han fördes till med ambulanshelikopter ligger en timme bort.
+Sjukhuset dit han fördes med ambulanshelikopter ligger en timme härifrån.
+Sjukhuset han fördes till med ambulanshelikopter ligger en timme härifrån.
+# sv relativ | Skatten som politikerna har grälat om i månader ska införas i januari.
+Skatten politikerna har bråkat om i månader ska införas i januari.
+Skatten politikerna har bråkat om i flera månader ska införas i januari.
+Skatten politikerna har grälat om i flera månader ska införas i januari.
+Skatten som politikerna har bråkat om i flera månader ska införas i januari.
+# sv relativ | Krögaren vars restaurang gick i konkurs börjar om från början vid sextio.
+Krögaren vars krog gick i konkurs börjar om på nytt vid sextio.
+Krögaren vars krog gick i konkurs börjar om från början som sextioåring.
+# sv relativ | Jag förstår inte vad du blir så upprörd över, det var ju bara ett skämt.
+Jag begriper inte vad du blir så upprörd över, det var bara ett skämt.
+Jag fattar inte vad du blir så upprörd över, det var bara ett skämt.
+# sv relativ | Mattläraren som jag tänker mest på var den strängaste men också den rättvisaste.
+Mattläraren jag tänker på mest var den strängaste men också den rättvisaste.
+Mattläraren jag oftast tänker på var den strängaste men också den rättvisaste.
+Matteläraren som jag tänker på mest var den strängaste men också den rättvisaste.
+Matteläraren som jag oftast tänker på var den strängaste men också den rättvisaste.
+# sv relativ | Det finns dagar då jag inte öppnar en enda nyhetssajt.
+Det finns dagar när jag inte öppnar någon nyhetssajt alls.
+Det finns dagar när jag inte går in på en enda nyhetssajt.
+# sv relativ | På sin dödsbädd sa farfar något som jag aldrig kommer att glömma.
+På sin dödsbädd sade farfar något jag aldrig kommer att glömma.
+På sin dödsbädd sade farfar något jag aldrig kommer glömma.
+På sin dödsbädd sa farfar något jag aldrig kommer glömma.
+På sin dödsbädd sa morfar något jag aldrig kommer glömma.
+På sin dödsbädd sa morfar något jag aldrig kommer att glömma.
+På sin dödsbädd sade farfar något som jag aldrig kommer glömma.
+På sin dödsbädd sa morfar något som jag aldrig kommer glömma.
+# sv relativ | Plattformen där de falska nyheterna spreds har nu stängts ner.
+Plattformen som de falska nyheterna spreds på har nu stängts av.
+Plattformen som de falska nyheterna spreds på har nu stängts ned.
+Plattformen där desinformationen spreds har nu stängts av.
+Plattformen där desinformationen spreds har nu stängts ned.
 # sv kollok | Styrelsen måste fatta ett beslut om sammanslagningen till fredag.
 Styrelsen måste ta ett beslut om sammanslagningen senast på fredag.
 Styrelsen måste fatta beslut om sammanslagningen senast på fredag.
@@ -1520,6 +1691,240 @@ Pienso mucho en mi tiempo en Sevilla.
 La casa tiene tres pisos.
 # es preposiciones | Me enteré de este restaurante por un amigo.
 Supe de este restaurante gracias a un amigo.
+# es relativ | La mujer que vive al lado es comadrona.
+La señora que vive al lado es matrona.
+La señora que vive al lado es partera.
+# es relativ | Eso es todo lo que sé sobre el testamento de mi difunto abuelo.
+Es todo lo que sé del testamento de mi difunto abuelo.
+Esto es todo lo que sé del testamento de mi difunto abuelo.
+# es relativ | Lo que necesitas ahora es un cerrajero, no un electricista.
+Lo que te hace falta ahora es un cerrajero y no un electricista.
+# es relativ | Perdió el vuelo de conexión, lo que le costó una noche en el aeropuerto.
+Ha perdido el vuelo de conexión, lo cual le ha costado una noche en el aeropuerto.
+Perdió la conexión, lo cual le costó una noche en el aeropuerto.
+Ha perdido el vuelo de conexión, cosa que le ha costado una noche en el aeropuerto.
+Perdió la conexión, cosa que le costó una noche en el aeropuerto.
+# es relativ | Este es el compañero cuya mujer es pediatra.
+Este es el colega cuya esposa es pediatra.
+Ese es el colega cuya esposa es pediatra.
+Ese es el colega cuya mujer es pediatra.
+Ese es el compañero cuya esposa es pediatra.
+# es relativ | El que llegue primero enciende la caldera.
+Quien llegue primero pone la caldera.
+# es relativ | El albergue en el que dormimos estaba junto a un faro.
+El albergue donde dormimos estaba al lado de un faro.
+El albergue en que nos alojamos estaba junto a un faro.
+El albergue en que nos alojamos estaba al lado de un faro.
+El albergue en que dormimos estaba al lado de un faro.
+El albergue en el cual dormimos estaba al lado de un faro.
+El albergue en el que nos alojamos estaba al lado de un faro.
+# es relativ | Mi madrina, que vive en Lyon, viene en Nochebuena.
+Mi madrina, quien vive en Lyon, vendrá en Nochebuena.
+Mi madrina, quien vive en Lyon, viene por Nochebuena.
+Mi madrina, quien vive en Lyon, viene para Nochebuena.
+# es relativ | En el rastro encontré justo lo que buscaba.
+En el rastro he encontrado justo lo que estaba buscando.
+En el rastro encontré exactamente lo que estaba buscando.
+En el mercadillo encontré exactamente lo que estaba buscando.
+En el mercadillo encontré justo lo que estaba buscando.
+En el mercadillo encontré exactamente lo que buscaba.
+# es relativ | La ciudad adonde vamos es famosa por su catedral.
+La ciudad a la que vamos es conocida por su catedral.
+La ciudad a donde vamos es conocida por su catedral.
+# es relativ | La razón por la que dimitió el entrenador sigue siendo un misterio.
+El motivo por el que el entrenador dimitió sigue siendo un misterio.
+El motivo por el que renunció el entrenador sigue siendo un misterio.
+# es relativ | Este es el mirador del que te hablé.
+Este es el mirador del cual te he hablado.
+Ese es el mirador del cual te he hablado.
+Ese es el mirador del cual te hablé.
+Ese es el mirador del que te he hablado.
+# es relativ | La autora, cuyas novelas se han traducido a treinta idiomas, vive retirada en el campo.
+La escritora, cuyas novelas han sido traducidas a treinta idiomas, vive retirada en el campo.
+La escritora, cuyas novelas han sido traducidas a treinta lenguas, vive retirada en el campo.
+La autora, cuyas novelas han sido traducidas a treinta lenguas, vive retirada en el campo.
+La escritora, cuyas novelas se tradujeron a treinta idiomas, vive retirada en el campo.
+La escritora, cuyas novelas se tradujeron a treinta lenguas, vive retirada en el campo.
+La autora, cuyas novelas se tradujeron a treinta lenguas, vive retirada en el campo.
+La escritora, cuyas novelas se han traducido a treinta lenguas, vive retirada en el campo.
+# es relativ | El Gobierno ha subido el IVA, lo que le ha costado puntos en las encuestas.
+El Gobierno subió el IVA, lo cual le costó puntos en las encuestas.
+El Gobierno ha aumentado el IVA, lo cual le ha costado puntos en las encuestas.
+# es relativ | El barrio en el que me crie está hoy lleno de pisos turísticos.
+El barrio donde me crié está hoy lleno de pisos turísticos.
+El barrio donde me crié está hoy lleno de apartamentos turísticos.
+El barrio donde me crie está hoy lleno de apartamentos turísticos.
+El barrio en que crecí está hoy lleno de pisos turísticos.
+El barrio en que crecí está hoy lleno de apartamentos turísticos.
+El barrio en que me crié está hoy lleno de pisos turísticos.
+El barrio en que me crié está hoy lleno de apartamentos turísticos.
+El barrio en que me crie está hoy lleno de apartamentos turísticos.
+El barrio en el que crecí está hoy lleno de apartamentos turísticos.
+El barrio en el que me crié está hoy lleno de apartamentos turísticos.
+# es relativ | Los médicos en los que confían sus pacientes recetan menos antibióticos.
+Los médicos en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
+Los médicos en los cuales confían sus pacientes recetan antibióticos con menos frecuencia.
+Los médicos de los que se fían sus pacientes recetan antibióticos con menos frecuencia.
+# es relativ | Lo que más molesta a los vecinos no es el ruido, sino las bolsas de basura en el portal.
+Lo que más les molesta a los vecinos no es el ruido, sino las bolsas de basura del portal.
+# es relativ | El diputado al que investiga la Fiscalía niega todas las acusaciones.
+El diputado a quien investiga la Fiscalía rechaza todas las acusaciones.
+# es relativ | Hemos alquilado una casa cuyo jardín llega hasta el río.
+Alquilamos una casa cuyo jardín se extiende hasta el río.
+Hemos rentado una casa cuyo jardín se extiende hasta el río.
+# es relativ | Mi peluquera me contó algo que no puedo contarle a nadie.
+Mi peluquera me ha contado algo que no puedo decirle a nadie.
+Mi peluquera me contó una cosa que no puedo decirle a nadie.
+# es relativ | La bodega para la que trabaja exporta vino a cuatro continentes.
+La bodega en la cual trabaja exporta vino a cuatro continentes.
+La bodega en la cual trabaja exporta vinos a cuatro continentes.
+La bodega para la cual trabaja exporta vinos a cuatro continentes.
+La bodega en la que trabaja exporta vinos a cuatro continentes.
+La bodega donde trabaja exporta vinos a cuatro continentes.
+# es relativ | El momento en que recibió el diagnóstico le cambió la vida.
+El momento en el que recibió el diagnóstico cambió su vida.
+El momento en el que le dieron el diagnóstico cambió su vida.
+El momento en el que le dieron el diagnóstico le cambió la vida.
+El momento en que le dieron el diagnóstico cambió su vida.
+# es relativ | El museo, cuya colección reúne más de diez mil fotografías, cierra por reformas.
+El museo, cuya colección abarca más de diez mil fotos, cierra por reformas.
+El museo, cuya colección abarca más de diez mil fotos, cierra por obras.
+El museo, cuya colección reúne más de diez mil fotos, cierra por obras.
+El museo, cuya colección abarca más de diez mil fotografías, cierra por obras.
+# es relativ | Muchos estudiantes, la mayoría de los cuales trabajan a tiempo parcial, no pueden permitirse un piso.
+Muchos estudiantes, la mayoría de los cuales trabaja a tiempo parcial, no pueden pagar un piso.
+Muchos estudiantes, la mayoría de los cuales trabaja a tiempo parcial, no pueden pagar un apartamento.
+Muchos estudiantes, la mayoría de los cuales trabaja a tiempo parcial, no pueden permitirse un apartamento.
+Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden pagar un piso.
+Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden pagar un apartamento.
+Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden permitirse un apartamento.
+Muchos estudiantes, la mayoría de los cuales trabajan a tiempo parcial, no pueden pagar un apartamento.
+# es relativ | Suspendieron el tren por un desprendimiento, por lo que tuvimos que tomar un taxi.
+Suspendieron el tren por un desprendimiento, por lo cual tuvimos que coger un taxi.
+Cancelaron el tren por un desprendimiento, por lo cual tuvimos que coger un taxi.
+Cancelaron el tren por un desprendimiento, por lo cual tuvimos que tomar un taxi.
+Suspendieron el tren por un desprendimiento, así que tuvimos que coger un taxi.
+Cancelaron el tren por un desprendimiento, así que tuvimos que coger un taxi.
+Cancelaron el tren por un desprendimiento, así que tuvimos que tomar un taxi.
+Cancelaron el tren por un desprendimiento, por lo que tuvimos que coger un taxi.
+# es relativ | La médica de cabecera, a la que acude toda la comarca, se jubila el año que viene.
+La médica de familia, a quien acude toda la comarca, se jubila el año que viene.
+La médica de familia, a quien acude toda la comarca, se jubila el próximo año.
+La médica de cabecera, a quien acude toda la comarca, se jubila el próximo año.
+La médica de familia, a la que va toda la comarca, se jubila el año que viene.
+La médica de familia, a la que va toda la comarca, se jubila el próximo año.
+La médica de cabecera, a la que va toda la comarca, se jubila el próximo año.
+La médica de familia, a la que acude toda la comarca, se jubila el próximo año.
+# es relativ | La alcaldesa perdió las elecciones, con lo que nadie contaba.
+La alcaldesa ha perdido las elecciones, algo con lo que nadie contaba.
+La alcaldesa ha perdido las elecciones, algo que nadie esperaba.
+# es relativ | Hay preguntas para las que la ciencia todavía no tiene respuesta.
+Hay preguntas a las cuales la ciencia todavía no tiene respuesta.
+Hay preguntas a las cuales la ciencia aún no tiene respuesta.
+Hay preguntas a las cuales la ciencia aún no tiene una respuesta.
+Hay preguntas a las cuales la ciencia todavía no tiene una respuesta.
+Hay preguntas para las cuales la ciencia aún no tiene respuesta.
+Hay preguntas para las cuales la ciencia aún no tiene una respuesta.
+Hay preguntas para las cuales la ciencia todavía no tiene una respuesta.
+Hay preguntas a las que la ciencia aún no tiene respuesta.
+Hay preguntas a las que la ciencia aún no tiene una respuesta.
+Hay preguntas a las que la ciencia todavía no tiene una respuesta.
+Hay preguntas para las que la ciencia aún no tiene una respuesta.
+# es relativ | El actor con el que estuvo casada escribió un libro sobre su matrimonio.
+El actor con quien estuvo casada escribió un libro sobre el matrimonio.
+El actor con el cual estuvo casada escribió un libro sobre el matrimonio.
+El actor con el que estaba casada escribió un libro sobre el matrimonio.
+# es relativ | El acuerdo, según el cual las fábricas deben reducir sus emisiones, entra en vigor en enero.
+El acuerdo, según el cual las fábricas tienen que reducir sus emisiones, entrará en vigor en enero.
+El acuerdo, según el cual las fábricas deben rebajar sus emisiones, entrará en vigor en enero.
+# es relativ | Los niños de los que se ocupa la fundación han perdido a sus padres.
+Los niños de quienes se encarga la fundación han perdido a sus padres.
+Los niños de quienes se encarga la fundación perdieron a sus padres.
+Los niños de quienes se ocupa la fundación perdieron a sus padres.
+Los niños de los cuales se encarga la fundación han perdido a sus padres.
+Los niños de los cuales se encarga la fundación perdieron a sus padres.
+Los niños de los cuales se ocupa la fundación perdieron a sus padres.
+Los niños a los que cuida la fundación perdieron a sus padres.
+Los niños de los que se encarga la fundación perdieron a sus padres.
+# es relativ | La empresa ha suprimido trescientos puestos, lo que los sindicatos califican de traición.
+La empresa ha eliminado trescientos puestos, lo cual los sindicatos califican de traición.
+La empresa ha eliminado trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
+La empresa ha eliminado trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
+La empresa ha eliminado trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa ha eliminado trescientos puestos de trabajo, lo que los sindicatos califican de traición.
+La empresa ha eliminado trescientos puestos de trabajo, lo que los sindicatos califican como traición.
+La empresa ha eliminado trescientos puestos, lo que los sindicatos califican como traición.
+La empresa suprimió trescientos puestos, lo cual los sindicatos califican de traición.
+La empresa suprimió trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
+La empresa suprimió trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
+La empresa suprimió trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa suprimió trescientos puestos de trabajo, lo que los sindicatos califican de traición.
+La empresa suprimió trescientos puestos de trabajo, lo que los sindicatos califican como traición.
+La empresa suprimió trescientos puestos, lo que los sindicatos califican como traición.
+La empresa ha suprimido trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
+La empresa ha suprimido trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
+La empresa ha suprimido trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa ha suprimido trescientos puestos de trabajo, lo que los sindicatos califican como traición.
+# es relativ | La isla en la que se rodó la película solo es accesible en barco.
+La isla donde se grabó la película solo es accesible en barco.
+La isla donde se grabó la película solo es accesible por barco.
+La isla donde se filmó la película solo es accesible en barco.
+La isla donde se filmó la película solo es accesible por barco.
+La isla donde se rodó la película solo es accesible por barco.
+La isla en que se grabó la película solo es accesible en barco.
+La isla en que se grabó la película solo es accesible por barco.
+La isla en que se filmó la película solo es accesible en barco.
+La isla en que se filmó la película solo es accesible por barco.
+La isla en que se rodó la película solo es accesible por barco.
+La isla en la que se grabó la película solo es accesible por barco.
+La isla en la que se filmó la película solo es accesible por barco.
+# es relativ | El vecino al que le di las llaves del buzón está de vacaciones en Menorca.
+El vecino a quien le he dado las llaves del buzón está de vacaciones en Menorca.
+# es relativ | Era una época en la que nadie hablaba de la depresión posparto.
+Fue una época en que nadie hablaba de la depresión posparto.
+Fue una época en que nadie hablaba de depresión posparto.
+Era una época en que nadie hablaba de depresión posparto.
+Fue una época en la cual nadie hablaba de la depresión posparto.
+Fue una época en la cual nadie hablaba de depresión posparto.
+Era una época en la cual nadie hablaba de depresión posparto.
+Fue una época en la que nadie hablaba de depresión posparto.
+# es relativ | El bosque por el que corremos cada mañana tendrá que dejar paso a una urbanización.
+El bosque por el cual corremos todas las mañanas tendrá que dejar paso a una urbanización.
+El bosque por el cual corremos cada mañana va a dejar paso a una urbanización.
+El bosque por donde corremos todas las mañanas tendrá que dejar paso a una urbanización.
+El bosque por donde corremos cada mañana va a dejar paso a una urbanización.
+# es relativ | La testigo cuyo testimonio decidió el caso vive hoy con un nombre falso.
+La testigo cuya declaración decidió el caso vive hoy bajo un nombre falso.
+La testigo cuyo testimonio resolvió el caso vive hoy bajo un nombre falso.
+# es relativ | La hija del panadero, la cual estudia en Madrid, vuelve al pueblo cada verano para la cosecha.
+La hija del panadero, que estudia en Madrid, regresa al pueblo cada verano para la cosecha.
+La hija del panadero, que estudia en Madrid, regresa al pueblo todos los veranos para la cosecha.
+La hija del panadero, que estudia en Madrid, vuelve al pueblo todos los veranos para la cosecha.
+La hija del panadero, quien estudia en Madrid, regresa al pueblo cada verano para la cosecha.
+La hija del panadero, quien estudia en Madrid, regresa al pueblo todos los veranos para la cosecha.
+La hija del panadero, quien estudia en Madrid, vuelve al pueblo todos los veranos para la cosecha.
+La hija del panadero, la cual estudia en Madrid, regresa al pueblo todos los veranos para la cosecha.
+# es relativ | Las solicitudes de beca que lleguen después del 15 de marzo no se tendrán en cuenta.
+Las solicitudes de beca que se reciban después del 15 de marzo no serán tenidas en cuenta.
+# es relativ | El tertuliano habló de cosas de las que no tenía ni idea.
+El tertuliano habló de cosas de las cuales no sabía nada.
+El tertuliano habló sobre cosas de las cuales no sabía nada.
+El comentarista habló sobre cosas de las cuales no sabía nada.
+El comentarista habló de cosas de las cuales no sabía nada.
+El tertuliano habló sobre cosas de las cuales no tenía ni idea.
+El comentarista habló sobre cosas de las cuales no tenía ni idea.
+El comentarista habló de cosas de las cuales no tenía ni idea.
+El tertuliano habló sobre cosas de las que no sabía nada.
+El comentarista habló sobre cosas de las que no sabía nada.
+El comentarista habló de cosas de las que no sabía nada.
+El comentarista habló sobre cosas de las que no tenía ni idea.
+# es relativ | El lugar donde se celebra la cumbre se mantiene en secreto.
+El lugar en el que se celebrará la cumbre se mantiene en secreto.
+El lugar en que se celebrará la cumbre se mantiene en secreto.
+El sitio donde se celebrará la cumbre se mantiene en secreto.
+# es relativ | Los motivos por los que fracasó la fusión nunca se hicieron públicos.
+Los motivos por los cuales fracasó la fusión nunca se publicaron.
+Los motivos por los que la fusión fracasó nunca se publicaron.
 # es kollok | El comité de ética tiene que tomar una decisión antes del viernes.
 La comisión de ética debe tomar una decisión antes del viernes.
 La comisión de ética tiene que decidir antes del viernes.

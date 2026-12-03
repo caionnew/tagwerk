@@ -131,7 +131,9 @@ function viewHome(){
       ${(() => { const ft = focusTrap(lang); return ft ? `<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt der Woche</button>: <b class="nobr">${esc(keepHyph(trapMeta(lang, ft).label))}</b> <button type="button" class="link" data-a="focusnext">Ändern</button></p>` : ''; })()}
       <button type="button" class="primary" data-a="daily">${LANG[lang].deName}-Tagwerk starten</button>
       <p class="hint lenlink">Länge: <b>${size().label}</b>, bis zu ${size().newPer} neue Sätze <button type="button" class="link" data-a="toSettings">Ändern</button></p>`;
-    if (!p.fresh) card += DB.settings.refill ? `<p class="hint">Gerade keine neuen Sätze, neue kommen, sobald du online bist.</p>` : `<p class="hint">Alle Sätze sind eingeführt. <button type="button" class="link" data-a="tat">Beispielsätze suchen</button></p>`;
+    // Nur, wenn wirklich kein Satz mehr offen ist. Bremst der Rückstand die neuen Sätze (newToday), steht nichts da (24.126.1):
+    // Vorher hieß es dann „Gerade keine neuen Sätze, neue kommen, sobald du online bist“, mit Hunderten offener Sätze.
+    if (!p.fresh && !BANK[lang].some(i => !stOf(i.id))) card += DB.settings.refill ? `<p class="hint">Gerade keine neuen Sätze, neue kommen, sobald du online bist.</p>` : `<p class="hint">Alle Sätze sind eingeführt. <button type="button" class="link" data-a="tat">Beispielsätze suchen</button></p>`;
   }
   const dnow = dateOf(today());
   const ws = weekStrip();
@@ -499,7 +501,7 @@ function feedbackHtml(r, ex, c){
     // Falsche Form desselben Wortes: zuerst beim Namen genannt („arbeta“ ist die Grundform …), die Regel des Satzes folgt
     if (c.form && !c.keyOk && !c.refl) out += `<p class="expl">${esc(c.form[0].toUpperCase() + c.form.slice(1))}.</p>`;
     // Stimmt der geprüfte Teil, sagt die Erklärung, was stattdessen falsch ist, sonst nur „woanders“
-    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : 'Der Unterschied liegt woanders.'}</p>`;
+    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : 'Der Unterschied liegt woanders.'}</p>`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
     else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;

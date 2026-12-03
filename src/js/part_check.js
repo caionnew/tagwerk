@@ -550,6 +550,8 @@ function check(){
     if (res === 'bad' && ex.type !== 'cloze') {
       const m = mistakeFor(ex, c.input, r.lang);
       c.kind = m ? m.kind : null;
+      // Fehlt genau ein Wort (darse cuenta que statt de que), nennt die Rückmeldung es, statt „Der Unterschied liegt woanders“ (24.126.1)
+      if (c.kind === 'missing' && m.words.length === 1 && c.best) c.miss = c.best.split(/\s+/).map(wordCore).find(w => w && deacc(norm(w, r.lang)) === m.words[0]) || null;
       // Benannter Grammatikfehler (diéramos statt daríamos): eine falsche Form, kein anderes Wort. Das Wörterbuch kennt diéramos nicht,
       // darum hielt die Einteilung es für Wortschatz („Die Grammatik passt …“), und das Thema bekam den Fehler nicht.
       if (c.cond && c.kind === 'vocab') c.kind = 'word';
@@ -672,7 +674,7 @@ function roundWhy(c, kind, lang){
   if (c.result === 'near' && c.why && c.why.kind === 'norm') return `Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}`;
   if (c.result === 'near') return c.why && c.why.kind === 'typo' ? `Tippfehler: „${c.why.typed}“ statt „${c.why.want}“` : c.vocab && c.vocab[0] ? other(c.vocab[0]) : lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   if (c.gaveUp) return '';
-  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : 'Der Unterschied liegt woanders.'}`;
+  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : 'Der Unterschied liegt woanders.'}`;
   if (c.refl) return c.refl;
   if (c.form) return cap(c.form) + '.';
   if (c.vocab && c.vocab[0]) return other(c.vocab[0]);

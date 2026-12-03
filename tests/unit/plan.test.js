@@ -123,6 +123,14 @@ test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tag
   setup(mixDB(ds(-3))); run(`DB.settings.size = 'kurz'`);
   assert.equal(run(`dueItems('es').length - pickDue('es', 10).length`), 0); assert.equal(plan().fresh, 3);
   run(`DB.settings.size = 'lang'`); assert.equal(plan().fresh, 10);
+  // Bremst der Rückstand, steht auf „Heute“ kein Hinweis auf fehlende Sätze (bis 24.126.0: „… sobald du online bist“)
+  const note = /sobald du online bist|Alle Sätze sind eingeführt/;
+  for (const refill of [true, false]) { setup(withWait(11)); run(`DB.settings.refill = ${refill}`); assert.doesNotMatch(run('viewHome()'), note); }
+  // Erst wenn kein Satz mehr offen ist: mit Nachschub der Hinweis auf online, ohne „Alle Sätze sind eingeführt“
+  setup(mixDB(ds(-3))); run(`BANK.es.forEach(i => { if (!DB.st[i.id]) DB.st[i.id] = { due:addDays(today(), 30), last:today(), s:30, d:5, reps:1, lapses:0 }; })`);
+  assert.equal(plan().fresh, 0);
+  run('DB.settings.refill = true'); assert.match(run('viewHome()'), /Gerade keine neuen Sätze, neue kommen, sobald du online bist\./);
+  run('DB.settings.refill = false'); assert.match(run('viewHome()'), /Alle Sätze sind eingeführt\./);
   // „Neue Sätze extra“ bleibt, wie gewählt
   setup(withWait(11)); run(`startRun('extraNew', { n:5 })`);
   assert.equal(run('S.run.queue.length'), 5);

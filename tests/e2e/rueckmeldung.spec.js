@@ -6,7 +6,6 @@ const today = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.g
 const JAHRE = 'sv:' + hash('Jag har inte sett dig på flera år!'), SITZUNG = 'es:' + hash('La reunión se puso tensa cuando salió el tema de los sueldos.');
 // Offenes Tagwerk mit genau diesen Aufgaben
 const withRun = (lang, queue) => { const db = richDB(lang); db.run = { date:today(), lang, queue, idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
-const center = (page, sel) => page.locator(sel).evaluate(e => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
 
 test('Pause nach der Antwort, App neu geöffnet: „Fortsetzen“ zeigt die Rückmeldung, gezählt wird einmal', async ({ page }) => {
   const db = withRun('sv', [{ type:'cloze', id:JAHRE }, { type:'cloze', id:JAHRE, requeue:true }]);
@@ -68,8 +67,11 @@ test('Rückmeldung: Urteil und „wann wieder“ auf einer Höhe; Lücke ohne wi
   // Übersetzung: Der Lösungssatz steht in der Rückmeldung, der Knopf mittig zu seiner ersten Zeile
   await page.fill('#answer', 'Jag har inte sett dig i flera år');
   await page.click('[data-a=check]');
-  const line = await page.locator('#fb .sol').evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getClientRects()[0]; return b.top + b.height / 2; });
-  expect(Math.abs(await center(page, '#fb .solrow .speak') - line)).toBeLessThan(3);
+  // Wie oben in einem Schritt nach dem Einblenden: In zwei Schritten lag dazwischen ein Stück fbIn (Firefox, CI am 3.12.: 3,18 px)
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'));
+  const [line, knob] = await page.evaluate(() => { const rg = document.createRange(); rg.selectNodeContents(document.querySelector('#fb .sol'));
+    const b = rg.getClientRects()[0], k = document.querySelector('#fb .solrow .speak').getBoundingClientRect(); return [b.top + b.height / 2, k.top + k.height / 2]; });
+  expect(Math.abs(knob - line)).toBeLessThan(3);
 });
 
 test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, der zweite Versuch ist wieder der ganze Satz', async ({ page }) => {

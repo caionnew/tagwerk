@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.126.1
+**„Gerade keine neuen Sätze“ nur, wenn keine mehr da sind; drei spanische Übersetzungen; fehlendes Wort benannt.** Fälle aus den Screenshots vom 3.12. abends.
+- **Heute:** „Gerade keine neuen Sätze, neue kommen, sobald du online bist“ stand da, sobald der Rückstand die neuen Sätze bremste (seit 24.110.0: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger), auch mit Hunderten offener Sätze und online; ohne Nachschub hieß es ebenso falsch „Alle Sätze sind eingeführt“. Beides jetzt nur, wenn kein Satz mehr offen ist; beim Rückstand steht nichts da.
+- **Auch richtig:** „Tengo sueño“ für „Ich bin müde“ (müde im Sinn von schläfrig), „¿Te molestaría cerrar la ventana?“, „Me di cuenta demasiado tarde de que estaba (iba) en el tren equivocado“ (saß im falschen Zug).
+- **Fehlt genau ein Wort und stimmt der geprüfte Teil,** nennt die Rückmeldung es: „Der knifflige Teil stimmt: „Me di cuenta“. Aber „de“ fehlt.“ statt „Der Unterschied liegt woanders“. „darse cuenta que“ ohne de bleibt falsch.
+- **Vorschau der nächsten Tage geprüft:** stimmt mit nachgespielten Tagwerken auf weniger als eine Wiederholung überein; Erweiterungen bewertet in IDEEN.md.
+- **Test in Firefox:** Lösungszeile und Vorlese-Knopf in einem Schritt messen, nachdem die Rückmeldung steht (CI zu 24.126.0: 3,18 statt höchstens 3 px, gemessen während des Einblendens).
+- **Tests:** Hinweis bei Rückstand und bei aufgebrauchten Sätzen, die drei spanischen Fälle, das fehlende „de“.
+
 ## 24.126.0
 **Feinschliff der Oberfläche: Tinte beim Prüfen, Grafik zur Fehlerquote, Etiketten als Text, flache Auswahl auf „Heute“.** Aus der Durchsicht aller 66 Ansichten vom 3.12. (dunkel, 411 px, „Fortgeschritten“).
 - **Tinte beim Prüfen:** Direkt nach dem Prüfen färbt sich Falsches mit seinem Strich rot ein, dann zieht sich die Unterstreichung der Lösung von links nach rechts, auch bei richtig. Einmal, 0,2 s, ohne Bewegungseinstellung wie bisher. Der Strich selbst wird nicht gezogen: Gezeichnet hinge seine Höhe an der Schrift und säße bei Noto Serif womöglich neben der Wortmitte.

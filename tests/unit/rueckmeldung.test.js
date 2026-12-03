@@ -274,3 +274,18 @@ test('Deutsches Perfekt ohne feste Zeitangabe: auch das schwedische Perfekt; mit
     ['I slutet av filmen grät nästan alla i salongen.', 'I slutet av filmen har nästan alla gråtit i salongen']];
   for (const [t, v] of bad) assert.equal(answer(item('sv', t), 'free', v).result, 'bad', v);
 });
+
+// Screenshots vom 3.12. abends (24.126.1): drei richtige spanische Übersetzungen fehlten
+test('Spanisch: „Tengo sueño“ für „Ich bin müde“, „¿Te molestaría …?“, „… de que estaba en el tren equivocado“; ohne „de“ bleibt es falsch', () => {
+  const es = t => item('es', t);
+  assert.equal(answer(es('Estoy cansado.'), 'free', 'Tengo sueño').result, 'ok');
+  assert.equal(answer(es('¿Te importaría cerrar la ventana?'), 'free', 'Te molestaría cerrar la ventana').result, 'ok');
+  const tren = es('Me di cuenta demasiado tarde de que me había equivocado de tren.');
+  for (const v of ['Me di cuenta demasiado tarde de que estaba en el tren equivocado', 'Me di cuenta demasiado tarde de que iba en el tren equivocado']) assert.equal(answer(tren, 'free', v).result, 'ok', v);
+  // Queísmo: „darse cuenta que“ ohne de gilt nicht; die nächste Lösung ist die mit „estaba“, nicht mehr „me había equivocado de tren“
+  const a = answer(tren, 'free', 'Me di cuenta demasiado tarde que estaba en el tren equivocado');
+  assert.equal(a.result, 'bad'); assert.equal(a.best, 'Me di cuenta demasiado tarde de que estaba en el tren equivocado.');
+  // Der geprüfte Teil stimmt; statt „Der Unterschied liegt woanders“ nennt die Rückmeldung das fehlende Wort
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „Me di cuenta“\. Aber „de“ fehlt\./);
+  assert.doesNotMatch(text(a.fb), /liegt woanders/);
+});

@@ -141,6 +141,12 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
 17. **Hartnäckige Sätze anders üben (B−).** Ab vier Fehlversuchen erst die Lücke statt des ganzen Satzes, mit der Regel davor. FSRS holt solche Sätze ohnehin oft; erst angehen, wenn sie sich in der Statistik häufen.
 18. **Neue Sätze an den Rückstand koppeln (A−, erledigt in 24.110.0).** Je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer Satz weniger, bis keiner. Befund vom 28.11.: Ein neuer Satz kommt bei deinem Schnitt nach FSRS in 3, 6 und 12 Monaten 5,3-, 6,4- und 8,7-mal wieder; die Last ist Zufluss mal diese Zahl, für 20 am Tag also etwa 3 neue (mit der echten Trefferquote: Schwedisch 4,4, Spanisch 1,5). Bei 6 festen wuchs der Rückstand bei jeder Länge. Simulation mit Regel über 180 Tage: 19 bis 20 Wiederholungen, um 10 wartend, neue Schwedisch 3 bis 4, Spanisch 1 bis 3.
 19. **Ziel-Behaltensquote 85 statt 90 % (C+).** Abstände etwa 1,9-mal so lang, deutlich weniger Wiederholungen, dafür 5 Punkte mehr vergessen. Erst, wenn die Regel aus 18 zu wenige neue Sätze lässt.
+20. **Wiederholungen der nächsten Tage, geprüft am 3.12.** Die Vorschau rechnet wie das Tagwerk: Obergrenze, je Thema ein Viertel, zwei Tage Überfällige darüber, Wartendes bleibt fällig, Falsches kommt meist am nächsten Tag wieder, neue Sätze nach dem Rückstand. Nachgespielt mit dem Planer der App (je Profil 150 bis 200 Läufe über sieben Tage) liegt sie auf weniger als eine Wiederholung genau, in einem schwedischen Profil an Rückstandstagen 2 bis 3 zu hoch. Offen:
+   - **Neue Sätze je Tag zeigen (B+).** Die Säulen zeigen nur Wiederholungen; die bis zu 6 neuen Sätze fehlen, und dass sie bei Rückstand ausbleiben, sieht man nicht (am 3.12. „Gerade keine neuen Sätze …“ auf „Heute“).
+   - **Rückblick und Vorschau in einer Reihe (B).** Links die letzten 7 Tage aus dem Tageslog (gewusst, vergessen, neu), rechts die nächsten 7. Heute gibt es Vergangenes nur je Tag auf Tipp (Kalender, Lernminuten) und als Behalten je Woche.
+   - **Neue Sätze mit ihrem Thema simulieren (C+).** Im Lauf zählen sie zu keinem Thema und stoßen nie an die Grenze je Thema; daher die 2 bis 3 zu viel, wenn sich der Rückstand auf wenige Themen ballt.
+   - **Mit deiner Behaltensquote statt der Annahme des Modells (C+).** Wichtig erst, wenn „Behalten“ deutlich von 90 % abweicht.
+   - **Nach deiner Tagwerk-Häufigkeit je Sprache statt täglich (C).** Du übst beide Sprachen fast jeden Tag.
 
 
 ## Reihen: Lesen in Fortsetzungen (Konzept vom 28.11., Rahmen seit 24.97.0)

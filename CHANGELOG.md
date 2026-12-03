@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.128.0
+**Säulen einheitlich wie die Lernminuten: „Wiederholungen und neue Sätze“ und „Behalten je Woche“.** Auf deine Rückmeldung zu 24.127.0.
+- **Rundung:** Die Linie der Obergrenze steckte als erstes Element in der Säule und bekam die runden Ecken; Säulen mit Linie waren oben eckig, die anderen rund. Jetzt ist immer das oberste Segment gerundet, die Linie liegt quer über allen Säulen wie der Schnitt bei den Lernminuten.
+- **Skala:** Voll ist ein volles Tagwerk, die Obergrenze plus die neuen Sätze der Länge (bei „Normal“ 20 + 6); höher nur, wenn ein Tag mehr hatte. Vorher richtete sie sich nach der höchsten Säule samt Wartenden, gekappt beim Dreifachen der Obergrenze.
+- **Wartende** stehen nicht mehr in der Säule (sie kommen an dem Tag nicht dran) und nicht mehr als „+N“ darüber, sondern als Zeile darunter: „Fällig, aber noch nicht dran: heute keine Sätze, am Samstag etwa 80, am Dienstag noch etwa 35.“ Der Tag mit den meisten steht dabei, wenn er zwischen dem ersten und dem letzten liegt. Nicht mehr „über der Obergrenze“: Auch das Viertel je Thema hält Sätze zurück, dann kommen weniger als 20 dran, obwohl welche warten. Die Zeile „+N“ ragte in der CI über die letzte Säule hinaus (Test rot zu 24.127.0).
+- **Begriff „Obergrenze“**, antippbar in der Legende („Obergrenze 20 Wiederholungen“): Längen, ein Viertel je Thema, zwei Tage Überfällige, je zwei wartende ein neuer Satz weniger. Ein Test hält die Zahlen im Text an SIZES, pickFrom und newToday.
+- **Neu** als schwächerer Ton der Sprachfarbe statt als Umriss. Geplante Säulen nicht blasser (sah im Dunkeln aus wie „neu“); geübt und geplant trennt die gestrichelte Linie, jetzt etwas kräftiger.
+- **Antippen** öffnet eine Tageskarte wie bei den Lernminuten: Titel, Datum und „geübt“ oder „geplant, geschätzt“, darunter wiederholt, davon vergessen, neu oder wiederholt, neu, warten.
+- **Behalten je Woche:** Säulen ab 0 % statt ab 50 % (73 sah aus wie die Hälfte von 99), Wert über der Säule statt darin, Ziel 90 % als Linie, Wochen mit zu wenig Wiederholungen als leere Bahn mit „–“.
+- **Tests:** Skala, Reihenfolge der Segmente, Linie, Rückstand mit Spitze und „keine mehr“, Tageskarte geübt und geplant, Behalten ab 0; im Browser keine Zahl breiter als ihre Säule. Sichtprüfung mit Profil aus acht Wochen Wiederholungen.
+- Doku: CLAUDE.md (Säulen wie die Lernminuten), ARCHITECTURE.md, IDEEN.md.
+
 ## 24.127.0
 **Wiederholungen und neue Sätze: eine Woche zurück und eine voraus.** Statt „Wiederholungen der nächsten Tage“ im Sprach-Tab eine Säulenreihe mit 14 Tagen.
 - **Links geübt, rechts geplant,** getrennt durch eine gestrichelte Linie; heute steht links, wenn das Tagwerk erledigt ist, sonst rechts. Gestapelt von unten: wiederholt, davon vergessen (rot, nur links), neu (Umriss), wartet (blass, nur rechts); die Obergrenze gestrichelt, nur rechts und nur, wenn etwas wartet.

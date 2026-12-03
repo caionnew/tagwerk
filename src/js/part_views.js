@@ -1147,12 +1147,14 @@ function minutesHtml(){
     ${sel ? dayCard(sel) : none ? '<p class="legend mhint">In den letzten 14 Tagen nicht geübt.</p>' : ''}
   </div>`;
 }
-// Wiederholungen und neue Sätze je Tag (seit 24.127.0; davor nur die nächsten sieben Tage): links die letzten sieben Tage aus dem
-// Tageslog (rev: fällige Sätze beim ersten Versuch, revOk: davon gewusst, fresh: neue), rechts die sieben der Vorschau
-// (reviewPlan: n kommt dran, wait wartet, fresh neu). Gestapelt von unten: wiederholt, davon vergessen (rot, nur geübt), neu
-// (Umriss), wartet (blass). Die Zahl darüber zählt die Sätze des Tages (wiederholt und neu), blass „+25“ darüber die
-// Wartenden. Gestrichelt die Obergrenze, nur in der Vorschau und nur, wenn etwas wartet. Skala höchstens bis zur dreifachen
-// Obergrenze. Antippen zeigt den Tag in Zahlen; wie bei den Lernminuten, ein zweiter Tipp schließt.
+// Wiederholungen und neue Sätze je Tag (seit 24.127.0, Gestalt seit 24.128.0 wie die Lernminuten): links die letzten sieben Tage
+// aus dem Tageslog (rev: fällige Sätze beim ersten Versuch, revOk: davon gewusst, fresh: neue), rechts die sieben der Vorschau
+// (reviewPlan: n kommt dran, fresh neu; wait wartet und steht nicht in der Säule, es kommt an diesem Tag ja nicht dran).
+// Gestapelt von unten: wiederholt, davon vergessen (rot), neu (heller). Die Zahl darüber zählt die Sätze des Tages.
+// Skala: voll ist ein volles Tagwerk, Obergrenze der Wiederholungen und die neuen Sätze der Länge (bei „Normal“ 20 + 6), höher
+// nur, wenn ein Tag mehr hatte (Extrarunden). Die Obergrenze als Linie über alle Säulen wie der Schnitt bei den Lernminuten,
+// nur wenn ein Tag sie erreicht. Antippen zeigt den Tag als Karte wie bei den Lernminuten; ein zweiter Tipp schließt.
+const FC_H = 96;
 function pastDays(lang, from){
   return Array.from({ length:7 }, (_, k) => { const ds = addDays(from, k - 7), x = dayLog(ds, lang);
     return { ds, past:true, rev:x.rev || 0, bad:Math.max(0, (x.rev || 0) - (x.revOk || 0)), fresh:x.fresh || 0 }; });
@@ -1166,24 +1168,39 @@ function fcDayText(f, first){
   if (f.fresh) parts.push(`${!parts.length && !first && !f.past ? 'etwa ' : ''}${plural(f.fresh, 'neuer Satz', 'neue Sätze')}`);
   return `${fcDayName(f.ds, true)}: ${parts.length ? parts.join('; ') : f.past ? 'nicht geübt' : 'nichts fällig'}`;
 }
+// Karte zum angetippten Tag, wie dayCard bei den Lernminuten: Titel, Datum, eine Zeile Zahlen
+function fcDayCard(f, first){
+  const title = fcDayName(f.ds, true), long = fmtDayLong(f.ds), how = f.past ? 'geübt' : first ? 'geplant' : 'geplant, geschätzt';
+  // Steht der Wochentag schon im Titel, darunter nur das Datum
+  const cols = f.past ? [['wiederholt', f.rev], ['davon vergessen', f.bad], ['neu', f.fresh]] : [['wiederholt', f.n], ['neu', f.fresh], ['warten', f.wait]];
+  const sub = title === long ? how : WDAYS_FULL.includes(title) ? `${fmtDayShort(f.ds)} · ${how}` : `${long} · ${how}`;
+  return `<div class="dcard" aria-live="polite"><p class="dc-h">${esc(title)}</p><p class="dc-s">${esc(sub)}</p>${f.past && !f.rev && !f.fresh ? '<p class="dc-n">Nicht geübt.</p>'
+    : `<table class="dt"><thead><tr><th scope="col"><span class="sr-only">Sätze</span></th>${cols.map(([l]) => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody><tr><th scope="row">Sätze</th>${cols.map(([, v]) => `<td>${v}</td>`).join('')}</tr></tbody></table>`}</div>`;
+}
 function forecastHtml(fc, past){
   past = past || [];
   const cols = past.concat(fc), t = today();
   if (cols.every(f => !(f.n || f.rev || f.wait || f.fresh))) return '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>';
-  const max = fc[0].max, waits = fc.some(f => f.wait), sum = f => (f.past ? f.rev : f.n) + f.fresh;
-  const top = Math.max(1, waits ? max : 0, Math.min(3 * max, Math.max(...cols.map(f => sum(f) + (f.wait || 0)))));
-  const h = v => `${(Math.min(v, top) / top * 100).toFixed(1)}%`, sel = S.fcDay && cols.some(f => f.ds === S.fcDay) ? S.fcDay : null;
+  const cap = fc[0].max, rev = f => (f.past ? f.rev : f.n), sum = f => rev(f) + f.fresh;
+  const full = Math.max(cap + size().newPer, ...cols.map(sum)), sel = S.fcDay && cols.some(f => f.ds === S.fcDay) ? S.fcDay : null;
+  const seg = (cls, v) => (v > 0 ? `<i class="${cls}" style="height:${Math.max(3, v / full * FC_H).toFixed(1)}px"></i>` : '');
   const html = cols.map((f, i) => {
-    const fut = !f.past, ok = fut ? f.n : f.rev - f.bad, wait = fut ? Math.min(f.wait, Math.max(0, top - sum(f))) : 0;
-    const seg = (cls, v) => (v > 0 ? `<i class="${cls}" style="height:${h(v)}"></i>` : '');
-    const bar = `${fut && waits ? `<i class="mccap" style="bottom:${h(max)}"></i>` : ''}${seg('k-wait', wait)}${seg('k-new', f.fresh)}${seg('k-bad', f.bad || 0)}${seg('k-rev', ok)}`;
+    // Von oben, damit das oberste Segment gerundet ist (.mcb > i:first-child): neu, vergessen, gewusst
+    const bar = seg('k-new', f.fresh) + seg('k-bad', f.bad || 0) + seg('k-rev', rev(f) - (f.bad || 0));
     const cls = `mc${f.ds === sel ? ' sel' : ''}${f.ds === t ? ' now' : ''}${i === past.length && past.length ? ' f0' : ''}`;
-    return `<button type="button" class="${cls}" data-a="fcpick" data-k="${f.ds}" aria-pressed="${f.ds === sel}" aria-label="${esc(fcDayText(f, f === fc[0]))}">${waits ? `<span class="mcx">${fut && f.wait ? `+${f.wait}` : ''}</span>` : ''}<span class="mcv">${sum(f) || ''}</span><span class="mcb fcb">${bar}</span><span class="mcl">${WDAYS[dateOf(f.ds).getDay()]}</span></button>`;
+    return `<button type="button" class="${cls}" data-a="fcpick" data-k="${f.ds}" aria-pressed="${f.ds === sel}" aria-label="${esc(fcDayText(f, f === fc[0]))}"><span class="mcv">${sum(f) || ''}</span><span class="mcb">${bar}</span><span class="mcl">${WDAYS[dateOf(f.ds).getDay()]}</span></button>`;
   }).join('');
-  const anyBad = past.some(f => f.bad), anyNew = cols.some(f => f.fresh);
-  const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon vergessen</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${waits ? '<span><i class="sq k-wait"></i>wartet</span><span><i class="k-cap"></i>Obergrenze</span>' : ''}</p>`;
+  const capHit = cols.some(f => rev(f) >= cap);
+  const line = capHit ? `<span class="mavg" style="top:${(17 + (1 - cap / full) * FC_H).toFixed(1)}px" aria-hidden="true"></span>` : '';
+  const anyBad = past.some(f => f.bad), anyNew = cols.some(f => f.fresh), last = fc[fc.length - 1];
+  const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon vergessen</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${capHit ? `<span><i class="mavgk"></i><span class="kt">${termBtn('obergrenze', 'Obergrenze')} ${cap} Wiederholungen</span></span>` : ''}</p>`;
+  // Rückstand: was fällig ist und nicht drankommt (Obergrenze, je Thema ein Viertel), am ersten geplanten Tag, am Tag mit dem
+  // meisten (wenn er dazwischen liegt) und am letzten. Nicht „über der Obergrenze“: Das Viertel je Thema hält auch darunter zurück.
+  const when = f => (f.ds === addDays(t, 7) ? 'in einer Woche' : `am ${WDAYS_FULL[dateOf(f.ds).getDay()]}`);
+  const peak = fc.reduce((a, f) => (f.wait > a.wait ? f : a), fc[0]), mid = peak !== fc[0] && peak !== last && peak.wait > last.wait;
+  const wait = fc.some(f => f.wait) ? `<p class="legend">Fällig, aber noch nicht dran: ${fcDayName(fc[0].ds)} ${fc[0].wait ? plural(fc[0].wait, 'Satz', 'Sätze') : 'keine Sätze'}, ${mid ? `${when(peak)} etwa ${peak.wait}, ` : ''}${when(last)} ${last.wait ? `${mid ? 'noch ' : ''}etwa ${last.wait}` : 'keine mehr'}.</p>` : '';
   const pick = sel ? cols.find(f => f.ds === sel) : null;
-  return `<div class="chart"><div class="mchart fchart" role="group" aria-label="Wiederholungen und neue Sätze, letzte und nächste sieben Tage">${html}</div>${key}${pick ? `<p class="legend fcsel" aria-live="polite">${esc(fcDayText(pick, pick === fc[0]))}.</p>` : ''}</div>`;
+  return `<div class="chart"><div class="mchart fchart" role="group" aria-label="Wiederholungen und neue Sätze, letzte und nächste sieben Tage">${line}${html}</div>${key}${wait}${pick ? fcDayCard(pick, pick === fc[0]) : ''}</div>`;
 }
 // Die nächsten sieben Tagwerke (reviewPlan): ab heute, ist das heutige erledigt, ab morgen. n kommt dran, wait wartet.
 function forecast(lang){
@@ -1193,7 +1210,10 @@ function forecast(lang){
     long:p.ds === t ? 'Heute' : p.ds === addDays(t, 1) ? 'Morgen' : WDAYS_FULL[dateOf(p.ds).getDay()]
   }));
 }
-// Behalten pro Woche, damit man Trends sieht (etwa wenn zu viel Neues dazukam)
+// Behalten pro Woche, damit man Trends sieht (etwa wenn zu viel Neues dazukam). Seit 24.128.0 Säulen wie die Lernminuten, ab 0 %:
+// Bis dahin begann die Achse bei 50 %, und 73 sah aus wie die Hälfte von 99. Grün ab 80 %, darunter gelb; das Ziel 90 % als Linie
+// wie der Schnitt bei den Lernminuten. Wochen mit weniger als 10 Wiederholungen: leere Bahn, „–“.
+const RT_H = 96;
 function retTrend(lang){
   const weeks = [], mo = mondayOf(today());
   for (let w = 7; w >= 0; w--) {
@@ -1202,21 +1222,14 @@ function retTrend(lang){
     weeks.push({ start, rev, ok });
   }
   if (weeks.filter(x => x.rev >= 10).length < 3) return '';
-  const W = 340, H = 132, L = 26, R = 6, T = 16, B = 18, bw = (W - L - R) / 8;
-  const y = p => T + (1 - (Math.max(0.5, p) - 0.5) / 0.5) * (H - T - B);
-  let g = '';
-  [0.5, 0.75, 1].forEach(p => { g += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" class="gl"/><text x="${L - 4}" y="${y(p) + 3}" class="yl">${Math.round(p * 100)}</text>`; });
-  weeks.forEach((x, i) => {
-    const cx = L + i * bw + bw / 2, d = dateOf(x.start);
-    if (x.rev >= 10) {
-      const p = x.ok / x.rev, top = Math.min(y(p), H - B - 4), tall = H - B - top > 18;
-      g += `<rect x="${cx - bw * 0.3}" y="${top}" width="${bw * 0.6}" height="${H - B - top}" rx="3" class="${p < 0.8 ? 'bw' : 'bo'}"/><text x="${cx}" y="${tall ? top + 12 : top - 4}" class="vl${tall ? ' in' : ''}">${Math.round(p * 100)}</text>`;
-    } else g += `<rect x="${cx - bw * 0.3}" y="${y(0.5) - 2}" width="${bw * 0.6}" height="2" class="bn"/>`;
-    g += `<text x="${cx}" y="${H - 4}" class="xl">${d.getDate()}.${d.getMonth() + 1}.</text>`;
-  });
-  g += `<line x1="${L}" x2="${W - R}" y1="${y(0.9)}" y2="${y(0.9)}" class="tgt"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" class="rtsvg" role="img" aria-label="Behalten pro Woche, letzte acht Wochen">${g}</svg>
-  <p class="legend"><span class="tgtl"></span>Ziel 90\u00a0%</p>`;
+  const cols = weeks.map(x => {
+    const d = dateOf(x.start), lab = `${d.getDate()}.${d.getMonth() + 1}.`;
+    if (x.rev < 10) return `<span class="mc" role="listitem" aria-label="Woche ab ${lab}: zu wenige Wiederholungen"><span class="mcv">–</span><span class="mcb"></span><span class="mcl">${lab}</span></span>`;
+    const p = x.ok / x.rev, v = Math.round(p * 100);
+    return `<span class="mc" role="listitem" aria-label="Woche ab ${lab}: ${pct(p)}, ${x.ok} von ${x.rev}"><span class="mcv">${v}</span><span class="mcb"><i class="${p < 0.8 ? 'k-low' : 'k-ok'}" style="height:${(p * RT_H).toFixed(1)}px"></i></span><span class="mcl">${lab}</span></span>`;
+  }).join('');
+  return `<div class="mchart rtchart" role="list" aria-label="Behalten pro Woche, letzte acht Wochen"><span class="mavg" style="top:${(17 + 0.1 * RT_H).toFixed(1)}px" aria-hidden="true"></span>${cols}</div>
+  <p class="legend keyrow mkey"><span><i class="mavgk"></i>Ziel 90 %</span></p>`;
 }
 function viewProgress(){
   const tab = S.ptab || 'all';

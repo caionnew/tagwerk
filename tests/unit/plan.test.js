@@ -280,8 +280,9 @@ test('Vorschau: neue Sätze kommen wieder, auch wenn heute nichts fällig ist; f
   setup(d); fresh();
   assert.ok(run(`reviewPlan('es', today(), 7)`).every(p => !p.n && !p.wait));
 });
-// 24.127.0: eine Säulenreihe, links die letzten sieben Tage aus dem Tageslog, rechts die Vorschau; neue Sätze in beiden Hälften
-test('Wiederholungen und neue Sätze: links geübt (gewusst, vergessen, neu), rechts geplant (wiederholt, neu, wartet), Obergrenze nur rechts', () => {
+// 24.127.0: eine Säulenreihe, links die letzten sieben Tage aus dem Tageslog, rechts die Vorschau; neue Sätze in beiden Hälften.
+// 24.128.0: Gestalt wie die Lernminuten, voll = ein volles Tagwerk, Wartende nicht in der Säule, Obergrenze als Linie über alle Säulen.
+test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu), rechts geplant (wiederholt, neu); Skala, Obergrenze, Rückstand, Tageskarte', () => {
   setup(mixDB(T)); fresh();
   const y = ds(1), y2 = ds(2);
   run(`DB.log['${y}'] = { es:{ n:30, ok:24, fresh:4, rev:18, revOk:15 } }; DB.log['${y2}'] = { es:{ n:6, ok:6, fresh:2, rev:0, revOk:0 } }; S.fcDay = null`);
@@ -295,45 +296,71 @@ test('Wiederholungen und neue Sätze: links geübt (gewusst, vergessen, neu), re
   // 14 Säulen, die Trennlinie vor der ersten geplanten (heute, noch nicht geübt)
   assert.equal((h.match(/data-a="fcpick"/g) || []).length, 14);
   assert.match(h, new RegExp(`class="mc now f0" data-a="fcpick" data-k="${T}"`));
-  // Geübt: Zahl = wiederholt und neu; gestapelt gewusst, vergessen, neu; Text beim Antippen
-  assert.match(h, /aria-label="Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze"><span class="mcx"><\/span><span class="mcv">22<\/span>/);
+  // Skala: voll ist ein volles Tagwerk (20 + 6 bei „Normal“), sonst der höchste Tag; Wartende zählen nicht
+  const full = Math.max(26, ...fc.map(f => f.n + f.fresh), 22), px = v => Math.max(3, v / full * 96).toFixed(1);
+  // Gestern: oben neu, dann vergessen, unten gewusst (das oberste Segment ist gerundet); die Zahl zählt wiederholt und neu
+  assert.ok(h.includes(`aria-label="Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze"><span class="mcv">22</span><span class="mcb"><i class="k-new" style="height:${px(4)}px"></i><i class="k-bad" style="height:${px(3)}px"></i><i class="k-rev" style="height:${px(15)}px"></i></span>`), h);
   assert.match(h, /aria-label="[^"]*: 2 neue Sätze"/, 'nur neue: keine „0 Wiederholungen“');
   assert.match(h, /aria-label="[^"]*: nicht geübt"/);
-  // Geplant: heute genau (ohne „etwa“), 11 warten; die Obergrenze nur in den sieben geplanten Säulen
-  assert.match(h, /aria-label="Heute: 15 Wiederholungen, 11 warten"><span class="mcx">\+11<\/span><span class="mcv">15<\/span>/);
-  assert.equal((h.match(/class="mccap"/g) || []).length, 7);
-  assert.equal((h.match(/class="k-wait"/g) || []).length, fc.filter(f => f.wait).length);
+  // Heute genau (ohne „etwa“): 15 kommen, 11 warten; in der Säule nur die 15
+  assert.ok(h.includes(`aria-label="Heute: 15 Wiederholungen, 11 warten"><span class="mcv">15</span><span class="mcb"><i class="k-rev" style="height:${px(15)}px"></i></span>`));
+  assert.doesNotMatch(h, /mccap|k-wait|class="mcx"|height:[\d.]+%/);
   assert.ok(fc.slice(1).every(f => !f.n || h.includes(`aria-label="${run(`fcDayText(${JSON.stringify(f)}, false)`)}"`)));
-  assert.match(run(`fcDayText(${JSON.stringify(fc[1])}, false)`), /^Morgen: (etwa \d+ Wiederholungen?|\d+ (wartet|warten)|etwa \d+ neue)/);
-  // Legende nennt, was vorkommt
-  assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon vergessen<\/span><span><i class="sq k-new"><\/i>neu<\/span><span><i class="sq k-wait"><\/i>wartet<\/span><span><i class="k-cap"><\/i>Obergrenze/);
-  // Skala: höchstens die dreifache Obergrenze, die Linie bei 20
-  assert.ok([...h.matchAll(/height:([\d.]+)%/g)].every(m => +m[1] <= 100));
-  const top = Math.max(20, Math.min(60, Math.max(...fc.map(f => f.n + f.wait + f.fresh), 22)));
-  assert.ok(h.includes(`class="mccap" style="bottom:${(20 / top * 100).toFixed(1)}%"`));
-  // Antippen zeigt den Tag in Zahlen, ein zweiter Tipp schließt
+  // Obergrenze als Linie über alle Säulen (wie der Schnitt bei den Lernminuten), wenn ein Tag sie erreicht
+  if (fc.some(f => f.n >= 20)) assert.ok(h.includes(`<span class="mavg" style="top:${(17 + (1 - 20 / full) * 96).toFixed(1)}px" aria-hidden="true"></span>`));
+  // Legende nennt, was vorkommt; der Rückstand steht als Zeile darunter
+  assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon vergessen<\/span>/);
+  assert.match(h, /<i class="mavgk"><\/i><span class="kt"><button type="button" class="term" data-a="term" data-k="obergrenze">Obergrenze<\/button> 20 Wiederholungen<\/span><\/span>/);
+  assert.match(h, /<p class="legend">Fällig, aber noch nicht dran: heute 11 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
+  // Antippen zeigt den Tag als Karte wie bei den Lernminuten, ein zweiter Tipp schließt
   run(`S.fcDay = '${y}'`);
   h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
-  assert.match(h, /<p class="legend fcsel" aria-live="polite">Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze\.<\/p>/);
+  assert.match(h, /<div class="dcard" aria-live="polite"><p class="dc-h">Gestern<\/p><p class="dc-s">[^<]+ · geübt<\/p><table class="dt">/);
+  assert.match(h, /<th scope="col">wiederholt<\/th><th scope="col">davon vergessen<\/th><th scope="col">neu<\/th><\/tr><\/thead><tbody><tr><th scope="row">Sätze<\/th><td>18<\/td><td>3<\/td><td>4<\/td>/);
   assert.match(h, new RegExp(`class="mc sel" data-a="fcpick" data-k="${y}" aria-pressed="true"`));
+  run(`S.fcDay = '${ds(-2)}'`);
+  assert.match(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), /<p class="dc-h">\S+<\/p><p class="dc-s">\d+\. \S+ · geplant, geschätzt<\/p>.*<th scope="col">wiederholt<\/th><th scope="col">neu<\/th><th scope="col">warten<\/th>/);
   run(`S.fcDay = null`);
   // Heute erledigt: geplant ab morgen, heute gehört zu den geübten
   run(`DB.doneLang = { [today()]: { es:true } }`); fresh();
   fc = run(`forecast('es')`);
   assert.equal(fc[0].label, 'morgen'); assert.equal(fc[0].ds, run(`addDays(today(), 1)`));
   assert.equal(run(`pastDays('es', forecast('es')[0].ds)`)[6].ds, T);
-  // Nichts wartet: keine Obergrenze
+  // Rückstand: der Tag mit den meisten Wartenden steht dabei, wenn er zwischen dem ersten und dem letzten liegt
+  const wf = (w, last) => [0, 1, 2, 3, 4, 5, 6].map(i => ({ ds: run(`addDays(today(), ${i})`), n: 20, fresh: 0, wait: w[i], max: 20, label: '' }));
+  const fcw = w => run(`forecastHtml(${JSON.stringify(wf(w))}, [])`).match(/<p class="legend">Fällig[^<]*<\/p>/)[0];
+  const wd = i => run(`WDAYS_FULL[dateOf(addDays(today(), ${i})).getDay()]`);
+  assert.equal(fcw([0, 0, 80, 70, 53, 40, 35]), `<p class="legend">Fällig, aber noch nicht dran: heute keine Sätze, am ${wd(2)} etwa 80, am ${wd(6)} noch etwa 35.</p>`);
+  assert.equal(fcw([1, 3, 5, 7, 9, 11, 13]), `<p class="legend">Fällig, aber noch nicht dran: heute 1 Satz, am ${wd(6)} etwa 13.</p>`);
+  assert.equal(fcw([5, 2, 0, 0, 0, 0, 0]), `<p class="legend">Fällig, aber noch nicht dran: heute 5 Sätze, am ${wd(6)} keine mehr.</p>`);
+  // Nichts wartet und keiner erreicht die Obergrenze: weder Linie noch Rückstand
   const d = mixDB(ds(-3));
   Object.keys(d.st).slice(0, 4).forEach(id => { d.st[id].due = T; });
   Object.keys(d.st).slice(4).forEach(id => { d.st[id].due = ds(-30); });
   setup(d); fresh();
   h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
-  assert.doesNotMatch(h, /mccap|k-wait|class="mcx"/);
+  assert.doesNotMatch(h, /mavg|Obergrenze/);
   assert.match(h, /aria-label="Heute: 4 Wiederholungen(; \d+ neue Sätze?)?"/);
   // Nichts geübt und nichts fällig: ein Satz statt Säulen
   const e = blank(); BANK.es.forEach(i => { e.st[i.id] = { s:60, d:5, ivl:60, last:ds(10), due:ds(-50), reps:4, ok:4, bad:0, alts:[] }; });
   setup(e); fresh();
   assert.equal(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>');
+});
+// 24.128.0: Behalten je Woche wie die Lernminuten, ab 0 % (bis dahin ab 50 %: 73 sah aus wie die Hälfte von 99)
+test('Behalten je Woche: Säulen ab 0 %, Wert darüber, grün ab 80, gelb darunter, Ziel 90 als Linie, zu wenig Daten „–“', () => {
+  const d = blank(), mo = run('mondayOf(today())');
+  // drei Wochen mit Daten: 99 %, 88 %, 73 %, davor eine mit nur 5 Wiederholungen
+  [[0, 100, 99], [-7, 50, 44], [-14, 30, 22], [-21, 5, 5]].forEach(([off, rev, ok]) => { d.log[run(`addDays('${mo}', ${off})`)] = { es:{ rev, revOk:ok } }; });
+  setup(d);
+  const h = run(`retTrend('es')`);
+  assert.equal((h.match(/class="mc" role="listitem"/g) || []).length, 8);
+  assert.match(h, /<span class="mcv">99<\/span><span class="mcb"><i class="k-ok" style="height:95\.0px"><\/i><\/span>/);
+  assert.match(h, /<span class="mcv">88<\/span><span class="mcb"><i class="k-ok" style="height:84\.5px"><\/i><\/span>/);
+  assert.match(h, /<span class="mcv">73<\/span><span class="mcb"><i class="k-low" style="height:70\.4px"><\/i><\/span>/);
+  assert.equal((h.match(/<span class="mcv">–<\/span><span class="mcb"><\/span>/g) || []).length, 5);
+  assert.ok(h.includes('<span class="mavg" style="top:26.6px" aria-hidden="true"></span>'));
+  assert.match(h, /Ziel 90 %/);
+  assert.doesNotMatch(h, /<svg|rtsvg/);
 });
 test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen bringt, nicht alles, was fällig ist', () => {
   setup(mixDB(ds(-1)));
@@ -342,4 +369,19 @@ test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen br
     S.view = 'runDone'; return viewRunDone().replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' '); })()`).match(/Morgen (kommt|kommen) [^.]*\./);
   assert.equal(tom()[0], 'Morgen kommen 15 Sätze zur Wiederholung.');
   assert.equal(run(`BANK.es.filter(i => { const s = stOf(i.id); return s && s.due <= addDays(today(), 1); }).length`), 26);
+});
+// 24.128.0: Der Begriff „Obergrenze“ erklärt, warum Sätze warten; seine Zahlen müssen zu SIZES, pickFrom und newToday passen.
+test('Begriff Obergrenze: Zahlen wie in SIZES, je Thema ein Viertel (mindestens 3), je zwei wartende ein neuer Satz weniger', () => {
+  const [txt, ex] = run(`TERMS.find(t => t.k === 'obergrenze').app`), S = run('SIZES');
+  assert.ok(txt.includes(`Kurz ${S.kurz.maxRev}, Normal ${S.normal.maxRev}, Lang ${S.lang.maxRev}.`), txt);
+  // je Thema ein Viertel, mindestens 3: aus 12 fälligen Sätzen eines Themas nimmt Normal 5, Kurz 3
+  const pick = (max, n) => run(`pickFrom(Array.from({ length:${n} }, (_, i) => ({ k:'a', i })), ${max}, x => x.k, () => 0).length`);
+  assert.equal(pick(20, 12), 5); assert.equal(pick(10, 12), 3); assert.equal(pick(35, 12), 9);
+  // zwei Tage überfällig kommen trotzdem dran
+  assert.equal(run(`pickFrom(Array.from({ length:12 }, () => ({ k:'a' })), 20, x => x.k, () => 2).length`), 12);
+  // Beispiel: 10 warten, statt 6 neuer Sätze einer; 1 wartet: einer weniger (aufgerundet)
+  assert.match(ex, /20 kommen dran, 10 warten, und statt 6 neuer Sätze kommt einer\./);
+  assert.equal(run('newToday(6, 10)'), 1); assert.equal(run('newToday(6, 1)'), 5);
+  // in der Legende antippbar und in der Liste der App-Begriffe
+  assert.match(run(`(S.ref = 'terms', viewRef())`).split('Begriffe der App')[1], /data-k="obergrenze"/);
 });

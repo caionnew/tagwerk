@@ -137,16 +137,19 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich; „Thema üb
   await expect(page.locator('.grp-lead', { hasText:'Der Balken zeigt' })).toHaveCount(0);
 });
 
-// 24.127.0: Wiederholungen und neue Sätze, links die letzten sieben Tage, rechts die Vorschau; Antippen zeigt den Tag in Zahlen
+// 24.127.0: Wiederholungen und neue Sätze, links die letzten sieben Tage, rechts die Vorschau; Antippen zeigt den Tag als Karte
+// (seit 24.128.0 wie bei den Lernminuten). Ohne Zahlenzeile „+N“ über den Säulen: In der CI ragte „+80“ über die letzte Säule hinaus.
 test('Wiederholungen und neue Sätze: 14 Säulen ohne Überlauf, Trennlinie vor der Vorschau, Antippen zeigt den Tag, zweiter Tipp schließt', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=progress]');
   await page.click('[data-a=ptab][data-t=sv]');
-  const chart = page.locator('.fchart');
+  const chart = page.locator('.fchart'), card = page.locator('.chart:has(.fchart) .dcard');
   await expect(chart.locator('.mc')).toHaveCount(14);
   await expect(chart.locator('.mc.f0')).toHaveCount(1);
   expect(await chart.evaluate(e => e.scrollWidth <= e.clientWidth + 0.5)).toBe(true);
+  // Keine Zahl ragt aus ihrer Säule
+  expect(await chart.evaluate(e => [...e.querySelectorAll('.mcv')].every(v => v.scrollWidth <= v.parentElement.clientWidth + 0.5))).toBe(true);
   // Die Trennlinie liegt zwischen der siebten und der achten Säule
   const [l7, f0, r6] = await chart.evaluate(e => { const c = [...e.querySelectorAll('.mc')]; return [c[7].getBoundingClientRect().left, c.indexOf(e.querySelector('.mc.f0')), c[6].getBoundingClientRect().right]; });
   expect(f0).toBe(7); expect(l7).toBeGreaterThan(r6);
@@ -156,13 +159,14 @@ test('Wiederholungen und neue Sätze: 14 Säulen ohne Überlauf, Trennlinie vor 
   await day.click();
   // Die Seite bleibt stehen (neu gezeichnet wird alles)
   expect(Math.abs(await page.evaluate(() => window.scrollY) - y0)).toBeLessThan(2);
-  await expect(page.locator('.fcsel')).toHaveText(await day.getAttribute('aria-label') + '.');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.dc-s')).toContainText('geübt');
   await expect(day).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.fchart .mc').nth(3).click();
-  await expect(page.locator('.fcsel')).toHaveCount(0);
-  // Anderer Reiter setzt die Auswahl zurück
+  await expect(card).toHaveCount(0);
+  // Geplanter Tag: Karte mit „geplant“; anderer Reiter setzt die Auswahl zurück
   await page.locator('.fchart .mc').nth(10).click();
-  await expect(page.locator('.fcsel')).toHaveCount(1);
+  await expect(card.locator('.dc-s')).toContainText('geplant');
   await page.click('[data-a=ptab][data-t=es]');
-  await expect(page.locator('.fcsel')).toHaveCount(0);
+  await expect(card).toHaveCount(0);
 });

@@ -394,6 +394,7 @@ Spanisch:
 - **Endbildschirm nach fehlerfreier Runde überspringen (C).** Dann fehlen Abschluss, „Als Nächstes“ und „Noch eine Runde“.
 - **Feinschliff vom 3.12., nicht gewählt (umgesetzt sind A1 und B1 in 24.126.0).** Etiketten in Kapitälchen (C+): eine neue Schriftstufe mit gesperrten Großbuchstaben, „NUR HÖREN“ laut. Etiketten als getönte Fläche ohne Rand (C): bleiben Pillen und sehen aus wie der Schalter daneben. Auswahl nach dem Tagwerk unter der Karte (B−): klarere Trennung, aber die Karte endet mit leerem Rand und der Weg weiter rutscht nach unten.
 - **Strich über dem falschen Wort gezogen statt eingefärbt (C+).** Als Hintergrund gezeichnet hinge seine Höhe an der Schrift; bei Noto Serif säße er womöglich neben der Wortmitte. Gezogen wird nur die Unterstreichung der Lösung.
+- **Säulen „Wiederholungen und neue Sätze“, Varianten vom 3.12. (gewählt in 24.128.0: wie die Lernminuten).** Wartende in der Säule (C): Die Skala hatte keine feste Bedeutung, und sie kommen an dem Tag nicht dran. Neu als Umriss (D): las sich wie ein Kästchen zum Ankreuzen. Geplante Säulen blasser (C): sah im Dunkeln aus wie „neu“. Zahlenzeile „+N“ über den Säulen (C): zu schmal, in der CI ragte „+80“ hinaus.
 - **Übergänge zwischen Ansichten (C).** Jeder Wechsel bekäme eine Wartezeit; Fenster und Rückmeldung blenden schon ein.
 - **Flaggen bei Land & Leute weglassen (C).** Doppelt zu den Farbpunkten, helfen aber beim Erkennen.
 

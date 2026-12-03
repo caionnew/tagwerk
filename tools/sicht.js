@@ -27,6 +27,9 @@ const fixedDate = (fn, t = FIXED_NOW) => { const R = Date; global.Date = class e
 const pad = n => String(n).padStart(2, '0'), now = new Date(FIXED_NOW);
 const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const rich = () => richDB('sv'), long = () => longDB('sv');
+// Acht Wochen Wiederholungen im Tageslog: Behalten je Woche und die geübten Tage links in „Wiederholungen und neue Sätze“
+const retDB = () => { const db = rich(); for (let k = 1; k <= 56; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, r = 16 + (k % 6);
+  db.log[ds] = Object.assign({}, db.log[ds]); db.log[ds].sv = Object.assign({}, db.log[ds].sv, { rev:r, revOk:Math.round(r * (k > 28 ? 0.94 : k > 7 ? 0.87 : 0.74)), fresh:k % 4 ? 5 : 2 }); } return db; };
 const doneDB = () => { const db = rich(); db.done[TODAY] = true; db.doneLang = { [TODAY]:{ sv:true } }; db.log[TODAY] = { sv:{ n:31, ok:26, secs:742, fresh:5, rev:22, revOk:20, mat:2 } }; return db; };
 // Vorgetäuschtes Mikrofon (Testsignal mit einer Pause) und eine Test-Stimme, damit Nachsprechen überall gleich aussieht
 const LAUNCH = { ...(process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {}), args:fakeMicArgs(speechWav(path.join(os.tmpdir(), 'tagwerk-sicht-mikro.wav'), [['s', 0.5], ['v', 0.8], ['s', 0.6], ['v', 0.7], ['s', 5]])) };
@@ -118,8 +121,10 @@ const SCENES = [
   ['fehler-karte', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   ['fehler-wortart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=e]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=wcopen][data-t=prep]') || document.querySelector('[data-a=wcopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   // Wiederholungen und neue Sätze (seit 24.127.0): letzte und nächste sieben Tage, dazu ein angetippter Tag
-  ['wiederholungen', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wiederholungen und neue Sätze')]],
-  ['wiederholungen-tag', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=5'), toHead('Wiederholungen und neue Sätze')]],
+  ['wiederholungen', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wiederholungen und neue Sätze')]],
+  ['wiederholungen-tag', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=5'), toHead('Wiederholungen und neue Sätze')]],
+  ['wiederholungen-plan', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=9'), toHead('Wiederholungen und neue Sätze')]],
+  ['behalten', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['fehlerquoten-schaetzung', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mkey [data-a=term][data-k=schaetzung]')]],
   ['thema-zahlen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0')]],
   ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],

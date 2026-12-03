@@ -388,9 +388,14 @@ Spanisch:
   - **Prellbock am Anfang (C+):** Querbalken unter den Spuren; liest sich als zwei Striche neben dem Punkt. Zusammenlaufende Spuren zeigen den Anfang klarer.
 - **Herkunft für weitere Redewendungen (C).** Alle 72 geprüft; die übrigen haben keine belegte oder nur eine legendenhafte Erklärung. Neue Wendungen mit belegter Herkunft bekommen sie gleich mit.
 - **Endbildschirm nach fehlerfreier Runde überspringen (C).** Dann fehlen Abschluss, „Als Nächstes“ und „Noch eine Runde“.
+- **Feinschliff vom 3.12., nicht gewählt (umgesetzt sind A1 und B1 in 24.126.0).** Etiketten in Kapitälchen (C+): eine neue Schriftstufe mit gesperrten Großbuchstaben, „NUR HÖREN“ laut. Etiketten als getönte Fläche ohne Rand (C): bleiben Pillen und sehen aus wie der Schalter daneben. Auswahl nach dem Tagwerk unter der Karte (B−): klarere Trennung, aber die Karte endet mit leerem Rand und der Weg weiter rutscht nach unten.
+- **Strich über dem falschen Wort gezogen statt eingefärbt (C+).** Als Hintergrund gezeichnet hinge seine Höhe an der Schrift; bei Noto Serif säße er womöglich neben der Wortmitte. Gezogen wird nur die Unterstreichung der Lösung.
+- **Übergänge zwischen Ansichten (C).** Jeder Wechsel bekäme eine Wartezeit; Fenster und Rückmeldung blenden schon ein.
+- **Flaggen bei Land & Leute weglassen (C).** Doppelt zu den Farbpunkten, helfen aber beim Erkennen.
 
 ## Bewusst nicht
 
+- **Symbole für Grammatikthemen, Bilder für leere Zustände, zusätzliche Hinweise (D, geprüft am 3.12.).** Deko ohne Information; Zeichen stehen, wo sie beim Finden helfen (Üben). Mehr Text widerspräche „kein Text, wo die Oberfläche für sich spricht“.
 - **„por favor“ überall im Satz als Regel (C, geprüft am 2.12.).** Ließe auch falsche Stellen durch (¿Me por favor diría …?), und nur vier Sätze haben es. Die richtigen Stellungen stehen als Alternativen da, wie CONTENT.md es vorsieht.
 - **Freies Sprechen mit Spracherkennung (D).** Firefox hat keine Spracherkennung; bei dir käme es nicht an. Nachsprechen wertet Tempo und Pausen ohne Erkennung aus.
 - **Anki-Anbindung (D, entfernt in 24.39).** Du nutzt Anki nicht. „An Anki“ im Wörterbuch und der Import aus Anki-Exporten sind weg; die Wiederholung plant die App selbst mit FSRS.

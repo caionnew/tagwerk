@@ -33,6 +33,22 @@ test('Übergänge: zwei Dauern und eine Kurve (langsam nur Füllstand und Abblen
   assert.match(css, /--dur-1:\.12s; --dur-2:\.2s; --ease:cubic-bezier\(\.2,\.7,\.3,1\)/);
 });
 
+// 24.126.0: Etiketten (Thema, Niveau, Zahl der Sätze) sind eine Zeile Text; eine Pille heißt: antippbar (Filter, Schalter)
+test('Etiketten sind Text, nicht antippbar: .tag ohne Rahmen und Fläche, kein Knopf mit der Klasse tag', () => {
+  const rule = (css.match(/(?:^|\n)\.tag\{([^}]*)\}/) || [])[1] || '';
+  assert.ok(rule, '.tag fehlt');
+  assert.doesNotMatch(rule, /border|background|padding/);
+  assert.doesNotMatch(code, /<button[^>]*class="[^"]*\btag\b/);
+  assert.match(css, /\.tchips \.tag \+ \.tag::before\{ content:'·'/);
+});
+
+// 24.126.0: Neben vielen Punkten stand am Tagwerk-Ende nur „Wortstellung im Nebens…“; der Name bricht jetzt um
+test('Themen am Rundenende: Name bricht um, wird nicht abgeschnitten', () => {
+  const rule = (css.match(/\.trow \.rt\{([^}]*)\}/) || [])[1] || '';
+  assert.ok(rule, '.trow .rt fehlt');
+  assert.doesNotMatch(rule, /ellipsis|nowrap/);
+});
+
 test('Kein totes CSS: jede Klasse aus style.css kommt im Code vor (auch zusammengesetzt wie m-${l})', () => {
   const classes = new Set();
   for (const m of css.matchAll(/([^{}]+)\{/g)) { const sel = m[1].trim(); if (sel.startsWith('@')) continue; for (const c of sel.matchAll(/\.([A-Za-z_][\w-]*)/g)) classes.add(c[1]); }

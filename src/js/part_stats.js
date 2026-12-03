@@ -367,6 +367,19 @@ const changeSlot = c => `<span class="aslot">${c && c.lvl ? arrowSvg(c.better, c
 const probPct = q => (q >= 0.995 ? 'über 99\u00a0%' : q < 0.005 ? 'unter 1\u00a0%' : pct(q));
 const changeWord = c => `${c.better ? 'besser' : 'schlechter'} mit ${probPct(c.better ? c.p : 1 - c.p)} Wahrscheinlichkeit`;
 // Legende mit Zeichen statt Sätzen; „Schätzung“ öffnet die Erklärung (Begriff „schaetzung“)
+// Begriff „Geschätzte Fehlerquote“: der Balken als beschriftetes Beispiel statt zweier Sätze (24.126.0). Werte wie im Beispiel des
+// Begriffs: Schnitt 17 %, geschätzt 24 %, 50 % zwischen 19 und 29 %, 95 % zwischen 11 und 40 %; Achse 0 bis 50 %.
+function estFigHtml(){
+  const x = p => +(12 + p * 6.32).toFixed(1), mu = x(17), dot = x(24), lo = x(11), hi = x(40), lo50 = x(19), hi50 = x(29);
+  return `<svg class="estfig" viewBox="0 0 340 108" role="img" aria-label="Beispiel: Der Punkt ist die Schätzung, der Strich dein Schnitt. Im dunklen Bereich liegt die wahre Quote mit 50 %, im hellen mit 95 % Wahrscheinlichkeit.">
+    <text class="ef-t" x="${mu + 4}" y="15" text-anchor="end">dein Schnitt</text><path class="ef-l" d="M${mu} 20V40"/>
+    <text class="ef-t" x="${dot - 4}" y="15">Schätzung</text><path class="ef-l" d="M${dot} 20V43"/>
+    <rect class="ef-track" x="12" y="49" width="316" height="2" rx="1"/><rect class="ef-95" x="${lo}" y="46" width="${+(hi - lo).toFixed(1)}" height="8" rx="2"/><rect class="ef-50" x="${lo50}" y="46" width="${+(hi50 - lo50).toFixed(1)}" height="8" rx="2"/>
+    <rect class="ef-mu" x="${mu - 1}" y="41" width="2" height="18" rx="1"/><circle class="ef-dot" cx="${dot}" cy="50" r="5"/>
+    <path class="ef-l" d="M${lo50} 58V64H${hi50}V58"/><text class="ef-t" x="${(lo50 + hi50) / 2}" y="78" text-anchor="middle">wahre Quote: zu 50 % hier</text>
+    <path class="ef-g" d="M${lo} 56V84M${hi} 56V84"/><path class="ef-l" d="M${lo} 84V88H${hi}V84"/><text class="ef-t" x="${(lo + hi) / 2}" y="102" text-anchor="middle">zu 95 % hier</text>
+  </svg>`;
+}
 const modelKeyHtml = (mu, o = {}) => `<span class="mkey"><span><i class="mk-dot"></i><button type="button" class="term" data-a="term" data-k="schaetzung">Schätzung</button></span><span><i class="mk-band"></i>Bereich</span><span><i class="mk-mu"></i>${o.mu || 'Schnitt'} ${pct(mu)}</span>${o.clear ? '<span><span class="mpct cl kpill">%</span>klar über Schnitt</span>' : ''}</span>`;
 const changeKeyHtml = () => `<p class="legend akey"><span class="nobr">${arrowSvg(true, 3)}${arrowSvg(true, 1)} besser,</span> <span class="nobr">${arrowSvg(false, 3)} schlechter</span> als die vier Wochen davor; kräftiger = sicherer</p>`;
 // Fehlerquoten teilen eine Skala: bis 50, 75 oder 100 %

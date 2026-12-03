@@ -218,6 +218,19 @@ test('„Ayer he visitado“: Thema Perfecto vs. Indefinido, die Erklärung nenn
   assert.match(t, /nicht he visitado/); assert.match(t, /Thema: Perfecto vs\. Indefinido/);
 });
 
+// 24.126.0: Tinte beim Prüfen, nur in der ersten Ansicht nach dem Prüfen (wie das Einblenden der Rückmeldung)
+test('Tinte: Die Aufgabe trägt „ink“ direkt nach dem Prüfen, nicht davor und nicht beim nächsten Zeichnen', () => {
+  const it = item('sv', 'Jag har inte sett dig på flera år!');
+  const sec = () => (run(`viewRun()`).match(/<section class="ex[^"]*">/) || [''])[0];
+  run(`(() => { DB = freshDB(); S.run = { kind:'quick', lang:'sv', queue:[{ type:'cloze', id:${JSON.stringify(it.id)} }], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run'; prepCur(); })()`);
+  assert.equal(sec(), '<section class="ex">');
+  run(`S.run.cur.input = 'i flera år'; check()`);
+  assert.equal(sec(), '<section class="ex ink">');
+  assert.match(run(`viewRun()`), /<s class="gapdone bad"[^>]*>i flera år<\/s> <span class="gapdone fix"/);
+  run(`S.run.cur.enter = false`);
+  assert.equal(sec(), '<section class="ex">');
+});
+
 // Screenshots vom 3.12.: Perfekt ohne feste Zeitangabe, „under kvällens lopp“, „länge“ im trots att-Satz
 // Wortkästchen in der gegebenen Reihenfolge legen und prüfen
 const tiles = (it, words) => run(`(() => { DB = freshDB(); const w = ${JSON.stringify(words.split(' '))};

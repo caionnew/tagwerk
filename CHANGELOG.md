@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.126.0
+**Feinschliff der Oberfläche: Tinte beim Prüfen, Grafik zur Fehlerquote, Etiketten als Text, flache Auswahl auf „Heute“.** Aus der Durchsicht aller 66 Ansichten vom 3.12. (dunkel, 411 px, „Fortgeschritten“).
+- **Tinte beim Prüfen:** Direkt nach dem Prüfen färbt sich Falsches mit seinem Strich rot ein, dann zieht sich die Unterstreichung der Lösung von links nach rechts, auch bei richtig. Einmal, 0,2 s, ohne Bewegungseinstellung wie bisher. Der Strich selbst wird nicht gezogen: Gezeichnet hinge seine Höhe an der Schrift und säße bei Noto Serif womöglich neben der Wortmitte.
+- **Geschätzte Fehlerquote:** Ein beschriftetes Beispiel des Balkens (dein Schnitt, Schätzung, wahre Quote zu 50 % und zu 95 % im Bereich) steht vor dem Text; der Text in drei Absätzen statt einem Block, zwei Sätze übernimmt das Bild.
+- **Etiketten als eine Zeile Text (Variante A1):** „Geschichte · B2 · 10 Sätze“ bei Lesetexten, Reihen und Fundstück, „Computerstimme“ beim Nachsprechen; „Nur hören“ in der Sprachfarbe. Eine Pille heißt jetzt: antippbar. Der Schalter „Aussprachehilfen“ ist eine eigene Pille und mit 30 px Höhe leichter zu treffen (vorher 24 px).
+- **„Heute“ nach dem Tagwerk (Variante B1):** „Weiter üben“, „Weitere neue Sätze“ und „Post von …“ ohne eigenen Rahmen in der Karte, die Zeilen fluchten mit ihrem Text.
+- **Themen am Rundenende:** Der Name bricht um, statt neben vielen Punkten abgeschnitten zu werden („Wortstellung im Nebens…“). Die Punkte bleiben, sie zeigen die Reihenfolge von richtig und falsch.
+- **Zahlenfelder bei „Fortgeschritten“:** „t.ex. 47“ und „p. ej. 47“ statt „z. B. 47“, der letzte deutsche Rest in der Aufgabe.
+- **Tests:** Etiketten sind Text und kein Knopf trägt die Klasse; Themenname ohne Abschneiden; Platzhalter je Niveau und Sprache; Tinte nur in der ersten Ansicht nach dem Prüfen; Grafik und drei Absätze im Begriff.
+- Doku: ARCHITECTURE.md (Bewegung, Gestaltungssystem), CLAUDE.md (Pillen nur für Antippbares), IDEEN.md (geprüfte Varianten).
+
 ## 24.125.0
 **Prüfung im Schwedischen: Perfekt ohne feste Zeitangabe, „under kvällens lopp“, „länge“ im trots att-Satz.** Fälle aus den Screenshots vom 3.12.
 - **„Zum Glück hat niemand etwas gemerkt“:** „Som tur var har ingen märkt något“, die wörtliche Übersetzung, galt als falsch, mit der Begründung „„märkte“ statt „märkt““. Bei „Som tur var hade ingen märkt …“ war die Inversion richtig und „märkt“ auch; falsch ist „hade“ (hatte gemerkt). Jetzt gilt har märkt wie märkte, und bei hade heißt es „„har“ (hat, habe) statt „hade““.

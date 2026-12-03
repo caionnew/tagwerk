@@ -236,6 +236,8 @@ const UI_TL = {
     'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
     q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal` }
 };
+// „z. B.“ im Platzhalter der Zahlenfelder (seit 24.126.0). Nicht in UI_TL: Platzhalter lassen sich nicht nachschlagen, dort aber muss jedes Wort es.
+const EG_TL = { sv:'t.ex.', es:'p. ej.' };
 // Text (ohne HTML) und HTML mit lang-Angabe; c wie bei tlTask (Tipp auf die Anweisung: deutsch)
 const uiText = (de, lang, c) => (tlTask(c) && UI_TL[lang] && typeof UI_TL[lang][de] === 'string' ? UI_TL[lang][de] : de);
 const ui = (de, lang, c) => { const t = uiText(de, lang, c); return t === de ? esc(de) : `<span lang="${lang}">${esc(t)}</span>`; };

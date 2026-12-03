@@ -639,7 +639,7 @@ function viewShadow(){
   const head = `<div class="runbar"><button type="button" class="x xt" data-a="shquit">Beenden</button><div class="progress" aria-hidden="true">${sh.ids.map((_, i) => `<i class="seg${i < sh.idx ? ' s-done' : i === sh.idx ? ' s-cur' : ''}"></i>`).join('')}</div><span class="count">${sh.idx + 1}/${sh.ids.length}</span></div>`;
   const src = shNative(item) && navigator.onLine !== false ? 'Aufnahme von Tatoeba' : 'Computerstimme';
   return head + `<section class="ex shex">
-    <div class="shhead"><span class="tag">${src}</span><button type="button" class="tag shhint${hints ? ' on' : ''}" data-a="shhints" aria-pressed="${hints}">Aussprachehilfen</button></div>
+    <div class="shhead"><span class="tag">${src}</span><button type="button" class="shhint${hints ? ' on' : ''}" data-a="shhints" aria-pressed="${hints}">Aussprachehilfen</button></div>
     <p class="shs${hints ? ' hints' : ''}" lang="${lang}">${shSentenceHtml(item.target, lang, hints, sh.pron && !sh.pron.err ? sh.pron.hit : null)}</p>
     <p class="gloss">${esc(item.de)}</p>
     ${leg.length ? `<p class="shleg">${leg.map(x => `<span>${x}</span>`).join('')}</p>` : ''}

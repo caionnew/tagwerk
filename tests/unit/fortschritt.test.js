@@ -347,8 +347,14 @@ test('Sprach-Tab: Minuten der letzten 14 Tage wie im Überblick; Lernminuten erk
 
 test('Erklärung „Schätzung“: klar über Schnitt (90/60), Pfeile, Unterschied zu „Behalten“, Schnitt der Themen; kein „Fehlerquelle“ in den Texten', () => {
   const t = run(`TERMS.find(x => x.k === 'schaetzung').app[0]`);
-  assert.match(t, /Die Pfeile in der Themenliste vergleichen die letzten vier Wochen mit den vier davor, neu an jedem Montag; je kräftiger, desto sicherer\. Ohne Pfeil gibt es keinen klaren Unterschied\./);
-  assert.match(t, /„Klar über Schnitt“ heißt: mit mindestens 90 % Wahrscheinlichkeit über deinem Schnitt; die rote Hinterlegung bleibt, bis es unter 60 % fällt/);
+  assert.match(t, /Die Pfeile in der Themenliste vergleichen die letzten vier Wochen mit den vier davor, neu an jedem Montag; je kräftiger, desto sicherer, ohne Pfeil kein klarer Unterschied\./);
+  assert.match(t, /„Klar über Schnitt“ heißt: mit mindestens 90 % Wahrscheinlichkeit über deinem Schnitt\. Die rote Hinterlegung bleibt, bis es unter 60 % fällt/);
+  // Seit 24.126.0 liest ein beschriftetes Beispiel des Balkens den Bereich vor, der Text steht in drei Absätzen
+  const sheet = run(`termSheetHtml({ k:'schaetzung', lang:'sv' })`);
+  assert.match(sheet, /<svg class="estfig"[^>]*role="img"/);
+  for (const w of ['dein Schnitt', 'Schätzung', 'wahre Quote: zu 50 % hier', 'zu 95 % hier']) assert.ok(sheet.includes(`>${w}</text>`), w);
+  assert.equal((sheet.match(/<p class="pop-t">/g) || []).length, 3);
+  assert.doesNotMatch(run(`termSheetHtml({ k:'abrufbar', lang:'sv' })`), /estfig/);
   assert.match(t, /„Behalten“ zählt nur Wiederholungen/);
   assert.match(t, /jedes Thema zählt gleich, nicht jede Aufgabe/);
   const all = run(`JSON.stringify(TERMS)`);

@@ -33,6 +33,18 @@ test('„Ohne Ton“: diese Aufgabe als Lesevariante mit derselben Zahl, die fol
   app.run(`S.run.idx = 3; prepCur()`);
   assert.equal(run(`S.run.queue[3].data.mode`), 'hear');
 });
+// 24.126.0: bei „Fortgeschritten“ war „z. B.“ im Platzhalter der einzige deutsche Rest der Aufgabe
+test('Platzhalter der Zahlenfelder: „z. B.“ bis „Mittel“, bei „Fortgeschritten“ t.ex. und p. ej.', () => {
+  const ph = (niv, lang, idx = 0) => { app.run(`DB.settings.niveau = '${niv}'`); setup(false); app.run(`S.run.lang = '${lang}'; S.run.idx = ${idx}; prepCur()`);
+    return (run(`viewRun()`).match(/id="answer"[^>]*placeholder="([^"]*)"/) || [])[1]; };
+  try {
+    assert.equal(ph('mittel', 'sv'), 'z. B. 47');
+    assert.equal(ph('grund', 'es'), 'z. B. 47');
+    assert.equal(ph('fort', 'sv'), 't.ex. 47');
+    assert.equal(ph('fort', 'sv', 1), 't.ex. 7.45');
+    assert.equal(ph('fort', 'es'), 'p. ej. 47');
+  } finally { app.run(`DB.settings.niveau = 'mittel'`); }
+});
 test('„Ohne Ton“: kein Vorlesen der Lösung mehr in dieser Runde; der Knopf steht nur vor dem Prüfen da', () => {
   setup(true);
   app.run(`globalThis.__said = []; speechSynthesis.speak = u => __said.push(u.text); speechSynthesis.cancel = () => {};`);

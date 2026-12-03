@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.125.0
+**Prüfung im Schwedischen: Perfekt ohne feste Zeitangabe, „under kvällens lopp“, „länge“ im trots att-Satz.** Fälle aus den Screenshots vom 3.12.
+- **„Zum Glück hat niemand etwas gemerkt“:** „Som tur var har ingen märkt något“, die wörtliche Übersetzung, galt als falsch, mit der Begründung „„märkte“ statt „märkt““. Bei „Som tur var hade ingen märkt …“ war die Inversion richtig und „märkt“ auch; falsch ist „hade“ (hatte gemerkt). Jetzt gilt har märkt wie märkte, und bei hade heißt es „„har“ (hat, habe) statt „hade““.
+- **„Im Laufe des Abends“:** „under kvällens lopp“ gilt wie „under kvällens gång“, in der Lücke und beim Übersetzen; das Wörterbuch kennt es bei kvällens und lopp.
+- **Wortkästchen „Obwohl sie schon lange in Schweden wohnt …“:** „trots att hon länge har bott“ galt als falsch. Die Erklärung sprach nur von „pratar hon“ und „knappt“, auch wenn „länge“ der Fehler war; jetzt: „Im trots att-Satz steht „länge“ vor har (länge har bott) oder nach bott, nicht dazwischen.“
+- **Durchgesehen: alle 59 schwedischen Sätze,** deren deutscher Satz wie ein Perfekt aussieht und die keine Fassung mit har haben. Ohne feste Zeitangabe gilt jetzt auch das Perfekt, in 9 Sätzen: zwei Fliegen mit einer Klappe (Därmed har vi slagit …), die Gegend, in die sie gezogen sind, alles, worüber wir gestritten haben, die Oma mit dem Tablet, das Öl in der Werkstatt, das Kissen im Hotel, das Angebot, der Umzug wegen der Miete und der Satz vom Screenshot. Mit fester Zeitangabe (gestern, 2019, letztes Jahr, als Kind, wann?) oder im Präteritum erzählt bleibt nur das Präteritum richtig, darunter alle 16 Sätze im Thema Präteritum oder Perfekt.
+- **Wortkästchen mit Nebensatz vorn:** Auch der Hauptsatz vorn gilt („Hon pratar knappt svenska trots att …“), in den 5 Sätzen, in denen er fehlte. Im Spanischen nicht: Dort stünde das Pronomen vor seinem Bezugswort (Te lo dejo … si necesitas el coche).
+- **Erzeugte Fassungen:** 23 neue, alle gelesen.
+- **Tests:** die drei Fälle samt Rückmeldung (bei hade nicht mehr „statt „märkt““), Wortkästchen mit länge an jeder Stelle, Perfekt mit und ohne Zeitangabe, und dauerhaft: jeder schwedische Wortkästchen-Satz mit Nebensatz vorn hat eine Fassung mit Hauptsatz vorn.
+- Doku: CONTENT.md (Perfekt ohne Zeitangabe, Hauptsatz vorn), IDEEN.md.
+
 ## 24.124.0
 **Paket 9: neues Thema „Relativsätze“, je 48 Sätze (16 B1, 32 B2).** Schwedisch: som (als Objekt auch weggelassen), die Präposition am Ende (staden som hon bor i), vars, vilket für einen ganzen Satz, där, dit und då, det som, den som, vad som und vem som, varav, varpå. Spanisch: que, mit Präposition el que oder quien (para la que, con quien), lo que und lo cual, cuyo in der Form des Besessenen (cuya mujer), donde und adonde, el cual nach längeren Präpositionen (según el cual), quien und el que für „wer“.
 - **Auch richtig:** jedes andere passende Relativwort (que, en el que, el cual, donde; som mit Präposition am Ende, als Objekt ohne som) und übliche Varianten der Sätze. Alle 322 erzeugten Fassungen gelesen.

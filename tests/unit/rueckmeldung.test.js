@@ -217,3 +217,47 @@ test('„Ayer he visitado“: Thema Perfecto vs. Indefinido, die Erklärung nenn
   const t = text(answer(it, 'free', 'Ayer he visitado a mi abuela').fb);
   assert.match(t, /nicht he visitado/); assert.match(t, /Thema: Perfecto vs\. Indefinido/);
 });
+
+// Screenshots vom 3.12.: Perfekt ohne feste Zeitangabe, „under kvällens lopp“, „länge“ im trots att-Satz
+// Wortkästchen in der gegebenen Reihenfolge legen und prüfen
+const tiles = (it, words) => run(`(() => { DB = freshDB(); const w = ${JSON.stringify(words.split(' '))};
+  const ex = { type:'tiles', id:${JSON.stringify(it.id)}, pool:w.map((t, i) => ({ i, t })), picked:w.map((_, i) => i) };
+  S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
+  S.run.cur = { input:'', state:'answer' }; check(); return { result:S.run.cur.result, fb:feedbackHtml(S.run, ex, S.run.cur) }; })()`);
+
+test('„Zum Glück hat niemand etwas gemerkt“: har märkt gilt wie märkte; bei „hade“ nennt die Rückmeldung hade, nicht märkt', () => {
+  const it = item('sv', 'Som tur var märkte ingen något.');
+  for (const v of ['Som tur var har ingen märkt någonting', 'Som tur var har ingen märkt något', 'Lyckligtvis har ingen märkt något', 'Ingen har märkt något, som tur var']) assert.equal(answer(it, 'free', v).result, 'ok', v);
+  // „hade märkt“ ist Plusquamperfekt (hatte gemerkt): falsch, aber wegen hade. Bis 24.124 hieß es „„märkte“ statt „märkt““.
+  const a = answer(it, 'free', 'Som tur var hade ingen märkt någonting');
+  assert.equal(a.result, 'bad'); assert.equal(a.best, 'Som tur var har ingen märkt någonting.');
+  assert.match(text(a.fb), /„har“ \([^)]*\) statt „hade“/); assert.doesNotMatch(text(a.fb), /statt „märkt“/);
+});
+
+test('Lücke „Im Laufe des Abends“: under kvällens lopp gilt wie under kvällens gång', () => {
+  const it = item('sv', 'Under kvällens gång blev stämningen bättre.');
+  for (const v of ['under kvällens lopp', 'Under kvällens lopp']) assert.equal(answer(it, 'cloze', v).result, 'ok', v);
+  assert.equal(answer(it, 'free', 'Stämningen blev bättre under kvällens lopp').result, 'ok');
+  assert.equal(answer(it, 'cloze', 'under kvällens tid').result, 'bad');
+});
+
+test('Wortkästchen „Obwohl sie schon lange …“: länge vor har oder nach bott gilt, dazwischen nicht, und die Erklärung sagt das', () => {
+  const it = item('sv', 'Trots att hon har bott i Sverige länge pratar hon knappt svenska.');
+  for (const w of ['trots att hon länge har bott i Sverige pratar hon knappt svenska', 'trots att hon har bott länge i Sverige pratar hon knappt svenska',
+    'trots att hon har bott i Sverige länge pratar hon knappt svenska']) assert.equal(tiles(it, w).result, 'ok', w);
+  const a = tiles(it, 'trots att hon har länge bott i Sverige pratar hon knappt svenska');
+  assert.equal(a.result, 'bad');
+  assert.match(text(a.fb), /„länge“ vor har \(länge har bott\) oder nach bott/);
+});
+
+test('Deutsches Perfekt ohne feste Zeitangabe: auch das schwedische Perfekt; mit Zeitangabe nur das Präteritum', () => {
+  const ok = [['Då slog vi två flugor i en smäll.', 'Därmed har vi slagit två flugor i en smäll'], ['Trakten dit de flyttade är känd för sina fjällsjöar.', 'Trakten dit de har flyttat är känd för sina fjällsjöar'],
+    ['Allt som vi bråkade om verkar löjligt i dag.', 'Allt vi har grälat om känns löjligt i dag'], ['Min farmor lärde sig att hantera surfplattan på bara tre veckor.', 'Min mormor har lärt sig hantera surfplattan på bara tre veckor'],
+    ['På verkstaden bytte de olja.', 'På verkstaden har de bytt oljan'], ['På hotellet bad jag om en extra kudde.', 'Jag har bett om en extra kudde på hotellet'],
+    ['Hon tog emot erbjudandet utan att tänka efter särskilt länge.', 'Hon har tackat ja till erbjudandet utan att fundera särskilt länge'],
+    ['Vi flyttade eftersom vi inte längre kunde betala hyran.', 'Vi har flyttat för att vi inte kunde betala hyran längre']];
+  for (const [t, v] of ok) assert.equal(answer(item('sv', t), 'free', v).result, 'ok', v);
+  const bad = [['Igår träffade jag en gammal vän.', 'Igår har jag träffat en gammal vän'], ['Vi träffades 2019.', 'Vi har träffats 2019'],
+    ['I slutet av filmen grät nästan alla i salongen.', 'I slutet av filmen har nästan alla gråtit i salongen']];
+  for (const [t, v] of bad) assert.equal(answer(item('sv', t), 'free', v).result, 'bad', v);
+});

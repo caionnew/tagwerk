@@ -858,7 +858,7 @@ klaga|klaga|sich beschweren, klagen
 nuförtiden|nuförtiden|heutzutage
 tillbaka|tillbaka|zurück
 under|under|unter; während
-kvällens|kväll|des Abends (Genitiv); under kvällens gång = im Laufe des Abends
+kvällens|kväll|des Abends (Genitiv); under kvällens gång, under kvällens lopp = im Laufe des Abends
 stämningen|stämning|die Stimmung
 fullt|full|voll; fullt upp = viel zu tun
 några|någon|einige, ein paar
@@ -2331,7 +2331,7 @@ startlinje||Startlinie (en-Wort)
 praktiska|praktisk|praktisch (Plural und bestimmte Form)
 praktisk||praktisch
 loppet|lopp|das Rennen
-lopp||Rennen, Lauf (ett-Wort)
+lopp||Rennen, Lauf (ett-Wort); under kvällens lopp = im Laufe des Abends
 motsatt||entgegengesetzt
 håll||Richtung (ett-Wort); halt! (Imperativ von hålla); håll för näsan! = halt dir die Nase zu!
 äldsta|gammal|älteste (Superlativ)

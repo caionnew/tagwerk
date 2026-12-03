@@ -2,6 +2,7 @@
 Hon är ledsen för att hennes pojkvän inte har ringt till henne.
 # sv bisats | Fast han jobbar mycket har han aldrig stress.
 Trots att han arbetar mycket har han aldrig stress.
+Han har aldrig stress fast han arbetar mycket.
 # sv bisats | Säg till om du inte orkar mer.
 Säg till när du inte orkar längre.
 # sv bisats | Fast vi inte hade setts på länge kände jag igen henne direkt.
@@ -11,6 +12,8 @@ Trots att vi inte hade setts på länge kände jag genast igen henne.
 Trots att vi inte hade setts på länge kände jag direkt igen henne.
 Fast vi inte hade träffats på länge kände jag genast igen henne.
 Fast vi inte hade träffats på länge kände jag direkt igen henne.
+Jag kände igen henne direkt fast vi inte hade träffats på länge.
+Jag kände direkt igen henne fast vi inte hade träffats på länge.
 # sv bisats | Jag hade kommit om jag hade vetat att du inte var ensam.
 Jag skulle ha kommit om jag hade vetat att du inte är ensam.
 # sv bisats | Det är inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.
@@ -23,6 +26,9 @@ Jag begriper inte varför han aldrig bad om ursäkt.
 Det är märkligt att hon inte ens har frågat.
 # sv bisats | Jag undrar om han verkligen har förstått vad det handlar om.
 Jag undrar om han verkligen förstod vad det gäller.
+# sv bisats | Vi flyttade eftersom vi inte längre kunde betala hyran.
+Vi har flyttat eftersom vi inte kunde betala hyran längre.
+Vi har flyttat för att vi inte kunde betala hyran längre.
 # sv bisats | Det är ett problem som man sällan pratar om.
 Det är ett problem man sällan talar om.
 # sv bisats | Han säger att han egentligen inte har lust, men att han följer med ändå.
@@ -32,10 +38,13 @@ Jag är glad över att vi äntligen har pratat ut med varandra.
 # sv bisats | Trots att hon har bott i Sverige länge pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon nästan ingen svenska.
+Fast hon länge har bott i Sverige pratar hon knappt svenska.
+Fast hon länge har bott i Sverige pratar hon nästan ingen svenska.
 Fast hon har bott i Sverige länge talar hon knappt svenska.
 Fast hon har bott i Sverige länge talar hon nästan ingen svenska.
 Fast hon har bott i Sverige länge pratar hon nästan ingen svenska.
 Trots att hon har bott länge i Sverige pratar hon nästan ingen svenska.
+Trots att hon länge har bott i Sverige pratar hon nästan ingen svenska.
 Trots att hon har bott i Sverige länge talar hon nästan ingen svenska.
 # sv bisats | Säg till om du ändå inte kan komma.
 Säg till ifall du inte kan komma ändå.
@@ -394,6 +403,10 @@ Försäkringskassan har ännu inte betalat sjukpenningen.
 # sv partikel | Hon tog emot erbjudandet utan att tänka efter särskilt länge.
 Hon tackade ja till erbjudandet utan att fundera särskilt länge.
 Hon tackade ja till erbjudandet utan att tänka efter så länge.
+Hon har tagit emot erbjudandet utan att fundera särskilt länge.
+Hon har tackat ja till erbjudandet utan att fundera särskilt länge.
+Hon har tagit emot erbjudandet utan att tänka efter så länge.
+Hon har tackat ja till erbjudandet utan att tänka efter så länge.
 # sv partikel | Vi fick skjuta upp resan eftersom min dotter hade fått feber.
 Eftersom min dotter fick feber fick vi skjuta upp resan.
 Eftersom dottern hade fått feber fick vi skjuta upp resan.
@@ -496,6 +509,8 @@ Biblioteket är stängt under jul och nyår.
 Vi bor på landsbygden, men min man arbetar i staden.
 # sv tid | Min farmor lärde sig att hantera surfplattan på bara tre veckor.
 Min mormor lärde sig hantera surfplattan på bara tre veckor.
+Min farmor har lärt sig hantera surfplattan på bara tre veckor.
+Min mormor har lärt sig hantera surfplattan på bara tre veckor.
 # sv framtid | Det kan inte stämma, jag såg det ju själv.
 Det kan inte vara sant, jag har ju sett det själv.
 Det kan inte vara sant, jag såg det själv.
@@ -635,6 +650,8 @@ Skulderna var ett ämne man aldrig talade om i familjen.
 # sv relativ | Barn vars föräldrar har separerat behöver framför allt stabilitet.
 Barn vars föräldrar har skilt sig behöver framför allt trygghet.
 Barn vars föräldrar har gått isär behöver framför allt trygghet.
+# sv relativ | Trakten dit de flyttade är känd för sina fjällsjöar.
+Området dit de har flyttat är känt för sina fjällsjöar.
 # sv relativ | Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.
 Kirurgen patienten har att tacka för sitt liv har gått i pension.
 Kirurgen patienten har att tacka för sitt liv är nu pensionär.
@@ -695,7 +712,12 @@ Konserten som orkestern hade övat på i månader ställdes in på grund av ett 
 Allt vi grälade om verkar löjligt i dag.
 Allt vi grälade om känns löjligt i dag.
 Allt vi bråkade om känns löjligt i dag.
+Allt vi har bråkat om känns löjligt i dag.
+Allt vi har grälat om känns löjligt i dag.
+Allt vi har grälat om verkar löjligt i dag.
 Allt som vi grälade om känns löjligt i dag.
+Allt som vi har bråkat om känns löjligt i dag.
+Allt som vi har grälat om känns löjligt i dag.
 # sv relativ | Tunneln vars bygge tog tolv år och kostade miljarder invigs äntligen i morgon.
 Tunneln vars byggande tog tolv år och kostade miljarder invigs till slut i morgon.
 Tunneln vars bygge pågick i tolv år och kostade miljarder invigs till slut i morgon.
@@ -857,6 +879,8 @@ Räntorna har stigit.
 # sv falska | Jag kommer kanske lite senare, ifall tåget är försenat.
 Jag kanske kommer lite senare om tåget är försenat.
 Jag kommer möjligen lite senare om tåget är försenat.
+# sv falska | På hotellet bad jag om en extra kudde.
+På hotellet har jag bett om en kudde till.
 # sv falska | Enligt min åsikt borde man ha agerat tidigare.
 Enligt min mening borde man ha handlat tidigare.
 Jag tycker att man borde ha handlat tidigare.

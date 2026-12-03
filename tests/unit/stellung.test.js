@@ -45,3 +45,13 @@ test('Spanisch: Subjektpronomen am Anfang zählt nicht, aber nicht „tu“ (Pos
   assert.equal(r('Que tú, no lo haría', 'Yo que tú, no lo haría.'), 'bad');
   assert.equal(r('En tu lugar no lo haría', 'Yo en tu lugar no lo haría.'), 'ok');
 });
+// 24.125.0 (Screenshot vom 3.12.): Wortkästchen haben kein „Meine ist auch richtig“, also gehört jede richtige Reihenfolge in die
+// Alternativen. Steht der Nebensatz vorn, gilt auch der Hauptsatz vorn (Hon pratar knappt svenska trots att …). Nur Schwedisch: Im
+// Spanischen stünde das Pronomen dann vor seinem Bezugswort (Te lo dejo … si necesitas el coche).
+test('Schwedische Wortkästchen mit Nebensatz vorn: auch die Fassung mit Hauptsatz vorn gilt', () => {
+  const SUB = /^(Trots att|Fast|Eftersom|Även om|När|Om|Medan|Innan|Sedan|Efter att|Ifall|Så fort|Så snart|Tills)\s/;
+  const miss = BANK.sv.filter(it => it.kind === 'order' && SUB.test(it.target) && !it.alts.some(a => !SUB.test(a))).map(it => it.target);
+  assert.equal(miss.length, 0, miss.join('\n'));
+  assert.equal(res('sv', 'Om jag inte har lust stannar jag hemma.', 'Jag stannar hemma om jag inte har lust'), 'ok');
+  assert.equal(res('sv', 'Om jag inte har lust stannar jag hemma.', 'Jag stannar hemma om jag har inte lust'), 'bad');
+});

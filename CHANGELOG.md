@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.127.0
+**Wiederholungen und neue Sätze: eine Woche zurück und eine voraus.** Statt „Wiederholungen der nächsten Tage“ im Sprach-Tab eine Säulenreihe mit 14 Tagen.
+- **Links geübt, rechts geplant,** getrennt durch eine gestrichelte Linie; heute steht links, wenn das Tagwerk erledigt ist, sonst rechts. Gestapelt von unten: wiederholt, davon vergessen (rot, nur links), neu (Umriss), wartet (blass, nur rechts); die Obergrenze gestrichelt, nur rechts und nur, wenn etwas wartet.
+- **Neue Sätze jetzt in beiden Hälften:** links aus dem Tageslog, rechts aus der Vorschau, die dafür die neuen Sätze je Tag mitzählt (am ersten Tag genau, danach Erwartungswert). Bremst der Rückstand die neuen Sätze, sieht man es an den Säulen.
+- **Zahl über der Säule:** die Sätze des Tages, wiederholt und neu; darüber blass „+N“ die Wartenden.
+- **Antippen** zeigt den Tag in Zahlen, etwa „Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze“ oder „Freitag: etwa 20 Wiederholungen, 8 warten“; ein zweiter Tipp schließt. Säulen wie bei den Lernminuten.
+- **Tests:** beide Hälften, Trennlinie, Obergrenze nur rechts, Zahlen, Text beim Antippen, heute erledigt; im Browser 14 Säulen ohne Überlauf, Antippen ohne Springen der Seite. Sichtprüfung mit zwei neuen Ansichten.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.126.1
 **„Gerade keine neuen Sätze“ nur, wenn keine mehr da sind; drei spanische Übersetzungen; fehlendes Wort benannt.** Fälle aus den Screenshots vom 3.12. abends.
 - **Heute:** „Gerade keine neuen Sätze, neue kommen, sobald du online bist“ stand da, sobald der Rückstand die neuen Sätze bremste (seit 24.110.0: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger), auch mit Hunderten offener Sätze und online; ohne Nachschub hieß es ebenso falsch „Alle Sätze sind eingeführt“. Beides jetzt nur, wenn kein Satz mehr offen ist; beim Rückstand steht nichts da.

@@ -280,35 +280,60 @@ test('Vorschau: neue Sätze kommen wieder, auch wenn heute nichts fällig ist; f
   setup(d); fresh();
   assert.ok(run(`reviewPlan('es', today(), 7)`).every(p => !p.n && !p.wait));
 });
-test('Vorschau in Fortschritt: kräftig, was kommt, blass, was wartet, Obergrenze gestrichelt nur, wenn etwas wartet', () => {
+// 24.127.0: eine Säulenreihe, links die letzten sieben Tage aus dem Tageslog, rechts die Vorschau; neue Sätze in beiden Hälften
+test('Wiederholungen und neue Sätze: links geübt (gewusst, vergessen, neu), rechts geplant (wiederholt, neu, wartet), Obergrenze nur rechts', () => {
   setup(mixDB(T)); fresh();
-  let fc = run(`forecast('es')`), h = run(`forecastHtml(forecast('es'))`);
+  const y = ds(1), y2 = ds(2);
+  run(`DB.log['${y}'] = { es:{ n:30, ok:24, fresh:4, rev:18, revOk:15 } }; DB.log['${y2}'] = { es:{ n:6, ok:6, fresh:2, rev:0, revOk:0 } }; S.fcDay = null`);
+  let fc = run(`forecast('es')`);
   assert.equal(fc[0].label, 'heute'); assert.equal(fc[1].label, 'morgen');
-  assert.deepEqual(fc.map(f => [f.n, f.wait]), run(`reviewPlan('es', today(), 7).map(p => [p.n, p.wait])`));
-  assert.equal((h.match(/class="fccap"/g) || []).length, 7);
-  assert.equal((h.match(/class="fcw"/g) || []).length, fc.filter(f => f.wait).length);
-  assert.match(h, /aria-label="Heute: 15 Wiederholungen, 11 warten"/);
-  assert.equal((h.match(/role="listitem" aria-label="(Heute|Morgen|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag): \d+ Wiederholungen?(, \d+ (wartet|warten))?"/g) || []).length, 7);
-  // Die Skala reicht höchstens bis zur dreifachen Obergrenze; die Linie sitzt bei 20 von höchstens 60
+  assert.deepEqual(fc.map(f => [f.n, f.wait, f.fresh]), run(`reviewPlan('es', today(), 7).map(p => [p.n, p.wait, p.fresh])`));
+  const past = run(`pastDays('es', today())`);
+  assert.deepEqual(past.map(p => p.ds), [7, 6, 5, 4, 3, 2, 1].map(ds));
+  assert.deepEqual(past[6], { ds:y, past:true, rev:18, bad:3, fresh:4 });
+  let h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
+  // 14 Säulen, die Trennlinie vor der ersten geplanten (heute, noch nicht geübt)
+  assert.equal((h.match(/data-a="fcpick"/g) || []).length, 14);
+  assert.match(h, new RegExp(`class="mc now f0" data-a="fcpick" data-k="${T}"`));
+  // Geübt: Zahl = wiederholt und neu; gestapelt gewusst, vergessen, neu; Text beim Antippen
+  assert.match(h, /aria-label="Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze"><span class="mcx"><\/span><span class="mcv">22<\/span>/);
+  assert.match(h, /aria-label="[^"]*: 2 neue Sätze"/, 'nur neue: keine „0 Wiederholungen“');
+  assert.match(h, /aria-label="[^"]*: nicht geübt"/);
+  // Geplant: heute genau (ohne „etwa“), 11 warten; die Obergrenze nur in den sieben geplanten Säulen
+  assert.match(h, /aria-label="Heute: 15 Wiederholungen, 11 warten"><span class="mcx">\+11<\/span><span class="mcv">15<\/span>/);
+  assert.equal((h.match(/class="mccap"/g) || []).length, 7);
+  assert.equal((h.match(/class="k-wait"/g) || []).length, fc.filter(f => f.wait).length);
+  assert.ok(fc.slice(1).every(f => !f.n || h.includes(`aria-label="${run(`fcDayText(${JSON.stringify(f)}, false)`)}"`)));
+  assert.match(run(`fcDayText(${JSON.stringify(fc[1])}, false)`), /^Morgen: (etwa \d+ Wiederholungen?|\d+ (wartet|warten)|etwa \d+ neue)/);
+  // Legende nennt, was vorkommt
+  assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon vergessen<\/span><span><i class="sq k-new"><\/i>neu<\/span><span><i class="sq k-wait"><\/i>wartet<\/span><span><i class="k-cap"><\/i>Obergrenze/);
+  // Skala: höchstens die dreifache Obergrenze, die Linie bei 20
   assert.ok([...h.matchAll(/height:([\d.]+)%/g)].every(m => +m[1] <= 100));
-  const top = Math.max(20, Math.min(60, Math.max(...fc.map(f => f.n + f.wait))));
-  assert.ok(h.includes(`class="fccap" style="bottom:${(20 / top * 100).toFixed(1)}%"`));
-  // Heute erledigt: ab morgen
+  const top = Math.max(20, Math.min(60, Math.max(...fc.map(f => f.n + f.wait + f.fresh), 22)));
+  assert.ok(h.includes(`class="mccap" style="bottom:${(20 / top * 100).toFixed(1)}%"`));
+  // Antippen zeigt den Tag in Zahlen, ein zweiter Tipp schließt
+  run(`S.fcDay = '${y}'`);
+  h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
+  assert.match(h, /<p class="legend fcsel" aria-live="polite">Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze\.<\/p>/);
+  assert.match(h, new RegExp(`class="mc sel" data-a="fcpick" data-k="${y}" aria-pressed="true"`));
+  run(`S.fcDay = null`);
+  // Heute erledigt: geplant ab morgen, heute gehört zu den geübten
   run(`DB.doneLang = { [today()]: { es:true } }`); fresh();
   fc = run(`forecast('es')`);
   assert.equal(fc[0].label, 'morgen'); assert.equal(fc[0].ds, run(`addDays(today(), 1)`));
+  assert.equal(run(`pastDays('es', forecast('es')[0].ds)`)[6].ds, T);
   // Nichts wartet: keine Obergrenze
   const d = mixDB(ds(-3));
   Object.keys(d.st).slice(0, 4).forEach(id => { d.st[id].due = T; });
   Object.keys(d.st).slice(4).forEach(id => { d.st[id].due = ds(-30); });
   setup(d); fresh();
-  h = run(`forecastHtml(forecast('es'))`);
-  assert.doesNotMatch(h, /fccap|fcw/);
-  assert.match(h, /aria-label="Heute: 4 Wiederholungen"/);
-  // Alles gesehen, nichts fällig: ein Satz statt Säulen
+  h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
+  assert.doesNotMatch(h, /mccap|k-wait|class="mcx"/);
+  assert.match(h, /aria-label="Heute: 4 Wiederholungen(; \d+ neue Sätze?)?"/);
+  // Nichts geübt und nichts fällig: ein Satz statt Säulen
   const e = blank(); BANK.es.forEach(i => { e.st[i.id] = { s:60, d:5, ivl:60, last:ds(10), due:ds(-50), reps:4, ok:4, bad:0, alts:[] }; });
   setup(e); fresh();
-  assert.equal(run(`forecastHtml(forecast('es'))`), '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>');
+  assert.equal(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>');
 });
 test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen bringt, nicht alles, was fällig ist', () => {
   setup(mixDB(ds(-1)));

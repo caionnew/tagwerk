@@ -693,7 +693,7 @@ function reviewPlan(lang, from, days){
   if (planMemo[lang] && planMemo[lang].sig === sig) return planMemo[lang].v.map(x => Object.assign({}, x));
   // Tagesnummern ab from (negativ: vorher); FSRS.step rechnet ohne Kalender
   const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from) }; });
-  const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0]), topicOf = x => x.k;
+  const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0, 0]), topicOf = x => x.k;
   const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last); x.s = y.s; x.d = y.d; x.last = d; x.due = d + FSRS.interval(y.s); return x; };
   for (let r = 0; r < PLAN_SIMS; r++) {
     const pool = base.map(x => Object.assign({}, x));
@@ -702,12 +702,13 @@ function reviewPlan(lang, from, days){
       const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf, x => d - x.due);
       sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
       pick.forEach(x => review(x, rnd() < (x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d));
-      const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn;
+      const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn; sum[d][2] += nn;
       for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null }, rnd() < pNew ? 3 : 1, d));
     }
   }
   const dates = Array.from({ length:days }, (_, d) => addDays(from, d));
-  const v = sum.map(([n, w], d) => ({ ds:dates[d], n:Math.round(n / PLAN_SIMS), wait:Math.round(w / PLAN_SIMS), max }));
+  // fresh (seit 24.127.0): neue Sätze des Tagwerks; am ersten Tag genau, danach Erwartungswert (sie hängen am Rückstand)
+  const v = sum.map(([n, w, f], d) => ({ ds:dates[d], n:Math.round(n / PLAN_SIMS), wait:Math.round(w / PLAN_SIMS), fresh:Math.round(f / PLAN_SIMS), max }));
   planMemo[lang] = { sig, v };
   return v.map(x => Object.assign({}, x));
 }

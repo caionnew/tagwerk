@@ -316,7 +316,7 @@ document.addEventListener('click', e => {
     case 'genuspick': choose(b.dataset.v); break;
     case 'tplay': { const ex = r && r.queue[r.idx]; if (ex && ex.data) speak(ex.data.say, r.lang, Number(b.dataset.rate)); break; }
     case 'tquiet': if (r) { goQuiet(r); S.focus = true; render(); } break;
-    case 'ptab': { const t = b.dataset.t; S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; render(); window.scrollTo(0, 0); break; }
+    case 'ptab': { const t = b.dataset.t; S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; S.fcDay = null; render(); window.scrollTo(0, 0); break; }
     case 'term': S.pop = { type:'term', k:b.dataset.k, lang:(S.view === 'run' && S.run && S.run.lang) || S.lang }; renderPopup(); break;
     case 'topic': openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); break;
     case 'toptab': if (S.pop && S.pop.type === 'topic') { S.pop.tab = b.dataset.t; renderPopup(); } break;
@@ -407,6 +407,7 @@ document.addEventListener('click', e => {
     }
     case 'autoplay': DB.settings.autoplay = !DB.settings.autoplay; save(); render(); break;
     case 'calday': { const was = S.calDay; S.calDay = was === b.dataset.d ? null : b.dataset.d; render(); dayAnim(S.calDay, 'cal', !!was); cardIntoView(S.calDay, 'cal'); break; }
+    case 'fcpick': { S.fcDay = S.fcDay === b.dataset.k ? null : b.dataset.k; render(); break; }
     case 'mpick': { const was = S.minDay; S.minDay = was === b.dataset.k ? null : b.dataset.k; render(); dayAnim(S.minDay, 'mins', !!was); cardIntoView(S.minDay, 'mins'); break; }
     case 'toSettings': case 'settings': S.notice = null; S.settingsFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'home'; goView('settings'); break;
     case 'colall': S.colAll = !S.colAll; render(); break;

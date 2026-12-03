@@ -136,3 +136,33 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich; „Thema üb
   await page.click('.pop [data-a=popclose] >> nth=-1');
   await expect(page.locator('.grp-lead', { hasText:'Der Balken zeigt' })).toHaveCount(0);
 });
+
+// 24.127.0: Wiederholungen und neue Sätze, links die letzten sieben Tage, rechts die Vorschau; Antippen zeigt den Tag in Zahlen
+test('Wiederholungen und neue Sätze: 14 Säulen ohne Überlauf, Trennlinie vor der Vorschau, Antippen zeigt den Tag, zweiter Tipp schließt', async ({ page }) => {
+  await seed(page, richDB('sv'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=progress]');
+  await page.click('[data-a=ptab][data-t=sv]');
+  const chart = page.locator('.fchart');
+  await expect(chart.locator('.mc')).toHaveCount(14);
+  await expect(chart.locator('.mc.f0')).toHaveCount(1);
+  expect(await chart.evaluate(e => e.scrollWidth <= e.clientWidth + 0.5)).toBe(true);
+  // Die Trennlinie liegt zwischen der siebten und der achten Säule
+  const [l7, f0, r6] = await chart.evaluate(e => { const c = [...e.querySelectorAll('.mc')]; return [c[7].getBoundingClientRect().left, c.indexOf(e.querySelector('.mc.f0')), c[6].getBoundingClientRect().right]; });
+  expect(f0).toBe(7); expect(l7).toBeGreaterThan(r6);
+  const day = chart.locator('.mc').nth(3);
+  await day.scrollIntoViewIfNeeded();
+  const y0 = await page.evaluate(() => window.scrollY);
+  await day.click();
+  // Die Seite bleibt stehen (neu gezeichnet wird alles)
+  expect(Math.abs(await page.evaluate(() => window.scrollY) - y0)).toBeLessThan(2);
+  await expect(page.locator('.fcsel')).toHaveText(await day.getAttribute('aria-label') + '.');
+  await expect(day).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.fchart .mc').nth(3).click();
+  await expect(page.locator('.fcsel')).toHaveCount(0);
+  // Anderer Reiter setzt die Auswahl zurück
+  await page.locator('.fchart .mc').nth(10).click();
+  await expect(page.locator('.fcsel')).toHaveCount(1);
+  await page.click('[data-a=ptab][data-t=es]');
+  await expect(page.locator('.fcsel')).toHaveCount(0);
+});

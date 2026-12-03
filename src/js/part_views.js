@@ -1147,18 +1147,43 @@ function minutesHtml(){
     ${sel ? dayCard(sel) : none ? '<p class="legend mhint">In den letzten 14 Tagen nicht geübt.</p>' : ''}
   </div>`;
 }
-// Säulen der nächsten sieben Tagwerke: kräftig, was drankommt, blass darüber, was noch wartet; die Zahlen darüber in derselben
-// Reihenfolge (blass „+25“ über der kräftigen 20). Gestrichelt die Obergrenze der Wiederholungen je Tagwerk, nur wenn etwas
-// wartet. Skala bis höchstens zur dreifachen Obergrenze, darüber abgeschnitten; die Zahl der Wartenden steht ja da.
-function forecastHtml(fc){
-  if (fc.every(f => !f.n && !f.wait)) return '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>';
-  const max = fc[0].max, waits = fc.some(f => f.wait), top = Math.max(1, waits ? max : 0, Math.min(3 * max, Math.max(...fc.map(f => f.n + f.wait))));
-  const h = v => `${(Math.min(v, top) / top * 100).toFixed(1)}%`;
-  return `<div class="chart"><div class="fc" role="list">${fc.map(f => {
-    const wait = Math.min(f.wait, top - f.n);
-    const aria = `${f.long}: ${f.n === 1 ? '1 Wiederholung' : `${f.n} Wiederholungen`}${f.wait ? `, ${f.wait} ${f.wait === 1 ? 'wartet' : 'warten'}` : ''}`;
-    return `<div class="fcd" role="listitem" aria-label="${aria}">${waits ? `<span class="fcx" aria-hidden="true">${f.wait ? `+${f.wait}` : ''}</span>` : ''}<span class="fcn" aria-hidden="true">${f.n}</span><span class="fcb" aria-hidden="true">${waits ? `<i class="fccap" style="bottom:${h(max)}"></i>` : ''}${wait > 0 ? `<span class="fcw" style="height:${h(wait)}"></span>` : ''}${f.n ? `<span class="fcv" style="height:${h(f.n)}"></span>` : ''}</span><span class="fcl" aria-hidden="true">${f.label}</span></div>`;
-  }).join('')}</div></div>`;
+// Wiederholungen und neue Sätze je Tag (seit 24.127.0; davor nur die nächsten sieben Tage): links die letzten sieben Tage aus dem
+// Tageslog (rev: fällige Sätze beim ersten Versuch, revOk: davon gewusst, fresh: neue), rechts die sieben der Vorschau
+// (reviewPlan: n kommt dran, wait wartet, fresh neu). Gestapelt von unten: wiederholt, davon vergessen (rot, nur geübt), neu
+// (Umriss), wartet (blass). Die Zahl darüber zählt die Sätze des Tages (wiederholt und neu), blass „+25“ darüber die
+// Wartenden. Gestrichelt die Obergrenze, nur in der Vorschau und nur, wenn etwas wartet. Skala höchstens bis zur dreifachen
+// Obergrenze. Antippen zeigt den Tag in Zahlen; wie bei den Lernminuten, ein zweiter Tipp schließt.
+function pastDays(lang, from){
+  return Array.from({ length:7 }, (_, k) => { const ds = addDays(from, k - 7), x = dayLog(ds, lang);
+    return { ds, past:true, rev:x.rev || 0, bad:Math.max(0, (x.rev || 0) - (x.revOk || 0)), fresh:x.fresh || 0 }; });
+}
+const fcDayName = (ds, cap) => { const t = today(), k = dayDiff(ds, t), w = k === 0 ? 'heute' : k === 1 ? 'morgen' : k === -1 ? 'gestern' : '';
+  return w ? (cap ? w[0].toUpperCase() + w.slice(1) : w) : Math.abs(k) < 7 && k > 0 ? WDAYS_FULL[dateOf(ds).getDay()] : fmtDayLong(ds); };
+function fcDayText(f, first){
+  const rev = f.past ? f.rev : f.n, parts = [];
+  if (rev) parts.push(`${first || f.past ? '' : 'etwa '}${plural(rev, 'Wiederholung', 'Wiederholungen')}${f.bad ? `, davon ${f.bad} vergessen` : ''}${f.wait ? `, ${f.wait} ${f.wait === 1 ? 'wartet' : 'warten'}` : ''}`);
+  else if (f.wait) parts.push(`${f.wait} ${f.wait === 1 ? 'wartet' : 'warten'}`);
+  if (f.fresh) parts.push(`${!parts.length && !first && !f.past ? 'etwa ' : ''}${plural(f.fresh, 'neuer Satz', 'neue Sätze')}`);
+  return `${fcDayName(f.ds, true)}: ${parts.length ? parts.join('; ') : f.past ? 'nicht geübt' : 'nichts fällig'}`;
+}
+function forecastHtml(fc, past){
+  past = past || [];
+  const cols = past.concat(fc), t = today();
+  if (cols.every(f => !(f.n || f.rev || f.wait || f.fresh))) return '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>';
+  const max = fc[0].max, waits = fc.some(f => f.wait), sum = f => (f.past ? f.rev : f.n) + f.fresh;
+  const top = Math.max(1, waits ? max : 0, Math.min(3 * max, Math.max(...cols.map(f => sum(f) + (f.wait || 0)))));
+  const h = v => `${(Math.min(v, top) / top * 100).toFixed(1)}%`, sel = S.fcDay && cols.some(f => f.ds === S.fcDay) ? S.fcDay : null;
+  const html = cols.map((f, i) => {
+    const fut = !f.past, ok = fut ? f.n : f.rev - f.bad, wait = fut ? Math.min(f.wait, Math.max(0, top - sum(f))) : 0;
+    const seg = (cls, v) => (v > 0 ? `<i class="${cls}" style="height:${h(v)}"></i>` : '');
+    const bar = `${fut && waits ? `<i class="mccap" style="bottom:${h(max)}"></i>` : ''}${seg('k-wait', wait)}${seg('k-new', f.fresh)}${seg('k-bad', f.bad || 0)}${seg('k-rev', ok)}`;
+    const cls = `mc${f.ds === sel ? ' sel' : ''}${f.ds === t ? ' now' : ''}${i === past.length && past.length ? ' f0' : ''}`;
+    return `<button type="button" class="${cls}" data-a="fcpick" data-k="${f.ds}" aria-pressed="${f.ds === sel}" aria-label="${esc(fcDayText(f, f === fc[0]))}">${waits ? `<span class="mcx">${fut && f.wait ? `+${f.wait}` : ''}</span>` : ''}<span class="mcv">${sum(f) || ''}</span><span class="mcb fcb">${bar}</span><span class="mcl">${WDAYS[dateOf(f.ds).getDay()]}</span></button>`;
+  }).join('');
+  const anyBad = past.some(f => f.bad), anyNew = cols.some(f => f.fresh);
+  const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon vergessen</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${waits ? '<span><i class="sq k-wait"></i>wartet</span><span><i class="k-cap"></i>Obergrenze</span>' : ''}</p>`;
+  const pick = sel ? cols.find(f => f.ds === sel) : null;
+  return `<div class="chart"><div class="mchart fchart" role="group" aria-label="Wiederholungen und neue Sätze, letzte und nächste sieben Tage">${html}</div>${key}${pick ? `<p class="legend fcsel" aria-live="polite">${esc(fcDayText(pick, pick === fc[0]))}.</p>` : ''}</div>`;
 }
 // Die nächsten sieben Tagwerke (reviewPlan): ab heute, ist das heutige erledigt, ab morgen. n kommt dran, wait wartet.
 function forecast(lang){
@@ -1257,8 +1282,9 @@ function viewProgress(){
   ${retTrend(lang)}
   ${revM30 >= 10 ? `<p class="legend">Bei gefestigten Sätzen: ${pct(revMOk30 / revM30)} (${revMOk30} von ${revM30}).</p>` : ''}
   <p class="legend">Ziel: etwa 90 %. ${ret < 0.8 && retSure ? 'Du liegst deutlich darunter. Meist heißt das: zu viel Neues auf einmal. Ein kürzeres Tagwerk hilft.' : ret > 0.95 && retSure ? ((DB.settings.niveau || 'mittel') === 'fort' ? 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern.' : 'Du liegst deutlich darüber. Wenn dir die Sätze leicht fallen: Das Niveau <button type="button" class="link inl" data-a="settings">„Fortgeschritten“</button> bringt längere und schwerere.') : ret < 0.8 || ret > 0.95 ? `Für ein sicheres Urteil sind ${rev30} Wiederholungen noch zu wenige.` : 'Du liegst im Plan.'}</p></div>` : ''}
-  <h2 class="grp">Wiederholungen der nächsten Tage</h2>
-  ${forecastHtml(fc)}
+  <h2 class="grp">Wiederholungen und neue Sätze</h2>
+  <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
+  ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
   ${topicListHtml(lang)}
   ${errorWaysHtml(lang)}
   ${writingTrendHtml(lang)}

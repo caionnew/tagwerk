@@ -127,13 +127,14 @@ test('Rundenende: Zuruf mit gleichem Abstand nach oben und unten', async ({ page
   expect(Math.abs(above - below)).toBeLessThanOrEqual(exact ? 1.5 : 3);
   expect(above).toBeGreaterThan(2);
 });
-test('Vorschau der Wiederholungen: alle Säulen gleich breit', async ({ page }) => {
+// Seit 24.127.0 vierzehn Säulen: sieben geübt, sieben geplant; heute fett
+test('Wiederholungen und neue Sätze: alle 14 Säulen gleich breit', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=progress]');
   await page.click('.ptabs [role=tab]:has-text("Schwedisch")');
-  await expect(page.locator('.fcl').nth(1)).toHaveText('morgen');
-  const w = await page.locator('.fcb').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
-  expect(w).toHaveLength(7);
+  await expect(page.locator('.fchart .mc.now')).toHaveCount(1);
+  const w = await page.locator('.fchart .mcb').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
+  expect(w).toHaveLength(14);
   expect(Math.max(...w) - Math.min(...w)).toBeLessThan(0.5);
 });

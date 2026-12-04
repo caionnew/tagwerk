@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.128.2
+**Rundenende: Ein angetipptes Thema bleibt im Bild, auch wenn darüber eins zuklappt.** Gefunden über den Test, an dem die CI zu 24.128.1 scheiterte.
+- **Fehler behoben:** War ein Thema aufgeklappt und du hast eins darunter angetippt, klappte das obere zu, die Seite rutschte um dessen Höhe hoch, und die angetippte Zeile landete über dem oberen Bildrand (im Test bis 77 px darüber). Das Hereinholen schob nur nach unten. Jetzt bleibt die Zeile, wo dein Finger war, dann rückt die Liste darunter ganz ins Bild.
+- **Test zum Tagwerk-Ende:** Er verlangte, dass eine lange Liste höchstens 130 px unter dem oberen Rand beginnt. Bei einem zweizeiligen Themennamen („Adjektivendungen & bestimmte Form“, Kopf 68 statt 46 px) beginnt sie bei 138 px, obwohl der Kopf richtig oben steht; daran scheiterte die CI, wenn dieses Thema mit vielen Aufgaben vorn stand. Geprüft wird jetzt der Kopf, und zwar für jedes Thema der Runde. Mit dem alten Code scheiterte der Test so in 12 von 12 Läufen, jetzt in keinem von 16.
+- Doku: ARCHITECTURE.md.
+
 ## 24.128.1
 **CI wieder grün, „planeado“ und „Está claro que“ gelten, die Rückmeldung vergleicht mit der gezeigten Lösung, neue Redewendung „aus dem Ruder laufen“ in beiden Sprachen.** Aus dem Screenshot vom 4.12. und der CI zu 24.128.0.
 - **Satzanfang beim Umbauen:** War das Feld nicht fokussiert und wurde alles markiert und überschrieben, fiel die Markierung beim Fokussieren in sich zusammen, und das Getippte landete hinter dem vorgegebenen Anfang („Jag tror att zzz qqq“). Die Schreibmarke rückt jetzt nur ans Ende, wenn nichts markiert ist. Daran scheiterte in der CI der Test zum Tagwerk-Ende in Chromium, je nachdem, ob das Zufallstagwerk eine Umbau-Aufgabe brachte.

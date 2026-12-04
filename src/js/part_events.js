@@ -326,8 +326,13 @@ document.addEventListener('click', e => {
     case 'mileall': S.mileAll = !S.mileAll; render(); break;
     case 'topicsall': S.topicsAll = !S.topicsAll; render(); break;
     // Rundenende: Aufgaben eines Themas auf- und zuklappen, eins auf einmal
+    // Die angetippte Zeile bleibt unter dem Finger: Klappt dabei ein Thema darüber zu, rutschte die Seite um dessen Höhe hoch und
+    // die Zeile über den Bildrand (bis 24.128.1; intoView schiebt nur nach unten). Danach die Liste ganz ins Bild holen.
     case 'topicopen': {
-      S.topicOpen = S.topicOpen === b.dataset.k ? null : b.dataset.k; S.topicEnter = !!S.topicOpen; render();
+      const k = b.dataset.k, y0 = b.getBoundingClientRect().top;
+      S.topicOpen = S.topicOpen === k ? null : k; S.topicEnter = !!S.topicOpen; render();
+      const row = [...document.querySelectorAll('.trow')].find(x => x.dataset.k === k);
+      if (row) { const dy = row.getBoundingClientRect().top - y0; if (dy) window.scrollBy({ top:dy, behavior:'auto' }); }
       const head = S.topicOpen && document.querySelector('.trow.open'); if (head) intoView(head.nextElementSibling, head);
       break;
     }

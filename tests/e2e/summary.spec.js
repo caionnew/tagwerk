@@ -82,8 +82,12 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
   await expect(det).toHaveCount(1);
   await expect(det.locator('.rk-you').first()).not.toBeEmpty();
   await expect(det.locator('.rk-s').first()).not.toBeEmpty();
-  // Ganz im Bild über den Knöpfen, oder (wenn länger als der Bildschirm) oben am Bildrand
-  await expect.poll(() => page.evaluate(() => { const d = document.querySelector('.tdet').getBoundingClientRect(), bar = document.querySelector('.actionbar').getBoundingClientRect(); return d.top >= 0 && (d.bottom <= bar.top || d.top <= 130); })).toBe(true);
+  // Ganz im Bild über den Knöpfen, oder (wenn länger als der Platz) der Kopf oben am Bildrand (intoView: 70 px). Geprüft am Kopf,
+  // nicht an der Liste: Ein langer Themenname bricht um („Adjektivendungen & bestimmte Form“, Kopf 68 statt 46 px), dann beginnt
+  // die Liste bei 138 px. Bis 24.128.1 hieß es „Liste ab höchstens 130 px“, und die CI scheiterte, wenn dieses Thema mit vielen
+  // Aufgaben vorn stand.
+  const inView = () => expect.poll(() => page.evaluate(() => { const d = document.querySelector('.tdet').getBoundingClientRect(), h = document.querySelector('.trow.open').getBoundingClientRect(), bar = document.querySelector('.actionbar').getBoundingClientRect(); return h.top >= 0 && (d.bottom <= bar.top || h.top <= 80); })).toBe(true);
+  await inView();
   await first.click();
   await expect(page.locator('.tdet')).toHaveCount(0);
   // Deine Antwort je Übungsart, in allen Themen: Welche Aufgaben die Runde bringt und welche vorn steht, ist zufällig (am 25.11.
@@ -94,6 +98,9 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
   for (let i = 0; i < await rows.count(); i++) {
     await rows.nth(i).click();
     await expect(rows.nth(i)).toHaveAttribute('aria-expanded', 'true');
+    // Dieselbe Regel für jedes Thema der Runde. Dabei klappt jedes Mal das Thema darüber zu; bis 24.128.1 rutschte die angetippte
+    // Zeile dann um dessen Höhe über den Bildrand (in 12 von 12 Läufen)
+    await inView();
     for (const el of await page.locator('.tdet .rk-you').all()) {
       const t = await el.textContent();
       if (!t.includes('zzz')) { expect(t).toMatch(/^(Weiß ich nicht|Du: „[^„“]+“|Du: [^„“]+)$/); continue; }

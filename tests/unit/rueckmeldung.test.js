@@ -317,3 +317,23 @@ test('Redewendung „aus dem Ruder laufen“: Fassungen beider Sprachen; fehlt �
   assert.match(text(a.fb), /Der knifflige Teil stimmt: „manos“\. Aber „completamente“ fehlt\./);
   assert.deepEqual(run(`mistake('Hacia medianoche la fiesta se nos fue de las manos', ['Hacia medianoche, la fiesta se nos fue completamente de las manos.', 'A eso de la medianoche, la fiesta se nos fue de las manos por completo.'], 'es')`), { kind:'missing', words:['completamente'] });
 });
+
+// Screenshot vom 4.12. abends (24.128.3): „Vi behöver flytta mötet till nästa vecka“ galt als falsch. müssen = måste oder behöver,
+// als Regel für jeden übersetzten schwedischen Satz (svNeed in answersFor), nicht als Fassung je Satz.
+test('Schwedisch: „behöver“ für „müssen“ gilt wie „måste“, nicht bei Vermutung, Verneinung und „musste“', () => {
+  const sv = t => item('sv', t);
+  const m = sv('Vi måste skjuta upp mötet till nästa vecka.');
+  for (const v of ['Vi behöver flytta mötet till nästa vecka', 'Vi behöver skjuta upp mötet till nästa vecka']) assert.equal(answer(m, 'free', v).result, 'ok', v);
+  for (const [t, v] of [['Dörren måste stängas.', 'Dörren behöver stängas'], ['Jag måste gå nu.', 'Nu behöver jag gå'],
+    ['Varje deltagare måste ta med sin egen sovsäck.', 'Alla deltagare behöver ta med sina egna sovsäckar']]) assert.equal(answer(sv(t), 'free', v).result, 'ok', v);
+  // Lücke im Thema Modalverben: dort als Lückenfassung
+  assert.equal(answer(sv('Jag måste gå nu.'), 'cloze', 'behöver').result, 'ok');
+  // Vermutung bleibt måste
+  assert.equal(answer(sv('Han måste ha tappat mobilen, för han svarar varken på sms eller samtal.'), 'free', 'Han behöver ha tappat mobilen, för han svarar varken på sms eller samtal').result, 'bad');
+  assert.deepEqual(run(`[svNeed('Det måste vara han.', 'Das muss er sein.'), svNeed('Vi måste inte gå.', 'Wir müssen nicht gehen.'), svNeed('Vi måste gå.', 'Wir mussten gehen.'), svNeed('Vi måste nog inte vänta.', 'Wir müssen wohl nicht warten.'), svNeed('Måste vi gå?', 'Müssen wir gehen?')]`), [[], [], [], [], ['Behöver vi gå?']]);
+  // Ein anderer Fehler daneben: Die Lösung nimmt „behöver“ wie getippt, angestrichen ist nur der Fehler
+  const a = answer(m, 'free', 'Vi behöver flytta mötet till nästa veckan');
+  assert.equal(a.result, 'bad');
+  assert.equal(a.best, 'Vi behöver flytta mötet till nästa vecka.');
+  assert.doesNotMatch(text(a.fb), /måste/);
+});

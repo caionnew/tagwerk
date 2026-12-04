@@ -133,6 +133,23 @@ function svHaDrop(ans){
   }
   return out;
 }
+// müssen = måste oder behöver (seit 24.128.3): Zu jeder Fassung mit „måste“ gilt dieselbe mit „behöver“, wenn der deutsche Satz
+// im Präsens „muss“, „musst“, „müssen“ oder „müsst“ sagt („Vi behöver flytta mötet“ für „Wir müssen das Treffen verschieben“).
+// Nicht bei Vermutungen (måste ha tappat, måste vara), nicht verneint („muss nicht“ heißt behöver inte, „måste inte“ ist mehrdeutig)
+// und nicht bei „musste“ (das wäre behövde). Steht in answersFor, damit Lösung, Rückmeldung und Fehlerart dieselben Fassungen sehen.
+const SV_NEED_DE = /\bm(?:uss|usst|üssen|üsst)\b/i;
+function svNeed(ans, de){
+  if (!SV_NEED_DE.test(de || '') || /\bmusste/i.test(de)) return [];
+  const w = String(ans).split(' '), bare = t => wordCore(String(t || '').toLowerCase());
+  let hit = false;
+  const out = w.map((t, i) => {
+    if (bare(t) !== 'måste') return t;
+    if (/^(ha|vara)$/.test(bare(w[i + 1])) || [w[i + 1], w[i + 2]].some(x => /^(inte|aldrig)$/.test(bare(x))) || bare(w[i - 1]) === 'inte') return t;
+    hit = true;
+    return t.replace('måste', 'behöver').replace('Måste', 'Behöver');
+  });
+  return hit ? [out.join(' ')] : [];
+}
 // Spanisch: ein betontes Subjektpronomen ist auch richtig, wenn der deutsche Satz dieselbe Person nennt (er, nicht sie; das große
 // Sie mitten im Satz ist usted, nicht ella) und die Verbform passt (nicht „Tú estoy“). Wo es stehen darf:
 // - am Satzanfang (Yo creo, Tú qué harías): Das streicht norm(); esLeadPro prüft danach die Person. Als Person zählen dort auch
@@ -418,7 +435,9 @@ function answersFor(ex){
   const item = itemById(ex.id);
   const st = stOf(item.id), o = otherNorm(ex), keep = x => !o || normOf(item, x) !== o;
   if (ex.type === 'cloze') return (item.gapAlts.length ? clozeOf(ex).ok : [item.gap]).concat(((st && st.gapAlts) || []).filter(keep));
-  return [item.target].concat(item.alts, (st && st.alts) || []).filter(keep);
+  const list = [item.target].concat(item.alts, (st && st.alts) || []).filter(keep);
+  if (ex.type !== 'free' || item.lang !== 'sv') return list;
+  return [...new Set(list.concat(list.flatMap(a => svNeed(a, item.de))))];
 }
 // Zielsatz einer Aufgabe in der gefragten Norm: Lücke im Satz dieser Norm (clozeOf), Übersetzen mit der ersten Fassung dieser
 // Norm, sonst der Zielsatz. Für Lösung, Vorlesen und die Liste am Rundenende (bis 24.107 dort immer der Zielsatz, bei

@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.128.3
+**Schwedisch: „behöver“ gilt für „müssen“ wie „måste“.** Fall aus dem Screenshot vom 4.12. abends.
+- **„Wir müssen das Treffen auf nächste Woche verschieben“:** „Vi behöver flytta mötet till nästa vecka“ galt als falsch. Von den 21 schwedischen Sätzen mit „måste“ für „müssen“ nahm nur einer „behöver“ an.
+- **Als Regel statt als Fassungen:** Je Satz hätte es 48 zusätzliche Fassungen gebraucht, darunter genau deine, weil die Kombinationen eine Änderung an „måste“ nicht mit einer direkt daneben verbinden. Jetzt gilt zu jeder Fassung mit „måste“ dieselbe mit „behöver“, wenn der deutsche Satz im Präsens „muss“, „musst“, „müssen“ oder „müsst“ sagt; das gilt auch für Sätze von Tatoeba. Nicht bei Vermutungen (Han måste ha tappat mobilen, Det måste vara han), nicht verneint (dafür ist behöver inte schon da) und nicht bei „musste“. Die neuen Fassungen der 22 betroffenen Sätze sind alle gelesen.
+- **Rückmeldung:** Ist daneben etwas anderes falsch, zeigt die Lösung „behöver“ so, wie du es getippt hast, und streicht nur den Fehler an.
+- **Thema Zukunft & Modalverben:** In den Lücken von „Ich muss jetzt gehen“ und „Ab nächster Woche müssen alle Besucher …“ gilt „behöver“ auch; die Erklärung nennt es.
+- **Tests:** dein Fall, Passiv und Inversion, die Lücke, Vermutung, Verneinung und „musste“, Lösung in deinen Wörtern.
+- Doku: CONTENT.md, ARCHITECTURE.md.
+
 ## 24.128.2
 **Rundenende: Ein angetipptes Thema bleibt im Bild, auch wenn darüber eins zuklappt.** Gefunden über den Test, an dem die CI zu 24.128.1 scheiterte.
 - **Fehler behoben:** War ein Thema aufgeklappt und du hast eins darunter angetippt, klappte das obere zu, die Seite rutschte um dessen Höhe hoch, und die angetippte Zeile landete über dem oberen Bildrand (im Test bis 77 px darüber). Das Hereinholen schob nur nach unten. Jetzt bleibt die Zeile, wo dein Finger war, dann rückt die Liste darunter ganz ins Bild.

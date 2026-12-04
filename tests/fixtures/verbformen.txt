@@ -333,6 +333,7 @@ sv spendera (Gruppe 1): spenderar, spenderade, spenderat; spenderad, spenderat, 
 sv spricka (unregelmäßig): spricker, sprack, spruckit
 sv sprida (unregelmäßig): sprider, spred/spridde, spritt; spridd, spritt, spridda; sprids, spreds
 sv springa (unregelmäßig): springer, sprang, sprungit
+sv spåra (Gruppe 1): spårar, spårade, spårat; spårad, spårat, spårade; spåras, spårades
 sv spöregna (Gruppe 1): spöregnar, spöregnade, spöregnat
 sv stanna (Gruppe 1): stannar, stannade, stannat; stannad, stannat, stannade; stannas, stannades
 sv starta (Gruppe 1): startar, startade, startat; startad, startat, startade; startas, startades
@@ -393,6 +394,7 @@ sv undvika (unregelmäßig): undviker, undvek, undvikit; undviken, undviket, und
 sv upplåta (unregelmäßig): upplåter, upplät, upplåtit
 sv uppröra (Gruppe 2): upprör, upprörde, upprört; upprörd, upprört, upprörda; upprörs, upprördes
 sv upptäcka (Gruppe 2): upptäcker, upptäckte, upptäckt; upptäckt, upptäckt, upptäckta; upptäcks, upptäcktes
+sv urarta (Gruppe 1): urartar, urartade, urartat; urartad, urartat, urartade; urartas, urartades
 sv ursäkta (Gruppe 1): ursäktar, ursäktade, ursäktat; ursäktad, ursäktat, ursäktade; ursäktas, ursäktades
 sv utgöra (unregelmäßig): utgör, utgjorde, utgjort; utgjord, utgjort, utgjorda; utgörs, utgjordes
 sv utlysa (Gruppe 2): utlyser, utlyste, utlyst; utlyst, utlyst, utlysta; utlyses, utlystes
@@ -634,6 +636,7 @@ es entrar: entro entra entramos, entré entró entraron, entre entremos, entrar�
 es entregar: entrego entrega entregamos, entregué entregó entregaron, entregue entreguemos, entregaré, entregara, entregado, entregando, entrega entregad
 es enviar: envío envía enviamos, envié envió enviaron, envíe enviemos, enviaré, enviara, enviado, enviando, envía enviad
 es equivocarse: equivoco equivoca equivocamos, equivoqué equivocó equivocaron, equivoque equivoquemos, equivocaré, equivocara, equivocado, equivocando, equivoca equivocad
+es escapar: escapo escapa escapamos, escapé escapó escaparon, escape escapemos, escaparé, escapara, escapado, escapando, escapa escapad
 es escoger: escojo escoge escogemos, escogí escogió escogieron, escoja escojamos, escogeré, escogiera, escogido, escogiendo, escoge escoged
 es esconder: escondo esconde escondemos, escondí escondió escondieron, esconda escondamos, esconderé, escondiera, escondido, escondiendo, esconde esconded
 es escribir: escribo escribe escribimos, escribí escribió escribieron, escriba escribamos, escribiré, escribiera, escrito, escribiendo, escribe escribid
@@ -759,6 +762,7 @@ es permitir: permito permite permitimos, permití permitió permitieron, permita
 es perseguir: persigo persigue perseguimos, perseguí persiguió persiguieron, persiga persigamos, perseguiré, persiguiera, perseguido, persiguiendo, persigue perseguid
 es pesar: peso pesa pesamos, pesé pesó pesaron, pese pesemos, pesaré, pesara, pesado, pesando, pesa pesad
 es pintar: pinto pinta pintamos, pinté pintó pintaron, pinte pintemos, pintaré, pintara, pintado, pintando, pinta pintad
+es planear: planeo planea planeamos, planeé planeó planearon, planee planeemos, planearé, planeara, planeado, planeando, planea planead
 es plantear: planteo plantea planteamos, planteé planteó plantearon, plantee planteemos, plantearé, planteara, planteado, planteando, plantea plantead
 es poder: puedo puede podemos, pude pudo pudieron, pueda podamos, podré, pudiera, podido, pudiendo, puede poded
 es poner: pongo pone ponemos, puse puso pusieron, ponga pongamos, pondré, pusiera, puesto, poniendo, pon poned

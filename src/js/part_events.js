@@ -463,13 +463,15 @@ document.addEventListener('click', e => {
 });
 // Beim ersten Antippen eines Felds mit vorgegebenem Satzanfang: Schreibmarke ans Ende.
 // Android setzt sie sonst an die Stelle des Fingers, oft vor das erste Wort.
+// Nur eine einfache Marke: Eine Auswahl (alles markiert, um es zu ersetzen) bleibt. Vorher fiel sie beim Fokussieren in sich
+// zusammen, und das Getippte kam hinter den Satzanfang („Jag tror att zzz qqq“, CI zu 24.128.0).
 document.addEventListener('focusin', e => {
   const el = e.target;
   if (el.classList && el.classList.contains('tw')) el.dataset.touched = '1';
   if (el.id !== 'answer' || el.readOnly || !S.run || !S.run.cur) return;
   const ex = S.run.queue && S.run.queue[S.run.idx], start = ex && ex.data && ex.data.start;
   if (!start) return;
-  const fix = () => { if (document.activeElement === el && el.value === start) caretToEnd(el); };
+  const fix = () => { if (document.activeElement === el && el.value === start && el.selectionStart === el.selectionEnd) caretToEnd(el); };
   fix(); setTimeout(fix, 0); setTimeout(fix, 120);
 });
 document.addEventListener('input', e => {

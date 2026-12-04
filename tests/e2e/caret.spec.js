@@ -9,6 +9,7 @@ for (const lang of ['sv', 'es']) {
     await page.click(`[data-a=form][data-g=trans_${lang}]`);
     await expect(page.locator('textarea#answer')).toBeVisible();
     let c = await caret(page);
+    const start = c.val;
     expect(c.len).toBeGreaterThan(0);
     expect(c.focused).toBe(true);
     expect(c.pos).toBe(c.len);
@@ -23,5 +24,11 @@ for (const lang of ['sv', 'es']) {
     await page.click('[data-a=char] >> nth=0');
     c = await caret(page);
     expect(c.val).toBe(before + ch);
+    // Alles markiert, dann fokussiert (so füllt Playwright ein Feld ohne Fokus): Die Auswahl bleibt, das Getippte ersetzt den
+    // Satzanfang. Vorher fiel sie zusammen, und es hieß „Jag tror att zzz qqq“ (CI zu 24.128.0, im Zufallstagwerk)
+    await page.fill('#answer', start);
+    await page.evaluate(() => document.activeElement.blur());
+    await page.fill('#answer', 'zzz qqq');
+    expect((await caret(page)).val).toBe('zzz qqq');
   });
 }

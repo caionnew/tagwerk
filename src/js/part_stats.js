@@ -53,14 +53,17 @@ function lev(a, b){
 function mistake(input, answers, lang, tested, lexical){
   const words = x => norm(x, lang).split(' ').filter(Boolean).map(deacc);
   const A = words(input); if (!A.length) return null;
+  // Als Mehrfachmenge: „Este agua está …“ statt „Esta agua está …“ hat „esta“ (aus está) nur einmal, gesucht ist es zweimal
+  const minus = (X, Y) => { const r = Y.slice(); return X.filter(w => { const i = r.indexOf(w); if (i < 0) return true; r.splice(i, 1); return false; }); };
+  // Gemeinsame Wörter ebenso als Mehrfachmenge (seit 24.128.1): Vorher zählte jedes „de“, „la“, „a“ der Lösung, auch wenn die Antwort
+  // es nur einmal hatte. Lange Fassungen mit vielen kleinen Wörtern gewannen („A eso de la medianoche … por completo“ statt der Fassung,
+  // in der nur „completamente“ fehlt), und die Rückmeldung verglich mit einer anderen Lösung als der gezeigten.
   let best = null, score = -1;
-  answers.forEach(x => { const B = words(x); const c = B.filter(w => A.includes(w)).length - Math.abs(B.length - A.length) * 0.1; if (c > score) { score = c; best = B; } });
+  answers.forEach(x => { const B = words(x); const c = B.length - minus(B, A).length - Math.abs(B.length - A.length) * 0.1; if (c > score) { score = c; best = B; } });
   if (!best || !best.length) return null;
   const key = x => x.slice().sort().join(' ');
   if (A.join(' ') === best.join(' ')) return null;
   if (A.length > 1 && key(A) === key(best)) return { kind:'order' };
-  // Als Mehrfachmenge: „Este agua está …“ statt „Esta agua está …“ hat „esta“ (aus está) nur einmal, gesucht ist es zweimal
-  const minus = (X, Y) => { const r = Y.slice(); return X.filter(w => { const i = r.indexOf(w); if (i < 0) return true; r.splice(i, 1); return false; }); };
   const missing = minus(best, A), extra = minus(A, best);
   if (!extra.length && missing.length) return { kind:'missing', words:missing };
   // Knapp daneben zählt nur als Schreibfehler, wenn das Getippte kein echtes Wort ist.

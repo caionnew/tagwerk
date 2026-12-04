@@ -8,7 +8,7 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 
 ## Lagebild
 
-- **Inhalte:** 698 schwedische und 816 spanische Sätze, davon 459 bzw. 507 auf B2, in 21 bzw. 25 Themen (je 4 davon Wortschatz); 23 bzw. 25 Lesetexte. Jeder Satz hat eine Erklärung. Die Grammatikthemen für B2/C1 sind vollständig (24.41 bis 24.43: Verbalperiphrasen, Subjuntivo im Satzgefüge, Pluralklassen, Modalpartikeln, Redewendungen).
+- **Inhalte:** 699 schwedische und 817 spanische Sätze, davon 460 bzw. 508 auf B2, in 21 bzw. 25 Themen (je 4 davon Wortschatz); 23 bzw. 25 Lesetexte. Jeder Satz hat eine Erklärung. Die Grammatikthemen für B2/C1 sind vollständig (24.41 bis 24.43: Verbalperiphrasen, Subjuntivo im Satzgefüge, Pluralklassen, Modalpartikeln, Redewendungen).
 - **Übungen:** fast alles da. „Fehler finden“ ist seit 24.45 bis 24.48 eine echte Prüfaufgabe: Richtige Sätze sind dabei, Formfehler werden verbessert, es gibt sieben Fehlerarten je Sprache, und welche kommt, richtet sich nach deinen Fehlern.
 - **Prüfqualität bleibt das Wichtigste.** Jede falsche „Falsch“-Wertung kostet Zeit und Vertrauen. Generatoren (24.37) und Satzbank (24.38) sind durchgesehen; falsch bewertete Antworten meldest du direkt.
 - **Wenn die B2-Sätze aufgebraucht sind,** bleibt der Nachschub von Tatoeba, ohne Erklärung je Satz und ohne geprüfte Alternativen. Dann bringen neue kuratierte Satzblöcke mehr als neue Funktionen. Schwedisch ist zuerst so weit: bei „Normal“ und einem Tagwerk am Tag rechnerisch Anfang Juni 2027 (558 Sätze auf B1/B2, nach Paket 9, etwa 3 neue je Sprache und Tag), Spanisch Mitte Juni (642).
@@ -402,6 +402,7 @@ Spanisch:
 
 - **Symbole für Grammatikthemen, Bilder für leere Zustände, zusätzliche Hinweise (D, geprüft am 3.12.).** Deko ohne Information; Zeichen stehen, wo sie beim Finden helfen (Üben). Mehr Text widerspräche „kein Text, wo die Oberfläche für sich spricht“.
 - **„por favor“ überall im Satz als Regel (C, geprüft am 2.12.).** Ließe auch falsche Stellen durch (¿Me por favor diría …?), und nur vier Sätze haben es. Die richtigen Stellungen stehen als Alternativen da, wie CONTENT.md es vorsieht.
+- **Eigene Übungsart für Redewendungen mit Stichwort (D, geprüft am 4.12.).** Wie eine Anki-Karte mit „(Ausdruck mit „Hand“)“: Das leistet das Thema Redewendungen schon. Beim ersten Kontakt steht das wörtliche Bild als Hinweis da (bei „Fortgeschritten“ auf Tipp), danach kommt die Wendung aus dem Gedächtnis. Fehlt eine Wendung, kommt sie als Satz dazu (24.128.1: spåra ur, irse de las manos).
 - **Freies Sprechen mit Spracherkennung (D).** Firefox hat keine Spracherkennung; bei dir käme es nicht an. Nachsprechen wertet Tempo und Pausen ohne Erkennung aus.
 - **Anki-Anbindung (D, entfernt in 24.39).** Du nutzt Anki nicht. „An Anki“ im Wörterbuch und der Import aus Anki-Exporten sind weg; die Wiederholung plant die App selbst mit FSRS.
 - **Abgleich zwischen Geräten (D).** Bräuchte Server und Konto. Das Backup leistet das von Hand.

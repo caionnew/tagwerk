@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.128.1
+**CI wieder grün, „planeado“ und „Está claro que“ gelten, die Rückmeldung vergleicht mit der gezeigten Lösung, neue Redewendung „aus dem Ruder laufen“ in beiden Sprachen.** Aus dem Screenshot vom 4.12. und der CI zu 24.128.0.
+- **Satzanfang beim Umbauen:** War das Feld nicht fokussiert und wurde alles markiert und überschrieben, fiel die Markierung beim Fokussieren in sich zusammen, und das Getippte landete hinter dem vorgegebenen Anfang („Jag tror att zzz qqq“). Die Schreibmarke rückt jetzt nur ans Ende, wenn nichts markiert ist. Daran scheiterte in der CI der Test zum Tagwerk-Ende in Chromium, je nachdem, ob das Zufallstagwerk eine Umbau-Aufgabe brachte.
+- **Test in Firefox:** „Schließen“ im Wörterbuch gezielt antippen. Der Klick traf die Abdeckung hinter dem Fenster, deren Mitte das Fenster verdeckte (Schreibaufgabe; zwei Stellen in der Rückmeldung ebenso).
+- **„Es ist offensichtlich, dass das Projekt nicht gut geplant ist“:** Auch richtig sind jetzt planeado (planear = Pläne machen), „Está claro que …“ und „Es claro que …“. „Es aparente que …“ bleibt falsch: aparente heißt scheinbar, im Sinn von „offensichtlich“ ist es eine Lehnbedeutung von engl. apparent. Die Rückmeldung nannte dazu „„planificado“ statt „planeado““; jetzt „Nur ein Wort ist anders: „aparente“ statt „evidente“.“
+- **Durchgesehen:** die übrigen Sätze mit „offensichtlich“ und „klar, dass“ in beiden Sprachen. Neu gelten „Det är klart att politikerna …“ und „Es evidente que viene hoy“, „Es obvio que viene hoy“.
+- **Fehlerart gegen die richtige Lösung:** Die Einteilung (`mistake`) suchte die ähnlichste Lösung, zählte aber jedes „de“, „la“ oder „a“ der Lösung, auch wenn die Antwort es nur einmal hatte. Lange Fassungen gewannen, und die Rückmeldung verglich mit einer anderen Lösung als der gezeigten: „Der Unterschied liegt woanders“ statt „Aber „completamente“ fehlt“. Jetzt zählen die gemeinsamen Wörter als Mehrfachmenge. Nachgezählt über alle Sätze mit je einem weggelassenen Wort (4207 Fälle): Ein anderes Wort als fehlend genannt wurde vorher 73-mal, jetzt 3-mal.
+- **Neue Redewendung „aus dem Ruder laufen“,** je ein B2-Satz: spåra ur (wörtlich: entgleisen; auch gå överstyr, urarta) und irse de las manos (wörtlich: aus den Händen gehen; auch escaparse de las manos). Wörterbuch: spåra, spårade, urarta, överstyr, styr, totalt, planear, escapar, escapó, mano mit Wendungen, completamente, totalmente.
+- **Erzeugte Fassungen:** 22 neue, alle gelesen.
+- **Tests:** markiertes Feld mit Satzanfang (Umbauen, beide Sprachen), der Fall vom Screenshot samt Rückmeldung, beide Redewendungen, „completamente“ fehlt.
+- Doku: IDEEN.md (eigene Übungsart für Redewendungen: bewusst nicht), ARCHITECTURE.md.
+
 ## 24.128.0
 **Säulen einheitlich wie die Lernminuten: „Wiederholungen und neue Sätze“ und „Behalten je Woche“.** Auf deine Rückmeldung zu 24.127.0.
 - **Rundung:** Die Linie der Obergrenze steckte als erstes Element in der Säule und bekam die runden Ecken; Säulen mit Linie waren oben eckig, die anderen rund. Jetzt ist immer das oberste Segment gerundet, die Linie liegt quer über allen Säulen wie der Schnitt bei den Lernminuten.

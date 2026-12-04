@@ -289,3 +289,31 @@ test('Spanisch: „Tengo sueño“ für „Ich bin müde“, „¿Te molestaría
   assert.match(text(a.fb), /Der knifflige Teil stimmt: „Me di cuenta“\. Aber „de“ fehlt\./);
   assert.doesNotMatch(text(a.fb), /liegt woanders/);
 });
+
+// Screenshot vom 4.12. (24.128.1): „Es aparente que el proyecto no está bien planeado“. Falsch war nur „aparente“ (im Sinn von
+// „offensichtlich“ eine Lehnbedeutung von engl. apparent), die Rückmeldung nannte aber „planificado statt planeado“.
+test('ser/estar: „planeado“ und „Está claro que“ gelten, bei „Es aparente que …“ nennt die Rückmeldung „aparente“', () => {
+  const p = item('es', 'Es evidente que el proyecto no está bien planificado.');
+  for (const v of ['Es evidente que el proyecto no está bien planeado', 'Está claro que el proyecto no está bien planificado', 'Es claro que el proyecto no está bien planeado'])
+    assert.equal(answer(p, 'free', v).result, 'ok', v);
+  const a = answer(p, 'free', 'Es aparente que el proyecto no está bien planeado.');
+  assert.equal(a.result, 'bad');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „está“\. Nur ein Wort ist anders: „aparente“ statt „evidente“\./);
+  assert.doesNotMatch(text(a.fb), /planificado/);
+});
+
+// Verglichen wird mit der Lösung, der die Antwort am nächsten ist, gezählt als Mehrfachmenge: Vorher gewann „A eso de la medianoche …
+// por completo“ mit seinen vielen „de“, „la“ und „a“, und es hieß „Der Unterschied liegt woanders“.
+test('Redewendung „aus dem Ruder laufen“: Fassungen beider Sprachen; fehlt „completamente“, sagt die Rückmeldung das', () => {
+  const es = item('es', 'Hacia medianoche, la fiesta se nos fue completamente de las manos y los vecinos llamaron a la policía.');
+  const sv = item('sv', 'Runt midnatt spårade festen ur helt och grannarna ringde polisen.');
+  assert.deepEqual([es.trap, sv.trap], ['idiom', 'idiom']);
+  for (const v of ['Hacia medianoche la fiesta se nos fue totalmente de las manos y los vecinos llamaron a la policía', 'A eso de la medianoche, la fiesta se nos escapó completamente de las manos y los vecinos llamaron a la policía'])
+    assert.equal(answer(es, 'free', v).result, 'ok', v);
+  for (const v of ['Runt midnatt gick festen helt överstyr och grannarna ringde polisen', 'Framåt midnatt spårade festen helt ur och grannarna ringde efter polisen', 'Runt midnatt urartade festen helt och grannarna ringde polisen'])
+    assert.equal(answer(sv, 'free', v).result, 'ok', v);
+  const a = answer(es, 'free', 'Hacia medianoche la fiesta se nos fue de las manos y los vecinos llamaron a la policía');
+  assert.equal(a.result, 'bad');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „manos“\. Aber „completamente“ fehlt\./);
+  assert.deepEqual(run(`mistake('Hacia medianoche la fiesta se nos fue de las manos', ['Hacia medianoche, la fiesta se nos fue completamente de las manos.', 'A eso de la medianoche, la fiesta se nos fue de las manos por completo.'], 'es')`), { kind:'missing', words:['completamente'] });
+});

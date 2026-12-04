@@ -52,7 +52,7 @@ test('Schreibaufgabe bei „Fortgeschritten“: zielsprachig, Wort nachschlagbar
   await page.fill('#wtext', 'Ayer fui al mercado.');
   await page.click('.de.wq [data-a=lookup] >> nth=1');
   await expect(page.locator('.pop')).toBeVisible();
-  await page.click('[data-a=popclose]');
+  await page.click('.pop [data-a=popclose].ghost');
   await page.click('.vocab [data-a=kickde]');
   await expect(page.locator('.wq-de')).toBeVisible();
   await expect(page.locator('.kicker')).toHaveText('Schreib 4 bis 6 Sätze auf Spanisch');

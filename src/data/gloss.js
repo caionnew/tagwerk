@@ -4241,6 +4241,12 @@ efternamnet|efternamn|der Nachname
 skämt||Witz, Scherz (ett-Wort)
 rättvis||gerecht
 rättvisaste|rättvis|gerechteste (Superlativ)
+spåra||aufspüren, verfolgen; spåra ur = entgleisen, aus dem Ruder laufen
+spårade|spåra|spårade ur = entgleiste, lief aus dem Ruder (Präteritum); spürte auf
+urarta||ausarten, aus dem Ruder laufen
+överstyr||gå överstyr = aus dem Ruder laufen, schiefgehen
+styr||gå över styr = aus dem Ruder laufen (wie gå överstyr)
+totalt||völlig, total
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8062,6 +8068,12 @@ exportar||exportieren
 continente||Kontinent
 continentes|continente|Kontinente (Plural)
 menorca||Menorca
+planear||planen, Pläne machen; gleiten (Vogel, Flugzeug)
+completamente||völlig, vollständig
+totalmente||völlig, total
+escapar||entkommen, fliehen; escaparse de las manos = entgleiten
+escapó|escapar|entkam (Indefinido); se nos escapó de las manos = es entglitt uns
+mano||die Hand (la mano); echar una mano = helfen; irse de las manos = aus dem Ruder laufen
 `
 };
 

@@ -62,7 +62,7 @@ test('Rückmeldung: Urteil und „wann wieder“ auf einer Höhe; Lücke ohne wi
   // Oben ist der Satz jetzt die Lösung zum Nachschlagen
   await page.click('.cloze [data-a=lookup][data-w=sett]');
   await expect(page.locator('.pop')).toBeVisible();
-  await page.click('[data-a=popclose]');
+  await page.click('.pop [data-a=popclose].ghost');
   await page.click('[data-a=next]');
   // Übersetzung: Der Lösungssatz steht in der Rückmeldung, der Knopf mittig zu seiner ersten Zeile
   await page.fill('#answer', 'Jag har inte sett dig i flera år');
@@ -113,7 +113,7 @@ test('Lücke richtig mit Alternative: „Auch richtig“ mit der Hauptlösung, v
   // Nachschlagen auch dort
   await page.click('#fb .also [data-a=lookup][data-w=acostumbrarás]');
   await expect(page.locator('.pop')).toBeVisible();
-  await page.click('[data-a=popclose]');
+  await page.click('.pop [data-a=popclose].ghost');
   // Steht nichts unter der Zeile (im Thema-Üben fehlt „Thema: …“), ist der Abstand oben und unten gleich (vorher 16 und 26 px)
   const gap = await page.evaluate(() => { const fb = document.getElementById('fb'); [...fb.children].filter(e => !e.classList.contains('vrow')).forEach(e => e.remove());
     const f = fb.getBoundingClientRect(), v = fb.querySelector('.vrow').getBoundingClientRect(); return [v.top - f.top, f.bottom - v.bottom]; });

@@ -54,6 +54,8 @@ Det var klart att vi inte längre skulle hinna med tåget.
 Det var uppenbart att vi inte längre skulle hinna med tåget.
 # sv bisats | Många anställda klagar på att de aldrig får veta vad ledningen planerar.
 Många anställda klagar över att de aldrig får reda på vad ledningen planerar.
+# sv bisats | Det är tydligt att politikerna inte har förstått hur allvarligt läget är.
+Det är klart att politikerna inte har förstått hur allvarlig situationen är.
 # sv bisats | Om du inte hinner läsa hela rapporten räcker det med sammanfattningen.
 Hinner du inte läsa hela rapporten räcker sammanfattningen.
 # sv bisats | Hon blev besviken när hon märkte att ingen ens hade kommit ihåg hennes födelsedag.
@@ -874,6 +876,17 @@ Ingen ko på isen, vi har tid än.
 Ingen fara, vi har tid än.
 Ingen fara, vi har fortfarande tid.
 Det är ingen fara, vi har tid än.
+# sv idiom | Runt midnatt spårade festen ur helt och grannarna ringde polisen.
+Framåt midnatt spårade festen helt ur och grannarna ringde polisen.
+Framåt midnatt spårade festen helt ur och grannarna ringde efter polisen.
+Runt midnatt spårade festen helt ur och grannarna ringde efter polisen.
+Framåt midnatt spårade festen ur totalt och grannarna ringde polisen.
+Framåt midnatt spårade festen ur totalt och grannarna ringde efter polisen.
+Runt midnatt spårade festen ur totalt och grannarna ringde efter polisen.
+Framåt midnatt urartade festen helt och grannarna ringde polisen.
+Framåt midnatt urartade festen helt och grannarna ringde efter polisen.
+Framåt midnatt spårade festen ur helt och grannarna ringde efter polisen.
+Runt midnatt urartade festen helt och grannarna ringde efter polisen.
 # sv falska | Räntan har gått upp.
 Räntorna har stigit.
 # sv falska | Jag kommer kanske lite senare, ifall tåget är försenat.
@@ -890,6 +903,10 @@ Många familjer i området var väldigt fattiga på den tiden.
 Sätt på dig kappan, det är minus tio grader ute.
 # sv falska | Affären på hörnet har öppet dygnet runt och säljer även frimärken.
 Butiken på hörnet har öppet dygnet runt och säljer också frimärken.
+# es serestar | Es evidente que el proyecto no está bien planificado.
+Es obvio que el proyecto no está bien planeado.
+Está claro que el proyecto no está bien planeado.
+Es claro que el proyecto no está bien planeado.
 # es serestar | La reunión será en la sala grande, que ya está reservada.
 La reunión es en la gran sala, que ya está reservada.
 La reunión tiene lugar en la gran sala, que ya está reservada.
@@ -999,6 +1016,9 @@ Anoche comenzó a nevar y esta mañana las escuelas han cerrado.
 Anoche comenzó a nevar y esta mañana las escuelas cerraron.
 # es subjuntivo | Es posible que venga más tarde.
 Puede que llegue más tarde.
+# es subjuntivo | Está claro que viene hoy.
+Es evidente que hoy viene.
+Es obvio que hoy viene.
 # es subjuntivo | Busco un piso que tenga terraza y no sea muy caro.
 Busco un apartamento que tenga terraza y que no sea muy caro.
 # es subjuntivo | Es normal que estés nervioso.
@@ -2050,6 +2070,13 @@ En el departamento lo tratan como si fuese un cero a la izquierda.
 # es idiom | Estoy hasta las narices de las obras del vecino, empiezan cada día a las siete.
 Estoy harto de las obras del vecino, empiezan a las siete cada día.
 Estoy harto de las obras del vecino, cada día empiezan a las siete.
+# es idiom | Hacia medianoche, la fiesta se nos fue completamente de las manos y los vecinos llamaron a la policía.
+A eso de la medianoche, la fiesta se nos fue totalmente de las manos y los vecinos llamaron a la policía.
+Hacia la medianoche, la fiesta se nos fue totalmente de las manos y los vecinos llamaron a la policía.
+A eso de la medianoche, la fiesta se nos fue de las manos por completo y los vecinos llamaron a la policía.
+Hacia la medianoche, la fiesta se nos fue de las manos por completo y los vecinos llamaron a la policía.
+A eso de la medianoche, la fiesta se nos escapó completamente de las manos y los vecinos llamaron a la policía.
+Hacia la medianoche, la fiesta se nos escapó completamente de las manos y los vecinos llamaron a la policía.
 # es falsos | Llévate un abrigo, hace frío.
 Lleva un abrigo, que hace frío.
 # es falsos | Mis padres cobran una buena pensión.

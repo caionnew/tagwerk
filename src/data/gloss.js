@@ -3075,6 +3075,7 @@ stödet|stöd|die Unterstützung
 studier||Studium (Plural)
 studierna|studier|das Studium
 familjs|familj|der Familie (Genitiv)
+familjens|familj|der Familie (Genitiv, bestimmt)
 vägkant||Straßenrand (en-Wort)
 vägkanten|vägkant|der Straßenrand
 bärgningsbil||Abschleppwagen (en-Wort)
@@ -4247,6 +4248,12 @@ urarta||ausarten, aus dem Ruder laufen
 överstyr||gå överstyr = aus dem Ruder laufen, schiefgehen
 styr||gå över styr = aus dem Ruder laufen (wie gå överstyr)
 totalt||völlig, total
+troligtvis||wahrscheinlich
+dessvärre||leider (gehoben)
+speciellt||besonders, speziell
+fullständigt||völlig, vollständig
+avböja||ablehnen (höflich), ausschlagen
+stranda||stranden; scheitern (Verhandlungen)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -6961,6 +6968,7 @@ postres|postre|Nachtische
 potable||trinkbar; agua potable = Trinkwasser
 pregúntale|preguntar|frag ihn/sie (Imperativ)
 preocupéis|preocuparse|ihr euch sorgt (Subjuntivo); no os preocupéis = macht euch keine Sorgen
+preocupen|preocuparse|sie/Sie sich sorgen (Subjuntivo); no se preocupen = macht euch (machen Sie sich) keine Sorgen
 preparó|preparar|bereitete zu (Indefinido)
 presentarse|presentar|kandidieren, sich vorstellen
 presté|prestar|ich lieh (Indefinido)
@@ -8075,6 +8083,13 @@ escapar||entkommen, fliehen; escaparse de las manos = entgleiten
 escapó|escapar|entkam (Indefinido); se nos escapó de las manos = es entglitt uns
 mano||die Hand (la mano); echar una mano = helfen; irse de las manos = aus dem Ruder laufen
 gusto||Geschmack, Vergnügen; con gusto = gern
+doctor||Arzt, Doktor
+doctora|doctor|Ärztin, Doktorin
+doctores|doctor|Ärzte (Plural)
+ello||es, das (neutral); por ello = deshalb
+frecuentemente||häufig, oft
+especialmente||besonders, vor allem
+deprisa||schnell, eilig
 `
 };
 

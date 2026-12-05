@@ -30,6 +30,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
    - Wo nur der Abschluss eines Tagwerks zählt (Postkarte, Monatsbilanz), ein fast fertiges Tagwerk vorgeben (zwei Aufgaben in `db.run`) statt eines ganzen. Etappen brauchen eine echte Runde: Ihr Vorher-Stand (`wayBefore`) entsteht beim Anlegen. Die Browser-Tests laufen mit mindestens zwei Browsern gleichzeitig (etwa 2 Minuten).
    - Rund um Mitternacht (UTC oder Ortszeit) können datumsabhängige Tests scheitern; dann danach wiederholen.
    - Ändern sich Sätze oder Alternativen, nennt tests/unit/kombinationen.test.js neue erzeugte Fassungen (Kombinationen, -se): alle lesen, falsche mit „nicht: …“ in den Alternativen ausschließen, dann `node tools/kombinationen.js --write`.
+   - Kommen Sätze oder Alternativen dazu, listet `node tools/gleichwertig.js sv|es [Thema]` Fassungen mit gleichwertigen Wörtern (borde/bör, därför att, completamente/del todo, luego de, carro …), die nicht gelten. Nichts davon gilt automatisch: lesen, nur gute als Alternative aufnehmen.
    - Kommen Verben ins Wörterbuch, nennt tests/unit/verbformen.test.js ihre abgeleiteten Formen: lesen; falsche Gruppe oder fehlender Stammwechsel in die Listen in src/js/verbformen.js (SV_G2, SV_G3, SV_STRONG, SV_INTRANS, Vorsilben in SV_PREFIX; ES_IE, ES_UE, ES_EI, ES_ACC_IAR, ES_MONO), dann `node tools/verbformen.js --write`.
 4. Sichtprüfung bei UI-Änderungen: `npm run sicht -- --vs origin/main` macht Vorher/Nachher aller Ansichten in 390×844 und 411×923, hell und dunkel. Neue Ansichten in tools/sicht.js aufnehmen und die Bilder wirklich ansehen. Datum fest (18.11.2026), Bilder je Ansicht im Zwischenspeicher ~/.cache/tagwerk-sicht: Unverändertes kommt in Sekunden, ein ganzer Durchlauf ohne Speicher dauert 4 bis 5 Minuten je Stand. Lange Abläufe (ganzes Tagwerk durchspielen) nur, wo sie das Bild ausmachen; sonst ein fast fertiges Tagwerk als Startdaten. Wenn ich ein Backup (JSON) mitschicke, damit prüfen: Echte Daten zeigen mehr als Testprofile.
 5. Ändert sich Speicher, Backup oder eine Aufgabenart: den vorigen Stand mit `git worktree` bauen, dort mit offenem Tagwerk exportieren, im neuen Stand auf leerem Gerät einspielen, weiterüben, wieder exportieren und einspielen.
@@ -54,7 +55,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 - src/js/verbformen.js: Verbformen beider Sprachen an einer Stelle (esConj, conjugate, svConj, svGroup), für Wörterbuch, Prüfung und Übungsformen.
 - src/data/reihen.js: Reihen, Inhalte in Paketen; Aufbau und Regeln in docs/REIHEN.md (Fakten mit Quellen, „Was ist echt?“, keine erfundenen Zitate).
 - src/data/texte.js: Lesetexte; kultur.js, geo.js: Land & Leute; terms.js: Fachbegriffe; fundstueck.js: Feste, falsche Freunde.
-- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js.
+- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js, tools/gleichwertig.js.
 
 ## Festgelegte Entscheidungen
 - Ein Tagwerk am Tag ist die Einheit, in einer Sprache, gewählt nach Bedarf. Die andere Sprache steht auf „Heute“ mit Stand und „Tagwerk starten“. Die Serie zählt je Tag, Tagwerke werden je Sprache gezählt.
@@ -69,7 +70,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 - Weder Hinweis noch Auswahl einer Aufgabe darf die Lösung verraten: Aufgaben nie nach ihrer Lösung aussortieren oder neu würfeln. Deutsche Stichwörter nur, wo sie eindeutig sind.
 - Oberfläche deutsch; Zielsprache nur, wo die Bedeutung aus dem Zusammenhang klar ist und sich täglich wiederholt (Gruß, Datum, Zuruf; Serie ab „Mittel“; bei „Fortgeschritten“ die ganze Aufgabe: Anweisungen, Urteil, Schreibaufgabe, mit Deutsch auf Tipp). Navigation, Knöpfe, Statistik, Regeln und Erklärungen bleiben deutsch.
 - Bei „Fortgeschritten“ ist die Grundform verdeckt und erscheint erst auf Tipp. Erzeugte Aufgaben zeigen bei falscher Antwort die Standardlösung, vorgelesen wird, was angezeigt wird.
-- Inhalte sachlich korrekt und idiomatisch. Wo zwei Lösungen gehen, als Alternative aufnehmen oder aus den Optionen nehmen. Bei erzeugten Sätzen alle Fassungen lesen, nicht nur Stichproben.
+- Inhalte sachlich korrekt und idiomatisch. Wo zwei Lösungen gehen, als Alternative aufnehmen oder aus den Optionen nehmen. Bei erzeugten Sätzen alle Fassungen lesen, nicht nur Stichproben. Was das Deutsche offenlässt, gilt in jeder Lesart: Oma = mormor und farmor, Großeltern = mor- und farföräldrar, ihr = vosotros und ustedes.
 
 ## Stand
 - Ich nutze die App seit dem 15.11.2026.

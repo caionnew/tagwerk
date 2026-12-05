@@ -2,6 +2,19 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.130.0
+**Durchsicht der Satzbank: 356 neue Alternativen in 260 Sätzen, dazu 555 erzeugte Fassungen, alle gelesen.** Auf deine Bitte vom 5.12., damit falsche „Falsch“-Wertungen gar nicht erst vorkommen.
+- **Gleichwertige Wörter:** Ein neues Werkzeug (`tools/gleichwertig.js`) setzte in jeden Satz Wörter aus festen Klassen ein und listete, was die Prüfung ablehnte: 551 Vorschläge, davon 275 übernommen. Schwedisch etwa därför att, även om, genast/med en gång, troligen/troligtvis, doktor, just, speciellt, dessvärre, talar; Spanisch etwa por ello, al fin, finalmente, todavía/aún, a pesar de que, ya que/puesto que, comenzar, acabar, regresar, de pronto, luego de (Lateinamerika), departamento, carro. Abgelehnt, weil es nicht passt: väldigt für „viel“, endast für das abtönende „bara“ (Kom bara in), bastante für „sehr“ (heißt ziemlich), faktiskt für „wirklich“, prácticamente für „fast“, und alles Gehobene wie närapå.
+- **Jeder Satz gelesen:** Alle 1.516 Sätze habe ich gelesen und, wo es sich anbot, aufgeschrieben, was man auf deinem Niveau anders schreiben würde, und es gegen die Prüfung gehalten. Von 262 Fassungen galten 197 schon; 64 der übrigen sind jetzt Alternativen, etwa „Om vi inte skyndar oss missar vi sista bussen“, „Vad handlar filmen om?“, „Affären öppnar klockan nio“, „Han har slutat röka …“, „Me aburro“, „Quedamos a las ocho delante del cine“, „No te enfades, solo era una broma“, „Busco un piso con balcón“. Nicht übernommen: „Me sorprendió que no me invitaran“ für „eingeladen hatten“ (die Zeitenfolge verlangt hubieran invitado).
+- **Was das Deutsche offenlässt:** Oma, Opa und Großeltern gelten mütter- wie väterlicherseits (mormor und farmor, morfar und farfar, mor- und farföräldrar), „ihr“ auch mit ustedes (No se preocupen por mí, Les conviene reservar …).
+- **Doppelschreibungen** gelten überall: i stället/istället, över huvud taget/överhuvudtaget, en seguida/enseguida und sólo mit Akzent.
+- **Fehlerart:** Schwedische Verbformen kommen für den Vergleich „dieselbe Form eines Wortes“ jetzt aus dem Wörterbuch (bis 24.129 nur starke Verben): „talade“ statt „talar“ ist ein Formfehler, kein anderes Wort.
+- **Ausgeschlossen:** eine erzeugte Fassung, „Quisiese acompañaros …“ (quisiera als Bitte hat keine Form auf -se).
+- **Wörterbuch:** troligtvis, dessvärre, speciellt, fullständigt, avböja, stranda, familjens; doctor, doctora, doctores, ello, frecuentemente, especialmente, deprisa, preocupen. Verbformen von avböja (Gruppe 2) und stranda (ohne Passiv) gelesen.
+- **Zweiter Lauf des Werkzeugs** mit den Klassen Großeltern und después de/luego de/tras: 14 weitere. **Kombinationen an angrenzenden Stellen:** ein dritter Fall („Doktorn sa“), wieder je Satz gelöst; die Bewertung in IDEEN.md bleibt.
+- **Tests:** Stichproben der neuen Alternativen beider Sprachen, was falsch bleiben muss (väldigt kaffe, Kom endast in, bastante simpática, quisiese, invitaran), Doppelschreibungen, schwedische Verbformen.
+- Doku: CLAUDE.md (Werkzeug, offene Lesarten), CONTENT.md, ARCHITECTURE.md, IDEEN.md.
+
 ## 24.129.0
 **Falsche Korrekturen aus den Screenshots vom 5.12.: vier richtige Antworten gelten, die Lücke zeigt die nächste richtige Füllung und nennt en/ett, die Rückmeldung spricht von der gezeigten Lösung.**
 - **Auch richtig:** „Man borde inte dra alla över en kam“ (borde für „sollte“, ebenso in zwei weiteren Sätzen mit „sollte“), „Trots att hon länge har bott i Sverige talar hon knappt svenska“ (talar und das vorgezogene länge standen je einzeln in den Alternativen, aber direkt nebeneinander, und solche Änderungen verbinden die Kombinationen nicht; jetzt fünf Fassungen mit talar), „Se nos olvidó completamente su cumpleaños“ (auch totalmente, del todo, mit „Nos olvidamos … de“), „Si necesitas el carro te lo presto con gusto“ (con gusto ist das wörtlichste „gern“). Wörterbuch: gusto.

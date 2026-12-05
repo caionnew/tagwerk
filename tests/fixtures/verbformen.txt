@@ -7,6 +7,7 @@ sv anse (unregelmäßig): anser, ansåg, ansett; ansedd, ansett, ansedda; anses,
 sv anta (unregelmäßig): antar, antog, antagit; antagen, antaget, antagna; antas, antogs
 sv använda (Gruppe 2): använder, använde, använt; använd, använt, använda; används, användes
 sv arbeta (Gruppe 1): arbetar, arbetade, arbetat; arbetad, arbetat, arbetade; arbetas, arbetades
+sv avböja (Gruppe 2): avböjer, avböjde, avböjt; avböjd, avböjt, avböjda; avböjs, avböjdes
 sv avgå (unregelmäßig): avgår, avgick, avgått
 sv avgöra (unregelmäßig): avgör, avgjorde, avgjort; avgjord, avgjort, avgjorda; avgörs, avgjordes
 sv avskaffa (Gruppe 1): avskaffar, avskaffade, avskaffat; avskaffad, avskaffat, avskaffade; avskaffas, avskaffades
@@ -341,6 +342,7 @@ sv stava (Gruppe 1): stavar, stavade, stavat; stavad, stavat, stavade; stavas, s
 sv stiga (unregelmäßig): stiger, steg, stigit
 sv stjäla (unregelmäßig): stjäl, stal, stulit; stulen, stulet, stulna; stjäls, stals
 sv stoppa (Gruppe 1): stoppar, stoppade, stoppat; stoppad, stoppat, stoppade; stoppas, stoppades
+sv stranda (Gruppe 1): strandar, strandade, strandat
 sv strida (unregelmäßig): strider, stred, stridit
 sv sträcka (Gruppe 2): sträcker, sträckte, sträckt; sträckt, sträckt, sträckta; sträcks, sträcktes
 sv studera (Gruppe 1): studerar, studerade, studerat; studerad, studerat, studerade; studeras, studerades

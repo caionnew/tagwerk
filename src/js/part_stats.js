@@ -13,12 +13,25 @@ const isFunc = (lang, w) => (FUNC[lang] = FUNC[lang] || new Set(FUNC_WORDS[lang]
 const lemmaOf = (lang, w) => { const g = lookupWord(lang, w); return g ? deacc((g.l || w).toLowerCase()) : null; };
 // Alle Formen eines Verbs samt Infinitiv, ohne Akzente; leer, wenn das Wort kein Verb ist. Je Sprache und Verb einmal gerechnet.
 const VERB_FORMS = { sv:new Map(), es:new Map() };
+// Schwedische Verbformen je Grundform aus dem Wörterbuch (Einträge mit l = Grundform), einmal je Wörterbuch
+let SV_FORMS_IDX = null;
+function svFormsOf(inf){
+  glossForms();
+  if (!SV_FORMS_IDX || SV_FORMS_IDX.g !== GLOSS) {
+    const m = new Map();
+    Object.entries(GLOSS.sv).forEach(([k, e]) => { const l = e && !e.multi && e.l ? String(e.l).toLowerCase() : ''; if (l) { if (!m.has(l)) m.set(l, []); m.get(l).push(k.toLowerCase()); } });
+    SV_FORMS_IDX = { g:GLOSS, m };
+  }
+  return SV_FORMS_IDX.m.get(inf) || [];
+}
 function verbForms(lang, inf){
   const M = VERB_FORMS[lang];
   if (M.has(inf)) return M.get(inf);
   const isVerb = lang === 'es' ? /^[a-zñ]+(ar|er|ir)$/.test(inf) : wcSets(lang).verbs.has(inf);
-  const c = isVerb ? (lang === 'es' ? esConj(inf) : svConj(inf)) : null, out = new Set(c ? [deacc(inf)] : []);
+  // Schwedisch: die Formen, die das Wörterbuch dem Verb zuschreibt (svConj braucht die Gruppe; bis 24.129 kamen so nur starke Verben)
+  const c = isVerb && lang === 'es' ? esConj(inf) : null, out = new Set(isVerb ? [deacc(inf)] : []);
   if (c) Object.values(c).forEach(v => [].concat(v).forEach(f => { if (f) out.add(deacc(String(f).toLowerCase())); }));
+  if (isVerb && lang === 'sv') svFormsOf(inf).forEach(f => out.add(deacc(f)));
   M.set(inf, out);
   return out;
 }

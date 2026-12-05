@@ -127,10 +127,13 @@ const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // keep: das spanische Pronomen am Anfang stehen lassen (Prüfung, ob es passt: esLeadPro)
 function norm(s, lang, keep){
   let t = unpunct(String(s || '').toLowerCase().replace(/[’`´]/g, "'")).replace(/\s+/g, ' ').trim();
-  if (lang === 'sv') t = t.replace(/\bi (dag|morgon|går|kväll|morse|natt)\b/g, 'i$1');
+  // Doppelformen, die beide richtig sind (seit 24.130.0 auch i stället/istället, över huvud taget/överhuvudtaget; en seguida/enseguida,
+  // sólo/solo: Den Akzent auf solo empfiehlt die RAE seit 2010 nicht mehr, falsch ist er nicht)
+  if (lang === 'sv') t = t.replace(/\bi (dag|morgon|går|kväll|morse|natt)\b/g, 'i$1').replace(/\bi stället\b/g, 'istället').replace(/(^| )över huvud taget(?= |$)/g, '$1överhuvudtaget');
+  if (lang === 'es') t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo');
   // Spanisch: betontes Subjektpronomen am Anfang zählt nicht (Yo tengo = Tengo). Nicht „tu“ ohne Akzent: das ist das Possessiv
   // (Tu prima …); und nicht in „yo que tú“, wo das Pronomen zur Wendung gehört. Ob es zur Person passt, prüft judgeX (esLeadPro).
-  else if (lang === 'es' && !keep) t = t.replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|usted|ustedes) (?!que )(?=\S+ \S)/, '');
+  if (lang === 'es' && !keep) t = t.replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|usted|ustedes) (?!que )(?=\S+ \S)/, '');
   return t;
 }
 // Niveau eines Satzes, grob geschätzt: Länge, Nebensätze, anspruchsvolle Formen (Plusquamperfekt, Konditional, Subjuntivo, Passiv).

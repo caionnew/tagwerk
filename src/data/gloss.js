@@ -8074,6 +8074,7 @@ totalmente||völlig, total
 escapar||entkommen, fliehen; escaparse de las manos = entgleiten
 escapó|escapar|entkam (Indefinido); se nos escapó de las manos = es entglitt uns
 mano||die Hand (la mano); echar una mano = helfen; irse de las manos = aus dem Ruder laufen
+gusto||Geschmack, Vergnügen; con gusto = gern
 `
 };
 

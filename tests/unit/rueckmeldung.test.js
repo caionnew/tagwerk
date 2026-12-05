@@ -166,7 +166,8 @@ const scored = (it, input) => run(`(() => { DB = freshDB(); const ex = { type:'f
 test('Geprüfter Teil richtig, Fehler daneben: Rückmeldung und Statistik sagen dasselbe', () => {
   const a = scored(UMZUG, 'Después de la mudanza los libros todavía quedan en las cajas');
   assert.equal(a.result, 'bad'); assert.equal(a.kind, 'word');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „cajas“\. Der Unterschied liegt woanders\./);
+  // Seit 24.129.0 nennt die Rückmeldung die eine andere Stelle statt „Der Unterschied liegt woanders“
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „cajas“\. Nur ein Wort ist anders: „quedan“ statt „están“\./);
   assert.doesNotMatch(text(a.fb), /Thema:/);
   assert.deepEqual(a.topic, [1, 0], 'Falsche Freunde ohne Fehler');
   assert.ok(a.off, 'im Rundenende: Fehler außerhalb des Themas');

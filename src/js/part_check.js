@@ -85,6 +85,42 @@ function esGenderNum(x, m){
   const a = deacc(String(x).toLowerCase()).match(/^(.+?)(os|as|o|a)$/), b = deacc(String(m).toLowerCase()).match(/^(.+?)(os|as|o|a)$/);
   return a && b && a[1] === b[1] && a[2] !== b[2] ? [ES_GN[a[2]], ES_GN[b[2]]] : null;
 }
+// Die eine Stelle, an der deine Antwort von der Lösung abweicht (seit 24.129.0): Wortbereiche wie bei den Kombinationen (altEdits),
+// nur wenn es genau einer ist, auf beiden Seiten ein bis drei Wörter. Fehlt nur etwas oder ist nur etwas zu viel, null.
+function spotAt(input, best){
+  const I = String(input || '').split(/\s+/).filter(Boolean), B = String(best || '').split(/\s+/).filter(Boolean);
+  if (!I.length || !B.length) return null;
+  const e = altEdits(B.map(altKey), I.map(altKey));
+  if (e.length !== 1) return null;
+  const r = e[0];
+  return r.a1 > r.a0 && r.b1 > r.b0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3 ? Object.assign({ I, B }, r) : null;
+}
+// [deine Wörter, richtige Wörter] an dieser Stelle, ohne Satzzeichen: „borde“ statt „ska“
+const oneSpot = (input, best) => { const s = spotAt(input, best); return s ? [s.I.slice(s.b0, s.b1).map(wordCore).join(' '), s.B.slice(s.a0, s.a1).map(wordCore).join(' ')] : null; };
+// „Nur ein Wort ist anders“ oder bei mehreren Wörtern „Nur eine Stelle ist anders“
+const spotWhat = p => (/\s/.test(p[0]) || /\s/.test(p[1]) ? 'eine Stelle ist' : 'ein Wort ist');
+// en oder ett (seit 24.129.0): Ist genau ein Artikel vertauscht und sonst alles richtig, und ist das Nomen dahinter (höchstens ein
+// Wort dazwischen, etwa ein Adjektiv) sicher ein ett- oder en-Wort, sagt die Rückmeldung das: „par“ ist ein ett-Wort: ett par.
+// Vorher erklärte sie bei „om en par dagar“ die Präposition om, die stimmte.
+function svArtWhy(input, best){
+  const s = spotAt(input, best);
+  if (!s || s.a1 - s.a0 !== 1 || s.b1 - s.b0 !== 1) return '';
+  const want = altKey(s.B[s.a0]), typed = altKey(s.I[s.b0]);
+  if (![want, typed].every(w => w === 'en' || w === 'ett')) return '';
+  for (let k = s.a0 + 1; k < Math.min(s.B.length, s.a0 + 3); k++) {
+    const g = svGenus(altKey(s.B[k]));
+    if (g) return g === want ? `„${wordCore(s.B[k])}“ ist ein ${want}-Wort: ${want} ${s.B.slice(s.a0 + 1, k + 1).map(wordCore).join(' ')}.` : '';
+  }
+  return '';
+}
+// Lücke falsch beantwortet (seit 24.129.0): die richtige Füllung, die deiner Antwort am nächsten ist (c.best: „om ett par dagar“ zu
+// „om en par dagar“), wenn es nicht die erste ist, sonst ''. Sie steht dann in der Lücke und wird vorgelesen; die erste steht als
+// „Auch richtig“ darunter. Vorher stand immer die erste da („om några dagar“), und der Unterschied wirkte größer, als er war.
+function clozeFix(ex, c){
+  if (!ex || ex.type !== 'cloze' || !c || c.result !== 'bad' || c.gaveUp || !c.best) return '';
+  const item = itemById(ex.id), cz = clozeOf(ex);
+  return item && cz.pos >= 0 && norm(c.best, item.lang) !== norm(cz.gap, item.lang) ? c.best : '';
+}
 // Tippfehler auf einer Tastatur: zwei Buchstaben vertauscht, ein Nachbarbuchstabe getroffen, ein Buchstabe doppelt oder zu wenig doppelt.
 // Nur in einem Wort, nicht am Wortanfang oder in den letzten zwei Buchstaben (Endungen sind Grammatik), nicht im geprüften Wort.
 const KB_ROWS = ['qwertyuiopå', 'asdfghjklöä', 'zxcvbnm'];
@@ -546,7 +582,11 @@ function check(){
         const item = itemById(ex.id), o = otherNorm(ex), words = x => norm(x, r.lang).split(' ').filter(Boolean), mine = words(c.input), sol = words(best);
         const g = item.gapAlts.find(x => { if (o && normOf(item, x) === o) return false; const p = words(x); return seqCount(mine, p) >= Math.max(1, seqCount(sol, p)); });
         if (g) c.keyOk = `Der knifflige Teil stimmt: „${g}“`;
+        // Ist nur eine Stelle anders, nennt die Rückmeldung sie statt „Der Unterschied liegt woanders“ (seit 24.129.0)
+        c.spot = res === 'bad' ? oneSpot(c.input, best) : null;
       }
+      // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken)
+      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best);
       // Ganzer Satz getippt: fehlt nur ein Reflexivpronomen, sagt der Hinweis, was das Verb ohne es bedeutet; steht im si-Satz
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {
@@ -567,7 +607,7 @@ function check(){
       c.refl = c.refl || kollokWhy(r.lang, itemById(ex.id), a.length === b.length ? a.map((x, i) => [x, b[i]]) : [[c.input.trim(), c.best.trim()]]);
     }
     if (res === 'bad' && ex.type !== 'cloze') {
-      const m = mistakeFor(ex, c.input, r.lang);
+      const m = mistakeFor(ex, c.input, r.lang, ex.type === 'free' ? c.best : null);
       c.kind = m ? m.kind : null;
       // Fehlt genau ein Wort (darse cuenta que statt de que), nennt die Rückmeldung es, statt „Der Unterschied liegt woanders“ (24.126.1)
       if (c.kind === 'missing' && m.words.length === 1 && c.best) c.miss = c.best.split(/\s+/).map(wordCore).find(w => w && deacc(norm(w, r.lang)) === m.words[0]) || null;
@@ -689,11 +729,11 @@ function resDetail(x, ex, c, ra, lang){
 // Der Grund in einem Satz, wie in der Rückmeldung
 function roundWhy(c, kind, lang){
   const cap = s => s[0].toUpperCase() + s.slice(1);
-  const other = p => `Anderes Wort: „${p[0]}“ statt „${p[1]}“`;
+  const other = p => `${/\s/.test(p[0]) || /\s/.test(p[1]) ? 'Andere Wörter' : 'Anderes Wort'}: „${p[0]}“ statt „${p[1]}“`;
   if (c.result === 'near' && c.why && c.why.kind === 'norm') return `Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}`;
   if (c.result === 'near') return c.why && c.why.kind === 'typo' ? `Tippfehler: „${c.why.typed}“ statt „${c.why.want}“` : c.vocab && c.vocab[0] ? other(c.vocab[0]) : lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   if (c.gaveUp) return '';
-  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : 'Der Unterschied liegt woanders.'}`;
+  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : c.spot ? `Nur ${spotWhat(c.spot)} anders: „${c.spot[0]}“ statt „${c.spot[1]}“.` : 'Der Unterschied liegt woanders.'}`;
   if (c.refl) return c.refl;
   if (c.form) return cap(c.form) + '.';
   if (c.vocab && c.vocab[0]) return other(c.vocab[0]);

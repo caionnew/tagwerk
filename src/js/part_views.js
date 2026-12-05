@@ -317,7 +317,7 @@ function viewRun(){
     const item = itemById(ex.id), cz = clozeOf(ex);
     const pos = cz.pos;
     const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
-    const field = done ? gapDone(c, cz.gap, lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`;
+    const field = done ? gapDone(c, clozeFix(ex, c) || cz.gap, lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`;
     const h = item.hint.replace(/[()]/g, '').trim();
     const hintTxt = !h ? '' : h.includes('/') ? h.split('/').map(x => x.trim()).reduce((a, b) => uiOr(a, b, lang, c)) : `Grundform: ${h}`;
     // Feste Wendung beim ersten Kontakt: das wörtliche Bild als Hinweis, danach nicht mehr (dann ist es Abruf)
@@ -416,6 +416,9 @@ function normPairHtml(ex, c, lang){
 }
 function solShown(lang, ex, c){
   if (ex.type === 'gen' && ['spot', 'genus', 'time'].includes(ex.data.kind)) return ex.data.full;
+  // Lücke falsch: der Satz mit der Füllung, die deiner Antwort am nächsten ist (clozeFix), so wie sie in der Lücke steht
+  const fix = clozeFix(ex, c);
+  if (fix) { const cz = clozeOf(ex); return cz.target.slice(0, cz.pos) + fix + cz.target.slice(cz.pos + cz.gap.length); }
   // Satzbank: der Zielsatz in der gefragten Norm (taskTarget), bei Lücken der ganze Satz dieser Norm
   const solution = ex.type === 'gen' ? (ex.data.full || ex.data.answers[0]) : taskTarget(ex);
   const showDiff = c.result !== 'ok' && c.diff && c.input && !c.gaveUp && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap);
@@ -482,12 +485,15 @@ function feedbackHtml(r, ex, c){
   const altGap = cz && c.result === 'ok' && cz.gap && String(c.input || '').trim() && norm(c.input, lang) !== norm(cz.gap, lang);
   const pos = altGap ? cz.pos : -1;
   const spoken = pos >= 0 ? cz.target.slice(0, pos) + c.input.trim() + cz.target.slice(pos + cz.gap.length) : sol;
-  const sBtn = item && item.tat && item.tat.audio && sol === item.target ? speakItemBtn(item) : speakBtn(spoken, lang);
+  // Aufnahme von Tatoeba nur, wenn der Zielsatz dasteht (nicht bei deiner Füllung oder der nächsten richtigen)
+  const sBtn = item && item.tat && item.tat.audio && sol === item.target && pos < 0 ? speakItemBtn(item) : speakBtn(spoken, lang);
   // Lücke: Der Satz steht oben schon ganz da, mit der Lösung an ihrem Platz. Hier nicht noch einmal, nur der Knopf zum Vorlesen.
+  // Steht dort deine Fassung oder die nächste richtige (clozeFix), folgt die erste als „Auch richtig“.
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
-  if (gapTask) out = vrow(sBtn) + (altGap ? `<p class="legend also">Auch richtig: <span lang="${lang}">${linkWords(cz.gap, lang)}</span></p>` : '');
+  if (gapTask) out = vrow(sBtn) + (altGap || clozeFix(ex, c) ? `<p class="legend also">Auch richtig: <span lang="${lang}">${linkWords(cz.gap, lang)}</span></p>` : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
-  const vocabPairs = c.vocab && c.vocab.length ? `${c.vocab.length === 1 ? 'ein Wort ist' : 'Wörter sind'} anders: ${c.vocab.slice(0, 2).map(([x, w]) => `<span lang="${lang}">„${esc(x)}“</span> statt <span lang="${lang}">„${esc(w)}“</span>`).join(', ')}.` : '';
+  // Eine andere Wendung („con gusto“ statt „sin problema“) ist ein Paar aus mehreren Wörtern: „eine Stelle ist anders“
+  const vocabPairs = c.vocab && c.vocab.length ? `${c.vocab.length === 1 ? spotWhat(c.vocab[0]) : 'Wörter sind'} anders: ${c.vocab.slice(0, 2).map(([x, w]) => `<span lang="${lang}">„${esc(x)}“</span> statt <span lang="${lang}">„${esc(w)}“</span>`).join(', ')}.` : '';
   const vocabLine = vocabPairs ? `<p class="expl">Die Grammatik passt, nur ${vocabPairs}</p>` : '';
   // Stimmt der geprüfte Teil und ist nur ein Wort anders, sagt das ein Satz: kein „Die Grammatik passt“ und „Der Unterschied liegt woanders“ dazu
   const keyVocab = c.result === 'bad' && c.keyOk && !c.refl && !c.form && vocabPairs;
@@ -501,7 +507,9 @@ function feedbackHtml(r, ex, c){
     // Falsche Form desselben Wortes: zuerst beim Namen genannt („arbeta“ ist die Grundform …), die Regel des Satzes folgt
     if (c.form && !c.keyOk && !c.refl) out += `<p class="expl">${esc(c.form[0].toUpperCase() + c.form.slice(1))}.</p>`;
     // Stimmt der geprüfte Teil, sagt die Erklärung, was stattdessen falsch ist, sonst nur „woanders“
-    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : 'Der Unterschied liegt woanders.'}</p>`;
+    // Ist nur eine Stelle anders, ohne benannten Fehler (borde statt ska, beides Modalverben), steht sie da (seit 24.129.0)
+    const spotTxt = c.spot ? `Nur ${spotWhat(c.spot)} anders: <span lang="${lang}">„${esc(c.spot[0])}“</span> statt <span lang="${lang}">„${esc(c.spot[1])}“</span>.` : '';
+    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
     else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;
@@ -520,8 +528,9 @@ function feedbackHtml(r, ex, c){
   // Beim ersten Kontakt auch bei richtiger Antwort: Die Geschichte hinter dem Bild hilft beim Merken
   if (!originShown) out += originLine;
   // Thema öffnet das Themenblatt (seit 24.111.0), außer „Regel und Beispiele“ steht schon da. Stimmt der geprüfte Teil, fehlt die Zeile:
-  // Der Fehler gehört dann nicht zum Thema und zählt dort auch nicht
-  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form') && !c.keyOk && !c.posOk) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
+  // Der Fehler gehört dann nicht zum Thema und zählt dort auch nicht. Ebenso bei einem anderen Wort oder einer anderen Wendung außerhalb
+  // des geprüften Teils (seit 24.129.0; gezählt wurde es dort schon vorher nicht)
+  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form') && !c.keyOk && !c.posOk && !(c.kind === 'vocab' && !c.vocabTopic)) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
   if (item && item.tat) out += `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>`;
   return out;
 }

@@ -146,6 +146,17 @@ function bankSpotsEs(){
   return out;
 }
 const withTrap = (trap, f) => Object.assign(f, { trap });
+// Genus eines schwedischen Nomens nur mit Beleg (seit 24.129.0, für svArtWhy): Nomenlisten der Übungen oder „(ett-Wort)“/„(en-Wort)“
+// in der ersten Bedeutung des Wörterbuchs, wenn sie mit einem großen Buchstaben beginnt (ein deutsches Nomen: „Paar (ett-Wort)“,
+// nicht „anderes (ett-Wort)“ oder „ein (ett-Wort)“). Sonst null; svNounKind nimmt dagegen „en“ an, wenn nichts dasteht.
+function svGenus(w){
+  const n = NOUNS.find(x => x[3] === w); if (n) return n[4];
+  const p = PLURAL_SV.find(x => x[0] === w); if (p) return p[1];
+  const g = GENUS.sv.find(x => x[0] === w); if (g) return g[1];
+  const e = lookupWord('sv', w), first = e && !e.multi ? String(e.de).split(';')[0] : '';
+  const m = /^\p{Lu}.*\((en|ett)-Wort\)/u.exec(first);
+  return m ? m[1] : null;
+}
 // Schwedisch aus der Satzbank: hans/hennes/deras/dess, wo „sin“ nicht stehen kann. Das ist der Fall im Subjekt („Lisa och hennes man“,
 // „… att hennes bror är sjuk“, „om hans pappa“) und bei jag/du/vi/ni als Subjekt. Umgekehrt (sin → hans) wäre es nicht eindeutig falsch:
 // „Anna ringer hennes mamma“ geht auch, dann ist es die Mutter einer anderen.

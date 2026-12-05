@@ -2,6 +2,20 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.129.0
+**Falsche Korrekturen aus den Screenshots vom 5.12.: vier richtige Antworten gelten, die Lücke zeigt die nächste richtige Füllung und nennt en/ett, die Rückmeldung spricht von der gezeigten Lösung.**
+- **Auch richtig:** „Man borde inte dra alla över en kam“ (borde für „sollte“, ebenso in zwei weiteren Sätzen mit „sollte“), „Trots att hon länge har bott i Sverige talar hon knappt svenska“ (talar und das vorgezogene länge standen je einzeln in den Alternativen, aber direkt nebeneinander, und solche Änderungen verbinden die Kombinationen nicht; jetzt fünf Fassungen mit talar), „Se nos olvidó completamente su cumpleaños“ (auch totalmente, del todo, mit „Nos olvidamos … de“), „Si necesitas el carro te lo presto con gusto“ (con gusto ist das wörtlichste „gern“). Wörterbuch: gusto.
+- **Lücke, nah an einer anderen richtigen Füllung:** Bei „om en par dagar“ stand „om några dagar“ als Lösung da, obwohl „om ett par dagar“ gilt und nur ein Wort anders ist. Jetzt steht die nächste richtige Füllung in der Lücke und wird vorgelesen, die erste darunter als „Auch richtig“.
+- **en oder ett beim Namen:** Ist nur der Artikel vertauscht und belegt das Wörterbuch das Genus des Nomens dahinter, sagt die Rückmeldung „„par“ ist ein ett-Wort: ett par.“, beim Übersetzen und in Lücken; mit Adjektiv dazwischen ebenso (ett stort hus). Vorher erklärte sie nur die Präposition om, die stimmte.
+- **Fehlerart gegen die gezeigte Lösung:** Die Einteilung suchte sich die ähnlichste Fassung selbst und fand bei „… länge har bott … talar“ die mit denselben Wörtern in anderer Reihenfolge; Ergebnis: Wortstellung, die Erklärung zur Wortstellung, und „Wortstellung im Nebensatz“ bekam einen Fehler. Beim Übersetzen vergleicht sie jetzt nur mit der Lösung, die dasteht. Nachgerechnet über alle Zielsätze: Fehlt ein Wort, wird es jetzt in 12 483 von 12 499 Fällen genannt (vorher 12 415); sind zwei Wörter vertauscht, heißt es in 11 111 von 11 120 Fällen Wortstellung (vorher 11 059). Dazu trägt bei, dass „i morgon“ und Verwandte getrennt verglichen werden: „invigs i äntligen morgon“ ist ein Stellungsfehler.
+- **Andere Wendung ist Wortschatz:** „por las buenas“ statt „sin problema“ galt wegen „por“ als Grammatik, und die Objektpronomen bekamen den Fehler. Ist genau eine Stelle anders (je Seite höchstens drei Wörter) und stehen auf beiden Seiten verschiedene Inhaltswörter, heißt es jetzt „Die Grammatik passt, nur eine Stelle ist anders: …“, und das Thema zählt es nicht. Kauderwelsch und unbekannte Wörter bleiben, was sie waren. Bei einem anderen Wort außerhalb des geprüften Teils fehlt auch die Zeile „Thema:“, wie schon bei „Der knifflige Teil stimmt“.
+- **Statt „Der Unterschied liegt woanders“:** Stimmt der geprüfte Teil und ist ohne benannten Fehler genau eine Stelle anders, steht sie da: „Nur ein Wort ist anders: „måste“ statt „ska“.“ Auch am Rundenende.
+- **Form desselben Verbs:** „gusto“ steht jetzt als Nomen im Wörterbuch, ist aber auch „ich gefalle“; „Yo gusto el café“ bleibt ein Formfehler. Ein Wort gilt als Form eines Verbs, wenn es unter dessen Formen steht (`verbForms`), nicht schon bei gleichem Anfang (kommun ist keine Form von komma).
+- **Bewertet, nicht umgesetzt:** Kombinationen auch an angrenzenden Stellen brächten 561 bis 1158 neue Fassungen zum Lesen (IDEEN.md, C+).
+- **Erzeugte Fassungen:** 11 neue, alle gelesen.
+- **Tests:** die vier Fälle und ihre Varianten, die Lücke samt Vorlesen und „Weiß ich nicht“, en/ett mit und ohne Beleg, die eine Stelle, die andere Wendung mit Thema, Fehlerart gegen die gezeigte Lösung, Kauderwelsch, gusto, i morgon. Sichtprüfung mit zwei neuen Ansichten (Lücke mit naher Füllung, andere Wendung).
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.128.3
 **Schwedisch: „behöver“ gilt für „müssen“ wie „måste“.** Fall aus dem Screenshot vom 4.12. abends.
 - **„Wir müssen das Treffen auf nächste Woche verschieben“:** „Vi behöver flytta mötet till nästa vecka“ galt als falsch. Von den 21 schwedischen Sätzen mit „måste“ für „müssen“ nahm nur einer „behöver“ an.

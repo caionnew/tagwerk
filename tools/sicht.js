@@ -133,9 +133,13 @@ const SCENES = [
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],
+  // 24.129.0: falsch, aber nah an einer anderen richtigen Füllung (om ett par dagar), dazu en/ett beim Namen
+  ['luecke-naechste', runDB('sv', 'cloze', 'Jag hör av mig om några dagar, så fort jag vet mer.'), [click('[data-a=daily]'), answer('om en par dagar')]],
   ['uebersetzung-falsch', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [mockLT, click('[data-a=daily]'), answer('La sesión se puso tenso cuando surgió el tema de los sueldos'), click('[data-a=ltfree]'), p => p.waitForSelector('#fb a[href="https://languagetool.org"]')]],
   ['uebersetzung-teil-richtig', runDB('es', 'free', 'Después de la mudanza, los libros siguen en las cajas.'), [click('[data-a=daily]'), answer('Después de la mudanza los libros todavía quedan en las cajas')]],
   ['uebersetzung-ein-wort', runDB('es', 'free', 'Sería mejor ir mañana.'), [click('[data-a=daily]'), answer('Sería mejor volver mañana')]],
+  // 24.129.0: andere Wendung an einer Stelle, Wortschatz statt Grammatik, ohne Zeile „Thema“
+  ['uebersetzung-wendung', runDB('es', 'free', 'Si necesitas el coche, te lo dejo sin problema.'), [click('[data-a=daily]'), answer('Si necesitas el coche, te lo dejo por las buenas')]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],

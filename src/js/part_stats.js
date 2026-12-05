@@ -11,9 +11,26 @@ const FUNC_WORDS = {
 const FUNC = {};
 const isFunc = (lang, w) => (FUNC[lang] = FUNC[lang] || new Set(FUNC_WORDS[lang].split(' ').map(deacc))).has(deacc(w));
 const lemmaOf = (lang, w) => { const g = lookupWord(lang, w); return g ? deacc((g.l || w).toLowerCase()) : null; };
+// Alle Formen eines Verbs samt Infinitiv, ohne Akzente; leer, wenn das Wort kein Verb ist. Je Sprache und Verb einmal gerechnet.
+const VERB_FORMS = { sv:new Map(), es:new Map() };
+function verbForms(lang, inf){
+  const M = VERB_FORMS[lang];
+  if (M.has(inf)) return M.get(inf);
+  const isVerb = lang === 'es' ? /^[a-zñ]+(ar|er|ir)$/.test(inf) : wcSets(lang).verbs.has(inf);
+  const c = isVerb ? (lang === 'es' ? esConj(inf) : svConj(inf)) : null, out = new Set(c ? [deacc(inf)] : []);
+  if (c) Object.values(c).forEach(v => [].concat(v).forEach(f => { if (f) out.add(deacc(String(f).toLowerCase())); }));
+  M.set(inf, out);
+  return out;
+}
 function sameWord(lang, a, b){
   const la = lemmaOf(lang, a), lb = lemmaOf(lang, b);
-  if (la && lb) return la === lb;
+  if (la && lb) {
+    if (la === lb) return true;
+    // Auch eine Form des Verbs des anderen Wortes (seit 24.129.0): „gusto“ steht als Nomen im Wörterbuch (Geschmack), ist aber auch
+    // „ich gefalle“, zu „gusta“ (gustar) also eine Form desselben Wortes; ebenso „trabajo“ zu „trabaja“. Nur echte Formen aus
+    // verbformen.js, kein gemeinsamer Anfang („kommun“ ist keine Form von komma, „regnet“ keine von regna).
+    return verbForms(lang, lb).has(deacc(String(a).toLowerCase())) || verbForms(lang, la).has(deacc(String(b).toLowerCase()));
+  }
   // Nur eins bekannt: Beginnt das unbekannte Wort mit der Grundform des bekannten, ist es eine Form davon („bilar“ zu „bilen“, Grundform bil)
   const l = la || lb;
   if (l && l.length >= 3 && deacc(la ? b : a).startsWith(l)) return true;
@@ -50,8 +67,12 @@ function lev(a, b){
 // tested: der geprüfte Teil (Lücke, Schlüsselwörter). Ein anderes Wort dort gilt sonst immer als Grammatik.
 // lexical (Wortschatz-Themen): Der geprüfte Teil fragt das Wort selbst ab. Dort ist nur dasselbe Wort in anderer Form Grammatik,
 // jedes andere Wort Wortschatz, auch ein Funktionswort („blir“ statt „stannar“). topic: Der Wortschatzfehler liegt im geprüften Teil.
-function mistake(input, answers, lang, tested, lexical){
-  const words = x => norm(x, lang).split(' ').filter(Boolean).map(deacc);
+// phrase (Übersetzen aus der Satzbank): eine andere Wendung an einer Stelle ist Wortschatz, siehe unten.
+function mistake(input, answers, lang, tested, lexical, phrase){
+  // „i morgon“ zieht norm zu einem Wort zusammen, „i … morgon“ nicht; getrennt verglichen ist „invigs i äntligen morgon“ ein
+  // Stellungsfehler wie jeder andere (seit 24.129.0, vorher fand sich das nur, wenn eine andere Fassung zufällig passte)
+  const toks = x => { const t = norm(x, lang); return (lang === 'sv' ? t.replace(/\bi(dag|morgon|går|kväll|morse|natt)\b/g, 'i $1') : t).split(' ').filter(Boolean); };
+  const words = x => toks(x).map(deacc);
   const A = words(input); if (!A.length) return null;
   // Als Mehrfachmenge: „Este agua está …“ statt „Esta agua está …“ hat „esta“ (aus está) nur einmal, gesucht ist es zweimal
   const minus = (X, Y) => { const r = Y.slice(); return X.filter(w => { const i = r.indexOf(w); if (i < 0) return true; r.splice(i, 1); return false; }); };
@@ -68,13 +89,33 @@ function mistake(input, answers, lang, tested, lexical){
   if (!extra.length && missing.length) return { kind:'missing', words:missing };
   // Knapp daneben zählt nur als Schreibfehler, wenn das Getippte kein echtes Wort ist.
   // „stor“ statt „stort“ oder „gusta“ statt „gustan“ sind echte Wörter in falscher Form: ein Grammatikfehler.
-  const raw = norm(input, lang).split(' ').filter(Boolean);
+  const raw = toks(input);
   const isWord = w => { const orig = raw.find(r => deacc(r) === w) || w; return !!lookupWord(lang, orig); };
   if (extra.length && extra.length === missing.length && extra.every(w => !isWord(w) && missing.some(m => lev(w, m) <= Math.max(1, Math.floor(m.length / 4))))) return { kind:'spell' };
   // Paare bilden: jedes fehlende Wort mit dem ähnlichsten zusätzlichen, sonst nach Position
-  const rawB = (() => { for (const x of answers) { const b = norm(x, lang).split(' ').filter(Boolean); if (b.map(deacc).join(' ') === best.join(' ')) return b; } return best; })();
+  const rawB = (() => { for (const x of answers) { const b = toks(x); if (b.map(deacc).join(' ') === best.join(' ')) return b; } return best; })();
   const orig = (list, w) => list.find(r => deacc(r) === w) || w;
   const test = new Set((tested || []).flatMap(t => norm(t, lang).split(' ').map(deacc)));
+  // Andere Wendung (seit 24.129.0): Ist genau eine zusammenhängende Stelle anders, mit mehr als einem Wort auf einer Seite und auf
+  // beiden Seiten einem Inhaltswort, das nicht dasselbe Wort ist („con gusto“ statt „sin problema“, „completamente“ statt
+  // „por completo“), ist das Wortschatz, auch wenn ein Funktionswort darin steht. Vorher machte das „con“ daraus einen Grammatikfehler,
+  // und das Thema des Satzes (Objektpronomen) bekam ihn. Nicht im geprüften Teil, dort bleibt es bei der Regel oben. Ohne formDiff:
+  // Grundform gegen gebeugte Form sagt bei verschiedenen Wörtern einer Wendung nichts (buenas, problema).
+  if (phrase) {
+    const e = altEdits(best, A);
+    if (e.length === 1) {
+      const { a0, a1, b0, b1 } = e[0], want = best.slice(a0, a1), typed = A.slice(b0, b1);
+      const content = ws => ws.filter(w => !isFunc(lang, w)), cw = content(want), ct = content(typed), letters = ws => [...ws.join('')].sort().join('');
+      // Eine Stelle: auf jeder Seite höchstens drei Wörter, der Rest des Satzes gleich (mindestens zwei Wörter), und was du getippt hast,
+      // sind echte Wörter (das Wörterbuch kennt sie), sonst wäre „zzz qqq“ eine andere Wendung. Dieselben Buchstaben in anderer
+      // Reihenfolge oder anders zusammengeschrieben sind auch keine.
+      if (want.length && typed.length && want.length <= 3 && typed.length <= 3 && best.length - want.length >= 2 && ct.every(isWord) && letters(want) !== letters(typed)
+        && (want.length > 1 || typed.length > 1) && cw.length && ct.length && !want.concat(typed).some(w => test.has(w))
+        && !ct.some(x => cw.some(y => sameWord(lang, orig(raw, x), orig(rawB, y))))) {
+        return { kind:'vocab', pairs:[[raw.slice(b0, b1).join(' '), rawB.slice(a0, a1).join(' ')]], topic:false };
+      }
+    }
+  }
   const free = extra.slice(), pairs = [];
   missing.forEach(m => { if (!free.length) return; let bi = 0; free.forEach((x, i) => { if (lev(x, m) < lev(free[bi], m)) bi = i; }); pairs.push([orig(raw, free[bi]), orig(rawB, m)]); free.splice(bi, 1); });
   const lex = w => lexical && test.has(deacc(w)), form = ([x, m]) => sameWord(lang, x, m) || formDiff(lang, x, m);
@@ -105,7 +146,10 @@ function vocabTrap(ex){
   return !!(id && TRAPS[lang] && (trapMeta(lang, id) || {}).vocab);
 }
 // Fehlerart einer Antwort. In Wortschatz-Themen: „kjolen“ statt „skjortan“ ist Wortschatz, „skjorta“ statt „skjortan“ eine Form.
-const mistakeFor = (ex, input, lang) => mistake(input, answersFor(ex), lang, testedPart(ex), vocabTrap(ex));
+// ref: die gezeigte Lösung (seit 24.129.0 beim Übersetzen aus der Satzbank). Verglichen wird dann nur mit ihr, damit Rückmeldung und
+// Lösung von derselben Fassung sprechen: „Trots att hon länge har bott i Sverige talar …“ war ein Stellungsfehler gegen die Fassung
+// mit „länge talar“, gezeigt wurde aber die mit „pratar“.
+const mistakeFor = (ex, input, lang, ref) => mistake(input, ref ? [ref] : answersFor(ex), lang, testedPart(ex), vocabTrap(ex), ex.type === 'free');
 // Pro Tag und Sprache: Thema (p:), Übungsart (t:) jeweils [Aufgaben, Fehler], Fehlerart (e:) als Anzahl; dazu die Stunde (h)
 function recordAnswer(lang, ex, c, good){
   DB.tlog = DB.tlog || {};

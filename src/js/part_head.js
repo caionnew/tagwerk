@@ -130,7 +130,9 @@ function norm(s, lang, keep){
   // Doppelformen, die beide richtig sind (seit 24.130.0 auch i stället/istället, över huvud taget/överhuvudtaget; en seguida/enseguida,
   // sólo/solo: Den Akzent auf solo empfiehlt die RAE seit 2010 nicht mehr, falsch ist er nicht)
   if (lang === 'sv') t = t.replace(/\bi (dag|morgon|går|kväll|morse|natt)\b/g, 'i$1').replace(/\bi stället\b/g, 'istället').replace(/(^| )över huvud taget(?= |$)/g, '$1överhuvudtaget');
-  if (lang === 'es') t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo');
+  if (lang === 'es') t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
+    // „el pasado invierno“ ist dasselbe wie „el invierno pasado“ (seit 24.130.1), ebenso bei Jahr, Monat, Woche und Wochentagen
+    .replace(/(^| )(el|la) (pasado|pasada) (año|mes|semana|invierno|verano|otoño|primavera|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana)(?= |$)/g, '$1$2 $4 $3');
   // Spanisch: betontes Subjektpronomen am Anfang zählt nicht (Yo tengo = Tengo). Nicht „tu“ ohne Akzent: das ist das Possessiv
   // (Tu prima …); und nicht in „yo que tú“, wo das Pronomen zur Wendung gehört. Ob es zur Person passt, prüft judgeX (esLeadPro).
   if (lang === 'es' && !keep) t = t.replace(/^(yo|tú|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|usted|ustedes) (?!que )(?=\S+ \S)/, '');

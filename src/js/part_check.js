@@ -91,6 +91,9 @@ function spotAt(input, best){
   const I = String(input || '').split(/\s+/).filter(Boolean), B = String(best || '').split(/\s+/).filter(Boolean);
   if (!I.length || !B.length) return null;
   const e = altEdits(B.map(altKey), I.map(altKey));
+  // Zwei Änderungen mit höchstens einem gleichen Wort dazwischen sind eine Stelle (seit 24.130.1): „último invierno“ statt
+  // „invierno pasado“ (davor eingefügt, dahinter gelöscht)
+  if (e.length === 2 && e[1].a0 - e[0].a1 <= 1 && e[1].b0 - e[0].b1 <= 1) e.splice(0, 2, { a0:e[0].a0, a1:e[1].a1, b0:e[0].b0, b1:e[1].b1 });
   if (e.length !== 1) return null;
   const r = e[0];
   return r.a1 > r.a0 && r.b1 > r.b0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3 ? Object.assign({ I, B }, r) : null;

@@ -297,6 +297,8 @@ Johan har till skillnad från sin syster aldrig intresserat sig för politik.
 Johan har till skillnad från sin syster aldrig brytt sig om politik.
 # sv inversion | Trots det dåliga vädret kom över tusen personer till demonstrationen.
 Trots det dåliga vädret kom fler än tusen människor till demonstrationen.
+# sv inversion | Sedan i vintras pendlar hon med elcykel till kontoret.
+Sedan förra vintern pendlar hon till kontoret med elcykel.
 # sv inversion | Utan stödet från sin familj skulle hon aldrig ha klarat studierna.
 Studierna skulle hon aldrig ha klarat utan stöd från sin familj.
 Hon skulle aldrig ha klarat studierna utan stöd från sin familj.
@@ -440,8 +442,11 @@ Taket hade redan rasat in när brandkåren kom.
 Förra året stängde affären där jag jobbade extra som student.
 Butiken där jag jobbade extra som student stängde förra året.
 Butiken där jag jobbade extra som student lades ner förra året.
+Butiken där jag jobbade extra som student stängde i fjol.
 Butiken där jag extraknäckte som student lades ner förra året.
+Butiken där jag extraknäckte som student stängde i fjol.
 Affären där jag jobbade extra som student lades ner förra året.
+Affären där jag jobbade extra som student stängde i fjol.
 # sv tempus | Vi har bott i det här kvarteret i femton år nu.
 Vi har bott i den här stadsdelen i femton år.
 Vi har bott i det här området i femton år.
@@ -536,7 +541,10 @@ Polisen försöker lista ut vem som har anlagt branden.
 Polisen försöker lista ut vem som startade branden.
 # sv partikel | Företaget sa upp nästan hälften av personalen förra året.
 Företaget sade upp nästan halva personalen förra året.
+Företaget sade upp nästan halva personalen i fjol.
 Företaget sade upp nästan hälften av de anställda förra året.
+Företaget sade upp nästan hälften av personalen i fjol.
+Företaget sa upp nästan halva personalen i fjol.
 # sv partikel | Hon kommer inte alls överens med sin nya kollega.
 Hon drar inte alls jämnt med sin nya arbetskamrat.
 # sv partikel | Kom ihåg att stänga av spisen innan du går.
@@ -1252,6 +1260,10 @@ Hace dos días le escribí un mensaje y esta tarde al fin me ha respondido.
 Hace dos días le escribí un mensaje y esta tarde finalmente me ha respondido.
 Hace dos días le escribí un mensaje y esta tarde al fin me respondió.
 Hace dos días le escribí un mensaje y esta tarde finalmente me respondió.
+# es perfecto | El verano pasado visitamos Ecuador, pero este año todavía no hemos tenido vacaciones.
+El último verano visitamos Ecuador, pero este año aún no tuvimos vacaciones.
+El último verano visitamos Ecuador, pero este año todavía no tuvimos vacaciones.
+El último verano visitamos Ecuador, pero este año aún no hemos tenido vacaciones.
 # es perfecto | En 2015 se mudó a Lima, pero nunca ha estado en Bogotá.
 En 2015 se fue a vivir a Lima, pero no ha estado nunca en Bogotá.
 En 2015 se fue a vivir a Lima, pero no estuvo nunca en Bogotá.
@@ -1272,6 +1284,10 @@ Anoche comenzó a nevar y esta mañana se han cerrado las escuelas.
 Anoche comenzó a nevar y esta mañana se cerraron las escuelas.
 Anoche comenzó a nevar y esta mañana las escuelas han cerrado.
 Anoche comenzó a nevar y esta mañana las escuelas cerraron.
+# es perfecto | El invierno pasado fuimos a esquiar dos veces, pero este año todavía no ha nevado.
+El último invierno fuimos a esquiar dos veces, pero este año aún no nevó.
+El último invierno fuimos a esquiar dos veces, pero este año todavía no nevó.
+El último invierno fuimos a esquiar dos veces, pero este año aún no ha nevado.
 # es subjuntivo | Es posible que venga más tarde.
 Puede que llegue más tarde.
 Puede que venga después.
@@ -2209,9 +2225,25 @@ Se puso colorado cuando ella le miró.
 # es cambio | Se hace tarde, deberíamos irnos.
 Se está haciendo tarde, tenemos que irnos.
 # es cambio | De repente el cielo se puso muy oscuro.
+El cielo se puso completamente oscuro de repente.
+El cielo se puso totalmente oscuro de repente.
 De pronto el cielo se oscureció.
+De pronto el cielo se puso completamente oscuro.
+De pronto el cielo se puso totalmente oscuro.
+De pronto el cielo se oscureció por completo.
+De pronto el cielo se oscureció completamente.
+De pronto el cielo se oscureció totalmente.
+# es cambio | Mi abuela se puso enferma el invierno pasado.
+Mi abuela se enfermó el último invierno.
+Mi abuela se puso mala el último invierno.
+Mi abuela enfermó el último invierno.
 # es cambio | La ciudad se ha convertido en un destino muy popular.
 La ciudad se convirtió en un destino turístico muy popular.
+# es cambio | Al oír la noticia se puso pálida.
+Cuando oyó la noticia se puso muy pálida.
+Cuando oyó la noticia se quedó pálida.
+Al escuchar la noticia se puso muy pálida.
+Al escuchar la noticia se quedó pálida.
 # es cambio | Se hizo médico como su padre.
 Llegó a ser médico, igual que su padre.
 # es cambio | Llegó a ser ministro, aunque venía de una familia humilde.
@@ -2638,6 +2670,8 @@ Al oírlo, me quedé helado.
 Al oírlo, me quedé helada.
 # es idiom | En el departamento lo tratan como si fuera un cero a la izquierda.
 En el departamento lo tratan como si fuese un cero a la izquierda.
+# es idiom | El árbitro hizo la vista gorda con una falta clarísima en el área.
+El árbitro hizo la vista gorda ante una falta muy clara en el área.
 # es idiom | Estoy hasta las narices de las obras del vecino, empiezan cada día a las siete.
 Estoy harto de las obras del vecino, empiezan a las siete cada día.
 Estoy harto de las obras del vecino, cada día empiezan a las siete.

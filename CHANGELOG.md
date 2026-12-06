@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.130.1
+**Screenshots vom 6.12.: „De repente el cielo se puso completamente oscuro“, „Ya salimos“ und „Mi abuela se puso enferma el último invierno“ gelten.**
+- **Himmel:** „ganz dunkel“ geht auch mit completamente und totalmente, ebenso „se oscureció por completo/completamente/totalmente“; mit „De pronto“ und nachgestelltem „de repente“ kombiniert.
+- **Lücke „Ya ___.“ (Grundform irse):** „salimos“ gilt jetzt. Die Grundform ist ein Hinweis, keine Bedingung; wie schon „había salido“ für irse und „comenzó“ für empezar zählt jede richtige Füllung, die als Satz eine Alternative ist („Ya salimos.“).
+- **Durchgesehen: alle Sätze mit „ganz“, „völlig“, „komplett“, „total“.** Dazu „se puso muy pálida“ und „se quedó pálida“, „con una falta muy clara“ und „ante una falta clarísima“, „A tu tío le falta un tornillo“. Im Schwedischen war schon alles da („alldeles tyst“, „ganska trevlig“ für „ganz nett“).
+- **Letzten Winter, letztes Jahr:** „el último invierno/verano“ gilt in den vier Sätzen mit einer Jahreszeit; beim Jahr nicht, denn „el último año“ sind die letzten zwölf Monate. „el pasado invierno“, „el pasado año“, „la pasada semana“ gelten überall, auch bei Monat und Wochentagen (norm). Schwedisch: „förra vintern/sommaren“ neben „i vintras/i somras“, „i fjol“ neben „förra året“.
+- **Rückmeldung:** Zwei Änderungen mit höchstens einem gleichen Wort dazwischen sind eine Stelle. Statt „Der Unterschied liegt woanders“ heißt es dann etwa „Nur eine Stelle ist anders: „anterior invierno“ statt „invierno pasado“.“
+- Erzeugte Fassungen: 28 neue, alle gelesen. Wörterbuch: tornillo. Tests: die Fälle oben, die Lücke mit salimos, el pasado/el último, i fjol, die zusammengefasste Stelle.
+
 ## 24.130.0
 **Durchsicht der Satzbank: 356 neue Alternativen in 260 Sätzen, dazu 555 erzeugte Fassungen, alle gelesen.** Auf deine Bitte vom 5.12., damit falsche „Falsch“-Wertungen gar nicht erst vorkommen.
 - **Gleichwertige Wörter:** Ein neues Werkzeug (`tools/gleichwertig.js`) setzte in jeden Satz Wörter aus festen Klassen ein und listete, was die Prüfung ablehnte: 551 Vorschläge, davon 275 übernommen. Schwedisch etwa därför att, även om, genast/med en gång, troligen/troligtvis, doktor, just, speciellt, dessvärre, talar; Spanisch etwa por ello, al fin, finalmente, todavía/aún, a pesar de que, ya que/puesto que, comenzar, acabar, regresar, de pronto, luego de (Lateinamerika), departamento, carro. Abgelehnt, weil es nicht passt: väldigt für „viel“, endast für das abtönende „bara“ (Kom bara in), bastante für „sehr“ (heißt ziemlich), faktiskt für „wirklich“, prácticamente für „fast“, und alles Gehobene wie närapå.

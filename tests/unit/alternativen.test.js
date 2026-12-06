@@ -65,3 +65,26 @@ test('Doppelschreibungen: i stället, över huvud taget, en seguida, sólo', () 
 test('Schwedische Verbformen kommen aus dem Wörterbuch (sameWord)', () => {
   assert.deepEqual(run(`[sameWord('sv', 'talade', 'talar'), sameWord('sv', 'avböjde', 'avböja'), sameWord('sv', 'kommun', 'komma')]`), [true, true, false]);
 });
+
+test('Screenshots vom 6.12.: „completamente oscuro“ und „Ya salimos“ gelten', () => {
+  const ok = (de, v) => assert.equal(judge('es', de, v), 'ok', v);
+  ok('Plötzlich wurde der Himmel ganz dunkel.', 'De repente el cielo se puso completamente oscuro');
+  ok('Plötzlich wurde der Himmel ganz dunkel.', 'De pronto el cielo se oscureció por completo');
+  ok('Als sie die Nachricht hörte, wurde sie ganz blass.', 'Al oír la noticia se puso muy pálida');
+  ok('Dein Onkel ist nicht ganz dicht: Er hat sich ein Segelboot gekauft, ohne schwimmen zu können.', 'A tu tío le falta un tornillo; se ha comprado un velero sin saber nadar');
+  // In der Lücke ist die Grundform ein Hinweis: Wie bei „había salido“ für irse gilt jede richtige Füllung
+  assert.equal(run(`(() => { const it = BANK.es.find(i => i.de === 'Wir gehen jetzt.'); const ex = { type:'cloze', id:it.id }; return judgeX('salimos', answersFor(ex), 'es', judgeOpts(ex)).res; })()`), 'ok');
+});
+
+test('Letzten Winter, letztes Jahr: el último invierno, el pasado año, i fjol, förra sommaren', () => {
+  assert.equal(judge('es', 'Meine Großmutter wurde letzten Winter krank.', 'Mi abuela se puso enferma el último invierno'), 'ok');
+  assert.equal(judge('es', 'Meine Großmutter wurde letzten Winter krank.', 'Mi abuela se puso enferma el pasado invierno'), 'ok');
+  // „el pasado …“ gilt überall (norm), „el último …“ nur bei Jahreszeiten, nicht beim Jahr (el último año = die letzten zwölf Monate)
+  assert.equal(judge('es', 'Letztes Jahr sind wir nach Mexiko gereist.', 'El pasado año viajamos a México'), 'ok');
+  assert.equal(judge('es', 'Letzte Woche habe ich meine Schlüssel verloren.', 'La pasada semana perdí las llaves'), 'ok');
+  assert.equal(judge('es', 'Letztes Jahr sind wir nach Mexiko gereist.', 'El último año viajamos a México'), 'bad');
+  assert.equal(judge('sv', 'Wir haben uns letzten Sommer kennengelernt.', 'Vi träffades förra sommaren'), 'ok');
+  assert.equal(judge('sv', 'Die Firma hat letztes Jahr fast die Hälfte der Belegschaft entlassen.', 'Företaget sa upp nästan hälften av personalen i fjol'), 'ok');
+  // Rückmeldung: zwei Änderungen um ein gleiches Wort herum sind eine Stelle
+  assert.deepEqual(run(`oneSpot('Mi abuela se puso enferma el anterior invierno', 'Mi abuela se puso enferma el invierno pasado.')`), ['anterior invierno', 'invierno pasado']);
+});

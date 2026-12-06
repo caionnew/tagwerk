@@ -8090,6 +8090,7 @@ ello||es, das (neutral); por ello = deshalb
 frecuentemente||häufig, oft
 especialmente||besonders, vor allem
 deprisa||schnell, eilig
+tornillo||Schraube; le falta un tornillo = er/sie ist nicht ganz dicht
 `
 };
 

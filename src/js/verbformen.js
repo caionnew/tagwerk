@@ -183,6 +183,7 @@ const SV_STRONG = {
   försvinna:'försvinner försvann försvunnit -', glömma:'glömmer glömde glömt glömd', kliva:'kliver klev klivit -', tåla:'tål tålde tålt -', dyka:'dyker dök/dykte dykt -', sprida:'sprider spred/spridde spritt spridd',
   skilja:'skiljer skilde skilt skild', glädja:'gläder gladde glatt -', stödja:'stöder stödde stött stödd', svälja:'sväljer svalde svalt -', vänja:'vänjer vande vant van',
   frikänna:'frikänner frikände frikänt frikänd', tiga:'tiger teg tigit -', undvika:'undviker undvek undvikit undviken',
+  träda:'träder trädde trätt trädd',
   // Deponens: nur Aktivformen auf -s
   lyckas:'lyckas lyckades lyckats -', hoppas:'hoppas hoppades hoppats -', låtsas:'låtsas låtsades låtsats -', andas:'andas andades andats -',
   kallas:'kallas kallades kallats -', trivas:'trivs trivdes trivts -', minnas:'minns mindes mints -', finnas:'finns fanns funnits -', synas:'syns syntes synts -',

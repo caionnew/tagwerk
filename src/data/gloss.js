@@ -4253,6 +4253,8 @@ dessvärre||leider (gehoben)
 speciellt||besonders, speziell
 fullständigt||völlig, vollständig
 avböja||ablehnen (höflich), ausschlagen
+tillträda||antreten (eine Stelle, ein Amt); tillträda en tjänst = eine Stelle antreten
+anställning||Anstellung, Stelle (en-Wort)
 stranda||stranden; scheitern (Verhandlungen)
 `,
 es: `accidente||Unfall

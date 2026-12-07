@@ -1,6 +1,7 @@
 // Falsche Korrekturen aus den Screenshots vom 5.12. (24.129.0): fehlende Alternativen (borde, talar, completamente, con gusto),
 // Lücke mit der nächsten richtigen Füllung und benanntem en/ett, Fehlerart gegen die gezeigte Lösung, andere Wendung als Wortschatz,
-// die eine andere Stelle beim Namen statt „Der Unterschied liegt woanders“.
+// die eine andere Stelle beim Namen statt „Der Unterschied liegt woanders“. Dazu die Screenshots vom 7.12. (24.131.0): weitere
+// Alternativen, „ya no“ statt „todavía no“, nur etwas zu viel, die Lösung mit dem richtigen geprüften Teil.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp({ voices:true });
@@ -73,7 +74,9 @@ test('Stimmt der geprüfte Teil, nennt die Rückmeldung die eine andere Stelle s
   assert.equal(a.why, 'Der knifflige Teil stimmt: „kam“. Nur ein Wort ist anders: „måste“ statt „ska“.');
   // Mehr als eine Stelle: weiter „woanders“
   assert.match(text(answer(KAMM, 'free', 'Man måste inte dra alla över en enda kam').fb), /Der Unterschied liegt woanders\./);
-  assert.deepEqual(run(`[oneSpot('Man dra alla över en kam', 'Man ska inte dra alla över en kam.'), oneSpot('Vi ses i morgon bitti', 'Vi ses i morgon.')]`), [null, null], 'fehlt nur etwas oder ist etwas zu viel: keine Stelle');
+  // Fehlt nur etwas oder ist nur etwas zu viel, ist das seit 24.131.0 auch eine Stelle (vorher null und „woanders“)
+  assert.deepEqual(run(`[oneSpot('Man dra alla över en kam', 'Man ska inte dra alla över en kam.'), oneSpot('Vi ses i morgon bitti', 'Vi ses i morgon.')]`), [['', 'ska inte'], ['bitti', '']]);
+  assert.deepEqual(run(`[spotSay(['', 'ska inte']), spotSay(['bitti', '']), spotSay(['måste', 'ska'])]`), ['Aber „ska inte“ fehlt.', 'Nur „bitti“ ist zu viel.', 'Nur ein Wort ist anders: „måste“ statt „ska“.']);
 });
 
 test('Andere Wendung ist Wortschatz: kein Fehler beim Thema, „eine Stelle ist anders“', () => {
@@ -111,4 +114,84 @@ test('Grenzen: Kauderwelsch ist keine andere Wendung, „gusto“ bleibt eine Fo
   assert.equal(run(`mistake('Si necesitas el coche, te lo dejo zzz qqq', ['Si necesitas el coche, te lo dejo sin problema.'], 'es', [], false, true).kind`), 'word', 'unbekannte Wörter: keine Wendung');
   // „i morgon“ zieht norm zusammen; getrennt ist es ein Stellungsfehler, keine andere Wendung
   assert.equal(run(`mistake('Tunneln invigs i äntligen morgon', ['Tunneln invigs äntligen i morgon.'], 'sv', [], false, true).kind`), 'order');
+});
+
+// Screenshots vom 7.12. (24.131.0)
+const GEWUSST = item('sv', 'Hätte ich das früher gewusst, hätte ich anders gehandelt.');
+const STELLE = item('sv', 'In zwei Wochen fange ich meine neue Stelle an.');
+const BAD = item('sv', 'Das Bad ist oben, gleich neben dem Schlafzimmer.');
+const HAARE = item('sv', 'Hast du bemerkt, dass sie sich die Haare hat schneiden lassen?');
+const KRANK = item('es', 'Wenn du so weiterarbeitest, wirst du am Ende noch krank.');
+const ZUG = item('es', 'Wenn ich früher aufgestanden wäre, hätte ich den Zug erwischt.');
+const NACHRICHT = item('es', 'Ich hatte noch keine Zeit, deine Nachricht zu lesen.');
+const WARTEN = item('es', 'Wir warteten schon eine Stunde, als der Zug endlich kam.');
+const RADIO = item('es', 'Würde es dich stören, wenn ich das Radio anmache?');
+
+test('Screenshots vom 7.12.: agerat, uppe strax, al final, más temprano mit cogido, enciendo und „Märkte … har klippt“ gelten', () => {
+  const ok = (it, v) => assert.equal(answer(it, 'free', v).result, 'ok', v);
+  // die Antworten aus den Screenshots
+  ok(GEWUSST, 'Hade jag vetat det tidigare skulle jag ha agerat annorlunda');
+  ok(BAD, 'Badrummet är uppe strax bredvid sovrummet');
+  ok(KRANK, 'Si sigues trabajando así al final vas a ponerte enfermo');
+  ok(ZUG, 'Si me hubiera levantado más temprano habría cogido el tren');
+  ok(RADIO, 'Te molestaría si enciendo la radio');
+  ok(HAARE, 'Märkte du att hon har klippt sig');
+  // Verwandtes: handlat und agerat auch mit skulle ha, vetat om det; tillträda en tjänst; en trappa upp, alldeles bredvid
+  ok(GEWUSST, 'Om jag hade vetat om det tidigare skulle jag ha handlat annorlunda');
+  ok(GEWUSST, 'Jag hade agerat annorlunda om jag hade vetat det tidigare');
+  ok(STELLE, 'Om två veckor tillträder jag min nya tjänst');
+  ok(STELLE, 'Om två veckor börjar jag mitt nya arbete');
+  ok(BAD, 'Badrummet är en trappa upp, alldeles bredvid sovrummet');
+  ok(BAD, 'Badrummet ligger uppe, precis bredvid sovrummet');
+  ok(HAARE, 'Lade du märke till att hon har klippt håret?');
+  // al final mit jeder Wendung, das Futur, „Como sigas“ (Spanien)
+  ok(KRANK, 'Si sigues trabajando así, al final te vas a poner enfermo');
+  ok(KRANK, 'Si sigues trabajando así, acabarás enfermo');
+  ok(KRANK, 'Como sigas trabajando así, al final te pondrás enfermo');
+  // erwischen: auch pillar (Spanien, umgangssprachlich); más temprano mit hubiera und hubiese
+  ok(ZUG, 'Si me hubiera levantado antes, habría pillado el tren');
+  ok(ZUG, 'Si me hubiese levantado más temprano, hubiera cogido el tren');
+  ok(NACHRICHT, 'Todavía no me ha dado tiempo a leer tu mensaje');
+  ok(NACHRICHT, 'Aún no me ha dado tiempo de leer tu mensaje');
+  ok(WARTEN, 'Ya llevábamos una hora esperando cuando por fin llegó el tren');
+  ok(RADIO, '¿Te importaría si pongo la radio?');
+  ok(RADIO, '¿Te molestaría que encendiera la radio?');
+  ok(RADIO, '¿Te importaría si encendiera la radio?');
+});
+
+test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
+  // „ya no“ heißt „nicht mehr“: zu Recht falsch, jetzt mit dem Grund
+  const a = answer(NACHRICHT, 'free', 'Ya no he tenido tiempo de leer tu mensaje');
+  assert.equal(a.result, 'bad');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „he tenido“\. Aber „ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no\./);
+  assert.equal(a.why, 'Der knifflige Teil stimmt: „he tenido“. Aber „ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no.');
+  assert.deepEqual(run(`[esYaNoWhy('Todavía no me llama', 'Ya no me llama.'), esYaNoWhy('No ha llegado todavía', 'Todavía no ha llegado.'), esYaNoWhy('Ya lo sé', 'Todavía no lo sé.')]`),
+    ['„todavía no“ heißt „noch nicht“; „nicht mehr“ ist ya no.', '', '']);
+  // „en ny“ statt „min nya“: eine Stelle, nicht nur die Form von ny (vorher „Der Unterschied liegt woanders“)
+  const b = answer(STELLE, 'free', 'Om två veckor börjar jag en ny anställning');
+  assert.equal(b.result, 'bad');
+  assert.equal(b.best, 'Om två veckor börjar jag min nya anställning.');
+  assert.match(text(b.fb), /Der knifflige Teil stimmt: „Om två veckor“\. Nur eine Stelle ist anders: „en ny“ statt „min nya“\./);
+  // Imperfecto statt llevar + Gerundium bleibt falsch, mit der Regel
+  const c = answer(WARTEN, 'free', 'Ya esperábamos una hora cuando venía el tren');
+  assert.equal(c.result, 'bad'); assert.match(text(c.fb), /llevaba \+ Zeitraum \+ Gerundium/);
+  // Perfekt im Hauptsatz, Plusquamperfekt im att-Satz passt nicht zusammen
+  assert.equal(answer(HAARE, 'free', 'Har du märkt att hon hade klippt sig').result, 'bad');
+  // Nur etwas zu viel: beim Namen genannt (vorher „Der Unterschied liegt woanders“)
+  const d = answer(KRANK, 'free', 'Si sigues trabajando así al final vas a ponerte enfermo muy');
+  assert.match(text(d.fb), /Der knifflige Teil stimmt: „ponerte“\. Nur „muy“ ist zu viel\./);
+  assert.equal(d.why, 'Der knifflige Teil stimmt: „ponerte“. Nur „muy“ ist zu viel.');
+});
+
+test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimmt: „habría cogido““ und zugleich „„cogido“ statt „tomado““', () => {
+  // Stand vor 24.131.0 nachgestellt: „más temprano“ nur zusammen mit tomado
+  // (alts ist ein Getter auf eine feste Liste: in der Liste selbst ändern, danach zurück)
+  const alts = ZUG.alts, saved = alts.slice();
+  alts.splice(0, alts.length, ...saved.filter(x => !/más temprano, \S+ (cogido|pillado)/.test(x)));
+  let a;
+  try { a = answer(ZUG, 'free', 'Si me hubiera levantado más temprano habría cogido el tren'); } finally { alts.splice(0, alts.length, ...saved); }
+  assert.equal(a.result, 'bad');
+  assert.equal(a.best, 'Si me hubiera levantado antes, habría cogido el tren.', 'Lösung mit „habría cogido“ wie in der Antwort');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „habría cogido“\. Nur eine Stelle ist anders: „más temprano“ statt „antes“\./);
+  assert.doesNotMatch(text(a.fb), /„cogido“ statt „tomado“/);
 });

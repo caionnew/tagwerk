@@ -107,3 +107,27 @@ test('B2-Sätze: kein Zwei-Wort-Anfang öfter als achtmal, höchstens ein Fünft
     assert.ok(first <= b2.length / 5, `${lang}: ${first} von ${b2.length} beginnen mit der ersten Person`);
   }
 });
+
+// Seit 24.131.0: Was die Lücke annimmt, gilt auch beim Übersetzen, und umgekehrt steht in der Lücke nichts, was den Satz falsch macht.
+// Vorher nahm die Lücke „Hur ___ det?“ skrivs an, beim Übersetzen war „Hur skrivs det?“ falsch; „Nos olvidamos“ ergab im Lückensatz
+// „Nos olvidamos por completo su cumpleaños“ (ohne de), „Eran“ verlor das „dürfte etwa“. Bei Sätzen mit Norm für beide Normen.
+test('Jede Füllung der Lücke ergibt einen Satz, der auch beim Übersetzen gilt', () => {
+  const bad = JSON.parse(app.run(`(() => {
+    const out = [];
+    for (const lang of ['sv', 'es']) for (const it of BANK[lang]) {
+      if (!it.gap) continue;
+      for (const n of (it.norms ? ['es', 'la'] : [''])) {
+        const cz = clozeOf(Object.assign({ type:'cloze', id:it.id }, n ? { norm:n } : {}));
+        if (cz.pos < 0) continue;
+        const exf = Object.assign({ type:'free', id:it.id }, n ? { norm:n } : {});
+        for (const g of cz.ok) {
+          const s = cz.target.slice(0, cz.pos) + g + cz.target.slice(cz.pos + cz.gap.length);
+          const j = judgeX(s, answersFor(exf), lang, judgeOpts(exf));
+          if (!j || j.res !== 'ok') out.push(s);
+        }
+      }
+    }
+    return JSON.stringify([...new Set(out)]);
+  })()`));
+  assert.deepEqual(bad, [], 'in die Alternativen aufnehmen oder aus der Lücke nehmen');
+});

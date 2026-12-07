@@ -2,6 +2,29 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.131.0
+**Screenshots vom 7.12.: Sechs richtige Antworten gelten jetzt, drei Korrekturen waren richtig und sagen jetzt genauer, warum. Dazu 16 Lückenfüllungen, deren ganzer Satz beim Übersetzen als falsch galt.** Die acht Screenshots vom 5. und 6.12. waren schon behoben (24.129.0, 24.130.1); noch einmal geprüft, alle gelten oder zeigen „ett par“.
+- **Auch richtig:**
+  - „Hade jag vetat det tidigare skulle jag ha agerat annorlunda“: agerat und handlat jetzt auch mit „skulle ha“ und in der umgestellten Fassung, dazu „vetat om det“. Die Erklärung nennt beide Hauptsätze (hade jag gjort oder skulle jag ha gjort).
+  - „Badrummet är uppe, strax bredvid sovrummet“: oben = på övervåningen, uppe oder en trappa upp; gleich neben = precis, strax oder alldeles bredvid; mit ligger und är. Alle 18 Fassungen einzeln, weil die Kombinationen aneinanderstoßende Stellen nicht verbinden.
+  - „Si sigues trabajando así, al final vas a ponerte enfermo“: „al final“ vor jeder Wendung, dazu acabarás, terminarás, te pondrás und „Como sigas trabajando así …“ (Spanien). Die Erklärung sagt, dass „am Ende“ schon in acabar steckt.
+  - „Si me hubiera levantado más temprano, habría cogido el tren“: „más temprano“ stand nur zusammen mit tomado da. Jetzt mit cogido, tomado und pillado (erwischen, umgangssprachlich in Spanien), mit habría und hubiera.
+  - „¿Te molestaría si enciendo la radio?“: encender wie poner, mit „que encendiera“ und „si“, auch mit importaría.
+  - „Märkte du att hon har klippt sig?“: Das Schwedische hält die Zeitenfolge nicht streng; gilt der Inhalt noch (die Haare sind kurz), steht nach dem Präteritum auch das Perfekt. „Har du märkt att hon hade klippt sig“ bleibt falsch.
+- **Zu Recht falsch, jetzt mit Grund:**
+  - „Ya no he tenido tiempo …“: Statt „Nur ein Wort ist anders: „Ya“ statt „Todavía““ heißt es „Aber „ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no.“, umgekehrt ebenso (`esYaNoWhy`). Neu gilt „Todavía no me ha dado tiempo a/de leer tu mensaje“.
+  - „Om två veckor börjar jag en ny anställning“: „meine“ fehlt. Statt „Der Unterschied liegt woanders“ jetzt „Nur eine Stelle ist anders: „en ny“ statt „min nya““. Neu gelten „min nya anställning“, „min nya tjänst“, „tillträder jag min nya tjänst“ und „mitt nya jobb“ ohne på.
+  - „Ya esperábamos una hora cuando venía el tren“: bleibt falsch (llevábamos … esperando, llegó). Neu gilt „Ya llevábamos una hora esperando …“ und „Ya hacía una hora que esperábamos …“.
+- **Rückmeldung:**
+  - **Nur etwas zu viel:** „Nur „muy“ ist zu viel.“ statt „Der Unterschied liegt woanders“; fehlen an einer Stelle mehrere Wörter, „Aber „… …“ fehlt.“ (`spotAt` erlaubt eine leere Seite, Text aus `spotSay`, auch am Rundenende). Nachgezählt über alle Sätze mit einem eingefügten Wort: vorher 8 976-mal „woanders“, jetzt keinmal.
+  - **Lösung mit dem richtigen geprüften Teil:** Beim Screenshot mit „más temprano“ hieß es „Der knifflige Teil stimmt: „habría cogido““ und zugleich „„cogido“ statt „tomado““. Die Lösung kommt jetzt aus den Fassungen, die den richtigen geprüften Teil deiner Antwort enthalten (`keyAnswers`). Nachgezählt über alle Fassungen mit einer anderen richtigen Lückenfüllung: vorher 277 solche Widersprüche, jetzt keiner. Bei den übrigen Antworten ändert sich die gezeigte Lösung nicht (18 682 erzeugte Fehler gegengeprüft).
+  - **Form nur zum Teil erklärt:** Erklärte die Rückmeldung nur „ny“ → „nya“, obwohl auch „en“ statt „min“ dastand, nennt sie jetzt die ganze Stelle.
+- **Lücke und Übersetzen stimmen überein (neuer Test):** Was die Lücke annimmt, muss als ganzer Satz auch beim Übersetzen gelten. 16 Fälle: 14 jetzt Alternativen („Hur skrivs det?“, en el cual, al cual, a la cual, con lo cual, en la cual, en donde, „os van a hacer falta“, „se ha vuelto muy desconfiado“, „colegas de trabajo“, „tengo hora con/en el dentista“). Zwei Füllungen aus der Lücke genommen, weil der Satz damit falsch wurde: „Nos olvidamos por completo su cumpleaños“ (ohne de) und „Eran las diez cuando llegó“ (ohne „dürfte etwa“); dafür gilt „Debían de ser las diez cuando llegó“.
+- **Bewertet, nicht umgesetzt:** Durchsicht aller Fassungen mit einer anderen richtigen Lückenfüllung (826 abgelehnte Sätze zu lesen, IDEEN.md, B+).
+- Neue Alternativen: 75, erzeugte Fassungen: 101 neue, alle gelesen. Wörterbuch: tillträda (Formen wie träda, jetzt in `SV_STRONG`), anställning; Verbformen gelesen.
+- **Tests:** alle Fälle der Screenshots, was falsch bleibt samt Grund, die Lösung mit dem geprüften Teil (scheitert mit dem alten Code), „zu viel“ und „fehlt“, Lücke gegen Übersetzen. Sichtprüfung mit zwei neuen Ansichten (zu viel, ya no).
+- Doku: ARCHITECTURE.md, CONTENT.md, IDEEN.md.
+
 ## 24.130.1
 **Screenshots vom 6.12.: „De repente el cielo se puso completamente oscuro“, „Ya salimos“ und „Mi abuela se puso enferma el último invierno“ gelten.**
 - **Himmel:** „ganz dunkel“ geht auch mit completamente und totalmente, ebenso „se oscureció por completo/completamente/totalmente“; mit „De pronto“ und nachgestelltem „de repente“ kombiniert.

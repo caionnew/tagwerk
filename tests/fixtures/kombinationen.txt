@@ -253,7 +253,21 @@ Efter arbetet går jag ofta på gym.
 # sv inversion | Som tur var märkte ingen något.
 Lyckligtvis märkte ingen någonting.
 # sv inversion | Hade jag vetat det tidigare hade jag gjort annorlunda.
+Om jag hade vetat om det tidigare skulle jag ha gjort annorlunda.
 Om jag hade vetat det tidigare hade jag handlat annorlunda.
+Om jag hade vetat om det tidigare hade jag handlat annorlunda.
+Om jag hade vetat det tidigare hade jag agerat annorlunda.
+Om jag hade vetat om det tidigare hade jag agerat annorlunda.
+Om jag hade vetat det tidigare skulle jag ha agerat annorlunda.
+Om jag hade vetat om det tidigare skulle jag ha agerat annorlunda.
+Om jag hade vetat det tidigare skulle jag ha handlat annorlunda.
+Om jag hade vetat om det tidigare skulle jag ha handlat annorlunda.
+Om jag hade vetat om det tidigare hade jag gjort annorlunda.
+Hade jag vetat om det tidigare skulle jag ha gjort annorlunda.
+Hade jag vetat om det tidigare hade jag handlat annorlunda.
+Hade jag vetat om det tidigare hade jag agerat annorlunda.
+Hade jag vetat om det tidigare skulle jag ha agerat annorlunda.
+Hade jag vetat om det tidigare skulle jag ha handlat annorlunda.
 # sv inversion | Just det var jag rädd för.
 Precis det har jag befarat.
 # sv inversion | Ju längre jag tänker på det, desto osäkrare blir jag.
@@ -660,6 +674,8 @@ Jag har läst svenska sen mars.
 Jag har studerat svenska sen mars.
 # sv tid | Jag har inte sett dig på flera år!
 Jag har inte träffat dig på många år!
+# sv tid | Om två veckor börjar jag på mitt nya jobb.
+Om två veckor börjar jag mitt nya arbete.
 # sv tid | Vi sågs inte på flera år.
 Vi träffades inte på många år.
 Vi hade inte setts på många år.
@@ -1027,6 +1043,9 @@ Kom ihåg att borsta tänderna innan du lägger dig.
 Det tar tid att lära sig spela fiol riktigt bra.
 # sv kollok | Lade du märke till att hon hade klippt håret?
 Märkte du att hon hade klippt sig?
+Märkte du att hon har klippt sig?
+Märkte du att hon har klippt håret?
+Lade du märke till att hon har klippt sig?
 # sv kollok | Bruden höll ett rörande tal på bröllopsmiddagen.
 Bruden höll ett gripande tal under bröllopsmiddagen.
 # sv kollok | Den misstänkte förnekar att han har begått något brott.
@@ -1216,7 +1235,11 @@ Esta mañana perdí el bus.
 # es perfecto | Todavía no he tenido tiempo de leer tu mensaje.
 Aún no he tenido tiempo para leer tu mensaje.
 Aún no tuve tiempo para leer tu mensaje.
+Aún no me ha dado tiempo para leer tu mensaje.
+Aún no me ha dado tiempo de leer tu mensaje.
+Aún no me ha dado tiempo a leer tu mensaje.
 Todavía no tuve tiempo para leer tu mensaje.
+Todavía no me ha dado tiempo para leer tu mensaje.
 # es perfecto | En toda mi vida nunca me he reído tanto.
 Nunca me reí tanto en toda mi vida.
 En mi vida me reí tanto.
@@ -1376,9 +1399,17 @@ El hecho de que no conteste no quiere decir que esté enojado.
 Es evidente que la compañía necesita más ingenieros.
 # es perifrasis | Llevábamos una hora esperando cuando por fin llegó el tren.
 Hacía una hora que esperábamos cuando el tren llegó por fin.
+Ya llevábamos una hora esperando cuando el tren llegó por fin.
+Ya hacía una hora que esperábamos cuando el tren llegó por fin.
 Hacía una hora que esperábamos cuando finalmente llegó el tren.
+Ya llevábamos una hora esperando cuando finalmente llegó el tren.
+Ya hacía una hora que esperábamos cuando finalmente llegó el tren.
 Hacía una hora que esperábamos cuando al fin llegó el tren.
 Hacía una hora que esperábamos cuando el tren llegó finalmente.
+Ya llevábamos una hora esperando cuando al fin llegó el tren.
+Ya hacía una hora que esperábamos cuando al fin llegó el tren.
+Ya llevábamos una hora esperando cuando el tren llegó finalmente.
+Ya hacía una hora que esperábamos cuando el tren llegó finalmente.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
@@ -1532,10 +1563,25 @@ Si me hubiese levantado antes, hubiera cogido el tren.
 Si me hubiese levantado antes, habría tomado el tren.
 Si me hubiese levantado más temprano, habría tomado el tren.
 Si me hubiese levantado antes, hubiera tomado el tren.
+Si me hubiese levantado más temprano, habría cogido el tren.
+Si me hubiese levantado más temprano, habría pillado el tren.
+Si me hubiese levantado antes, habría pillado el tren.
+Si me hubiese levantado antes, hubiera pillado el tren.
+Si me hubiese levantado más temprano, hubiera cogido el tren.
+Si me hubiese levantado más temprano, hubiera tomado el tren.
+Si me hubiese levantado más temprano, hubiera pillado el tren.
 Si me hubiera levantado antes, hubiese cogido el tren.
 Si me hubiese levantado antes, hubiese cogido el tren.
 Si me hubiera levantado antes, hubiese tomado el tren.
 Si me hubiese levantado antes, hubiese tomado el tren.
+Si me hubiera levantado antes, hubiese pillado el tren.
+Si me hubiese levantado antes, hubiese pillado el tren.
+Si me hubiera levantado más temprano, hubiese cogido el tren.
+Si me hubiese levantado más temprano, hubiese cogido el tren.
+Si me hubiera levantado más temprano, hubiese tomado el tren.
+Si me hubiese levantado más temprano, hubiese tomado el tren.
+Si me hubiera levantado más temprano, hubiese pillado el tren.
+Si me hubiese levantado más temprano, hubiese pillado el tren.
 # es condicional | Dijo que nos ayudaría.
 Nos dijo que nos iba a ayudar.
 # es condicional | Nunca me lo habría imaginado.
@@ -1579,6 +1625,13 @@ Si no fuese tan cabezota, ya nos hubiésemos puesto de acuerdo.
 Si no fuera tan cabezota, ya nos hubiésemos puesto de acuerdo.
 # es condicional | ¿Te molestaría que pusiera la radio?
 ¿Te importaría que pusiese la radio?
+¿Te importaría que encendiera la radio?
+¿Te molestaría que encendiese la radio?
+¿Te molestaría si pusiese la radio?
+¿Te molestaría si encendiese la radio?
+¿Te importaría si pusiese la radio?
+¿Te importaría si encendiese la radio?
+¿Te importaría que encendiese la radio?
 # es condicional | Me gustaría saber por qué nadie avisó.
 Quisiera saber por qué nadie ha avisado.
 Quisiera saber por qué no avisó nadie.
@@ -2246,6 +2299,9 @@ Al escuchar la noticia se puso muy pálida.
 Al escuchar la noticia se quedó pálida.
 # es cambio | Se hizo médico como su padre.
 Llegó a ser médico, igual que su padre.
+# es cambio | Después de la separación se volvió muy desconfiado.
+Tras la separación se ha vuelto muy desconfiado.
+Luego de la separación se ha vuelto muy desconfiado.
 # es cambio | Llegó a ser ministro, aunque venía de una familia humilde.
 Llegó a ministro a pesar de que venía de una familia humilde.
 # es cambio | Cuando vi la factura, me quedé sin palabras.
@@ -2258,6 +2314,18 @@ Se me hace cada vez más complicado madrugar.
 Cada vez me resulta más complicado madrugar.
 Me resulta cada vez más complicado madrugar.
 Cada vez me es más complicado madrugar.
+# es cambio | Si sigues trabajando así, vas a acabar enfermo.
+Como sigas trabajando así, al final vas a terminar enfermo.
+Como sigas trabajando así, vas a terminar enfermo.
+Como sigas trabajando así, te vas a poner enfermo.
+Como sigas trabajando así, al final vas a ponerte enfermo.
+Como sigas trabajando así, vas a ponerte enfermo.
+Como sigas trabajando así, al final vas a acabar enfermo.
+Como sigas trabajando así, al final te vas a poner enfermo.
+Como sigas trabajando así, al final te pondrás enfermo.
+Como sigas trabajando así, acabarás enfermo.
+Como sigas trabajando así, terminarás enfermo.
+Como sigas trabajando así, te pondrás enfermo.
 # es cambio | De repente el perro se puso agresivo y empezó a ladrar.
 De pronto el perro se puso agresivo y se puso a ladrar.
 De pronto el perro se puso agresivo y comenzó a ladrar.
@@ -2309,6 +2377,7 @@ El albergue en que nos alojamos estaba al lado de un faro.
 El albergue en que dormimos estaba al lado de un faro.
 El albergue en el cual dormimos estaba al lado de un faro.
 El albergue en el que nos alojamos estaba al lado de un faro.
+El albergue en donde dormimos estaba al lado de un faro.
 # es relativ | Mi madrina, que vive en Lyon, viene en Nochebuena.
 Mi madrina, quien vive en Lyon, vendrá en Nochebuena.
 Mi madrina, quien vive en Lyon, viene por Nochebuena.
@@ -2352,6 +2421,12 @@ El barrio en que me crié está hoy lleno de apartamentos turísticos.
 El barrio en que me crie está hoy lleno de apartamentos turísticos.
 El barrio en el que crecí está hoy lleno de apartamentos turísticos.
 El barrio en el que me crié está hoy lleno de apartamentos turísticos.
+El barrio en el cual me crié está hoy lleno de apartamentos turísticos.
+El barrio en donde me crié está hoy lleno de apartamentos turísticos.
+El barrio en el cual me crié está hoy lleno de pisos turísticos.
+El barrio en donde me crié está hoy lleno de pisos turísticos.
+El barrio en el cual me crie está hoy lleno de apartamentos turísticos.
+El barrio en donde me crie está hoy lleno de apartamentos turísticos.
 # es relativ | Los médicos en los que confían sus pacientes recetan menos antibióticos.
 Los médicos en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
 Los doctores en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
@@ -2365,6 +2440,7 @@ Los doctores en los que confían sus pacientes recetan antibióticos con menos f
 Lo que más les molesta a los vecinos no es el ruido, sino las bolsas de basura del portal.
 # es relativ | El diputado al que investiga la Fiscalía niega todas las acusaciones.
 El diputado a quien investiga la Fiscalía rechaza todas las acusaciones.
+El diputado al cual investiga la Fiscalía rechaza todas las acusaciones.
 # es relativ | Hemos alquilado una casa cuyo jardín llega hasta el río.
 Alquilamos una casa cuyo jardín se extiende hasta el río.
 Hemos rentado una casa cuyo jardín se extiende hasta el río.
@@ -2425,11 +2501,21 @@ La doctora de cabecera, a la que va toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a la que va toda la comarca, se jubila el año que viene.
 La médica de familia, a la que acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a la que acude toda la comarca, se jubila el próximo año.
+La doctora de familia, a la cual acude toda la comarca, se jubila el próximo año.
+La médica de familia, a la cual acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a la que acude toda la comarca, se jubila el año que viene.
+La doctora de familia, a la cual acude toda la comarca, se jubila el año que viene.
+La médica de familia, a la cual acude toda la comarca, se jubila el año que viene.
 La doctora de cabecera, a la que acude toda la comarca, se jubila el próximo año.
+La doctora de cabecera, a la cual acude toda la comarca, se jubila el próximo año.
+La médica de cabecera, a la cual acude toda la comarca, se jubila el próximo año.
+La doctora de cabecera, a la cual acude toda la comarca, se jubila el año que viene.
 # es relativ | La alcaldesa perdió las elecciones, con lo que nadie contaba.
 La alcaldesa ha perdido las elecciones, algo con lo que nadie contaba.
+La alcaldesa ha perdido las elecciones, algo con lo cual nadie contaba.
+La alcaldesa perdió las elecciones, algo con lo cual nadie contaba.
 La alcaldesa ha perdido las elecciones, algo que nadie esperaba.
+La alcaldesa ha perdido las elecciones, con lo cual nadie contaba.
 # es relativ | Hay preguntas para las que la ciencia todavía no tiene respuesta.
 Hay preguntas a las cuales la ciencia todavía no tiene respuesta.
 Hay preguntas a las cuales la ciencia aún no tiene respuesta.
@@ -2489,9 +2575,20 @@ La isla en que se filmó la película solo es accesible en barco.
 La isla en que se filmó la película solo es accesible por barco.
 La isla en que se rodó la película solo es accesible por barco.
 La isla en la que se grabó la película solo es accesible por barco.
+La isla en la cual se grabó la película solo es accesible por barco.
+La isla en donde se grabó la película solo es accesible por barco.
+La isla en la cual se grabó la película solo es accesible en barco.
+La isla en donde se grabó la película solo es accesible en barco.
 La isla en la que se filmó la película solo es accesible por barco.
+La isla en la cual se filmó la película solo es accesible por barco.
+La isla en donde se filmó la película solo es accesible por barco.
+La isla en la cual se filmó la película solo es accesible en barco.
+La isla en donde se filmó la película solo es accesible en barco.
+La isla en la cual se rodó la película solo es accesible por barco.
+La isla en donde se rodó la película solo es accesible por barco.
 # es relativ | El vecino al que le di las llaves del buzón está de vacaciones en Menorca.
 El vecino a quien le he dado las llaves del buzón está de vacaciones en Menorca.
+El vecino al cual le he dado las llaves del buzón está de vacaciones en Menorca.
 # es relativ | Era una época en la que nadie hablaba de la depresión posparto.
 Fue una época en que nadie hablaba de la depresión posparto.
 Fue una época en que nadie hablaba de depresión posparto.
@@ -2720,10 +2817,17 @@ Quizás llegue después porque aún tengo que trabajar.
 # es falsos | Mis compañeros de trabajo me regalaron una bicicleta de despedida.
 Mis compañeros me han regalado una bicicleta de despedida.
 Mis colegas me han regalado una bicicleta de despedida.
+Mis colegas de trabajo me han regalado una bicicleta de despedida.
 # es falsos | Mañana tengo cita con el dentista a primera hora, así que llegaré más tarde.
 Tengo cita en el dentista mañana a primera hora, así que llegaré después.
 Mañana tengo cita en el dentista a primera hora, así que llegaré después.
 Tengo cita con el dentista mañana a primera hora, así que llegaré después.
+Tengo hora con el dentista mañana a primera hora, así que llegaré después.
+Tengo hora en el dentista mañana a primera hora, así que llegaré después.
+Tengo hora con el dentista mañana a primera hora, así que llegaré más tarde.
+Tengo hora en el dentista mañana a primera hora, así que llegaré más tarde.
+Mañana tengo hora con el dentista a primera hora, así que llegaré después.
+Mañana tengo hora en el dentista a primera hora, así que llegaré después.
 # es falsos | Mi tía siempre me daba buenos consejos, aunque yo no quería escucharlos.
 Mi tía me daba siempre buenos consejos, a pesar de que yo no quería escucharlos.
 # es falsos | Tras tres años de pérdidas, la fábrica tuvo que declararse en quiebra.

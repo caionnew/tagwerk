@@ -508,7 +508,8 @@ function feedbackHtml(r, ex, c){
     if (c.form && !c.keyOk && !c.refl) out += `<p class="expl">${esc(c.form[0].toUpperCase() + c.form.slice(1))}.</p>`;
     // Stimmt der geprüfte Teil, sagt die Erklärung, was stattdessen falsch ist, sonst nur „woanders“
     // Ist nur eine Stelle anders, ohne benannten Fehler (borde statt ska, beides Modalverben), steht sie da (seit 24.129.0)
-    const spotTxt = c.spot ? `Nur ${spotWhat(c.spot)} anders: <span lang="${lang}">„${esc(c.spot[0])}“</span> statt <span lang="${lang}">„${esc(c.spot[1])}“</span>.` : '';
+    // Seit 24.131.0 auch, wenn nur etwas zu viel ist oder fehlt: „Nur „al final“ ist zu viel.“
+    const spotTxt = c.spot ? spotSay(c.spot, x => `<span lang="${lang}">„${esc(x)}“</span>`) : '';
     if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.

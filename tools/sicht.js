@@ -140,6 +140,9 @@ const SCENES = [
   ['uebersetzung-ein-wort', runDB('es', 'free', 'Sería mejor ir mañana.'), [click('[data-a=daily]'), answer('Sería mejor volver mañana')]],
   // 24.129.0: andere Wendung an einer Stelle, Wortschatz statt Grammatik, ohne Zeile „Thema“
   ['uebersetzung-wendung', runDB('es', 'free', 'Si necesitas el coche, te lo dejo sin problema.'), [click('[data-a=daily]'), answer('Si necesitas el coche, te lo dejo por las buenas')]],
+  // 24.131.0: nur etwas zu viel („Nur „muy“ ist zu viel.“) und ya no statt todavía no beim Namen
+  ['uebersetzung-zu-viel', runDB('es', 'free', 'Si sigues trabajando así, vas a acabar enfermo.'), [click('[data-a=daily]'), answer('Si sigues trabajando así, al final vas a ponerte muy enfermo')]],
+  ['uebersetzung-ya-no', runDB('es', 'free', 'Todavía no he tenido tiempo de leer tu mensaje.'), [click('[data-a=daily]'), answer('Ya no he tenido tiempo de leer tu mensaje')]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],

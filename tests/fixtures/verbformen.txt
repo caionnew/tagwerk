@@ -374,6 +374,7 @@ sv tiga (unregelmäßig): tiger, teg, tigit
 sv tillbringa (Gruppe 1): tillbringar, tillbringade, tillbringat; tillbringad, tillbringat, tillbringade; tillbringas, tillbringades
 sv tillkomma (unregelmäßig): tillkommer, tillkom, tillkommit
 sv tilltala (Gruppe 1): tilltalar, tilltalade, tilltalat; tilltalad, tilltalat, tilltalade; tilltalas, tilltalades
+sv tillträda (unregelmäßig): tillträder, tillträdde, tillträtt; tillträdd, tillträtt, tillträdda; tillträds, tillträddes
 sv titta (Gruppe 1): tittar, tittade, tittat; tittad, tittat, tittade; tittas, tittades
 sv tjäna (Gruppe 1): tjänar, tjänade, tjänat; tjänad, tjänat, tjänade; tjänas, tjänades
 sv trilla (Gruppe 1): trillar, trillade, trillat

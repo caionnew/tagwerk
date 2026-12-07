@@ -86,7 +86,8 @@ function esGenderNum(x, m){
   return a && b && a[1] === b[1] && a[2] !== b[2] ? [ES_GN[a[2]], ES_GN[b[2]]] : null;
 }
 // Die eine Stelle, an der deine Antwort von der Lösung abweicht (seit 24.129.0): Wortbereiche wie bei den Kombinationen (altEdits),
-// nur wenn es genau einer ist, auf beiden Seiten ein bis drei Wörter. Fehlt nur etwas oder ist nur etwas zu viel, null.
+// nur wenn es genau einer ist, auf jeder Seite höchstens drei Wörter. Seit 24.131.0 darf eine Seite leer sein: Ist nur etwas zu viel
+// („al final“) oder fehlt nur etwas, heißt es nicht mehr „Der Unterschied liegt woanders“.
 function spotAt(input, best){
   const I = String(input || '').split(/\s+/).filter(Boolean), B = String(best || '').split(/\s+/).filter(Boolean);
   if (!I.length || !B.length) return null;
@@ -96,12 +97,14 @@ function spotAt(input, best){
   if (e.length === 2 && e[1].a0 - e[0].a1 <= 1 && e[1].b0 - e[0].b1 <= 1) e.splice(0, 2, { a0:e[0].a0, a1:e[1].a1, b0:e[0].b0, b1:e[1].b1 });
   if (e.length !== 1) return null;
   const r = e[0];
-  return r.a1 > r.a0 && r.b1 > r.b0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3 ? Object.assign({ I, B }, r) : null;
+  return r.a1 - r.a0 + r.b1 - r.b0 > 0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3 ? Object.assign({ I, B }, r) : null;
 }
-// [deine Wörter, richtige Wörter] an dieser Stelle, ohne Satzzeichen: „borde“ statt „ska“
+// [deine Wörter, richtige Wörter] an dieser Stelle, ohne Satzzeichen: „borde“ statt „ska“; ['al final', ''] ist zu viel, ['', 'ya'] fehlt
 const oneSpot = (input, best) => { const s = spotAt(input, best); return s ? [s.I.slice(s.b0, s.b1).map(wordCore).join(' '), s.B.slice(s.a0, s.a1).map(wordCore).join(' ')] : null; };
 // „Nur ein Wort ist anders“ oder bei mehreren Wörtern „Nur eine Stelle ist anders“
 const spotWhat = p => (/\s/.test(p[0]) || /\s/.test(p[1]) ? 'eine Stelle ist' : 'ein Wort ist');
+// Der Satz zur einen Stelle, für Rückmeldung und Rundenende; q setzt ein Wort in Anführungszeichen (in der Rückmeldung mit lang)
+const spotSay = (p, q = x => `„${x}“`) => (!p[1] ? `Nur ${q(p[0])} ist zu viel.` : !p[0] ? `Aber ${q(p[1])} fehlt.` : `Nur ${spotWhat(p)} anders: ${q(p[0])} statt ${q(p[1])}.`);
 // en oder ett (seit 24.129.0): Ist genau ein Artikel vertauscht und sonst alles richtig, und ist das Nomen dahinter (höchstens ein
 // Wort dazwischen, etwa ein Adjektiv) sicher ein ett- oder en-Wort, sagt die Rückmeldung das: „par“ ist ein ett-Wort: ett par.
 // Vorher erklärte sie bei „om en par dagar“ die Präposition om, die stimmte.
@@ -288,6 +291,15 @@ const ES_REFL = { quedar:['bleiben', 'sich verabreden oder übrig sein'], acorda
   volver:['werden, sich umdrehen', 'zurückkommen'], encontrar:['sich befinden, sich fühlen', 'finden'], llevar:['mitnehmen, sich verstehen', 'tragen, bringen'],
   fijar:['bemerken, achten auf', 'befestigen, festlegen'], casar:['heiraten', 'trauen'], ir:['weggehen', 'gehen, fahren'], marchar:['weggehen', 'marschieren'],
   preguntar:['sich fragen', 'fragen'], conocer:['sich (gegenseitig) kennenlernen', 'jemanden kennen oder kennenlernen'] };
+// „ya no“ und „todavía no“ verwechselt (seit 24.131.0): „Ya no he tenido tiempo“ heißt „Ich hatte keine Zeit mehr“. Nur, wenn deine
+// Antwort das eine hat und die Lösung das andere; todavía und aún auch hinter dem Verb (No he tenido tiempo todavía).
+function esYaNoWhy(input, solution){
+  const t = ' ' + deacc(norm(input, 'es')) + ' ', s = ' ' + deacc(norm(solution, 'es')) + ' ';
+  const ya = x => / ya no /.test(x), still = x => / (todavia|aun) no /.test(x) || / no .*\b(todavia|aun) /.test(x);
+  if (ya(t) && !still(t) && still(s) && !ya(s)) return '„ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no.';
+  if (still(t) && !ya(t) && ya(s) && !still(s)) return '„todavía no“ heißt „noch nicht“; „nicht mehr“ ist ya no.';
+  return '';
+}
 function esReflexWhy(input, solution){
   const s = norm(solution, 'es').split(' '), t = norm(input, 'es').split(' ');
   for (let i = 0; i < s.length - 1; i++) {
@@ -469,6 +481,21 @@ function clozeOf(ex){
   const forms = [gap].concat(item.gapAlts.filter(x => x !== gap));
   return { target, gap, pos, ok:forms.filter(x => !o || normOf(item, x) !== o), other:o ? forms.filter(x => normOf(item, x) === o) : [] };
 }
+// Übersetzen: Steht ein richtiger geprüfter Teil in deiner Antwort („habría cogido“), kommt die Lösung aus den Fassungen mit genau
+// diesem Teil (seit 24.131.0). Vorher zeigte sie die nächste Fassung überhaupt („más temprano … habría tomado“) und sagte zugleich
+// „Der knifflige Teil stimmt: „habría cogido““ und „„cogido“ statt „tomado““. Gezählt wie bei keyOk: so oft wie in der Fassung.
+function keyAnswers(ex, input, lang){
+  const all = answersFor(ex), item = ex.type === 'free' && ex.id ? itemById(ex.id) : null;
+  if (!item || !item.gapAlts || item.gapAlts.length < 2) return all;
+  const o = otherNorm(ex), words = x => norm(x, lang).split(' ').filter(Boolean), mine = words(input);
+  // Längere Füllung zuerst: In „desde hace tres años que …“ stecken „desde hace“ und „hace“; die Lösung soll „desde hace“ haben
+  const keys = item.gapAlts.filter(g => !(o && normOf(item, g) === o) && seqCount(mine, words(g)) > 0).map(words).sort((x, y) => y.length - x.length);
+  for (const k of keys) {
+    const pick = all.filter(a => { const n = seqCount(words(a), k); return n > 0 && seqCount(mine, k) >= n; });
+    if (pick.length) return pick;
+  }
+  return all;
+}
 function answersFor(ex){
   if (ex.type === 'gen') return ex.data.answers;
   const item = itemById(ex.id);
@@ -573,7 +600,7 @@ function check(){
     if (res !== 'ok') {
       // Erzeugte Aufgaben: bei falscher Antwort die Standardlösung zeigen (passend zur Erklärung und zum Vorlesen).
       // Satzbank: die richtige Fassung, die deiner Antwort am nächsten ist, damit die Korrektur klein bleibt.
-      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' ? answersFor(ex)[0] : closest(c.input, answersFor(ex), r.lang)); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
+      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' ? answersFor(ex)[0] : closest(c.input, keyAnswers(ex, c.input, r.lang), r.lang)); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
       // Form der anderen Norm: nichts durchstreichen, sie ist richtiges Spanisch; das Formenpaar zeigt den Unterschied
       if (ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap) && !(j.why && j.why.kind === 'norm')) c.mine = mineHtml(c.input, best, r.lang);
       const toks = ' ' + norm(c.input, r.lang) + ' ';
@@ -594,7 +621,7 @@ function check(){
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {
         const cw = esCondWhy(c.input, best);
-        c.refl = esReflexWhy(c.input, best) || cw; c.cond = !!cw && c.refl === cw;
+        c.refl = esReflexWhy(c.input, best) || cw || esYaNoWhy(c.input, best); c.cond = !!cw && c.refl === cw;
       }
       // Lücke: dieselbe Prüfung im ganzen Satz, mit deiner Antwort an der Stelle der Lücke
       if (res === 'bad' && r.lang === 'es' && ex.type === 'cloze') {
@@ -617,7 +644,12 @@ function check(){
       // Benannter Grammatikfehler (diéramos statt daríamos): eine falsche Form, kein anderes Wort. Das Wörterbuch kennt diéramos nicht,
       // darum hielt die Einteilung es für Wortschatz („Die Grammatik passt …“), und das Thema bekam den Fehler nicht.
       if (c.cond && c.kind === 'vocab') c.kind = 'word';
-      if (c.kind === 'word') c.form = formWhy(r.lang, (m.pairs || []).map(([x, w]) => [x, ownWords(r.lang, c.input, w)]));
+      if (c.kind === 'word') {
+        const pairs = (m.pairs || []).map(([x, w]) => [x, ownWords(r.lang, c.input, w)]);
+        c.form = formWhy(r.lang, pairs);
+        // Erklärt die Form nur einen Teil („ny“ → „nya“, aber „en“ statt „min“), sagt die eine Stelle mehr: „en ny“ statt „min nya“ (seit 24.131.0)
+        if (c.form && c.keyOk && c.spot && pairs.some(p => !formWhy(r.lang, [p]))) c.form = '';
+      }
       const kw = ex.type === 'free' && (c.kind === 'vocab' || c.kind === 'word') ? kollokWhy(r.lang, itemById(ex.id), m.pairs || []) : '';
       if (kw) { c.refl = kw; c.kind = 'vocab'; }
       if (c.kind === 'vocab') {
@@ -736,7 +768,7 @@ function roundWhy(c, kind, lang){
   if (c.result === 'near' && c.why && c.why.kind === 'norm') return `Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}`;
   if (c.result === 'near') return c.why && c.why.kind === 'typo' ? `Tippfehler: „${c.why.typed}“ statt „${c.why.want}“` : c.vocab && c.vocab[0] ? other(c.vocab[0]) : lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   if (c.gaveUp) return '';
-  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : c.spot ? `Nur ${spotWhat(c.spot)} anders: „${c.spot[0]}“ statt „${c.spot[1]}“.` : 'Der Unterschied liegt woanders.'}`;
+  if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : c.spot ? spotSay(c.spot) : 'Der Unterschied liegt woanders.'}`;
   if (c.refl) return c.refl;
   if (c.form) return cap(c.form) + '.';
   if (c.vocab && c.vocab[0]) return other(c.vocab[0]);

@@ -1405,11 +1405,41 @@ Hacía una hora que esperábamos cuando finalmente llegó el tren.
 Ya llevábamos una hora esperando cuando finalmente llegó el tren.
 Ya hacía una hora que esperábamos cuando finalmente llegó el tren.
 Hacía una hora que esperábamos cuando al fin llegó el tren.
+Hacía una hora que esperábamos cuando al fin el tren llegó.
 Hacía una hora que esperábamos cuando el tren llegó finalmente.
+Hacía una hora que esperábamos cuando por fin el tren llegó.
+Hacía una hora que esperábamos cuando finalmente el tren llegó.
+Hacía una hora que esperábamos cuando el tren por fin llegó.
+Hacía una hora que esperábamos cuando el tren al fin llegó.
+Hacía una hora que esperábamos cuando el tren finalmente llegó.
+Hacía una hora que esperábamos cuando el tren llegó al fin.
+Hacía una hora que esperábamos cuando llegó por fin el tren.
+Hacía una hora que esperábamos cuando llegó al fin el tren.
+Hacía una hora que esperábamos cuando llegó finalmente el tren.
 Ya llevábamos una hora esperando cuando al fin llegó el tren.
+Ya llevábamos una hora esperando cuando al fin el tren llegó.
 Ya hacía una hora que esperábamos cuando al fin llegó el tren.
+Ya hacía una hora que esperábamos cuando al fin el tren llegó.
 Ya llevábamos una hora esperando cuando el tren llegó finalmente.
 Ya hacía una hora que esperábamos cuando el tren llegó finalmente.
+Ya llevábamos una hora esperando cuando por fin el tren llegó.
+Ya llevábamos una hora esperando cuando finalmente el tren llegó.
+Ya llevábamos una hora esperando cuando el tren por fin llegó.
+Ya llevábamos una hora esperando cuando el tren al fin llegó.
+Ya llevábamos una hora esperando cuando el tren finalmente llegó.
+Ya llevábamos una hora esperando cuando el tren llegó al fin.
+Ya llevábamos una hora esperando cuando llegó por fin el tren.
+Ya llevábamos una hora esperando cuando llegó al fin el tren.
+Ya llevábamos una hora esperando cuando llegó finalmente el tren.
+Ya hacía una hora que esperábamos cuando por fin el tren llegó.
+Ya hacía una hora que esperábamos cuando finalmente el tren llegó.
+Ya hacía una hora que esperábamos cuando el tren por fin llegó.
+Ya hacía una hora que esperábamos cuando el tren al fin llegó.
+Ya hacía una hora que esperábamos cuando el tren finalmente llegó.
+Ya hacía una hora que esperábamos cuando el tren llegó al fin.
+Ya hacía una hora que esperábamos cuando llegó por fin el tren.
+Ya hacía una hora que esperábamos cuando llegó al fin el tren.
+Ya hacía una hora que esperábamos cuando llegó finalmente el tren.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
@@ -1488,6 +1518,19 @@ Si te hace falta el coche, te lo dejo con gusto.
 Si te hace falta el coche, te lo presto con gusto.
 Si te hace falta el carro, te lo presto con gusto.
 Si te hace falta el auto, te lo presto con gusto.
+# es pronombres | Ya se lo he explicado tres veces y sigue sin entenderlo.
+Ya se lo expliqué tres veces y todavía no lo entiende.
+Ya se lo expliqué tres veces y aún no lo entiende.
+Ya se lo expliqué tres veces y no lo entiende todavía.
+Ya se lo expliqué tres veces y no lo entiende aún.
+Se lo he explicado ya tres veces y todavía no lo entiende.
+Se lo he explicado ya tres veces y aún no lo entiende.
+Se lo he explicado ya tres veces y no lo entiende todavía.
+Se lo he explicado ya tres veces y no lo entiende aún.
+Se lo expliqué ya tres veces y todavía no lo entiende.
+Se lo expliqué ya tres veces y aún no lo entiende.
+Se lo expliqué ya tres veces y no lo entiende todavía.
+Se lo expliqué ya tres veces y no lo entiende aún.
 # es pronombres | ¿Las llaves? Me las dejé en casa.
 ¿Las llaves? Las he dejado en casa.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.

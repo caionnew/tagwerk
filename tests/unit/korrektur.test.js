@@ -195,3 +195,50 @@ test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimm
   assert.match(text(a.fb), /Der knifflige Teil stimmt: „habría cogido“\. Nur eine Stelle ist anders: „más temprano“ statt „antes“\./);
   assert.doesNotMatch(text(a.fb), /„cogido“ statt „tomado“/);
 });
+
+// Screenshots vom 9.12. (24.132.0): vier richtige Antworten galten als falsch oder wurden an einer richtigen Stelle angestrichen
+const PREISE = item('sv', 'Die Preise sind stark gestiegen.');
+const FLUGHAFEN = item('es', 'Der Bau des neuen Flughafens hat über eine Milliarde Euro gekostet.');
+const ERKLAERT = item('es', 'Ich habe es ihm schon dreimal erklärt, und er versteht es immer noch nicht.');
+const TRENNUNG = item('es', 'Nach der Trennung wurde er sehr misstrauisch.');
+const WITWE = item('es', 'Sie wurde mit dreißig Witwe.');
+
+test('Screenshots vom 9.12.: ökat starkt, aeropuerto nuevo, „el tren llegó“ und „todavía no lo entiende“ gelten', () => {
+  const ok = (it, v) => assert.equal(answer(it, 'free', v).result, 'ok', v);
+  // die Antworten aus den Screenshots
+  ok(PREISE, 'Priserna har ökat starkt');
+  ok(FLUGHAFEN, 'La construcción del aeropuerto nuevo costó más de mil millones de euros');
+  // verbessert, nur an der Stelle, die falsch war
+  ok(WARTEN, 'Ya llevábamos una hora esperando cuando al fin el tren llegó');
+  ok(ERKLAERT, 'Ya se lo he explicado tres veces y todavía no lo entiende');
+  // Verwandtes: stigit starkt, mit ha costado; Subjekt vor dem Verb mit jedem „endlich“; aún, Wortstellung, mit expliqué
+  ok(PREISE, 'Priserna har stigit starkt.');
+  ok(FLUGHAFEN, 'La construcción del aeropuerto nuevo ha costado más de mil millones de euros.');
+  ok(WARTEN, 'Hacía una hora que esperábamos cuando el tren por fin llegó');
+  ok(WARTEN, 'Llevábamos una hora esperando cuando llegó finalmente el tren.');
+  ok(ERKLAERT, 'Se lo expliqué ya tres veces y aún no lo entiende');
+  ok(ERKLAERT, 'Ya se lo expliqué tres veces y no lo entiende todavía.');
+});
+
+test('Screenshots vom 9.12.: was falsch bleibt, streicht nur den Fehler an und sagt, warum', () => {
+  // „esperábamos una hora“ ist falsch, „el tren llegó“ nicht: Die Lösung hat deine Wortstellung
+  const a = answer(WARTEN, 'free', 'Ya esperábamos una hora cuando al fin el tren llegó');
+  assert.equal(a.result, 'bad');
+  assert.equal(a.best, 'Ya llevábamos una hora esperando cuando al fin el tren llegó.');
+  assert.match(text(a.fb), /llevaba \+ Zeitraum \+ Gerundium/);
+  // „había“ ist falsch, „todavía no lo entiende“ nicht (vorher „„entenderlo“ statt „entiende““)
+  const b = answer(ERKLAERT, 'free', 'Ya se lo había explicado tres veces y todavía no lo entiende');
+  assert.equal(b.result, 'bad');
+  assert.equal(b.best, 'Ya se lo he explicado tres veces y todavía no lo entiende.');
+  assert.match(text(b.fb), /„he“ \([^)]*\) statt „había“/);
+  assert.doesNotMatch(text(b.fb), /statt „entiende“/);
+  // Präteritum statt Plusquamperfekt: Die Erklärung nennt die Zeitform, nicht nur „lägga märke till“
+  const c = answer(HAARE, 'free', 'Märkte du att hon klippte sig');
+  assert.equal(c.result, 'bad');
+  assert.match(text(c.fb), /Der Haarschnitt war vorher: hade klippt oder har klippt, nicht klippte\./);
+  // zu Recht falsch: sospechoso heißt verdächtig; „las treinta“ (años ist männlich)
+  assert.equal(answer(TRENNUNG, 'free', 'Después de la separación se volvió muy sospechoso').result, 'bad');
+  assert.equal(answer(WITWE, 'free', 'Se quedó viuda con las treinta').result, 'bad');
+  // gått upp geht mit kraftigt, nicht mit starkt
+  assert.equal(answer(PREISE, 'free', 'Priserna har gått upp starkt').result, 'bad');
+});

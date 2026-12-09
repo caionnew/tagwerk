@@ -2,6 +2,20 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.131.1
+**Screenshots vom 9.12.: Zwei richtige Antworten gelten jetzt, bei zwei weiteren wird nur noch der echte Fehler angestrichen. Drei Korrekturen waren richtig; eine Erklärung nennt jetzt die Zeitform.**
+- **Auch richtig:**
+  - „Priserna har ökat starkt“: stark = kraftigt oder starkt, mit ökat und stigit. „gått upp starkt“ bleibt falsch, dazu passt nur kraftigt.
+  - „La construcción del aeropuerto nuevo costó …“: „aeropuerto nuevo“ neben „nuevo aeropuerto“, mit costó und ha costado.
+- **Nur der Fehler angestrichen:**
+  - „Ya esperábamos una hora cuando al fin el tren llegó“: „esperábamos una hora“ bleibt falsch (llevábamos … esperando oder hacía una hora que esperábamos). „el tren llegó“ war aber richtig und wurde angestrichen: Das Subjekt vor dem Verb stand nur mit nachgestelltem „por fin“ oder „finalmente“ in den Alternativen. Jetzt gilt das Subjekt vor dem Verb mit por fin, al fin und finalmente an jeder Stelle, ebenso „llegó por fin el tren“; die Lösung zeigt deine Wortstellung.
+  - „Ya se lo había explicado tres veces y todavía no lo entiende“: „había“ bleibt falsch (Plusquamperfekt neben dem Präsens entiende). „todavía no lo entiende“ war richtig; statt „„entenderlo“ statt „entiende““ heißt es jetzt „„he“ (habe, Hilfsverb) statt „había““. Neu gelten todavía no lo entiende, aún no lo entiende, no lo entiende todavía und no lo entiende aún.
+- **Zu Recht falsch:**
+  - „Märkte du att hon klippte sig“: Der Haarschnitt war vor dem Bemerken, darum hade klippt (oder har klippt). Die Erklärung sprach nur von „lägga märke till“; jetzt sagt sie das.
+  - „se volvió muy sospechoso“ (sospechoso heißt verdächtig) und „con las treinta“ (años ist männlich) bleiben falsch.
+- Neue Alternativen: 18, erzeugte Fassungen: 42 neue, alle gelesen. Aus `tools/gleichwertig.js` übernommen: „no lo entiende aún“.
+- **Tests:** die Antworten aus den Screenshots und ihre Varianten, die Lösung mit deiner Wortstellung, „había“ statt „entiende“, die Erklärung zur Zeitform, was falsch bleibt.
+
 ## 24.131.0
 **Screenshots vom 7.12.: Sechs richtige Antworten gelten jetzt, drei Korrekturen waren richtig und sagen jetzt genauer, warum. Dazu 16 Lückenfüllungen, deren ganzer Satz beim Übersetzen als falsch galt.** Die acht Screenshots vom 5. und 6.12. waren schon behoben (24.129.0, 24.130.1); noch einmal geprüft, alle gelten oder zeigen „ett par“.
 - **Auch richtig:**

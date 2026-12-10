@@ -807,9 +807,14 @@ function next(){
       const prev = DB.st[ex.id] || { ok:0, bad:0, alts:[] };
       if (counts) {
         const g = !good ? 1 : (c.result === 'near' ? 2 : 3);
-        const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0;
+        const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0, prevReps = prev.reps || 0;
+        // Erster freier Versuch: vor der Wiederholung zählen, solange prev noch der alte Stand ist (review schreibt hinein)
+        if (ex.type === 'free') noteFirstFree(r.lang, ex.id, prev, good);
         const st = Object.assign(prev, FSRS.review(prev, g, today()));
         st.reps = (st.reps || 0) + (good ? 1 : 0);
+        // Letzte Lücke geschafft: Die erste freie Übersetzung kommt morgen (FREE_AFTER, part_head.js), markiert für noteFirstFree
+        if (good && ex.type !== 'free' && prevReps < FREE_AFTER && st.reps >= FREE_AFTER) { st.ivl = 1; st.due = addDays(today(), 1); st.fp = 1; }
+        if (ex.type === 'free') delete st.fp;
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
         if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }

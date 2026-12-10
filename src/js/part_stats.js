@@ -271,6 +271,20 @@ function noteFirst(lang, id, trap, ok){
   const M = L[today().slice(0, 7)] = L[today().slice(0, 7)] || {}, k = `${trap}:${it.tat ? 't' : it.lvl || 0}`;
   const v = M[k] = M[k] || [0, 0]; v[0]++; if (!ok) v[1]++;
 }
+// Erster freier Versuch eines Satzes (seit 24.132.0): je Monat und Abstand zur letzten Lücke [Aufgaben, Fehler], Abstand 1 (am
+// nächsten Tag, die Regel seit 24.132.0), 2-6 oder 7+ Tage (Sätze, deren zweite Lücke vor 24.132.0 lag, kommen noch nach dem alten
+// FSRS-Abstand von rund zwei Wochen). Zeigt, ob die frühe erste Übersetzung öfter klappt. Gezählt wird nur, was sicher der erste
+// freie Versuch ist: markiert (fp, beim Schritt zur freien Übersetzung gesetzt) oder in älteren Ständen zwei richtige Lücken ohne
+// Fehler. Nur Sätze der Satzbank (eigene und Tatoeba-Sätze haben keine geprüften Alternativen). Wenige Zahlen je Monat, ohne Löschfrist.
+function noteFirstFree(lang, id, prev, ok){
+  const it = itemById(id); if (!it || it.own || it.tat) return;
+  const reps = prev.reps || 0;
+  if (reps !== FREE_AFTER || !(prev.fp === 1 || (prev.fp == null && (prev.ok || 0) === FREE_AFTER && !prev.bad))) return;
+  const gap = prev.last ? dayDiff(today(), prev.last) : 0, b = gap <= 1 ? '1' : gap <= 6 ? '2-6' : '7+';
+  const F = DB.ff = DB.ff && typeof DB.ff === 'object' ? DB.ff : {}, L = F[lang] = F[lang] || {};
+  const M = L[today().slice(0, 7)] = L[today().slice(0, 7)] || {}, v = M[b] = M[b] || [0, 0];
+  v[0]++; if (!ok) v[1]++;
+}
 // Tagesstände älter als 120 Tage: nur Sonntage und Monatsenden behalten. Reicht für Verlauf und Etappen und hält den Speicher klein.
 function compactSnaps(){
   if (!DB.snap) return;

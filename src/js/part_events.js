@@ -449,6 +449,7 @@ document.addEventListener('click', e => {
         if (DB.genus) delete DB.genus[lang];
         if (DB.pace) delete DB.pace[lang];
         if (DB.first) delete DB.first[lang];
+        if (DB.ff) delete DB.ff[lang];
         // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
         if (DB.tlog) Object.values(DB.tlog).forEach(d => { delete d[lang]; });
         if (DB.tweek) Object.values(DB.tweek).forEach(d => { delete d[lang]; });

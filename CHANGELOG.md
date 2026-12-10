@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.132.0
+**Die erste freie Übersetzung kommt am Tag nach der zweiten richtigen Lücke, nicht erst nach rund zwei Wochen.** Aus der Analyse vom 10.12. (IDEEN.md): Frei übersetzt gingen viele Sätze beim ersten Mal schief, weil FSRS den Abstand nach den Lücken bemaß.
+- **Warum der nächste Tag und nicht drei Tage:** Simuliert mit `tools/erstfrei.js` (RESEARCH.md). Je Satz über ein halbes Jahr, bei der mittleren Annahme: nach 11 Tagen beim ersten Mal 62 % richtig, 5,6 Wiederholungen, 0,85 Fehlschläge; nach 3 Tagen 74 %, 6,0 und 0,75; am nächsten Tag 85 %, 5,4 und 0,59. Ein Fehlschlag kostet im Mittel 7 bis 8 Wiederholungen, weil FSRS den Satz danach dauerhaft für schwer hält.
+- **Was du merkst:** Nach der zweiten richtigen Lücke steht der Satz morgen als Übersetzung im Tagwerk. In den nächsten zwei Wochen kommen dadurch etwa drei Wiederholungen am Tag dazu. Sätze, deren zweite Lücke vor diesem Update lag, kommen noch zum alten Termin.
+- **Nachprüfen:** Der erste freie Versuch wird je Monat und Abstand gezählt (`ff`, unsichtbar). Die Sätze mit altem Termin sind die Vergleichsgruppe; mit deinem Backup in drei bis vier Wochen lässt sich sehen, ob die Simulation stimmt.
+- **Vorschau** der Wiederholungen rechnet mit der neuen Regel.
+- **IDEEN.md:** Vorschläge nach deiner Rückmeldung überarbeitet: Leiter je Thema (A−) und Reparatur nach falscher Wertung, kleiner gefasst (B+), sind beauftragt; „Prüfen lassen“ verworfen; Niveau je Sprache für dich C+.
+- **Speicher:** `fp` am Satz bis zum ersten freien Versuch, `ff` je Sprache und Monat. Geprüft mit deinem Backup: im alten Stand ein Tagwerk angefangen und exportiert, im neuen auf leerem Gerät eingespielt, fortgesetzt, wieder exportiert und eingespielt, ohne Unterschied und ohne Fehler.
+- **Tests:** Schritt zur freien Übersetzung, falsche zweite Lücke, Zählung des ersten freien Versuchs (einmal, auch falsch, nicht der zweite Versuch der Runde), ältere Stände, Vorschau, Backup.
+- Doku: ARCHITECTURE.md, RESEARCH.md, IDEEN.md.
+
 ## 24.131.2
 **Screenshots vom 10.12.: Drei richtige Antworten gelten jetzt, ein Mustersatz folgt der Ortografía von 2010. Die Sprachen stehen auf „Heute“ in derselben Reihenfolge wie in „Fortschritt“. Dazu eine Analyse deiner Fehlerquote mit Vorschlägen (IDEEN.md).**
 - **Auch richtig:**

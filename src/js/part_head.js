@@ -531,9 +531,12 @@ function note(text, kind){ S.notice = text ? { text, kind:kind || 'ok' } : null;
 const size = () => SIZES[DB.settings.size] || SIZES.normal;
 
 function stOf(id){ return DB.st[id]; }
+// Nach der letzten Lücke (der zweiten richtigen Antwort) kommt die erste freie Übersetzung am nächsten Tag, nicht nach dem
+// Abstand, den FSRS aus den Lücken errechnet (rund zwei Wochen; seit 24.132.0, Simulation in docs/RESEARCH.md und tools/erstfrei.js).
+const FREE_AFTER = 2;
 function stage(item){
   const st = stOf(item.id);
-  if (st && (st.reps || 0) >= 2) return 'free';
+  if (st && (st.reps || 0) >= FREE_AFTER) return 'free';
   return item.kind === 'order' ? 'tiles' : 'cloze';
 }
 // Wörtliches Bild einer festen Wendung aus der Erklärung („(wörtlich: nicht die ganze Welt)“). Beim ersten Kontakt ist es der
@@ -694,12 +697,13 @@ function reviewPlan(lang, from, days){
   const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= last; });
   const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
   // Gleiche Eingaben, gleiches Ergebnis: Fortschritt zeichnet oft neu, ohne dass sich etwas geändert hat
-  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d; }).join();
+  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0); }).join();
   if (planMemo[lang] && planMemo[lang].sig === sig) return planMemo[lang].v.map(x => Object.assign({}, x));
   // Tagesnummern ab from (negativ: vorher); FSRS.step rechnet ohne Kalender
-  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from) }; });
+  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from), reps:c.reps || 0 }; });
   const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0, 0]), topicOf = x => x.k;
-  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last); x.s = y.s; x.d = y.d; x.last = d; x.due = d + FSRS.interval(y.s); return x; };
+  // Wie im Tagwerk: Nach der letzten Lücke kommt die erste freie Übersetzung am nächsten Tag (FREE_AFTER)
+  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last), r0 = x.reps || 0; x.s = y.s; x.d = y.d; x.last = d; x.reps = r0 + (g > 1 ? 1 : 0); x.due = d + (r0 < FREE_AFTER && x.reps >= FREE_AFTER ? 1 : FSRS.interval(y.s)); return x; };
   for (let r = 0; r < PLAN_SIMS; r++) {
     const pool = base.map(x => Object.assign({}, x));
     let fresh = unseen;
@@ -708,7 +712,7 @@ function reviewPlan(lang, from, days){
       sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
       pick.forEach(x => review(x, rnd() < (x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d));
       const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn; sum[d][2] += nn;
-      for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null }, rnd() < pNew ? 3 : 1, d));
+      for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null, reps:0 }, rnd() < pNew ? 3 : 1, d));
     }
   }
   const dates = Array.from({ length:days }, (_, d) => addDays(from, d));

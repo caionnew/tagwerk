@@ -98,6 +98,7 @@ sv framföra (Gruppe 2): framför, framförde, framfört; framförd, framfört, 
 sv framställa (Gruppe 2): framställer, framställde, framställt; framställd, framställt, framställda; framställs, framställdes
 sv freda (Gruppe 1): fredar, fredade, fredat; fredad, fredat, fredade; fredas, fredades
 sv frikänna (unregelmäßig): frikänner, frikände, frikänt; frikänd, frikänt, frikända; frikänns, frikändes
+sv frukta (Gruppe 1): fruktar, fruktade, fruktat; fruktad, fruktat, fruktade; fruktas, fruktades
 sv frysa (unregelmäßig): fryser, frös, frusit; frusen, fruset, frusna; fryses
 sv fråga (Gruppe 1): frågar, frågade, frågat; frågad, frågat, frågade; frågas, frågades
 sv fundera (Gruppe 1): funderar, funderade, funderat; funderad, funderat, funderade; funderas, funderades
@@ -129,6 +130,7 @@ sv förvärvsarbeta (Gruppe 1): förvärvsarbetar, förvärvsarbetade, förvärv
 sv ge (unregelmäßig): ger, gav, gett/givit; given, givet, givna; ges, gavs
 sv genomföra (Gruppe 2): genomför, genomförde, genomfört; genomförd, genomfört, genomförda; genomförs, genomfördes
 sv glömma (unregelmäßig): glömmer, glömde, glömt; glömd, glömt, glömda; glöms, glömdes
+sv gnälla (Gruppe 2): gnäller, gnällde, gnällt; gnälld, gnällt, gnällda; gnälls, gnälldes
 sv godkänna (unregelmäßig): godkänner, godkände, godkänt; godkänd, godkänt, godkända; godkänns, godkändes
 sv granska (Gruppe 1): granskar, granskade, granskat; granskad, granskat, granskade; granskas, granskades
 sv grilla (Gruppe 1): grillar, grillade, grillat; grillad, grillat, grillade; grillas, grillades
@@ -241,12 +243,14 @@ sv motivera (Gruppe 1): motiverar, motiverade, motiverat; motiverad, motiverat, 
 sv motverka (Gruppe 1): motverkar, motverkade, motverkat; motverkad, motverkat, motverkade; motverkas, motverkades
 sv märka (Gruppe 2): märker, märkte, märkt; märkt, märkt, märkta; märks, märktes
 sv mäta (Gruppe 2): mäter, mätte, mätt; mätt, mätt, mätta; mäts, mättes
+sv mörkna (Gruppe 1): mörknar, mörknade, mörknat; mörknad, mörknat, mörknade; mörknas, mörknades
 sv möta (Gruppe 2): möter, mötte, mött; mött, mött, mötta; möts, möttes
 sv nedvärdera (Gruppe 1): nedvärderar, nedvärderade, nedvärderat; nedvärderad, nedvärderat, nedvärderade; nedvärderas, nedvärderades
 sv neka (Gruppe 1): nekar, nekade, nekat; nekad, nekat, nekade; nekas, nekades
 sv nicka (Gruppe 1): nickar, nickade, nickat; nickad, nickat, nickade; nickas, nickades
 sv nå (Gruppe 3): når, nådde, nått; nådd, nått, nådda; nås, nåddes
 sv nämna (Gruppe 2): nämner, nämnde, nämnt; nämnd, nämnt, nämnda; nämns, nämndes
+sv operera (Gruppe 1): opererar, opererade, opererat; opererad, opererat, opererade; opereras, opererades
 sv ordna (Gruppe 1): ordnar, ordnade, ordnat; ordnad, ordnat, ordnade; ordnas, ordnades
 sv oroa (Gruppe 1): oroar, oroade, oroat; oroad, oroat, oroade; oroas, oroades
 sv packa (Gruppe 1): packar, packade, packat; packad, packat, packade; packas, packades
@@ -284,6 +288,7 @@ sv ropa (Gruppe 1): ropar, ropade, ropat; ropad, ropat, ropade; ropas, ropades
 sv rulla (Gruppe 1): rullar, rullade, rullat; rullad, rullat, rullade; rullas, rullades
 sv rusa (Gruppe 1): rusar, rusade, rusat
 sv rusta (Gruppe 1): rustar, rustade, rustat; rustad, rustat, rustade; rustas, rustades
+sv råda (Gruppe 2): råder, rådde, rått; rådd, rått, rådda; råds, råddes
 sv råka (Gruppe 1): råkar, råkade, råkat; råkad, råkat, råkade; råkas, råkades
 sv räcka (Gruppe 2): räcker, räckte, räckt; räckt, räckt, räckta; räcks, räcktes
 sv rädda (Gruppe 1): räddar, räddade, räddat; räddad, räddat, räddade; räddas, räddades
@@ -402,6 +407,7 @@ sv urarta (Gruppe 1): urartar, urartade, urartat; urartad, urartat, urartade; ur
 sv ursäkta (Gruppe 1): ursäktar, ursäktade, ursäktat; ursäktad, ursäktat, ursäktade; ursäktas, ursäktades
 sv utgöra (unregelmäßig): utgör, utgjorde, utgjort; utgjord, utgjort, utgjorda; utgörs, utgjordes
 sv utlysa (Gruppe 2): utlyser, utlyste, utlyst; utlyst, utlyst, utlysta; utlyses, utlystes
+sv utnyttja (Gruppe 1): utnyttjar, utnyttjade, utnyttjat; utnyttjad, utnyttjat, utnyttjade; utnyttjas, utnyttjades
 sv utsätta (unregelmäßig): utsätter, utsatte, utsatt; utsatt, utsatt, utsatta; utsätts, utsattes
 sv utveckla (Gruppe 1): utvecklar, utvecklade, utvecklat; utvecklad, utvecklat, utvecklade; utvecklas, utvecklades
 sv vakna (Gruppe 1): vaknar, vaknade, vaknat

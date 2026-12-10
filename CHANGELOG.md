@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.137.1
+**Vorab-Prüfung Schwedisch: alle 84 Sätze, die in den nächsten 14 Tagen frei übersetzt fällig sind. 203 Alternativen neu.**
+- **Verfahren** wie im Spanischen: je Satz nur aus dem Deutschen bis zu sechs natürliche Übersetzungen, zusammen 386, mit derselben Prüfung wie beim Üben gewertet.
+- **215 galten als falsch, 203 davon sind richtig** und jetzt Alternativen. Nicht aufgenommen, weil der Satz genau das übt oder es falsch ist: „Det var verkligen lustigt!“ (lustig heißt schwedisch seltsam, das Thema falsche Freunde), Umschreibungen statt der Redewendung (Det angår inte mig für „inte mitt bord“, Oroa dig inte für „ingen fara“, Det är väl ingen katastrof), „skjuta fram“ und „flytta fram“ (heißt oft auch vorverlegen), „Knappt hade jag kommit hem innan …“ (die Wendung ist knappt … förrän), „Du borde ringt mig“ (ohne ha nur gesprochen), „Jag frågar mig om“ (deutsche Wendung).
+- **Woran es lag:** 16 nur an der Wortstellung, meist eine Angabe vorn mit Verb an zweiter Stelle (I två år har jag bott i Stockholm, Om tio minuter går tåget). Der Rest: andere Wörter und Wendungen (nyss, jättekul, klubbades igenom, vid det här laget, inte undra på), Perfekt statt Präteritum und umgekehrt, kleine Ergänzungen (nu, redan nu, hemma hos).
+- **Erzeugte Fassungen** gelesen (rund 260 neue Kombinationen); 2 mit „nicht:“ ausgeschlossen (allra mest av allt; ni und du im selben Satz).
+- **Wörterbuch:** 30 neue Einträge für Wörter der Alternativen (nyss, jämt, friår, näthat, brorsa, huvudvärk, undergång …); gnälla und råda richtig gebeugt (gnäller, rådde).
+- Doku: IDEEN.md.
+
 ## 24.137.0
 **Wortstellung im Spanischen: Nebensatz und Zeitangabe dürfen vorn oder hinten stehen.** „Si no lloviera, saldríamos a pasear.“ gilt jetzt auch als „Saldríamos a pasear si no lloviera.“, „Después del accidente se quedó ciego.“ auch als „Se quedó ciego después del accidente.“, für jede Fassung eines Satzes, auch für Alternativen und ihre Kombinationen. Auf deine Wahl vom 10.12. („Regel“) nach der Vorab-Prüfung.
 - **Was umgestellt wird:** Nebensätze mit si, cuando, aunque, mientras, en cuanto, hasta que, antes/después de que, ya que, siempre que, cada vez que, por mucho/más que, al mit Infinitiv (al ver la nieve); Zeitangaben und Angaben mit Präposition vorn (con los años, en el examen, el invierno pasado, de repente) und Zeitangaben hinten (después del accidente, a los treinta años, ayer).

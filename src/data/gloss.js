@@ -4456,6 +4456,36 @@ skull||för … skull = um … willen; för säkerhets skull = sicherheitshalber
 dag||Tag (en-Wort); i dag = heute
 natt||Nacht (en-Wort); i natt = heute Nacht, letzte Nacht; mitt i natten = mitten in der Nacht
 händer|hända|passiert, geschieht (Präsens); als Nomen: Hände (Plural von hand)
+jämt||immer, ständig (umgangssprachlich)
+rett|reda|geklärt (Supinum); reda ut = klären; rett ut saken = die Sache geklärt
+middagen|middag|das Abendessen; der Mittag (bestimmte Form)
+mörkna||dunkel werden
+mörknar|mörkna|wird dunkel (Präsens)
+förmiddag||Vormittag (en-Wort); i morgon förmiddag = morgen Vormittag
+frukta||fürchten
+fruktade|frukta|fürchtete (Präteritum)
+exakt||genau, exakt
+nyss||gerade eben, vorhin
+kommande||kommend, nächste; kommande måndag = kommenden Montag
+varade||dauerte (Präteritum von vara = dauern)
+gnälla||jammern, meckern, quengeln
+friår||Sabbatjahr (ett-Wort)
+klubbades||wurde beschlossen (Präteritum Passiv); klubbades igenom = wurde verabschiedet
+tydligen||offenbar, anscheinend
+operera||operieren
+näthat||Hass im Netz (ett-Wort)
+framförallt||vor allem (auch: framför allt)
+uppmärksammades||wurde beachtet, fand Aufmerksamkeit (Präteritum Passiv)
+fördel||Vorteil (en-Wort); dra fördel av = Nutzen ziehen aus
+utnyttja||nutzen, ausnutzen
+kärnkraften|kärnkraft|die Atomkraft (bestimmte Form)
+undergång||Untergang (en-Wort); världens undergång = Weltuntergang
+huvudvärk||Kopfschmerzen (en-Wort); inte min huvudvärk = nicht mein Problem
+brorsa||Bruder (umgangssprachlich, en-Wort)
+jättekul||super, toll (umgangssprachlich)
+sortens|sort|der Sorte (Genitiv); den sortens = solche
+sort||Sorte, Art (en-Wort)
+råda||raten; råda någon = jemandem raten
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)

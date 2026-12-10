@@ -13,11 +13,13 @@ Trots att vi inte hade träffats på länge kände jag direkt igen henne.
 Trots att vi inte hade träffats på länge kände jag igen henne genast.
 Trots att vi inte hade träffats på länge kände jag igen henne med en gång.
 Trots att vi inte hade träffats på länge kände jag igen henne omedelbart.
+Trots att vi inte hade träffats på länge kände jag igen henne på en gång.
 Trots att vi inte hade setts på länge kände jag genast igen henne.
 Trots att vi inte hade setts på länge kände jag direkt igen henne.
 Trots att vi inte hade setts på länge kände jag igen henne genast.
 Trots att vi inte hade setts på länge kände jag igen henne med en gång.
 Trots att vi inte hade setts på länge kände jag igen henne omedelbart.
+Trots att vi inte hade setts på länge kände jag igen henne på en gång.
 Fast vi inte hade träffats på länge kände jag genast igen henne.
 Även om vi inte hade träffats på länge kände jag genast igen henne.
 Fast vi inte hade träffats på länge kände jag direkt igen henne.
@@ -31,26 +33,52 @@ Fast vi inte hade träffats på länge kände jag igen henne med en gång.
 Fast vi inte hade träffats på länge kände jag igen henne omedelbart.
 Även om vi inte hade träffats på länge kände jag igen henne omedelbart.
 Även om vi inte hade träffats på länge kände jag igen henne direkt.
+Även om vi inte hade träffats på länge kände jag igen henne på en gång.
 Jag kände igen henne direkt trots att vi inte hade träffats på länge.
+Fast vi inte hade träffats på länge kände jag igen henne på en gång.
 Även om vi inte hade setts på länge kände jag genast igen henne.
+Trots att det var länge sedan vi sågs kände jag genast igen henne.
 Även om vi inte hade setts på länge kände jag direkt igen henne.
+Trots att det var länge sedan vi sågs kände jag direkt igen henne.
 Även om vi inte hade setts på länge kände jag igen henne genast.
+Trots att det var länge sedan vi sågs kände jag igen henne genast.
 Även om vi inte hade setts på länge kände jag igen henne med en gång.
+Trots att det var länge sedan vi sågs kände jag igen henne med en gång.
 Även om vi inte hade setts på länge kände jag igen henne omedelbart.
+Trots att det var länge sedan vi sågs kände jag igen henne omedelbart.
+Även om vi inte hade setts på länge kände jag igen henne på en gång.
+Trots att det var länge sedan vi sågs kände jag igen henne på en gång.
 # sv bisats | Jag hade kommit om jag hade vetat att du inte var ensam.
 Jag skulle ha kommit om jag hade vetat att du inte är ensam.
 # sv bisats | Det är inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.
 Det är inte konstigt att folk slutar åka tåg när tågen ständigt är försenade.
+Det är inte undra på att folk slutar åka tåg när tågen ständigt är sena.
 Det är inte konstigt att folk slutar åka tåg när tågen är försenade hela tiden.
+Inte konstigt att folk slutar åka tåg när tågen alltid är försenade.
+Inte undra på att folk slutar åka tåg när tågen alltid är sena.
+Det är inte undra på att folk slutar åka tåg när tågen hela tiden är sena.
 Det är inte konstigt att folk inte längre åker tåg när tågen ständigt är försenade.
+Det är inte undra på att folk inte längre åker tåg när tågen ständigt är sena.
+Inte konstigt att folk inte längre åker tåg när tågen alltid är försenade.
+Inte undra på att folk inte längre åker tåg när tågen alltid är sena.
+Det är inte undra på att folk inte längre åker tåg när tågen hela tiden är sena.
+Det är inte undra på att folk inte åker tåg längre när tågen ständigt är sena.
+Inte undra på att folk inte åker tåg längre när tågen alltid är sena.
 # sv bisats | Jag förstår inte varför han aldrig har bett om ursäkt.
 Jag begriper inte varför han aldrig bad om ursäkt.
+Jag fattar inte varför han aldrig bad om ursäkt.
 Jag begriper inte varför han aldrig har sagt förlåt.
+Jag begriper inte varför han aldrig har ursäktat sig.
+Jag fattar inte varför han aldrig har sagt förlåt.
+Jag fattar inte varför han aldrig har ursäktat sig.
 # sv bisats | Det är förvånande att hon inte ens frågade.
 Det är märkligt att hon inte ens har frågat.
 # sv bisats | Jag undrar om han verkligen har förstått vad det handlar om.
 Jag undrar om han verkligen förstod vad det gäller.
 Jag undrar om han faktiskt har förstått vad det gäller.
+Jag undrar om han faktiskt har fattat vad det gäller.
+Jag undrar om han verkligen har fattat vad det gäller.
+Jag undrar om han faktiskt har fattat vad det handlar om.
 # sv bisats | Vi flyttade eftersom vi inte längre kunde betala hyran.
 Vi har flyttat eftersom vi inte kunde betala hyran längre.
 Vi har flyttat för att vi inte kunde betala hyran längre.
@@ -63,8 +91,17 @@ Han säger att han egentligen inte har någon lust, men att han följer med i al
 # sv bisats | Jag är glad att vi äntligen har pratat ut.
 Jag är glad över att vi äntligen har pratat ut med varandra.
 Jag är glad över att vi till slut har pratat ut med varandra.
+Jag är glad över att vi äntligen pratade ut med varandra.
 Jag är glad över att vi till slut har pratat ut.
+Jag är glad över att vi till slut har pratat igenom saken.
+Jag är glad över att vi till slut har rett ut saken.
+Jag är glad över att vi äntligen pratade ut.
+Jag är glad över att vi äntligen har pratat igenom saken.
+Jag är glad över att vi äntligen har rett ut saken.
 Jag är glad att vi till slut har pratat ut med varandra.
+Jag är glad att vi äntligen pratade ut med varandra.
+Jag är glad att vi till slut har pratat igenom saken.
+Jag är glad att vi till slut har rett ut saken.
 # sv bisats | Trots att hon har bott i Sverige länge pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon nästan ingen svenska.
@@ -96,6 +133,15 @@ Trots att hon har bott länge i Sverige talar hon nästan ingen svenska.
 # sv bisats | Säg till om du ändå inte kan komma.
 Säg till ifall du inte kan komma ändå.
 Hör av dig om du inte kan komma ändå.
+Säg till mig om du inte kan komma ändå.
+Meddela mig om du inte kan komma ändå.
+# sv bisats | Många vet inte att man nästan alltid betalar med kort i Sverige.
+Många vet inte om att man i Sverige nästan alltid betalar med kort.
+Många känner inte till att man i Sverige nästan alltid betalar med kort.
+# sv bisats | Han låtsas som om han inte hade vetat något om det.
+Han låtsas som att han inte visste något om det.
+Han låtsas som att han inte hade vetat någonting om det.
+Han låtsas som att han inte hade känt till det.
 # sv bisats | Det var tydligt att vi inte skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna med tåget.
 Det var uppenbart att vi inte längre skulle hinna med tåget.
@@ -244,32 +290,68 @@ Chefen låtsades att han inte hade hört kritiken alls.
 En påminnelseavgift tillkommer om du inte betalar räkningen i tid.
 Betalar du inte fakturan i tid får du betala en påminnelseavgift.
 Om du inte betalar räkningen i tid får du betala en påminnelseavgift.
+# sv inversion | Den filmen har jag redan sett.
+Den här filmen har jag sett redan.
+Filmen har jag sett redan.
+Den där filmen har jag sett redan.
 # sv inversion | Vanligtvis dricker jag inte kaffe.
 Normalt dricker jag inget kaffe.
 # sv inversion | Ikväll träffar jag honom inte.
 Ikväll ser jag inte honom.
+# sv inversion | På vintern blir det mörkt tidigt.
+På vintrarna blir det tidigt mörkt.
+Under vintern blir det tidigt mörkt.
+Under vintern mörknar det tidigt.
 # sv inversion | Efter jobbet går jag ofta till gymmet.
 Efter arbetet går jag ofta på gym.
+Efter arbetet går jag ofta och tränar på gymmet.
 # sv inversion | Som tur var märkte ingen något.
 Lyckligtvis märkte ingen någonting.
+Tur nog märkte ingen någonting.
+# sv inversion | I morgon bitti måste jag jobba.
+I morgon förmiddag måste jag arbeta.
+I morgon på morgonen måste jag arbeta.
 # sv inversion | Hade jag vetat det tidigare hade jag gjort annorlunda.
 Om jag hade vetat om det tidigare skulle jag ha gjort annorlunda.
 Om jag hade vetat det tidigare hade jag handlat annorlunda.
 Om jag hade vetat om det tidigare hade jag handlat annorlunda.
+Om jag hade vetat om det förut hade jag handlat annorlunda.
+Om jag hade vetat det förut hade jag handlat annorlunda.
 Om jag hade vetat det tidigare hade jag agerat annorlunda.
 Om jag hade vetat om det tidigare hade jag agerat annorlunda.
+Om jag hade vetat om det förut hade jag agerat annorlunda.
+Om jag hade vetat det förut hade jag agerat annorlunda.
 Om jag hade vetat det tidigare skulle jag ha agerat annorlunda.
 Om jag hade vetat om det tidigare skulle jag ha agerat annorlunda.
 Om jag hade vetat det tidigare skulle jag ha handlat annorlunda.
 Om jag hade vetat om det tidigare skulle jag ha handlat annorlunda.
 Om jag hade vetat om det tidigare hade jag gjort annorlunda.
+Om jag hade vetat om det förut hade jag gjort annorlunda.
+Om jag hade vetat om det tidigare skulle jag ha agerat på ett annat sätt.
+Om jag hade vetat det förut hade jag gjort annorlunda.
+Om jag hade vetat det tidigare skulle jag ha agerat på ett annat sätt.
 Hade jag vetat om det tidigare skulle jag ha gjort annorlunda.
 Hade jag vetat om det tidigare hade jag handlat annorlunda.
+Hade jag vetat om det förut hade jag handlat annorlunda.
+Hade jag vetat det förut hade jag handlat annorlunda.
 Hade jag vetat om det tidigare hade jag agerat annorlunda.
+Hade jag vetat om det förut hade jag agerat annorlunda.
+Hade jag vetat det förut hade jag agerat annorlunda.
 Hade jag vetat om det tidigare skulle jag ha agerat annorlunda.
 Hade jag vetat om det tidigare skulle jag ha handlat annorlunda.
+Hade jag vetat om det förut hade jag gjort annorlunda.
+Hade jag vetat om det tidigare skulle jag ha agerat på ett annat sätt.
+# sv inversion | I efterhand skulle jag ha gjort det annorlunda.
+Så här i efterhand hade jag gjort annorlunda.
+Så här i efterhand hade jag gjort det på ett annat sätt.
+I efterhand hade jag gjort annorlunda.
+I efterhand hade jag gjort det på ett annat sätt.
+Så här i efterhand skulle jag ha gjort annorlunda.
 # sv inversion | Just det var jag rädd för.
 Precis det har jag befarat.
+Precis det har jag varit rädd för.
+# sv inversion | Helst skulle jag vilja stanna hemma idag.
+Helst av allt skulle jag stanna hemma idag.
 # sv inversion | Ju längre jag tänker på det, desto osäkrare blir jag.
 Ju mer jag tänker på det, desto mer osäker blir jag.
 Ju mer jag funderar på det, desto mer osäker blir jag.
@@ -354,13 +436,29 @@ Inför valet i september talar kandidaterna nästan inte om äldreomsorgen.
 Inför valet i september talar kandidaterna nästan inte om äldrevården.
 Inför valet i september talar kandidaterna knappt om äldrevården.
 Inför valet i september pratar kandidaterna nästan inte om äldrevården.
+# sv tempus | När jag var barn bodde jag i Uppsala.
+Som barn så bodde jag i Uppsala.
 # sv tempus | När jag kom fram hade tåget redan gått.
 När jag kom dit hade tåget redan åkt.
 # sv tempus | Sedan jag flyttade hit har jag aldrig upplevt en så kall vinter.
 Sen jag flyttade hit har jag aldrig varit med om en så kall vinter.
+Sen jag kom hit har jag inte varit med om en så kall vinter.
+Sen jag flyttade hit har jag inte upplevt någon så kall vinter.
+Sen jag flyttade hit har jag inte upplevt en så kall vinter.
 Så länge jag har bott här har jag aldrig varit med om en så kall vinter.
+Så länge jag har bott här har jag inte upplevt någon så kall vinter.
+Så länge jag har bott här har jag inte upplevt en så kall vinter.
 # sv tempus | Vi hade precis ätit när det ringde på dörren.
 Vi hade just ätit när det ringde på.
+Vi hade just ätit klart när det ringde på.
+Vi hade just ätit klart när det ringde på dörren.
+Vi hade nyss ätit när det ringde på.
+Vi hade nyss ätit klart när det ringde på.
+Vi hade precis ätit klart när det ringde på.
+Vi hade nyss ätit klart när det ringde på dörren.
+# sv tempus | Förr läste jag mycket mer än nu.
+Tidigare läste jag mycket mer än idag.
+Förut läste jag mycket mer än idag.
 # sv tempus | Jag har inte sett honom sedan vi gick i skolan.
 Jag har inte träffat honom sen vi gick i skolan.
 # sv tempus | När jag tittade på lägenheten var den redan uthyrd.
@@ -495,6 +593,8 @@ Vi hade precis ätit klart när det plötsligt blev strömavbrott.
 Vi hade precis ätit klart när strömmen helt plötsligt gick.
 # sv partikel | Vi hälsar på min mormor i morgon.
 Vi ska hälsa på min farmor i morgon.
+# sv partikel | Där håller jag inte riktigt med dig.
+Där håller jag inte helt med.
 # sv partikel | Kan du ta reda på när affären öppnar?
 Kan du kolla när butiken öppnar?
 # sv partikel | Jag står inte ut med det här oljudet längre.
@@ -667,6 +767,10 @@ Läraren och hennes kollegor protesterade mot besparingarna.
 # sv tid | Vi träffades för tre år sedan.
 Vi lärde känna varandra för tre år sen.
 Vi träffade varandra för tre år sen.
+Vi blev bekanta för tre år sen.
+# sv tid | På måndag är jag ledig.
+Nästa måndag har jag ledigt.
+Kommande måndag har jag ledigt.
 # sv tid | Jag har inte sett henne på flera veckor.
 Jag har inte träffat henne på veckor.
 # sv tid | Jag har pluggat svenska sedan mars.
@@ -674,20 +778,79 @@ Jag har läst svenska sen mars.
 Jag har studerat svenska sen mars.
 # sv tid | Jag har inte sett dig på flera år!
 Jag har inte träffat dig på många år!
+Jag har inte träffat dig på åratal!
+# sv tid | Vi flyttade för en vecka sedan, och det känns redan som hemma.
+Vi flyttade för en vecka sen, och det känns redan som att vara hemma.
+Vi flyttade in för en vecka sen, och det känns redan som att vara hemma.
+Vi flyttade in för en vecka sen, och redan nu känns det som att vara hemma.
+Vi flyttade för en vecka sen, och redan nu känns det som att vara hemma.
+Vi flyttade in för en vecka sen, och det känns redan som hemma.
+Vi flyttade in för en vecka sen, och redan nu känns det som hemma.
+Vi flyttade för en vecka sen, och redan nu känns det som hemma.
+För en vecka sedan flyttade vi, och det känns redan som att vara hemma.
+För en vecka sedan flyttade vi, och redan nu känns det som att vara hemma.
+För en vecka sedan flyttade vi, och redan nu känns det som hemma.
+Vi flyttade in för en vecka sedan, och det känns redan som att vara hemma.
+Vi flyttade in för en vecka sedan, och redan nu känns det som att vara hemma.
+Vi flyttade för en vecka sedan, och redan nu känns det som att vara hemma.
+Vi flyttade in för en vecka sedan, och redan nu känns det som hemma.
 # sv tid | Om två veckor börjar jag på mitt nya jobb.
 Om två veckor börjar jag mitt nya arbete.
+Om två veckor ska jag börja på mitt nya arbete.
+Om två veckor ska jag börja på min nya tjänst.
+# sv tid | Utställningen är öppen till slutet av mars.
+Utställningen är öppen fram till och med slutet av mars.
+Utställningen är fortfarande öppen fram till och med slutet av mars.
+Utställningen är fortfarande öppen fram till slutet av mars.
+Utställningen pågår till och med slutet av mars.
+Utställningen är fortfarande öppen till och med slutet av mars.
+Utställningen är fortfarande öppen ända till och med slutet av mars.
+Utställningen är öppen ända till och med slutet av mars.
+Utställningen är fortfarande öppen ända till slutet av mars.
 # sv tid | Vi sågs inte på flera år.
 Vi träffades inte på många år.
 Vi hade inte setts på många år.
 Vi har inte setts på många år.
+Vi har inte sett varandra på många år.
+Vi träffades inte på åratal.
+Vi hade inte setts på åratal.
+Vi har inte setts på åratal.
+Vi har inte sett varandra på åratal.
 # sv tid | Om du beställer idag kommer paketet inom tre dagar.
 Beställer du idag levereras paketet inom tre dagar.
+Beställer du idag så kommer paketet inom tre dagar.
 Om ni beställer idag levereras paketet inom tre dagar.
+Om ni beställer idag så kommer paketet inom tre dagar.
 # sv tid | Han väntade på oss i två timmar utan att klaga.
 Han har väntat på oss två timmar utan att klaga.
+Han har väntat på oss två timmar utan att beklaga sig.
+Han har väntat på oss två timmar utan att gnälla.
+Han har väntat på oss i två timmar utan att beklaga sig.
+Han har väntat på oss i två timmar utan att gnälla.
+Han väntade på oss två timmar utan att beklaga sig.
+Han väntade på oss två timmar utan att gnälla.
+Han väntade två timmar på oss utan att beklaga sig.
+Han väntade två timmar på oss utan att gnälla.
+# sv tid | Nuförtiden jobbar många hemifrån.
+Numera jobbar många hemma.
+Nu för tiden jobbar många hemma.
+Idag jobbar många hemma.
+# sv tid | I helgen är jag hos mina föräldrar, men på måndag är jag tillbaka.
+I helgen är jag hemma hos mina föräldrar, men på måndag kommer jag tillbaka.
+I helgen är jag hemma hos mina föräldrar, men jag är tillbaka på måndag.
+I helgen ska jag vara hos mina föräldrar, men på måndag kommer jag tillbaka.
+I helgen ska jag vara hos mina föräldrar, men jag är tillbaka på måndag.
+# sv tid | Under kvällens gång blev stämningen bättre.
+Under kvällen blev stämningen allt bättre.
+Allteftersom kvällen gick blev stämningen allt bättre.
+Under kvällens lopp blev stämningen allt bättre.
 # sv tid | Före jul är det alltid fullt upp här.
 Innan jul är det alltid mycket folk här.
+Innan jul är det alltid mycket att göra här.
 Före julen är det alltid mycket folk här.
+Före julen är det alltid mycket att göra här.
+Inför jul är det alltid mycket folk här.
+Inför jul är det alltid mycket att göra här.
 # sv tid | Jag hör av mig om några dagar, så fort jag vet mer.
 Jag hör av mig om ett par dagar, så snart jag vet mer.
 # sv tid | För över hundra år sedan fanns det bara skog här.
@@ -717,6 +880,16 @@ Min mormor har lärt sig hantera surfplattan på endast tre veckor.
 Min farmor lärde sig hantera surfplattan på endast tre veckor.
 Min farmor har lärt sig att hantera surfplattan på endast tre veckor.
 Min mormor har lärt sig att hantera surfplattan på endast tre veckor.
+# sv framtid | Jag tänker ta ett sabbatsår nästa år.
+Jag planerar att ta ett friår nästa år.
+Jag ska ta ett friår nästa år.
+Jag har tänkt ta ett friår nästa år.
+Jag har planer på att ta ett friår nästa år.
+# sv framtid | Om vi inte skyndar oss kommer vi att missa sista bussen.
+Om vi inte skyndar oss kommer vi missa den sista bussen.
+# sv framtid | Det lär bli varmare igen i morgon.
+Det blir nog varmare i morgon igen.
+Det kommer nog att bli varmare i morgon igen.
 # sv framtid | Det kan inte stämma, jag såg det ju själv.
 Det kan inte vara sant, jag har ju sett det själv.
 Det kan inte vara sant, jag såg det själv.
@@ -780,6 +953,20 @@ Elektrikern skulle ha kommit i förrgår, men han har ännu inte hört av sig.
 # sv framtid | Regeringen borde inte skjuta upp pensionsreformen längre.
 Regeringen bör inte vänta längre med pensionsreformen.
 Regeringen bör inte dra ut på pensionsreformen längre.
+# sv passiv | Lagen antogs efter en lång debatt.
+Lagen blev antagen efter lång debatt.
+Lagen klubbades igenom efter lång debatt.
+Efter lång debatt antogs lagen.
+Lagen godkändes efter lång debatt.
+# sv passiv | Det sägs att bron ska rivas.
+Det påstås att man ska riva bron.
+Det påstås att bron kommer att rivas.
+Man säger att man ska riva bron.
+Man säger att bron kommer att rivas.
+# sv passiv | Lägenheten renoverades innan vi flyttade in.
+Lägenheten blev renoverad innan vi flyttade dit.
+Lägenheten hade renoverats innan vi flyttade dit.
+Man renoverade lägenheten innan vi flyttade dit.
 # sv passiv | Det förväntas att priserna fortsätter att stiga.
 Man förväntar sig att priserna fortsätter stiga.
 # sv passiv | Boken har översatts till över trettio språk.
@@ -866,19 +1053,47 @@ Dagen flyttbilen kom var sommarens hetaste.
 Har du sett dokumentären alla talar om?
 # sv relativ | Forskaren vars studie publicerades förra veckan utsätts nu för hat på nätet.
 Forskaren vars studie kom ut förra veckan hatas nu på nätet.
+Forskaren vars studie kom ut förra veckan blir nu hatad på nätet.
+Forskaren vars studie kom ut förra veckan utsätts nu för näthat.
+Forskaren vars studie publicerades i förra veckan hatas nu på nätet.
+Forskaren vars studie publicerades i förra veckan blir nu hatad på nätet.
+Forskaren vars studie publicerades i förra veckan utsätts nu för näthat.
 # sv relativ | Kommunen har stängt simhallen, vilket upprör många barnfamiljer.
 Kommunen har stängt simhallen, något som upprör många familjer.
+Kommunen har lagt ner simhallen, något som upprör många familjer.
 Kommunen har stängt badhuset, vilket upprör många familjer.
+Kommunen har stängt badhuset, vilket gör många familjer upprörda.
 # sv relativ | Skulderna var ett ämne som man aldrig pratade om i familjen.
 Skulderna var ett ämne man aldrig talade om i familjen.
+Skulderna var ett ämne man i familjen aldrig talade om.
+Skulderna var ett ämne man i familjen aldrig pratade om.
+Skulderna var ett ämne som man i familjen aldrig talade om.
 # sv relativ | Barn vars föräldrar har separerat behöver framför allt stabilitet.
 Barn vars föräldrar har skilt sig behöver framför allt trygghet.
+Barn vars föräldrar har skilt sig behöver först och främst stabilitet.
+Barn vars föräldrar har skilt sig behöver framförallt stabilitet.
 Barn vars föräldrar har gått isär behöver framför allt trygghet.
+Barn vars föräldrar har gått isär behöver först och främst stabilitet.
+Barn vars föräldrar har gått isär behöver framförallt stabilitet.
+Barn vars föräldrar separerat behöver framför allt trygghet.
+Barn vars föräldrar separerat behöver först och främst stabilitet.
+Barn vars föräldrar separerat behöver framförallt stabilitet.
 # sv relativ | Trakten dit de flyttade är känd för sina fjällsjöar.
 Området dit de har flyttat är känt för sina fjällsjöar.
 # sv relativ | Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.
 Kirurgen patienten har att tacka för sitt liv har gått i pension.
 Kirurgen patienten har att tacka för sitt liv är nu pensionär.
+Kirurgen patienten har att tacka för livet är nu pensionär.
+Kirurgen patienten har att tacka för sitt liv har nu gått i pension.
+Kirurgen patienten har att tacka för sitt liv är nu pensionerad.
+Kirurgen patienten har att tacka för livet är nu pensionerad.
+Kirurgen patienten har att tacka för sitt liv är numera pensionär.
+Kirurgen patienten har att tacka för livet är numera pensionär.
+Kirurgen patienten har att tacka för livet är numera pensionerad.
+Kirurgen patienten har att tacka för sitt liv har numera gått i pension.
+Kirurgen som patienten har att tacka för livet är nu pensionär.
+Kirurgen som patienten har att tacka för livet är nu pensionerad.
+Kirurgen som patienten har att tacka för livet är numera pensionär.
 # sv relativ | Vi letar efter en lägenhet där det också finns plats för ett piano.
 Vi söker en lägenhet där det även finns plats för ett piano.
 Vi söker en lägenhet där det också får plats ett piano.
@@ -1035,6 +1250,11 @@ Journalisten ställde ministern en besvärlig fråga om vapenexporten.
 Alla gör fel ibland, det är inget att skämmas över.
 # sv kollok | På kvällarna tar vi hänsyn till grannarna och spelar inte hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar ingen hög musik.
+På kvällen tar vi hänsyn till grannarna och spelar inte musik högt.
+På kvällen tar vi hänsyn till grannarna och har inte hög musik på.
+På kvällarna visar vi hänsyn mot grannarna och spelar ingen hög musik.
+På kvällarna visar vi hänsyn mot grannarna och spelar inte musik högt.
+På kvällarna visar vi hänsyn mot grannarna och har inte hög musik på.
 # sv kollok | Det spelar ingen roll om du kommer lite senare till kräftskivan.
 Det gör ingenting om du kommer lite sent till kräftskivan.
 # sv kollok | Glöm inte att borsta tänderna innan du går och lägger dig.
@@ -1046,19 +1266,55 @@ Märkte du att hon hade klippt sig?
 Märkte du att hon har klippt sig?
 Märkte du att hon har klippt håret?
 Lade du märke till att hon har klippt sig?
+Såg du att hon har klippt sig?
+Såg du att hon hade klippt sig?
+Såg du att hon har klippt håret?
 # sv kollok | Bruden höll ett rörande tal på bröllopsmiddagen.
 Bruden höll ett gripande tal under bröllopsmiddagen.
 # sv kollok | Den misstänkte förnekar att han har begått något brott.
 Den misstänkte nekar till att han begått något brott.
+Den misstänkte nekar till att han begått ett brott.
+Den misstänkta förnekar att han begått något brott.
+Den misstänkta förnekar att han begått ett brott.
+Den misstänkte förnekar att han begått ett brott.
+Den misstänkte nekar till att ha begått ett brott.
+Den misstänkte nekar till att han har begått ett brott.
+Den misstänkta förnekar att ha begått något brott.
+Den misstänkta förnekar att ha begått ett brott.
+Den misstänkte förnekar att ha begått ett brott.
+Den misstänkta förnekar att han har begått ett brott.
 # sv kollok | Hennes debattartikel väckte stor uppmärksamhet i hela landet.
 Hennes debattinlägg väckte stor uppmärksamhet över hela landet.
 Hennes debattartikel fick stor uppmärksamhet över hela landet.
+Hennes artikel väckte stor uppmärksamhet över hela landet.
 # sv kollok | Den nya chefen ställer höga krav på alla i teamet.
 Nya chefen ställer höga krav på alla i gruppen.
+Nya chefen ställer stora krav på alla i gruppen.
+Nya chefen har höga krav på alla i gruppen.
+Den nya chefen ställer stora krav på alla i gruppen.
+Den nya chefen har höga krav på alla i gruppen.
+Nya chefen ställer stora krav på alla i teamet.
+Nya chefen ställer stora krav på alla i laget.
+Nya chefen har höga krav på alla i teamet.
+Nya chefen har höga krav på alla i laget.
+Nya chefen ställer höga krav på alla i laget.
+Den nya chefen ställer stora krav på alla i laget.
+Den nya chefen har höga krav på alla i laget.
 # sv kollok | Vi kan dra nytta av hennes långa erfarenhet av förhandlingar.
 Vi kan ha nytta av hennes långa förhandlingserfarenhet.
+Vi kan dra fördel av hennes långa förhandlingserfarenhet.
+Vi kan utnyttja hennes långa förhandlingserfarenhet.
+Vi kan ha nytta av hennes långa erfarenhet av att förhandla.
+Vi kan dra fördel av hennes långa erfarenhet av att förhandla.
+Vi kan utnyttja hennes långa erfarenhet av att förhandla.
 # sv kollok | Partiet vill fortfarande inte ta ställning i frågan om kärnkraft.
 Partiet vill ännu inte ta ställning i kärnkraftsfrågan.
+Partiet vill ännu inte ta ställning till kärnkraftsfrågan.
+Partiet vill ännu inte ta ställning i frågan om kärnkraften.
+Partiet vill ännu inte ta ställning när det gäller kärnkraften.
+# sv kollok | Regeringen lägger fram sitt budgetförslag för infrastrukturen i september.
+Regeringen presenterar sitt budgetförslag för infrastruktur i september.
+Regeringen kommer att lägga fram sitt budgetförslag för infrastruktur i september.
 # sv kollok | Plötsligt fick vi syn på en älg vid skogskanten.
 Plötsligt fick vi se en älg i skogsbrynet.
 Helt plötsligt fick vi se en älg i skogsbrynet.
@@ -1119,9 +1375,15 @@ Forskningen la grunden till det moderna vaccinet.
 Grannarna larmade när de kände lukten av rök i trapphuset.
 # sv idiom | Ingen fara, det gör ingenting.
 Det är ingen fara, det gör inget.
+Det är ingen fara, det är lugnt.
+# sv idiom | Det är väl inte hela världen.
+Det är ju inte världens undergång.
+Det är inte världens undergång.
 # sv idiom | En lägenhet i innerstaden kostar skjortan.
 En lägenhet i innerstan kostar en förmögenhet.
 En lägenhet i city kostar en förmögenhet.
+# sv idiom | Man ska inte dra alla över en kam.
+Man borde inte dra alla över samma kam.
 # sv idiom | Det är ingen ko på isen, vi har fortfarande tid.
 Ingen ko på isen, vi har tid än.
 Ingen fara, vi har tid än.
@@ -1146,6 +1408,31 @@ Räntorna har stigit.
 # sv falska | Jag kommer kanske lite senare, ifall tåget är försenat.
 Jag kanske kommer lite senare om tåget är försenat.
 Jag kommer möjligen lite senare om tåget är försenat.
+# sv falska | Sådana växter har blivit mycket sällsynta.
+Sådana växter har numera blivit väldigt sällsynta.
+Den sortens växter har numera blivit väldigt sällsynta.
+Den sortens växter har blivit väldigt sällsynta.
+Den sortens växter har vid det här laget blivit väldigt sällsynta.
+Sådana växter har vid det här laget blivit väldigt sällsynta.
+Sådana växter har numera blivit mycket ovanliga.
+Den sortens växter har numera blivit mycket ovanliga.
+Den sortens växter har blivit mycket ovanliga.
+Den sortens växter har vid det här laget blivit mycket ovanliga.
+Sådana växter har vid det här laget blivit mycket ovanliga.
+Sådana växter har numera blivit väldigt ovanliga.
+Den sortens växter har numera blivit väldigt ovanliga.
+Den sortens växter har blivit väldigt ovanliga.
+Den sortens växter har vid det här laget blivit väldigt ovanliga.
+Sådana växter har vid det här laget blivit väldigt ovanliga.
+Den sortens växter har numera blivit mycket sällsynta.
+Den sortens växter har nu blivit mycket ovanliga.
+Den sortens växter har vid det här laget blivit mycket sällsynta.
+# sv falska | Kan du ge mig ett råd om hur jag ska förbereda mig?
+Kan du ge mig något råd om hur jag bör förbereda mig?
+Kan du ge mig råd om hur jag bör förbereda mig?
+Kan du ge mig några tips om hur jag bör förbereda mig?
+Kan du råda mig hur jag bör förbereda mig?
+Kan du ge mig ett tips om hur jag bör förbereda mig?
 # sv falska | På hotellet bad jag om en extra kudde.
 På hotellet har jag bett om en kudde till.
 # sv falska | Enligt min åsikt borde man ha agerat tidigare.

@@ -252,13 +252,138 @@ function esSeVariants(s){
   for (let mask = 1; mask < 1 << Math.min(at.length, 3); mask++) out.push(ws.map((w, k) => (at.indexOf(k) >= 0 && mask & (1 << at.indexOf(k)) ? esSeForm(w) : w)).join(' '));
   return out;
 }
+// Spanisch: Nebensatz und Zeitangabe vorn oder hinten (seit 24.137.0). „Si no lloviera, saldríamos a pasear.“ gilt auch als
+// „Saldríamos a pasear si no lloviera.“, „Se quedó ciego después del accidente.“ auch als „Después del accidente, se quedó ciego.“
+// Nur mit Wörtern, die einen Nebensatz oder eine Angabe sicher beginnen, nur in Sätzen ohne Frage, Ausruf und weitere Pausen;
+// der Vergleich übergeht Satzzeichen, das Komma also auch. Nicht: indirekte Frage (No sé si viene), Hervorhebung (Fue entonces
+// cuando …), de vez en cuando, en cuanto a, mientras tanto, como si; Diskursmarker vorn (sin embargo, por eso, en cambio).
+const ES_SUB = ['si', 'cuando', 'aunque', 'mientras', 'en cuanto', 'hasta que', 'antes de que', 'después de que', 'ya que', 'puesto que',
+  'siempre que', 'cada vez que', 'a menos que', 'por mucho que', 'por más que', 'aun si', 'incluso si', 'aun cuando', 'incluso cuando'];
+const ES_TIME_ADV = ['ayer', 'hoy', 'mañana', 'anoche', 'anteayer', 'ahora', 'finalmente', 'últimamente', 'de repente', 'de pronto',
+  'al final', 'al principio', 'por fin', 'a veces', 'de niño', 'de niña', 'de pequeño', 'de pequeña', 'de joven'];
+const ES_TIME_N = new Set(['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'sábados', 'domingo', 'domingos', 'día', 'días', 'semana',
+  'semanas', 'mes', 'meses', 'año', 'años', 'verano', 'invierno', 'otoño', 'primavera', 'noche', 'noches', 'mañana', 'mañanas', 'tarde', 'tardes',
+  'mediodía', 'fin']);
+const ES_TIME_DET = new Set(['el', 'la', 'los', 'las', 'este', 'esta', 'estos', 'estas', 'ese', 'esa', 'aquel', 'aquella', 'cada']);
+const ES_DET = new Set(['el', 'la', 'los', 'las', 'mi', 'tu', 'su', 'mis', 'tus', 'sus', 'este', 'esta', 'estos', 'estas', 'ese', 'esa', 'un',
+  'una', 'nuestro', 'nuestra', 'nuestros', 'nuestras']);
+const ES_FRONT_PREP = new Set(['tras', 'durante', 'con', 'en', 'a', 'por', 'sin', 'para', 'según', 'desde', 'gracias', 'pese', 'debido']);
+const ES_FRONT_NOT = ['sin embargo', 'por eso', 'por lo tanto', 'por tanto', 'por un lado', 'por otro lado', 'por una parte', 'por otra parte',
+  'en fin', 'en cambio', 'en resumen', 'en primer lugar', 'en segundo lugar', 'a ver', 'a lo mejor', 'con todo', 'desde luego', 'por lo visto',
+  'es decir', 'o sea', 'en mi vida', 'en la vida', 'en toda mi vida', 'en tu vida', 'en su vida', 'antes de que se me olvide'];
+// Satzglieder verbunden mit y, pero, o: Eine Angabe vorn gilt oft nur für das erste (La semana pasada perdí … y esta mañana …)
+const ES_COORD = new Set(['y', 'e', 'pero', 'o', 'u', 'ni', 'sino']);
+// Steht im übrigen Teil ein Nebensatz, gehört die Angabe vielleicht zu ihm (Lucía ha dado la presentación que preparó la semana pasada)
+const ES_EMBED = new Set(['que', 'donde', 'quien', 'quienes', 'cuyo', 'cuya', 'cuyos', 'cuyas', 'cual', 'cuales', 'cuando', 'si', 'porque', 'aunque', 'mientras']);
+// Vor dem Nebensatz: gehört mit nach vorn (justo cuando, incluso si); vor antes und después auch poco, mucho (poco después de la boda)
+const ES_SUB_LEAD = new Set(['justo', 'solo', 'sólo', 'incluso', 'aun', 'precisamente']);
+const ES_TIME_LEAD = new Set(['justo', 'poco', 'mucho', 'inmediatamente', 'nada']);
+// Davor eine Dauer (poco tiempo después, dos días antes): Wo sie beginnt, ist unsicher, darum keine Umstellung
+const ES_SPAN = new Set(['tiempo', 'rato', 'minutos', 'horas', 'días', 'semanas', 'meses', 'años', 'momento', 'instante']);
+// Zweite Zeitangabe im Rest: Die verschobene käme neben sie (… después de cuarenta años en la empresa la semana pasada)
+const ES_TIME_IN = new Set(['después', 'luego', 'antes', 'tras', 'durante', 'desde', 'hasta', 'ayer', 'hoy', 'anoche', 'mañana', 'pasado', 'pasada']);
+// Vor si: indirekte Frage; vor cuando: Hervorhebung oder feste Wendung
+const ES_SI_ASK = new Set(['saber', 'preguntar', 'preguntarse', 'ver', 'decidir', 'comprobar', 'dudar', 'depender', 'importar', 'averiguar',
+  'mirar', 'decir', 'recordar', 'acordarse', 'olvidar', 'notar', 'consultar', 'confirmar', 'entender', 'pensar', 'imaginar', 'imaginarse']);
+const ES_SI_NOT = new Set(['como', 'por', 'que', 'claro', 'seguro', 'sí', 'qué']);
+const ES_CUANDO_NOT = new Set(['en', 'de', 'que', 'entonces', 'ahí', 'allí', 'ahora', 'así', 'es', 'fue', 'era', 'será', 'sido', 'hasta', 'desde']);
+// Wort am Anfang des Hauptsatzes nach einer Angabe ohne Komma: Pronomen, Begleiter, Verneinung, Satzadverb oder ein Verb
+const ES_MAIN_START = new Set(['me', 'te', 'se', 'nos', 'os', 'lo', 'la', 'los', 'las', 'le', 'les', 'no', 'ya', 'nunca', 'siempre', 'también',
+  'tampoco', 'todavía', 'aún', 'jamás', 'yo', 'tú', 'él', 'ella', 'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ellos', 'ellas', 'usted',
+  'ustedes', ...ES_DET]);
+function esVerbForm(w){
+  const e = lookupWord('es', w);
+  if (!e) return false;
+  const l = e.l || w, le = GLOSS.es[l] || GLOSS.es[l + 'se'];
+  return !!le && esVerbEntry(GLOSS.es[l] ? l : l + 'se', le.de);
+}
+const esInfinitive = w => /(ar|er|ir|ír)(me|te|se|nos|os|lo|la|los|las|le|les)?$/.test(w) && esVerbForm(w);
+// Gebeugtes Verb (nicht Infinitiv, Gerundium, Partizip): Dann ist ein Stück vor dem Komma ein Satz, keine Angabe
+const esFinite = w => esVerbForm(w) && !esInfinitive(w) && !/(ndo|ado|ido|ada|ida|ados|idos|adas|idas)$/.test(w);
+function esReorder(s, keepCap){
+  const W = s.trim().split(/\s+/), n = W.length;
+  if (n < 4) return [];
+  const P = W.map(wordParts), low = P.map(p => p.core.toLowerCase());
+  // Nur ein Aussagesatz: am Ende höchstens ein Punkt, innen nur Kommas
+  if (P.some(p => p.pre) || !['', '.'].includes(P[n - 1].post) || P.slice(0, -1).some(p => p.post && !/^,$/.test(p.post))) return [];
+  const commas = P.slice(0, -1).map((p, k) => (p.post ? k : -1)).filter(k => k >= 0);
+  const starts = (k, list) => list.map(x => x.split(' ')).find(x => x.every((w, i) => low[k + i] === w));
+  const cap = (w, up) => (up || !keepCap(w) ? caseFirst(w, up) : w);
+  const join = (front, back, comma) => {
+    const f = front.map(w => wordParts(w).core), b = back.map(w => wordParts(w).core);
+    f[0] = cap(f[0], true); b[0] = cap(b[0], false);
+    return `${f.join(' ')}${comma ? ',' : ''} ${b.join(' ')}${P[n - 1].post}`;
+  };
+  const out = [];
+  // Der Teil, der stehen bleibt: ohne y, pero …, ohne eigenen Nebensatz (auch nicht „es que …“), nicht mit „como“ am Anfang
+  // „más o menos“, „una y otra vez“ und Zahlen (treinta y cinco) verbinden keine Sätze
+  const coord = k => ES_COORD.has(low[k]) && !(low[k - 1] === 'más' && low[k + 1] === 'menos') && !(low[k + 1] === 'otra' && low[k + 2] === 'vez')
+    && !/^(veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)$/.test(low[k - 1] || '');
+  const rest = (a, b) => low.slice(a, b).some((w, i) => coord(a + i) || ES_EMBED.has(w)) || /^como$/.test(low[a]);
+  // Angabe oder Nebensatz vorn → hinten. Mit Komma: bis zum Komma; ohne: nur feste Formen (Zeitangabe, Präposition mit Begleiter)
+  const frontLen = () => {
+    if (starts(0, ES_FRONT_NOT)) return 0;
+    const sub = starts(0, ES_SUB), adv = starts(0, ES_TIME_ADV);
+    if (commas.length === 1) {
+      const c = commas[0] + 1;
+      const phrase = adv || (low[0] === 'al' && esInfinitive(low[1])) || ES_FRONT_PREP.has(low[0]) || (ES_TIME_DET.has(low[0]) && ES_TIME_N.has(low[1]))
+        || (/^(después|antes)$/.test(low[0]) && /^(de|del)$/.test(low[1]));
+      const ok = sub || (phrase && !low.slice(0, c).some(esFinite));
+      return ok && n - c >= 2 && !rest(c, n) ? c : 0;
+    }
+    if (commas.length) return 0;
+    let c = 0;
+    if (adv) c = adv.length;
+    else if (ES_TIME_DET.has(low[0]) && ES_TIME_N.has(low[1])) c = /^(pasado|pasada|siguiente|anterior)$/.test(low[2]) ? 3 : low[2] === 'que' && low[3] === 'viene' ? 4 : 2;
+    else if (/^(después|antes)$/.test(low[0]) && low[1] === 'del') c = 3;
+    else if (/^(después|antes)$/.test(low[0]) && low[1] === 'de') c = ES_DET.has(low[2]) ? 4 : esInfinitive(low[2]) ? 3 : 0;
+    else if (/^(tras|durante|en|con|desde|sin)$/.test(low[0]) && ES_DET.has(low[1])) c = 3;
+    else if (low[0] === 'a' && low[1] === 'los' && low[3] === 'años') c = 4;
+    return c && n - c >= 2 && (ES_MAIN_START.has(low[c]) || esVerbForm(low[c])) && !rest(c, n) && !low.slice(c).some(x => ES_TIME_IN.has(x)) ? c : 0;
+  };
+  const f = frontLen();
+  if (f) out.push(join(W.slice(f), W.slice(0, f), false));
+  // Nebensatz oder Zeitangabe hinten → vorn, mit Komma
+  if (!commas.length) {
+    let k = -1, lead = null, time = false;
+    // Hauptsatz aus einem Wort nur, wenn es ein Verb ist (Leía cuando sonó el teléfono)
+    for (let i = esFinite(low[0]) ? 1 : 2; i < n && k < 0; i++) {
+      const sub = i < n - 1 && starts(i, ES_SUB);
+      lead = /^(después|antes)$/.test(low[i]) ? ES_TIME_LEAD : sub ? ES_SUB_LEAD : null;
+      time = !sub;
+      if (sub) {
+        const w = low[i], prev = low[i - 1];
+        const ask = low.slice(0, i).some(x => ES_SI_ASK.has(x) || ES_SI_ASK.has((lookupWord('es', x) || {}).l || x));
+        if (sub.length === 1 && w === 'si' && (ES_SI_NOT.has(prev) || ask || (prev === 'ver' && low[i - 2] === 'a'))) continue;
+        if (sub.length === 1 && w === 'cuando' && ES_CUANDO_NOT.has(prev)) continue;
+        if (w === 'mientras' && low[i + 1] === 'tanto') continue;
+        if (w === 'en' && /^(a|al)$/.test(low[i + 2])) continue;
+        k = i;
+      } else if (i === n - 1) { if (/^(ayer|hoy|anoche|anteayer)$/.test(low[i])) k = i; }
+      else if (low[i] === 'al' && esInfinitive(low[i + 1])) k = i;
+      else if (/^(después|antes)$/.test(low[i]) && /^(de|del)$/.test(low[i + 1]) && n - i <= 6) k = i;
+      else if (/^(tras|durante)$/.test(low[i]) && ES_DET.has(low[i + 1]) && n - i <= 5) k = i;
+      else if (low[i] === 'a' && low[i + 1] === 'los' && low[i + 3] === 'años' && i + 4 === n) k = i;
+      else if (/^(este|esta|cada)$/.test(low[i]) && ES_TIME_N.has(low[i + 1]) && i + 2 === n) k = i;
+      else if (ES_TIME_DET.has(low[i]) && ES_TIME_N.has(low[i + 1]) && /^(pasado|pasada|siguiente|anterior)$/.test(low[i + 2]) && i + 3 === n) k = i;
+    }
+    if (k === n - 1 && /^(ayer|hoy|anoche|anteayer)$/.test(low[k]) && n >= 3) { if (!rest(0, k) && !low.slice(0, k).some(x => ES_TIME_IN.has(x))) out.push(join(W.slice(k), W.slice(0, k), false)); }
+    else if (k >= 1) {
+      if (ES_SPAN.has(low[k - 1])) k = -1;
+      else if (lead && lead.has(low[k - 1]) && k >= 3) k--;
+      // sobre todo cuando …, y cuando …: gehört zum Satz davor
+      if (k >= 1 && !/^(y|pero|o|que|todo)$/.test(low[k - 1]) && !rest(0, k) && !(time && low.slice(0, k).some(x => ES_TIME_IN.has(x)))) out.push(join(W.slice(k), W.slice(0, k), true));
+    }
+  }
+  return out;
+}
 // Erzeugte Fassungen eines Satzes: Kombinationen, dann -se zu jeder Fassung mit -ra. Ohne Doppelte, ohne „nicht:“,
 // ohne Fassungen, die Formen beider Normen mischen (he perdido … salí).
 const ES_RA = /\p{L}ra(s|mos|is|n)?(?!\p{L})/u;
 function altsMade(lang, target, alts, not, marks){
   const se = s => (lang === 'es' && ES_RA.test(s) ? esSeVariants(s) : []);
   const own = [target].concat(alts), combos = altCombos(target, alts), ownSe = own.map(se);
-  if (!combos.length && !ownSe.some(x => x.length)) return [];
+  if (!combos.length && !ownSe.some(x => x.length) && lang !== 'es') return [];
   const key = s => norm(s, lang), seen = new Set(own.map(key)), bad = new Set(not.map(key)), out = [];
   const add = s => {
     const k = key(s), t = ' ' + k + ' ';
@@ -270,6 +395,12 @@ function altsMade(lang, target, alts, not, marks){
   const fromCombos = out.slice();
   ownSe.forEach(x => x.forEach(add));
   fromCombos.forEach(s => se(s).forEach(add));
+  // Spanisch: jede Fassung auch mit Nebensatz oder Zeitangabe auf der anderen Seite; groß bleibt, was mitten im Satz groß steht (Namen)
+  if (lang === 'es') {
+    const all = own.concat(out), capSeen = new Set(all.flatMap(x => x.split(/\s+/).slice(1).filter(w => /^\p{Lu}/u.test(wordCore(w))).map(wordCore)));
+    const keepCap = w => capSeen.has(wordCore(w)) || !lookupWord('es', wordCore(w).toLowerCase());
+    all.forEach(x => esReorder(x, keepCap).forEach(add));
+  }
   return out;
 }
 // Alternativen eines Satzes: eigene und erzeugte; Lückenfüllungen, die sich aus den Fassungen ergeben (gleicher Anfang und

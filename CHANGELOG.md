@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.137.0
+**Wortstellung im Spanischen: Nebensatz und Zeitangabe dürfen vorn oder hinten stehen.** „Si no lloviera, saldríamos a pasear.“ gilt jetzt auch als „Saldríamos a pasear si no lloviera.“, „Después del accidente se quedó ciego.“ auch als „Se quedó ciego después del accidente.“, für jede Fassung eines Satzes, auch für Alternativen und ihre Kombinationen. Auf deine Wahl vom 10.12. („Regel“) nach der Vorab-Prüfung.
+- **Was umgestellt wird:** Nebensätze mit si, cuando, aunque, mientras, en cuanto, hasta que, antes/después de que, ya que, siempre que, cada vez que, por mucho/más que, al mit Infinitiv (al ver la nieve); Zeitangaben und Angaben mit Präposition vorn (con los años, en el examen, el invierno pasado, de repente) und Zeitangaben hinten (después del accidente, a los treinta años, ayer).
+- **Was nicht umgestellt wird,** weil es dann falsch oder mehrdeutig wäre: indirekte Frage (No sé si viene), Hervorhebung (Fue entonces cuando …), de vez en cuando, como si, en mi vida, sin embargo und ähnliche Wörter vorn, Fragen und Ausrufe, Sätze mit y oder pero (La semana pasada perdí el pasaporte y esta mañana lo encontré: die Zeitangabe gilt nur für den ersten Teil) oder mit einem Nebensatz im übrigen Teil (… la presentación que preparó la semana pasada).
+- **Wirkung:** rund 870 Fassungen mehr in 140 Sätzen; alle 482 aus Zielsätzen und eigenen Alternativen gelesen, dazu die knapp 400 aus Kombinationen. Mit dem Stand vor 24.136.1 hätte die Regel allein 17 der 158 falschen Wertungen der Vorab-Prüfung vermieden, 17 der 31, die nur an der Wortstellung lagen. Offen bleiben Adverbien in der Mitte (No he tenido tiempo todavía, de repente, con gusto) und Angaben mit por; die stehen weiter als Alternativen.
+- **Nur Spanisch:** Im Schwedischen ändert sich dabei die Stellung von Verb und Subjekt (Inversion), das wäre eine eigene Regel.
+- **Tests:** 15 Umstellungen, 13 Fälle ohne, 9 Grenzfälle (y, pero, Nebensatz im Rest, Dauer davor, zweite Zeitangabe), Prüfung beim Übersetzen samt Kombination; Lückenfüllungen unverändert.
+- Doku: ARCHITECTURE.md, CONTENT.md, IDEEN.md, CLAUDE.md.
+
 ## 24.136.1
 **Vorab-Prüfung, erster Durchgang: alle spanischen Sätze, die in den nächsten 14 Tagen frei übersetzt fällig sind. 154 Alternativen neu.**
 - **Verfahren** wie bei der Probe in 24.135.1: Für die übrigen 60 der 75 Sätze (15 hatte die Probe schon) habe ich nur aus dem Deutschen drei bis sechs natürliche Übersetzungen geschrieben, zusammen 292, und mit derselben Prüfung wie beim Üben gewertet.

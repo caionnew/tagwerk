@@ -1196,27 +1196,78 @@ La reunión tiene lugar en la sala grande, la cual ya ha sido reservada.
 # es serestar | Estoy harto de que siempre llegues tarde.
 Me tiene harto que llegues siempre tarde.
 Estoy hasta las narices de que llegues siempre tarde.
+# es serestar | La sala estaba llena cuando llegamos.
+Cuando llegamos, la sala estaba llena.
 # es serestar | ¿Estás seguro de que esta es la dirección correcta?
 ¿Estás segura de que es la dirección correcta?
 ¿Seguro que es la dirección correcta?
+# es serestar | Los resultados serán publicados mañana.
+Se publicarán los resultados mañana.
+Se publican los resultados mañana.
 # es serestar | Mi hermano está de camarero en un hotel mientras busca trabajo de ingeniero.
 Mi hermano trabaja de mesero en un hotel mientras busca trabajo de ingeniero.
+Mientras busca trabajo de ingeniero, mi hermano está de camarero en un hotel.
+Mientras busca trabajo de ingeniero, mi hermano trabaja de camarero en un hotel.
+Mientras busca trabajo de ingeniero, mi hermano está de mesero en un hotel.
+Mientras busca trabajo de ingeniero, mi hermano trabaja de mesero en un hotel.
 # es serestar | El documental era tan aburrido que la mitad del público se quedó dormida.
 El documental fue tan aburrido que la mitad del público se durmió.
 # es serestar | La gerente está de baja hasta el lunes, así que no se puede firmar nada.
 La gerente está de licencia hasta el lunes, así que no podemos firmar nada.
 # es serestar | Estamos a martes y todavía no ha llegado el pedido.
 Ya es martes y aún no ha llegado el pedido.
+# es pasado | Cuando era pequeño, vivía en Colonia.
+Vivía en Colonia cuando era pequeño.
+Vivía en Colonia cuando era pequeña.
+Vivía en Colonia cuando era niño.
+Vivía en Colonia cuando era niña.
+# es pasado | Estaba leyendo cuando sonó el teléfono.
+Cuando sonó el teléfono, estaba leyendo.
+Cuando sonó el teléfono, leía.
 # es pasado | Antes jugábamos al fútbol todos los domingos.
 Antes jugábamos fútbol cada domingo.
 Antes todos los domingos jugábamos fútbol.
 # es pasado | De repente se apagó la luz.
 De pronto se fue la luz.
+Se apagó la luz de repente.
+Se apagó la luz de pronto.
+Se fue la luz de repente.
+Se fue la luz de pronto.
+# es pasado | Ayer llovió todo el día.
+Estuvo lloviendo todo el día ayer.
+# es pasado | De niño tenía un perro.
+Tenía un perro de niño.
+Tenía un perro de niña.
+Tenía un perro de pequeño.
+Tenía un perro de pequeña.
+# es pasado | Ya era tarde cuando llegamos.
+Cuando llegamos, ya era tarde.
+Cuando llegamos, era ya tarde.
+# es pasado | De repente se fue la luz.
+Se fue la luz de repente.
+Se fue la luz de pronto.
+Se apagó la luz de repente.
+Se apagó la luz de pronto.
 # es pasado | Todos los veranos íbamos a la playa.
 Cada verano íbamos al mar.
+Íbamos a la playa cada verano.
+Íbamos al mar cada verano.
+# es pasado | Mientras yo preparaba la cena, los niños jugaban en el jardín.
+Los niños jugaban en el jardín mientras yo preparaba la cena.
+Los niños jugaban en el jardín mientras preparaba la cena.
+Los niños jugaban en el jardín mientras yo hacía la cena.
 # es pasado | Cuando por fin encontré las llaves, el tren ya se había ido.
 Cuando al fin encontré las llaves, el tren ya había salido.
 Cuando finalmente encontré las llaves, el tren ya había salido.
+El tren ya se había ido cuando por fin encontré las llaves.
+El tren ya había salido cuando por fin encontré las llaves.
+El tren ya se había ido cuando al fin encontré las llaves.
+El tren ya se había ido cuando finalmente encontré las llaves.
+El tren ya se había marchado cuando encontré por fin las llaves.
+El tren ya había salido cuando al fin encontré las llaves.
+El tren ya había salido cuando finalmente encontré las llaves.
+# es pasado | Llevábamos dos horas esperando cuando nos dijeron que el vuelo estaba cancelado.
+Cuando nos dijeron que el vuelo estaba cancelado, llevábamos dos horas esperando.
 # es pasado | Cuando lo conocí, todavía trabajaba de camarero.
 Cuando le conocí, todavía trabajaba como camarero.
 Cuando le conocí, aún trabajaba como camarero.
@@ -1225,6 +1276,18 @@ Cuando le conocí, aún trabajaba como mesero.
 Cuando le conocí, todavía trabajaba como mesero.
 Cuando lo conocí, aún trabajaba como camarero.
 Cuando lo conocí, aún trabajaba como mesero.
+Todavía trabajaba de camarero cuando lo conocí.
+Todavía trabajaba de camarero cuando le conocí.
+Todavía trabajaba como camarero cuando lo conocí.
+Aún trabajaba de camarero cuando lo conocí.
+Todavía trabajaba como mesero cuando lo conocí.
+Todavía trabajaba como camarero cuando le conocí.
+Aún trabajaba como camarero cuando le conocí.
+Aún trabajaba de camarero cuando le conocí.
+Aún trabajaba como mesero cuando le conocí.
+Todavía trabajaba como mesero cuando le conocí.
+Aún trabajaba como camarero cuando lo conocí.
+Aún trabajaba como mesero cuando lo conocí.
 # es pasado | Esperamos el autobús durante tres horas.
 Esperamos al autobús tres horas.
 # es pasado | Quería llamar, pero no tenía cobertura.
@@ -1245,10 +1308,25 @@ Vivimos en Chile diez años y más tarde volvimos.
 Vivimos en Chile diez años y más tarde regresamos.
 # es pasado | De niño me daba miedo la oscuridad.
 Cuando era niño tenía miedo a la oscuridad.
+Me daba miedo la oscuridad de niño.
+Me daba miedo la oscuridad de niña.
+Me daba miedo la oscuridad de pequeño.
+Me daba miedo la oscuridad de pequeña.
+Tenía miedo a la oscuridad de niño.
 # es pasado | Ayer estuvo practicando piano durante tres horas.
 Ayer estuvo tres horas practicando el piano.
+Estuvo tres horas practicando piano ayer.
+Estuvo tres horas practicando el piano ayer.
+# es pasado | Cuando era pequeña, pasaba los veranos en el pueblo de mis abuelos.
+Pasaba los veranos en el pueblo de mis abuelos cuando era pequeña.
+Pasaba los veranos en el pueblo de mis abuelos cuando era pequeño.
+Pasaba los veranos en el pueblo de mis abuelos de pequeña.
 # es pasado | Mientras el profesor explicaba la tarea, alguien entró sin llamar.
 Mientras el profesor explicaba los deberes, alguien entró sin tocar.
+Alguien entró sin llamar mientras el profesor explicaba la tarea.
+Alguien entró sin llamar mientras el profesor explicaba los deberes.
+Alguien entró sin tocar mientras el profesor explicaba la tarea.
+Alguien entró sin tocar mientras el profesor explicaba los deberes.
 # es pasado | Pretendía terminar la tesis en junio, pero no lo logré.
 Quería terminar la tesis en junio, pero no lo conseguí.
 Pretendía acabar la tesis en junio, pero no lo conseguí.
@@ -1257,10 +1335,25 @@ El edificio, que llevaba años abandonado, se cayó durante la tormenta.
 # es pasado | Siempre que viajábamos en coche, mi padre se negaba a parar en las gasolineras caras.
 Siempre que viajábamos en carro, mi padre no quería parar en las gasolineras caras.
 Siempre que viajábamos en auto, mi padre no quería parar en las gasolineras caras.
+Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en coche.
+Mi padre no quería parar en las gasolineras caras siempre que viajábamos en coche.
+Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en carro.
+Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en auto.
+Mi padre no quería parar en las gasolineras caras siempre que viajábamos en carro.
+Mi padre no quería parar en las gasolineras caras siempre que viajábamos en auto.
 # es pasado | De repente se fue la luz y todo el barrio se quedó a oscuras.
 De pronto se cortó la luz y todo el barrio se quedó a oscuras.
+# es pasado | La abuela nos contaba historias de la guerra mientras cocinaba.
+Mientras cocinaba, la abuela nos contaba historias de la guerra.
+Mientras cocinaba, la abuela nos contaba historias sobre la guerra.
+# es pasado | Eran las tres de la madrugada cuando sonó el teléfono.
+Cuando sonó el teléfono, eran las tres de la madrugada.
+Cuando sonó el teléfono, eran las tres de la mañana.
+# es perfecto | Este año todavía no hemos viajado.
+Aún no viajamos este año.
 # es perfecto | Esta mañana he perdido el autobús.
 Esta mañana perdí el bus.
+Perdí el bus esta mañana.
 # es perfecto | Este año hemos viajado menos que nunca.
 Este año viajamos menos que nunca antes.
 Hemos hecho menos viajes que nunca este año.
@@ -1277,22 +1370,56 @@ No tuve tiempo todavía de leer tu mensaje.
 No tuve tiempo aún para leer tu mensaje.
 No me ha dado tiempo todavía de leer tu mensaje.
 No me ha dado tiempo aún para leer tu mensaje.
+# es perfecto | Desde que vivo aquí, nunca he visto tanta nieve.
+Nunca he visto tanta nieve desde que vivo aquí.
+Nunca vi tanta nieve desde que vivo aquí.
+# es perfecto | Esta tarde me ha llamado mi hermana.
+Me ha llamado mi hermana esta tarde.
+Me llamó mi hermana esta tarde.
 # es perfecto | En toda mi vida nunca me he reído tanto.
 Nunca me reí tanto en toda mi vida.
 En mi vida me reí tanto.
 # es perfecto | Cuando era pequeño, una vez me caí a un río.
 Cuando era pequeña, una vez me caí en un río.
 De pequeño, una vez me caí en un río.
+Una vez me caí a un río cuando era pequeño.
+Una vez me caí a un río cuando era pequeña.
+Una vez me caí a un río de pequeño.
+Una vez me caí en un río cuando era pequeño.
+Una vez me caí en un río cuando era pequeña.
+Una vez me caí en un río de pequeño.
 # es perfecto | ¿Has estado alguna vez en Latinoamérica?
 ¿Alguna vez has estado en América Latina?
 ¿Estuviste alguna vez en América Latina?
+# es perfecto | El lunes pasado empezó el curso.
+Empezó el curso el lunes pasado.
+El lunes pasado, el curso empezó.
+Comenzó el curso el lunes pasado.
+# es perfecto | El verano pasado aprendí a nadar.
+Aprendí a nadar el verano pasado.
+# es perfecto | El mes pasado subió el alquiler.
+Subió el alquiler el mes pasado.
+El mes pasado, el alquiler subió.
+Subió la renta el mes pasado.
+El mes pasado, la renta subió.
 # es perfecto | Nunca he estado en Sudamérica, aunque me encantaría ir.
 Nunca estuve en América del Sur, aunque me encantaría ir.
 Nunca estuve en Sudamérica, a pesar de que me encantaría ir.
+# es perfecto | Hace un momento ha dimitido el alcalde, según la radio.
+El alcalde ha dimitido hace un momento según la radio.
+El alcalde dimitió hace un momento según la radio.
+El alcalde renunció hace un momento según la radio.
+El alcalde ha renunciado hace un momento según la radio.
 # es perfecto | Últimamente he dormido muy mal por el ruido de las obras.
 Últimamente duermo muy mal por el ruido de la obra.
+He dormido muy mal por el ruido de las obras últimamente.
+Duermo muy mal por el ruido de las obras últimamente.
+He dormido muy mal por el ruido de la obra últimamente.
+Duermo muy mal por el ruido de la obra últimamente.
 # es perfecto | Este trimestre hemos recibido más reclamaciones que en todo el año anterior.
 Este trimestre recibimos más quejas que en todo el año anterior.
+# es perfecto | Anoche asistimos a un debate sobre la sequía en el centro cultural del barrio.
+Fuimos a un debate sobre la sequía en el centro cultural del barrio anoche.
 # es perfecto | Ayer llovió todo el día, pero hoy por fin ha salido el sol.
 Ayer llovió todo el día, pero hoy al fin salió el sol.
 # es perfecto | Ayer no me llamó nadie, pero hoy el teléfono ya ha sonado cinco veces.
@@ -1348,6 +1475,9 @@ Anoche comenzó a nevar y esta mañana las escuelas cerraron.
 El último invierno fuimos a esquiar dos veces, pero este año aún no nevó.
 El último invierno fuimos a esquiar dos veces, pero este año todavía no nevó.
 El último invierno fuimos a esquiar dos veces, pero este año aún no ha nevado.
+# es subjuntivo | Antes de que te vayas, apaga la luz.
+Apaga la luz antes de que te vayas.
+Apaga la luz antes de que salgas.
 # es subjuntivo | Es posible que venga más tarde.
 Puede que llegue más tarde.
 Puede que venga después.
@@ -1355,6 +1485,9 @@ Puede que venga luego.
 # es subjuntivo | Está claro que viene hoy.
 Es evidente que hoy viene.
 Es obvio que hoy viene.
+# es subjuntivo | Cada vez que tengo tiempo, te llamo.
+Te llamo cada vez que tengo tiempo.
+Te llamo siempre que tengo tiempo.
 # es subjuntivo | Busco un piso que tenga terraza y no sea muy caro.
 Busco un apartamento que tenga terraza y que no sea muy caro.
 Busco un departamento que tenga terraza y que no sea muy caro.
@@ -1373,6 +1506,11 @@ Es lógico que estés nerviosa.
 Aunque está lloviendo, vamos a pasear.
 A pesar de que llueve, salimos a pasear.
 A pesar de que llueve, vamos a pasear.
+Vamos a dar un paseo aunque llueve.
+Vamos a dar un paseo aunque está lloviendo.
+Salimos a pasear aunque llueve.
+Vamos a pasear aunque llueve.
+Vamos a pasear aunque está lloviendo.
 # es subjuntivo | Nos vamos sin que nadie se dé cuenta.
 Nos iremos sin que nadie lo note.
 # es subjuntivo | Espero que hayáis tenido un buen viaje.
@@ -1385,15 +1523,35 @@ Escoge lo que te guste más.
 # es subjuntivo | Si te apetece, puedes venir con nosotros.
 Si quieres, puedes venir.
 Si tienes ganas, puedes venir.
+Puedes venir con nosotros si te apetece.
+Puedes venir con nosotros si quieres.
+Puedes venir con nosotros si tienes ganas.
+Puedes venir si te apetece.
+Puedes venir si quieres.
+Puedes venir si tienes ganas.
 # es subjuntivo | Espero a que termines.
 Espero hasta que acabes.
+Hasta que termines, te espero.
+Hasta que termines, espero.
+Hasta que acabes, te espero.
+Hasta que acabes, espero.
 # es subjuntivo | Aunque no me creas, es verdad.
 Aunque no me lo creas, es cierto.
 A pesar de que no me lo creas, es cierto.
 A pesar de que no me lo creas, es verdad.
 A pesar de que no me creas, es cierto.
+Es verdad aunque no me creas.
+Es verdad aunque no me lo creas.
+Es cierto aunque no me creas.
+Es verdad a pesar de que no me creas.
+Es cierto aunque no me lo creas.
+Es cierto a pesar de que no me lo creas.
+Es verdad a pesar de que no me lo creas.
+Es cierto a pesar de que no me creas.
 # es subjuntivo | Aunque es rico, vive con modestia.
 A pesar de que es rico, vive modestamente.
+Vive con modestia aunque es rico.
+Vive modestamente aunque es rico.
 # es subjuntivo | Habla como si lo supiera todo.
 Habla como si supiese todo.
 # es subjuntivo | Quería que vinieras conmigo.
@@ -1407,6 +1565,9 @@ Se fue sin que nadie lo notase.
 Se marchó sin que nadie lo notase.
 # es subjuntivo | No es que no tenga ganas, pero estoy cansado.
 No es que no tenga ganas, es que estoy cansada.
+# es subjuntivo | Cuando llegué, ya no había nadie.
+Ya no había nadie cuando llegué.
+Ya no quedaba nadie cuando llegué.
 # es subjuntivo | Es probable que el Gobierno suba los impuestos el año que viene.
 Es probable que el Gobierno aumente los impuestos el próximo año.
 Es probable que el año que viene el Gobierno aumente los impuestos.
@@ -1421,10 +1582,22 @@ A pesar de que el examen era difícil, casi todos aprobaron.
 A pesar de que el examen fue difícil, casi todos aprobaron.
 A pesar de que el examen era difícil, aprobaron casi todos.
 A pesar de que el examen fue complicado, aprobaron casi todos.
+Aprobaron casi todos aunque el examen fue difícil.
+Casi todos aprobaron aunque el examen fue difícil.
+Aprobaron casi todos aunque el examen era difícil.
+Aprobaron casi todos a pesar de que el examen fue difícil.
+Aprobaron casi todos aunque el examen fue complicado.
+Casi todos aprobaron aunque el examen era difícil.
+Casi todos aprobaron a pesar de que el examen fue difícil.
+Aprobaron casi todos a pesar de que el examen fue complicado.
 # es subjuntivo | Ojalá el incendio no llegue a las casas del pueblo.
 Ojalá que el fuego no llegue a las casas del pueblo.
 # es subjuntivo | Es una pena que la biblioteca cierre los domingos.
 Es una lástima que la biblioteca esté cerrada los domingos.
+# es subjuntivo | Cuando tengas un momento, échale un vistazo a mi propuesta.
+Échale un vistazo a mi propuesta cuando tengas un momento.
+Échale un vistazo a mi propuesta cuando tengas un rato.
+Mira mi propuesta cuando tengas un momento.
 # es subjuntivo | El hecho de que no conteste no significa que esté enfadado.
 Que no responda no significa que esté enfadado.
 Que no responda no quiere decir que esté enfadado.
@@ -1441,6 +1614,13 @@ El hecho de que no conteste no quiere decir que esté enojado.
 Es evidente que la compañía necesita más ingenieros.
 # es perifrasis | La película acaba de empezar.
 La peli acaba de comenzar.
+# es perifrasis | De repente se puso a nevar.
+Se puso a nevar de repente.
+Empezó a nevar de repente.
+Comenzó a nevar de repente.
+Se puso a nevar de pronto.
+Empezó a nevar de pronto.
+Comenzó a nevar de pronto.
 # es perifrasis | Llevábamos una hora esperando cuando por fin llegó el tren.
 Hacía una hora que esperábamos cuando el tren llegó por fin.
 Ya llevábamos una hora esperando cuando el tren llegó por fin.
@@ -1498,17 +1678,84 @@ Estábamos esperando desde hacía una hora cuando el tren llegó al fin.
 Estábamos esperando desde hacía una hora cuando llegó por fin el tren.
 Estábamos esperando desde hacía una hora cuando llegó al fin el tren.
 Estábamos esperando desde hacía una hora cuando llegó finalmente el tren.
+Cuando por fin llegó el tren, llevábamos una hora esperando.
+Cuando el tren llegó por fin, llevábamos una hora esperando.
+Cuando finalmente llegó el tren, llevábamos una hora esperando.
+Cuando al fin llegó el tren, llevábamos una hora esperando.
+Cuando el tren llegó finalmente, llevábamos una hora esperando.
+Cuando por fin llegó el tren, ya llevábamos una hora esperando.
+Cuando al fin el tren llegó, llevábamos una hora esperando.
+Cuando por fin el tren llegó, llevábamos una hora esperando.
+Cuando finalmente el tren llegó, llevábamos una hora esperando.
+Cuando el tren por fin llegó, llevábamos una hora esperando.
+Cuando el tren al fin llegó, llevábamos una hora esperando.
+Cuando el tren finalmente llegó, llevábamos una hora esperando.
+Cuando el tren llegó al fin, llevábamos una hora esperando.
+Cuando llegó por fin el tren, llevábamos una hora esperando.
+Cuando llegó al fin el tren, llevábamos una hora esperando.
+Cuando llegó finalmente el tren, llevábamos una hora esperando.
+Cuando el tren por fin llegó, llevábamos ya una hora esperando.
+Cuando por fin llegó el tren, estábamos esperando desde hacía una hora.
+Cuando el tren llegó por fin, ya llevábamos una hora esperando.
+Cuando el tren llegó por fin, estábamos esperando desde hacía una hora.
+Cuando finalmente llegó el tren, ya llevábamos una hora esperando.
+Cuando finalmente llegó el tren, estábamos esperando desde hacía una hora.
+Cuando al fin llegó el tren, ya llevábamos una hora esperando.
+Cuando al fin el tren llegó, ya llevábamos una hora esperando.
+Cuando al fin el tren llegó, estábamos esperando desde hacía una hora.
+Cuando al fin llegó el tren, estábamos esperando desde hacía una hora.
+Cuando el tren llegó finalmente, ya llevábamos una hora esperando.
+Cuando el tren llegó finalmente, estábamos esperando desde hacía una hora.
+Cuando por fin el tren llegó, ya llevábamos una hora esperando.
+Cuando finalmente el tren llegó, ya llevábamos una hora esperando.
+Cuando el tren por fin llegó, ya llevábamos una hora esperando.
+Cuando el tren al fin llegó, ya llevábamos una hora esperando.
+Cuando el tren finalmente llegó, ya llevábamos una hora esperando.
+Cuando el tren llegó al fin, ya llevábamos una hora esperando.
+Cuando llegó por fin el tren, ya llevábamos una hora esperando.
+Cuando llegó al fin el tren, ya llevábamos una hora esperando.
+Cuando llegó finalmente el tren, ya llevábamos una hora esperando.
+Cuando por fin el tren llegó, estábamos esperando desde hacía una hora.
+Cuando finalmente el tren llegó, estábamos esperando desde hacía una hora.
+Cuando el tren por fin llegó, estábamos esperando desde hacía una hora.
+Cuando el tren al fin llegó, estábamos esperando desde hacía una hora.
+Cuando el tren finalmente llegó, estábamos esperando desde hacía una hora.
+Cuando el tren llegó al fin, estábamos esperando desde hacía una hora.
+Cuando llegó por fin el tren, estábamos esperando desde hacía una hora.
+Cuando llegó al fin el tren, estábamos esperando desde hacía una hora.
+Cuando llegó finalmente el tren, estábamos esperando desde hacía una hora.
+# es perifrasis | Estaba a punto de salir cuando sonó el teléfono.
+Cuando sonó el teléfono, estaba a punto de salir.
+Cuando sonó el teléfono, estaba a punto de irme.
+Cuando sonó el teléfono, iba a salir.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
 Tras la pelea ya no se hablaron más.
 Luego de la pelea ya no se hablaron más.
+Dejaron de hablarse después de la pelea.
+Dejaron de hablarse después de la discusión.
+Dejaron de hablarse tras la pelea.
+Ya no se hablaron más después de la pelea.
+Dejaron de hablarse tras la discusión.
+Ya no se hablaron más tras la pelea.
+# es perifrasis | Al final acabó cediendo.
+Acabó cediendo al final.
+Terminó cediendo al final.
+Acabó por ceder al final.
+Terminó por ceder al final.
 # es perifrasis | La situación va empeorando día a día.
 La situación está empeorando día tras día.
 La situación empeora día tras día.
 # es perifrasis | Al oír la noticia, se echó a llorar.
 Cuando oyó la noticia, se puso a llorar.
 Cuando oyó la noticia, rompió a llorar.
+Se echó a llorar al oír la noticia.
+Se puso a llorar al oír la noticia.
+Rompió a llorar al oír la noticia.
+Se echó a llorar cuando oyó la noticia.
+Se puso a llorar cuando oyó la noticia.
+Rompió a llorar cuando oyó la noticia.
 # es perifrasis | Debe de estar enfermo, porque no ha venido.
 Debe estar enfermo, no ha venido.
 Estará enfermo, no ha venido.
@@ -1531,9 +1778,19 @@ Luego de dudarlo mucho, la escritora acabó por aceptar la oferta de la editoria
 Luego de dudarlo mucho, la escritora terminó aceptando la oferta de la editorial.
 Tras dudarlo mucho, la escritora acabó por aceptar la oferta de la editorial.
 Tras dudarlo mucho, la escritora terminó aceptando la oferta de la editorial.
+La escritora terminó por aceptar la oferta de la editorial después de dudarlo mucho.
+La escritora acabó aceptando la oferta de la editorial después de dudarlo mucho.
+La escritora acabó por aceptar la oferta de la editorial después de dudarlo mucho.
+La escritora terminó aceptando la oferta de la editorial después de dudarlo mucho.
+La escritora terminó por aceptar la oferta de la editorial tras dudarlo mucho.
+La escritora acabó aceptando la oferta de la editorial tras dudarlo mucho.
+La escritora acabó por aceptar la oferta de la editorial tras dudarlo mucho.
+La escritora terminó aceptando la oferta de la editorial tras dudarlo mucho.
 # es perifrasis | Sigue sin recibir respuesta del ayuntamiento, aunque reclamó hace dos meses.
 Todavía no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
 Aún no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
+# es perifrasis | Cuando llegó la policía, los ladrones estaban vaciando la caja fuerte.
+Los ladrones estaban vaciando la caja fuerte cuando llegó la policía.
 # es porpara | Compré el móvil por 200 euros.
 He comprado el celular por 200 euros.
 # es porpara | El informe tiene que estar listo para el viernes.
@@ -1545,17 +1802,36 @@ El informe debe estar terminado antes del viernes.
 El informe ha de estar acabado para el viernes.
 El informe ha de estar listo antes del viernes.
 El informe ha de estar terminado antes del viernes.
+Antes del viernes, el informe debe estar listo.
+Antes del viernes, el informe debe estar terminado.
+Antes del viernes, el informe ha de estar listo.
+Antes del viernes, el informe ha de estar terminado.
 # es porpara | Mándamelo por correo electrónico.
 Envíamelo por email.
 # es porpara | Por eso no vine.
 Por ello no he venido.
+# es porpara | Para su edad, habla muy bien.
+Habla muy bien para su edad.
 # es porpara | Por mucho que lo intente, no consigo entenderlo.
 Por más que lo intento, no consigo entenderlo.
 Por más que lo intento, no lo entiendo.
 Por más que lo intente, no lo entiendo.
 No consigo entenderlo por más que lo intente.
+No consigo entenderlo por mucho que lo intento.
+No lo entiendo por mucho que lo intente.
+No lo entiendo por mucho que lo intento.
+No lo consigo entender por más que lo intento.
+No consigo entenderlo por más que lo intento.
+No lo entiendo por más que lo intento.
+No lo entiendo por más que lo intente.
+# es porpara | Para ser su primera novela, está muy bien escrita.
+Está muy bien escrita para ser su primera novela.
 # es porpara | Para ser principiante, juega sorprendentemente bien.
 Para ser un principiante, toca sorprendentemente bien.
+Juega sorprendentemente bien para ser principiante.
+Juega sorprendentemente bien para ser un principiante.
+Toca sorprendentemente bien para ser principiante.
+Toca sorprendentemente bien para ser un principiante.
 # es porpara | Me mudé a Madrid por trabajo.
 Me fui a vivir a Madrid por el trabajo.
 # es porpara | El puente fue diseñado por un arquitecto famoso.
@@ -1570,13 +1846,22 @@ Trabaja de intérprete para la ONU.
 Lleva mi paraguas, por si acaso llueve.
 # es porpara | La reforma de la cocina tiene que estar terminada para Navidad.
 La renovación de la cocina tiene que estar acabada para Navidad.
+# es porpara | Para mí, lo más importante de un trabajo es el ambiente.
+Lo más importante de un trabajo es el ambiente para mí.
 # es porpara | Todavía quedan muchos detalles por resolver.
 Aún quedan muchos detalles por aclarar.
+# es porpara | Estudia por las noches porque de día trabaja en un taller.
+Ya que de día trabaja en un taller, estudia por las noches.
+Puesto que de día trabaja en un taller, estudia por las noches.
 # es porpara | Por lo visto, el concierto se ha aplazado hasta la primavera.
 Al parecer, el concierto se aplazó hasta la primavera.
+El concierto se ha aplazado hasta la primavera al parecer.
+El concierto se aplazó hasta la primavera al parecer.
 # es porpara | Mandaron los documentos por mensajero para que llegaran a tiempo.
 Mandaron los documentos por mensajero para que llegasen a tiempo.
 Enviaron los documentos por mensajero para que llegasen a tiempo.
+# es porpara | Al final la obra nos salió por el doble del presupuesto.
+La obra nos salió por el doble del presupuesto al final.
 # es pronombres | Si necesitas el coche, te lo dejo sin problema.
 Si te hace falta el coche, te lo presto sin problema.
 Si te hace falta el carro, te lo presto sin problema.
@@ -1587,6 +1872,28 @@ Si te hace falta el carro, te lo presto con gusto.
 Si te hace falta el auto, te lo presto con gusto.
 Si te hace falta el coche, te lo dejo con mucho gusto.
 Si te hace falta el coche, con gusto te lo presto.
+Te lo dejo sin problema si necesitas el coche.
+Te lo presto sin problema si necesitas el coche.
+Te lo dejo sin problema si te hace falta el coche.
+Te lo presto sin problema si necesitas el carro.
+Te lo presto sin problema si necesitas el auto.
+Te lo dejo con gusto si necesitas el coche.
+Te lo presto con gusto si necesitas el coche.
+Te lo presto con gusto si necesitas el carro.
+Te lo presto con gusto si necesitas el auto.
+Te lo dejo con mucho gusto si necesitas el coche.
+Con gusto te lo presto si necesitas el coche.
+Te lo dejo encantado si te hace falta el coche.
+Si lo necesitas, te dejo el coche con gusto.
+Te lo presto sin problema si te hace falta el coche.
+Te lo presto sin problema si te hace falta el carro.
+Te lo presto sin problema si te hace falta el auto.
+Te lo dejo con gusto si te hace falta el coche.
+Te lo presto con gusto si te hace falta el coche.
+Te lo presto con gusto si te hace falta el carro.
+Te lo presto con gusto si te hace falta el auto.
+Te lo dejo con mucho gusto si te hace falta el coche.
+Con gusto te lo presto si te hace falta el coche.
 # es pronombres | Ya se lo he explicado tres veces y sigue sin entenderlo.
 Ya se lo expliqué tres veces y todavía no lo entiende.
 Se lo expliqué tres veces ya, y todavía no lo entiende.
@@ -1614,8 +1921,17 @@ Se lo he explicado tres veces ya, y no lo entiende todavía.
 Se lo he explicado tres veces ya, y no lo entiende aún.
 # es pronombres | ¿Las llaves? Me las dejé en casa.
 ¿Las llaves? Las he dejado en casa.
+# es pronombres | Dímelo cuando lo sepas.
+Cuando lo sepas, dímelo.
+# es pronombres | Devuélveme los libros cuando los hayas leído, por favor.
+Cuando los hayas leído, devuélveme los libros.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.
 Se lo tenemos que decir antes de que lo sepa por otros.
+# es pronombres | Te lo llevo en cuanto pueda.
+En cuanto pueda, te lo traigo.
+# es pronombres | Si necesitas las llaves, te las dejo aquí.
+Te las dejo aquí si necesitas las llaves.
+Te las dejo aquí si te hacen falta las llaves.
 # es pronombres | Le regalamos una bicicleta por su cumpleaños.
 Le hemos regalado una bici por su cumpleaños.
 Le hemos regalado una bicicleta para su cumpleaños.
@@ -1626,28 +1942,47 @@ Para de quejarte y échame una mano.
 Por favor, cuando acabes el informe trimestral, dáselo a la gerente.
 Cuando acabes el informe trimestral, dáselo por favor a la gerente.
 Cuando acabes el informe trimestral, por favor, dáselo a la gerente.
+Dáselo por favor a la gerente cuando termines el informe trimestral.
+Dáselo por favor a la gerente cuando acabes el informe trimestral.
 # es pronombres | Le hicimos un bizcocho a la vecina porque nos ayudó con la mudanza.
 A la vecina le hemos hecho un bizcocho porque nos ayudó con la mudanza.
 Le hemos hecho un bizcocho a la vecina ya que nos ayudó con la mudanza.
 Le hemos hecho un bizcocho a la vecina puesto que nos ayudó con la mudanza.
+Ya que nos ayudó con la mudanza, le hicimos un bizcocho a la vecina.
+Puesto que nos ayudó con la mudanza, le hicimos un bizcocho a la vecina.
+Ya que nos ayudó con la mudanza, le hemos hecho un bizcocho a la vecina.
+Puesto que nos ayudó con la mudanza, le hemos hecho un bizcocho a la vecina.
 # es pronombres | ¿Lo de agosto? Se lo comenté a la jefa esta mañana y no puso pegas.
 ¿Lo de agosto? Esta mañana se lo dije a la jefa y no puso pegas.
 # es pronombres | Déjame que te lo explique antes de que te enfades.
 Déjame explicártelo antes de que te enojes.
 Deja que te lo explique antes de que te enojes.
+Antes de que te enfades, déjame explicártelo.
+Antes de que te enojes, déjame explicártelo.
 # es gustar | Me molesta que la gente hable por teléfono en el cine.
 Me molesta cuando la gente habla por el móvil en el cine.
 Me molesta cuando las personas hablan por el móvil en el cine.
 Me molesta cuando la gente habla por el celular en el cine.
 Me molesta cuando las personas hablan por el celular en el cine.
+Cuando la gente habla por teléfono en el cine, me molesta.
+Cuando las personas hablan por teléfono en el cine, me molesta.
+Cuando la gente habla por el móvil en el cine, me molesta.
+Cuando las personas hablan por el móvil en el cine, me molesta.
+Cuando la gente habla por el celular en el cine, me molesta.
+Cuando las personas hablan por el celular en el cine, me molesta.
 # es gustar | Nos falta tiempo para estas cosas.
 No tenemos tiempo para cosas así.
 # es gustar | Estos colores no te quedan bien.
 No te sientan bien estos colores.
 # es gustar | Me da igual lo que piensen los demás.
 No me importa lo que piensen los otros.
+# es gustar | Después del entrenamiento me duelen todos los músculos.
+Me duelen todos los músculos tras el entrenamiento.
 # es gustar | Me alegraría que vinieras.
 Me encantaría que vinieses.
+# es gustar | A los vecinos no les importa el volumen de la música mientras no pase de las doce.
+Mientras no pase de las doce, a los vecinos no les importa el volumen de la música.
+Siempre que no pase de las doce, a los vecinos no les importa el volumen de la música.
 # es gustar | A los turistas les encantan sobre todo las callejuelas del casco antiguo.
 A los turistas les encantan especialmente las callejuelas del casco histórico.
 A los turistas les encantan en especial las callejuelas del casco histórico.
@@ -1664,14 +1999,26 @@ Deberían reservar con antelación, puesto que en agosto se llena todo.
 # es condicional | Si tuviera tiempo, viajaría más.
 Viajaría más si tuviese tiempo.
 Si tuviese tiempo, haría más viajes.
+Haría más viajes si tuviera tiempo.
+Haría más viajes si tuviese tiempo.
 # es condicional | Si llueve mañana, nos quedamos en casa.
 Nos quedaremos en casa si llueve mañana.
+Nos quedamos en casa si mañana llueve.
+Nos quedaremos en casa si mañana llueve.
+Nos vamos a quedar en casa si mañana llueve.
 # es condicional | Yo en tu lugar no lo haría.
 Yo que tú, no haría eso.
 Si fuera tú, no haría eso.
 Si fuese tú, no lo haría.
 No lo haría si estuviese en tu lugar.
 Si fuese tú, no haría eso.
+No lo haría en tu lugar.
+No lo haría si fuera tú.
+Si estuviera en tu lugar, no lo haría.
+No haría eso si fuera tú.
+No lo haría si fuese tú.
+Si estuviese en tu lugar, no lo haría.
+No haría eso si fuese tú.
 # es condicional | Si fuera rico, compraría una casa junto al mar.
 Si fuera rica, compraría una casa en la playa.
 Si fuera rica, compraría una casa frente al mar.
@@ -1686,18 +2033,55 @@ Si fuese rica, compraría una casa en la playa.
 Si fuese rica, compraría una casa frente al mar.
 Si fuese rico, me compraría una casa en la playa.
 Si fuese rico, me compraría una casa frente al mar.
+Compraría una casa junto al mar si fuera rico.
+Compraría una casa junto al mar si fuera rica.
+Compraría una casa en la playa si fuera rico.
+Me compraría una casa junto al mar si fuera rico.
+Compraría una casa frente al mar si fuera rico.
+Compraría una casa en la playa si fuera rica.
+Compraría una casa frente al mar si fuera rica.
+Me compraría una casa en la playa si fuera rico.
+Me compraría una casa frente al mar si fuera rico.
+Compraría una casa junto al mar si fuese rico.
+Compraría una casa junto al mar si fuese rica.
+Compraría una casa en la playa si fuese rico.
+Me compraría una casa junto al mar si fuese rico.
+Compraría una casa frente al mar si fuese rico.
+Compraría una casa en la playa si fuese rica.
+Compraría una casa frente al mar si fuese rica.
+Me compraría una casa en la playa si fuese rico.
+Me compraría una casa frente al mar si fuese rico.
 # es condicional | Sería mejor ir mañana.
 Sería mejor que fuésemos mañana.
 # es condicional | Yo que tú, aceptaría la oferta.
 Si fuese tú, aceptaría la oferta.
+Aceptaría la oferta si fuera tú.
+Aceptaría la oferta en tu lugar.
+Aceptaría la oferta si fuese tú.
 # es condicional | Si no lloviera, saldríamos a pasear.
 Si no lloviera, iríamos a caminar.
 Si no lloviese, iríamos a caminar.
 Si no estuviese lloviendo, saldríamos a dar un paseo.
 Saldríamos a pasear si no lloviese.
+Daríamos un paseo si no lloviera.
+Iríamos a pasear si no lloviera.
+Saldríamos a dar un paseo si no lloviera.
+Iríamos a dar un paseo si no lloviera.
+Saldríamos a caminar si no lloviera.
+Daríamos un paseo si no lloviese.
+Iríamos a pasear si no lloviese.
+Saldríamos a dar un paseo si no lloviese.
+Iríamos a dar un paseo si no lloviese.
+Saldríamos a caminar si no lloviese.
+Saldríamos a dar un paseo si no estuviera lloviendo.
+Iríamos a caminar si no lloviera.
+Iríamos a caminar si no lloviese.
+Saldríamos a dar un paseo si no estuviese lloviendo.
 # es condicional | ¿Qué dirías tú en mi lugar?
 ¿Qué dirías tú si estuvieses en mi lugar?
 ¿Qué dirías si fueses yo?
+# es condicional | Yo que tú, no lo haría.
+No lo haría en tu lugar.
 # es condicional | Sería genial verte.
 Estaría genial poder verte.
 # es condicional | Si me hubieras avisado, te habría recogido en la estación.
@@ -1720,10 +2104,31 @@ Te hubiera recogido en la estación si me hubieses avisado.
 Te hubiese recogido en la estación si me hubieses avisado.
 Si me lo hubieses dicho, te habría ido a buscar a la estación.
 Te habría ido a buscar a la estación si me hubieses avisado.
+Te habría recogido en la estación si me lo hubieras dicho.
+Habría ido a recogerte a la estación si me hubieras avisado.
+Te hubiera recogido en la estación si me lo hubieras dicho.
+Habría ido a recogerte a la estación si me hubieses avisado.
+Te habría ido a buscar a la estación si me lo hubieras dicho.
+Te habría recogido en la estación si me lo hubieses dicho.
+Te hubiera recogido en la estación si me lo hubieses dicho.
+Te hubiese recogido en la estación si me lo hubieras dicho.
+Te hubiese recogido en la estación si me lo hubieses dicho.
+Te habría ido a buscar a la estación si me lo hubieses dicho.
 # es condicional | Serían las diez cuando llegó.
 Debían de ser las diez más o menos cuando llegó.
+Cuando llegó, serían las diez.
+Cuando llegó, eran más o menos las diez.
+Cuando llegó, debían de ser las diez.
+Cuando llegó, serían alrededor de las diez.
+Cuando llegó, serían las diez más o menos.
+Cuando llegó, debían de ser alrededor de las diez.
+Cuando llegó, serían aproximadamente las diez.
+Cuando llegó, debían de ser las diez más o menos.
 # es condicional | En tu lugar, yo no lo habría dicho.
 En tu lugar no lo hubiese dicho.
+Yo no lo habría dicho en tu lugar.
+No lo hubiera dicho en tu lugar.
+No lo hubiese dicho en tu lugar.
 # es condicional | Si me hubiera levantado antes, habría cogido el tren.
 Si me hubiese levantado antes, hubiera cogido el tren.
 Si me hubiese levantado antes, habría tomado el tren.
@@ -1789,6 +2194,94 @@ Si me hubiera levantado más pronto, hubiese agarrado el tren.
 Si me hubiese levantado más pronto, hubiese agarrado el tren.
 Si me hubiera levantado más pronto, hubiese alcanzado el tren.
 Si me hubiese levantado más pronto, hubiese alcanzado el tren.
+Hubiera cogido el tren si me hubiera levantado antes.
+Habría tomado el tren si me hubiera levantado antes.
+Habría tomado el tren si me hubiera levantado más temprano.
+Hubiera tomado el tren si me hubiera levantado antes.
+Habría cogido el tren si me hubiera levantado más temprano.
+Habría pillado el tren si me hubiera levantado antes.
+Hubiera pillado el tren si me hubiera levantado antes.
+Hubiera cogido el tren si me hubiera levantado más temprano.
+Hubiera tomado el tren si me hubiera levantado más temprano.
+Habría pillado el tren si me hubiera levantado más temprano.
+Hubiera pillado el tren si me hubiera levantado más temprano.
+Habría agarrado el tren si me hubiera levantado antes.
+Hubiera agarrado el tren si me hubiera levantado antes.
+Habría agarrado el tren si me hubiera levantado más temprano.
+Hubiera agarrado el tren si me hubiera levantado más temprano.
+Habría alcanzado el tren si me hubiera levantado antes.
+Hubiera alcanzado el tren si me hubiera levantado antes.
+Habría alcanzado el tren si me hubiera levantado más temprano.
+Hubiera alcanzado el tren si me hubiera levantado más temprano.
+Habría cogido el tren si me hubiera levantado más pronto.
+Hubiera cogido el tren si me hubiera levantado más pronto.
+Hubiera tomado el tren si me hubiera levantado más pronto.
+Hubiera pillado el tren si me hubiera levantado más pronto.
+Hubiera agarrado el tren si me hubiera levantado más pronto.
+Hubiera alcanzado el tren si me hubiera levantado más pronto.
+Hubiera cogido el tren si me hubiese levantado antes.
+Habría tomado el tren si me hubiese levantado antes.
+Habría tomado el tren si me hubiese levantado más temprano.
+Habría tomado el tren si me hubiese levantado más pronto.
+Hubiera tomado el tren si me hubiese levantado antes.
+Habría cogido el tren si me hubiese levantado más temprano.
+Habría pillado el tren si me hubiese levantado más temprano.
+Habría agarrado el tren si me hubiese levantado más temprano.
+Habría alcanzado el tren si me hubiese levantado más temprano.
+Habría pillado el tren si me hubiese levantado antes.
+Habría pillado el tren si me hubiese levantado más pronto.
+Hubiera pillado el tren si me hubiese levantado antes.
+Hubiera cogido el tren si me hubiese levantado más temprano.
+Hubiera tomado el tren si me hubiese levantado más temprano.
+Hubiera pillado el tren si me hubiese levantado más temprano.
+Habría agarrado el tren si me hubiese levantado antes.
+Habría agarrado el tren si me hubiese levantado más pronto.
+Hubiera agarrado el tren si me hubiese levantado antes.
+Hubiera agarrado el tren si me hubiese levantado más temprano.
+Habría alcanzado el tren si me hubiese levantado antes.
+Habría alcanzado el tren si me hubiese levantado más pronto.
+Hubiera alcanzado el tren si me hubiese levantado antes.
+Hubiera alcanzado el tren si me hubiese levantado más temprano.
+Habría cogido el tren si me hubiese levantado más pronto.
+Hubiera cogido el tren si me hubiese levantado más pronto.
+Hubiera tomado el tren si me hubiese levantado más pronto.
+Hubiera pillado el tren si me hubiese levantado más pronto.
+Hubiera agarrado el tren si me hubiese levantado más pronto.
+Hubiera alcanzado el tren si me hubiese levantado más pronto.
+Habría tomado el tren si me hubiera levantado más pronto.
+Habría pillado el tren si me hubiera levantado más pronto.
+Habría agarrado el tren si me hubiera levantado más pronto.
+Habría alcanzado el tren si me hubiera levantado más pronto.
+Hubiese cogido el tren si me hubiera levantado antes.
+Hubiese cogido el tren si me hubiese levantado antes.
+Hubiese tomado el tren si me hubiera levantado antes.
+Hubiese tomado el tren si me hubiese levantado antes.
+Hubiese pillado el tren si me hubiera levantado antes.
+Hubiese pillado el tren si me hubiese levantado antes.
+Hubiese cogido el tren si me hubiera levantado más temprano.
+Hubiese cogido el tren si me hubiese levantado más temprano.
+Hubiese tomado el tren si me hubiera levantado más temprano.
+Hubiese tomado el tren si me hubiese levantado más temprano.
+Hubiese pillado el tren si me hubiera levantado más temprano.
+Hubiese pillado el tren si me hubiese levantado más temprano.
+Hubiese agarrado el tren si me hubiera levantado antes.
+Hubiese agarrado el tren si me hubiese levantado antes.
+Hubiese agarrado el tren si me hubiera levantado más temprano.
+Hubiese agarrado el tren si me hubiese levantado más temprano.
+Hubiese alcanzado el tren si me hubiera levantado antes.
+Hubiese alcanzado el tren si me hubiese levantado antes.
+Hubiese alcanzado el tren si me hubiera levantado más temprano.
+Hubiese alcanzado el tren si me hubiese levantado más temprano.
+Hubiese cogido el tren si me hubiera levantado más pronto.
+Hubiese cogido el tren si me hubiese levantado más pronto.
+Hubiese tomado el tren si me hubiera levantado más pronto.
+Hubiese tomado el tren si me hubiese levantado más pronto.
+Hubiese pillado el tren si me hubiera levantado más pronto.
+Hubiese pillado el tren si me hubiese levantado más pronto.
+Hubiese agarrado el tren si me hubiera levantado más pronto.
+Hubiese agarrado el tren si me hubiese levantado más pronto.
+Hubiese alcanzado el tren si me hubiera levantado más pronto.
+Hubiese alcanzado el tren si me hubiese levantado más pronto.
 # es condicional | Dijo que nos ayudaría.
 Nos dijo que nos iba a ayudar.
 # es condicional | Nunca me lo habría imaginado.
@@ -1841,6 +2334,8 @@ Sería genial que os pudieseis quedar más tiempo.
 Estaría bien que pudieseis quedaros más tiempo.
 Estaría bien que se quedasen más tiempo.
 Estaría bien que os pudieseis quedar más tiempo.
+Si pudierais quedaros más tiempo, sería bonito.
+Si pudieseis quedaros más tiempo, sería bonito.
 # es condicional | Si no fuera tan terco, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos hubiéramos puesto de acuerdo.
@@ -1872,6 +2367,22 @@ Ya nos hubiésemos puesto de acuerdo si no fuera tan terco.
 Ya nos hubiéramos puesto de acuerdo si no fuese tan terco.
 Ya nos hubiésemos puesto de acuerdo si no fuese tan terco.
 Ya habríamos llegado a un acuerdo si no fuese tan terco.
+Ya nos habríamos puesto de acuerdo si no fuera tan cabezota.
+Ya nos habríamos puesto de acuerdo si él no fuera tan obstinado.
+Ya nos habríamos puesto de acuerdo si no fuese tan cabezota.
+Ya nos hubiéramos puesto de acuerdo si no fuese tan cabezota.
+Ya habríamos llegado a un acuerdo si no fuese tan cabezota.
+Ya nos hubiéramos puesto de acuerdo si no fuera tan cabezota.
+Ya habríamos llegado a un acuerdo si no fuera tan cabezota.
+Ya nos hubiéramos puesto de acuerdo si él no fuese tan obstinado.
+Ya habríamos llegado a un acuerdo si él no fuese tan obstinado.
+Ya nos habríamos puesto de acuerdo si él no fuese tan obstinado.
+Ya nos hubiéramos puesto de acuerdo si él no fuera tan obstinado.
+Ya habríamos llegado a un acuerdo si él no fuera tan obstinado.
+Ya nos hubiésemos puesto de acuerdo si no fuese tan cabezota.
+Ya nos hubiésemos puesto de acuerdo si no fuera tan cabezota.
+Ya nos hubiésemos puesto de acuerdo si él no fuese tan obstinado.
+Ya nos hubiésemos puesto de acuerdo si él no fuera tan obstinado.
 # es condicional | ¿Te molestaría que pusiera la radio?
 ¿Te importaría que pusiese la radio?
 ¿Te importaría que encendiera la radio?
@@ -1884,8 +2395,17 @@ Ya habríamos llegado a un acuerdo si no fuese tan terco.
 # es condicional | Me gustaría saber por qué nadie avisó.
 Quisiera saber por qué nadie ha avisado.
 Quisiera saber por qué no avisó nadie.
+# es condicional | Si me preguntas a mí, yo aceptaría el trabajo.
+Yo aceptaría el trabajo si me preguntas a mí.
+Yo aceptaría el trabajo si me lo preguntas.
+Yo cogería el trabajo si me preguntas.
+Yo tomaría el trabajo si me preguntas.
 # es condicional | Si la vivienda no fuera tan cara, menos jóvenes emigrarían al extranjero.
 Si la vivienda no fuese tan cara, emigrarían menos jóvenes al extranjero.
+Menos jóvenes emigrarían al extranjero si la vivienda no fuera tan cara.
+Menos jóvenes emigrarían al extranjero si la vivienda no fuese tan cara.
+Emigrarían menos jóvenes al extranjero si la vivienda no fuera tan cara.
+Emigrarían menos jóvenes al extranjero si la vivienda no fuese tan cara.
 # es condicional | ¿Le importaría esperar un momento mientras reviso su solicitud?
 ¿Le importaría esperar un momento mientras compruebo su petición?
 # es condicional | Si hubiéramos salido antes, no nos habría pillado la tormenta.
@@ -1897,8 +2417,22 @@ Si hubiéramos salido antes, no nos hubiese pillado la tormenta.
 Si hubiésemos salido antes, no nos hubiese pillado la tormenta.
 Si hubiésemos salido antes, la tormenta no nos hubiese pillado.
 Si hubiéramos salido antes, la tormenta no nos hubiese pillado.
+No nos habría pillado la tormenta si hubiéramos salido antes.
+No nos hubiera pillado la tormenta si hubiéramos salido antes.
+No nos habría pillado la tormenta si hubiésemos salido antes.
+La tormenta no nos habría pillado si hubiéramos salido antes.
+No nos hubiera pillado la tormenta si hubiésemos salido antes.
+La tormenta no nos hubiera pillado si hubiésemos salido antes.
+La tormenta no nos hubiera pillado si hubiéramos salido antes.
+La tormenta no nos habría pillado si hubiésemos salido antes.
+No nos hubiese pillado la tormenta si hubiéramos salido antes.
+No nos hubiese pillado la tormenta si hubiésemos salido antes.
+La tormenta no nos hubiese pillado si hubiésemos salido antes.
+La tormenta no nos hubiese pillado si hubiéramos salido antes.
 # es condicional | Con un poco más de apoyo, muchos alumnos aprobarían sin problemas.
 Con algo más de ayuda, muchos alumnos aprobarían sin problemas.
+Muchos alumnos aprobarían sin problemas con un poco más de apoyo.
+Muchos alumnos aprobarían sin problemas con algo más de apoyo.
 # es condicional | Yo que tú pediría una segunda opinión a otro médico.
 Yo en tu lugar pediría una segunda opinión a otro doctor.
 Yo que tú le pediría una segunda opinión a otro doctor.
@@ -1916,6 +2450,24 @@ Si lo hubiese sabido, hubiera reservado una mesa con antelación.
 Si lo hubiera sabido, hubiese reservado una mesa con antelación.
 Si lo hubiese sabido, hubiese reservado una mesa con antelación.
 Si lo hubiese sabido, habría reservado una mesa con antelación.
+Habría reservado mesa con antelación si lo hubiera sabido.
+Hubiera reservado mesa con antelación si lo hubiera sabido.
+Hubiera reservado una mesa con antelación si lo hubiera sabido.
+Habría reservado una mesa con antelación si lo hubiera sabido.
+Habría reservado mesa con antelación si lo hubiese sabido.
+Hubiera reservado mesa con antelación si lo hubiese sabido.
+Hubiese reservado mesa con antelación si lo hubiera sabido.
+Hubiese reservado mesa con antelación si lo hubiese sabido.
+Hubiera reservado una mesa con antelación si lo hubiese sabido.
+Hubiese reservado una mesa con antelación si lo hubiera sabido.
+Hubiese reservado una mesa con antelación si lo hubiese sabido.
+Habría reservado una mesa con antelación si lo hubiese sabido.
+# es condicional | Según los investigadores, el virus habría llegado a Europa a finales de enero.
+El virus habría llegado a Europa a finales de enero según los investigadores.
+El virus podría haber llegado a Europa a finales de enero según los investigadores.
+# es condicional | Si los políticos escucharan más a los vecinos, habría menos conflictos en el barrio.
+Habría menos conflictos en el barrio si los políticos escucharan más a los vecinos.
+Habría menos conflictos en el barrio si los políticos escuchasen más a los vecinos.
 # es condicional | ¿Qué harías tú si te ofrecieran un trabajo en el extranjero?
 ¿Qué harías si te ofreciesen un trabajo en el extranjero?
 ¿Qué harías si te ofreciesen un empleo en el extranjero?
@@ -1923,11 +2475,24 @@ Si lo hubiese sabido, habría reservado una mesa con antelación.
 Hubiera sido mejor consultar con un abogado antes de reclamar.
 Hubiese sido mejor consultar a un abogado antes de reclamar.
 Hubiese sido mejor consultar con un abogado antes de reclamar.
+Antes de reclamar, habría sido mejor consultar a un abogado.
+Antes de reclamar, hubiera sido mejor consultar a un abogado.
+Antes de reclamar, habría sido mejor consultar con un abogado.
+Antes de reclamar, hubiera sido mejor consultar con un abogado.
+Antes de reclamar, hubiese sido mejor consultar a un abogado.
+Antes de reclamar, hubiese sido mejor consultar con un abogado.
 # es condicional | Si el tren no hubiera tenido retraso, ahora estaríamos ya en casa.
 Si el tren no hubiese tenido retraso, ahora estaríamos ya en casa.
 Si el tren no hubiese tenido retraso, ya estaríamos en casa.
+Ahora estaríamos ya en casa si el tren no hubiera tenido retraso.
+Ya estaríamos en casa si el tren no hubiera tenido retraso.
+Ahora ya estaríamos en casa si el tren no hubiese tenido retraso.
+Ahora estaríamos ya en casa si el tren no hubiese tenido retraso.
+Ya estaríamos en casa si el tren no hubiese tenido retraso.
 # es condicional | Deberías revisar el presupuesto antes de presentarlo a la junta.
 Tendrías que revisar el presupuesto antes de presentárselo a la junta.
+Antes de presentarlo a la junta, deberías revisar el presupuesto.
+Antes de presentárselo a la junta, deberías revisar el presupuesto.
 # es condicional | Sin la ayuda de los voluntarios, la limpieza de la playa habría durado semanas.
 Sin la ayuda de los voluntarios, la limpieza de la playa hubiese durado semanas.
 # es conjetura | No ha comido nada desde ayer; tendrá hambre.
@@ -1949,6 +2514,13 @@ Debes de estar agotado tras un vuelo tan largo.
 Probablemente estás agotado tras un vuelo tan largo.
 Debes de estar agotado luego de un vuelo tan largo.
 Probablemente estás agotado luego de un vuelo tan largo.
+Después de un vuelo tan largo, estarás agotada.
+Tras un vuelo tan largo, estarás agotado.
+Después de un vuelo tan largo, estarás rendido.
+Después de un vuelo tan largo, debes de estar agotado.
+Después de un vuelo tan largo, probablemente estás agotado.
+Tras un vuelo tan largo, debes de estar agotado.
+Tras un vuelo tan largo, probablemente estás agotado.
 # es conjetura | Tendrá unos cuarenta años.
 Debe de tener unos 40 años.
 Debe tener unos 40 años.
@@ -2028,6 +2600,25 @@ Cuando sonó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando sonó la alarma, probablemente eran más o menos las cuatro de la mañana.
 Cuando sonó la alarma, serían aproximadamente las cuatro de la mañana.
 Serían aproximadamente las cuatro de la madrugada cuando sonó la alarma.
+Serían más o menos las cuatro de la madrugada cuando saltó la alarma.
+Serían más o menos las cuatro de la mañana cuando sonó la alarma.
+Debían de ser más o menos las cuatro de la madrugada cuando sonó la alarma.
+Probablemente eran más o menos las cuatro de la madrugada cuando sonó la alarma.
+Debían de ser las cuatro de la madrugada más o menos cuando sonó la alarma.
+Serían alrededor de las cuatro de la madrugada cuando saltó la alarma.
+Serían alrededor de las cuatro de la mañana cuando saltó la alarma.
+Serían alrededor de las cuatro de la mañana cuando sonó la alarma.
+Serían más o menos las cuatro de la mañana cuando saltó la alarma.
+Debían de ser más o menos las cuatro de la mañana cuando saltó la alarma.
+Probablemente eran más o menos las cuatro de la mañana cuando saltó la alarma.
+Serían aproximadamente las cuatro de la mañana cuando saltó la alarma.
+Debían de ser más o menos las cuatro de la madrugada cuando saltó la alarma.
+Probablemente eran más o menos las cuatro de la madrugada cuando saltó la alarma.
+Debían de ser las cuatro de la madrugada más o menos cuando saltó la alarma.
+Serían aproximadamente las cuatro de la madrugada cuando saltó la alarma.
+Debían de ser más o menos las cuatro de la mañana cuando sonó la alarma.
+Probablemente eran más o menos las cuatro de la mañana cuando sonó la alarma.
+Serían aproximadamente las cuatro de la mañana cuando sonó la alarma.
 # es conjetura | Mi cuñado se ha comprado una casa con piscina; le habrá tocado la lotería.
 Mi cuñado se compró una casa con piscina; habrá ganado la lotería.
 Mi cuñado se compró una casa con piscina; le debe de haber tocado la lotería.
@@ -2380,6 +2971,84 @@ Si no ha contestado, probablemente todavía no ha leído el correo de la asesor�
 Si no ha contestado, será que todavía no ha leído el correo de la asesoría.
 Si no ha respondido, aún no habrá leído el correo de la asesoría.
 Si no ha respondido, aún no debe de haber leído el correo de la gestoría.
+Todavía no habrá leído el correo de la gestoría si no ha contestado.
+Aún no habrá leído el correo de la gestoría si no ha contestado.
+Todavía no habrá leído el correo de la gestoría si no ha respondido.
+Todavía no habrá leído el correo de la gestoría si no contestó.
+No habrá leído todavía el correo de la gestoría si no ha contestado.
+Todavía no habrá leído el email de la gestoría si no ha contestado.
+Todavía no habrá leído el mail de la gestoría si no ha contestado.
+Todavía no habrá leído el correo de la asesoría si no ha contestado.
+Todavía no debe de haber leído el correo de la gestoría si no ha contestado.
+Probablemente todavía no ha leído el correo de la gestoría si no ha contestado.
+Aún no habrá leído el correo de la gestoría si no ha respondido.
+Aún no habrá leído el email de la gestoría si no ha contestado.
+Aún no habrá leído el email de la asesoría si no ha contestado.
+Aún no debe de haber leído el email de la asesoría si no ha contestado.
+Aún no debe de haber leído el email de la gestoría si no ha contestado.
+Aún no habrá leído el mail de la gestoría si no ha contestado.
+Aún no habrá leído el mail de la asesoría si no ha contestado.
+Aún no debe de haber leído el mail de la asesoría si no ha contestado.
+Aún no debe de haber leído el mail de la gestoría si no ha contestado.
+Aún no habrá leído el correo de la asesoría si no ha contestado.
+Aún no debe de haber leído el correo de la asesoría si no ha contestado.
+Aún no debe de haber leído el correo de la gestoría si no ha contestado.
+Todavía no habrá leído el email de la gestoría si no ha respondido.
+Todavía no habrá leído el email de la asesoría si no ha respondido.
+Todavía no debe de haber leído el email de la asesoría si no ha respondido.
+Todavía no debe de haber leído el email de la gestoría si no ha respondido.
+Todavía no habrá leído el mail de la gestoría si no ha respondido.
+Todavía no habrá leído el mail de la asesoría si no ha respondido.
+Todavía no debe de haber leído el mail de la asesoría si no ha respondido.
+Todavía no debe de haber leído el mail de la gestoría si no ha respondido.
+Todavía no habrá leído el correo de la asesoría si no ha respondido.
+Todavía no debe de haber leído el correo de la asesoría si no ha respondido.
+Todavía no debe de haber leído el correo de la gestoría si no ha respondido.
+Todavía no habrá leído el email de la gestoría si no contestó.
+Todavía no habrá leído el email de la asesoría si no contestó.
+Todavía no debe de haber leído el email de la asesoría si no contestó.
+Todavía no debe de haber leído el email de la gestoría si no contestó.
+Todavía no habrá leído el mail de la gestoría si no contestó.
+Todavía no habrá leído el mail de la asesoría si no contestó.
+Todavía no debe de haber leído el mail de la asesoría si no contestó.
+Todavía no debe de haber leído el mail de la gestoría si no contestó.
+Todavía no habrá leído el correo de la asesoría si no contestó.
+Todavía no debe de haber leído el correo de la asesoría si no contestó.
+Todavía no debe de haber leído el correo de la gestoría si no contestó.
+No habrá leído todavía el email de la gestoría si no ha contestado.
+No habrá leído todavía el email de la asesoría si no ha contestado.
+No debe de haber leído todavía el email de la asesoría si no ha contestado.
+No debe de haber leído todavía el email de la gestoría si no ha contestado.
+No habrá leído todavía el mail de la gestoría si no ha contestado.
+No habrá leído todavía el mail de la asesoría si no ha contestado.
+No debe de haber leído todavía el mail de la asesoría si no ha contestado.
+No debe de haber leído todavía el mail de la gestoría si no ha contestado.
+No habrá leído todavía el correo de la asesoría si no ha contestado.
+No debe de haber leído todavía el correo de la asesoría si no ha contestado.
+No debe de haber leído todavía el correo de la gestoría si no ha contestado.
+Todavía no habrá leído el email de la asesoría si no ha contestado.
+Todavía no debe de haber leído el email de la asesoría si no ha contestado.
+Aún no debe de haber leído el email de la asesoría si no ha respondido.
+Probablemente todavía no ha leído el email de la asesoría si no ha contestado.
+Aún no habrá leído el email de la asesoría si no ha respondido.
+Todavía no debe de haber leído el email de la gestoría si no ha contestado.
+Aún no debe de haber leído el email de la gestoría si no ha respondido.
+Probablemente todavía no ha leído el email de la gestoría si no ha contestado.
+Aún no habrá leído el email de la gestoría si no ha respondido.
+Todavía no habrá leído el mail de la asesoría si no ha contestado.
+Todavía no debe de haber leído el mail de la asesoría si no ha contestado.
+Aún no debe de haber leído el mail de la asesoría si no ha respondido.
+Probablemente todavía no ha leído el mail de la asesoría si no ha contestado.
+Aún no habrá leído el mail de la asesoría si no ha respondido.
+Todavía no debe de haber leído el mail de la gestoría si no ha contestado.
+Aún no debe de haber leído el mail de la gestoría si no ha respondido.
+Probablemente todavía no ha leído el mail de la gestoría si no ha contestado.
+Aún no habrá leído el mail de la gestoría si no ha respondido.
+Todavía no debe de haber leído el correo de la asesoría si no ha contestado.
+Aún no debe de haber leído el correo de la asesoría si no ha respondido.
+Probablemente todavía no ha leído el correo de la asesoría si no ha contestado.
+Aún no habrá leído el correo de la asesoría si no ha respondido.
+Aún no debe de haber leído el correo de la gestoría si no ha respondido.
 # es conjetura | El alcalde sabría lo de las irregularidades contables, aunque ahora lo niegue.
 El alcalde sabría de las irregularidades contables, aunque ahora lo niega.
 El alcalde sabría de las irregularidades contables, a pesar de que ahora lo niega.
@@ -2537,6 +3206,10 @@ Ahora nos marchamos.
 Se hizo daño jugando fútbol.
 Se ha lesionado jugando fútbol.
 Se ha hecho daño jugando fútbol.
+# es reflexivo | Con el tiempo te acostumbrarás al ritmo de la ciudad.
+Te acostumbrarás al ritmo de la ciudad con el tiempo.
+Te vas a acostumbrar al ritmo de la ciudad con el tiempo.
+Te acostumbras al ritmo de la ciudad con el tiempo.
 # es reflexivo | Me corté el dedo cocinando.
 Me he cortado el dedo mientras cocinaba.
 Al cocinar me he cortado el dedo.
@@ -2544,6 +3217,10 @@ Me corté un dedo mientras cocinaba.
 Al cocinar me corté un dedo.
 Me corté en el dedo mientras cocinaba.
 Al cocinar me corté en el dedo.
+Mientras cocinaba, me corté el dedo.
+Mientras cocinaba, me he cortado el dedo.
+Mientras cocinaba, me corté un dedo.
+Mientras cocinaba, me corté en el dedo.
 # es reflexivo | Se quitó la chaqueta porque tenía calor.
 Se ha quitado la chamarra porque tenía calor.
 Se ha quitado la chaqueta ya que tenía calor.
@@ -2551,6 +3228,15 @@ Se ha quitado la chaqueta puesto que tenía calor.
 Se sacó la chamarra porque tenía calor.
 Se sacó la chaqueta ya que tenía calor.
 Se sacó la chaqueta puesto que tenía calor.
+Ya que tenía calor, se quitó la chaqueta.
+Puesto que tenía calor, se quitó la chaqueta.
+Ya que tenía calor, se ha quitado la chaqueta.
+Puesto que tenía calor, se ha quitado la chaqueta.
+Ya que tenía calor, se sacó la chaqueta.
+Puesto que tenía calor, se sacó la chaqueta.
+# es reflexivo | No me puedo concentrar cuando hay tanto ruido.
+Cuando hay tanto ruido, no me puedo concentrar.
+Cuando hay tanto ruido, no puedo concentrarme.
 # es reflexivo | Se quejó de que la comida estaba fría.
 Se ha quejado de que la comida estuviera fría.
 Se quejó de que la comida estuviese fría.
@@ -2561,6 +3247,9 @@ Apúrate, que vamos a llegar tarde.
 Se ha hecho pasar por doctor.
 # es reflexivo | No me arrepiento de haber cambiado de trabajo, aunque ahora gano menos.
 No me arrepiento de haber cambiado de empleo, aunque gano menos ahora.
+# es reflexivo | Mis abuelos se mudaron a un pueblo pesquero de la costa cuando se jubilaron.
+Cuando se jubilaron, mis abuelos se mudaron a un pueblo pesquero de la costa.
+Cuando se jubilaron, mis abuelos se fueron a vivir a un pueblo pesquero de la costa.
 # es reflexivo | Se nos estropeó el coche en plena autopista y tuvimos que llamar a la grúa.
 Se nos averió el carro en plena autopista y tuvimos que llamar a la grúa.
 # es reflexivo | Se parece muchísimo a su madre, sobre todo cuando se ríe.
@@ -2568,6 +3257,9 @@ Se parece mucho a su madre, especialmente cuando se ríe.
 Se parece mucho a su madre, en especial cuando se ríe.
 # es reflexivo | Nos llevamos muy bien con la familia del tercero, aunque al principio hubo algún roce.
 Nos llevamos muy bien con la familia del tercero, a pesar de que al principio hubo roces.
+# es reflexivo | En el colegio sus compañeros se burlaban de él por su acento.
+Sus compañeros se burlaban de él por su acento en el colegio.
+Sus compañeros se reían de él por su acento en el colegio.
 # es cambio | Se puso rojo cuando ella lo miró.
 Se puso colorado cuando ella le miró.
 Se puso colorado cuando lo miró.
@@ -2577,6 +3269,18 @@ Cuando ella le miró, se puso rojo.
 Se sonrojó cuando lo miró.
 Se ruborizó cuando lo miró.
 Cuando lo miró, se puso rojo.
+Cuando ella lo miró, se puso colorado.
+Cuando ella lo miró, se sonrojó.
+Cuando ella lo miró, se ruborizó.
+Cuando ella le miró, se puso colorado.
+Cuando lo miró, se puso colorado.
+Cuando ella le miró, se sonrojó.
+Cuando ella le miró, se ruborizó.
+Cuando lo miró, se sonrojó.
+Cuando lo miró, se ruborizó.
+# es cambio | Siempre me pongo nerviosa antes de un examen.
+Antes de un examen, me pongo nerviosa siempre.
+Antes de un examen, me pongo nervioso siempre.
 # es cambio | Se hace tarde, deberíamos irnos.
 Se está haciendo tarde, tenemos que irnos.
 # es cambio | De repente el cielo se puso muy oscuro.
@@ -2589,12 +3293,33 @@ De pronto el cielo se oscureció por completo.
 De pronto el cielo se oscureció completamente.
 De pronto el cielo se oscureció totalmente.
 De pronto el cielo se oscureció mucho.
+El cielo se oscureció de repente.
+El cielo se puso muy oscuro de pronto.
+El cielo se oscureció por completo de repente.
+El cielo se oscureció completamente de repente.
+El cielo se oscureció totalmente de repente.
+El cielo se oscureció mucho de repente.
+El cielo se oscureció de pronto.
+El cielo se puso completamente oscuro de pronto.
+El cielo se puso totalmente oscuro de pronto.
+El cielo se oscureció por completo de pronto.
+El cielo se oscureció completamente de pronto.
+El cielo se oscureció totalmente de pronto.
+El cielo se oscureció mucho de pronto.
 # es cambio | Mi abuela se puso enferma el invierno pasado.
 Mi abuela se enfermó el último invierno.
 Mi abuela se puso mala el último invierno.
 Mi abuela enfermó el último invierno.
 Mi abuela cayó enferma el último invierno.
 El invierno pasado mi abuela cayó enferma.
+El invierno pasado, mi abuela se enfermó.
+El invierno pasado, mi abuela se puso mala.
+El invierno pasado, mi abuela enfermó.
+# es cambio | Los niños se pusieron muy contentos al ver la nieve.
+Al ver la nieve, los niños se pusieron muy contentos.
+Al ver la nieve, los niños se alegraron mucho.
+Cuando vieron la nieve, los niños se alegraron mucho.
+Al ver la nieve, los niños se pusieron muy felices.
 # es cambio | Con los años, mi padre se ha vuelto muy paciente.
 Con el paso de los años, mi padre se volvió muy paciente.
 Mi padre se volvió muy paciente con los años.
@@ -2605,9 +3330,22 @@ Con la edad, mi padre se ha hecho muy paciente.
 Con el paso de los años, mi padre se hizo muy paciente.
 Mi padre se hizo muy paciente con los años.
 Con la edad, mi padre se hizo muy paciente.
+Mi padre se ha vuelto muy paciente con el paso de los años.
+Mi padre se ha vuelto muy paciente con la edad.
+Mi padre se volvió muy paciente con el paso de los años.
+Mi padre se volvió muy paciente con la edad.
+Mi padre se ha hecho muy paciente con el paso de los años.
+Mi padre se ha hecho muy paciente con la edad.
+Mi padre se hizo muy paciente con el paso de los años.
+Mi padre se hizo muy paciente con la edad.
 # es cambio | Después del accidente se quedó ciego.
 Tras el accidente quedó ciego.
 Tras el accidente perdió la vista.
+Se quedó ciego tras el accidente.
+Quedó ciego después del accidente.
+Perdió la vista después del accidente.
+Quedó ciego tras el accidente.
+Perdió la vista tras el accidente.
 # es cambio | Se quedó viuda a los treinta años.
 Quedó viuda con treinta.
 Quedó viuda con treinta años.
@@ -2620,6 +3358,8 @@ Enviudó con treinta.
 Quedó viuda a sus treinta años.
 Enviudó a sus treinta años.
 A sus treinta años se quedó viuda.
+A los treinta años, quedó viuda.
+A los treinta años, enviudó.
 # es cambio | La ciudad se ha convertido en un destino muy popular.
 La ciudad se convirtió en un destino turístico muy popular.
 # es cambio | Al oír la noticia se puso pálida.
@@ -2629,9 +3369,24 @@ Al escuchar la noticia se puso muy pálida.
 Al escuchar la noticia se quedó pálida.
 # es cambio | Se hizo médico como su padre.
 Llegó a ser médico, igual que su padre.
+# es cambio | Se quedó embarazada poco después de la boda.
+Poco después de la boda, se quedó embarazada.
+# es cambio | La reunión se puso tensa cuando salió el tema de los sueldos.
+Cuando salió el tema de los sueldos, la reunión se puso tensa.
+Cuando salió el tema de los salarios, la reunión se puso tensa.
+Cuando surgió el tema de los sueldos, la reunión se puso tensa.
+Cuando surgió el tema de los salarios, la reunión se puso tensa.
+Cuando salió el tema de los sueldos, la sesión se puso tensa.
+Cuando salió el tema de los salarios, la sesión se puso tensa.
+Cuando surgió el tema de los sueldos, la sesión se puso tensa.
+Cuando surgió el tema de los salarios, la sesión se puso tensa.
 # es cambio | Después de la separación se volvió muy desconfiado.
 Tras la separación se ha vuelto muy desconfiado.
 Luego de la separación se ha vuelto muy desconfiado.
+Se volvió muy desconfiado después de la separación.
+Se volvió muy desconfiado tras la separación.
+Se ha vuelto muy desconfiado después de la separación.
+Se ha vuelto muy desconfiado tras la separación.
 # es cambio | Se convirtió en una de las voces más importantes del movimiento.
 Llegó a ser una de las voces principales del movimiento.
 Llegó a ser una de las voces más relevantes del movimiento.
@@ -2650,6 +3405,23 @@ Al ver la factura, me quedé sin habla.
 Cuando vi la cuenta, me quedé de piedra.
 Cuando vi la cuenta, me quedé mudo.
 Cuando vi la cuenta, me quedé sin habla.
+Me quedé de piedra cuando vi la factura.
+Me quedé sin palabras cuando vi la cuenta.
+Me quedé sin habla cuando vi la factura.
+Me quedé de piedra al ver la factura.
+Me quedé de piedra al ver la cuenta.
+Me quedé sin palabras al ver la cuenta.
+Me quedé mudo al ver la cuenta.
+Me quedé sin habla al ver la cuenta.
+Me quedé mudo al ver la factura.
+Me quedé sin habla al ver la factura.
+Me quedé de piedra cuando vi la cuenta.
+Me quedé mudo cuando vi la cuenta.
+Me quedé sin habla cuando vi la cuenta.
+# es cambio | En el examen me quedé en blanco.
+Me quedé en blanco en el examen de repente.
+Tuve de repente un bloqueo en el examen.
+Me quedé en blanco de repente durante el examen.
 # es cambio | Las hojas se han puesto amarillas por el calor.
 Las hojas se pusieron amarillas a causa del calor.
 Las hojas se pusieron amarillas debido al calor.
@@ -2666,6 +3438,10 @@ Con los años uno se hace más prudente.
 Con los años uno se hace más cuidadoso.
 Con la edad uno se hace más cuidadoso.
 Con los años uno se vuelve más cuidadoso.
+Una se vuelve más prudente con la edad.
+Se vuelve uno más precavido con la edad.
+Nos volvemos más prudentes con la edad.
+Una se hace más prudente con la edad.
 # es cambio | Cada vez se me hace más difícil madrugar.
 Se me hace cada vez más complicado madrugar.
 Se me hace cada vez más difícil levantarme temprano.
@@ -2683,6 +3459,12 @@ Tras la discusión enmudeció el resto de la noche.
 Tras la discusión se calló durante el resto de la velada.
 Luego de la discusión enmudeció el resto de la noche.
 Luego de la discusión se calló durante el resto de la velada.
+Se quedó callada el resto de la noche después de la discusión.
+Se quedó callada el resto de la noche tras la discusión.
+Se quedó callada durante el resto de la noche tras la discusión.
+Enmudeció el resto de la noche después de la discusión.
+Se quedó en silencio el resto de la noche tras la pelea.
+Enmudeció el resto de la noche tras la discusión.
 # es cambio | Si sigues trabajando así, vas a acabar enfermo.
 Como sigas trabajando así, al final vas a terminar enfermo.
 Como sigas trabajando así, vas a terminar enfermo.
@@ -2695,6 +3477,18 @@ Como sigas trabajando así, al final te pondrás enfermo.
 Como sigas trabajando así, acabarás enfermo.
 Como sigas trabajando así, terminarás enfermo.
 Como sigas trabajando así, te pondrás enfermo.
+Vas a acabar enfermo si sigues trabajando así.
+Vas a terminar enfermo si sigues trabajando así.
+Te vas a poner enfermo si sigues trabajando así.
+Vas a ponerte enfermo si sigues trabajando así.
+Al final vas a acabar enfermo si sigues trabajando así.
+Al final vas a terminar enfermo si sigues trabajando así.
+Al final te vas a poner enfermo si sigues trabajando así.
+Al final vas a ponerte enfermo si sigues trabajando así.
+Al final te pondrás enfermo si sigues trabajando así.
+Acabarás enfermo si sigues trabajando así.
+Terminarás enfermo si sigues trabajando así.
+Te pondrás enfermo si sigues trabajando así.
 # es cambio | El problema se ha convertido en una crisis que afecta a todo el sector.
 El problema se convirtió en una crisis que afecta a toda la industria.
 El problema se convirtió en una crisis que afecta al sector entero.
@@ -2715,6 +3509,10 @@ En la oficina la situación se ha vuelto insostenible.
 La situación de la oficina se ha hecho insostenible.
 En la oficina la situación se ha hecho insostenible.
 La situación de la oficina llegó a ser insostenible.
+La situación se volvió insostenible en la oficina.
+La situación se hizo insostenible en la oficina.
+La situación se ha vuelto insostenible en la oficina.
+La situación se ha hecho insostenible en la oficina.
 # es preposiciones | Depende del tiempo.
 Eso depende del clima.
 # es preposiciones | Esto depende de lo que decida el jefe.
@@ -2736,6 +3534,24 @@ Al final elegí el departamento más pequeño.
 Finalmente me decidí por el departamento más pequeño.
 Me decidí al final por el departamento más pequeño.
 Finalmente me he decidido por el piso más pequeño.
+Me decidí por el piso más pequeño al final.
+Me decidí por el apartamento más pequeño al final.
+Opté por el piso más pequeño al final.
+Me decidí por el departamento más pequeño al final.
+Me he decidido por el piso más pequeño al final.
+Elegí el piso más pequeño al final.
+Me decidí por el piso más pequeño finalmente.
+Opté por el apartamento más pequeño al final.
+Me he decidido por el apartamento más pequeño al final.
+Me he decidido por el apartamento más pequeño finalmente.
+Elegí el apartamento más pequeño al final.
+Me decidí por el apartamento más pequeño finalmente.
+Opté por el departamento más pequeño al final.
+Me he decidido por el departamento más pequeño al final.
+Me he decidido por el departamento más pequeño finalmente.
+Elegí el departamento más pequeño al final.
+Me decidí por el departamento más pequeño finalmente.
+Me he decidido por el piso más pequeño finalmente.
 # es preposiciones | Hablamos mucho rato del problema.
 Estuvimos hablando mucho rato sobre el problema.
 Hablamos largo rato sobre el problema.
@@ -2752,6 +3568,12 @@ La casa tiene tres pisos.
 Supe de este restaurante gracias a un amigo.
 # es preposiciones | No os preocupéis por mí, sé cuidarme sola perfectamente.
 No se preocupen por mí, sé cuidarme solo perfectamente.
+# es preposiciones | En la final, el equipo se enfrentará al campeón del año pasado.
+El equipo se enfrentará al campeón del año pasado en la final.
+El equipo se enfrentará con el campeón del año pasado en la final.
+# es preposiciones | Llama al fontanero antes de que la fuga inunde todo el sótano.
+Antes de que la fuga inunde todo el sótano, llama al fontanero.
+Antes de que la fuga inunde el sótano entero, llama al fontanero.
 # es relativ | La mujer que vive al lado es comadrona.
 La señora que vive al lado es matrona.
 La señora que vive al lado es partera.
@@ -3057,6 +3879,8 @@ La comisión de ética debe tomar una decisión para el viernes.
 El comité de ética debe tomar una decisión para el viernes.
 La comisión de ética tiene que decidir antes del viernes.
 La comisión de ética tiene que tomar una decisión para el viernes.
+Antes del viernes, el comité de ética debe tomar una decisión.
+Antes del viernes, la comisión de ética debe tomar una decisión.
 # es kollok | ¿Te puedo hacer una pregunta personal sobre tu adolescencia?
 ¿Puedo hacerte una pregunta personal sobre tu juventud?
 # es kollok | Después de la siesta solemos dar un paseo por el malecón.
@@ -3066,6 +3890,12 @@ Luego de la siesta normalmente damos un paseo por el malecón.
 Tras la siesta normalmente damos un paseo por el malecón.
 Luego de la siesta solemos pasear por el malecón.
 Tras la siesta solemos pasear por el malecón.
+Solemos dar un paseo por el malecón después de la siesta.
+Solemos dar una vuelta por el malecón después de la siesta.
+Solemos pasear por el malecón después de la siesta.
+Solemos dar un paseo por el malecón tras la siesta.
+Solemos dar una vuelta por el malecón tras la siesta.
+Solemos pasear por el malecón tras la siesta.
 # es kollok | Al final tenías razón: la pastelería estaba cerrada por inventario.
 Al final tuviste razón: la confitería estaba cerrada por inventario.
 # es kollok | Mi bisabuelo, que todavía cultiva su huerto, cumple noventa años el mes que viene.
@@ -3129,6 +3959,36 @@ Mi hijo, que es adolescente nunca me escucha cuando le digo que se abrigue.
 Mi hijo, que es adolescente nunca me escucha cuando le digo que se ponga ropa de abrigo.
 Mi hijo adolescente nunca me escucha cuando le digo que se ponga ropa de abrigo.
 Mi hijo, que es adolescente nunca me hace caso cuando le digo que se ponga ropa de abrigo.
+Cuando le digo que se abrigue, mi hijo adolescente nunca me hace caso.
+Cuando le pido que se abrigue, mi hijo adolescente nunca me hace caso.
+Cuando le digo que se abrigue, mi hijo adolescente jamás me hace caso.
+Cuando le digo que se abrigue bien, mi hijo adolescente nunca me hace caso.
+Cuando le digo que se abrigue, mi hijo adolescente no me hace caso nunca.
+Cuando le digo que se abrigue, mi hijo adolescente nunca me escucha.
+Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente nunca me hace caso.
+Cuando le pido que se abrigue, mi hijo adolescente jamás me hace caso.
+Cuando le pido que se abrigue bien, mi hijo adolescente jamás me hace caso.
+Cuando le pido que se abrigue bien, mi hijo adolescente jamás me escucha.
+Cuando le pido que se abrigue, mi hijo adolescente jamás me escucha.
+Cuando le pido que se ponga ropa de abrigo, mi hijo adolescente jamás me escucha.
+Cuando le pido que se ponga ropa de abrigo, mi hijo adolescente jamás me hace caso.
+Cuando le pido que se abrigue bien, mi hijo adolescente nunca me hace caso.
+Cuando le pido que se abrigue bien, mi hijo adolescente no me hace caso nunca.
+Cuando le pido que se abrigue bien, mi hijo adolescente nunca me escucha.
+Cuando le pido que se abrigue, mi hijo adolescente no me hace caso nunca.
+Cuando le pido que se ponga ropa de abrigo, mi hijo adolescente no me hace caso nunca.
+Cuando le pido que se abrigue, mi hijo adolescente nunca me escucha.
+Cuando le pido que se ponga ropa de abrigo, mi hijo adolescente nunca me escucha.
+Cuando le pido que se ponga ropa de abrigo, mi hijo adolescente nunca me hace caso.
+Cuando le digo que se abrigue bien, mi hijo adolescente jamás me hace caso.
+Cuando le digo que se abrigue bien, mi hijo adolescente jamás me escucha.
+Cuando le digo que se abrigue, mi hijo adolescente jamás me escucha.
+Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente jamás me escucha.
+Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente jamás me hace caso.
+Cuando le digo que se abrigue bien, mi hijo adolescente no me hace caso nunca.
+Cuando le digo que se abrigue bien, mi hijo adolescente nunca me escucha.
+Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente no me hace caso nunca.
+Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente nunca me escucha.
 # es kollok | Hay que tener en cuenta que el plazo de preinscripción termina el lunes.
 Hay que tener presente que el plazo de preinscripción vence el lunes.
 Hay que tomar en cuenta que el plazo de preinscripción vence el lunes.
@@ -3146,6 +4006,10 @@ Perdona, no puedo quedarme a la sobremesa, hoy voy con mucha prisa.
 # es kollok | Después de la disputa por la herencia, los dos hermanos hicieron las paces.
 Tras la disputa por la herencia, los dos hermanos se reconciliaron.
 Luego de la disputa por la herencia, los dos hermanos se reconciliaron.
+Los dos hermanos hicieron las paces después de la disputa por la herencia.
+Los dos hermanos hicieron las paces tras la disputa por la herencia.
+Los dos hermanos se reconciliaron después de la disputa por la herencia.
+Los dos hermanos se reconciliaron tras la disputa por la herencia.
 # es kollok | El zumbido de los taladros me está volviendo loco.
 El zumbido del taladro me está volviendo loca.
 El zumbido del taladro me vuelve loco.
@@ -3172,8 +4036,18 @@ Los estudiantes no atendían a la explicación del teorema.
 # es kollok | Si no reservas ahora, corres el riesgo de quedarte sin entradas para el estreno.
 Si no reservas ya, corres el riesgo de quedarte sin boletos para el estreno.
 Si no reservas ahora, te arriesgas a quedarte sin boletos para el estreno.
+Corres el riesgo de quedarte sin entradas para el estreno si no reservas ahora.
+Corres el riesgo de quedarte sin entradas para el estreno si no reservas ya.
+Corres el riesgo de quedarte sin boletos para el estreno si no reservas ahora.
+Te arriesgas a quedarte sin entradas para el estreno si no reservas ahora.
+Corres el riesgo de quedarte sin boletos para el estreno si no reservas ya.
+Te arriesgas a quedarte sin boletos para el estreno si no reservas ahora.
 # es kollok | Con este acuerdo, los dos países dan un paso decisivo hacia la paz.
 Con este acuerdo, ambos países dan un paso clave hacia la paz.
+Los dos países dan un paso decisivo hacia la paz con este acuerdo.
+Ambos países dan un paso decisivo hacia la paz con este acuerdo.
+Los dos países dan un paso clave hacia la paz con este acuerdo.
+Ambos países dan un paso clave hacia la paz con este acuerdo.
 # es kollok | Todavía no he hecho la maleta y el tren nocturno sale en una hora.
 Aún no he hecho las maletas y el tren nocturno sale en una hora.
 Aún no he empacado y el tren nocturno sale en una hora.
@@ -3201,10 +4075,21 @@ Después del robo, fuimos a la comisaría para poner una denuncia.
 Luego del robo, fuimos a la comisaría para poner una denuncia.
 Después del robo, fuimos a la comisaría a presentar una denuncia.
 Luego del robo, fuimos a la comisaría a presentar una denuncia.
+Fuimos a la comisaría a poner una denuncia tras el robo.
+Fuimos a la comisaría para poner una denuncia tras el robo.
+Fuimos a la comisaría a poner una denuncia después del robo.
+Fuimos a la comisaría a presentar una denuncia tras el robo.
+Fuimos a la comisaría para poner una denuncia después del robo.
+Fuimos a la comisaría a presentar una denuncia después del robo.
 # es kollok | Mis suegros siempre le han dado mucha importancia a la puntualidad y a la cortesía.
 Mis suegros siempre han dado gran importancia a la puntualidad y a la cortesía.
 # es kollok | Nadie se tomó en serio las advertencias de los vulcanólogos.
 Nadie tomó las advertencias de los vulcanólogos en serio.
+# es kollok | El director presentó su dimisión tras el escándalo de corrupción.
+Tras el escándalo de corrupción, el director presentó su dimisión.
+Después del escándalo de corrupción, el director presentó su dimisión.
+Tras el escándalo de corrupción, el director presentó su renuncia.
+Tras el escándalo de corrupción, el director dimitió.
 # es kollok | Mi prima dio a luz a gemelos por cesárea la semana pasada.
 La semana pasada mi prima dio a luz a mellizos por cesárea.
 La semana pasada mi prima tuvo gemelos por cesárea.
@@ -3219,6 +4104,16 @@ Luego del trabajo estoy agotada.
 Después de trabajar estoy agotada.
 Luego del trabajo estoy muerto.
 Después de trabajar estoy muerto.
+Estoy hecha polvo después del trabajo.
+Estoy agotado después del trabajo.
+Estoy agotada después del trabajo.
+Estoy muerto después del trabajo.
+Estoy hecho polvo después de trabajar.
+Estoy reventado tras el trabajo.
+Estoy hecha polvo después de trabajar.
+Estoy agotado después de trabajar.
+Estoy agotada después de trabajar.
+Estoy muerto después de trabajar.
 # es idiom | El coche costó un ojo de la cara.
 El coche me costó una fortuna.
 El carro costó una fortuna.
@@ -3239,6 +4134,14 @@ Sin lentes no veo nada.
 # es idiom | Cuando lo oí, me quedé de piedra.
 Al oírlo, me quedé helado.
 Al oírlo, me quedé helada.
+Me quedé de piedra cuando lo oí.
+Me quedé de piedra al oírlo.
+Me quedé helado cuando lo oí.
+Me quedé helada cuando lo oí.
+Me quedé helado al oírlo.
+Me quedé helada al oírlo.
+# es idiom | En algunos mercadillos te dan gato por liebre si no tienes cuidado.
+Si no tienes cuidado, en algunos mercadillos te dan gato por liebre.
 # es idiom | En el departamento lo tratan como si fuera un cero a la izquierda.
 En el departamento lo tratan como si fuese un cero a la izquierda.
 # es idiom | El árbitro hizo la vista gorda con una falta clarísima en el área.
@@ -3292,8 +4195,22 @@ Después de la mudanza, los libros aún están en las cajas de cartón.
 Los libros aún están en las cajas después de la mudanza.
 Después de la mudanza, los libros siguen estando en las cajas de cartón.
 Los libros siguen estando en las cajas después de la mudanza.
+Los libros siguen en las cajas tras la mudanza.
+Los libros siguen en las cajas de cartón después de la mudanza.
+Los libros todavía están en las cajas tras la mudanza.
+Los libros todavía están en las cajas de cartón tras la mudanza.
+Los libros todavía están en las cajas de cartón después de la mudanza.
+Los libros aún están en las cajas tras la mudanza.
+Los libros aún están en las cajas de cartón tras la mudanza.
+Los libros siguen estando en las cajas tras la mudanza.
+Los libros siguen estando en las cajas de cartón tras la mudanza.
+Los libros siguen en las cajas de cartón tras la mudanza.
+Los libros aún están en las cajas de cartón después de la mudanza.
+Los libros siguen estando en las cajas de cartón después de la mudanza.
 # es falsos | Hoy mi jefe me ha dejado salir antes.
 Hoy mi jefe me dejó salir más temprano.
+Mi jefe me ha dejado salir más temprano hoy.
+Mi jefe me dejó salir más temprano hoy.
 # es falsos | Quizás llegue más tarde porque todavía tengo que trabajar.
 Quizá llegue más tarde porque aún tengo que trabajar.
 Quizá llegue después porque aún tengo que trabajar.
@@ -3309,10 +4226,26 @@ A lo mejor llego más tarde porque aún tengo que trabajar.
 A lo mejor llego más tarde ya que todavía tengo que trabajar.
 A lo mejor llego más tarde puesto que todavía tengo que trabajar.
 Quizás llegue después porque aún tengo que trabajar.
+Ya que todavía tengo que trabajar, quizás llegue más tarde.
+Puesto que todavía tengo que trabajar, quizás llegue más tarde.
+Ya que todavía tengo que trabajar, quizá llegue más tarde.
+Puesto que todavía tengo que trabajar, quizá llegue más tarde.
+Ya que todavía tengo que trabajar, tal vez llegue más tarde.
+Puesto que todavía tengo que trabajar, tal vez llegue más tarde.
+Ya que todavía tengo que trabajar, a lo mejor llego más tarde.
+Puesto que todavía tengo que trabajar, a lo mejor llego más tarde.
 # es falsos | Mis compañeros de trabajo me regalaron una bicicleta de despedida.
 Mis compañeros me han regalado una bicicleta de despedida.
 Mis colegas me han regalado una bicicleta de despedida.
 Mis colegas de trabajo me han regalado una bicicleta de despedida.
+# es falsos | Para mi cumpleaños, mi abuela me preparó una tarta de chocolate con nata.
+Mi abuela me preparó una tarta de chocolate con nata para mi cumpleaños.
+# es falsos | El domingo desayunamos en la cama con todo servido en una bandeja.
+Desayunamos en la cama con todo servido en una bandeja el domingo.
+# es falsos | Al final de la ópera, el director de orquesta saludó al público con una profunda reverencia.
+El director de orquesta saludó al público con una profunda reverencia al final de la ópera.
+El director de orquesta saludó al público con una profunda reverencia al terminar la ópera.
+El director de orquesta saludó al público con una profunda reverencia al acabar la ópera.
 # es falsos | Mañana tengo cita con el dentista a primera hora, así que llegaré más tarde.
 Tengo cita en el dentista mañana a primera hora, así que llegaré después.
 Mañana tengo cita en el dentista a primera hora, así que llegaré después.
@@ -3323,6 +4256,10 @@ Tengo hora con el dentista mañana a primera hora, así que llegaré más tarde.
 Tengo hora en el dentista mañana a primera hora, así que llegaré más tarde.
 Mañana tengo hora con el dentista a primera hora, así que llegaré después.
 Mañana tengo hora en el dentista a primera hora, así que llegaré después.
+# es falsos | El camión bajaba la cuesta a demasiada velocidad cuando le fallaron los frenos.
+Cuando le fallaron los frenos, el camión bajaba la cuesta a demasiada velocidad.
+Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado rápido.
+Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado deprisa.
 # es falsos | Mi tía siempre me daba buenos consejos, aunque yo no quería escucharlos.
 Mi tía me daba siempre buenos consejos, a pesar de que yo no quería escucharlos.
 # es falsos | Tras tres años de pérdidas, la fábrica tuvo que declararse en quiebra.

@@ -187,7 +187,8 @@ test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimm
   // Stand vor 24.131.0 nachgestellt: „más temprano“ nur zusammen mit tomado
   // (alts ist ein Getter auf eine feste Liste: in der Liste selbst ändern, danach zurück)
   const alts = ZUG.alts, saved = alts.slice();
-  alts.splice(0, alts.length, ...saved.filter(x => !/más temprano, \S+ (cogido|pillado)/.test(x)));
+  // (dazu ohne die späteren Fassungen mit „más pronto“, agarrado und alcanzado, 24.131.2)
+  alts.splice(0, alts.length, ...saved.filter(x => !/más temprano, \S+ (cogido|pillado)|más pronto|agarrado|alcanzado/.test(x)));
   let a;
   try { a = answer(ZUG, 'free', 'Si me hubiera levantado más temprano habría cogido el tren'); } finally { alts.splice(0, alts.length, ...saved); }
   assert.equal(a.result, 'bad');
@@ -241,4 +242,46 @@ test('Screenshots vom 9.12.: was falsch bleibt, streicht nur den Fehler an und s
   assert.equal(answer(WITWE, 'free', 'Se quedó viuda con las treinta').result, 'bad');
   // gått upp geht mit kraftigt, nicht mit starkt
   assert.equal(answer(PREISE, 'free', 'Priserna har gått upp starkt').result, 'bad');
+});
+
+const AUSFLUG = item('es', 'Auch wenn es morgen regnet, machen wir den Ausflug.');
+
+test('Screenshots vom 10.12.: „con treinta“, „iremos a la excursión“ und „habría agarrado el tren“ gelten', () => {
+  const ok = (it, v) => assert.equal(answer(it, 'free', v).result, 'ok', v);
+  // die Antworten aus den Screenshots
+  ok(WITWE, 'Se quedó viuda con treinta');
+  ok(AUSFLUG, 'Aunque llueva mañana iremos a la excursión');
+  ok(ZUG, 'Si me hubiera levantado más temprano habría agarrado el tren');
+  // Verwandtes: a los treinta ohne años, enviudar, quedar ohne se; haremos und hacemos la excursión, umgestellt, incluso si
+  // mit Indikativ; alcanzar, más pronto, hubiese
+  ok(WITWE, 'Se quedó viuda a los treinta.');
+  ok(WITWE, 'Enviudó a los treinta años.');
+  ok(WITWE, 'Quedó viuda a los treinta años.');
+  ok(AUSFLUG, 'Aunque llueva mañana, haremos la excursión.');
+  ok(AUSFLUG, 'Hacemos la excursión aunque llueva mañana.');
+  ok(AUSFLUG, 'Aunque mañana llueva, iremos de excursión.');
+  ok(AUSFLUG, 'Incluso si llueve mañana, haremos la excursión.');
+  ok(ZUG, 'Si me hubiera levantado antes, habría alcanzado el tren.');
+  ok(ZUG, 'Si me hubiese levantado más pronto, hubiera agarrado el tren.');
+  // Die Erklärung nennt agarrar und alcanzar
+  assert.match(text(answer(ZUG, 'free', 'Si me hubiera levantado antes, habría perdido el tren').fb), /agarrar oder tomar; alcanzar überall/);
+});
+
+test('Screenshots vom 10.12.: was falsch bleibt', () => {
+  const bad = (it, v) => assert.equal(answer(it, 'free', v).result, 'bad', v);
+  // aunque mit Indikativ ist „obwohl es regnet“, si nie mit Subjuntivo Präsens, si nie mit Konditional
+  bad(AUSFLUG, 'Aunque llueve mañana, haremos la excursión.');
+  bad(AUSFLUG, 'Incluso si llueva mañana, haremos la excursión.');
+  bad(ZUG, 'Si me habría levantado antes, habría agarrado el tren.');
+  bad(WITWE, 'Se quedó viuda con las treinta');
+});
+
+test('Screenshot vom 10.12.: „se rio“ nach der Ortografía von 2010, auch im Wörterbuch', () => {
+  const v = app.get('VERB_ES').find(x => x[3].startsWith('Er hat mir nicht nur nicht geholfen'));
+  assert.equal(v[0], 'No solo no me ayudó, ___ se rio de mí.');
+  // Kein Generator und kein Satz zeigt mehr die alte Schreibung einsilbiger Formen
+  const old = /(^|[^\p{L}])(rió|rié|guión|crió|fió|lió|frió|guió|huí)(?![\p{L}])/u;
+  assert.equal(app.get('VERB_ES').filter(x => old.test(x[0])).map(x => x[0]).join(' / '), '');
+  assert.equal(['sv', 'es'].flatMap(l => app.get('BANK')[l]).filter(i => old.test(i.target)).map(i => i.target).join(' / '), '');
+  assert.match(run(`lookupWord('es', 'rio').de`), /lachen/);
 });

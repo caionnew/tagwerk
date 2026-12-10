@@ -140,3 +140,13 @@ test('Fortschritt: „Jahr für Jahr“ erst ab dem zweiten Jahr, „Wann du üb
   assert.ok(p.indexOf('Lernminuten') < p.indexOf('Wann du übst'));
   assert.match(text(p), /Am häufigsten zwischen 7 und 9 Uhr, letzte 60 Tage\./);
 });
+
+test('Sprachen überall in derselben Reihenfolge: Umschalter auf Heute wie die Reiter in Fortschritt (Schwedisch, Spanisch)', () => {
+  const d = base(); d.log[ds(0)] = { sv:{ n:10, secs:300 }, es:{ n:10, secs:300 } };
+  setDB(d);
+  const order = html => [...html.matchAll(/data-(?:l|t)="(sv|es)"/g)].map(m => m[1]).filter((l, i, a) => a.indexOf(l) === i);
+  assert.deepEqual(order(run('langSeg()')), ['sv', 'es']);
+  run(`S.ptab = 'all'`);
+  const prog = run('viewProgress()');
+  assert.deepEqual(order(prog.slice(prog.indexOf('ptabs'))), ['sv', 'es']);
+});

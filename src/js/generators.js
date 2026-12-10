@@ -453,7 +453,7 @@ const VERB_ES = [
   ['No iré ___ me lo pidas tú.', 'a no ser que', ['a no ser que', 'puesto que', 'así que'], 'Ich gehe nicht hin, es sei denn, du bittest mich darum.', 'a no ser que = es sei denn; immer mit Subjuntivo.'],
   ['___ estás aquí, ayúdame con esto.', 'Ya que', ['Ya que', 'Aunque', 'Para que'], 'Wo du schon hier bist, hilf mir dabei.', 'ya que = da ja, wo schon (bekannter Grund).'],
   ['___ de que estaba cansado, siguió trabajando.', 'A pesar', ['A pesar', 'En vez', 'Antes'], 'Obwohl er müde war, arbeitete er weiter.', 'a pesar de que = obwohl.'],
-  ['No solo no me ayudó, ___ se rió de mí.', 'sino que', ['sino que', 'pero', 'sin embargo'], 'Er hat mir nicht nur nicht geholfen, sondern mich sogar ausgelacht.', 'Vor einem konjugierten Verb heißt „sondern“ sino que.'],
+  ['No solo no me ayudó, ___ se rio de mí.', 'sino que', ['sino que', 'pero', 'sin embargo'], 'Er hat mir nicht nur nicht geholfen, sondern mich sogar ausgelacht.', 'Vor einem konjugierten Verb heißt „sondern“ sino que.'],
   ['Hacía mucho calor, ___ nos quedamos en casa.', 'así que', ['así que', 'aunque', 'para que'], 'Es war sehr heiß, also blieben wir zu Hause.', 'así que = also, deshalb (Folge).'],
   ['Mi hermano es muy ordenado, ___ yo soy un desastre.', 'mientras que', ['mientras que', 'ya que', 'así que'], 'Mein Bruder ist sehr ordentlich, während ich ein Chaot bin.', 'mientras que = während (Gegensatz).'],
   ['___ a la economía, el informe es optimista.', 'En cuanto', ['En cuanto', 'A pesar', 'Por lo tanto'], 'Was die Wirtschaft betrifft, ist der Bericht optimistisch.', 'en cuanto a = was … betrifft.'],

@@ -2,6 +2,19 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.131.2
+**Screenshots vom 10.12.: Drei richtige Antworten gelten jetzt, ein Mustersatz folgt der Ortografía von 2010. Die Sprachen stehen auf „Heute“ in derselben Reihenfolge wie in „Fortschritt“. Dazu eine Analyse deiner Fehlerquote mit Vorschlägen (IDEEN.md).**
+- **Auch richtig:**
+  - „Se quedó viuda con treinta“: Das Alter geht mit a los treinta und con treinta, mit und ohne años, auch „a sus treinta años“; dazu „Quedó viuda …“ ohne se und „Enviudó …“. Die Erklärung nennt enviudar und beide Altersangaben. „con las treinta“ bleibt falsch.
+  - „Aunque llueva mañana iremos a la excursión“: Für „machen wir den Ausflug“ gelten jetzt neun Hauptsätze (saldremos, iremos de excursión, iremos a la excursión, haremos und hacemos la excursión, vamos a hacer la excursión, vamos und nos vamos de excursión, salimos de excursión), jeder mit sechs Nebensätzen (aunque llueva mañana, aunque mañana llueva, a pesar de que, incluso si llueve, je in beiden Wortstellungen), vorn und hinten: alle 107 Fassungen einzeln, weil die Kombinationen umgestellte Sätze nicht verbinden. „Aunque llueve mañana“ (obwohl es regnet) und „incluso si llueva“ bleiben falsch.
+  - „Si me hubiera levantado más temprano habría agarrado el tren“: agarrar (Lateinamerika) und alcanzar (rechtzeitig erreichen, überall) neben coger, pillar und tomar, mit antes, más temprano und más pronto (Spanien), habría und hubiera. Die Erklärung nennt sie; „si me habría“ bleibt falsch.
+- **Zu Recht falsch, aber Mustersatz falsch geschrieben:** „No solo no me ayudó, sino que se rio de mí“: rio ist einsilbig und hat nach der Ortografía von 2010 keinen Akzent (vorher „rió“). Die App schrieb sonst schon so (rio, crie); jetzt auch dieser Satz in „Konnektoren“ und das Wörterbuch.
+- **Sprachen in einer Reihenfolge:** Der Umschalter auf „Heute“ zeigte Español vor Svenska, „Fortschritt“ mit Reitern, Sprachen und Kalender Schwedisch vor Spanisch. Jetzt überall Schwedisch zuerst.
+- **Analyse der Fehlerquote (IDEEN.md, Fahrplan):** mit deinem Backup vom 10.12. gerechnet, Befund und elf bewertete Vorschläge, darunter falsche Wertungen nachträglich korrigieren (A), „Prüfen lassen“ (A−), die erste freie Übersetzung nach höchstens drei Tagen (A−) und die Stufe neuer Sätze je Thema nach deinem ersten Kontakt (A−). Noch nichts davon umgesetzt.
+- Neue Alternativen: 123 (davon 103 für den Ausflug), erzeugte Fassungen: 50 neue, alle gelesen; `tools/gleichwertig.js` für die drei Themen, übernommen „a pesar de que“ hinten. Wörterbuch: enviudar (Formen gelesen), agarrar und alcanzar mit „den Zug erwischen“.
+- **Tests:** die Antworten aus den Screenshots und Verwandtes, was falsch bleibt, „se rio“ und keine alte Schreibung einsilbiger Formen in Sätzen und Konnektoren, dieselbe Reihenfolge der Sprachen auf „Heute“ und in „Fortschritt“.
+- Doku: IDEEN.md.
+
 ## 24.131.1
 **Screenshots vom 9.12.: Zwei richtige Antworten gelten jetzt, bei zwei weiteren wird nur noch der echte Fehler angestrichen. Drei Korrekturen waren richtig; eine Erklärung nennt jetzt die Zeitform.**
 - **Auch richtig:**

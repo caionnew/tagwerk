@@ -1605,14 +1605,36 @@ En tu lugar no lo hubiese dicho.
 Si me hubiese levantado antes, hubiera cogido el tren.
 Si me hubiese levantado antes, habría tomado el tren.
 Si me hubiese levantado más temprano, habría tomado el tren.
+Si me hubiese levantado más pronto, habría tomado el tren.
 Si me hubiese levantado antes, hubiera tomado el tren.
 Si me hubiese levantado más temprano, habría cogido el tren.
 Si me hubiese levantado más temprano, habría pillado el tren.
+Si me hubiese levantado más temprano, habría agarrado el tren.
+Si me hubiese levantado más temprano, habría alcanzado el tren.
 Si me hubiese levantado antes, habría pillado el tren.
+Si me hubiese levantado más pronto, habría pillado el tren.
 Si me hubiese levantado antes, hubiera pillado el tren.
 Si me hubiese levantado más temprano, hubiera cogido el tren.
 Si me hubiese levantado más temprano, hubiera tomado el tren.
 Si me hubiese levantado más temprano, hubiera pillado el tren.
+Si me hubiese levantado antes, habría agarrado el tren.
+Si me hubiese levantado más pronto, habría agarrado el tren.
+Si me hubiese levantado antes, hubiera agarrado el tren.
+Si me hubiese levantado más temprano, hubiera agarrado el tren.
+Si me hubiese levantado antes, habría alcanzado el tren.
+Si me hubiese levantado más pronto, habría alcanzado el tren.
+Si me hubiese levantado antes, hubiera alcanzado el tren.
+Si me hubiese levantado más temprano, hubiera alcanzado el tren.
+Si me hubiese levantado más pronto, habría cogido el tren.
+Si me hubiese levantado más pronto, hubiera cogido el tren.
+Si me hubiese levantado más pronto, hubiera tomado el tren.
+Si me hubiese levantado más pronto, hubiera pillado el tren.
+Si me hubiese levantado más pronto, hubiera agarrado el tren.
+Si me hubiese levantado más pronto, hubiera alcanzado el tren.
+Si me hubiera levantado más pronto, habría tomado el tren.
+Si me hubiera levantado más pronto, habría pillado el tren.
+Si me hubiera levantado más pronto, habría agarrado el tren.
+Si me hubiera levantado más pronto, habría alcanzado el tren.
 Si me hubiera levantado antes, hubiese cogido el tren.
 Si me hubiese levantado antes, hubiese cogido el tren.
 Si me hubiera levantado antes, hubiese tomado el tren.
@@ -1625,6 +1647,24 @@ Si me hubiera levantado más temprano, hubiese tomado el tren.
 Si me hubiese levantado más temprano, hubiese tomado el tren.
 Si me hubiera levantado más temprano, hubiese pillado el tren.
 Si me hubiese levantado más temprano, hubiese pillado el tren.
+Si me hubiera levantado antes, hubiese agarrado el tren.
+Si me hubiese levantado antes, hubiese agarrado el tren.
+Si me hubiera levantado más temprano, hubiese agarrado el tren.
+Si me hubiese levantado más temprano, hubiese agarrado el tren.
+Si me hubiera levantado antes, hubiese alcanzado el tren.
+Si me hubiese levantado antes, hubiese alcanzado el tren.
+Si me hubiera levantado más temprano, hubiese alcanzado el tren.
+Si me hubiese levantado más temprano, hubiese alcanzado el tren.
+Si me hubiera levantado más pronto, hubiese cogido el tren.
+Si me hubiese levantado más pronto, hubiese cogido el tren.
+Si me hubiera levantado más pronto, hubiese tomado el tren.
+Si me hubiese levantado más pronto, hubiese tomado el tren.
+Si me hubiera levantado más pronto, hubiese pillado el tren.
+Si me hubiese levantado más pronto, hubiese pillado el tren.
+Si me hubiera levantado más pronto, hubiese agarrado el tren.
+Si me hubiese levantado más pronto, hubiese agarrado el tren.
+Si me hubiera levantado más pronto, hubiese alcanzado el tren.
+Si me hubiese levantado más pronto, hubiese alcanzado el tren.
 # es condicional | Dijo que nos ayudaría.
 Nos dijo que nos iba a ayudar.
 # es condicional | Nunca me lo habría imaginado.
@@ -2333,6 +2373,17 @@ De pronto el cielo se oscureció totalmente.
 Mi abuela se enfermó el último invierno.
 Mi abuela se puso mala el último invierno.
 Mi abuela enfermó el último invierno.
+# es cambio | Se quedó viuda a los treinta años.
+Quedó viuda con treinta.
+Quedó viuda con treinta años.
+Se quedó viuda a sus treinta.
+Quedó viuda a sus treinta.
+Enviudó a sus treinta.
+Quedó viuda a los treinta.
+Enviudó a los treinta.
+Enviudó con treinta.
+Quedó viuda a sus treinta años.
+Enviudó a sus treinta años.
 # es cambio | La ciudad se ha convertido en un destino muy popular.
 La ciudad se convirtió en un destino turístico muy popular.
 # es cambio | Al oír la noticia se puso pálida.

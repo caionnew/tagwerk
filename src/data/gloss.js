@@ -4294,6 +4294,7 @@ surgió|surgir|aufkommen, entstehen (Indefinido)
 vegetariano||Vegetarier; vegetarisch
 viudo||Witwer; quedarse viudo = Witwer werden
 viuda|viudo|Witwe
+enviudar|enviudar|Witwe oder Witwer werden
 voces|voz|Stimmen (Plural)
 abusiva|abusivo|missbräuchlich, unfair (Klausel)
 aceptó|aceptar|nahm an (Indefinido)
@@ -4476,7 +4477,7 @@ ayúdame|ayudar|hilf mir (Imperativ)
 pesar|pesar|wiegen; a pesar de = trotz
 siguió|seguir|weitermachen, folgen (Indefinido, er/sie)
 trabajando|trabajar|arbeitend (Gerundium)
-rió|reír|lachen (Indefinido, er/sie); reírse de = auslachen
+rio|reír|lachen (Indefinido, er/sie); reírse de = auslachen
 calor|calor|die Hitze, die Wärme
 ordenado|ordenado|ordentlich
 desastre|desastre|die Katastrophe; umgangssprachlich: der Chaot
@@ -5581,7 +5582,7 @@ maíz|maíz|Mais
 coger|coger|nehmen (Spanien); in Teilen Lateinamerikas derb für Sex
 cogemos|coger|wir nehmen (Spanien)
 taxi|taxi|Taxi
-agarrar|agarrar|nehmen, greifen, packen
+agarrar|agarrar|nehmen, greifen, packen; in Lateinamerika auch: (Zug, Bus) nehmen, erwischen
 cena|cena|Abendessen; auch: isst zu Abend (cenar)
 ceuta|Ceuta|Ceuta, spanische Stadt in Nordafrika
 melilla|Melilla|Melilla, spanische Stadt in Nordafrika
@@ -7465,7 +7466,7 @@ catedrático||Professor (Lehrstuhlinhaber); catedrática = Professorin
 inteligencia||Intelligenz; inteligencia artificial = künstliche Intelligenz
 artificial||künstlich
 impartir||erteilen, halten (Unterricht, Vortrag)
-alcanzar||erreichen
+alcanzar||erreichen; alcanzar el tren = den Zug noch erwischen
 lastimar||verletzen, wehtun (Lateinamerika)
 asturias|Asturias|Asturien (Region im Norden Spaniens)
 provecho||Nutzen; sacar provecho de = profitieren von; ¡buen provecho! = guten Appetit

@@ -60,16 +60,17 @@ test('Legenden: „Schätzung“ als Begriff, kein ≈; Übungsart mit demselben
   run(`S.errTab = null`);
 });
 
-test('Behalten deutlich über Plan: unter „Fortgeschritten“ längeres Tagwerk, sonst erst schwerere Sätze', () => {
+test('Behalten deutlich über Plan: auf jedem Niveau längeres Tagwerk; schwerere Sätze bringt die Leiter je Thema', () => {
   run(`(() => { DB = freshDB(); const t = today(); DB.log = { [t]: { sv: { n: 50, a: 50, ok: 49, secs: 900, rev: 45, revOk: 44, fresh: 5 } } };
     DB.st = {}; BANK.sv.slice(0, 5).forEach(i => { DB.st[i.id] = { ok: 1, bad: 0, alts: [], s: 2, d: 5, ivl: 2, last: t, due: addDays(t, 2), reps: 1 }; });
     S.view = 'progress'; S.ptab = 'sv'; S.lang = 'sv'; })()`);
-  run(`DB.settings.niveau = 'mittel'`);
-  let html = run('viewProgress()');
-  assert.match(html, /Das Niveau <button[^>]*data-a="settings"[^>]*>„Fortgeschritten“<\/button> bringt längere und schwerere/);
-  run(`DB.settings.niveau = 'fort'`);
-  html = run('viewProgress()');
-  assert.match(html, /Ein längeres Tagwerk würde dich nicht überfordern/);
+  // Seit 24.135.0 nicht mehr „Das Niveau „Fortgeschritten“ bringt schwerere“: Ein Wechsel lässt jedes Thema auf seiner Stufe
+  for (const niv of ['grund', 'mittel', 'fort']) {
+    run(`DB.settings.niveau = '${niv}'`);
+    const html = run('viewProgress()');
+    assert.match(html, /Ein längeres Tagwerk würde dich nicht überfordern\. Schwerere Sätze kommen je Thema von selbst\./, niv);
+    assert.doesNotMatch(html, /bringt längere und schwerere/);
+  }
 });
 
 test('Themenliste: Schätzung aus dem Fehlermodell, Streifen mit Bereich, Achse, Reihenfolge nach Schätzung', () => {
@@ -199,6 +200,11 @@ test('Behalten: „deutlich darüber/darunter“ nur, wenn es mit 95 % stimmt; 1
   assert.match(view(7, 10), /Du liegst deutlich darunter\./, '7 von 10 liegen weit genug unter 90 %: P(darunter) 97 %');
   assert.match(view(30, 50), /Du liegst deutlich darunter\./);
   assert.match(view(45, 50), /Du liegst im Plan\./);
+  // Seit 24.135.0: Zwischen 80 und 95 % urteilt die Sicherheit, nicht die Grenze (Schwedisch am 10.12.: 81 % aus 368 hieß „im Plan“)
+  const sv81 = view(298, 368);
+  assert.match(sv81, /Du liegst darunter\. Am Umfang des Tagwerks liegt das kaum/);
+  assert.doesNotMatch(sv81, /im Plan|kürzeres Tagwerk|deutlich/);
+  assert.match(view(88, 93), /Du liegst im Plan\./, '95 % aus 93: sicher nicht darunter, aber nicht deutlich darüber');
 });
 
 test('Erzeugte Themen: keine zweite Quote „zuletzt richtig“ in der Themenliste und im Themenblatt; Genus-Fallen bleiben', () => {
@@ -361,6 +367,6 @@ test('Erklärung „Schätzung“: klar über Schnitt (90/60), Pfeile, Unterschi
   assert.doesNotMatch(all, /Fehlerquelle/);
   run(`DB = freshDB(); DB.settings.niveau = 'fort'; S.view = 'settings'`);
   const st = text(run('viewSettings()'));
-  assert.match(st, /Lange und anspruchsvolle Sätze zuerst\./);
+  assert.match(st, /bei „Fortgeschritten“ auf B2; dort stehen auch die Aufgaben in der Sprache selbst\./);
   assert.doesNotMatch(st, /Einfache nur in Themen|FSRS|Gilt ab dem nächsten Tagwerk/);
 });

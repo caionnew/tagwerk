@@ -730,7 +730,7 @@ function giveUp(){
 // wie sie waren. Ältere Fehler fallen nach 30 Tagen heraus (pruneHist): Was davor lag, geht in h0 ein, ohne Fehler im Fenster
 // entfällt beides. So wächst der Speicher nicht mit der Zeit (etwa 30 KB bei täglichem Üben in zwei Sprachen).
 const HIST_DAYS = 30;
-const HIST_KEYS = ['s', 'd', 'last', 'ivl', 'due', 'reps', 'ok', 'bad', 'lapses', 'fp'];
+const HIST_KEYS = ['s', 'd', 'last', 'ivl', 'due', 'reps', 'ok', 'bad', 'lapses', 'fp', 'rw'];
 const histSnap = st => Object.fromEntries(HIST_KEYS.filter(k => st[k] != null).map(k => [k, st[k]]));
 function replayHist(st, h){
   const z = Object.assign({ reps:0, ok:0, bad:0, lapses:0 }, st.h0), fa = freeAfter(st);
@@ -739,8 +739,8 @@ function replayHist(st, h){
     const good = e.g > 1, r = FSRS.review(card, e.g, e.d, true), r0 = z.reps;
     card = { s:r.s, d:r.d, last:r.last }; z.ivl = r.ivl; z.due = r.due;
     z.reps = r0 + (good ? 1 : 0);
-    if (good && e.t !== 'f' && r0 < fa && z.reps >= fa) { z.ivl = 1; z.due = addDays(e.d, 1); z.fp = 1; }
-    if (e.t === 'f') delete z.fp;
+    if (good && e.t !== 'f' && r0 < fa && z.reps >= fa) { z.ivl = 1; z.due = addDays(e.d, 1); if (!z.rw) z.fp = 1; }
+    if (e.t === 'f') { delete z.fp; delete z.rw; }
     if (good) z.ok++; else { z.bad++; if (e.l) z.lapses++; }
   }
   return Object.assign(z, card);
@@ -894,8 +894,9 @@ function next(){
         const st = Object.assign(prev, FSRS.review(prev, g, today()));
         st.reps = (st.reps || 0) + (good ? 1 : 0);
         // Letzte Lücke geschafft: Die erste freie Übersetzung kommt morgen (freeAfter, part_head.js), markiert für noteFirstFree
-        if (good && ex.type !== 'free' && prevReps < fa && st.reps >= fa) { st.ivl = 1; st.due = addDays(today(), 1); st.fp = 1; }
-        if (ex.type === 'free') delete st.fp;
+        // Nach dem Ruhen (st.rw) ist der nächste freie Versuch nicht der erste: nicht als solcher markieren (noteFirstFree)
+        if (good && ex.type !== 'free' && prevReps < fa && st.reps >= fa) { st.ivl = 1; st.due = addDays(today(), 1); if (!st.rw) st.fp = 1; }
+        if (ex.type === 'free') { delete st.fp; delete st.rw; }
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
         if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}));
@@ -940,6 +941,8 @@ function finishRun(){
   persistWay(); S.mileAll = false; S.topicsAll = false; S.topicOpen = null;
   if (r.kind === 'daily') r.month = monthCard();
   if (r.miles.length) buzz('mile');
+  // Ruhen und Vorschlag zum Niveau nach dem Stand der Leiter (seit 24.135.0)
+  syncRest(r.lang); noteNiv(r.lang);
   save(); S.view = 'runDone'; render(); window.scrollTo(0, 0);
 }
 // Sätze, deren Abstand in dieser Runde die Schwelle überschritten hat; der mit den meisten Fehlern zuerst

@@ -384,7 +384,7 @@ function parseBackup(text){
   } catch (e) { return null; }
 }
 // Ein Backup aus einer älteren Version: gespeicherte falsche Antworten gleich gegen die Alternativen dieser Version prüfen
-function applyBackup(d){ adoptDB(d); buildBank(); rejudgeStored(true); flushSave(); runsFromDB(); }
+function applyBackup(d){ adoptDB(d); buildBank(); rejudgeStored(true); syncRestAll(); flushSave(); runsFromDB(); }
 // Nach Einspielen oder Rückgängig: Ein offenes Tagwerk kommt aus dem neuen Stand, nicht aus dem Arbeitsspeicher von vorher
 // (sonst ginge „Fortsetzen“ ins alte Tagwerk, und das nächste Speichern schriebe es über das eingespielte).
 // Nach Einspielen oder Rückgängig: offene Runden aus dem neuen Stand und die Sprache des Tages wie beim Start
@@ -581,17 +581,17 @@ function dayLang(){
 }
 function dueItems(lang){
   const t = today();
-  return BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= t; }).sort((a, b) => stOf(a.id).due.localeCompare(stOf(b.id).due));
+  return BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && s.due <= t; }).sort((a, b) => stOf(a.id).due.localeCompare(stOf(b.id).due));
 }
 // Leiter je Thema (seit 24.133.0): Auf welcher Stufe neue Sätze eines Themas kommen. Vier Sprossen: A2, B1 und B2 mit je zwei
 // Lücken, oben B2 mit nur einer Lücke und danach frei. Gezählt wird nur der erste Kontakt mit einem Satz auf der Stufe der Sprosse
 // (stairStep, gewertet wie das Thema): ein Fehler eine Sprosse tiefer, drei Treffer in Folge eine höher. Diese Staircase-Regel
 // (Levitt 1971) pendelt sich bei p³ = ½ ein, also bei etwa 79 % beim ersten Mal richtig (docs/RESEARCH.md). Gespeichert wird je
-// Thema der Abstand o zur Start-Sprosse des Niveaus und die Treffer in Folge k (DB.stair); so verschiebt ein anderes Niveau alle
-// Themen mit. Ohne Eintrag beginnen bei „Fortgeschritten“ Themen klar über Schnitt eine Sprosse tiefer, wie bis 24.132 die
+// Thema der Abstand o zur Start-Sprosse des Niveaus und die Treffer in Folge k (DB.stair). Ein Wechsel des Niveaus (setNiveau, seit
+// 24.135.0) rechnet o um, sodass jedes Thema auf seiner Sprosse bleibt; bis 24.134 verschob er alle Themen mit. Ohne Eintrag beginnen bei „Fortgeschritten“ Themen klar über Schnitt eine Sprosse tiefer, wie bis 24.132 die
 // Grundlagensätze dort. Bis 24.132: Fortgeschritten B2 und B1 zuerst, A2 nur in Themen klar über Schnitt (weakTraps, levelOrder).
 const RUNGS = [{ lvl:1, cloze:2 }, { lvl:2, cloze:2 }, { lvl:3, cloze:2 }, { lvl:3, cloze:1 }], RUNG_TOP = RUNGS.length - 1, STAIR_UP = 3;
-const rungStart = () => ({ grund:0, mittel:1, fort:2 })[DB.settings.niveau || 'mittel'] ?? 1;
+const rungStart = lang => ({ grund:0, mittel:1, fort:2 })[niveau(lang)] ?? 1;
 const itemLvl = i => (i.own || i.tat ? 2 : i.lvl || 1);
 const LVL_LABEL = { 1:'A2', 2:'B1', 3:'B2' };
 // Stufen, die ein Thema an neuen Sätzen noch hat; fehlt die Stufe einer Sprosse, gilt die nächste vorhandene, bei gleichem Abstand
@@ -604,7 +604,7 @@ function topicLvls(lang){
 const nearestLvl = (have, want) => (!have || !have.size ? want : [...have].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || a - b)[0]);
 // Sprosse und Stufe je Thema einer Sprache, auf einmal (clearSet nur einmal je Aufruf)
 function stairFor(lang){
-  const base = rungStart(), T = (DB.stair && DB.stair[lang]) || {}, have = topicLvls(lang), out = {};
+  const base = rungStart(lang), T = (DB.stair && DB.stair[lang]) || {}, have = topicLvls(lang), out = {};
   const clear = base === 2 && typeof topicModel === 'function' ? clearSet(lang) : new Set();
   TRAPS[lang].forEach(t => {
     const x = T[t.id], o = x ? x.o : clear.has(t.id) ? -1 : 0, r = Math.min(RUNG_TOP, Math.max(0, base + o));
@@ -617,7 +617,7 @@ function stairStep(lang, item, ok){
   const x0 = stairFor(lang)[item.trap];
   // Ein Satz einer anderen Stufe (auf der Sprosse war keiner mehr übrig) sagt nichts über die Sprosse
   if (!x0 || itemLvl(item) !== x0.lvl) return;
-  const r = x0.r, base = rungStart(), L = DB.stair = DB.stair && typeof DB.stair === 'object' ? DB.stair : {}, T = L[lang] = L[lang] || {};
+  const r = x0.r, base = rungStart(lang), L = DB.stair = DB.stair && typeof DB.stair === 'object' ? DB.stair : {}, T = L[lang] = L[lang] || {};
   const x = T[item.trap] = T[item.trap] || { o:r - base, k:0 };
   if (!ok) { x.o = r - base - (r > 0 ? 1 : 0); x.k = 0; }
   else if (++x.k >= STAIR_UP) { x.o = r - base + (r < RUNG_TOP ? 1 : 0); x.k = 0; }
@@ -627,6 +627,75 @@ const freeAfter = st => (st && st.c) || FREE_AFTER;
 function topRungFor(lang, id){
   const it = itemById(id), x = it && !it.own && !it.tat && it.trap ? stairFor(lang)[it.trap] : null;
   return !!(x && x.r === RUNG_TOP && itemLvl(it) === x.lvl);
+}
+// Ruhen (seit 24.135.0): Ein Satz über dem Stand seines Themas, der bei Wiederholungen mindestens zweimal nicht saß und noch nicht
+// gefestigt ist (wie hardSentences), kommt nicht mehr dran, solange neue Sätze des Themas auf einer tieferen Stufe kommen (die
+// Stufe, die stairFor nennt: hat ein Thema auf der Sprosse keine Sätze mehr, die nächste vorhandene). Er wartet (st.rest: seit
+// wann), bis neue Sätze wieder auf seiner Stufe oder darüber kommen, oder bis das Thema keine neuen Sätze mehr hat (dann kann
+// die Leiter nicht steigen). Danach beginnt er neu mit Lücken (reps 0; st.rw, damit sein erster freier Versuch nicht als erster zählt)
+// und ist am selben Tag fällig. Sonst füllen gerade die Sätze über dem eigenen Stand die Wiederholungen: Der Rückstand nimmt dann
+// die neuen Sätze weg, und ohne neue Sätze bleibt die Leiter stehen. Nur Sätze der Satzbank; eigene und Tatoeba-Sätze haben keine Stufe.
+const restOk = (it, st, sx, fresh) => !!(it && st && !it.own && !it.tat && it.trap && sx && fresh && (st.lapses || 0) >= 2 && (st.ivl || 0) < MATURE && itemLvl(it) > sx.lvl);
+function syncRest(lang){
+  const sx = stairFor(lang), fresh = new Set(), t = today(); let n = 0, w = 0;
+  BANK[lang].forEach(i => { if (!i.own && !i.tat && i.trap && !stOf(i.id)) fresh.add(i.trap); });
+  BANK[lang].forEach(i => {
+    const st = stOf(i.id); if (!st) return;
+    const on = restOk(i, st, sx[i.trap], fresh.has(i.trap));
+    if (on && !st.rest) { st.rest = t; n++; }
+    else if (!on && st.rest) {
+      delete st.rest; w++;
+      if ((st.lapses || 0) >= 2 && (st.ivl || 0) < MATURE) { st.reps = 0; st.rw = 1; st.due = t; delete st.c; delete st.fp; delete st.h; delete st.h0; }
+    }
+  });
+  return { n, w };
+}
+const syncRestAll = () => ['sv', 'es'].reduce((a, l) => { const x = syncRest(l); return { n:a.n + x.n, w:a.w + x.w }; }, { n:0, w:0 });
+const restCount = (lang, trap) => BANK[lang].filter(i => (!trap || i.trap === trap) && stOf(i.id) && stOf(i.id).rest).length;
+// Niveau wechseln (seit 24.135.0, je Sprache): Jedes Thema bleibt auf seiner Sprosse, das Niveau setzt nur den Start für Themen ohne
+// Eintrag in der Leiter und bestimmt, wie viel der Aufgabe in der Zielsprache steht. Verschöbe der Wechsel alle Themen mit, senkte
+// der Vorschlag unten doppelt: Er kommt erst, wenn die Leiter schon tiefer steht. Beim ersten Wechsel bekommt die andere Sprache das
+// bisher gemeinsame Niveau fest, damit sie bleibt, wie sie war.
+function setNiveau(lang, v){
+  if (!NIVS.includes(v) || niveau(lang) === v) return false;
+  const before = stairFor(lang), m = DB.settings.nivL = DB.settings.nivL && typeof DB.settings.nivL === 'object' ? DB.settings.nivL : {};
+  ['sv', 'es'].forEach(l => { if (!NIVS.includes(m[l])) m[l] = niveau(l); });
+  m[lang] = v;
+  const T = DB.stair && DB.stair[lang], base = rungStart(lang);
+  if (T) Object.keys(T).forEach(k => { if (before[k]) T[k].o = before[k].r - base; });
+  if (DB.nivS && DB.nivS[lang]) DB.nivS[lang] = { d:0, n:0, no:DB.nivS[lang].no };
+  syncRest(lang);
+  return true;
+}
+// Vorschlag zum Niveau (seit 24.135.0): Steht die Leiter einer Sprache im Mittel über ihre Themen deutlich unter oder über der
+// Start-Sprosse, an 14 Übungstagen in Folge, schlägt „Heute“ das Niveau darunter oder darüber vor. Grenzen aus einer Simulation
+// (17 Themen, 120 Tage, docs/RESEARCH.md): Fortgeschritten senken ab −1 (passt: 0 % Fehlalarm, B2 zur Hälfte falsch: immer, im
+// Median nach 24 bis 37 Tagen); Mittel senken ab −0,5, heben ab +0,75; Grundlagen heben ab +1. Unten stößt die Leiter bei
+// „Mittel“ nach einer Sprosse an, darum die engere Grenze. Nach „Nein“ vier Wochen Ruhe.
+const NIV_RULE = { grund:{ up:1 }, mittel:{ down:-0.5, up:0.75 }, fort:{ down:-1 } }, NIV_DAYS = 14, NIV_PAUSE = 28;
+function nivStand(lang){
+  const sx = stairFor(lang), base = rungStart(lang);
+  const ids = TRAPS[lang].map(t => t.id).filter(id => sx[id] && BANK[lang].some(i => i.trap === id && !i.own && !i.tat));
+  if (!ids.length) return null;
+  const off = ids.map(id => sx[id].r - base);
+  return { mean:off.reduce((a, x) => a + x, 0) / off.length, n:off.length, below:off.filter(x => x < 0).length, above:off.filter(x => x > 0).length, lvl:RUNGS[base].lvl };
+}
+function nivDir(lang){
+  const s = nivStand(lang), R = NIV_RULE[niveau(lang)] || {};
+  if (!s) return 0;
+  return R.down != null && s.mean <= R.down ? -1 : R.up != null && s.mean >= R.up ? 1 : 0;
+}
+// Am Ende jeder Runde: Übungstage zählen, an denen die Regel in dieselbe Richtung zeigt (n), sonst von vorn
+function noteNiv(lang){
+  const N = DB.nivS = DB.nivS && typeof DB.nivS === 'object' ? DB.nivS : {}, x = N[lang] = N[lang] || { d:0, n:0 }, t = today(), d = nivDir(lang);
+  if (d !== x.d) Object.assign(x, { d, n:d ? 1 : 0, last:t });
+  else if (d && x.last !== t) { x.n++; x.last = t; }
+}
+function nivHint(lang){
+  const x = DB.nivS && DB.nivS[lang];
+  if (!x || !x.d || x.n < NIV_DAYS || (x.no && dayDiff(today(), x.no) < NIV_PAUSE) || nivDir(lang) !== x.d) return null;
+  const to = NIVS[NIVS.indexOf(niveau(lang)) + x.d];
+  return to ? { to, d:x.d, s:nivStand(lang) } : null;
 }
 // Schwerpunkt der Woche: ein Thema je Sprache, montags neu gewählt (Reihenfolge siehe focusCandidates)
 function focusTrap(lang){
@@ -717,7 +786,7 @@ const PLAN_SIMS = 64, planMemo = {};
 function reviewPlan(lang, from, days){
   const sz = size(), max = sz.maxRev, last = addDays(from, days - 1), M = topicModel(lang);
   const pNew = 1 - (M.mu != null ? M.mu : 0.2);
-  const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= last; });
+  const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && s.due <= last; });
   const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
   // Gleiche Eingaben, gleiches Ergebnis: Fortschritt zeichnet oft neu, ohne dass sich etwas geändert hat
   const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0) + (c.c || ''); }).join();
@@ -760,9 +829,10 @@ function spreadTopics(tasks){
 // Satz weniger, bis keiner. Bei fester Zahl wächst die Last über jede Obergrenze: Ein Satz kommt im ersten halben Jahr gut
 // sechsmal wieder, die Last ist Zufluss mal diese Zahl und wächst mit dem Alter der Sätze weiter. So pendeln sich die
 // Wiederholungen bei der Obergrenze ein, die neuen je Sprache nach Fehlerquote (Simulation mit echten Daten vom 28.11.:
-// Schwedisch 3 bis 4, Spanisch 1 bis 3 am Tag, um 10 wartend).
+// Schwedisch 3 bis 4, Spanisch 1 bis 3 am Tag, um 10 wartend). Seit 24.135.0 mindestens einer: Ohne neue Sätze steht die Leiter
+// je Thema still (sie misst am ersten Kontakt), und ein Rückstand aus zu schweren Sätzen hielte sich selbst fest.
 const NEW_PER_WAIT = 2;
-const newToday = (max, wait) => Math.max(0, max - Math.ceil(wait / NEW_PER_WAIT));
+const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NEW_PER_WAIT)) : 0);
 function dailyPlan(lang){
   const sz = size();
   const due = pickDue(lang, sz.maxRev);
@@ -774,7 +844,7 @@ function dailyPlan(lang){
   const nForm = fx.length ? Math.floor(sz.gen / 2) : 0;
   // Fortgeschritten und der Generator des Tages sitzt (85 % der letzten 15+ richtig): nur noch zwei Aufgaben davon
   const rec = g && DB.gen[g] && DB.gen[g].recent || [];
-  const sure = (DB.settings.niveau || 'mittel') === 'fort' && rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
+  const sure = niveau(lang) === 'fort' && rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
   const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => ({ type:'gen', gen:g })) : [];
   for (let i = 0; i < nForm; i++) drills.push({ type:'gen', gen:fx[(day + i) % fx.length] });
   // Sätze (Wiederholungen und neue) und Grammatik-Aufgaben in einer Reihe, nach Thema gemischt
@@ -821,7 +891,7 @@ function startRun(kind, opts){
     queue = dueItems(lang).slice(0, 6).map(exFor);
     if (queue.length < 6) {
       const t = today(), have = new Set(queue.map(x => x.id));
-      const weak = BANK[lang].filter(i => { const s = stOf(i.id); return s && !have.has(i.id) && s.last !== t; })
+      const weak = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && !have.has(i.id) && s.last !== t; })
         .sort((a, b) => FSRS.retrievability(stOf(a.id), t) - FSRS.retrievability(stOf(b.id), t));
       queue = queue.concat(weak.slice(0, 6 - queue.length).map(exFor));
     }
@@ -831,7 +901,7 @@ function startRun(kind, opts){
     const tr = trapMeta(lang, opts.trap);
     if (tr.kind === 'gen') { if (genOk(tr.gen)) for (let i = 0; i < 10; i++) queue.push({ type:'gen', gen:tr.gen }); else empty = GENS[tr.gen].unavail; }
     else {
-      const items = BANK[lang].filter(i => i.trap === tr.id);
+      const items = BANK[lang].filter(i => i.trap === tr.id && !(stOf(i.id) && stOf(i.id).rest));
       const t = today();
       const due = items.filter(i => stOf(i.id) && stOf(i.id).due <= t);
       // Heute schon Geübtes nach hinten, sonst brächte ein zweites „Thema üben“ dieselben Sätze

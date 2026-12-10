@@ -33,9 +33,9 @@ Voraussetzung: Node.js 20 oder neuer.
 ```bash
 npm install                 # Entwicklungswerkzeuge (Playwright, ESLint, Kartenwerkzeuge)
 npm run build               # → dist/
-npm test                    # Einheitstests samt ESLint-Prüfung, ohne Browser (656 Tests)
+npm test                    # Einheitstests samt ESLint-Prüfung, ohne Browser (669 Tests)
 npx playwright install chromium
-npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server (129 Tests)
+npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server (130 Tests)
 npm run serve               # lokal unter http://localhost:8080 ansehen
 npm run sicht -- --vs origin/main   # Bildschirmfotos aller Ansichten, vorher/nachher
 npm run sicht -- --niveau fort      # dieselben Ansichten mit Niveau „Fortgeschritten“

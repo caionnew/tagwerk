@@ -241,7 +241,7 @@ function wayEta(x){
   if (x.per === 'day') return x.need;
   if (x.per === 'mature') {
     const due = [];
-    BANK[x.l].forEach(i => { const st = stOf(i.id); if (!st || !st.due || (st.ivl || 0) >= MATURE) return; const d = st.due < today() ? today() : st.due; if (FSRS.review(st, 3, d, true).ivl >= MATURE) due.push(d); });
+    BANK[x.l].forEach(i => { const st = stOf(i.id); if (!st || !st.due || st.rest || (st.ivl || 0) >= MATURE) return; const d = st.due < today() ? today() : st.due; if (FSRS.review(st, 3, d, true).ivl >= MATURE) due.push(d); });
     due.sort(); const k = Math.ceil(x.need / 0.9) - 1;
     return k < due.length ? Math.max(0, dayDiff(due[k], today())) : Infinity;
   }

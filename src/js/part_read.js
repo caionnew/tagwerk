@@ -99,7 +99,7 @@ function keepAboveBar(sel){
   window.scrollBy({ top:Math.min(over, Math.max(0, room)) || over, behavior:calm ? 'auto' : 'smooth' });
 }
 function viewTexts(){
-  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = DB.settings.niveau || 'mittel', rank = { A2:1, B1:2, B2:3, C1:4 };
+  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = niveau(lang), rank = { A2:1, B1:2, B2:3, C1:4 };
   const list = niv === 'mittel' ? TEXTS[lang] : TEXTS[lang].slice().sort((a, b) => (niv === 'fort' ? rank[b.level] - rank[a.level] : rank[a.level] - rank[b.level]));
   const cards = list.map(t => { const d = done[lang + ':' + t.id];
     const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '';
@@ -159,7 +159,7 @@ function viewText(){
       ? `<button type="button" class="ghost" data-a="tquiz">Fragen jetzt</button>`
       : `<button type="button" class="primary" data-a="tquiz">Gelesen, zu den Fragen</button>`}</div>` : '';
   const score = Object.values(T.picks).filter(i => i === 0).length;
-  const qi = Math.min(T.qi, t.q.length - 1), src = t.q[qi][2], picked = T.picks[qi], { q, opts, tl:qtl } = seriesQ(t, t.q[qi]);
+  const qi = Math.min(T.qi, t.q.length - 1), src = t.q[qi][2], picked = T.picks[qi], { q, opts, tl:qtl } = seriesQ(t, t.q[qi], lang);
   const at = picked != null ? srcIndex(T, src) : -1, prev = picked != null && at < 0 ? earlierSource(lang, t, src) : null;
   const srcSent = at >= 0 ? flatSents(T)[at] : prev ? prev.s : '';
   // Einblenden nur bei einer neuen Frage oder dem Ergebnis, nicht bei jedem Antippen einer Antwort

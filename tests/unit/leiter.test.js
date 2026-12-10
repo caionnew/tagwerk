@@ -47,7 +47,7 @@ test('Ein Satz einer anderen Stufe zählt nicht für die Sprosse', () => {
   assert.deepEqual(rung('es', 'cambio'), { r:2, lvl:3 });
 });
 
-test('Unten und oben bleibt die Leiter stehen; ein anderes Niveau verschiebt alle Themen mit', () => {
+test('Unten und oben bleibt die Leiter stehen; gespeichert ist der Abstand zur Start-Sprosse des Niveaus', () => {
   reset('grund');
   first('es', 'cambio', 1, false);
   assert.deepEqual(rung('es', 'cambio'), { r:0, lvl:1 });
@@ -55,7 +55,8 @@ test('Unten und oben bleibt die Leiter stehen; ein anderes Niveau verschiebt all
   assert.deepEqual(rung('es', 'cambio'), { r:3, lvl:3 });
   first('es', 'cambio', 3, true);
   assert.deepEqual(run('DB.stair.es.cambio'), { o:1, k:0 }, 'oberste Sprosse: bleibt, Zähler von vorn');
-  // Fortgeschritten mit einem Thema eine Sprosse darunter; auf „Mittel“ gewechselt liegt es zwei unter B2
+  // Der Abstand o zählt ab der Start-Sprosse: dasselbe o liegt bei „Mittel“ eine Sprosse tiefer. Ein Wechsel über die Einstellungen
+  // rechnet o seit 24.135.0 um (setNiveau, niveau.test.js); hier nur, was gespeichert ist
   reset('fort', "DB.stair = { es:{ cambio:{ o:-1, k:0 } } }");
   assert.equal(rung('es', 'cambio').r, 1);
   run("DB.settings.niveau = 'mittel'");
@@ -112,7 +113,7 @@ test('Themenblatt nennt die Stufe neuer Sätze; Einstellungen sagen, dass sie si
   assert.match(text(run("topicNumbersHtml('es', 'reflexivo')")), /Neue Sätze kommen auf B2, frei übersetzt schon nach einer Lücke\./);
   assert.match(text(run("topicNumbersHtml('es', 'pasado')")), /Neue Sätze kommen auf B2\./);
   run("S.view = 'settings'");
-  assert.match(text(run('viewSettings()')), /Lange und anspruchsvolle Sätze zuerst\. Je Thema werden neue Sätze leichter oder schwerer/);
+  assert.match(text(run('viewSettings()')), /Je Thema werden neue Sätze danach leichter oder schwerer, je nachdem, wie sie dir beim ersten Mal gelingen\. Ein Wechsel lässt jedes Thema auf seiner Stufe\./);
 });
 
 test('Vorschau: Ein Satz auf der obersten Sprosse ist nach seiner einen Lücke morgen frei wieder da, sonst nicht', () => {

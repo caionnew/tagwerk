@@ -259,7 +259,14 @@ document.addEventListener('click', e => {
       render(); break;
     }
     case 'size': DB.settings.size = b.dataset.s; save(); render(); break;
-    case 'niveau': DB.settings.niveau = ['grund', 'mittel', 'fort'].includes(b.dataset.v) ? b.dataset.v : 'mittel'; S.dailyPlanCache = null; save(); render(); break;
+    case 'niveau': if (setNiveau(b.dataset.l || S.lang, b.dataset.v)) save(); render(); break;
+    // Vorschlag zum Niveau auf „Heute“ (nivHint): annehmen oder vier Wochen Ruhe
+    case 'nivset': {
+      const l = b.dataset.l;
+      if (setNiveau(l, b.dataset.v)) { save(); note(`${LANG[l].deName} steht jetzt auf „${NIV_NAME[niveau(l)]}“. Jedes Thema bleibt auf seiner Stufe.`, 'ok'); }
+      render(); break;
+    }
+    case 'nivno': { const N = DB.nivS = DB.nivS || {}; N[b.dataset.l] = { d:0, n:0, no:today() }; save(); render(); break; }
     case 'undoimport': if (S.undoDB) { DB = JSON.parse(S.undoDB); S.undoDB = null; save(); buildBank(); runsFromDB(); note('Vorheriger Stand wiederhergestellt.', 'ok'); render(); } break;
     case 'reload': location.reload(); break;
     // Bonus „Eigener Satz“ am Rundenende
@@ -452,6 +459,7 @@ document.addEventListener('click', e => {
         if (DB.ff) delete DB.ff[lang];
         if (DB.stair) delete DB.stair[lang];
         if (DB.rj) delete DB.rj[lang];
+        if (DB.nivS) delete DB.nivS[lang];
         // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
         if (DB.tlog) Object.values(DB.tlog).forEach(d => { delete d[lang]; });
         if (DB.tweek) Object.values(DB.tweek).forEach(d => { delete d[lang]; });
@@ -564,6 +572,9 @@ load();
 // Wörterbuch vor der Satzbank: Die Fassungen auf -se (lloviese) erkennt die Satzbank am Verb aus dem Wörterbuch
 buildGloss();
 buildBank();
+// Zu schwere Sätze ruhen lassen oder wecken (seit 24.135.0), vor der Sprache des Tages: Sie zählt die fälligen Wiederholungen
+const restBoot = syncRestAll();
+if (restBoot.n && !S.notice) note(`${plural(restBoot.n, 'schwerer Satz ruht', 'schwere Sätze ruhen')}, bis neue Sätze ihres Themas wieder auf ihrer Stufe kommen.`, 'ok');
 // Sprache des Tages erst nach dem Aufbau der Satzbank, sonst zählen die fälligen Wiederholungen nicht
 S.lang = dayLang(); DB.settings.lang = S.lang; save();
 // Erreichte Etappen festhalten, bevor Tagesstände und Fehlerprotokoll ausgedünnt werden (Daten bleiben so stabil)
@@ -582,7 +593,7 @@ if (!handleLaunch()) render(); else if (S.view === 'own') render();
 setTimeout(() => {
   glossForms();
   const n = rejudgeStored();
-  if (n) { note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
+  if (n) { syncRestAll(); save(); note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
 }, 800);
 setTimeout(() => { refill('sv'); refill('es'); }, 1500);
 if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra') render(); }; }

@@ -99,6 +99,19 @@ function backupHint(){
   if (since < 90 || (nag && dayDiff(t, nag) < 30)) return '';
   return `<div class="notice ok"><span>${DB.lastBackup ? `Dein letztes Backup ist ${Math.round(since / 30)} Monate her.` : `Du übst seit ${tot.dayCount} Tagen und hast noch kein Backup.`}</span><button type="button" class="link" data-a="export">Sichern</button><button type="button" class="link dim" data-a="nagoff">Später</button></div>`;
 }
+// Vorschlag zum Niveau (nivHint, part_head.js): was die Leiter zeigt, was der Wechsel ändert, annehmen oder nicht
+const NIV_EFFECT = {
+  'fort>mittel':'Mit „Mittel“ stehen die Aufgaben auf Deutsch, und neue Themen beginnen auf B1.',
+  'mittel>grund':'Mit „Grundlagen“ beginnen neue Themen auf A2, und Einleitungen stehen auf Deutsch.',
+  'grund>mittel':'Mit „Mittel“ beginnen neue Themen auf B1, und mehr steht in der Sprache selbst.',
+  'mittel>fort':'Mit „Fortgeschritten“ stehen auch die Aufgaben in der Sprache selbst, und neue Themen beginnen auf B2.'
+};
+function nivHintHtml(lang){
+  const h = nivHint(lang); if (!h) return '';
+  const lv = h.d < 0 ? [1, 2, 3].filter(x => x < h.s.lvl).reverse() : [1, 2, 3].filter(x => x > h.s.lvl);
+  const where = lv.map(x => LVL_LABEL[x]).join(' oder ');
+  return `<div class="notice ok col nivhint"><span>${LANG[lang].deName}: In ${h.d < 0 ? h.s.below : h.s.above} von ${h.s.n} Themen kommen neue Sätze inzwischen auf ${where}. ${NIV_EFFECT[`${niveau(lang)}>${h.to}`] || ''} Jedes Thema bleibt auf seiner Stufe.</span><span class="nbtns"><button type="button" class="link" data-a="nivset" data-l="${lang}" data-v="${h.to}">Auf „${NIV_NAME[h.to]}“ wechseln</button><button type="button" class="link dim" data-a="nivno" data-l="${lang}">Nein</button></span></div>`;
+}
 function viewHome(){
   const lang = S.lang;
   const od = openDaily();
@@ -137,8 +150,8 @@ function viewHome(){
   }
   const dnow = dateOf(today());
   const ws = weekStrip();
-  const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}${niveau() === 'grund' ? `<p class="hello-d">${fmtDayLong(fmt(dnow))}</p>` : `<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>`}${ws.count}</header>`;
-  return `${topLine()}${hello}${noticeHtml() || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero">${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
+  const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}${niveau(lang) === 'grund' ? `<p class="hello-d">${fmtDayLong(fmt(dnow))}</p>` : `<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>`}${ws.count}</header>`;
+  return `${topLine()}${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero">${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
 function todayHtml(lang){
@@ -245,7 +258,7 @@ function runBar(r){
   else topic = trapMeta(r.lang, itemById(ex.id).trap).label;
   const c = r.cur, T = UI_TL[r.lang];
   const prog = r.endless
-    ? `<span class="count grow">${tlTask(c) && T ? `<span lang="${r.lang}">${T.count(r.ok, r.bad)}</span>` : `${r.ok} richtig, ${r.bad} falsch`}</span>`
+    ? `<span class="count grow">${tlTask(c, r.lang) && T ? `<span lang="${r.lang}">${T.count(r.ok, r.bad)}</span>` : `${r.ok} richtig, ${r.bad} falsch`}</span>`
     : progressBar(r);
   const x = r.kind === 'daily'
     ? `<button type="button" class="x xt" data-a="quit" aria-label="Pausieren, später an derselben Stelle weitermachen">${ui('Pause', r.lang, c)}</button>`
@@ -282,7 +295,7 @@ function progressBar(r){
 // Text kommt deutsch („Grundform: hacer“, „wörtlich: …“); das Etikett steht bei „Fortgeschritten“ in der Zielsprache (seit 24.123.0).
 function tipChip(text, lang, c, kind0){
   const kind = kind0 || (/^Grundform/.test(text) ? 'Grundform' : /^wörtlich/.test(text) ? 'Wörtlich' : '');
-  const hide = (DB.settings.niveau || 'mittel') === 'fort' && kind && !c.tip && c.state !== 'done';
+  const hide = niveau(S.run ? S.run.lang : lang) === 'fort' && kind && !c.tip && c.state !== 'done';
   const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`);
   return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }
@@ -353,7 +366,7 @@ function viewRun(){
       : d.mode === 'hear' ? `<div class="btnrow tight mb-16"><button type="button" class="ghost icon" data-a="tplay" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="tplay" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
       : `<p class="de" lang="${lang}">${esc(d.say)}</p>`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
-      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && !d.clock ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && !d.clock ? `<span class="unit" aria-hidden="true">${lang === 'sv' ? 'kr' : '€'}</span></div>` : ''}
+      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && !d.clock ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && !d.clock ? `<span class="unit" aria-hidden="true">${lang === 'sv' ? 'kr' : '€'}</span></div>` : ''}
       ${d.mode !== 'write' && d.clock && !done ? `<p class="vocab mt-12">${ui('Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.', lang, c)}</p>` : ''}
       ${d.mode === 'hear' && !done ? `<p class="mt-12"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>` : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
@@ -877,11 +890,11 @@ function viewRunDone(){
   // 24.95.0 im Kopf, eine Textspalte neben dem Stempel; vorher stand es unter der Etappe an der Seitenkante). „Fehlerfrei“ sagen
   // schon Ergebnis und Zuruf.
   // Bei „Fortgeschritten“ Titel und Ergebnis in der Zielsprache (DONE_TL, seit 24.123.0); Zahlen und Auswertung darunter bleiben deutsch
-  const D = tlTask(null) && DONE_TL[lang];
+  const D = tlTask(null, lang) && DONE_TL[lang];
   const title = D ? (daily ? D.daily : D.round) : daily ? 'Tagwerk erledigt' : 'Runde beendet';
   const lead = D ? (!total ? D.none : perfect ? (total === 1 ? D.one : D.all(total)) : D.some(r.ok - nNorm, total, nNorm))
     : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${r.ok - nNorm} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
-  const zl = niveau() === 'grund' ? 'de' : lang, la = D ? ` lang="${lang}"` : '';
+  const zl = niveau(lang) === 'grund' ? 'de' : lang, la = D ? ` lang="${lang}"` : '';
   // Ergebnis je Aufgabe als Leiste: auf einen Blick, wo es gehakt hat
   const nOk = res.filter(x => x.good && !x.near).length, nNear = res.filter(x => x.near).length, nBad = res.length - nOk - nNear;
   const strip = res.length > 1 ? `<div class="rstrip${r.stamped ? '' : ' anim'}" role="img" aria-label="Ergebnis je Aufgabe: ${nOk} richtig${nNear - nNorm ? `, ${nNear - nNorm} fast richtig` : ''}${nNorm ? `, ${nNorm} andere Norm` : ''}${nBad ? `, ${nBad} falsch` : ''}">${res.map((x, k) => `<i class="rs ${x.good ? (x.near ? 'rs-near' : 'rs-ok') : 'rs-bad'}" style="--i:${k}"></i>`).join('')}</div>` : '';
@@ -940,7 +953,7 @@ function viewWrite(){
   const w = S.write, lang = w.lang, L = LANG[lang];
   // Bei „Fortgeschritten“ steht die Aufgabe in der Zielsprache (antippbar); „Auf Deutsch“ oder Tipp auf die Anweisung stellt die
   // deutsche Fassung darunter, die zielsprachige bleibt als Wortvorrat stehen
-  const tlP = niveau() === 'fort' ? promptTL(lang, w.prompt) : '';
+  const tlP = niveau(lang) === 'fort' ? promptTL(lang, w.prompt) : '';
   const ex = w.extra && W_EXTRA[lang].find(x => x.k === w.extra);
   const ltBlock = w.lt === 'loading' ? '<p class="hint"><span class="dots">Wird geprüft</span></p>'
     : typeof w.lt === 'string' ? `<p class="hint">${esc(w.lt)}</p>`
@@ -1241,6 +1254,20 @@ function retTrend(lang){
   return `<div class="mchart rtchart" role="list" aria-label="Behalten pro Woche, letzte acht Wochen"><span class="mavg" style="top:${(17 + 0.1 * RT_H).toFixed(1)}px" aria-hidden="true"></span>${cols}</div>
   <p class="legend keyrow mkey"><span><i class="mavgk"></i>Ziel 90 %</span></p>`;
 }
+// Urteil unter „Behalten“ (seit 24.135.0): mit der Wahrscheinlichkeit, dass die wahre Quote unter 90 % liegt (pLow, Beta-Verteilung
+// mit Jeffreys-Prior), ab 95 % Sicherheit in eine Richtung. Bis 24.134 urteilte der Text erst unter 80 % und riet dann zu einem
+// kürzeren Tagwerk; zwischen 80 und 95 % hieß es immer „im Plan“, auch bei 81 % aus 368 Wiederholungen. Ein kürzeres Tagwerk
+// ändert am Behalten wenig (FSRS plant jeden Satz auf 90 %), nimmt aber neue Sätze weg. Woran es liegt, zeigen die Zahlen:
+// meist wenige Sätze, die immer wieder fallen, und als falsch gewertete richtige Antworten (Analyse vom 10.12., docs/IDEEN.md).
+function retAdvice(lang, ret, n, pLow){
+  if (pLow >= 0.95) {
+    const k = restCount(lang);
+    return `Du liegst ${ret < 0.8 ? 'deutlich ' : ''}darunter. Am Umfang des Tagwerks liegt das kaum: Jeder Satz kommt, wenn du ihn wahrscheinlich noch weißt. Oft fallen wenige Sätze immer wieder; die über deinem Stand ruhen${k ? ` (gerade ${k})` : ''}. Galt eine richtige Antwort als falsch: „Meine ist auch richtig“.`;
+  }
+  if (pLow <= 0.05 && ret > 0.95) return 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern. Schwerere Sätze kommen je Thema von selbst.';
+  if (pLow > 0.05 && (ret < 0.8 || ret > 0.95)) return `Für ein sicheres Urteil sind ${n} Wiederholungen noch zu wenige.`;
+  return 'Du liegst im Plan.';
+}
 function viewProgress(){
   const tab = S.ptab || 'all';
   const lang = tab === 'all' ? S.lang : tab, L = LANG[lang];
@@ -1259,7 +1286,7 @@ function viewProgress(){
   const ret = rev30 >= 10 ? revOk30 / rev30 : null;
   // „Deutlich darüber/darunter“ nur, wenn es mit 95 % Wahrscheinlichkeit stimmt: Beta(richtig + ½, falsch + ½) gegen die
   // geplanten 90 % (bis 24.72 schon ab 10 Wiederholungen; 10 von 10 sind mit dem Plan noch gut vereinbar)
-  const pLow = ret != null ? ibeta(0.9, revOk30 + 0.5, rev30 - revOk30 + 0.5) : 0.5, retSure = pLow >= 0.95 || pLow <= 0.05;
+  const pLow = ret != null ? ibeta(0.9, revOk30 + 0.5, rev30 - revOk30 + 0.5) : 0.5;
   const tabs = `<div class="ptabs" role="tablist">${[['all', 'Überblick'], ['sv', 'Schwedisch'], ['es', 'Spanisch']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-a="ptab" data-t="${k}">${l}</button>`).join('')}</div>`;
   if (tab === 'all') {
     const tw = activeLangs().reduce((a, l) => a + tagwerkCount(l), 0);
@@ -1304,7 +1331,7 @@ function viewProgress(){
   <div class="chart"><p class="stat"><b>${pct(ret)}</b> Von ${rev30} fälligen Sätzen wusstest du ${revOk30} beim ersten Versuch noch.</p>
   ${retTrend(lang)}
   ${revM30 >= 10 ? `<p class="legend">Bei gefestigten Sätzen: ${pct(revMOk30 / revM30)} (${revMOk30} von ${revM30}).</p>` : ''}
-  <p class="legend">Ziel: etwa 90 %. ${ret < 0.8 && retSure ? 'Du liegst deutlich darunter. Meist heißt das: zu viel Neues auf einmal. Ein kürzeres Tagwerk hilft.' : ret > 0.95 && retSure ? ((DB.settings.niveau || 'mittel') === 'fort' ? 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern.' : 'Du liegst deutlich darüber. Wenn dir die Sätze leicht fallen: Das Niveau <button type="button" class="link inl" data-a="settings">„Fortgeschritten“</button> bringt längere und schwerere.') : ret < 0.8 || ret > 0.95 ? `Für ein sicheres Urteil sind ${rev30} Wiederholungen noch zu wenige.` : 'Du liegst im Plan.'}</p></div>` : ''}
+  <p class="legend">Ziel: etwa 90 %. ${retAdvice(lang, ret, rev30, pLow)}</p></div>` : ''}
   <h2 class="grp">Wiederholungen und neue Sätze</h2>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
   ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
@@ -1362,8 +1389,8 @@ function viewSettings(){
   <div class="seg2" role="radiogroup">${[['auto', 'Nach Bedarf'], ['last', 'Zuletzt gewählte']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.langMode || 'auto') === k}" data-a="langmode" data-v="${k}">${l}</button>`).join('')}</div>
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}
   <h2 class="grp">Mein Niveau</h2>
-  <div class="seg3" role="radiogroup">${[['grund', 'Grundlagen'], ['mittel', 'Mittel'], ['fort', 'Fortgeschritten']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.niveau || 'mittel') === k}" data-a="niveau" data-v="${k}">${l}</button>`).join('')}</div>
-  <p class="setl-n">${{ grund:'Kurze, einfache Sätze zuerst.', mittel:'Sätze der Mittelstufe zuerst.', fort:'Lange und anspruchsvolle Sätze zuerst.' }[DB.settings.niveau || 'mittel']} Je Thema werden neue Sätze leichter oder schwerer, je nachdem, wie sie dir beim ersten Mal gelingen.${DB.settings.niveau === 'fort' && !DB.settings.refill ? ' Die eingebauten Sätze reichen dafür etwa zwei Wochen, danach hilft „Neue Sätze automatisch von Tatoeba holen“.' : ''}</p>
+  ${['sv', 'es'].map(l => `<p class="setl-l">${LANG[l].deName}</p><div class="seg3" role="radiogroup" aria-label="Niveau ${LANG[l].deName}">${NIVS.map(k => `<button type="button" role="radio" aria-checked="${niveau(l) === k}" data-a="niveau" data-l="${l}" data-v="${k}">${NIV_NAME[k]}</button>`).join('')}</div>`).join('')}
+  <p class="setl-n">Neue Themen beginnen bei „Grundlagen“ auf A2, bei „Mittel“ auf B1, bei „Fortgeschritten“ auf B2; dort stehen auch die Aufgaben in der Sprache selbst. Je Thema werden neue Sätze danach leichter oder schwerer, je nachdem, wie sie dir beim ersten Mal gelingen. Ein Wechsel lässt jedes Thema auf seiner Stufe.${['sv', 'es'].some(l => niveau(l) === 'fort') && !DB.settings.refill ? ' Bei „Fortgeschritten“ reichen die eingebauten Sätze etwa zwei Wochen, danach hilft „Neue Sätze automatisch von Tatoeba holen“.' : ''}</p>
   <h2 class="grp">Vorlesen</h2>
   <div class="rows">
     <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung nach dem Prüfen vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>

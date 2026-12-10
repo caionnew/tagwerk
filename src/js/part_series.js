@@ -33,7 +33,7 @@ function markRead(T){
 // Einleitung und „Bisher“: bei „Grundlagen“ deutsch, sonst in der Zielsprache und antippbar, auf Wunsch das Deutsche darunter
 function tlOrDe(pair, lang, cls, showDe){
   if (!pair) return '';
-  if (niveau() === 'grund') return `<p class="${cls}">${esc(pair[1])}</p>`;
+  if (niveau(lang) === 'grund') return `<p class="${cls}">${esc(pair[1])}</p>`;
   return `<p class="${cls} wordrow" lang="${lang}">${linkWords(pair[0], lang)}</p>${showDe ? `<p class="tl-de" lang="de">${esc(pair[1])}</p>` : ''}`;
 }
 // Bis wohin Personen und Wörter gezeigt werden: bis zum zuletzt gelesenen Teil, vor dem ersten Lesen die aus Teil 1 (kein Vorgriff)
@@ -71,7 +71,7 @@ function viewSeries(){
   return backBar('Lesen und Hören', 'texts') + `<header class="rhero">
       <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span><span class="tag">${N} Teile</span></div>
       <h1 class="rtitle" lang="${lang}">${hangLead(esc(s.title))}</h1>
-      ${tlOrDe(s.intro, lang, 'shook', P.de)}${niveau() !== 'grund' && !P.de ? '<p class="vocab"><button type="button" class="link dim" data-a="sde">Auf Deutsch</button></p>' : ''}
+      ${tlOrDe(s.intro, lang, 'shook', P.de)}${niveau(lang) !== 'grund' && !P.de ? '<p class="vocab"><button type="button" class="link dim" data-a="sde">Auf Deutsch</button></p>' : ''}
     </header>
     ${s.real ? `<div class="sreal"><b>Was ist echt?</b> ${esc(s.real)}</div>` : ''}
     <h2 class="grp">Teile</h2><section class="mile srail"><ol class="mrail rl-${lang}">${rail}</ol></section>
@@ -107,7 +107,7 @@ function earlierSource(lang, t, src){
   for (let k = t.part - 1; k >= 0; k--) { const x = textSentences(s.parts[k].body).flat().find(y => y.includes(src)); if (x) return { k, s:x }; }
   return null;
 }
-const seriesQ = (t, q) => (t.series && niveau() === 'fort' && q[3] && q[4] ? { q:q[3], opts:q[4], tl:true } : { q:q[0], opts:q[1], tl:false });
+const seriesQ = (t, q, lang) => (t.series && niveau(lang) === 'fort' && q[3] && q[4] ? { q:q[3], opts:q[4], tl:true } : { q:q[0], opts:q[1], tl:false });
 
 /* Heute: Fortsetzung statt Fundstück, solange eine Reihe offen ist, in den letzten sieben Tagen gelesen wurde und heute noch kein
    Teil dran war. Danach kommt das Fundstück wieder. */

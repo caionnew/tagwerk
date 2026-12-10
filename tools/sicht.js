@@ -109,11 +109,30 @@ const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kron
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
+// Leiter, Ruhen und Vorschlag zum Niveau (24.135.0): Themen und B2-Sätze aus der Satzbank wie in der App
+const APPV = (() => { let a = null; return code => { a = a || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(a.run(code))); }; })();
+const sentTopics = lang => APPV(`TRAPS['${lang}'].map(t => t.id).filter(id => BANK['${lang}'].some(i => i.trap === id && !i.own && !i.tat))`);
+const leechSt = ids => Object.fromEntries(ids.map((id, k) => [id, { s:2, d:7, ivl:3, last:'2026-11-15', due:TODAY, ok:2, bad:3 + k, lapses:2 + k, reps:2, alts:[] }]));
+// Fortgeschritten, Relativsätze eine Sprosse unter B2 (neue Sätze auf B1), zwei hartnäckige B2-Sätze darin
+const restDB = () => { const db = rich(); db.settings.niveau = 'fort'; db.stair = { sv:{ relativ:{ o:-1, k:1 } } };
+  Object.assign(db.st, leechSt(APPV(`BANK.sv.filter(i => i.trap === 'relativ' && i.lvl === 3 && !i.own && !i.tat).slice(0, 2).map(i => i.id)`))); return db; };
+// Alle Themen eine Sprosse unter dem Start, 14 Übungstage lang: der Vorschlag auf „Heute“
+const nivDB = () => { const db = rich(); db.settings.niveau = 'fort'; db.stair = { sv:Object.fromEntries(sentTopics('sv').map((id, k) => [id, { o:[0, -2, -1, -1, -1][k % 5], k:0 }])) };
+  db.nivS = { sv:{ d:-1, n:14, last:TODAY } }; return db; };
+// Behalten 81 % aus 368 Wiederholungen (Schwedisch am 10.12.): sicher unter 90 %, bis 24.134 hieß das „im Plan“
+const ret81DB = () => { const db = rich(); for (let k = 1; k <= 23; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  db.log[ds] = Object.assign({}, db.log[ds], { sv:Object.assign({}, (db.log[ds] || {}).sv, { rev:16, revOk:13 }) }); } db.log[TODAY] = { sv:{ n:0 } }; return db; };
 // Name, Lernstand, Schritte nach dem Start
 const SCENES = [
   ['heute', rich, []],
   ['heute-erledigt', doneDB, []],
   ['heute-nachtraeglich', fixDB, [p => p.waitForTimeout(1200)]],
+  ['heute-niveau', nivDB, []],
+  ['heute-ruht', restDB, []],
+  ['einstellungen-niveau', rich, [click('[data-a=settings] >> nth=0'), toHead('Mein Niveau')]],
+  ['thema-ruht', restDB, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  ['fehler-ruht', restDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wie du Fehler machst'), click('[data-a=errtab][data-t=s]'), toHead('Wie du Fehler machst')]],
+  ['behalten-darunter', ret81DB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['ueben', rich, [click('[data-a=tab][data-v=extra]')]],
   ['fortschritt', rich, [click('[data-a=tab][data-v=progress]')]],
   ['fortschritt-sprache', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]')]],

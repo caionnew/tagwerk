@@ -100,8 +100,8 @@ for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): höchstens 5 Wiederhol
     assert.equal(n[BIG[lang]], 5, JSON.stringify(n));
     assert.ok(Object.values(n).every(v => v <= 5));
     assert.ok(p.q[0].rev, 'zuerst eine Wiederholung');
-    // 11 Wiederholungen warten: keine neuen Sätze (je 2 wartende einer weniger)
-    assert.equal(p.due, 15); assert.equal(p.fresh, 0);
+    // 11 Wiederholungen warten: nur noch der eine neue Satz, der immer bleibt (je 2 wartende einer weniger, seit 24.135.0 mindestens einer)
+    assert.equal(p.due, 15); assert.equal(p.fresh, 1);
   }
   // Ohne Rückstand: sechs neue, höchstens zwei je Thema
   setupL(mixDB(ds(-3), lang), lang);
@@ -112,9 +112,10 @@ for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): höchstens 5 Wiederhol
     assert.ok(Object.values(nNew).every(v => v <= 2), 'höchstens zwei neue Sätze je Thema: ' + JSON.stringify(nNew));
   }
 });
-test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger, bis keiner', () => {
+test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger, mindestens einer', () => {
   const withWait = w => { const d = mixDB(T); Object.keys(d.st).filter(id => BANK.es.find(i => i.id === id).trap === BIG.es).slice(5 + w).forEach(id => { d.st[id].due = ds(-3); }); return d; };
-  for (const [w, n] of [[0, 6], [1, 5], [3, 4], [4, 4], [10, 1], [11, 0]]) {
+  // Bis 24.134 bei 11 wartenden keiner mehr: Dann stand die Leiter je Thema still (sie misst am ersten Kontakt)
+  for (const [w, n] of [[0, 6], [1, 5], [3, 4], [4, 4], [10, 1], [11, 1]]) {
     setup(withWait(w));
     assert.equal(run(`dueItems('es').length - pickDue('es', 20).length`), w);
     assert.equal(plan().fresh, n, `${w} wartend`);
@@ -302,8 +303,8 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   assert.ok(h.includes(`aria-label="Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze"><span class="mcv">22</span><span class="mcb"><i class="k-new" style="height:${px(4)}px"></i><i class="k-bad" style="height:${px(3)}px"></i><i class="k-rev" style="height:${px(15)}px"></i></span>`), h);
   assert.match(h, /aria-label="[^"]*: 2 neue Sätze"/, 'nur neue: keine „0 Wiederholungen“');
   assert.match(h, /aria-label="[^"]*: nicht geübt"/);
-  // Heute genau (ohne „etwa“): 15 kommen, 11 warten; in der Säule nur die 15
-  assert.ok(h.includes(`aria-label="Heute: 15 Wiederholungen, 11 warten"><span class="mcv">15</span><span class="mcb"><i class="k-rev" style="height:${px(15)}px"></i></span>`));
+  // Heute genau (ohne „etwa“): 15 kommen, 11 warten, dazu der eine neue Satz, der seit 24.135.0 immer bleibt; in der Säule die 16
+  assert.ok(h.includes(`aria-label="Heute: 15 Wiederholungen, 11 warten; 1 neuer Satz"><span class="mcv">16</span><span class="mcb"><i class="k-new" style="height:${px(1)}px"></i><i class="k-rev" style="height:${px(15)}px"></i></span>`), (h.match(/aria-label="Heute[^"]*"[^]{0,300}/) || [])[0]);
   assert.doesNotMatch(h, /mccap|k-wait|class="mcx"|height:[\d.]+%/);
   assert.ok(fc.slice(1).every(f => !f.n || h.includes(`aria-label="${run(`fcDayText(${JSON.stringify(f)}, false)`)}"`)));
   // Obergrenze als Linie über alle Säulen (wie der Schnitt bei den Lernminuten), wenn ein Tag sie erreicht

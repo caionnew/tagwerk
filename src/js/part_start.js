@@ -168,7 +168,10 @@ const dateHtml = (lang, dt) => dateIn(lang, dt).split(/( \d+ )/).map(x => (/^ \d
 //   (Titel und Ergebnis), Bonus-Satz, Fragen der Reihen. Tipp auf die Anweisung zeigt die Aufgabe deutsch.
 // Immer deutsch: Erklärungen, Zahlen und Auswertung, die Leiste unten, Einstellungen. Bis 24.122 blieben Knöpfe und Rundenende
 // auch bei „Fortgeschritten“ deutsch; die Grenze lief mitten durch die Aufgabe („Incorrecto“ neben „Meine ist auch richtig“).
-const niveau = () => DB.settings.niveau || 'mittel';
+// Niveau je Sprache (seit 24.135.0): settings.nivL[sprache], sonst das gemeinsame settings.niveau (ältere Stände, und solange
+// noch keine Sprache eigens eingestellt ist). Ohne Angabe die Sprache, die gerade gezeigt wird.
+const NIVS = ['grund', 'mittel', 'fort'], NIV_NAME = { grund:'Grundlagen', mittel:'Mittel', fort:'Fortgeschritten' };
+const niveau = lang => { const m = DB.settings.nivL, l = lang || S.lang; return (m && NIVS.includes(m[l]) && m[l]) || DB.settings.niveau || 'mittel'; };
 const STREAK_TL = {
   sv:{ n:n => `${n} ${n === 1 ? 'dag' : 'dagar'} i rad`, start:'Serien börjar i dag', risk:'Öva i dag!' },
   es:{ n:n => `${n} ${n === 1 ? 'día seguido' : 'días seguidos'}`, start:'Hoy empieza la racha', risk:'¡Hoy toca!' }
@@ -211,12 +214,12 @@ const VERDICT_TL = {
   sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', combo:n => `${n} i rad` },
   es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', combo:n => `${n} seguidas` }
 };
-const tlTask = c => niveau() === 'fort' && !(c && c.kickDe);
+const tlTask = (c, lang) => niveau(lang) === 'fort' && !(c && c.kickDe);
 function verdictPill(cls, de, lang, c){
-  const tl = tlTask(c) && VERDICT_TL[lang] && VERDICT_TL[lang][de];
+  const tl = tlTask(c, lang) && VERDICT_TL[lang] && VERDICT_TL[lang][de];
   return `<span class="verdict ${cls}"${tl ? ` lang="${lang}" title="${de}"` : ''}>${tl || de}</span>`;
 }
-const comboText = (n, lang, c) => (tlTask(c) && VERDICT_TL[lang] ? `<span lang="${lang}">${VERDICT_TL[lang].combo(n)}</span>` : `${n} in Folge`);
+const comboText = (n, lang, c) => (tlTask(c, lang) && VERDICT_TL[lang] ? `<span lang="${lang}">${VERDICT_TL[lang].combo(n)}</span>` : `${n} in Folge`);
 // Was sonst auf dem Aufgabenbildschirm steht (seit 24.123.0): Knöpfe, Leiste oben, Platzhalter, Etiketten der Hinweise, Norm.
 // Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
 const UI_TL = {
@@ -239,12 +242,12 @@ const UI_TL = {
 // „z. B.“ im Platzhalter der Zahlenfelder (seit 24.126.0). Nicht in UI_TL: Platzhalter lassen sich nicht nachschlagen, dort aber muss jedes Wort es.
 const EG_TL = { sv:'t.ex.', es:'p. ej.' };
 // Text (ohne HTML) und HTML mit lang-Angabe; c wie bei tlTask (Tipp auf die Anweisung: deutsch)
-const uiText = (de, lang, c) => (tlTask(c) && UI_TL[lang] && typeof UI_TL[lang][de] === 'string' ? UI_TL[lang][de] : de);
+const uiText = (de, lang, c) => (tlTask(c, lang) && UI_TL[lang] && typeof UI_TL[lang][de] === 'string' ? UI_TL[lang][de] : de);
 const ui = (de, lang, c) => { const t = uiText(de, lang, c); return t === de ? esc(de) : `<span lang="${lang}">${esc(t)}</span>`; };
 // Zwei Wahlmöglichkeiten („ser oder estar“): spanisch „u“ vor o- und ho- (siete u ocho)
 const uiOr = (a, b, lang, c) => { const o = uiText('oder', lang, c); return `${a} ${o === 'o' && /^h?o/i.test(b) ? 'u' : o} ${b}`; };
 // Anführung in der Sprache des umgebenden Satzes
-const uiQ = (t, lang, c) => (tlTask(c) && UI_TL[lang] ? UI_TL[lang].q(t) : `„${t}“`);
+const uiQ = (t, lang, c) => (tlTask(c, lang) && UI_TL[lang] ? UI_TL[lang].q(t) : `„${t}“`);
 // Kopf des Rundenendes: Titel und Ergebnis (bei „Fortgeschritten“ in der Zielsprache; der Zuruf ist es ab „Mittel“)
 const DONE_TL = {
   sv:{ daily:'Dagsverket klart', round:'Omgången klar', none:'Ingen uppgift besvarad.', one:'Rätt på första försöket.', all:n => `Alla ${n} rätt på första försöket.`,
@@ -253,7 +256,7 @@ const DONE_TL = {
     some:(k, n, m) => `${k} de ${n} bien a la primera${m ? `, ${m} en la otra norma` : ''}.` }
 };
 function kick(de, lang, c){
-  const tl = tlTask(c) ? kickTL(lang, de) : '';
+  const tl = tlTask(c, lang) ? kickTL(lang, de) : '';
   return tl ? `<button type="button" class="kick-tl" data-a="kickde" lang="${lang}" title="${esc(de)}">${esc(tl)}</button>` : esc(de);
 }
 /* ---------- Start über Teilen oder App-Verknüpfung ---------- */

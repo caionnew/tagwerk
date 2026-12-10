@@ -85,7 +85,10 @@ function topicNumbersHtml(lang, trap){
     // Stufe neuer Sätze nach der Leiter des Themas (seit 24.133.0), solange es neue gibt
     const sx = stairFor(lang)[trap], fresh = items.some(i => !stOf(i.id) && !i.own && !i.tat);
     const next = sx && fresh ? ` Neue Sätze kommen auf ${LVL_LABEL[sx.lvl]}${sx.r === RUNG_TOP ? ', frei übersetzt schon nach einer Lücke' : ''}.` : '';
-    h += `<p class="pop-sub">Stand</p><p class="dtxt">${items.length} Sätze im Thema, ${seen} geübt, ${mat} <button type="button" class="term" data-a="term" data-k="gefestigt">gefestigt</button>${d > 0 ? `, ${d} mehr als vor 30 Tagen` : ''}.${next}</p>`;
+    // Ruhende Sätze (seit 24.135.0, syncRest): wie viele und ab welcher Stufe sie wiederkommen
+    const rest = items.filter(i => stOf(i.id) && stOf(i.id).rest), rl = [...new Set(rest.map(itemLvl))].sort();
+    const restTxt = !rest.length ? '' : ` ${rest.length === 1 ? 'Ein Satz' : `${rest.length} Sätze`} auf ${rl.map(x => LVL_LABEL[x]).join(' und ')} ${rest.length === 1 ? 'ruht' : 'ruhen'}, bis neue wieder auf ${rl.length > 1 ? 'ihrer Stufe' : rl[0] < 3 ? `${LVL_LABEL[rl[0]]} oder höher` : LVL_LABEL[rl[0]]} kommen.`;
+    h += `<p class="pop-sub">Stand</p><p class="dtxt">${items.length} Sätze im Thema, ${seen} geübt, ${mat} <button type="button" class="term" data-a="term" data-k="gefestigt">gefestigt</button>${d > 0 ? `, ${d} mehr als vor 30 Tagen` : ''}.${next}${restTxt}</p>`;
   }
   // Etappen des Themas (part_stats.js), erst wenn es eine gibt. Wie oft geprüft wird, ist ein Verfahren und steht nicht hier.
   const et = (Array.isArray(DB.etap) ? DB.etap : []).filter(e => e.l === lang && e.k === trap);

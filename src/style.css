@@ -1395,3 +1395,7 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .pmap .proute{ fill:none; stroke:var(--accent); stroke-width:1.6; stroke-dasharray:3 3; stroke-linecap:round; }
 .pmap .pcur{ fill:var(--accent); stroke:var(--surface); stroke-width:1.5; }
 @media (prefers-reduced-motion: reduce){ .pcard.arrive, .pcard.arrive .pmark, .pcard.turn-f .pin, .pcard.turn-b .pin{ animation:none; } }
+/* Hinweis mit längerem Text: Knöpfe unter dem Text (Vorschlag zum Niveau, seit 24.135.0) */
+.notice.col{ flex-direction:column; align-items:stretch; gap:6px; }
+.notice.col .nbtns{ display:flex; gap:18px; }
+.setl-l{ font-size:var(--fs-4); font-weight:var(--fw-medium); color:var(--ink); margin:0 4px 6px; }

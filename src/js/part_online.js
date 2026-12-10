@@ -173,7 +173,7 @@ function playItemEv(item, rate, ev, auto){
 async function refill(lang){
   if (!DB.settings.refill || navigator.onLine === false || typeof fetch !== 'function') return 0;
   // Nur Sätze zählen, die auch drankommen: höchstens eine Stufe neben der Sprosse ihres Themas (pickNew, Leiter seit 24.133.0)
-  const fort = (DB.settings.niveau || 'mittel') === 'fort', stair = stairFor(lang);
+  const fort = niveau(lang) === 'fort', stair = stairFor(lang);
   const unseen = BANK[lang].filter(i => !stOf(i.id) && (i.own || i.tat || !stair[i.trap] || Math.abs(itemLvl(i) - stair[i.trap].lvl) <= 1)).length;
   if (unseen >= size().newPer * 3) return 0;
   DB.tatFetch = DB.tatFetch || {};

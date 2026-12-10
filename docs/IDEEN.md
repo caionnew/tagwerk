@@ -16,7 +16,13 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 
 ## Fahrplan
 
-Die Arbeit geht in die Inhalte, Schwedisch zuerst. Daneben die Punkte der Durchsicht vom 28.11. Beauftragt am 10.12.: zuerst die Punkte der Analyse zur Fehlerquote (erste freie Übersetzung, Leiter je Thema, Reparatur nach falscher Wertung, Ruhen zu schwerer Sätze und Niveau je Sprache mit Vorschlag erledigt).
+Die Arbeit geht in die Inhalte, Schwedisch zuerst. Daneben die Punkte der Durchsicht vom 28.11. Beauftragt am 10.12.: zuerst die Punkte der Analyse zur Fehlerquote (erste freie Übersetzung, Leiter je Thema, Reparatur nach falscher Wertung, Ruhen zu schwerer Sätze und Niveau je Sprache mit Vorschlag erledigt). Vorgeschlagen als Nächstes: falsch gewertete Antworten vorab finden (Probe vom 10.12. unten).
+
+### Falsch gewertete Antworten vorab finden (Probe vom 10.12.)
+
+Deine Frage vom 10.12.: im Voraus durchgehen und auf falsch Negative prüfen? Probe mit den 15 spanischen Sätzen, die als Nächstes frei übersetzt fällig sind: Für jeden Satz habe ich nur aus dem Deutschen drei bis sieben natürliche Übersetzungen geschrieben, wie sie jemand auf B1/B2 schreiben würde, und mit derselben Prüfung wie beim Üben gewertet (`rejudgeEntry`). **33 von 78 galten als falsch, 31 davon sind richtig** (die zwei anderen grenzwertig, aufgenommen). Die Lücken: Synonyme und Wendungen (alrededor de, cuidadoso, enmudecer, tendríamos que), etwa 25; Wortstellung von Adverbien (ya, por fin, más a menudo), 4; Pronomen vor oder nach dem Verb (os pudierais quedar), 1; Hauptsatz vor dem si-Satz, 1. Alle 33 sind seit 24.135.1 Alternativen. Die Quote gilt für meine Fassungen, nicht für deine Antworten; sie zeigt aber, dass die Durchsicht vom 5.12. (Klassen gleichwertiger Wörter) den Großteil nicht erreicht.
+1. **Vorab-Prüfung Satz für Satz (A).** Dasselbe Verfahren für alle geübten Sätze in der Reihenfolge, in der sie fällig werden (bei deinem Stand in 14 Tagen: 75 spanische, 84 schwedische), danach die übrigen geübten, dann die neuen Sätze, die die Leiter als Nächstes bringt. Je Durchgang etwa 15 bis 20 Sätze; erzeugte Fassungen lesen und Unsinn mit „nicht:“ ausschließen wie immer.
+2. **Allgemeine Regeln in der Prüfung (B+, nach 1).** Pronomen vor dem Hilfsverb oder angehängt (lo quiero ver = quiero verlo), si-Satz vor oder nach dem Hauptsatz, frei stellbare Adverbien (ya, por fin, todavía). Jede deckt viele Sätze auf einmal, braucht aber Tests gegen falsch Positive; erst wenn die Durchsicht zeigt, wie oft sie greifen würden.
 
 ### Fehlerquote, Fortschritt und Niveau (Analyse vom 10.12., mit deinem Backup)
 

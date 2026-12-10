@@ -230,7 +230,7 @@ består|bestå|besteht; bestå av = bestehen aus
 delar|del|Teile
 ditt|din|dein (bei ett-Wörtern)
 dina|din|deine (Plural)
-vår||unser (bei en-Wörtern)
+vår||unser (bei en-Wörtern); als Nomen: der Frühling (det är vår = es ist Frühling)
 vårt|vår|unser (bei ett-Wörtern)
 våra|vår|unsere (Plural)
 väntar|vänta|wartet; vänta på = warten auf
@@ -307,13 +307,13 @@ först||erst, zuerst; först när = erst als
 dåliga|dålig|schlecht (bestimmte Form)
 vädret|väder|das Wetter
 festen|fest|das Fest, die Party
-mest||am meisten
+mest||am meisten; meistens (sitter mest tyst = sitzt meist still da)
 långa|lång|lang (Plural und bestimmte Form)
 sommarkvällarna|sommarkväll|die Sommerabende
 flyttade|flytta|zog um (umziehen); flyttade in = zog ein
 hit||hierher
 upplevt|uppleva|erlebt (erleben)
-så||so; så kall = so kalt
+så||so; also, deshalb (så jag satt = also saß ich); så kall = so kalt
 vinter||Winter
 förr||früher
 skjuta|skjuta|schieben, schießen; skjuta upp = verschieben
@@ -333,7 +333,7 @@ kanada|Kanada|Kanada
 föräldrarna|förälder|die Eltern
 lämnat|lämna|überlassen, verlassen; lämna över = übergeben
 känns|kännas|fühlt sich an
-mitt|min|mein (bei ett-Wörtern)
+mitt|min|mein (bei ett-Wörtern); mitt i = mitten in (mitt i stan = mitten in der Stadt)
 förhandlingarna|förhandling|die Verhandlungen
 pågick|pågå|dauerte an (andauern)
 natten|natt|die Nacht; sent på natten = spät in der Nacht
@@ -461,7 +461,7 @@ igår||gestern
 ihåg||komma ihåg = sich erinnern
 ikväll||heute Abend
 inget||kein, nichts
-innan||bevor
+innan||bevor; vorher (sommaren innan = im Sommer davor)
 inte||nicht
 jag||ich
 jobbar|jobba|arbeitet (arbeiten)
@@ -645,7 +645,7 @@ vänner|vän|Freunde
 åker|åka|fährt (fahren)
 åkte|åka|fuhr
 år||Jahr, Jahre
-året|år|förra året = letztes Jahr
+året|år|das Jahr; förra året = letztes Jahr; året runt = das ganze Jahr
 åtta||acht
 öppen||offen, geöffnet
 öppet|öppen|offen; har öppet = hat geöffnet
@@ -903,7 +903,7 @@ försvunna|försvunnen|verschwundenen, vermissten (bestimmt, Plural)
 hittades|hitta|wurde gefunden (Passiv, Präteritum)
 grundades|grunda|wurde gegründet (Passiv, Präteritum)
 1200-talet|1200-tal|das 13. Jahrhundert
-tyska|tysk|deutsche (Plural)
+tyska|tysk|Deutsch (die Sprache: lära sig tyska = Deutsch lernen); deutsche (Plural und bestimmte Form)
 köpmän|köpman|Kaufleute
 lite|lite|ein bisschen, etwas
 ifall|ifall|falls
@@ -1074,7 +1074,7 @@ helt||ganz, völlig; helt enkelt = einfach, schlicht; helt okej = ganz in Ordnun
 enkelt|enkel|einfach (t-Form); helt enkelt = einfach, schlicht
 smalt|smal|schmal (t-Form)
 smal||schmal
-högt|hög|hoch (t-Form)
+högt|hög|hoch (t-Form); als Adverb auch: laut (för högt = zu laut)
 låg|ligga|liegen (Präteritum); auch: niedrig
 botten||Boden, Grund (en-Wort)
 östersjöns|östersjön|der Ostsee (Genitiv)
@@ -4256,6 +4256,203 @@ avböja||ablehnen (höflich), ausschlagen
 tillträda||antreten (eine Stelle, ein Amt); tillträda en tjänst = eine Stelle antreten
 anställning||Anstellung, Stelle (en-Wort)
 stranda||stranden; scheitern (Verhandlungen)
+tandemprogram||Tandemprogramm (Sprachpartnerschaft, ett-Wort)
+skokartong||Schuhkarton (en-Wort)
+skokartongen|skokartong|der Schuhkarton
+vykort||Postkarte, Ansichtskarte (ett-Wort); Postkarten
+a||A.: Anfangsbuchstabe (hier: von Acke)
+a:s|a|A.s (Genitiv: A:s band = A.s Band)
+skridskor|skridsko|Schlittschuhe
+vinden|vind|der Dachboden (uppe på vinden = oben auf dem Dachboden); auch: der Wind
+vårstäda||Frühjahrsputz machen
+campingstolar|campingstol|Campingstühle
+balkongmöblerna|balkongmöbel|die Balkonmöbel
+arvika||Arvika (Stadt in Värmland)
+dansbanan|dansbana|der Tanzboden (Tanzfläche im Freien)
+kometerna|komet|die Kometen (hier: Name der Band)
+band||Band (Musikgruppe, ett-Wort); auch: Band, Bänder
+bandet|band|die Band (Musikgruppe)
+kortet|kort|die Karte (Postkarte)
+rackstadmuseet||Rackstadmuseum (Kunstmuseum bei Arvika)
+gustaf||Gustaf (Vorname)
+fjæstad||Gustaf Fjæstad (1868–1948), Maler, bekannt für Winterbilder
+racken||Racken (See bei Arvika)
+målade|måla|malte (Präteritum)
+frost||Frost, Raureif (en-Wort)
+gräs||Gras (ett-Wort)
+gräset|gräs|das Gras; klippa gräset = Rasen mähen
+brädorna|bräda|die Bretter
+höstrusket||das Herbstschmuddelwetter
+örebro||Örebro (Stadt in Mittelschweden)
+stadsbiblioteket|stadsbibliotek|die Stadtbibliothek
+annonserna|annons|die Anzeigen
+acke||Acke (Vorname, Kurzform von Axel)
+ackes|acke|Ackes (Genitiv)
+lind||Lind (Nachname); en lind = eine Linde
+saxofon||Saxofon (en-Wort)
+saxofonen|saxofon|das Saxofon
+saxofonist||Saxofonist (en-Wort)
+sax||Sax (kurz für Saxofon)
+svartån||Svartån (Fluss durch Örebro)
+mikrofilmsläsaren|mikrofilmsläsare|das Mikrofilm-Lesegerät
+varmt|varm|warm (t-Form); det var varmt = es war warm
+smattrade|smattra|prasselte (Präteritum)
+falun||Falun (Stadt in Dalarna, Kupferbergwerk)
+nere||unten; långt nere = tief unten
+koppargruvan|koppargruva|das Kupferbergwerk
+singel||Single (Schallplatte, en-Wort)
+b-sidan|b-sida|die B-Seite (einer Single)
+birgit||Birgit (Vorname)
+värmde|värma|wärmte (Präteritum); värma sig = sich aufwärmen
+skivaffär||Plattenladen (en-Wort)
+loppis||Flohmarkt (umgangssprachlich, en-Wort)
+skivor|skiva|Schallplatten; Scheiben
+högtalaren|högtalare|der Lautsprecher
+anders||Anders (Vorname)
+zorn||Anders Zorn (1860–1920), Maler aus Mora
+zorns|zorn|Zorns (Genitiv)
+skivspelare||Plattenspieler (en-Wort)
+sällskapsrummet|sällskapsrum|der Aufenthaltsraum
+ljusa|ljus|hell (Plural und bestimmte Form)
+verandan|veranda|die Veranda
+siljan||Siljan (See in Dalarna)
+glittrade|glittra|glitzerte (Präteritum)
+trummade|trumma|trommelte (Präteritum)
+östersund||Östersund (Stadt in Jämtland)
+skämtade|skämta|scherzte (Präteritum)
+sjöodjur||Seeungeheuer (ett-Wort)
+storsjön||Storsjön (großer See bei Östersund)
+mygg||Mücken; Mücke (en-Wort)
+myggen|mygg|die Mücken
+baksidan|baksida|die Rückseite
+blyerts||Bleistift (med blyerts = mit Bleistift)
+bengt||Bengt (Vorname)
+nyström||Nyström (Nachname)
+trummor|trumma|Trommeln; Schlagzeug
+likadana|likadan|gleich, gleichartig (Plural)
+kostymer|kostym|Anzüge
+snett|sned|schief (Adverb: le snett = schief lächeln)
+fotoarkivet|fotoarkiv|das Fotoarchiv
+jamtli||Jamtli (Freilichtmuseum in Östersund)
+arkivarie||Archivar, Archivarin (en-Wort)
+låda||Kiste, Schachtel, Schublade (en-Wort)
+märkt|märka|beschriftet, gekennzeichnet (en låda märkt … = eine Kiste mit der Aufschrift …); gemerkt (Supinum)
+folkparker|folkpark|Volksparks (Tanz- und Festplätze)
+friluftsmuseet|friluftsmuseum|das Freilichtmuseum
+timmerhusen|timmerhus|die Blockhäuser
+trummisen|trummis|der Schlagzeuger (umgangssprachlich)
+trummar|trumma|trommelt (Präsens)
+tjej||Mädchen, junge Frau (umgangssprachlich, en-Wort)
+kanelbullar|kanelbulle|Zimtschnecken
+jordgubbar|jordgubbe|Erdbeeren
+björkarna|björk|die Birken
+gula|gul|gelb (Plural und bestimmte Form)
+gult|gul|gelb (t-Form)
+bunt||Bündel, Stapel (en-Wort)
+oöppnade|oöppnad|ungeöffnet (Plural)
+kuvert||Briefumschlag (ett-Wort)
+kuverten|kuvert|die Briefumschläge
+blått|blå|blau (t-Form)
+bläck||Tinte (ett-Wort)
+adressaten|adressat|der Empfänger
+adressen|adress|die Adresse
+stopp||Halt, Stopp (ett-Wort)
+kyrkstaden|kyrkstad|die Kirchstadt (Hütten für Kirchgänger von weit her)
+gammelstad||Gammelstad (Kirchstadt bei Luleå, Welterbe)
+stugorna|stuga|die Hütten, die Häuschen
+pensionat||Pension (Unterkunft, ett-Wort)
+pensionatet|pensionat|die Pension
+tomt||leer (bei ett-Wörtern); als Nomen: das Grundstück (en tomt)
+tomten|tomte|der Weihnachtsmann (tomte); auch: das Grundstück (tomt)
+skottade|skotta|schaufelte Schnee (Präteritum)
+vårsolen|vårsol|die Frühlingssonne
+ved||Brennholz (en-Wort)
+gruvarbetare||Bergarbeiter, Bergleute (en-Wort)
+harry||Harry (Vorname)
+matsalen|matsal|der Speisesaal
+flickan|flicka|das Mädchen
+spelman||Spielmann, Volksmusiker (en-Wort)
+altan||Terrasse (en-Wort)
+kvällssolen|kvällssol|die Abendsonne
+kamin||Kaminofen (en-Wort)
+blåsten|blåst|der Wind, der Sturm
+perrongen|perrong|der Bahnsteig
+dansa||tanzen
+dansade|dansa|tanzte (Präteritum)
+lapporten||Lapporten (Bergtor bei Abisko)
+torneträsk||Torneträsk (See bei Abisko)
+jokkmokk||Jokkmokk (Ort in Lappland)
+gifte|gifta|gifte sig = heiratete (gifta sig = heiraten)
+gifter|gifta|gifter sig = heiratet (gifta sig = heiraten)
+lärarinna||Lehrerin (en-Wort, älter)
+disken|disk|die Theke; auch: der Abwasch
+blåste|blåsa|blies, wehte (Präteritum); det blåste = es war windig
+blåser|blåsa|bläst, weht (Präsens); det blåser = es ist windig
+outhärdliga|outhärdlig|unerträglich (Plural)
+ruggigt|ruggig|ungemütlich, nasskalt (t-Form)
+trähus||Holzhaus (ett-Wort)
+frimärkt|frimärka|frankiert, mit Briefmarke
+postat|posta|abgeschickt, eingeworfen (Supinum)
+inuti||darin, innen
+daterat|datera|datiert
+vedspisen|vedspis|der Holzherd
+köksfönstret|köksfönster|das Küchenfenster
+trappan|trappa|die Treppe
+nattåget|nattåg|der Nachtzug
+yr|yra|stöbert, wirbelt (Präsens); snön yr = der Schnee stöbert
+posten|post|die Post
+förlovad||verlobt
+majorna||Majorna (Stadtteil von Göteborg)
+benen|ben|die Beine
+ljum||lau, lauwarm
+rutan|ruta|die Fensterscheibe; auch: das Kästchen
+blåsig||windig
+vårkväll||Frühlingsabend (en-Wort)
+balkongen|balkong|der Balkon
+sommarkväll||Sommerabend (en-Wort)
+höstkväll||Herbstabend (en-Wort)
+luren|lur|der Hörer (Telefon)
+antikvariat||Antiquariat (ett-Wort)
+skrapade|skrapa|kratzte (Präteritum)
+cykelsadeln|cykelsadel|der Fahrradsattel
+bänk||Bank (zum Sitzen, en-Wort)
+slottsskogen||Slottsskogen (Park in Göteborg)
+klipporna|klippa|die Felsen
+saltholmen||Saltholmen (Badestelle in Göteborg)
+dopp||Bad, Sprung ins Wasser (ett-Wort); ta ett dopp = baden gehen
+cyklade|cykla|fuhr Rad (Präteritum)
+korridoren|korridor|der Flur, der Korridor
+luciatåg||Luciazug (Umzug am 13. Dezember)
+ljuskrona||Lichterkrone (en-Wort)
+tärnor|tärna|Begleiterinnen der Lucia
+stjärngossar|stjärngosse|Sternknaben (im Luciazug)
+lussekatter|lussekatt|Safranbrötchen zum Luciafest
+fotot|foto|das Foto
+årets|år|des Jahres (Genitiv)
+finaste|fin|schönste, feinste (Superlativ)
+julbord||Weihnachtsbüfett (ett-Wort)
+sill||Hering (en-Wort)
+köttbullar|köttbulle|Fleischbällchen
+janssons||Janssons frestelse = Auflauf aus Kartoffeln und Sprotten (Weihnachtsgericht)
+frestelse||Versuchung (en-Wort)
+mandeln|mandel|die Mandel
+risgrynsgröten|risgrynsgröt|der Milchreis
+brasor|brasa|Feuer (Plural), Lagerfeuer
+brasan|brasa|das Feuer
+välkomna|välkomna|willkommen heißen; auch: willkommen (Plural)
+körer|kör|Chöre
+studenterna|student|die Abiturienten; die Studenten
+lycklig||glücklich
+midsommarstången|midsommarstång|der Mittsommerbaum
+hoppade|hoppa|sprang, hüpfte (Präteritum)
+grodor|groda|Frösche
+färskpotatis||neue Kartoffeln
+dill||Dill
+grädde||Sahne (en-Wort)
+sorters|sort|Sorten (sju sorters = sieben Sorten)
+kudden|kudde|das Kissen
+säkerhets|säkerhet|för säkerhets skull = sicherheitshalber
+skull||för … skull = um … willen; för säkerhets skull = sicherheitshalber
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -4648,12 +4845,13 @@ dejo|dejar|ich lasse, leihe (dejar)
 sin||ohne
 explicado|explicar|erklärt
 veces|vez|Male; tres veces = dreimal
-sigue|seguir|macht weiter; sigue sin entenderlo = versteht es immer noch nicht
+sigue|seguir|folgt; macht weiter; sigue sin entenderlo = versteht es immer noch nicht
 dejé|dejar|ich ließ (liegen)
 dímelo|decir|sag es mir
 conocerte|conocer|dich kennenlernen
 quedan|quedar|bleiben übrig; nos quedan = uns bleiben
-solo||nur
+solo||nur; allein (está solo = ist allein)
+solos|solo|allein (Plural)
 vacaciones||Urlaub, Ferien
 pena||Kummer; me da pena = es tut mir leid
 tan||so
@@ -4793,7 +4991,7 @@ cansada|cansado|müde
 cansado||müde
 caro||teuer
 carrera||Studium
-carta||Brief
+carta||Brief; Karte (Speisekarte, Spielkarte); carta náutica = Seekarte
 casa||Haus; en casa = zu Hause
 casó|casarse|se casó con = heiratete
 cayó|caer|fiel (Indefinido); se me cayó = mir ist … heruntergefallen; me cayó bien = war mir sympathisch
@@ -4993,7 +5191,7 @@ pablo||Pablo (Name)
 padre||Vater
 padres|padre|Eltern
 paella||Paella
-para||für; um zu; para que = damit
+para||für; um zu; para que = damit; auch: hält an (parar: si paramos, para = halten wir, hält er)
 parece|parecer|scheint; qué te parece = was hältst du davon
 parque||Park
 pasado||vergangen; el año pasado = letztes Jahr; hemos pasado = wir haben verbracht (pasar)
@@ -5018,7 +5216,7 @@ puedo|poder|ich kann
 puerta||Tür
 puntuales|puntual|pünktlich
 que||dass; der, die, das (Relativpronomen)
-queda|quedar|steht (Kleidung); bleibt übrig
+queda|quedar|bleibt (se queda aquí = bleibt hier); bleibt übrig; steht (Kleidung)
 quedamos|quedarse|nos quedamos = wir bleiben, wir blieben (ohne nos meist: wir verabreden uns)
 quedaremos|quedarse|wir werden bleiben
 queremos|querer|wir wollen
@@ -5072,7 +5270,8 @@ tiene|tener|hat
 tienes|tener|du hast
 todas|todo|alle
 todavía||noch
-todo||alles
+todo||alles; ganz (todo el día = den ganzen Tag)
+toda|todo|ganz (toda la noche = die ganze Nacht)
 todos|todo|alle
 trabajado|trabajar|gearbeitet
 trabajar||arbeiten
@@ -5156,7 +5355,7 @@ mando|mandar|ich schicke
 necesito|necesitar|ich brauche
 niños|niño|Kinder
 noche||Nacht, Abend
-este||dieser
+este||dieser; als Nomen: der Osten (el este; viento del este = Ostwind)
 estas|este|diese (Plural)
 valencia||Valencia
 bilbao||Bilbao
@@ -5212,7 +5411,8 @@ fiestas|fiesta|Feste, Feiertage
 ganga||Schnäppchen
 gastos|gasto|Ausgaben, Kosten
 han|haber|haben (sie, Hilfsverb)
-helado||Eis (Speiseeis)
+helado||Eis (Speiseeis); als Adjektiv: eisig, eiskalt, gefroren (un viento helado = ein eisiger Wind)
+helada|helado|eisig, eiskalt, gefroren; als Nomen: der Frost
 igual||gleich; me da igual = das ist mir egal
 inocente||unschuldig; ¡Inocente! = Reingelegt! (28. Dezember)
 larga|largo|lang
@@ -5264,7 +5464,8 @@ increíble|increíble|unglaublich
 cambiado|cambiar|verändert (Partizip)
 llena|lleno|voll (weiblich)
 pescador|pescador|Fischer
-vestido|vestido|Kleid
+vestido|vestido|Kleid; als Partizip: gekleidet, angezogen
+vestida|vestido|gekleidet, angezogen (weiblich: vestida de negro = schwarz gekleidet)
 llevaba|llevar|trug (Imperfecto)
 seda|seda|Seide
 pura|puro|rein (weiblich)
@@ -5525,7 +5726,7 @@ pájaros|pájaro|Vögel
 tiro|tiro|Schuss
 andarte|andarse|dich bewegen; andarse por las ramas = um den heißen Brei herumreden
 ramas|rama|Äste, Zweige
-gota|gota|Tropfen
+gota|gota|Tropfen; gota fría = Unwetter mit Starkregen (Kaltlufttropfen)
 colmó|colmar|füllte bis zum Rand (Indefinido)
 entre|entre|zwischen
 espada|espada|Schwert
@@ -5632,7 +5833,7 @@ mantenga|mantener|halten (Subjuntivo); mantenerse = sich halten
 mantener||halten, aufrechterhalten
 mantenerse||sich halten, erhalten bleiben
 dependerá|depender|abhängen (Futur)
-sobre||über, auf; sobre todo = vor allem
+sobre||über, auf; sobre todo = vor allem; als Nomen: der Briefumschlag (el sobre)
 fibra||Faser; fibra óptica = Glasfaser
 óptico||optisch; fibra óptica = Glasfaser
 escuela||Schule
@@ -5654,7 +5855,7 @@ limitado||begrenzt, eingeschränkt
 transmitirlas|transmitir|sie weitergeben (Infinitiv mit Pronomen)
 transmitir||weitergeben, übertragen
 enseñan|enseñar|unterrichten, lehren (Präsens)
-enseñar||lehren, unterrichten; zeigen
+enseñar||lehren, beibringen, zeigen; unterrichten
 santiago||Santiago (Vorname; Santiago de Compostela); Jakobus
 habitual||üblich
 carteles|cartel|Schilder, Plakate
@@ -5705,7 +5906,7 @@ hombros|hombro|Schultern
 hombro||Schulter
 ligero||leicht
 arriba||oben; arriba del todo = ganz oben; ¡arriba! = auf geht's, raus aus den Federn!
-casco||Helm; casco antiguo = Altstadt
+casco||Helm; Rumpf (eines Schiffs); casco antiguo = Altstadt
 saludar||grüßen
 tradición||Tradition
 doscientos||zweihundert
@@ -5825,8 +6026,8 @@ preparar||vorbereiten, zubereiten
 ofrenda||Opfergabe, Gabentisch
 especie||Art; una especie de = eine Art
 altar||Altar
-velas|vela|Kerzen
-vela||Kerze; Segel
+velas|vela|Segel; Kerzen
+vela||Segel; Kerze
 cempasúchil||Studentenblume, Totenblume (Mexiko)
 también||auch
 favorito||Lieblings-
@@ -5853,6 +6054,7 @@ camiones|camión|Lastwagen (Plural)
 lleno||voll
 tiran|tirar|werfen (Präsens)
 tirar||werfen; wegwerfen
+tirarse||sich stürzen, springen; tirarse a por alguien = hinterherspringen, um jemanden zu holen
 reglas|regla|Regeln
 regla||Regel
 aplastar||zerdrücken, zerquetschen
@@ -6019,7 +6221,7 @@ derecho||Recht; Rechtswissenschaft
 menor||kleiner, geringer; el Mar Menor = Lagune in Murcia
 murcia||Murcia (Region im Südosten Spaniens)
 salado||salzig
-estrecho||eng, schmal
+estrecho||eng, schmal; als Nomen: die Meerenge (el Estrecho = die Straße von Gibraltar)
 arena||Sand
 manga||Ärmel; La Manga = Nehrung am Mar Menor
 separa|separar|trennen (Präsens)
@@ -6038,7 +6240,7 @@ cartagena||Cartagena (Stadt in Murcia)
 alimentaban|alimentar|ernähren, nähren (Imperfecto)
 alimentar||ernähren, nähren
 dejaban|dejar|lassen (Imperfecto)
-fondo||Grund, Boden
+fondo||Grund, Boden; al fondo = hinten, im Hintergrund; mar de fondo = Dünung
 oxígeno||Sauerstoff
 verde||grün
 turbio||trüb
@@ -6105,7 +6307,7 @@ lotería||Lotterie
 diciembre||Dezember
 santo||heilig; Santa Lucía = die heilige Lucia
 lucía||Lucía, Lucia (Vorname)
-patrona||Schutzheilige
+patrona|patrón|Skipperin, Kapitänin eines kleinen Schiffs (patrona de barco); auch: Chefin, Arbeitgeberin; Schutzheilige (patrona de los ciegos)
 rechazó|rechazar|ablehnen (Indefinido)
 rechazar||ablehnen
 prefirió|preferir|vorziehen (Indefinido)
@@ -6232,7 +6434,8 @@ gramo||Gramm
 confirma|confirmar|bestätigen (Präsens)
 huella||Spur, Abdruck; huella dactilar = Fingerabdruck
 dactilar||Finger-; huella dactilar = Fingerabdruck
-fija|fijar|festlegen (Präsens)
+fija|fijo|fest, feststehend (weiblich: una ruta fija = eine feste Route); auch: legt fest (fijar, Präsens)
+fijo||fest, feststehend; precio fijo = Festpreis
 fijar||festlegen, befestigen
 principio||Anfang; Prinzip; al principio = am Anfang
 hubo|haber|es gab (Indefinido)
@@ -6589,7 +6792,7 @@ causan|causar|verursachen (Präsens)
 causar||verursachen
 muertes|muerte|Todesfälle
 registrado||registriert
-pasos|paso|Übergänge; Schritte; paso de fauna = Wildtierquerung
+pasos|paso|Schritte; Übergänge; in der Karwoche: Prozessionsfiguren (Tragbilder); paso de fauna = Wildtierquerung
 paso||Schritt; Durchgang
 fauna||Tierwelt
 vallas|valla|Zäune
@@ -6794,7 +6997,7 @@ calabaza||Kürbis
 comparte|compartir|teilen (Präsens)
 compartir||teilen
 cebador||der, der den Mate aufgießt
-pasando|pasar|weiterreichen (Gerundio)
+pasando|pasar|vorbeifahren, passieren; verbringen (Gerundium)
 decirlo|decir|es sagen (Infinitiv mit Pronomen)
 dejarte|dejar|dich lassen (Infinitiv mit Pronomen)
 siguiente||nächster, folgender
@@ -6847,7 +7050,7 @@ domingo||Sonntag
 caer||fallen
 caerse||hinfallen; ausfallen (Zahn)
 echar||werfen; gießen (Wasser)
-subir||hochgehen, steigen; erhöhen
+subir||hochgehen, steigen, hinaufbringen; erhöhen
 llamar||anrufen; rufen, nennen
 llamarse||heißen
 acento||Akzent, Betonung
@@ -7376,7 +7579,7 @@ sentir||fühlen; lo siento = es tut mir leid
 sentirse||sich fühlen
 solucionar||lösen
 sorprender||überraschen
-tocar||berühren; spielen (Instrument); anklopfen; me toca = ich bin dran; te toca la lotería = du gewinnst im Lotto
+tocar||berühren, spielen, zufallen; anklopfen; me toca = ich bin dran; le tocaron las dos = er bekam beide; te toca la lotería = du gewinnst im Lotto
 adobo||Marinade; en adobo = mariniert
 afuera||draußen (Lateinamerika)
 apto||geeignet; no apta para niños = nicht für Kinder geeignet
@@ -7743,7 +7946,7 @@ tribuna||Rednerpult, Tribüne
 vicepresidente||Vizepräsident; stellvertretender Regierungschef
 gutiérrez||Gutiérrez (Nachname)
 mellado||Mellado (Nachname)
-ordenar||befehlen; ordnen
+ordenar||ordnen, aufräumen, befehlen
 detener||anhalten, festnehmen; detenerse = stehen bleiben
 quieto||still, ruhig; ¡quieto! = keine Bewegung!
 disparo||Schuss
@@ -7961,7 +8164,7 @@ manera||Art, Weise
 defensa||Verteidigung
 trescientos||dreihundert
 quinta||fünfte; Jahrgang der Einberufenen (la quinta del biberón)
-alta|alto|groß, hoch; la parte alta = der obere Teil
+alta|alto|groß, hoch (weiblich); la parte alta = der obere Teil; alta mar = hohe See; als Nomen: el alta = die Entlassung aus dem Krankenhaus (pedir el alta voluntaria = sich auf eigenen Wunsch entlassen lassen)
 llevaron|llevar|brachten; trugen (Indefinido, ellos, ellas)
 políticas||politische (weiblich, Plural); las políticas = politische Maßnahmen
 juntos|junto|zusammen
@@ -7971,7 +8174,7 @@ llamaron|llamar|riefen an; riefen (zum Militär) ein; nannten (Indefinido, ellos
 despacio||langsam
 literal||wörtlich
 literalmente||wörtlich
-patrón||Muster; auch: Chef, Arbeitgeber
+patrón||Muster; auch: Chef, Arbeitgeber; Skipper, Kapitän eines kleinen Schiffs (patrón de barco); Schutzheiliger
 expresión||Ausdruck
 ronda||Runde
 señora||Frau, Dame; la señora de al lado = die Frau von nebenan
@@ -8094,6 +8297,148 @@ frecuentemente||häufig, oft
 especialmente||besonders, vor allem
 deprisa||schnell, eilig
 tornillo||Schraube; le falta un tornillo = er/sie ist nicht ganz dicht
+raro||seltsam, merkwürdig; selten
+pasaia||Pasaia (Hafen im Baskenland)
+ruta||Route, Strecke
+postal||Postkarte (la postal)
+postales|postal|Postkarten
+gaviotas|gaviota|Möwen
+náutica|náutico|nautisch (weiblich); carta náutica = Seekarte
+canciones|canción|Lieder
+gorro||Mütze
+timón||Steuer, Ruder (al timón = am Steuer)
+olía|oler|roch (Imperfecto); olía a sal = es roch nach Salz
+estrellas|estrella|Sterne
+vomité|vomitar|ich habe mich übergeben (Indefinido, yo)
+peñíscola||Peñíscola (Ort an der Küste von Castellón)
+encerrado|encerrar|eingeschlossen (Partizip)
+bitácora||cuaderno de bitácora = Logbuch
+t||T.: Anfangsbuchstabe (hier: Tomás)
+k||K.: Anfangsbuchstabe (hier: Klaus)
+cubierta|cubierto|als Nomen: das Deck (en cubierta = an Deck); auch: bedeckt (weiblich)
+temporal||Sturm, Unwetter (un temporal de levante = ein Oststurm); als Adjektiv: zeitlich, vorübergehend
+levante||der Levante: Ostwind an der spanischen Mittelmeerküste; Osten; auch: hebe (levantar, Subjuntivo)
+amarrados|amarrar|festgemacht, vertäut (Partizip, Plural)
+amarrado|amarrar|festgemacht, vertäut (Partizip)
+avería||Panne, Schaden (una avería del motor = ein Motorschaden)
+motor||Motor
+pepe||Pepe (Kurzform von José)
+carpintero||Schreiner, Zimmermann; carpintero de ribera = Bootsbauer
+ribera||Ufer; carpintero de ribera = Bootsbauer
+klaus||Klaus (deutscher Vorname)
+grada||Stufe, Tribüne; Helling (Rampe, auf der Schiffe an Land gezogen werden)
+grao||El Grao: Hafenviertel von Valencia
+chubascos|chubasco|Regenschauer
+jávea||Jávea (Xàbia, Ort an der Costa Blanca)
+alemana|alemán|deutsch (weiblich); die Deutsche
+prismáticos||Fernglas
+aprieta|apretar|drückt, presst (Präsens); aprieta la mandíbula = beißt die Zähne zusammen
+mandíbula||Kiefer, Unterkiefer
+sorolla||Joaquín Sorolla (1863–1923), Maler aus Valencia
+bote||Boot (kleines)
+fondeado|fondear|vor Anker (Partizip)
+bahía||Bucht
+balanceándose|balancearse|schaukelnd, sich wiegend (Gerundium)
+ramo||Strauß (Blumen)
+claveles|clavel|Nelken
+almería||Almería (Stadt in Andalusien)
+respetar||respektieren, achten
+gris||grau
+cara||Gesicht; als Adjektiv: teuer (weiblich)
+calma||Ruhe, Windstille (en calma = ruhig); auch: beruhigt (calmar, Präsens)
+mojaba|mojar|machte nass (Imperfecto)
+irreal||unwirklich
+cristal||Glas; Kristall
+respirara|respirar|atmete (Imperfecto de subjuntivo: como si respirara = als ob es atmete)
+becker||Becker (deutscher Nachname)
+tuya|tuyo|deine (betont: la tuya = deine)
+cabina||Kajüte (auf dem Schiff); Kabine
+portillo||Bullauge; kleine Öffnung
+suave||sanft, weich, mild
+linterna||Taschenlampe; Laterne
+drizas|driza|Fallen (Leinen, mit denen man die Segel hochzieht)
+mástiles|mástil|Masten
+estufa||Ofen, Heizofen
+otoño||Herbst
+tarifa||Tarifa (südlichster Ort Spaniens); auch: Tarif, Gebühr
+extremo||äußerst; als Nomen: das Ende, die Spitze (el extremo sur = die Südspitze)
+sopla|soplar|weht, bläst (Präsens)
+pantalán||Steg (im Hafen)
+cometa||Drachen (zum Steigenlassen, la cometa); Komet (el cometa)
+cometas|cometa|Drachen (la cometa); Kometen (el cometa); auch: begehst (cometer, Subjuntivo)
+ich||deutsch: ich (im Zitat)
+bin||deutsch: bin (ich bin = soy)
+anke||Anke (deutscher Vorname)
+kitesurfistas|kitesurfista|Kitesurfer
+áfrica||Afrika
+atrevido|atreverse|getraut (no se ha atrevido = hat sich nicht getraut); als Adjektiv: mutig, gewagt
+refugiamos|refugiarse|nos refugiamos = wir suchten Schutz (Indefinido, nosotros)
+cádiz||Cádiz (Hafenstadt in Andalusien)
+pecho||Brust
+recogiendo|recoger|aufsammeln, einpacken (Gerundium)
+contrató|contratar|stellte ein, beauftragte (Indefinido, él, ella, usted)
+arregui||Arregui (baskischer Nachname)
+pesca||Fischerei, Fischfang (barco de pesca = Fischerboot)
+recreo||Erholung; Pause (Schule); barco de recreo = Sportboot
+vicent||Vicent (valencianisch für Vicente)
+ahogó|ahogarse|se ahogó = ertrank (Indefinido)
+casualidad||Zufall (por casualidad = zufällig)
+muelle||Kai, Mole
+caleta||kleine Bucht; La Caleta = Strand in Cádiz
+atardecer||Abenddämmerung (al atardecer = bei Sonnenuntergang); Abend werden
+poniente||Westwind; Westen (viento de poniente = Westwind)
+huelva||Huelva (Hafenstadt in Andalusien)
+palos|palo|Stöcke; Palos de la Frontera = Hafen, von dem Kolumbus 1492 ablegte
+colón||Cristóbal Colón = Christoph Kolumbus
+desconocido||unbekannt; lo desconocido = das Unbekannte
+baiona||Baiona (Hafen in Galicien)
+enseñándole|enseñar|ihm, ihr beibringen (Gerundium + le)
+atlántico||der Atlantik (el Atlántico); atlantisch
+mece|mecer|wiegt, schaukelt (Präsens)
+cuna||Wiege
+frescas|fresco|frisch, kühl (weiblich, Plural)
+empuja|empujar|schiebt, drückt (Präsens)
+templadas|templado|mild, lau (weiblich, Plural)
+alargan|alargar|verlängern (Präsens, ellos); se alargan = werden länger
+borrascas|borrasca|Tiefdruckgebiete, Stürme
+pinta|pintar|malt (Präsens); la Pinta = eine der drei Karavellen des Kolumbus; tener buena pinta = gut aussehen
+gata|gato|Katze; Cabo de Gata = Kap bei Almería
+monterreal||Monterreal (Festung in Baiona)
+anochecer||Einbruch der Nacht (al anochecer = bei Einbruch der Dunkelheit); dunkel werden
+tardan|tardar|brauchen lange (Präsens, ellos: tardan en llegar = brauchen lange, bis sie ankommen)
+cíes||Islas Cíes (Inseln vor Vigo)
+niebla||Nebel
+tele||Fernseher, Fernsehen (umgangssprachlich)
+pestañear||blinzeln; sin pestañear = ohne mit der Wimper zu zucken
+atraganté|atragantarse|me atraganté = ich verschluckte mich (Indefinido)
+séptima|séptimo|siebte
+ataque||Angriff, Anfall; ataque de risa = Lachanfall
+risa||Lachen
+roscón||Dreikönigskuchen (roscón de Reyes, ein Hefekranz)
+bordo||a bordo = an Bord
+figurita||Figürchen
+haba||Saubohne, dicke Bohne (el haba)
+coronan|coronar|krönen (Präsens, ellos)
+ceniza||Asche; Miércoles de Ceniza = Aschermittwoch
+entierran|enterrar|begraben (Präsens, ellos)
+sardina||Sardine; entierro de la sardina = Begräbnis der Sardine (Ende des Karnevals)
+desfile||Umzug, Parade
+mentira||Lüge; de mentira = zum Schein
+goya||Francisco de Goya (1746–1828), Maler
+costaleros|costalero|Träger der Prozessionsfiguren
+saetas|saeta|Saetas: Gesänge an die Prozessionsfiguren; Pfeile
+cantadas|cantar|gesungen (Partizip, weiblich Plural)
+cirio||große Kerze (Altarkerze)
+ponerse||sich anziehen, werden; untergehen (ponerse el sol = die Sonne geht unter); ponerse nervioso = nervös werden
+volvió|volver|kam zurück (Indefinido); volvió a ver = sah wieder (volver a + Infinitiv = wieder tun)
+recoger||abholen, aufsammeln, einsammeln; aufräumen
+callarse||verstummen, still werden, schweigen
+enmudecer||verstummen
+aproximadamente||ungefähr, etwa
+agradable||angenehm, nett
+cuidadoso||vorsichtig, sorgfältig
+precavido||vorsichtig, vorausschauend
+velada||Abend (gesellig), Abendveranstaltung
 `
 };
 

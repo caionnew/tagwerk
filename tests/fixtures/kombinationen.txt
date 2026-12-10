@@ -1401,9 +1401,11 @@ Es evidente que la compañía necesita más ingenieros.
 Hacía una hora que esperábamos cuando el tren llegó por fin.
 Ya llevábamos una hora esperando cuando el tren llegó por fin.
 Ya hacía una hora que esperábamos cuando el tren llegó por fin.
+Estábamos esperando desde hacía una hora cuando el tren llegó por fin.
 Hacía una hora que esperábamos cuando finalmente llegó el tren.
 Ya llevábamos una hora esperando cuando finalmente llegó el tren.
 Ya hacía una hora que esperábamos cuando finalmente llegó el tren.
+Estábamos esperando desde hacía una hora cuando finalmente llegó el tren.
 Hacía una hora que esperábamos cuando al fin llegó el tren.
 Hacía una hora que esperábamos cuando al fin el tren llegó.
 Hacía una hora que esperábamos cuando el tren llegó finalmente.
@@ -1420,8 +1422,11 @@ Ya llevábamos una hora esperando cuando al fin llegó el tren.
 Ya llevábamos una hora esperando cuando al fin el tren llegó.
 Ya hacía una hora que esperábamos cuando al fin llegó el tren.
 Ya hacía una hora que esperábamos cuando al fin el tren llegó.
+Estábamos esperando desde hacía una hora cuando al fin el tren llegó.
+Estábamos esperando desde hacía una hora cuando al fin llegó el tren.
 Ya llevábamos una hora esperando cuando el tren llegó finalmente.
 Ya hacía una hora que esperábamos cuando el tren llegó finalmente.
+Estábamos esperando desde hacía una hora cuando el tren llegó finalmente.
 Ya llevábamos una hora esperando cuando por fin el tren llegó.
 Ya llevábamos una hora esperando cuando finalmente el tren llegó.
 Ya llevábamos una hora esperando cuando el tren por fin llegó.
@@ -1440,6 +1445,15 @@ Ya hacía una hora que esperábamos cuando el tren llegó al fin.
 Ya hacía una hora que esperábamos cuando llegó por fin el tren.
 Ya hacía una hora que esperábamos cuando llegó al fin el tren.
 Ya hacía una hora que esperábamos cuando llegó finalmente el tren.
+Estábamos esperando desde hacía una hora cuando por fin el tren llegó.
+Estábamos esperando desde hacía una hora cuando finalmente el tren llegó.
+Estábamos esperando desde hacía una hora cuando el tren por fin llegó.
+Estábamos esperando desde hacía una hora cuando el tren al fin llegó.
+Estábamos esperando desde hacía una hora cuando el tren finalmente llegó.
+Estábamos esperando desde hacía una hora cuando el tren llegó al fin.
+Estábamos esperando desde hacía una hora cuando llegó por fin el tren.
+Estábamos esperando desde hacía una hora cuando llegó al fin el tren.
+Estábamos esperando desde hacía una hora cuando llegó finalmente el tren.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
@@ -1520,17 +1534,29 @@ Si te hace falta el carro, te lo presto con gusto.
 Si te hace falta el auto, te lo presto con gusto.
 # es pronombres | Ya se lo he explicado tres veces y sigue sin entenderlo.
 Ya se lo expliqué tres veces y todavía no lo entiende.
+Se lo expliqué tres veces ya, y todavía no lo entiende.
 Ya se lo expliqué tres veces y aún no lo entiende.
+Se lo expliqué tres veces ya, y aún no lo entiende.
 Ya se lo expliqué tres veces y no lo entiende todavía.
+Se lo expliqué tres veces ya, y no lo entiende todavía.
 Ya se lo expliqué tres veces y no lo entiende aún.
+Se lo expliqué tres veces ya, y no lo entiende aún.
+Se lo expliqué tres veces ya, y sigue sin entenderlo.
+Ya se lo expliqué tres veces, pero todavía no lo entiende.
 Se lo he explicado ya tres veces y todavía no lo entiende.
 Se lo he explicado ya tres veces y aún no lo entiende.
 Se lo he explicado ya tres veces y no lo entiende todavía.
 Se lo he explicado ya tres veces y no lo entiende aún.
+Se lo he explicado ya tres veces, pero todavía no lo entiende.
 Se lo expliqué ya tres veces y todavía no lo entiende.
 Se lo expliqué ya tres veces y aún no lo entiende.
 Se lo expliqué ya tres veces y no lo entiende todavía.
 Se lo expliqué ya tres veces y no lo entiende aún.
+Se lo expliqué ya tres veces, pero todavía no lo entiende.
+Se lo he explicado tres veces ya, y todavía no lo entiende.
+Se lo he explicado tres veces ya, y aún no lo entiende.
+Se lo he explicado tres veces ya, y no lo entiende todavía.
+Se lo he explicado tres veces ya, y no lo entiende aún.
 # es pronombres | ¿Las llaves? Me las dejé en casa.
 ¿Las llaves? Las he dejado en casa.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.
@@ -1554,6 +1580,11 @@ Le hemos hecho un bizcocho a la vecina puesto que nos ayudó con la mudanza.
 # es pronombres | Déjame que te lo explique antes de que te enfades.
 Déjame explicártelo antes de que te enojes.
 Deja que te lo explique antes de que te enojes.
+# es gustar | Me molesta que la gente hable por teléfono en el cine.
+Me molesta cuando la gente habla por el móvil en el cine.
+Me molesta cuando las personas hablan por el móvil en el cine.
+Me molesta cuando la gente habla por el celular en el cine.
+Me molesta cuando las personas hablan por el celular en el cine.
 # es gustar | Nos falta tiempo para estas cosas.
 No tenemos tiempo para cosas así.
 # es gustar | Estos colores no te quedan bien.
@@ -1596,9 +1627,26 @@ Si no lloviera, iríamos a caminar.
 Si no lloviese, iríamos a caminar.
 # es condicional | Si me hubieras avisado, te habría recogido en la estación.
 Si me hubieses avisado, te hubiera recogido en la estación.
+Si me lo hubieras dicho, te hubiera recogido en la estación.
+Te hubiera recogido en la estación si me hubieras avisado.
 Si me hubieses avisado, te habría ido a buscar a la estación.
+Si me hubieses avisado, habría ido a recogerte a la estación.
+Si me lo hubieras dicho, te habría ido a buscar a la estación.
+Te habría ido a buscar a la estación si me hubieras avisado.
 Si me hubieras avisado, te hubiese recogido en la estación.
 Si me hubieses avisado, te hubiese recogido en la estación.
+Si me lo hubieses dicho, te habría recogido en la estación.
+Te habría recogido en la estación si me hubieses avisado.
+Si me lo hubieses dicho, te hubiera recogido en la estación.
+Si me lo hubieras dicho, te hubiese recogido en la estación.
+Si me lo hubieses dicho, te hubiese recogido en la estación.
+Te hubiese recogido en la estación si me hubieras avisado.
+Te hubiera recogido en la estación si me hubieses avisado.
+Te hubiese recogido en la estación si me hubieses avisado.
+Si me lo hubieses dicho, te habría ido a buscar a la estación.
+Te habría ido a buscar a la estación si me hubieses avisado.
+# es condicional | Serían las diez cuando llegó.
+Debían de ser las diez más o menos cuando llegó.
 # es condicional | En tu lugar, yo no lo habría dicho.
 En tu lugar no lo hubiese dicho.
 # es condicional | Si me hubiera levantado antes, habría cogido el tren.
@@ -1682,21 +1730,34 @@ Deberíamos salir a comer juntos con más frecuencia.
 Tendríamos que salir a cenar juntos más seguido.
 Tendríamos que salir a cenar juntos con más frecuencia.
 Deberíamos ir a comer juntos más seguido.
+Tendríamos que ir a comer juntos más seguido.
+Deberíamos comer fuera juntos más seguido.
 Deberíamos ir a comer juntos con más frecuencia.
+Tendríamos que ir a comer juntos con más frecuencia.
+Deberíamos comer fuera juntos con más frecuencia.
 # es condicional | Sería bonito que os quedarais más tiempo.
 Sería genial que pudierais quedaros más tiempo.
 Sería genial que se quedaran más tiempo.
+Sería genial que os pudierais quedar más tiempo.
 Estaría bien que pudierais quedaros más tiempo.
 Estaría bien que se quedaran más tiempo.
+Estaría bien que os pudierais quedar más tiempo.
 Sería bonito que os quedaseis más tiempo.
 Sería genial que os quedaseis más tiempo.
 Sería bonito que pudieseis quedaros más tiempo.
 Estaría bien que os quedaseis más tiempo.
 Sería bonito que se quedasen más tiempo.
+Sería bonito que os pudieseis quedar más tiempo.
+Sería bonito si pudieseis quedaros más tiempo.
+Sería genial que pudieseis quedaros más.
+Qué bien sería que pudieseis quedaros más tiempo.
+Sería agradable que pudieseis quedaros más tiempo.
 Sería genial que pudieseis quedaros más tiempo.
 Sería genial que se quedasen más tiempo.
+Sería genial que os pudieseis quedar más tiempo.
 Estaría bien que pudieseis quedaros más tiempo.
 Estaría bien que se quedasen más tiempo.
+Estaría bien que os pudieseis quedar más tiempo.
 # es condicional | Si no fuera tan terco, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos hubiéramos puesto de acuerdo.
@@ -2403,11 +2464,19 @@ Al ver la factura, me quedé de piedra.
 # es cambio | Con la edad uno se vuelve más prudente.
 Con la edad una se hace más prudente.
 Con los años uno se hace más prudente.
+Con los años uno se hace más cuidadoso.
+Con la edad uno se hace más cuidadoso.
+Con los años uno se vuelve más cuidadoso.
 # es cambio | Cada vez se me hace más difícil madrugar.
 Se me hace cada vez más complicado madrugar.
 Cada vez me resulta más complicado madrugar.
 Me resulta cada vez más complicado madrugar.
 Cada vez me es más complicado madrugar.
+# es cambio | Después de la discusión se quedó callada el resto de la noche.
+Tras la discusión enmudeció el resto de la noche.
+Tras la discusión se calló durante el resto de la velada.
+Luego de la discusión enmudeció el resto de la noche.
+Luego de la discusión se calló durante el resto de la velada.
 # es cambio | Si sigues trabajando así, vas a acabar enfermo.
 Como sigas trabajando así, al final vas a terminar enfermo.
 Como sigas trabajando así, vas a terminar enfermo.

@@ -23,6 +23,20 @@ test('Land & Leute: Titel, Beispielsätze und Varianten sind nachschlagbar', () 
   for (const lang of ['sv', 'es']) assert.deepEqual(missing(lang, KULTUR[lang].flatMap(e => [e.title, e.ex[0], ...(e.vars || []).map(v => v[1])])), [], lang);
 });
 
+// Postkarten (seit 24.135.1): Text, Jahreszeit-Sätze, Beispielsatz und Ort. Vorher fehlten über 300 Wörter, und einige zeigten
+// eine Bedeutung, die im Zusammenhang nicht passt (viento helado war „Speiseeis“, patrona de barco „Schutzheilige“)
+const POST = app.get('POST');
+test('Postkarten: jedes Wort ist nachschlagbar', () => {
+  for (const lang of ['sv', 'es']) assert.deepEqual(missing(lang, POST[lang].story.concat(POST[lang].fests || []).flatMap(c => [c.text.replace('{}', ''), c.place, ...Object.values(c.s || {}), ...(c.ex || []).slice(0, 1)])), [], lang);
+});
+test('Postkarten: Bedeutungen im Zusammenhang (Meldung vom 10.12. und Durchsicht aller Karten)', () => {
+  const de = (lang, w) => lookupWord(lang, w).de;
+  for (const [lang, w, re] of [['es', 'helado', /eisig/], ['es', 'patrona', /^Skipperin, Kapitänin/], ['es', 'cubierta', /Deck/], ['es', 'levante', /Ostwind/],
+    ['es', 'sobre', /Briefumschlag/], ['es', 'velas', /^Segel/], ['es', 'enseñé', /zeigen/], ['es', 'ordenando', /aufräumen/], ['es', 'este', /Osten/],
+    ['es', 'cara', /^Gesicht/], ['es', 'cometas', /^Drachen/], ['es', 'alta', /Entlassung/], ['es', 'avería', /^Panne/], ['es', 'fija', /^fest/],
+    ['sv', 'tyska', /^Deutsch \(die Sprache/], ['sv', 'vår', /Frühling/], ['sv', 'mitt', /mitten in/], ['sv', 'tomten', /Weihnachtsmann/], ['sv', 'vinden', /Dachboden/], ['sv', 'märkt', /beschriftet/]])
+    assert.match(de(lang, w), re, `${lang} ${w}`);
+});
 // Lesetexte (24.53.0): jedes Wort nachschlagbar, damit Antippen offline eine deutsche Bedeutung zeigt und Lesetext-Lücken
 // aus jedem Satz entstehen können. Gebeugte Formen brauchen den Eintrag ihrer Grundform (deren Bedeutung ist der Hinweis).
 const TEXTS = app.get('TEXTS'), GLOSS = app.get('GLOSS');

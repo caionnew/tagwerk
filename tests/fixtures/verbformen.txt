@@ -59,6 +59,7 @@ sv byta (Gruppe 2): byter, bytte, bytt; bytt, bytt, bytta; byts, byttes
 sv bära (unregelmäßig): bär, bar, burit; buren, buret, burna; bärs, bars
 sv böra (unregelmäßig): bör, borde, bort
 sv börja (Gruppe 1): börjar, började, börjat; börjad, börjat, började; börjas, börjades
+sv dansa (Gruppe 1): dansar, dansade, dansat; dansad, dansat, dansade; dansas, dansades
 sv debattera (Gruppe 1): debatterar, debatterade, debatterat; debatterad, debatterat, debatterade; debatteras, debatterades
 sv dela (Gruppe 1): delar, delade, delat; delad, delat, delade; delas, delades
 sv delta (unregelmäßig): deltar, deltog, deltagit; deltagen, deltaget, deltagna; deltas, deltogs
@@ -418,9 +419,11 @@ sv vinka (Gruppe 1): vinkar, vinkade, vinkat; vinkad, vinkat, vinkade; vinkas, v
 sv vinna (unregelmäßig): vinner, vann, vunnit; vunnen, vunnet, vunna; vinns, vanns
 sv visa (Gruppe 1): visar, visade, visat; visad, visat, visade; visas, visades
 sv våga (Gruppe 1): vågar, vågade, vågat; vågad, vågat, vågade; vågas, vågades
+sv vårstäda (Gruppe 1): vårstädar, vårstädade, vårstädat; vårstädad, vårstädat, vårstädade; vårstädas, vårstädades
 sv väcka (Gruppe 2): väcker, väckte, väckt; väckt, väckt, väckta; väcks, väcktes
 sv vägra (Gruppe 1): vägrar, vägrade, vägrat; vägrad, vägrat, vägrade; vägras, vägrades
 sv välja (unregelmäßig): väljer, valde, valt; vald, valt, valda; väljs, valdes
+sv välkomna (Gruppe 1): välkomnar, välkomnade, välkomnat; välkomnad, välkomnat, välkomnade; välkomnas, välkomnades
 sv vända (Gruppe 2): vänder, vände, vänt; vänd, vänt, vända; vänds, vändes
 sv vänja (unregelmäßig): vänjer, vande, vant; van, vant, vana; vänjs, vandes
 sv vänta (Gruppe 1): väntar, väntade, väntat; väntad, väntat, väntade; väntas, väntades
@@ -520,6 +523,7 @@ es caber: quepo cabe cabemos, cupe cupo cupieron, quepa quepamos, cabré, cupier
 es caducar: caduco caduca caducamos, caduqué caducó caducaron, caduque caduquemos, caducaré, caducara, caducado, caducando, caduca caducad
 es caer: caigo cae caemos, caí cayó cayeron, caiga caigamos, caeré, cayera, caído, cayendo, cae caed
 es calificar: califico califica calificamos, califiqué calificó calificaron, califique califiquemos, calificaré, calificara, calificado, calificando, califica calificad
+es callarse: callo calla callamos, callé calló callaron, calle callemos, callaré, callara, callado, callando, calla callad
 es calmar: calmo calma calmamos, calmé calmó calmaron, calme calmemos, calmaré, calmara, calmado, calmando, calma calmad
 es cambiar: cambio cambia cambiamos, cambié cambió cambiaron, cambie cambiemos, cambiaré, cambiara, cambiado, cambiando, cambia cambiad
 es caminar: camino camina caminamos, caminé caminó caminaron, camine caminemos, caminaré, caminara, caminado, caminando, camina caminad
@@ -632,6 +636,7 @@ es encontrar: encuentro encuentra encontramos, encontré encontró encontraron, 
 es enfermar: enfermo enferma enfermamos, enfermé enfermó enfermaron, enferme enfermemos, enfermaré, enfermara, enfermado, enfermando, enferma enfermad
 es enfrentar: enfrento enfrenta enfrentamos, enfrenté enfrentó enfrentaron, enfrente enfrentemos, enfrentaré, enfrentara, enfrentado, enfrentando, enfrenta enfrentad
 es enfriarse: enfrío enfría enfriamos, enfrié enfrió enfriaron, enfríe enfriemos, enfriaré, enfriara, enfriado, enfriando, enfría enfriad
+es enmudecer: enmudezco enmudece enmudecemos, enmudecí enmudeció enmudecieron, enmudezca enmudezcamos, enmudeceré, enmudeciera, enmudecido, enmudeciendo, enmudece enmudeced
 es enojarse: enojo enoja enojamos, enojé enojó enojaron, enoje enojemos, enojaré, enojara, enojado, enojando, enoja enojad
 es enseñar: enseño enseña enseñamos, enseñé enseñó enseñaron, enseñe enseñemos, enseñaré, enseñara, enseñado, enseñando, enseña enseñad
 es entender: entiendo entiende entendemos, entendí entendió entendieron, entienda entendamos, entenderé, entendiera, entendido, entendiendo, entiende entended
@@ -765,6 +770,7 @@ es permanecer: permanezco permanece permanecemos, permanecí permaneció permane
 es permitir: permito permite permitimos, permití permitió permitieron, permita permitamos, permitiré, permitiera, permitido, permitiendo, permite permitid
 es perseguir: persigo persigue perseguimos, perseguí persiguió persiguieron, persiga persigamos, perseguiré, persiguiera, perseguido, persiguiendo, persigue perseguid
 es pesar: peso pesa pesamos, pesé pesó pesaron, pese pesemos, pesaré, pesara, pesado, pesando, pesa pesad
+es pestañear: pestañeo pestañea pestañeamos, pestañeé pestañeó pestañearon, pestañee pestañeemos, pestañearé, pestañeara, pestañeado, pestañeando, pestañea pestañead
 es pintar: pinto pinta pintamos, pinté pintó pintaron, pinte pintemos, pintaré, pintara, pintado, pintando, pinta pintad
 es planear: planeo planea planeamos, planeé planeó planearon, planee planeemos, planearé, planeara, planeado, planeando, planea planead
 es plantear: planteo plantea planteamos, planteé planteó plantearon, plantee planteemos, plantearé, planteara, planteado, planteando, plantea plantead
@@ -797,6 +803,7 @@ es recetar: receto receta recetamos, receté recetó recetaron, recete recetemos
 es rechazar: rechazo rechaza rechazamos, rechacé rechazó rechazaron, rechace rechacemos, rechazaré, rechazara, rechazado, rechazando, rechaza rechazad
 es recibir: recibo recibe recibimos, recibí recibió recibieron, reciba recibamos, recibiré, recibiera, recibido, recibiendo, recibe recibid
 es reclamar: reclamo reclama reclamamos, reclamé reclamó reclamaron, reclame reclamemos, reclamaré, reclamara, reclamado, reclamando, reclama reclamad
+es recoger: recojo recoge recogemos, recogí recogió recogieron, recoja recojamos, recogeré, recogiera, recogido, recogiendo, recoge recoged
 es reconciliar: reconcilio reconcilia reconciliamos, reconcilié reconcilió reconciliaron, reconcilie reconciliemos, reconciliaré, reconciliara, reconciliado, reconciliando, reconcilia reconciliad
 es reconocer: reconozco reconoce reconocemos, reconocí reconoció reconocieron, reconozca reconozcamos, reconoceré, reconociera, reconocido, reconociendo, reconoce reconoced
 es reconstruir: reconstruyo reconstruye reconstruimos, reconstruí reconstruyó reconstruyeron, reconstruya reconstruyamos, reconstruiré, reconstruyera, reconstruido, reconstruyendo, reconstruye reconstruid
@@ -825,6 +832,7 @@ es reproducir: reproduzco reproduce reproducimos, reproduje reprodujo reprodujer
 es reservar: reservo reserva reservamos, reservé reservó reservaron, reserve reservemos, reservaré, reservara, reservado, reservando, reserva reservad
 es resfriarse: resfrío resfría resfriamos, resfrié resfrió resfriaron, resfríe resfriemos, resfriaré, resfriara, resfriado, resfriando, resfría resfriad
 es resolver: resuelvo resuelve resolvemos, resolví resolvió resolvieron, resuelva resolvamos, resolveré, resolviera, resuelto, resolviendo, resuelve resolved
+es respetar: respeto respeta respetamos, respeté respetó respetaron, respete respetemos, respetaré, respetara, respetado, respetando, respeta respetad
 es responder: respondo responde respondemos, respondí respondió respondieron, responda respondamos, responderé, respondiera, respondido, respondiendo, responde responded
 es restaurar: restauro restaura restauramos, restauré restauró restauraron, restaure restauremos, restauraré, restaurara, restaurado, restaurando, restaura restaurad
 es resultar: resulto resulta resultamos, resulté resultó resultaron, resulte resultemos, resultaré, resultara, resultado, resultando, resulta resultad

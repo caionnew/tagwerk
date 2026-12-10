@@ -8465,6 +8465,25 @@ levanta|levantar|hebt; se levanta = steht auf
 dura|durar|dauert (Präsens); als Adjektiv: hart, schwer (weiblich)
 ve|ver|sieht (Präsens, él, ella, usted); se ve = man sieht; auch: geh! (ir, Imperativ)
 duras|duro|hart, schwer (weiblich, Plural); auch: dauerst (durar)
+peli||Film (umgangssprachlich, kurz für película)
+recién||gerade, eben; recién empezó = hat gerade angefangen (Lateinamerika); recién llegado = gerade angekommen
+encantado||begeistert, sehr gern (te lo dejo encantado = ich leihe es dir sehr gern); encantado de conocerte = freut mich
+encantados|encantado|begeistert (Plural); estarían encantados de = würden sich sehr freuen
+testarudo||stur, dickköpfig
+obstinado||hartnäckig, stur
+seguramente||sicher, wahrscheinlich
+descargado||entladen, leer (Akku); heruntergeladen; se me ha descargado la batería = mein Akku ist leer
+sonrojarse||rot werden, erröten
+ruborizarse||erröten, rot werden
+relevante||relevant, wichtig
+relevantes|relevante|relevant, wichtig (Plural)
+bloqueo||Blockade; bloqueo mental = Blackout
+industria||Industrie, Branche
+transformar||umwandeln, verwandeln; transformarse en = sich verwandeln in, werden zu
+apartada|apartado|abgelegen, zurückgezogen (weiblich); vive apartada = lebt zurückgezogen
+apartado||abgelegen, zurückgezogen; als Nomen: Abschnitt
+reventado||fix und fertig, kaputt (umgangssprachlich); geplatzt
+cartón||Karton, Pappe; caja de cartón = Pappkarton
 `
 };
 

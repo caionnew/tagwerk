@@ -845,6 +845,7 @@ es rezar: rezo reza rezamos, recé rezó rezaron, rece recemos, rezaré, rezara,
 es rodar: ruedo rueda rodamos, rodé rodó rodaron, ruede rodemos, rodaré, rodara, rodado, rodando, rueda rodad
 es romper: rompo rompe rompemos, rompí rompió rompieron, rompa rompamos, romperé, rompiera, roto, rompiendo, rompe romped
 es rozar: rozo roza rozamos, rocé rozó rozaron, roce rocemos, rozaré, rozara, rozado, rozando, roza rozad
+es ruborizarse: ruborizo ruboriza ruborizamos, ruboricé ruborizó ruborizaron, ruborice ruboricemos, ruborizaré, ruborizara, ruborizado, ruborizando, ruboriza ruborizad
 es saber: sé sabe sabemos, supe supo supieron, sepa sepamos, sabré, supiera, sabido, sabiendo, sabe sabed
 es sacar: saco saca sacamos, saqué sacó sacaron, saque saquemos, sacaré, sacara, sacado, sacando, saca sacad
 es salir: salgo sale salimos, salí salió salieron, salga salgamos, saldré, saliera, salido, saliendo, sal salid
@@ -868,6 +869,7 @@ es soler: suelo suele solemos, suela solamos
 es soltar: suelto suelta soltamos, solté soltó soltaron, suelte soltemos, soltaré, soltara, soltado, soltando, suelta soltad
 es solucionar: soluciono soluciona solucionamos, solucioné solucionó solucionaron, solucione solucionemos, solucionaré, solucionara, solucionado, solucionando, soluciona solucionad
 es sonar: sueno suena sonamos, soné sonó sonaron, suene sonemos, sonaré, sonara, sonado, sonando, suena sonad
+es sonrojarse: sonrojo sonroja sonrojamos, sonrojé sonrojó sonrojaron, sonroje sonrojemos, sonrojaré, sonrojara, sonrojado, sonrojando, sonroja sonrojad
 es sorprender: sorprendo sorprende sorprendemos, sorprendí sorprendió sorprendieron, sorprenda sorprendamos, sorprenderé, sorprendiera, sorprendido, sorprendiendo, sorprende sorprended
 es sostener: sostengo sostiene sostenemos, sostuve sostuvo sostuvieron, sostenga sostengamos, sostendré, sostuviera, sostenido, sosteniendo, sostened
 es subir: subo sube subimos, subí subió subieron, suba subamos, subiré, subiera, subido, subiendo, sube subid
@@ -890,6 +892,7 @@ es torturar: torturo tortura torturamos, torturé torturó torturaron, torture t
 es trabajar: trabajo trabaja trabajamos, trabajé trabajó trabajaron, trabaje trabajemos, trabajaré, trabajara, trabajado, trabajando, trabaja trabajad
 es traducir: traduzco traduce traducimos, traduje tradujo tradujeron, traduzca traduzcamos, traduciré, tradujera, traducido, traduciendo, traduce traducid
 es traer: traigo trae traemos, traje trajo trajeron, traiga traigamos, traeré, trajera, traído, trayendo, trae traed
+es transformar: transformo transforma transformamos, transformé transformó transformaron, transforme transformemos, transformaré, transformara, transformado, transformando, transforma transformad
 es transmitir: transmito transmite transmitimos, transmití transmitió transmitieron, transmita transmitamos, transmitiré, transmitiera, transmitido, transmitiendo, transmite transmitid
 es trasladar: traslado traslada trasladamos, trasladé trasladó trasladaron, traslade traslademos, trasladaré, trasladara, trasladado, trasladando, traslada trasladad
 es tratar: trato trata tratamos, traté trató trataron, trate tratemos, trataré, tratara, tratado, tratando, trata tratad

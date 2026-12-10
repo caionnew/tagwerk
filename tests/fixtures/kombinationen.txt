@@ -1159,14 +1159,43 @@ Sätt på dig kappan, det är minus tio grader ute.
 Butiken på hörnet har öppet dygnet runt och säljer också frimärken.
 # es serestar | Es evidente que el proyecto no está bien planificado.
 Es obvio que el proyecto no está bien planeado.
+Es obvio que el proyecto no ha sido bien planeado.
+Es obvio que el proyecto no ha sido bien planificado.
+Es obvio que el proyecto está mal planificado.
 Está claro que el proyecto no está bien planeado.
+Está claro que el proyecto no ha sido bien planeado.
+Está claro que el proyecto no ha sido bien planificado.
+Está claro que el proyecto está mal planificado.
 Es claro que el proyecto no está bien planeado.
+Es claro que el proyecto no ha sido bien planeado.
+Es claro que el proyecto no ha sido bien planificado.
+Es claro que el proyecto está mal planificado.
+Es evidente que el proyecto no ha sido bien planeado.
+Salta a la vista que el proyecto no ha sido bien planeado.
+Salta a la vista que el proyecto no está bien planeado.
+Salta a la vista que el proyecto no ha sido bien planificado.
+Salta a la vista que el proyecto está mal planificado.
 # es serestar | La reunión será en la sala grande, que ya está reservada.
 La reunión es en la gran sala, que ya está reservada.
+La reunión es en la sala grande, la cual ya está reservada.
+La reunión es en el salón grande, que ya está reservado.
 La reunión tiene lugar en la gran sala, que ya está reservada.
+La reunión tiene lugar en la sala grande, la cual ya está reservada.
+La reunión tiene lugar en el salón grande, que ya está reservado.
 La reunión tendrá lugar en la gran sala, que ya está reservada.
+La reunión tendrá lugar en la sala grande, la cual ya está reservada.
+La reunión tendrá lugar en el salón grande, que ya está reservado.
 La reunión se celebra en la gran sala, que ya está reservada.
+La reunión se celebra en la sala grande, la cual ya está reservada.
+La reunión se celebra en el salón grande, que ya está reservado.
 La reunión se celebrará en la gran sala, que ya está reservada.
+La reunión se celebrará en la sala grande, la cual ya está reservada.
+La reunión se celebrará en el salón grande, que ya está reservado.
+La reunión tiene lugar en la gran sala, que ya ha sido reservada.
+La reunión tiene lugar en la sala grande, la cual ya ha sido reservada.
+# es serestar | Estoy harto de que siempre llegues tarde.
+Me tiene harto que llegues siempre tarde.
+Estoy hasta las narices de que llegues siempre tarde.
 # es serestar | ¿Estás seguro de que esta es la dirección correcta?
 ¿Estás segura de que es la dirección correcta?
 ¿Seguro que es la dirección correcta?
@@ -1232,6 +1261,10 @@ Siempre que viajábamos en auto, mi padre no quería parar en las gasolineras ca
 De pronto se cortó la luz y todo el barrio se quedó a oscuras.
 # es perfecto | Esta mañana he perdido el autobús.
 Esta mañana perdí el bus.
+# es perfecto | Este año hemos viajado menos que nunca.
+Este año viajamos menos que nunca antes.
+Hemos hecho menos viajes que nunca este año.
+Este año hemos hecho menos viajes que nunca antes.
 # es perfecto | Todavía no he tenido tiempo de leer tu mensaje.
 Aún no he tenido tiempo para leer tu mensaje.
 Aún no tuve tiempo para leer tu mensaje.
@@ -1240,6 +1273,10 @@ Aún no me ha dado tiempo de leer tu mensaje.
 Aún no me ha dado tiempo a leer tu mensaje.
 Todavía no tuve tiempo para leer tu mensaje.
 Todavía no me ha dado tiempo para leer tu mensaje.
+No tuve tiempo todavía de leer tu mensaje.
+No tuve tiempo aún para leer tu mensaje.
+No me ha dado tiempo todavía de leer tu mensaje.
+No me ha dado tiempo aún para leer tu mensaje.
 # es perfecto | En toda mi vida nunca me he reído tanto.
 Nunca me reí tanto en toda mi vida.
 En mi vida me reí tanto.
@@ -1321,8 +1358,13 @@ Es obvio que hoy viene.
 # es subjuntivo | Busco un piso que tenga terraza y no sea muy caro.
 Busco un apartamento que tenga terraza y que no sea muy caro.
 Busco un departamento que tenga terraza y que no sea muy caro.
+Estoy buscando un departamento que tenga terraza y que no sea muy caro.
 Busco un apartamento que tenga terraza y que no sea demasiado caro.
 Busco un departamento que tenga terraza y que no sea demasiado caro.
+Estoy buscando un departamento que tenga terraza y que no sea demasiado caro.
+# es subjuntivo | Me sorprendió que no me hubieran invitado.
+Me ha sorprendido que no me hubiesen invitado.
+Me extrañó que no me hubiesen invitado.
 # es subjuntivo | Cuando tengas un momento, llámame.
 Si tienes un rato, llámame.
 # es subjuntivo | Es normal que estés nervioso.
@@ -1397,6 +1439,8 @@ Que no conteste no significa que esté enojado.
 El hecho de que no conteste no quiere decir que esté enojado.
 # es subjuntivo | Está claro que la empresa necesita más ingenieros.
 Es evidente que la compañía necesita más ingenieros.
+# es perifrasis | La película acaba de empezar.
+La peli acaba de comenzar.
 # es perifrasis | Llevábamos una hora esperando cuando por fin llegó el tren.
 Hacía una hora que esperábamos cuando el tren llegó por fin.
 Ya llevábamos una hora esperando cuando el tren llegó por fin.
@@ -1494,13 +1538,22 @@ Aún no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos
 He comprado el celular por 200 euros.
 # es porpara | El informe tiene que estar listo para el viernes.
 El informe debe estar terminado para el viernes.
+El informe ha de estar terminado para el viernes.
 El informe debe estar acabado para el viernes.
+El informe debe estar listo antes del viernes.
+El informe debe estar terminado antes del viernes.
+El informe ha de estar acabado para el viernes.
+El informe ha de estar listo antes del viernes.
+El informe ha de estar terminado antes del viernes.
 # es porpara | Mándamelo por correo electrónico.
 Envíamelo por email.
 # es porpara | Por eso no vine.
 Por ello no he venido.
 # es porpara | Por mucho que lo intente, no consigo entenderlo.
 Por más que lo intento, no consigo entenderlo.
+Por más que lo intento, no lo entiendo.
+Por más que lo intente, no lo entiendo.
+No consigo entenderlo por más que lo intente.
 # es porpara | Para ser principiante, juega sorprendentemente bien.
 Para ser un principiante, toca sorprendentemente bien.
 # es porpara | Me mudé a Madrid por trabajo.
@@ -1532,6 +1585,8 @@ Si te hace falta el coche, te lo dejo con gusto.
 Si te hace falta el coche, te lo presto con gusto.
 Si te hace falta el carro, te lo presto con gusto.
 Si te hace falta el auto, te lo presto con gusto.
+Si te hace falta el coche, te lo dejo con mucho gusto.
+Si te hace falta el coche, con gusto te lo presto.
 # es pronombres | Ya se lo he explicado tres veces y sigue sin entenderlo.
 Ya se lo expliqué tres veces y todavía no lo entiende.
 Se lo expliqué tres veces ya, y todavía no lo entiende.
@@ -1606,6 +1661,17 @@ Les conviene reservar con antelación, ya que en agosto se llena todo.
 Deberían reservar con antelación, ya que en agosto se llena todo.
 Les conviene reservar con antelación, puesto que en agosto se llena todo.
 Deberían reservar con antelación, puesto que en agosto se llena todo.
+# es condicional | Si tuviera tiempo, viajaría más.
+Viajaría más si tuviese tiempo.
+Si tuviese tiempo, haría más viajes.
+# es condicional | Si llueve mañana, nos quedamos en casa.
+Nos quedaremos en casa si llueve mañana.
+# es condicional | Yo en tu lugar no lo haría.
+Yo que tú, no haría eso.
+Si fuera tú, no haría eso.
+Si fuese tú, no lo haría.
+No lo haría si estuviese en tu lugar.
+Si fuese tú, no haría eso.
 # es condicional | Si fuera rico, compraría una casa junto al mar.
 Si fuera rica, compraría una casa en la playa.
 Si fuera rica, compraría una casa frente al mar.
@@ -1620,11 +1686,20 @@ Si fuese rica, compraría una casa en la playa.
 Si fuese rica, compraría una casa frente al mar.
 Si fuese rico, me compraría una casa en la playa.
 Si fuese rico, me compraría una casa frente al mar.
+# es condicional | Sería mejor ir mañana.
+Sería mejor que fuésemos mañana.
 # es condicional | Yo que tú, aceptaría la oferta.
 Si fuese tú, aceptaría la oferta.
 # es condicional | Si no lloviera, saldríamos a pasear.
 Si no lloviera, iríamos a caminar.
 Si no lloviese, iríamos a caminar.
+Si no estuviese lloviendo, saldríamos a dar un paseo.
+Saldríamos a pasear si no lloviese.
+# es condicional | ¿Qué dirías tú en mi lugar?
+¿Qué dirías tú si estuvieses en mi lugar?
+¿Qué dirías si fueses yo?
+# es condicional | Sería genial verte.
+Estaría genial poder verte.
 # es condicional | Si me hubieras avisado, te habría recogido en la estación.
 Si me hubieses avisado, te hubiera recogido en la estación.
 Si me lo hubieras dicho, te hubiera recogido en la estación.
@@ -1679,6 +1754,7 @@ Si me hubiese levantado más pronto, hubiera tomado el tren.
 Si me hubiese levantado más pronto, hubiera pillado el tren.
 Si me hubiese levantado más pronto, hubiera agarrado el tren.
 Si me hubiese levantado más pronto, hubiera alcanzado el tren.
+Habría cogido el tren si me hubiese levantado antes.
 Si me hubiera levantado más pronto, habría tomado el tren.
 Si me hubiera levantado más pronto, habría pillado el tren.
 Si me hubiera levantado más pronto, habría agarrado el tren.
@@ -1718,9 +1794,16 @@ Nos dijo que nos iba a ayudar.
 # es condicional | Nunca me lo habría imaginado.
 Jamás me lo hubiera imaginado.
 Nunca lo hubiera imaginado.
+Eso nunca lo hubiera imaginado.
+Eso nunca me lo hubiera imaginado.
+No me lo hubiera imaginado nunca.
+Eso nunca lo habría imaginado.
 Nunca me lo hubiese imaginado.
 Jamás me lo hubiese imaginado.
 Nunca lo hubiese imaginado.
+Eso nunca lo hubiese imaginado.
+Eso nunca me lo hubiese imaginado.
+No me lo hubiese imaginado nunca.
 # es condicional | Deberíamos salir a cenar juntos más a menudo.
 Tendríamos que salir a comer juntos más a menudo.
 Tendríamos que salir a comer juntos más seguido.
@@ -1761,12 +1844,34 @@ Estaría bien que os pudieseis quedar más tiempo.
 # es condicional | Si no fuera tan terco, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos habríamos puesto de acuerdo.
 Si no fuese tan cabezota, ya nos hubiéramos puesto de acuerdo.
+Si no fuese tan cabezota, ya habríamos llegado a un acuerdo.
 Si no fuera tan cabezota, ya nos hubiéramos puesto de acuerdo.
+Si no fuera tan cabezota, ya habríamos llegado a un acuerdo.
 Si no fuese tan terco, ya nos hubiéramos puesto de acuerdo.
+Si no fuese tan testarudo, hace tiempo que nos hubiéramos puesto de acuerdo.
+Si él no fuese tan obstinado, ya nos hubiéramos puesto de acuerdo.
+Si no fuese tan testarudo, hace tiempo que nos habríamos puesto de acuerdo.
+Si no fuese tan terco, ya habríamos llegado a un acuerdo.
+Si él no fuese tan obstinado, ya habríamos llegado a un acuerdo.
+Si él no fuese tan obstinado, ya nos habríamos puesto de acuerdo.
+Si no fuera tan testarudo, hace tiempo que nos hubiéramos puesto de acuerdo.
+Si él no fuera tan obstinado, ya nos hubiéramos puesto de acuerdo.
+Ya nos hubiéramos puesto de acuerdo si no fuera tan terco.
+Si él no fuera tan obstinado, ya habríamos llegado a un acuerdo.
+Ya habríamos llegado a un acuerdo si no fuera tan terco.
 Si no fuera tan terco, ya nos hubiésemos puesto de acuerdo.
 Si no fuese tan terco, ya nos hubiésemos puesto de acuerdo.
+Ya nos habríamos puesto de acuerdo si no fuese tan terco.
 Si no fuese tan cabezota, ya nos hubiésemos puesto de acuerdo.
 Si no fuera tan cabezota, ya nos hubiésemos puesto de acuerdo.
+Si no fuese tan testarudo, hace tiempo que nos hubiésemos puesto de acuerdo.
+Si él no fuese tan obstinado, ya nos hubiésemos puesto de acuerdo.
+Si no fuera tan testarudo, hace tiempo que nos hubiésemos puesto de acuerdo.
+Si él no fuera tan obstinado, ya nos hubiésemos puesto de acuerdo.
+Ya nos hubiésemos puesto de acuerdo si no fuera tan terco.
+Ya nos hubiéramos puesto de acuerdo si no fuese tan terco.
+Ya nos hubiésemos puesto de acuerdo si no fuese tan terco.
+Ya habríamos llegado a un acuerdo si no fuese tan terco.
 # es condicional | ¿Te molestaría que pusiera la radio?
 ¿Te importaría que pusiese la radio?
 ¿Te importaría que encendiera la radio?
@@ -1856,33 +1961,73 @@ Ana aprobó el examen; probablemente está contenta.
 # es conjetura | El ayuntamiento habrá tenido sus motivos para talar los árboles, pero nadie nos los ha explicado.
 El ayuntamiento tendría sus razones para talar los árboles, pero nadie nos las ha explicado.
 El ayuntamiento tendría sus razones para cortar los árboles, pero nadie nos las ha explicado.
+El ayuntamiento tendría sus razones para cortar los árboles, aunque nadie nos las ha explicado.
+El ayuntamiento tendría sus razones para talar los árboles, aunque nadie nos las ha explicado.
 El ayuntamiento tendría sus motivos para talar los árboles, pero nadie nos los explicó.
 El ayuntamiento tendría sus motivos para cortar los árboles, pero nadie nos los explicó.
+El ayuntamiento tendría sus motivos para cortar los árboles, aunque nadie nos los explicó.
+El ayuntamiento tendría sus motivos para talar los árboles, aunque nadie nos los explicó.
 El ayuntamiento tendría sus motivos para cortar los árboles, pero nadie nos los ha explicado.
+El ayuntamiento tendría sus motivos para cortar los árboles, aunque nadie nos los ha explicado.
+El ayuntamiento tendría sus motivos para talar los árboles, aunque nadie nos los ha explicado.
 El ayuntamiento habrá tenido sus razones para cortar los árboles, pero nadie nos las ha explicado.
 La municipalidad habrá tenido sus razones para cortar los árboles, pero nadie nos las ha explicado.
+La municipalidad habrá tenido sus razones para cortar los árboles, aunque nadie nos las ha explicado.
 El ayuntamiento debe de haber tenido sus razones para cortar los árboles, pero nadie nos las ha explicado.
+El ayuntamiento debe de haber tenido sus razones para cortar los árboles, aunque nadie nos las ha explicado.
+Seguramente el ayuntamiento tuvo sus razones para cortar los árboles, pero nadie nos las ha explicado.
+Seguramente el ayuntamiento tuvo sus razones para cortar los árboles, aunque nadie nos las ha explicado.
+El ayuntamiento habrá tenido sus razones para cortar los árboles, aunque nadie nos las ha explicado.
 La municipalidad habrá tenido sus razones para talar los árboles, pero nadie nos las ha explicado.
+La municipalidad habrá tenido sus razones para talar los árboles, aunque nadie nos las ha explicado.
 El ayuntamiento debe de haber tenido sus razones para talar los árboles, pero nadie nos las ha explicado.
+El ayuntamiento debe de haber tenido sus razones para talar los árboles, aunque nadie nos las ha explicado.
+Seguramente el ayuntamiento tuvo sus razones para talar los árboles, pero nadie nos las ha explicado.
+Seguramente el ayuntamiento tuvo sus razones para talar los árboles, aunque nadie nos las ha explicado.
+El ayuntamiento habrá tenido sus razones para talar los árboles, aunque nadie nos las ha explicado.
 El ayuntamiento habrá tenido sus motivos para cortar los árboles, pero nadie nos los explicó.
 La municipalidad habrá tenido sus motivos para cortar los árboles, pero nadie nos los explicó.
+La municipalidad habrá tenido sus motivos para cortar los árboles, aunque nadie nos los explicó.
 El ayuntamiento debe de haber tenido sus motivos para cortar los árboles, pero nadie nos los explicó.
+El ayuntamiento debe de haber tenido sus motivos para cortar los árboles, aunque nadie nos los explicó.
+Seguramente el ayuntamiento tuvo sus motivos para cortar los árboles, pero nadie nos los explicó.
+Seguramente el ayuntamiento tuvo sus motivos para cortar los árboles, aunque nadie nos los explicó.
+El ayuntamiento habrá tenido sus motivos para cortar los árboles, aunque nadie nos los explicó.
 La municipalidad habrá tenido sus motivos para talar los árboles, pero nadie nos los explicó.
+La municipalidad habrá tenido sus motivos para talar los árboles, aunque nadie nos los explicó.
 El ayuntamiento debe de haber tenido sus motivos para talar los árboles, pero nadie nos los explicó.
+El ayuntamiento debe de haber tenido sus motivos para talar los árboles, aunque nadie nos los explicó.
+Seguramente el ayuntamiento tuvo sus motivos para talar los árboles, pero nadie nos los explicó.
+Seguramente el ayuntamiento tuvo sus motivos para talar los árboles, aunque nadie nos los explicó.
+El ayuntamiento habrá tenido sus motivos para talar los árboles, aunque nadie nos los explicó.
 La municipalidad habrá tenido sus motivos para cortar los árboles, pero nadie nos los ha explicado.
+La municipalidad habrá tenido sus motivos para cortar los árboles, aunque nadie nos los ha explicado.
 El ayuntamiento debe de haber tenido sus motivos para cortar los árboles, pero nadie nos los ha explicado.
+El ayuntamiento debe de haber tenido sus motivos para cortar los árboles, aunque nadie nos los ha explicado.
+Seguramente el ayuntamiento tuvo sus motivos para cortar los árboles, pero nadie nos los ha explicado.
+Seguramente el ayuntamiento tuvo sus motivos para cortar los árboles, aunque nadie nos los ha explicado.
+El ayuntamiento habrá tenido sus motivos para cortar los árboles, aunque nadie nos los ha explicado.
+La municipalidad habrá tenido sus motivos para talar los árboles, aunque nadie nos los ha explicado.
+El ayuntamiento debe de haber tenido sus motivos para talar los árboles, aunque nadie nos los ha explicado.
+Seguramente el ayuntamiento tuvo sus motivos para talar los árboles, aunque nadie nos los ha explicado.
 # es conjetura | Cuando sonó la alarma, serían más o menos las cuatro de la madrugada.
 Cuando saltó la alarma, serían alrededor de las cuatro de la madrugada.
 Cuando saltó la alarma, serían alrededor de las cuatro de la mañana.
 Cuando sonó la alarma, serían alrededor de las cuatro de la mañana.
+Serían alrededor de las cuatro de la madrugada cuando sonó la alarma.
 Cuando saltó la alarma, serían las cuatro de la madrugada, más o menos.
 Cuando saltó la alarma, serían más o menos las cuatro de la mañana.
 Cuando saltó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando saltó la alarma, probablemente eran más o menos las cuatro de la mañana.
+Cuando saltó la alarma, serían aproximadamente las cuatro de la mañana.
 Cuando saltó la alarma, debían de ser más o menos las cuatro de la madrugada.
 Cuando saltó la alarma, probablemente eran más o menos las cuatro de la madrugada.
+Cuando saltó la alarma, debían de ser las cuatro de la madrugada más o menos.
+Cuando saltó la alarma, serían aproximadamente las cuatro de la madrugada.
 Cuando sonó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando sonó la alarma, probablemente eran más o menos las cuatro de la mañana.
+Cuando sonó la alarma, serían aproximadamente las cuatro de la mañana.
+Serían aproximadamente las cuatro de la madrugada cuando sonó la alarma.
 # es conjetura | Mi cuñado se ha comprado una casa con piscina; le habrá tocado la lotería.
 Mi cuñado se compró una casa con piscina; habrá ganado la lotería.
 Mi cuñado se compró una casa con piscina; le debe de haber tocado la lotería.
@@ -2386,13 +2531,19 @@ El examen de acceso debe de haber sido muy complicado, porque solo lo han aproba
 Probablemente el examen de acceso ha sido durísimo, ya que solo lo han aprobado tres candidatos.
 Probablemente el examen de acceso ha sido durísimo, puesto que solo lo han aprobado tres candidatos.
 Probablemente el examen de acceso ha sido muy complicado, porque solo lo han aprobado tres candidatos.
+# es reflexivo | Ya nos vamos.
+Ahora nos marchamos.
 # es reflexivo | Se lesionó jugando al fútbol.
 Se hizo daño jugando fútbol.
 Se ha lesionado jugando fútbol.
 Se ha hecho daño jugando fútbol.
 # es reflexivo | Me corté el dedo cocinando.
 Me he cortado el dedo mientras cocinaba.
+Al cocinar me he cortado el dedo.
 Me corté un dedo mientras cocinaba.
+Al cocinar me corté un dedo.
+Me corté en el dedo mientras cocinaba.
+Al cocinar me corté en el dedo.
 # es reflexivo | Se quitó la chaqueta porque tenía calor.
 Se ha quitado la chamarra porque tenía calor.
 Se ha quitado la chaqueta ya que tenía calor.
@@ -2419,6 +2570,13 @@ Se parece mucho a su madre, en especial cuando se ríe.
 Nos llevamos muy bien con la familia del tercero, a pesar de que al principio hubo roces.
 # es cambio | Se puso rojo cuando ella lo miró.
 Se puso colorado cuando ella le miró.
+Se puso colorado cuando lo miró.
+Se sonrojó cuando ella le miró.
+Se ruborizó cuando ella le miró.
+Cuando ella le miró, se puso rojo.
+Se sonrojó cuando lo miró.
+Se ruborizó cuando lo miró.
+Cuando lo miró, se puso rojo.
 # es cambio | Se hace tarde, deberíamos irnos.
 Se está haciendo tarde, tenemos que irnos.
 # es cambio | De repente el cielo se puso muy oscuro.
@@ -2430,10 +2588,26 @@ De pronto el cielo se puso totalmente oscuro.
 De pronto el cielo se oscureció por completo.
 De pronto el cielo se oscureció completamente.
 De pronto el cielo se oscureció totalmente.
+De pronto el cielo se oscureció mucho.
 # es cambio | Mi abuela se puso enferma el invierno pasado.
 Mi abuela se enfermó el último invierno.
 Mi abuela se puso mala el último invierno.
 Mi abuela enfermó el último invierno.
+Mi abuela cayó enferma el último invierno.
+El invierno pasado mi abuela cayó enferma.
+# es cambio | Con los años, mi padre se ha vuelto muy paciente.
+Con el paso de los años, mi padre se volvió muy paciente.
+Mi padre se volvió muy paciente con los años.
+Con la edad, mi padre se volvió muy paciente.
+Con el paso de los años, mi padre se ha hecho muy paciente.
+Mi padre se ha hecho muy paciente con los años.
+Con la edad, mi padre se ha hecho muy paciente.
+Con el paso de los años, mi padre se hizo muy paciente.
+Mi padre se hizo muy paciente con los años.
+Con la edad, mi padre se hizo muy paciente.
+# es cambio | Después del accidente se quedó ciego.
+Tras el accidente quedó ciego.
+Tras el accidente perdió la vista.
 # es cambio | Se quedó viuda a los treinta años.
 Quedó viuda con treinta.
 Quedó viuda con treinta años.
@@ -2445,6 +2619,7 @@ Enviudó a los treinta.
 Enviudó con treinta.
 Quedó viuda a sus treinta años.
 Enviudó a sus treinta años.
+A sus treinta años se quedó viuda.
 # es cambio | La ciudad se ha convertido en un destino muy popular.
 La ciudad se convirtió en un destino turístico muy popular.
 # es cambio | Al oír la noticia se puso pálida.
@@ -2457,10 +2632,34 @@ Llegó a ser médico, igual que su padre.
 # es cambio | Después de la separación se volvió muy desconfiado.
 Tras la separación se ha vuelto muy desconfiado.
 Luego de la separación se ha vuelto muy desconfiado.
+# es cambio | Se convirtió en una de las voces más importantes del movimiento.
+Llegó a ser una de las voces principales del movimiento.
+Llegó a ser una de las voces más relevantes del movimiento.
+Se ha convertido en una de las voces principales del movimiento.
+Se ha convertido en una de las voces más relevantes del movimiento.
 # es cambio | Llegó a ser ministro, aunque venía de una familia humilde.
 Llegó a ministro a pesar de que venía de una familia humilde.
 # es cambio | Cuando vi la factura, me quedé sin palabras.
 Al ver la factura, me quedé de piedra.
+Al ver la cuenta, me quedé de piedra.
+Al ver la cuenta, me quedé sin palabras.
+Al ver la cuenta, me quedé mudo.
+Al ver la cuenta, me quedé sin habla.
+Al ver la factura, me quedé mudo.
+Al ver la factura, me quedé sin habla.
+Cuando vi la cuenta, me quedé de piedra.
+Cuando vi la cuenta, me quedé mudo.
+Cuando vi la cuenta, me quedé sin habla.
+# es cambio | Las hojas se han puesto amarillas por el calor.
+Las hojas se pusieron amarillas a causa del calor.
+Las hojas se pusieron amarillas debido al calor.
+Por el calor, las hojas se pusieron amarillas.
+Las hojas se han vuelto amarillas a causa del calor.
+Las hojas se han vuelto amarillas debido al calor.
+Por el calor, las hojas se han vuelto amarillas.
+Las hojas se volvieron amarillas a causa del calor.
+Las hojas se volvieron amarillas debido al calor.
+Por el calor, las hojas se volvieron amarillas.
 # es cambio | Con la edad uno se vuelve más prudente.
 Con la edad una se hace más prudente.
 Con los años uno se hace más prudente.
@@ -2469,9 +2668,16 @@ Con la edad uno se hace más cuidadoso.
 Con los años uno se vuelve más cuidadoso.
 # es cambio | Cada vez se me hace más difícil madrugar.
 Se me hace cada vez más complicado madrugar.
+Se me hace cada vez más difícil levantarme temprano.
+Se me hace cada vez más duro levantarme pronto.
 Cada vez me resulta más complicado madrugar.
+Cada vez me resulta más difícil levantarme temprano.
+Cada vez me resulta más duro levantarme pronto.
 Me resulta cada vez más complicado madrugar.
+Me resulta cada vez más difícil levantarme temprano.
+Me resulta cada vez más duro levantarme pronto.
 Cada vez me es más complicado madrugar.
+Cada vez me es más duro levantarme pronto.
 # es cambio | Después de la discusión se quedó callada el resto de la noche.
 Tras la discusión enmudeció el resto de la noche.
 Tras la discusión se calló durante el resto de la velada.
@@ -2489,14 +2695,47 @@ Como sigas trabajando así, al final te pondrás enfermo.
 Como sigas trabajando así, acabarás enfermo.
 Como sigas trabajando así, terminarás enfermo.
 Como sigas trabajando así, te pondrás enfermo.
+# es cambio | El problema se ha convertido en una crisis que afecta a todo el sector.
+El problema se convirtió en una crisis que afecta a toda la industria.
+El problema se convirtió en una crisis que afecta al sector entero.
+El problema se ha transformado en una crisis que afecta a toda la industria.
+El problema ha pasado a ser una crisis que afecta a toda la industria.
+El problema se ha transformado en una crisis que afecta al sector entero.
+El problema ha pasado a ser una crisis que afecta al sector entero.
 # es cambio | De repente el perro se puso agresivo y empezó a ladrar.
 De pronto el perro se puso agresivo y se puso a ladrar.
+El perro de repente se puso agresivo y se puso a ladrar.
 De pronto el perro se puso agresivo y comenzó a ladrar.
+El perro de repente se puso agresivo y comenzó a ladrar.
+# es cambio | La situación en la oficina se volvió insostenible.
+La situación de la oficina se hizo insostenible.
+En la oficina la situación se hizo insostenible.
+La situación de la oficina se ha vuelto insostenible.
+En la oficina la situación se ha vuelto insostenible.
+La situación de la oficina se ha hecho insostenible.
+En la oficina la situación se ha hecho insostenible.
+La situación de la oficina llegó a ser insostenible.
 # es preposiciones | Depende del tiempo.
 Eso depende del clima.
+# es preposiciones | Esto depende de lo que decida el jefe.
+Eso depende de lo que el jefe decida.
+Eso depende de qué decida el jefe.
+Depende de lo que el jefe decida.
+Depende de qué decida el jefe.
 # es preposiciones | Al final me decidí por el piso más pequeño.
 Al final opté por el apartamento más pequeño.
+Al final me he decidido por el apartamento más pequeño.
+Finalmente me he decidido por el apartamento más pequeño.
+Al final elegí el apartamento más pequeño.
+Finalmente me decidí por el apartamento más pequeño.
+Me decidí al final por el apartamento más pequeño.
 Al final opté por el departamento más pequeño.
+Al final me he decidido por el departamento más pequeño.
+Finalmente me he decidido por el departamento más pequeño.
+Al final elegí el departamento más pequeño.
+Finalmente me decidí por el departamento más pequeño.
+Me decidí al final por el departamento más pequeño.
+Finalmente me he decidido por el piso más pequeño.
 # es preposiciones | Hablamos mucho rato del problema.
 Estuvimos hablando mucho rato sobre el problema.
 Hablamos largo rato sobre el problema.
@@ -2565,11 +2804,25 @@ Ese es el mirador del que te he hablado.
 # es relativ | La autora, cuyas novelas se han traducido a treinta idiomas, vive retirada en el campo.
 La escritora, cuyas novelas han sido traducidas a treinta idiomas, vive retirada en el campo.
 La escritora, cuyas novelas han sido traducidas a treinta lenguas, vive retirada en el campo.
+La escritora, cuyas novelas han sido traducidas a treinta lenguas, vive apartada en el campo.
+La escritora, cuyas novelas han sido traducidas a treinta idiomas, vive apartada en el campo.
 La autora, cuyas novelas han sido traducidas a treinta lenguas, vive retirada en el campo.
+La autora, cuyas novelas han sido traducidas a treinta lenguas, vive apartada en el campo.
+La autora, cuyas novelas han sido traducidas a treinta idiomas, vive apartada en el campo.
 La escritora, cuyas novelas se tradujeron a treinta idiomas, vive retirada en el campo.
 La escritora, cuyas novelas se tradujeron a treinta lenguas, vive retirada en el campo.
+La escritora, cuyas novelas se tradujeron a treinta lenguas, vive apartada en el campo.
+La escritora, cuyas novelas se tradujeron a treinta idiomas, vive apartada en el campo.
 La autora, cuyas novelas se tradujeron a treinta lenguas, vive retirada en el campo.
+La autora, cuyas novelas se tradujeron a treinta lenguas, vive apartada en el campo.
+La autora, cuyas novelas se tradujeron a treinta idiomas, vive apartada en el campo.
 La escritora, cuyas novelas se han traducido a treinta lenguas, vive retirada en el campo.
+La escritora, cuyas novelas fueron traducidas a treinta lenguas, vive aislada en el campo.
+La escritora, cuyas novelas se han traducido a treinta lenguas, vive apartada en el campo.
+La escritora, cuyas novelas fueron traducidas a treinta idiomas, vive aislada en el campo.
+La escritora, cuyas novelas se han traducido a treinta idiomas, vive apartada en el campo.
+La autora, cuyas novelas fueron traducidas a treinta lenguas, vive aislada en el campo.
+La autora, cuyas novelas se han traducido a treinta lenguas, vive apartada en el campo.
 # es relativ | El Gobierno ha subido el IVA, lo que le ha costado puntos en las encuestas.
 El Gobierno subió el IVA, lo cual le costó puntos en las encuestas.
 El Gobierno ha aumentado el IVA, lo cual le ha costado puntos en las encuestas.
@@ -2825,6 +3078,57 @@ Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el próximo mes.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumple noventa años.
 # es kollok | Mi hijo adolescente nunca me hace caso cuando le digo que se abrigue.
 Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue.
+Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue bien.
+Mi hijo adolescente jamás me escucha cuando le pido que se abrigue bien.
+Mi hijo, que es adolescente jamás me escucha cuando le pido que se abrigue bien.
+Mi hijo, que es adolescente jamás me hace caso cuando le pido que se abrigue bien.
+Mi hijo adolescente jamás me escucha cuando le pido que se abrigue.
+Mi hijo, que es adolescente jamás me escucha cuando le pido que se abrigue.
+Mi hijo, que es adolescente jamás me escucha cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente jamás me escucha cuando le pido que se ponga ropa de abrigo.
+Mi hijo, que es adolescente jamás me hace caso cuando le pido que se abrigue.
+Mi hijo, que es adolescente jamás me hace caso cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente jamás me hace caso cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente nunca me hace caso cuando le pido que se abrigue bien.
+Mi hijo adolescente no me hace caso nunca cuando le pido que se abrigue bien.
+Mi hijo, que es adolescente no me hace caso nunca cuando le pido que se abrigue bien.
+Mi hijo adolescente nunca me escucha cuando le pido que se abrigue bien.
+Mi hijo, que es adolescente nunca me escucha cuando le pido que se abrigue bien.
+Mi hijo, que es adolescente nunca me hace caso cuando le pido que se abrigue bien.
+Mi hijo adolescente no me hace caso nunca cuando le pido que se abrigue.
+Mi hijo, que es adolescente no me hace caso nunca cuando le pido que se abrigue.
+Mi hijo, que es adolescente no me hace caso nunca cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente no me hace caso nunca cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente nunca me escucha cuando le pido que se abrigue.
+Mi hijo, que es adolescente nunca me escucha cuando le pido que se abrigue.
+Mi hijo, que es adolescente nunca me escucha cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente nunca me escucha cuando le pido que se ponga ropa de abrigo.
+Mi hijo, que es adolescente nunca me hace caso cuando le pido que se abrigue.
+Mi hijo, que es adolescente nunca me hace caso cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente nunca me hace caso cuando le pido que se ponga ropa de abrigo.
+Mi hijo adolescente jamás me hace caso cuando le digo que se abrigue bien.
+Mi hijo adolescente jamás me escucha cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente jamás me escucha cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente jamás me hace caso cuando le digo que se abrigue bien.
+Mi hijo adolescente jamás me escucha cuando le digo que se abrigue.
+Mi hijo, que es adolescente jamás me escucha cuando le digo que se abrigue.
+Mi hijo, que es adolescente jamás me escucha cuando le digo que se ponga ropa de abrigo.
+Mi hijo adolescente jamás me escucha cuando le digo que se ponga ropa de abrigo.
+Mi hijo, que es adolescente jamás me hace caso cuando le digo que se abrigue.
+Mi hijo, que es adolescente jamás me hace caso cuando le digo que se ponga ropa de abrigo.
+Mi hijo adolescente jamás me hace caso cuando le digo que se ponga ropa de abrigo.
+Mi hijo adolescente no me hace caso nunca cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente no me hace caso nunca cuando le digo que se abrigue bien.
+Mi hijo adolescente nunca me escucha cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente nunca me escucha cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente nunca me hace caso cuando le digo que se abrigue bien.
+Mi hijo, que es adolescente no me hace caso nunca cuando le digo que se abrigue.
+Mi hijo, que es adolescente no me hace caso nunca cuando le digo que se ponga ropa de abrigo.
+Mi hijo adolescente no me hace caso nunca cuando le digo que se ponga ropa de abrigo.
+Mi hijo, que es adolescente nunca me escucha cuando le digo que se abrigue.
+Mi hijo, que es adolescente nunca me escucha cuando le digo que se ponga ropa de abrigo.
+Mi hijo adolescente nunca me escucha cuando le digo que se ponga ropa de abrigo.
+Mi hijo, que es adolescente nunca me hace caso cuando le digo que se ponga ropa de abrigo.
 # es kollok | Hay que tener en cuenta que el plazo de preinscripción termina el lunes.
 Hay que tener presente que el plazo de preinscripción vence el lunes.
 Hay que tomar en cuenta que el plazo de preinscripción vence el lunes.
@@ -2908,13 +3212,20 @@ La semana pasada mi prima tuvo gemelos por cesárea.
 Tienes que esforzarte si quieres aprobar el examen de estadística.
 # es idiom | Después del trabajo estoy hecho polvo.
 Luego del trabajo estoy hecha polvo.
+Después de trabajar estoy hecha polvo.
 Luego del trabajo estoy agotado.
+Después de trabajar estoy agotado.
 Luego del trabajo estoy agotada.
+Después de trabajar estoy agotada.
+Luego del trabajo estoy muerto.
+Después de trabajar estoy muerto.
 # es idiom | El coche costó un ojo de la cara.
 El coche me costó una fortuna.
 El carro costó una fortuna.
 El auto costó una fortuna.
 El carro me costó una fortuna.
+# es idiom | El examen fue pan comido.
+La prueba fue un juego de niños.
 # es idiom | Fue la gota que colmó el vaso.
 Esa fue la gota que derramó el vaso.
 # es idiom | ¡No tires la toalla tan pronto!
@@ -2953,13 +3264,34 @@ Hacia la medianoche, la fiesta se nos fue de las manos totalmente y los vecinos 
 Hacia la medianoche, la fiesta se nos escapó totalmente de las manos y los vecinos llamaron a la policía.
 # es falsos | Llévate un abrigo, hace frío.
 Lleva un abrigo, que hace frío.
+Llévate el abrigo, que hace frío.
+Coge un abrigo, que hace frío.
+Lleva un abrigo porque hace frío.
+Llévate el abrigo porque hace frío.
+Coge un abrigo porque hace frío.
 # es falsos | Mis padres cobran una buena pensión.
 Mis padres reciben una buena jubilación.
 # es falsos | Después de la mudanza, los libros siguen en las cajas.
 Tras la mudanza, los libros todavía están en las cajas.
+Tras la mudanza, los libros todavía están en las cajas de cartón.
 Luego de la mudanza, los libros todavía están en las cajas.
+Luego de la mudanza, los libros todavía están en las cajas de cartón.
+Después de la mudanza, los libros todavía están en las cajas de cartón.
+Los libros todavía están en las cajas después de la mudanza.
 Tras la mudanza, los libros aún están en las cajas.
+Tras la mudanza, los libros aún están en las cajas de cartón.
+Tras la mudanza, los libros siguen estando en las cajas.
+Tras la mudanza, los libros siguen estando en las cajas de cartón.
+Tras la mudanza, los libros siguen en las cajas de cartón.
 Luego de la mudanza, los libros aún están en las cajas.
+Luego de la mudanza, los libros aún están en las cajas de cartón.
+Luego de la mudanza, los libros siguen estando en las cajas.
+Luego de la mudanza, los libros siguen estando en las cajas de cartón.
+Luego de la mudanza, los libros siguen en las cajas de cartón.
+Después de la mudanza, los libros aún están en las cajas de cartón.
+Los libros aún están en las cajas después de la mudanza.
+Después de la mudanza, los libros siguen estando en las cajas de cartón.
+Los libros siguen estando en las cajas después de la mudanza.
 # es falsos | Hoy mi jefe me ha dejado salir antes.
 Hoy mi jefe me dejó salir más temprano.
 # es falsos | Quizás llegue más tarde porque todavía tengo que trabajar.

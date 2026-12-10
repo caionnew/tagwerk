@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.136.1
+**Vorab-Prüfung, erster Durchgang: alle spanischen Sätze, die in den nächsten 14 Tagen frei übersetzt fällig sind. 154 Alternativen neu.**
+- **Verfahren** wie bei der Probe in 24.135.1: Für die übrigen 60 der 75 Sätze (15 hatte die Probe schon) habe ich nur aus dem Deutschen drei bis sechs natürliche Übersetzungen geschrieben, zusammen 292, und mit derselben Prüfung wie beim Üben gewertet.
+- **158 galten als falsch, 154 davon sind richtig** und jetzt Alternativen. Nicht aufgenommen: volverse statt ponerse bei einer plötzlichen Änderung (der Himmel, der Hund; darum geht es im Thema), Präsens statt höflichem Konditional (¿Te importa …?) und me invitaran statt me hubieran invitado.
+- **Woran es lag:** 31 nur an der Wortstellung: Nebensatz vor oder nach dem Hauptsatz (Saldríamos a pasear si no lloviera) 11, Angabe vorn oder hinten (Se quedó ciego después del accidente) 9, Stellung von Adverbien (todavía, de repente, al final) 11. Der Rest: andere Wörter und Wendungen (testarudo, echar una mano, salta a la vista, reventado), Perfecto statt Indefinido und umgekehrt, kleine Ergänzungen (se abrigue bien, cajas de cartón).
+- **Erzeugte Fassungen** gelesen (332 neue Kombinationen); 10 unsinnige mit „nicht:“ ausgeschlossen (el salón … la cual, zweimal de repente, la prueba fue facilísimo).
+- **Wörterbuch:** 19 neue Einträge für Wörter der Alternativen (testarudo, sonrojarse, ruborizarse, peli, reventado …).
+- Doku: IDEEN.md.
+
 ## 24.136.0
 **Nachschlagen mit Zusammenhang: Das Fenster zeigt zuerst, was ein Wort an dieser Stelle heißt, und erkennt feste Wendungen an den Nachbarwörtern.** Auf deine Frage vom 10.12., ob das Problem nicht ist, dass die App nur ein Wort ansieht (patrona allein heißt nicht Skipperin). Ja: Ein Eintrag gilt für alle Stellen der App, und welche Bedeutung gemeint ist, steht im Satz.
 - **Wendung:** Steht das Wort in einer festen Wendung aus dem Wörterbuch, steht sie oben: „Wendung: helt enkelt = einfach, schlicht“, auch vom zweiten Wort aus, auch gebeugt (se levanta = steht auf, i natt → mitt i natten), nie über Satzzeichen hinweg. Die längste Wendung gewinnt, bei gleicher Länge die genaue Form vor der gebeugten (sonst wäre „i morse“ zu „i morgon“ geworden). Rund 190 Wendungen neu, jetzt 598 schwedische und 742 spanische.

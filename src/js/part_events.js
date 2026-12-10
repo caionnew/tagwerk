@@ -451,6 +451,7 @@ document.addEventListener('click', e => {
         if (DB.first) delete DB.first[lang];
         if (DB.ff) delete DB.ff[lang];
         if (DB.stair) delete DB.stair[lang];
+        if (DB.rj) delete DB.rj[lang];
         // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
         if (DB.tlog) Object.values(DB.tlog).forEach(d => { delete d[lang]; });
         if (DB.tweek) Object.values(DB.tweek).forEach(d => { delete d[lang]; });
@@ -577,7 +578,12 @@ restoreRun();
 syncThemeColor();
 if (!handleLaunch()) render(); else if (S.view === 'own') render();
 // Verbformen des Wörterbuchs nach dem ersten Bild erzeugen, nicht davor (sonst beim ersten Nachschlagen)
-setTimeout(glossForms, 800);
+// Danach (seit 24.134.0) gespeicherte falsche Antworten gegen die Alternativen dieser Version prüfen, einmal je Version
+setTimeout(() => {
+  glossForms();
+  const n = rejudgeStored();
+  if (n) { note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
+}, 800);
 setTimeout(() => { refill('sv'); refill('es'); }, 1500);
 if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra') render(); }; }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

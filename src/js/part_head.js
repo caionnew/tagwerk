@@ -383,7 +383,8 @@ function parseBackup(text){
     return d;
   } catch (e) { return null; }
 }
-function applyBackup(d){ adoptDB(d); flushSave(); buildBank(); runsFromDB(); }
+// Ein Backup aus einer älteren Version: gespeicherte falsche Antworten gleich gegen die Alternativen dieser Version prüfen
+function applyBackup(d){ adoptDB(d); buildBank(); rejudgeStored(true); flushSave(); runsFromDB(); }
 // Nach Einspielen oder Rückgängig: Ein offenes Tagwerk kommt aus dem neuen Stand, nicht aus dem Arbeitsspeicher von vorher
 // (sonst ginge „Fortsetzen“ ins alte Tagwerk, und das nächste Speichern schriebe es über das eingespielte).
 // Nach Einspielen oder Rückgängig: offene Runden aus dem neuen Stand und die Sprache des Tages wie beim Start

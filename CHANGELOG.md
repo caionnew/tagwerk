@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.134.0
+**Falsch gewertete Antworten werden nach einem Update nachgeprüft: Gilt eine jetzt, rechnet die App den Satz neu, als wäre sie richtig gewertet worden.** Aus der Analyse vom 10.12. (IDEEN.md), kleiner gefasst nach deiner Rückmeldung.
+- **Warum:** Eine falsche Wertung kostet im Mittel 7 bis 8 Wiederholungen im halben Jahr, und FSRS hält den Satz danach dauerhaft für schwer (Schwierigkeit 7,4 statt 2,1). Deine 14 falsch gewerteten Antworten seit dem 6.12. kosten so rund 100 Wiederholungen.
+- **Was gespeichert wird:** je Satz ab dem ersten Fehler der letzten 30 Tage der Lernstand davor, die falsche Eingabe und die Wertungen danach. Was älter ist, geht in den Lernstand ein; ohne Fehler im Fenster bleibt nichts. Mit deinem Übungspensum etwa 30 bis 50 KB, die nicht mit den Jahren wachsen.
+- **Was nach einem Update passiert:** Beim ersten Start prüft die App jede gespeicherte Eingabe mit derselben Prüfung wie beim Üben, auch nach dem Einspielen eines Backups. Gilt eine, rechnet sie den Satz von dem Stand davor an neu: Abstand, Schwierigkeit, nächster Termin, Zähler am Satz (auch „Bei Wiederholungen nicht gewusst“). Auf „Heute“ steht einmal „1 frühere Antwort gilt nach dem Update als richtig.“
+- **Was bleibt:** Tagesverlauf, Fehlerquote und Fehlerprotokoll, Rundenergebnisse, zweite Versuche am selben Tag, erster Kontakt, Leiter und Etappen bleiben, wie sie waren. Die Geschichte zeigt, was damals gewertet wurde.
+- **Ab wann:** für falsche Antworten ab diesem Update. Ältere, auch die aus deinen Screenshots, haben keine gespeicherte Eingabe. „Weiß ich nicht“ speichert nichts zum Nachprüfen.
+- **Speicher:** am Satz `h0` und `h`, dazu `rjv` (zuletzt geprüft mit Version) und `rj` (je Monat, wie viele danach galten; zeigt, wie oft die Prüfung zu streng war). Geprüft mit deinem Backup: im Stand 24.133.0 ein Tagwerk angefangen und exportiert, im neuen auf leerem Gerät eingespielt, fortgesetzt, exportiert und wieder eingespielt, ohne Unterschied und ohne Fehler.
+- **Tests:** Speichern ab dem Fehler, Neuberechnung wie bei richtiger Wertung (Verlauf und Statistik unverändert), Kette aus falsch und richtig, was falsch bleibt, Lücke beim ersten Kontakt mit dem Schritt zur freien Übersetzung, Fenster von 30 Tagen, einmal je Version und nach dem Einspielen, Kacheln. Sichtprüfung mit einer neuen Ansicht (Hinweis auf „Heute“).
+- Doku: ARCHITECTURE.md, RESEARCH.md, IDEEN.md.
+
 ## 24.133.0
 **Neue Sätze passen sich je Thema an: eine Leiter von A2 bis B2, ein Fehler beim ersten Kontakt eine Sprosse tiefer, drei Treffer in Folge eine höher.** Aus der Analyse vom 10.12. (IDEEN.md): Bisher kannte die Auswahl nur Ja oder Nein („klar über Schnitt“: dann Grundlagensätze), und nur bei „Fortgeschritten“.
 - **Die Sprossen:** A2, B1 und B2 mit je zwei Lücken, ganz oben B2 mit nur einer Lücke und am nächsten Tag frei übersetzt. Start ist die Sprosse deines Niveaus (Fortgeschritten: B2); Themen, die heute klar über Schnitt liegen, beginnen eine tiefer, wie bisher die Grundlagensätze dort.

@@ -722,6 +722,81 @@ function giveUp(){
   if (!r.queue[r.idx].requeue) r.combo = 0;
   answered(r, c); render(); scrollFb();
 }
+// Reparatur nach falscher Wertung (seit 24.134.0). Je Satz der Satzbank ab dem ersten Fehler der letzten 30 Tage: der Lernstand davor
+// (h0) und jede Wertung danach (h: Tag d, Note g, Übungsform t, bei Fehlern die Eingabe i, Norm n, Fehler bei einer Wiederholung l).
+// Nach einem Update prüft rejudgeStored die gespeicherten Eingaben gegen die neuen Alternativen; gilt eine jetzt, rechnet replayHist
+// den Satz von h0 an neu, mit derselben Regel wie beim Üben (FSRS ohne Zufallsstreuung, erste freie Übersetzung am nächsten Tag).
+// Neu gerechnet werden nur der Plan und die Zähler am Satz; Tagesverlauf, Fehlerprotokoll, Rundenergebnisse und Etappen bleiben,
+// wie sie waren. Ältere Fehler fallen nach 30 Tagen heraus (pruneHist): Was davor lag, geht in h0 ein, ohne Fehler im Fenster
+// entfällt beides. So wächst der Speicher nicht mit der Zeit (etwa 30 KB bei täglichem Üben in zwei Sprachen).
+const HIST_DAYS = 30;
+const HIST_KEYS = ['s', 'd', 'last', 'ivl', 'due', 'reps', 'ok', 'bad', 'lapses', 'fp'];
+const histSnap = st => Object.fromEntries(HIST_KEYS.filter(k => st[k] != null).map(k => [k, st[k]]));
+function replayHist(st, h){
+  const z = Object.assign({ reps:0, ok:0, bad:0, lapses:0 }, st.h0), fa = freeAfter(st);
+  let card = { s:z.s, d:z.d, last:z.last };
+  for (const e of h) {
+    const good = e.g > 1, r = FSRS.review(card, e.g, e.d, true), r0 = z.reps;
+    card = { s:r.s, d:r.d, last:r.last }; z.ivl = r.ivl; z.due = r.due;
+    z.reps = r0 + (good ? 1 : 0);
+    if (good && e.t !== 'f' && r0 < fa && z.reps >= fa) { z.ivl = 1; z.due = addDays(e.d, 1); z.fp = 1; }
+    if (e.t === 'f') delete z.fp;
+    if (good) z.ok++; else { z.bad++; if (e.l) z.lapses++; }
+  }
+  return Object.assign(z, card);
+}
+function pruneHist(st, t){
+  if (!st.h) return;
+  const lim = addDays(t || today(), -HIST_DAYS), k = st.h.findIndex(e => e.g === 1 && e.i != null && e.d >= lim);
+  if (k < 0) { delete st.h; delete st.h0; return; }
+  if (k > 0) { st.h0 = histSnap(replayHist(st, st.h.slice(0, k))); st.h = st.h.slice(k); }
+}
+// Nach jeder gezählten Antwort auf einen Satz der Satzbank (next): pre ist der Lernstand vor der Wiederholung
+function noteHist(st, pre, e){
+  if (st.h) st.h.push(e);
+  else if (e.g === 1 && e.i != null) { st.h0 = pre; st.h = [e]; }
+  pruneHist(st, e.d);
+}
+// Gilt eine gespeicherte Eingabe heute? Dieselbe Prüfung wie beim Üben (check), ohne Rückmeldung
+function rejudgeEntry(item, e){
+  const ex = { type:{ c:'cloze', f:'free', t:'tiles' }[e.t], id:item.id };
+  if (!ex.type) return 'bad';
+  if (e.n) ex.norm = e.n;
+  if (ex.type === 'tiles') {
+    const keys = [item.target].concat(item.alts).map(tileKey).concat((stOf(item.id) && stOf(item.id).tileAlts) || []);
+    return keys.includes(String(e.i).toLowerCase()) ? 'ok' : 'bad';
+  }
+  let j = judgeX(e.i, answersFor(ex), item.lang, judgeOpts(ex));
+  if (j && j.res === 'bad' && otherNorm(ex)) { const o = judgeX(e.i, otherAnswers(ex), item.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near' }; }
+  return j ? j.res : 'bad';
+}
+// Nach einem Update einmal je Version (DB.rjv): gespeicherte falsche Antworten neu prüfen. Rückgabe: wie viele jetzt gelten.
+// Gezählt je Sprache und Monat in DB.rj, für die Auswertung, wie oft die Prüfung zu streng war.
+function rejudgeStored(force){
+  if (!force && DB.rjv === APP_VERSION) return 0;
+  DB.rjv = APP_VERSION;
+  let n = 0;
+  Object.keys(DB.st).forEach(id => {
+    const st = DB.st[id], item = st && st.h ? itemById(id) : null;
+    if (!item || item.own || item.tat) return;
+    let changed = 0;
+    const h = st.h.map(e => {
+      if (e.g !== 1 || e.i == null) return e;
+      const res = rejudgeEntry(item, e);
+      if (res === 'bad') return e;
+      changed++;
+      const x = Object.assign({}, e, { g:res === 'near' ? 2 : 3, x:1 }); delete x.i; delete x.l; return x;
+    });
+    if (!changed) return;
+    Object.assign(st, replayHist(st, h)); if (st.fp == null) delete st.fp;
+    st.h = h; n += changed;
+    const R = DB.rj = DB.rj && typeof DB.rj === 'object' ? DB.rj : {}, L = R[item.lang] = R[item.lang] || {}, m = today().slice(0, 7);
+    L[m] = (L[m] || 0) + changed;
+    pruneHist(st);
+  });
+  if (n) save();
+  return n;
+}
 function selfAccept(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur;
   if (!c || c.result !== 'bad' || !c.input) return;
@@ -812,6 +887,8 @@ function next(){
         // Neu auf der obersten Sprosse: eine Lücke reicht, danach frei (freeAfter)
         if (top) prev.c = 1;
         const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0, prevReps = prev.reps || 0, fa = freeAfter(prev);
+        // Für die Reparatur nach falscher Wertung (noteHist): Lernstand vor der Wiederholung, nur Sätze der Satzbank
+        const it0 = itemById(ex.id), hist = it0 && !it0.own && !it0.tat && ['free', 'cloze', 'tiles'].includes(ex.type), pre = hist ? histSnap(prev) : null;
         // Erster freier Versuch: vor der Wiederholung zählen, solange prev noch der alte Stand ist (review schreibt hinein)
         if (ex.type === 'free') noteFirstFree(r.lang, ex.id, prev, good);
         const st = Object.assign(prev, FSRS.review(prev, g, today()));
@@ -821,6 +898,7 @@ function next(){
         if (ex.type === 'free') delete st.fp;
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
+        if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}));
         if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }
         if (c.wasDue && wasMature) logDay(r.lang, { revM:1, revMOk:good ? 1 : 0 });
         DB.st[ex.id] = st;

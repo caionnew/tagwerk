@@ -23,10 +23,14 @@ test('Fortgeschritten: keine Grundlagen-Sätze, solange schwerere da sind', () =
   assert.equal(got.length, 12);
   assert.ok(got.every(x => !x.startsWith('1:')), got.join(' '));
 });
-test('Fortgeschritten mit einer Fehlerquelle: dort kommen auch einfache Sätze', () => {
+test('Fortgeschritten mit einem Thema klar über Schnitt: dort beginnt die Leiter eine Sprosse tiefer', () => {
   const t = app.run('today()');
+  app.run('delete DB.stair; DB.clear = {}');
   const got = Array.from(pick('fort', { [t]:{ sv:{ 'p:partikel':[10, 6], 'p:inversion':[20, 1], 'p:tempus':[20, 1], 'p:bisats':[20, 2] } } }));
+  // partikel hat kein B1: Die Sprosse B1 heißt dort A2 (nächste vorhandene Stufe, bei gleichem Abstand die leichtere)
   assert.ok(got.some(x => x === '1:partikel'), got.join(' '));
+  assert.ok(got.filter(x => x.endsWith(':partikel')).every(x => x.startsWith('1:')), got.join(' '));
+  assert.ok(got.filter(x => !x.endsWith(':partikel')).every(x => x.startsWith('3:')), got.join(' '));
 });
 test('Grundlagen: leichte zuerst; Mittel: alle Stufen', () => {
   const traps = app.get('TRAPS').sv.filter(t => t.kind !== 'gen').map(t => t.id);

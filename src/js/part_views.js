@@ -671,8 +671,8 @@ function oneTopicHtml(r, t){
   return `<h2 class="grp">Thema dieser Runde</h2>${lead}<div class="rows">${head}${det}</div>`;
 }
 // Runden mit mehreren Themen (seit 24.78): Themen, die durch die Runde „klar über Schnitt“ wurden oder es nicht mehr sind, oben
-// mit Schätzung und Stand vor der Runde. Etwa zweimal im Monat; ein Wechsel ändert, was die App tut (Grundlagensätze bei
-// „Fortgeschritten“, „Als Nächstes“). Die Verschiebung je Thema ist in einem Tagwerk sonst klein (1 bis 3 Punkte, RESEARCH.md).
+// mit Schätzung und Stand vor der Runde. Etwa zweimal im Monat; ein Wechsel ändert, was die App tut („Als Nächstes“, bei
+// „Fortgeschritten“ der Start der Leiter eines Themas ohne Eintrag). Die Verschiebung je Thema ist in einem Tagwerk sonst klein (1 bis 3 Punkte, RESEARCH.md).
 // Je Richtung ein Abschnitt mit eigener Überschrift (seit 24.78.1; vorher eine Überschrift „Klar über Schnitt“ auch über einem
 // Thema, das es nicht mehr ist). Jeder mit derselben kurzen Legende (seit 24.78.2; in 24.78.1 nur im letzten Abschnitt und mit
 // den Schwellen, das las sich, als gehöre sie nur zu „Nicht mehr klar über Schnitt“). „Klar über Schnitt“ steht so einmal je
@@ -1363,7 +1363,7 @@ function viewSettings(){
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}
   <h2 class="grp">Mein Niveau</h2>
   <div class="seg3" role="radiogroup">${[['grund', 'Grundlagen'], ['mittel', 'Mittel'], ['fort', 'Fortgeschritten']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.niveau || 'mittel') === k}" data-a="niveau" data-v="${k}">${l}</button>`).join('')}</div>
-  <p class="setl-n">${{ grund:'Kurze, einfache Sätze zuerst.', mittel:'Neue Sätze aus allen Stufen, gemischt.', fort:'Lange und anspruchsvolle Sätze zuerst.' }[DB.settings.niveau || 'mittel']}${DB.settings.niveau === 'fort' && !DB.settings.refill ? ' Die eingebauten Sätze reichen dafür etwa zwei Wochen, danach hilft „Neue Sätze automatisch von Tatoeba holen“.' : ''}</p>
+  <p class="setl-n">${{ grund:'Kurze, einfache Sätze zuerst.', mittel:'Sätze der Mittelstufe zuerst.', fort:'Lange und anspruchsvolle Sätze zuerst.' }[DB.settings.niveau || 'mittel']} Je Thema werden neue Sätze leichter oder schwerer, je nachdem, wie sie dir beim ersten Mal gelingen.${DB.settings.niveau === 'fort' && !DB.settings.refill ? ' Die eingebauten Sätze reichen dafür etwa zwei Wochen, danach hilft „Neue Sätze automatisch von Tatoeba holen“.' : ''}</p>
   <h2 class="grp">Vorlesen</h2>
   <div class="rows">
     <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung nach dem Prüfen vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>

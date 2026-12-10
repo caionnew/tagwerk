@@ -128,6 +128,8 @@ const SCENES = [
   ['fehlerquoten-schaetzung', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mkey [data-a=term][data-k=schaetzung]')]],
   ['thema-zahlen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0')]],
   ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  // Satz-Thema: unten „Stand“ mit der Stufe neuer Sätze nach der Leiter (seit 24.133.0)
+  ['thema-zahlen-satz', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   ['aufgabe', rich, [click('[data-a=daily]')]],
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],

@@ -536,7 +536,7 @@ function stOf(id){ return DB.st[id]; }
 const FREE_AFTER = 2;
 function stage(item){
   const st = stOf(item.id);
-  if (st && (st.reps || 0) >= FREE_AFTER) return 'free';
+  if (st && (st.reps || 0) >= freeAfter(st)) return 'free';
   return item.kind === 'order' ? 'tiles' : 'cloze';
 }
 // Wörtliches Bild einer festen Wendung aus der Erklärung („(wörtlich: nicht die ganze Welt)“). Beim ersten Kontakt ist es der
@@ -582,23 +582,50 @@ function dueItems(lang){
   const t = today();
   return BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= t; }).sort((a, b) => stOf(a.id).due.localeCompare(stOf(b.id).due));
 }
-// Themen klar über deinem Schnitt (clearSet, part_model.js): Dort kommen auch für Fortgeschrittene die Grundlagen-Sätze. Bis 24.71
-// rohe Quote der letzten 30 Tage ab 4 Aufgaben; 24.72 Schätzung ab 25 % (durch das Schrumpfen fast nie erreicht); 24.73 P ≥ 75 %.
-function weakTraps(lang){
-  if (typeof topicModel !== 'function') return new Set();
-  return clearSet(lang);
+// Leiter je Thema (seit 24.133.0): Auf welcher Stufe neue Sätze eines Themas kommen. Vier Sprossen: A2, B1 und B2 mit je zwei
+// Lücken, oben B2 mit nur einer Lücke und danach frei. Gezählt wird nur der erste Kontakt mit einem Satz auf der Stufe der Sprosse
+// (stairStep, gewertet wie das Thema): ein Fehler eine Sprosse tiefer, drei Treffer in Folge eine höher. Diese Staircase-Regel
+// (Levitt 1971) pendelt sich bei p³ = ½ ein, also bei etwa 79 % beim ersten Mal richtig (docs/RESEARCH.md). Gespeichert wird je
+// Thema der Abstand o zur Start-Sprosse des Niveaus und die Treffer in Folge k (DB.stair); so verschiebt ein anderes Niveau alle
+// Themen mit. Ohne Eintrag beginnen bei „Fortgeschritten“ Themen klar über Schnitt eine Sprosse tiefer, wie bis 24.132 die
+// Grundlagensätze dort. Bis 24.132: Fortgeschritten B2 und B1 zuerst, A2 nur in Themen klar über Schnitt (weakTraps, levelOrder).
+const RUNGS = [{ lvl:1, cloze:2 }, { lvl:2, cloze:2 }, { lvl:3, cloze:2 }, { lvl:3, cloze:1 }], RUNG_TOP = RUNGS.length - 1, STAIR_UP = 3;
+const rungStart = () => ({ grund:0, mittel:1, fort:2 })[DB.settings.niveau || 'mittel'] ?? 1;
+const itemLvl = i => (i.own || i.tat ? 2 : i.lvl || 1);
+const LVL_LABEL = { 1:'A2', 2:'B1', 3:'B2' };
+// Stufen, die ein Thema an neuen Sätzen noch hat; fehlt die Stufe einer Sprosse, gilt die nächste vorhandene, bei gleichem Abstand
+// die leichtere (partikel hat kein B1: dort heißt die Sprosse B1 A2). So bleibt die Leiter in Bewegung, wenn eine Stufe aufgebraucht
+// ist (viele Themen haben nur 1 bis 5 B1-Sätze). Ein Satz im ersten Kontakt ist hier noch neu: Sein Lernstand entsteht erst danach.
+function topicLvls(lang){
+  const v = {}; BANK[lang].forEach(i => { if (!i.own && !i.tat && i.trap && !stOf(i.id)) (v[i.trap] = v[i.trap] || new Set()).add(itemLvl(i)); });
+  return v;
 }
-function levelOrder(lang, list, strict){
-  const niv = DB.settings.niveau || 'mittel';
-  if (niv === 'mittel') return list;
-  const lvl = i => (i.own || i.tat ? 2 : i.lvl || 1);
-  if (niv === 'grund') return list.slice().sort((a, b) => lvl(a) - lvl(b));
-  // Fortgeschritten: schwerere Sätze zuerst; Grundlagen nur in schwachen Themen, sonst erst, wenn nichts anderes mehr da ist
-  const weak = weakTraps(lang);
-  const sorted = list.slice().sort((a, b) => lvl(b) - lvl(a));
-  if (!strict) return sorted;
-  const main = sorted.filter(i => lvl(i) >= 2 || weak.has(i.trap));
-  return main.concat(sorted.filter(i => !main.includes(i)));
+const nearestLvl = (have, want) => (!have || !have.size ? want : [...have].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || a - b)[0]);
+// Sprosse und Stufe je Thema einer Sprache, auf einmal (clearSet nur einmal je Aufruf)
+function stairFor(lang){
+  const base = rungStart(), T = (DB.stair && DB.stair[lang]) || {}, have = topicLvls(lang), out = {};
+  const clear = base === 2 && typeof topicModel === 'function' ? clearSet(lang) : new Set();
+  TRAPS[lang].forEach(t => {
+    const x = T[t.id], o = x ? x.o : clear.has(t.id) ? -1 : 0, r = Math.min(RUNG_TOP, Math.max(0, base + o));
+    out[t.id] = { r, lvl:nearestLvl(have[t.id], RUNGS[r].lvl) };
+  });
+  return out;
+}
+function stairStep(lang, item, ok){
+  if (!item || item.own || item.tat || !item.trap) return;
+  const x0 = stairFor(lang)[item.trap];
+  // Ein Satz einer anderen Stufe (auf der Sprosse war keiner mehr übrig) sagt nichts über die Sprosse
+  if (!x0 || itemLvl(item) !== x0.lvl) return;
+  const r = x0.r, base = rungStart(), L = DB.stair = DB.stair && typeof DB.stair === 'object' ? DB.stair : {}, T = L[lang] = L[lang] || {};
+  const x = T[item.trap] = T[item.trap] || { o:r - base, k:0 };
+  if (!ok) { x.o = r - base - (r > 0 ? 1 : 0); x.k = 0; }
+  else if (++x.k >= STAIR_UP) { x.o = r - base + (r < RUNG_TOP ? 1 : 0); x.k = 0; }
+}
+// Kommt ein neuer Satz auf der obersten Sprosse, reicht eine Lücke (st.c = 1), danach frei
+const freeAfter = st => (st && st.c) || FREE_AFTER;
+function topRungFor(lang, id){
+  const it = itemById(id), x = it && !it.own && !it.tat && it.trap ? stairFor(lang)[it.trap] : null;
+  return !!(x && x.r === RUNG_TOP && itemLvl(it) === x.lvl);
 }
 // Schwerpunkt der Woche: ein Thema je Sprache, montags neu gewählt (Reihenfolge siehe focusCandidates)
 function focusTrap(lang){
@@ -620,16 +647,17 @@ function focusCandidates(lang){
   return (data.length ? thompsonOrder(lang, data, focusSeed(lang, mondayOf(today()))) : []).concat(rest);
 }
 function pickNew(lang, n, onlyTrap){
-  let unseen = levelOrder(lang, BANK[lang].filter(i => !stOf(i.id) && (!onlyTrap || i.trap === onlyTrap)), !onlyTrap);
-  const weakSet = weakTraps(lang);
+  // Nach der Sprosse des Themas: erst die passende Stufe, dann die Nachbarstufen (bei gleichem Abstand die leichtere);
+  // zwei Stufen daneben erst, wenn sonst nichts mehr da ist
+  const stair = stairFor(lang), want = i => (stair[i.trap] ? stair[i.trap].lvl : RUNGS[rungStart()].lvl);
+  const dist = i => (i.own || i.tat ? 0 : Math.abs(itemLvl(i) - want(i)));
+  let unseen = BANK[lang].filter(i => !stOf(i.id) && (!onlyTrap || i.trap === onlyTrap)).sort((a, b) => dist(a) - dist(b) || itemLvl(a) - itemLvl(b));
   // Schwerpunkt der Woche: bis zu einem Drittel der neuen Sätze aus diesem Thema, vorn eingereiht
   const ft = !onlyTrap && focusTrap(lang);
   let fx = [];
   if (ft) {
-    // Ist der Schwerpunkt bei „Fortgeschritten“ ein schwaches Thema, erst die Grundlagen festigen
-    fx = unseen.filter(i => i.trap === ft);
-    if ((DB.settings.niveau || 'mittel') === 'fort' && weakSet.has(ft)) fx = fx.slice().sort((a, b) => (a.lvl || 1) - (b.lvl || 1));
-    fx = fx.slice(0, Math.ceil(n / 3)); unseen = fx.concat(unseen.filter(i => !fx.includes(i)));
+    fx = unseen.filter(i => i.trap === ft).slice(0, Math.ceil(n / 3));
+    unseen = fx.concat(unseen.filter(i => !fx.includes(i)));
   }
   // Fest dabei: eigene Sätze, von Hand geholte Tatoeba-Sätze und der Schwerpunkt (nur das Drittel, vorher bis zur Hälfte)
   const out = unseen.filter(i => i.own || (i.tat && !i.tat.auto) || fx.includes(i)).slice(0, Math.max(1, Math.ceil(n / 2)));
@@ -639,16 +667,10 @@ function pickNew(lang, n, onlyTrap){
   while (out.length < n) {
     const rest = unseen.filter(i => !out.includes(i));
     if (!rest.length) break;
-    // Fortgeschritten: Grundlagen-Sätze schwacher Themen sind erlaubt, andere erst, wenn sonst nichts mehr da ist
-    const fort = (DB.settings.niveau || 'mittel') === 'fort' && !onlyTrap;
-    const ok = fort ? rest.filter(i => (i.own || i.tat || (i.lvl || 1) >= 2) || weakSet.has(i.trap)) : rest;
-    const pool = ok.length ? ok : rest;
+    const near = rest.filter(i => dist(i) <= 1), pool = near.length ? near : rest;
     // Das Thema mit den wenigsten geübten Sätzen, aber höchstens zwei neue Sätze je Thema, solange andere da sind
     const tps = [...new Set(pool.map(i => i.trap))].sort((a, b) => ((now[a] || 0) >= 2) - ((now[b] || 0) >= 2) || (count[a] || 0) - (count[b] || 0) || Math.random() - 0.5);
-    const tr = tps[0];
-    // Schwaches Thema: erst die Grundlagen festigen, sonst die schwersten zuerst
-    const cands = pool.filter(i => i.trap === tr);
-    const item = fort && weakTraps(lang).has(tr) ? cands.reduce((a, b) => ((b.lvl || 1) < (a.lvl || 1) ? b : a)) : cands[0];
+    const tr = tps[0], item = pool.find(i => i.trap === tr);
     out.push(item); count[tr] = (count[tr] || 0) + 1; now[tr] = (now[tr] || 0) + 1;
   }
   return out;
@@ -697,13 +719,13 @@ function reviewPlan(lang, from, days){
   const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && s.due <= last; });
   const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
   // Gleiche Eingaben, gleiches Ergebnis: Fortschritt zeichnet oft neu, ohne dass sich etwas geändert hat
-  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0); }).join();
+  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0) + (c.c || ''); }).join();
   if (planMemo[lang] && planMemo[lang].sig === sig) return planMemo[lang].v.map(x => Object.assign({}, x));
   // Tagesnummern ab from (negativ: vorher); FSRS.step rechnet ohne Kalender
-  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from), reps:c.reps || 0 }; });
+  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from), reps:c.reps || 0, fa:freeAfter(c) }; });
   const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0, 0]), topicOf = x => x.k;
   // Wie im Tagwerk: Nach der letzten Lücke kommt die erste freie Übersetzung am nächsten Tag (FREE_AFTER)
-  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last), r0 = x.reps || 0; x.s = y.s; x.d = y.d; x.last = d; x.reps = r0 + (g > 1 ? 1 : 0); x.due = d + (r0 < FREE_AFTER && x.reps >= FREE_AFTER ? 1 : FSRS.interval(y.s)); return x; };
+  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last), r0 = x.reps || 0; x.s = y.s; x.d = y.d; x.last = d; x.reps = r0 + (g > 1 ? 1 : 0); const fa = x.fa || FREE_AFTER; x.due = d + (r0 < fa && x.reps >= fa ? 1 : FSRS.interval(y.s)); return x; };
   for (let r = 0; r < PLAN_SIMS; r++) {
     const pool = base.map(x => Object.assign({}, x));
     let fresh = unseen;

@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.133.0
+**Neue Sätze passen sich je Thema an: eine Leiter von A2 bis B2, ein Fehler beim ersten Kontakt eine Sprosse tiefer, drei Treffer in Folge eine höher.** Aus der Analyse vom 10.12. (IDEEN.md): Bisher kannte die Auswahl nur Ja oder Nein („klar über Schnitt“: dann Grundlagensätze), und nur bei „Fortgeschritten“.
+- **Die Sprossen:** A2, B1 und B2 mit je zwei Lücken, ganz oben B2 mit nur einer Lücke und am nächsten Tag frei übersetzt. Start ist die Sprosse deines Niveaus (Fortgeschritten: B2); Themen, die heute klar über Schnitt liegen, beginnen eine tiefer, wie bisher die Grundlagensätze dort.
+- **Warum diese Regel:** Sie stammt aus der Psychophysik (Levitt 1971) und pendelt sich dort ein, wo drei Treffer in Folge die Wahrscheinlichkeit ½ haben: bei etwa 79 % beim ersten Mal richtig, nah an der „wünschenswerten Schwierigkeit“ (Bjork). Sie braucht keine Schwellen und je Thema nur zwei Zahlen. Gezählt wird nur der erste Kontakt, weil die Fehlerquote insgesamt an der Mischung der Übungsformen hängt (RESEARCH.md).
+- **Fehlende Stufen:** Viele Themen haben nur wenige B1-Sätze, partikel und pronombres keine. Dann gilt die nächste Stufe, die das Thema an neuen Sätzen noch hat, bei gleichem Abstand die leichtere.
+- **Wo du es siehst:** Im Themenblatt unter „Deine Zahlen“, Stand: „Neue Sätze kommen auf B1.“ (oben: „B2, frei übersetzt schon nach einer Lücke“). Die Aufgabe selbst hat kein Niveau-Etikett; das hatte ich vorher falsch beschrieben. In den Einstellungen steht unter dem Niveau, dass sich neue Sätze je Thema anpassen; „Mittel“ heißt jetzt „Sätze der Mittelstufe zuerst“ statt gemischt.
+- **Auswahl neuer Sätze** (`pickNew`): erst die Stufe der Sprosse, dann die Nachbarstufen, zwei Stufen daneben erst, wenn nichts anderes da ist. Der Tatoeba-Nachschub zählt Sätze höchstens eine Stufe daneben. `weakTraps` und `levelOrder` entfallen; „klar über Schnitt“ bestimmt nur noch „Als Nächstes“ und den Start der Leiter.
+- **Speicher:** `stair[sprache][thema]` (Abstand zur Start-Sprosse, Treffer in Folge), am Satz `c:1` für eine Lücke. Ein anderes Niveau verschiebt alle Themen mit. Geprüft mit deinem Backup: im Stand 24.132.0 ein Tagwerk angefangen und exportiert, im neuen Stand auf leerem Gerät eingespielt, fortgesetzt, neue Sätze gelernt (die Leiter bewegte sich), exportiert und wieder eingespielt, ohne Unterschied und ohne Fehler.
+- **Tests:** Start je Niveau und ohne B1, runter und hoch, Sätze anderer Stufen zählen nicht, Grenzen und Niveauwechsel, oberste Sprosse mit einer Lücke bis zum ersten freien Versuch, Auswahl nach der Sprosse, Start klar über Schnitt, Themenblatt und Einstellungen, Vorschau, Backup. Sichtprüfung mit einer neuen Ansicht (Themenblatt eines Satz-Themas).
+- Doku: ARCHITECTURE.md, RESEARCH.md, IDEEN.md.
+
 ## 24.132.0
 **Die erste freie Übersetzung kommt am Tag nach der zweiten richtigen Lücke, nicht erst nach rund zwei Wochen.** Aus der Analyse vom 10.12. (IDEEN.md): Frei übersetzt gingen viele Sätze beim ersten Mal schief, weil FSRS den Abstand nach den Lücken bemaß.
 - **Warum der nächste Tag und nicht drei Tage:** Simuliert mit `tools/erstfrei.js` (RESEARCH.md). Je Satz über ein halbes Jahr, bei der mittleren Annahme: nach 11 Tagen beim ersten Mal 62 % richtig, 5,6 Wiederholungen, 0,85 Fehlschläge; nach 3 Tagen 74 %, 6,0 und 0,75; am nächsten Tag 85 %, 5,4 und 0,59. Ein Fehlschlag kostet im Mittel 7 bis 8 Wiederholungen, weil FSRS den Satz danach dauerhaft für schwer hält.

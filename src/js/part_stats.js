@@ -186,7 +186,7 @@ function recordAnswer(lang, ex, c, good){
   if (trap) { add('p:' + trap, topicOk); blockAdd(lang, trap, topicOk); }
   if (type) add('t:' + type, good);
   wordClassAdd(lang, ex, c, topicOk, k, trap, add);
-  if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) noteFirst(lang, ex.id, trap, topicOk);
+  if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) { noteFirst(lang, ex.id, trap, topicOk); stairStep(lang, itemById(ex.id), topicOk); }
   const h = new Date().getHours(); day.h = day.h || {}; day.h[h] = (day.h[h] || 0) + 1;
   return { topicOk, kind:k };
 }
@@ -278,8 +278,8 @@ function noteFirst(lang, id, trap, ok){
 // Fehler. Nur Sätze der Satzbank (eigene und Tatoeba-Sätze haben keine geprüften Alternativen). Wenige Zahlen je Monat, ohne Löschfrist.
 function noteFirstFree(lang, id, prev, ok){
   const it = itemById(id); if (!it || it.own || it.tat) return;
-  const reps = prev.reps || 0;
-  if (reps !== FREE_AFTER || !(prev.fp === 1 || (prev.fp == null && (prev.ok || 0) === FREE_AFTER && !prev.bad))) return;
+  const reps = prev.reps || 0, fa = freeAfter(prev);
+  if (reps !== fa || !(prev.fp === 1 || (prev.fp == null && (prev.ok || 0) === fa && !prev.bad))) return;
   const gap = prev.last ? dayDiff(today(), prev.last) : 0, b = gap <= 1 ? '1' : gap <= 6 ? '2-6' : '7+';
   const F = DB.ff = DB.ff && typeof DB.ff === 'object' ? DB.ff : {}, L = F[lang] = F[lang] || {};
   const M = L[today().slice(0, 7)] = L[today().slice(0, 7)] || {}, v = M[b] = M[b] || [0, 0];

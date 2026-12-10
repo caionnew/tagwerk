@@ -84,13 +84,13 @@ test('Schwerpunkt der Woche: Themen mit Daten per Thompson-Sampling, danach die 
   assert.equal(run(`focusTrap('sv')`), ft, 'innerhalb der Woche stabil');
 });
 
-test('Klar über Schnitt mit Hysterese: rein ab 90 %, raus unter 60 %, Stand vom Vortag im Speicherstand; Grundlagensätze nur dort', () => {
+test('Klar über Schnitt mit Hysterese: rein ab 90 %, raus unter 60 %, Stand vom Vortag im Speicherstand; dort beginnt die Leiter tiefer', () => {
   run(SYN);
   const M = run(`topicModel('sv')`), p = id => M.topics.find(x => x.id === id).pAbove;
   // species: P(über dem Schnitt) 77 %, bisats 49 %; ohne gespeicherten Stand zählt nur die Schwelle zum Hereinkommen
   assert.ok(p('species') > 0.6 && p('species') < 0.9 && p('bisats') < 0.6, JSON.stringify(M.topics.map(x => [x.id, x.pAbove])));
   run(`delete DB.clear`);
-  assert.deepEqual(run(`[...weakTraps('sv')]`), []);
+  assert.deepEqual(run(`[...clearSet('sv')]`), []);
   // Ohne Vortag ist der Stand davor unbekannt: prev null (bis 24.77 leer, das las das Rundenende als „vorher nicht klar“)
   assert.deepEqual(run(`DB.clear.sv`), { day:run('today()'), prev:null, cur:[] }, 'Stand von heute gespeichert');
   assert.equal(run(`clearBase('sv')`), null);
@@ -98,7 +98,11 @@ test('Klar über Schnitt mit Hysterese: rein ab 90 %, raus unter 60 %, Stand vom
   run(`DB.clear = { sv:{ day:addDays(today(), -1), prev:[], cur:['species', 'bisats'] } }`);
   assert.deepEqual(run(`[...clearSet('sv')]`), ['species']);
   assert.deepEqual(run(`DB.clear.sv`), { day:run('today()'), prev:['species', 'bisats'], cur:['species'] });
-  assert.deepEqual(run(`[...weakTraps('sv')]`), ['species'], 'Grundlagensätze nur in Themen klar über Schnitt');
+  // Leiter ohne Eintrag (seit 24.133.0): bei „Fortgeschritten“ beginnen Themen klar über Schnitt eine Sprosse tiefer (B1 statt B2)
+  run(`DB.settings.niveau = 'fort'; delete DB.stair`);
+  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r < rungStart()).map(([k, v]) => k + ':' + v.r)`), ['species:1'], 'nur dort tiefer');
+  run(`DB.settings.niveau = 'mittel'`);
+  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r !== rungStart()).map(([k]) => k)`), [], 'bei „Mittel“ nicht');
   // Am selben Tag gilt weiter der Stand von gestern (prev), nicht der eben gerechnete: kein Hin und Her innerhalb eines Tages
   run(`DB.clear.sv.cur = []`);
   assert.deepEqual(run(`[...clearSet('sv')]`), ['species']);

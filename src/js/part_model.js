@@ -17,8 +17,8 @@
 // Schwerpunkt der Woche: Thompson-Sampling, je Thema ein θ aus der Posterior gezogen, mit der Woche als festem Startwert.
 const MODEL = { H:14, M_MIN:2, M_MAX:200, M0:10, MIN_N:3, CLEAR_IN:0.9, CLEAR_OUT:0.6 };
 // Anzeigen und Handeln getrennt (seit 24.74): Angezeigt werden immer die höchsten Schätzungen (Heute 3, „Thema üben“ 3, Sprach-Tab 6),
-// auch wenn alle Themen gleich liegen. Gehandelt wird nur bei „klar über Schnitt“: Grundlagensätze bei „Fortgeschritten“,
-// Tatoeba-Nachschub dort und „Als Nächstes“. Bis 24.73 hieß beides „Fehlerquelle“ mit P(θ > μ) ≥ 75 %, ohne Gedächtnis: Die Liste
+// auch wenn alle Themen gleich liegen. Gehandelt wird nur bei „klar über Schnitt“: „Als Nächstes“ und der Start der Leiter je Thema
+// bei „Fortgeschritten“ (stairFor, seit 24.133.0; bis 24.132 die Grundlagensätze dort und der Tatoeba-Nachschub). Bis 24.73 hieß beides „Fehlerquelle“ mit P(θ > μ) ≥ 75 %, ohne Gedächtnis: Die Liste
 // wechselte im Dauerbetrieb etwa 15-mal im Monat, ein Thema fiel allein durchs Vergessen heraus (tools/fehlerquoten-schwelle.js).
 // „Klar über Schnitt“ mit Hysterese: rein ab P(θ > μ) ≥ 90 %, raus erst unter 60 %. In der Simulation mit deinem Volumen fast so
 // viele klar schwere Themen erkannt wie mit 75 % (48 gegen 50 %), ein Fünftel der Fehlalarme, 1,7 statt 15 Wechsel im Monat;

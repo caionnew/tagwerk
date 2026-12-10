@@ -794,6 +794,8 @@ function next(){
       else if (c.wasDue) { f.rev = 1; f.revOk = good ? 1 : 0; }
     }
     logDay(r.lang, f);
+    // Oberste Sprosse beim ersten Kontakt: vor recordAnswer feststellen, denn dort rückt die Leiter schon weiter (stairStep)
+    const top = counts && ex.id && !c.wasSeen && ex.type !== 'free' && ex.type !== 'dict' && topRungFor(r.lang, ex.id);
     if (counts) {
       const ra = recordAnswer(r.lang, ex, c, good);
       const item = ex.id ? itemById(ex.id) : null;
@@ -807,13 +809,15 @@ function next(){
       const prev = DB.st[ex.id] || { ok:0, bad:0, alts:[] };
       if (counts) {
         const g = !good ? 1 : (c.result === 'near' ? 2 : 3);
-        const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0, prevReps = prev.reps || 0;
+        // Neu auf der obersten Sprosse: eine Lücke reicht, danach frei (freeAfter)
+        if (top) prev.c = 1;
+        const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0, prevReps = prev.reps || 0, fa = freeAfter(prev);
         // Erster freier Versuch: vor der Wiederholung zählen, solange prev noch der alte Stand ist (review schreibt hinein)
         if (ex.type === 'free') noteFirstFree(r.lang, ex.id, prev, good);
         const st = Object.assign(prev, FSRS.review(prev, g, today()));
         st.reps = (st.reps || 0) + (good ? 1 : 0);
-        // Letzte Lücke geschafft: Die erste freie Übersetzung kommt morgen (FREE_AFTER, part_head.js), markiert für noteFirstFree
-        if (good && ex.type !== 'free' && prevReps < FREE_AFTER && st.reps >= FREE_AFTER) { st.ivl = 1; st.due = addDays(today(), 1); st.fp = 1; }
+        // Letzte Lücke geschafft: Die erste freie Übersetzung kommt morgen (freeAfter, part_head.js), markiert für noteFirstFree
+        if (good && ex.type !== 'free' && prevReps < fa && st.reps >= fa) { st.ivl = 1; st.due = addDays(today(), 1); st.fp = 1; }
         if (ex.type === 'free') delete st.fp;
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;

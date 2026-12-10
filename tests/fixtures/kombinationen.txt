@@ -172,9 +172,16 @@ Han låtsas som att han inte hade vetat någonting om det.
 Han låtsas som att han inte hade känt till det.
 # sv bisats | Det var tydligt att vi inte skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna med tåget.
+Det var klart att vi inte längre skulle hinna till tåget.
+Det var klart att vi inte skulle hinna till tåget.
 Det var uppenbart att vi inte längre skulle hinna med tåget.
+Det var uppenbart att vi inte längre skulle hinna till tåget.
+Det var uppenbart att vi inte skulle hinna till tåget.
+Det var tydligt att vi inte längre skulle hinna till tåget.
+Det var klart att vi inte skulle hinna till tåget längre.
 # sv bisats | Många anställda klagar på att de aldrig får veta vad ledningen planerar.
 Många anställda klagar över att de aldrig får reda på vad ledningen planerar.
+Många anställda beklagar sig över att de aldrig får reda på vad ledningen har för planer.
 # sv bisats | Det är tydligt att politikerna inte har förstått hur allvarligt läget är.
 Det är klart att politikerna inte har förstått hur allvarlig situationen är.
 # sv bisats | Om du inte hinner läsa hela rapporten räcker det med sammanfattningen.
@@ -412,22 +419,102 @@ Ju mer jag funderar på det, desto osäkrare blir jag.
 Ju längre jag funderar på det, desto mer osäker blir jag.
 # sv inversion | Där jag växte upp finns det inga affärer längre.
 Där jag växte upp finns det inte några affärer kvar.
+Där jag har vuxit upp finns det inte några affärer kvar.
+Där jag har vuxit upp finns det inte några affärer längre.
+Där jag växte upp finns inga affärer kvar.
+Där jag har vuxit upp finns inga affärer kvar.
+Där jag har vuxit upp finns det inga affärer kvar.
+Det finns inga affärer längre där jag har vuxit upp.
+Där jag växte upp finns inga butiker längre.
+Där jag har vuxit upp finns inga butiker längre.
+Där jag har vuxit upp finns inga affärer längre.
+Där jag har vuxit upp finns det inga butiker längre.
+# sv inversion | Naturligtvis har ingen erkänt att det var han.
+Självklart har ingen medgett att det var han.
+# sv inversion | Mot alla förväntningar vann laget till slut matchen.
+Tvärtemot alla förväntningar vann laget matchen till slut.
+Tvärtemot alla odds vann laget matchen till slut.
+Mot alla odds vann laget matchen till slut.
+Tvärtemot alla odds vann laget till slut matchen.
+Tvärtemot alla odds vann laget till sist matchen.
+Tvärtemot alla förväntningar vann laget till sist matchen.
+Mot alla odds vann laget till sist matchen.
 # sv inversion | Under pandemin insåg många hur viktigt det är att ha en trygg bostad.
 Många insåg under pandemin hur viktigt det är med en trygg bostad.
+Många insåg under pandemin hur viktig en trygg bostad är.
+Många insåg under pandemin hur viktigt det är med en säker bostad.
 Under pandemin förstod många hur viktigt det är med en trygg bostad.
+Under pandemin förstod många hur viktig en trygg bostad är.
+Under pandemin förstod många hur viktigt det är med en säker bostad.
+# sv inversion | Enligt forskarna beror ökningen främst på det varmare klimatet.
+Ökningen beror enligt forskarna främst på att klimatet blivit varmare.
+Enligt forskarna beror ökningen framför allt på att klimatet blivit varmare.
+Enligt forskarna beror ökningen i första hand på att klimatet blivit varmare.
+Enligt forskarna beror ökningen huvudsakligen på att klimatet blivit varmare.
 # sv inversion | Därför har regeringen inte lyckats minska arbetslösheten.
 Regeringen har därför inte lyckats få ner arbetslösheten.
 Regeringen har därför inte lyckats sänka arbetslösheten.
 # sv inversion | Om tio år kommer de flesta bilar i Sverige att vara elbilar.
 Om tio år kommer de flesta bilarna i Sverige vara elbilar.
+Om tio år är de flesta bilarna i Sverige elbilar.
 # sv inversion | Ärligt talat förstår jag inte varför mötet behövdes.
 Ärligt talat begriper jag inte varför vi behövde mötet.
+Ärligt talat begriper jag inte varför mötet var nödvändigt.
 Jag förstår ärligt talat inte varför vi behövde mötet.
+Ärligt sagt förstår jag inte varför vi behövde mötet.
+Uppriktigt sagt förstår jag inte varför vi behövde mötet.
+Jag förstår ärligt talat inte varför mötet var nödvändigt.
+Ärligt sagt förstår jag inte varför mötet var nödvändigt.
+Uppriktigt sagt förstår jag inte varför mötet var nödvändigt.
+# sv inversion | När avtalet väl var underskrivet ångrade sig flera medlemmar.
+Flera medlemmar ångrade sig när kontraktet väl var underskrivet.
+När kontraktet väl var undertecknat ångrade sig flera medlemmar.
+När kontraktet väl var undertecknat ångrade flera medlemmar sig.
+När avtalet väl var undertecknat ångrade flera medlemmar sig.
+När kontraktet väl hade skrivits under ångrade sig flera medlemmar.
+När kontraktet väl hade skrivits under ångrade flera medlemmar sig.
+När avtalet väl hade skrivits under ångrade flera medlemmar sig.
+När kontraktet väl var underskrivet ångrade flera medlemmar sig.
+# sv inversion | Aldrig har jag träffat någon som är så nyfiken på allt.
+Jag har aldrig träffat någon som är så nyfiken på allting.
+Aldrig har jag mött någon som är så nyfiken på allting.
+Aldrig någonsin har jag mött någon som är så nyfiken på allting.
+Aldrig någonsin har jag mött någon som är så nyfiken på allt.
+Aldrig någonsin har jag träffat någon som är så nyfiken på allting.
 # sv inversion | Med tanke på priserna är det förståeligt att folk handlar mindre.
 Med tanke på priserna är det begripligt att människor handlar mindre.
+Med tanke på priserna är det begripligt att folk köper mindre.
+Med tanke på priserna är det inte konstigt att människor handlar mindre.
+Med tanke på priserna är det inte konstigt att folk köper mindre.
+# sv inversion | Hemma hos oss pratar vi fortfarande dialekt med farmor.
+Hemma hos oss talar vi ännu dialekt med mormor.
+Hemma pratar vi fortfarande dialekt med mormor.
+Hemma pratar vi ännu dialekt med mormor.
+Hemma hos oss pratar vi ännu dialekt med mormor.
+Hemma hos oss talar vi ännu dialekt med farmor.
+Hemma pratar vi ännu dialekt med farmor.
 # sv inversion | Vid närmare eftertanke tycker jag inte att förslaget är så dumt.
 Vid närmare eftertanke tycker jag att förslaget inte är så dåligt.
+När jag tänker efter tycker jag att förslaget inte är så dåligt.
+När jag tänker efter tycker jag att förslaget inte är så dumt.
 Jag tycker vid närmare eftertanke inte att förslaget är så dåligt.
+Vid närmare eftertanke är förslaget inte alls så dåligt.
+När jag tänker efter tycker jag inte att förslaget är så dåligt.
+# sv inversion | På landsbygden har många vårdcentraler stängt de senaste åren.
+Många vårdcentraler på landet har stängt de senaste åren.
+Många vårdcentraler på landet har stängt under de senaste åren.
+Många vårdcentraler på landsbygden har stängt under de senaste åren.
+På landet har många vårdcentraler lagts ner de senaste åren.
+På landet har många vårdcentraler stängts de senaste åren.
+På landet har många vårdcentraler stängt under de senaste åren.
+# sv inversion | Hur mycket vi än sparar räcker pengarna aldrig till en egen bostad.
+Oavsett hur mycket vi sparar räcker pengarna aldrig till en egen lägenhet.
+Oavsett hur mycket vi sparar så räcker pengarna aldrig till en egen lägenhet.
+Hur mycket vi än sparar så räcker pengarna aldrig till en egen lägenhet.
+Oavsett hur mycket vi sparar räcker pengarna aldrig till ett eget boende.
+Oavsett hur mycket vi sparar så räcker pengarna aldrig till ett eget boende.
+Hur mycket vi än sparar så räcker pengarna aldrig till ett eget boende.
+Oavsett hur mycket vi sparar så räcker pengarna aldrig till en egen bostad.
 # sv inversion | Plötsligt slocknade alla lampor i hela huset samtidigt.
 Alla lampor i huset slocknade plötsligt samtidigt.
 Plötsligt slocknade alla lampor i huset på en gång.
@@ -519,8 +606,16 @@ Tidigare läste jag mycket mer än idag.
 Förut läste jag mycket mer än idag.
 # sv tempus | Jag har inte sett honom sedan vi gick i skolan.
 Jag har inte träffat honom sen vi gick i skolan.
+Jag har inte träffat honom sedan skoltiden.
+Jag har inte träffat honom sedan vår skoltid.
 # sv tempus | När jag tittade på lägenheten var den redan uthyrd.
 När jag var och tittade på lägenheten hade den redan hyrts ut.
+När jag besökte lägenheten hade den redan hyrts ut.
+# sv tempus | Hittills har ingen hört av sig till mig.
+Än så länge har ingen hört av sig.
+Än så länge har ingen kontaktat mig.
+Fram till i dag har ingen hört av sig.
+Fram till i dag har ingen kontaktat mig.
 # sv tempus | Har du någonsin funderat på att emigrera?
 Har du någonsin tänkt på att flytta utomlands?
 Har du någon gång funderat på att flytta utomlands?
@@ -661,8 +756,11 @@ Kan du kolla när butiken öppnar?
 Jag orkar inte med oljudet längre.
 Jag står inte längre ut med oljudet.
 Jag orkar inte med det här bullret längre.
+Jag klarar inte av det här bullret längre.
 # sv partikel | Konserten ställdes in på grund av stormen.
 Konserten blev inställd på grund av ovädret.
+Konserten har ställts in på grund av ovädret.
+Man ställde in konserten på grund av ovädret.
 # sv partikel | Fabriken ska läggas ner nästa år.
 Fabriken kommer att läggas ned nästa år.
 # sv partikel | Han lade inte märke till att jag hade gått ut ur rummet.
@@ -767,8 +865,13 @@ Hon har troligen glömt bort det.
 Hon har troligtvis glömt bort det.
 # sv modal | Vi kan väl inte bara gå!
 Vi kan ju inte bara sticka!
+# sv modal | Eftersom du ju ändå ska åka in till stan kan du ta med mig.
+Eftersom du ju ändå ska in till stan kan du skjutsa mig.
+Eftersom du ju ändå åker in till stan kan du skjutsa mig.
+Eftersom du ju ändå ska åka till stan kan du skjutsa mig.
 # sv modal | Det kunde du väl ha sagt!
 Det kunde du ju ha berättat!
+Det kunde du ju ha sagt till mig!
 # sv modal | Kom nu, vi är sena!
 Kom igen, vi är försenade!
 Kom då, vi är försenade!
@@ -792,6 +895,15 @@ Lena sa till mig att hennes bror flyttar till Kanada.
 Föräldrarna lämnade över huset till sina barn.
 # sv sin | Läraren bad eleverna att lägga undan sina mobiler.
 Läraren bad eleverna lägga bort sina mobiler.
+Läraren bad eleverna lägga bort sina telefoner.
+Läraren bad eleverna lägga undan sina telefoner.
+Läraren bad eleverna att lägga bort sina telefoner.
+Läraren bad eleverna att stoppa undan sina telefoner.
+# sv sin | Varje anställd får sitt eget skrivbord.
+Varje medarbetare får ett eget skrivbord.
+Varje medarbetare får eget skrivbord.
+Alla anställda får ett eget skrivbord.
+Alla anställda får eget skrivbord.
 # sv sin | Företaget och dess kunder har kommit överens.
 Företaget och deras kunder kom överens.
 # sv sin | Alla ska få säga sin åsikt.
@@ -948,6 +1060,13 @@ För mer än hundra år sedan fanns det endast skog här.
 För över hundra år sen fanns det endast skog här.
 # sv tid | Vi ses på torsdag nästa vecka.
 Vi ses torsdag i nästa vecka.
+# sv tid | Vi bodde på Gotland i tre år innan vi flyttade till Skåne.
+Vi bodde tre år på Gotland innan vi flyttade ner till Skåne.
+Vi bodde i tre år på Gotland innan vi flyttade ner till Skåne.
+# sv tid | Kören brukar repetera vid sjutiden på fredagar i församlingshemmet.
+Kören repeterar oftast runt sju på fredagarna i församlingshemmet.
+Kören brukar öva vid sjutiden på fredagarna i församlingshemmet.
+Kören repeterar för det mesta vid sjutiden på fredagarna i församlingshemmet.
 # sv tid | Enligt kontraktet ska hantverkarna vara klara med taket inom sex veckor.
 Enligt avtalet ska hantverkarna vara färdiga med taket inom sex veckor.
 # sv tid | I vintras frös sjön till för första gången på tio år.
@@ -980,6 +1099,7 @@ Det kommer nog att bli varmare i morgon igen.
 # sv framtid | Det kan inte stämma, jag såg det ju själv.
 Det kan inte vara sant, jag har ju sett det själv.
 Det kan inte vara sant, jag såg det själv.
+Det kan inte vara sant, jag såg det ju med egna ögon.
 # sv framtid | Han lär vara väldigt rik.
 Han ska vara mycket rik.
 Han sägs vara mycket rik.
@@ -1062,6 +1182,10 @@ Lägenheten hade renoverats innan vi flyttade dit.
 Man renoverade lägenheten innan vi flyttade dit.
 # sv passiv | Det förväntas att priserna fortsätter att stiga.
 Man förväntar sig att priserna fortsätter stiga.
+Man förväntar sig att priserna ska fortsätta att stiga.
+# sv passiv | Beslutet måste fattas senast i morgon.
+Ett beslut måste fattas till i morgon.
+Ett beslut måste tas senast i morgon.
 # sv passiv | Boken har översatts till över trettio språk.
 Boken blev översatt till mer än trettio språk.
 # sv passiv | Det finns allt färre bondgårdar.
@@ -1202,25 +1326,49 @@ Många ungdomar som vi har talat med litar inte på de politiska partierna.
 # sv relativ | Det som förvånade mig mest efter jordbävningen var hur lugna människorna var.
 Vad som överraskade mig mest efter jordbävningen var hur lugna människorna var.
 Vad som överraskade mig mest efter jordbävningen var hur lugna folk var.
+Vad som överraskade mig mest efter jordbävningen var hur lugna människor var.
 Det som överraskade mig mest efter jordbävningen var hur lugna folk var.
+Det som överraskade mig mest efter jordbävningen var hur lugna människor var.
 Vad som förvånade mig mest efter jordbävningen var hur lugna folk var.
+Vad som förvånade mig mest efter jordbävningen var hur lugna människor var.
 # sv relativ | Bokförlaget som hon hade jobbat på i tjugo år sa upp henne via mejl.
 Bokförlaget där hon hade arbetat i tjugo år sade upp henne via mejl.
 Bokförlaget där hon hade arbetat i tjugo år sade upp henne per mejl.
+Bokförlaget där hon hade arbetat i tjugo år sade upp henne på mejl.
 Bokförlaget där hon hade arbetat i tjugo år sa upp henne per mejl.
+Bokförlaget där hon hade arbetat i tjugo år sa upp henne på mejl.
 Bokförlaget hon hade jobbat för i tjugo år sa upp henne via mejl.
 Bokförlaget hon hade jobbat för i tjugo år sade upp henne via mejl.
 Bokförlaget hon hade jobbat för i tjugo år sade upp henne per mejl.
+Bokförlaget hon hade jobbat för i tjugo år sade upp henne på mejl.
 Bokförlaget hon hade jobbat för i tjugo år sa upp henne per mejl.
+Bokförlaget hon hade jobbat för i tjugo år sa upp henne på mejl.
 Bokförlaget hon hade jobbat på i tjugo år sade upp henne via mejl.
 Bokförlaget hon hade jobbat på i tjugo år sade upp henne per mejl.
+Bokförlaget hon hade jobbat på i tjugo år sade upp henne på mejl.
 Bokförlaget hon hade jobbat på i tjugo år sa upp henne per mejl.
+Bokförlaget hon hade jobbat på i tjugo år sa upp henne på mejl.
 Bokförlaget som hon hade jobbat för i tjugo år sade upp henne via mejl.
 Bokförlaget som hon hade jobbat för i tjugo år sade upp henne per mejl.
+Förlaget som hon hade jobbat för i tjugo år sade upp henne per mejl.
+Förlaget som hon hade jobbat för i tjugo år sade upp henne via mejl.
+Förlaget som hon hade jobbat för i tjugo år sade upp henne på mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sade upp henne på mejl.
 Bokförlaget som hon hade jobbat för i tjugo år sa upp henne per mejl.
+Förlaget som hon hade jobbat för i tjugo år sa upp henne per mejl.
+Förlaget som hon hade jobbat för i tjugo år sa upp henne via mejl.
+Förlaget som hon hade jobbat för i tjugo år sa upp henne på mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sa upp henne på mejl.
 Bokförlaget som hon hade jobbat på i tjugo år sade upp henne per mejl.
+Förlaget som hon hade jobbat på i tjugo år sade upp henne per mejl.
+Förlaget som hon hade jobbat på i tjugo år sade upp henne via mejl.
+Förlaget som hon hade jobbat på i tjugo år sade upp henne på mejl.
+Bokförlaget som hon hade jobbat på i tjugo år sade upp henne på mejl.
+Förlaget som hon hade jobbat på i tjugo år sa upp henne per mejl.
+Förlaget som hon hade jobbat på i tjugo år sa upp henne på mejl.
 # sv relativ | Tolv personer sökte tjänsten, varav tre kom från Norge.
 Tolv personer har sökt tjänsten, av vilka tre kom från Norge.
+Tolv personer har sökt tjänsten, och tre av dem kom från Norge.
 # sv relativ | Kulturministern avgick efter att det blivit känt vad hon hade lagt skattepengarna på.
 Kulturministern avgick sedan det hade blivit känt vad hon hade lagt skattepengarna på.
 Kulturministern avgick sedan det hade blivit känt vad hon hade använt skattepengarna till.
@@ -1426,6 +1574,7 @@ Alla är på plats, så nu kör vi igång med årsmötet.
 Alla är på plats, så nu börjar vi årsmötet.
 # sv kollok | Kommunen måste vidta åtgärder mot den ökande trafiken.
 Kommunen måste sätta in åtgärder mot den växande trafiken.
+Kommunen måste sätta in åtgärder mot den ökade trafiken.
 # sv kollok | Konferensen äger rum i Göteborg i början av mars.
 Konferensen hålls i Göteborg i början på mars.
 # sv kollok | Forskarna varnar för att dra förhastade slutsatser av studien.
@@ -1492,6 +1641,11 @@ Ingen ko på isen, vi har ännu tid.
 Det är ingen fara, vi har tid än.
 Det är ingen fara, vi har tid kvar.
 Det är ingen fara, vi har ännu tid.
+# sv idiom | Sluta gå som katten kring het gröt!
+Sluta att gå som katten runt het gröt!
+# sv idiom | Det var droppen som fick bägaren att rinna över.
+Det var den droppen som fick bägaren att flöda över.
+Det blev droppen som fick bägaren att flöda över.
 # sv idiom | Runt midnatt spårade festen ur helt och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde efter polisen.
@@ -1538,6 +1692,10 @@ Kan du råda mig hur jag bör förbereda mig?
 Kan du ge mig ett tips om hur jag bör förbereda mig?
 # sv falska | På hotellet bad jag om en extra kudde.
 På hotellet har jag bett om en kudde till.
+På hotellet frågade jag efter en kudde till.
+# sv falska | I slutet av filmen grät nästan alla i salongen.
+Mot slutet av filmen grät nästan alla på bion.
+Mot slutet av filmen grät nästan alla i biosalongen.
 # sv falska | Enligt min åsikt borde man ha agerat tidigare.
 Enligt min mening borde man ha handlat tidigare.
 Jag tycker att man borde ha handlat tidigare.
@@ -1586,6 +1744,19 @@ La reunión tiene lugar en la sala grande, la cual ya ha sido reservada.
 # es serestar | Estoy harto de que siempre llegues tarde.
 Me tiene harto que llegues siempre tarde.
 Estoy hasta las narices de que llegues siempre tarde.
+# es serestar | La película está basada en una novela que fue un gran éxito.
+La película se basa en una novela que tuvo un gran éxito.
+La película se basa en una novela que fue todo un éxito.
+La película se basa en una novela que tuvo mucho éxito.
+# es serestar | La conferencia es en el ayuntamiento, que está en obras.
+La conferencia será en el ayuntamiento, que están renovando.
+La conferencia será en el ayuntamiento, que se está renovando.
+La conferencia se celebra en el ayuntamiento, que están renovando.
+La conferencia se celebra en el ayuntamiento, que se está renovando.
+La conferencia se celebrará en el ayuntamiento, que están renovando.
+La conferencia se celebrará en el ayuntamiento, que se está renovando.
+La conferencia tiene lugar en el ayuntamiento, que están renovando.
+La conferencia tiene lugar en el ayuntamiento, que se está renovando.
 # es serestar | La sala estaba llena cuando llegamos.
 Cuando llegamos, la sala estaba llena.
 # es serestar | ¿Estás seguro de que esta es la dirección correcta?
@@ -1670,25 +1841,46 @@ El tren ya se había marchado cuando encontré por fin las llaves.
 El tren ya había salido cuando al fin encontré las llaves.
 El tren ya había salido cuando finalmente encontré las llaves.
 # es pasado | Llevábamos dos horas esperando cuando nos dijeron que el vuelo estaba cancelado.
+Hacía dos horas que esperábamos cuando nos dijeron que el vuelo había sido cancelado.
+Ya llevábamos dos horas esperando cuando nos dijeron que el vuelo había sido cancelado.
+Estábamos esperando desde hacía dos horas cuando nos dijeron que el vuelo había sido cancelado.
 Cuando nos dijeron que el vuelo estaba cancelado, llevábamos dos horas esperando.
+Cuando nos dijeron que el vuelo estaba cancelado, ya llevábamos dos horas esperando.
+Cuando nos dijeron que habían cancelado el vuelo, llevábamos ya dos horas esperando.
+Cuando nos dijeron que el vuelo había sido cancelado, llevábamos dos horas esperando.
+Cuando nos dijeron que el vuelo había sido cancelado, ya llevábamos dos horas esperando.
+# es pasado | De pequeña, siempre que llovía me sentaba a leer junto a la ventana.
+De pequeño, siempre que llovía me sentaba con un libro al lado de la ventana.
+De niña, siempre que llovía me sentaba con un libro al lado de la ventana.
+De niño, siempre que llovía me sentaba con un libro al lado de la ventana.
 # es pasado | Cuando lo conocí, todavía trabajaba de camarero.
 Cuando le conocí, todavía trabajaba como camarero.
 Cuando le conocí, aún trabajaba como camarero.
+Cuando le conocí, él todavía trabajaba como camarero.
 Cuando le conocí, aún trabajaba de camarero.
 Cuando le conocí, aún trabajaba como mesero.
 Cuando le conocí, todavía trabajaba como mesero.
+Cuando le conocí, él todavía trabajaba como mesero.
+Cuando le conocí, todavía era camarero.
+Cuando le conocí, él todavía era camarero.
+Cuando le conocí, él todavía trabajaba de camarero.
 Cuando lo conocí, aún trabajaba como camarero.
+Cuando lo conocí, él todavía trabajaba como camarero.
 Cuando lo conocí, aún trabajaba como mesero.
+Cuando lo conocí, él todavía trabajaba como mesero.
+Cuando lo conocí, él todavía era camarero.
 Todavía trabajaba de camarero cuando lo conocí.
 Todavía trabajaba de camarero cuando le conocí.
 Todavía trabajaba como camarero cuando lo conocí.
 Aún trabajaba de camarero cuando lo conocí.
 Todavía trabajaba como mesero cuando lo conocí.
+Todavía era camarero cuando lo conocí.
 Todavía trabajaba como camarero cuando le conocí.
 Aún trabajaba como camarero cuando le conocí.
 Aún trabajaba de camarero cuando le conocí.
 Aún trabajaba como mesero cuando le conocí.
 Todavía trabajaba como mesero cuando le conocí.
+Todavía era camarero cuando le conocí.
 Aún trabajaba como camarero cuando lo conocí.
 Aún trabajaba como mesero cuando lo conocí.
 # es pasado | Esperamos el autobús durante tres horas.
@@ -1776,9 +1968,12 @@ No tuve tiempo todavía de leer tu mensaje.
 No tuve tiempo aún para leer tu mensaje.
 No me ha dado tiempo todavía de leer tu mensaje.
 No me ha dado tiempo aún para leer tu mensaje.
+# es perfecto | Desde que empezó la obra, no hemos dormido bien ni una noche.
+No hemos dormido bien ninguna noche desde que comenzaron las obras.
 # es perfecto | Desde que vivo aquí, nunca he visto tanta nieve.
 Nunca he visto tanta nieve desde que vivo aquí.
 Nunca vi tanta nieve desde que vivo aquí.
+Jamás he visto tanta nieve desde que vivo aquí.
 # es perfecto | Esta tarde me ha llamado mi hermana.
 Me ha llamado mi hermana esta tarde.
 Me llamó mi hermana esta tarde.
@@ -1830,6 +2025,10 @@ Duermo muy mal por el ruido de la obra últimamente.
 Este trimestre recibimos más quejas que en todo el año anterior.
 # es perfecto | Anoche asistimos a un debate sobre la sequía en el centro cultural del barrio.
 Fuimos a un debate sobre la sequía en el centro cultural del barrio anoche.
+# es perfecto | Desde que la empresa cambió de dueño, han despedido a la mitad de la plantilla.
+Han despedido a la mitad de la plantilla desde que la empresa cambió de dueño.
+Despidieron a la mitad de la plantilla desde que la empresa cambió de dueño.
+Han despedido a la mitad de la plantilla desde que la empresa cambió de propietario.
 # es perfecto | Ayer llovió todo el día, pero hoy por fin ha salido el sol.
 Ayer llovió todo el día, pero hoy al fin salió el sol.
 # es perfecto | Ayer no me llamó nadie, pero hoy el teléfono ya ha sonado cinco veces.
@@ -1910,6 +2109,12 @@ Me ha sorprendido que no me hubiesen invitado.
 Me extrañó que no me hubiesen invitado.
 # es subjuntivo | Cuando tengas un momento, llámame.
 Si tienes un rato, llámame.
+Si tienes un momento libre, llámame.
+# es subjuntivo | Busco a alguien que me ayude con la mudanza.
+Estoy buscando a alguien que me ayude a mudarme.
+Estoy buscando a alguien que me ayude en la mudanza.
+Estoy buscando a alguien que me eche una mano con la mudanza.
+Estoy buscando a alguien que me pueda ayudar con la mudanza.
 # es subjuntivo | Es normal que estés nervioso.
 Es lógico que estés nerviosa.
 # es subjuntivo | Aunque llueve, vamos a dar un paseo.
@@ -2138,6 +2343,13 @@ Cuando llegó finalmente el tren, estábamos esperando desde hacía una hora.
 Cuando sonó el teléfono, estaba a punto de salir.
 Cuando sonó el teléfono, estaba a punto de irme.
 Cuando sonó el teléfono, iba a salir.
+Cuando sonó el teléfono, justo iba a salir.
+Cuando sonó el teléfono, estaba a punto de marcharme.
+Cuando sonó el teléfono, estaba por salir.
+Cuando sonó el teléfono, me estaba yendo.
+# es perifrasis | Lleva varios días lloviendo sin parar.
+Lleva días lloviendo sin cesar.
+Hace días que llueve sin cesar.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
@@ -2248,7 +2460,19 @@ No consigo entenderlo por más que lo intento.
 No lo entiendo por más que lo intento.
 No lo entiendo por más que lo intente.
 # es porpara | Para ser su primera novela, está muy bien escrita.
+Para tratarse de su primer libro, está muy bien escrito.
+Para tratarse de su primera novela, está escrita muy bien.
 Está muy bien escrita para ser su primera novela.
+Está muy bien escrito para ser su primer libro.
+Está muy bien escrita para tratarse de su primera novela.
+Está escrita muy bien para ser su primera novela.
+Está muy bien escrito para tratarse de su primer libro.
+Está escrita muy bien para tratarse de su primera novela.
+# es porpara | Me cambiaron el vuelo por uno más temprano.
+Me han cambiado el vuelo por otro más temprano.
+Me han cambiado el vuelo por uno anterior.
+Cambiaron mi vuelo por otro más temprano.
+Cambiaron mi vuelo por uno anterior.
 # es porpara | Para ser principiante, juega sorprendentemente bien.
 Para ser un principiante, toca sorprendentemente bien.
 Juega sorprendentemente bien para ser principiante.
@@ -2346,8 +2570,11 @@ Se lo he explicado tres veces ya, y no lo entiende todavía.
 Se lo he explicado tres veces ya, y no lo entiende aún.
 # es pronombres | ¿Las llaves? Me las dejé en casa.
 ¿Las llaves? Las he dejado en casa.
+¿Las llaves? Las olvidé en casa.
 # es pronombres | Dímelo cuando lo sepas.
 Cuando lo sepas, dímelo.
+En cuanto lo sepas, dímelo.
+Cuando lo sepas, me lo dices.
 # es pronombres | Devuélveme los libros cuando los hayas leído, por favor.
 Cuando los hayas leído, devuélveme los libros.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.
@@ -2395,6 +2622,14 @@ Cuando la gente habla por el móvil en el cine, me molesta.
 Cuando las personas hablan por el móvil en el cine, me molesta.
 Cuando la gente habla por el celular en el cine, me molesta.
 Cuando las personas hablan por el celular en el cine, me molesta.
+# es gustar | Me da pena que te vayas tan pronto.
+Me da lástima que te vayas tan temprano.
+Siento que te vayas tan temprano.
+Qué pena que te vayas tan temprano.
+Lamento que te vayas tan temprano.
+# es gustar | Me cuesta levantarme temprano.
+Me resulta difícil levantarme pronto.
+Se me hace difícil levantarme pronto.
 # es gustar | Nos falta tiempo para estas cosas.
 No tenemos tiempo para cosas así.
 # es gustar | Estos colores no te quedan bien.
@@ -2951,6 +3186,15 @@ Ya nos hubiésemos puesto de acuerdo si él no fuera tan obstinado.
 # es condicional | Me gustaría saber por qué nadie avisó.
 Quisiera saber por qué nadie ha avisado.
 Quisiera saber por qué no avisó nadie.
+Quisiera saber por qué nadie dijo nada.
+Quisiera saber por qué nadie me avisó.
+# es condicional | Habría unas cien personas.
+Habría más o menos cien personas allí.
+Habría alrededor de cien personas allí.
+Serían unas cien personas allí.
+Habría como cien personas allí.
+Debía de haber unas cien personas allí.
+Probablemente había unas cien personas allí.
 # es condicional | Si me preguntas a mí, yo aceptaría el trabajo.
 Yo aceptaría el trabajo si me preguntas a mí.
 Yo aceptaría el trabajo si me lo preguntas.
@@ -3051,6 +3295,9 @@ Antes de presentarlo a la junta, deberías revisar el presupuesto.
 Antes de presentárselo a la junta, deberías revisar el presupuesto.
 # es condicional | Sin la ayuda de los voluntarios, la limpieza de la playa habría durado semanas.
 Sin la ayuda de los voluntarios, la limpieza de la playa hubiese durado semanas.
+La limpieza de la playa habría durado semanas sin la ayuda de los voluntarios.
+La limpieza de la playa hubiera durado semanas sin la ayuda de los voluntarios.
+La limpieza de la playa hubiese durado semanas sin la ayuda de los voluntarios.
 # es conjetura | No ha comido nada desde ayer; tendrá hambre.
 Lleva sin comer desde ayer; debe de tener hambre.
 Lleva sin comer desde ayer; probablemente tiene hambre.
@@ -3208,38 +3455,111 @@ Serían aproximadamente las cuatro de la mañana cuando sonó la alarma.
 # es conjetura | Mi cuñado se ha comprado una casa con piscina; le habrá tocado la lotería.
 Mi cuñado se compró una casa con piscina; habrá ganado la lotería.
 Mi cuñado se compró una casa con piscina; le debe de haber tocado la lotería.
-Mi cuñado se compró una casa con piscina; probablemente le ha tocado la lotería.
 Mi cuñado se compró una casa con alberca; le debe de haber tocado la lotería.
+Mi cuñado se compró una casa con piscina; probablemente le ha tocado la lotería.
+Mi cuñado se compró una casa con piscina; seguro que le ha tocado la lotería.
+Mi cuñado se compró una casa con piscina; debe de haberle tocado la lotería.
+Mi cuñado se ha comprado una casa con alberca; le debe de haber tocado la lotería.
 # es conjetura | La constructora tendrá problemas de liquidez; si no, no despediría a media plantilla.
 La constructora tendrá problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
 La constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
 La constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad de la plantilla.
 La constructora debe de tener problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no despediría a la mitad de la plantilla.
 La constructora tendrá problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
 La constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
 La constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a la mitad del personal.
 La constructora debe de tener problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no despediría a la mitad del personal.
 La constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
 La constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no estaría despidiendo a media plantilla.
 La constructora debe de tener problemas de liquidez; de lo contrario, no despediría a media plantilla.
+La empresa constructora debe de tener problemas de liquidez; de lo contrario, no despediría a media plantilla.
 Probablemente la constructora tiene problemas de liquidez; de lo contrario, no despediría a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; de lo contrario, no despediría a media plantilla.
+La empresa constructora tendrá problemas de liquidez; de lo contrario, no despediría a media plantilla.
 La constructora tendrá problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
 La constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
+La constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
 Probablemente la constructora tiene problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
+La constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez; si no, no estaría despidiendo a la mitad de la plantilla.
 La constructora debe de tener problemas de liquidez; si no, no despediría a la mitad de la plantilla.
+La constructora debe de tener problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+La empresa constructora debe de tener problemas de liquidez; si no, no despediría a la mitad de la plantilla.
 Probablemente la constructora tiene problemas de liquidez; si no, no despediría a la mitad de la plantilla.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no despediría a la mitad de la plantilla.
+La constructora tendrá problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez, porque si no, no despediría a la mitad de la plantilla.
+La empresa constructora tendrá problemas de liquidez; si no, no despediría a la mitad de la plantilla.
 La constructora tendrá problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
 La constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
+La constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
 Probablemente la constructora tiene problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
+La constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez; si no, no estaría despidiendo a la mitad del personal.
 La constructora debe de tener problemas de liquidez; si no, no despediría a la mitad del personal.
+La constructora debe de tener problemas de liquidez, porque si no, no despediría a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no despediría a la mitad del personal.
+La empresa constructora debe de tener problemas de liquidez; si no, no despediría a la mitad del personal.
 Probablemente la constructora tiene problemas de liquidez; si no, no despediría a la mitad del personal.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no despediría a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no despediría a la mitad del personal.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no despediría a la mitad del personal.
+La constructora tendrá problemas de liquidez, porque si no, no despediría a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez, porque si no, no despediría a la mitad del personal.
+La empresa constructora tendrá problemas de liquidez; si no, no despediría a la mitad del personal.
 La constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a media plantilla.
+La constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+La empresa constructora debe de tener problemas de liquidez; si no, no estaría despidiendo a media plantilla.
 Probablemente la constructora tiene problemas de liquidez; si no, no estaría despidiendo a media plantilla.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no estaría despidiendo a media plantilla.
+La constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+La empresa constructora tendrá problemas de liquidez, porque si no, no estaría despidiendo a media plantilla.
+La empresa constructora tendrá problemas de liquidez; si no, no estaría despidiendo a media plantilla.
+La constructora debe de tener problemas de liquidez, porque si no, no despediría a media plantilla.
+La empresa constructora debe de tener problemas de liquidez, porque si no, no despediría a media plantilla.
+La empresa constructora debe de tener problemas de liquidez; si no, no despediría a media plantilla.
+Probablemente la constructora tiene problemas de liquidez, porque si no, no despediría a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez, porque si no, no despediría a media plantilla.
+Probablemente la empresa constructora tiene problemas de liquidez; si no, no despediría a media plantilla.
+La empresa constructora tendrá problemas de liquidez, porque si no, no despediría a media plantilla.
 # es conjetura | Tiene fiebre y le duele la garganta. ¿No tendrá la gripe?
 Tiene fiebre y dolor de garganta. ¿No tendrá gripe?
 # es conjetura | No encuentro el cargador; lo habré dejado enchufado en la oficina.
@@ -3260,8 +3580,10 @@ No encuentro mi cargador; probablemente lo he dejado conectado en la oficina.
 No encuentro mi cargador; lo habré dejado enchufado en el trabajo.
 No encuentro mi cargador; lo debo de haber dejado enchufado en el trabajo.
 No encuentro mi cargador; probablemente lo he dejado enchufado en el trabajo.
+No encuentro mi cargador; seguramente lo dejé enchufado en el trabajo.
 No encuentro mi cargador; lo debo de haber dejado enchufado en la oficina.
 No encuentro mi cargador; probablemente lo he dejado enchufado en la oficina.
+No encuentro mi cargador; seguramente lo dejé enchufado en la oficina.
 No encuentro el cargador; me lo habré dejado conectado en la oficina.
 No encuentro el cargador; me lo habré dejado conectado en el trabajo.
 No encuentro el cargador; me lo debo de haber dejado conectado en el trabajo.
@@ -3276,6 +3598,7 @@ No encuentro el cargador; lo debo de haber dejado conectado en la oficina.
 No encuentro el cargador; probablemente lo he dejado conectado en la oficina.
 No encuentro el cargador; lo debo de haber dejado enchufado en el trabajo.
 No encuentro el cargador; probablemente lo he dejado enchufado en el trabajo.
+No encuentro el cargador; seguramente lo dejé enchufado en el trabajo.
 # es conjetura | ¡Lo que habrá costado restaurar este palacio!
 ¡Cuánto habrá costado la restauración de este palacio!
 # es conjetura | La testigo estaría muy nerviosa, porque se contradijo varias veces ante el juez.
@@ -3854,6 +4177,9 @@ Ya que solo lo han aprobado tres candidatos, probablemente el examen de acceso h
 Puesto que solo lo han aprobado tres candidatos, probablemente el examen de acceso ha sido durísimo.
 # es reflexivo | Ya nos vamos.
 Ahora nos marchamos.
+# es reflexivo | Me di cuenta de que estaba cansado.
+Me he dado cuenta de que estaba cansada.
+Noté que estaba cansada.
 # es reflexivo | Se lesionó jugando al fútbol.
 Se hizo daño jugando fútbol.
 Se ha lesionado jugando fútbol.
@@ -4027,17 +4353,59 @@ Enviudó a sus treinta años.
 A sus treinta años se quedó viuda.
 A los treinta años, quedó viuda.
 A los treinta años, enviudó.
+# es cambio | Desde que es famoso, se ha vuelto insoportable.
+Desde que se hizo famoso, se volvió insoportable.
+Desde que se hizo famoso, se ha vuelto inaguantable.
+Desde que se hizo famoso, se ha vuelto insufrible.
+Se ha vuelto insoportable desde que es famoso.
+Se volvió insoportable desde que es famoso.
+Se ha vuelto insoportable desde que se hizo famoso.
+Se ha vuelto insufrible desde que es famoso.
+Se volvió insoportable desde que se hizo famoso.
+Se ha vuelto inaguantable desde que se hizo famoso.
+Se ha vuelto insufrible desde que se hizo famoso.
 # es cambio | La ciudad se ha convertido en un destino muy popular.
 La ciudad se convirtió en un destino turístico muy popular.
+La ciudad se convirtió en un destino turístico muy solicitado.
+La ciudad se convirtió en un destino muy solicitado.
+La ciudad ha llegado a ser un destino turístico muy popular.
+La ciudad ha llegado a ser un destino turístico muy solicitado.
+La ciudad se ha convertido en un destino turístico muy solicitado.
+La ciudad ha llegado a ser un destino muy solicitado.
 # es cambio | Al oír la noticia se puso pálida.
 Cuando oyó la noticia se puso muy pálida.
 Cuando oyó la noticia se quedó pálida.
+Cuando oyó la noticia se puso completamente pálida.
 Al escuchar la noticia se puso muy pálida.
 Al escuchar la noticia se quedó pálida.
+Al escuchar la noticia se puso completamente pálida.
+Al enterarse de la noticia se puso muy pálida.
+Al enterarse de la noticia se quedó pálida.
+Al enterarse de la noticia se puso completamente pálida.
+Se quedó pálida cuando escuchó la noticia.
 # es cambio | Se hizo médico como su padre.
 Llegó a ser médico, igual que su padre.
+# es cambio | Con el cierre de la fábrica, cientos de personas se quedaron sin trabajo.
+Con el cierre de la fábrica, cientos se quedaron en paro.
+Con el cierre de la fábrica, centenares de personas se quedaron en paro.
+Con el cierre de la fábrica, cientos se quedaron sin empleo.
+Con el cierre de la fábrica, centenares de personas se quedaron sin empleo.
+Cientos de personas se quedaron sin trabajo con el cierre de la fábrica.
+Cientos de personas se quedaron en paro con el cierre de la fábrica.
+Cientos de personas se quedaron sin empleo con el cierre de la fábrica.
+Cientos se quedaron sin trabajo con el cierre de la fábrica.
+Centenares de personas se quedaron sin trabajo con el cierre de la fábrica.
+Cientos se quedaron en paro con el cierre de la fábrica.
+Centenares de personas se quedaron en paro con el cierre de la fábrica.
+Cientos se quedaron sin empleo con el cierre de la fábrica.
+Centenares de personas se quedaron sin empleo con el cierre de la fábrica.
 # es cambio | Se quedó embarazada poco después de la boda.
+Se embarazó poco tiempo después de la boda.
+Quedó embarazada poco tiempo después de la boda.
+Quedó embarazada al poco de la boda.
 Poco después de la boda, se quedó embarazada.
+Poco después de la boda, se embarazó.
+Poco después de la boda, quedó embarazada.
 # es cambio | La reunión se puso tensa cuando salió el tema de los sueldos.
 La sesión se puso tensa cuando se habló de los salarios.
 La sesión se puso tensa al salir el tema de los salarios.
@@ -4315,6 +4683,11 @@ Me he decidido por el departamento más pequeño finalmente.
 Elegí el departamento más pequeño al final.
 Me decidí por el departamento más pequeño finalmente.
 Me he decidido por el piso más pequeño finalmente.
+# es preposiciones | Siempre se queja de todo, pero nunca hace nada.
+Se queja siempre de todo, pero no hace nunca nada.
+Siempre se está quejando de todo, pero no hace nunca nada.
+# es preposiciones | Mi hermana se casó con un chico de Bilbao.
+Mi hermana se ha casado con un bilbaíno.
 # es preposiciones | Hablamos mucho rato del problema.
 Estuvimos hablando mucho rato sobre el problema.
 Hablamos largo rato sobre el problema.
@@ -4410,24 +4783,54 @@ La autora, cuyas novelas fueron traducidas a treinta lenguas, vive aislada en el
 La autora, cuyas novelas se han traducido a treinta lenguas, vive apartada en el campo.
 # es relativ | El Gobierno ha subido el IVA, lo que le ha costado puntos en las encuestas.
 El Gobierno subió el IVA, lo cual le costó puntos en las encuestas.
+El Gobierno subió el IVA, algo que le costó puntos en las encuestas.
+El Gobierno subió el IVA, cosa que le costó puntos en las encuestas.
 El Gobierno ha aumentado el IVA, lo cual le ha costado puntos en las encuestas.
+El Gobierno ha aumentado el IVA, algo que le ha costado puntos en las encuestas.
+El Gobierno ha aumentado el IVA, cosa que le ha costado puntos en las encuestas.
 # es relativ | El barrio en el que me crie está hoy lleno de pisos turísticos.
 El barrio donde me crié está hoy lleno de pisos turísticos.
 El barrio donde me crié está hoy lleno de apartamentos turísticos.
+El barrio donde me crié está hoy en día lleno de apartamentos turísticos.
+El barrio donde me crié está hoy en día lleno de pisos turísticos.
 El barrio donde me crie está hoy lleno de apartamentos turísticos.
+El barrio donde me crie está hoy en día lleno de apartamentos turísticos.
+El barrio donde me crie está hoy en día lleno de pisos turísticos.
 El barrio en que crecí está hoy lleno de pisos turísticos.
 El barrio en que crecí está hoy lleno de apartamentos turísticos.
+El barrio en que crecí está hoy en día lleno de apartamentos turísticos.
+El barrio en que crecí está hoy en día lleno de pisos turísticos.
 El barrio en que me crié está hoy lleno de pisos turísticos.
 El barrio en que me crié está hoy lleno de apartamentos turísticos.
+El barrio en que me crié está hoy en día lleno de apartamentos turísticos.
+El barrio en que me crié está hoy en día lleno de pisos turísticos.
 El barrio en que me crie está hoy lleno de apartamentos turísticos.
+El barrio en que crecí está ahora lleno de apartamentos turísticos.
+El barrio en que me crie está hoy en día lleno de apartamentos turísticos.
+El barrio en que crecí está ahora lleno de pisos turísticos.
+El barrio en que me crie está hoy en día lleno de pisos turísticos.
 El barrio en el que crecí está hoy lleno de apartamentos turísticos.
+El barrio en el que crecí está hoy en día lleno de apartamentos turísticos.
+El barrio en el que crecí está hoy en día lleno de pisos turísticos.
 El barrio en el que me crié está hoy lleno de apartamentos turísticos.
 El barrio en el cual me crié está hoy lleno de apartamentos turísticos.
+El barrio en el cual me crié está hoy en día lleno de apartamentos turísticos.
 El barrio en donde me crié está hoy lleno de apartamentos turísticos.
+El barrio en donde me crié está hoy en día lleno de apartamentos turísticos.
+El barrio en el que me crié está hoy en día lleno de apartamentos turísticos.
 El barrio en el cual me crié está hoy lleno de pisos turísticos.
+El barrio en el cual me crié está hoy en día lleno de pisos turísticos.
 El barrio en donde me crié está hoy lleno de pisos turísticos.
+El barrio en donde me crié está hoy en día lleno de pisos turísticos.
+El barrio en el que me crié está hoy en día lleno de pisos turísticos.
 El barrio en el cual me crie está hoy lleno de apartamentos turísticos.
+El barrio en el cual me crie está hoy en día lleno de apartamentos turísticos.
 El barrio en donde me crie está hoy lleno de apartamentos turísticos.
+El barrio en donde me crie está hoy en día lleno de apartamentos turísticos.
+El barrio en el que crecí está ahora lleno de apartamentos turísticos.
+El barrio en el que me crie está hoy en día lleno de apartamentos turísticos.
+El barrio en el cual me crie está hoy en día lleno de pisos turísticos.
+El barrio en donde me crie está hoy en día lleno de pisos turísticos.
 # es relativ | Los médicos en los que confían sus pacientes recetan menos antibióticos.
 Los médicos en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
 Los doctores en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
@@ -4437,11 +4840,15 @@ Los doctores en los cuales confían sus pacientes recetan antibióticos con meno
 Los doctores en los cuales confían sus pacientes recetan menos antibióticos.
 Los médicos de los que se fían sus pacientes recetan antibióticos con menos frecuencia.
 Los doctores en los que confían sus pacientes recetan antibióticos con menos frecuencia.
+Los doctores en los que sus pacientes confían recetan antibióticos con menos frecuencia.
+Los médicos en los que sus pacientes confían recetan antibióticos con menos frecuencia.
+Los doctores en los que sus pacientes confían recetan menos antibióticos.
 # es relativ | Lo que más molesta a los vecinos no es el ruido, sino las bolsas de basura en el portal.
 Lo que más les molesta a los vecinos no es el ruido, sino las bolsas de basura del portal.
 # es relativ | El diputado al que investiga la Fiscalía niega todas las acusaciones.
 El diputado a quien investiga la Fiscalía rechaza todas las acusaciones.
 El diputado al cual investiga la Fiscalía rechaza todas las acusaciones.
+El diputado al que está investigando la Fiscalía rechaza todas las acusaciones.
 # es relativ | Hemos alquilado una casa cuyo jardín llega hasta el río.
 Alquilamos una casa cuyo jardín se extiende hasta el río.
 Hemos rentado una casa cuyo jardín se extiende hasta el río.
@@ -4640,27 +5047,51 @@ Los motivos por los que la fusión fracasó nunca se publicaron.
 La comisión de ética debe tomar una decisión antes del viernes.
 La comisión de ética debe tomar una decisión para el viernes.
 El comité de ética debe tomar una decisión para el viernes.
+La comisión ética debe tomar una decisión para el viernes.
+La comisión ética debe tomar una decisión antes del viernes.
 La comisión de ética tiene que decidir antes del viernes.
+La comisión de ética tendrá que decidir antes del viernes.
 La comisión de ética tiene que tomar una decisión para el viernes.
+La comisión de ética tendrá que tomar una decisión para el viernes.
+La comisión de ética tendrá que tomar una decisión antes del viernes.
+El comité de ética tendrá que decidir antes del viernes.
+La comisión ética tendrá que decidir antes del viernes.
+La comisión ética tiene que decidir antes del viernes.
+El comité de ética tendrá que tomar una decisión para el viernes.
+La comisión ética tendrá que tomar una decisión para el viernes.
+La comisión ética tiene que tomar una decisión para el viernes.
+La comisión ética tendrá que tomar una decisión antes del viernes.
 Antes del viernes, el comité de ética debe tomar una decisión.
 Antes del viernes, la comisión de ética debe tomar una decisión.
+Antes del viernes, la comisión ética debe tomar una decisión.
 # es kollok | ¿Te puedo hacer una pregunta personal sobre tu adolescencia?
 ¿Puedo hacerte una pregunta personal sobre tu juventud?
 # es kollok | Después de la siesta solemos dar un paseo por el malecón.
 Luego de la siesta solemos dar una vuelta por el malecón.
 Tras la siesta solemos dar una vuelta por el malecón.
+Tras la siesta solemos dar una vuelta por el paseo marítimo.
 Luego de la siesta normalmente damos un paseo por el malecón.
 Tras la siesta normalmente damos un paseo por el malecón.
+Tras la siesta normalmente damos un paseo por el paseo marítimo.
 Luego de la siesta solemos pasear por el malecón.
 Tras la siesta solemos pasear por el malecón.
+Tras la siesta solemos pasear por el paseo marítimo.
+Luego de la siesta solemos pasear por el paseo marítimo.
+Luego de la siesta solemos dar una vuelta por el paseo marítimo.
 Solemos dar un paseo por el malecón después de la siesta.
 Solemos dar una vuelta por el malecón después de la siesta.
 Solemos pasear por el malecón después de la siesta.
 Solemos dar un paseo por el malecón tras la siesta.
+Solemos pasear por el paseo marítimo después de la siesta.
+Solemos dar una vuelta por el paseo marítimo después de la siesta.
+Solemos dar un paseo por el paseo marítimo tras la siesta.
 Solemos dar una vuelta por el malecón tras la siesta.
+Solemos dar una vuelta por el paseo marítimo tras la siesta.
 Solemos pasear por el malecón tras la siesta.
+Solemos pasear por el paseo marítimo tras la siesta.
 # es kollok | Al final tenías razón: la pastelería estaba cerrada por inventario.
 Al final tuviste razón: la confitería estaba cerrada por inventario.
+Al final tuviste razón: la pastelería había cerrado por inventario.
 # es kollok | Mi bisabuelo, que todavía cultiva su huerto, cumple noventa años el mes que viene.
 Mi bisabuelo, que todavía cultiva su huerto, cumplirá noventa años el próximo mes.
 Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el próximo mes.
@@ -4977,8 +5408,17 @@ Los libros aún están en las cajas de cartón después de la mudanza.
 Los libros siguen estando en las cajas de cartón después de la mudanza.
 # es falsos | Hoy mi jefe me ha dejado salir antes.
 Hoy mi jefe me dejó salir más temprano.
+Hoy el jefe me dejó salir más temprano.
+Hoy el jefe me dejó salir antes.
+Mi jefe me ha dejado irme antes hoy.
+Mi jefe me ha dejado marcharme antes hoy.
+Hoy el jefe me ha dejado salir más temprano.
+Hoy el jefe me ha dejado irme antes.
+Hoy el jefe me ha dejado marcharme antes.
 Mi jefe me ha dejado salir más temprano hoy.
 Mi jefe me dejó salir más temprano hoy.
+El jefe me dejó salir más temprano hoy.
+El jefe me ha dejado salir más temprano hoy.
 # es falsos | Quizás llegue más tarde porque todavía tengo que trabajar.
 Quizá llegue más tarde porque aún tengo que trabajar.
 Quizá llegue después porque aún tengo que trabajar.
@@ -4994,6 +5434,19 @@ A lo mejor llego más tarde porque aún tengo que trabajar.
 A lo mejor llego más tarde ya que todavía tengo que trabajar.
 A lo mejor llego más tarde puesto que todavía tengo que trabajar.
 Quizás llegue después porque aún tengo que trabajar.
+Puede que llegue después porque aún tengo que trabajar.
+Es posible que llegue después porque aún tengo que trabajar.
+Puede que llegue más tarde porque aún tengo que trabajar.
+Es posible que llegue más tarde porque aún tengo que trabajar.
+Igual llego más tarde porque aún tengo que trabajar.
+Puede que llegue más tarde ya que todavía tengo que trabajar.
+Es posible que llegue más tarde ya que todavía tengo que trabajar.
+Igual llego más tarde ya que todavía tengo que trabajar.
+Puede que llegue más tarde puesto que todavía tengo que trabajar.
+Es posible que llegue más tarde puesto que todavía tengo que trabajar.
+Igual llego más tarde puesto que todavía tengo que trabajar.
+Puede que llegue después porque todavía tengo que trabajar.
+Es posible que llegue después porque todavía tengo que trabajar.
 Ya que todavía tengo que trabajar, quizás llegue más tarde.
 Puesto que todavía tengo que trabajar, quizás llegue más tarde.
 Ya que todavía tengo que trabajar, quizá llegue más tarde.
@@ -5002,6 +5455,8 @@ Ya que todavía tengo que trabajar, tal vez llegue más tarde.
 Puesto que todavía tengo que trabajar, tal vez llegue más tarde.
 Ya que todavía tengo que trabajar, a lo mejor llego más tarde.
 Puesto que todavía tengo que trabajar, a lo mejor llego más tarde.
+Ya que todavía tengo que trabajar, igual llego más tarde.
+Puesto que todavía tengo que trabajar, igual llego más tarde.
 # es falsos | Mis compañeros de trabajo me regalaron una bicicleta de despedida.
 Mis compañeros me han regalado una bicicleta de despedida.
 Mis colegas me han regalado una bicicleta de despedida.

@@ -22,7 +22,9 @@ test('Nomen tauschen: Aufgabe, richtige Antwort, Erklärung bei falscher', async
   await expect(page.locator('#answer')).toHaveValue('');
   await page.click('.vocab .swapto');
   await expect(page.locator('.pop')).toBeVisible();
-  await page.click('.popov');
+  // Oben ins Abgedunkelte tippen: Die Mitte trifft das Blatt, wenn das Nomen zwei lange Beispielsätze hat (Firefox, CI am 10.12.)
+  await page.click('.popov', { position:{ x:20, y:20 } });
+  await expect(page.locator('.pop')).toHaveCount(0);
   await page.fill('#answer', d.full);
   await page.click('[data-a=check]');
   await expect(page.locator('#fb.fb-ok')).toBeVisible();

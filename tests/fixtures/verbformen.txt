@@ -90,6 +90,7 @@ sv fixa (Gruppe 1): fixar, fixade, fixat; fixad, fixat, fixade; fixas, fixades
 sv fly (Gruppe 3): flyr, flydde, flytt; flydd, flytt, flydda; flys, flyddes
 sv flyga (unregelmäßig): flyger, flög, flugit
 sv flytta (Gruppe 1): flyttar, flyttade, flyttat; flyttad, flyttat, flyttade; flyttas, flyttades
+sv flöda (Gruppe 1): flödar, flödade, flödat; flödad, flödat, flödade; flödas, flödades
 sv forma (Gruppe 1): formar, formade, format; formad, format, formade; formas, formades
 sv forsa (Gruppe 1): forsar, forsade, forsat
 sv forska (Gruppe 1): forskar, forskade, forskat; forskad, forskat, forskade; forskas, forskades
@@ -192,6 +193,7 @@ sv klippa (Gruppe 2): klipper, klippte, klippt; klippt, klippt, klippta; klipps,
 sv kliva (unregelmäßig): kliver, klev, klivit
 sv kolla (Gruppe 1): kollar, kollade, kollat; kollad, kollat, kollade; kollas, kollades
 sv komma (unregelmäßig): kommer, kom, kommit
+sv kontakta (Gruppe 1): kontaktar, kontaktade, kontaktat; kontaktad, kontaktat, kontaktade; kontaktas, kontaktades
 sv kontrollera (Gruppe 1): kontrollerar, kontrollerade, kontrollerat; kontrollerad, kontrollerat, kontrollerade; kontrolleras, kontrollerades
 sv kora (Gruppe 1): korar, korade, korat; korad, korat, korade; koras, korades
 sv kosta (Gruppe 1): kostar, kostade, kostat; kostad, kostat, kostade; kostas, kostades
@@ -219,6 +221,7 @@ sv locka (Gruppe 1): lockar, lockade, lockat; lockad, lockat, lockade; lockas, l
 sv lova (Gruppe 1): lovar, lovade, lovat; lovad, lovat, lovade; lovas, lovades
 sv lura (Gruppe 1): lurar, lurade, lurat; lurad, lurat, lurade; luras, lurades
 sv luta (Gruppe 1): lutar, lutade, lutat; lutad, lutat, lutade; lutas, lutades
+sv lyckas (unregelmäßig): lyckas, lyckades, lyckats
 sv lyfta (Gruppe 2): lyfter, lyfte, lyft; lyft, lyft, lyfta; lyfts, lyftes
 sv lysa (Gruppe 2): lyser, lyste, lyst
 sv lyssna (Gruppe 1): lyssnar, lyssnade, lyssnat; lyssnad, lyssnat, lyssnade; lyssnas, lyssnades
@@ -231,6 +234,7 @@ sv lära (Gruppe 2): lär, lärde, lärt; lärd, lärt, lärda; lärs, lärdes
 sv läsa (Gruppe 2): läser, läste, läst; läst, läst, lästa; läses, lästes
 sv lösa (Gruppe 2): löser, löste, löst; löst, löst, lösta; löses, löstes
 sv meddela (Gruppe 1): meddelar, meddelade, meddelat; meddelad, meddelat, meddelade; meddelas, meddelades
+sv medge (unregelmäßig): medger, medgav, medgett/medgivit; medgiven, medgivet, medgivna; medges, medgavs
 sv medla (Gruppe 1): medlar, medlade, medlat; medlad, medlat, medlade; medlas, medlades
 sv mena (Gruppe 1): menar, menade, menat; menad, menat, menade; menas, menades
 sv minnas (unregelmäßig): minns, mindes, mints
@@ -313,6 +317,7 @@ sv ske (Gruppe 3): sker, skedde, skett
 sv skicka (Gruppe 1): skickar, skickade, skickat; skickad, skickat, skickade; skickas, skickades
 sv skilja (unregelmäßig): skiljer, skilde, skilt; skild, skilt, skilda; skiljs, skildes
 sv skjuta (unregelmäßig): skjuter, sköt, skjutit; skjuten, skjutet, skjutna; skjuts, sköts
+sv skjutsa (Gruppe 1): skjutsar, skjutsade, skjutsat; skjutsad, skjutsat, skjutsade; skjutsas, skjutsades
 sv skratta (Gruppe 1): skrattar, skrattade, skrattat
 sv skriva (unregelmäßig): skriver, skrev, skrivit; skriven, skrivet, skrivna; skrivs, skrevs
 sv skydda (Gruppe 1): skyddar, skyddade, skyddat; skyddad, skyddat, skyddade; skyddas, skyddades
@@ -491,6 +496,7 @@ es alojar: alojo aloja alojamos, alojé alojó alojaron, aloje alojemos, alojar�
 es alquilar: alquilo alquila alquilamos, alquilé alquiló alquilaron, alquile alquilemos, alquilaré, alquilara, alquilado, alquilando, alquila alquilad
 es amenazar: amenazo amenaza amenazamos, amenacé amenazó amenazaron, amenace amenacemos, amenazaré, amenazara, amenazado, amenazando, amenaza amenazad
 es ampliar: amplío amplía ampliamos, amplié amplió ampliaron, amplíe ampliemos, ampliaré, ampliara, ampliado, ampliando, amplía ampliad
+es andar: ando anda andamos, anduve anduvo anduvieron, ande andemos, andaré, anduviera, andado, andando, anda andad
 es anular: anulo anula anulamos, anulé anuló anularon, anule anulemos, anularé, anulara, anulado, anulando, anula anulad
 es anunciar: anuncio anuncia anunciamos, anuncié anunció anunciaron, anuncie anunciemos, anunciaré, anunciara, anunciado, anunciando, anuncia anunciad
 es añadir: añado añade añadimos, añadí añadió añadieron, añada añadamos, añadiré, añadiera, añadido, añadiendo, añade añadid
@@ -522,6 +528,7 @@ es ayudar: ayudo ayuda ayudamos, ayudé ayudó ayudaron, ayude ayudemos, ayudar�
 es bailar: bailo baila bailamos, bailé bailó bailaron, baile bailemos, bailaré, bailara, bailado, bailando, baila bailad
 es bajar: bajo baja bajamos, bajé bajó bajaron, baje bajemos, bajaré, bajara, bajado, bajando, baja bajad
 es bañarse: baño baña bañamos, bañé bañó bañaron, bañe bañemos, bañaré, bañara, bañado, bañando, baña bañad
+es basarse: baso basa basamos, basé basó basaron, base basemos, basaré, basara, basado, basando, basa basad
 es beber: bebo bebe bebemos, bebí bebió bebieron, beba bebamos, beberé, bebiera, bebido, bebiendo, bebe bebed
 es beneficiar: beneficio beneficia beneficiamos, beneficié benefició beneficiaron, beneficie beneficiemos, beneficiaré, beneficiara, beneficiado, beneficiando, beneficia beneficiad
 es burlarse: burlo burla burlamos, burlé burló burlaron, burle burlemos, burlaré, burlara, burlado, burlando, burla burlad
@@ -542,6 +549,7 @@ es ceder: cedo cede cedemos, cedí cedió cedieron, ceda cedamos, cederé, cedie
 es celebrar: celebro celebra celebramos, celebré celebró celebraron, celebre celebremos, celebraré, celebrara, celebrado, celebrando, celebra celebrad
 es cenar: ceno cena cenamos, cené cenó cenaron, cene cenemos, cenaré, cenara, cenado, cenando, cena cenad
 es cerrar: cierro cierra cerramos, cerré cerró cerraron, cierre cerremos, cerraré, cerrara, cerrado, cerrando, cierra cerrad
+es cesar: ceso cesa cesamos, cesé cesó cesaron, cese cesemos, cesaré, cesara, cesado, cesando, cesa cesad
 es clasificar: clasifico clasifica clasificamos, clasifiqué clasificó clasificaron, clasifique clasifiquemos, clasificaré, clasificara, clasificado, clasificando, clasifica clasificad
 es cobrar: cobro cobra cobramos, cobré cobró cobraron, cobre cobremos, cobraré, cobrara, cobrado, cobrando, cobra cobrad
 es cocinar: cocino cocina cocinamos, cociné cocinó cocinaron, cocine cocinemos, cocinaré, cocinara, cocinado, cocinando, cocina cocinad
@@ -632,6 +640,7 @@ es durar: duro dura duramos, duré duró duraron, dure duremos, duraré, durara,
 es echar: echo echa echamos, eché echó echaron, eche echemos, echaré, echara, echado, echando, echa echad
 es elegir: elijo elige elegimos, elegí eligió eligieron, elija elijamos, elegiré, eligiera, elegido, eligiendo, elige elegid
 es eliminar: elimino elimina eliminamos, eliminé eliminó eliminaron, elimine eliminemos, eliminaré, eliminara, eliminado, eliminando, elimina eliminad
+es embarazarse: embarazo embaraza embarazamos, embaracé embarazó embarazaron, embarace embaracemos, embarazaré, embarazara, embarazado, embarazando, embaraza embarazad
 es emigrar: emigro emigra emigramos, emigré emigró emigraron, emigre emigremos, emigraré, emigrara, emigrado, emigrando, emigra emigrad
 es emitir: emito emite emitimos, emití emitió emitieron, emita emitamos, emitiré, emitiera, emitido, emitiendo, emite emitid
 es empacar: empaco empaca empacamos, empaqué empacó empacaron, empaque empaquemos, empacaré, empacara, empacado, empacando, empaca empacad
@@ -649,6 +658,7 @@ es enmudecer: enmudezco enmudece enmudecemos, enmudecí enmudeció enmudecieron,
 es enojarse: enojo enoja enojamos, enojé enojó enojaron, enoje enojemos, enojaré, enojara, enojado, enojando, enoja enojad
 es enseñar: enseño enseña enseñamos, enseñé enseñó enseñaron, enseñe enseñemos, enseñaré, enseñara, enseñado, enseñando, enseña enseñad
 es entender: entiendo entiende entendemos, entendí entendió entendieron, entienda entendamos, entenderé, entendiera, entendido, entendiendo, entiende entended
+es enterarse: entero entera enteramos, enteré enteró enteraron, entere enteremos, enteraré, enterara, enterado, enterando, entera enterad
 es entrar: entro entra entramos, entré entró entraron, entre entremos, entraré, entrara, entrado, entrando, entra entrad
 es entregar: entrego entrega entregamos, entregué entregó entregaron, entregue entreguemos, entregaré, entregara, entregado, entregando, entrega entregad
 es enviar: envío envía enviamos, envié envió enviaron, envíe enviemos, enviaré, enviara, enviado, enviando, envía enviad
@@ -710,6 +720,7 @@ es jubilar: jubilo jubila jubilamos, jubilé jubiló jubilaron, jubile jubilemos
 es jugar: juego juega jugamos, jugué jugó jugaron, juegue juguemos, jugaré, jugara, jugado, jugando, juega jugad
 es juzgar: juzgo juzga juzgamos, juzgué juzgó juzgaron, juzgue juzguemos, juzgaré, juzgara, juzgado, juzgando, juzga juzgad
 es ladrar: ladro ladra ladramos, ladré ladró ladraron, ladre ladremos, ladraré, ladrara, ladrado, ladrando, ladra ladrad
+es lamentar: lamento lamenta lamentamos, lamenté lamentó lamentaron, lamente lamentemos, lamentaré, lamentara, lamentado, lamentando, lamenta lamentad
 es lanzar: lanzo lanza lanzamos, lancé lanzó lanzaron, lance lancemos, lanzaré, lanzara, lanzado, lanzando, lanza lanzad
 es lastimar: lastimo lastima lastimamos, lastimé lastimó lastimaron, lastime lastimemos, lastimaré, lastimara, lastimado, lastimando, lastima lastimad
 es lavar: lavo lava lavamos, lavé lavó lavaron, lave lavemos, lavaré, lavara, lavado, lavando, lava lavad

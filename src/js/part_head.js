@@ -257,7 +257,7 @@ function esSeVariants(s){
 // Nur mit Wörtern, die einen Nebensatz oder eine Angabe sicher beginnen, nur in Sätzen ohne Frage, Ausruf und weitere Pausen;
 // der Vergleich übergeht Satzzeichen, das Komma also auch. Nicht: indirekte Frage (No sé si viene), Hervorhebung (Fue entonces
 // cuando …), de vez en cuando, en cuanto a, mientras tanto, como si; Diskursmarker vorn (sin embargo, por eso, en cambio).
-const ES_SUB = ['si', 'cuando', 'aunque', 'mientras', 'en cuanto', 'hasta que', 'antes de que', 'después de que', 'ya que', 'puesto que',
+const ES_SUB = ['si', 'cuando', 'aunque', 'mientras', 'en cuanto', 'hasta que', 'desde que', 'antes de que', 'después de que', 'ya que', 'puesto que',
   'siempre que', 'cada vez que', 'a menos que', 'por mucho que', 'por más que', 'aun si', 'incluso si', 'aun cuando', 'incluso cuando'];
 const ES_TIME_ADV = ['ayer', 'hoy', 'mañana', 'anoche', 'anteayer', 'ahora', 'finalmente', 'últimamente', 'de repente', 'de pronto',
   'al final', 'al principio', 'por fin', 'a veces', 'de niño', 'de niña', 'de pequeño', 'de pequeña', 'de joven'];
@@ -330,7 +330,8 @@ function esReorder(s, keepCap){
       const c = commas[0] + 1;
       const phrase = adv || (low[0] === 'al' && esInfinitive(low[1])) || ES_FRONT_PREP.has(low[0]) || (ES_TIME_DET.has(low[0]) && ES_TIME_N.has(low[1]))
         || (/^(después|antes)$/.test(low[0]) && /^(de|del)$/.test(low[1]));
-      const ok = sub || (phrase && !low.slice(0, c).some(esFinite));
+      // Nach einem Begleiter ist ein Wort ein Nomen, auch wenn es wie ein Verb aussieht (el cierre, un cambio)
+      const ok = sub || (phrase && !low.slice(0, c).some((w, k) => esFinite(w) && !(ES_DET.has(low[k - 1]) || /^(del|al)$/.test(low[k - 1] || ''))));
       return ok && n - c >= 2 && !rest(c, n) ? c : 0;
     }
     if (commas.length) return 0;

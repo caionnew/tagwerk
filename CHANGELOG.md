@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.137.3
+**Vorab-Prüfung für die neuen Sätze, die die Leiter als Nächstes bringt: je 50 in beiden Sprachen. 222 Alternativen neu, zwei kleine Lücken in der Regel für die Wortstellung geschlossen.**
+- **Spanisch:** 50 neue Sätze in der Reihenfolge, in der sie kommen; 207 Fassungen, 129 galten als falsch. 2 davon deckt jetzt die Regel (unten), die übrigen 127 sind richtig und jetzt Alternativen. 8 lagen nur an der Wortstellung, meist ein Adverb in der Mitte (Mi hijo enseguida se pone celoso, era solo una broma).
+- **Schwedisch:** 50 neue Sätze; 189 Fassungen, 95 galten als falsch, alle richtig und jetzt Alternativen. 5 nur Wortstellung (Vi bodde i tre år på Gotland, Barnen har själva städat).
+- **Wortstellung im Spanischen:** desde que leitet jetzt auch einen Nebensatz ein („Desde que es famoso, se ha vuelto insoportable.“ auch als „Se ha vuelto insoportable desde que es famoso.“). Nach einem Begleiter (el, un, del …) ist ein Wort ein Nomen, auch wenn es wie ein Verb aussieht: „Con el cierre de la fábrica, …“ wurde nicht umgestellt, weil cierre auch eine Form von cerrar ist.
+- **Erzeugte Fassungen** gelesen (rund 430 neue), 4 mit „nicht:“ ausgeschlossen (doppeltes längre, Quisiese saber als höfliche Bitte). Drei Kombinationen verloren das ¿ der Frage; sie stehen jetzt richtig als Alternativen.
+- **Wörterbuch:** 37 neue Einträge (medge, lyckas, skjutsa, tvärtemot, biosalong, enterarse, embarazarse, sin cesar, paseo marítimo …); betalt als eigenes Wort, damit betala in Gruppe 1 bleibt.
+- **Tests:** 2 weitere Fälle zur Wortstellung. Der Browser-Test „Nomen tauschen“ schlug in der CI unter Firefox fehl (Lauf #183 zu 24.137.2): Er schloss das Wörterbuch mit einem Tipp in die Mitte des Bildschirms, und bei einem zufällig gewählten Nomen mit zwei langen Beispielsätzen reicht das Blatt bis dorthin. Jetzt tippt er oben ins Abgedunkelte und prüft, dass das Blatt zu ist. Ein Fehler der App war es nicht; mit kleinerem Fenster ließ er sich in Chromium nachstellen (2 von 6 Läufen), danach 6 von 6 grün.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.137.2
 **Vorab-Prüfung für alle übrigen geübten Sätze beider Sprachen. 188 Alternativen neu, die Regel für die Wortstellung im Spanischen etwas weiter.**
 - **Spanisch:** die 39 übrigen geübten Sätze und die 10, die gerade ruhen; 165 Fassungen, 86 galten als falsch, 85 davon richtig. Nicht aufgenommen: „¿Alguna vez comiste paella?“ (der Satz übt das Perfecto). Bei Redewendungen nur Fassungen mit einer Redewendung (nicht „costó una fortuna“).

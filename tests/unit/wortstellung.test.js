@@ -29,7 +29,10 @@ test('Nebensatz und Zeitangabe wechseln die Seite', () => {
     ['Visité a mi abuela ayer.', 'Ayer visité a mi abuela.'],
     ['Te lo daré mañana.', 'Mañana te lo daré.'],
     // Komma nur direkt vor dem Nebensatz, davor ein Hauptsatz mit Verb (seit 24.137.2)
-    ['Llegó a ser ministro, aunque venía de una familia humilde.', 'Aunque venía de una familia humilde, llegó a ser ministro.']
+    ['Llegó a ser ministro, aunque venía de una familia humilde.', 'Aunque venía de una familia humilde, llegó a ser ministro.'],
+    // desde que; nach einem Begleiter ist ein Wort ein Nomen, auch wenn es wie ein Verb aussieht (el cierre) (seit 24.137.3)
+    ['Desde que es famoso, se ha vuelto insoportable.', 'Se ha vuelto insoportable desde que es famoso.'],
+    ['Con el cierre de la fábrica, cientos de personas se quedaron sin trabajo.', 'Cientos de personas se quedaron sin trabajo con el cierre de la fábrica.']
   ];
   for (const [s, r] of cases) assert.deepEqual(reorder(s), [r], s);
 });

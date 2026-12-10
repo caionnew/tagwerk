@@ -4500,6 +4500,27 @@ firma||Firma (en-Wort)
 firman|firma|die Firma (bestimmte Form)
 regn||Regen (ett-Wort); det blir regn = es gibt Regen
 brödet|bröd|das Brot (bestimmte Form)
+butiker|butik|Geschäfte, Läden (Plural)
+medge||zugeben, einräumen
+tvärtemot||entgegen, ganz im Gegensatz zu; tvärtemot alla odds = allen Widrigkeiten zum Trotz
+odds||Chancen, Quoten; mot alla odds = allen Widrigkeiten zum Trotz
+huvudsakligen||hauptsächlich, vor allem
+lyckas||gelingen, schaffen; lyckas med något = etwas schaffen
+nödvändigt|nödvändig|notwendig
+uppriktig||aufrichtig, ehrlich
+uppriktigt|uppriktig|aufrichtig; uppriktigt sagt = offen gesagt
+lika||gleich, ebenso; lika mycket = genauso viel
+betalt||bezahlt; få betalt = bezahlt werden
+skoltid||Schulzeit (en-Wort)
+skoltiden|skoltid|die Schulzeit
+kontakta||kontaktieren, sich melden bei
+skjutsa||mitnehmen, fahren (mit dem Auto)
+fredagarna|fredag|die Freitage; på fredagarna = freitags
+förlag||Verlag (ett-Wort)
+förlaget|förlag|der Verlag
+flöda||fließen, strömen; flöda över = überlaufen
+biosalong||Kinosaal (en-Wort)
+biosalongen|biosalong|der Kinosaal
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8542,6 +8563,22 @@ enfermándote|enfermar|dabei krank werdend (Gerundium + te)
 desear||wünschen; estar deseando = es kaum erwarten können
 reencontrarme|reencontrarse|mich wiedersehen mit (Infinitiv + me)
 ubicada||gelegen (weiblich); está ubicada en = liegt in
+basarse||beruhen auf, basieren auf; basarse en = beruhen auf
+cesar||aufhören; sin cesar = unaufhörlich
+lamentar||bedauern; lamento que … = es tut mir leid, dass …
+inaguantable||unerträglich
+insufrible||unerträglich
+solicitado||gefragt, begehrt; muy solicitado = sehr gefragt
+enterarse||erfahren, mitbekommen; enterarse de algo = von etwas erfahren
+facilidad||Leichtigkeit; con facilidad = leicht, schnell
+embarazarse||schwanger werden
+miembro||Mitglied; hacerse miembro de = Mitglied werden bei
+montañismo||Bergsteigen
+alpinismo||Bergsteigen, Alpinismus
+bilbaíno||Bilbaíner, aus Bilbao
+acerca||acerca de = über, bezüglich
+marítimo||See-, Meeres-; paseo marítimo = Strandpromenade
+andar||gehen, laufen; andar por las ramas = um den heißen Brei herumreden
 `
 };
 

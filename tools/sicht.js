@@ -216,6 +216,9 @@ const SCENES = [
   ['thema-relativ-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]')]],
   ['luecke-relativ', runDB('es', 'cloze', 'Hemos alquilado una casa cuyo jardín llega hasta el río.'), [click('[data-a=daily]'), answer('cuya')]],
   ['lesen', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]')]],
+  // Nachschlagen im Lesetext: erst was das Wort hier heißt, dann der Eintrag (seit 24.136.0)
+  ['lesen-wort-hier', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('.reader [data-a=lookup][data-w=kalla]')]],
+  ['lesen-wendung', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('.reader [data-a=lookup][data-w=enkelt]')]],
   ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
   ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tquiz]'),
     ...[0, 1, 2].flatMap(k => [click(`[data-a=tpick][data-k="${k}"][data-i="0"]`), click('[data-a=tqnext]')])]]

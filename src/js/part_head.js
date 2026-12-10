@@ -923,8 +923,9 @@ function startRun(kind, opts){
       const prefer = new Set(((S.text && S.text.looked) || []).map(w => w.toLowerCase()).concat(t.id ? Object.keys((DB.used.looked || {})[lang + ':' + t.id] || {}) : []));
       const has = s => s.split(' ').some(w => prefer.has(gapToken(w).toLowerCase()));
       const sents = shuffle(gapSentences(t)).sort((a, b) => has(b) - has(a));
-      let items = sents.map(x => textGapData(lang, x, t.label || t.title, { prefer })).filter(Boolean);
-      if (items.length < 8) items = items.concat(sents.filter(x => !items.some(d => d.full === x)).map(x => textGapData(lang, x, t.label || t.title, { lenient:true })).filter(Boolean));
+      const here = hereMap(textHereKey(lang, t));
+      let items = sents.map(x => textGapData(lang, x, t.label || t.title, { prefer, here })).filter(Boolean);
+      if (items.length < 8) items = items.concat(sents.filter(x => !items.some(d => d.full === x)).map(x => textGapData(lang, x, t.label || t.title, { lenient:true, here })).filter(Boolean));
       queue = items.slice(0, 8).map(data => ({ type:'gen', gen:'textgap_' + lang, data }));
     }
   }

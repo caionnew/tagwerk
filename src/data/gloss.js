@@ -9,7 +9,7 @@ låna|låna|leihen, ausleihen
 förutsatt|förutsatt|vorausgesetzt; förutsatt att = vorausgesetzt, dass
 försiktigt|försiktig|vorsichtig
 oavsett|oavsett|unabhängig von; oavsett om = egal ob
-eller|eller|oder
+eller|eller|oder; eller så = oder aber
 mindre|liten|weniger, kleiner
 pluggar|plugga|lernen, studieren (umgangssprachlich)
 samtidigt|samtidigt|gleichzeitig; samtidigt som = während
@@ -52,7 +52,7 @@ syn|syn|die Sicht; få syn på = erblicken
 älg|älg|der Elch
 pappa|pappa|Papa, Vater
 pension|pension|die Rente; gå i pension = in Rente gehen
-slut|slut|das Ende; göra slut = Schluss machen
+slut|slut|das Ende; till slut = schließlich; göra slut = Schluss machen
 sätter|sätta|setzen; sätta igång = loslegen
 igång|igång|in Gang; sätta igång = loslegen
 ansökte|ansöka|beantragen, sich bewerben (Präteritum)
@@ -117,18 +117,18 @@ tro|tro|glauben
 kiruna|Kiruna|Kiruna (Stadt in Lappland)
 hör|höra|hören
 samiska|samiska|Samisch
-finska|finska|Finnisch
+finska|finska|Finnisch (die Sprache); finnische (Plural und bestimmte Form)
 helsingfors|Helsingfors|Helsinki (schwedischer Name)
 gatuskyltarna|gatuskylt|die Straßenschilder
 språk|språk|Sprache, Sprachen
 åland|Åland|Åland (Inselgruppe)
 juni|juni|Juni
 solen|sol|die Sonne
-ner|ner|hinunter; går ner = geht unter
+ner|ner|hinunter; går ner = geht hinunter; solen går ner = die Sonne geht unter
 norska|norska|Norwegisch
 lättare|lätt|leichter
 förstå|förstå|verstehen
-danska|danska|Dänisch
+danska|danska|Dänisch (die Sprache); dänische (Plural und bestimmte Form)
 anden|and|die Ente; anden (anderer Ton) = der Geist
 sjön|sjö|der See
 allt|all|alles; hinna med allt = alles schaffen
@@ -177,7 +177,7 @@ bitti|bitti|früh; i morgon bitti = morgen früh
 jobba|jobba|arbeiten
 förrgår|förrgår|i förrgår = vorgestern
 regnade|regna|regnete (regnen)
-hela|hel|ganz; hela dagen = den ganzen Tag
+hela|hel|ganz; hela dagen = den ganzen Tag; hela kvällen = den ganzen Abend
 dagen|dag|der Tag
 umeå|Umeå|Umeå (Stadt in Nordschweden)
 hand|hand|Hand; ta hand om = sich kümmern um
@@ -187,7 +187,7 @@ maria|Maria|Maria (Name)
 trasig|trasig|kaputt
 mars|mars|März
 gånger|gång|Male; tre gånger = dreimal
-resa|resa|reisen; die Reise; resa bort = verreisen
+resa|resa|reisen; die Reise; resa bort = verreisen; resa sig = aufstehen, sich erheben
 säga|säga|sagen
 bron|bro|die Brücke
 paketet|paket|das Paket
@@ -220,7 +220,7 @@ förvånad||überrascht; förvånad över = überrascht über
 beskedet|besked|die Nachricht, der Bescheid
 känd||bekannt; känd för = bekannt für
 vilket|vilken|welches
-lag||Mannschaft; auch: Gesetz
+lag||Gesetz (en lag); Mannschaft (ett lag)
 emot||gegen; se fram emot = sich freuen auf
 semestern|semester|der Urlaub
 presenten|present|das Geschenk
@@ -313,7 +313,7 @@ sommarkvällarna|sommarkväll|die Sommerabende
 flyttade|flytta|zog um (umziehen); flyttade in = zog ein
 hit||hierher
 upplevt|uppleva|erlebt (erleben)
-så||so; also, deshalb (så jag satt = also saß ich); så kall = so kalt
+så||so; also, deshalb; så kall = so kalt
 vinter||Winter
 förr||früher
 skjuta|skjuta|schieben, schießen; skjuta upp = verschieben
@@ -333,7 +333,7 @@ kanada|Kanada|Kanada
 föräldrarna|förälder|die Eltern
 lämnat|lämna|überlassen, verlassen; lämna över = übergeben
 känns|kännas|fühlt sich an
-mitt|min|mein (bei ett-Wörtern); mitt i = mitten in (mitt i stan = mitten in der Stadt)
+mitt|min|mein (bei ett-Wörtern); mitt i = mitten in (mitt i stan = mitten in der Stadt); mitt på = mitten auf, mitten am (mitt på dagen = mitten am Tag)
 förhandlingarna|förhandling|die Verhandlungen
 pågick|pågå|dauerte an (andauern)
 natten|natt|die Nacht; sent på natten = spät in der Nacht
@@ -341,7 +341,7 @@ sabbatsår||Sabbatjahr
 skyndar|skynda|eilt; skynda sig = sich beeilen
 missa||verpassen
 sista|sist|letzte; sista bussen = der letzte Bus
-lär|lära|dürfte, soll wohl (Vermutung); auch: lehren; lär sig = lernt (lära sig = lernen)
+lär|lära|dürfte, soll wohl (Vermutung); auch: lehren; lär sig = lernt (lära sig = lernen); lär dig = lernst; lär mig = lerne
 varmare|varm|wärmer
 lagen|lag|das Gesetz
 antogs|anta|wurde angenommen (anta = annehmen)
@@ -406,16 +406,16 @@ en||ein, eine (en-Wort)
 erbjudandet|erbjudande|das Angebot
 ett||ein (ett-Wort)
 farmor||Oma (Mutter des Vaters)
-fast||obwohl
+fast||obwohl; auch: fest; slå fast = feststellen; sitta fast = feststecken
 filmen|film|der Film
 finns|finnas|det finns = es gibt
 flera||mehrere
 flytta||umziehen
 flyttar|flytta|zieht um (umziehen)
-fram||vor, nach vorn; komma fram = ankommen
+fram||vor, nach vorn; komma fram = ankommen; fram till = bis (zeitlich)
 fredag||Freitag
 frågar|fråga|fragt (fragen)
-får|få|darf; bekommt (dürfen, bekommen)
+får|få|darf; bekommt (dürfen, bekommen); als Nomen: Schaf, Schafe (ett får)
 fått|få|bekommen (Supinum)
 fönstret|fönster|das Fenster
 för||für; för sent = zu spät; för … sedan = vor …
@@ -423,19 +423,19 @@ förra||letzte, vorige
 förstår|förstå|versteht (verstehen)
 föräldrar|förälder|Eltern
 gammal||alt
-ge||geben; ge upp = aufgeben
+ge||geben; ge upp = aufgeben; ge ut = herausgeben
 gillar|gilla|mag (mögen)
 glad||froh
 glömt|glömma|vergessen (Supinum)
-gå||gehen
-går|gå|geht; fährt (Zug)
+gå||gehen; går att = lässt sich, ist möglich; gå med i = beitreten; gå med på = einwilligen
+går|gå|geht; fährt (Zug); i går = gestern; i går kväll = gestern Abend
 göteborg||Göteborg (Stadt)
 ha||haben
 han||er
-hans||sein, seine (von ihm)
+hans||sein, seine (von ihm); Hans = Vorname
 har|ha|hat, habe (haben)
 helg||Wochenende
-helgen|helg|das Wochenende
+helgen|helg|das Wochenende; i helgen = am Wochenende
 helgerna|helg|die Wochenenden
 hem||nach Hause
 hemma||zu Hause
@@ -476,12 +476,12 @@ kanske||vielleicht
 kjol||Rock (Kleidungsstück)
 klockan|klocka|die Uhr; klockan sex = um sechs Uhr
 kom|komma|kam (kommen)
-komma||kommen
+komma||kommen; komma bort = verloren gehen
 kommer|komma|kommt; kommer att = wird (Zukunft)
 kompisar|kompis|Freunde, Kumpel
 kursen|kurs|der Kurs
 kvar||übrig, noch da
-lagar|laga|lagar mat = kocht; repariert
+lagar|laga|kocht, repariert (lagar mat = kocht); als Nomen: Gesetze (Plural von en lag)
 lampan|lampa|die Lampe
 landet|land|das Land; på landet = auf dem Land
 ledig||frei (nicht arbeiten müssen)
@@ -514,7 +514,7 @@ mycket||viel; sehr
 månad||Monat
 måndag||Montag
 måndags|måndag|i måndags = letzten Montag
-mår|må|fühlt sich; mår bra = es geht (mir) gut
+mår|må|fühlt sich; mår bra = geht es gut (jag mår bra = mir geht es gut)
 måste||muss, müssen
 mörkt|mörk|dunkel
 namn||Name
@@ -550,13 +550,13 @@ ringt|ringa|angerufen (Supinum)
 roligt|rolig|lustig, macht Spaß
 röd||rot
 röka||rauchen
-sedan||seit; dann; för … sedan = vor …
+sedan||dann, danach; seit; för … sedan = vor …; år sedan = vor … Jahren; sedan dess = seitdem; sedan länge = seit langem
 semester||Urlaub
 sen||spät; umgangssprachlich für sedan; länge sen! = lange nicht gesehen!
 senare|sen|später
 sent|sen|spät; för sent = zu spät; sent uppe? = noch wach?
 serveras|servera|wird serviert
-sett|se|gesehen (Supinum)
+sett|se|gesehen (Supinum); i stort sett = im Großen und Ganzen
 sex||sechs
 sig||sich
 sin||sein, ihr (eigener, en-Wort)
@@ -568,12 +568,12 @@ skickade|skicka|schickte (schicken)
 skriver|skriva|schreibt (schreiben)
 skulle|ska|würde; skulle vilja = möchte gern
 släck|släcka|mach aus! (Licht)
-slå||schlagen; slå på = einschalten
+slå||schlagen; slå på = einschalten; slå upp = nachschlagen; slå fast = feststellen
 snart||bald
 snäll||nett, lieb, brav
-som||der, die, das (Relativpronomen); wie
+som||der, die, das (Relativpronomen); wie; som om = als ob
 sommar||Sommer; i sommar = diesen Sommer
-sommaren|sommar|på sommaren = im Sommer
+sommaren|sommar|der Sommer; på sommaren = im Sommer
 sova||schlafen
 sover|sova|schläft
 spanien||Spanien
@@ -585,14 +585,14 @@ stress||Stress (en-Wort)
 stäng|stänga|schließ!; stäng av = schalte aus
 stängas|stänga|geschlossen werden
 svarar|svara|antwortet
-svenska||Schwedisch
+svenska||Schwedisch (die Sprache); schwedische (Plural und bestimmte Form)
 sverige||Schweden
 syster||Schwester
 säg|säga|sag!; säg till = sag Bescheid
 säger|säga|sagt
 säljer|sälja|verkauft
-sätt||Art, Weise (ett-Wort); på något sätt = irgendwie; auch: setz! (sätta)
-ta||nehmen; ta med = mitbringen
+sätt||Art, Weise (ett-Wort); på något sätt = irgendwie; på samma sätt = auf dieselbe Weise; auch: setz! (sätta)
+ta||nehmen; ta med = mitbringen; ta bort = entfernen, wegnehmen; ta upp = aufnehmen, ansprechen; ta över = übernehmen; ta emot = empfangen, entgegennehmen
 tack||danke
 tackade|tacka|dankte; tackade nej = lehnte ab
 tackat|tacka|tackat nej = abgelehnt (Supinum)
@@ -603,7 +603,7 @@ tappat|tappa|verloren, fallen lassen (Supinum)
 tar|ta|nimmt; dauert
 terminen|termin|das Semester
 tid||Zeit; Termin
-till||zu, nach; säg till = sag Bescheid
+till||zu, nach; säg till = sag Bescheid; till och med = sogar
 timmar|timme|Stunden
 tio||zehn
 tre||drei
@@ -622,11 +622,11 @@ tänker|tänka|denkt; hat vor
 tåget|tåg|der Zug
 upp||auf, hoch; ge upp = aufgeben; ge inte upp! = gib nicht auf!
 uppsala||Uppsala (Stadt)
-ut||hinaus; flytta ut = ausziehen
+ut||hinaus, heraus; flytta ut = ausziehen; se ut = aussehen; komma ut = herauskommen, erscheinen
 vald|välja|gewählt
 valdes|välja|wurde gewählt
 vanligtvis||normalerweise
-var|vara|war (sein); var? = wo?
+var|vara|war (sein); var? = wo?; var och en = jeder; var tredje = jeder dritte
 varför||warum
 varje||jeder, jede, jedes
 vecka||Woche
@@ -636,7 +636,7 @@ vet|veta|weiß (wissen)
 vi||wir
 vilja||wollen; skulle vilja = möchte gern
 vill|vilja|will
-vintern|vinter|på vintern = im Winter
+vintern|vinter|der Winter; på vintern = im Winter
 väldigt||sehr
 vän||Freund, Freundin
 vänner|vän|Freunde
@@ -652,11 +652,11 @@ vänner|vän|Freunde
 öppna||öffnen
 öppnar|öppna|öffnet
 öppnas|öppna|wird geöffnet
-överens||komma överens = sich verstehen
+överens||einig (vara överens = sich einig sein); komma överens = sich verstehen
 pizza||Pizza
 läxorna|läxa|die Hausaufgaben
 bussen|buss|der Bus
-ny||neu
+ny||neu; på nytt = erneut
 tidigt||früh
 kilometer||Kilometer
 island||Island
@@ -669,20 +669,20 @@ karaoke||Karaoke
 paket||Paket
 dåligt|dålig|schlecht
 skräckfilm||Horrorfilm
-gång||Mal; någon gång = schon einmal
+gång||Mal; en gång = einmal; en gång till = noch einmal; på en gång = auf einmal, gleichzeitig; någon gång = schon einmal
 ännu||noch; schon (in Fragen)
-än||noch; schon (in Fragen); als (Vergleich)
-kväll||Abend; igår kväll = gestern Abend
+än||als (Vergleich: större än = größer als); noch; schon (in Fragen)
+kväll||Abend; i kväll = heute Abend; igår kväll = gestern Abend
 lördags|lördag|i lördags = letzten Samstag
 somras|sommar|i somras = letzten Sommer
 morse|morgon|i morse = heute Morgen
-veckan|vecka|förra veckan = letzte Woche
+veckan|vecka|die Woche; förra veckan = letzte Woche
 jobbat|jobba|gearbeitet (Supinum); bra jobbat! = gut gemacht!
 arbetat|arbeta|gearbeitet (Supinum)
 läst|läsa|gelesen; läst svenska = Schwedisch gelernt
 pluggat|plugga|gelernt (Supinum)
 väntat|vänta|gewartet (Supinum)
-känt|känna|gekannt (Supinum)
+känt|känna|bekannt (t-Form von känd); gekannt (Supinum)
 malmö||Malmö (Stadt)
 månader|månad|Monate
 timme||Stunde
@@ -709,7 +709,7 @@ frisk||gesund (nicht frisch, das heißt meist färsk)
 förbi||vorbei; titta förbi = vorbeikommen
 första|först|erste
 ger|ge|gibt; ge upp = aufgeben
-gifta|gifta sig|gifta sig = heiraten
+gifta|gifta sig|gifta sig = heiraten; als Adjektiv: verheiratet (gifta kvinnor = verheiratete Frauen)
 gärna||gern
 gås||Gans
 hämtas|hämta|abgeholt werden
@@ -747,7 +747,7 @@ nationaldag||Nationalfeiertag
 midsommar||Mittsommer
 fika||Kaffeepause (mit etwas Süßem); fika = Kaffee trinken gehen
 tänder|tända|zündet an
-ljus||Licht; Kerze
+ljus||Licht; Kerze; als Adjektiv: hell
 lucia||Luciafest (13. Dezember)
 god|god|gut; lecker; God jul = Frohe Weihnachten
 jul||Weihnachten
@@ -812,7 +812,7 @@ då|då|dann, da; hej då = tschüss
 ställde|ställa|stellte (Präteritum); ställa en fråga = eine Frage stellen
 brutit|bryta|gebrochen (Supinum); bryta samman = zusammenbrechen
 samman|samman|zusammen
-står|stå|steht; stå ut med = aushalten
+står|stå|steht; stå ut med = aushalten; står fast = bleibt dabei; står för = steht für, übernimmt
 oljudet|oljud|der Lärm
 ställdes|ställa|wurde gestellt (Passiv); ställa in = absagen
 grund|grund|Grund; på grund av = wegen
@@ -824,10 +824,10 @@ läggas|lägga|gelegt werden (Passiv); läggas ner = stillgelegt werden
 lade|lägga|legte (Präteritum); lägga märke till = bemerken
 ur|ur|aus; gå ut ur = hinausgehen aus
 läraren|lärare|der Lehrer, die Lehrerin
-bad|be|bat (Präteritum); ett bad = ein Bad (das Baden)
+bad|be|bat (Präteritum); als Nomen: Bad, Bäder (ett bad = ein Bad)
 eleverna|elev|die Schüler
-lägga|lägga|legen; lägga undan = weglegen
-undan|undan|weg, beiseite
+lägga|lägga|legen; lägga undan = weglegen; lägga fram = vorlegen, hinlegen
+undan|undan|weg, beiseite; komma undan = entkommen
 mobiler|mobil|Handys (Plural)
 anställd|anställd|angestellt; en anställd = ein Mitarbeiter
 skrivbord|skrivbord|Schreibtisch
@@ -842,7 +842,7 @@ lever|leva|lebt; en lever = eine Leber
 åsikt|åsikt|Meinung, Ansicht
 vek|vika|wich (Präteritum); vika från någons sida = nicht von jemandes Seite weichen
 ägares|ägare|des Besitzers (Genitiv)
-sida|sida|Seite
+sida|sida|Seite; å sin sida = seinerseits, ihrerseits; å ena sidan = einerseits
 deras|deras|ihr (mehreren gehörend, nicht dem Subjekt)
 planer|plan|Pläne (Plural)
 rest|resa|gereist (Supinum); resa bort = verreisen
@@ -878,7 +878,7 @@ emellan|emellan|dazwischen
 klart|klar|fertig, klar
 blanketten|blankett|das Formular
 fungerar|fungera|funktioniert
-fel|fel|Fehler; falsch; det var inte ditt fel = es war nicht deine Schuld
+fel|fel|Fehler; falsch; minnas fel = sich falsch erinnern; det var inte ditt fel = es war nicht deine Schuld
 gärningsmannen|gärningsman|der Täter
 greps|gripa|wurde gefasst (Passiv, Präteritum)
 förväntas|förvänta|wird erwartet (Passiv)
@@ -915,7 +915,7 @@ sådana|sådan|solche
 växter|växt|Pflanzen
 blivit|bli|geworden (Supinum)
 sällsynta|sällsynt|selten (Plural)
-råd|råd|Rat, Ratschlag
+råd|råd|Rat, Ratschlag; ha råd = sich leisten können
 förbereda|förbereda|vorbereiten
 hotellet|hotell|das Hotel
 extra|extra|zusätzlich, extra
@@ -925,7 +925,7 @@ bytte|byta|wechselte, tauschte (Präteritum)
 olja|olja|Öl
 grät|gråta|weinte (Präteritum)
 salongen|salong|der Saal, hier: Kinosaal
-varit|vara|gewesen (Supinum)
+varit|vara|gewesen (Supinum); varit med om = erlebt
 hölls|hålla|wurde abgehalten, fand statt (Passiv, Präteritum)
 ö|ö|Insel
 enligt|enligt|laut, nach; enligt min åsikt = meiner Ansicht nach
@@ -946,7 +946,7 @@ ganska|ganska|ziemlich
 trevlig|trevlig|nett, angenehm
 sena|sen|spät (Plural); vi är sena = wir sind spät dran
 ville|vilja|wollte (Präteritum)
-höra|höra|hören; höra om = nachfragen, ob
+höra|höra|hören; höra om = nachfragen, ob; höra till = gehören zu
 lycka|lycka|Glück; lycka till = viel Glück
 fixar|fixa|kriegt hin, macht (umgangssprachlich)
 fara|fara|Gefahr; ingen fara = keine Sorge
@@ -1000,7 +1000,7 @@ naturen|natur|die Natur
 natur||Natur (en-Wort)
 även||auch, sogar
 mark||Boden, Land (en-Wort)
-annan||anderer, andere; någon annan = jemand anderes
+annan||anderer, andere; någon annan = jemand anderes; som ingen annan = wie kein anderer
 äger|äga|besitzen (Präsens)
 äga||besitzen
 kallas||genannt werden, heißen (Passiv)
@@ -1015,7 +1015,7 @@ störa||stören
 människor|människa|Menschen (Plural)
 människa||Mensch (en-Wort)
 skada||schaden, verletzen, beschädigen; Schaden (en-Wort)
-lämna||lassen, verlassen, hinterlassen
+lämna||lassen, verlassen, hinterlassen; lämna in = einreichen, abgeben
 skräp||Müll, Abfall (ett-Wort)
 eld||Feuer (en-Wort); göra upp eld = Feuer machen
 förbjudet|förbjuden|verboten (t-Form)
@@ -1036,7 +1036,7 @@ grundlagen|grundlag|das Grundgesetz, die Verfassung
 grundlag||Grundgesetz, Verfassung (en-Wort)
 regalskeppet|regalskepp|das königliche Kriegsschiff
 regalskepp||königliches Kriegsschiff (ett-Wort)
-vasa||Vasa (Kriegsschiff von 1628; Königshaus)
+vasa||Vasa (Kriegsschiff von 1628, Königshaus)
 seglade|segla|segeln (Präteritum)
 segla||segeln
 krigsskeppet|krigsskepp|das Kriegsschiff
@@ -1074,7 +1074,7 @@ helt||ganz, völlig; helt enkelt = einfach, schlicht; helt okej = ganz in Ordnun
 enkelt|enkel|einfach (t-Form); helt enkelt = einfach, schlicht
 smalt|smal|schmal (t-Form)
 smal||schmal
-högt|hög|hoch (t-Form); als Adverb auch: laut (för högt = zu laut)
+högt|hög|hoch (t-Form); als Adverb auch: laut (prata högt = laut sprechen)
 låg|ligga|liegen (Präteritum); auch: niedrig
 botten||Boden, Grund (en-Wort)
 östersjöns|östersjön|der Ostsee (Genitiv)
@@ -1206,7 +1206,7 @@ kust||Küste (en-Wort)
 säsongen|säsong|die Saison
 säsong||Saison (en-Wort)
 bjuder|bjuda|einladen, anbieten (Präsens); bjuda in = einladen
-bjuda||einladen, anbieten
+bjuda||einladen, anbieten; bjuda på = spendieren, auftischen
 surströmmingsfest||Surströmming-Fest (en-Wort)
 flyr|fly|fliehen (Präsens)
 fly||fliehen
@@ -1249,7 +1249,7 @@ drivs|driva|betrieben werden (Präsens Passiv)
 driva||treiben, betreiben
 solenergi||Sonnenenergie (en-Wort)
 föräldraledighet||Elternzeit (en-Wort)
-rätt||Recht, Anspruch (en-Wort); richtig; ha rätt = recht haben
+rätt||richtig; Recht, Anspruch (en-Wort); ha rätt = recht haben; rätt till = Recht auf, Anspruch auf; rätt att = das Recht zu; ha rätt att = das Recht haben zu
 föräldrapenning||Elterngeld (en-Wort)
 per||pro, je
 delas|dela|geteilt werden (Präsens Passiv)
@@ -1296,14 +1296,14 @@ praktik||Praxis (en-Wort)
 betyder|betyda|bedeuten (Präsens)
 betyda||bedeuten
 vem||wer; vem som helst = jeder (Beliebige)
-vända||wenden; vända sig till = sich wenden an
+vända||wenden; vända på = umdrehen; vända sig till = sich wenden an
 kommun||Gemeinde, Kommune (en-Wort)
 departement||Ministerium (ett-Wort)
 begära||verlangen, beantragen; begära ut = anfordern
 avtal||Vertrag, Abkommen (ett-Wort)
 mejl||E-Mail (ett-Wort)
 berätta||erzählen
-uppgifterna|uppgift|die Angaben, die Daten
+uppgifterna|uppgift|die Angaben, die Daten; die Aufgaben
 uppgift||Angabe; Aufgabe (en-Wort)
 myndigheten|myndighet|die Behörde
 heller||auch nicht; inte heller = auch nicht
@@ -1394,7 +1394,7 @@ kolleger|kollega|Kollegen (Plural)
 kollega||Kollege (en-Wort)
 kändisar|kändis|Prominente (Plural)
 kändis||Promi, Prominente (en-Wort)
-sköts|sköta|erledigt, betrieben werden (Präsens Passiv)
+sköts|sköta|erledigt, betrieben werden (Präsens Passiv); auch: wurde erschossen (skjuta, Präteritum Passiv)
 sköta||erledigen, sich kümmern um
 mesta|mest|das meiste; det mesta = das meiste
 webbtjänster|webbtjänst|Webdienste (Plural)
@@ -1474,7 +1474,7 @@ bestämdes|bestämma|beschlossen werden (Präteritum Passiv)
 österut||nach Osten, ostwärts
 centrum||Zentrum (ett-Wort)
 stadshus||Rathaus (ett-Wort)
-vuxit|växa|wachsen (Supinum); vuxit fram = entstanden, vuxit upp = aufgewachsen
+vuxit|växa|wachsen (Supinum); vuxit fram = entstanden; vuxit upp = aufgewachsen
 växa||wachsen
 tusentals||Tausende
 bostäder|bostad|Wohnungen (Plural)
@@ -1631,7 +1631,7 @@ riksdag||Reichstag, Parlament (en-Wort)
 avgjort|avgöra|entschieden (t-Form)
 avgöra||entscheiden
 skolor|skola|Schulen (Plural)
-vinst||Gewinn (en-Wort)
+vinst||Gewinn (en-Wort); gå med vinst = Gewinn machen
 genomförde|genomföra|durchführen (Präteritum)
 genomföra||durchführen
 bildt||Bildt (Carl Bildt, Ministerpräsident 1991–1994)
@@ -1686,8 +1686,8 @@ tvinga||zwingen
 kommunala|kommunal|kommunal (Plural und bestimmte Form)
 kommunal||kommunal
 skolorna|skola|die Schulen
-pekar|peka|zeigen (Präsens); peka på = hinweisen auf
-peka||zeigen
+pekar|peka|zeigen (Präsens); peka på = hinweisen auf; peka ut = identifizieren, beschuldigen
+peka||zeigen; peka ut = identifizieren, beschuldigen
 vinstdrivande||gewinnorientiert
 behöriga|behörig|qualifiziert, ausgebildet (Plural und bestimmte Form)
 behörig||qualifiziert, befugt
@@ -1949,7 +1949,7 @@ varenda||jeder einzelne
 ordnade|ordna|organisieren, veranstalten (Präteritum)
 ordna||ordnen, organisieren
 tävling||Wettbewerb (en-Wort)
-bästa|bra|beste (Superlativ)
+bästa|bra|beste (Superlativ); första bästa = das erstbeste
 låten|låt|das Lied
 låt||Lied (en-Wort); lass
 bytet|byte|der Wechsel
@@ -2070,7 +2070,7 @@ klassen|klass|die Klasse
 klass||Klasse (en-Wort)
 rusar|rusa|stürmen, rennen (Präsens)
 rusa||stürmen, rennen
-släkt||Verwandtschaft (en-Wort)
+släkt||Verwandtschaft (en-Wort); als Adjektiv: verwandt (nära släkt = eng verwandt)
 skyltar|skylt|Schilder (Plural)
 skylt||Schild (en-Wort)
 visar|visa|zeigen (Präsens)
@@ -2333,7 +2333,7 @@ praktisk||praktisch
 loppet|lopp|das Rennen
 lopp||Rennen, Lauf (ett-Wort); under kvällens lopp = im Laufe des Abends
 motsatt||entgegengesetzt
-håll||Richtung (ett-Wort); halt! (Imperativ von hålla); håll för näsan! = halt dir die Nase zu!
+håll||Richtung (ett-Wort); halt! (Imperativ von hålla); håll för näsan! = halt dir die Nase zu!; åt alla håll = in alle Richtungen; på nära håll = aus nächster Nähe
 äldsta|gammal|älteste (Superlativ)
 längdskidlopp||Skilanglaufrennen (ett-Wort)
 söndagen|söndag|der Sonntag
@@ -2501,7 +2501,7 @@ söndag||Sonntag (en-Wort)
 bygga||bauen
 kraftig||kräftig, stark
 plan||Plan (en-Wort); Ebene
-sätta||setzen
+sätta||setzen; sätta upp = aufstellen, aufhängen, inszenieren
 full||voll
 väg||Weg, Straße (en-Wort)
 behöva||brauchen
@@ -2630,7 +2630,7 @@ kö||Schlange (Warteschlange); stå i kö = anstehen
 laget|lag|die Mannschaft
 lagts|lägga|gelegt worden (Passiv, Supinum); lägga ner = einstellen
 landets|land|des Landes
-ledigt|ledig|frei (t-Form); få ledigt = freibekommen
+ledigt|ledig|frei (t-Form); få ledigt = freibekommen; ta ledigt = sich freinehmen
 ledningen|ledning|die Leitung, die Führung
 lovade|lova|versprach (Präteritum)
 lyckats|lyckas|geschafft, gelungen (Supinum)
@@ -2677,7 +2677,7 @@ skillnad||Unterschied; till skillnad från = anders als
 skolresultaten|skolresultat|die Schulergebnisse
 skriv|skriva|schreib (Imperativ); skriv under = unterschreib
 skönt|skön|schön, angenehm (t-Form)
-slocknade|slockna|ging aus (Licht, Feuer; Präteritum)
+slocknade|slockna|ging aus (Licht, Feuer – Präteritum)
 sparar|spara|spart (Präsens)
 spännande||spannend
 stals|stjäla|wurde gestohlen (Passiv, Präteritum)
@@ -2893,7 +2893,7 @@ besvara||beantworten
 bruka||pflegen (etwas zu tun), gewöhnlich tun; jag brukade = ich habe früher immer
 erkänna||zugeben, gestehen
 finna||finden (gehoben); finna sig i = sich abfinden mit
-fråga||fragen; Frage (en-Wort)
+fråga||fragen; Frage (en-Wort); ställa en fråga = eine Frage stellen
 förvänta||erwarten; förvänta sig = erwarten
 grunda||gründen
 hugga||hauen, hacken; hugga ner = fällen
@@ -3110,7 +3110,7 @@ sammanträdet|sammanträde|die Sitzung
 hjärtinfarkt||Herzinfarkt (en-Wort)
 rökning||Rauchen (en-Wort)
 rökningen|rökning|das Rauchen
-sist||zuletzt; als Letzter
+sist||zuletzt; als Letzter; till sist = schließlich
 hälft||Hälfte (en-Wort)
 hälften|hälft|die Hälfte
 halva|halv|halb (bestimmte Form); halva personalen = die halbe Belegschaft
@@ -3519,7 +3519,7 @@ statsministerns|statsminister|des Ministerpräsidenten (Genitiv)
 ihjäl||zu Tode; skjuta ihjäl = erschießen
 skott||Schuss (ett-Wort)
 skotten|skott|die Schüsse (bestimmte Form Plural)
-spåret|spår|die Spur (bestimmte Form)
+spåret|spår|die Spur, das Gleis (bestimmte Form)
 spåren|spår|die Spuren (bestimmte Form Plural)
 fredagskväll||Freitagabend (en-Wort)
 fredagskvällen|fredagskväll|der Freitagabend (bestimmte Form)
@@ -3590,7 +3590,7 @@ högerextrema|högerextrem|rechtsextrem (Plural, bestimmte Form); i högerextrem
 krets||Kreis (en-Wort)
 kretsar|krets|Kreise (Plural)
 fientlig||feindselig; fientlig mot någon = jemandem feindlich gesinnt
-kalla||nennen; rufen
+kalla||nennen; rufen; als Adjektiv: kalt (Plural und bestimmte Form von kall)
 tidningarna|tidning|die Zeitungen (bestimmte Form Plural)
 minnesceremoni||Gedenkfeier (en-Wort)
 sorgetåg||Trauerzug (ett-Wort)
@@ -3981,7 +3981,7 @@ mormors|mormor|der Großmutter (Genitiv)
 psalmbok||Gesangbuch (en-Wort)
 likadant||gleich, genauso
 ecklesiastikministern||der Kultusminister (für Schule und Kirche)
-fridtjuv||Fridtjuv (Vorname; Fridtjuv Berg, 1851–1916, Kultusminister)
+fridtjuv||Fridtjuv (Vorname: Fridtjuv Berg, 1851–1916, Kultusminister)
 regler|regel|Regeln
 v-ljud||v-Laut (ett-Wort)
 v||der Buchstabe v
@@ -4043,7 +4043,7 @@ irak||Irak
 skydda||schützen
 teckenspråk||Gebärdensprache (ett-Wort)
 teckenspråket|teckenspråk|die Gebärdensprache
-längst||am längsten; ganz (längst upp = ganz oben)
+längst||am längsten; ganz; längst upp = ganz oben; längst ner = ganz unten; längst in = ganz hinten
 likna||ähneln
 kurdiska||Kurdisch
 möjlighet||Möglichkeit (en-Wort)
@@ -4073,7 +4073,7 @@ handstil||Handschrift (en-Wort)
 ritat|rita|gezeichnet (Supinum)
 h:et|h|das h (der Buchstabe)
 berg||Berg (ett-Wort); auch Nachname (Fridtjuv Berg)
-låter|låta|lässt; klingt (det låter bra = das klingt gut)
+låter|låta|klingt; lässt (det låter bra = das klingt gut)
 stava||buchstabieren, schreiben (Rechtschreibung)
 reform||Reform (en-Wort)
 avsluta||beenden, abschließen
@@ -4159,7 +4159,7 @@ stödja||stützen, unterstützen; stödja sig på = sich stützen auf
 stödjer|stödja|stützen (Präsens, Nebenform von stöder)
 experter|expert|Experten (Plural)
 dessa||diese (Plural)
-läkemedel||Medikament, Arzneimittel (ett-Wort; auch Plural)
+läkemedel||Medikament, Arzneimittel (ett-Wort, auch Plural)
 läkemedlen|läkemedel|die Medikamente (Plural)
 medicin||Medizin, Medikament (en-Wort)
 medicinerna|medicin|die Medikamente (Plural)
@@ -4209,7 +4209,7 @@ tunneln|tunnel|der Tunnel
 kosta||kosten
 miljard||Milliarde (en-Wort)
 miljarder|miljard|Milliarden (Plural)
-utredare||Ermittler, Ermittlerin (en-Wort; auch Plural)
+utredare||Ermittler, Ermittlerin (en-Wort, auch Plural)
 utredarna|utredare|die Ermittler (Plural)
 skogsbrand||Waldbrand (en-Wort)
 skogsbranden|skogsbrand|der Waldbrand
@@ -4236,7 +4236,7 @@ fjällsjö||Bergsee (en-Wort)
 fjällsjöar|fjällsjö|Bergseen (Plural)
 kulturminister||Kulturminister, Kulturministerin (en-Wort)
 kulturministern|kulturminister|der Kulturminister, die Kulturministerin
-klimatforskare||Klimaforscher, Klimaforscherin (en-Wort; auch Plural)
+klimatforskare||Klimaforscher, Klimaforscherin (en-Wort, auch Plural)
 efternamn||Nachname (ett-Wort)
 efternamnet|efternamn|der Nachname
 skämt||Witz, Scherz (ett-Wort)
@@ -4263,7 +4263,7 @@ vykort||Postkarte, Ansichtskarte (ett-Wort); Postkarten
 a||A.: Anfangsbuchstabe (hier: von Acke)
 a:s|a|A.s (Genitiv: A:s band = A.s Band)
 skridskor|skridsko|Schlittschuhe
-vinden|vind|der Dachboden (uppe på vinden = oben auf dem Dachboden); auch: der Wind
+vinden|vind|der Wind; auch: der Dachboden (uppe på vinden = oben auf dem Dachboden)
 vårstäda||Frühjahrsputz machen
 campingstolar|campingstol|Campingstühle
 balkongmöblerna|balkongmöbel|die Balkonmöbel
@@ -4336,7 +4336,7 @@ fotoarkivet|fotoarkiv|das Fotoarchiv
 jamtli||Jamtli (Freilichtmuseum in Östersund)
 arkivarie||Archivar, Archivarin (en-Wort)
 låda||Kiste, Schachtel, Schublade (en-Wort)
-märkt|märka|beschriftet, gekennzeichnet (en låda märkt … = eine Kiste mit der Aufschrift …); gemerkt (Supinum)
+märkt|märka|gemerkt, bemerkt (Supinum); gekennzeichnet, beschriftet (en låda märkt … = eine Kiste mit der Aufschrift …)
 folkparker|folkpark|Volksparks (Tanz- und Festplätze)
 friluftsmuseet|friluftsmuseum|das Freilichtmuseum
 timmerhusen|timmerhus|die Blockhäuser
@@ -4382,8 +4382,8 @@ dansade|dansa|tanzte (Präteritum)
 lapporten||Lapporten (Bergtor bei Abisko)
 torneträsk||Torneträsk (See bei Abisko)
 jokkmokk||Jokkmokk (Ort in Lappland)
-gifte|gifta|gifte sig = heiratete (gifta sig = heiraten)
-gifter|gifta|gifter sig = heiratet (gifta sig = heiraten)
+gifte|gifta|heiratete (Präteritum); gifte sig = heiratete (gifta sig = heiraten)
+gifter|gifta|heiratet (Präsens); gifter sig = heiratet (gifta sig = heiraten)
 lärarinna||Lehrerin (en-Wort, älter)
 disken|disk|die Theke; auch: der Abwasch
 blåste|blåsa|blies, wehte (Präteritum); det blåste = es war windig
@@ -4439,7 +4439,7 @@ mandeln|mandel|die Mandel
 risgrynsgröten|risgrynsgröt|der Milchreis
 brasor|brasa|Feuer (Plural), Lagerfeuer
 brasan|brasa|das Feuer
-välkomna|välkomna|willkommen heißen; auch: willkommen (Plural)
+välkomna|välkomna|willkommen (Plural: Välkomna! = Willkommen!); auch: willkommen heißen
 körer|kör|Chöre
 studenterna|student|die Abiturienten; die Studenten
 lycklig||glücklich
@@ -4453,6 +4453,9 @@ sorters|sort|Sorten (sju sorters = sieben Sorten)
 kudden|kudde|das Kissen
 säkerhets|säkerhet|för säkerhets skull = sicherheitshalber
 skull||för … skull = um … willen; för säkerhets skull = sicherheitshalber
+dag||Tag (en-Wort); i dag = heute
+natt||Nacht (en-Wort); i natt = heute Nacht, letzte Nacht; mitt i natten = mitten in der Nacht
+händer|hända|passiert, geschieht (Präsens); als Nomen: Hände (Plural von hand)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -4511,7 +4514,7 @@ dimitido|dimitir|zurückgetreten (Partizip)
 discutido|discutir|gestritten; diskutiert (Partizip)
 disponible||verfügbar, lieferbar
 doble||doppelt; el doble = das Doppelte
-documental||Dokumentarfilm; dokumentarisch, Dokumentations-
+documental||Dokumentarfilm; dokumentarisch, Dokumentations-; Centro Documental = Dokumentationszentrum
 dueño||Besitzer, Eigentümer
 emigrarían|emigrar|würden auswandern (Konditional)
 enchufe||Steckdose, Stecker
@@ -4547,7 +4550,7 @@ jubilado|jubilar|in Rente gegangen (Partizip); jubilado = Rentner
 asistido|asistir|teilgenommen (Partizip)
 limita|limitar|begrenzt (Präsens)
 contesta|contestar|antwortet (Präsens)
-acabar||beenden, fertig werden; sigue sin acabar = ist immer noch nicht fertig
+acabar||beenden, fertig werden; acabar de = gerade (getan haben); sigue sin acabar = ist immer noch nicht fertig
 acaso||vielleicht; por si acaso = für alle Fälle
 acompañaros|acompañar|euch begleiten
 afectaría|afectar|würde betreffen, würde treffen (Konditional)
@@ -4580,7 +4583,7 @@ directora|director|Direktorin, Leiterin
 documentos|documento|Unterlagen, Dokumente
 durado|durar|gedauert (Partizip)
 enero||Januar
-enfadado||verärgert, wütend (Spanien; Lateinamerika: enojado)
+enfadado||verärgert, wütend (Spanien, in Lateinamerika: enojado)
 entró|entrar|kam herein, trat ein (Indefinido)
 escucharan|escuchar|(wenn) sie zuhören würden (Imperfecto de subjuntivo)
 esperábamos|esperar|wir erwarteten, warteten (Imperfecto)
@@ -4690,7 +4693,7 @@ cabo|cabo|das Ende, das Kap; llevar a cabo = durchführen
 reforma|reforma|die Reform
 prisa|prisa|die Eile; tener prisa = es eilig haben
 vergüenza|vergüenza|die Scham; dar vergüenza = peinlich sein
-público|público|öffentlich; das Publikum
+público|público|öffentlich; als Nomen: das Publikum (el público)
 paces|paz|der Frieden; hacer las paces = sich versöhnen
 loco|loco|verrückt
 cae|caer|fallen (Präsens, er/sie); caer bien = sympathisch sein
@@ -4780,13 +4783,13 @@ llamarte|llamar|dich anrufen
 ganas||Lust; tener ganas de = Lust haben auf
 embargo||sin embargo = trotzdem, jedoch
 suspendió|suspender|ist durchgefallen; suspender = durchfallen
-tanto||so viel; por lo tanto = deshalb
+tanto||so viel; por lo tanto = deshalb; por tanto = deshalb, also; mientras tanto = inzwischen
 barato||billig
 además||außerdem
 prefiere|preferir|bevorzugt, mag lieber
 contestabas|contestar|du hast geantwortet (Imperfecto)
 sino||sondern (nach Verneinung)
-cuanto||en cuanto = sobald
+cuanto||en cuanto = sobald; cuanto más = je mehr
 iremos|ir|wir werden gehen, fahren
 decisión||Entscheidung
 pregunta||Frage
@@ -4824,8 +4827,8 @@ sentaba|sentarse|setzte mich (Imperfecto)
 planteado|plantearse|überlegt; plantearse algo = über etwas nachdenken
 extranjero||Ausland; en el extranjero = im Ausland
 mensaje||Nachricht; Botschaft (Ansprache)
-obra||Bauarbeiten, Baustelle; auch: Werk
-ni||nicht einmal; ni una noche = keine einzige Nacht
+obra||Werk (Kunstwerk, Buch); Bauarbeiten, Baustelle
+ni||nicht einmal; ni una noche = keine einzige Nacht; ni una vez = kein einziges Mal
 aunque||obwohl, auch wenn
 saldremos|salir|wir werden losgehen; salir de excursión = einen Ausflug machen
 excursión||Ausflug
@@ -4837,15 +4840,15 @@ momento||Moment
 intente|intentar|versuche (Subjuntivo); por mucho que lo intente = so sehr ich es auch versuche
 consigo|conseguir|ich schaffe es; auch: mit sich
 entenderlo|entender|es verstehen
-primera|primero|erste
+primera|primero|erste; por primera vez = zum ersten Mal
 escrita|escribir|geschrieben
 cambiaron|cambiar|tauschten, änderten
 necesitas|necesitar|du brauchst
 dejo|dejar|ich lasse, leihe (dejar)
 sin||ohne
 explicado|explicar|erklärt
-veces|vez|Male; tres veces = dreimal
-sigue|seguir|folgt; macht weiter; sigue sin entenderlo = versteht es immer noch nicht
+veces|vez|Male; tres veces = dreimal; a veces = manchmal
+sigue|seguir|macht weiter, ist immer noch; folgt; sigue siendo = ist immer noch; sigue sin entenderlo = versteht es immer noch nicht
 dejé|dejar|ich ließ (liegen)
 dímelo|decir|sag es mir
 conocerte|conocer|dich kennenlernen
@@ -4853,7 +4856,7 @@ quedan|quedar|bleiben übrig; nos quedan = uns bleiben
 solo||nur; allein (está solo = ist allein)
 solos|solo|allein (Plural)
 vacaciones||Urlaub, Ferien
-pena||Kummer; me da pena = es tut mir leid
+pena||Kummer; Strafe; pena de muerte = Todesstrafe; me da pena = es tut mir leid; vale la pena = es lohnt sich
 tan||so
 firmaría|firmar|würde unterschreiben
 nada||nichts
@@ -4895,8 +4898,8 @@ lesionó|lesionarse|verletzte sich (lesionarse)
 jugando|jugar|spielend, beim Spielen (jugar)
 cambio||Wechsel, Änderung, Wandel; en cambio = dagegen, hingegen; a cambio = dafür, im Gegenzug; auch: ich ändere (cambiar), ich ziehe mich um (cambiarse)
 alegré|alegrarse|ich freute mich (alegrarse)
-aguacate|aguacate|Avocado (Mexiko, Mittelamerika, Spanien u. a.; aus dem Nahuatl)
-guacamole|guacamole|Guacamole (Avocadocreme; aus dem Nahuatl)
+aguacate|aguacate|Avocado (Mexiko, Mittelamerika, Spanien u. a., aus dem Nahuatl)
+guacamole|guacamole|Guacamole (Avocadocreme, aus dem Nahuatl)
 millones|millón|Millionen
 ustedes|ustedes|ihr (Lateinamerika); Sie (Plural)
 estrenar|estrenar|zum ersten Mal benutzen oder tragen; uraufführen (Film, Theaterstück)
@@ -4934,7 +4937,7 @@ duró|durar|dauerte
 horas|hora|Stunden
 menú|menú|Menü; menú del día = Tagesmenü
 vale|vale|okay (Spanien)
-ahorita|ahorita|gleich (Mexiko; auch: irgendwann später)
+ahorita|ahorita|gleich (Mexiko, auch: irgendwann später)
 estreno|estrenar|ich benutze/trage zum ersten Mal
 unos|uno|einige, ein paar
 mates|mate|Mate (Getränk)
@@ -4973,7 +4976,7 @@ así||so; así que = also; ¡así se hace! = so macht man das!
 ayer||gestern
 ayudar||helfen
 ayudarme|ayudar|mir helfen
-año||Jahr
+año||Jahr; el año que viene = nächstes Jahr
 años|año|Jahre
 aún||noch
 balcón||Balkon
@@ -5056,7 +5059,7 @@ es|ser|ist
 escribirte|escribir|dir schreiben
 escribiste|escribir|du schriebst
 escrito|escribir|geschrieben
-eso||das
+eso||das; por eso = deshalb
 españa||Spanien
 español||Spanisch; spanisch; Spanier
 espero|esperar|ich hoffe; ich warte
@@ -5067,7 +5070,7 @@ estamos|estar|wir sind
 estar||sein (Zustand, Ort)
 estoy|estar|ich bin
 estudio||Studie; Studium; Studio (Fernsehen, Radio); Arbeitszimmer; (yo) estudio = ich lerne, studiere (estudiar)
-estudios|estudio|Studium
+estudios|estudio|Studium; Studien; Studios (Fernsehen, Radio)
 estuvo|estar|war (Indefinido)
 está|estar|ist (Zustand, Ort)
 estás|estar|du bist
@@ -5077,9 +5080,9 @@ explicar||erklären
 explico|explicar|ich erkläre
 explicármelo|explicar|es mir erklären
 faltan|faltar|fehlen
-favor||Gefallen; por favor = bitte
+favor||Gefallen; por favor = bitte; a favor = dafür, für; a favor de = für
 fiesta||Party, Fest
-fin||Ende; fin de semana = Wochenende; por fin = endlich
+fin||Ende; fin de semana = Wochenende; por fin = endlich; poner fin a = beenden
 firma||Unterschrift (auch: unterschreibt, unterschreib!, von firmar)
 flores|flor|Blumen
 folleto||Prospekt, Broschüre
@@ -5097,10 +5100,10 @@ gustan|gustar|gefallen
 gustaría|gustar|me gustaría = ich hätte gern
 ha|haber|hat (Hilfsverb)
 habla|hablar|spricht; se habla = man spricht; habla de … = erzähl von … (Imperativ, tú)
-hace|hacer|macht; hace frío = es ist kalt; hace dos semanas = vor zwei Wochen
+hace|hacer|macht; hace frío = es ist kalt; hace viento = es ist windig; hace dos semanas = vor zwei Wochen; hace más de = vor mehr als
 haciendo|hacer|machend
 haciéndolo|hacer|es machend
-hacía|hacer|machte; hacía frío = es war kalt
+hacía|hacer|machte; hacía frío = es war kalt; hacía calor = es war warm; hacía tanto frío = es war so kalt; hacía tanto calor = es war so heiß
 haría|hacer|ich würde machen
 harías|hacer|du würdest machen
 has|haber|hast (Hilfsverb)
@@ -5122,7 +5125,7 @@ interesa|interesar|interessiert
 ir||gehen, fahren
 juan||Juan (Name)
 jugábamos|jugar|wir spielten (Imperfecto)
-junto||junto a = neben, bei; junto al mar = am Meer
+junto||junto a = neben, bei; junto al = neben dem; junto al mar = am Meer
 la||die (Artikel); sie, es (Objekt)
 las||die (Plural); sie (Objekt)
 le||ihm, ihr (Objekt)
@@ -5141,7 +5144,7 @@ llamo|llamar|ich rufe an; me llamo = ich heiße
 llamó|llamar|rief an
 llaves|llave|Schlüssel
 llegues|llegar|(wenn) du ankommst (Subjuntivo)
-lleva|llevar|bringt, nimmt mit; lleva tres días aquí = ist seit drei Tagen hier
+lleva|llevar|trägt, bringt, nimmt mit; lleva tres días aquí = ist seit drei Tagen hier; lleva años = seit Jahren (lleva años buscando = sucht seit Jahren)
 llevo|llevar|ich trage, bringe; llevo tres años = ich bin seit drei Jahren
 lloviendo|llover|regnend
 llovía|llover|es regnete (Imperfecto)
@@ -5158,12 +5161,12 @@ madre||Mutter
 madrid||Madrid
 mamá||Mama
 mantel||Tischdecke
-mar||das Meer (el mar; la mar sagen Seeleute und Dichter)
+mar||das Meer (el mar, la mar sagen Seeleute und Dichter)
 radio||das Radio (in Spanien la radio, in Lateinamerika oft el radio)
-mañana||morgen; Morgen
+mañana||morgen; Morgen; esta mañana = heute Morgen; por la mañana = morgens; de la mañana = Morgen- (al sol de la mañana = in der Morgensonne)
 mañanas|mañana|todas las mañanas = jeden Morgen
 me||mich, mir
-mejor||besser
+mejor||besser; beste (mi mejor amigo = mein bester Freund)
 menudo||a menudo = oft
 mi||mein, meine
 mis|mi|meine (Plural)
@@ -5179,7 +5182,7 @@ mí||mir, mich (nach Präposition)
 móvil||Handy (Spanien); beweglich, mobil
 música||Musik
 niña||Mädchen
-niño||Kind, Junge
+niño||Kind, Junge; de niño = als Kind
 no||nein; nicht
 nombre||Name
 nos||uns
@@ -5194,7 +5197,7 @@ paella||Paella
 para||für; um zu; para que = damit; auch: hält an (parar: si paramos, para = halten wir, hält er)
 parece|parecer|scheint; qué te parece = was hältst du davon
 parque||Park
-pasado||vergangen; el año pasado = letztes Jahr; hemos pasado = wir haben verbracht (pasar)
+pasado||vergangen; el año pasado = letztes Jahr; hemos pasado = wir haben verbracht (pasar); han pasado = sind vergangen
 paseamos|pasear|wir spazierten
 película||Film
 pensión||Rente
@@ -5223,7 +5226,7 @@ queremos|querer|wir wollen
 quería|querer|ich wollte; ich hätte gern
 quiero|querer|ich will
 quisiera|querer|ich hätte gern (höflich)
-qué||was; wie
+qué||was; wie; por qué = warum
 razón||Grund; tener razón = recht haben
 reciben|recibir|bekommen
 recuerdo|recordar|ich erinnere mich; als Nomen: Erinnerung, Andenken (como recuerdo = als Erinnerung)
@@ -5256,7 +5259,7 @@ sucio||schmutzig
 sueño|soñar|ich träume; Traum; Schlaf, Müdigkeit: tener sueño = müde sein
 sé|saber|ich weiß
 tarda|tardar|braucht (Zeit)
-tarde||spät; Nachmittag
+tarde||spät; Nachmittag; más tarde = später; de la tarde = nachmittags, abends; esta tarde = heute Nachmittag, heute Abend; por la tarde = nachmittags
 te||dich, dir
 teléfono||Telefon
 temprano||früh
@@ -5265,13 +5268,13 @@ tengas|tener|(dass) du hast (Subjuntivo)
 tengo|tener|ich habe
 terminé|terminar|ich beendete
 ti||dich, dir (nach Präposition)
-tiempo||Zeit; Wetter
-tiene|tener|hat
+tiempo||Zeit; Wetter; a tiempo = rechtzeitig
+tiene|tener|hat; nos tiene amarrados = hält uns fest (im Hafen)
 tienes|tener|du hast
 todas|todo|alle
 todavía||noch
-todo||alles; ganz (todo el día = den ganzen Tag)
-toda|todo|ganz (toda la noche = die ganze Nacht)
+todo||alles; ganz; todo el = der ganze; todo el día = den ganzen Tag; todo el mundo = alle, jeder
+toda|todo|ganz; toda la = die ganze; toda la noche = die ganze Nacht
 todos|todo|alle
 trabajado|trabajar|gearbeitet
 trabajar||arbeiten
@@ -5294,9 +5297,9 @@ vengas|venir|(dass) du kommst (Subjuntivo)
 venido|venir|gekommen
 veo|ver|ich sehe
 ver||sehen
-verdad||Wahrheit
+verdad||Wahrheit; de verdad = echt, wirklich
 verla|ver|sie sehen
-vez||Mal; alguna vez = schon einmal
+vez||Mal; alguna vez = schon einmal; cada vez más = immer mehr; a la vez = gleichzeitig
 viajamos|viajar|wir reisten
 viajaría|viajar|ich würde reisen
 viaje||Reise
@@ -5354,8 +5357,8 @@ llegar||ankommen
 mando|mandar|ich schicke
 necesito|necesitar|ich brauche
 niños|niño|Kinder
-noche||Nacht, Abend
-este||dieser; als Nomen: der Osten (el este; viento del este = Ostwind)
+noche||Nacht, Abend; por la noche = nachts, abends; de noche = nachts; de la noche = abends, nachts
+este||dieser; als Nomen: der Osten; el este = der Osten; del este = des Ostens; viento del este = Ostwind
 estas|este|diese (Plural)
 valencia||Valencia
 bilbao||Bilbao
@@ -5370,12 +5373,12 @@ procesiones|procesión|Prozessionen
 rosa||Rose; rosa
 batalla||Schlacht
 tomates|tomate|Tomaten
-día||Tag
+día||Tag; de día = tagsüber
 muertos|muerto|Tote
 feliz||glücklich, froh
 navidad||Weihnachten
 nuevo||neu; Año Nuevo = Neujahr; de nuevo = wieder
-menos||weniger; bei Uhrzeiten: vor (las ocho menos cuarto = 7:45)
+menos||weniger; más o menos = ungefähr; por lo menos = mindestens; al menos = mindestens; bei Uhrzeiten: vor (las ocho menos cuarto = 7:45)
 cuarto||Viertel; Zimmer
 cuesta|costar|kostet; cuesta creer = es ist kaum zu glauben; la cuesta = der Hang, die Steigung
 paciencia||Geduld
@@ -5400,7 +5403,7 @@ cola||Warteschlange; hacer cola = anstehen
 constipada|constipado|erkältet
 constipado||erkältet
 control||Kontrolle; control remoto = Fernbedienung
-delante||delante de = vor
+delante||vorn, davor; delante de = vor; delante del = vor dem; poner delante = vorlegen, hinlegen
 dirías|decir|du würdest sagen
 disfrazar|disfrazarse|disfrazarse = sich verkleiden
 distancia||Entfernung; mando a distancia = Fernbedienung
@@ -5422,7 +5425,7 @@ leído|leer|gelesen
 lloviera|llover|(wenn es) regnen würde
 lloviese|llover|(wenn es) regnen würde
 maestro||Lehrer (vor allem Grundschule)
-miedo||Angst; tener miedo a/de = Angst haben vor
+miedo||Angst; tener miedo a/de = Angst haben vor; dar miedo = Angst machen
 mudé|mudarse|me mudé = ich bin umgezogen
 necesita|necesitar|braucht
 noticias|noticia|Nachrichten
@@ -5534,7 +5537,7 @@ intérprete|intérprete|Dolmetscher, Dolmetscherin
 naciones|nación|Nationen
 unidas|unido|vereint (weiblich, Plural); Naciones Unidas = Vereinte Nationen
 factura|factura|Rechnung
-pasa|pasar|fährt durch, geht vorbei; passiert
+pasa|pasar|passiert; geht vorbei, fährt durch; pasa la noche = verbringt die Nacht; ¿qué pasa? = was ist los?
 zaragoza|Zaragoza|Saragossa (Stadt in Spanien)
 cuándo|cuándo|wann
 traducción|traducción|Übersetzung
@@ -5595,7 +5598,7 @@ pregunto|preguntarse|ich frage (mich)
 ten|tener|hab (Imperativ); ten cuidado = pass auf
 cuidado|cuidado|Vorsicht, Sorgfalt
 resfriarte|resfriarse|dich erkälten
-pasar|pasar|vorbeigehen, verbringen; hacerse pasar por = sich ausgeben als
+pasar|pasar|vorbeigehen, verbringen, passieren; hacerse pasar por = sich ausgeben als; pasar la mano por = mit der Hand streichen über; le pasó algo = ihm ist etwas passiert
 acostumbrado|acostumbrarse|gewöhnt (Partizip)
 orgulloso|orgulloso|stolz
 acordé|acordarse|ich erinnerte mich (Indefinido)
@@ -5603,14 +5606,14 @@ rato|rato|Weile
 insiste|insistir|besteht darauf
 época|época|Zeit, Epoche
 consta|constar|besteht (aus); constar de = bestehen aus
-plantas|planta|Stockwerke; Pflanzen
+plantas|planta|Pflanzen; Stockwerke
 contar|contar|zählen, erzählen; contar con = sich verlassen auf
-propio|propio|eigen; el propio Armada = Armada selbst
+propio|propio|eigen; selbst (el propio = selbst); el propio Armada = Armada selbst
 supermercado|supermercado|Supermarkt
 enteré|enterarse|ich erfuhr (Indefinido)
 amigo|amigo|Freund
 cuida|cuidar|kümmert sich um, pflegt
-siguen|seguir|sind noch, bleiben; folgen
+siguen|seguir|sind noch, bleiben; folgen, verfolgen
 cajas|caja|Kisten, Kartons
 construcción|construcción|Bau, Konstruktion
 costó|costar|kostete (Indefinido)
@@ -5637,10 +5640,10 @@ carpeta|carpeta|Mappe
 azul|azul|blau
 escritorio|escritorio|Schreibtisch
 estantería|estantería|Regal
-lado|lado|Seite; al lado de = neben
+lado|lado|Seite; al lado = nebenan; al lado de = neben; al otro lado = auf der anderen Seite
 terminas|terminar|du beendest, du bist fertig
 estudiando|estudiar|lernend, studierend (Gerundium)
-suelo|soler|ich pflege zu, gewöhnlich (soler + Infinitiv); el suelo = der Boden
+suelo|soler|der Boden (el suelo); auch: ich pflege zu (soler + Infinitiv); al suelo = auf den Boden
 suele|soler|pflegt zu, gewöhnlich (soler + Infinitiv)
 solemos|soler|wir pflegen zu, gewöhnlich (soler + Infinitiv)
 solía|soler|pflegte zu, früher gewöhnlich (Imperfecto)
@@ -5652,7 +5655,7 @@ contrato|contrato|Vertrag
 varios|varios|mehrere
 parar|parar|aufhören, anhalten; sin parar = ununterbrochen
 pelea|pelea|Streit
-dejaron|dejar|hörten auf (dejar de); ließen
+dejaron|dejar|ließen; dejaron de = hörten auf
 hablarse|hablarse|miteinander sprechen
 acabó|acabar|endete; acabó cediendo = gab am Ende nach
 acabé|acabar|ich beendete; acabé aceptando = am Ende nahm ich an
@@ -5711,7 +5714,7 @@ pudierais|poder|ihr könntet (Imperfecto de subjuntivo)
 diera|dar|gäbe (Imperfecto de subjuntivo); se diera cuenta = bemerkte
 buscábamos|buscar|wir suchten (Imperfecto)
 estuviera|estar|wäre, läge (Imperfecto de subjuntivo)
-cerca|cerca|nah; cerca de = in der Nähe von
+cerca|cerca|nah; cerca de = in der Nähe von; de cerca = aus der Nähe
 polvo|polvo|Staub; estar hecho polvo = fix und fertig sein
 ojo|ojo|Auge
 pan|pan|Brot; ser pan comido = ein Kinderspiel sein
@@ -5813,7 +5816,7 @@ sugiere|sugerir|nahelegen, andeuten (Präsens)
 sugerir||nahelegen, vorschlagen
 campo||Land (im Gegensatz zur Stadt); Feld; Fachgebiet
 quedado|quedar|bleiben (Partizip); quedarse vacío = leer werden
-quedarse||bleiben; quedarse vacío = leer werden
+quedarse||bleiben; quedarse con = behalten; quedarse vacío = leer werden
 vacío||leer
 sí||ja; sich (nach Präposition); por sí solo = von selbst
 dejando|dejar|lassen, zurücklassen (Gerundio); dejar atrás = hinter sich lassen
@@ -5833,7 +5836,7 @@ mantenga|mantener|halten (Subjuntivo); mantenerse = sich halten
 mantener||halten, aufrechterhalten
 mantenerse||sich halten, erhalten bleiben
 dependerá|depender|abhängen (Futur)
-sobre||über, auf; sobre todo = vor allem; als Nomen: der Briefumschlag (el sobre)
+sobre||über, auf; sobre todo = vor allem; als Nomen: der Briefumschlag (un sobre = ein Briefumschlag)
 fibra||Faser; fibra óptica = Glasfaser
 óptico||optisch; fibra óptica = Glasfaser
 escuela||Schule
@@ -5856,7 +5859,7 @@ transmitirlas|transmitir|sie weitergeben (Infinitiv mit Pronomen)
 transmitir||weitergeben, übertragen
 enseñan|enseñar|unterrichten, lehren (Präsens)
 enseñar||lehren, beibringen, zeigen; unterrichten
-santiago||Santiago (Vorname; Santiago de Compostela); Jakobus
+santiago||Santiago (Vorname, Santiago de Compostela); Jakobus
 habitual||üblich
 carteles|cartel|Schilder, Plakate
 cartel||Schild, Plakat
@@ -5876,7 +5879,7 @@ alguno||irgendein; algunos = einige
 minutos|minuto|Minuten
 minuto||Minute
 suficiente||genug, ausreichend
-despertarte|despertarse|aufwachen (du; Infinitiv mit Pronomen)
+despertarte|despertarse|aufwachen (du, Infinitiv mit Pronomen)
 despertarse||aufwachen
 castells|castell|Menschentürme (katalanisch, Plural)
 castell||Menschenturm (katalanisch: Burg)
@@ -5906,7 +5909,7 @@ hombros|hombro|Schultern
 hombro||Schulter
 ligero||leicht
 arriba||oben; arriba del todo = ganz oben; ¡arriba! = auf geht's, raus aus den Federn!
-casco||Helm; Rumpf (eines Schiffs); casco antiguo = Altstadt
+casco||Helm; casco antiguo = Altstadt; Rumpf (eines Schiffs)
 saludar||grüßen
 tradición||Tradition
 doscientos||zweihundert
@@ -5978,7 +5981,7 @@ nacional||national; parque nacional = Nationalpark
 zonas|zona|Zonen, Gebiete
 zona||Gebiet, Zone
 visitar||besuchen
-guía||Führer, Fremdenführer; Reiseführer (Buch)
+guía||Führer, Fremdenführer; Reiseführer (Buch); perro guía = Blindenhund
 machu||Machu Picchu (Inkastadt in Peru)
 picchu||Machu Picchu (Inkastadt in Peru)
 inca||Inka; inkaisch
@@ -5988,7 +5991,7 @@ montañas|montaña|Berge
 montaña||Berg, Gebirge
 cuatrocientos||vierhundert
 metros|metro|Meter (Plural)
-metro||Meter; U-Bahn
+metro||Meter; U-Bahn (el metro); billete de metro = U-Bahn-Fahrschein
 altura||Höhe
 incas|inca|Inka (Plural)
 construyeron|construir|bauen (Indefinido)
@@ -6026,13 +6029,13 @@ preparar||vorbereiten, zubereiten
 ofrenda||Opfergabe, Gabentisch
 especie||Art; una especie de = eine Art
 altar||Altar
-velas|vela|Segel; Kerzen
-vela||Segel; Kerze
+velas|vela|Kerzen; Segel
+vela||Kerze; Segel
 cempasúchil||Studentenblume, Totenblume (Mexiko)
 también||auch
 favorito||Lieblings-
 dulce||süß; Süßigkeit
-pasan|pasar|verbringen; vorbeigehen (Präsens)
+pasan|pasar|vergehen (pasan los años = die Jahre vergehen); verbringen; gehen vorbei (Präsens)
 cementerio||Friedhof
 limpian|limpiar|putzen, reinigen (Präsens)
 limpiar||putzen, reinigen
@@ -6100,11 +6103,11 @@ adelantaron|adelantar|vorstellen (Uhr), vorziehen (Indefinido)
 adelantar||vorstellen (Uhr), vorziehen; überholen
 tampoco||auch nicht
 canarias||die Kanaren
-detrás||hinten; por detrás = zurück, hinterher
+detrás||hinten, hinterher; detrás de = hinter; por detrás = zurück, hinterher
 ahí||da, dort
 frase||Satz
 consecuencia||Folge
-pleno||voll; en pleno verano = mitten im Sommer
+pleno||voll; en pleno = mitten in; en pleno verano = mitten im Sommer
 expertos|experto|Experten
 experto||Experte
 relacionan|relacionar|in Verbindung bringen (Präsens)
@@ -6181,7 +6184,7 @@ desaparecido||verschwunden; Verschwundener
 octubre||Oktober
 gobierno||Regierung
 pedro||Pedro (Vorname)
-sánchez||Sánchez (Nachname; Pedro Sánchez, spanischer Ministerpräsident seit 2018)
+sánchez||Sánchez (Nachname: Pedro Sánchez, spanischer Ministerpräsident seit 2018)
 exhumó|exhumar|exhumieren (Indefinido)
 exhumar||exhumieren
 trasladó|trasladar|überführen, verlegen (Indefinido)
@@ -6221,9 +6224,9 @@ derecho||Recht; Rechtswissenschaft
 menor||kleiner, geringer; el Mar Menor = Lagune in Murcia
 murcia||Murcia (Region im Südosten Spaniens)
 salado||salzig
-estrecho||eng, schmal; als Nomen: die Meerenge (el Estrecho = die Straße von Gibraltar)
+estrecho||eng, schmal; als Nomen: die Meerenge; el Estrecho = die Straße von Gibraltar; pasar el Estrecho = die Meerenge durchfahren
 arena||Sand
-manga||Ärmel; La Manga = Nehrung am Mar Menor
+manga||Ärmel; en manga corta = kurzärmelig; La Manga = Nehrung am Mar Menor
 separa|separar|trennen (Präsens)
 separar||trennen
 mediterráneo||Mittelmeer; mediterran
@@ -6240,7 +6243,7 @@ cartagena||Cartagena (Stadt in Murcia)
 alimentaban|alimentar|ernähren, nähren (Imperfecto)
 alimentar||ernähren, nähren
 dejaban|dejar|lassen (Imperfecto)
-fondo||Grund, Boden; al fondo = hinten, im Hintergrund; mar de fondo = Dünung
+fondo||Grund, Boden; al fondo = hinten, im Hintergrund; en el fondo de = ganz hinten in; en el fondo = im Grunde; mar de fondo = Dünung; Bestand (eines Archivs)
 oxígeno||Sauerstoff
 verde||grün
 turbio||trüb
@@ -6305,9 +6308,9 @@ organización||Organisation
 ciego||blind; Blinder
 lotería||Lotterie
 diciembre||Dezember
-santo||heilig; Santa Lucía = die heilige Lucia
+santo||heilig; Santa Lucía = die heilige Lucia; Jueves Santo = Gründonnerstag; Semana Santa = Karwoche
 lucía||Lucía, Lucia (Vorname)
-patrona|patrón|Skipperin, Kapitänin eines kleinen Schiffs (patrona de barco); auch: Chefin, Arbeitgeberin; Schutzheilige (patrona de los ciegos)
+patrona|patrón|Chefin, Arbeitgeberin; Schutzheilige (patrona de los ciegos = Schutzheilige der Blinden); Skipperin, Kapitänin eines kleinen Schiffs (patrona de barco = Skipperin)
 rechazó|rechazar|ablehnen (Indefinido)
 rechazar||ablehnen
 prefirió|preferir|vorziehen (Indefinido)
@@ -6453,7 +6456,7 @@ señalan|señalar|hinweisen, darauf hinweisen (Präsens)
 señalar||hinweisen, zeigen
 consumo||Konsum, Verbrauch
 bajado|bajar|sinken, senken (Partizip)
-bajar||hinuntergehen, hinunterlassen, sinken; senken
+bajar||hinuntergehen, hinunterlassen, sinken; senken; bajar del barco = von Bord gehen; bajar el volumen = leiser stellen
 legal||legal
 quitado|quitar|wegnehmen (Partizip)
 clientes|cliente|Kunden
@@ -6468,7 +6471,7 @@ evo||Evo (Vorname)
 morales||Morales (Evo Morales, Präsident Boliviens 2006–2019); moralisch (Plural)
 presidente||Präsident
 reconoce|reconocer|anerkennen (Präsens)
-reconocer||anerkennen; wiedererkennen
+reconocer||erkennen, wiedererkennen; anerkennen
 conviven|convivir|zusammenleben (Präsens)
 convivir||zusammenleben
 artículo||Artikel
@@ -6501,8 +6504,8 @@ oriente||Osten
 dominando|dominar|vorherrschen, beherrschen (Gerundio)
 dominar||beherrschen, vorherrschen
 medios|medio|Medien; Mittel
-medio||Mitte; Mittel; halb; medios = Medien
-contra||gegen
+medio||halb; Mitte; Mittel; y medio = einhalb (metro y medio = anderthalb Meter); medios = Medien
+contra||gegen; en contra = dagegen
 turístico||touristisch; piso turístico = Ferienwohnung
 alojan|alojar|unterbringen (Präsens); alojarse = übernachten
 alojar||unterbringen
@@ -6592,13 +6595,13 @@ viral||viral
 catástrofe||Katastrophe
 resultó|resultar|sich erweisen als (Indefinido)
 resultar||sich erweisen als, ergeben
-golpe||Schlag; golpe de Estado = Staatsstreich, Putsch; golpe de suerte = Glücksfall
-suerte||Glück
+golpe||Schlag; Putsch; golpe de Estado = Staatsstreich, Putsch; golpe militar = Militärputsch; golpe de suerte = Glücksfall
+suerte||Glück; dar mala suerte = Unglück bringen
 curiosos|curioso|Neugierige
 curioso||neugierig; Neugieriger
 cobra|cobrar|kassieren, verlangen (Präsens); cobrar entrada = Eintritt verlangen
 cobrar||kassieren, verlangen
-entrada||Eintrittskarte, Eintritt; Eingang
+entrada||Eingang, Eintritt; Eintrittskarte
 interpretación||Interpretation; centro de interpretación = Besucherzentrum
 estrenó|estrenar|uraufführen (Indefinido); estrenarse = uraufgeführt werden
 ópera||Oper
@@ -6959,7 +6962,7 @@ guardar||aufbewahren
 biblioteca||Bibliothek
 palacio||Palast; Palacio Real = Königspalast
 placa||Gedenktafel; Platte
-mismo||gleich, selbst
+mismo||gleich, selbst; lo mismo = dasselbe
 edificio||Gebäude
 museo||Museum
 dedicado||gewidmet
@@ -6980,7 +6983,7 @@ hoja||Blatt
 seco||trocken
 molido||gemahlen
 originario||stammend, ursprünglich; originario de = stammend aus
-cuenca||Becken (Fluss), Einzugsgebiet
+cuenca||Becken (Fluss), Einzugsgebiet; Cuenca = Stadt und Provinz in Kastilien-La Mancha
 paraná||Paraná (Fluss in Südamerika)
 paraguay||Paraguay
 guaraníes|guaraní|Guaraní (Plural): indigenes Volk
@@ -7010,7 +7013,7 @@ uruguayo||uruguayisch; Uruguayer
 consumen|consumir|konsumieren (Präsens)
 kilos|kilo|Kilo (Plural)
 kilo||Kilo
-frente||Front; Stirn; frente a = gegenüber, im Vergleich zu
+frente||Front; Stirn; frente a = gegenüber, im Vergleich zu; frente al = gegenüber (dem)
 tereré||Tereré: kalt aufgegossener Mate (Paraguay)
 quedar||bleiben; übrig bleiben; sich verabreden
 dejar||lassen; verlassen; dejar de = aufhören zu; dejar un hábito = eine Gewohnheit ablegen
@@ -7050,8 +7053,8 @@ domingo||Sonntag
 caer||fallen
 caerse||hinfallen; ausfallen (Zahn)
 echar||werfen; gießen (Wasser)
-subir||hochgehen, steigen, hinaufbringen; erhöhen
-llamar||anrufen; rufen, nennen
+subir||hochgehen, steigen, hinaufbringen; erhöhen; subir el volumen = lauter stellen
+llamar||anrufen, rufen, nennen; se llama = heißt
 llamarse||heißen
 acento||Akzent, Betonung
 aceptar||annehmen, akzeptieren
@@ -7391,7 +7394,7 @@ vuestro||euer; el vuestro = eurer
 vídeo||Video
 zorro||Fuchs
 águila||Adler
-acostamos|acostarse|gingen ins Bett (Indefinido; auch Präsens)
+acostamos|acostarse|gingen ins Bett (Indefinido, auch Präsens)
 acostarse||ins Bett gehen
 anunciado|anunciar|angekündigt
 aumento||Erhöhung, Anstieg; aumento de sueldo = Gehaltserhöhung
@@ -7414,7 +7417,7 @@ sueldo||Gehalt, Lohn
 volado|volar|geflogen
 volar||fliegen
 salido|salir|hinausgegangen (Partizip); ha salido el sol = die Sonne ist herausgekommen
-empatamos|empatar|spielten unentschieden (Indefinido; auch Präsens)
+empatamos|empatar|spielten unentschieden (Indefinido, auch Präsens)
 empatar||unentschieden spielen
 cartero||Briefträger, Postbote
 marta||Marta (Name)
@@ -7441,7 +7444,7 @@ habido|haber|gegeben (Partizip von hay); ha habido = es hat gegeben
 metido|meterse|hineingesteckt (Partizip); ¿dónde se habrá metido? = wo er wohl abgeblieben ist?
 niegue|negar|bestreite, leugne (Subjuntivo)
 niega|negar|bestreitet, leugnet (Präsens)
-alemán||Deutsch (Sprache); deutsch
+alemán||Deutsch (Sprache); deutsch; der Deutsche; un alemán = ein Deutscher; era alemán = er war Deutscher; en alemán = auf Deutsch
 cabrá|caber|wird hineinpassen (Futur); Vermutung: passt wohl hinein
 cabrán|caber|werden hineinpassen (Futur)
 grados|grado|Grad
@@ -7860,7 +7863,7 @@ alcohol||Alkohol
 descartar||verwerfen, ausschließen
 carpa||Zelt (Lateinamerika)
 soldado||Soldat
-segovia||Segovia (Nachname; Stadt in Spanien)
+segovia||Segovia (Nachname, Stadt in Spanien)
 darío||Darío (Vorname)
 alcaldesa||Bürgermeisterin
 cerro||Hügel, Berg
@@ -8034,7 +8037,7 @@ celadilla||La Celadilla (Lagune bei Tresjuncos)
 acusar||beschuldigen, anklagen
 osa||Bärin; Osa de la Vega = Dorf in der Provinz Cuenca
 vega||fruchtbare Flussebene; Osa de la Vega = Dorf in der Provinz Cuenca
-león||Löwe; León (Vorname; Stadt in Spanien)
+león||Löwe; León (Vorname, Stadt in Spanien)
 mayoral||Vorarbeiter (auf einem Gut), Oberhirte
 gregorio||Gregorio (Vorname)
 valero||Valero (Nachname)
@@ -8160,7 +8163,7 @@ pirineo||Pyrenäen; el Pirineo = die Pyrenäen
 asunción||Asunción (Vorname)
 guiñote||Guiñote (Kartenspiel, in Aragonien beliebt)
 delito||Straftat, Delikt
-manera||Art, Weise
+manera||Art, Weise; no hay manera de = es ist unmöglich zu
 defensa||Verteidigung
 trescientos||dreihundert
 quinta||fünfte; Jahrgang der Einberufenen (la quinta del biberón)
@@ -8174,7 +8177,7 @@ llamaron|llamar|riefen an; riefen (zum Militär) ein; nannten (Indefinido, ellos
 despacio||langsam
 literal||wörtlich
 literalmente||wörtlich
-patrón||Muster; auch: Chef, Arbeitgeber; Skipper, Kapitän eines kleinen Schiffs (patrón de barco); Schutzheiliger
+patrón||Muster; auch: Chef, Arbeitgeber; Schutzheiliger; Skipper, Kapitän eines kleinen Schiffs (patrón de barco = Skipper)
 expresión||Ausdruck
 ronda||Runde
 señora||Frau, Dame; la señora de al lado = die Frau von nebenan
@@ -8197,7 +8200,7 @@ autora||Autorin
 traducir||übersetzen
 encuesta||Umfrage
 encuestas|encuesta|Umfragen (Plural)
-crié|criar|alte Schreibung von crie (wuchs auf; zog auf)
+crié|criar|alte Schreibung von crie (wuchs auf, zog auf)
 criarse||aufwachsen
 recetar||verschreiben (ein Medikament)
 antibiótico||Antibiotikum
@@ -8287,7 +8290,7 @@ completamente||völlig, vollständig
 totalmente||völlig, total
 escapar||entkommen, fliehen; escaparse de las manos = entgleiten
 escapó|escapar|entkam (Indefinido); se nos escapó de las manos = es entglitt uns
-mano||die Hand (la mano); echar una mano = helfen; irse de las manos = aus dem Ruder laufen
+mano||die Hand (la mano); echar una mano = helfen; dar la mano = die Hand geben; irse de las manos = aus dem Ruder laufen
 gusto||Geschmack, Vergnügen; con gusto = gern
 doctor||Arzt, Doktor
 doctora|doctor|Ärztin, Doktorin
@@ -8315,9 +8318,9 @@ encerrado|encerrar|eingeschlossen (Partizip)
 bitácora||cuaderno de bitácora = Logbuch
 t||T.: Anfangsbuchstabe (hier: Tomás)
 k||K.: Anfangsbuchstabe (hier: Klaus)
-cubierta|cubierto|als Nomen: das Deck (en cubierta = an Deck); auch: bedeckt (weiblich)
-temporal||Sturm, Unwetter (un temporal de levante = ein Oststurm); als Adjektiv: zeitlich, vorübergehend
-levante||der Levante: Ostwind an der spanischen Mittelmeerküste; Osten; auch: hebe (levantar, Subjuntivo)
+cubierta|cubierto|bedeckt (weiblich); als Nomen: das Deck, der Einband; en cubierta = an Deck; a cubierta = an Deck
+temporal||vorübergehend, zeitlich; als Nomen: der Sturm, das Unwetter (temporal de levante = Oststurm)
+levante|levantar|hebe, hebt (Subjuntivo: que se levante = dass er aufsteht); als Nomen: der Levante, Ostwind an der spanischen Mittelmeerküste (temporal de levante = Oststurm)
 amarrados|amarrar|festgemacht, vertäut (Partizip, Plural)
 amarrado|amarrar|festgemacht, vertäut (Partizip)
 avería||Panne, Schaden (una avería del motor = ein Motorschaden)
@@ -8430,7 +8433,7 @@ saetas|saeta|Saetas: Gesänge an die Prozessionsfiguren; Pfeile
 cantadas|cantar|gesungen (Partizip, weiblich Plural)
 cirio||große Kerze (Altarkerze)
 ponerse||sich anziehen, werden; untergehen (ponerse el sol = die Sonne geht unter); ponerse nervioso = nervös werden
-volvió|volver|kam zurück (Indefinido); volvió a ver = sah wieder (volver a + Infinitiv = wieder tun)
+volvió|volver|kam zurück (Indefinido); volvió a ver = sah wieder (volver a + Infinitiv = wieder tun); se volvió = wurde (se volvió verde = wurde grün)
 recoger||abholen, aufsammeln, einsammeln; aufräumen
 callarse||verstummen, still werden, schweigen
 enmudecer||verstummen
@@ -8439,6 +8442,29 @@ agradable||angenehm, nett
 cuidadoso||vorsichtig, sorgfältig
 precavido||vorsichtig, vorausschauend
 velada||Abend (gesellig), Abendveranstaltung
+uno||eins, einer; man (uno se vuelve = man wird); uno por uno = einer nach dem anderen; auch: vereine (unir, Präsens, yo)
+sol||die Sonne (el sol); Puerta del Sol = Platz im Zentrum von Madrid; ponerse el sol = die Sonne geht unter
+puede|poder|kann (Präsens, él, ella, usted); puede ser = kann sein, vielleicht
+sabe|saber|weiß (Präsens, él, ella, usted); nunca se sabe = man weiß nie
+otra|otro|andere (weiblich); otra vez = wieder, noch einmal; una y otra vez = immer wieder
+calle||die Straße (la calle)
+calles|calle|die Straßen
+caras|caro|teuer (weiblich, Plural); als Nomen: Gesichter
+vivienda||Wohnung, Wohnraum
+viviendas|vivienda|Wohnungen
+españoles|español|die Spanier; spanisch (Plural)
+partidos|partido|die Parteien; die Spiele (Sport)
+cuentas|cuenta|Konten; Rechnungen; auch: erzählst, zählst (contar)
+vuelta||Runde; Rückkehr; dar la vuelta al mundo = um die Welt gehen; dar una vuelta = einen Spaziergang machen
+ven|ver|sehen (Präsens, ellos, ellas); auch: komm! (venir, Imperativ)
+trata|tratar|behandelt; se trata de = es geht um
+dar||geben; dar a conocer = bekannt machen
+mapa||die Landkarte (el mapa); poner en el mapa = bekannt machen
+vivir||leben, wohnen
+levanta|levantar|hebt; se levanta = steht auf
+dura|durar|dauert (Präsens); als Adjektiv: hart, schwer (weiblich)
+ve|ver|sieht (Präsens, él, ella, usted); se ve = man sieht; auch: geh! (ir, Imperativ)
+duras|duro|hart, schwer (weiblich, Plural); auch: dauerst (durar)
 `
 };
 
@@ -8606,6 +8632,43 @@ function esCliticWord(k){
     return { l:lemma, de:`${base.de.split(';')[0].trim()} (${kind} + ${cl.join(' + ')})`, gen:true };
   }
   return null;
+}
+// Wendungen im Zusammenhang (seit 24.136.0). Ein Eintrag gilt für jede Stelle der App; was ein Wort neben anderen heißt, steht in den
+// Einträgen als „Wendung = Bedeutung“ (carta náutica = Seekarte bei carta, uppe på vinden = auf dem Dachboden bei vinden). Beim
+// Antippen sucht phraseAt die längste solche Wendung, deren Wörter um das angetippte herum stehen, aus den Einträgen der Wörter
+// rundherum und ihrer Grundformen (cuaderno de bitácora steht bei bitácora, gilt aber auch beim Antippen von cuaderno).
+// Gebeugte Formen zählen (pidió el alta voluntaria passt zu pedir el alta voluntaria), über Satzzeichen hinweg nichts.
+const PHRASE_RX = /([^;:(),=…]+?) = ([^;()]+)/g;
+function phrasesIn(de){
+  const out = []; let m;
+  PHRASE_RX.lastIndex = 0;
+  while ((m = PHRASE_RX.exec(String(de || '')))) { const words = m[1].trim().toLowerCase().split(/\s+/); if (words.length > 1) out.push({ text:m[1].trim(), words, de:m[2].trim() }); }
+  return out;
+}
+// toks: die angezeigten Wörter mit ihren Satzzeichen, i: das angetippte
+function phraseAt(lang, toks, i){
+  const core = toks.map(t => wordCore(String(t)).toLowerCase());
+  if (!core[i]) return null;
+  const memo = new Map(), lem = w => { if (!memo.has(w)) { const e = lookupWord(lang, w); memo.set(w, e && !e.multi && e.l ? String(e.l).toLowerCase() : w); } return memo.get(w); };
+  const same = (t, p) => t === p || lem(t) === p || lem(t) === lem(p);
+  const cut = k => !!wordParts(toks[k]).post || !!wordParts(toks[k + 1] || '').pre;
+  const cands = [];
+  for (let k = Math.max(0, i - 5); k <= Math.min(core.length - 1, i + 5); k++) {
+    const e = core[k] && lookupWord(lang, core[k]); if (!e) continue;
+    const base = e.l && !e.multi ? lookupWord(lang, e.l) : null;
+    [e.de, base && base.de].forEach(de => phrasesIn(de).forEach(p => cands.push(p)));
+  }
+  // Die längste Wendung gewinnt, bei gleicher Länge die mit mehr genau gleichen Wörtern (i morse vor i morgon: morse hat die Grundform morgon)
+  let best = null, bestScore = 0;
+  cands.forEach(p => {
+    const n = p.words.length;
+    for (let s = Math.max(0, i - n + 1); s <= i && s + n <= core.length; s++) {
+      let ok = true, exact = 0;
+      for (let m = 0; m < n && ok; m++) { ok = same(core[s + m], p.words[m]) && (m === n - 1 || !cut(s + m)); if (core[s + m] === p.words[m]) exact++; }
+      if (ok && n * 100 + exact > bestScore) { best = p; bestScore = n * 100 + exact; }
+    }
+  });
+  return best ? { text:best.text, de:best.de } : null;
 }
 function lookupWord(lang, w){
   glossForms();

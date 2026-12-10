@@ -195,3 +195,25 @@ test('Lückentext: aus dem Wikipedia-Fundstück und aus einem Lesetext, „Noch 
   await page.click('[data-a=again]');
   await expect(page.locator('#app')).toContainText('Aus „Regalskeppet Vasa“');
 });
+
+test('Nachschlagen im Lesetext: erst „Hier“ und „Wendung“, dann der Eintrag fürs ganze Wörterbuch', async ({ page }) => {
+  await seed(page, freshDB('sv'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]');
+  await page.click('[data-a=texts]');
+  await page.click('[data-a=textopen][data-id=vasa]');
+  // „Östersjöns kalla vatten“: hier kalt, im Wörterbuch zuerst nennen
+  await page.click('.reader [data-a=lookup][data-w=kalla]');
+  await expect(page.locator('.pop .pophere')).toHaveText(/^Hier kalt/);
+  await expect(page.locator('.pop .pop-sub')).toHaveText('Im Wörterbuch');
+  await expect(page.locator('.pop')).toContainText('nennen');
+  await page.click('.pop [data-a=popclose] >> nth=-1');
+  // „helt enkelt“: die Wendung, auch vom zweiten Wort aus
+  await page.click('.reader [data-a=lookup][data-w=enkelt]');
+  await expect(page.locator('.pop .pophere')).toHaveText('Wendung helt enkelt = einfach, schlicht');
+  await page.click('.pop [data-a=popclose] >> nth=-1');
+  // Ohne Wendung und ohne Bedeutung hier: nur der Eintrag, ohne Zwischentitel
+  await page.click('.reader [data-a=lookup][data-w=krigsskeppet]');
+  await expect(page.locator('.pop .pophere')).toHaveCount(0);
+  await expect(page.locator('.pop .pop-sub')).toHaveCount(0);
+});

@@ -16,7 +16,7 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 
 ## Fahrplan
 
-Die Arbeit geht in die Inhalte, Schwedisch zuerst. Daneben die Punkte der Durchsicht vom 28.11. Beauftragt am 10.12.: zuerst die Punkte der Analyse zur Fehlerquote (erste freie Übersetzung, Leiter je Thema, Reparatur nach falscher Wertung, Ruhen zu schwerer Sätze und Niveau je Sprache mit Vorschlag erledigt). Vorgeschlagen als Nächstes: falsch gewertete Antworten vorab finden (Probe vom 10.12. unten).
+Die Arbeit geht in die Inhalte, Schwedisch zuerst. Daneben die Punkte der Durchsicht vom 28.11. Beauftragt am 10.12.: zuerst die Punkte der Analyse zur Fehlerquote (erste freie Übersetzung, Leiter je Thema, Reparatur nach falscher Wertung, Ruhen zu schwerer Sätze und Niveau je Sprache mit Vorschlag erledigt). Vorgeschlagen als Nächstes: falsch gewertete Antworten vorab finden (Probe vom 10.12. unten). Davor auf deinen Wunsch („Erst Wörterbuch genau“) das Nachschlagen mit Zusammenhang (24.136.0: Wendungen aus den Nachbarwörtern, Bedeutung je Stelle in `data/hier.js`, Durchsicht aller Postkarten, Lesetexte und Reihen). Offen dabei: die Satzbank hat keine Bedeutung je Stelle, dort helfen nur Wendungen und die Reihenfolge im Eintrag; ob das reicht, zeigt die Vorab-Prüfung, die jeden Satz ohnehin liest.
 
 ### Falsch gewertete Antworten vorab finden (Probe vom 10.12.)
 

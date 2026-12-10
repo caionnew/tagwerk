@@ -1353,7 +1353,11 @@ function popupHtml(){
   const e = P.entry;
   let body;
   const exs = examplesFor(P.lang, P.w);
-  if (e) body = `${e.l ? `<p class="popl">Grundform: <b lang="${P.lang}">${esc(e.l)}</b></p>` : ''}<p class="popde">${termify(e.de)}</p>${exs.length ? `<p class="pop-sub">In deinen Sätzen</p><ul class="exl">${exs.map(x => `<li><span lang="${P.lang}" class="exs">${esc(x.target)}</span><span class="exg">${esc(x.de)}</span></li>`).join('')}</ul>` : ''}`;
+  // Erst, was das Wort hier heißt (Wendung, Bedeutung an dieser Stelle), dann der Eintrag für alle Stellen (seit 24.136.0)
+  const ctx = `${P.phrase ? `<p class="pophere"><span class="pophk">Wendung</span> <b lang="${P.lang}">${esc(P.phrase.text)}</b> = ${esc(P.phrase.de)}</p>` : ''}${P.here ? `<p class="pophere"><span class="pophk">Hier</span> ${esc(P.here)}</p>` : ''}`;
+  const entryHtml = e ? `${e.l ? `<p class="popl">Grundform: <b lang="${P.lang}">${esc(e.l)}</b></p>` : ''}<p class="popde">${termify(e.de)}</p>${exs.length ? `<p class="pop-sub">In deinen Sätzen</p><ul class="exl">${exs.map(x => `<li><span lang="${P.lang}" class="exs">${esc(x.target)}</span><span class="exg">${esc(x.de)}</span></li>`).join('')}</ul>` : ''}` : '';
+  if (e) body = ctx ? `${ctx}<p class="pop-sub">Im Wörterbuch</p>${entryHtml}` : entryHtml;
+  else if (ctx) body = `${ctx}<button type="button" class="go" data-a="popweb">Online nachsehen</button>`;
   else if (P.status === 'loading') body = '<p class="popl"><span class="dots">Suche bei Wiktionary</span></p>';
   else if (P.status === 'web') body = P.web.length ? `<ul class="popweb">${P.web.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="src">Aus dem englischen Wiktionary</p>` : '<p class="popl">Auch bei Wiktionary nichts gefunden.</p>';
   else if (P.status === 'error') body = `<p class="popl">${esc(P.err)}</p>`;

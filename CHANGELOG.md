@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.136.0
+**Nachschlagen mit Zusammenhang: Das Fenster zeigt zuerst, was ein Wort an dieser Stelle heißt, und erkennt feste Wendungen an den Nachbarwörtern.** Auf deine Frage vom 10.12., ob das Problem nicht ist, dass die App nur ein Wort ansieht (patrona allein heißt nicht Skipperin). Ja: Ein Eintrag gilt für alle Stellen der App, und welche Bedeutung gemeint ist, steht im Satz.
+- **Wendung:** Steht das Wort in einer festen Wendung aus dem Wörterbuch, steht sie oben: „Wendung: helt enkelt = einfach, schlicht“, auch vom zweiten Wort aus, auch gebeugt (se levanta = steht auf, i natt → mitt i natten), nie über Satzzeichen hinweg. Die längste Wendung gewinnt, bei gleicher Länge die genaue Form vor der gebeugten (sonst wäre „i morse“ zu „i morgon“ geworden). Rund 190 Wendungen neu, jetzt 598 schwedische und 742 spanische.
+- **Hier:** Was eine Wendung nicht erfasst, steht je Postkarte, Lesetext und Teil einer Reihe in `data/hier.js`: patrona auf der Karte aus Tarifa = Skipperin, levante = Ostwind, „Hans Holmér“ = Vorname (hans sonst sein), Cuenca = die Stadt, „vargar river får“ = Schafe, „Östersjöns kalla vatten“ = kalt. 218 Bedeutungen an 100 Orten (30 Postkarten, 70 Lesetexte und Teile). Großgeschrieben gilt nur für das großgeschriebene Wort.
+- **Darunter „Im Wörterbuch“** der Eintrag für alle Stellen wie bisher. Die Lücken im Lesetext nehmen als Hinweis ebenfalls die Bedeutung hier.
+- **Durchsicht:** alle Postkarten, Lesetexte und Reihen beider Sprachen Wort für Wort im Zusammenhang (`tools/wortbedeutung.js`). Einträge, die eine seltene Bedeutung zuerst nannten, nennen jetzt die häufige zuerst: vela = Kerze, casco = Helm, entrada = Eingang, suelo = Boden, medio = halb, än = als, låter = klingt, rätt = richtig, händer = passiert, lag = Gesetz; neu unter anderem ve (sieht, nicht nur „geh!“), dura (dauert), vivir, levanta, duras (hart). Rund 180 Einträge geändert, 60 neu.
+- **Schwedische Anführungszeichen:** ”Det und »Hej» lassen sich jetzt nachschlagen; bis 24.135 gehörte das Zeichen zum Wort.
+- **Tests:** patrona an drei Stellen, Regeln der Wendungen, „Hier“ vor dem Eintrag, jede Zeile in hier.js (Ort und Wort gibt es), Großschreibung, kein Semikolon in Klammern (was nur die erste Bedeutung zeigt, Verbformen und Hinweise, schnitt sonst mitten in der Klammer ab: „Vasa (Kriegsschiff von 1628“; 20 Einträge berichtigt); im Browser das Fenster im Lesetext. Sichtprüfung: `lesen-wort-hier`, `lesen-wendung`.
+- Doku: ARCHITECTURE.md, CONTENT.md, IDEEN.md, CLAUDE.md.
+
 ## 24.135.1
 **Wörterbuch der Postkarten: jedes Wort nachschlagbar und mit der Bedeutung, die die Karte meint. Dazu 33 Alternativen für die spanischen Sätze, die als Nächstes fällig sind.**
 - **Deine Meldung:** „viento helado“ zeigte helado als Speiseeis, „patrona de barco“ als Schutzheilige. Jetzt: helado = Eis; als Adjektiv eisig, eiskalt; patrona = Skipperin, Kapitänin eines kleinen Schiffs, auch Chefin, Schutzheilige.

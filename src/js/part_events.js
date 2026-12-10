@@ -395,7 +395,10 @@ document.addEventListener('click', e => {
       // Für Lesetext-Lücken merken (nur eingebaute Texte, Wikipedia-Fundstücke haben keine feste Kennung)
       if (S.view === 'text' && S.text && S.text.id) rememberLooked(lang, S.text.id, w);
       save();
-      S.pop = { lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '', back:card };
+      // Zusammenhang (seit 24.136.0): die Wörter daneben für Wendungen, die Stelle (Postkarte, Lesetext) für die Bedeutung hier
+      const row = b.parentElement ? [...b.parentElement.children].filter(x => x.dataset && x.dataset.a === 'lookup') : [b], zone = b.closest('[data-here]');
+      S.pop = { lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '', back:card,
+        here:zone ? hereAt(zone.dataset.here, w) : null, phrase:phraseAt(lang, row.map(x => x.textContent), Math.max(0, row.indexOf(b))) };
       renderPopup(); break;
     }
     // Aus dem Wörterbuch zurück zur Postkarte, wenn es von dort geöffnet wurde

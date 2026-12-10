@@ -52,10 +52,11 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 - src/js/generators.js (GENS, darunter Nomen tauschen mit SWAP_ES) und forms.js: erzeugte Übungen, Fehler finden, Umbauen, Uhrzeiten, Genus.
 - src/data/content.js: Satzbank, je Zeile „Deutsch | Ziel | Lücke | Hinweis | Alternativen | Niveau | Erklärung“ (Niveau optional, Erklärung Pflicht). Kombinationen von Alternativen und -se zu -ra erzeugt part_head.js (altsMade), beim ersten Zugriff je Satz.
 - src/data/gloss.js: Wörterbuch. Jedes Wort aus Satzbank (auch Alternativen und erzeugte Fassungen), Generatoren, Lesetexten und Postkarten muss nachschlagbar sein (Test). Verbformen nicht von Hand eintragen, nur die Grundform (Infinitiv mit Bedeutung als Verb): glossForms leitet die Formen ab, Einträge von Hand gehen vor.
+- src/data/hier.js: Bedeutung an dieser Stelle je Postkarte und Lesetext (HERE_RAW, hereAt), für Wörter, deren gemeinte Bedeutung weder die erste des Eintrags ist noch aus einer Wendung im Eintrag folgt (phraseAt in gloss.js); großgeschrieben (Hans = Vorname) gilt nur fürs großgeschriebene Wort; prüfen mit tools/wortbedeutung.js.
 - src/js/verbformen.js: Verbformen beider Sprachen an einer Stelle (esConj, conjugate, svConj, svGroup), für Wörterbuch, Prüfung und Übungsformen.
 - src/data/reihen.js: Reihen, Inhalte in Paketen; Aufbau und Regeln in docs/REIHEN.md (Fakten mit Quellen, „Was ist echt?“, keine erfundenen Zitate).
 - src/data/texte.js: Lesetexte; kultur.js, geo.js: Land & Leute; terms.js: Fachbegriffe; fundstueck.js: Feste, falsche Freunde.
-- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js, tools/gleichwertig.js.
+- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js, tools/gleichwertig.js, tools/wortbedeutung.js.
 
 ## Festgelegte Entscheidungen
 - Ein Tagwerk am Tag ist die Einheit, in einer Sprache, gewählt nach Bedarf. Die andere Sprache steht auf „Heute“ mit Stand und „Tagwerk starten“. Die Serie zählt je Tag, Tagwerke werden je Sprache gezählt.

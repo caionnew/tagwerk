@@ -160,7 +160,7 @@ function postcardHtml(lang, c, g, arrive){
   const P = POST[lang], front = !!(S.postSide && S.postSide[c.id] === 'front'), img = postImgOf(c, g.d), cred = postCredit(img);
   const f = `<div class="pf" aria-hidden="${!front}" data-a="postflip" data-id="${c.id}"><div class="pmat"><img class="pimg" src="${postImg(img, 960)}" data-full="${postImg(img)}" alt="${esc(cred)}" decoding="async"><span class="pnone">${stampArt(c.stamp)}<span>${esc(c.place)}</span></span></div></div>`;
   const b = `<div class="pb" aria-hidden="${front}"><div class="pcorner">${postStampSvg(lang, c)}${postmarkSvg(c.pt || g.at || c.place, g.d)}<span class="pto" lang="${lang}">${esc(P.to)}</span></div>
-    <p class="ptext wordrow" lang="${lang}">${linkWords(postText(c, g.d), lang)}</p><p class="psign" lang="${lang}">${esc(c.sign || P.sign)}</p><p class="pcred">${esc(cred)}</p></div>`;
+    <p class="ptext wordrow" lang="${lang}" data-here="post:${c.id}">${linkWords(postText(c, g.d), lang)}</p><p class="psign" lang="${lang}">${esc(c.sign || P.sign)}</p><p class="pcred">${esc(cred)}</p></div>`;
   return `<div class="pcard${front ? ' flipped' : ''}${arrive ? ' arrive' : ''}" data-id="${c.id}" style="--tilt:${postTilt(c.id)}deg"><div class="pin">${b}${f}</div></div>`;
 }
 // Unter der Karte: umdrehen (vorn umgedreht tippt man auch aufs Bild) und vorlesen; der Satz zum Mitnehmen wie in Land & Leute.
@@ -169,7 +169,7 @@ function postCtlHtml(lang, c, g){
   const owned = (DB.own[lang] || []).some(o => o.target === c.ex[0]), front = !!(S.postSide && S.postSide[c.id] === 'front');
   const add = owned ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="postadd" data-id="${c.id}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`;
   return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen" aria-pressed="${front}">${POST_FLIP}</button>${speakBtn(postText(c, g.d), lang)}</div>
-    <div class="pex"><div class="pex-s"><span class="wordrow" lang="${lang}">${linkWords(c.ex[0], lang)}</span>${speakBtn(c.ex[0], lang)}</div><div class="pex-g"><span class="find-g">${esc(c.ex[1])}</span>${add}</div></div></div>`;
+    <div class="pex"><div class="pex-s"><span class="wordrow" lang="${lang}" data-here="post:${c.id}">${linkWords(c.ex[0], lang)}</span>${speakBtn(c.ex[0], lang)}</div><div class="pex-g"><span class="find-g">${esc(c.ex[1])}</span>${add}</div></div></div>`;
 }
 // Im Blatt nur die Leiste unter der Karte neu zeichnen: Das Blatt bleibt stehen, ohne erneutes Einblenden und mit seiner Scrollposition
 function postCtlRedraw(b){

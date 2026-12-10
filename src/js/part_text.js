@@ -1,7 +1,7 @@
 /* ---------- Satzzeichen und Wortgrenzen ----------
    Eine Stelle für Prüfung, Wörterbuch, Wortkästchen und Anzeige. Beim Vergleichen zählen Satzzeichen nicht; der Doppelpunkt
    nur am Wortende, denn im Schwedischen gehört er ins Wort (tv:n, USA:s). Apostroph und Bindestrich gehören immer zum Wort. */
-const P_OPEN = '¿¡"„“«(';          // vor einem Wort
+const P_OPEN = '¿¡"„“”«»(';        // vor einem Wort (Schwedisch öffnet mit ” oder », seit 24.136.0)
 const P_CLOSE = '.!?,;:"„“”»)…';   // nach einem Wort
 const P_INV = '¿¡';                // spanische Frage und Ausruf am Satzanfang
 const P_STOP = '.!?';              // Satzende

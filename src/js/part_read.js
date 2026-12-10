@@ -130,7 +130,8 @@ function viewText(){
   const heard = T.listened ? list.length : T.si;
   let k = 0;
   const fold = veil && T.quiz && !finished;
-  const article = `<article class="reader${veil ? ' veiled' : ''}${fold ? ' folded' : ''}" lang="${lang}">${T.sents.map(p => `<p>${p.map(s => { const i = k++;
+  const hk = !W && textHereKey(lang, t);
+  const article = `<article class="reader${veil ? ' veiled' : ''}${fold ? ' folded' : ''}" lang="${lang}"${hk ? ` data-here="${hk}"` : ''}>${T.sents.map(p => `<p>${p.map(s => { const i = k++;
     const cls = `rs-s${T.playing && i === T.si ? ' on' : ''}${veiled(i) ? ' veil' : ''}${!veiled(i) && evidence.has(i) ? ' ev' : ''}`;
     return veiled(i) ? `<span class="${cls}" data-a="treveal" data-i="${i}" role="button" aria-label="Satz ${i + 1}: ${T.tapped === i ? 'aufdecken' : 'noch einmal hören'}">${esc(s)}</span>` : `<span class="${cls}" data-i="${i}">${linkWords(s, lang)}</span>`; }).join(' ')}</p>`).join('')}</article>`;
   const hero = `<header class="rhero">

@@ -1399,3 +1399,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .notice.col{ flex-direction:column; align-items:stretch; gap:6px; }
 .notice.col .nbtns{ display:flex; gap:18px; }
 .setl-l{ font-size:var(--fs-4); font-weight:var(--fw-medium); color:var(--ink); margin:0 4px 6px; }
+/* Wörterbuch: was das Wort hier heißt, über dem Eintrag (seit 24.136.0) */
+.pophere{ margin:8px 0 2px; font-size:var(--fs-7); line-height:1.45; }
+.pophk{ display:inline-block; margin-right:6px; padding:1px 7px; border-radius:var(--r-pill); background:var(--accent-soft); color:var(--accent-ink); font-size:var(--fs-2); font-weight:var(--fw-semibold); vertical-align:2px; }

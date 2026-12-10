@@ -660,7 +660,7 @@ const gapNever = (lang, w) => GAP_NEVER[lang].has(w) || /^alte Schreibung/.test(
 const gapToken = t => punctKey(t);
 const gapWordOk = (w, i) => w.length >= 4 && /^[a-zà-ÿ]+$/i.test(w) && (i === 0 || w[0] === w[0].toLowerCase());
 // Ein Wort als mögliche Lücke: Bedeutung, Grundform, ob gebeugtes Verb. own = nachgeschlagen (kommt auch ohne Bedeutung dran).
-function gapInfo(lang, w, i, own, toks){
+function gapInfo(lang, w, i, own, toks, here){
   const prev = i && toks ? gapToken(toks[i - 1]) : '';
   const lw = w.toLowerCase();
   if (gapNever(lang, lw)) return null;
@@ -684,6 +684,8 @@ function gapInfo(lang, w, i, own, toks){
   const ctx = ' ' + (toks || []).map(t => gapToken(t).toLowerCase()).join(' ') + ' ';
   const phrase = (e.de + ';' + base.de).split(';').map(x => x.split('=')).find(p => p.length === 2 && p[0].trim().split(' ').length > 1 && p[0].trim().split(' ').includes(lw) && ctx.includes(' ' + p[0].trim().toLowerCase() + ' '));
   if (phrase) mean = gapMeaning(phrase[1]);
+  // Bedeutung an dieser Stelle des Textes (data/hier.js, seit 24.136.0) geht vor
+  if (here && here[lw]) mean = gapMeaning(here[lw]);
   // Weibliche Form auf die männliche zurückgeführt: bei Adjektiven richtig (famosa → famoso), bei Nomen nicht (partida ≠ partido)
   if (lang === 'es' && !GLOSS.es[lw] && /as?$/.test(lw) && /o$/.test(lemma) && /^[A-ZÄÖÜ]/.test(mean)) return bare;
   // Mit se/me/te davor ist es oft ein anderes Verb (se llama = heißt): Bedeutung nur, wenn das Wörterbuch die rückbezügliche Form kennt
@@ -699,7 +701,7 @@ function gapInfo(lang, w, i, own, toks){
 function textGapData(lang, sentence, title, opts = {}){
   const toks = sentence.split(' '), prefer = opts.prefer || new Set();
   const cand = toks.map((t, i) => ({ w:gapToken(t), i })).filter(x => gapWordOk(x.w, x.i));
-  let pool = cand.map(x => gapInfo(lang, x.w, x.i, prefer.has(x.w.toLowerCase()), toks)).filter(Boolean);
+  let pool = cand.map(x => gapInfo(lang, x.w, x.i, prefer.has(x.w.toLowerCase()), toks, opts.here)).filter(Boolean);
   if (!pool.length && opts.lenient) pool = cand.filter(x => x.w.length >= 5).map(x => { const e = lookupWord(lang, x.w), l = e && !e.multi && e.l; return { w:x.w, i:x.i, own:false, mean:'', lemma:l && l.toLowerCase() !== x.w.toLowerCase() ? l : null, lenient:true }; });
   if (!pool.length) return null;
   const own = pool.filter(x => x.own);
@@ -735,10 +737,10 @@ function genTextGap(lang){
     const ts = readTexts(lang), list = ts.length ? ts : TEXTS[lang];
     const recent = (DB.used && DB.used.genRecent && DB.used.genRecent['textgap_' + lang]) || [];
     const due = lookedDue(lang, ts, recent);
-    if (due.length) { const o = pick(due), d = textGapData(lang, o.s, o.t.label || o.t.title, { prefer:new Set([o.w]), looked:{ k:o.key, w:o.w } }); if (d) return d; }
-    for (let k = 0; k < 30; k++) { const t = pick(list), d = textGapData(lang, pick(gapSentences(t)), t.label || t.title); if (d && (k > 20 || !recent.includes(d.full.toLowerCase()))) return d; }
-    for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title); if (d) return d; }
-    for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title, { lenient:true }); if (d) return d; }
+    if (due.length) { const o = pick(due), d = textGapData(lang, o.s, o.t.label || o.t.title, { prefer:new Set([o.w]), looked:{ k:o.key, w:o.w }, here:hereMap(textHereKey(lang, o.t)) }); if (d) return d; }
+    for (let k = 0; k < 30; k++) { const t = pick(list), d = textGapData(lang, pick(gapSentences(t)), t.label || t.title, { here:hereMap(textHereKey(lang, t)) }); if (d && (k > 20 || !recent.includes(d.full.toLowerCase()))) return d; }
+    for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title, { here:hereMap(textHereKey(lang, t)) }); if (d) return d; }
+    for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title, { lenient:true, here:hereMap(textHereKey(lang, t)) }); if (d) return d; }
     return null;
   };
 }

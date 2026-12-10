@@ -345,6 +345,7 @@ sv spöregna (Gruppe 1): spöregnar, spöregnade, spöregnat
 sv stanna (Gruppe 1): stannar, stannade, stannat; stannad, stannat, stannade; stannas, stannades
 sv starta (Gruppe 1): startar, startade, startat; startad, startat, startade; startas, startades
 sv stava (Gruppe 1): stavar, stavade, stavat; stavad, stavat, stavade; stavas, stavades
+sv sticka (unregelmäßig): sticker, stack, stuckit; stucken, stucket, stuckna; sticks, stacks
 sv stiga (unregelmäßig): stiger, steg, stigit
 sv stjäla (unregelmäßig): stjäl, stal, stulit; stulen, stulet, stulna; stjäls, stals
 sv stoppa (Gruppe 1): stoppar, stoppade, stoppat; stoppad, stoppat, stoppade; stoppas, stoppades
@@ -591,6 +592,7 @@ es cruzar: cruzo cruza cruzamos, crucé cruzó cruzaron, cruce crucemos, cruzar�
 es culpar: culpo culpa culpamos, culpé culpó culparon, culpe culpemos, culparé, culpara, culpado, culpando, culpa culpad
 es cultivar: cultivo cultiva cultivamos, cultivé cultivó cultivaron, cultive cultivemos, cultivaré, cultivara, cultivado, cultivando, cultiva cultivad
 es cumplir: cumplo cumple cumplimos, cumplí cumplió cumplieron, cumpla cumplamos, cumpliré, cumpliera, cumplido, cumpliendo, cumple cumplid
+es currar: curro curra curramos, curré curró curraron, curre curremos, curraré, currara, currado, currando, curra currad
 es dar: doy da damos, di dio dieron, dé demos, daré, diera, dado, dando, da dad
 es deber: debo debe debemos, debí debió debieron, deba debamos, deberé, debiera, debido, debiendo, debe debed
 es decidir: decido decide decidimos, decidí decidió decidieron, decida decidamos, decidiré, decidiera, decidido, decidiendo, decide decidid
@@ -612,6 +614,7 @@ es descansar: descanso descansa descansamos, descansé descansó descansaron, de
 es descartar: descarto descarta descartamos, descarté descartó descartaron, descarte descartemos, descartaré, descartara, descartado, descartando, descarta descartad
 es describir: describo describe describimos, describí describió describieron, describa describamos, describiré, describiera, descrito, describiendo, describe describid
 es descubrir: descubro descubre descubrimos, descubrí descubrió descubrieron, descubra descubramos, descubriré, descubriera, descubierto, descubriendo, descubre descubrid
+es desear: deseo desea deseamos, deseé deseó desearon, desee deseemos, desearé, deseara, deseado, deseando, desea desead
 es despedir: despido despide despedimos, despedí despidió despidieron, despida despidamos, despediré, despidiera, despedido, despidiendo, despide despedid
 es despertarse: despierto despierta despertamos, desperté despertó despertaron, despierte despertemos, despertaré, despertara, despertado, despertando, despierta despertad
 es detener: detengo detiene detenemos, detuve detuvo detuvieron, detenga detengamos, detendré, detuviera, detenido, deteniendo, detened
@@ -698,6 +701,7 @@ es indemnizar: indemnizo indemniza indemnizamos, indemnicé indemnizó indemniza
 es informar: informo informa informamos, informé informó informaron, informe informemos, informaré, informara, informado, informando, informa informad
 es insistir: insisto insiste insistimos, insistí insistió insistieron, insista insistamos, insistiré, insistiera, insistido, insistiendo, insiste insistid
 es instalarse: instalo instala instalamos, instalé instaló instalaron, instale instalemos, instalaré, instalara, instalado, instalando, instala instalad
+es integrarse: integro integra integramos, integré integró integraron, integre integremos, integraré, integrara, integrado, integrando, integra integrad
 es intentar: intento intenta intentamos, intenté intentó intentaron, intente intentemos, intentaré, intentara, intentado, intentando, intenta intentad
 es interrumpir: interrumpo interrumpe interrumpimos, interrumpí interrumpió interrumpieron, interrumpa interrumpamos, interrumpiré, interrumpiera, interrumpido, interrumpiendo, interrumpe interrumpid
 es investigar: investigo investiga investigamos, investigué investigó investigaron, investigue investiguemos, investigaré, investigara, investigado, investigando, investiga investigad
@@ -790,6 +794,7 @@ es presentar: presento presenta presentamos, presenté presentó presentaron, pr
 es presidir: presido preside presidimos, presidí presidió presidieron, presida presidamos, presidiré, presidiera, presidido, presidiendo, preside presidid
 es prestar: presto presta prestamos, presté prestó prestaron, preste prestemos, prestaré, prestara, prestado, prestando, presta prestad
 es pretender: pretendo pretende pretendemos, pretendí pretendió pretendieron, pretenda pretendamos, pretenderé, pretendiera, pretendido, pretendiendo, pretende pretended
+es proceder: procedo procede procedemos, procedí procedió procedieron, proceda procedamos, procederé, procediera, procedido, procediendo, procede proceded
 es procesar: proceso procesa procesamos, procesé procesó procesaron, procese procesemos, procesaré, procesara, procesado, procesando, procesa procesad
 es prometer: prometo promete prometemos, prometí prometió prometieron, prometa prometamos, prometeré, prometiera, prometido, prometiendo, promete prometed
 es proponer: propongo propone proponemos, propuse propuso propusieron, proponga propongamos, propondré, propusiera, propuesto, proponiendo, proponed

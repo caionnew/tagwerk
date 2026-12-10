@@ -26,7 +26,10 @@ test('Nebensatz und Zeitangabe wechseln die Seite', () => {
     // Zeitangabe hinten nach vorn
     ['Se quedó viuda a los treinta años.', 'A los treinta años, se quedó viuda.'],
     ['Mi abuela se puso enferma el invierno pasado.', 'El invierno pasado, mi abuela se puso enferma.'],
-    ['Visité a mi abuela ayer.', 'Ayer visité a mi abuela.']
+    ['Visité a mi abuela ayer.', 'Ayer visité a mi abuela.'],
+    ['Te lo daré mañana.', 'Mañana te lo daré.'],
+    // Komma nur direkt vor dem Nebensatz, davor ein Hauptsatz mit Verb (seit 24.137.2)
+    ['Llegó a ser ministro, aunque venía de una familia humilde.', 'Aunque venía de una familia humilde, llegó a ser ministro.']
   ];
   for (const [s, r] of cases) assert.deepEqual(reorder(s), [r], s);
 });
@@ -37,7 +40,10 @@ test('Nicht umgestellt: indirekte Frage, Hervorhebung, feste Wendungen, Fragen, 
     'Fue entonces cuando lo entendí.', 'Voy al cine de vez en cuando.', 'Habla como si fuera rico.',
     'Sin embargo, no vino nadie.', 'En mi vida me he reído tanto.', 'Antes de que se me olvide, el lunes la oficina estará cerrada.',
     '¿Qué dirías tú si estuvieras en mi lugar?', 'Antes los periódicos se imprimían cada noche, hoy muchos solo existen en internet.',
-    'En el examen de matemáticas me quedé en blanco.', 'Me gusta sobre todo cuando llueve.'
+    'En el examen de matemáticas me quedé en blanco.', 'Me gusta sobre todo cuando llueve.',
+    // vor dem Komma kein Hauptsatz; mañana als Morgen des Tages oder nach einem Infinitiv; ojalá leitet einen Nebensatz ein
+    'De niña, siempre que llovía me sentaba a leer junto a la ventana.', 'Me levanto temprano por la mañana.', 'Lo hago pasado mañana.',
+    'Sería mejor ir mañana.', 'Ojalá no llueva mañana.'
   ].forEach(s => assert.deepEqual(reorder(s), [], s));
 });
 

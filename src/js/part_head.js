@@ -274,10 +274,10 @@ const ES_FRONT_NOT = ['sin embargo', 'por eso', 'por lo tanto', 'por tanto', 'po
 // Satzglieder verbunden mit y, pero, o: Eine Angabe vorn gilt oft nur für das erste (La semana pasada perdí … y esta mañana …)
 const ES_COORD = new Set(['y', 'e', 'pero', 'o', 'u', 'ni', 'sino']);
 // Steht im übrigen Teil ein Nebensatz, gehört die Angabe vielleicht zu ihm (Lucía ha dado la presentación que preparó la semana pasada)
-const ES_EMBED = new Set(['que', 'donde', 'quien', 'quienes', 'cuyo', 'cuya', 'cuyos', 'cuyas', 'cual', 'cuales', 'cuando', 'si', 'porque', 'aunque', 'mientras']);
+const ES_EMBED = new Set(['que', 'donde', 'quien', 'quienes', 'cuyo', 'cuya', 'cuyos', 'cuyas', 'cual', 'cuales', 'cuando', 'si', 'porque', 'aunque', 'mientras', 'ojalá']);
 // Vor dem Nebensatz: gehört mit nach vorn (justo cuando, incluso si); vor antes und después auch poco, mucho (poco después de la boda)
 const ES_SUB_LEAD = new Set(['justo', 'solo', 'sólo', 'incluso', 'aun', 'precisamente']);
-const ES_TIME_LEAD = new Set(['justo', 'poco', 'mucho', 'inmediatamente', 'nada']);
+const ES_TIME_LEAD = new Set(['justo', 'poco', 'mucho', 'inmediatamente']);
 // Davor eine Dauer (poco tiempo después, dos días antes): Wo sie beginnt, ist unsicher, darum keine Umstellung
 const ES_SPAN = new Set(['tiempo', 'rato', 'minutos', 'horas', 'días', 'semanas', 'meses', 'años', 'momento', 'instante']);
 // Zweite Zeitangabe im Rest: Die verschobene käme neben sie (… después de cuarenta años en la empresa la semana pasada)
@@ -286,6 +286,8 @@ const ES_TIME_IN = new Set(['después', 'luego', 'antes', 'tras', 'durante', 'de
 const ES_SI_ASK = new Set(['saber', 'preguntar', 'preguntarse', 'ver', 'decidir', 'comprobar', 'dudar', 'depender', 'importar', 'averiguar',
   'mirar', 'decir', 'recordar', 'acordarse', 'olvidar', 'notar', 'consultar', 'confirmar', 'entender', 'pensar', 'imaginar', 'imaginarse']);
 const ES_SI_NOT = new Set(['como', 'por', 'que', 'claro', 'seguro', 'sí', 'qué']);
+// mañana am Ende nur als „morgen“, nicht „por la mañana“, „pasado mañana“
+const ES_MANANA_NOT = new Set(['la', 'por', 'de', 'esta', 'cada', 'una', 'toda', 'pasado', 'en', 'media']);
 const ES_CUANDO_NOT = new Set(['en', 'de', 'que', 'entonces', 'ahí', 'allí', 'ahora', 'así', 'es', 'fue', 'era', 'será', 'sido', 'hasta', 'desde']);
 // Wort am Anfang des Hauptsatzes nach einer Angabe ohne Komma: Pronomen, Begleiter, Verneinung, Satzadverb oder ein Verb
 const ES_MAIN_START = new Set(['me', 'te', 'se', 'nos', 'os', 'lo', 'la', 'los', 'las', 'le', 'les', 'no', 'ya', 'nunca', 'siempre', 'también',
@@ -343,11 +345,12 @@ function esReorder(s, keepCap){
   };
   const f = frontLen();
   if (f) out.push(join(W.slice(f), W.slice(0, f), false));
-  // Nebensatz oder Zeitangabe hinten → vorn, mit Komma
-  if (!commas.length) {
+  // Nebensatz oder Zeitangabe hinten → vorn, mit Komma. Ein Komma darf nur direkt vor dem Nebensatz stehen (Llegó a ser ministro, aunque …)
+  const sc = commas.length === 1 && starts(commas[0] + 1, ES_SUB) && low.slice(0, commas[0] + 1).some(esFinite) ? commas[0] + 1 : 0;
+  if (!commas.length || sc) {
     let k = -1, lead = null, time = false;
     // Hauptsatz aus einem Wort nur, wenn es ein Verb ist (Leía cuando sonó el teléfono)
-    for (let i = esFinite(low[0]) ? 1 : 2; i < n && k < 0; i++) {
+    for (let i = sc || (esFinite(low[0]) ? 1 : 2); i < n && k < 0 && (!sc || i === sc); i++) {
       const sub = i < n - 1 && starts(i, ES_SUB);
       lead = /^(después|antes)$/.test(low[i]) ? ES_TIME_LEAD : sub ? ES_SUB_LEAD : null;
       time = !sub;
@@ -359,7 +362,8 @@ function esReorder(s, keepCap){
         if (w === 'mientras' && low[i + 1] === 'tanto') continue;
         if (w === 'en' && /^(a|al)$/.test(low[i + 2])) continue;
         k = i;
-      } else if (i === n - 1) { if (/^(ayer|hoy|anoche|anteayer)$/.test(low[i])) k = i; }
+      } else if (sc) continue;
+      else if (i === n - 1) { if (/^(ayer|hoy|anoche|anteayer)$/.test(low[i]) || (low[i] === 'mañana' && !ES_MANANA_NOT.has(low[i - 1]))) k = i; }
       else if (low[i] === 'al' && esInfinitive(low[i + 1])) k = i;
       else if (/^(después|antes)$/.test(low[i]) && /^(de|del)$/.test(low[i + 1]) && n - i <= 6) k = i;
       else if (/^(tras|durante)$/.test(low[i]) && ES_DET.has(low[i + 1]) && n - i <= 5) k = i;
@@ -367,10 +371,12 @@ function esReorder(s, keepCap){
       else if (/^(este|esta|cada)$/.test(low[i]) && ES_TIME_N.has(low[i + 1]) && i + 2 === n) k = i;
       else if (ES_TIME_DET.has(low[i]) && ES_TIME_N.has(low[i + 1]) && /^(pasado|pasada|siguiente|anterior)$/.test(low[i + 2]) && i + 3 === n) k = i;
     }
-    if (k === n - 1 && /^(ayer|hoy|anoche|anteayer)$/.test(low[k]) && n >= 3) { if (!rest(0, k) && !low.slice(0, k).some(x => ES_TIME_IN.has(x))) out.push(join(W.slice(k), W.slice(0, k), false)); }
+    // Zeitangabe nach einem Infinitiv gehört zu ihm (Sería mejor ir mañana): bleibt hinten
+    if (k >= 1 && time && esInfinitive(low[k - 1])) k = -1;
+    if (k === n - 1 && /^(ayer|hoy|anoche|anteayer|mañana)$/.test(low[k]) && n >= 3) { if (!rest(0, k) && !low.slice(0, k).some(x => ES_TIME_IN.has(x))) out.push(join(W.slice(k), W.slice(0, k), false)); }
     else if (k >= 1) {
       if (ES_SPAN.has(low[k - 1])) k = -1;
-      else if (lead && lead.has(low[k - 1]) && k >= 3) k--;
+      else if (lead && !sc && lead.has(low[k - 1]) && k >= 3) k--;
       // sobre todo cuando …, y cuando …: gehört zum Satz davor
       if (k >= 1 && !/^(y|pero|o|que|todo)$/.test(low[k - 1]) && !rest(0, k) && !(time && low.slice(0, k).some(x => ES_TIME_IN.has(x)))) out.push(join(W.slice(k), W.slice(0, k), true));
     }

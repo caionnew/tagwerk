@@ -21,4 +21,6 @@ const punctKey = w => str(w).replace(RX_PUNCT, '');
 const wordCore = w => str(w).replace(RX_EDGE, '');
 // Wort in Zeichen davor, Kern und Zeichen danach (¿Qué → ¿ · Qué, tv:n. → tv:n · .)
 const wordParts = w => { const m = RX_PARTS.exec(str(w)); return { pre:m[1], core:m[2], post:m[3] }; };
-const endsSentence = w => RX_ENDS.test(str(w));
+// Abkürzungen mit Punkt beenden keinen Satz (Vi åker kl. sex.)
+const ABBREV = new Set(['kl.', 't.ex.', 'bl.a.', 'ca.', 'p.g.a.', 'dvs.', 'sr.', 'sra.', 'dr.', 'dra.', 'aprox.']);
+const endsSentence = w => RX_ENDS.test(str(w)) && !ABBREV.has(str(w).toLowerCase());

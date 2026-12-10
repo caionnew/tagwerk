@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.137.2
+**Vorab-Prüfung für alle übrigen geübten Sätze beider Sprachen. 188 Alternativen neu, die Regel für die Wortstellung im Spanischen etwas weiter.**
+- **Spanisch:** die 39 übrigen geübten Sätze und die 10, die gerade ruhen; 165 Fassungen, 86 galten als falsch, 85 davon richtig. Nicht aufgenommen: „¿Alguna vez comiste paella?“ (der Satz übt das Perfecto). Bei Redewendungen nur Fassungen mit einer Redewendung (nicht „costó una fortuna“).
+- **Schwedisch:** die 56 übrigen geübten Sätze, fällig bis Ende Januar; 198 Fassungen, 103 als falsch, 102 davon richtig. Nicht aufgenommen: „Jag kan komma lite senare“ (heißt auch „ich kann später kommen“).
+- **Wortstellung im Spanischen:** Ein Nebensatz hinten nach einem Komma kommt jetzt auch nach vorn („Llegó a ser ministro, aunque venía de una familia humilde.“ auch als „Aunque venía de una familia humilde, llegó a ser ministro.“), wenn vor dem Komma ein Verb steht; ebenso mañana am Satzende („Mañana te lo daré.“). Nicht nach einem Infinitiv („Sería mejor ir mañana“: mañana gehört zu ir) und nicht nach ojalá. „nada“ vor antes de gehört zum Hauptsatz (Fehler gefunden in „Nada antes de leerlo, …“).
+- **Abkürzungen:** kl., t.ex., bl.a. und ähnliche beenden keinen Satz mehr; erzeugte Fassungen schrieben bis jetzt „kl. Nio“.
+- **Erzeugte Fassungen** gelesen (rund 450 neue), 5 mit „nicht:“ ausgeschlossen (men han ändå följer med im Hauptsatz, doppeltes nog).
+- **Wörterbuch:** 28 neue Einträge (currar, montón, receloso, regn, huvudsäte, sticka …).
+- **Tests:** 7 weitere Fälle zur Wortstellung.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.137.1
 **Vorab-Prüfung Schwedisch: alle 84 Sätze, die in den nächsten 14 Tagen frei übersetzt fällig sind. 203 Alternativen neu.**
 - **Verfahren** wie im Spanischen: je Satz nur aus dem Deutschen bis zu sechs natürliche Übersetzungen, zusammen 386, mit derselben Prüfung wie beim Üben gewertet.

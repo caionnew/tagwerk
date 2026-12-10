@@ -1,3 +1,14 @@
+# sv bisats | Jag stannar hemma eftersom jag inte mår bra.
+Jag stannar hemma för att jag inte känner mig bra.
+Jag stannar hemma för att jag inte mår så bra.
+Jag stannar hemma då jag inte känner mig bra.
+Jag stannar hemma då jag inte mår så bra.
+Jag stannar hemma därför att jag inte känner mig bra.
+Jag stannar hemma därför att jag inte mår så bra.
+Eftersom jag inte känner mig bra stannar jag hemma.
+Eftersom jag inte mår så bra stannar jag hemma.
+# sv bisats | Vi tar en promenad om det inte regnar.
+Vi går en promenad ifall det inte regnar.
 # sv bisats | Hon är ledsen eftersom hennes pojkvän inte har ringt henne.
 Hon är ledsen för att hennes pojkvän inte har ringt till henne.
 Hon är ledsen därför att hennes pojkvän inte har ringt till henne.
@@ -48,8 +59,12 @@ Trots att det var länge sedan vi sågs kände jag igen henne med en gång.
 Trots att det var länge sedan vi sågs kände jag igen henne omedelbart.
 Även om vi inte hade setts på länge kände jag igen henne på en gång.
 Trots att det var länge sedan vi sågs kände jag igen henne på en gång.
+# sv bisats | Han påstår att han aldrig har fått mejlet.
+Han hävdar att han aldrig har fått e-postmeddelandet.
 # sv bisats | Jag hade kommit om jag hade vetat att du inte var ensam.
 Jag skulle ha kommit om jag hade vetat att du inte är ensam.
+Jag skulle ha kommit om jag hade vetat att du inte var själv.
+Om jag hade vetat att du inte är ensam hade jag kommit.
 # sv bisats | Det är inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.
 Det är inte konstigt att folk slutar åka tåg när tågen ständigt är försenade.
 Det är inte undra på att folk slutar åka tåg när tågen ständigt är sena.
@@ -73,6 +88,8 @@ Jag fattar inte varför han aldrig har sagt förlåt.
 Jag fattar inte varför han aldrig har ursäktat sig.
 # sv bisats | Det är förvånande att hon inte ens frågade.
 Det är märkligt att hon inte ens har frågat.
+Det är konstigt att hon inte ens har frågat.
+Det förvånar mig att hon inte ens har frågat.
 # sv bisats | Jag undrar om han verkligen har förstått vad det handlar om.
 Jag undrar om han verkligen förstod vad det gäller.
 Jag undrar om han faktiskt har förstått vad det gäller.
@@ -83,11 +100,22 @@ Jag undrar om han faktiskt har fattat vad det handlar om.
 Vi har flyttat eftersom vi inte kunde betala hyran längre.
 Vi har flyttat för att vi inte kunde betala hyran längre.
 Vi flyttade därför att vi inte kunde betala hyran längre.
+Vi flyttade för att vi inte hade råd med hyran längre.
+Vi har flyttat eftersom vi inte hade råd med hyran längre.
+Vi har flyttat för att vi inte hade råd med hyran längre.
+Vi flyttade därför att vi inte hade råd med hyran längre.
 # sv bisats | Det är ett problem som man sällan pratar om.
 Det är ett problem man sällan talar om.
 # sv bisats | Han säger att han egentligen inte har lust, men att han följer med ändå.
 Han säger att han egentligen inte har någon lust, men att han ändå följer med.
+Han säger att han egentligen inte vill, men att han ändå följer med.
 Han säger att han egentligen inte har någon lust, men att han följer med i alla fall.
+Han säger att han egentligen inte har någon lust, men han följer med i alla fall.
+Han säger att han egentligen inte har någon lust, men han följer med ändå.
+Han säger att han egentligen inte vill, men att han följer med i alla fall.
+Han säger att han egentligen inte vill, men han följer med i alla fall.
+Han säger att han egentligen inte har lust, men han följer med i alla fall.
+Han säger att han egentligen inte vill, men han följer med ändå.
 # sv bisats | Jag är glad att vi äntligen har pratat ut.
 Jag är glad över att vi äntligen har pratat ut med varandra.
 Jag är glad över att vi till slut har pratat ut med varandra.
@@ -290,12 +318,27 @@ Chefen låtsades att han inte hade hört kritiken alls.
 En påminnelseavgift tillkommer om du inte betalar räkningen i tid.
 Betalar du inte fakturan i tid får du betala en påminnelseavgift.
 Om du inte betalar räkningen i tid får du betala en påminnelseavgift.
+# sv inversion | På helgen sover jag alltid länge.
+På helgerna sover jag alltid ut.
+# sv inversion | Nu förstår jag det.
+Nu fattar jag.
+Nu begriper jag.
+# sv inversion | Tyvärr kan jag inte komma.
+Jag kan tyvärr inte.
+Dessvärre kan jag inte.
 # sv inversion | Den filmen har jag redan sett.
 Den här filmen har jag sett redan.
 Filmen har jag sett redan.
 Den där filmen har jag sett redan.
+# sv inversion | När jag kommer hem lagar jag mat.
+Jag lagar mat när jag har kommit hem.
+När jag kommer hem så lagar jag middag.
+När jag har kommit hem så lagar jag middag.
+När jag har kommit hem så lagar jag mat.
+När jag har kommit hem lagar jag middag.
 # sv inversion | Vanligtvis dricker jag inte kaffe.
 Normalt dricker jag inget kaffe.
+I vanliga fall dricker jag inget kaffe.
 # sv inversion | Ikväll träffar jag honom inte.
 Ikväll ser jag inte honom.
 # sv inversion | På vintern blir det mörkt tidigt.
@@ -341,6 +384,14 @@ Hade jag vetat om det tidigare skulle jag ha agerat annorlunda.
 Hade jag vetat om det tidigare skulle jag ha handlat annorlunda.
 Hade jag vetat om det förut hade jag gjort annorlunda.
 Hade jag vetat om det tidigare skulle jag ha agerat på ett annat sätt.
+# sv inversion | Först när det blev mörkt märkte vi hur sent det var.
+Inte förrän det blev mörkt insåg vi hur sent det var.
+Inte förrän det mörknade märkte vi hur sent det var.
+# sv inversion | Trots det dåliga vädret kom nästan alla till festen.
+Trots dåligt väder kom nästan alla på festen.
+Trots att vädret var dåligt kom nästan alla på festen.
+# sv inversion | Först efter tre veckor fick vi ett svar.
+Inte förrän efter tre veckor fick vi svar.
 # sv inversion | I efterhand skulle jag ha gjort det annorlunda.
 Så här i efterhand hade jag gjort annorlunda.
 Så här i efterhand hade jag gjort det på ett annat sätt.
@@ -350,6 +401,8 @@ Så här i efterhand skulle jag ha gjort annorlunda.
 # sv inversion | Just det var jag rädd för.
 Precis det har jag befarat.
 Precis det har jag varit rädd för.
+# sv inversion | Utan din hjälp hade jag aldrig klarat det.
+Utan din hjälp skulle jag aldrig ha klarat av det.
 # sv inversion | Helst skulle jag vilja stanna hemma idag.
 Helst av allt skulle jag stanna hemma idag.
 # sv inversion | Ju längre jag tänker på det, desto osäkrare blir jag.
@@ -436,10 +489,15 @@ Inför valet i september talar kandidaterna nästan inte om äldreomsorgen.
 Inför valet i september talar kandidaterna nästan inte om äldrevården.
 Inför valet i september talar kandidaterna knappt om äldrevården.
 Inför valet i september pratar kandidaterna nästan inte om äldrevården.
+# sv tempus | Igår träffade jag en gammal vän.
+Igår stötte jag på en gammal kompis.
+# sv tempus | Jag har aldrig sett filmen.
+Jag har aldrig någonsin sett den filmen.
 # sv tempus | När jag var barn bodde jag i Uppsala.
 Som barn så bodde jag i Uppsala.
 # sv tempus | När jag kom fram hade tåget redan gått.
 När jag kom dit hade tåget redan åkt.
+När jag kom hade tåget redan åkt.
 # sv tempus | Sedan jag flyttade hit har jag aldrig upplevt en så kall vinter.
 Sen jag flyttade hit har jag aldrig varit med om en så kall vinter.
 Sen jag kom hit har jag inte varit med om en så kall vinter.
@@ -591,6 +649,8 @@ Vi hade just ätit när det plötsligt blev strömavbrott.
 Vi hade just ätit när strömmen helt plötsligt gick.
 Vi hade precis ätit klart när det plötsligt blev strömavbrott.
 Vi hade precis ätit klart när strömmen helt plötsligt gick.
+# sv partikel | Jag kommer inte ihåg hans namn.
+Jag kan inte komma ihåg vad han heter.
 # sv partikel | Vi hälsar på min mormor i morgon.
 Vi ska hälsa på min farmor i morgon.
 # sv partikel | Där håller jag inte riktigt med dig.
@@ -694,15 +754,42 @@ Vi var tvungna att skjuta upp resan därför att min dotter hade fått feber.
 Vi fick skjuta upp resan därför att min dotter fick feber.
 # sv partikel | Innan du skickar in ansökan måste du fylla i alla fält.
 Innan du skickar iväg ansökan behöver du fylla i alla fält.
+# sv modal | Jo, det stämmer!
+Jo då, det är sant!
 # sv modal | Jag sa ju det!
 Jag har ju sagt det till dig!
+# sv modal | Hon har nog glömt det.
+Hon har väl glömt bort det.
+Hon har säkert glömt bort det.
+Hon har förmodligen glömt bort det.
+Hon har antagligen glömt bort det.
+Hon har troligen glömt bort det.
+Hon har troligtvis glömt bort det.
+# sv modal | Vi kan väl inte bara gå!
+Vi kan ju inte bara sticka!
 # sv modal | Det kunde du väl ha sagt!
 Det kunde du ju ha berättat!
 # sv modal | Kom nu, vi är sena!
 Kom igen, vi är försenade!
 Kom då, vi är försenade!
+# sv sin | Hon har tappat sin mobil.
+Hon har tappat bort sin mobiltelefon.
+Hon tappade sin telefon.
+Hon tappade sin mobiltelefon.
+# sv sin | Företaget har flyttat sitt huvudkontor till Malmö.
+Firman har flyttat sitt huvudsäte till Malmö.
+Företaget flyttade sitt huvudsäte till Malmö.
+Bolaget har flyttat sitt huvudsäte till Malmö.
+# sv sin | Var och en får bära sitt eget bagage.
+Alla får bära sina egna väskor.
+Var och en måste bära sina egna väskor.
+Alla måste bära sina egna väskor.
 # sv sin | Lena berättade för mig att hennes bror ska flytta till Kanada.
 Lena har berättat för mig att hennes bror flyttar till Kanada.
+Lena berättade att hennes bror flyttar till Kanada.
+Lena sa till mig att hennes bror flyttar till Kanada.
+# sv sin | Föräldrarna har lämnat över sitt hus till sina barn.
+Föräldrarna lämnade över huset till sina barn.
 # sv sin | Läraren bad eleverna att lägga undan sina mobiler.
 Läraren bad eleverna lägga bort sina mobiler.
 # sv sin | Företaget och dess kunder har kommit överens.
@@ -953,6 +1040,12 @@ Elektrikern skulle ha kommit i förrgår, men han har ännu inte hört av sig.
 # sv framtid | Regeringen borde inte skjuta upp pensionsreformen längre.
 Regeringen bör inte vänta längre med pensionsreformen.
 Regeringen bör inte dra ut på pensionsreformen längre.
+# sv passiv | Affären öppnas klockan nio.
+Butiken öppnas kl. nio.
+Butiken öppnas vid nio.
+# sv passiv | Maten serveras klockan sex.
+Middagen serveras vid sex.
+Middagen serveras kl. sex.
 # sv passiv | Lagen antogs efter en lång debatt.
 Lagen blev antagen efter lång debatt.
 Lagen klubbades igenom efter lång debatt.
@@ -1373,6 +1466,8 @@ Ingen kom till skada i olyckan, men bilen är totalförstörd.
 Forskningen la grunden till det moderna vaccinet.
 # sv kollok | Grannarna slog larm när de kände röklukt i trapphuset.
 Grannarna larmade när de kände lukten av rök i trapphuset.
+# sv idiom | Ta det lugnt, vi fixar det.
+Ta det lugnt, vi klarar det nog.
 # sv idiom | Ingen fara, det gör ingenting.
 Det är ingen fara, det gör inget.
 Det är ingen fara, det är lugnt.
@@ -1382,13 +1477,21 @@ Det är inte världens undergång.
 # sv idiom | En lägenhet i innerstaden kostar skjortan.
 En lägenhet i innerstan kostar en förmögenhet.
 En lägenhet i city kostar en förmögenhet.
+En lägenhet i centrum kostar en förmögenhet.
+En lägenhet i stan kostar en förmögenhet.
 # sv idiom | Man ska inte dra alla över en kam.
 Man borde inte dra alla över samma kam.
 # sv idiom | Det är ingen ko på isen, vi har fortfarande tid.
 Ingen ko på isen, vi har tid än.
 Ingen fara, vi har tid än.
 Ingen fara, vi har fortfarande tid.
+Ingen fara, vi har tid kvar.
+Ingen fara, vi har ännu tid.
+Ingen ko på isen, vi har tid kvar.
+Ingen ko på isen, vi har ännu tid.
 Det är ingen fara, vi har tid än.
+Det är ingen fara, vi har tid kvar.
+Det är ingen fara, vi har ännu tid.
 # sv idiom | Runt midnatt spårade festen ur helt och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde efter polisen.
@@ -1489,8 +1592,15 @@ Cuando llegamos, la sala estaba llena.
 ¿Estás segura de que es la dirección correcta?
 ¿Seguro que es la dirección correcta?
 # es serestar | Los resultados serán publicados mañana.
+Mañana los resultados se publicarán.
+Mañana los resultados se publican.
 Se publicarán los resultados mañana.
 Se publican los resultados mañana.
+# es serestar | Este vino está riquísimo, aunque la etiqueta no promete mucho.
+Aunque la etiqueta no promete mucho, este vino está riquísimo.
+Aunque la etiqueta no promete mucho, este vino está buenísimo.
+Aunque la etiqueta no promete mucho, este vino está muy rico.
+Aunque la etiqueta no promete mucho, este vino está muy bueno.
 # es serestar | Mi hermano está de camarero en un hotel mientras busca trabajo de ingeniero.
 Mi hermano trabaja de mesero en un hotel mientras busca trabajo de ingeniero.
 Mientras busca trabajo de ingeniero, mi hermano está de camarero en un hotel.
@@ -1508,6 +1618,9 @@ Vivía en Colonia cuando era pequeño.
 Vivía en Colonia cuando era pequeña.
 Vivía en Colonia cuando era niño.
 Vivía en Colonia cuando era niña.
+Vivía en Colonia de pequeño.
+Vivía en Colonia cuando era chico.
+Vivía en Colonia de niño.
 # es pasado | Estaba leyendo cuando sonó el teléfono.
 Cuando sonó el teléfono, estaba leyendo.
 Cuando sonó el teléfono, leía.
@@ -1543,6 +1656,9 @@ Cada verano íbamos al mar.
 Los niños jugaban en el jardín mientras yo preparaba la cena.
 Los niños jugaban en el jardín mientras preparaba la cena.
 Los niños jugaban en el jardín mientras yo hacía la cena.
+Los niños estaban jugando en el jardín mientras preparaba la cena.
+Los niños jugaban en el jardín mientras yo cocinaba la cena.
+Los niños jugaban en el jardín mientras hacía la cena.
 # es pasado | Cuando por fin encontré las llaves, el tren ya se había ido.
 Cuando al fin encontré las llaves, el tren ya había salido.
 Cuando finalmente encontré las llaves, el tren ya había salido.
@@ -1636,6 +1752,9 @@ Mientras cocinaba, la abuela nos contaba historias sobre la guerra.
 # es pasado | Eran las tres de la madrugada cuando sonó el teléfono.
 Cuando sonó el teléfono, eran las tres de la madrugada.
 Cuando sonó el teléfono, eran las tres de la mañana.
+# es perfecto | Hoy he trabajado mucho.
+He currado mucho hoy.
+He trabajado un montón hoy.
 # es perfecto | Este año todavía no hemos viajado.
 Aún no viajamos este año.
 # es perfecto | Esta mañana he perdido el autobús.
@@ -1692,6 +1811,10 @@ El mes pasado, la renta subió.
 # es perfecto | Nunca he estado en Sudamérica, aunque me encantaría ir.
 Nunca estuve en América del Sur, aunque me encantaría ir.
 Nunca estuve en Sudamérica, a pesar de que me encantaría ir.
+Aunque me encantaría ir, nunca he estado en Sudamérica.
+Aunque me encantaría ir, nunca estuve en Sudamérica.
+Aunque me encantaría ir, nunca he estado en América del Sur.
+Aunque me encantaría ir, nunca estuve en América del Sur.
 # es perfecto | Hace un momento ha dimitido el alcalde, según la radio.
 El alcalde ha dimitido hace un momento según la radio.
 El alcalde dimitió hace un momento según la radio.
@@ -2050,6 +2173,12 @@ Debe estar enfermo, ya que no ha venido.
 Debe estar enfermo, puesto que no ha venido.
 Estará enfermo, ya que no ha venido.
 Estará enfermo, puesto que no ha venido.
+Ya que no ha venido, debe de estar enfermo.
+Puesto que no ha venido, debe de estar enfermo.
+Ya que no ha venido, debe estar enfermo.
+Puesto que no ha venido, debe estar enfermo.
+Ya que no ha venido, estará enfermo.
+Puesto que no ha venido, estará enfermo.
 # es perifrasis | Tuve que volver a hacer el examen.
 He tenido que repetir el examen.
 He tenido que hacer otra vez el examen.
@@ -2076,8 +2205,15 @@ La escritora terminó aceptando la oferta de la editorial tras dudarlo mucho.
 # es perifrasis | Sigue sin recibir respuesta del ayuntamiento, aunque reclamó hace dos meses.
 Todavía no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
 Aún no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
+Aunque reclamó hace dos meses, sigue sin recibir respuesta del ayuntamiento.
+Aunque reclamó hace dos meses, todavía no ha recibido respuesta del ayuntamiento.
+Aunque reclamó hace dos meses, aún no ha recibido respuesta del ayuntamiento.
 # es perifrasis | Cuando llegó la policía, los ladrones estaban vaciando la caja fuerte.
 Los ladrones estaban vaciando la caja fuerte cuando llegó la policía.
+# es porpara | Estudio español para trabajar en México.
+Aprendo español para poder trabajar en México.
+Estoy aprendiendo español para poder trabajar en México.
+Estoy estudiando español para poder trabajar en México.
 # es porpara | Compré el móvil por 200 euros.
 He comprado el celular por 200 euros.
 # es porpara | El informe tiene que estar listo para el viernes.
@@ -2149,6 +2285,8 @@ Mandaron los documentos por mensajero para que llegasen a tiempo.
 Enviaron los documentos por mensajero para que llegasen a tiempo.
 # es porpara | Al final la obra nos salió por el doble del presupuesto.
 La obra nos salió por el doble del presupuesto al final.
+# es pronombres | Te lo doy mañana.
+Mañana te lo daré.
 # es pronombres | Si necesitas el coche, te lo dejo sin problema.
 Si te hace falta el coche, te lo presto sin problema.
 Si te hace falta el carro, te lo presto sin problema.
@@ -2283,6 +2421,12 @@ Les conviene reservar con antelación, ya que en agosto se llena todo.
 Deberían reservar con antelación, ya que en agosto se llena todo.
 Les conviene reservar con antelación, puesto que en agosto se llena todo.
 Deberían reservar con antelación, puesto que en agosto se llena todo.
+Ya que en agosto se llena todo, os conviene reservar con antelación.
+Puesto que en agosto se llena todo, os conviene reservar con antelación.
+Ya que en agosto se llena todo, les conviene reservar con antelación.
+Ya que en agosto se llena todo, deberían reservar con antelación.
+Puesto que en agosto se llena todo, les conviene reservar con antelación.
+Puesto que en agosto se llena todo, deberían reservar con antelación.
 # es condicional | Si tuviera tiempo, viajaría más.
 Viajaría más si tuviese tiempo.
 Si tuviese tiempo, haría más viajes.
@@ -2308,43 +2452,143 @@ Si estuviese en tu lugar, no lo haría.
 No haría eso si fuese tú.
 # es condicional | Si fuera rico, compraría una casa junto al mar.
 Si fuera rica, compraría una casa en la playa.
+Si yo fuera rica, compraría una casa en la playa.
 Si fuera rica, compraría una casa frente al mar.
+Si yo fuera rica, compraría una casa frente al mar.
+Si fuera rica, compraría una casa cerca del mar.
+Si yo fuera rica, compraría una casa cerca del mar.
+Si yo fuera rica, compraría una casa junto al mar.
 Si fuera rico, me compraría una casa en la playa.
+Si yo fuera rico, me compraría una casa en la playa.
+Si yo fuera rico, compraría una casa en la playa.
+Si tuviera mucho dinero, compraría una casa en la playa.
 Si fuera rico, me compraría una casa frente al mar.
+Si yo fuera rico, me compraría una casa frente al mar.
+Si fuera rico, me compraría una casa cerca del mar.
+Si yo fuera rico, me compraría una casa cerca del mar.
+Si yo fuera rico, me compraría una casa junto al mar.
+Si yo fuera rico, compraría una casa frente al mar.
+Si tuviera mucho dinero, compraría una casa frente al mar.
+Si yo fuera rico, me compraría una casa en la costa.
+Si yo fuera rico, compraría una casa cerca del mar.
+Si tuviera mucho dinero, compraría una casa cerca del mar.
 Si fuese rico, compraría una casa junto al mar.
 Si fuese rica, compraría una casa junto al mar.
 Si fuese rico, compraría una casa en la playa.
 Si fuese rico, me compraría una casa junto al mar.
 Si fuese rico, compraría una casa frente al mar.
+Si fuese rico, me compraría una casa en la costa.
+Si fuese rico, compraría una casa cerca del mar.
+Si yo fuese rico, compraría una casa junto al mar.
+Si tuviese mucho dinero, compraría una casa junto al mar.
 Si fuese rica, compraría una casa en la playa.
+Si yo fuese rica, compraría una casa en la playa.
 Si fuese rica, compraría una casa frente al mar.
+Si yo fuese rica, compraría una casa frente al mar.
+Si fuese rica, compraría una casa cerca del mar.
+Si yo fuese rica, compraría una casa cerca del mar.
+Si yo fuese rica, compraría una casa junto al mar.
 Si fuese rico, me compraría una casa en la playa.
+Si yo fuese rico, me compraría una casa en la playa.
+Si yo fuese rico, compraría una casa en la playa.
+Si tuviese mucho dinero, compraría una casa en la playa.
 Si fuese rico, me compraría una casa frente al mar.
+Si yo fuese rico, me compraría una casa frente al mar.
+Si fuese rico, me compraría una casa cerca del mar.
+Si yo fuese rico, me compraría una casa cerca del mar.
+Si yo fuese rico, me compraría una casa junto al mar.
+Si yo fuese rico, compraría una casa frente al mar.
+Si tuviese mucho dinero, compraría una casa frente al mar.
+Si yo fuese rico, me compraría una casa en la costa.
+Si yo fuese rico, compraría una casa cerca del mar.
+Si tuviese mucho dinero, compraría una casa cerca del mar.
 Compraría una casa junto al mar si fuera rico.
 Compraría una casa junto al mar si fuera rica.
 Compraría una casa en la playa si fuera rico.
 Me compraría una casa junto al mar si fuera rico.
 Compraría una casa frente al mar si fuera rico.
+Me compraría una casa en la costa si fuera rico.
+Compraría una casa cerca del mar si fuera rico.
+Compraría una casa junto al mar si yo fuera rico.
+Compraría una casa junto al mar si tuviera mucho dinero.
 Compraría una casa en la playa si fuera rica.
+Compraría una casa en la playa si yo fuera rica.
 Compraría una casa frente al mar si fuera rica.
+Compraría una casa frente al mar si yo fuera rica.
+Compraría una casa cerca del mar si fuera rica.
+Compraría una casa cerca del mar si yo fuera rica.
+Compraría una casa junto al mar si yo fuera rica.
 Me compraría una casa en la playa si fuera rico.
+Me compraría una casa en la playa si yo fuera rico.
+Compraría una casa en la playa si yo fuera rico.
+Compraría una casa en la playa si tuviera mucho dinero.
 Me compraría una casa frente al mar si fuera rico.
+Me compraría una casa frente al mar si yo fuera rico.
+Me compraría una casa cerca del mar si fuera rico.
+Me compraría una casa cerca del mar si yo fuera rico.
+Me compraría una casa junto al mar si yo fuera rico.
+Compraría una casa frente al mar si yo fuera rico.
+Compraría una casa frente al mar si tuviera mucho dinero.
+Me compraría una casa en la costa si yo fuera rico.
+Compraría una casa cerca del mar si yo fuera rico.
+Compraría una casa cerca del mar si tuviera mucho dinero.
 Compraría una casa junto al mar si fuese rico.
 Compraría una casa junto al mar si fuese rica.
 Compraría una casa en la playa si fuese rico.
 Me compraría una casa junto al mar si fuese rico.
 Compraría una casa frente al mar si fuese rico.
+Me compraría una casa en la costa si fuese rico.
+Compraría una casa cerca del mar si fuese rico.
+Compraría una casa junto al mar si yo fuese rico.
+Compraría una casa junto al mar si tuviese mucho dinero.
 Compraría una casa en la playa si fuese rica.
+Compraría una casa en la playa si yo fuese rica.
 Compraría una casa frente al mar si fuese rica.
+Compraría una casa frente al mar si yo fuese rica.
+Compraría una casa cerca del mar si fuese rica.
+Compraría una casa cerca del mar si yo fuese rica.
+Compraría una casa junto al mar si yo fuese rica.
 Me compraría una casa en la playa si fuese rico.
+Me compraría una casa en la playa si yo fuese rico.
+Compraría una casa en la playa si yo fuese rico.
+Compraría una casa en la playa si tuviese mucho dinero.
 Me compraría una casa frente al mar si fuese rico.
+Me compraría una casa frente al mar si yo fuese rico.
+Me compraría una casa cerca del mar si fuese rico.
+Me compraría una casa cerca del mar si yo fuese rico.
+Me compraría una casa junto al mar si yo fuese rico.
+Compraría una casa frente al mar si yo fuese rico.
+Compraría una casa frente al mar si tuviese mucho dinero.
+Me compraría una casa en la costa si yo fuese rico.
+Compraría una casa cerca del mar si yo fuese rico.
+Compraría una casa cerca del mar si tuviese mucho dinero.
 # es condicional | Sería mejor ir mañana.
 Sería mejor que fuésemos mañana.
 # es condicional | Yo que tú, aceptaría la oferta.
+Si fuera tú, aceptaría la propuesta.
+En tu lugar, aceptaría la propuesta.
+Si yo fuera tú, aceptaría la propuesta.
+Si estuviera en tu lugar, aceptaría la propuesta.
 Si fuese tú, aceptaría la oferta.
+Si yo fuese tú, aceptaría la oferta.
+Si estuviese en tu lugar, aceptaría la oferta.
+Si fuese tú, aceptaría la propuesta.
+Si yo fuese tú, aceptaría la propuesta.
+Si estuviese en tu lugar, aceptaría la propuesta.
 Aceptaría la oferta si fuera tú.
 Aceptaría la oferta en tu lugar.
+Aceptaría la oferta si yo fuera tú.
+Aceptaría la oferta si estuviera en tu lugar.
+Aceptaría la propuesta si fuera tú.
+Aceptaría la propuesta en tu lugar.
+Aceptaría la propuesta si yo fuera tú.
+Aceptaría la propuesta si estuviera en tu lugar.
 Aceptaría la oferta si fuese tú.
+Aceptaría la oferta si yo fuese tú.
+Aceptaría la oferta si estuviese en tu lugar.
+Aceptaría la propuesta si fuese tú.
+Aceptaría la propuesta si yo fuese tú.
+Aceptaría la propuesta si estuviese en tu lugar.
 # es condicional | Si no lloviera, saldríamos a pasear.
 Si no lloviera, iríamos a caminar.
 Si no lloviese, iríamos a caminar.
@@ -2368,9 +2612,31 @@ Saldríamos a dar un paseo si no estuviese lloviendo.
 ¿Qué dirías tú si estuvieses en mi lugar?
 ¿Qué dirías si fueses yo?
 # es condicional | Yo que tú, no lo haría.
+Yo en tu lugar no haría eso.
+Si yo fuera tú, no haría eso.
+Si yo fuese tú, no lo haría.
+Si fuese tú, no haría eso.
+Si yo fuese tú, no haría eso.
 No lo haría en tu lugar.
+No lo haría si yo fuera tú.
+No haría eso si fuera tú.
+No haría eso si yo fuera tú.
+No lo haría si yo fuese tú.
+No haría eso si fuese tú.
+No haría eso si yo fuese tú.
 # es condicional | Sería genial verte.
 Estaría genial poder verte.
+# es condicional | Yo en tu lugar no firmaría nada sin leerlo antes.
+Yo que tú no firmaría nada sin haberlo leído antes.
+Yo que tú no firmaría nada antes de leerlo.
+Si estuviera en tu lugar no firmaría nada sin haberlo leído antes.
+Si estuviera en tu lugar no firmaría nada antes de leerlo.
+Si estuviese en tu lugar, no firmaría nada sin leerlo antes.
+Si estuviese en tu lugar no firmaría nada sin haberlo leído antes.
+Si estuviese en tu lugar no firmaría nada antes de leerlo.
+Antes de leerlo, yo en tu lugar no firmaría nada.
+No firmaría nada sin leerlo antes si estuviera en tu lugar.
+No firmaría nada sin leerlo antes si estuviese en tu lugar.
 # es condicional | Si me hubieras avisado, te habría recogido en la estación.
 Si me hubieses avisado, te hubiera recogido en la estación.
 Si me lo hubieras dicho, te hubiera recogido en la estación.
@@ -2413,9 +2679,12 @@ Cuando llegó, serían aproximadamente las diez.
 Cuando llegó, debían de ser las diez más o menos.
 # es condicional | En tu lugar, yo no lo habría dicho.
 En tu lugar no lo hubiese dicho.
+Si hubiese estado en tu lugar, no lo habría dicho.
 Yo no lo habría dicho en tu lugar.
 No lo hubiera dicho en tu lugar.
+No lo habría dicho si hubiera estado en tu lugar.
 No lo hubiese dicho en tu lugar.
+No lo habría dicho si hubiese estado en tu lugar.
 # es condicional | Si me hubiera levantado antes, habría cogido el tren.
 Si me hubiese levantado antes, hubiera cogido el tren.
 Si me hubiese levantado antes, habría tomado el tren.
@@ -2869,6 +3138,36 @@ El ayuntamiento habrá tenido sus motivos para cortar los árboles, aunque nadie
 La municipalidad habrá tenido sus motivos para talar los árboles, aunque nadie nos los ha explicado.
 El ayuntamiento debe de haber tenido sus motivos para talar los árboles, aunque nadie nos los ha explicado.
 Seguramente el ayuntamiento tuvo sus motivos para talar los árboles, aunque nadie nos los ha explicado.
+Aunque nadie nos los ha explicado, el ayuntamiento habrá tenido sus motivos para talar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento tendría sus razones para cortar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento tendría sus razones para talar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento tendría sus motivos para cortar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento tendría sus motivos para talar los árboles.
+Aunque nadie nos los ha explicado, el ayuntamiento tendría sus motivos para cortar los árboles.
+Aunque nadie nos los ha explicado, el ayuntamiento tendría sus motivos para talar los árboles.
+Aunque nadie nos las ha explicado, la municipalidad habrá tenido sus razones para cortar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento debe de haber tenido sus razones para cortar los árboles.
+Aunque nadie nos las ha explicado, seguramente el ayuntamiento tuvo sus razones para cortar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento habrá tenido sus razones para cortar los árboles.
+Aunque nadie nos las ha explicado, la municipalidad habrá tenido sus razones para talar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento debe de haber tenido sus razones para talar los árboles.
+Aunque nadie nos las ha explicado, seguramente el ayuntamiento tuvo sus razones para talar los árboles.
+Aunque nadie nos las ha explicado, el ayuntamiento habrá tenido sus razones para talar los árboles.
+Aunque nadie nos los explicó, la municipalidad habrá tenido sus motivos para cortar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento debe de haber tenido sus motivos para cortar los árboles.
+Aunque nadie nos los explicó, seguramente el ayuntamiento tuvo sus motivos para cortar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento habrá tenido sus motivos para cortar los árboles.
+Aunque nadie nos los explicó, la municipalidad habrá tenido sus motivos para talar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento debe de haber tenido sus motivos para talar los árboles.
+Aunque nadie nos los explicó, seguramente el ayuntamiento tuvo sus motivos para talar los árboles.
+Aunque nadie nos los explicó, el ayuntamiento habrá tenido sus motivos para talar los árboles.
+Aunque nadie nos los ha explicado, la municipalidad habrá tenido sus motivos para cortar los árboles.
+Aunque nadie nos los ha explicado, el ayuntamiento debe de haber tenido sus motivos para cortar los árboles.
+Aunque nadie nos los ha explicado, seguramente el ayuntamiento tuvo sus motivos para cortar los árboles.
+Aunque nadie nos los ha explicado, el ayuntamiento habrá tenido sus motivos para cortar los árboles.
+Aunque nadie nos los ha explicado, la municipalidad habrá tenido sus motivos para talar los árboles.
+Aunque nadie nos los ha explicado, el ayuntamiento debe de haber tenido sus motivos para talar los árboles.
+Aunque nadie nos los ha explicado, seguramente el ayuntamiento tuvo sus motivos para talar los árboles.
 # es conjetura | Cuando sonó la alarma, serían más o menos las cuatro de la madrugada.
 Cuando saltó la alarma, serían alrededor de las cuatro de la madrugada.
 Cuando saltó la alarma, serían alrededor de las cuatro de la mañana.
@@ -3000,6 +3299,24 @@ La testigo debía de estar muy nerviosa, ya que se contradijo varias veces ante 
 La testigo debía de estar muy nerviosa, puesto que se contradijo varias veces ante el juez.
 Probablemente la testigo estaba muy nerviosa, ya que se contradijo varias veces ante el juez.
 Probablemente la testigo estaba muy nerviosa, puesto que se contradijo varias veces ante el juez.
+Ya que se contradijo varias veces ante el juez, la testigo estaría muy nerviosa.
+Puesto que se contradijo varias veces ante el juez, la testigo estaría muy nerviosa.
+Ya que se contradijo varias veces delante del juez, la testigo debía de estar muy nerviosa.
+Puesto que se contradijo varias veces delante del juez, la testigo debía de estar muy nerviosa.
+Ya que se contradijo varias veces delante del juez, probablemente la testigo estaba muy nerviosa.
+Puesto que se contradijo varias veces delante del juez, probablemente la testigo estaba muy nerviosa.
+Ya que se contradijo varias veces delante del juez, la testigo estaría muy nerviosa.
+Puesto que se contradijo varias veces delante del juez, la testigo estaría muy nerviosa.
+Ya que se contradijo varias veces frente al juez, la testigo debía de estar muy nerviosa.
+Puesto que se contradijo varias veces frente al juez, la testigo debía de estar muy nerviosa.
+Ya que se contradijo varias veces frente al juez, probablemente la testigo estaba muy nerviosa.
+Puesto que se contradijo varias veces frente al juez, probablemente la testigo estaba muy nerviosa.
+Ya que se contradijo varias veces frente al juez, la testigo estaría muy nerviosa.
+Puesto que se contradijo varias veces frente al juez, la testigo estaría muy nerviosa.
+Ya que se contradijo varias veces ante el juez, la testigo debía de estar muy nerviosa.
+Puesto que se contradijo varias veces ante el juez, la testigo debía de estar muy nerviosa.
+Ya que se contradijo varias veces ante el juez, probablemente la testigo estaba muy nerviosa.
+Puesto que se contradijo varias veces ante el juez, probablemente la testigo estaba muy nerviosa.
 # es conjetura | Por aquel entonces no tendría dinero para la matrícula, por eso dejó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por eso dejó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por eso abandonó los estudios.
@@ -3353,6 +3670,18 @@ El alcalde estaría al tanto de las irregularidades contables, a pesar de que ah
 El alcalde conocería las irregularidades contables, a pesar de que ahora lo niegue.
 El alcalde debía de saber lo de las irregularidades contables, a pesar de que ahora lo niegue.
 Probablemente el alcalde sabía lo de las irregularidades contables, a pesar de que ahora lo niegue.
+Aunque ahora lo niegue, el alcalde sabría lo de las irregularidades contables.
+Aunque ahora lo niega, el alcalde sabría lo de las irregularidades contables.
+Aunque ahora lo niegue, el alcalde sabría de las irregularidades contables.
+Aunque ahora lo niegue, el alcalde estaría al tanto de las irregularidades contables.
+Aunque ahora lo niegue, el alcalde conocería las irregularidades contables.
+Aunque ahora lo niegue, el alcalde debía de saber lo de las irregularidades contables.
+Aunque ahora lo niegue, probablemente el alcalde sabía lo de las irregularidades contables.
+Aunque ahora lo niega, el alcalde sabría de las irregularidades contables.
+Aunque ahora lo niega, el alcalde estaría al tanto de las irregularidades contables.
+Aunque ahora lo niega, el alcalde conocería las irregularidades contables.
+Aunque ahora lo niega, el alcalde debía de saber lo de las irregularidades contables.
+Aunque ahora lo niega, probablemente el alcalde sabía lo de las irregularidades contables.
 # es conjetura | Habla alemán sin acento; habrá vivido muchos años en Viena.
 Habla alemán sin ningún acento; habrá vivido en Viena muchos años.
 Habla alemán sin ningún acento; debe de haber vivido en Viena muchos años.
@@ -3487,16 +3816,58 @@ El examen de acceso debe de haber sido muy complicado, porque solo lo han aproba
 Probablemente el examen de acceso ha sido durísimo, ya que solo lo han aprobado tres candidatos.
 Probablemente el examen de acceso ha sido durísimo, puesto que solo lo han aprobado tres candidatos.
 Probablemente el examen de acceso ha sido muy complicado, porque solo lo han aprobado tres candidatos.
+Ya que solo lo han aprobado tres candidatos, el examen de acceso habrá sido durísimo.
+Puesto que solo lo han aprobado tres candidatos, el examen de acceso habrá sido durísimo.
+Ya que solo lo aprobaron tres aspirantes, el examen de ingreso habrá sido durísimo.
+Puesto que solo lo aprobaron tres aspirantes, el examen de ingreso habrá sido durísimo.
+Ya que solo lo aprobaron tres aspirantes, el examen de acceso debe de haber sido durísimo.
+Puesto que solo lo aprobaron tres aspirantes, el examen de acceso debe de haber sido durísimo.
+Ya que solo lo aprobaron tres aspirantes, probablemente el examen de acceso ha sido durísimo.
+Puesto que solo lo aprobaron tres aspirantes, probablemente el examen de acceso ha sido durísimo.
+Ya que solo lo aprobaron tres aspirantes, el examen de acceso habrá sido durísimo.
+Puesto que solo lo aprobaron tres aspirantes, el examen de acceso habrá sido durísimo.
+Ya que solo lo aprobaron tres candidatos, el examen de ingreso habrá sido durísimo.
+Puesto que solo lo aprobaron tres candidatos, el examen de ingreso habrá sido durísimo.
+Ya que solo lo aprobaron tres candidatos, el examen de acceso debe de haber sido durísimo.
+Puesto que solo lo aprobaron tres candidatos, el examen de acceso debe de haber sido durísimo.
+Ya que solo lo aprobaron tres candidatos, probablemente el examen de acceso ha sido durísimo.
+Puesto que solo lo aprobaron tres candidatos, probablemente el examen de acceso ha sido durísimo.
+Ya que solo lo aprobaron tres candidatos, el examen de acceso habrá sido durísimo.
+Puesto que solo lo aprobaron tres candidatos, el examen de acceso habrá sido durísimo.
+Ya que solo lo aprobaron tres aspirantes, el examen de acceso sería durísimo.
+Puesto que solo lo aprobaron tres aspirantes, el examen de acceso sería durísimo.
+Ya que solo lo aprobaron tres candidatos, el examen de acceso sería durísimo.
+Puesto que solo lo aprobaron tres candidatos, el examen de acceso sería durísimo.
+Ya que solo lo han aprobado tres aspirantes, el examen de ingreso habrá sido durísimo.
+Puesto que solo lo han aprobado tres aspirantes, el examen de ingreso habrá sido durísimo.
+Ya que solo lo han aprobado tres aspirantes, el examen de acceso debe de haber sido durísimo.
+Puesto que solo lo han aprobado tres aspirantes, el examen de acceso debe de haber sido durísimo.
+Ya que solo lo han aprobado tres aspirantes, probablemente el examen de acceso ha sido durísimo.
+Puesto que solo lo han aprobado tres aspirantes, probablemente el examen de acceso ha sido durísimo.
+Ya que solo lo han aprobado tres aspirantes, el examen de acceso habrá sido durísimo.
+Puesto que solo lo han aprobado tres aspirantes, el examen de acceso habrá sido durísimo.
+Ya que solo lo han aprobado tres candidatos, el examen de ingreso habrá sido durísimo.
+Puesto que solo lo han aprobado tres candidatos, el examen de ingreso habrá sido durísimo.
+Ya que solo lo han aprobado tres candidatos, el examen de acceso debe de haber sido durísimo.
+Puesto que solo lo han aprobado tres candidatos, el examen de acceso debe de haber sido durísimo.
+Ya que solo lo han aprobado tres candidatos, probablemente el examen de acceso ha sido durísimo.
+Puesto que solo lo han aprobado tres candidatos, probablemente el examen de acceso ha sido durísimo.
 # es reflexivo | Ya nos vamos.
 Ahora nos marchamos.
 # es reflexivo | Se lesionó jugando al fútbol.
 Se hizo daño jugando fútbol.
 Se ha lesionado jugando fútbol.
 Se ha hecho daño jugando fútbol.
+# es reflexivo | No te preocupes, ya se me ocurrirá algo.
+Tranquilo, ya se me va a ocurrir algo.
 # es reflexivo | Con el tiempo te acostumbrarás al ritmo de la ciudad.
 Te acostumbrarás al ritmo de la ciudad con el tiempo.
 Te vas a acostumbrar al ritmo de la ciudad con el tiempo.
 Te acostumbras al ritmo de la ciudad con el tiempo.
+# es reflexivo | Se ha adaptado bien a Madrid.
+Se adaptó bien a la vida en Madrid.
+Se ha acostumbrado bien a la vida en Madrid.
+Se acostumbró bien a la vida en Madrid.
 # es reflexivo | Me corté el dedo cocinando.
 Me he cortado el dedo mientras cocinaba.
 Al cocinar me he cortado el dedo.
@@ -3508,6 +3879,8 @@ Mientras cocinaba, me corté el dedo.
 Mientras cocinaba, me he cortado el dedo.
 Mientras cocinaba, me corté un dedo.
 Mientras cocinaba, me corté en el dedo.
+# es reflexivo | Nos pusimos de acuerdo en una fecha.
+Nos hemos puesto de acuerdo sobre una fecha.
 # es reflexivo | Se quitó la chaqueta porque tenía calor.
 Se ha quitado la chamarra porque tenía calor.
 Se ha quitado la chaqueta ya que tenía calor.
@@ -3544,6 +3917,8 @@ Se parece mucho a su madre, especialmente cuando se ríe.
 Se parece mucho a su madre, en especial cuando se ríe.
 # es reflexivo | Nos llevamos muy bien con la familia del tercero, aunque al principio hubo algún roce.
 Nos llevamos muy bien con la familia del tercero, a pesar de que al principio hubo roces.
+Aunque al principio hubo algún roce, nos llevamos muy bien con la familia del tercero.
+Aunque al principio hubo roces, nos llevamos muy bien con la familia del tercero.
 # es reflexivo | En el colegio sus compañeros se burlaban de él por su acento.
 Sus compañeros se burlaban de él por su acento en el colegio.
 Sus compañeros se reían de él por su acento en el colegio.
@@ -3568,8 +3943,13 @@ Cuando lo miró, se ruborizó.
 # es cambio | Siempre me pongo nerviosa antes de un examen.
 Antes de un examen, me pongo nerviosa siempre.
 Antes de un examen, me pongo nervioso siempre.
+Antes de los exámenes, siempre me pongo nervioso.
+Siempre me pongo nerviosa antes de los exámenes.
+Antes de un examen, me pongo siempre nerviosa.
 # es cambio | Se hace tarde, deberíamos irnos.
 Se está haciendo tarde, tenemos que irnos.
+Se está haciendo tarde, tendríamos que irnos.
+Se está haciendo tarde, deberíamos marcharnos.
 # es cambio | De repente el cielo se puso muy oscuro.
 El cielo se puso completamente oscuro de repente.
 El cielo se puso totalmente oscuro de repente.
@@ -3659,6 +4039,12 @@ Llegó a ser médico, igual que su padre.
 # es cambio | Se quedó embarazada poco después de la boda.
 Poco después de la boda, se quedó embarazada.
 # es cambio | La reunión se puso tensa cuando salió el tema de los sueldos.
+La sesión se puso tensa cuando se habló de los salarios.
+La sesión se puso tensa al salir el tema de los salarios.
+La reunión se puso tensa cuando se habló de los salarios.
+La reunión se puso tensa al salir el tema de los salarios.
+La sesión se puso tensa cuando se habló de los sueldos.
+La sesión se puso tensa al salir el tema de los sueldos.
 Cuando salió el tema de los sueldos, la reunión se puso tensa.
 Cuando salió el tema de los salarios, la reunión se puso tensa.
 Cuando surgió el tema de los sueldos, la reunión se puso tensa.
@@ -3667,13 +4053,60 @@ Cuando salió el tema de los sueldos, la sesión se puso tensa.
 Cuando salió el tema de los salarios, la sesión se puso tensa.
 Cuando surgió el tema de los sueldos, la sesión se puso tensa.
 Cuando surgió el tema de los salarios, la sesión se puso tensa.
+Cuando se habló de los sueldos, la reunión se puso tensa.
+Al salir el tema de los sueldos, la reunión se puso tensa.
+Cuando se habló de los salarios, la sesión se puso tensa.
+Al salir el tema de los salarios, la sesión se puso tensa.
+Cuando se habló de los salarios, la reunión se puso tensa.
+Al salir el tema de los salarios, la reunión se puso tensa.
+Cuando se habló de los sueldos, la sesión se puso tensa.
+Al salir el tema de los sueldos, la sesión se puso tensa.
 # es cambio | Después de la separación se volvió muy desconfiado.
 Tras la separación se ha vuelto muy desconfiado.
+Tras la ruptura se ha vuelto muy desconfiado.
+Tras la ruptura se ha vuelto muy receloso.
+Tras la separación se ha vuelto muy receloso.
+Tras la ruptura se volvió muy desconfiado.
+Tras la ruptura se volvió muy receloso.
+Tras la separación se volvió muy receloso.
 Luego de la separación se ha vuelto muy desconfiado.
+Luego de separarse se ha vuelto muy desconfiado.
+Luego de separarse se ha vuelto muy receloso.
+Luego de la ruptura se ha vuelto muy desconfiado.
+Luego de la ruptura se ha vuelto muy receloso.
+Luego de la separación se ha vuelto muy receloso.
+Luego de separarse se volvió muy desconfiado.
+Luego de separarse se volvió muy receloso.
+Luego de la ruptura se volvió muy desconfiado.
+Luego de la ruptura se volvió muy receloso.
+Luego de la separación se volvió muy receloso.
+Después de separarse se ha vuelto muy desconfiado.
+Después de separarse se ha vuelto muy receloso.
+Después de la ruptura se ha vuelto muy desconfiado.
+Después de la ruptura se ha vuelto muy receloso.
+Después de la separación se ha vuelto muy receloso.
+Después de separarse se volvió muy receloso.
+Después de la ruptura se volvió muy receloso.
 Se volvió muy desconfiado después de la separación.
 Se volvió muy desconfiado tras la separación.
 Se ha vuelto muy desconfiado después de la separación.
+Se volvió muy desconfiado después de separarse.
+Se volvió muy desconfiado después de la ruptura.
+Se volvió muy receloso después de la separación.
 Se ha vuelto muy desconfiado tras la separación.
+Se ha vuelto muy desconfiado tras la ruptura.
+Se ha vuelto muy receloso tras la ruptura.
+Se ha vuelto muy receloso tras la separación.
+Se volvió muy desconfiado tras la ruptura.
+Se volvió muy receloso tras la ruptura.
+Se volvió muy receloso tras la separación.
+Se ha vuelto muy desconfiado después de separarse.
+Se ha vuelto muy receloso después de separarse.
+Se ha vuelto muy desconfiado después de la ruptura.
+Se ha vuelto muy receloso después de la ruptura.
+Se ha vuelto muy receloso después de la separación.
+Se volvió muy receloso después de separarse.
+Se volvió muy receloso después de la ruptura.
 # es cambio | Se convirtió en una de las voces más importantes del movimiento.
 Llegó a ser una de las voces principales del movimiento.
 Llegó a ser una de las voces más relevantes del movimiento.
@@ -3681,6 +4114,14 @@ Se ha convertido en una de las voces principales del movimiento.
 Se ha convertido en una de las voces más relevantes del movimiento.
 # es cambio | Llegó a ser ministro, aunque venía de una familia humilde.
 Llegó a ministro a pesar de que venía de una familia humilde.
+Llegó a ministro, aunque procedía de una familia humilde.
+Llegó a ministro, aunque provenía de una familia sencilla.
+Aunque venía de una familia humilde, llegó a ser ministro.
+Aunque venía de una familia humilde, llegó a ministro.
+Aunque procedía de una familia humilde, llegó a ser ministro.
+Aunque provenía de una familia sencilla, llegó a ser ministro.
+Aunque procedía de una familia humilde, llegó a ministro.
+Aunque provenía de una familia sencilla, llegó a ministro.
 # es cambio | Cuando vi la factura, me quedé sin palabras.
 Al ver la factura, me quedé de piedra.
 Al ver la cuenta, me quedé de piedra.
@@ -3754,16 +4195,33 @@ Se quedó en silencio el resto de la noche tras la pelea.
 Enmudeció el resto de la noche tras la discusión.
 # es cambio | Si sigues trabajando así, vas a acabar enfermo.
 Como sigas trabajando así, al final vas a terminar enfermo.
+Si continúas trabajando así, al final vas a terminar enfermo.
 Como sigas trabajando así, vas a terminar enfermo.
+Si continúas trabajando así, vas a terminar enfermo.
 Como sigas trabajando así, te vas a poner enfermo.
+Si continúas trabajando así, te vas a poner enfermo.
 Como sigas trabajando así, al final vas a ponerte enfermo.
+Si continúas trabajando así, al final vas a ponerte enfermo.
 Como sigas trabajando así, vas a ponerte enfermo.
+Si continúas trabajando así, vas a ponerte enfermo.
 Como sigas trabajando así, al final vas a acabar enfermo.
+Si continúas trabajando así, al final vas a acabar enfermo.
 Como sigas trabajando así, al final te vas a poner enfermo.
+Si continúas trabajando así, al final te vas a poner enfermo.
 Como sigas trabajando así, al final te pondrás enfermo.
+Si continúas trabajando así, al final te pondrás enfermo.
 Como sigas trabajando así, acabarás enfermo.
+Si continúas trabajando así, acabarás enfermo.
 Como sigas trabajando así, terminarás enfermo.
+Si continúas trabajando así, terminarás enfermo.
 Como sigas trabajando así, te pondrás enfermo.
+Si continúas trabajando así, te pondrás enfermo.
+Como sigas trabajando así, al final vas a enfermar.
+Como sigas trabajando así, acabarás enfermándote.
+Como sigas trabajando de esta manera, vas a terminar enfermo.
+Si continúas trabajando así, al final vas a enfermar.
+Si continúas trabajando así, acabarás enfermándote.
+Si continúas trabajando de esta manera, vas a terminar enfermo.
 Vas a acabar enfermo si sigues trabajando así.
 Vas a terminar enfermo si sigues trabajando así.
 Te vas a poner enfermo si sigues trabajando así.
@@ -3776,6 +4234,24 @@ Al final te pondrás enfermo si sigues trabajando así.
 Acabarás enfermo si sigues trabajando así.
 Terminarás enfermo si sigues trabajando así.
 Te pondrás enfermo si sigues trabajando así.
+Al final vas a enfermar si sigues trabajando así.
+Vas a acabar enfermo si continúas trabajando así.
+Acabarás enfermándote si sigues trabajando así.
+Vas a terminar enfermo si sigues trabajando de esta manera.
+Al final vas a terminar enfermo si continúas trabajando así.
+Vas a terminar enfermo si continúas trabajando así.
+Te vas a poner enfermo si continúas trabajando así.
+Al final vas a ponerte enfermo si continúas trabajando así.
+Vas a ponerte enfermo si continúas trabajando así.
+Al final vas a acabar enfermo si continúas trabajando así.
+Al final te vas a poner enfermo si continúas trabajando así.
+Al final te pondrás enfermo si continúas trabajando así.
+Acabarás enfermo si continúas trabajando así.
+Terminarás enfermo si continúas trabajando así.
+Te pondrás enfermo si continúas trabajando así.
+Al final vas a enfermar si continúas trabajando así.
+Acabarás enfermándote si continúas trabajando así.
+Vas a terminar enfermo si continúas trabajando de esta manera.
 # es cambio | El problema se ha convertido en una crisis que afecta a todo el sector.
 El problema se convirtió en una crisis que afecta a toda la industria.
 El problema se convirtió en una crisis que afecta al sector entero.
@@ -4193,6 +4669,9 @@ El mes que viene mi bisabuelo, que aún cultiva su huerto, cumplirá noventa añ
 Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el mes que viene.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el próximo mes.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumple noventa años.
+# es kollok | Me hace mucha ilusión volver a ver a mis primos lejanos.
+Me hace muchísima ilusión ver de nuevo a mis primos lejanos.
+Me hace muchísima ilusión reencontrarme con mis primos lejanos.
 # es kollok | Mi hijo adolescente nunca me hace caso cuando le digo que se abrigue.
 Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue.
 Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue bien.
@@ -4452,6 +4931,8 @@ Hacia la medianoche, la fiesta se nos fue por completo de las manos y los vecino
 Hacia la medianoche, la fiesta se nos fue de las manos completamente y los vecinos llamaron a la policía.
 Hacia la medianoche, la fiesta se nos fue de las manos totalmente y los vecinos llamaron a la policía.
 Hacia la medianoche, la fiesta se nos escapó totalmente de las manos y los vecinos llamaron a la policía.
+# es falsos | Mi empresa está en Madrid.
+Mi compañía está ubicada en Madrid.
 # es falsos | Llévate un abrigo, hace frío.
 Lleva un abrigo, que hace frío.
 Llévate el abrigo, que hace frío.
@@ -4549,6 +5030,10 @@ Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado rápido.
 Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado deprisa.
 # es falsos | Mi tía siempre me daba buenos consejos, aunque yo no quería escucharlos.
 Mi tía me daba siempre buenos consejos, a pesar de que yo no quería escucharlos.
+Aunque yo no quería escucharlos, mi tía siempre me daba buenos consejos.
+Aunque no quería escucharlos, mi tía siempre me daba buenos consejos.
+Aunque yo no quería escucharlos, mi tía me daba siempre buenos consejos.
+Aunque no quería escucharlos, mi tía me daba siempre buenos consejos.
 # es falsos | Tras tres años de pérdidas, la fábrica tuvo que declararse en quiebra.
 Después de tres años de pérdidas, la fábrica tuvo que declararse en bancarrota.
 Luego de tres años de pérdidas, la fábrica tuvo que declararse en bancarrota.

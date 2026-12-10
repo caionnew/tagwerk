@@ -4486,6 +4486,20 @@ jättekul||super, toll (umgangssprachlich)
 sortens|sort|der Sorte (Genitiv); den sortens = solche
 sort||Sorte, Art (en-Wort)
 råda||raten; råda någon = jemandem raten
+e-postmeddelande||E-Mail, Nachricht (ett-Wort)
+e-postmeddelandet|e-postmeddelande|die E-Mail, die Nachricht (bestimmte Form)
+vanliga|vanlig|gewöhnlich, üblich (Plural und bestimmte Form); i vanliga fall = normalerweise
+stötte||stieß (Präteritum von stöta); stötte på = traf zufällig
+for||fuhr, reiste (Präteritum von fara)
+sticka||gehen, abhauen (umgangssprachlich); stechen; stricken
+lisas|lisa|Lisas (Genitiv)
+mobiltelefon||Handy, Mobiltelefon (en-Wort)
+tappade|tappa|verlor, ließ fallen (Präteritum)
+huvudsäte||Hauptsitz (ett-Wort)
+firma||Firma (en-Wort)
+firman|firma|die Firma (bestimmte Form)
+regn||Regen (ett-Wort); det blir regn = es gibt Regen
+brödet|bröd|das Brot (bestimmte Form)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8514,6 +8528,20 @@ apartada|apartado|abgelegen, zurückgezogen (weiblich); vive apartada = lebt zur
 apartado||abgelegen, zurückgezogen; als Nomen: Abschnitt
 reventado||fix und fertig, kaputt (umgangssprachlich); geplatzt
 cartón||Karton, Pappe; caja de cartón = Pappkarton
+montón||Haufen; un montón = eine Menge, viel
+currar||arbeiten (umgangssprachlich, Spanien)
+probado|probar|probiert, gekostet (Partizip)
+generalmente||im Allgemeinen, normalerweise
+solamente||nur
+integrarse||sich einleben, sich integrieren
+ruptura||Bruch, Trennung
+receloso||misstrauisch
+proceder||stammen, herkommen; vorgehen
+provenía|provenir|stammte, kam (Imperfecto)
+enfermándote|enfermar|dabei krank werdend (Gerundium + te)
+desear||wünschen; estar deseando = es kaum erwarten können
+reencontrarme|reencontrarse|mich wiedersehen mit (Infinitiv + me)
+ubicada||gelegen (weiblich); está ubicada en = liegt in
 `
 };
 

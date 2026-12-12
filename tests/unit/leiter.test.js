@@ -119,6 +119,10 @@ test('Themenblatt nennt die Stufe neuer Sätze; Einstellungen sagen, dass sie si
 test('Vorschau: Ein Satz auf der obersten Sprosse ist nach seiner einen Lücke morgen frei wieder da, sonst nicht', () => {
   reset('fort');
   const it = BANK.es.find(i => i.trap === 'cambio' && i.lvl === 3);
+  // Ohne neue Sätze: Die Vorschau würfelt mit dem Datum als Startwert, und neue Sätze, die am ersten Tag schiefgehen, kommen am
+  // zweiten wieder. Mit ihnen hing das Ergebnis am Tag (am 12.12.2026 rundete „morgen“ auf 2 statt 1). Alle übrigen Sätze sind
+  // darum gesehen und erst 2099 fällig.
+  run(`BANK.es.forEach(i => { if (i.id !== '${it.id}') DB.st[i.id] = { ok:3, bad:0, alts:[], s:400, d:5, ivl:400, last:'2026-01-01', due:'2099-01-01', reps:3 }; })`);
   const plan = c => { run(`DB.st['${it.id}'] = Object.assign({ ok:0, bad:1, alts:[], s:10, d:5, ivl:1, last:addDays(today(), -1), due:today(), reps:0 }, ${JSON.stringify(c)}); DB.settings.size = 'kurz'; planMemo.es = null;`); return run("reviewPlan('es', today(), 3)"); };
   const top = plan({ c:1 }), low = plan({});
   assert.equal(top[0].n, 1); assert.equal(low[0].n, 1);

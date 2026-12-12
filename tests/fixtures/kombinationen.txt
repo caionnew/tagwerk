@@ -119,17 +119,27 @@ Han säger att han egentligen inte vill, men han följer med ändå.
 # sv bisats | Jag är glad att vi äntligen har pratat ut.
 Jag är glad över att vi äntligen har pratat ut med varandra.
 Jag är glad över att vi till slut har pratat ut med varandra.
+Jag är glad över att vi till slut har talat ut med varandra.
 Jag är glad över att vi äntligen pratade ut med varandra.
+Jag är glad över att vi äntligen har talat ut med varandra.
+Jag är glad över att vi äntligen talade ut med varandra.
 Jag är glad över att vi till slut har pratat ut.
 Jag är glad över att vi till slut har pratat igenom saken.
 Jag är glad över att vi till slut har rett ut saken.
+Jag är glad över att vi till slut har talat ut.
 Jag är glad över att vi äntligen pratade ut.
 Jag är glad över att vi äntligen har pratat igenom saken.
 Jag är glad över att vi äntligen har rett ut saken.
+Jag är glad över att vi äntligen har talat ut.
+Jag är glad över att vi äntligen talade ut.
 Jag är glad att vi till slut har pratat ut med varandra.
+Jag är glad att vi till slut har talat ut med varandra.
 Jag är glad att vi äntligen pratade ut med varandra.
+Jag är glad att vi äntligen har talat ut med varandra.
+Jag är glad att vi äntligen talade ut med varandra.
 Jag är glad att vi till slut har pratat igenom saken.
 Jag är glad att vi till slut har rett ut saken.
+Jag är glad att vi till slut har talat ut.
 # sv bisats | Trots att hon har bott i Sverige länge pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon knappt svenska.
 Fast hon har bott länge i Sverige pratar hon nästan ingen svenska.
@@ -587,12 +597,22 @@ När jag kom dit hade tåget redan åkt.
 När jag kom hade tåget redan åkt.
 # sv tempus | Sedan jag flyttade hit har jag aldrig upplevt en så kall vinter.
 Sen jag flyttade hit har jag aldrig varit med om en så kall vinter.
+Sen jag flyttade hit har jag aldrig varit med om en sådan kall vinter.
 Sen jag kom hit har jag inte varit med om en så kall vinter.
+Sen jag kom hit har jag inte varit med om en sådan kall vinter.
 Sen jag flyttade hit har jag inte upplevt någon så kall vinter.
 Sen jag flyttade hit har jag inte upplevt en så kall vinter.
+Sen jag flyttade hit har jag inte upplevt en sådan kall vinter.
+Sen jag flyttade hit har jag aldrig upplevt en sådan kall vinter.
 Så länge jag har bott här har jag aldrig varit med om en så kall vinter.
+Så länge jag har bott här har jag aldrig varit med om en sådan kall vinter.
+Sedan jag flyttade hit har jag aldrig varit med om en sådan kall vinter.
 Så länge jag har bott här har jag inte upplevt någon så kall vinter.
 Så länge jag har bott här har jag inte upplevt en så kall vinter.
+Så länge jag har bott här har jag inte upplevt en sådan kall vinter.
+Så länge jag har bott här har jag aldrig upplevt en sådan kall vinter.
+Sedan jag kom hit har jag inte varit med om en sådan kall vinter.
+Sedan jag flyttade hit har jag inte upplevt en sådan kall vinter.
 # sv tempus | Vi hade precis ätit när det ringde på dörren.
 Vi hade just ätit när det ringde på.
 Vi hade just ätit klart när det ringde på.
@@ -1001,6 +1021,7 @@ Om två veckor ska jag börja på min nya tjänst.
 Utställningen är öppen fram till och med slutet av mars.
 Utställningen är fortfarande öppen fram till och med slutet av mars.
 Utställningen är fortfarande öppen fram till slutet av mars.
+Utställningen är fortfarande öppen tills slutet av mars.
 Utställningen pågår till och med slutet av mars.
 Utställningen är fortfarande öppen till och med slutet av mars.
 Utställningen är fortfarande öppen ända till och med slutet av mars.
@@ -1296,7 +1317,14 @@ Barn vars föräldrar separerat behöver framför allt trygghet.
 Barn vars föräldrar separerat behöver först och främst stabilitet.
 Barn vars föräldrar separerat behöver framförallt stabilitet.
 # sv relativ | Trakten dit de flyttade är känd för sina fjällsjöar.
+Trakten som de flyttade till är känd för sina bergsjöar.
+Trakten de flyttade till är känd för sina bergsjöar.
 Området dit de har flyttat är känt för sina fjällsjöar.
+Området dit de har flyttat är känt för sina bergsjöar.
+Området dit de flyttade är känt för sina bergsjöar.
+Trakten dit de har flyttat är känd för sina bergsjöar.
+Trakten som de har flyttat till är känd för sina bergsjöar.
+Trakten de har flyttat till är känd för sina bergsjöar.
 # sv relativ | Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.
 Kirurgen patienten har att tacka för sitt liv har gått i pension.
 Kirurgen patienten har att tacka för sitt liv är nu pensionär.
@@ -1543,11 +1571,21 @@ Den nya chefen ställer stora krav på alla i laget.
 Den nya chefen har höga krav på alla i laget.
 # sv kollok | Vi kan dra nytta av hennes långa erfarenhet av förhandlingar.
 Vi kan ha nytta av hennes långa förhandlingserfarenhet.
+Vi kan ha nytta av deras långa förhandlingserfarenhet.
 Vi kan dra fördel av hennes långa förhandlingserfarenhet.
+Vi kan dra fördel av deras långa förhandlingserfarenhet.
 Vi kan utnyttja hennes långa förhandlingserfarenhet.
+Vi kan dra nytta av deras långa förhandlingserfarenhet.
+Vi kan utnyttja deras långa förhandlingserfarenhet.
 Vi kan ha nytta av hennes långa erfarenhet av att förhandla.
+Vi kan ha nytta av deras långa erfarenhet av att förhandla.
+Vi kan ha nytta av deras långa erfarenhet av förhandlingar.
 Vi kan dra fördel av hennes långa erfarenhet av att förhandla.
+Vi kan dra fördel av deras långa erfarenhet av att förhandla.
+Vi kan dra fördel av deras långa erfarenhet av förhandlingar.
 Vi kan utnyttja hennes långa erfarenhet av att förhandla.
+Vi kan dra nytta av deras långa erfarenhet av att förhandla.
+Vi kan utnyttja deras långa erfarenhet av att förhandla.
 # sv kollok | Partiet vill fortfarande inte ta ställning i frågan om kärnkraft.
 Partiet vill ännu inte ta ställning i kärnkraftsfrågan.
 Partiet vill ännu inte ta ställning till kärnkraftsfrågan.

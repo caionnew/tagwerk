@@ -103,6 +103,17 @@ function lcsPairs(a, b, eq = (x, y) => x === y){
   while (i < m && j < n) { if (eq(a[i], b[j])) { pairs.push([i, j]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
   return pairs;
 }
+// Wie lcsPairs, aber mit Gewicht je Paar (w(i, j), 0 = kein Paar): die Paare mit der größten Summe (seit 24.138.0)
+function lcsPairsW(m, n, w){
+  const dp = Array.from({ length:m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) { const x = w(i, j); dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1], x ? dp[i + 1][j + 1] + x : 0); }
+  const pairs = []; let i = 0, j = 0;
+  while (i < m && j < n) {
+    const x = w(i, j);
+    if (x && dp[i][j] === dp[i + 1][j + 1] + x) { pairs.push([i, j]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  return pairs;
+}
 const pad = n => String(n).padStart(2, '0');
 const fmt = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const today = () => fmt(new Date());

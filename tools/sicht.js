@@ -168,6 +168,9 @@ const SCENES = [
   // 24.131.0: nur etwas zu viel („Nur „muy“ ist zu viel.“) und ya no statt todavía no beim Namen
   ['uebersetzung-zu-viel', runDB('es', 'free', 'Si sigues trabajando así, vas a acabar enfermo.'), [click('[data-a=daily]'), answer('Si sigues trabajando así, al final vas a ponerte muy enfermo')]],
   ['uebersetzung-ya-no', runDB('es', 'free', 'Todavía no he tenido tiempo de leer tu mensaje.'), [click('[data-a=daily]'), answer('Ya no he tenido tiempo de leer tu mensaje')]],
+  // 24.138.0: Adjektiv nach är mit en/ett (området … känt) und zwei Stellen beim Namen
+  ['uebersetzung-ett-wort', runDB('sv', 'free', 'Trakten dit de flyttade är känd för sina fjällsjöar.'), [click('[data-a=daily]'), answer('Området dit de flyttade är känd för sina Bergsjöar')]],
+  ['uebersetzung-zwei-stellen', runDB('sv', 'free', 'Man ska inte dra alla över en kam.'), [click('[data-a=daily]'), answer('Man måste inte dra alla över en enda kam')]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],

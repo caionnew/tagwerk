@@ -148,6 +148,7 @@ innebandy||Unihockey
 juli||Juli
 kontant||bar; betala kontant = bar zahlen
 numera||inzwischen, heutzutage
+emellertid||jedoch, allerdings
 kvällen|kväll|der Abend; på kvällen = abends
 kör|köra|fährt (ein Fahrzeug); köra bil = Auto fahren; nu kör vi! = los geht's!
 lyssnar|lyssna|hört zu; lyssna på radio = Radio hören
@@ -912,6 +913,7 @@ badrummet|badrum|das Badezimmer
 bredvid|bredvid|neben
 sovrummet|sovrum|das Schlafzimmer
 sådana|sådan|solche
+sådan||solch, so ein; vor einem Adjektiv verstärkend: en sådan kall vinter = so ein kalter Winter
 växter|växt|Pflanzen
 blivit|bli|geworden (Supinum)
 sällsynta|sällsynt|selten (Plural)
@@ -932,6 +934,7 @@ enligt|enligt|laut, nach; enligt min åsikt = meiner Ansicht nach
 agerat|agera|gehandelt (Supinum)
 familjer|familj|Familien
 trakten|trakt|die Gegend
+trakt||Gegend (en-Wort)
 fattiga|fattig|arm (Plural)
 kontoret|kontor|das Büro
 väl|väl|wohl, doch (erwartet Zustimmung); gut
@@ -3377,7 +3380,7 @@ grönsak||Gemüse (en-Wort)
 grönsakerna|grönsak|das Gemüse (die Gemüsesorten)
 bit||Stück (en-Wort); skära i bitar = in Stücke schneiden
 bitar|bit|Stücke (Plural)
-tills||bis (Konjunktion: vänta tills jag kommer)
+tills||bis (Konjunktion: vänta tills jag kommer); umgangssprachlich auch vor Zeitangaben: tills i morgon, tills slutet av mars
 skynda||eilen; skynda sig = sich beeilen
 bete||sich benehmen (bete sig); bete sig = sich benehmen, sich verhalten
 frysa||frieren; einfrieren
@@ -4234,6 +4237,8 @@ flyttbil||Umzugswagen (en-Wort)
 flyttbilen|flyttbil|der Umzugswagen
 fjällsjö||Bergsee (en-Wort)
 fjällsjöar|fjällsjö|Bergseen (Plural)
+bergsjö||Bergsee (en-Wort)
+bergsjöar|bergsjö|Bergseen (Plural)
 kulturminister||Kulturminister, Kulturministerin (en-Wort)
 kulturministern|kulturminister|der Kulturminister, die Kulturministerin
 klimatforskare||Klimaforscher, Klimaforscherin (en-Wort, auch Plural)

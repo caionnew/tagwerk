@@ -72,8 +72,9 @@ test('Stimmt der geprüfte Teil, nennt die Rückmeldung die eine andere Stelle s
   assert.equal(a.result, 'bad');
   assert.match(text(a.fb), /Der knifflige Teil stimmt: „kam“\. Nur ein Wort ist anders: „måste“ statt „ska“\./);
   assert.equal(a.why, 'Der knifflige Teil stimmt: „kam“. Nur ein Wort ist anders: „måste“ statt „ska“.');
-  // Mehr als eine Stelle: weiter „woanders“
-  assert.match(text(answer(KAMM, 'free', 'Man måste inte dra alla över en enda kam').fb), /Der Unterschied liegt woanders\./);
+  // Zwei Stellen: seit 24.138.0 beide beim Namen (vorher „woanders“); ab drei weiter „woanders“
+  assert.match(text(answer(KAMM, 'free', 'Man måste inte dra alla över en enda kam').fb), /Der knifflige Teil stimmt: „kam“\. Zwei Stellen sind anders: „måste“ statt „ska“ und „enda“ ist zu viel\./);
+  assert.match(text(answer(KAMM, 'free', 'Man måste inte dra allihop över en enda kam').fb), /Der Unterschied liegt woanders\./);
   // Fehlt nur etwas oder ist nur etwas zu viel, ist das seit 24.131.0 auch eine Stelle (vorher null und „woanders“)
   assert.deepEqual(run(`[oneSpot('Man dra alla över en kam', 'Man ska inte dra alla över en kam.'), oneSpot('Vi ses i morgon bitti', 'Vi ses i morgon.')]`), [['', 'ska inte'], ['bitti', '']]);
   assert.deepEqual(run(`[spotSay(['', 'ska inte']), spotSay(['bitti', '']), spotSay(['måste', 'ska'])]`), ['Aber „ska inte“ fehlt.', 'Nur „bitti“ ist zu viel.', 'Nur ein Wort ist anders: „måste“ statt „ska“.']);
@@ -177,10 +178,10 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   assert.equal(c.result, 'bad'); assert.match(text(c.fb), /llevaba \+ Zeitraum \+ Gerundium/);
   // Perfekt im Hauptsatz, Plusquamperfekt im att-Satz passt nicht zusammen
   assert.equal(answer(HAARE, 'free', 'Har du märkt att hon hade klippt sig').result, 'bad');
-  // Nur etwas zu viel: beim Namen genannt (vorher „Der Unterschied liegt woanders“)
+  // Nur etwas zu viel: beim Namen genannt (vorher „Der Unterschied liegt woanders“), seit 24.138.0 mit seiner Bedeutung
   const d = answer(KRANK, 'free', 'Si sigues trabajando así al final vas a ponerte enfermo muy');
-  assert.match(text(d.fb), /Der knifflige Teil stimmt: „ponerte“\. Nur „muy“ ist zu viel\./);
-  assert.equal(d.why, 'Der knifflige Teil stimmt: „ponerte“. Nur „muy“ ist zu viel.');
+  assert.match(text(d.fb), /Der knifflige Teil stimmt: „ponerte“\. Nur „muy“ \(sehr\) ist zu viel\./);
+  assert.equal(d.why, 'Der knifflige Teil stimmt: „ponerte“. Nur „muy“ (sehr) ist zu viel.');
 });
 
 test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimmt: „habría cogido““ und zugleich „„cogido“ statt „tomado““', () => {
@@ -284,4 +285,81 @@ test('Screenshot vom 10.12.: „se rio“ nach der Ortografía von 2010, auch im
   assert.equal(app.get('VERB_ES').filter(x => old.test(x[0])).map(x => x[0]).join(' / '), '');
   assert.equal(['sv', 'es'].flatMap(l => app.get('BANK')[l]).filter(i => old.test(i.target)).map(i => i.target).join(' / '), '');
   assert.match(run(`lookupWord('es', 'rio').de`), /lachen/);
+});
+
+// Screenshots vom 12.12. (24.138.0): tala ut, tills, bergsjöar, deras und en sådan kall vinter gelten; was falsch bleibt, sagt
+// genau, warum: området ist ein ett-Wort (die Lösung zeigte „Trakten … känd“), zwei Stellen statt „woanders“, „emellertid“ mit
+// seiner Bedeutung; „har“ nicht gelb, weil „här“ ohne Akzente gleich aussieht.
+const AUSSPRECHEN = item('sv', 'Ich bin froh, dass wir uns endlich ausgesprochen haben.');
+const AUSSTELLUNG = item('sv', 'Die Ausstellung ist noch bis Ende März geöffnet.');
+const GEGEND = item('sv', 'Die Gegend, in die sie gezogen sind, ist für ihre Bergseen bekannt.');
+const VERHANDLUNG = item('sv', 'Wir können von ihrer langen Verhandlungserfahrung profitieren.');
+const WINTER = item('sv', 'Seit ich hier wohne, habe ich keinen so kalten Winter erlebt.');
+const PFLANZEN = item('sv', 'Solche Pflanzen sind inzwischen sehr selten geworden.');
+
+test('Screenshots vom 12.12.: richtige Antworten, die als falsch galten', () => {
+  const ok = (it, v, type = 'free') => assert.equal(answer(it, type, v).result, 'ok', v);
+  ok(AUSSPRECHEN, 'Jag är glad att vi äntligen har talat ut');
+  ok(AUSSPRECHEN, 'Jag är glad att vi äntligen talade ut.');
+  ok(AUSSTELLUNG, 'Utställningen är öppen tills slutet av mars');
+  ok(AUSSTELLUNG, 'tills slutet av mars', 'cloze');
+  ok(AUSSTELLUNG, 'fram till slutet av mars', 'cloze');
+  ok(GEGEND, 'Trakten dit de flyttade är känd för sina bergsjöar.');
+  ok(GEGEND, 'Området dit de flyttade är känt för sina bergsjöar.');
+  // ihrer: ihre (hennes) oder deren (deras), der Satz sagt nicht, wessen
+  ok(VERHANDLUNG, 'Vi kan dra nytta av deras långa förhandlingserfarenhet');
+  ok(VERHANDLUNG, 'Vi kan utnyttja deras långa erfarenhet av förhandlingar.');
+  ok(WINTER, 'Sedan jag flyttade hit har jag inte upplevt en sådan kall vinter');
+  // „Sedan jag bor här“ bleibt falsch (sedan nennt einen Zeitpunkt)
+  assert.equal(answer(WINTER, 'free', 'Sedan jag bor här har jag inte upplevt en så kall vinter').result, 'bad');
+});
+
+test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
+  // området … känd: Lösung mit området (vorher Trakten), der Fehler beim Namen
+  const a = answer(GEGEND, 'free', 'Området dit de flyttade är känd för sina Bergsjöar');
+  assert.equal(a.best, 'Området dit de flyttade är känt för sina bergsjöar.');
+  assert.match(text(a.fb), /Der knifflige Teil stimmt: „dit“\. Aber „området“ ist ein ett-Wort: området … är känt\./);
+  const b = answer(GEGEND, 'free', 'Trakten dit de flyttade är känt för sina Fjällsjöar');
+  assert.match(text(b.fb), /Aber „trakten“ ist ein en-Wort: trakten … är känd\./);
+  // Eine Stelle, und „har“ ist nicht gelb (bis 24.137 stand „har“ der Lösung bei „här“)
+  const c = answer(WINTER, 'free', 'Sedan jag bor här har jag inte upplevt en sådan kall vinter');
+  assert.match(text(c.fb), /Der knifflige Teil stimmt: „har jag inte upplevt“\. Nur eine Stelle ist anders: „bor här“ statt „flyttade hit“\./);
+  assert.doesNotMatch(c.fb, /class="w-near"/);
+  assert.equal(run(`diffHtml('Sedan jag flyttade hit har jag', 'Sedan jag bor här har jag', 'sv').html.match(/w-near/g)`), null);
+  assert.match(run(`diffHtml('Jag är här', 'Jag ar har', 'sv').html`), /w-near[^>]*>är<.*w-near[^>]*>här</);
+  // Zwei Stellen: beide beim Namen
+  assert.deepEqual(run(`twoSpots('Sedan jag bor här har jag inte upplevt en sådan kall vinter', 'Sedan jag flyttade hit har jag inte upplevt en så kall vinter.')`), [['bor här', 'flyttade hit'], ['sådan', 'så']]);
+  assert.equal(run(`spotSay([['bor här', 'flyttade hit'], ['', 'inte']])`), 'Zwei Stellen sind anders: „bor här“ statt „flyttade hit“ und „inte“ fehlt.');
+  // talats: die Form beim Namen; die Stellung stimmte, das Thema (Wortstellung im Nebensatz) bekommt keinen Fehler
+  const d = answer(AUSSPRECHEN, 'free', 'Jag är glad att vi äntligen har talats ut');
+  assert.equal(d.best, 'Jag är glad att vi äntligen har talat ut.');
+  assert.match(text(d.fb), /„talat“ \(gesprochen\) statt „talats“\./);
+  assert.doesNotMatch(text(d.fb), /Thema:/);
+  assert.deepEqual(d.topic, [1, 0]);
+  // … mit falscher Stellung schon
+  assert.deepEqual(answer(AUSSPRECHEN, 'free', 'Jag är glad att vi har äntligen talats ut').topic, [1, 1]);
+  // Ein Wort zu viel mit seiner Bedeutung
+  const e = answer(PFLANZEN, 'free', 'Sådana växter har blivit emellertid mycket sällsynta');
+  assert.match(text(e.fb), /Nur „emellertid“ \(jedoch, allerdings\) ist zu viel\./);
+  assert.equal(e.why, 'Der knifflige Teil stimmt: „sällsynta“. Nur „emellertid“ (jedoch, allerdings) ist zu viel.');
+  // Zwei andere Wörter: „zwei Wörter sind anders“ (bis 24.137 „nur Wörter sind anders“)
+  assert.match(text(answer(AUSSPRECHEN, 'free', 'Jag är lycklig att vi äntligen har snackat ut').fb), /Die Grammatik passt, nur zwei Wörter sind anders: „lycklig“ statt „glad“, „snackat“ statt „pratat“\./);
+  // Die Erklärung nennt utnyttja, das die Lösung zeigt
+  const f = answer(VERHANDLUNG, 'free', 'Vi kan profetera från hennes långa förhandlingserfarenhet');
+  assert.equal(f.best, 'Vi kan utnyttja hennes långa förhandlingserfarenhet.');
+  assert.match(text(f.fb), /Auch: ha nytta av, utnyttja\./);
+});
+
+test('Adjektiv nach är: t-Form und Genus des Subjekts, nur wenn sicher', () => {
+  assert.deepEqual(run(`['känd', 'glad', 'förvånad', 'rädd', 'ny', 'vit', 'öppen', 'egen', 'ren', 'stor', 'svart', 'kall'].map(svTForm)`),
+    ['känt', 'glatt', 'förvånat', 'rätt', 'nytt', 'vitt', 'öppet', 'eget', 'rent', 'stort', 'svart', 'kallt']);
+  const why = (x, y) => run(`svAgreeWhy(${JSON.stringify(x)}, ${JSON.stringify(y)})`);
+  assert.equal(why('Huset är stor', 'Huset är stort.'), '„huset“ ist ein ett-Wort: huset är stort.');
+  assert.equal(why('Det nya huset är stor', 'Det nya huset är stort.'), '„huset“ ist ein ett-Wort: huset är stort.');
+  // Das erste Nomen ist nicht das Subjekt (Genus passt nicht zur Lösung, oder ein Nebensatz dazwischen): keine Zeile
+  assert.equal(why('Mannen sa att huset är stor', 'Mannen sa att huset är stort.'), '');
+  assert.equal(why('Barnet sa att huset är stor', 'Barnet sa att huset är stort.'), '');
+  // Kein Adjektiv nach är, oder ein anderes Wort: keine Zeile
+  assert.equal(why('Huset har stor', 'Huset har stort.'), '');
+  assert.equal(why('Huset är litet', 'Huset är stort.'), '');
 });

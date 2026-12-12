@@ -1,11 +1,20 @@
 /* ---------- Prüfen ---------- */
-function closest(input, answers, lang){
+function closest(input, answers, lang, forms = false){
   const a = norm(input, lang).split(' ');
-  let best = answers[0], score = -1;
+  // Beim Übersetzen (forms) und gleich vielen gleichen Wörtern gewinnt die Fassung, in der mehr deiner übrigen Wörter nur eine andere
+  // Form eines Wortes der Lösung sind (seit 24.138.0), sonst wie bisher die erste; in Lücken bleibt es bei der ersten. Zu „Området
+  // … är känd för sina bergsjöar“ stand bis dahin die erste Fassung da („Trakten … känd … fjällsjöar“), und die Rückmeldung nannte
+  // området und bergsjöar falsch statt des falschen känd.
+  const fine = s => { const B = s.split(' '); let n = 0; altEdits(B, a).forEach(r => { if (r.a1 - r.a0 !== r.b1 - r.b0) return; for (let k = 0; k < r.a1 - r.a0; k++) { const x = B[r.a0 + k], y = a[r.b0 + k]; if (lev(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4))) n++; } }); return n; };
+  let best = answers[0], bestN = '', score = -1, bestF = null;
   answers.forEach(ans => {
-    const b = norm(ans, lang).split(' ');
+    const nb = norm(ans, lang), b = nb.split(' ');
     const sc = lcsPairs(a, b).length / Math.max(a.length, b.length);
-    if (sc > score) { score = sc; best = ans; }
+    if (sc > score) { score = sc; best = ans; bestN = nb; bestF = null; return; }
+    if (sc < score || !forms) return;
+    if (bestF == null) bestF = fine(bestN);
+    const f = fine(nb);
+    if (f > bestF) { best = ans; bestN = nb; bestF = f; }
   });
   return best;
 }
@@ -100,11 +109,40 @@ function spotAt(input, best){
   return r.a1 - r.a0 + r.b1 - r.b0 > 0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3 ? Object.assign({ I, B }, r) : null;
 }
 // [deine Wörter, richtige Wörter] an dieser Stelle, ohne Satzzeichen: „borde“ statt „ska“; ['al final', ''] ist zu viel, ['', 'ya'] fehlt
-const oneSpot = (input, best) => { const s = spotAt(input, best); return s ? [s.I.slice(s.b0, s.b1).map(wordCore).join(' '), s.B.slice(s.a0, s.a1).map(wordCore).join(' ')] : null; };
+const spotPair = s => [s.I.slice(s.b0, s.b1).map(wordCore).join(' '), s.B.slice(s.a0, s.a1).map(wordCore).join(' ')];
+const oneSpot = (input, best) => { const s = spotAt(input, best); return s ? spotPair(s) : null; };
+// Zwei Stellen (seit 24.138.0): Bis dahin hieß es bei zwei Stellen „Der Unterschied liegt woanders“, auch bei „Sedan jag bor här
+// … en sådan kall vinter“, wo genau „bor här“ und „sådan“ anders waren. Jetzt: [[deine, richtige], [deine, richtige]], je Seite
+// höchstens drei Wörter, nahe Änderungen (höchstens ein gleiches Wort dazwischen) zählen wie bei spotAt als eine Stelle.
+function twoSpots(input, best){
+  const I = String(input || '').split(/\s+/).filter(Boolean), B = String(best || '').split(/\s+/).filter(Boolean);
+  if (!I.length || !B.length) return null;
+  const e = [];
+  altEdits(B.map(altKey), I.map(altKey)).forEach(r => {
+    const p = e[e.length - 1];
+    if (p && r.a0 - p.a1 <= 1 && r.b0 - p.b1 <= 1) Object.assign(p, { a1:r.a1, b1:r.b1 }); else e.push(Object.assign({}, r));
+  });
+  if (e.length !== 2 || !e.every(r => r.a1 - r.a0 + r.b1 - r.b0 > 0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3)) return null;
+  return e.map(r => spotPair(Object.assign({ I, B }, r)));
+}
+// Bedeutung eines einzelnen Wortes, das zu viel ist (seit 24.138.0): „Nur „emellertid“ (jedoch) ist zu viel.“ Wer „inzwischen“
+// mit emellertid übersetzt, sieht so, dass das Wort etwas anderes heißt; „ist zu viel“ allein klang, als wäre nichts zu übersetzen.
+// Erste Bedeutung aus dem Wörterbuch ohne Klammern; nichts, wenn das Wort fehlt oder mehrdeutig ist.
+function spotMeaning(lang, w){
+  if (!w || /\s/.test(w)) return '';
+  const e = lookupWord(lang, w);
+  return e && !e.multi && e.de ? String(e.de).split(';')[0].replace(/\s*\([^()]*\)/g, '').trim() : '';
+}
 // „Nur ein Wort ist anders“ oder bei mehreren Wörtern „Nur eine Stelle ist anders“
 const spotWhat = p => (/\s/.test(p[0]) || /\s/.test(p[1]) ? 'eine Stelle ist' : 'ein Wort ist');
-// Der Satz zur einen Stelle, für Rückmeldung und Rundenende; q setzt ein Wort in Anführungszeichen (in der Rückmeldung mit lang)
-const spotSay = (p, q = x => `„${x}“`) => (!p[1] ? `Nur ${q(p[0])} ist zu viel.` : !p[0] ? `Aber ${q(p[1])} fehlt.` : `Nur ${spotWhat(p)} anders: ${q(p[0])} statt ${q(p[1])}.`);
+// Der Satz zur Stelle, für Rückmeldung und Rundenende; q setzt ein Wort in Anführungszeichen (in der Rückmeldung mit lang),
+// m die Bedeutung (in der Rückmeldung maskiert). Zwei Stellen: eine Liste aus zwei solchen Paaren.
+const spotPart = (p, q) => (!p[1] ? `${q(p[0])} ist zu viel` : !p[0] ? `${q(p[1])} fehlt` : `${q(p[0])} statt ${q(p[1])}`);
+const spotSay = (p, q = x => `„${x}“`, m = x => x) => {
+  if (Array.isArray(p[0])) return `Zwei Stellen sind anders: ${p.map(x => spotPart(x, q)).join(' und ')}.`;
+  const de = p[2] ? ` (${m(p[2])})` : '';
+  return !p[1] ? `Nur ${q(p[0])}${de} ist zu viel.` : !p[0] ? `Aber ${q(p[1])} fehlt.` : `Nur ${spotWhat(p)} anders: ${q(p[0])} statt ${q(p[1])}.`;
+};
 // en oder ett (seit 24.129.0): Ist genau ein Artikel vertauscht und sonst alles richtig, und ist das Nomen dahinter (höchstens ein
 // Wort dazwischen, etwa ein Adjektiv) sicher ein ett- oder en-Wort, sagt die Rückmeldung das: „par“ ist ein ett-Wort: ett par.
 // Vorher erklärte sie bei „om en par dagar“ die Präposition om, die stimmte.
@@ -116,6 +154,47 @@ function svArtWhy(input, best){
   for (let k = s.a0 + 1; k < Math.min(s.B.length, s.a0 + 3); k++) {
     const g = svGenus(altKey(s.B[k]));
     if (g) return g === want ? `„${wordCore(s.B[k])}“ ist ein ${want}-Wort: ${want} ${s.B.slice(s.a0 + 1, k + 1).map(wordCore).join(' ')}.` : '';
+  }
+  return '';
+}
+// Adjektiv nach är, var, blir … (seit 24.138.0): Ist genau ein Wort anders, die t-Form gegen die Grundform (känt statt känd, stor
+// statt stort), und beginnt der Satz mit einem Nomen, dessen Genus zur richtigen Form passt, sagt die Rückmeldung das:
+// „området“ ist ein ett-Wort: området … är känt. Passt das Genus des ersten Nomens nicht zur Lösung, ist es nicht das Subjekt
+// (Mannen sa att huset är stort), dann keine Zeile. Wie bei svArtWhy ist das Genus nur belegt, nicht geraten.
+const SV_COPULA = /^(är|var|blir|blev|blivit|bli|vara|varit|verkar|verkade|känns|kändes)$/;
+// Themen, die nur die Stellung prüfen (Verb an zweiter Stelle, Adverb im Nebensatz): Eine falsche Form ist dort ein anderer Fehler
+const SV_POS_TRAPS = new Set(['bisats', 'inversion']);
+const SV_NP_LEAD = /^(den|det|de|denna|detta|min|mitt|din|ditt|sin|sitt|vår|vårt|er|ert|hans|hennes|deras|dess|hela|samma)$/;
+const SV_CLAUSE = /^(att|och|men|eller|för|så|eftersom|när|medan|om|innan|sedan|fast|trots|tills|då|fastän|ifall)$/;
+// t-Form eines Adjektivs: känd → känt, glad → glatt, förvånad → förvånat, rädd → rätt, ny → nytt, vit → vitt, öppen → öppet,
+// stor → stort, svart → svart
+function svTForm(a){
+  const syl = (a.match(/[aeiouyåäö]+/g) || []).length;
+  if (/dd$/.test(a)) return a.slice(0, -2) + 'tt';
+  if (/[aeiouyåäö]d$/.test(a)) return a.slice(0, -1) + (syl === 1 ? 'tt' : 't');
+  if (/d$/.test(a)) return a.slice(0, -1) + 't';
+  if (/[aeiouyåäö]$/.test(a)) return a + 'tt';
+  if (/[aeiouyåäö]t$/.test(a)) return a + 't';
+  if (/t$/.test(a)) return a;
+  if (/[^aeiouyåäö]en$/.test(a) && syl > 1) return a.slice(0, -1) + 't';
+  return a + 't';
+}
+function svAgreeWhy(input, best){
+  const s = spotAt(input, best);
+  if (!s || s.a1 - s.a0 !== 1 || s.b1 - s.b0 !== 1 || s.a0 < 2) return '';
+  const want = altKey(s.B[s.a0]), typed = altKey(s.I[s.b0]), cop = altKey(s.B[s.a0 - 1]);
+  if (!SV_COPULA.test(cop) || want === typed) return '';
+  const g = svTForm(typed) === want ? 'ett' : svTForm(want) === typed ? 'en' : '';
+  if (!g) return '';
+  // Subjekt: das erste Nomen am Satzanfang, davor höchstens Begleiter und schwache Adjektive (Det nya huset), kein Nebensatz bis zum Verb
+  for (let k = 0; k < Math.min(3, s.a0 - 1); k++) {
+    const w = altKey(s.B[k]), e = lookupWord('sv', w), gk = svGenus(w) || (e && e.l ? svGenus(e.l) : null);
+    if (gk) {
+      if (gk !== g || s.B.slice(k + 1, s.a0 - 1).some(x => SV_CLAUSE.test(altKey(x)))) return '';
+      const n = wordCore(s.B[k]).toLowerCase();
+      return `„${n}“ ist ein ${g}-Wort: ${n}${k + 1 < s.a0 - 1 ? ' …' : ''} ${wordCore(s.B[s.a0 - 1])} ${wordCore(s.B[s.a0])}.`;
+    }
+    if (!SV_NP_LEAD.test(w) && !/a$/.test(w)) return '';
   }
   return '';
 }
@@ -413,7 +492,9 @@ function diffHtml(target, typed, lang){
   const idx = tb.map((w, i) => (w ? i : -1)).filter(i => i >= 0);
   const m = idx.length, st = T.map((_, k) => (tb[k] ? 'miss' : 'ok'));
   let hit = 0;
-  lcsPairs(idx.map(i => tb[i]), yb).forEach(([i, j]) => { st[idx[i]] = te[idx[i]] === Y[j] ? 'ok' : 'near'; if (st[idx[i]] === 'ok') hit++; });
+  // Gleich viele Paare: lieber das genau gleiche Wort als eines, das nur ohne Akzente gleich ist (seit 24.138.0). In „Sedan jag bor
+  // här har jag …“ stand „har“ der Lösung sonst bei „här“ und war gelb, als fehlte ein Akzent.
+  lcsPairsW(idx.length, yb.length, (i, j) => (tb[idx[i]] !== yb[j] ? 0 : te[idx[i]] === Y[j] ? 1001 : 1000)).forEach(([i, j]) => { st[idx[i]] = te[idx[i]] === Y[j] ? 'ok' : 'near'; if (st[idx[i]] === 'ok') hit++; });
   return { html:T.map((w, k) => `<span class="w-${st[k]}" data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>`).join(' '), score:m ? hit / m : 0 };
 }
 // Kommt die Wortfolge pat (mit * als beliebigem Wort) zusammenhängend in den Wörtern t vor?
@@ -600,7 +681,7 @@ function check(){
     if (res !== 'ok') {
       // Erzeugte Aufgaben: bei falscher Antwort die Standardlösung zeigen (passend zur Erklärung und zum Vorlesen).
       // Satzbank: die richtige Fassung, die deiner Antwort am nächsten ist, damit die Korrektur klein bleibt.
-      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' ? answersFor(ex)[0] : closest(c.input, keyAnswers(ex, c.input, r.lang), r.lang)); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
+      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' ? answersFor(ex)[0] : closest(c.input, keyAnswers(ex, c.input, r.lang), r.lang, ex.type === 'free')); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
       // Form der anderen Norm: nichts durchstreichen, sie ist richtiges Spanisch; das Formenpaar zeigt den Unterschied
       if (ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap) && !(j.why && j.why.kind === 'norm')) c.mine = mineHtml(c.input, best, r.lang);
       const toks = ' ' + norm(c.input, r.lang) + ' ';
@@ -613,10 +694,14 @@ function check(){
         const g = item.gapAlts.find(x => { if (o && normOf(item, x) === o) return false; const p = words(x); return seqCount(mine, p) >= Math.max(1, seqCount(sol, p)); });
         if (g) c.keyOk = `Der knifflige Teil stimmt: „${g}“`;
         // Ist nur eine Stelle anders, nennt die Rückmeldung sie statt „Der Unterschied liegt woanders“ (seit 24.129.0)
-        c.spot = res === 'bad' ? oneSpot(c.input, best) : null;
+        c.spot = res === 'bad' ? oneSpot(c.input, best) || twoSpots(c.input, best) : null;
+        // Ein Wort zu viel: mit seiner Bedeutung (seit 24.138.0)
+        const de = c.spot && !Array.isArray(c.spot[0]) && c.spot[0] && !c.spot[1] ? spotMeaning(r.lang, c.spot[0]) : '';
+        if (de) c.spot.push(de);
       }
-      // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken)
-      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best);
+      // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken); beim Übersetzen auch das
+      // Adjektiv nach är (seit 24.138.0: „området“ ist ein ett-Wort: området … är känt)
+      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best) || (ex.type === 'free' ? svAgreeWhy(c.input, best) : '');
       // Ganzer Satz getippt: fehlt nur ein Reflexivpronomen, sagt der Hinweis, was das Verb ohne es bedeutet; steht im si-Satz
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {
@@ -649,6 +734,12 @@ function check(){
         c.form = formWhy(r.lang, pairs);
         // Erklärt die Form nur einen Teil („ny“ → „nya“, aber „en“ statt „min“), sagt die eine Stelle mehr: „en ny“ statt „min nya“ (seit 24.131.0)
         if (c.form && c.keyOk && c.spot && pairs.some(p => !formWhy(r.lang, [p]))) c.form = '';
+        // Stellung des Verbs im Schwedischen (Nebensatz, Inversion): Ist nur die Form eines Wortes falsch und steht jedes Wort an
+        // seinem Platz, belastet das das Thema nicht (seit 24.138.0): „att vi äntligen har talats ut“ ist kein Stellungsfehler.
+        if (ex.type === 'free' && r.lang === 'sv' && SV_POS_TRAPS.has(exTrap(ex)) && c.best) {
+          const w = t => norm(t, 'sv').split(' ').filter(Boolean).map(deacc), sw = new Map(pairs.map(([x, y]) => [w(x).join(' '), w(y).join(' ')]));
+          if (w(c.input).map(x => sw.get(x) || x).join(' ') === w(c.best).join(' ')) c.posOk = true;
+        }
       }
       const kw = ex.type === 'free' && (c.kind === 'vocab' || c.kind === 'word') ? kollokWhy(r.lang, itemById(ex.id), m.pairs || []) : '';
       if (kw) { c.refl = kw; c.kind = 'vocab'; }

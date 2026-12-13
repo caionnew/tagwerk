@@ -8335,7 +8335,7 @@ alta|alto|groß, hoch (weiblich); la parte alta = der obere Teil; alta mar = hoh
 llevaron|llevar|brachten; trugen (Indefinido, ellos, ellas)
 políticas||politische (weiblich, Plural); las políticas = politische Maßnahmen
 juntos|junto|zusammen
-juntas|junto|zusammen (weiblich)
+juntas|junto|zusammen (weiblich); Casa de Juntas = Versammlungshaus der Basken in Gernika
 llamaban|llamar|nannten; riefen an (Imperfecto, ellos, ellas)
 llamaron|llamar|riefen an; riefen (zum Militär) ein; nannten (Indefinido, ellos, ellas)
 despacio||langsam
@@ -9287,6 +9287,108 @@ viñas||Viñas (Ángel Viñas, Historiker)
 víznar||Víznar (Dorf bei Granada)
 wagner||Wagner (Richard Wagner, Komponist)
 xi||11 (römisch); XI Brigada = XI. Internationale Brigade
+alambre||Draht; alambre de espino = Stacheldraht
+alexander||Alexander (Vorname)
+almendro||Mandelbaum
+amorós||Amorós (Mario Amorós, Historiker)
+anciano||alt; alter Mensch
+andreu||Andreu (katalanischer Vorname)
+archibald||Archibald (Vorname)
+argelia||Algerien
+argelès||Argelès (Argelès-sur-Mer, Ort in Südfrankreich)
+argelès-sur-mer||Argelès-sur-Mer (Ort in Südfrankreich)
+arrasar||dem Erdboden gleichmachen, verwüsten
+aviación||Luftfahrt; Luftwaffe
+azafrán||Safran
+barricada||Barrikade
+besteiro||Besteiro (Julián Besteiro, Sozialist)
+biógrafo||Biograf
+boceto||Skizze, Entwurf
+bretaña||Bretagne; Gran Bretaña = Großbritannien
+carbonero||Kohlenfrachter; Köhler
+cercar||umzäunen, einkreisen
+cerbère||Cerbère (französischer Grenzbahnhof)
+checoslovaquia||Tschechoslowakei
+cifra||Zahl, Ziffer
+cipriano||Cipriano (Vorname)
+cnt||CNT (anarchistische Gewerkschaft)
+collioure||Collioure (Ort an der französischen Küste)
+comunicación||Kommunikation; Verbindung
+comunicaciones|comunicación|Verbindungen, Nachrichtenwege
+consejero||Berater; consejero de la Generalitat = Minister der katalanischen Regierung
+consigna||Parole, Losung
+cóndor||Kondor; Legión Cóndor = Legion Condor (deutsche Luftwaffeneinheit)
+deponer||absetzen (eine Regierung)
+desfilar||vorbeimarschieren, defilieren
+destruir||zerstören
+diagonal||diagonal; la Diagonal = Prachtstraße in Barcelona
+dickson||Dickson (Archibald Dickson, Kapitän)
+dirigente||Führer, Leiter (einer Partei)
+división||Division; Teilung
+durango||Durango (Stadt in Biscaya)
+eileen||Eileen (Vorname)
+elda||Elda (Stadt bei Alicante)
+envolver||einwickeln, einhüllen
+espino||Weißdorn; alambre de espino = Stacheldraht
+estrellarse||abstürzen, zerschellen
+eusebio||Eusebio (Vorname)
+explosivo||Spreng-; Sprengstoff
+feroz||grausam, wild
+francotirador||Heckenschütze, Scharfschütze
+fuero||Sonderrecht; los fueros vascos = die alten Rechte der Basken
+galés||walisisch; Waliser
+george||George (englischer Vorname)
+ginebra||Genf; Gin
+guadalajara||Guadalajara (Stadt nordöstlich von Madrid)
+guernica||Guernica, spanischer Name von Gernika; auch das Bild von Picasso
+homenaje||Ehrung, Hommage; Homenaje a Cataluña = Orwells Buch über Katalonien
+inglés||englisch; Engländer; Englisch (Sprache)
+insurrección||Aufstand
+jarama||Jarama (Fluss bei Madrid)
+juntar||zusammenbringen; juntarse = sich versammeln
+junta||Rat, Ausschuss; Junta de Defensa = Verteidigungsrat
+baja||Verlust, Ausfall (Tote und Verwundete); Kündigung
+telefónica||Telefongesellschaft; la Telefónica = Telefonzentrale in Barcelona
+jurar||schwören
+lienzo||Leinwand (Gemälde)
+marxista||marxistisch; Marxist
+mera||bloß (von mero); Mera = Cipriano Mera, Anarchist
+miliciano||Milizionär
+múnich||München
+nin||Nin (Andreu Nin, Führer der POUM)
+noreste||Nordosten
+ofensiva||Offensive, Angriff
+orlov||Orlov (Alexander Orlov, sowjetischer Geheimdienstchef)
+orwell||Orwell (George Orwell, englischer Schriftsteller)
+orán||Oran (Hafenstadt in Algerien)
+pabellón||Pavillon
+pactar||aushandeln, vereinbaren
+pasionaria||Pasionaria (Beiname von Dolores Ibárruri)
+paul||Paul (Vorname)
+poum||POUM (kleine marxistische Partei)
+preston||Preston (Paul Preston, britischer Historiker)
+provocación||Provokation
+psuc||PSUC (Kommunisten Kataloniens)
+quinientos||fünfhundert
+rambla||Promenade; la Rambla = Flaniermeile in Barcelona
+responsable||verantwortlich; Verantwortlicher
+saint-cyprien||Saint-Cyprien (Ort an der französischen Küste)
+segismundo||Segismundo (Vorname)
+stanbrook||Stanbrook (englischer Frachter)
+steer||Steer (George Steer, britischer Reporter)
+submarino||U-Boot; Unterwasser-
+sudetes||Sudetenland (Grenzgebiet der Tschechoslowakei)
+sureste||Südosten
+teruel||Teruel (Stadt in Aragón)
+the||The Times = Londoner Tageszeitung
+times||The Times = Londoner Tageszeitung
+trescientas|trescientos|dreihundert
+tripulación||Besatzung
+vagón||Waggon
+verso||Vers, Zeile
+vinaròs||Vinaròs (Küstenstadt bei Castellón)
+vizcaya||Biscaya (baskische Provinz)
+éxodo||Auszug, Massenflucht
 `
 };
 

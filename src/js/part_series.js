@@ -86,11 +86,12 @@ function viewSeries(){
   });
   // Reihe im Entstehen: der nächste geplante Teil als gesperrte Zeile, „folgt“ statt Zeitangabe
   if (s.more) rows.push(`<li class="mr next"><i></i><span class="mr-b"><span class="mr-t">Teil ${N + 1}</span><span class="mr-d">folgt</span></span></li>`);
-  // Bücher: je Buch eine Überschrift und eine eigene Schiene; der Titel erst, wenn sein erster Teil offen ist
+  // Bücher: je Buch eine Überschrift und eine eigene Schiene; der Titel erst, wenn sein erster Teil erschienen und offen ist
+  // (sonst verriete die Zeile „folgt“ den Titel des nächsten Buchs, sobald alles gelesen ist)
   const groups = [];
   rows.forEach((r, i) => {
     const bk = bookOf(s, i), b = bk ? bk.b : -1;
-    if (!groups.length || groups[groups.length - 1].b !== b) groups.push({ b, head:bk ? bookName(lang, b) + (partOpen(st, bk.first) ? ` · ${bk.title}` : '') : '', rows:[] });
+    if (!groups.length || groups[groups.length - 1].b !== b) groups.push({ b, head:bk ? bookName(lang, b) + (bk.first < N && partOpen(st, bk.first) ? ` · ${bk.title}` : '') : '', rows:[] });
     groups[groups.length - 1].rows.push(r);
   });
   const rail = groups.map(g => `${g.head ? `<p class="sbook" lang="${lang}">${esc(g.head)}</p>` : ''}<ol class="mrail rl-${lang}">${g.rows.join('')}</ol>`).join('');

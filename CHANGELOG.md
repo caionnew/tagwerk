@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.151.0
+**„La guerra larga“: Buch III ist fertig, mit fünf weiteren Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 18 bis 22:** je 370 bis 425 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen oder Deutungen umstritten sind, stehen die Positionen mit Namen da; wo eine verbreitete Erzählung den Quellen nicht standhält, sagt der Text das.
+- **Wörterbuch:** 102 neue Einträge, 10 neue Verben (jetzt 583 spanische). „junta“, „juntas“ und „bajas“ zeigen jetzt auch die Bedeutung, die in der Reihe gemeint ist; ein mehrdeutiges Wort ist im Text umformuliert.
+- **Übersicht:** Wer alle erschienenen Teile gelesen hat und der angekündigte Teil ein neues Buch beginnt, sah dessen Titel schon vorab; jetzt steht dort nur „Libro IV“, bis der erste Teil erschienen ist. Unit-Test ergänzt.
+- Doku: REIHEN.md, IDEEN.md.
+
 ## 24.150.0
 **„La guerra larga“: Buch III beginnt mit fünf neuen Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 13 bis 17:** je 390 bis 430 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo die Forschung streitet, steht beides mit Namen da und was unstrittig ist; wo die Belege eindeutig sind, steht es ohne Abschwächung da.

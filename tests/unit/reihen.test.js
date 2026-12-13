@@ -175,6 +175,11 @@ test('Lange Reihe mit Büchern (24.148.0): Karte mit einem Abschnitt je Buch, Sc
     assert.match(run('viewSeries()'), /<p class="sbook" lang="sv">Bok II · Andra<\/p>/);
     run(`openPart('sv', ${T}, 2)`);
     assert.match(run('viewText()'), /<div class="tchips"><span class="tag" lang="sv">Bok II<\/span><span class="tag">Teil 3 von 5<\/span>/);
+    // Alles gelesen, das nächste Buch beginnt mit dem angekündigten Teil: Überschrift ohne Titel (24.151.0)
+    run(`${T}.books = [['Första', 3], ['Andra', 2]]`);
+    reset('mittel', readPart(1) + readPart(2) + readPart(3));
+    run(`S.series = { lang:'sv', id:'test' }`);
+    assert.match(run('viewSeries()'), /<p class="sbook" lang="sv">Bok II<\/p><ol class="mrail rl-sv"><li class="mr next">/, 'Titel des nächsten Buchs erst, wenn sein erster Teil erschienen ist');
   } finally { run(`delete ${T}.books; delete ${T}.more`); }
 });
 

@@ -1051,7 +1051,8 @@ function fmtMin(secs, minsOnly){
 function calendarSvg(){
   const t = today(), first = lifeTotals().first;
   const since = first ? Math.floor(dayDiff(mondayOf(t), mondayOf(first)) / 7) + 1 : 1;
-  const weeks = Math.min(156, Math.max(17, since));
+  // Seit Beginn (bis 24.142 höchstens drei Jahre: Danach stand unter dem Kalender eine andere Zahl als „Übungstage“ oben)
+  const weeks = Math.max(17, since);
   const cell = 13, gap = 3, top = 14, step = cell + gap;
   const start = addDays(mondayOf(t), -7 * (weeks - 1)), free = streakData().free;
   // Geteilter Rand für „an beiden Sprachen etwas geübt“: oben links Schwedisch, unten rechts Spanisch (wie die gefüllte Kachel)
@@ -1165,6 +1166,8 @@ function dayCard(ds){
   // Etappen dieses Tages, wie in „Dein Weg“
   const ms = wayEvents().done.filter(e => e.d === ds);
   const extra = ms.length ? `<ul class="dc-m">${ms.map(e => `<li><i class="sq rl-${e.l || 'x'}-sq" aria-hidden="true"></i>${esc(e.t)}${e.l ? ` <span class="wl-lang">${LANG[e.l].deName}</span>` : ''}</li>`).join('')}</ul>` : '';
+  // Über 400 Tage zurück gibt es nur noch Sprache und Tagwerk, keine Zahlen des Tages
+  if (archDay(ds)) return detailCard(title, sub, [], `Geübt: ${rows.map(r => `${LANG[r.l].deName}${doneIn(ds, r.l) ? ' mit Tagwerk' : ''}`).join(', ')}.`, extra);
   return detailCard(title, sub, rows, empty, extra);
 }
 function minutesHtml(){
@@ -1553,11 +1556,13 @@ function render(){
     }
   }
   if (S.run && S.run.cur) { S.run.cur.enter = false; S.run.cur.intro = false; }
-  const cs = $('#calscroll');
-  if (cs) { cs.scrollLeft = S.calScroll != null ? S.calScroll : cs.scrollWidth; cs.addEventListener('scroll', () => { S.calScroll = cs.scrollLeft; }, { passive:true }); }
-  // Behalten je Woche über mehr als acht Wochen: wie der Kalender mit der jüngsten Woche im Bild, die Stelle bleibt beim Antippen
-  const rs = $('#rtscroll');
-  if (rs) { rs.scrollLeft = S.rtScroll != null ? S.rtScroll : rs.scrollWidth; rs.addEventListener('scroll', () => { S.rtScroll = rs.scrollLeft; }, { passive:true }); }
+  // Kalender und Behalten je Woche: die jüngste Woche im Bild, die Stelle bleibt beim Antippen. Seit 24.143.0 vom rechten Rand aus
+  // gemerkt: Nach einer Größenänderung (Drehen, Schriftgröße) stand sonst eine andere Woche am Rand.
+  [['#calscroll', 'calScroll'], ['#rtscroll', 'rtScroll']].forEach(([sel, k]) => {
+    const el = $(sel); if (!el) return;
+    el.scrollLeft = el.scrollWidth - el.clientWidth - (S[k] || 0);
+    el.addEventListener('scroll', () => { S[k] = Math.max(0, el.scrollWidth - el.clientWidth - el.scrollLeft); }, { passive:true });
+  });
   if (S.view === 'progress') armVerlauf();
   if (S.view === 'runDone') armPost();
   if (S.view === 'runDone' && S.run) S.run.stamped = true;

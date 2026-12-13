@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.143.0
+**Statistiken über Jahre, Teil 1: Der Kalender kennt jeden Tag auch nach 400 Tagen und zeigt alles seit Beginn, der Verlauf bricht an Pausetagen nicht mehr ab.**
+- **Kalender nach 400 Tagen:** Das Protokoll fasst ältere Tage zu Monatssummen zusammen, der Kalender las nur das Protokoll. Im Drei-Jahres-Profil stand „400 von 1091 Tagen geübt“, und Tage, an denen du nur etwas geübt hast, waren grau. Jetzt bleibt je Tag die Sprache als ein Zeichen in den Monatssummen (31 Zeichen je Monat). Für Monate, die schon vorher zusammengefasst wurden, zählen die Tage mit Tagwerk. Ein alter Tag zeigt beim Antippen Sprache und Tagwerk („Geübt: Schwedisch mit Tagwerk, Spanisch.“), Zahlen des Tages gibt es dort nicht mehr.
+- **Kalender seit Beginn:** bisher höchstens drei Jahre, danach passte die Zahl darunter nicht mehr zu „Übungstage“ oben. Jetzt alle Wochen seit dem ersten Tag, zum Wischen.
+- **Verlauf ohne Lücken:** An jedem Tag ohne Tagesstand (Pausetag, App nicht geöffnet) brachen die Flächen ab, kurzfristig sah das zerrissen aus. Ohne Üben ändert sich der Bestand nicht: gefestigt, verankert, Wörter und Behaltensdauer gehen weiter wie am Tag davor, „abrufbar“ ist dazwischen eine Gerade. Vor dem ersten Stand bleibt es leer.
+- **Wischstellen:** Kalender und Behalten je Woche merken sich die Stelle vom rechten Rand aus. Nach einer Größenänderung (Drehen, Schriftgröße) stand sonst eine andere Woche am Rand.
+- **Tests:** Einheitstests für die Tage nach 400 Tagen (Zeichen je Tag, Tagwerk als Ersatz, Kalender zählt alle, Tageskarte), den Kalender nach fünf Jahren und den Verlauf über Tage ohne Stand; Browser-Test für die Wischstelle.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.142.0
 **Genus aus deinen Sätzen: „en oder ett?“ und „el oder la?“ fragen jetzt auch die Nomen der Sätze, die du geübt hast, mit Abstand je Wort, und zeigen danach einen deiner Sätze mit dem Wort. Dazu die Wochenleiste oben rechts auf Heute repariert.**
 - **Woher die Wörter kamen:** nur aus einer festen Liste in forms.js, 80 schwedische und 67 spanische Grundwörter (hus, bil, el día, la mano), zufällig gezogen, die letzten zwölf ausgenommen. Nach acht Runden kannte man alle, und mit B2-Wortschatz hatten sie wenig zu tun.

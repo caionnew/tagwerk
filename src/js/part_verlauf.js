@@ -49,6 +49,16 @@ function verlaufData(lang){
   const extra = Math.max(0, practiced - now.n);
   if (extra) pts.forEach(p => { p.n += extra; });
   Object.assign(now, { n:Math.max(practiced, now.n), m:matureCount(lang), a:anchoredCount(lang), k:Math.round(knownEstimate(lang)), w:v.all, wf:v.firm, sp:spanQuartiles(lang) });
+  // Tage ohne Tagesstand (Pausetag, App nicht geöffnet; seit 24.143.0): Ohne Üben ändert sich der Bestand nicht, gefestigt,
+  // verankert, Wörter und Behaltensdauer gehen weiter wie am Tag davor. Abrufbar sinkt in Wahrheit etwas; dazwischen eine Gerade.
+  // Bis dahin brach jede Fläche an jedem Pausetag ab. Vor dem ersten Wert bleibt es leer.
+  ['m', 'a', 'w', 'wf', 'sp'].forEach(key => { let last = null; pts.forEach(p => { if (p[key] == null) { if (last != null) p[key] = last; } else last = p[key]; }); });
+  let pk = -1;
+  pts.forEach((p, i) => {
+    if (p.k == null) return;
+    for (let j = pk + 1; pk >= 0 && j < i; j++) pts[j].k = Math.round(pts[pk].k + (p.k - pts[pk].k) * (j - pk) / (i - pk));
+    pk = i;
+  });
   pts.forEach(p => { if (p.m != null && p.n < p.m) p.n = p.m; });
   return { pts, start, span, long, all };
 }

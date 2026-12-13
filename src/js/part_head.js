@@ -613,7 +613,13 @@ function pruneLog(){
   const A = DB.logArch = DB.logArch || { m:{} };
   while (keys.length > 400) {
     const k = keys.shift(), M = A.m[k.slice(0, 7)] = A.m[k.slice(0, 7)] || { days:0 };
-    if (['sv', 'es'].some(l => dayPracticed(k, l))) { M.days++; if (!A.first || k < A.first) A.first = k; }
+    const sv = dayPracticed(k, 'sv'), es = dayPracticed(k, 'es');
+    if (sv || es) {
+      M.days++; if (!A.first || k < A.first) A.first = k;
+      // Seit 24.143.0 je Tag die Sprache (Zeichen 1 bis 31: 0, s, e, b): Kalender und Dein Weg kennen den Tag weiter
+      const i = Number(k.slice(8)) - 1, p = (M.p || '').padEnd(31, '0');
+      M.p = p.slice(0, i) + (sv && es ? 'b' : sv ? 's' : 'e') + p.slice(i + 1);
+    }
     ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = (a[f] || 0) + x[f]; }); });
     delete DB.log[k];
   }
@@ -703,7 +709,16 @@ const noteOf = item => (item && item.note ? item.note.replace(/\s*\(Herkunft: [^
 // Ältere Tage ohne Angabe: Sprache aus dem Tagesprotokoll (die mit den meisten Aufgaben).
 // Ein Tag zählt als geübt, wenn Aufgaben gelöst oder mindestens eine halbe Minute gelernt wurde (Lesetext, Hörrunde): wie die
 // Lernminuten, die unter 30 s „<1“ zeigen. Bis 24.118 zählten nur Aufgaben, ein gelesener Text hieß „Noch nicht geübt“.
-const dayPracticed = (ds, l) => { const x = dayLog(ds, l); return (x.n || 0) > 0 || (x.secs || 0) >= 30; };
+// Ältere Tage als 400 (nicht mehr im Protokoll): aus den Zeichen je Tag in logArch (seit 24.143.0), für früher gefasste Monate
+// aus dem Tagwerk (DB.done). Bis 24.142 galten sie als nicht geübt: Nach drei Jahren stand im Kalender „400 von 1091 Tagen geübt“.
+const dayPracticed = (ds, l) => { if (DB.log[ds]) { const x = dayLog(ds, l); return (x.n || 0) > 0 || (x.secs || 0) >= 30; } return archPracticed(ds, l); };
+function archPracticed(ds, l){
+  const M = DB.logArch && DB.logArch.m && DB.logArch.m[ds.slice(0, 7)]; if (!M) return false;
+  if (M.p) { const c = M.p[Number(ds.slice(8)) - 1]; return c === 'b' || c === (l === 'sv' ? 's' : 'e'); }
+  return !!(DB.done && DB.done[ds]) && doneIn(ds, l);
+}
+// Nur noch in den Monatssummen: kein Eintrag im Protokoll, aber geübt
+const archDay = ds => !DB.log[ds] && (archPracticed(ds, 'sv') || archPracticed(ds, 'es'));
 function doneIn(ds, l){
   const x = DB.doneLang && DB.doneLang[ds];
   if (x) return !!x[l];

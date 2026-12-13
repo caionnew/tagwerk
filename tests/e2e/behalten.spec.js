@@ -30,6 +30,11 @@ test('Behalten: Zeile statt Absatz, Wochen zum Wischen ab der jüngsten, Woche a
   await card.locator('[data-a=rtpick]').nth(-2).click();
   await expect(head).toHaveText(/^Seit /);
   await expect(card.locator('[data-a=rtpick][aria-pressed=true]')).toHaveCount(0);
+  // Ganz nach links gewischt: Antippen lässt die Stelle stehen (seit 24.143.0 vom rechten Rand aus gemerkt)
+  await strip.evaluate(e => { e.scrollLeft = 0; e.dispatchEvent(new Event('scroll')); });
+  await card.locator('[data-a=rtpick]').first().click();
+  await expect(head).not.toHaveText(/^Seit /);
+  expect(await page.locator('#rtscroll').evaluate(e => e.scrollLeft)).toBeLessThan(2);
 });
 
 test('Behalten: „erwartet“ erklärt sich auf Tipp', async ({ page }) => {

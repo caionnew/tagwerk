@@ -93,6 +93,11 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
     - **„Fehler finden“ mit Norm (B):** bisher nur „ayer + he …“; dazu die Gegenrichtung mit „wie in Spanien“ (Hoy perdí el autobús). Braucht die Norm auch im Generator.
     - **Vergangenheit im Zusammenhang (B, Aufwand hoch):** kurze Erzählungen mit drei bis vier Lücken (Infinitiv gegeben), Indefinido und Imperfecto gemischt; der Aspekt zeigt sich oft erst im Zusammenhang. Jede Lücke muss eindeutig sein, das ist beim Aspekt selten (siehe „Fehler finden: Indefinido/Imperfecto“). Der Aspekt ist für Deutschsprachige schwerer als Perfecto/Indefinido; von „pasado“ (50 Sätze) hast du erst 4 gesehen.
     - **Norm für weitere Unterschiede (C+):** Wortschatz wie coche/carro gilt in beiden Normen, und das ist richtig so; ustedes statt vosotros ebenso. Nur dort, wo eine Form in der anderen Norm auffällt, lohnt die Abfrage.
+1b. **Umbauen, weitere Familien (seit 24.154.0 mehrere Anpassungen je Aufgabe, siehe RESEARCH.md).**
+    - **si-Satz: wirklich → unwirklich (A−):** Si tengo tiempo, voy → Si tuviera tiempo, iría. Zwei Formen zugleich, genau die Verwechslung, die die Rückmeldung schon beim Namen nennt (si tendría); mit `esConj` wenig Aufwand. Prüfstelle: si + Präsens bleibt bei „Si mañana …“.
+    - **Schwedisch „När jag var liten …“ (B+):** Gewohnheit in der Vergangenheit mit brukade + Infinitiv oder Präteritum, das Gegenstück zu „De niño“. Braucht den Infinitiv zu jedem Eintrag in `VP_SV`.
+    - **tú → usted (B):** Verb, Objektpronomen und Possessiv (tu → su) zugleich. In Spanien im Alltag seltener als in Lateinamerika.
+    - **Schwedisch s-Passiv (B−):** Man stänger affären klockan sex → Affären stängs klockan sex. Häufig auf Schildern und in Nachrichten, die Form selbst ist leicht.
 
 ### Prüfung und Rückmeldung
 

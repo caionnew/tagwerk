@@ -363,3 +363,17 @@ test('Adjektiv nach är: t-Form und Genus des Subjekts, nur wenn sicher', () => 
   assert.equal(why('Huset har stor', 'Huset har stort.'), '');
   assert.equal(why('Huset är litet', 'Huset är stort.'), '');
 });
+
+// Screenshots vom 13.12. (24.154.0): „Sedan jag har bott här …“ bleibt falsch, die Erklärung sagt warum (sie nennt die andere Stelle);
+// „världens slut“ bleibt falsch, die eine andere Stelle steht vor der Regel des Satzes; „inte åker tåg längre“ ist richtig
+const WELT = item('sv', 'Das ist doch nicht das Ende der Welt.');
+const TAG = item('sv', 'Kein Wunder, dass die Leute nicht mehr Zug fahren, wenn die Züge ständig Verspätung haben.');
+test('Screenshots vom 13.12.: Erklärung zur anderen Stelle, die Stelle vor der Regel, „inte åker tåg längre“', () => {
+  const w = answer(WINTER, 'free', 'Sedan jag har bott här har jag aldrig upplevt en så kall vinter.');
+  assert.equal(w.result, 'bad');
+  assert.match(text(w.fb), /Der knifflige Teil stimmt.*sedan nennt den Zeitpunkt, an dem es anfing/);
+  const v = answer(WELT, 'free', 'Det är väl inte världens slut.');
+  assert.equal(v.result, 'bad');
+  assert.match(text(v.fb), /Nur ein Wort ist anders: „slut“ statt „undergång“\..*det är inte hela världen = das ist nicht so schlimm/);
+  assert.equal(answer(TAG, 'free', 'Inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.').result, 'ok');
+});

@@ -361,6 +361,7 @@ const VP_SV = [
 ];
 // Einleitung sv, de, passende Adverbien, Person der Einleitung (0 = ich)
 const INTRO_SV = [['Jag vet att', 'Ich weiß, dass', 'inte aldrig alltid ofta', 0], ['Hon säger att', 'Sie sagt, dass', 'inte aldrig alltid ofta', 2], ['Jag tror att', 'Ich glaube, dass', 'inte aldrig alltid ofta', 0], ['Han berättar att', 'Er erzählt, dass', 'inte aldrig alltid ofta', 2], ['Det är synd att', 'Es ist schade, dass', 'inte aldrig', -1], ['Jag undrar om', 'Ich frage mich, ob', 'aldrig alltid ofta', 0]];
+const SV_SENT_ADV = ['Tyvärr', 'Ärligt talat', 'Faktiskt', 'Numera'];
 function genInte(){
   const vp = pick(VP_SV), adv = pick(vp[2]), s = pick(SUBJ_INTE);
   const fill = (t, cap) => t.replace('{S}', s[1]).replace('{s}', s[2]).replace('{V}', vp[3][s[3]]).replace('{A}', ADV_DE[adv]);
@@ -385,6 +386,12 @@ function genInte(){
     pos = [vp[6].split(' ').pop().toLowerCase(), '*', s[0], adv];
   }
   const answers = [mk(vp[0], vp[1])].concat((vp[8] || []).map(([v, r]) => mk(v, r)));
+  // Steht im Deutschen eine Angabe vorn, darf sie im Schwedischen auch hinten stehen, das Subjekt dann vorn: Du glömmer ofta
+  // nycklarna på morgonen (seit 24.154.0; vorher falsch). Satzadverbien wie tyvärr und faktiskt stehen dann hinter dem Verb.
+  if (roll >= 0.75) {
+    const lead = vp[6][0].toLowerCase() + vp[6].slice(1), mid = SV_SENT_ADV.includes(vp[6]);
+    [[vp[0], vp[1]]].concat(vp[8] || []).forEach(([v, r]) => answers.push(`${capFirst(s[0])} ${v} ${mid ? lead + ' ' : ''}${adv}${r ? ' ' + r : ''}${mid ? '' : ' ' + lead}.`));
+  }
   answers.slice().forEach(a => { if (/\bidag\b/.test(a)) answers.push(a.replace('idag', 'i dag')); });
   return { prompt:de, answers, label:'Übersetze ins Schwedische', note, pos, posLabel:`Die Stellung von „${adv}“ stimmt` };
 }

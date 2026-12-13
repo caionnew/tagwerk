@@ -182,7 +182,7 @@ const KICK_TL = {
     'Ergänze die Lücke':'Fyll i luckan', 'Übersetze ins Schwedische':'Översätt till svenska', 'Bring die Wörter in die richtige Reihenfolge':'Sätt orden i rätt ordning',
     'Ein Wort bleibt übrig':'Ett ord blir över', 'Hör zu und schreib den Satz auf':'Lyssna och skriv meningen', 'echte Aufnahme':'riktig inspelning',
     'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Tryck på ordet som är fel. Stämmer meningen: ”Inget fel”.', 'Gefunden. Wie heißt es richtig?':'Hittat! Hur ska det vara?',
-    'Finde den Fehler':'Hitta felet', 'Bau den Satz um':'Skriv om meningen', 'Welches Wort passt?':'Vilket ord passar?', 'Welche Präposition?':'Vilken preposition?',
+    'Finde den Fehler':'Hitta felet', 'Bau den Satz um':'Skriv om meningen', 'Tausch das Nomen aus und pass den Satz an':'Byt ut substantivet och anpassa meningen', 'Welches Wort passt?':'Vilket ord passar?', 'Welche Präposition?':'Vilken preposition?',
     'Welches Possessivpronomen?':'Vilket possessivpronomen?', 'Welche Form nach dem Possessivpronomen?':'Vilken form efter possessivpronomenet?', 'Welche Form nach den/det här?':'Vilken form efter den/det här?',
     'den, det oder de?':'den, det eller de?', 'en oder ett?':'en eller ett?', 'Setz die Mehrzahl ein':'Skriv pluralformen', 'Setz die bestimmte Mehrzahl ein':'Skriv bestämd form plural',
     'Schreib die Uhrzeit in Worten':'Skriv klockslaget med bokstäver', 'Schreib die Uhrzeit als Zahl':'Skriv klockslaget med siffror', 'Hör zu und schreib die Uhrzeit als Zahl':'Lyssna och skriv klockslaget med siffror',
@@ -229,6 +229,7 @@ const UI_TL = {
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
     'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
+    'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
     q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel` },
   es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
     'Meine ist auch richtig':'La mía también vale', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
@@ -236,6 +237,7 @@ const UI_TL = {
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
     'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',
     'statt':'en lugar de', 'Statt':'En lugar de', 'Mit':'Con', 'Beginne mit':'Empieza con', 'Anderer Ausdruck':'Otra expresión', 'Dein Satz':'Tu frase',
+    'Mit Pronomen statt Nomen':'Con pronombre en lugar de sustantivo',
     'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
     q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal` }
 };

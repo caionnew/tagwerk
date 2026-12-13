@@ -399,8 +399,8 @@ function viewRun(){
   } else if (ex.type === 'gen' && ex.data.kind === 'trans') {
     const d = ex.data;
     // Nomen tauschen: das alte Nomen im Satz fett, darunter das neue (antippbar für die Bedeutung). Kein Satzanfang vorgegeben.
-    const src = d.swap ? d.src.split(' ').map(t => { const m = wordParts(t); return m.core === d.swap[0] ? `${esc(m.pre)}<b>${esc(m.core)}</b>${esc(m.post)}` : esc(t); }).join(' ') : esc(d.src);
-    const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} <span lang="${lang}">${esc(uiQ(d.start.trim() + ' …', lang, c))}</span>${d.aim ? `. ${esc(d.aim)}` : ''}`;
+    const src = d.swap ? d.src.split(' ').map(t => { const m = wordParts(t); return m.core.toLowerCase() === d.swap[0].toLowerCase() ? `${esc(m.pre)}<b>${esc(m.core)}</b>${esc(m.post)}` : esc(t); }).join(' ') : esc(d.src);
+    const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} <span lang="${lang}">${esc(uiQ(d.start.trim() + ' …', lang, c))}</span>${d.aim ? `. ${ui(d.aim, lang, c)}` : ''}`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Umgebauter Satz">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
@@ -554,12 +554,22 @@ function feedbackHtml(r, ex, c){
     // Ist nur eine Stelle anders, ohne benannten Fehler (borde statt ska, beides Modalverben), steht sie da (seit 24.129.0)
     // Seit 24.131.0 auch, wenn nur etwas zu viel ist oder fehlt: „Nur „al final“ ist zu viel.“
     const spotTxt = c.spot ? spotSay(c.spot, x => `<span lang="${lang}">„${esc(x)}“</span>`, esc) : '';
-    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>`;
+    // Nennt die Erklärung des Satzes ein Wort der anderen Stelle (sedan bei „Sedan“ statt „Så länge“), steht sie auch bei
+    // „Der knifflige Teil stimmt“ da: Sie sagt dann, warum die Stelle anders ist (seit 24.154.0)
+    const spotWords = c.spot ? (Array.isArray(c.spot[0]) ? c.spot.flatMap(x => [x[0], x[1]]) : [c.spot[0], c.spot[1]]).filter(Boolean).map(w => w.toLowerCase()) : [];
+    const noteHit = !!(item && noteOf(item) && spotWords.some(w => (' ' + noteOf(item).toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ').includes(' ' + w + ' ')));
+    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>${noteHit ? `<p class="expl">${termify(noteOf(item))}</p>` : ''}`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
     else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;
+    // Umbauen mit mehreren Anpassungen: was schon stimmt, was noch nicht (bei nur einer Anpassung genügt die Erklärung)
+    else if (ex.type === 'gen' && c.parts && (c.parts.ok.length + c.parts.miss.length > 1 || !c.parts.miss.length)) {
+      const list = a => esc(a.join(', '));
+      out += `<p class="expl">${c.parts.ok.length ? `Stimmt schon: ${list(c.parts.ok)}. ` : ''}${c.parts.miss.length ? `Noch nicht: ${list(c.parts.miss)}.` : spotTxt || 'Der Unterschied liegt woanders.'}</p><p class="expl">${termify(ex.data.note)}</p>`;
+    }
     else if (ex.type === 'gen') out += `<p class="expl">${termify(ex.data.note)}</p>`;
-    else if (tr && (item.note || tr.short)) { out += `<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
+    // Nur eine Stelle anders, ohne geprüften Teil (der Satz hat keine Lücke): zuerst diese Stelle, dann die Regel des Satzes (seit 24.154.0)
+    else if (tr && (item.note || tr.short)) { out += `${spotTxt ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
     if (!originShown) { out += originLine; originShown = true; }
     if (ex.type === 'free' && !c.gaveUp && c.input) {
       if (c.lt === undefined) out += `<p class="hint"><button type="button" class="link" data-a="ltfree">Mit LanguageTool prüfen</button></p>`;

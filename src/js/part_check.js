@@ -692,11 +692,20 @@ function check(){
     if (res !== 'ok') {
       // Erzeugte Aufgaben: bei falscher Antwort die Standardlösung zeigen (passend zur Erklärung und zum Vorlesen).
       // Satzbank: die richtige Fassung, die deiner Antwort am nächsten ist, damit die Korrektur klein bleibt.
-      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' ? answersFor(ex)[0] : closest(c.input, keyAnswers(ex, c.input, r.lang), r.lang, ex.type === 'free')); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
+      const best = ownWords(r.lang, c.input, res === 'bad' && ex.type === 'gen' && !ex.data.parts ? answersFor(ex)[0] : closest(c.input, keyAnswers(ex, c.input, r.lang), r.lang, ex.type === 'free')); c.best = best; c.diff = diffHtml(best, c.input, r.lang);
       // Form der anderen Norm: nichts durchstreichen, sie ist richtiges Spanisch; das Formenpaar zeigt den Unterschied
       if (ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap) && !(j.why && j.why.kind === 'norm')) c.mine = mineHtml(c.input, best, r.lang);
       const toks = ' ' + norm(c.input, r.lang) + ' ';
       if (ex.type === 'gen' && ex.data.key) c.keyOk = ex.data.key.every(k => toks.includes(' ' + norm(k, r.lang) + ' ')) ? ex.data.keyLabel : '';
+      // Umbauen mit mehreren Anpassungen (seit 24.154.0): welche stimmen schon? Den Fehler bekommt das Thema der ersten fehlenden.
+      // Fehlt nur eine ohne Thema (das Pronomen nach „sa att“) oder stimmen alle, liegt der Fehler außerhalb des Themas.
+      if (ex.type === 'gen' && ex.data.parts && res === 'bad') {
+        const has = p => p.s.some(s => toks.includes(' ' + norm(s, r.lang) + ' '));
+        const ok = ex.data.parts.filter(has), miss = ex.data.parts.filter(p => !has(p)), first = miss.find(p => p.t);
+        c.parts = { ok:ok.map(p => p.l), miss:miss.map(p => p.l) };
+        if (first) c.partTrap = first.t; else c.posOk = true;
+        if (!miss.length) c.spot = oneSpot(c.input, best) || twoSpots(c.input, best);
+      }
       if (ex.type === 'gen' && ex.data.pos && seqIn(toks.trim().split(' '), ex.data.pos.map(w => (w === '*' ? w : norm(w, r.lang))))) { c.keyOk = ex.data.posLabel; c.posOk = true; }
       // Der geprüfte Teil gilt als getroffen, wenn er mindestens so oft dasteht wie in der Lösung: In „Pienso a menudo en mi época
       // en Sevilla“ steht „en“ zweimal, ein einzelnes „en“ (das aus „en Sevilla“) sagt nichts über die Lücke
@@ -982,7 +991,7 @@ function next(){
     if (counts) {
       const ra = recordAnswer(r.lang, ex, c, good);
       const item = ex.id ? itemById(ex.id) : null;
-      (r.res = r.res || []).push(resDetail({ good, near:c.result === 'near', fresh:!!f.fresh, id:ex.id || null, gen:ex.type === 'gen' ? ex.gen : undefined, trap:ex.type === 'gen' && ex.data ? ex.data.trap : undefined, target:item ? taskTarget(ex) : (ex.data && (ex.data.full || ex.data.answers[0])) || '' }, ex, c, ra, r.lang));
+      (r.res = r.res || []).push(resDetail({ good, near:c.result === 'near', fresh:!!f.fresh, id:ex.id || null, gen:ex.type === 'gen' ? ex.gen : undefined, trap:ex.type === 'gen' && ex.data ? c.partTrap || ex.data.trap : undefined, target:item ? taskTarget(ex) : (ex.data && (ex.data.full || ex.data.answers[0])) || '' }, ex, c, ra, r.lang));
     } else if (ex.id) {
       // Zweiter Versuch eines falschen Satzes: am Rundenende „beim zweiten Mal richtig“
       const first = (r.res || []).slice().reverse().find(x => x.id === ex.id && !x.good && x.again == null);

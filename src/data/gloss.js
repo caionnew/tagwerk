@@ -4620,6 +4620,12 @@ floden|flod|der Fluss (großer Fluss)
 arma||arm, elend (Adjektiv arm, Plural und bestimmte Form, im Sinn von bedauernswert); ohne Geld = fattig
 kistor|kista|Truhen, Särge
 manteln|mantel|der Umhang, die Ummantelung; der Mantel zum Anziehen = rock, kappa
+tränade|träna|trainierte (Präteritum)
+gillade|gilla|mochte (Präteritum)
+promenerade|promenera|ging spazieren (Präteritum)
+substantiv||Substantiv, Nomen (ett-Wort)
+substantivet|substantiv|das Substantiv
+anpassa||anpassen
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -9389,6 +9395,8 @@ verso||Vers, Zeile
 vinaròs||Vinaròs (Küstenstadt bei Castellón)
 vizcaya||Biscaya (baskische Provinz)
 éxodo||Auszug, Massenflucht
+pronombre||Pronomen
+sustantivo||Substantiv, Nomen
 `
 };
 

@@ -182,7 +182,7 @@ function recordAnswer(lang, ex, c, good){
   // Stimmt der geprüfte Teil (Rückmeldung „Der knifflige Teil stimmt“, „Die Zeitform stimmt“), lag der Fehler außerhalb des Themas:
   // „cajas“ richtig, „quedan“ statt „están“ falsch belastet „Falsche Freunde“ nicht (bis 24.113.0 schon, wenn der Fehler ein Funktionswort war)
   const otherNormForm = !!(c.why && c.why.kind === 'norm');
-  const trap = exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
+  const trap = c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
   if (trap) { add('p:' + trap, topicOk); blockAdd(lang, trap, topicOk); }
   if (type) add('t:' + type, good);
   wordClassAdd(lang, ex, c, topicOk, k, trap, add);

@@ -292,59 +292,260 @@ function genSpot(lang){
 function spotSeen(lang, d){ const u = DB.used = DB.used || {}; (u.spotLast = u.spotLast || {})[lang] = d.cat; }
 const genSpotSv = () => genSpot('sv'), genSpotEs = () => genSpot('es');
 
-/* ---------- 2) Umbauen: einen Satz umformen, ohne Deutsch ---------- */
+/* ---------- 2) Umbauen: einen Satz umformen, ohne Deutsch ----------
+   Seit 24.154.0 verrät der Auslöser nicht mehr, was sich ändert. Dieselbe Art Auslöser (Satzanfang, Zitat, Frage, anderes Nomen)
+   verlangt je nach Satz eine, zwei oder drei Anpassungen und manchmal weniger, als man erwartet: nach „säger att“ bleibt die Zeitform,
+   nach „creo que“ der Indikativ, nach „mañana“ geht das Präsens, ein Nomen mit demselben Genus ändert nichts. Gemischt nach Zufall.
+   parts: die einzelnen Anpassungen (l: Bezeichnung, t: Thema oder '', s: Wortfolgen, von denen eine in der Antwort stehen muss).
+   Ist die Antwort falsch, nennt die Rückmeldung, was schon stimmt; den Fehler bekommt das Thema der ersten fehlenden Anpassung. */
+const transData = (src, start, answers, note, trap, aim, parts) => ({ kind:'trans', src, start, answers:[...new Set(answers)], full:answers[0], note, trap, aim, parts, label:'Bau den Satz um' });
+const tPart = (l, t, s) => ({ l, t, s:[].concat(s) });
+const restOf = r => (r ? ' ' + r : '');
 const SV_PRES = { äta:'äter', dricka:'dricker', skriva:'skriver', läsa:'läser', se:'ser', gå:'går', komma:'kommer', göra:'gör', ta:'tar', köpa:'köper', träffa:'träffar', springa:'springer', flyga:'flyger', simma:'simmar', vinna:'vinner', glömma:'glömmer', ringa:'ringer', hitta:'hittar', sjunga:'sjunger', få:'får', sova:'sover', åka:'åker' };
-const transData = (src, start, answers, note, trap, aim) => ({ kind:'trans', src, start, answers, full:answers[0], note, trap, aim, label:'Bau den Satz um' });
-function genTransSv(){
-  const r = Math.random();
-  if (r < 0.65) {
-    const vp = pick(VP_SV), adv = pick(vp[2]), s = pick(SUBJ_INTE);
-    const rest = vp[1] ? ' ' + vp[1] : '';
-    const main = `${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`;
-    const alt = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x]);
-    if (r < 0.38) {
-      const intro = pick(INTRO_SV.filter(x => x[2].split(' ').includes(adv) && !(x[3] === 0 && s[3] === 0)));
-      return transData(main, intro[0] + ' ', alt(`${intro[0]} ${s[0]} ${adv} ${vp[0]}${rest}.`), `Im Nebensatz rückt „${adv}“ vor das Verb: … ${s[0]} ${adv} ${vp[0]}.`, 'bisats');
-    }
-    return transData(main, vp[6] + ' ', alt(`${vp[6]} ${vp[0]} ${s[0]} ${adv}${rest}.`), `Das Verb bleibt an zweiter Stelle, das Subjekt rückt dahinter: ${vp[6]} ${vp[0]} ${s[0]}.`, 'inversion');
-  }
-  const v = pick(VERBS_SV), s = pick(SUBJ_SV);
-  const src = `${capFirst(s[1])} ${SV_PRES[v[0]]} ${v[4]}.`;
-  const ans = `Igår ${v[1]} ${s[1]} ${v[4]}.`;
-  return transData(src, 'Igår ', [ans, ans.replace('Igår', 'I går')], `Zwei Dinge ändern sich: Präteritum (${v[1]}) und Inversion, weil „igår“ vorn steht.`, 'tempus');
+// Präteritum zu den Präsensformen aus VP_SV (und ihren weiteren Fassungen)
+const SV_PAST = { kommer:'kom', förstår:'förstod', jobbar:'jobbade', gillar:'gillade', sover:'sov', svarar:'svarade', dricker:'drack', äter:'åt', läser:'läste', cyklar:'cyklade',
+  tränar:'tränade', lyssnar:'lyssnade', pratar:'pratade', promenerar:'promenerade', lagar:'lagade', kör:'körde', betalar:'betalade', skriver:'skrev', badar:'badade', åker:'åkte',
+  plockar:'plockade', spelar:'spelade', tar:'tog', glömmer:'glömde', hittar:'hittade', vet:'visste', ser:'såg', hinner:'hann', har:'hade' };
+const SV_WHO = [['Lisa', 'hon'], ['Erik', 'han'], ['Sara', 'hon'], ['Johan', 'han']];
+// Ohne Zeitbezug im Rest (idag, på fredag): in der Rede in der Vergangenheit würde er schief
+const vpTold = () => VP_SV.filter(v => !/\b(idag|fredag)\b/.test(v[1]));
+const vpForms = vp => [[vp[0], vp[1]]].concat(vp[8] || []);
+function svBisats(){
+  const vp = pick(VP_SV), adv = pick(vp[2]), s = pick(SUBJ_INTE), rest = restOf(vp[1]);
+  const intro = pick(INTRO_SV.filter(x => x[2].split(' ').includes(adv) && !(x[3] === 0 && s[3] === 0)));
+  return transData(`${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`, intro[0] + ' ', svIdag(`${intro[0]} ${s[0]} ${adv} ${vp[0]}${rest}.`), `Im Nebensatz rückt „${adv}“ vor das Verb: … ${s[0]} ${adv} ${vp[0]}.`, 'bisats', '',
+    [tPart('Wortstellung', 'bisats', `${adv} ${vp[0]}`)]);
 }
-// Spanisch: Bausteine für Subjuntivo und Zeiten
+function svFront(){
+  const vp = pick(VP_SV), adv = pick(vp[2]), s = pick(SUBJ_INTE), rest = restOf(vp[1]);
+  return transData(`${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`, vp[6] + ' ', svIdag(`${vp[6]} ${vp[0]} ${s[0]} ${adv}${rest}.`), `Das Verb bleibt an zweiter Stelle, das Subjekt rückt dahinter: ${vp[6]} ${vp[0]} ${s[0]}.`, 'inversion', '',
+    [tPart('Wortstellung', 'inversion', `${vp[0]} ${s[0]} ${adv}`)]);
+}
+function svYesterday(){
+  const v = pick(VERBS_SV), s = pick(SUBJ_SV);
+  const ans = `Igår ${v[1]} ${s[1]} ${v[4]}.`;
+  return transData(`${capFirst(s[1])} ${SV_PRES[v[0]]} ${v[4]}.`, 'Igår ', [ans, ans.replace('Igår', 'I går')], `Zwei Dinge ändern sich: Präteritum (${v[1]}) und Inversion, weil „igår“ vorn steht.`, 'tempus', '',
+    [tPart('Zeitform', 'tempus', v[1]), tPart('Wortstellung', 'inversion', `${v[1]} ${s[1]}`)]);
+}
+// Wiedergegebene Rede: aus „jag“ wird „hon“ oder „han“ (aus „du“ wird „jag“), im att-Satz Nebensatzstellung, nach sa oder
+// berättade meist Präteritum. Nach säger und skriver bleibt die Zeitform: Der Rahmen sieht gleich aus, verlangt aber weniger.
+const SV_REPORT = [['sa att', 1], ['säger att', 0], ['berättade att', 1], ['skriver att', 0]];
+function svTold(){
+  const vp = pick(vpTold()), adv = pick(vp[2]), [name, pron] = pick(SV_WHO), [frame, past] = pick(SV_REPORT), you = Math.random() < 0.35;
+  const subj = you ? 'jag' : pron, lead = `${name} ${frame}`, forms = vpForms(vp);
+  const mk = f => forms.map(([p, r]) => `${lead} ${subj} ${adv} ${f(p)}${restOf(r)}.`);
+  const answers = past ? mk(p => SV_PAST[p]).concat(mk(p => p)) : mk(p => p);
+  const v0 = past ? SV_PAST[vp[0]] : vp[0];
+  const note = `${you ? 'Aus „du“ wird „jag“' : `Aus „jag“ wird „${pron}“`}, und im att-Satz steht „${adv}“ vor dem Verb: att ${subj} ${adv} ${v0}.`
+    + (past ? ` Nach „${frame.split(' ')[0]}“ meist Präteritum; ${vp[0]} geht auch, wenn es noch gilt.` : ' Die Zeitform bleibt.');
+  return transData(`${name}: ”${you ? 'Du' : 'Jag'} ${vp[0]} ${adv}${restOf(vp[1])}.”`, lead + ' ', answers, note, 'bisats', '',
+    [tPart('Pronomen', '', `att ${subj}`), tPart('Wortstellung', 'bisats', forms.flatMap(([p]) => [`${adv} ${p}`].concat(past ? [`${adv} ${SV_PAST[p]}`] : [])))]);
+}
+// Indirekte Frage: om (ob) oder das Fragewort, dann Nebensatzstellung (Subjekt, Adverb, Verb), aus „du“ wird „jag“
+function svAsked(){
+  const vp = pick(vpTold()), adv = pick(vp[2]), [name] = pick(SV_WHO), past = Math.random() < 0.5, why = Math.random() < 0.4;
+  const frame = past ? 'frågade' : 'frågar', w = why ? 'varför' : 'om', lead = `${name} ${frame}`, forms = vpForms(vp);
+  const q = `${why ? `Varför ${vp[0]}` : capFirst(vp[0])} du ${adv}${restOf(vp[1])}?`;
+  const mk = f => forms.map(([p, r]) => `${lead} ${w} jag ${adv} ${f(p)}${restOf(r)}.`);
+  const answers = past ? mk(p => SV_PAST[p]).concat(mk(p => p)) : mk(p => p);
+  const v0 = past ? SV_PAST[vp[0]] : vp[0];
+  const note = `Indirekte Frage: ${why ? '„varför“ bleibt vorn' : '„om“ (ob) leitet sie ein'}, dann wie im Nebensatz Subjekt, „${adv}“, Verb: ${w} jag ${adv} ${v0}. Aus „du“ wird „jag“.`
+    + (past ? ` Nach „frågade“ meist Präteritum; ${vp[0]} geht auch.` : '');
+  return transData(`${name}: ”${q}”`, lead + ' ', answers, note, 'bisats', '',
+    (why ? [] : [tPart('om', '', `${frame} om`)]).concat([tPart('Pronomen', '', `${w} jag`), tPart('Wortstellung', 'bisats', forms.flatMap(([p]) => [`${adv} ${p}`].concat(past ? [`${adv} ${SV_PAST[p]}`] : [])))]));
+}
+// Antwort mit Pronomen: den, det oder dem nach Genus und Zahl. Verneint mit einfachem Verb rückt das Pronomen meist vor „inte“
+// (jag läser den inte), mit har nicht (jag har inte läst den). „jag läser inte den“ geht auch, betont.
+const SV_IT = { en:'den', ett:'det', pl:'dem' };
+const SV_ASKNOUN = [['sett', 'nyckeln', 'en', 1], ['läst', 'boken', 'en', 1], ['läst', 'brevet', 'ett', 1], ['sett', 'nycklarna', 'pl', 1], ['hittat', 'glasögonen', 'pl', 1],
+  ['köpt', 'biljetterna', 'pl', 1], ['fått', 'paketet', 'ett', 1], ['hört', 'nyheten', 'en', 1], ['sett', 'filmen', 'en', 1], ['läst', 'mejlet', 'ett', 1],
+  ['gillar', 'filmen', 'en', 0], ['känner', 'grannarna', 'pl', 0], ['förstår', 'frågan', 'en', 0], ['behöver', 'bilen', 'en', 0], ['tar', 'tåget', 'ett', 0],
+  ['vet', 'svaret', 'ett', 0], ['har', 'nycklarna', 'pl', 0], ['ser', 'huset', 'ett', 0]];
+function svIt(){
+  const [v, n, g, perf] = pick(SV_ASKNOUN), it = SV_IT[g], no = Math.random() < 0.55;
+  const answers = perf ? [no ? `Nej, jag har inte ${v} ${it}.` : `Ja, jag har ${v} ${it}.`] : no ? [`Nej, jag ${v} ${it} inte.`, `Nej, jag ${v} inte ${it}.`] : [`Ja, jag ${v} ${it}.`];
+  const note = `${g === 'pl' ? `${n} ist Mehrzahl: dem` : `${n} ist ein ${g}-Wort: ${it}`}.`
+    + (!no ? '' : perf ? ` Mit har steht das Pronomen hinter dem Partizip: har inte ${v} ${it}.` : ` Mit einfachem Verb rückt das Pronomen meist vor „inte“: jag ${v} ${it} inte.`);
+  return transData(perf ? `Har du ${v} ${n}?` : `${capFirst(v)} du ${n}?`, no ? 'Nej, jag ' : 'Ja, jag ', answers, note, no ? 'inversion' : g === 'pl' ? '' : 'genus', 'Mit Pronomen statt Nomen',
+    [tPart('Pronomen', g === 'pl' ? '' : 'genus', it)].concat(no ? [tPart('Verneinung', 'inversion', perf ? `har inte ${v}` : [`${v} ${it} inte`, `${v} inte ${it}`])] : []));
+}
+// Anderes Nomen: Begleiter und Adjektive richten sich nach Genus und Zahl (en, ett, Mehrzahl). Hat das neue Nomen dasselbe Genus,
+// bleibt alles; gamla und nya nach min oder vår haben nur eine Form. Das Nomen wird nie nach seinem Genus gewählt.
+const SV_AGREE_W = { 'den här':['den här', 'det här', 'de här'], min:['min', 'mitt', 'mina'], vår:['vår', 'vårt', 'våra'], ny:['ny', 'nytt', 'nya'], dyr:['dyr', 'dyrt', 'dyra'],
+  fin:['fin', 'fint', 'fina'], öppen:['öppen', 'öppet', 'öppna'], stängd:['stängd', 'stängt', 'stängda'] };
+const SV_G = { en:0, ett:1, pl:2 };
+const SV_AGREE = [
+  ['{den här} {N} är {min}.', 'bilen:en huset:ett skorna:pl väskan:en kortet:ett jackan:en glasögonen:pl'],
+  ['{N} är {ny} men ganska {dyr}.', 'bilen:en huset:ett skorna:pl jackan:en köket:ett mobilen:en'],
+  ['Var är {min} gamla {N}?', 'jacka:en paraply:ett skor:pl mössa:en väska:en cykel:en'],
+  ['{vår} nya {N} är {fin}.', 'lägenhet:en kök:ett hus:ett soffa:en grannar:pl'],
+  ['{N} är {öppen} till nio i kväll.', 'affären:en kaféet:ett butikerna:pl biblioteket:ett restaurangen:en museet:ett'],
+  ['{N} var {stängd} hela dagen.', 'affären:en kaféet:ett butikerna:pl biblioteket:ett restaurangen:en museet:ett']
+];
+const SV_AGREE_ADJ = new Set(['ny', 'dyr', 'fin', 'öppen', 'stängd']);
+function svAgreeRender(tpl, n, g){
+  const words = [], keys = [];
+  const text = tpl.replace(/\{([^}]+)\}/g, (m, w) => { if (w === 'N') return n; const f = SV_AGREE_W[w][SV_G[g]]; words.push(f); keys.push(w); return f; });
+  return { text:capFirst(text), words, keys };
+}
+function svAgreeTask(i, from, to){
+  const [tpl, list] = SV_AGREE[i], G = Object.fromEntries(list.split(' ').map(x => x.split(':'))), A = svAgreeRender(tpl, from, G[from]), B = svAgreeRender(tpl, to, G[to]);
+  const what = G[to] === 'pl' ? `${to} ist Mehrzahl` : `${to} ist ein ${G[to]}-Wort`;
+  const fixed = /gamla|nya/.exec(tpl), poss = B.keys[0];
+  const note = (G[to] === G[from] ? `${what} wie ${from}: Es bleibt alles, wie es ist.` : `${what}: ${B.words.join(', ')}.`) + (fixed ? ` Nach ${SV_AGREE_W[poss].join(', ')} heißt es immer ${fixed[0]}.` : '');
+  return { kind:'trans', src:A.text, start:'', answers:[B.text], full:B.text, swap:[from, to], note, trap:'species', label:'Tausch das Nomen aus und pass den Satz an',
+    parts:B.words.map((w, k) => tPart(`„${w}“`, SV_AGREE_ADJ.has(B.keys[k]) ? 'species' : 'genus', w)), rep:'svagree' + i };
+}
+function svAgree(){
+  const i = Math.floor(Math.random() * SV_AGREE.length), ns = SV_AGREE[i][1].split(' ').map(x => x.split(':')[0]);
+  const from = pick(ns);
+  return svAgreeTask(i, from, pick(ns.filter(w => w !== from)));
+}
+const svIdag = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x]);
+// Anteile: die alten drei Arten zusammen ein gutes Drittel, die neuen je etwa ein Sechstel
+const TRANS_SV = [[svBisats, 12], [svFront, 10], [svYesterday, 12], [svTold, 18], [svAsked, 16], [svIt, 16], [svAgree, 16]];
+const transPick = list => { let r = Math.random() * list.reduce((a, x) => a + x[1], 0); for (const [f, w] of list) { r -= w; if (r <= 0) return f(); } return list[0][0](); };
+const genTransSv = () => transPick(TRANS_SV);
+
+// Spanisch: Modus nach dem Auslöser. Neben den Auslösern mit Subjuntivo stehen solche mit Indikativ (creo que, sé que):
+// Der Satzanfang sieht gleich aus, die Entscheidung muss man treffen.
 const ES_VP = [['venir', 'mañana'], ['llegar', 'a tiempo'], ['estudiar', 'más'], ['tener', 'paciencia'], ['hacer', 'los deberes'], ['estar', 'en casa'], ['decir', 'la verdad'], ['salir', 'temprano'], ['llamar', 'a los abuelos'], ['volver', 'pronto'],
   ['escribir', 'más a menudo'], ['comer', 'mejor'], ['trabajar', 'menos'], ['aprender', 'a nadar'], ['viajar', 'en verano'], ['ayudar', 'en casa']];
 const ES_SUBJ = [['', 1], ['Ana', 2], ['', 3], ['Los niños', 4]];
-const ES_TRIG = ['Quiero que', 'Es importante que', 'Ojalá', 'Espero que', 'No creo que'];
+const ES_MOOD = [['Quiero que', 1], ['Es importante que', 1], ['Ojalá', 1], ['Espero que', 1], ['No creo que', 1], ['Dudo que', 1], ['Creo que', 0], ['Sé que', 0], ['Es verdad que', 0], ['Me parece que', 0]];
+const ES_MOOD_WHY = {
+  'Creo que':'Nach „creo que“ (Überzeugung) steht der Indikativ; erst „no creo que“ verlangt den Subjuntivo',
+  'Sé que':'Nach „sé que“ (Wissen, eine Tatsache) steht der Indikativ',
+  'Es verdad que':'Nach „es verdad que“ (eine Tatsache) steht der Indikativ; erst „no es verdad que“ verlangt den Subjuntivo',
+  'Me parece que':'Nach „me parece que“ (eine Meinung) steht der Indikativ; verneint, „no me parece que“, der Subjuntivo'
+};
 // Das Subjektpronomen darf im Spanischen dastehen (betont): „Quiero que tú vengas“, „Ayer yo trabajé“ sind auch richtig
 const ES_PRON = ['yo', 'tú', '', 'nosotros'];
 const withPron = (list, lead, p) => (ES_PRON[p] ? list.concat(list.map(a => a.replace(lead + ' ', `${lead} ${ES_PRON[p]} `))) : list);
+function esMood(){
+  const [inf, comp] = pick(ES_VP), [subj, p] = pick(ES_SUBJ), [trig, subjMood] = pick(ES_MOOD);
+  const pres = conjugate(inf, 'pres', p), subjF = conjugate(inf, 'subj', p), form = subjMood ? subjF : pres;
+  const src = `${subj ? subj + ' ' : ''}${subj ? pres : capFirst(pres)} ${comp}.`;
+  const ans = `${trig} ${subj ? subj.toLowerCase() === 'los niños' ? 'los niños ' : subj + ' ' : ''}${form} ${comp}.`;
+  const answers = withPron([ans], trig, subj ? 2 : p);
+  if (trig === 'Ojalá') answers.slice().forEach(a => answers.push(a.replace('Ojalá ', 'Ojalá que ')));
+  const note = subjMood ? `Nach „${trig.toLowerCase()}“ folgt der Subjuntivo: ${subjF}.` : `${ES_MOOD_WHY[trig]}: ${pres}.`;
+  return transData(src, trig + ' ', answers, note, 'subjuntivo', '', [tPart('Modus', 'subjuntivo', form)]);
+}
 const ES_DAY = [['trabajar', 'mucho'], ['comer', 'en casa'], ['salir', 'temprano'], ['ver', 'una película'], ['leer', 'el periódico'], ['estar', 'en casa'], ['tener', 'tiempo'], ['dormir', 'bien'], ['hacer', 'deporte'], ['ir', 'al cine'],
   ['escribir', 'un correo largo'], ['correr', 'por el parque'], ['comprar', 'fruta en el mercado'], ['estudiar', 'para el examen'], ['escuchar', 'la radio'], ['viajar', 'en tren'], ['cocinar', 'para todos'], ['bailar', 'salsa'], ['recibir', 'un paquete'], ['aprender', 'algo nuevo'], ['llamar', 'a la abuela'], ['ayudar', 'a los vecinos']];
-function genTransEs(){
-  const r = Math.random();
-  if (r < 0.45) {
-    const [inf, comp] = pick(ES_VP), [subj, p] = pick(ES_SUBJ), trig = pick(ES_TRIG);
-    const pres = conjugate(inf, 'pres', p), subjF = conjugate(inf, 'subj', p);
-    const src = `${subj ? subj + ' ' : ''}${subj ? pres : capFirst(pres)} ${comp}.`;
-    const ans = `${trig} ${subj ? subj.toLowerCase() === 'los niños' ? 'los niños ' : subj + ' ' : ''}${subjF} ${comp}.`;
-    const answers = withPron([ans], trig, subj ? 2 : p);
-    if (trig === 'Ojalá') answers.slice().forEach(a => answers.push(a.replace('Ojalá ', 'Ojalá que ')));
-    return transData(src, trig + ' ', answers, `Nach „${trig.toLowerCase()}“ folgt der Subjuntivo: ${subjF}.`, 'subjuntivo');
+// Was als Gewohnheit eines Kindes passt (de niño …): nicht „una película“, „un paquete“ oder „para el examen“
+const ES_HABIT = new Set(['trabajar', 'comer', 'salir', 'leer', 'tener', 'dormir', 'hacer', 'ir', 'correr', 'escuchar', 'viajar', 'bailar', 'llamar', 'ayudar']);
+const IR_ES = ['voy', 'vas', 'va', 'vamos', 'van'];
+// Zeitangabe vorn: ayer (Indefinido), de niño (Imperfecto: Gewohnheit), mañana (Präsens, ir a oder Futur, alles richtig)
+function esWhen(){
+  const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '', r = Math.random();
+  const src = `Hoy ${who}${conjugate(inf, 'pres', p)} ${comp}.`;
+  if (r < 0.4 || !ES_HABIT.has(inf) && r < 0.75) {
+    const f = conjugate(inf, 'indef', p), ans = `Ayer ${who}${f} ${comp}.`;
+    return transData(src, 'Ayer ', withPron([ans], 'Ayer', p), `Mit „ayer“ steht Indefinido: ${f}.`, 'pasado', '', [tPart('Zeitform', 'pasado', f)]);
   }
-  const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]);
-  const who = p === 2 ? 'Ana ' : '';
   if (r < 0.75) {
-    const src = `Hoy ${who}${conjugate(inf, 'pres', p)} ${comp}.`;
-    const ans = `Ayer ${who}${conjugate(inf, 'indef', p)} ${comp}.`;
-    return transData(src, 'Ayer ', withPron([ans], 'Ayer', p), `Mit „ayer“ steht Indefinido: ${conjugate(inf, 'indef', p)}.`, 'pasado');
+    const lead = p === 2 ? 'De niña' : p === 3 ? 'De niños' : pick(['De niño', 'De niña']), f = conjugate(inf, 'imp', p);
+    return transData(src, lead + ' ', withPron([`${lead} ${who}${f} ${comp}.`], lead, p), `Was früher regelmäßig so war (${lead.toLowerCase()} = als Kind): Imperfecto, ${f}. Ein einzelnes Ereignis (ayer) stünde im Indefinido.`,
+      'pasado', '', [tPart('Zeitform', 'pasado', f)]);
   }
-  const src = `Ayer ${who}${conjugate(inf, 'indef', p)} ${comp}.`;
-  const perf = `Hoy ${who}${HABER[p]} ${participle(inf)} ${comp}.`;
-  return transData(src, 'Hoy ', withPron([perf, `Hoy ${who}${conjugate(inf, 'indef', p)} ${comp}.`], 'Hoy', p), `Mit „hoy“ nimmt man in Spanien das Perfecto (${HABER[p]} ${participle(inf)}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Dieselbe Handlung, nur heute schon passiert (nicht: passiert gerade).');
+  const pres = conjugate(inf, 'pres', p), fut = conjugate(inf, 'fut', p), ira = `${IR_ES[p]} a ${inf}`;
+  const answers = withPron([`Mañana ${who}${ira} ${comp}.`, `Mañana ${who}${pres} ${comp}.`, `Mañana ${who}${fut} ${comp}.`], 'Mañana', p);
+  return transData(src, 'Mañana ', answers, `Mit „mañana“ geht wie im Deutschen das Präsens (${pres}); ${ira} und das Futur (${fut}) auch.`, '', '', [tPart('Zeitform', '', [ira, pres, fut])]);
 }
+function esToday(){
+  const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '';
+  const perf = `Hoy ${who}${HABER[p]} ${participle(inf)} ${comp}.`;
+  return transData(`Ayer ${who}${conjugate(inf, 'indef', p)} ${comp}.`, 'Hoy ', withPron([perf, `Hoy ${who}${conjugate(inf, 'indef', p)} ${comp}.`], 'Hoy', p),
+    `Mit „hoy“ nimmt man in Spanien das Perfecto (${HABER[p]} ${participle(inf)}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Dieselbe Handlung, nur heute schon passiert (nicht: passiert gerade).',
+    [tPart('Zeitform', 'perfecto', [`${HABER[p]} ${participle(inf)}`, conjugate(inf, 'indef', p)])]);
+}
+// Wiedergegebene Rede: Aussage (1. → 3. Person; nach dijo que Imperfecto) oder Bitte (pedir que + Subjuntivo, nach pidió que -ra/-se)
+const ES_WHO = [['Ana', 'a', 0], ['Luis', 'o', 0], ['Mis padres', 'os', 1]];
+// {P}: Possessiv [ich, wir, berichtet] – aus „mi piso“ wird „su piso“, aus „nuestros hijos“ „sus hijos“
+const ES_SAID = [['estar', 'muy cansad{}'], ['tener', 'mucho trabajo'], ['vivir', 'cerca del centro'], ['poder', 'venir', 1], ['trabajar', 'en un hospital'],
+  ['estar', 'muy content{} con {P} piso nuevo', 0, ['mi', 'nuestro', 'su']], ['tener', 'tiempo', 1], ['querer', 'cambiar de trabajo'],
+  ['vivir', 'cerca de {P} hijos', 0, ['mis', 'nuestros', 'sus']], ['buscar', '{P} llaves', 0, ['mis', 'nuestras', 'sus']], ['querer', 'vender {P} coche', 0, ['mi', 'nuestro', 'su']]];
+const ES_ASKED = [['cerrar', 'la ventana'], ['traer', 'pan'], ['apagar', 'la luz'], ['venir', 'pronto'], ['hacer', 'los deberes'], ['llamar', 'a tu hermano'], ['hacer', 'ruido', 1], ['ser', 'puntual']];
+function esTold(){
+  const [name, end, pl] = pick(ES_WHO), past = Math.random() < 0.5;
+  if (Math.random() < 0.5) {
+    const [inf, rest1, neg, P] = pick(ES_SAID), rest0 = rest1.replace('{}', end), no = neg ? 'no ' : '';
+    const restQ = P ? rest0.replace('{P}', P[pl ? 1 : 0]) : rest0, rest = P ? rest0.replace('{P}', P[2]) : rest0;
+    const p1 = conjugate(inf, 'pres', pl ? 3 : 0), p3 = conjugate(inf, 'pres', pl ? 4 : 2), i3 = conjugate(inf, 'imp', pl ? 4 : 2);
+    const frame = pl ? (past ? 'dijeron que' : 'dicen que') : past ? 'dijo que' : 'dice que', lead = `${name} ${frame}`;
+    const answers = past ? [`${lead} ${no}${i3} ${rest}.`, `${lead} ${no}${p3} ${rest}.`] : [`${lead} ${no}${p3} ${rest}.`];
+    const own = P ? rest0.match(/\{P\} (\S+)/)[1] : '';
+    const note = `Aus der 1. Person wird die 3.: ${p1} → ${p3}${P ? `, ${P[pl ? 1 : 0]} ${own} → ${P[2]} ${own}` : ''}.` + (past ? ` Nach „${frame}“ rückt das Präsens meist ins Imperfecto: ${i3}; ${p3} geht auch, wenn es noch gilt.` : ` Nach „${frame}“ bleibt das Präsens.`);
+    return transData(`${name}: «${capFirst(no + p1)} ${restQ}.»`, lead + ' ', answers, note, 'konjugation', '',
+      [tPart('Person', 'konjugation', past ? [i3, p3] : p3)].concat(P ? [tPart('Possessiv', '', `${P[2]} ${own}`)] : []));
+  }
+  const [inf, rest, neg] = pick(ES_ASKED), C = esConj(inf), mine = rest.replace(/\btu\b/, 'mi');
+  const said = neg ? `No ${C.subj[1]}` : capFirst(ES_IMPV_IRR[inf] || C.impv[0]);
+  const frame = pl ? (past ? 'me pidieron que' : 'me piden que') : past ? 'me pidió que' : 'me pide que', lead = `${name} ${frame}`, no = neg ? 'no ' : '';
+  const forms = past ? [C.ra[0], C.se[0]] : [C.subj[0]];
+  const answers = forms.map(f => `${lead} ${no}${f} ${mine}.`);
+  const note = `Eine Bitte (pedir que) verlangt den Subjuntivo: ${C.subj[0]}` + (past ? `; nach „${frame.split(' ')[1]}“ in der Vergangenheit: ${C.ra[0]} (oder ${C.se[0]}).` : '.') + (mine !== rest ? ' Aus „tu hermano“ wird „mi hermano“.' : '');
+  return transData(`${name}: «${said} ${rest}.»`, lead + ' ', answers, note, 'subjuntivo', '',
+    [tPart('Modus', 'subjuntivo', forms)].concat(mine !== rest ? [tPart('Possessiv', '', 'mi hermano')] : []));
+}
+// Antwort mit Objektpronomen: Genus und Zahl (lo, la, los, las), vor dem konjugierten Verb oder an den Infinitiv gehängt,
+// le vor lo/la wird se. Bei Personen männlich ist le statt lo in Spanien üblich (Leísmo, von der RAE zugelassen).
+// [Verb, Objekt, Pronomen, indirektes Objekt, Infinitiv mit beiden Pronomen]
+const ES_OBJ = [['comprar', 'el pan', 'lo'], ['comprar', 'la leche', 'la'], ['ver', 'la película', 'la'], ['leer', 'el libro', 'lo'], ['traer', 'las llaves', 'las'], ['hacer', 'los deberes', 'los'],
+  ['ver', 'a Luis', 'lo'], ['llamar', 'a Ana', 'la'], ['probar', 'la tortilla', 'la'], ['pagar', 'las facturas', 'las'], ['regar', 'las plantas', 'las'],
+  ['dar', 'las llaves', 'las', 'a Marta', 'dárselas'], ['enviar', 'el paquete', 'lo', 'a tu madre', 'enviárselo']];
+function esIt(){
+  const [inf, obj, pr, io, both] = pick(ES_OBJ), no = Math.random() < 0.45, fut = Math.random() < 0.35, yes = no ? 'No, no' : 'Sí,';
+  const cl = io ? `se ${pr}` : pr, ioMine = io ? io.replace(/\btu\b/, 'mi') : '', le = obj === 'a Luis';
+  const verb = fut ? `vas a ${inf}` : `has ${participle(inf)}`, q = io ? `¿Le ${verb} ${obj} ${io}?` : `¿${capFirst(verb)} ${obj}?`;
+  const tail = x => [x + '.'].concat(io ? [`${x} ${ioMine}.`] : []);
+  let answers = fut ? tail(`${yes} voy a ${both || inf + pr}`).concat(tail(`${yes} ${cl} voy a ${inf}`)) : tail(`${yes} ${cl} he ${participle(inf)}`);
+  if (le) answers = answers.concat(answers.map(a => a.replace(/\blo\b/, 'le').replace('verlo', 'verle')));
+  const what = { lo:'männlich, Einzahl', la:'weiblich, Einzahl', los:'männlich, Mehrzahl', las:'weiblich, Mehrzahl' }[pr];
+  const note = `${obj.replace(/^a /, '')} → ${pr} (${what})${io ? `, ${io} → le, und vor ${pr} wird le zu se: se ${pr}` : ''}.`
+    + (fut ? ` Bei voy a + Infinitiv vorn oder angehängt: ${cl} voy a ${inf} oder voy a ${both || inf + pr}.` : ` Vor dem konjugierten Verb: ${cl} he ${participle(inf)}.`)
+    + (le ? ' Bei einem Mann ist in Spanien auch le üblich.' : '');
+  // Zwei Anpassungen: wohin das Pronomen kommt (lo he, no lo he, voy a comprarlo; nicht: he lo, lo no he) und welches (lo, la, los, las).
+  // Die Stellung prüft jede Form, damit ein falsches Genus nicht auch die Stellung falsch macht. Fehlt das Pronomen ganz, fehlt die Stellung zuerst.
+  const any = ['lo', 'la', 'los', 'las', 'le'], n0 = no ? 'no ' : '', se = io ? 'se ' : '';
+  const encl = p => (both ? both.replace(new RegExp(pr + '$'), p) : inf + p);
+  const where = any.flatMap(p => (fut ? [`${n0}${se}${p} voy a`, `${n0}voy a ${encl(p)}`] : [`${n0}${se}${p} he`]));
+  const which = [cl].concat(le ? ['le'] : [], fut ? [encl(pr)].concat(le ? [encl('le')] : []) : []);
+  return transData(q, no ? 'No, ' : 'Sí, ', answers, note, 'pronombres', 'Mit Pronomen statt Nomen',
+    [tPart('Stellung', 'pronombres', where), tPart('Pronomen', 'concord', which)]);
+}
+// Andere Person: Begleiter, Verb und Adjektiv richten sich nach Genus und Zahl. amable hat für beide Geschlechter eine Form.
+const ES_PEOPLE = { hermano:['hermano', 'hermana', 'hermanos', 'hermanas'], vecino:['vecino', 'vecina', 'vecinos', 'vecinas'], profesor:['profesor', 'profesora', 'profesores', 'profesoras'], amigo:['amigo', 'amiga', 'amigos', 'amigas'] };
+const ES_AGREE_W = { Mi:['Mi', 'Mi', 'Mis', 'Mis'], El:['El', 'La', 'Los', 'Las'], Nuestro:['Nuestro', 'Nuestra', 'Nuestros', 'Nuestras'], Este:['Este', 'Esta', 'Estos', 'Estas'],
+  está:['está', 'está', 'están', 'están'], es:['es', 'es', 'son', 'son'], vive:['vive', 'vive', 'viven', 'viven'], trabaja:['trabaja', 'trabaja', 'trabajan', 'trabajan'], amable:['amable', 'amable', 'amables', 'amables'] };
+const ES_AGREE = [['{Mi} {N} {está} muy {cansado}.', 'hermano'], ['{El} {N} {nuevo} {es} muy {simpático}.', 'vecino'], ['{Nuestro} {N} {vive} en Sevilla y {es} muy {amable}.', 'profesor'],
+  ['{Este} {N} {trabaja} en un hospital y {está} siempre {ocupado}.', 'amigo']];
+const esAgreeForm = (w, k) => (ES_AGREE_W[w] ? ES_AGREE_W[w][k] : w.replace(/o$/, ['o', 'a', 'os', 'as'][k]));
+function esAgreeRender(tpl, n, k){
+  const words = [];
+  const text = tpl.replace(/\{([^}]+)\}/g, (m, w) => { if (w === 'N') return n; const f = esAgreeForm(w, k); words.push(f); return f; });
+  return { text, words };
+}
+function esAgreeTask(i, a, b){
+  const [tpl, fam] = ES_AGREE[i], F = ES_PEOPLE[fam], A = esAgreeRender(tpl, F[a], a), B = esAgreeRender(tpl, F[b], b);
+  const what = `${F[b]} ist ${b % 2 ? 'weiblich' : 'männlich'}, ${b > 1 ? 'Mehrzahl' : 'Einzahl'}`;
+  const changed = B.words.filter((w, k) => w !== A.words[k]);
+  const extra = [];
+  if (tpl.includes('{amable}') && (a % 2) !== (b % 2)) extra.push(`amable hat für beide Geschlechter nur eine Form${b > 1 ? ': amables' : ''}.`);
+  if (tpl.includes('{Mi}') && (a % 2) !== (b % 2)) extra.push(`mi bleibt für beide Geschlechter gleich${b > 1 ? ': mis' : ''}.`);
+  if (fam === 'profesor' && b === 2) extra.push('profesor bildet die Mehrzahl auf -es.');
+  const note = `${what}: ${changed.length ? changed.map(w => w.toLowerCase()).join(', ') : 'nichts ändert sich'}.${extra.length ? ' ' + extra.join(' ') : ''}`;
+  return { kind:'trans', src:A.text, start:'', answers:[B.text], full:B.text, swap:[F[a], F[b]], note, trap:'concord', label:'Tausch das Nomen aus und pass den Satz an',
+    parts:B.words.map(w => tPart(`„${w.toLowerCase()}“`, 'concord', w)), rep:'esagree' + i };
+}
+function esAgree(){
+  const i = Math.floor(Math.random() * ES_AGREE.length), a = Math.floor(Math.random() * 4);
+  return esAgreeTask(i, a, pick([0, 1, 2, 3].filter(k => k !== a)));
+}
+const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16]];
+const genTransEs = () => transPick(TRANS_ES);
 
 /* ---------- 3) Uhrzeiten & Zahlen ---------- */
 const SV_H = ['tolv', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'];

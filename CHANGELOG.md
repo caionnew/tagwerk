@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.154.0
+**Umbauen: Die Aufgabe verrät nicht mehr, was zu ändern ist, und meist ist mehr als eine Sache zu ändern.** Bisher übte jede Art von Umbauen auf Schwedisch nur die Wortstellung, und der vorgegebene Satzanfang nannte schon die Regel.
+- **Neue Familien, gemischt nach Gewicht.** Schwedisch: wiedergegebene Rede (Pronomen, Wortstellung, nach „sa att“ Präteritum oder Präsens), indirekte Frage (om oder varför, Pronomen, Wortstellung), Antwort mit Pronomen (den, det, dem und die Stellung von inte), Nomen tauschen mit Übereinstimmung im ganzen Satz (den här … min, ny … dyr, öppen/öppet/öppna), igår mit Zeitform und Inversion. Spanisch: Modus mit Auslösern für den Indikativ (creo que, sé que, es verdad que, me parece que), Zeit (ayer, de niño mit Imperfecto, mañana mit Präsens, voy a oder Futur), wiedergegebene Rede (Person und Possessiv, Bitten mit Subjuntivo, nach „pidió“ -ra oder -se), Antwort mit Objektpronomen (lo, la, los, las, se lo, leísmo, beide Stellungen bei voy a), Nomen tauschen mit Personen (hermano, vecina, profesores, amigas).
+- **Prüfstellen ohne Änderung:** en-Wort gegen en-Wort, „creo que“ mit Indikativ. Man muss entscheiden, ob sich etwas ändert, nicht nur wie.
+- **Rückmeldung je Anpassung:** „Stimmt schon: Pronomen. Noch nicht: Wortstellung.“ Stimmt alles Geprüfte, steht die eine andere Stelle da. Der Fehler zählt beim Thema der ersten fehlenden Anpassung (eine falsche Wortstellung bei „bisats“, ein falsches Pronomen bei keinem Thema).
+- **Screenshots:** „Du glömmer ofta nycklarna på morgonen“ ist jetzt richtig (beim Übersetzen mit „inte“, „aldrig“ & Co. darf eine vorn stehende Angabe nach hinten, das Subjekt dann vorn). „Inte konstigt att folk inte åker tåg längre …“ ist richtig. „Sedan jag har bott här …“ bleibt falsch, die Erklärung sagt jetzt warum (sedan nennt den Zeitpunkt, an dem es anfing) und steht auch bei „Der knifflige Teil stimmt“ da. „världens slut“ bleibt falsch; ohne geprüften Teil steht jetzt zuerst die eine andere Stelle, dann die Regel des Satzes.
+- **Wörterbuch:** tränade, gillade, promenerade, substantiv, anpassa, pronombre, sustantivo.
+- Tests: 10 neue (jetzt 719), darunter `tests/unit/umbauen.test.js`. Doku: RESEARCH.md (Gründe aus der Forschung zum Mischen von Grammatik), CONTENT.md, ARCHITECTURE.md, IDEEN.md (weitere Familien mit Noten).
+
 ## 24.153.0
 **CLAUDE.md auf den Stand gebracht.** Keine Änderung an der App.
 - Stand holen ohne `git reset --hard`: Ist alles angekommen, ein neuer Zweig ab `origin/main` (die Arbeitsumgebung blockiert das Zurücksetzen zum Teil, der Zweig verwirft nichts).

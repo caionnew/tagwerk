@@ -1,6 +1,6 @@
 // Fortschritt mit sechs (für die Pfeile zehn) Wochen Daten: Kalender, Etappen, Kennzahlen, Themenliste, Karte „Wie du Fehler machst“,
 // Themenblatt mit „Deine Zahlen“; dazu „Höchste Fehlerquoten“ auf Heute und „Thema üben“.
-const { test, expect, APP, seed, richDB, longDB } = require('./helpers');
+const { test, expect, APP, seed, richDB, longDB, klar4DB } = require('./helpers');
 test('Überblick: Kalender beginnt bei heute, Tageszeit und Etappen', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -135,6 +135,50 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich; „Thema üb
   await expect(page.locator('.pop')).toContainText('Klar über Schnitt');
   await page.click('.pop [data-a=popclose] >> nth=-1');
   await expect(page.locator('.grp-lead', { hasText:'Der Balken zeigt' })).toHaveCount(0);
+});
+// 24.139.0: Unter den höchsten Fehlerquoten die übrigen Themen als eine Zeile mit Punkten auf derselben Skala, darunter die Achse;
+// Antippen führt zur Themenliste im Sprach-Tab. Ein Thema klar über Schnitt steht oben, auch wenn es nach der Schätzung Platz 4 hat.
+test('Heute „Höchste Fehlerquoten“: übrige Themen als Punkte auf derselben Skala, Achse, Weg zur Themenliste', async ({ page }) => {
+  await seed(page, longDB('sv'));
+  await page.goto(APP);
+  const card = page.locator('h2.grp:text-is("Höchste Fehlerquoten") + .rows');
+  await expect(card.locator('.row.mrowh')).toHaveCount(3);
+  const rest = card.locator('.row.mrest');
+  await expect(rest).toHaveCount(1);
+  await expect(rest.locator('.mname')).toHaveText('9 weitere Themen');
+  await expect(rest.locator('.mval')).toHaveText(/^\d+–\d+ %$/);
+  await expect(rest.locator('.mpt')).toHaveCount(9);
+  // Eine Skala für alle: Streifen der Zeilen, Punkte der übrigen und Achse gleich breit, der Schnitt an derselben Stelle
+  const g = await card.evaluate(c => { const b = e => e.getBoundingClientRect(), strips = [...c.querySelectorAll('.mstrip')].map(b), ax = b(c.querySelector('.maxis')), mus = [...c.querySelectorAll('.mmu')].map(e => (b(e).left + b(e).right) / 2);
+    return { l:strips.map(s => s.left), r:strips.map(s => s.right), ax:[ax.left, ax.right], mus, dots:[...c.querySelectorAll('.mpt')].map(e => (b(e).left + b(e).right) / 2) }; });
+  expect(g.l).toHaveLength(4);
+  for (const v of g.l) expect(Math.abs(v - g.ax[0])).toBeLessThan(1);
+  for (const v of g.r) expect(Math.abs(v - g.ax[1])).toBeLessThan(1);
+  for (const v of g.mus) expect(Math.abs(v - g.mus[0])).toBeLessThan(1);
+  for (const v of g.dots) { expect(v).toBeGreaterThanOrEqual(g.ax[0] - 0.5); expect(v).toBeLessThanOrEqual(g.ax[1] + 0.5); }
+  await expect(card.locator('.raxis .maxis span').first()).toHaveText('0 %');
+  // Keine Pfeile auf Heute (die stehen in der Themenliste)
+  await expect(card.locator('.arw')).toHaveCount(0);
+  await rest.click();
+  await expect(page.locator('[data-a=ptab][data-t=sv]')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-a=tab][data-v=progress]')).toHaveAttribute('aria-current', 'page');
+  const top = await page.locator('#themen').evaluate(e => e.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(-1); expect(top).toBeLessThan(40);
+  await expect(page.locator('.mrow[data-z]')).toHaveCount(12);
+});
+test('Heute „Höchste Fehlerquoten“: ein Thema klar über Schnitt auf Platz 4 steht mit oben, auch in „Thema üben“', async ({ page }) => {
+  await seed(page, klar4DB());
+  await page.goto(APP);
+  const card = page.locator('h2.grp:text-is("Höchste Fehlerquoten") + .rows'), rows = card.locator('.row.mrowh');
+  await expect(rows).toHaveCount(4);
+  const names = await rows.locator('.rt').allTextContents();
+  expect(names[3]).toMatch(/^Inversion/);
+  await expect(rows.nth(3).locator('.mpct.cl')).toHaveCount(1);
+  await expect(rows.nth(2).locator('.mpct.cl')).toHaveCount(0);
+  await expect(card.locator('.mrest .mname')).toHaveText('8 weitere Themen');
+  await page.click('[data-a=tab][data-v=extra]');
+  await page.click('[data-a=pickTopic]');
+  expect(await page.locator('.rows >> nth=0').locator('.rt').allTextContents()).toEqual(names);
 });
 
 // 24.127.0: Wiederholungen und neue Sätze, links die letzten sieben Tage, rechts die Vorschau; Antippen zeigt den Tag als Karte

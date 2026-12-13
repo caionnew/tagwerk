@@ -345,6 +345,8 @@ document.addEventListener('click', e => {
     }
     // Vom Rundenende zu „Dein Weg“ im Überblick
     case 'toway': { if (r && r.finished) S.run = null; S.ptab = 'all'; S.calDay = null; S.minDay = null; goView('progress'); const el = document.getElementById('way'); if (el) el.scrollIntoView({ block:'start' }); break; }
+    // Heute, „Höchste Fehlerquoten“: die übrigen Themen führen zur Themenliste im Sprach-Tab derselben Sprache (seit 24.139.0)
+    case 'toerr': { S.notice = null; S.ptab = S.lang; S.calDay = null; S.minDay = null; S.fcDay = null; goView('progress'); const el = document.getElementById('themen'); if (el) el.scrollIntoView({ block:'start' }); break; }
     case 'textgap': if (b.dataset.id === 'wiki') { const w = S.text && S.text.wiki; if (w) startRun('textgap', { body:w.body, title:w.title }); } else startRun('textgap', { text:b.dataset.id }); break;
     case 'otherdaily': { const l = b.dataset.l; S.lang = l; DB.settings.lang = l; DB.dayLang = { d:today(), l, manual:true }; save(); const d = openDaily(); if (d && d.lang === l) { resumeDaily(); render(); window.scrollTo(0, 0); } else startRun('daily'); break; }
     case 'showtip': if (S.run && S.run.cur) { S.run.cur.tip = true; render(); const a = document.getElementById('answer'); if (a) a.focus(); } break;

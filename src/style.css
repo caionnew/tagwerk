@@ -92,6 +92,12 @@ label.row{ cursor:pointer; }
 /* Fehlerquoten auf Heute: Name und Schätzung oben, Streifen darunter (wie im Sprach-Tab) */
 .row.mrowh .mtop .rt{ min-width:0; }
 .row.mrowh .mstrip{ margin-top:8px; }
+/* Übrige Themen (seit 24.139.0): leiser als die Zeilen darüber, Punkte auf derselben Skala */
+.row.mrest .rt{ font-weight:var(--fw-regular); }
+.row.mrest .mval{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
+.row.mrest .mstrip{ margin-top:8px; }
+/* Achse unter den Streifen: so breit wie die Streifen, also ohne den Rand rechts mit dem Pfeil der Zeile (16 + 12 + 8 + 4 px) */
+.rows .raxis{ margin-top:-8px; padding:0 40px 8px 16px; }
 /* Legende innen unter den Zeilen (Heute, „Höchste Fehlerquoten“), wie in den Karten des Fortschritts */
 .rows .legend.inrows{ margin:0; padding:8px 16px 10px; border-top:1px solid var(--line); }
 .lead-s.grp-lead{ margin:-4px 4px 10px; font-size:var(--fs-4); }
@@ -772,6 +778,7 @@ button.mrow:active{ background:var(--accent-soft); }
 .mstrip .mdot, .mkey .mk-dot{ width:10px; height:10px; border-radius:50%; background:var(--bad); }
 .mstrip .mdot{ top:1px; margin-left:-5px; box-shadow:0 0 0 2px var(--surface); }
 /* Rundenende: Schätzung vor der Runde als Ring unter dem Punkt, im Text davor dasselbe Zeichen */
+.mstrip .mpt{ top:3px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--bad); opacity:.55; }
 .mstrip .mring, .mk-ring{ width:10px; height:10px; border-radius:50%; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
 .mstrip .mring{ top:1px; margin-left:-5px; }
 .msub .mk-ring{ display:inline-block; margin:0 5px -1px 2px; }

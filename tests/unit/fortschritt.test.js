@@ -166,27 +166,50 @@ test('Grammatik-Training zählt nur den Generator (ab 10 Aufgaben als Anteil), �
   assert.doesNotMatch(topic, /richtig/);
 });
 
-test('Heute, „Höchste Fehlerquoten“: immer die drei höchsten Schätzungen übbarer Themen, sobald das Modell rechnet; markiert nur klar über Schnitt', () => {
+test('Heute, „Höchste Fehlerquoten“: die drei höchsten Schätzungen und jedes Thema klar über Schnitt, sobald das Modell rechnet', () => {
   run(`(() => { DB = freshDB(); const t = today(); DB.st = {};
     BANK.es.filter(i => i.trap === 'serestar').slice(0, 5).forEach(i => { DB.st[i.id] = { ok: 1, bad: 0, alts: [], s: 2, d: 5, ivl: 2, last: t, due: addDays(t, 2), reps: 1 }; }); })()`);
   assert.equal(run(`weakHtml('es')`), '');
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[40, 16], 'p:prep':[24, 10], 'p:perfecto':[20, 9], 'p:porpara':[30, 1], 'p:serestar':[30, 1], 'p:pasado':[30, 2], 'p:genus':[20, 9], 'p:subjuntivo':[2, 2], 't:gap':[196, 50] } } };`);
-  const M = run(`topicModel('es')`), ids = run(`weakTopics('es').map(x => x.id)`);
+  const M = run(`topicModel('es')`), ids = run(`weakTopics('es').map(x => x.id)`), clear = run(`[...clearSet('es')]`);
   // Drei höchste Schätzungen in der Reihenfolge des Modells; unter 3 Aufgaben nicht. Genus ist seit 24.109.0 ein Thema mit Themenblatt.
-  const expect = M.topics.filter(x => x.id !== 'subjuntivo' && x.n >= 3).slice(0, 3).map(x => x.id);
-  assert.deepEqual(ids, expect);
-  assert.ok(ids.includes('genus'));
-  const html = run(`weakHtml('es')`), clear = run(`[...clearSet('es')]`);
+  // Seit 24.139.0 dazu Konditional: 16 von 40 falsch sind klar über dem Schnitt, die Schätzung (39 %) liegt aber unter der von
+  // Verben mit Präposition (10 von 24, 40 %, noch nicht klar). Nach der Schätzung allein stand es auf Platz 4 und fehlte.
+  const est = M.topics.filter(x => x.id !== 'subjuntivo' && x.n >= 3);
+  assert.deepEqual(ids.slice(0, 3), est.slice(0, 3).map(x => x.id));
+  assert.deepEqual(ids, est.filter((x, i) => i < 3 || clear.includes(x.id)).map(x => x.id));
+  assert.deepEqual(ids, ['perfecto', 'genus', 'prep', 'condicional']);
+  assert.ok(clear.includes('condicional') && !clear.includes('prep'), JSON.stringify(M.topics.map(x => [x.id, x.pAbove])));
+  const html = run(`weakHtml('es')`);
   assert.match(text(html), /^Höchste Fehlerquoten /);
-  assert.equal((html.match(/class="mstrip"/g) || []).length, 3);
+  assert.equal((html.match(/class="row mrowh"/g) || []).length, 4);
   assert.equal((html.match(/class="mpct cl"/g) || []).length, ids.filter(i => clear.includes(i)).length);
   assert.equal(/klar über Schnitt/.test(html), ids.some(i => clear.includes(i)), 'Legende nur, wenn markiert');
-  // Legende innen unter den Zeilen
+  // Die übrigen Themen mit Schätzung: eine Zeile mit Anzahl, Spanne und je Thema einem Punkt, zur Themenliste im Sprach-Tab
+  const rest = est.filter(x => !ids.includes(x.id)), pc = v => run(`pct(${v})`);
+  const restRow = html.split('class="row mrest"')[1].split('</button>')[0];
+  assert.match(html, /<button type="button" class="row mrest" data-a="toerr" aria-label="3 weitere Themen: geschätzt 5\u00a0% bis 8\u00a0% falsch\. Alle Themen im Fortschritt">/);
+  assert.equal(text('<x' + restRow), `3 weitere Themen ${Math.round(Math.min(...rest.map(x => x.mean)) * 100)}–${pc(Math.max(...rest.map(x => x.mean)))}`);
+  assert.equal((restRow.match(/class="mpt"/g) || []).length, 3);
+  assert.equal((restRow.match(/class="mmu"/g) || []).length, 1, 'mit dem Schnitt');
+  // Punkte auf derselben Skala wie die Streifen darüber, darunter die Achse; Legende innen unter den Zeilen
+  const max = run(`modelScale(weakTopics('es'), topicModel('es').mu)`);
+  rest.forEach(x => assert.ok(restRow.includes(`left:${(Math.min(1, x.mean / max) * 100).toFixed(1)}%`), x.id));
+  assert.match(html, /<div class="raxis"><div class="maxis" aria-hidden="true"><span style="left:0\.0%">0\u00a0%<\/span>/);
   assert.match(html, /<p class="legend inrows"><span class="mkey">.*<\/p><\/div>$/);
+  // Keine Pfeile auf Heute: Veränderung steht in der Themenliste
+  assert.doesNotMatch(html, /class="aslot"|class="arw/);
+  // Ein übriges Thema: Einzahl, eine Zahl statt Spanne
+  run(`DB.clear = {}; DB.tlog[today()].es = { 'p:prep':[24, 10], 'p:perfecto':[20, 9], 'p:genus':[20, 9], 'p:pasado':[30, 2] };`);
+  const one = run(`weakHtml('es')`).split('class="row mrest"')[1].split('</button>')[0];
+  assert.match(text('<x' + one), new RegExp(`^1 weiteres Thema ${pc(run(`topicModel('es').topics.find(x => x.id === 'pasado').mean`))}$`));
   // Auch wenig Fehler (unter 8) oder alle gleich: die Liste steht trotzdem, ohne Markierung
   run(`DB.clear = {}; DB.tlog = { [today()]: { es: { 'p:condicional':[30, 3], 'p:prep':[30, 3], 'p:perfecto':[30, 3], 'p:porpara':[30, 3], 't:gap':[120, 7] } } };`);
   assert.equal(run(`weakTopics('es').length`), 3);
   assert.doesNotMatch(run(`weakHtml('es')`), /mpct cl|klar über/);
+  // Nur die Themen in Zeilen, keine übrigen: keine Zeile dafür
+  run(`DB.tlog = { [today()]: { es: { 'p:condicional':[30, 9], 'p:prep':[30, 3], 'p:perfecto':[30, 3] } } };`);
+  assert.doesNotMatch(run(`weakHtml('es')`), /mrest|toerr/);
   // Rechnet das Modell nicht (weniger als 3 Themen mit Daten), bleibt die Liste weg
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[30, 9], 'p:prep':[30, 3] } } };`);
   assert.deepEqual(run(`weakTopics('es')`), []);

@@ -424,6 +424,13 @@ function modelStripHtml(x, mu, max, prev){
   const f = v => Math.min(1, v / max) * 100, at = v => `${f(v).toFixed(1)}%`, span = (a, b) => `left:${at(a)}; width:${(f(b) - f(a)).toFixed(1)}%`;
   return `<span class="mstrip" aria-hidden="true"><i class="m95" style="${span(x.lo, x.hi)}"></i><i class="m50" style="${span(x.lo50, x.hi50)}"></i><i class="mmu" style="left:${at(mu)}"></i>${prev == null ? '' : `<i class="mring" style="left:${at(prev)}"></i>`}<i class="mdot" style="left:${at(x.mean)}"></i></span>`;
 }
+// Übrige Themen auf Heute (seit 24.139.0): je Thema nur die Schätzung als kleiner Punkt, auf derselben Skala und mit demselben
+// Schnitt wie die Streifen darüber; ohne Bereiche, die stünden bei zehn und mehr Themen übereinander. Dicht beieinander werden
+// die Punkte dunkler.
+function modelDotsHtml(list, mu, max){
+  const at = v => `${(Math.min(1, v / max) * 100).toFixed(1)}%`;
+  return `<span class="mstrip mdots" aria-hidden="true"><i class="mmu" style="left:${at(mu)}"></i>${list.map(x => `<i class="mpt" style="left:${at(x.mean)}"></i>`).join('')}</span>`;
+}
 const modelAxisHtml = max => `<div class="maxis" aria-hidden="true">${Array.from({ length:Math.round(max * 4) + 1 }, (_, i) => `<span style="left:${(i / (max * 4) * 100).toFixed(1)}%">${i * 25}\u00a0%</span>`).join('')}</div>`;
 const modelAria = (label, x) => `${label}: geschätzt ${pct(x.mean)} falsch, wahrscheinlich ${pct(x.lo)} bis ${pct(x.hi)}`;
 // Quote rechts in der Zeile. „Klar über Schnitt“ (clearSet, Hysterese 90/60) ist rot hinterlegt, gleich auf Heute, in der
@@ -493,7 +500,8 @@ function errTrendHtml(lang){
     + pcSvg(D, inner, grid, dots, `Fehlerquote im Schnitt deiner Themen im Verlauf: jetzt ${pct(z.mu)}`, 'ercsvg') + pcCells(D) + '</div>';
 }
 function topicListHtml(lang){
-  const M = topicModel(lang), C = topicChange(lang), cl = clearSet(lang), head = '<h2 class="grp">Themen</h2>' + errTrendHtml(lang);
+  // id: Ziel der übrigen Themen auf Heute (toerr)
+  const M = topicModel(lang), C = topicChange(lang), cl = clearSet(lang), head = '<h2 class="grp" id="themen">Themen</h2>' + errTrendHtml(lang);
   const est = M.fitted ? M.topics.filter(x => x.n >= MODEL.MIN_N) : [], known = new Set(est.map(x => x.id));
   const rest = topicIds(lang).filter(id => !known.has(id) && trapMeta(lang, id));
   const restLine = rest.length ? `<p class="legend">${est.length ? 'Noch ohne Schätzung' : 'Regel und Beispiele'}: ${rest.map((id, i) => nobr(`<button type="button" class="link inl" data-a="topic" data-t="${id}">${esc(keepHyph(trapLabel(lang, id)))}</button>${i < rest.length - 1 ? ',' : '.'}`)).join(' ')}</p>` : '';

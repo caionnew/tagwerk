@@ -55,7 +55,7 @@ test('Fehlerprotokoll älter als 120 Tage: Zahlen wandern in Wochensummen, der V
 test('Themen: Karte mit Fehlerquote über die Zeit, Vergleich mit vor 4 Wochen; ohne drei Schätzungen keine Karte', () => {
   setup(40);
   const h = run(`topicListHtml('sv')`);
-  assert.match(h, /<h2 class="grp">Themen<\/h2><div class="chart erchart">/);
+  assert.match(h, /<h2 class="grp" id="themen">Themen<\/h2><div class="chart erchart">/);
   assert.match(text(h), /^Themen \d+\s% Fehlerquote ?, vor 4 Wochen \d+\s% (Heute|\S+) \d+\s% Schnitt \d+–\d+\s% 50-%-Bereich /);
   assert.match(h, /data-k="schaetzung">Fehlerquote<\/button>/);
   assert.match(h, /id="ercsvg"/);

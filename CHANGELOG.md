@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.139.0
+**„Höchste Fehlerquoten“ auf Heute: Die übrigen Themen stehen jetzt als eine Zeile mit Punkten darunter und führen zur ganzen Themenliste. Ein Thema klar über Schnitt fehlt dort nie mehr, und die Streifen haben eine Achse.**
+- **Übrige Themen:** Unter den Zeilen steht etwa „9 weitere Themen“ mit der Spanne ihrer Schätzungen (3–23 %) und je Thema einem kleinen Punkt, auf derselben Skala und mit demselben Schnitt wie die Streifen darüber. So sieht man auf einen Blick, ob die oberen weit vorn liegen oder dicht bei den anderen. Antippen öffnet im Fortschritt den Reiter der Sprache bei „Themen“: alle Themen mit Bereich und Pfeilen, die Fehlerquote im Verlauf, darunter „Wie du Fehler machst“ (Übungsart, Wortart, Sätze).
+- **Klar über Schnitt immer oben:** Die Zeilen kamen nach der Schätzung allein. Ein Thema mit vielen Aufgaben kann klar über dem Schnitt liegen und trotzdem niedriger geschätzt sein als eins mit wenigen (im Test: Konditional, 16 von 40 falsch, 39 %, klar darüber; Verben mit Präposition, 10 von 24, 40 %, noch nicht). Dann stand es auf Platz 4 und fehlte, obwohl sich „Als Nächstes“ und die Leiter danach richten. Jetzt steht jedes Thema klar über Schnitt mit oben, in „Thema üben“ ebenso.
+- **Achse** unter den Streifen wie in der Themenliste: Die Skala reicht bis 50, 75 oder 100 %, und ohne Achse war nicht zu sehen, bis wohin.
+- **Bewusst nicht auf Heute:** Pfeile, die Fehlerquote im Verlauf, Übungsart und Wortart; alles einen Tipp weiter. Noten der Varianten in IDEEN.md.
+- **Tests:** Einheitstest für Heute neu (Platz 4, übrige Themen, Skala, Achse, Einzahl), zwei Browser-Tests (Streifen, Punkte und Achse gleich breit, Schnitt an derselben Stelle, Weg zur Themenliste; klares Thema auf Platz 4, auch in „Thema üben“). Sichtprüfung mit drei neuen Ansichten (`heute-fehlerquoten-lang`, `heute-fehlerquoten-klar`, `heute-alle-fehlerquoten`) und dem Testprofil `klar4DB`.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.138.0
 **Deine Screenshots vom 12.12.: zwei richtige Antworten galten als falsch, in vier weiteren nannte die Rückmeldung richtige Wörter als Fehler. Dazu genauere Rückmeldungen: das Adjektiv nach är mit en/ett, zwei Stellen beim Namen, ein Wort zu viel mit seiner Bedeutung.**
 - **Gelten jetzt:** „Jag är glad att vi äntligen har talat ut“ (tala ut wie prata ut, auch talade ut); „Utställningen är öppen tills slutet av mars“ (tills geht als Präposition vor Zeitangaben, umgangssprachlicher als till, Språkrådet), in der Lücke auch tills und fram till; bergsjöar neben fjällsjöar; „en sådan kall vinter“ neben „en så kall vinter“; deras neben hennes für „ihrer langen Verhandlungserfahrung“ (der Satz sagt nicht, wessen).

@@ -2,7 +2,7 @@
 
 Lohnende, noch nicht umgesetzte Ideen, mit Bewertung (A bis D) und den Gründen, dazu der Fahrplan für die nächsten Updates. Was umgesetzt ist, kommt hier heraus und steht im [Änderungsverlauf](../CHANGELOG.md). Themen für weitere Lesetexte stehen unten; Leitlinien und die Liste der geschriebenen Texte in [CONTENT.md](CONTENT.md#lesetexte-srcdatatextejs).
 
-Stand: 12. Dezember 2026 (nach 24.138.0, Screenshots vom 12.12.; Analyse zur Fehlerquote vom 10.12.; Durchsicht vom 28.11.)
+Stand: 13. Dezember 2026 (nach 24.139.0, „Höchste Fehlerquoten“ auf Heute; Screenshots vom 12.12.; Analyse zur Fehlerquote vom 10.12.; Durchsicht vom 28.11.)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -306,6 +306,16 @@ Spanisch:
 - **Tempo bei Tatoeba-Aufnahmen.** Das genaue Urteil gibt es nur, wenn der Tatoeba-Server das Auslesen der Datei erlaubt (CORS). Ungetestet; sonst steht dort „ca.“ ohne Urteil.
 
 ## Geprüft und zurückgestellt
+
+- **Heute, „Höchste Fehlerquoten“: weitere Varianten (geprüft am 13.12.; umgesetzt in 24.139.0: die übrigen Themen als eine Zeile mit Punkten auf derselben Skala, die zur Themenliste führt; jedes Thema klar über Schnitt steht oben, auch auf Platz 4 und tiefer; Achse wie in der Themenliste).** Deine Frage: Es steht nur ein Teil da, was sollte dort stehen, und wie kommt man von dort an alle? Heute zeigt, wo Üben sich lohnt, und das Ganze als Zusammenhang; alles Weitere steht einen Tipp entfernt in der Themenliste.
+  - **Alle Themen auf Heute aufklappen (B−):** in der Sache gut, aber dieselbe Liste wie im Sprach-Tab ein zweites Mal, mit 15 bis 20 Zeilen fast zwei Bildschirme, und dort fehlten Verlauf, Pfeile und „Wie du Fehler machst“.
+  - **Eigene Ansicht „Alle Fehlerquoten“ (C+):** eine zweite Stelle für die Themenliste; die im Sprach-Tab hat schon alles.
+  - **Veränderungspfeile auf Heute (B−):** einheitlich mit der Themenliste, aber zwei Zeilen Legende auf Heute für ein Zeichen, das ohne Veränderung bei 10 bis 13 % der Themen kräftig erscheint. Im Themenblatt und in der Themenliste stehen sie mit Zahlen.
+  - **Fehlerquote im Schnitt mit Vergleich („23 %, vor 4 Wochen 26 %“) (C+):** misst vor allem die Mischung aus freien Übersetzungen und Lücken (Analyse vom 10.12.), und die Quote selbst ist kein Ziel.
+  - **Übungsart und Wortart auf Heute (C):** von dort aus nicht zu üben; einen Bildschirm unter der Themenliste.
+  - **Fest fünf statt drei Zeilen (C+):** zwei Zeilen mehr, und wo die übrigen liegen, zeigt die Punktzeile.
+  - **Rohe Zahlen je Zeile („12 von 41 falsch, letzte 30 Tage“) (B−):** ehrlich, aber eine Zeile mehr je Thema; sie stehen in „Deine Zahlen“.
+  - **Punkte der übrigen Themen einzeln antippbar (C):** 6 px auf einem Handy, dicht beieinander; die Zeile führt zur Liste mit Namen.
 
 - **Durchsicht: richtige Lückenfüllung in jeder Fassung (B+, bewertet am 8.12.).** Setzt man in jede Fassung eines Satzes statt ihrer Lückenfüllung eine andere richtige (habría cogido → habría tomado), lehnt die Prüfung 826 der so entstehenden Sätze ab. Darunter viel Unsinn aus sich überlappenden Füllungen („år år 2019“) und Fassungen mit anderem Bau (Nos olvidamos … de), aber auch echte Lücken wie „más temprano … habría cogido“ aus dem Screenshot vom 7.12., „Har du någon gång tänkt på att emigrera“ oder „Jag har aldrig begripit varför folk köar i flera timmar“: Wörter, die die Kombinationen nicht verbinden, weil sie aneinanderstoßen. Wie bei `tools/gleichwertig.js` alles lesen, nur gute aufnehmen; geschätzt ein Drittel. Seit 24.131.0 widerspricht sich die Rückmeldung dabei nicht mehr (vorher in 277 Fällen „Der knifflige Teil stimmt: X“ mit einer Lösung ohne X), falsch bleiben die Sätze trotzdem.
 - **Kombinationen auch an angrenzenden Stellen (C+, geprüft am 5.12.).** In drei Fällen fehlte eine Fassung, weil zwei Änderungen direkt nebeneinanderlagen (måste/behöver in 24.128.3, „länge har bott … talar“ in 24.129.0, „Doktorn sa“ aus „Doktorn menade“ und „Läkaren sa“ bei der Durchsicht in 24.130.0). Angrenzend zu verbinden brächte 561 neue Fassungen (200 schwedisch, 361 spanisch), wenn eine Seite nur einfügt oder löscht, ohne diese Einschränkung 1158; alle wären zu lesen, und gerade nebeneinander bricht die Übereinstimmung (la cuestión + serio). Bis auf Weiteres je Satz als Alternative; wieder prüfen, wenn solche Fälle sich häufen.

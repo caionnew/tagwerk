@@ -56,6 +56,14 @@ function longDB(lang){
   }
   return db;
 }
+// Heute mit einem Thema klar über Schnitt auf Platz 4 (24.139.0): Inversion mit vielen Aufgaben (gut 40 % falsch, klar darüber),
+// darüber Modalverben und Pluralformen aus nur vier Aufgaben der letzten Tage, Pluralformen noch nicht klar. Nur Schwedisch.
+function klar4DB(){
+  const db = longDB('sv'), days = Object.keys(db.tlog).sort();
+  days.forEach((d, k) => { const L = db.tlog[d].sv; L['p:inversion'] = [3, k % 7 < 2 ? 2 : 1]; delete L['p:modal']; delete L['p:plural']; });
+  days.slice(-4).forEach((d, k) => { db.tlog[d].sv['p:modal'] = [1, 1]; db.tlog[d].sv['p:plural'] = [1, k % 2]; });
+  return db;
+}
 // Sätze eines Themas aus der Satzbank (Deutsch, Ziel, Lücke), fürs gezielte Beantworten in Sichtprüfung und Tests
 function topicItems(lang, trap){
   const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'data', 'content.js'), 'utf8');
@@ -157,4 +165,4 @@ const test = base.test.extend({
     base.expect(errors, 'JavaScript-Fehler auf der Seite').toEqual([]);
   }
 });
-module.exports = { verlaufDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, klarDB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+module.exports = { verlaufDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

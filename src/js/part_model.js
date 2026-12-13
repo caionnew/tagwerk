@@ -16,8 +16,8 @@
 // Verbesserungen die Themen-Etappen (part_stats.js). Rechnung in docs/RESEARCH.md.
 // Schwerpunkt der Woche: Thompson-Sampling, je Thema ein θ aus der Posterior gezogen, mit der Woche als festem Startwert.
 const MODEL = { H:14, M_MIN:2, M_MAX:200, M0:10, MIN_N:3, CLEAR_IN:0.9, CLEAR_OUT:0.6 };
-// Anzeigen und Handeln getrennt (seit 24.74): Angezeigt werden immer die höchsten Schätzungen (Heute 3, „Thema üben“ 3, Sprach-Tab 6),
-// auch wenn alle Themen gleich liegen. Gehandelt wird nur bei „klar über Schnitt“: „Als Nächstes“ und der Start der Leiter je Thema
+// Anzeigen und Handeln getrennt (seit 24.74): Angezeigt werden immer die höchsten Schätzungen (Heute und „Thema üben“ die drei
+// höchsten und seit 24.139.0 dazu jedes Thema klar über Schnitt, Sprach-Tab alle), auch wenn alle Themen gleich liegen. Gehandelt wird nur bei „klar über Schnitt“: „Als Nächstes“ und der Start der Leiter je Thema
 // bei „Fortgeschritten“ (stairFor, seit 24.133.0; bis 24.132 die Grundlagensätze dort und der Tatoeba-Nachschub). Bis 24.73 hieß beides „Fehlerquelle“ mit P(θ > μ) ≥ 75 %, ohne Gedächtnis: Die Liste
 // wechselte im Dauerbetrieb etwa 15-mal im Monat, ein Thema fiel allein durchs Vergessen heraus (tools/fehlerquoten-schwelle.js).
 // „Klar über Schnitt“ mit Hysterese: rein ab P(θ > μ) ≥ 90 %, raus erst unter 60 %. In der Simulation mit deinem Volumen fast so
@@ -57,7 +57,8 @@ function clearChanges(lang, ids, before){
   const now = clearSet(lang);
   return ids.filter(id => b.has(id) !== now.has(id)).map(id => ({ id, on:now.has(id) }));
 }
-// Die höchsten Schätzungen unter den Themen, die sich üben lassen (topicIds), ab 3 gewichteten Aufgaben; für Heute und „Thema üben“.
+// Die höchsten Schätzungen unter den Themen, die sich üben lassen (topicIds), ab 3 gewichteten Aufgaben; für Heute und „Thema üben“
+// (k = Infinity: alle, für die übrigen Themen auf Heute).
 // Erst, wenn das Modell gerechnet hat (mindestens 3 Themen mit Daten), sonst stünde dort nur der gepoolte Schnitt.
 function topRates(lang, k){
   const M = topicModel(lang); if (!M.fitted) return [];

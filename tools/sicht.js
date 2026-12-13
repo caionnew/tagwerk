@@ -15,7 +15,7 @@
 // Der alte Stand wird meist nicht neu fotografiert, und eine neue Ansicht kostet nur sich selbst.
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, klarDB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
+const { freshDB, richDB, longDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
@@ -139,6 +139,10 @@ const SCENES = [
   // Fehlerquoten auf Heute nach dem Tagwerk (wie im Screenshot vom 24.11.); im Sprach-Tab die Themenliste mit Pfeilen (zehn Wochen
   // Protokoll), die Karte „Wie du Fehler machst“ und das Themenblatt auf „Deine Zahlen“
   ['heute-fehlerquoten', doneDB, [p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Höchste Fehlerquoten'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  // 24.139.0: übrige Themen als Punkte, Achse, Pfeile (zehn Wochen Protokoll), ein klares Thema auf Platz 4, Weg zur Themenliste
+  ['heute-fehlerquoten-lang', long, [toHead('Höchste Fehlerquoten')]],
+  ['heute-fehlerquoten-klar', klar4DB, [toHead('Höchste Fehlerquoten')]],
+  ['heute-alle-fehlerquoten', long, [click('[data-a=toerr]')]],
   ['themenliste', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Themen'); if (h) h.scrollIntoView({ block:'start' }); })]],
   ['themenliste-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); }), p => p.evaluate(() => window.scrollBy(0, -360))]],
   ['fehler-karte', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],

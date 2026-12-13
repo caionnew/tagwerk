@@ -202,12 +202,30 @@ const barRow = r => rowText(r) + (r.gen ? '' : `<span class="bar" aria-hidden="t
 // das Modell rechnet, auch wenn alle Themen gleich liegen. „Klar über Schnitt“ (Hysterese) ist rot hinterlegt. Antippen öffnet
 // das Themenblatt auf „Regel“, von dort „10 Aufgaben üben“ (bis 24.88 ging es gleich in die Übung); Themen ohne Blatt zur Übung.
 // Bis 24.73 „Fehlerquellen“: nur Themen mit P ≥ 75 % und erst ab 8 Fehlern in 30 Tagen.
-const weakTopics = lang => topRates(lang, 3);
+// Seit 24.139.0 dazu jedes Thema „klar über Schnitt“, auch wenn es nach der Schätzung weiter unten steht: Danach handelt die App
+// („Als Nächstes“, Leiter), es darf hier nicht fehlen. Ein Thema mit vielen Aufgaben ist bei 39 % klar darüber, eins mit wenigen
+// bei 40 % noch nicht; nach der Schätzung allein stand das erste auf Platz 4 und war nicht zu sehen.
+// top: was in eigenen Zeilen steht; rest: die übrigen Themen mit Schätzung
+const weakSplit = lang => { const all = topRates(lang, Infinity), top = all.filter((x, i) => i < 3 || x.clear); return { top, rest:all.filter(x => !top.includes(x)) }; };
+const weakTopics = lang => weakSplit(lang).top;
+// Darunter die übrigen Themen mit Schätzung in einer Zeile: je Thema ein kleiner Punkt auf derselben Skala wie die Zeilen darüber,
+// mit dem Schnitt. So steht das Ganze auf einen Blick da (liegen die oberen weit vorn oder dicht bei den anderen?); Antippen führt
+// zur Themenliste im Sprach-Tab mit Verlauf, Pfeilen und „Wie du Fehler machst“. Dort, nicht hier, steht auch die Veränderung:
+// Heute zeigt, wo du jetzt stehst; ein Pfeil brächte zwei Zeilen Legende für ein Zeichen, das oft nur Rauschen ist.
+// Darunter die Achse wie in der Themenliste (24.139.0; Noten der Varianten in IDEEN.md).
 function weakHtml(lang){
-  const list = weakTopics(lang);
+  const { top:list, rest } = weakSplit(lang);
   if (!list.length) return '';
   const M = topicModel(lang), max = modelScale(list, M.mu);
-  return `<h2 class="grp">Höchste Fehlerquoten</h2><div class="rows">${list.map(x => `<${topicOpen(lang, x.id) || `button type="button" data-a="trapgo" data-t="${x.id}"`} class="row mrowh" aria-label="${esc(modelAria(x.label, x) + (x.clear ? ', klar über Schnitt' : ''))}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(x.label))}</span>`, modelRight(x))}${modelStripHtml(x, M.mu, max)}</span></button>`).join('')}<p class="legend inrows">${modelKeyHtml(M.mu, { clear:list.some(x => x.clear) })}</p></div>`;
+  const rows = list.map(x => `<${topicOpen(lang, x.id) || `button type="button" data-a="trapgo" data-t="${x.id}"`} class="row mrowh" aria-label="${esc(modelAria(x.label, x) + (x.clear ? ', klar über Schnitt' : ''))}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(x.label))}</span>`, modelRight(x))}${modelStripHtml(x, M.mu, max)}</span></button>`).join('');
+  return `<h2 class="grp">Höchste Fehlerquoten</h2><div class="rows">${rows}${rest.length ? restRowHtml(rest, M.mu, max) : ''}<div class="raxis">${modelAxisHtml(max)}</div><p class="legend inrows">${modelKeyHtml(M.mu, { clear:list.some(x => x.clear) })}</p></div>`;
+}
+// Die übrigen Themen als eine Zeile: Anzahl, Spanne der Schätzungen, Punkte
+function restRowHtml(rest, mu, max){
+  const lo = Math.min(...rest.map(x => x.mean)), hi = Math.max(...rest.map(x => x.mean)), one = pct(lo) === pct(hi);
+  const label = rest.length === 1 ? '1 weiteres Thema' : `${rest.length} weitere Themen`;
+  const aria = `${label}: geschätzt ${one ? pct(hi) : `${pct(lo)} bis ${pct(hi)}`} falsch. Alle Themen im Fortschritt`;
+  return `<button type="button" class="row mrest" data-a="toerr" aria-label="${esc(aria)}"><span class="txt">${mLine(`<span class="rt">${label}</span>`, `<span class="mval">${one ? pct(hi) : `${Math.round(lo * 100)}–${pct(hi)}`}</span>`)}${modelDotsHtml(rest, mu, max)}</span></button>`;
 }
 function viewExtra(){
   const lang = S.lang, L = LANG[lang];
@@ -236,7 +254,8 @@ function viewExtra(){
   <h2 class="grp">Nachschlagen</h2>
   <div class="rows">${row('ref', 'Grammatik kurz erklärt', 'Alle Regeln mit Beispielen', ' data-r="topics"', 'rules')}${row('ref', 'Grammatik-Begriffe', `${termsFor(lang).length} Fachwörter wie ${lang === 'sv' ? 'Supinum und Inversion' : 'Subjuntivo und Gerundium'}, in Alltagssprache`, ' data-r="terms"', 'terms')}${row('ref', 'Land & Leute', `${KULTUR[lang].length} Einblicke in Sprache, Alltag und Gesellschaft`, ' data-r="kultur"', 'globe')}${row('ref', 'Falsche Freunde', `${FALSE_FRIENDS[lang].length} Wörter, die anders gemeint sind`, ' data-r="friends"', 'friends')}${row('ref', lang === 'sv' ? 'Feste in Schweden' : 'Feste und Feiertage', `${EVENTS[lang].length} Feste`, ' data-r="feasts"', 'feast')}</div>`;
 }
-// Oben dieselben drei höchsten Fehlerquoten wie auf Heute, darunter die übrigen Themen in fester Reihenfolge, ohne Doppelung
+// Oben dieselben Fehlerquoten wie auf Heute (die drei höchsten und alle klar über Schnitt), darunter die übrigen Themen in fester
+// Reihenfolge, ohne Doppelung
 function viewPickTopic(){
   const lang = S.lang, rows = topicRows(lang), topIds = weakTopics(lang).map(x => x.id);
   const list = rs => `<div class="rows">${rs.map(r => `<button type="button" class="row bars" data-a="trapgo" data-t="${r.id}">${barRow(r)}</button>`).join('')}</div>`;

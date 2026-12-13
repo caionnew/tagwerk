@@ -1,6 +1,6 @@
 # Reihen: Lesetexte in Fortsetzungen
 
-Stand: 30. November 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0, als Leitlinien seit 24.120.0). Konzept, Formen und Themen mit Noten unten.
+Stand: 13. Dezember 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0, als Leitlinien seit 24.120.0). Konzept, Formen und Themen mit Noten unten.
 
 ## Was eine Reihe ist
 
@@ -71,7 +71,7 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
   Kein Hinweis auf die Quellen (stehen am Ende jedes Teils) und keiner auf die Form („Wer erzählt, ist erfunden“). Jede erfundene Figur wird in „Was ist echt?“ genannt. Echte Personen bekommen keine erfundenen Zitate, nur
   belegte oder sinngemäß wiedergegebene. Unsicheres und Legenden als solche benennen (Nobels zu früher Nachruf).
 - **Quellen:** je Teil zwei bis vier, jede Tatsache aus mindestens einer. Daten, Zahlen und Namen gegen die Quellen prüfen.
-- **Umstrittenes** (Bürgerkrieg, Katalonien, Samen) aus mehreren Perspektiven. Gewalt benennen, nicht ausmalen.
+- **Objektiv, nicht ausgewogen (seit 24.146.0, vorher „aus mehreren Perspektiven“):** Was die Forschung gesichert hat, steht als Tatsache da, auch wenn es einer Seite nicht gefällt: Der Juli 1936 war ein Militärputsch gegen eine gewählte Regierung, Gernika bombardierten die Legion Condor und die italienische Luftwaffe. Verbrechen aller Seiten werden genannt, mit dem, was die Forschung über Umfang, Befehl und Dauer weiß, ohne Unterschiede einzuebnen und ohne eine Seite zu entlasten, damit die Rechnung aufgeht. Propaganda heißt Propaganda. Zahlen mit Spanne und Quelle, wo die Forschung streitet; Umstrittenes als umstritten, nicht als Meinung gegen Meinung. Gewalt benennen, nicht ausmalen.
 - **Wortschatz:** Schlüsselwörter kommen in mehreren Teilen wieder (dasselbe Thema über viele Texte ist der eigentliche Lerngewinn);
   sie stehen in `words`. Jedes Wort aus Titel, Text, Vorschau, „Bisher“ und Einleitung ist nachschlagbar (wie bei Lesetexten).
 - **Fragen:** drei je Teil, erste Antwort richtig, Textstelle wörtlich; gleich in beiden Sprachen schreiben. Fest ist nur, was die
@@ -184,6 +184,29 @@ statsminister Olof Palme ihjäl på väg hem från bion. Det här är berättels
   RAE-Reform 2010, Fortsetzungen zu Campoamor und zum Camino (Reisetagebuch).
 - **B:** Boca gegen River 2018 in Madrid, Athletic Club mit nur baskischen Spielern.
 - **B−:** Katalonien 2017, nur mit vielen Stimmen und später.
+
+**Sachbuch-Reihen (Wunsch vom 13.12., geplant):** Bisher hat keine Reihe mehr als 6 Teile oder mehr als 250 Wörter je Teil, und
+jede wahre Geschichte steckt in einem erzählerischen Rahmen, meist mit erfundener Figur (Los 33, La guerra en casa). Was fehlt: wahre
+Geschichte ohne Rahmen, tief und lang, geschrieben wie ein gutes Sachbuch, in vielen Teilen zum Verschlingen. Neue Form `sachbuch`
+(Sachbuch in Fortsetzungen): ein Erzähler, der weiß, wie es ausgeht, und es trotzdem spannend erzählt; Stränge, die getrennt beginnen
+und später zusammenlaufen; Exkurse, die erst scheinbar nichts mit dem Thema zu tun haben. Teile mit 300 bis 450 Wörtern (drei bis vier
+Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A, gewählt: Tiefe braucht Platz, und der Leser kann
+Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
+Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
+
+**La guerra larga (A, geplant, Spanisch, B2, 28 Teile in vier Büchern):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
+der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
+das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
+- *Libro I, Raíces:* 1 El último parte (1.4.1939), 2 Annual (1921), 3 El dictador (1923–30), 4 Catorce de abril (1931), 5 La tierra
+  (Latifundien, Tagelöhner).
+- *Libro II, La República:* 6 Reformas, 7 Sanjurjo y Casas Viejas (1932–33), 8 La CEDA (1933), 9 Asturias (1934), 10 Febrero (1936),
+  11 Calvo Sotelo (der Putsch war schon geplant).
+- *Libro III, La guerra:* 12 Dragon Rapide, 13 Puente aéreo (Bayreuth, Nichteinmischung), 14 Terror (Badajoz, Paracuellos, Lorca),
+  15 El oro, 16 Madrid, 17 Gernika, 18 Mayo de 1937 (Barcelona, Nin, Orwell), 19 Ebro y Múnich, 20 La Retirada (Machado),
+  21 Casado y el Stanbrook.
+- *Libro IV, Después:* 22 Represión, 23 Mauthausen (Rotspanier, Francisco Boix), 24 Exilio (México, niños de Rusia), 25 Cuelgamuros,
+  26 Transición y amnistía (1977), 27 Guernica vuelve (1981), 28 Las fosas (Emilio Silva 2000, Gesetze 2007 und 2022, Franco exhumiert 2019).
 
 **Bewusst nicht (D):** Katastrophen als tägliche Lektüre (Estonia, Tsunami), erfundene Geschichten über echte Opfer, erfundene
 Zitate echter Personen.

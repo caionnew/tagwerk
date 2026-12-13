@@ -4614,6 +4614,12 @@ dimman|dimma|der Nebel
 timmars|timme|Stunden (Genitiv); tre timmars försening = drei Stunden Verspätung
 kartonger|kartong|Kartons
 flyttkartonger|flyttkartong|Umzugskartons
+kaputt||kaputt (umgangssprachlich, standardsprachlich trasig, sönder)
+överta||übernehmen (von jemandem: överta ansvaret efter någon)
+floden|flod|der Fluss (großer Fluss)
+arma||arm, elend (Adjektiv arm, Plural und bestimmte Form, im Sinn von bedauernswert); ohne Geld = fattig
+kistor|kista|Truhen, Särge
+manteln|mantel|der Umhang, die Ummantelung; der Mantel zum Anziehen = rock, kappa
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8735,6 +8741,9 @@ topo||Maulwurf; más ciego que un topo = blind wie ein Maulwurf
 anteojos||Brille (Lateinamerika)
 torta||Torte, Kuchen; no ver ni torta = nichts sehen
 librero||Bücherregal (Lateinamerika)
+paño||Tuch, Lappen
+acta||Protokoll, Urkunde (el acta)
+donado|donar|gespendet (Partizip)
 `
 };
 

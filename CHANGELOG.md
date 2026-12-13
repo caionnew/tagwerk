@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.146.0
+**Fehler finden aus deinen vorhandenen Sätzen: 426 statt 159 Aufgaben aus echten Sätzen, 14 und 15 Fehlerarten statt je 9.** Auf deinen Wunsch vom 13.12.
+- **Neue typische Fehler (`falsch:`) in vorhandenen Sätzen, 265 Stück:** Wortstellung (Idag jag jobbar inte, att han kommer inte), Zeiten (Igår har jag träffat, Jag bor här i två år), ser/estar, por/para, Pronomen (Lo te doy, le lo), dazu die eindeutigen Fehler aus den Vorab-Prüfungen (ta slutsatser, I min åsikt, Av måndag, pensé a, de mi época, el acta für den Aktenordner …). Jeder Satz von Hand gelesen; weggelassen, wo eine Lesart den Satz rettet (es rica, por sus hijos, sin statt hans, Vermutungen).
+- **Neue Fehlerarten:** Schwedisch tid, falska vänner, framtid, idiom, partikel; Spanisch pronombres, preposiciones, falsos amigos, pasado, condicional, idiom. Wortstellung, Zeiten, ser/estar und por/para mischen den Generator mit echten Sätzen (bis zur Hälfte).
+- **Vertauschungen und Fehler außerhalb der Lücke** findet die App jetzt selbst (`spotAlign`): Bei „Idag jag jobbar inte“ sind beide Wörter markiert, verbessert wird der ganze Satz; bei „le lo“ nur das eine Wort.
+- **Reihen:** Nachholbedarf bei langen wahren Geschichten ohne Rahmenfigur; Plan für „La guerra larga“ (28 Teile, vier Bücher, 1921 bis heute) in REIHEN.md. Regel „aus mehreren Perspektiven“ ersetzt durch „objektiv, nicht ausgewogen“.
+- Neuer Test `fehlerfinden.test.js` (708 Einheitstests). Wörterbuch: 9 Einträge (överta, kaputt, floden, arma …; paño, acta, donado).
+- Doku: CONTENT.md, ARCHITECTURE.md, BEFUNDE.md, IDEEN.md, REIHEN.md.
+
 ## 24.145.1
 **Vorab-Prüfung: die nächsten 50 ungeprüften Sätze je Sprache in deiner Reihenfolge (Backup vom 13.12.), 247 Alternativen neu.**
 - **Reihenfolge:** wie in 24.144.3 aus Leiter und Wochenthema deines Backups, jetzt Rang 116 bis 168 im Schwedischen und 125 bis 180 im Spanischen.

@@ -183,21 +183,52 @@ function bankSpotsSv(){
 }
 let BANK_SPOTS_SV = null;
 // Typische Fehler aus „falsch:“ in der Satzbank: Feste Verbindungen (Vi måste träffa ett beslut, hacer un error), seit 24.124.0 auch
-// Relativsätze (det vad, cuya libros, la mujer quien vive). Er weicht nur in der Lücke ab; die Regel steht in der Erklärung. Ein Satz
-// mit mehreren „falsch:“ gibt mehrere Aufgaben. Fehlt im Fehler ein Wort (vad hände statt vad som hände), gibt es keine Aufgabe:
-// Antippen lässt sich nur ein Wort, das dasteht.
-const WRONG_TOPICS = ['kollok', 'relativ'];
+// Relativsätze (det vad, cuya libros, la mujer quien vive), seit 24.146.0 in jedem Thema außer der Vermutung (dort ist das Präsens
+// richtiges Spanisch, nur ohne „wohl“): Wortstellung (Idag jag jobbar, att han kommer inte, Lo te doy), Zeitform mit Zeitpunkt
+// (Igår har jag träffat), seit mit Präsens (Jag bor här i två år), por/para, ser/estar, falsche Freunde, Präpositionen. Die richtige
+// Fassung ist der Zielsatz oder die Alternative mit den wenigsten Abweichungen; die Erklärung ist die des Satzes, darum nur Fehler
+// an der Stelle, um die es im Satz geht. Abweichungen: bei gleich vielen Wörtern Stelle für Stelle (eine Vertauschung markiert
+// beide Wörter), sonst über die längste gemeinsame Wortfolge (har träffat statt träffade). Höchstens zwei Wörter im Fehler, höchstens
+// drei in der Verbesserung. Fehlt im Fehler nur ein Wort (vad hände statt vad som hände), gibt es keine Aufgabe: Antippen lässt sich nur
+// ein Wort, das dasteht (gemessen am Zielsatz). Eintippen: die Lücke, wenn der Fehler genau dort liegt, sonst die geänderten Wörter; nur getauschte Wörter
+// (Wortstellung) brauchen kein Eintippen.
+const SPOT_NO_WRONG = ['conjetura'];
+function spotAlign(words, full){
+  const K = x => punctKey(x).toLowerCase(), a = full.split(' '), b = words;
+  if (a.length === b.length) {
+    const d = b.map((_, i) => i).filter(i => K(a[i]) !== K(b[i]));
+    return { wrong:d, right:d.slice(), same:true };
+  }
+  const pairs = lcsPairs(b.map(K), a.map(K)), wi = new Set(pairs.map(p => p[0])), ai = new Set(pairs.map(p => p[1]));
+  return { wrong:b.map((_, i) => i).filter(i => !wi.has(i)), right:a.map((_, i) => i).filter(i => !ai.has(i)), same:false };
+}
 function bankSpotsWrong(lang){
-  const out = [];
+  const out = [], K = x => punctKey(x).toLowerCase();
   BANK[lang].forEach(it => {
-    if (!WRONG_TOPICS.includes(it.trap) || it.tat || it.own || !it.wrong || !it.wrong.length) return;
-    const a = it.target.split(' ');
+    if (SPOT_NO_WRONG.includes(it.trap) || it.tat || it.own || !it.wrong || !it.wrong.length) return;
     it.wrong.forEach(w => {
-      const b = w.split(' '), key = x => punctKey(x).toLowerCase();
-      if (b.length !== a.length) return;
-      const diff = a.map((_, i) => i).filter(i => key(a[i]) !== key(b[i]));
-      if (!diff.length || diff.length > 2) return;
-      out.push(withTrap(it.trap, () => spotData(it.de, b, diff, it.target, it.note, it.trap, it.gapAlts.length ? it.gapAlts : [it.gap])));
+      const b = w.split(' ');
+      // Die nächste richtige Fassung: wenigste Änderungen, eine Vertauschung zählt als eine, bei Gleichstand der Zielsatz. Eintippen
+      // gilt jede Verbesserung derselben Stelle aus einer anderen Fassung, wenn sie zusammenhängt (Av måndag: från, från och med)
+      const cands = [];
+      let missing = false;
+      [it.target].concat(it.alts || []).forEach(full => {
+        const al = spotAlign(b, full), span = x => (x.length ? x[x.length - 1] - x[0] : 0);
+        if (!al.wrong.length && full === it.target) missing = true;
+        // Nur eine Stelle: Fehler und Verbesserung je höchstens vier Wörter weit (nicht „som … tavlan“ aus einer Alternative mit anderem Wort)
+        if (!al.wrong.length || al.wrong.length > 2 || al.right.length > 3 || span(al.wrong) > 3 || span(al.right) > 3) return;
+        const a = full.split(' '), rightWords = al.right.map(i => wordCore(a[i])), wrongWords = al.wrong.map(i => K(b[i]));
+        const swapped = al.same && rightWords.map(x => x.toLowerCase()).sort().join(' ') === wrongWords.slice().sort().join(' ');
+        const inGap = it.gap && K(rightWords.join(' ')) === K(it.gap);
+        const fix = swapped ? null : inGap || (!rightWords.length && it.gap) ? (it.gapAlts.length ? it.gapAlts : [it.gap]) : rightWords.length ? [rightWords.join(' ')] : null;
+        // Ohne Ersatz (nur ein Wort zu viel) zählt eins mehr: ¡No le lo cuentes! verbessert sich zu se lo, nicht zu „No lo cuentes“
+        const near = al.right.every((x, k) => !k || x === al.right[k - 1] + 1);
+        cands.push({ full, al, fix, swapped, near, score:swapped ? 1 : al.wrong.length + al.right.length + (al.right.length ? 0 : 1) });
+      });
+      if (missing || !cands.length) return;
+      const best = cands.reduce((x, y) => (y.score < x.score ? y : x)), { full, al } = best, key = al.wrong.join();
+      const fix = best.swapped ? null : [...new Set((best.fix || []).concat(cands.filter(c => c !== best && c.near && c.al.wrong.join() === key && c.fix).flatMap(c => c.fix)))];
+      out.push(withTrap(it.trap, () => spotData(it.de, b, al.wrong, full, it.note, it.trap, fix)));
     });
   });
   return out;
@@ -216,12 +247,24 @@ function bankSpots(lang){
   return BANK_SPOTS_SV || (BANK_SPOTS_SV = bankSpotsSv().concat(bankSpotsWrong('sv')));
 }
 const fromBank = (lang, trap) => () => pick(bankSpots(lang).filter(f => f.trap === trap))();
-// Fehlerarten je Sprache. Arten aus der Satzbank mit wenigen Sätzen kommen seltener (Gewicht = Sätze / 12), damit sich nicht dieselben vier Sätze häufen.
+// Arten mit Generator und Sätzen aus der Satzbank (seit 24.146.0): erzeugte Sätze sind unbegrenzt, die Satzbank echter; bis zur Hälfte
+// aus der Satzbank, bei wenigen Sätzen anteilig weniger (je Satz 1/24)
+const mixSpot = (lang, trap, gen) => () => { const n = bankSpots(lang).filter(f => f.trap === trap).length; return n && Math.random() < Math.min(0.5, n / 24) ? fromBank(lang, trap)() : gen(); };
+// Fehlerarten je Sprache. Arten nur aus der Satzbank kommen bei wenigen Sätzen seltener (Gewicht = Sätze / 12), damit sich nicht
+// dieselben vier Sätze häufen.
 const SPOT_CATS = {
-  sv:{ bisats:() => spotInteSv('bisats'), inversion:() => spotInteSv('inv'), tempus:spotTempusSv, species:spotNpSv, sin:fromBank('sv', 'sin'), prep:() => spotChoice(PREP_SV, 'prep'), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'), relativ:fromBank('sv', 'relativ') },
-  es:{ serestar:() => spotSwapEs(genSerEstar, a => SE_SWAP[a] || a, 'serestar'), porpara:() => spotSwapEs(genPorPara, a => (a === 'por' ? 'para' : 'por'), 'porpara'), subjuntivo:fromBank('es', 'subjuntivo'), perfecto:fromBank('es', 'perfecto'), gustar:fromBank('es', 'gustar'), prep:() => spotChoice(PREP_ES, 'prep'), verbind:() => spotChoice(VERB_ES, 'verbind'), kollok:fromBank('es', 'kollok'), relativ:fromBank('es', 'relativ') }
+  sv:{ bisats:mixSpot('sv', 'bisats', () => spotInteSv('bisats')), inversion:mixSpot('sv', 'inversion', () => spotInteSv('inv')), tempus:mixSpot('sv', 'tempus', spotTempusSv),
+    species:spotNpSv, sin:fromBank('sv', 'sin'), prep:() => spotChoice(PREP_SV, 'prep'), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'),
+    relativ:fromBank('sv', 'relativ'), tid:fromBank('sv', 'tid'), falska:fromBank('sv', 'falska'), framtid:fromBank('sv', 'framtid'), idiom:fromBank('sv', 'idiom'),
+    partikel:fromBank('sv', 'partikel') },
+  es:{ serestar:mixSpot('es', 'serestar', () => spotSwapEs(genSerEstar, a => SE_SWAP[a] || a, 'serestar')),
+    porpara:mixSpot('es', 'porpara', () => spotSwapEs(genPorPara, a => (a === 'por' ? 'para' : 'por'), 'porpara')), subjuntivo:fromBank('es', 'subjuntivo'),
+    perfecto:fromBank('es', 'perfecto'), gustar:fromBank('es', 'gustar'), prep:() => spotChoice(PREP_ES, 'prep'), verbind:() => spotChoice(VERB_ES, 'verbind'),
+    kollok:fromBank('es', 'kollok'), relativ:fromBank('es', 'relativ'), pronombres:fromBank('es', 'pronombres'), preposiciones:fromBank('es', 'preposiciones'),
+    falsos:fromBank('es', 'falsos'), pasado:fromBank('es', 'pasado'), condicional:fromBank('es', 'condicional'), idiom:fromBank('es', 'idiom') }
 };
-const BANK_CATS = { sv:['sin', 'kollok', 'relativ'], es:['subjuntivo', 'perfecto', 'gustar', 'kollok', 'relativ'] };
+const BANK_CATS = { sv:['sin', 'kollok', 'relativ', 'tid', 'falska', 'framtid', 'idiom', 'partikel'],
+  es:['subjuntivo', 'perfecto', 'gustar', 'kollok', 'relativ', 'pronombres', 'preposiciones', 'falsos', 'pasado', 'condicional', 'idiom'] };
 function spotWeight(lang, k){
   if (!BANK_CATS[lang].includes(k)) return 1;
   return Math.min(1, bankSpots(lang).filter(f => f.trap === k).length / 12);

@@ -467,6 +467,7 @@ sv överlåta (unregelmäßig): överlåter, överlät, överlåtit
 sv överraska (Gruppe 1): överraskar, överraskade, överraskat; överraskad, överraskat, överraskade; överraskas, överraskades
 sv översvämma (Gruppe 1): översvämmar, översvämmade, översvämmat; översvämmad, översvämmat, översvämmade; översvämmas, översvämmades
 sv översätta (unregelmäßig): översätter, översatte, översatt; översatt, översatt, översatta; översätts, översattes
+sv överta (unregelmäßig): övertar, övertog, övertagit; övertagen, övertaget, övertagna; övertas, övertogs
 es abarcar: abarco abarca abarcamos, abarqué abarcó abarcaron, abarque abarquemos, abarcaré, abarcara, abarcado, abarcando, abarca abarcad
 es abrazar: abrazo abraza abrazamos, abracé abrazó abrazaron, abrace abracemos, abrazaré, abrazara, abrazado, abrazando, abraza abrazad
 es abrigar: abrigo abriga abrigamos, abrigué abrigó abrigaron, abrigue abriguemos, abrigaré, abrigara, abrigado, abrigando, abriga abrigad

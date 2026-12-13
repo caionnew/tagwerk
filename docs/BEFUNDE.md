@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Fehler finden aus vorhandenen Sätzen (Wunsch vom 13.12.), erledigt in 24.146.0
+
+Bis 24.145 kamen Aufgaben aus der Satzbank nur aus fünf Themen: sin, Subjuntivo, Perfecto/Indefinido, gustar (eingebaute Regeln) und den Sätzen mit `falsch:` in Festen Verbindungen und Relativsätzen. Das waren 40 schwedische und 119 spanische Aufgaben; Wortstellung, Zeiten, ser/estar und por/para kamen nur aus dem Generator mit seinen Satzvorlagen.
+
+- **Typische Fehler aus vorhandenen Sätzen (A, umgesetzt).** 265 neue `falsch:`-Zeilen, die meisten aus einem Skript, das in jedem Satz des Themas die Stelle sucht, an der der typische Fehler entsteht (Verb und Subjekt nach einem Satzglied vorn vertauscht, Satzadverb im Nebensatz hinter dem Verb, Präteritum mit fester Zeitangabe als Perfekt, Präsens statt Perfekt mit „sedan“/„i … år“, Pronomen vertauscht oder „le lo“, por↔para, ser↔estar), dann jeder Satz von Hand gelesen; dazu die eindeutigen Fehler aus den Vorab-Prüfungen (träffa ett beslut gab es schon, neu ta slutsatser, I min åsikt, pensé a, de mi época, Te los …). Ergebnis: 178 und 248 Aufgaben aus echten Sätzen. Weggelassen, weil eine Lesart den Satz rettet: 10 ser/estar (rica, simpática, inteligente, agua fría, publicados …), 3 por/para (por sus hijos, por resolver), sin→hans, alle „Kanske“-Sätze, das ganze Thema Vermutung.
+- **Mischung statt Ersatz (A−, umgesetzt).** Wo es Generator und Satzbank gibt, kommt der echte Satz mit Anteil n/24, höchstens die Hälfte: Die Vorlagen des Generators bleiben, aber du triffst bei Inversion und por/para jedes zweite Mal einen Satz mit Kontext und Erklärung.
+- **Fehler mit zwei Stellen, nur eine falsch (B, offen in IDEEN.md, Punkt 3):** bleibt; die neuen Sätze haben je genau einen Fehler.
+
 ## Durchsicht der Statistiken vom 13.12. (kurz und über Jahre)
 
 Deine Frage: Sind die Diagramme und Zahlen gut ausgelegt, kurzfristig als wichtigster Teil und über Jahre erfüllend, und bleiben sie nutzbar? Durchgesehen mit drei Profilen: zehn Tage, sechs Wochen (`verlaufDB`) und drei Jahre mit beiden Sprachen (`jahreDB`, nach `pruneLog` und `compactSnaps` wie nach echter Nutzung). Befund und Plan, in dieser Reihenfolge:

@@ -11,7 +11,7 @@ const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar senta
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +
   'poblar apostar almorzar colgar rogar forzar esforzar tostar consolar rodar volver devolver envolver resolver disolver absolver mover remover promover llover doler ' +
-  'morder soler torcer cocer dormir morir').split(' '));
+  'morder soler torcer cocer dormir morir colar').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
 const ES_ACC_IAR = new Set('enviar confiar desconfiar desviar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar'.split(' '));
@@ -172,7 +172,7 @@ const SV_STRONG = {
   skriva:'skriver skrev skrivit skriven', springa:'springer sprang sprungit -', flyga:'flyger flög flugit -', vinna:'vinner vann vunnit vunnen',
   finna:'finner fann funnit funnen', binda:'binder band bundit bunden', hinna:'hinner hann hunnit -', sjunga:'sjunger sjöng sjungit sjungen',
   sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', stiga:'stiger steg stigit -',
-  driva:'driver drev drivit driven', riva:'river rev rivit riven', skina:'skiner sken skinit -', krypa:'kryper kröp krupit -', rinna:'rinner rann runnit -',
+  driva:'driver drev drivit driven', riva:'river rev rivit riven', skina:'skiner sken skinit -', krypa:'kryper kröp krupit -', rinna:'rinner rann runnit -', brinna:'brinner brann brunnit -',
   sjunka:'sjunker sjönk sjunkit -', bjuda:'bjuder bjöd bjudit bjuden', skjuta:'skjuter sköt skjutit skjuten', frysa:'fryser frös frusit frusen',
   njuta:'njuter njöt njutit -', flyta:'flyter flöt flutit -', ljuga:'ljuger ljög ljugit -', stjäla:'stjäl stal stulit stulen', bära:'bär bar burit buren',
   skära:'skär skar skurit skuren', svära:'svär svor svurit -', sitta:'sitter satt suttit -', ligga:'ligger låg legat -', falla:'faller föll fallit -',

@@ -4626,6 +4626,63 @@ promenerade|promenera|ging spazieren (Präteritum)
 substantiv||Substantiv, Nomen (ett-Wort)
 substantivet|substantiv|das Substantiv
 anpassa||anpassen
+finne||Finne, Finnin (en-Wort); finländare = Bürger Finnlands
+finnar|finne|Finnen
+avbryta||abbrechen, unterbrechen
+avbrutits|avbryta|abgebrochen worden (Supinum Passiv)
+ange||angeben, nennen
+anger|ange|gibt an, nennt (Präsens)
+överraskning||Überraschung (en-Wort)
+e-post||E-Mail (en-Wort)
+körprov||Fahrprüfung (ett-Wort)
+körprovet|körprov|die Fahrprüfung
+garanterat||garantiert, mit Sicherheit (Adverb)
+ingå||dazugehören, enthalten sein; ingå i = Teil von etwas sein
+ingår|ingå|gehört dazu, ist enthalten (Präsens)
+deltagarna|deltagare|die Teilnehmer
+hustru||Ehefrau (en-Wort, etwas gehoben)
+lokaltrafik||Nahverkehr (en-Wort)
+lokaltrafiken|lokaltrafik|der Nahverkehr
+grillkväll||Grillabend (en-Wort)
+grillkvällen|grillkväll|der Grillabend
+orkidéart||Orchideenart (en-Wort)
+orkidéarter|orkidéart|Orchideenarten
+prenumeration||Abonnement (en-Wort, etwa für Zeitungen und Dienste)
+beräkna||berechnen, schätzen; beräknas = wird erwartet
+beräknas|beräkna|wird erwartet, wird berechnet (Präsens Passiv)
+utsåld||ausverkauft
+utsålda|utsåld|ausverkauft (Mehrzahl)
+brinna||brennen; brinna ner = abbrennen
+brann|brinna|brannte (Präteritum)
+flyga||fliegen
+flögs|flyga|wurde geflogen (Präteritum Passiv)
+timmes|timme|einer Stunde; en timmes resa = eine Stunde Fahrt
+ambulanshelikoptern|ambulanshelikopter|der Rettungshubschrauber
+tvista||streiten; tvista om = sich streiten über
+tvistat|tvista|gestritten (Supinum)
+riktlinjen|riktlinje|die Richtlinie
+kännedom||Kenntnis (en-Wort); ta kännedom om = zur Kenntnis nehmen
+oråd||Unheil; ana oråd = Verdacht schöpfen
+misstänksam||misstrauisch, argwöhnisch
+rak||gerade
+raka|rak|gerade (Mehrzahl); tre raka förluster = drei Niederlagen in Folge
+nederlag||Niederlage (ett-Wort)
+hinder||Hindernis (ett-Wort); lägga hinder i vägen = Steine in den Weg legen
+byggprojekt||Bauprojekt, Bauvorhaben (ett-Wort)
+huvudet|huvud|der Kopf; hålla huvudet kallt = die Nerven behalten
+situation||Situation, Lage (en-Wort)
+situationer|situation|Situationen
+nerv||Nerv (en-Wort)
+nerverna|nerv|die Nerven; hålla nerverna i styr = die Nerven behalten
+strunt||Unsinn; prata strunt = Unsinn reden
+nonsens||Unsinn (ett-Wort)
+svamla||faseln, wirr reden
+svamlar|svamla|faselt, redet wirr (Präsens)
+goja||Gefasel (umgangssprachlich); prata goja = Unsinn reden
+servitör||Kellner, Bedienung (en-Wort, auch für Frauen)
+servitören|servitör|der Kellner, die Bedienung
+lördagarna|lördag|die Samstage; på lördagarna = samstags
+kortärmad||kurzärmelig
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -9397,6 +9454,35 @@ vizcaya||Biscaya (baskische Provinz)
 éxodo||Auszug, Massenflucht
 pronombre||Pronomen
 sustantivo||Substantiv, Nomen
+excelente||ausgezeichnet, hervorragend
+practicante||Praktikant, Praktikantin (in Lateinamerika, in Spanien becario)
+ensayar||proben, üben
+ensayó|ensayar|probte, übte (Indefinido)
+estallar||explodieren, ausbrechen (Feuer, Krieg)
+estalló|estallar|brach aus (Indefinido)
+extinguir||löschen (Feuer)
+extinguirlo|extinguir|es löschen
+horrible||schrecklich, furchtbar
+remunerar||bezahlen, vergüten
+remunerado|remunerar|bezahlt, vergütet (Partizip)
+relación||Beziehung; en relación con = bezüglich
+taladradora||Bohrmaschine (weiblich, auch el taladro)
+fiscal||steuerlich; asesoría fiscal = Steuerbüro
+contabilidad||Buchhaltung
+súper||Supermarkt (umgangssprachlich, kurz für supermercado)
+cuidar||pflegen, sich kümmern um; cuidar a alguien
+sobresaliente||sehr gut (beste Schulnote)
+mechero||Feuerzeug; donde Cristo perdió el mechero = am Ende der Welt
+colar||durchsieben; colársela a alguien = jemanden übers Ohr hauen
+cuelan|colar|jubeln unter (Präsens); te la cuelan = man haut dich übers Ohr
+atento||aufmerksam
+hornear||backen (im Ofen)
+horneó|hornear|backte (Indefinido)
+pastel||Kuchen, Torte
+crema||Creme; in Lateinamerika auch Sahne (in Spanien nata)
+inclinar||neigen; inclinarse = sich verbeugen
+inclinó|inclinar|neigte (Indefinido); se inclinó = verbeugte sich
+profundamente|profundo|tief (Adverb)
 `
 };
 

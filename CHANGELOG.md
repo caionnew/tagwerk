@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.157.0
+**Vorab-Prüfung, fünfter Durchgang: 256 richtige Übersetzungen galten als falsch und gelten jetzt.** Die nächsten 50 ungeprüften neuen Sätze je Sprache in deiner Reihenfolge (aus dem Backup vom 13.12.), Schwedisch Rang 166 bis 222, Spanisch 168 bis 233.
+- **Schwedisch:** 284 eigene Fassungen nur aus dem Deutschen, 204 galten als falsch, 134 davon richtig und jetzt Alternativen in 48 Sätzen. Drei Redewendungen hatten bisher gar keine Alternative (ana ugglor i mossen, kasta in handduken, prata i nattmössan).
+- **Spanisch:** 290 Fassungen, 214 galten als falsch, 122 davon richtig, in 45 Sätzen. Ohne Alternative waren bisher ¿Cómo te llamas? und ¿Para cuándo necesitas la traducción?.
+- Nicht aufgenommen: echte Fehler (sin/hans, tablett, sedan tio år; cuya hijo, para si llueve, le lo) und Fassungen, die umgehen, was der Satz übt (gav upp statt kastade in handduken, no fuma desde hace statt lleva … sin fumar).
+- **Erzeugte Fassungen:** alle gelesen, zwei mit „nicht:“ ausgeschlossen (apenas und recién am Satzende).
+- **Wörterbuch:** 57 schwedische und 29 spanische Einträge. brinna steht jetzt bei den starken Verben (brann, brunnit) und colar bei den Verben mit Stammwechsel (cuelo); vorher hätte die Formenliste brinde und colo gebildet.
+- Doku: BEFUNDE.md (Zahlen und Beispiele), IDEEN.md (Stand der Vorab-Prüfung).
+
 ## 24.156.0
 **Autokorrektur: Die App zögert auch bei Wörtern, die ihr Wörterbuch nicht kennt, und deine Selbstauskunft gilt.**
 - **Unbekannte Wörter:** Das Wörterbuch hat je Sprache rund 4700 Einträge; contratación, tröttnar oder hänger fehlen. Auch bei solchen Wörtern zögert die App jetzt, ohne Bedeutung („contratación“: so gemeint?). Die Regel ist dafür strenger: mindestens zwei Änderungen und kein gemeinsamer Wortanfang über die halbe Länge mit dem gemeinten Wort oder seiner Grundform. Ein Tippfehler im selben Wort (construccón) oder eine erfundene Form (pongó für puso) löst kein Zögern aus.

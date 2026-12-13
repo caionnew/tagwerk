@@ -1,6 +1,6 @@
 # Reihen: Lesetexte in Fortsetzungen
 
-Stand: 30. November 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0, als Leitlinien seit 24.120.0). Ideen und Themen mit Noten in IDEEN.md.
+Stand: 30. November 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen und Tiefe seit 24.119.0, als Leitlinien seit 24.120.0). Konzept, Formen und Themen mit Noten unten.
 
 ## Was eine Reihe ist
 
@@ -9,7 +9,7 @@ Mehrere Lesetexte, die aufeinander aufbauen und nur in fester Reihenfolge gelese
 Fragen mit Textstelle, „Ins Tagwerk“, Lückentext). Neu ist die Ebene darüber:
 
 - **Karte** in „Lesen und Hören“: Thema, Niveau, Fortschritt als Striche; die Erzählform zeigt die App nicht (man soll unvoreingenommen
-  hineinlesen), sie steht nur in den Daten und in IDEEN.md. Tipp auf eine begonnene Reihe öffnet gleich
+  hineinlesen), sie steht nur in den Daten und unten unter „Konzept, Formen und Themen“. Tipp auf eine begonnene Reihe öffnet gleich
   den nächsten Teil, sonst die Übersicht.
 - **Übersicht:** Einleitung, „Was ist echt?“, die Teile als Schiene (wie „Dein Weg“), Personen und Wörter der Reihe. Titel und Zeitangaben
   späterer Teile erscheinen erst, wenn man so weit ist (statt der Zeit ein geschwärzter Balken), Personen erst nach dem Teil, in dem
@@ -94,3 +94,96 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
    vorkommt: Was niemand braucht (alte Schreibungen, Wörter einer anderen Sprache, Namen für genau eine Sache wie stavningsukasen),
    kommt in `GAP_NEVER` (generators.js), damit es nie als Lücke kommt.
 6. Tests (Aufbau, Länge, Textstellen, Nachschlagbarkeit) und Sichtprüfung.
+
+## Konzept, Formen und Themen
+
+Konzept vom 28.11., Rahmen seit 24.97.0; bis zum 13.12. in IDEEN.md.
+
+Aufeinander aufbauende Texte in fester Reihenfolge, als Weiterentwicklung von „Lesen und Hören“ (A; eine eigene Übungsform wäre C+:
+zweiter Leser, zweiter Ort). Aufbau, Sprache je Niveau, Datenformat und Regeln für den Inhalt oben. Umgesetzt
+ist der Rahmen; Inhalte kommen in Paketen, je Paket eine Reihe, abwechselnd die Sprachen. Erste Pakete: **Natten på Sveavägen**
+(Schwedisch, „Wie es geschah“, 24.98.0) und **Los 33** (Spanisch, erfundene Erzählerin, 24.99.0), zwei verschiedene Formen zum Erproben.
+
+**Erzählformen:** Wie es geschah, Präsens, jeder Teil kennt nur den Stand seines Tages (A); erfundene Figur in echten Ereignissen,
+gekennzeichnet (A); viele Stimmen, jeder Teil eine andere Perspektive (A); Familienchronik über Generationen (A−); ein Tag, der alles
+änderte, Landesgeschichte in Stationen (A−); Briefe und Dokumente (B+); Ermittlung, Spur für Spur (B+); ein Gegenstand erzählt (B);
+du entscheidest, erst „Was würdest du tun?“, dann was geschah (B); Reisetagebuch (B).
+
+**Form je Geschichte (entschieden 28.11.):** kreative Entscheidung pro Reihe, kein Standard, und die Reihen sollen sich
+unterscheiden: möglichst jede in einer Form, die noch keine hat, nie zweimal dieselbe hintereinander. Mit Figur, ohne Figur, viele
+Stimmen, Briefe, ein Gegenstand, je nachdem, was der Stoff trägt; bei jedem Thema unten steht die gewählte Form mit Grund. Vergeben:
+Wie es geschah (Palme), erfundene Figur (Los 33), du entscheidest (23-F), Briefe (Två mammor), viele Stimmen (Beredskap), ein Gegenstand erzählt (Cuenca),
+Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa). Frei: ein Tag, der alles änderte; Reisetagebuch.
+
+**Abwägung Paket 3 (28.11.):**
+- 23-F: du entscheidest (A, gewählt: Die Nacht hing an Entscheidungen weniger Menschen, die Frage am Ende jedes Teils macht die
+  Ungewissheit spürbar, die der nächste Teil auflöst); ein Gegenstand erzählt, das Kofferradio (B+: passt zum Titel, hört aber nur
+  und sieht nichts); viele Stimmen, erfundener Abgeordneter, Soldat, Reporterin (A−: Stimmen sind für Beredskap gedacht).
+- Kriegskinder: Briefe (A, gewählt: Der Sprachverlust steht in den Briefen selbst, eine Nachbarin schreibt für die Mutter, das Kind
+  schreibt bald nur noch Schwedisch); das Namensschild erzählt (B+: hängt nur auf den Reisen am Hals, dazwischen sieht es nichts);
+  erfundene Ich-Erzählerin Aino (A−: dieselbe Form wie Los 33, ein Kind als Erzählerin auf B1 schwer glaubhaft).
+
+**Abwägung Paket 4 (28.11.):**
+- Beredskap: viele Stimmen (A, gewählt: Jede Stimme zeigt eine andere Haltung zur Neutralität, die erste kehrt am Ende wieder); ein
+  Tag, der alles änderte, sechs Tage als Stationen (A−: klar, aber distanzierter); Familienchronik (B+: zu nah an Två mammor).
+- El crimen de Cuenca: ein Gegenstand erzählt, die Gerichtsakte (A, gewählt: Sie weiß nur, was in ihr steht, und das passt zum
+  Fall); Ermittlung, Spur für Spur (A−: passt zum Genre, aber die Spuren würden die Leser in die Irre führen); viele Stimmen (B+:
+  im selben Paket schon vergeben).
+
+**Abwägung Paket 5 (28.11.):**
+- Sprachwandel (Från hvad till hen): Familienchronik (A, gewählt: Jede Generation erlebt eine Reform, die Älteren erinnern sich an die
+  vorige, so wird der Wandel an Menschen sichtbar); Briefe über hundert Jahre (B+: vergeben an Två mammor); ein Tag je Reform (A−:
+  klar, aber trocken, ohne Faden zwischen den Stationen).
+- Bürgerkrieg (La guerra en casa): Ermittlung, eine Urenkelin heute in Archiven (A, gewählt: Das Schweigen der Familie ist selbst
+  Thema, die Archive sind echt, und beide Seiten kommen vor, ohne dass die Erzählung Partei ergreift); ein Tag, der alles änderte
+  (A−: zu distanziert für eine Familiengeschichte); Familienchronik (B+: im selben Paket schon vergeben).
+
+**Lernfunktionen:** dasselbe Thema über viele Texte, Schlüsselwörter kehren wieder (A, der eigentliche Gewinn); „Bisher“ (A);
+Cliffhanger und Vorschau (A−); Personen und Wörter der Reihe, ohne Vorgriff (A−); „Erinnerst du dich?“, eine Frage zu einem früheren
+Teil (B+, seit 24.119.0: ab Teil 3 eine je Teil, Textstelle „In Teil …“); Fragen in beiden Sprachen, bei „Fortgeschritten“ zielsprachig (B+,
+im Rahmen schon vorgesehen); Karte und Zeitleiste (B); Vorhersage vor dem nächsten Teil (C+); ein Teil pro Tag als Einstellung (C+);
+verteilte Stimmen beim Vorlesen (C, wenige Stimmen je Sprache).
+
+**Einleitung (entschieden 28.11.):** zwei Sätze in der Zielsprache mit „Auf Deutsch“, bei „Grundlagen“ deutsch, wie „Bisher“. Sie
+sagt, worum es geht, nicht wie erzählt wird; die Form zeigt die App nicht (seit 24.103.0), man soll unvoreingenommen hineinlesen. Beispiel Palme: „Den 28 februari 1986 skjuts
+statsminister Olof Palme ihjäl på väg hem från bion. Det här är berättelsen om natten, spåren och frågan som Sverige levde med i 34 år.“
+
+**Themen Schwedisch** (Fakten vor dem Schreiben an Quellen prüfen):
+- **Natten på Sveavägen (umgesetzt in 24.98.0):** Palme-Mord, Wie es geschah, 6 Teile, B2: die Nacht, der „33-Jährige“, die
+  PKK-Spur, Christer Pettersson, Engström benannt (10.6.2020) und wieder nicht (18.12.2025).
+- **Krigsbarnen (A, umgesetzt in 24.101.0 als „Två mammor“, Briefe):** zwei Mütter schreiben sich, 5 Teile, B1. Eines von rund
+  70 000 finnischen Kriegskindern in Schweden (1939–45): Abschied, Haparanda, Pflegefamilie, die Sprache vergessen, Rückkehr zu
+  einer Mutter, die das Kind nicht mehr versteht. Das Schild sieht alles und versteht keine der beiden Sprachen ganz.
+- **Tre generationer (A, umgesetzt in 24.103.0 als „Från hvad till hen“, Familienchronik):** 4 Teile, B1: Rechtschreibreform
+  1906 (hvad → vad), du-Reform 1967, Sprachgesetz 2009, „hen“ (SAOL 2015). Sprachwandel an der eigenen Zielsprache.
+- **Beredskap (A, umgesetzt in 24.102.0):** viele Stimmen, weil jede eine andere Haltung zur Neutralität zeigt, 6 Teile, B2: Rekrut an der norwegischen
+  Grenze, Eisenbahner an den deutschen Urlauberzügen, Journalistin unter Zensur, dänische Juden über den Öresund 1943, die Weißen
+  Busse 1945.
+- **Mot Amerika (A−):** Form neu abwägen (Briefe hat Två mammor), erfundene Familie aus Småland, Hungerjahre um 1867, Überfahrt, Minnesota, 5 Teile, B1.
+- **Sverige på tio dagar (A−):** zehn Tage von 1520 bis zum NATO-Beitritt 2024.
+- **Ålandsfrågan 1917–21 (B+)** und **Unionen 1905 (B+):** zwei Unabhängigkeitsfragen, beide ohne Krieg gelöst.
+- **Spanienfrivilliga (B+):** erfundener Waldarbeiter aus Norrland unter den gut 500 schwedischen Freiwilligen; Schwedisch über
+  Spanien.
+- **Fortsetzungen vorhandener Texte (B+):** Vasa (Suche und Hebung 1961), Astrid Lindgren (Pomperipossa 1976), Systembolaget (das
+  Motbok), Kiruna (die Kirche erzählt, Umzug am 19. und 20. August 2025).
+- **Nobels testamente (B+):** der zu frühe Nachruf (oft erzählt, dünn belegt: gehört in „Was ist echt?“), Testament, Streit, 1901.
+- **B:** Raoul Wallenberg, Dag Hammarskjöld (Absturz 1961), IFK Göteborg 1982, Hammarby und seine Fans über drei Generationen.
+
+**Themen Spanisch:**
+- **La noche de los transistores (A, umgesetzt in 24.101.0):** 23-F, du entscheidest, 5 Teile, B2: jeder Teil endet an einer echten Entscheidung („¿Qué
+  harías tú?“: der König vor der Fernsehrede, der Rundfunk, der weitersendet, die Abgeordneten am Boden), der nächste erzählt, was
+  geschah. Nicht „Wie es geschah“, das hat schon Palme.
+- **La guerra en casa (A, umgesetzt in 24.103.0, Ermittlung):** Bürgerkrieg, 5 Teile, B2: eine Urenkelin heute in Archiven und an
+  Orten des Krieges, das Schweigen der Familie. Offen für spätere Reihen: Madrid belagert, Guernica, Kinder ins Ausland, Exil 1939.
+- **Los 33 (A, umgesetzt in 24.99.0):** Chile 2010, erfundene Reporterin im Campamento Esperanza, 5 Teile, B1, geht gut aus.
+- **El crimen de Cuenca (A, umgesetzt in 24.102.0, die Akte erzählt):** 5 Teile, B2: 1910 verschwindet ein Schäfer, 1918 werden zwei Männer zu 18 Jahren
+  verurteilt, 1926 taucht er lebend auf.
+- **España en diez días (A−):** zehn Tage von 711 bis heute.
+- **El Oviedo de todos (B+):** 2012 kaufen Fans aus aller Welt Aktien, am letzten Tag steigt Carlos Slim ein.
+- **B+:** Gaudís Straßenbahnunfall 1926 mit Rückblenden, „Relato de un náufrago“ neu erzählt, der Streit um das ñ und die
+  RAE-Reform 2010, Fortsetzungen zu Campoamor und zum Camino (Reisetagebuch).
+- **B:** Boca gegen River 2018 in Madrid, Athletic Club mit nur baskischen Spielern.
+- **B−:** Katalonien 2017, nur mit vielen Stimmen und später.
+
+**Bewusst nicht (D):** Katastrophen als tägliche Lektüre (Estonia, Tsunami), erfundene Geschichten über echte Opfer, erfundene
+Zitate echter Personen.

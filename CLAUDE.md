@@ -8,7 +8,9 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 - Die aktuelle Version steht in package.json und oben in CHANGELOG.md, die Testzahlen in README.md.
 - Diese Datei (CLAUDE.md) ist die Anleitung; mein Eingangstext verweist nur noch hierher.
 - Doku:
-  - docs/IDEEN.md: Fahrplan und alle bewerteten Ideen mit Noten, auch „zurückgestellt“ und „bewusst nicht“. Was umgesetzt ist, kommt dort heraus.
+  - docs/IDEEN.md: Lagebild, Fahrplan und alle lohnenden Ideen mit Noten. Was umgesetzt ist, kommt dort heraus.
+  - docs/BEFUNDE.md: Analysen, Proben und Durchsichten mit Zahlen, nach Datum, und was daraus wurde.
+  - docs/ZURUECKGESTELLT.md: geprüft und zurückgestellt, bewusst nicht, mit Noten und Gründen.
   - docs/ARCHITECTURE.md (Aufbau, Module, Speicherformat, Gestaltungssystem), docs/CONTENT.md (Inhaltsformat, Regeln für Texte und Generatoren), docs/RESEARCH.md (Studien und eigene Festlegungen), docs/INSTALL.md, CHANGELOG.md.
   - Lies vor der Arbeit IDEEN.md und die obersten Einträge im CHANGELOG, dann die Teile der übrigen Doku, die die Aufgabe berührt.
 - Mein Lernstand liegt im localStorage unter „tagwerk-offline-v1“ und darf nie verloren gehen. Änderungen am Datenformat immer abwärtskompatibel: Alte Stände und alte Backups müssen weiter laden, auch mit offenem Tagwerk.
@@ -36,7 +38,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 5. Ändert sich Speicher, Backup oder eine Aufgabenart: den vorigen Stand mit `git worktree` bauen, dort mit offenem Tagwerk exportieren, im neuen Stand auf leerem Gerät einspielen, weiterüben, wieder exportieren und einspielen.
 6. Release:
    - Version mit `npm version X.Y.Z --no-git-tag-version` erhöhen (package.json und package-lock.json).
-   - Neuer Abschnitt oben in CHANGELOG.md, Testzahlen in README.md, Doku bei Bedarf (ARCHITECTURE, CONTENT, RESEARCH; in IDEEN Umgesetztes heraus, neu Bewertetes hinein). Ändern sich Arbeitsweise, Module oder Entscheidungen, auch diese Datei (CLAUDE.md); tests/unit/anleitung.test.js prüft, dass jede genannte Datei existiert und jedes Modul genannt ist.
+   - Neuer Abschnitt oben in CHANGELOG.md, Testzahlen in README.md, Doku bei Bedarf (ARCHITECTURE, CONTENT, RESEARCH; in IDEEN Umgesetztes heraus, neu Bewertetes hinein; Zahlen einer Analyse oder Probe in BEFUNDE, Verworfenes in ZURUECKGESTELLT). Ändern sich Arbeitsweise, Module oder Entscheidungen, auch diese Datei (CLAUDE.md); tests/unit/anleitung.test.js prüft, dass jede genannte Datei existiert und jedes Modul genannt ist.
    - Commit „X.Y.Z: Kurzbeschreibung“, dann `git format-patch -1 --stdout > /mnt/user-data/outputs/tagwerk-X.Y.Z.patch`.
    - Trockenlauf: frische Bare-Kopie von GitHub klonen, daraus eine Arbeitskopie (mit git user.name und user.email), Patch in ein falsches HOME unter storage/downloads legen, `HOME=… sh tools/einspielen.sh`, bauen (node_modules verlinken), `cmp dist/index.html` gegen deinen Build.
    - Reine Teständerungen ohne Versionssprung, als `tagwerk-<version>-tests.patch`.
@@ -75,4 +77,4 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 
 ## Stand
 - Ich nutze die App seit dem 15.11.2026.
-- Was als Nächstes kommt, was zurückgestellt ist und was bewusst nicht kommt, steht in docs/IDEEN.md, nicht hier.
+- Was als Nächstes kommt, steht in docs/IDEEN.md, was zurückgestellt ist und bewusst nicht kommt, in docs/ZURUECKGESTELLT.md, nicht hier.

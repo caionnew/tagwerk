@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.144.1
+**IDEEN.md geteilt: Fahrplan und Lohnendes bleiben dort, Befunde, Zurückgestelltes, Reihen und Lesetext-Themen stehen jetzt in eigenen Dateien.**
+- **Warum:** IDEEN.md war auf 92 KB gewachsen (am 28.11. bei 45 KB schon als B bewertet) und wird vor jeder Arbeit gelesen. Gut die Hälfte waren Zahlen abgeschlossener Analysen und geprüfte, nicht gewählte Varianten.
+- **docs/IDEEN.md** (29 KB): Lagebild, Fahrplan mit acht offenen Punkten (in Arbeit die Vorab-Prüfung; Nachprüfen mit Backup um den 7. Januar, dazu der Schnitt im Fehlermodell bei gleichen Themen), Satzpakete, Danach, Bewertet: lohnend, Nach echter Nutzung nachstellen. Was erledigt war, ist heraus.
+- **docs/BEFUNDE.md** (neu): Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben (Statistiken und Genus vom 13.12., Vorab-Prüfung, Analyse vom 10.12., Durchsichten vom 28. und 22.11.), dazu die erledigten Punkte aus „Bewertet: lohnend“.
+- **docs/ZURUECKGESTELLT.md** (neu): „Geprüft und zurückgestellt“ und „Bewusst nicht“, unverändert.
+- **Reihen:** Konzept, Formen und Themen jetzt am Ende von REIHEN.md. **Lesetexte:** die Themen für später in CONTENT.md unter den Leitlinien.
+- Kein Satz ging verloren: Jede Zeile der alten Datei steht wörtlich in einer der neuen, bis auf Überschriften, Verweise und den neu geschriebenen Fahrplan. CLAUDE.md und README nennen die neuen Dateien.
+
 ## 24.144.0
 **Statistiken über Jahre, Teil 2: Lernzeit je Monat seit Beginn, „Jahr für Jahr“ als Tabelle, der Kalender vor dem ersten Übungstag blass.**
 - **Lernzeit je Monat:** Langfristig gab es die Lernzeit nur als Satz („Stärkster Monat: August mit 10 Std. 26 Min.“). Nach acht Wochen hat der Abschnitt „Lernzeit“ zwei Reiter, „Letzte 14 Tage“ wie bisher und „Je Monat“. Dort stehen Stunden je Monat seit dem ersten, nach Sprachen gestapelt, wie die Lernminuten. Darüber: Stunden seit Beginn, Monate geübt, Schnitt pro Monat (nur volle Monate, auch als Linie). Über zwölf Monate wischt man, der jüngste Monat ist im Bild, Januar trägt die Jahreszahl. Antippen zeigt den Monat: Übungstage, je Sprache Tage, Tagwerke, Stunden, neue Sätze. Gilt auch für Monate, die schon zu Monatssummen gefasst sind.

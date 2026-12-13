@@ -134,7 +134,7 @@ Je Sprache drei Quellen, vom leichten Einstieg bis zur normalen Zeitung. Bedingu
 
 ## Lesetexte (`src/data/texte.js`)
 
-Ideen für weitere Themen stehen in [IDEEN.md](IDEEN.md#lesetexte-themen-für-später), Ideen für die App ebenda.
+Ideen für weitere Themen stehen unten unter [Themen für später](#lesetexte-themen-für-später), Ideen für die App in [IDEEN.md](IDEEN.md).
 
 Je Text: Kennung, Thema, Niveau (A2, B1, B2, C1), Titel, Text (Absätze mit Leerzeile), drei Fragen auf Deutsch mit drei Antworten (die erste ist richtig, die App mischt) und der Textstelle, die die Antwort belegt (wörtlich aus dem Text) und mindestens zwei Sätze zum Übernehmen mit Übersetzung. Regeln: eigene Texte, keine übernommenen Absätze aus Zeitungen, Büchern oder Wikipedia; Fakten vorher prüfen; 70 bis 260 Wörter; jeder Satz endet mit Satzzeichen (Vorlesen und Hervorheben gehen satzweise); übernehmbare Sätze stehen wörtlich als ganzer Satz im Text. `tests/unit/texts.test.js` prüft das. Für die Fragen gelten dieselben Leitlinien wie bei den Reihen (docs/REIHEN.md, „Fragen“), und derselbe Test: Die richtige Antwort verrät sich nicht durch ihre Länge (`tests/helpers/fragen.js`; bis 24.119 war sie in 100 von 144 Fragen die längste). Seit 24.120.0 sind alle Fragen der Lesetexte danach neu geschrieben.
 
@@ -169,6 +169,30 @@ Damit sich nichts im Kern doppelt.
 - 24.44.0 (B2/C1): dagenh, kalleanka, studentflak, almedalen, vargen, vasaloppet, alvamyrdal, meankieli.
 - 24.24.0 (B2/C1): offentlighet, grannenslon, kiruna, samer, friskolor, nato, systembolaget, miljonprogrammet; hora, memoria, marmenor, once, chile, uruguay, bolivia, barcelona.
 - Frühere Texte (A2 bis B2): allemansratten, vasa, midnattssol, astrid, surstromming, ishotellet, foraldraledig; espanavaciada, lenguas, siesta, castells, camino, galapagos, machupicchu, muertos, tomatina.
+
+### Lesetexte: Themen für später
+
+Fakten noch nicht geprüft; vor dem Schreiben an Quellen prüfen (Leitlinien [oben](#leitlinien-für-themen)).
+
+Schwedisch:
+- Tvättstugan: die Waschküche im Mietshaus, Buchungslisten und Zettelkriege. (Alltag)
+- Kräftskivan: Krebsessen im August, Lieder und Papierhüte. (Brauch)
+- Namnsdagar: Namenstage im Kalender. (Brauch)
+- Göteborgsvitsar: der Göteborger Wortwitz. (Lokales)
+- Älgtestet 1997: Ein schwedisches Ausweichmanöver bringt die Mercedes A-Klasse zum Kippen. (Anekdote)
+- Bandy: Hockey auf Natureis mit Ball, ein schwedischer Wintersport. (Sport)
+- Sofja Kovalevskaja: 1889 erste Professorin für Mathematik in Stockholm. (Persönlichkeit)
+- Fjällräven: der Polarfuchs in den Bergen, vom Aussterben bedroht. (Natur)
+
+Spanisch:
+- El Día de los Inocentes: Streiche am 28. Dezember. (Brauch)
+- Las Fallas: riesige Figuren, die in Valencia verbrannt werden. (Brauch)
+- Santiago Ramón y Cajal: Nobelpreis 1906 für die Erforschung der Nervenzellen. (Persönlichkeit)
+- El ajolote: der Axolotl von Xochimilco. (Natur)
+- Doñana: Erdbeeren, Brunnen und ein Feuchtgebiet in Not. (Natur, Umwelt)
+- Castrillo Mota de Judíos: Ein Dorf ändert 2014 seinen Namen. (Anekdote, Geschichte)
+- El Hierro: eine Insel, die mit Wind und Wasser Strom erzeugt. (Lokales)
+- La pelota vasca: Frontón und Jai alai. (Sport)
 
 ## Aussprachehilfen beim Nachsprechen
 

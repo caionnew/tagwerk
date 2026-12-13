@@ -1,0 +1,172 @@
+# Geprüft und zurückgestellt, bewusst nicht
+
+Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und was bewusst nicht kommt. Wieder ansehen, wenn sich die Lage ändert; der Fahrplan und alles Lohnende stehen in [IDEEN.md](IDEEN.md), die Befunde dahinter in [BEFUNDE.md](BEFUNDE.md). Bis zum 13.12. stand das in IDEEN.md.
+
+## Geprüft und zurückgestellt
+
+- **Themenblatt „Deine Zahlen“, weitere Varianten (geprüft am 13.12.; umgesetzt in 24.140.0: Zahlen als Tabelle, Veränderung als zwei Zeilen, Verlauf seit Beginn zum Antippen mit Aufgaben je Abschnitt, Stand als Balken, Einblenden, wenn es ins Bild kommt).** Deine Linie: Statistik gern genau, und die App läuft über Jahre.
+  - **Rohe Quote je Woche als Punkte, Größe nach Anzahl (bis 24.139) (C+):** 1 von 3 falsch stand als 33 % weit über allem, und Punkte bei 0 % lagen auf der Achse. Als Anzahl unter der Linie liest es sich richtig.
+  - **Zeitraum wählbar („Letztes Jahr | Seit Beginn“ wie im Verlauf „Sätze“) (B−):** Mit höchstens 20 Stellen bleibt auch der ganze Verlauf lesbar; das Jüngste zeigen Tabelle und Veränderung. Wieder ansehen, wenn nach Jahren ein Quartal je Stelle zu grob wirkt.
+  - **Gefestigt je Thema im Verlauf (B):** Die Tagesstände haben die Zahl je Thema schon (`snap.t`), ein zweiter Reiter im Diagramm wäre wenig Aufwand. Lohnt, wenn Themen über Monate gefestigt werden; jetzt stünde fast überall eine flache Linie bei 0 bis 3.
+  - **Punkt gleitet beim Öffnen vom Schnitt zur Schätzung (C+):** zeigte schön, wie die Antworten die Schätzung vom Schnitt wegziehen, läse sich aber wie eine Veränderung über die Zeit.
+  - **Wahrscheinlichkeit über dem Schnitt als Anzeige mit den Schwellen 60 und 90 % (B, schon am 26.11.):** bleibt eine Zeile der Tabelle.
+  - **„Neue Sätze beim ersten Mal richtig“ je Thema ([Fahrplan](IDEEN.md#danach), B+):** gehört als Zeile in diese Tabelle oder als eigener Abschnitt darunter, sobald zwei Monate Daten da sind.
+- **„Höchste Fehlerquoten“: wie viele Zeilen (geprüft am 13.12.; umgesetzt in 24.140.0: bis zu drei über dem Schnitt, dazu jedes klar darüber).** Deine Frage: fest drei?
+  - **Fest drei (bis 24.139) (B−):** stellte auch ein Thema unter dem Schnitt als „höchste“ dar, und lagen alle gleich, waren die drei Zufall der Reihenfolge.
+  - **Nur klar über Schnitt (B):** genau das, wonach die App handelt, und stabil durch die Hysterese; aber oft wochenlang leer (eine neue Schwäche kommt im Median nach 27 Tagen dazu), und der kurze Weg zum Üben fehlte.
+  - **Nach der Wahrscheinlichkeit, unter den drei schwächsten zu sein (B−):** genau, aber eine neue Zahl, schwer greifbar; braucht Ziehungen bei jedem Öffnen.
+  - **Fest fünf (C+):** zwei Zeilen mehr, die Punktzeile zeigt den Rest ohnehin.
+
+- **Heute, „Höchste Fehlerquoten“: weitere Varianten (geprüft am 13.12.; umgesetzt in 24.139.0: die übrigen Themen als eine Zeile mit Punkten auf derselben Skala, die zur Themenliste führt; jedes Thema klar über Schnitt steht oben, auch auf Platz 4 und tiefer; Achse wie in der Themenliste).** Deine Frage: Es steht nur ein Teil da, was sollte dort stehen, und wie kommt man von dort an alle? Heute zeigt, wo Üben sich lohnt, und das Ganze als Zusammenhang; alles Weitere steht einen Tipp entfernt in der Themenliste.
+  - **Alle Themen auf Heute aufklappen (B−):** in der Sache gut, aber dieselbe Liste wie im Sprach-Tab ein zweites Mal, mit 15 bis 20 Zeilen fast zwei Bildschirme, und dort fehlten Verlauf, Pfeile und „Wie du Fehler machst“.
+  - **Eigene Ansicht „Alle Fehlerquoten“ (C+):** eine zweite Stelle für die Themenliste; die im Sprach-Tab hat schon alles.
+  - **Veränderungspfeile auf Heute (B−):** einheitlich mit der Themenliste, aber zwei Zeilen Legende auf Heute für ein Zeichen, das ohne Veränderung bei 10 bis 13 % der Themen kräftig erscheint. Im Themenblatt und in der Themenliste stehen sie mit Zahlen.
+  - **Fehlerquote im Schnitt mit Vergleich („23 %, vor 4 Wochen 26 %“) (C+):** misst vor allem die Mischung aus freien Übersetzungen und Lücken (Analyse vom 10.12.), und die Quote selbst ist kein Ziel.
+  - **Übungsart und Wortart auf Heute (C):** von dort aus nicht zu üben; einen Bildschirm unter der Themenliste.
+  - **Fest fünf statt drei Zeilen (C+):** zwei Zeilen mehr, und wo die übrigen liegen, zeigt die Punktzeile.
+  - **Rohe Zahlen je Zeile („12 von 41 falsch, letzte 30 Tage“) (B−):** ehrlich, aber eine Zeile mehr je Thema; sie stehen in „Deine Zahlen“.
+  - **Punkte der übrigen Themen einzeln antippbar (C):** 6 px auf einem Handy, dicht beieinander; die Zeile führt zur Liste mit Namen.
+
+- **Durchsicht: richtige Lückenfüllung in jeder Fassung (B+, bewertet am 8.12.).** Setzt man in jede Fassung eines Satzes statt ihrer Lückenfüllung eine andere richtige (habría cogido → habría tomado), lehnt die Prüfung 826 der so entstehenden Sätze ab. Darunter viel Unsinn aus sich überlappenden Füllungen („år år 2019“) und Fassungen mit anderem Bau (Nos olvidamos … de), aber auch echte Lücken wie „más temprano … habría cogido“ aus dem Screenshot vom 7.12., „Har du någon gång tänkt på att emigrera“ oder „Jag har aldrig begripit varför folk köar i flera timmar“: Wörter, die die Kombinationen nicht verbinden, weil sie aneinanderstoßen. Wie bei `tools/gleichwertig.js` alles lesen, nur gute aufnehmen; geschätzt ein Drittel. Seit 24.131.0 widerspricht sich die Rückmeldung dabei nicht mehr (vorher in 277 Fällen „Der knifflige Teil stimmt: X“ mit einer Lösung ohne X), falsch bleiben die Sätze trotzdem.
+- **Kombinationen auch an angrenzenden Stellen (C+, geprüft am 5.12.).** In drei Fällen fehlte eine Fassung, weil zwei Änderungen direkt nebeneinanderlagen (måste/behöver in 24.128.3, „länge har bott … talar“ in 24.129.0, „Doktorn sa“ aus „Doktorn menade“ und „Läkaren sa“ bei der Durchsicht in 24.130.0). Angrenzend zu verbinden brächte 561 neue Fassungen (200 schwedisch, 361 spanisch), wenn eine Seite nur einfügt oder löscht, ohne diese Einschränkung 1158; alle wären zu lesen, und gerade nebeneinander bricht die Übereinstimmung (la cuestión + serio). Bis auf Weiteres je Satz als Alternative; wieder prüfen, wenn solche Fälle sich häufen.
+- **„Stand der Sätze“ in der Kopfkarte des Sprach-Tabs (B−, geprüft am 23.11.; überholt, seit 24.106.0 im Verlauf).** Der Balken verankert, gefestigt, im Aufbau, neu statt des Balkens zum nächsten Ziel, der eigene Abschnitt entfiele. Spart kaum Platz (2,8 auf 2,7 Bildschirme), die Kopfkarte wird dichter, und der Fortschritt zum nächsten Ziel stünde nur noch als Text da.
+- **Serien richtiger Antworten als Etappe oder Auszeichnung (C+ in der Runde, C über Runden hinweg; geprüft am 27.11.).** Gerechnet mit deinen Tagen (Backup vom 27.11.): Bei 35 Aufgaben und 80 % richtig liegt die längste Serie im Median bei 10, in 80 % der Tage zwischen 6 und 17. Steigt die Quote von 80 auf 85 %, rückt der Median um 2; die Streuung eines Tages ist mehr als doppelt so groß. Die „9 richtig in Folge“ vom Screenshot (26 Aufgaben, 5 Fehler) ist genau, was der Zufall bei dieser Quote erwartet. Ein Rekord „längste Serie“ fiele bei gleichbleibendem Können an etwa ln(Tage) + 0,58 Tagen: in den ersten 30 Tagen 4-mal, danach kaum noch, als Lotterie. Über Runden hinweg wächst die längste Serie vor allem mit der Menge (etwa log der Aufgaben), nicht mit dem Können. Und sie arbeitet gegen die App: Tagwerk schiebt gezielt neue Sätze und deine schwachen Themen nach vorn, eine Serie belohnt das Gegenteil (leichte Runden, „Meine ist auch richtig“ großzügig). Die Kachel „richtig in Folge“ am Rundenende ist ebenso fast nur Zufall, schadet aber nicht; „beim ersten Mal richtig 21 von 26“ sagte mehr (B−, lohnt nicht allein). Was Können misst, kommt ab Januar: „Neue Sätze beim ersten Mal richtig“ ([Fahrplan](IDEEN.md#danach)).
+- **„Fehler finden“: Anteil richtiger Sätze zählen und zeigen (B−, geprüft am 27.11.).** Dein Eindruck: in einer Sprache nur richtige Sätze. Gemessen mit deinem Stand: 39,5 % richtige Sätze im Schwedischen, 40,5 % im Spanischen (4000 Würfe je Sprache), jede Aufgabe unabhängig. Im Tagwerk kommt eine je Sprache und Tag; dass von 12 mindestens 8 richtig sind, hat je Sprache 5,7 % Wahrscheinlichkeit, für eine der beiden 11 %. Welche Fassung kam, speichert die App nicht; ein Zähler je Sprache würde es nach ein paar Wochen zeigen. Erst, wenn der Eindruck bleibt.
+- **Schwierigkeit erholt sich bei „gewusst“ (C+, geprüft am 27.11.).** Nach drei Rückfällen steht ein Satz bei Schwierigkeit 9,7 von 10 (Regensatz, fehlendes nos); FSRS senkt sie nur mit „einfach“, das Tagwerk kennt nur gewusst, knapp, nicht gewusst. Darum wachsen die Abstände langsam (1, 2, 3, 5, 8, 12, 18, 27 Tage statt 2, 11, 46). So ist FSRS gebaut und im Benchmark abgestimmt; eigene Parameter siehe unten (C).
+- **Fehlermodell, weitere Schritte (geprüft am 24.11.).**
+  - **Übungsart herausrechnen (B−):** logit p = β₀ + u_Thema + γ_Übungsart mit u ~ N(0, σ²). Trennt „Thema schwer“ von „Übungsform schwer“ (Inversion kommt oft als Wortkästchen). Braucht Zählungen Thema × Übungsart (neues, abwärtskompatibles Feld in `tlog`) und einen Monat Daten.
+  - **Eine Statistik für die ganze App (B):** Fehler finden gewichtet noch mit (Fehler + 1)/(Aufgaben + 5), die Etappen testen mit z-Test und Wilson-Grenzen. Beides ließe sich aufs Fehlermodell stellen (Etappe „halbiert“: P(θ_neu < θ_alt/2) ≥ 99 %). Größerer Umbau, die Etappen sind per Simulation abgestimmt.
+  - **Unsicherheit über m mitnehmen (C+):** über das Gitter von (μ, m) mitteln statt den Modus zu nehmen. Bereiche würden etwas breiter; auf dem Handy rund zehnmal langsamer.
+  - **Quantil-Punkte statt Flächen (C+):** 20 Punkte je Thema, je einer für 5 % Wahrscheinlichkeit; für Laien oft leichter lesbar, bei sechs Themen aber unruhig.
+  - **Satzschwierigkeit (Rasch-Modell) (C):** zu wenige Antworten je Satz.
+  - **„Deine Zahlen“: Fehler nach Übungsart je Thema (B−, geprüft am 25.11.):** zeigte, ob ein Thema nur beim freien Schreiben hakt. Braucht dasselbe neue Feld Thema × Übungsart wie „Übungsart herausrechnen“.
+- **Trend je Thema (geprüft am 24.11., in 24.72.1 entfernt; seit 24.75 als Pfeil mit Sicherheitsstufen, vier gegen vier Wochen).** Als Ja/Nein-Urteil bei 1,2 Aufgaben je Thema und Tag nicht erkennbar, dafür 3 bis 10 % Fehlalarme (Zahlen in RESEARCH.md). Geprüfte Ersatzformen:
+  - **Grauer Punkt „vor 4 Wochen“ auf dem Streifen (C+):** zeigt bei normalem Volumen vor allem Zufall.
+  - **Trend nur beim Schwerpunkt (C):** dort genug Aufgaben, aber gerade dort die Regression zur Mitte durch die Auswahl.
+  - **Hierarchisches Modell für die Änderung (C+):** log-Odds-Änderung je Thema ~ N(0, τ²), τ empirisch-bayessch; richtig gegen Fehlalarme, würde bei diesen Daten aber fast nie etwas zeigen.
+  - **Farbige Pfeile (C+, geprüft am 25.11.):** Grün und Rot behaupteten Gewissheit, und Rot heißt in Fortschritt schon „Fehlerquote“.
+  - **Waagrechter Pfeil für „kaum Unterschied“ (B):** behauptete „gleich geblieben“; eine leere Stelle heißt ehrlicher „keine Aussage“.
+  - **Kleiner Verlauf je Zeile statt Pfeil (C+):** zwölf Wochenwerte je Thema, bei 1,2 Aufgaben am Tag fast nur Zufall und in 19 Zeilen unruhig; der Verlauf steht im Themenblatt.
+  - Wieder ansehen, wenn je Thema 5 und mehr Aufgaben am Tag üblich sind.
+- **Schreiben: grüner Pfeil erst ab 3 gegen 3 Texte (C+, geprüft am 24.11.).** Heute reicht +0,05 im Mittel aus 1 bis 3 Texten; Wörter pro Satz und LIX hängen stark vom Thema des Textes ab. Zurückgestellt, weil der Vergleich als „anfangs … jetzt“ beschriftet ist und keine Wahrscheinlichkeit behauptet.
+- **Weitere Punkte der Analyse vom 25.11. (zurückgestellt):** „N gefestigte Sätze“ oben zählt verankerte mit, „Stand der Sätze“ getrennt; weicht ab dem ersten verankerten Satz ab (B−). „neue Sätze gezielt zu typischen Fehlern“ auf Heute liest sich neben den Fehlerquoten wie „deine Fehler“ (C+). Absolute Grenze für Grundlagensätze, wenn alle Themen schwer sind (C+, eher ein Fall fürs Niveau).
+- **Themen-Etappen sequenziell statt in Blöcken (C+, geprüft am 24.11.).** Ein Test mit E-Werten (anytime-valid, Ville-Ungleichung) dürfte nach jeder Antwort prüfen, ohne die Fehlalarme zu erhöhen. Braucht ein neues Speicherfeld je Thema und neue Abstimmung; der Gewinn ist begrenzt, weil schon ein idealer Einzeltest für 20 → 10 % rund 310 Aufgaben braucht (bei 1,2 am Tag 260 Tage). Die Regel bleibt, `tools/themen-etappen.js` rechnet jetzt mit echtem Volumen.
+- **Chevron in den antippbaren Zeilen der Themenliste im Sprach-Tab (C+, geprüft am 24.11., wieder am 25.11.).** Auf Heute haben die Zeilen einen, in der Themenliste nicht. Der Hinweis „Tipp auf ein Thema …“ steht darunter, und neben der Pfeilspalte nähme ein Chevron der Namensspalte weitere 12 px.
+- **Fehlerquellen: andere Reihenfolgen (geprüft am 24.11.; in 24.71.0 geglättete Quote ab 10 Aufgaben, seit 24.72.0 das Fehlermodell mit Vergessen).**
+  - **Anzahl der Fehler (C, bis 24.70):** misst eher, wie oft ein Thema drankommt; 7 von 73 stand vor 5 von 13.
+  - **Rohe Quote ab 10 Aufgaben (B−):** einfach, aber bei wenigen Aufgaben sprunghaft.
+  - **Untere Wilson-Grenze (B):** robust, aber die Reihenfolge widerspricht öfter den Prozent daneben.
+  - **Fehler über der eigenen Quote (B):** wo Üben am meisten Fehler spart; eine neue, schwer greifbare Zahl, und die Liste wird leer, wenn alles gleich gut ist.
+  - **Bereinigt nach Übungsart (C+):** fachlich am saubersten (Inversion kommt oft als Wortkästchen, Adjektive als getippte Lücke), braucht aber ein neues Feld Thema × Übungsart im Speicher und 30 Tage Daten.
+- **Wochenbilanz zum Schwerpunkt (C+, vorher B−).** Ersetzt durch „neue Sätze beim ersten Mal richtig“ ([Fahrplan](IDEEN.md#danach)): gleiche Übungsform und Stufe statt wechselnder Übungsarten.
+- **Andere Hauptzahl statt „gefestigt“ (geprüft am 20.11.).** „Gefestigt“ bleibt: ehrlicher Bestand dessen, was dauerhaft sitzt, auch wenn die Zahl allein wenig erklärt und in den ersten drei Wochen bauartbedingt 0 ist.
+  - **Bezugsgröße „97 von 529“ (B−):** zeigt der Balken „Stand der Sätze“ schon.
+  - **Behalten als Hauptzahl (B−):** misst Qualität, nicht Fortschritt, und liegt planmäßig um 90 %. Steht als Zeile darunter.
+  - **„Kurz davor“: beim nächsten Richtigen gefestigt (C+):** nur in den ersten Wochen interessant.
+  - **Festigungsquote, Anteil gefestigt unter alten Sätzen (C+):** läge stabil um 80 % und sagt dasselbe wie „Behalten“.
+  - **Prognose nach einer Pause (C+):** stützt sich auf den unsichersten Teil des Modells.
+  - **Mittlere Haltbarkeit (C+):** sinkt, sobald mehr Neues dazukommt, und sieht dann nach Rückschritt aus.
+  - **Geübte Sätze oder Wörter (C+), abrufbar (C):** zählen Angefangenes; „abrufbar“ ist kurz nach dem Üben fast gleich „geübt“.
+
+- **Schriftgröße einstellbar (C+, vorher B).** Bisher kein Bedarf; die Übungen sind auf feste Höhen ausgelegt, jede Stufe bräuchte eigene Layout-Tests.
+- **Lernminuten ohne Bahn, Säulen frei auf einer Grundlinie (B−, geprüft am 22.11.).** Leichter und wie „Wann du übst“, aber leere Tage sind nur ein kurzer Strich, und vierzehn Tage ohne Übung wirken fast leer. Die Bahn zeigt jeden Tag als Platz.
+- **Lernminuten: Sprachen nebeneinander statt übereinander (C+, geprüft am 22.11.).** Jede Sprache stünde auf der Grundlinie, aber zwei Säulen von 6 px je Tag sind unruhig, und die Summe des Tages ist schwerer zu sehen.
+- **Übrige Säulen abblenden, wenn ein Tag gewählt ist (C+, geprüft am 22.11.).** Im Dunkeln werden die Farben matt; die Markierung der Säule reicht.
+- **Rundenende mit einem Thema, weitere Punkte (geprüft am 25.11., umgesetzt ist 24.76.0: Schätzung vorher und nachher, Fehler offen).** Sekunden je Aufgabe (C, Tempo ist kein Lernziel); „richtig in Folge“ bei nur einem Fehler weglassen (C+, die Leiste zeigt es, stört aber nicht); „Eigener Satz“ auch nach erzeugten Aufgaben (B−, ohne Ausdruck aus der Satzbank fehlt die Aufgabe, LanguageTool prüft Schwedisch fast nur auf Rechtschreibung).
+- **Tagwerk-Ende: Fehlerauswertung, weitere Varianten (geprüft am 26.11.; umgesetzt in 24.78.0: Wechsel bei „klar über Schnitt“ oben, Schätzung im aufgeklappten Thema).** Grundlage: Ein Tagwerk verschiebt die Schätzung je Thema um 1 bis 3 Punkte (RESEARCH.md).
+  - **Jedes Thema mit Streifen und Ring (C+):** Abschnitt 3,5-mal so lang, Ring und Punkt fast deckungsgleich; zeigt die Punkte noch einmal.
+  - **Quote in jeder Zeile neben den Punkten (B−):** „27 %“ neben drei Punkten liest sich als Quote von heute; die Themenliste in Fortschritt hat die Zahlen.
+  - **Alle Fehler als kompakte Liste „falsch → richtig“ (B−):** schnell zu überfliegen, doppelt aber die Themenliste; beim Übersetzen stünde der ganze Satz zweimal da.
+  - **„Erwartet etwa 6 Fehler (3 bis 9), heute 4“ (C+):** fast jeder Tag liegt im Bereich, das Modell kennt Übungsart und neu/Wiederholung nicht, und es folgt nichts daraus.
+- **Wechsel bei „klar über Schnitt“: Überschrift und Legende (geprüft am 26.11.; gewählt in 24.78.1 und 24.78.2: je Richtung eine Überschrift, darunter die kurze Legende; „klar über Schnitt“ einmal je Abschnitt, die Schwellen unter „Schätzung“).**
+  - **Eine Überschrift „Klar über Schnitt“ für beide Richtungen (C, 24.78.0):** stand auch über einem Thema, das es nicht mehr ist.
+  - **Je Richtung eine Erklärzeile unter der Überschrift („Mit mindestens 90 % Wahrscheinlichkeit über deinem Schnitt.“) (B−):** genau, aber je zwei Zeilen mehr; die Schwellen stehen einmal in der Legende beim Zeichen.
+  - **Legende einmal, im letzten Abschnitt (C+, 24.78.1):** sollte für beide gelten, las sich aber, als gehöre sie nur zu „Nicht mehr klar über Schnitt“.
+  - **Schwellen in der Legende („ab 90 % Wahrscheinlichkeit darüber, heraus erst unter 60 %“) (C+, 24.78.1):** zwei Zeilen je Abschnitt für ein Umsetzungsdetail, das einen Tipp weiter unter „Schätzung“ steht; mit beiden Richtungen stand „klar über Schnitt“ viermal da.
+  - **Legendeneintrag „% klar über Schnitt“ nur bei „Jetzt klar“ (B):** erklärt die rote Quote, die die Überschrift direkt darüber schon erklärt; die Legenden wären wieder verschieden.
+  - **„klar über Schnitt“ in der Überschrift antippbar (B−):** gepunktet unterstrichene Überschriften gibt es sonst nicht, und die Erklärung steht schon unter „Schätzung“.
+  - **Stand beim Start auch im gespeicherten Tagwerk (B, offen):** `est0` und `clear0` leben nur in der Sitzung; beendet Android die App mitten im Tagwerk, fehlen danach Ring und „vor dem Tagwerk“, verglichen wird mit gestern. Zwei kleine Felder in `run`, abwärtskompatibel; lohnt, wenn es dir auffällt.
+  - **„Deine Zahlen“ als eigener Link unter den Aufgaben (B−, 24.78.0):** drei Links brachen bei 390 px um; der Tipp auf die Schätzung öffnet es jetzt wie in jeder Zeile.
+- **Schätzung im aufgeklappten Thema, Darstellungen (geprüft am 26.11.; gewählt: Streifen wie überall, Stand vor der Runde als Ring, mit Legende).**
+  - **Wahrscheinlichkeit über dem Schnitt mit den Schwellen 60 und 90 % (B):** zeigt genau die Größe hinter „klar über Schnitt“ und wie nah ein Wechsel ist; aber eine zweite Prozentzahl neben der Fehlerquote, und sie bewegt sich stark mit dem Schnitt. Steht als Satz in „Deine Zahlen“.
+  - **Verlauf über 12 Wochen, klein (B−):** Zusammenhang statt Momentaufnahme, aber 120 px mehr zwischen den Aufgaben und derselbe Verlauf einen Tipp weiter in „Deine Zahlen“.
+  - **Nur Zahlen in einem Satz (B−):** knapp und genau, aber ohne Bild ist der Abstand zum Schnitt schwerer zu sehen.
+  - **Pfeil vom Ring zum Punkt (C+):** Pfeile heißen in der Themenliste „vier gegen vier Wochen“; bei 1 bis 3 Punkten ist er kürzer als der Punkt.
+  - **Zwei Streifen, vorher und jetzt (C+):** doppelte Höhe für zwei fast gleiche Streifen.
+- **Rückmeldung „Richtig“ (geprüft am 26.11.; umgesetzt in 24.78.0: kein leerer Streifen, „Auch richtig“ bei Lücken mit Alternative).** Erklärung beim ersten Kontakt auch bei richtig (B): Geratenes bekäme die Regel, kostet bei neuen Sätzen eine Zeile. Erklärung immer (C+): Lärm bei vier von fünf Antworten.
+- **„se me cortó el dedo“ (geprüft am 26.11., auf deinen Wunsch gelassen).** Falsch gewertet zu Recht (das ungewollte „se me“ gilt für das Ding, dem etwas passiert; den Schnitt macht man selbst: me corté). Die Erklärung des Satzes spricht aber von „mi dedo“, und die Regel des Themas („se me cayó: Es ist mir passiert“) lädt genau zu diesem Fehler ein. Vorschlag war: Erklärung und eine Zeile in der Regel (A−), später eine Erkennung „se me“ statt „me“ (siehe „Verwechslung beim Namen nennen“).
+- **Zweiter Versuch als Lücke an der Fehlerstelle (B, geprüft am 25.11.; gewählt in 24.77.0: der ganze Satz, wenn die Lücke schon stimmte).** „La reunión se puso ___ cuando …“ statt des ganzen Satzes wäre schneller. Die Fehlerstelle kommt aber aus dem Vergleich mit der nächsten Lösung, und ein Synonym, das in den Alternativen fehlt, sähe dort genauso aus wie ein Fehler; die Lücke fragte dann ein richtiges Wort ab.
+- **Pause nach der Antwort zählt wie „Weiter“ (B, geprüft am 25.11.; gewählt in 24.77.0: Rückmeldung speichern).** So macht es „Beenden“ in den übrigen Runden. Beim Tagwerk ginge damit „Meine ist auch richtig“ verloren, und eine App, die Android ohne Pause beendet, stellte die Frage weiter neu.
+- **Wortkästchen: Lösungssatz nicht wiederholen (C+, geprüft am 25.11.).** Wie bei den Lücken steht die Lösung nach einer richtigen Antwort oben schon da, aber als Kästchen ohne Großschreibung und Satzzeichen; der Satz darunter liest sich besser.
+- **Rundenende: Themen und „Noch nicht sicher“ zusammenlegen (B−, geprüft am 22.11.).** Jeder falsche Satz unter seinem Thema; liegt jeder Fehler in einem anderen Thema, doppeln sich die beiden Listen fast. Aber Umbau zweier Abschnitte, und das Muster großer Themen („1 von 7 falsch“) ginge verloren. Wieder ansehen, wenn die Doppelung nach längerer Nutzung stört.
+- **Üben-Seite straffen (C+).** 20 Einträge in sechs Gruppen; lang, aber gegliedert. Erst angehen, wenn etwas Neues dazukommt.
+- **Eigene FSRS-Parameter aus deinen Wiederholungen (C).** Bräuchte ein Protokoll jeder Wiederholung (Speicher) und Monate an Daten; die Standardparameter treffen im Benchmark bereits gut.
+- **Größeres Offline-Wörterbuch (C).** Frei lizenzierte Deutsch-Schwedisch-Daten sind dünn, dict.cc ist nicht frei; Wiktionary gibt es online schon.
+- **Vorlesen schneller als normal (C+).** Für Fortgeschrittene denkbar (1,1-fach), aber die Computerstimme klingt dann gepresst; echte Aufnahmen wären der bessere Weg.
+- **Code in kleinere Dateien teilen (C).** Kein Nutzen für dich; erst, wenn eine Datei beim Ändern stört.
+- **Schriftgrößen zusammenlegen (C).** Elf Größen zwischen 12 und 17 px; Zusammenlegen verschiebt überall halbe Pixel, ohne sichtbaren Gewinn. Erst bei einer größeren Gestaltungsrunde.
+- **Konjugation beim Nachschlagen (C+).** Tabellen gibt es intern, auf Fortgeschrittenen-Niveau selten gebraucht.
+- **Erinnerung über eine Kalenderdatei (C+).** Ohne Server keine verlässlichen Benachrichtigungen; ein täglicher Kalendertermin mit Link zur App ginge, ersetzt aber kaum einen selbst gestellten Wecker.
+- **Kurze Dialoge zum Mitspielen (C+).** Wertvoll, aber jeder Dialog muss von Hand geschrieben und geprüft werden; Lesetexte bringen pro Aufwand mehr.
+- **Wörter zum Einbauen passend zur Schreibaufgabe (C).** Die App weiß nicht, welches Wort zu welchem Thema passt; das wäre Raten. Stattdessen gibt es seit 24.29.0 fünf Grundformen und „Andere Wörter“.
+- **Zurück auf „Heute“ in Firefox.** Die Geste verlässt dort die App, Firefox zeigt dann je nach Version eine leere Seite. Eine Web-App kann sich nicht selbst schließen, und die Geste auf „Heute“ abzufangen hieße, Nutzer in der App festzuhalten.
+- **Neue Sätze erst zeigen, dann abfragen (C).** Bei Grammatik-Sätzen führen Regel und Deutsch zur Lösung; ein Lesedurchgang vorab verdoppelt die Zeit für neue Sätze, ohne dass mehr hängen bleibt. Für feste Wendungen mit fremdem Bild gibt es seit 24.55 beim ersten Kontakt das wörtliche Bild als Hinweis.
+- **Redewendung beim ersten Kontakt als Auswahl (C+).** Wieder Raten, nur zwischen weniger Möglichkeiten, und je Wendung drei geprüfte Ablenker. Das wörtliche Bild führt zur Lösung, statt sie zur Wahl zu stellen.
+- **„Meine ist auch richtig“ ausbauen (C).** Du meldest Fälle direkt; das bleibt der schnellere Weg zu einer Korrektur, die für alle gilt. Der Knopf bleibt für unterwegs, wie er ist.
+- **Sprichwörter als eigene Übung (C+).** Ein Sprichwort, dazu das deutsche Gegenstück auswählen; je Sprache mindestens 40. Seit 24.43 gibt es Redewendungen, die im Alltag häufiger vorkommen. Mit Land & Leute überschneiden sie sich kaum (nur „Det är lugnt“ und „Ta det lugnt“, das stärkt sich gegenseitig).
+- **Weitere Land-&-Leute-Karten.** Neue Karten, wenn ein guter Gedanke auftaucht, nicht auf Vorrat. Geprüft in 24.49 und 24.50:
+  - **vale, dale, sale (B):** „vale“ ist typisch für Spanien, in Lateinamerika sagt man anderes. Lohnend, aber die Verteilung der Ersatzwörter ist schwer sauber zu belegen.
+  - **Systembolaget und allemansrätten im Vergleich (B−):** Norwegen und Finnland haben ebenfalls staatliche Alkoholläden und ein Jedermannsrecht, Dänemark nicht. Neue Fakten, die erst geprüft werden müssen.
+  - **Mate (B−):** Argentinien, Uruguay, Paraguay steht schon im Text; die Karte brächte wenig.
+  - **seseo auf der Spanienkarte (C+):** Die Karte zeigt Spanien gegenüber Lateinamerika, darum geht es; Andalusien und die Kanaren im Detail würden davon ablenken.
+  - **Tonfall: Finnlandschwedisch ohne Wortmelodien (C+):** stimmt, ist aber für Lernende in Schweden kaum von Nutzen.
+  - **Sápmi (C):** Die Grenze verläuft quer durch vier Länder und wird je nach Quelle anders gezogen.
+  - **„rolig“ (C):** steht schon bei den falschen Freunden. Weitere Wortvarianten wie piso oder departamento bringen keinen neuen Gedanken.
+- **Nomen tauschen in der Mehrzahl (B−, geprüft am 23.11.).** Esos problemas son complicados: Das Verb ändert sich mit, die Aufgabe wird länger, und die Mehrzahl ist bei Spanisch selten die Schwierigkeit. Erst, wenn die Messung der Übereinstimmung ([IDEEN.md](IDEEN.md#prüfung-und-rückmeldung), Idee 2) Fehler in der Zahl zeigt.
+- **Begleiter mit deutschem Stichwort (dieser da) und aquel als dritte Stufe (D, ersetzt in 24.70).** Fragte die Zuordnung deutscher Bezeichnungen ab, die zwischen ese und aquel nicht trennen, und das Geschlecht verkleidet; mi/tu hatten nichts anzupassen.
+- **Fehler finden: Übereinstimmung als Fehlerart (C+).** Erkennen übt weniger als selbst bilden; „Nomen tauschen“ deckt es ab.
+- **Fehler finden: Mini-Text aus drei Sätzen, einer fehlerhaft (B−).** Mehr Lesen, mehrere Kandidaten; auf dem Handy aber unübersichtlich, und „zwei Kandidaten in einem Satz“ ([IDEEN.md](IDEEN.md#prüfung-und-rückmeldung), Idee 3) erreicht dasselbe kompakter.
+- **Fehler finden: Indefinido/Imperfecto als Fehlerart (C+).** Der Aspekt lässt oft beides zu (llovía/llovió), ein eingesetzter Fehler wäre selten eindeutig.
+- **Fehler finden: deutschen Satz ausblenden (C).** Bei por/para und Konnektoren wären dann oft zwei Lösungen richtig.
+- **Fehler finden: Begründung auswählen (C).** Macht die Übung langsamer; die Erklärung steht ohnehin nach jeder Antwort da.
+- **Etappen, weitere Varianten (geprüft am 21.11.).**
+  - **„Kurz davor“ auf Heute (C+):** Nähe zum Ziel spornt an, lenkt aber vor dem Üben auf Zahlen statt auf die Sätze.
+  - **Ein Satz von dir zur Etappe (C+):** ein Tagebuch-Schritt nach jeder Etappe; wird schnell lästig.
+  - **Jahresrückblick als Geschichte (C+):** Die Monatsbilanz im Januar hat eine Zeile zum Vorjahr; mehr erst nach einem ganzen Jahr.
+  - **Nächste Etappe im Kopf von Heute (C):** Heute ist schon voll, und „Dein Weg“ zeigt sie.
+  - **Eigener Bildschirm vor der Zusammenfassung (C):** ein Tippen mehr, unterbricht.
+  - **Abzeichen-Sammlung (C):** „Dein Weg“ ist schon die Sammlung, mit Datum.
+  - **Teilen-Karte als Bild (C), Klang (C):** kein Bedarf; Ton am Handy oft aus.
+- **„Dein Weg“, Varianten mit Zeit (geprüft am 21.11., gewählt: Abstand nach Zeit, gestaucht, mit Jahresfaltung, 24.64.0).**
+  - **Lückenzeilen ohne Maßstab (B):** Dauer als schmale Zeile, aber nicht proportional.
+  - **Zeitleiste quer über der Liste (B):** maßstabsgetreu bei fester Höhe, aber Punkte ohne Beschriftung, die ersten Wochen verklumpen, und das Band wiederholt den Kalender.
+  - **Senkrechte Zeitachse, maßstabsgetreu (B−):** ausweichende Beschriftungen mit Linien, unruhig an Tagen mit nur einer Sprache, am meisten Fehlerrisiko.
+  - **Querstriche je Woche auf den Spuren (C+):** wirkt wie eine Leiter; die Dauer als Text reicht.
+  - **Aufklappen als eine Zeile „37 frühere Etappen“ (B), „10 weitere“ (B−), eigene Seite (C+):** nach Jahren eine riesige Liste, willkürliche Häppchen, eine Ebene mehr.
+- **„Dein Weg“: Zeit auf einen Blick, Anfang, Schätzung (geprüft am 22.11., gewählt: stärkere Skala, Faltung nach Zeitspanne, Startpunkt, Abzweig, Schätzung als Text, 24.66.0).**
+  - **Nächste Ziele mit Abständen nach der Schätzung (C+):** gleiche Skala wie die Vergangenheit, aber ein Ziel in sechs Monaten schiebt alles nach unten; die unsichere Zukunft bekäme mehr Platz als der Weg. Die Schätzung als Text sagt dasselbe.
+  - **Schätzung rechts unter „noch …“ (C):** zu gedrängt; unter dem Ziel liest sie sich wie „vor 7 Tagen“ beim Anfang.
+  - **Prellbock am Anfang (C+):** Querbalken unter den Spuren; liest sich als zwei Striche neben dem Punkt. Zusammenlaufende Spuren zeigen den Anfang klarer.
+- **Herkunft für weitere Redewendungen (C).** Alle 72 geprüft; die übrigen haben keine belegte oder nur eine legendenhafte Erklärung. Neue Wendungen mit belegter Herkunft bekommen sie gleich mit.
+- **Endbildschirm nach fehlerfreier Runde überspringen (C).** Dann fehlen Abschluss, „Als Nächstes“ und „Noch eine Runde“.
+- **Feinschliff vom 3.12., nicht gewählt (umgesetzt sind A1 und B1 in 24.126.0).** Etiketten in Kapitälchen (C+): eine neue Schriftstufe mit gesperrten Großbuchstaben, „NUR HÖREN“ laut. Etiketten als getönte Fläche ohne Rand (C): bleiben Pillen und sehen aus wie der Schalter daneben. Auswahl nach dem Tagwerk unter der Karte (B−): klarere Trennung, aber die Karte endet mit leerem Rand und der Weg weiter rutscht nach unten.
+- **Strich über dem falschen Wort gezogen statt eingefärbt (C+).** Als Hintergrund gezeichnet hinge seine Höhe an der Schrift; bei Noto Serif säße er womöglich neben der Wortmitte. Gezogen wird nur die Unterstreichung der Lösung.
+- **Säulen „Wiederholungen und neue Sätze“, Varianten vom 3.12. (gewählt in 24.128.0: wie die Lernminuten).** Wartende in der Säule (C): Die Skala hatte keine feste Bedeutung, und sie kommen an dem Tag nicht dran. Neu als Umriss (D): las sich wie ein Kästchen zum Ankreuzen. Geplante Säulen blasser (C): sah im Dunkeln aus wie „neu“. Zahlenzeile „+N“ über den Säulen (C): zu schmal, in der CI ragte „+80“ hinaus.
+- **Übergänge zwischen Ansichten (C).** Jeder Wechsel bekäme eine Wartezeit; Fenster und Rückmeldung blenden schon ein.
+- **Flaggen bei Land & Leute weglassen (C).** Doppelt zu den Farbpunkten, helfen aber beim Erkennen.
+
+## Bewusst nicht
+
+- **Symbole für Grammatikthemen, Bilder für leere Zustände, zusätzliche Hinweise (D, geprüft am 3.12.).** Deko ohne Information; Zeichen stehen, wo sie beim Finden helfen (Üben). Mehr Text widerspräche „kein Text, wo die Oberfläche für sich spricht“.
+- **„por favor“ überall im Satz als Regel (C, geprüft am 2.12.).** Ließe auch falsche Stellen durch (¿Me por favor diría …?), und nur vier Sätze haben es. Die richtigen Stellungen stehen als Alternativen da, wie CONTENT.md es vorsieht.
+- **Eigene Übungsart für Redewendungen mit Stichwort (D, geprüft am 4.12.).** Wie eine Anki-Karte mit „(Ausdruck mit „Hand“)“: Das leistet das Thema Redewendungen schon. Beim ersten Kontakt steht das wörtliche Bild als Hinweis da (bei „Fortgeschritten“ auf Tipp), danach kommt die Wendung aus dem Gedächtnis. Fehlt eine Wendung, kommt sie als Satz dazu (24.128.1: spåra ur, irse de las manos).
+- **Freies Sprechen mit Spracherkennung (D).** Firefox hat keine Spracherkennung; bei dir käme es nicht an. Nachsprechen wertet Tempo und Pausen ohne Erkennung aus.
+- **Anki-Anbindung (D, entfernt in 24.39).** Du nutzt Anki nicht. „An Anki“ im Wörterbuch und der Import aus Anki-Exporten sind weg; die Wiederholung plant die App selbst mit FSRS.
+- **Abgleich zwischen Geräten (D).** Bräuchte Server und Konto. Das Backup leistet das von Hand.
+- **Prüfungsvorbereitung (Swedex, DELE) (D).** Andere Ziele, andere Inhalte.
+- **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
+- **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
+- **`part_views.js` aufteilen (C+, geprüft am 22.11.).** Wäre billig, weil der Build die Dateien aneinanderhängt, bringt aber nichts Sichtbares.
+- **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.
+- Ranglisten, Herzen, Belohnungen, Konfettiregen, Wortschatz-Schätzungen als Spielerei; KI, Konto, Tracker. Sie widersprechen den Grundsätzen der App oder bringen beim Lernen wenig.
+- **Aus der Analyse vom 10.12.:** „Prüfen lassen“ statt „Meine ist auch richtig“ (D, verworfen am 10.12.: eine Antwort in der Schwebe passt nicht zu einer App, die einfach zu bedienen sein soll); die Fehlerquote selbst als Ziel (sie hängt an der Mischung der Übungsformen); die Ziel-Behaltensquote senken (Idee 19), solange die Quote von falschen Wertungen und dem Formsprung verzerrt ist.

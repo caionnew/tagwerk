@@ -65,7 +65,7 @@ CLAUDE.md             Arbeitsweise am Repo: Tests, Lieferung als Patch, Code-Lan
 .github/workflows/    CI (Tests) und Pages (Veröffentlichung)
 ```
 
-Details: [Architektur](docs/ARCHITECTURE.md) · [Inhalte pflegen](docs/CONTENT.md) · [Forschungsgrundlagen](docs/RESEARCH.md) · [Ideen](docs/IDEEN.md) · [Änderungen](CHANGELOG.md) · [Arbeitsweise am Repo](CLAUDE.md)
+Details: [Architektur](docs/ARCHITECTURE.md) · [Inhalte pflegen](docs/CONTENT.md) · [Forschungsgrundlagen](docs/RESEARCH.md) · [Ideen](docs/IDEEN.md) · [Befunde](docs/BEFUNDE.md) · [Zurückgestellt](docs/ZURUECKGESTELLT.md) · [Änderungen](CHANGELOG.md) · [Arbeitsweise am Repo](CLAUDE.md)
 
 ## Daten und Datenschutz
 

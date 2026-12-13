@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.155.1
+**Umbauen, Antwort mit Pronomen: Ein falsches Pronomen zählt nicht mehr auch als falsche Stellung von „inte“.** Gefunden beim Durchsehen der Bildschirmfotos: „Nej, jag tar den inte“ (statt det) hieß „Noch nicht: Pronomen, Verneinung“, obwohl inte richtig stand. Die Stellung wird jetzt mit jedem der drei Pronomen geprüft, wie im Spanischen schon seit 24.154.0. Unit-Test ergänzt (jetzt 726).
+
 ## 24.155.0
 **Autokorrektur: Die App zögert bei verdächtigen Wörtern, und nach dem Prüfen gibt es „Vertippt“.** Screenshot vom 13.12.: „La corrupción del aeropuerto …“, gewusst war „construcción“.
 - **Erst zögern:** Ist das einzige andere Wort ein echtes Wort mit gleichem Anfangs- und Endbuchstaben wie das gemeinte, mit anderer Grundform, außerhalb des geprüften Teils und mit einer Bedeutung, die nicht zum deutschen Satz passt, wertet die App noch nicht. Sie nennt das Wort mit Bedeutung („corrupción“ heißt „Korruption“. So gemeint?), Antippen markiert es im Eingabefeld, der Knopf heißt „So prüfen“. Einmal je Aufgabe; die Lösung bleibt verborgen. Danach richtig zählt als fast richtig (die App weiß nicht, ob die Tastatur schuld war oder der Hinweis geholfen hat).

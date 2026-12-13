@@ -367,7 +367,8 @@ function svIt(){
   const note = `${g === 'pl' ? `${n} ist Mehrzahl: dem` : `${n} ist ein ${g}-Wort: ${it}`}.`
     + (!no ? '' : perf ? ` Mit har steht das Pronomen hinter dem Partizip: har inte ${v} ${it}.` : ` Mit einfachem Verb rückt das Pronomen meist vor „inte“: jag ${v} ${it} inte.`);
   return transData(perf ? `Har du ${v} ${n}?` : `${capFirst(v)} du ${n}?`, no ? 'Nej, jag ' : 'Ja, jag ', answers, note, no ? 'inversion' : g === 'pl' ? '' : 'genus', 'Mit Pronomen statt Nomen',
-    [tPart('Pronomen', g === 'pl' ? '' : 'genus', it)].concat(no ? [tPart('Verneinung', 'inversion', perf ? `har inte ${v}` : [`${v} ${it} inte`, `${v} inte ${it}`])] : []));
+    // Die Stellung von inte prüft jedes der drei Pronomen: Ein falsches Genus (den statt det) ist kein Stellungsfehler
+    [tPart('Pronomen', g === 'pl' ? '' : 'genus', it)].concat(no ? [tPart('Verneinung', 'inversion', perf ? `har inte ${v}` : ['den', 'det', 'dem'].flatMap(p => [`${v} ${p} inte`, `${v} inte ${p}`]))] : []));
 }
 // Anderes Nomen: Begleiter und Adjektive richten sich nach Genus und Zahl (en, ett, Mehrzahl). Hat das neue Nomen dasselbe Genus,
 // bleibt alles; gamla und nya nach min oder vår haben nur eine Form. Das Nomen wird nie nach seinem Genus gewählt.

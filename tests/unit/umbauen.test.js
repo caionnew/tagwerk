@@ -72,6 +72,13 @@ test('Rückmeldung je Anpassung: was schon stimmt, was noch nicht; der Fehler z�
   assert.match(other.html, /nyckeln/);
 });
 
+test('Antwort mit Pronomen: ein falsches Genus macht die Stellung von inte nicht falsch (Bildschirmfoto vom 13.12.)', () => {
+  const it = withSeed(2, () => { for (let i = 0; i < 2000; i++) { const d = run('svIt()'); if (d.src === 'Tar du tåget?' && /^Nej/.test(d.start)) return d; } });
+  assert.deepEqual(play('sv', it, 'Nej, jag tar den inte.').parts, { ok:['Verneinung'], miss:['Pronomen'] });
+  assert.equal(play('sv', it, 'Nej, jag tar den inte.').partTrap, 'genus');
+  assert.deepEqual(play('sv', it, 'Nej, jag inte tar det.').parts, { ok:['Pronomen'], miss:['Verneinung'] });
+});
+
 test('Themenstatistik: falsche Wortstellung belastet „bisats“, ein falsches Pronomen nicht', () => {
   const rec = input => run(`(() => { DB = freshDB(); S.run = { kind:'form', lang:'sv', queue:[{ type:'gen', gen:'trans_sv', data:${JSON.stringify(TOLD)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:${JSON.stringify(input)}, state:'answer', result:null } };
     check(); recordAnswer('sv', S.run.queue[0], S.run.cur, false); return DB.tlog[today()].sv['p:bisats']; })()`);

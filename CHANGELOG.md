@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.153.0
+**CLAUDE.md auf den Stand gebracht.** Keine Änderung an der App.
+- Stand holen ohne `git reset --hard`: Ist alles angekommen, ein neuer Zweig ab `origin/main` (die Arbeitsumgebung blockiert das Zurücksetzen zum Teil, der Zweig verwirft nichts).
+- Wissen für die nächste Sitzung gehört ins Repo, keine Erinnerungen des Assistenten zu Tagwerk.
+- Reihen: Spoiler-Regel für docs/REIHEN.md (in Antworten, CHANGELOG und Commits nichts vom Inhalt, nur Teilnummern), `tools/reihe.js` bei den Prüfungen und in der Code-Landkarte, nächste Schritte der Sachbuch-Reihe in REIHEN.md; part_series.js mit Büchern und angekündigtem Teil beschrieben.
+- Sichtprüfung: die zwei Abweichungen ohne Bedeutung genannt (Versionsnummer in den Einstellungen, schwankendes Nachsprechen-Ergebnis).
+
 ## 24.152.0
 **Nächste Schritte der Sachbuch-Reihe im Repo festgehalten, dazu ein Prüfskript für neue Teile.** Keine Änderung an der App.
 - **`tools/reihe.js`:** zeigt für eine Reihe Wörter je Teil, Wörter ohne Wörterbucheintrag, die Antwortlängen mit den Grenzen der Tests, die Fragen zu früheren Teilen je Teil und ab einem Teil alle Wörter, die das Wörterbuch als Verbform liest. Bisher lag das als Hilfsskript außerhalb des Repos.

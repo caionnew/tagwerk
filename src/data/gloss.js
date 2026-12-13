@@ -8999,6 +8999,148 @@ sublevarse||sich erheben, putschen
 tardar||dauern, brauchen; tardar en = lange brauchen, um
 tercio||Drittel; el Tercio = die Legion
 urna||Urne, Wahlurne; las urnas = die Wahlen
+abiertamente||offen
+alejandro||Alejandro (Vorname)
+antesala||Vorzimmer; la antesala de = die Vorstufe zu
+autoritario||autoritär
+batet||Batet (Domingo Batet, General)
+canciller||Kanzler
+carlista||Karlist, Anhänger einer traditionalistischen Thronlinie
+catalana|catalán|katalanisch
+coalición||Koalition, Bündnis
+coaliciones|coalición|Koalitionen, Bündnisse
+colaborador||Mitarbeiter, Kollaborateur
+comedia||Komödie; Teatro de la Comedia = Theater in Madrid
+companys||Companys (Lluís Companys, katalanischer Politiker)
+demostrar||beweisen, zeigen
+desconfiar||misstrauen
+desgastado||abgenutzt, zermürbt
+deshacer||rückgängig machen
+destruido||zerstört
+detalle||Detail, Einzelheit
+dialéctica||Dialektik
+dinamita||Dynamit
+dollfuss||Dollfuss (Engelbert Dollfuss, österreichischer Bundeskanzler)
+doval||Doval (Lisardo Doval, Offizier der Guardia Civil)
+dureza||Härte
+eduardo||Eduardo (Vorname)
+engelbert||Engelbert (Vorname)
+estoril||Estoril (Badeort bei Lissabon)
+fascismo||Faschismus
+fascista||faschistisch; Faschist
+federal||föderal, Bundes-
+frenar||bremsen
+fundar||gründen
+fusilamiento||Erschießung
+gil-robles||Gil-Robles (José María Gil-Robles, Führer der CEDA)
+hitler||Hitler
+irónico||ironisch
+italia||Italien
+jerárquico||hierarchisch
+lealtad||Loyalität, Treue
+lerroux||Lerroux (Alejandro Lerroux, Chef der Radikalen Partei)
+lisardo||Lisardo (Vorname)
+lluís||Lluís (katalanischer Vorname)
+marroquí||marokkanisch; Marokkaner
+mussolini||Mussolini
+ochoa||Ochoa (Eduardo López Ochoa, General)
+ofender||beleidigen, verletzen
+oviedo||Oviedo (Hauptstadt Asturiens)
+patria||Vaterland
+península||Halbinsel; la Península = das spanische Festland
+premiar||belohnen, begünstigen
+puño||Faust
+recluta||Rekrut
+relato||Erzählung, Darstellung
+revolucionario||revolutionär; Revolutionär
+reñido||umkämpft, knapp
+rodear||umzingeln, umgeben
+sacerdote||Priester
+terreno||Gelände, Boden; sobre el terreno = vor Ort
+tristemente||traurig; tristemente famoso = berüchtigt
+turón||Turón (Bergbauort in Asturien)
+vuelco||Umschwung
+yagüe||Yagüe (Juan Yagüe, Offizier der Legion)
+abc||ABC (monarchistische Tageszeitung in Madrid)
+acción||Handlung, Aktion; Acción Popular = Partei von Gil-Robles
+aeródromo||Flugplatz
+agente||Beamter, Agent; agentes del Estado = Staatsbeamte
+alcalá||Alcalá: Alcalá de Henares (Stadt bei Madrid) oder Alcalá-Zamora (Nachname)
+alcalá-zamora||Alcalá-Zamora (Niceto Alcalá-Zamora, Präsident der Republik 1931–1936)
+alegar||geltend machen, sich berufen auf
+alejar||entfernen, fernhalten
+alejado||entfernt, abgeschoben
+alzamiento||Erhebung, Aufstand (so nannten die Putschisten ihren Putsch)
+asesinato||Mord
+asúa||Asúa (Luis Jiménez de Asúa, sozialistischer Jurist)
+aterrizar||landen
+baleares||Balearen (Inselgruppe im Mittelmeer)
+bolín||Bolín (Luis Bolín, Journalist)
+británico||britisch; Brite
+calentar||erwärmen; calentarse = sich aufheizen
+calvo||kahl; Calvo Sotelo = José Calvo Sotelo, monarchistischer Politiker
+camioneta||Lieferwagen, kleiner Lastwagen
+canaria||Canaria (Gran Canaria, Insel der Kanaren)
+carcelero||Gefängniswärter
+condés||Condés (Fernando Condés, Hauptmann der Guardia Civil)
+conservador||konservativ; Konservativer
+conspiración||Verschwörung
+contrabando||Schmuggel
+corresponsal||Korrespondent
+croydon||Croydon (Flugplatz bei London)
+desatar||auslösen, entfesseln
+desorden||Unordnung
+despegar||starten (Flugzeug), abheben
+destituir||absetzen, des Amtes entheben
+documentar||belegen, dokumentieren
+dragon||Dragon (Teil des Flugzeugnamens Dragon Rapide)
+dudar||zweifeln, zögern
+escolta||Leibwächter; Begleitschutz
+exagerar||übertreiben
+falangista||Falangist; falangistisch
+gibraltar||Gibraltar (britische Kolonie im Süden Spaniens)
+goded||Goded (Manuel Goded, General)
+havilland||Havilland (De Havilland, britischer Flugzeugbauer)
+henares||Henares (Fluss bei Madrid); Alcalá de Henares = Stadt bei Madrid
+ilegalizar||verbieten (eine Organisation)
+inmunidad||Immunität
+instrucción||Anweisung; Ausbildung
+jiménez||Jiménez (Nachname)
+justificar||rechtfertigen
+justificación||Rechtfertigung
+lento||langsam
+londres||London
+mallorca||Mallorca
+march||March (Juan March, Unternehmer und Bankier)
+merecer||verdienen; merece la pena = es lohnt sich
+milicia||Miliz
+militante||Mitglied, Aktivist (einer Partei)
+mola||Mola (Emilio Mola, General)
+monopolio||Monopol
+niceto||Niceto (Vorname)
+nuca||Nacken, Genick
+obtener||erhalten, erlangen
+ocupación||Besetzung; Beschäftigung
+ocupaciones|ocupación|Besetzungen
+oficialmente||offiziell
+oposición||Opposition
+pamplona||Pamplona (Hauptstadt Navarras)
+pasajero||Passagier, Fahrgast
+pistolero||bewaffneter Schläger, Revolverheld
+precedente||Präzedenzfall; sin precedentes = beispiellos
+provocar||hervorrufen, auslösen
+rapide||Rapide (Teil des Flugzeugnamens Dragon Rapide)
+reacción||Reaktion
+reciente||neu, jüngst
+recuento||Auszählung, Zählung
+soborno||Bestechung
+sospechoso||verdächtig
+sotelo||Sotelo (José Calvo Sotelo, monarchistischer Politiker)
+tabaco||Tabak
+vencedor||Sieger
+venganza||Rache
+violento||gewaltsam, gewalttätig
+voz||Stimme
 `
 };
 

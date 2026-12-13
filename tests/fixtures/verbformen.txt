@@ -498,7 +498,9 @@ es agarrar: agarro agarra agarramos, agarré agarró agarraron, agarre agarremos
 es agradecer: agradezco agradece agradecemos, agradecí agradeció agradecieron, agradezca agradezcamos, agradeceré, agradeciera, agradecido, agradeciendo, agradece agradeced
 es ahorrar: ahorro ahorra ahorramos, ahorré ahorró ahorraron, ahorre ahorremos, ahorraré, ahorrara, ahorrado, ahorrando, ahorra ahorrad
 es alcanzar: alcanzo alcanza alcanzamos, alcancé alcanzó alcanzaron, alcance alcancemos, alcanzaré, alcanzara, alcanzado, alcanzando, alcanza alcanzad
+es alegar: alego alega alegamos, alegué alegó alegaron, alegue aleguemos, alegaré, alegara, alegado, alegando, alega alegad
 es alegrarse: alegro alegra alegramos, alegré alegró alegraron, alegre alegremos, alegraré, alegrara, alegrado, alegrando, alegra alegrad
+es alejar: alejo aleja alejamos, alejé alejó alejaron, aleje alejemos, alejaré, alejara, alejado, alejando, aleja alejad
 es alimentar: alimento alimenta alimentamos, alimenté alimentó alimentaron, alimente alimentemos, alimentaré, alimentara, alimentado, alimentando, alimenta alimentad
 es alojar: alojo aloja alojamos, alojé alojó alojaron, aloje alojemos, alojaré, alojara, alojado, alojando, aloja alojad
 es alquilar: alquilo alquila alquilamos, alquilé alquiló alquilaron, alquile alquilemos, alquilaré, alquilara, alquilado, alquilando, alquila alquilad
@@ -532,6 +534,7 @@ es asustar: asusto asusta asustamos, asusté asustó asustaron, asuste asustemos
 es atacar: ataco ataca atacamos, ataqué atacó atacaron, ataque ataquemos, atacaré, atacara, atacado, atacando, ataca atacad
 es atar: ato ata atamos, até ató ataron, ate atemos, ataré, atara, atado, atando, ata atad
 es atender: atiendo atiende atendemos, atendí atendió atendieron, atienda atendamos, atenderé, atendiera, atendido, atendiendo, atiende atended
+es aterrizar: aterrizo aterriza aterrizamos, aterricé aterrizó aterrizaron, aterrice aterricemos, aterrizaré, aterrizara, aterrizado, aterrizando, aterriza aterrizad
 es atrapar: atrapo atrapa atrapamos, atrapé atrapó atraparon, atrape atrapemos, atraparé, atrapara, atrapado, atrapando, atrapa atrapad
 es atravesar: atravieso atraviesa atravesamos, atravesé atravesó atravesaron, atraviese atravesemos, atravesaré, atravesara, atravesado, atravesando, atraviesa atravesad
 es aumentar: aumento aumenta aumentamos, aumenté aumentó aumentaron, aumente aumentemos, aumentaré, aumentara, aumentado, aumentando, aumenta aumentad
@@ -552,6 +555,7 @@ es buscar: busco busca buscamos, busqué buscó buscaron, busque busquemos, busc
 es caber: quepo cabe cabemos, cupe cupo cupieron, quepa quepamos, cabré, cupiera, cabido, cabiendo, cabe cabed
 es caducar: caduco caduca caducamos, caduqué caducó caducaron, caduque caduquemos, caducaré, caducara, caducado, caducando, caduca caducad
 es caer: caigo cae caemos, caí cayó cayeron, caiga caigamos, caeré, cayera, caído, cayendo, cae caed
+es calentar: caliento calienta calentamos, calenté calentó calentaron, caliente calentemos, calentaré, calentara, calentado, calentando, calienta calentad
 es calificar: califico califica calificamos, califiqué calificó calificaron, califique califiquemos, calificaré, calificara, calificado, calificando, califica calificad
 es callarse: callo calla callamos, callé calló callaron, calle callemos, callaré, callara, callado, callando, calla callad
 es calmar: calmo calma calmamos, calmé calmó calmaron, calme calmemos, calmaré, calmara, calmado, calmando, calma calmad
@@ -639,22 +643,28 @@ es dedicarse: dedico dedica dedicamos, dediqué dedicó dedicaron, dedique dediq
 es defender: defiendo defiende defendemos, defendí defendió defendieron, defienda defendamos, defenderé, defendiera, defendido, defendiendo, defiende defended
 es dejar: dejo deja dejamos, dejé dejó dejaron, deje dejemos, dejaré, dejara, dejado, dejando, deja dejad
 es deliberar: delibero delibera deliberamos, deliberé deliberó deliberaron, delibere deliberemos, deliberaré, deliberara, deliberado, deliberando, delibera deliberad
+es demostrar: demuestro demuestra demostramos, demostré demostró demostraron, demuestre demostremos, demostraré, demostrara, demostrado, demostrando, demuestra demostrad
 es depender: dependo depende dependemos, dependí dependió dependieron, dependa dependamos, dependeré, dependiera, dependido, dependiendo, depende depended
 es derogar: derogo deroga derogamos, derogué derogó derogaron, derogue deroguemos, derogaré, derogara, derogado, derogando, deroga derogad
 es derramar: derramo derrama derramamos, derramé derramó derramaron, derrame derramemos, derramaré, derramara, derramado, derramando, derrama derramad
 es derrumbarse: derrumbo derrumba derrumbamos, derrumbé derrumbó derrumbaron, derrumbe derrumbemos, derrumbaré, derrumbara, derrumbado, derrumbando, derrumba derrumbad
 es desaparecer: desaparezco desaparece desaparecemos, desaparecí desapareció desaparecieron, desaparezca desaparezcamos, desapareceré, desapareciera, desaparecido, desapareciendo, desaparece desapareced
 es desarrollar: desarrollo desarrolla desarrollamos, desarrollé desarrolló desarrollaron, desarrolle desarrollemos, desarrollaré, desarrollara, desarrollado, desarrollando, desarrolla desarrollad
+es desatar: desato desata desatamos, desaté desató desataron, desate desatemos, desataré, desatara, desatado, desatando, desata desatad
 es desayunar: desayuno desayuna desayunamos, desayuné desayunó desayunaron, desayune desayunemos, desayunaré, desayunara, desayunado, desayunando, desayuna desayunad
 es descansar: descanso descansa descansamos, descansé descansó descansaron, descanse descansemos, descansaré, descansara, descansado, descansando, descansa descansad
 es descartar: descarto descarta descartamos, descarté descartó descartaron, descarte descartemos, descartaré, descartara, descartado, descartando, descarta descartad
+es desconfiar: desconfío desconfía desconfiamos, desconfié desconfió desconfiaron, desconfíe desconfiemos, desconfiaré, desconfiara, desconfiado, desconfiando, desconfía desconfiad
 es describir: describo describe describimos, describí describió describieron, describa describamos, describiré, describiera, descrito, describiendo, describe describid
 es descubrir: descubro descubre descubrimos, descubrí descubrió descubrieron, descubra descubramos, descubriré, descubriera, descubierto, descubriendo, descubre descubrid
 es desear: deseo desea deseamos, deseé deseó desearon, desee deseemos, desearé, deseara, deseado, deseando, desea desead
 es desembarcar: desembarco desembarca desembarcamos, desembarqué desembarcó desembarcaron, desembarque desembarquemos, desembarcaré, desembarcara, desembarcado, desembarcando, desembarca desembarcad
+es deshacer: deshago deshace deshacemos, deshice deshizo deshicieron, deshaga deshagamos, desharé, deshiciera, deshecho, deshaciendo, deshaced
 es despedir: despido despide despedimos, despedí despidió despidieron, despida despidamos, despediré, despidiera, despedido, despidiendo, despide despedid
+es despegar: despego despega despegamos, despegué despegó despegaron, despegue despeguemos, despegaré, despegara, despegado, despegando, despega despegad
 es despertarse: despierto despierta despertamos, desperté despertó despertaron, despierte despertemos, despertaré, despertara, despertado, despertando, despierta despertad
 es desterrar: destierro destierra desterramos, desterré desterró desterraron, destierre desterremos, desterraré, desterrara, desterrado, desterrando, destierra desterrad
+es destituir: destituyo destituye destituimos, destituí destituyó destituyeron, destituya destituyamos, destituiré, destituyera, destituido, destituyendo, destituye destituid
 es detener: detengo detiene detenemos, detuve detuvo detuvieron, detenga detengamos, detendré, detuviera, detenido, deteniendo, detened
 es deteriorar: deterioro deteriora deterioramos, deterioré deterioró deterioraron, deteriore deterioremos, deterioraré, deteriorara, deteriorado, deteriorando, deteriora deteriorad
 es devolver: devuelvo devuelve devolvemos, devolví devolvió devolvieron, devuelva devolvamos, devolveré, devolviera, devuelto, devolviendo, devuelve devolved
@@ -667,8 +677,10 @@ es diseñar: diseño diseña diseñamos, diseñé diseñó diseñaron, diseñe d
 es disolver: disuelvo disuelve disolvemos, disolví disolvió disolvieron, disuelva disolvamos, disolveré, disolviera, disuelto, disolviendo, disuelve disolved
 es disparar: disparo dispara disparamos, disparé disparó dispararon, dispare disparemos, dispararé, disparara, disparado, disparando, dispara disparad
 es dividir: divido divide dividimos, dividí dividió dividieron, divida dividamos, dividiré, dividiera, dividido, dividiendo, divide dividid
+es documentar: documento documenta documentamos, documenté documentó documentaron, documente documentemos, documentaré, documentara, documentado, documentando, documenta documentad
 es dominar: domino domina dominamos, dominé dominó dominaron, domine dominemos, dominaré, dominara, dominado, dominando, domina dominad
 es dormir: duermo duerme dormimos, dormí durmió durmieron, duerma durmamos, dormiré, durmiera, dormido, durmiendo, duerme dormid
+es dudar: dudo duda dudamos, dudé dudó dudaron, dude dudemos, dudaré, dudara, dudado, dudando, duda dudad
 es durar: duro dura duramos, duré duró duraron, dure duremos, duraré, durara, durado, durando, dura durad
 es echar: echo echa echamos, eché echó echaron, eche echemos, echaré, echara, echado, echando, echa echad
 es ejercer: ejerzo ejerce ejercemos, ejercí ejerció ejercieron, ejerza ejerzamos, ejerceré, ejerciera, ejercido, ejerciendo, ejerce ejerced
@@ -714,6 +726,7 @@ es estar: estoy está estamos, estuve estuvo estuvieron, esté estemos, estaré,
 es estrenar: estreno estrena estrenamos, estrené estrenó estrenaron, estrene estrenemos, estrenaré, estrenara, estrenado, estrenando, estrena estrenad
 es estudiar: estudio estudia estudiamos, estudié estudió estudiaron, estudie estudiemos, estudiaré, estudiara, estudiado, estudiando, estudia estudiad
 es evolucionar: evoluciono evoluciona evolucionamos, evolucioné evolucionó evolucionaron, evolucione evolucionemos, evolucionaré, evolucionara, evolucionado, evolucionando, evoluciona evolucionad
+es exagerar: exagero exagera exageramos, exageré exageró exageraron, exagere exageremos, exageraré, exagerara, exagerado, exagerando, exagera exagerad
 es exhumar: exhumo exhuma exhumamos, exhumé exhumó exhumaron, exhume exhumemos, exhumaré, exhumara, exhumado, exhumando, exhuma exhumad
 es exigir: exijo exige exigimos, exigí exigió exigieron, exija exijamos, exigiré, exigiera, exigido, exigiendo, exige exigid
 es existir: existo existe existimos, existí existió existieron, exista existamos, existiré, existiera, existido, existiendo, existe existid
@@ -733,8 +746,10 @@ es firmar: firmo firma firmamos, firmé firmó firmaron, firme firmemos, firmar�
 es formar: formo forma formamos, formé formó formaron, forme formemos, formaré, formara, formado, formando, forma formad
 es fracasar: fracaso fracasa fracasamos, fracasé fracasó fracasaron, fracase fracasemos, fracasaré, fracasara, fracasado, fracasando, fracasa fracasad
 es fregar: friego friega fregamos, fregué fregó fregaron, friegue freguemos, fregaré, fregara, fregado, fregando, friega fregad
+es frenar: freno frena frenamos, frené frenó frenaron, frene frenemos, frenaré, frenara, frenado, frenando, frena frenad
 es fumar: fumo fuma fumamos, fumé fumó fumaron, fume fumemos, fumaré, fumara, fumado, fumando, fuma fumad
 es funcionar: funciono funciona funcionamos, funcioné funcionó funcionaron, funcione funcionemos, funcionaré, funcionara, funcionado, funcionando, funciona funcionad
+es fundar: fundo funda fundamos, fundé fundó fundaron, funde fundemos, fundaré, fundara, fundado, fundando, funda fundad
 es fusilar: fusilo fusila fusilamos, fusilé fusiló fusilaron, fusile fusilemos, fusilaré, fusilara, fusilado, fusilando, fusila fusilad
 es ganar: gano gana ganamos, gané ganó ganaron, gane ganemos, ganaré, ganara, ganado, ganando, gana ganad
 es garantizar: garantizo garantiza garantizamos, garanticé garantizó garantizaron, garantice garanticemos, garantizaré, garantizara, garantizado, garantizando, garantiza garantizad
@@ -748,6 +763,7 @@ es hacer: hago hace hacemos, hice hizo hicieron, haga hagamos, haré, hiciera, h
 es helar: hielo hiela helamos, helé heló helaron, hiele helemos, helaré, helara, helado, helando, hiela helad
 es huir: huyo huye huimos, huí huyó huyeron, huya huyamos, huiré, huyera, huido, huyendo, huye huid
 es hundir: hundo hunde hundimos, hundí hundió hundieron, hunda hundamos, hundiré, hundiera, hundido, hundiendo, hunde hundid
+es ilegalizar: ilegalizo ilegaliza ilegalizamos, ilegalicé ilegalizó ilegalizaron, ilegalice ilegalicemos, ilegalizaré, ilegalizara, ilegalizado, ilegalizando, ilegaliza ilegalizad
 es imaginar: imagino imagina imaginamos, imaginé imaginó imaginaron, imagine imaginemos, imaginaré, imaginara, imaginado, imaginando, imagina imaginad
 es imitar: imito imita imitamos, imité imitó imitaron, imite imitemos, imitaré, imitara, imitado, imitando, imita imitad
 es impartir: imparto imparte impartimos, impartí impartió impartieron, imparta impartamos, impartiré, impartiera, impartido, impartiendo, imparte impartid
@@ -767,6 +783,7 @@ es ir: voy va vamos, fui fue fueron, vaya vayamos, iré, fuera, ido, yendo, ve i
 es izar: izo iza izamos, icé izó izaron, ice icemos, izaré, izara, izado, izando, iza izad
 es jubilar: jubilo jubila jubilamos, jubilé jubiló jubilaron, jubile jubilemos, jubilaré, jubilara, jubilado, jubilando, jubila jubilad
 es jugar: juego juega jugamos, jugué jugó jugaron, juegue juguemos, jugaré, jugara, jugado, jugando, juega jugad
+es justificar: justifico justifica justificamos, justifiqué justificó justificaron, justifique justifiquemos, justificaré, justificara, justificado, justificando, justifica justificad
 es juzgar: juzgo juzga juzgamos, juzgué juzgó juzgaron, juzgue juzguemos, juzgaré, juzgara, juzgado, juzgando, juzga juzgad
 es labrar: labro labra labramos, labré labró labraron, labre labremos, labraré, labrara, labrado, labrando, labra labrad
 es ladrar: ladro ladra ladramos, ladré ladró ladraron, ladre ladremos, ladraré, ladrara, ladrado, ladrando, ladra ladrad
@@ -801,6 +818,7 @@ es matar: mato mata matamos, maté mató mataron, mate matemos, mataré, matara,
 es medir: mido mide medimos, medí midió midieron, mida midamos, mediré, midiera, medido, midiendo, mide medid
 es mencionar: menciono menciona mencionamos, mencioné mencionó mencionaron, mencione mencionemos, mencionaré, mencionara, mencionado, mencionando, menciona mencionad
 es mentir: miento miente mentimos, mentí mintió mintieron, mienta mintamos, mentiré, mintiera, mentido, mintiendo, miente mentid
+es merecer: merezco merece merecemos, merecí mereció merecieron, merezca merezcamos, mereceré, mereciera, merecido, mereciendo, merece mereced
 es meter: meto mete metemos, metí metió metieron, meta metamos, meteré, metiera, metido, metiendo, mete meted
 es mirar: miro mira miramos, miré miró miraron, mire miremos, miraré, mirara, mirado, mirando, mira mirad
 es molestar: molesto molesta molestamos, molesté molestó molestaron, moleste molestemos, molestaré, molestara, molestado, molestando, molesta molestad
@@ -819,8 +837,10 @@ es notar: noto nota notamos, noté notó notaron, note notemos, notaré, notara,
 es obedecer: obedezco obedece obedecemos, obedecí obedeció obedecieron, obedezca obedezcamos, obedeceré, obedeciera, obedecido, obedeciendo, obedece obedeced
 es obligar: obligo obliga obligamos, obligué obligó obligaron, obligue obliguemos, obligaré, obligara, obligado, obligando, obliga obligad
 es observar: observo observa observamos, observé observó observaron, observe observemos, observaré, observara, observado, observando, observa observad
+es obtener: obtengo obtiene obtenemos, obtuve obtuvo obtuvieron, obtenga obtengamos, obtendré, obtuviera, obtenido, obteniendo, obtened
 es ocupar: ocupo ocupa ocupamos, ocupé ocupó ocuparon, ocupe ocupemos, ocuparé, ocupara, ocupado, ocupando, ocupa ocupad
 es ocurrir: ocurro ocurre ocurrimos, ocurrí ocurrió ocurrieron, ocurra ocurramos, ocurriré, ocurriera, ocurrido, ocurriendo, ocurre ocurrid
+es ofender: ofendo ofende ofendemos, ofendí ofendió ofendieron, ofenda ofendamos, ofenderé, ofendiera, ofendido, ofendiendo, ofende ofended
 es ofrecer: ofrezco ofrece ofrecemos, ofrecí ofreció ofrecieron, ofrezca ofrezcamos, ofreceré, ofreciera, ofrecido, ofreciendo, ofrece ofreced
 es oír: oigo oye oímos, oí oyó oyeron, oiga oigamos, oiré, oyera, oído, oyendo, oye oíd
 es olvidar: olvido olvida olvidamos, olvidé olvidó olvidaron, olvide olvidemos, olvidaré, olvidara, olvidado, olvidando, olvida olvidad
@@ -857,6 +877,7 @@ es poseer: poseo posee poseemos, poseí poseyó poseyeron, posea poseamos, posee
 es practicar: practico practica practicamos, practiqué practicó practicaron, practique practiquemos, practicaré, practicara, practicado, practicando, practica practicad
 es preferir: prefiero prefiere preferimos, preferí prefirió prefirieron, prefiera prefiramos, preferiré, prefiriera, preferido, prefiriendo, prefiere preferid
 es preguntar: pregunto pregunta preguntamos, pregunté preguntó preguntaron, pregunte preguntemos, preguntaré, preguntara, preguntado, preguntando, pregunta preguntad
+es premiar: premio premia premiamos, premié premió premiaron, premie premiemos, premiaré, premiara, premiado, premiando, premia premiad
 es prender: prendo prende prendemos, prendí prendió prendieron, prenda prendamos, prenderé, prendiera, prendido, prendiendo, prende prended
 es preparar: preparo prepara preparamos, preparé preparó prepararon, prepare preparemos, prepararé, preparara, preparado, preparando, prepara preparad
 es presentar: presento presenta presentamos, presenté presentó presentaron, presente presentemos, presentaré, presentara, presentado, presentando, presenta presentad
@@ -872,6 +893,7 @@ es prometer: prometo promete prometemos, prometí prometió prometieron, prometa
 es pronunciar: pronuncio pronuncia pronunciamos, pronuncié pronunció pronunciaron, pronuncie pronunciemos, pronunciaré, pronunciara, pronunciado, pronunciando, pronuncia pronunciad
 es proponer: propongo propone proponemos, propuse propuso propusieron, proponga propongamos, propondré, propusiera, propuesto, proponiendo, proponed
 es proteger: protejo protege protegemos, protegí protegió protegieron, proteja protejamos, protegeré, protegiera, protegido, protegiendo, protege proteged
+es provocar: provoco provoca provocamos, provoqué provocó provocaron, provoque provoquemos, provocaré, provocara, provocado, provocando, provoca provocad
 es publicar: publico publica publicamos, publiqué publicó publicaron, publique publiquemos, publicaré, publicara, publicado, publicando, publica publicad
 es quedar: quedo queda quedamos, quedé quedó quedaron, quede quedemos, quedaré, quedara, quedado, quedando, queda quedad
 es quejarse: quejo queja quejamos, quejé quejó quejaron, queje quejemos, quejaré, quejara, quejado, quejando, queja quejad
@@ -931,6 +953,7 @@ es reunir: reúno reúne reunimos, reuní reunió reunieron, reúna reunamos, re
 es revisar: reviso revisa revisamos, revisé revisó revisaron, revise revisemos, revisaré, revisara, revisado, revisando, revisa revisad
 es rezar: rezo reza rezamos, recé rezó rezaron, rece recemos, rezaré, rezara, rezado, rezando, reza rezad
 es rodar: ruedo rueda rodamos, rodé rodó rodaron, ruede rodemos, rodaré, rodara, rodado, rodando, rueda rodad
+es rodear: rodeo rodea rodeamos, rodeé rodeó rodearon, rodee rodeemos, rodearé, rodeara, rodeado, rodeando, rodea rodead
 es romper: rompo rompe rompemos, rompí rompió rompieron, rompa rompamos, romperé, rompiera, roto, rompiendo, rompe romped
 es rozar: rozo roza rozamos, rocé rozó rozaron, roce rocemos, rozaré, rozara, rozado, rozando, roza rozad
 es ruborizarse: ruborizo ruboriza ruborizamos, ruboricé ruborizó ruborizaron, ruborice ruboricemos, ruborizaré, ruborizara, ruborizado, ruborizando, ruboriza ruborizad

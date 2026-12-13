@@ -985,12 +985,29 @@ En casa pongo las tres fotos juntas: Tomás en 1938, Julián en 1938 y los dos e
     ['Federico García Lorca', 'Dichter aus Granada, leitet die Theatergruppe La Barraca', 7],
     ['José Sanjurjo', 'General, „Marqués del Rif“', 8],
     ['Manuel Rojas', 'Hauptmann der Guardia de Asalto', 8],
-    ['Seisdedos', 'Spitzname von Francisco Cruz, Bauer in Casas Viejas', 8]],
+    ['Seisdedos', 'Spitzname von Francisco Cruz, Bauer in Casas Viejas', 8],
+    ['José María Gil-Robles', 'Führer der katholischen CEDA', 9],
+    ['Alejandro Lerroux', 'Chef der Radikalen Partei, Regierungschef', 9],
+    ['José Antonio Primo de Rivera', 'Sohn des Diktators, Gründer der Falange', 9],
+    ['Lluís Companys', 'Präsident der katalanischen Generalitat', 10],
+    ['Domingo Batet', 'General in Barcelona', 10],
+    ['Eduardo López Ochoa', 'republikanischer General', 10],
+    ['Juan Yagüe', 'Afrikanist, Offizier der Legion', 10],
+    ['Lisardo Doval', 'Kommandant der Guardia Civil', 10],
+    ['Manuel Goded', 'General, nach Baleares versetzt', 11],
+    ['Emilio Mola', 'General, Afrikanist, nach Pamplona versetzt', 11],
+    ['José Calvo Sotelo', 'monarchistischer Abgeordneter, früher Finanzminister', 11],
+    ['Niceto Alcalá-Zamora', 'Präsident der Republik bis 1936', 11],
+    ['Luis Bolín', 'Londoner Korrespondent der Zeitung ABC', 12],
+    ['Juan March', 'Unternehmer und Bankier aus Mallorca', 12],
+    ['José del Castillo', 'Leutnant der Guardia de Asalto', 12],
+    ['Fernando Condés', 'Hauptmann der Guardia Civil', 12]],
   words:[['derrota', 1], ['tropa', 1], ['posición', 2], ['retirada', 2], ['rendición', 2], ['prisionero', 2], ['expediente', 3],
     ['responsabilidad', 3], ['dictador', 4], ['sublevación', 5], ['concejal', 5], ['ayuntamiento', 5], ['jornalero', 6], ['latifundio', 6],
-    ['propietario', 6], ['diputado', 7], ['reforma', 7], ['expropiar', 8], ['indemnización', 8]],
+    ['propietario', 6], ['diputado', 7], ['reforma', 7], ['expropiar', 8], ['indemnización', 8], ['escaño', 9], ['huelga', 10], ['minero', 10], ['conspiración', 11],
+    ['alzamiento', 11], ['asesinato', 12]],
   books:[['Raíces', 6], ['La República', 6], ['La guerra', 10], ['Después', 7]],
-  more:{ title:'Las urnas', when:'1933', hook:'Por primera vez votan las mujeres, y el resultado sorprende incluso a quienes lo celebran.' },
+  more:{ title:'Dragon Rapide', when:'jul 1936', hook:'En Melilla, una tarde de julio, alguien se adelanta un día.' },
   parts:[
     { title:'El último parte', when:'1 abr 1939', date:'Burgos, 1 de abril de 1939',
       body:`Burgos, sábado 1 de abril de 1939, once y cuarto de la noche. Radio Nacional interrumpe su programa y un locutor, el actor Fernando Fernández de Córdoba, lee un texto muy breve. Lo ha firmado ese mismo día el general Francisco Franco.
@@ -1175,7 +1192,101 @@ En noviembre de 1933 habrá elecciones. Por primera vez votarán las mujeres.`,
       src:['El Debate, 10.8.2024, „La Sanjurjada, el primer intento de golpe de Estado contra la II República“ (Ablauf, Festnahmen, Flucht, Folgen: Statut und Agrarreform); UC3M, Kurs Geschichte Spaniens, „Sanjurjada“ (Kriegsrecht, Todesurteil umgewandelt); Wikipedia (englisch), „José Sanjurjo“ (Marqués del Rif)',
         'Ministerio de Agricultura, Bibliothek (Gesetz vom 15.9.1932, entschädigungslose Enteignung der Grandeza)',
         'Público, „La matanza de Casas Viejas“ (Ramón J. Sender: 19 Männer, zwei Frauen, ein Kind, drei Guardias); El Debate, 10.1.2023 (Sergeant und Guardia am Posten, Befehl der Regierung, Rojas); Público, „Masacre de Casas Viejas“ (acht Tote in der Hütte)',
-        'Enciclopèdia Catalana, „fets de Casas Viejas“ (Rojas verurteilt); Moncloa.com, 25.8.2025 (ein Dutzend Gefangene erschossen)'] }
+        'Enciclopèdia Catalana, „fets de Casas Viejas“ (Rojas verurteilt); Moncloa.com, 25.8.2025 (ein Dutzend Gefangene erschossen)'] },
+    { title:'Las urnas', when:'nov 1933', date:'Madrid, noviembre de 1933',
+      hook:'Por primera vez votan las mujeres, y el resultado sorprende incluso a quienes lo celebran.',
+      recap:['El general Sanjurjo fracasa en su golpe de 1932, y en Casas Viejas los guardias de asalto fusilan a campesinos desarmados. El escándalo hunde la confianza en el Gobierno de Azaña.',
+        'General Sanjurjo scheitert 1932 mit seinem Putsch, und in Casas Viejas erschießen Sturmgardisten wehrlose Bauern. Der Skandal zerstört das Vertrauen in Azañas Regierung.'],
+      body:`El 19 de noviembre de 1933, casi siete millones de mujeres pueden votar por primera vez en unas elecciones generales. El resultado es un vuelco. La CEDA, una coalición católica de derechas dirigida por José María Gil-Robles, consigue 115 diputados y se convierte en el partido más grande de las Cortes. Los radicales de Alejandro Lerroux, republicanos de centro, sacan 102. Los socialistas caen de 115 a 59.
+
+Muchos culparon enseguida a las mujeres, como había temido Victoria Kent. Los historiadores lo ven de otra manera. La izquierda se presentó dividida, republicanos por un lado y socialistas por otro, con una ley electoral que premiaba a las coaliciones. Los anarquistas pidieron no votar. Y dos años de gobierno habían desgastado a todos. Un detalle irónico: ni Campoamor ni Kent consiguen escaño.
+
+Los historiadores discuten si la CEDA era fascista. Lo que está claro es que Gil-Robles nunca había declarado su lealtad a la República. Su plan lo explica en público: primero apoyar al Gobierno, después entrar en él y al final presidirlo para cambiar la Constitución. Sus juventudes hablan cada vez con más dureza. A su derecha, monárquicos y carlistas van más lejos: piden dinero y armas a la Italia de Mussolini.
+
+Pocas semanas antes de las elecciones, en el Teatro de la Comedia de Madrid, un abogado de treinta años había fundado un partido nuevo. Se llama José Antonio Primo de Rivera y es el hijo mayor del dictador. Su partido, Falange Española, quiere un Estado autoritario y jerárquico, y en el discurso de fundación defiende «la dialéctica de los puños y de las pistolas» cuando se ofende a la Patria. En noviembre sale elegido diputado por Cádiz.
+
+Lerroux gobierna con los votos de la CEDA. Muchas reformas se frenan o se deshacen, y en abril de 1934 una amnistía saca de la cárcel a Sanjurjo, que se instala en Estoril, en Portugal.
+
+En la izquierda crece el miedo, y no solo por lo que pasa en España. En Alemania gobierna Hitler desde enero de 1933. En febrero de 1934, en Austria, el canciller católico Engelbert Dollfuss aplasta a los socialistas con el ejército y prohíbe los partidos. Muchos socialistas españoles miran a Gil-Robles y ven a un Dollfuss. Largo Caballero, el antiguo colaborador del dictador, habla ahora abiertamente de revolución.`,
+      q:[['Was sehen Historiker als Hauptgrund für die Niederlage der Linken?', ['Ihre Spaltung bei einem Wahlrecht für Bündnisse', 'Die Stimmen der Frauen, die dem Pfarrer folgten', 'Einen Wahlbetrug der Regierung in den Provinzen'], 'La izquierda se presentó dividida', '¿Qué ven los historiadores como causa principal de la derrota de la izquierda?', ['La división, con una ley que premiaba coaliciones', 'El voto de las mujeres a favor de la Iglesia', 'Un fraude electoral del Gobierno en provincias']],
+         ['Was machte Gil-Robles für Republikaner verdächtig?', ['Er bekannte sich nie zur Republik', 'Er wollte den König zurückholen', 'Er hatte die Falange gegründet'], 'Gil-Robles nunca había declarado su lealtad a la República', '¿Qué hacía sospechoso a Gil-Robles para los republicanos?', ['Nunca se declaró leal a la República', 'Quería traer de vuelta al rey', 'Había fundado la Falange']],
+         ['Wer war der Vater des Gründers der Falange?', ['Der General, der 1923 putschte', 'Der General, der Annual untersuchte', 'Der Hochkommissar in Marokko'], 'el capitán general de Cataluña, Miguel Primo de Rivera, da un golpe de Estado en Barcelona', '¿Quién era el padre del fundador de Falange?', ['El general que dio el golpe de 1923', 'El general que investigó Annual', 'El alto comisario en Marruecos']]],
+      keep:[['El resultado es un vuelco.', 'Das Ergebnis ist ein Umschwung.'], ['Los historiadores lo ven de otra manera.', 'Die Historiker sehen das anders.']],
+      src:['Wikipedia (englisch), „1933 Spanish general election“ (CEDA 115, Radikale 102, PSOE 59, Wahlrecht begünstigt Bündnisse); Muy Interesante, „Gil-Robles y la CEDA“ (6,8 Millionen Wählerinnen, kein Bekenntnis zur Republik, Plan in drei Schritten, Monarchisten und Karlisten bitten Italien um Geld und Waffen)',
+        'UC3M, Kurs Geschichte Spaniens, „Las elecciones de noviembre de 1933“ (Spaltung der Linken, Aufruf der CNT zur Enthaltung); Revista Historia Autónoma 11 (2017), zum Frauenwahlrecht 1933; Ana Pujol-Soliano, Historia Digital 2018 (Campoamor und Kent ohne Sitz)',
+        'Wikipedia (englisch), „José Antonio Primo de Rivera“ und „Falange Española“ (Gründung am 29.10.1933 im Teatro de la Comedia, Abgeordneter für Cádiz); Álvaro de Diego, Universität San Pablo-CEU (Satz aus der Gründungsrede)',
+        'Fernando del Rey, CEPC 2013 (Sanjurjo ab April 1934 in Estoril); Jot Down, „Asturias, octubre 1934“ (Dollfuss im Februar 1934); UC3M, „La Revolución de Octubre de 1934“ (Largo Caballero spricht von Revolution)'] },
+    { title:'Asturias', when:'oct 1934', date:'Asturias y Barcelona, octubre de 1934',
+      hook:'Tres ministros entran en el Gobierno, y en las minas de Asturias empieza una revolución.',
+      recap:['En 1933 gana la derecha católica de Gil-Robles, que no se declara republicana, y nace la Falange de José Antonio Primo de Rivera. En la izquierda crece el miedo a un fascismo español.',
+        'Ende 1933 gewinnt die katholische Rechte von Gil-Robles, die sich nicht zur Republik bekennt, und José Antonio Primo de Rivera gründet die Falange. Auf der Linken wächst die Angst vor einem spanischen Faschismus.'],
+      body:`El 4 de octubre de 1934, Gil-Robles da el segundo paso de su plan: tres ministros de la CEDA entran en el Gobierno de Lerroux. Es legal, porque la CEDA es el partido con más diputados. Pero para la izquierda es la antesala del fascismo. Esa misma noche, la UGT convoca una huelga general revolucionaria.
+
+En casi toda España, la huelga se apaga en pocos días. En Barcelona, el presidente de la Generalitat, Lluís Companys, proclama el 6 de octubre el «Estado Catalán de la República Federal Española». A medianoche, las tropas del general Domingo Batet rodean el palacio de la Generalitat, y Companys se rinde de madrugada. El Estado Catalán dura unas diez horas. Companys y su Gobierno acaban en la cárcel, y la autonomía catalana queda suspendida.
+
+En Asturias es otra cosa. Allí socialistas, anarquistas y comunistas se han unido, y los mineros saben usar la dinamita. En tres días controlan el centro de la región: las cuencas mineras, las fábricas de armas y buena parte de Oviedo. La revolución también tiene su violencia. Al final se cuentan 58 iglesias destruidas y 34 sacerdotes y religiosos asesinados, entre ellos los profesores de un colegio de Turón.
+
+En Madrid, el ministro de la Guerra recurre a un general en quien confía: Francisco Franco. Desde el ministerio, Franco dirige las operaciones a distancia. Su consejo es traer tropas de Marruecos, porque los reclutas jóvenes no podrán con los mineros. El presidente de la República, que desconfía de Franco, pone al frente sobre el terreno a un general republicano, Eduardo López Ochoa. Pero la fuerza de choque es la Legión y los Regulares marroquíes, con un viejo africanista, Juan Yagüe. Tropas coloniales luchan en la Península contra obreros españoles.
+
+El 19 de octubre, los últimos mineros se rinden. Mueren entre 1.400 y casi 2.000 personas, la gran mayoría del lado revolucionario. Después llega la represión: fusilamientos sin juicio, torturas en los cuarteles, de las que se hace tristemente famoso un comandante de la Guardia Civil, Lisardo Doval, y entre quince mil y treinta mil detenidos. Entre ellos, Largo Caballero.
+
+Octubre de 1934 dejó a España con dos relatos opuestos. Para la derecha, la izquierda había demostrado que no aceptaba perder unas elecciones. Para la izquierda, el Ejército de África había hecho en Asturias una guerra colonial contra los obreros. Los dos relatos tenían parte de verdad. Y casi todos los que dirigieron la represión volverán a aparecer en esta historia.`,
+      q:[['Was meint der Satz über die zwei Deutungen?', ['Jede Seite sah nur die Schuld der anderen', 'Die Historiker sind sich heute einig', 'Beide Seiten gaben eigene Fehler zu'], 'Octubre de 1934 dejó a España con dos relatos opuestos.', '¿Qué quiere decir lo de los dos relatos opuestos?', ['Que cada lado solo veía la culpa del otro', 'Que hoy los historiadores están de acuerdo', 'Que los dos lados reconocieron sus errores']],
+         ['Welche Rolle spielte Franco im Oktober 1934?', ['Er lenkte den Einsatz von Madrid aus', 'Er führte die Truppen in Oviedo selbst an', 'Er verhandelte mit den Bergleuten'], 'Franco dirige las operaciones a distancia', '¿Qué papel tuvo Franco en octubre de 1934?', ['Dirigió las operaciones desde Madrid', 'Mandó en persona las tropas en Oviedo', 'Negoció la rendición con los mineros']],
+         ['Welche Methode aus Marokko kehrt in Asturien wieder?', ['Gewalt gegen die Zivilbevölkerung', 'Die Landung von Truppen von See aus', 'Der Freikauf von Gefangenen gegen Geld'], 'la violencia contra la población civil se convirtió en un método', '¿Qué método aprendido en Marruecos reaparece en Asturias?', ['La violencia contra la población civil', 'El desembarco de tropas desde el mar', 'El pago de rescates por los prisioneros']]],
+      keep:[['En Asturias es otra cosa.', 'In Asturien ist es etwas anderes.'], ['Los dos relatos tenían parte de verdad.', 'Beide Deutungen waren zum Teil wahr.']],
+      src:['Wikipedia (englisch), „Revolution of 1934“ und „Asturian Revolution of 1934“ (Regierung vom 4.10. mit drei CEDA-Ministern, Generalstreik der UGT, in drei Tagen das Zentrum Asturiens, Franco als Berater des Kriegsministers, López Ochoa, Afrika-Heer, 1700 und 260 Tote, 15 000 bis 30 000 Gefangene)',
+        'Jorge Vilches, UCM, „Companys: el Estado catalán duró una noche“ (Kriegsrecht um 21 Uhr, Belagerung um Mitternacht); El Debate, 30.1.2022 (zehn Stunden); Diari de Tarragona, 6.10.2017 (Autonomie ausgesetzt)',
+        'John F. Coverdale, „La fundación del Opus Dei“, Kapitel „La revolución de 1934“ (58 Kirchen, 34 Priester und Ordensleute); Wikipedia (englisch), „Revolution of 1934“ (Angriff auf die Schule der Brüder in Turón); Jot Down, „Asturias, octubre 1934“ (rund 1400 Tote)',
+        'Liverpool University Press, „Unite, Proletarian Brothers!“ (Lisardo Doval und die Folter); El Salto, „Asturies 1934, el sangriento laboratorio de una guerra colonial“ (Afrikanisten in der Niederschlagung); Hispanopedia, „Revolución de 1934“ (Casanova und Ranzato zur Wirkung)'] },
+    { title:'Febrero', when:'feb–jun 1936', date:'Madrid, febrero a junio de 1936',
+      hook:'Unas elecciones muy reñidas, un país cada vez más dividido y unos generales que ya hacen planes.',
+      recap:['En octubre de 1934, la entrada de la CEDA en el Gobierno desata una huelga revolucionaria. En Asturias, los mineros resisten dos semanas, y Franco dirige desde Madrid una represión con tropas de África.',
+        'Im Oktober 1934 löst der Eintritt der CEDA in die Regierung einen revolutionären Streik aus. In Asturien halten die Bergleute zwei Wochen durch, und Franco lenkt von Madrid aus die Niederschlagung mit Truppen aus Afrika.'],
+      body:`El 8 de febrero de 1936, ocho días antes de las elecciones, varios militares se reúnen en un restaurante de Madrid. Hablan de lo que harán si gana la izquierda. Es un dato importante: la idea de un golpe no nace del resultado, sino que ya lo está esperando.
+
+El 16 de febrero, la izquierda se presenta unida en el Frente Popular: republicanos, socialistas y comunistas. Gana, y la ley electoral, que premia al vencedor, convierte una ventaja pequeña en votos en una mayoría amplia de escaños. Cuánto de esa mayoría salió limpio de las urnas es otra cuestión. En 2017, dos historiadores documentaron actas falsificadas en varias provincias y decisiones de las nuevas Cortes que quitaron escaños a la oposición. Según ellos, la votación fue en general limpia y el recuento no. Sus críticos creen que exageran. Los propios autores insisten en que nada de eso justifica un golpe.
+
+Al día siguiente de las elecciones, el general Franco, jefe del Estado Mayor, intenta que el Gobierno declare el estado de guerra. No lo consigue. Azaña vuelve a presidir el Gobierno, y una amnistía saca de la cárcel a Companys y a miles de presos de octubre de 1934.
+
+El nuevo Gobierno aleja de Madrid a los generales sospechosos: Franco a Canarias, Manuel Goded a Baleares y Emilio Mola a Pamplona. El 8 de marzo, antes de partir, varios de ellos se reúnen en una casa de Madrid y acuerdan preparar un alzamiento. Mola, otro africanista, se convierte en el «Director» de la conspiración. Su primera instrucción secreta, del 25 de mayo, advierte que «la acción ha de ser en extremo violenta».
+
+Mientras tanto, el país se calienta. Hay huelgas, ocupaciones de fincas y de ayuntamientos, iglesias quemadas y atentados de pistoleros de uno y otro lado. Tras un ataque falangista contra el socialista Luis Jiménez de Asúa, el Gobierno ilegaliza la Falange y encarcela a José Antonio Primo de Rivera. Entre febrero y julio, la violencia política causa entre 384 y unos 480 muertos, según los recuentos más recientes. En abril, las Cortes destituyen al presidente de la República, Niceto Alcalá-Zamora, y en mayo Azaña ocupa su puesto.
+
+En las Cortes, la voz más dura de la derecha ya no es Gil-Robles, sino un monárquico que fue ministro de Hacienda de Primo de Rivera: José Calvo Sotelo. Ha rechazado la República desde el primer día, y cada vez que denuncia el desorden, la izquierda le acusa de llamar a los cuarteles.`,
+      q:[['Was zeigt das Treffen vom 8. Februar?', ['Der Gedanke an einen Putsch war älter als die Wahl', 'Die Generäle wollten die Wahl verschieben', 'Die Rechte rechnete fest mit dem Sieg'], 'la idea de un golpe no nace del resultado', '¿Qué muestra la reunión del 8 de febrero?', ['Que la idea del golpe era anterior al resultado', 'Que los generales querían aplazar las elecciones', 'Que la derecha daba por segura su victoria']],
+         ['Was behaupten die Autoren der Studie von 2017?', ['Gewählt wurde sauber, gezählt nicht', 'Eigentlich hatte die Rechte gewonnen', 'Ein Putsch war damit gerechtfertigt'], 'la votación fue en general limpia y el recuento no', '¿Qué sostienen los autores del estudio de 2017?', ['Que se votó limpio, pero se contó mal', 'Que en realidad había ganado la derecha', 'Que eso justificaba un golpe']],
+         ['Was hatte Franco 1934 für die Regierung getan?', ['Er lenkte die Niederschlagung in Asturien', 'Er öffnete die Militärakademie in Saragossa wieder', 'Er nahm General Sanjurjo in Huelva fest'], 'Franco dirige las operaciones a distancia', '¿Qué había hecho Franco para el Gobierno en 1934?', ['Dirigir la represión de Asturias', 'Reabrir la Academia de Zaragoza', 'Detener a Sanjurjo en Huelva']]],
+      keep:[['No lo consigue.', 'Es gelingt ihm nicht.'], ['Mientras tanto, el país se calienta.', 'Unterdessen heizt sich das Land auf.']],
+      src:['Dialnet, Aufsatz zur Militärverschwörung von 1936 (Treffen im Restaurant Cuevas am 8.2.1936); core.ac.uk, „Navarra y País Vasco, 1936: conspiración contra la República“ (Treffen am 8.3. bei José Delgado, Franco reist am Tag darauf ab); El Debate, 18.7.2024 (Versetzungen von Franco, Goded und Mola)',
+        'Vozpópuli, 16.2.2026, und Diario de Avisos, 2017, zu Manuel Álvarez Tardío und Roberto Villa García, „1936. Fraude y violencia en las elecciones del Frente Popular“ (2017); Historia Contemporánea 58 (2018), „Revisando el revisionismo“ (Kritik); Arbor, Dezember 2017 (keine Rechtfertigung des Putsches)',
+        'UC3M, Kurs Geschichte Spaniens, „Conspiración antirrepublicana“ (Franco und Goded drängen die Regierung, Mola als „Director“); VSCW, „General Mola’s Secret Instructions“; Xunta de Galicia, Unterrichtsmaterial (Wortlaut der Anweisung)',
+        'Araucaria 56 (2024), „Fuego cruzado: la primavera de 1936“ (384 Tote nach González Calleja, andere Zählungen gut ein Viertel mehr); Julián Casanova, „The Spanish Republic and Civil War“, Zeittafel (Amnestie, Anschlag auf Jiménez de Asúa, Verbot der Falange); Wikipedia (englisch), „Assassination of José Calvo Sotelo“'] },
+    { title:'Julio', when:'11–16 jul 1936', date:'Londres y Madrid, julio de 1936',
+      hook:'Un avión despega de Londres con turistas que no lo son, y en Madrid una noche de venganza lo cambia todo.',
+      recap:['El Frente Popular gana las elecciones de febrero de 1936, con un recuento que todavía se discute. Los generales alejados de Madrid preparan un golpe, la violencia política crece y Calvo Sotelo se convierte en la voz más dura de la derecha.',
+        'Die Volksfront gewinnt die Wahl vom Februar 1936, mit einer Auszählung, über die noch heute gestritten wird. Die aus Madrid versetzten Generäle bereiten einen Putsch vor, die politische Gewalt wächst, und Calvo Sotelo wird zur härtesten Stimme der Rechten.'],
+      body:`Londres, sábado 11 de julio de 1936. En el aeródromo de Croydon despega un pequeño avión de pasajeros, un De Havilland Dragon Rapide. Oficialmente lleva a tres turistas británicos que van de caza. Quien ha organizado el viaje es Luis Bolín, corresponsal en Londres del diario monárquico ABC. Y quien lo paga es Juan March.
+
+Merece la pena detenerse en él. Juan March empezó en Mallorca con el contrabando de tabaco y llegó a ser el hombre más rico de España. Durante la monarquía consiguió el monopolio del tabaco en Marruecos, y la República lo acusó de haberlo obtenido con sobornos. Pasó diecisiete meses en la cárcel de Alcalá de Henares esperando juicio, y en noviembre de 1933 desapareció con ayuda de un carcelero y cruzó a Gibraltar. Ahora paga un avión que debe recoger en Canarias a un general.
+
+Mientras el avión vuela hacia el sur, Madrid vive su peor semana. El domingo 12 de julio, por la noche, unos pistoleros de extrema derecha asesinan en la calle al teniente José del Castillo, un oficial de la Guardia de Asalto que entrenaba a las milicias socialistas. Sus compañeros quieren venganza.
+
+Pocas horas después, a las tres de la madrugada, una camioneta de la Guardia de Asalto se detiene ante la casa de José Calvo Sotelo. La manda un capitán de la Guardia Civil cercano a los socialistas, Fernando Condés. Calvo Sotelo alega su inmunidad de diputado, pero acepta acompañarlos. En la camioneta, un militante socialista, Luis Cuenca, escolta de Indalecio Prieto, le dispara dos tiros en la nuca. Dejan el cuerpo en el cementerio.
+
+Es un crimen sin precedentes: entre los asesinos había agentes del Estado, y la víctima era el jefe de la oposición monárquica. La reacción del Gobierno es lenta. Para muchos conservadores que no querían un golpe, es la prueba de que el Estado ya no los protege.
+
+Durante cuarenta años, la dictadura contó que este crimen provocó el alzamiento. Las fechas dicen otra cosa. El avión de Croydon había despegado dos días antes, Mola llevaba meses preparando el golpe y los monárquicos estaban en contacto con la Italia fascista desde mucho antes. El asesinato no causó la sublevación. Le dio una justificación y ayudó a decidirse a algunos que todavía dudaban.
+
+El 14 de julio, el Dragon Rapide aterriza en Gran Canaria. El general que debe recoger es el comandante militar de las islas.`,
+      q:[['Warum widerlegt das Flugzeug die alte Erklärung des Putsches?', ['Es startete schon vor dem Mord', 'Es gehörte der Regierung in Madrid', 'Es sollte Calvo Sotelo außer Landes bringen'], 'El avión de Croydon había despegado dos días antes', '¿Por qué el avión desmiente la vieja explicación del golpe?', ['Despegó antes del asesinato', 'Era del Gobierno de Madrid', 'Debía sacar del país a Calvo Sotelo']],
+         ['Was machte den Mord an Calvo Sotelo beispiellos?', ['Unter den Tätern waren Beamte des Staates', 'Er war damals Chef der Regierung in Madrid', 'Er wurde mitten im Parlament erschossen'], 'entre los asesinos había agentes del Estado', '¿Qué hizo del asesinato de Calvo Sotelo algo sin precedentes?', ['Entre los asesinos había agentes del Estado', 'Era en ese momento el jefe del Gobierno', 'Lo mataron en plena sesión de las Cortes']],
+         ['Unter wem war Calvo Sotelo Minister gewesen?', ['Unter dem Diktator Primo de Rivera', 'Unter Lerroux in der Republik', 'Unter Azaña nach 1931'], 'un monárquico que fue ministro de Hacienda de Primo de Rivera', '¿Con quién había sido ministro Calvo Sotelo?', ['Con el dictador Primo de Rivera', 'Con Lerroux, ya en la República', 'Con Azaña después de 1931']]],
+      keep:[['Merece la pena detenerse en él.', 'Es lohnt sich, bei ihm innezuhalten.'], ['Las fechas dicen otra cosa.', 'Die Daten sagen etwas anderes.']],
+      src:['Asociación de Amigos del Museo del Aire, „El histórico vuelo del Dragon Rapide“ (Start in Croydon am 11.7., Landung in Gando am 14.7., Juan March zahlt, Bolín); Paul Preston, „Franco“ (angebliche Jagdreise der drei Passagiere); VSCW, „Dragon Rapide airplane“ (das Flugzeug startete zwei Tage vor dem Mord)',
+        'Biografías y Vidas, „Juan March“ (Tabakmonopol in Marokko, Schmuggel); Papers Past: Star (Christchurch), 4.11.1933, und Hawera Star, 6.11.1933 (18 Monate Haft in Alcalá, Vorwurf der Bestechung, Flucht nach Gibraltar); Evening Star, 16.5.1934 („Spain’s richest man“); Time, 1933 (Hilfe eines Wärters)',
+        'Wikipedia (englisch), „José Castillo (police officer)“ und „Assassination of José Calvo Sotelo“; Dialnet, Aufsatz nach Ian Gibson und Hugh Thomas (Condés, Cuenca, zwei Schüsse, 3 Uhr früh); El Debate, 11.7.2024 (Cuenca, Pontejos)',
+        'eldiario.es, zu Ángel Viñas (frühe Kontakte der Monarchisten mit Italien, Mola als „Director“)'] }
   ] }
 ]
 };

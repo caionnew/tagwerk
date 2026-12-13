@@ -203,7 +203,7 @@ Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A,
 Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
 Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
 
-**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0, 9 bis 12 in 24.149.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
 Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
 der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
 das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
@@ -211,9 +211,9 @@ das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia di
   Putsch vor der Debatte), 4 El dictador (1923–30), 5 Catorce de abril (Jaca, Wahlen, Eibar, Machado in Segovia), 6 La tierra
   (Latifundien, Tagelöhner, die ersten Dekrete).
 - *Libro II, La República:* 7 Reformas (Frauenwahlrecht, Kirche, Heer, La Barraca), 8 Sanjurjo y Casas Viejas (1932–33), 9 Las urnas
-  (1933, als `more` angekündigt), 10 Asturias (1934), 11 Febrero (1936),
-  12 Calvo Sotelo (der Putsch war schon geplant).
-- *Libro III, La guerra:* 13 Dragon Rapide, 14 Puente aéreo (Bayreuth, Nichteinmischung), 15 Terror (Badajoz, Paracuellos, Lorca),
+  (1933, Falange, Dollfuss als Schreckbild), 10 Asturias (1934), 11 Febrero (1936, Streit um die Auszählung, Mola),
+  12 Julio (Juan March, Castillo, Calvo Sotelo; das Flugzeug war schon gestartet).
+- *Libro III, La guerra:* 13 Dragon Rapide (als `more` angekündigt), 14 Puente aéreo (Bayreuth, Nichteinmischung), 15 Terror (Badajoz, Paracuellos, Lorca),
   16 El oro, 17 Madrid, 18 Gernika, 19 Mayo de 1937 (Barcelona, Nin, Orwell), 20 Ebro y Múnich, 21 La Retirada (Machado),
   22 Casado y el Stanbrook.
 - *Libro IV, Después:* 23 Represión, 24 Mauthausen (Rotspanier, Francisco Boix), 25 Exilio (México, niños de Rusia), 26 Cuelgamuros,

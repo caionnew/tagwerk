@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.149.0
+**„La guerra larga“: vier neue Teile, Buch II ist fertig.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 9 bis 12:** je 380 bis 410 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo die Forschung streitet, steht beides mit Namen da und was unstrittig ist.
+- **Wörterbuch:** 142 neue Einträge, 23 neue Verben.
+- Doku: REIHEN.md, IDEEN.md.
+
 ## 24.148.0
 **„La guerra larga“: drei neue Teile (Buch I fertig, Buch II begonnen), schwerere Fragen und eine Übersicht, die für lange Reihen taugt.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 6 bis 8:** je 360 bis 410 Wörter, Quellen je Teil, 80 neue Wörterbucheinträge, 20 neue Verben.

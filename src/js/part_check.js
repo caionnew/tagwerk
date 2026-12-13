@@ -24,6 +24,16 @@ const NUM_EQUIV = {
   sv:{ noll:0, två:2, tre:3, fyra:4, fem:5, sex:6, sju:7, åtta:8, nio:9, tio:10, elva:11, tolv:12, tretton:13, fjorton:14, femton:15, sexton:16, sjutton:17, arton:18, nitton:19, tjugo:20 },
   es:{ cero:0, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12, trece:13, catorce:14, quince:15, dieciséis:16, diecisiete:17, dieciocho:18, diecinueve:19, veinte:20 }
 };
+// Seit 24.144.2 auch die Zehner, im Schwedischen jede Zahl bis 99 (ein Wort: tjugoett, fyrtiofem), im Spanischen 21 bis 29
+// (veintiuno, ein Wort; treinta y cinco bleibt drei Wörter), dazu hundra/tusen, cien/mil. Bis dahin galt „i 40 år“ nicht für
+// „i fyrtio år“ (Vorab-Prüfung vom 13.12.). Ett, en, uno, una bleiben Wörter: Sie sind meist Artikel.
+(() => {
+  const T = { tjugo:20, trettio:30, fyrtio:40, femtio:50, sextio:60, sjuttio:70, åttio:80, nittio:90 }, U = { ett:1, en:1, två:2, tre:3, fyra:4, fem:5, sex:6, sju:7, åtta:8, nio:9 };
+  Object.entries(T).forEach(([t, v]) => { NUM_EQUIV.sv[t] = v; Object.entries(U).forEach(([u, w]) => { NUM_EQUIV.sv[t + u] = v + w; }); });
+  Object.assign(NUM_EQUIV.sv, { hundra:100, tusen:1000 });
+  Object.assign(NUM_EQUIV.es, { veintiuno:21, veintiún:21, veintiuna:21, veintidós:22, veintitrés:23, veinticuatro:24, veinticinco:25, veintiséis:26, veintisiete:27, veintiocho:28, veintinueve:29,
+    treinta:30, cuarenta:40, cincuenta:50, sesenta:60, setenta:70, ochenta:80, noventa:90, cien:100, mil:1000 });
+})();
 // Mutter und Vater: mor und mamma, far und pappa, madre und mamá, padre und papá gelten gleich (padres bleibt Eltern).
 const KIN_EQUIV = { sv:{ mor:'mamma', mors:'mammas', far:'pappa', fars:'pappas' }, es:{ madre:'mamá', padre:'papá' } };
 // spazieren gehen: ta oder gå en promenad (auch på promenad) gilt wie promenera, in jeder Zeit. Dazwischen höchstens zwei Wörter
@@ -244,7 +254,8 @@ function svHaDrop(ans){
   const w = ans.split(' '), out = [], bare = t => wordCore(t.toLowerCase());
   for (let i = 1; i < w.length - 1; i++) {
     const sup = bare(w[i + 1]);
-    if (!/^(har|hade)$/i.test(w[i]) || !(HA_SUPINE.has(sup) || /\(Supinum/.test((lookupWord('sv', sup) || {}).de || ''))) continue;
+    // Supinum laut Wörterbuch, auch im Passiv („(Passiv, Supinum)“: att avtalet aldrig godkänts; bis 24.144.1 nur „(Supinum“)
+    if (!/^(har|hade)$/i.test(w[i]) || !(HA_SUPINE.has(sup) || /\((?:[^()]*, )?Supinum/.test((lookupWord('sv', sup) || {}).de || ''))) continue;
     // Nebensatz: ein einleitendes Wort davor ohne Satzgrenze dazwischen. Fragewörter am Satzanfang leiten einen Hauptsatz ein (Vad har hänt?).
     for (let j = i - 1; j >= 0; j--) {
       const t = bare(w[j]);

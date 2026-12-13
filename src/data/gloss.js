@@ -4526,6 +4526,38 @@ förlaget|förlag|der Verlag
 flöda||fließen, strömen; flöda över = überlaufen
 biosalong||Kinosaal (en-Wort)
 biosalongen|biosalong|der Kinosaal
+söndagarna|söndag|die Sonntage; på söndagarna = sonntags
+invånarna|invånare|die Einwohner
+fågels|fågel|des Vogels (Genitiv)
+verkställande||ausführend; verkställande direktör (vd) = Geschäftsführer
+betydlig||bedeutend, erheblich
+betydligt|betydlig|bedeutend, deutlich (vor Komparativ: betydligt dyrare = deutlich teurer)
+verk||Werk (ett-Wort); i själva verket = in Wirklichkeit, tatsächlich
+verket|verk|das Werk; i själva verket = in Wirklichkeit, tatsächlich
+härlig||herrlich, wunderbar
+härligt|härlig|herrlich, schön; det var härligt att höra = es war schön zu hören
+slutligen||schließlich, endlich
+befinna||befinden; befinna sig = sich befinden
+befann|befinna|befand (Präteritum); befann sig = befand sich
+utvandra||auswandern
+stöp||gå i stöpet = scheitern, ins Wasser fallen
+stöpet|stöp|gå i stöpet = scheitern, ins Wasser fallen
+slutsatsen|slutsats|die Schlussfolgerung; dra slutsatsen = den Schluss ziehen; komma till slutsatsen = zu dem Schluss kommen
+enas||sich einigen
+enats|enas|sich geeinigt (Supinum)
+överenskommelse||Vereinbarung, Einigung (en-Wort); nå en överenskommelse = sich einigen
+återkomma||zurückkommen; sich wieder melden
+återkommer|återkomma|meldet sich wieder, kommt zurück (Präsens)
+planet|plan|das Flugzeug (ett plan); auch: die Ebene
+ungdomarna|ungdom|die Jugendlichen
+kant||Rand, Kante (en-Wort)
+kanten|kant|der Rand, die Kante; vid kanten av skogen = am Waldrand
+stapel||Stapel (en-Wort); gå av stapeln = stattfinden, über die Bühne gehen
+stapeln|stapel|der Stapel; gå av stapeln = stattfinden, über die Bühne gehen
+klok||klug; inte riktigt klok = nicht ganz bei Trost
+andras|annan|anderer (Genitiv); andras saker = die Angelegenheiten anderer
+bilverkstad||Autowerkstatt (en-Wort)
+bilverkstaden|bilverkstad|die Autowerkstatt
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8584,6 +8616,37 @@ bilbaíno||Bilbaíner, aus Bilbao
 acerca||acerca de = über, bezüglich
 marítimo||See-, Meeres-; paseo marítimo = Strandpromenade
 andar||gehen, laufen; andar por las ramas = um den heißen Brei herumreden
+repleto||voll, überfüllt
+repletas|repleto|voll, überfüllt
+telefonear||anrufen, telefonieren
+telefoneado|telefonear|angerufen (Partizip)
+náusea||Übelkeit; tener náuseas = Übelkeit haben
+náuseas|náusea|Übelkeit; tengo náuseas = mir ist übel
+disparar||schießen; dispararse = in die Höhe schnellen (Preise)
+disparado|disparar|geschossen; los precios se han disparado = die Preise sind in die Höhe geschnellt
+inaugurar||eröffnen, einweihen
+inauguraron|inaugurar|eröffneten, weihten ein (Indefinido)
+ex||ehemalig, Ex-; ex compañera = ehemalige Mitschülerin
+sede||Sitz; Austragungsort
+clientela||Kundschaft
+asombrosamente||erstaunlich (Adverb)
+increíblemente||unglaublich (Adverb)
+favorecer||begünstigen; gut stehen (Kleidung, Farben)
+favorecen|favorecer|stehen gut, begünstigen (Präsens); no te favorecen = stehen dir nicht
+habituarse||sich gewöhnen
+habitúas|habituarse|gewöhnst dich (Präsens, mit te)
+habituado|habituarse|gewöhnt (Partizip); me he habituado = ich habe mich gewöhnt
+enriquecerse||reich werden
+enriqueció|enriquecerse|wurde reich (Indefinido, mit se)
+inscripción||Anmeldung, Einschreibung; inscripción previa = Voranmeldung
+previo||vorherig, Vor-
+previa|previo|vorherig, Vor-
+emprender||unternehmen, in Angriff nehmen
+emprendió|emprender|unternahm, nahm in Angriff (Indefinido)
+aprieto||Klemme, Notlage; estar en un aprieto = in der Klemme stecken
+helar||gefrieren; está helando = es friert
+helando|helar|gefrierend; está helando = es friert, es ist eiskalt
+glacial||eisig
 `
 };
 

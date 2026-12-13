@@ -164,7 +164,9 @@ const SCENES = [
   ['behalten', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   // 24.141.0: mit Übungsform und „erwartet“, eine Woche angetippt, über 30 Wochen zum Wischen
   // 24.144.0: drei Jahre Nutzung, Lernzeit je Monat (ein Monat angetippt), Jahr für Jahr als Tabelle, Kalender seit Beginn (24.143.0)
-  ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'), click('[data-a=mopick] >> nth=-2'), toHead('Lernzeit')]],
+  ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'),
+    // Antippen ohne Scrollen durch Playwright: sonst stand je nach Lauf eine Spalte weiter links am Rand
+    p => p.evaluate(() => { const b = document.querySelectorAll('[data-a=mopick]'); b[b.length - 2].click(); }), toHead('Lernzeit')]],
   ['jahr-fuer-jahr', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Jahr für Jahr')]],
   ['kalender-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')]],
   ['behalten-neu', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],

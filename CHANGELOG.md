@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.144.2
+**Vorab-Prüfung für die nächsten 50 neuen Sätze je Sprache: 224 Alternativen neu, zwei allgemeine Lücken in der Prüfung geschlossen (Zahlen über 20, „hade“ vor einem Supinum im Passiv).**
+- **Verfahren wie bisher:** je Satz drei bis sechs Übersetzungen nur aus dem Deutschen, wie man sie auf B1/B2 schreibt, mit derselben Prüfung wie beim Üben gewertet. Die Sätze in der Reihenfolge, in der die Leiter sie bringt, nachgestellt ohne Backup.
+- **Schwedisch:** 50 Sätze, 248 Fassungen, 121 galten als falsch. 3 decken jetzt die Regeln (unten), 112 sind richtig und jetzt Alternativen, 6 nicht aufgenommen (sedan fyrtio år, sedan flera år, har slagit … i söndags und andere). Auffällig: Alle fünf Fassungen mit „frågade“ für „fragte“ galten als falsch, der Satz hatte nur „undrade“.
+- **Spanisch:** 50 Sätze, 244 Fassungen, 120 galten als falsch, 112 richtig und jetzt Alternativen, 8 nicht aufgenommen (Nos hemos casado hace dos años, lo hice para ti, Se volvió rico und andere).
+- **Zahlen über 20:** Als Ziffer oder Wort galten nur Zahlen bis 20 gleich. Jetzt auch die Zehner, im Schwedischen jede Zahl bis 99 (tjugoett, fyrtiofem), im Spanischen 21 bis 29 (veinticinco), dazu hundra/tusen und cien/mil. „Mina föräldrar har varit gifta i 40 år“ galt bisher als falsch. Treinta y cinco bleibt drei Wörter und gilt nicht für 35; ett, en, uno, una bleiben Artikel.
+- **„hade“ im Nebensatz:** darf fehlen, wie bisher vor einem aktiven Supinum (att han aldrig läst), jetzt auch vor einem Supinum im Passiv (att avtalet aldrig godkänts). Das Wörterbuch schreibt dort „(Passiv, Supinum)“, die Prüfung suchte nur „(Supinum“.
+- **Erzeugte Fassungen** gelesen (rund 290 neue), 5 mit „nicht:“ ausgeschlossen: „fuera“ (draußen) wurde wie der Subjuntivo zu „fuese“.
+- **Wörterbuch:** 63 neue Einträge (befinna, gå i stöpet, gå av stapeln, inte riktigt klok, i själva verket; telefonear, dispararse, aprieto, habituarse …). Verbformen: helar mit Stammwechsel (hiela), habituar mit Akzent (habitúo).
+- **Tests:** Einheitstests für Zahlen über 20 (auch: andere Zahl bleibt falsch, en bleibt Artikel) und „hade“ vor dem Passiv (im Hauptsatz bleibt es Pflicht).
+- Doku: BEFUNDE.md, IDEEN.md.
+
 ## 24.144.1
 **IDEEN.md geteilt: Fahrplan und Lohnendes bleiben dort, Befunde, Zurückgestelltes, Reihen und Lesetext-Themen stehen jetzt in eigenen Dateien.**
 - **Warum:** IDEEN.md war auf 92 KB gewachsen (am 28.11. bei 45 KB schon als B bewertet) und wird vor jeder Arbeit gelesen. Gut die Hälfte waren Zahlen abgeschlossener Analysen und geprüfte, nicht gewählte Varianten.

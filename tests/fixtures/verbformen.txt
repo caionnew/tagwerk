@@ -20,6 +20,7 @@ sv be (unregelmäßig): ber, bad, bett
 sv bedriva (unregelmäßig): bedriver, bedrev, bedrivit; bedriven, bedrivet, bedrivna; bedrivs, bedrevs
 sv bedöma (Gruppe 2): bedömer, bedömde, bedömt; bedömd, bedömt, bedömda; bedöms, bedömdes
 sv befara (Gruppe 1): befarar, befarade, befarat; befarad, befarat, befarade; befaras, befarades
+sv befinna (unregelmäßig): befinner, befann, befunnit; befunnen, befunnet, befunna; befinns, befanns
 sv befordra (Gruppe 1): befordrar, befordrade, befordrat; befordrad, befordrat, befordrade; befordras, befordrades
 sv begrava (Gruppe 2): begraver, begravde, begravt; begravd, begravt, begravda; begravs, begravdes
 sv begripa (unregelmäßig): begriper, begrep, begripit; begripen, begripet, begripna; begrips, begreps
@@ -415,6 +416,7 @@ sv utgöra (unregelmäßig): utgör, utgjorde, utgjort; utgjord, utgjort, utgjor
 sv utlysa (Gruppe 2): utlyser, utlyste, utlyst; utlyst, utlyst, utlysta; utlyses, utlystes
 sv utnyttja (Gruppe 1): utnyttjar, utnyttjade, utnyttjat; utnyttjad, utnyttjat, utnyttjade; utnyttjas, utnyttjades
 sv utsätta (unregelmäßig): utsätter, utsatte, utsatt; utsatt, utsatt, utsatta; utsätts, utsattes
+sv utvandra (Gruppe 1): utvandrar, utvandrade, utvandrat; utvandrad, utvandrat, utvandrade; utvandras, utvandrades
 sv utveckla (Gruppe 1): utvecklar, utvecklade, utvecklat; utvecklad, utvecklat, utvecklade; utvecklas, utvecklades
 sv vakna (Gruppe 1): vaknar, vaknade, vaknat
 sv vandra (Gruppe 1): vandrar, vandrade, vandrat
@@ -443,6 +445,7 @@ sv växa (unregelmäßig): växer, växte, vuxit/växt
 sv åka (Gruppe 2): åker, åkte, åkt; åkt, åkt, åkta; åks, åktes
 sv ångra (Gruppe 1): ångrar, ångrade, ångrat; ångrad, ångrat, ångrade; ångras, ångrades
 sv åtala (Gruppe 1): åtalar, åtalade, åtalat; åtalad, åtalat, åtalade; åtalas, åtalades
+sv återkomma (unregelmäßig): återkommer, återkom, återkommit
 sv återuppbygga (Gruppe 2): återuppbygger, återuppbyggde, återuppbyggt; återuppbyggd, återuppbyggt, återuppbyggda; återuppbyggs, återuppbyggdes
 sv äga (Gruppe 2): äger, ägde, ägt; ägd, ägt, ägda; ägs, ägdes
 sv älska (Gruppe 1): älskar, älskade, älskat; älskad, älskat, älskade; älskas, älskades
@@ -633,6 +636,7 @@ es dimitir: dimito dimite dimitimos, dimití dimitió dimitieron, dimita dimitam
 es dirigir: dirijo dirige dirigimos, dirigí dirigió dirigieron, dirija dirijamos, dirigiré, dirigiera, dirigido, dirigiendo, dirige dirigid
 es discutir: discuto discute discutimos, discutí discutió discutieron, discuta discutamos, discutiré, discutiera, discutido, discutiendo, discute discutid
 es diseñar: diseño diseña diseñamos, diseñé diseñó diseñaron, diseñe diseñemos, diseñaré, diseñara, diseñado, diseñando, diseña diseñad
+es disparar: disparo dispara disparamos, disparé disparó dispararon, dispare disparemos, dispararé, disparara, disparado, disparando, dispara disparad
 es dividir: divido divide dividimos, dividí dividió dividieron, divida dividamos, dividiré, dividiera, dividido, dividiendo, divide dividid
 es dominar: domino domina dominamos, dominé dominó dominaron, domine dominemos, dominaré, dominara, dominado, dominando, domina dominad
 es dormir: duermo duerme dormimos, dormí durmió durmieron, duerma durmamos, dormiré, durmiera, dormido, durmiendo, duerme dormid
@@ -648,6 +652,7 @@ es empatar: empato empata empatamos, empaté empató empataron, empate empatemos
 es empeorar: empeoro empeora empeoramos, empeoré empeoró empeoraron, empeore empeoremos, empeoraré, empeorara, empeorado, empeorando, empeora empeorad
 es empezar: empiezo empieza empezamos, empecé empezó empezaron, empiece empecemos, empezaré, empezara, empezado, empezando, empieza empezad
 es emplear: empleo emplea empleamos, empleé empleó emplearon, emplee empleemos, emplearé, empleara, empleado, empleando, emplea emplead
+es emprender: emprendo emprende emprendemos, emprendí emprendió emprendieron, emprenda emprendamos, emprenderé, emprendiera, emprendido, emprendiendo, emprende emprended
 es encargar: encargo encarga encargamos, encargué encargó encargaron, encargue encarguemos, encargaré, encargara, encargado, encargando, encarga encargad
 es encender: enciendo enciende encendemos, encendí encendió encendieron, encienda encendamos, encenderé, encendiera, encendido, encendiendo, enciende encended
 es encontrar: encuentro encuentra encontramos, encontré encontró encontraron, encuentre encontremos, encontraré, encontrara, encontrado, encontrando, encuentra encontrad
@@ -656,6 +661,7 @@ es enfrentar: enfrento enfrenta enfrentamos, enfrenté enfrentó enfrentaron, en
 es enfriarse: enfrío enfría enfriamos, enfrié enfrió enfriaron, enfríe enfriemos, enfriaré, enfriara, enfriado, enfriando, enfría enfriad
 es enmudecer: enmudezco enmudece enmudecemos, enmudecí enmudeció enmudecieron, enmudezca enmudezcamos, enmudeceré, enmudeciera, enmudecido, enmudeciendo, enmudece enmudeced
 es enojarse: enojo enoja enojamos, enojé enojó enojaron, enoje enojemos, enojaré, enojara, enojado, enojando, enoja enojad
+es enriquecerse: enriquezco enriquece enriquecemos, enriquecí enriqueció enriquecieron, enriquezca enriquezcamos, enriqueceré, enriqueciera, enriquecido, enriqueciendo, enriquece enriqueced
 es enseñar: enseño enseña enseñamos, enseñé enseñó enseñaron, enseñe enseñemos, enseñaré, enseñara, enseñado, enseñando, enseña enseñad
 es entender: entiendo entiende entendemos, entendí entendió entendieron, entienda entendamos, entenderé, entendiera, entendido, entendiendo, entiende entended
 es enterarse: entero entera enteramos, enteré enteró enteraron, entere enteremos, enteraré, enterara, enterado, enterando, entera enterad
@@ -684,6 +690,7 @@ es exportar: exporto exporta exportamos, exporté exportó exportaron, exporte e
 es extender: extiendo extiende extendemos, extendí extendió extendieron, extienda extendamos, extenderé, extendiera, extendido, extendiendo, extiende extended
 es extraer: extraigo extrae extraemos, extraje extrajo extrajeron, extraiga extraigamos, extraeré, extrajera, extraído, extrayendo, extrae extraed
 es extrañar: extraño extraña extrañamos, extrañé extrañó extrañaron, extrañe extrañemos, extrañaré, extrañara, extrañado, extrañando, extraña extrañad
+es favorecer: favorezco favorece favorecemos, favorecí favoreció favorecieron, favorezca favorezcamos, favoreceré, favoreciera, favorecido, favoreciendo, favorece favoreced
 es fiarse: fío fía fiamos, fie fio fiaron, fíe fiemos, fiaré, fiara, fiado, fiando, fía fiad
 es fijar: fijo fija fijamos, fijé fijó fijaron, fije fijemos, fijaré, fijara, fijado, fijando, fija fijad
 es filmar: filmo filma filmamos, filmé filmó filmaron, filme filmemos, filmaré, filmara, filmado, filmando, filma filmad
@@ -701,12 +708,15 @@ es grabar: grabo graba grabamos, grabé grabó grabaron, grabe grabemos, grabar�
 es gritar: grito grita gritamos, grité gritó gritaron, grite gritemos, gritaré, gritara, gritado, gritando, grita gritad
 es guardar: guardo guarda guardamos, guardé guardó guardaron, guarde guardemos, guardaré, guardara, guardado, guardando, guarda guardad
 es haber: he ha hemos, hube hubo hubieron, haya hayamos, habré, hubiera, habido, habiendo
+es habituarse: habitúo habitúa habituamos, habitué habituó habituaron, habitúe habituemos, habituaré, habituara, habituado, habituando, habitúa habituad
 es hablar: hablo habla hablamos, hablé habló hablaron, hable hablemos, hablaré, hablara, hablado, hablando, habla hablad
 es hacer: hago hace hacemos, hice hizo hicieron, haga hagamos, haré, hiciera, hecho, haciendo, haz haced
+es helar: hielo hiela helamos, helé heló helaron, hiele helemos, helaré, helara, helado, helando, hiela helad
 es imaginar: imagino imagina imaginamos, imaginé imaginó imaginaron, imagine imaginemos, imaginaré, imaginara, imaginado, imaginando, imagina imaginad
 es imitar: imito imita imitamos, imité imitó imitaron, imite imitemos, imitaré, imitara, imitado, imitando, imita imitad
 es impartir: imparto imparte impartimos, impartí impartió impartieron, imparta impartamos, impartiré, impartiera, impartido, impartiendo, imparte impartid
 es impedir: impido impide impedimos, impedí impidió impidieron, impida impidamos, impediré, impidiera, impedido, impidiendo, impide impedid
+es inaugurar: inauguro inaugura inauguramos, inauguré inauguró inauguraron, inaugure inauguremos, inauguraré, inaugurara, inaugurado, inaugurando, inaugura inaugurad
 es indemnizar: indemnizo indemniza indemnizamos, indemnicé indemnizó indemnizaron, indemnice indemnicemos, indemnizaré, indemnizara, indemnizado, indemnizando, indemniza indemnizad
 es informar: informo informa informamos, informé informó informaron, informe informemos, informaré, informara, informado, informando, informa informad
 es insistir: insisto insiste insistimos, insistí insistió insistieron, insista insistamos, insistiré, insistiera, insistido, insistiendo, insiste insistid
@@ -903,6 +913,7 @@ es suprimir: suprimo suprime suprimimos, suprimí suprimió suprimieron, suprima
 es suspender: suspendo suspende suspendemos, suspendí suspendió suspendieron, suspenda suspendamos, suspenderé, suspendiera, suspendido, suspendiendo, suspende suspended
 es tachar: tacho tacha tachamos, taché tachó tacharon, tache tachemos, tacharé, tachara, tachado, tachando, tacha tachad
 es talar: talo tala talamos, talé taló talaron, tale talemos, talaré, talara, talado, talando, tala talad
+es telefonear: telefoneo telefonea telefoneamos, telefoneé telefoneó telefonearon, telefonee telefoneemos, telefonearé, telefoneara, telefoneado, telefoneando, telefonea telefonead
 es temer: temo teme tememos, temí temió temieron, tema temamos, temeré, temiera, temido, temiendo, teme temed
 es tener: tengo tiene tenemos, tuve tuvo tuvieron, tenga tengamos, tendré, tuviera, tenido, teniendo, ten tened
 es terminar: termino termina terminamos, terminé terminó terminaron, termine terminemos, terminaré, terminara, terminado, terminando, termina terminad

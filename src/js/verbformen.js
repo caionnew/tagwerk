@@ -6,7 +6,7 @@
    (busqué, conozco, sigo, cojo, construyo, envío). Ein Verb mit Stammwechsel, das in keiner Liste steht, bekäme regelmäßige Formen:
    neue Verben mit e oder o im Stamm darum gegen die Listen prüfen. */
 const ES_PERS6 = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas'];
-const ES_IE = new Set(('pensar empezar comenzar cerrar despertar sentar nevar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
+const ES_IE = new Set(('pensar empezar comenzar cerrar despertar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
   'merendar temblar tropezar confesar apretar quebrar entender perder querer defender extender encender tender atender descender ascender sentir preferir ' +
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +
@@ -14,7 +14,7 @@ const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostr
   'morder soler torcer cocer dormir morir').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
-const ES_ACC_IAR = new Set('enviar confiar desconfiar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar'.split(' '));
+const ES_ACC_IAR = new Set('enviar confiar desconfiar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar'.split(' '));
 // Einsilbige Formen schreibt die Ortografía von 2010 ohne Akzent: crie, crio, criais, crieis (früher crié, crió)
 const ES_MONO = new Set('criar guiar fiar liar piar'.split(' '));
 // betontes u/i vor dem letzten Konsonanten des Stamms (reúno, prohíbe)

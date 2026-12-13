@@ -27,6 +27,18 @@ test('Schwedisch: i dag/idag, Ziffern, arbeta/jobba, mej/mig, sen/sedan gelten a
   ];
   for (const [input, answer, ok] of cases) assert.equal(res(input, [answer], 'sv') === 'ok', ok, input);
 });
+// Vorab-Prüfung vom 13.12.: „i 40 år“ galt nicht für „i fyrtio år“, nur Zahlen bis 20 waren gleichwertig
+test('Zahlen über 20 als Ziffer oder Wort: Zehner, schwedisch jede Zahl bis 99, spanisch bis 29, hundert und tausend', () => {
+  const sv = [['Mina föräldrar har varit gifta i 40 år.', 'Mina föräldrar har varit gifta i fyrtio år.'], ['Boken har översatts till över 30 språk.', 'Boken har översatts till över trettio språk.'],
+    ['Hon är 45 år.', 'Hon är fyrtiofem år.'], ['Han fyller 21 i morgon.', 'Han fyller tjugoett i morgon.'], ['Det tog 100 år.', 'Det tog hundra år.'], ['Det kostar 1000 kronor.', 'Det kostar tusen kronor.']];
+  for (const [a, b] of sv) { assert.equal(res(a, [b], 'sv'), 'ok', a); assert.equal(res(b, [a], 'sv'), 'ok', b); }
+  const es = [['Llevan 40 años casados.', 'Llevan cuarenta años casados.'], ['Tiene 25 años.', 'Tiene veinticinco años.'], ['Lo he dicho 100 veces.', 'Lo he dicho cien veces.'], ['Había 1000 personas.', 'Había mil personas.']];
+  for (const [a, b] of es) { assert.equal(res(a, [b], 'es'), 'ok', a); assert.equal(res(b, [a], 'es'), 'ok', b); }
+  // Andere Zahl bleibt falsch; „en“ und „una“ bleiben Artikel
+  assert.equal(res('Mina föräldrar har varit gifta i 50 år.', ['Mina föräldrar har varit gifta i fyrtio år.'], 'sv'), 'bad');
+  assert.equal(res('Jag har 1 bil.', ['Jag har en bil.'], 'sv'), 'bad');
+  assert.equal(res('Tiene 35 años.', ['Tiene treinta y cinco años.'], 'es'), 'bad', 'drei Wörter: nicht gleichgesetzt');
+});
 test('Spanisch: Ziffern und fehlendes Subjektpronomen', () => {
   assert.equal(res('Tengo 2 hermanos.', ['Tengo dos hermanos.'], 'es'), 'ok');
   assert.equal(res('Yo tengo dos hermanos.', ['Tengo dos hermanos.'], 'es'), 'ok');
@@ -97,6 +109,9 @@ test('Übersetzen: „har“ darf im schwedischen Nebensatz fehlen, nicht im Hau
   assert.equal(res('Vad hänt?', ['Vad har hänt?'], 'sv', { de:'Was ist passiert?' }), 'bad', 'Fragewort vorn: Hauptsatz');
   assert.equal(res('När jag kom hem hon ätit.', ['När jag kom hem hade hon ätit.'], 'sv', { de:'x' }), 'bad');
   assert.equal(res('Vet du om restaurangen öppet idag?', ['Vet du om restaurangen har öppet idag?'], 'sv', { de:'x' }), 'bad', 'öppet ist kein Supinum');
+  // Auch ein Supinum im Passiv (seit 24.144.2; das Wörterbuch nennt es „(Passiv, Supinum)“)
+  assert.equal(res('Hon påpekade att avtalet faktiskt aldrig godkänts av styrelsen.', ['Hon påpekade att avtalet faktiskt aldrig hade godkänts av styrelsen.'], 'sv', { de:'x' }), 'ok');
+  assert.equal(res('Boken översatts till trettio språk.', ['Boken har översatts till trettio språk.'], 'sv', { de:'x' }), 'bad', 'Hauptsatz: har bleibt');
   const fast = BANK.sv.find(i => i.target.startsWith('Fast vi inte hade setts'));
   assert.equal(res('Fast vi inte setts på länge kände jag igen henne direkt.', [fast.target].concat(fast.alts), 'sv', judgeOpts({ type:'free', id:fast.id })), 'ok');
 });

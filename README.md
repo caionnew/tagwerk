@@ -43,7 +43,7 @@ npm run sicht -- --niveau fort      # dieselben Ansichten mit Niveau „Fortgesc
 
 Eigenes Chromium statt Download: `CHROMIUM_PATH=/pfad/zu/chrome npm run test:e2e`. Zusätzlich in Firefox: `npx playwright install firefox`, dann `PW_FIREFOX=1 npx playwright test --project=firefox` (Nachsprechen mit vorgetäuschtem Mikrofon nur in Chromium). Die CI prüft Chromium und Firefox in zwei Jobs; beide müssen grün sein.
 
-Weitere Befehle: `npm run icons -- <name>` erzeugt die App-Symbole aus einem Entwurf in `design/icons/`, `npm run geo` erzeugt die Kartendaten neu, `npm run screenshots` die Bilder oben, `npm run lint` die ESLint-Prüfung allein, `node tools/vielfalt.js` die Abwechslung neuer Sätze gegenüber `origin/main`, `node tools/kombinationen.js` die erzeugten Fassungen (Kombinationen von Alternativen, -se zu -ra), `node tools/themen-etappen.js` simuliert die Themen-Etappen, `python3 tools/fsrs_reference.py` die FSRS-Referenz (braucht `pip install fsrs==6.3.3`).
+Weitere Befehle: `npm run icons -- <name>` erzeugt die App-Symbole aus einem Entwurf in `design/icons/`, `npm run geo` erzeugt die Kartendaten neu, `npm run screenshots` die Bilder oben, `npm run lint` die ESLint-Prüfung allein, `node tools/vielfalt.js` die Abwechslung neuer Sätze gegenüber `origin/main`, `node tools/kombinationen.js` die erzeugten Fassungen (Kombinationen von Alternativen, -se zu -ra), `node tools/reihe.js es guerralarga 23` prüft neue Teile einer Reihe (Wörterbuch, Antwortlängen, Fragen zu früheren Teilen, Verbformen), `node tools/themen-etappen.js` simuliert die Themen-Etappen, `python3 tools/fsrs_reference.py` die FSRS-Referenz (braucht `pip install fsrs==6.3.3`).
 
 ## Aufbau
 

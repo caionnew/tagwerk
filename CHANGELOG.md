@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.152.0
+**Nächste Schritte der Sachbuch-Reihe im Repo festgehalten, dazu ein Prüfskript für neue Teile.** Keine Änderung an der App.
+- **`tools/reihe.js`:** zeigt für eine Reihe Wörter je Teil, Wörter ohne Wörterbucheintrag, die Antwortlängen mit den Grenzen der Tests, die Fragen zu früheren Teilen je Teil und ab einem Teil alle Wörter, die das Wörterbuch als Verbform liest. Bisher lag das als Hilfsskript außerhalb des Repos.
+- **REIHEN.md:** Erfahrungen aus Buch II und III, Stand nach 24.151.0 (eine Lücke: ein früher Teil hat keine Frage zu einem früheren Teil), Plan für Buch IV in zwei Lieferungen und die Arbeitsweise je Lieferung.
+- README: das Skript bei den weiteren Befehlen.
+
 ## 24.151.0
 **„La guerra larga“: Buch III ist fertig, mit fünf weiteren Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 18 bis 22:** je 370 bis 425 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen oder Deutungen umstritten sind, stehen die Positionen mit Namen da; wo eine verbreitete Erzählung den Quellen nicht standhält, sagt der Text das.

@@ -220,6 +220,22 @@ das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia di
   27 Transición y amnistía (1977), 28 Guernica vuelve (1981), 29 Las fosas (Emilio Silva 2000, Gesetze 2007 und 2022, Franco exhumiert 2019).
 - *Erfahrungen aus Buch I:* Teile mit 360 bis 410 Wörtern; je Teil rund 30 neue Wörterbucheinträge, vor allem Namen und Fachwörter
   (alto comisario, cacique, jornalero). Wörter der Reihe nur mit passender erster Bedeutung (golpe zeigt „Schlag“, parte „Teil“).
+- *Erfahrungen aus Buch II und III:* Mehrzahlformen, die zugleich Verbformen sind (cazas, fusiles, reservas, sacas), und Wörter mit
+  anderer Hauptbedeutung (gala, regulares, junta) zeigen im Text die falsche Bedeutung: eigener Eintrag oder Satz umformulieren.
+  Mehrzahl auf -iones und Wörter mit Akzent (catalanes, aviones) brauchen eigene Formzeilen; kein Semikolon in Klammern.
+  Verbreitete Erzählungen an den Quellen prüfen, bevor sie in den Text kommen (Pasionarias Abschiedsrede fiel nicht beim Umzug).
+  Quellenangaben ohne Datum, wenn die Quelle keines nennt. CHANGELOG, Commit und Antworten im Chat ohne Inhaltsangabe (Wunsch des Nutzers).
+- *Stand nach 24.151.0:* Bücher I bis III fertig, 22 Teile; `more` kündigt Teil 23 an. Teil 8 hat als einziger ab Teil 3 keine Frage
+  zu einem früheren Teil (beim Überarbeiten nachholen).
+- *Nächste Schritte:* Buch IV in zwei Lieferungen, Teile 23 bis 26, dann 27 bis 29. Nach Teil 29 `more` streichen; prüfen, dass Karte,
+  Übersicht und Ende der Reihe „alle 29 Teile gelesen“ zeigen. Fäden, die Buch IV aufnimmt (Fakten vor dem Schreiben an Quellen prüfen):
+  der Kriegszustand bis 1948 aus Teil 1 (→ 23); Besteiro, der in Madrid bleibt (22 → 23); die Lager in Frankreich und Algerien (21, 22 → 24, 25);
+  Negrín im Exil (16, schon bis 1956 erzählt → in 25 nur verweisen); Paracuellos und Carrillo (15 → 27); Picasso und Guernica
+  (3, 17, 18 → 28); Lorcas Grab (15 → 29).
+- *Arbeitsweise je Lieferung:* je Teil mehrere Suchen, Fakten nur mit Quelle; schreiben; `node tools/reihe.js es guerralarga <erster neuer Teil>`
+  bis „Ohne Wörterbucheintrag (0)“, keine auffällig lange Antwort und je neuer Teil eine Frage zu einem früheren Teil; die Liste der
+  Verbformen lesen; neue Verben mit `node tools/verbformen.js` gegen die Listen prüfen, dann `--write`; ändern sich erzeugte Fassungen,
+  lesen und `node tools/kombinationen.js --write`. Der erste neue Teil übernimmt `more.hook` als `hook`, `recap` fasst den Teil davor zusammen.
 
 **Bewusst nicht (D):** Katastrophen als tägliche Lektüre (Estonia, Tsunami), erfundene Geschichten über echte Opfer, erfundene
 Zitate echter Personen.

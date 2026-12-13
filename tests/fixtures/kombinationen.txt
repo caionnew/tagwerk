@@ -2882,6 +2882,10 @@ Ya no quedaba nadie cuando llegué.
 Es probable que el Gobierno aumente los impuestos el próximo año.
 Es probable que el año que viene el Gobierno aumente los impuestos.
 Es probable que el próximo año el Gobierno aumente los impuestos.
+# es subjuntivo | Avísame en cuanto recibas los resultados del análisis.
+En cuanto recibas los resultados del análisis, avísame.
+En cuanto tengas los resultados del análisis, avísame.
+Cuando recibas los resultados del análisis, avísame.
 # es subjuntivo | Los vecinos piden que el ayuntamiento limite el tráfico en el barrio.
 Los vecinos exigen que el ayuntamiento reduzca el tráfico en el barrio.
 # es subjuntivo | No conozco a ningún fontanero que trabaje los fines de semana.
@@ -3307,6 +3311,7 @@ Se lo he explicado tres veces ya, y no lo entiende aún.
 ¿Las llaves? Las olvidé en casa.
 # es pronombres | Dímelo cuando lo sepas.
 Cuando lo sepas, dímelo.
+Cuando lo sepas, avísame.
 En cuanto lo sepas, dímelo.
 Cuando lo sepas, me lo dices.
 # es pronombres | Ya se lo he dicho cien veces.

@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.150.0
+**„La guerra larga“: Buch III beginnt mit fünf neuen Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 13 bis 17:** je 390 bis 430 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo die Forschung streitet, steht beides mit Namen da und was unstrittig ist; wo die Belege eindeutig sind, steht es ohne Abschwächung da.
+- **Wörtlich zitiert** werden jetzt auch einzelne kurze, belegte Sätze; die Angabe zur Reihe sagt das.
+- **Wörterbuch:** 147 neue Einträge, 15 neue Verben (jetzt 573 spanische). Mehrdeutige Wörter, die im Text etwas anderes heißen als das erste Wort im Wörterbuch (etwa Mehrzahlformen, die auch Verbformen sind), haben eigene Einträge bekommen oder sind im Text umformuliert.
+- **Satzbau:** fünf weitere anerkannte Umstellungen bei zwei Sätzen mit „avísame“, weil das Wörterbuch das Verb jetzt kennt; alle gelesen.
+- Doku: REIHEN.md, IDEEN.md.
+
 ## 24.149.0
 **„La guerra larga“: vier neue Teile, Buch II ist fertig.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 9 bis 12:** je 380 bis 410 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo die Forschung streitet, steht beides mit Namen da und was unstrittig ist.

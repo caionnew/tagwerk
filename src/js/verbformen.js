@@ -14,7 +14,7 @@ const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostr
   'morder soler torcer cocer dormir morir').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
-const ES_ACC_IAR = new Set('enviar confiar desconfiar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar'.split(' '));
+const ES_ACC_IAR = new Set('enviar confiar desconfiar desviar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar'.split(' '));
 // Einsilbige Formen schreibt die Ortografía von 2010 ohne Akzent: crie, crio, criais, crieis (früher crié, crió)
 const ES_MONO = new Set('criar guiar fiar liar piar'.split(' '));
 // betontes u/i vor dem letzten Konsonanten des Stamms (reúno, prohíbe)

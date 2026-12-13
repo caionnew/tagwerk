@@ -6264,7 +6264,7 @@ nazi||Nazi-; nationalsozialistisch
 europa||Europa
 occidental||westlich
 adelantaron|adelantar|vorstellen (Uhr), vorziehen (Indefinido)
-adelantar||vorstellen (Uhr), vorziehen; überholen
+adelantar||vorstellen (Uhr), vorziehen; überholen; adelantarse = früher handeln, zuvorkommen
 tampoco||auch nicht
 canarias||die Kanaren
 detrás||hinten, hinterher; detrás de = hinter; por detrás = zurück, hinterher
@@ -9141,6 +9141,152 @@ vencedor||Sieger
 venganza||Rache
 violento||gewaltsam, gewalttätig
 voz||Stimme
+aguantar||aushalten, standhalten
+albacete||Albacete (Stadt in der Mancha)
+alcázar||Burg, Festung; el Alcázar de Toledo = die Festung von Toledo
+alemanes|alemán|Deutsche; deutsch
+alfacar||Alfacar (Dorf bei Granada)
+amado||geliebt; Amado = Vorname
+antecesor||Vorgänger
+aparato||Apparat, Gerät; Maschine (Flugzeug)
+asedio||Belagerung
+asegurar||versichern; sichern
+aviones|avión|Flugzeuge
+avioneta||Kleinflugzeug
+avisar||warnen, benachrichtigen
+aéreo||Luft-; puente aéreo = Luftbrücke
+balmes||Balmes (Amado Balmes, General)
+bayreuth||Bayreuth (Stadt in Bayern, Wagner-Festspiele)
+bernhardt||Bernhardt (Johannes Bernhardt, deutscher Kaufmann)
+blum||Blum (Léon Blum, französischer Ministerpräsident)
+bombardear||bombardieren
+bombardero||Bomber
+bomba||Bombe; bomba incendiaria = Brandbombe
+brigada||Brigade; Brigadas Internacionales = Internationale Brigaden
+buenaventura||Buenaventura (Vorname)
+calcular||berechnen, schätzen
+canario||von den Kanaren, kanarisch; Kanarier
+cantidad||Menge, Anzahl
+capaz||fähig; capaz de = fähig zu
+cargar||laden, beladen
+casablanca||Casablanca (Stadt in Marokko)
+cerdeña||Sardinien
+combustible||Brennstoff, Treibstoff
+comerciante||Kaufmann, Händler
+confidente||Spitzel, Informant
+conjurado||Verschwörer
+crédito||Kredit; a crédito = auf Kredit
+crónica||Chronik; Bericht (in der Zeitung)
+cumplimiento||Einhaltung, Erfüllung
+cuneta||Straßengraben
+cónsul||Konsul
+depósito||Lager, Depot; Einlage (bei einer Bank)
+desviar||umleiten, ablenken; desviarse = vom Weg abbiegen
+desvío||Umweg, Abzweigung
+diego||Diego (Vorname)
+diferencia||Unterschied
+diário||Diário (portugiesisch: Tageszeitung)
+durruti||Durruti (Buenaventura Durruti, Anarchist)
+embajador||Botschafter
+entierro||Beerdigung
+equipaje||Gepäck
+escala||Leiter; Zwischenlandung; hacer escala = zwischenlanden
+estimaciones|estimación|Schätzungen
+estrella||Stern; se estrella = zerschellt, stürzt ab
+excusa||Ausrede, Vorwand
+farsa||Farce, Posse
+feuerzauber||Feuerzauber (deutsch, Name der Operation nach Wagner)
+fisiología||Physiologie
+franquista||franquistisch; Anhänger Francos
+gastar||ausgeben, verbrauchen
+generalísimo||Generalissimus, Oberbefehlshaber
+gerald||Gerald (Vorname)
+gernika||Gernika (baskischer Name von Guernica)
+giral||Giral (José Giral, Regierungschef)
+gobernar||regieren
+guerrera||Uniformjacke
+hazaña||Heldentat
+herido||verletzt; Verletzter
+hisma||HISMA (deutsch-spanische Handelsgesellschaft)
+honor||Ehre; palabra de honor = Ehrenwort
+howson||Howson (Gerald Howson, britischer Historiker)
+incendiario||Brand-; bomba incendiaria = Brandbombe
+incumplir||nicht einhalten, brechen
+industrial||industriell, Industrie-
+intermediario||Vermittler, Zwischenhändler
+internacional||international
+intervención||Eingreifen, Intervention; no intervención = Nichteinmischung
+italiano||italienisch; Italiener
+johannes||Johannes (Vorname)
+junkers||Junkers (deutscher Flugzeughersteller)
+legionario||Legionär
+lingote||Barren; lingote de oro = Goldbarren
+lufthansa||Lufthansa (deutsche Fluggesellschaft)
+léon||Léon (französischer Vorname)
+material||Material; material de guerra = Kriegsmaterial
+melchor||Melchor (Vorname)
+miaja||Miaja (José Miaja, General)
+mineral||Mineral, Erz
+monja||Nonne
+montar||aufbauen, gründen; reiten
+moscú||Moskau
+mágico||magisch, Zauber-
+mário||Mário (portugiesischer Vorname)
+negar||verneinen, leugnen; negarse a = sich weigern
+negrín||Negrín (Juan Negrín, Finanzminister)
+neves||Neves (Mário Neves, portugiesischer Journalist)
+noruego||norwegisch; Norweger
+obispo||Bischof
+odesa||Odessa (Hafen am Schwarzen Meer)
+palma||Palme; Las Palmas = Hauptstadt von Gran Canaria
+paracuellos||Paracuellos (Paracuellos de Jarama, Ort bei Madrid)
+petrolera||Ölgesellschaft
+petróleo||Erdöl
+piloto||Pilot
+pirita||Pyrit, Schwefelkies
+polvorín||Pulvermagazin
+prado||Wiese; el Prado = das Prado-Museum in Madrid
+previsto||vorgesehen, geplant
+prisiones|prisión|Gefängnisse
+propaganda||Propaganda
+quinientas|quinientos|fünfhundert
+quiroga||Quiroga (Santiago Casares Quiroga, Regierungschef)
+regiones|región|Regionen, Gegenden
+reserva||Reserve, Vorrat; Reservierung; reserva de oro = Goldreserve
+asalto||Sturm, Angriff; Überfall
+gala||Fest, Gala; de gala = Gala-, Parade-
+regulares|regular|Regulares (marokkanische Kolonialtruppen); regelmäßige
+fusil||Gewehr
+fusiles|fusil|Gewehre
+cobre||Kupfer
+marino||Seemann; Marine-, See-
+retaguardia||Hinterland (hinter der Front)
+retener||zurückhalten, festhalten
+rieber||Rieber (Torkild Rieber, Chef von Texaco)
+rodríguez||Rodríguez (Nachname)
+romerales||Romerales (Manuel Romerales, General)
+salazar||Salazar (António de Oliveira Salazar, Diktator Portugals)
+sangriento||blutig
+setecientas|setecientos|siebenhundert
+soviético||sowjetisch; Sowjet-
+stalin||Stalin
+supuesto||angeblich; por supuesto = selbstverständlich
+tapia||Mauer (um ein Grundstück)
+tenerife||Teneriffa
+tetuán||Tetuán (Hauptstadt von Spanisch-Marokko)
+texaco||Texaco (amerikanischer Ölkonzern)
+toledo||Toledo (Stadt südlich von Madrid)
+torkild||Torkild (norwegischer Vorname)
+toro||Stier; plaza de toros = Stierkampfarena
+torrejón||Torrejón (Torrejón de Ardoz, Ort bei Madrid)
+triunfar||siegen, Erfolg haben
+universitario||Universitäts-; Ciudad Universitaria = Universitätsviertel in Madrid
+vigilar||bewachen, überwachen
+villa||Kleinstadt
+viñas||Viñas (Ángel Viñas, Historiker)
+víznar||Víznar (Dorf bei Granada)
+wagner||Wagner (Richard Wagner, Komponist)
+xi||11 (römisch); XI Brigada = XI. Internationale Brigade
 `
 };
 

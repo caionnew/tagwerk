@@ -962,7 +962,7 @@ En casa pongo las tres fotos juntas: Tomás en 1938, Julián en 1938 y los dos e
   teaser:'De Annual a las fosas: la Guerra Civil española, con todo lo que vino antes y después.',
   intro:['El 1 de abril de 1939, Franco anuncia por radio el final de la Guerra Civil. Esta serie cuenta cómo se llegó hasta ahí, desde una derrota en Marruecos en 1921, y todo lo que vino después, hasta hoy.',
     'Am 1. April 1939 verkündet Franco im Radio das Ende des Bürgerkriegs. Diese Reihe erzählt, wie es dazu kam, von einer Niederlage in Marokko 1921 an, und alles, was danach kam, bis heute.'],
-  real:'Nichts ist erfunden. Wörtlich zitiert sind nur der Heeresbericht und einzelne Worte von Prieto und Machado; anderes Gesagte steht sinngemäß da.',
+  real:'Nichts ist erfunden. Wörtlich zitiert sind nur kurze, belegte Sätze wie der Heeresbericht; alles andere Gesagte steht sinngemäß da.',
   cast:[['Francisco Franco', 'Offizier des Afrika-Heers, unterzeichnet 1939 den letzten Heeresbericht', 1],
     ['Fernando Fernández de Córdoba', 'Schauspieler, Sprecher von Radio Nacional', 1],
     ['Alfonso XIII', 'König von Spanien seit 1902', 2],
@@ -1001,13 +1001,27 @@ En casa pongo las tres fotos juntas: Tomás en 1938, Julián en 1938 y los dos e
     ['Luis Bolín', 'Londoner Korrespondent der Zeitung ABC', 12],
     ['Juan March', 'Unternehmer und Bankier aus Mallorca', 12],
     ['José del Castillo', 'Leutnant der Guardia de Asalto', 12],
-    ['Fernando Condés', 'Hauptmann der Guardia Civil', 12]],
+    ['Fernando Condés', 'Hauptmann der Guardia Civil', 12],
+    ['Diego Martínez Barrio', 'Präsident der Cortes, Republikaner aus Sevilla', 13],
+    ['José Giral', 'Marineminister, Vertrauter Azañas', 13],
+    ['Johannes Bernhardt', 'deutscher Kaufmann in Spanisch-Marokko', 14],
+    ['Léon Blum', 'sozialistischer Ministerpräsident Frankreichs', 14],
+    ['Mário Neves', 'Reporter des Diário de Lisboa', 15],
+    ['Melchor Rodríguez', 'Anarchist aus Sevilla, Leiter der Gefängnisse in Madrid', 15],
+    ['Santiago Carrillo', 'junger Kommunist, zuständig für die öffentliche Ordnung in Madrid', 15],
+    ['Juan Negrín', 'Arzt und Physiologe aus Las Palmas, Finanzminister', 16],
+    ['Torkild Rieber', 'früherer Kapitän aus Norwegen, Chef von Texaco', 16],
+    ['José Miaja', 'General, leitet die Verteidigungsjunta von Madrid', 17],
+    ['Vicente Rojo', 'Generalstabschef in Madrid', 17],
+    ['Buenaventura Durruti', 'Anarchistenführer aus León, kämpft in Aragón', 17],
+    ['Pablo Picasso', 'Maler in Paris', 17]],
   words:[['derrota', 1], ['tropa', 1], ['posición', 2], ['retirada', 2], ['rendición', 2], ['prisionero', 2], ['expediente', 3],
     ['responsabilidad', 3], ['dictador', 4], ['sublevación', 5], ['concejal', 5], ['ayuntamiento', 5], ['jornalero', 6], ['latifundio', 6],
     ['propietario', 6], ['diputado', 7], ['reforma', 7], ['expropiar', 8], ['indemnización', 8], ['escaño', 9], ['huelga', 10], ['minero', 10], ['conspiración', 11],
-    ['alzamiento', 11], ['asesinato', 12]],
+    ['alzamiento', 11], ['asesinato', 12], ['conjurado', 13], ['incumplir', 14], ['retaguardia', 15], ['cuneta', 15], ['reserva', 16],
+    ['crédito', 16], ['asedio', 17], ['asalto', 17]],
   books:[['Raíces', 6], ['La República', 6], ['La guerra', 10], ['Después', 7]],
-  more:{ title:'Dragon Rapide', when:'jul 1936', hook:'En Melilla, una tarde de julio, alguien se adelanta un día.' },
+  more:{ title:'Gernika', when:'abr 1937', hook:'Un lunes de mercado, en una pequeña villa vasca, se oyen motores en el cielo.' },
   parts:[
     { title:'El último parte', when:'1 abr 1939', date:'Burgos, 1 de abril de 1939',
       body:`Burgos, sábado 1 de abril de 1939, once y cuarto de la noche. Radio Nacional interrumpe su programa y un locutor, el actor Fernando Fernández de Córdoba, lee un texto muy breve. Lo ha firmado ese mismo día el general Francisco Franco.
@@ -1286,7 +1300,124 @@ El 14 de julio, el Dragon Rapide aterriza en Gran Canaria. El general que debe r
       src:['Asociación de Amigos del Museo del Aire, „El histórico vuelo del Dragon Rapide“ (Start in Croydon am 11.7., Landung in Gando am 14.7., Juan March zahlt, Bolín); Paul Preston, „Franco“ (angebliche Jagdreise der drei Passagiere); VSCW, „Dragon Rapide airplane“ (das Flugzeug startete zwei Tage vor dem Mord)',
         'Biografías y Vidas, „Juan March“ (Tabakmonopol in Marokko, Schmuggel); Papers Past: Star (Christchurch), 4.11.1933, und Hawera Star, 6.11.1933 (18 Monate Haft in Alcalá, Vorwurf der Bestechung, Flucht nach Gibraltar); Evening Star, 16.5.1934 („Spain’s richest man“); Time, 1933 (Hilfe eines Wärters)',
         'Wikipedia (englisch), „José Castillo (police officer)“ und „Assassination of José Calvo Sotelo“; Dialnet, Aufsatz nach Ian Gibson und Hugh Thomas (Condés, Cuenca, zwei Schüsse, 3 Uhr früh); El Debate, 11.7.2024 (Cuenca, Pontejos)',
-        'eldiario.es, zu Ángel Viñas (frühe Kontakte der Monarchisten mit Italien, Mola als „Director“)'] }
+        'eldiario.es, zu Ángel Viñas (frühe Kontakte der Monarchisten mit Italien, Mola als „Director“)'] },
+    { title:'Dragon Rapide', when:'17–20 jul 1936', date:'Melilla, Canarias, Pamplona y Estoril, julio de 1936',
+      hook:'En Melilla, una tarde de julio, alguien se adelanta un día.',
+      recap:['Un avión pagado por Juan March despega de Londres hacia Canarias. En Madrid son asesinados el teniente Castillo y, horas después, el diputado Calvo Sotelo, pero el golpe estaba preparado desde mucho antes.',
+        'Ein von Juan March bezahltes Flugzeug startet in London Richtung Kanaren. In Madrid werden Leutnant Castillo und Stunden später der Abgeordnete Calvo Sotelo ermordet, doch der Putsch war längst vorbereitet.'],
+      body:`Melilla, viernes 17 de julio de 1936. El golpe está fijado para el día siguiente, pero uno de los conjurados es un confidente y avisa a un teniente de alcalde republicano. Al verse descubiertos, los oficiales se adelantan. Por la tarde sacan a la Legión y a los Regulares a la calle, detienen al general Manuel Romerales, que se niega a sumarse, y toman la ciudad. En pocas horas caen Ceuta y Tetuán. Romerales será fusilado, y también el alcalde de Melilla. Quince años después de Annual, todo vuelve a empezar en Melilla.
+
+En Canarias, Franco tiene un problema: el avión lo espera en Gran Canaria, pero él vive en Tenerife. El 16 de julio muere de un disparo el general Amado Balmes, comandante militar de Gran Canaria. La versión oficial habla de un accidente; el historiador Ángel Viñas sostiene que fue un asesinato. El entierro da a Franco la excusa para viajar a Las Palmas sin despertar sospechas. El 18 por la mañana declara el estado de guerra en las islas, a mediodía sube al Dragon Rapide y, tras una noche en Casablanca, el 19 aterriza en Tetuán.
+
+En la Península, el 18 de julio se sublevan Sevilla, Cádiz y Córdoba. Casares Quiroga dimite, y Azaña encarga a Diego Martínez Barrio un Gobierno capaz de negociar. Martínez Barrio llama por teléfono a Mola, que le contesta que es demasiado tarde. El 19, el nuevo presidente del Gobierno, José Giral, entrega armas a los sindicatos y partidos obreros, algo que sus antecesores se habían negado a hacer.
+
+Ese día se subleva Mola en Pamplona. En Burgos, el general Domingo Batet, el mismo que en 1934 había detenido a Companys, se niega a sumarse, y sus propios oficiales lo detienen. Tres días antes, Mola le había dado su palabra de honor de que no se sublevaría.
+
+El 20 de julio, en Estoril, Sanjurjo, el jefe previsto del alzamiento, sube a una avioneta para volar a Burgos. Según el piloto, el aparato lleva demasiado peso: en el equipaje van los uniformes de gala del general. La avioneta se estrella al despegar. Sanjurjo muere y el piloto se salva.
+
+En Barcelona, el general Goded se ha rendido la tarde anterior. En Madrid cae ese día, tras un asalto sangriento, el cuartel de la Montaña. La sublevación ha fracasado en las grandes ciudades y en las regiones industriales. Ha triunfado en Navarra, Castilla la Vieja, Galicia, Sevilla, Zaragoza y Marruecos. Como golpe, ha fracasado. Como guerra, acaba de empezar.`,
+      q:[['Warum begann der Aufstand in Melilla einen Tag zu früh?', ['Die Verschwörer fühlten sich entdeckt', 'Franco gab den Befehl dazu aus Kanarien', 'Die Regierung griff die Kasernen an'], 'Al verse descubiertos, los oficiales se adelantan.', '¿Por qué empezó la sublevación de Melilla un día antes?', ['Los conjurados se vieron descubiertos', 'Franco dio la orden desde Canarias', 'El Gobierno atacó los cuarteles']],
+         ['Was zeigt die Geschichte von General Batet über Mola?', ['Er brach sein Ehrenwort', 'Er wollte Batet für sich gewinnen', 'Er zögerte bis zuletzt'], 'Mola le había dado su palabra de honor de que no se sublevaría', '¿Qué muestra la historia del general Batet sobre Mola?', ['Que rompió su palabra de honor', 'Que quería ganarse a Batet', 'Que dudó hasta el último momento']],
+         ['Was hatte Batet im Oktober 1934 getan?', ['Er beendete den katalanischen Staat', 'Er führte die Truppen in Asturien', 'Er verhaftete Largo Caballero'], 'las tropas del general Domingo Batet rodean el palacio de la Generalitat', '¿Qué había hecho Batet en octubre de 1934?', ['Acabar con el Estado Catalán', 'Mandar las tropas en Asturias', 'Detener a Largo Caballero']]],
+      keep:[['Como golpe, ha fracasado.', 'Als Putsch ist er gescheitert.'], ['Como guerra, acaba de empezar.', 'Als Krieg hat er gerade erst begonnen.']],
+      src:['Libertad Digital, 19.7.2019 (ein Spitzel warnt den Stellvertreter des Bürgermeisters); Wikipedia (englisch), „July 1936 military uprising in Melilla“; La Nación, 2026, „Ceuta y Melilla, donde comenzó la Guerra Civil“ (Romerales und der Bürgermeister erschossen)',
+        'Wikipedia (englisch), „Spanish coup of July 1936“ (Tod von Balmes, Montaña, Goded); UC3M, Kurs Geschichte Spaniens, „La sublevación militar de julio de 1936“ (Viñas zu Balmes); Universitat de València, Chronik 1936 (Franco nach Las Palmas, Anruf bei Mola, Batet in Burgos verhaftet); El Faro de Ceuta, 28.4.2019 (Flug über Agadir und Casablanca, Mola am 19.)',
+        'VSCW, „Monumento a la memoria del general Mola“ (Ehrenwort an Batet am 16.7.); Muy Interesante, „Sanjurjo, un vuelo breve y mortal“ (Pilot Ansaldo, Gepäck); The Objective, 29.12.2024 (Martínez Barrio gegen die Waffenausgabe)'] },
+    { title:'Puente aéreo', when:'jul–sep 1936', date:'Tetuán, Bayreuth y Londres, verano de 1936',
+      hook:'El mejor ejército de los sublevados está atrapado al otro lado del Estrecho.',
+      recap:['El 17 de julio de 1936 el golpe empieza en Melilla. Franco vuela a Tetuán, Sanjurjo muere en un accidente y la sublevación fracasa en Madrid y Barcelona: el golpe se convierte en guerra.',
+        'Am 17. Juli 1936 beginnt der Putsch in Melilla. Franco fliegt nach Tetuán, Sanjurjo stirbt bei einem Unfall, und in Madrid und Barcelona scheitert der Aufstand: Aus dem Putsch wird ein Krieg.'],
+      body:`Franco tiene en Marruecos las mejores tropas de España, la Legión y los Regulares, pero no puede llevarlas a la Península. La mayor parte de la Armada sigue con la República, y sus barcos vigilan el Estrecho. Hacen falta aviones.
+
+Pocos días después del golpe, Franco pide aviones de transporte a Hitler y a Mussolini. Para llegar a Alemania usa un medio poco común: un avión correo de la Lufthansa que había hecho escala en Canarias y que sus hombres han retenido. En él viajan a Berlín un capitán español y dos alemanes que viven en Marruecos. Uno de ellos, el comerciante Johannes Bernhardt, tiene amigos en el partido nazi.
+
+Hitler está en Bayreuth, en el festival de Wagner. La noche del 25 de julio, al volver de la ópera, recibe a los enviados y lee la carta de Franco. Esa misma noche decide ayudar, y más de lo que le piden: en vez de diez aviones Junkers, manda veinte, y además seis aviones de caza. La operación recibe un nombre sacado de Wagner: Feuerzauber, «fuego mágico».
+
+Mussolini duda un poco más, pero en cuarenta y ocho horas decide lo mismo. Sus primeros bombarderos salen de Cerdeña el 30 de julio. No todos llegan: algunos caen al mar o aterrizan en territorio francés, y la intervención italiana queda al descubierto el primer día.
+
+Desde el 29 de julio, los Junkers cruzan el Estrecho una y otra vez. En dos meses llevan a la Península a más de catorce mil soldados y quinientas toneladas de material. Es el primer gran puente aéreo militar de la historia. Sin él, la sublevación habría tenido muy difícil salir de Marruecos y del norte.
+
+¿Y la República? Pide ayuda a Francia, gobernada por el socialista Léon Blum, que al principio quiere venderle aviones. Pero su Gobierno está dividido, la derecha francesa protesta y el Gobierno británico no quiere riesgos. Blum cambia de idea y propone un acuerdo: nadie enviará armas a España. Lo firman veintisiete países, entre ellos Alemania, Italia, Portugal y la Unión Soviética, y un comité en Londres debe vigilar su cumplimiento. Alemania e Italia lo incumplen desde el primer día, mientras aseguran a los británicos lo contrario; la Unión Soviética, desde octubre. Para el embajador de Estados Unidos, la no intervención es una farsa. Para la República significa algo muy concreto: las democracias no le venderán armas.`,
+      q:[['Warum brauchte Franco ausgerechnet Flugzeuge?', ['Die Flotte blieb größtenteils bei der Republik', 'Seine Truppen hatten keine Lastwagen', 'Der Landweg über Frankreich war gesperrt'], 'La mayor parte de la Armada sigue con la República', '¿Por qué necesitaba Franco precisamente aviones?', ['Casi toda la Armada era aún republicana', 'Sus tropas no tenían camiones suficientes', 'El paso por Francia le estaba cerrado']],
+         ['Was bedeutete die Nichteinmischung praktisch für die Republik?', ['Sie konnte bei Demokratien keine Waffen kaufen', 'Deutschland und Italien zogen ihre Flugzeuge ab', 'Frankreich schloss die Grenze für Flüchtlinge'], 'las democracias no le venderán armas', '¿Qué significó en la práctica la no intervención para la República?', ['No podía comprar armas a las democracias', 'Alemania e Italia retiraron sus aviones', 'Francia cerró la frontera a los refugiados']],
+         ['Wo hatten Legion und Regulares schon einmal gegen Spanier gekämpft?', ['1934 gegen die Bergarbeiter in Asturien', '1932 beim Aufstand Sanjurjos in Sevilla', '1930 bei der Erhebung in Jaca'], 'Tropas coloniales luchan en la Península contra obreros españoles.', '¿Dónde habían luchado ya la Legión y los Regulares contra españoles?', ['En 1934, contra los mineros de Asturias', 'En 1932, en la sublevación de Sevilla', 'En 1930, en la sublevación de Jaca']]],
+      keep:[['Hacen falta aviones.', 'Es braucht Flugzeuge.'], ['Es el primer gran puente aéreo militar de la historia.', 'Es ist die erste große militärische Luftbrücke der Geschichte.']],
+      src:['Wikipedia (englisch), „Spanish airlift of 1936“ (Lufthansa-Maschine, Zusage vom 25.7., Mussolini in 48 Stunden, erste SM.81 am 30.7. in Nador); Muy Interesante, „Hitler y la guerra civil española“ (Hauptmann Arranz, Bitte um zehn Ju 52); Público, „España vendida al fascismo“ (Franco empfängt Bernhardt am 21.7.)',
+        'Pen & Sword, Norman Ridley, „Hitler’s Air War in Spain“ (Bernhardt, Bayreuth, nach der Oper); Air & Space Forces Magazine, Februar 2013 (20 Ju 52 und 6 He 51); VSCW, „Germany“ (Feuerzauber); afterburner.com.pl (ab 29.7., über 14 000 Soldaten und 500 Tonnen in zwei Monaten)',
+        'University of Nevada, Basque Library, „Non-Intervention Committee“ (Blum, Baldwin; Botschafter Bowers: „dishonest farce“); Junta de Andalucía, Unterrichtsmaterial (27 Staaten); Dialnet, Aufsatz zur Nichteinmischung (britischer Einfluss, geteilte Regierung Blum); Wikipedia (englisch), „German involvement in the Spanish Civil War“ (falsche Zusicherung vom 9.8.)'] },
+    { title:'Terror', when:'jul–dic 1936', date:'Badajoz, Granada y Madrid, 1936',
+      hook:'Lejos del frente, en las dos retaguardias, empieza otra guerra: la de los paseos al amanecer.',
+      recap:['Hitler y Mussolini envían aviones, y el ejército de África cruza el Estrecho por el aire. Las democracias firman la no intervención, que Alemania e Italia incumplen desde el principio.',
+        'Hitler und Mussolini schicken Flugzeuge, und das Afrika-Heer überquert die Meerenge auf dem Luftweg. Die Demokratien unterzeichnen die Nichteinmischung, die Deutschland und Italien von Anfang an brechen.'],
+      body:`En el verano de 1936, muchos de los muertos no caen en el frente. Caen en la retaguardia, a menudo de madrugada, en una cuneta o junto a la tapia de un cementerio. Lo llaman «dar un paseo». Ocurre en las dos zonas. Pero no de la misma manera, ni en la misma cantidad.
+
+En la zona sublevada, el terror es un método decidido desde arriba. Mola lo había escrito en mayo: la acción tiene que ser «en extremo violenta». En julio lo repite: todo el que defienda al Frente Popular «debe ser fusilado». El 14 de agosto, la columna de Yagüe, con legionarios y regulares, toma Badajoz. Los prisioneros, en su mayoría civiles, son encerrados en la plaza de toros, y allí empiezan los fusilamientos. Las estimaciones van de dos mil a cuatro mil muertos. Un periodista portugués, Mário Neves, lo cuenta en el Diário de Lisboa, y la censura de Salazar corta su crónica. A un periodista estadounidense, Yagüe le responde: «Por supuesto que los matamos».
+
+Dos días después, el 16 de agosto, detienen en Granada a Federico García Lorca. Lo matan de madrugada, en el camino entre Víznar y Alfacar. Su cuerpo no se ha encontrado nunca.
+
+En la zona republicana, el golpe ha hundido al Estado, y durante semanas el poder está en manos de los comités y las milicias. Su violencia se dirige sobre todo contra la Iglesia: en toda la guerra son asesinados unos 6.800 sacerdotes, religiosos y monjas, entre ellos trece obispos. En Madrid, los paseos alcanzan su máximo en agosto y septiembre. El peor crimen llega en noviembre, con las tropas de Franco a las puertas de la ciudad. Entre el 7 de noviembre y el 4 de diciembre, unos 2.500 presos sacados de las cárceles son fusilados en Paracuellos y Torrejón. El anarquista Melchor Rodríguez, al frente de las prisiones, consigue parar los fusilamientos y salva a miles de presos. Qué responsabilidad tuvo el joven Santiago Carrillo, encargado del orden público en Madrid, se discute todavía.
+
+Los historiadores calculan unas 50.000 víctimas en la retaguardia republicana y al menos 130.000 en la sublevada, contando la posguerra. La diferencia no es solo de número. En la zona republicana, la mayor parte de los asesinatos se concentra en los primeros meses, y el Gobierno, con retraso, consigue frenarlos. En la sublevada, el terror fue una política, y no terminó con la guerra.`,
+      q:[['Worin unterschied sich die Gewalt der beiden Seiten außer in der Zahl?', ['Auf einer Seite war sie dauerhafte Politik', 'Nur eine Seite tötete unbewaffnete Zivilisten', 'Nur eine Seite tötete Priester und Nonnen'], 'En la sublevada, el terror fue una política, y no terminó con la guerra.', '¿En qué se diferenciaba la violencia de los dos lados, además del número?', ['En un lado fue una política y siguió', 'Solo un lado mató a civiles desarmados', 'Solo un lado mató a curas y monjas']],
+         ['Gegen wen richtete sich die Gewalt im republikanischen Gebiet vor allem?', ['Gegen die Kirche', 'Gegen die Grundbesitzer', 'Gegen die Offiziere'], 'Su violencia se dirige sobre todo contra la Iglesia', '¿Contra quién se dirigió sobre todo la violencia en la zona republicana?', ['Contra la Iglesia', 'Contra los terratenientes', 'Contra los oficiales']],
+         ['Was hatte Lorca in den ersten Jahren der Republik gemacht?', ['Er leitete eine Wanderbühne', 'Er hisste in Segovia die Fahne', 'Er saß als Abgeordneter in den Cortes'], 'Lo dirige un poeta de Granada que ya es famoso', '¿Qué había hecho Lorca en los primeros años de la República?', ['Dirigir un teatro ambulante', 'Izar la bandera en Segovia', 'Ser diputado en las Cortes']]],
+      keep:[['Ocurre en las dos zonas.', 'Es geschieht in beiden Zonen.'], ['Su cuerpo no se ha encontrado nunca.', 'Sein Leichnam wurde nie gefunden.']],
+      src:['Público, „Un posible genocidio de más de 135.000 víctimas“ und Revista Baetica (Molas Instrucción reservada Nr. 1 vom 25.5.1936); Universitat de València, Chronik 1936 (Molas Rundschreiben im Juli); Wikipedia (englisch), „Badajoz massacre“ und „Battle of Badajoz (1936)“ (Stierkampfarena, meist Zivilisten, Neves zensiert); Dialnet, Aufsatz zur portugiesischen Presse (2000 nach Preston bis 4000 nach Allen); Público, 2012, „76 años después de la matanza de Badajoz“ (Yagüe)',
+        'Infobae, 19.8.2023 (Lorca am 16.8. verhaftet); Ara, „Las últimas horas de Lorca“ (18. oder 19.8., zwischen Víznar und Alfacar); Demócrata, „Lorca, 90 años después“ (Grab nicht gefunden)',
+        'El Debate, 11.12.2024, nach Antonio Montero (6832 Geistliche, 13 Bischöfe); Razón y Fe, Januar 2011, nach Francisco Espinosa (mindestens 130 000 und rund 50 000 Opfer); Javier Cervera, Studia Historica 1995, „Los paseos“ (Höhepunkt August und September)',
+        'Wikipedia (englisch), „Paracuellos massacres“ (7.11. bis 4.12., Melchor Rodríguez); Muy Interesante, „Melchor Rodríguez, el Ángel Rojo“ (rund 2500 Tote, Tausende gerettet, Ende der Willkür nach den ersten Monaten); Dialnet, Aufsatz zur Rolle Santiago Carrillos'] },
+    { title:'El oro', when:'sep–nov 1936', date:'Madrid, Cartagena y Odesa, otoño de 1936',
+      hook:'En los sótanos del Banco de España hay algo que los dos bandos necesitan.',
+      recap:['En las dos retaguardias se mata de madrugada: en Badajoz, en Granada, en Paracuellos. Pero el terror no es igual: en una zona se frena tras los primeros meses, en la otra es una política.',
+        'In beiden Hinterländern wird im Morgengrauen getötet: in Badajoz, in Granada, in Paracuellos. Doch der Terror ist nicht gleich: In einer Zone wird er nach den ersten Monaten gebremst, in der anderen ist er Politik.'],
+      body:`Las guerras modernas se pagan en oro o a crédito. En julio de 1936, la reserva de oro del Banco de España, guardada en Madrid, es de unas setecientas toneladas, una de las mayores del mundo. Los sublevados tienen las mejores tropas. La República tiene el dinero.
+
+Pero un lingote no dispara. Hay que convertirlo en armas, y las democracias no las venden. La República vende parte del oro en París y busca fusiles por toda Europa, en un mercado lleno de intermediarios que cobran mucho y entregan poco.
+
+El 13 de septiembre, con el ejército de África avanzando hacia Madrid, el Gobierno de Largo Caballero autoriza al ministro de Hacienda a sacar el oro de la capital. El ministro es un canario de cuarenta y cuatro años, médico y catedrático de fisiología, que habla varios idiomas: Juan Negrín. Las cajas viajan en tren hasta Cartagena y se guardan en un polvorín de la Armada, junto al mar.
+
+A mediados de octubre llegan a Cartagena los primeros barcos soviéticos con tanques y aviones. El 25 de octubre salen del mismo puerto otros cuatro barcos soviéticos, esta vez cargados de oro: 510 toneladas, casi tres cuartas partes de la reserva. A principios de noviembre llegan a Odesa, y desde allí el oro viaja a Moscú.
+
+Durante cuarenta años, la propaganda franquista lo contó como un robo: el oro de los españoles, regalado a Stalin. Los documentos dicen otra cosa. El historiador Ángel Viñas, que estudió los archivos, demostró que el oro se vendió por orden del Gobierno español y que se gastó en armas, comida y combustible. Otro historiador, Gerald Howson, mostró que los soviéticos cobraron precios muy altos y que muchas armas eran viejas. Las dos cosas son ciertas: la República pagó, y pagó demasiado.
+
+¿Y Franco? No tiene oro, pero tiene crédito. Alemania e Italia le mandan armas y le dejan pagar más tarde. Bernhardt, el comerciante que viajó a Bayreuth, monta una empresa, la HISMA, que cobra la ayuda alemana en minerales españoles: hierro, cobre y piritas. Y un antiguo marino noruego que preside la petrolera estadounidense Texaco, Torkild Rieber, le vende petróleo a crédito durante toda la guerra, sin cobrarle el transporte. La ley de Estados Unidos prohíbe venderle armas, pero el petróleo no cuenta como arma.
+
+Negrín morirá en París, en el exilio, en noviembre de 1956. Un mes después, su hijo entregará al cónsul español los papeles del depósito de Moscú, como el padre quería: para el Estado español, dirá la familia, no para Franco. Para entonces hará casi veinte años que del oro no queda nada.`,
+      q:[['Warum half das viele Gold der Republik zunächst wenig?', ['Die Demokratien verkauften ihr keine Waffen', 'Die Bank weigerte sich, es herauszugeben', 'Franco hatte die Hälfte davon erobert'], 'Hay que convertirlo en armas, y las democracias no las venden.', '¿Por qué tanto oro ayudaba poco a la República al principio?', ['Las democracias no le vendían armas', 'El banco se negaba a entregarlo', 'Franco había conquistado la mitad']],
+         ['Zu welchem Schluss kommt der Text mit Viñas und Howson zusammen?', ['Das Gold wurde ausgegeben, aber zu teuer', 'Stalin behielt das Gold ohne Gegenleistung', 'Das Gold liegt bis heute in Moskau'], 'la República pagó, y pagó demasiado', '¿A qué conclusión llega el texto con Viñas y Howson juntos?', ['Se gastó el oro, pero a precios altos', 'Stalin se quedó el oro sin dar nada', 'El oro sigue hoy guardado en Moscú']],
+         ['Wie war Bernhardt im Juli 1936 zu Hitler gelangt?', ['In einer festgehaltenen Lufthansa-Maschine', 'Mit dem Dragon Rapide über Casablanca', 'In einem italienischen Bomber'], 'un avión correo de la Lufthansa que había hecho escala en Canarias', '¿Cómo había llegado Bernhardt hasta Hitler en julio de 1936?', ['En un avión de la Lufthansa retenido', 'En el Dragon Rapide, por Casablanca', 'En un bombardero italiano']]],
+      keep:[['Pero un lingote no dispara.', 'Aber ein Goldbarren schießt nicht.'], ['Los documentos dicen otra cosa.', 'Die Dokumente sagen etwas anderes.']],
+      src:['Wikipedia (englisch), „Moscow gold“ (510 Tonnen, 72,6 % der Reserven); VSCW, „El oro español en Moscú“ (vier sowjetische Schiffe über Odessa, rund 194 Tonnen nach Frankreich, Franco rund 700 Millionen Dollar auf Kredit); Fundación Juan March, Zeitungsarchiv (Abfahrt aus Cartagena am 25.10.1936, Ankunft in Odessa 2. bis 6.11., Pulvermagazin Algameca)',
+        'GMIC, „Moscow gold“ (Ermächtigung vom 13.9.1936); Wikiwand, „Juan Negrín“ (geboren 1892 in Las Palmas, Sprachen, gestorben 12.11.1956 in Paris); Pressbooks, „La guerra civil española para estudiantes“ (erstes sowjetisches Schiff Mitte Oktober)',
+        'Ángel Viñas, „El oro de Moscú“ (1979) und „Oro, guerra, diplomacia“; Magdalena Garrido, Vetas 2008 (das „Gold von Moskau“ in Francos Propaganda); Gerald Howson, „Arms for Spain“ (1998), Besprechung im Spectator, 19.9.1998, und Harvard CES Working Paper 79 (unbrauchbare Waffen, überhöhte Preise)',
+        'London Review of Books, 5.11.2015 (HISMA, Erze nach Deutschland); eldiario.es, „España, colonia del III Reich“ (Eisen, Kupfer, Pyrit, Wolfram); VSCW, „Texaco and Ford“ (Kredit, Fracht erlassen); Diari de Tarragona, Gespräch mit Guillem Martínez (Öl fiel nicht unter das Waffenverbot)',
+        'Fundación Juan March, Zeitungsarchiv (Übergabe an den Konsul in Paris am 18.12.1956); Dialnet, Aufsatz zu Negrín (Belege an den „Estado español“, nicht an Franco)'] },
+    { title:'Madrid', when:'sep–nov 1936', date:'Toledo, Burgos y Madrid, otoño de 1936',
+      hook:'A setenta kilómetros de Madrid, Franco toma un desvío.',
+      recap:['La República envía a Moscú la mayor parte del oro del Banco de España y lo gasta en armas soviéticas. Franco no tiene oro, pero recibe armas a crédito de Alemania e Italia y petróleo de Texaco.',
+        'Die Republik schickt den größten Teil des Goldes der Bank von Spanien nach Moskau und gibt es für sowjetische Waffen aus. Franco hat kein Gold, bekommt aber Waffen auf Kredit aus Deutschland und Italien und Öl von Texaco.'],
+      body:`A finales de septiembre, las columnas de África están a unos setenta kilómetros de Madrid. Allí Franco toma una decisión que se discute todavía: en vez de seguir hacia la capital, se desvía hacia Toledo. En el Alcázar de la ciudad resisten desde julio más de mil guardias civiles, militares y falangistas, con sus familias.
+
+El 27 de septiembre, legionarios y regulares levantan el asedio. La prensa de medio mundo lo cuenta como una hazaña. ¿Le costó Madrid aquel desvío? Unos historiadores creen que sí; otros, que la capital no habría caído de todos modos. Lo que el desvío le dio a Franco está claro: prestigio. El 1 de octubre, en Burgos, es proclamado Generalísimo y jefe del Estado. Mola, que había organizado el golpe, queda por debajo.
+
+Mientras tanto, la República gana tiempo. Por Cartagena llegan tanques y aviones soviéticos, y en Albacete se forman las Brigadas Internacionales, voluntarios de unos cincuenta países, muchos de ellos comunistas.
+
+A principios de noviembre, las tropas de Franco llegan a los barrios del sur. El 6 de noviembre, el Gobierno se marcha a Valencia y deja la ciudad en manos de una Junta de Defensa presidida por el general José Miaja, con una sola orden: resistir. Casi nadie cree que Madrid aguante.
+
+El 7 de noviembre, en la guerrera de un oficial italiano muerto en un tanque, los republicanos encuentran el plan completo del ataque del día siguiente. El jefe de Estado Mayor, el teniente coronel Vicente Rojo, coloca a sus mejores hombres justo donde va a llegar el golpe. El 8 empieza el asalto por la Casa de Campo, y la XI Brigada Internacional cruza la ciudad hacia el frente.
+
+Durante dos semanas se lucha en los parques y en la Ciudad Universitaria, edificio por edificio. El 20 de noviembre muere el anarquista Buenaventura Durruti, herido el día anterior por un disparo cuyo origen se discute todavía. Ese mismo día, en la cárcel de Alicante, es fusilado José Antonio Primo de Rivera, el hijo del dictador, condenado por un tribunal popular.
+
+Aviones alemanes e italianos bombardean la ciudad. El 16 de noviembre caen bombas incendiarias sobre el Museo del Prado. Su director, nombrado por la República en septiembre, vive en París y no pisará el museo como director. Se llama Pablo Picasso. Los cuadros empiezan a salir de Madrid en camiones, hacia Valencia.
+
+El 23 de noviembre, Franco renuncia al asalto directo. Madrid no ha caído. La guerra corta ya no es posible.`,
+      q:[['Was brachte der Umweg über Toledo Franco sicher ein?', ['Ansehen und die Führung der Aufständischen', 'Einen schnellen Sieg in Madrid', 'Die Hilfe der Internationalen Brigaden'], 'Lo que el desvío le dio a Franco está claro: prestigio.', '¿Qué le dio a Franco con seguridad el desvío a Toledo?', ['Prestigio y el mando de los sublevados', 'Una victoria rápida en Madrid', 'La ayuda de las Brigadas Internacionales']],
+         ['Warum wusste Rojo, wo der Angriff kommen würde?', ['Man hatte den Angriffsplan gefunden', 'Die Brigaden hatten ihn gewarnt', 'Ein Überläufer hatte ihn gewarnt'], 'los republicanos encuentran el plan completo del ataque del día siguiente', '¿Por qué sabía Rojo dónde iba a llegar el ataque?', ['Se había encontrado el plan de ataque', 'Las Brigadas le habían avisado', 'Un desertor del otro bando le había avisado']],
+         ['Was verband den Maler mit dem General, der Annual untersuchte?', ['Der General war ein Cousin seiner Mutter', 'Der General war sein Onkel väterlicherseits', 'Beide hatten in Málaga studiert'], 'Era primo hermano de la madre de un pintor', '¿Qué unía al pintor con el general que investigó Annual?', ['El general era primo de su madre', 'El general era tío por parte de padre', 'Los dos habían estudiado en Málaga']]],
+      keep:[['Madrid no ha caído.', 'Madrid ist nicht gefallen.'], ['Casi nadie cree que Madrid aguante.', 'Kaum jemand glaubt, dass Madrid standhält.']],
+      src:['Wikipedia (englisch), „1936 in the Spanish Civil War“ (Alcázar am 27.9. befreit, Franco Generalísimo, Regierung am 6.11. nach Valencia, Angriff vom 8. bis 23.11. abgewehrt); Ler História (Openedition), Aufsatz zu den portugiesischen Berichten aus Badajoz und Toledo (Toledo am 27.9.1936)',
+        'Público, „Ocho lugares para recorrer la defensa de Madrid“ (Junta unter Miaja, einzige Weisung: standhalten); Muy Interesante, „La batalla de Madrid“ (Angriffsplan bei einem toten italienischen Panzeroffizier, Brigaden auf der Gran Vía, Durruti und José Antonio am 20.11., Franco gibt am 23.11. den Sturm auf); Docta UCM, Raúl Cancio, „Del Manzanares al Clínico“ (erste T-26 im Oktober)',
+        'Wikipedia (englisch), „Battle of Ciudad Universitaria“ (Luftangriffe auf die Zivilbevölkerung); The Art Newspaper, 2016 (neun Brandbomben auf den Prado am 16.11.1936); Museo Reina Sofía, Archiv „Repensar Guernica“ (Ernennung Picassos zum Direktor des Prado, Urkunde vom 26.9.1936); The Objective, 3.7.2022 (Renau und die Räumung des Prado)'] }
   ] }
 ]
 };

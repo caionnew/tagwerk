@@ -81,3 +81,33 @@ test('Beim Übersetzen: auch umgestellte Kombinationen gelten, Namen bleiben gro
   assert.deepEqual(run(`esReorder('Lucía llegó cuando ya cenábamos.', w => wordCore(w) === 'Lucía')`), ['Cuando ya cenábamos, Lucía llegó.']);
   assert.deepEqual(run(`altsMade('sv', 'När jag kom hem, åt vi middag.', ['Vi åt middag när jag kom hem.'], [], {})`), []);
 });
+
+// „hace“ mit Zeitspanne (vor drei Monaten) und „desde hace“ (seit), seit 24.145.0: Die Vorab-Prüfung vom 13.12. fand 3 Fassungen,
+// die nur daran scheiterten. „hace“ ist selbst ein Verb, darum eigene Erkennung (esHace).
+test('hace und desde hace mit Zeitspanne wechseln die Seite', () => {
+  const cases = [
+    ['Nos casamos hace dos años.', 'Hace dos años, nos casamos.'],
+    ['Hace tres meses abrieron un restaurante nuevo en mi calle.', 'Abrieron un restaurante nuevo en mi calle hace tres meses.'],
+    ['Hace tres meses, abrieron un restaurante nuevo en mi calle.', 'Abrieron un restaurante nuevo en mi calle hace tres meses.'],
+    // nach einem Infinitiv: Die Angabe liegt zurück und gehört zum gebeugten Verb
+    ['Dejé de fumar hace un año.', 'Hace un año, dejé de fumar.'],
+    ['Está despierta desde hace horas.', 'Desde hace horas, está despierta.'],
+    ['Desde hace años se dedica a la protección de las tortugas marinas.', 'Se dedica a la protección de las tortugas marinas desde hace años.'],
+    ['Lo vi hace ya un par de semanas.', 'Hace ya un par de semanas, lo vi.'],
+    ['Lo vi hace más de diez años.', 'Hace más de diez años, lo vi.'],
+    ['Hace poco me mudé a Madrid.', 'Me mudé a Madrid hace poco.'],
+    ['Lo dejé hace mucho tiempo.', 'Hace mucho tiempo, lo dejé.']
+  ];
+  for (const [s, r] of cases) assert.deepEqual(reorder(s), [r], s);
+  [
+    // Hauptsatz mit que; Wetter; „lo hace poco“ (macht es selten); hace mucho vor einem Nomen; „hace“ mit Komma als eigener Satz
+    'Hace dos años que nos casamos.', 'Hace tres años que vivo aquí.', 'Mi hermano lo hace poco.', 'Hace un tiempo horrible.',
+    'Hace mucho frío en la calle.', 'Hace frío, abrígate.', 'Llévate un abrigo, hace frío.',
+    // Angabe in der Mitte oder nur für einen Teil
+    'Se conocieron hace un mes y hoy se han comprometido.', 'Hace un momento ha dimitido el alcalde, según la radio.'
+  ].forEach(s => assert.deepEqual(reorder(s), [], s));
+  assert.equal(judge('Conocí a mi pareja en un curso de baile hace diez años.', 'Hace diez años conocí a mi pareja en un curso de baile'), 'ok');
+  assert.equal(judge('Vivo aquí desde hace tres años.', 'Desde hace tres años vivo aquí'), 'ok');
+  // „Vivo aquí hace tres años“ (lateinamerikanisch: seit) vorn hieße „vor drei Jahren“: ausgeschlossen
+  assert.equal(judge('Vivo aquí desde hace tres años.', 'Hace tres años, vivo aquí'), 'bad');
+});

@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.145.0
+**Wortstellung im Spanischen: „hace tres meses“ und „desde hace años“ dürfen vorn oder hinten stehen.** „Nos casamos hace dos años.“ gilt jetzt auch als „Hace dos años, nos casamos.“, „Desde hace años se dedica a …“ auch mit der Angabe am Ende, für jede Fassung eines Satzes. Punkt 2 im Fahrplan, auf dein „Ja“ vom 13.12.
+- **Warum eigens:** Die Regel für Nebensatz und Zeitangabe (seit 24.137.0) kannte „hace“ nicht als Zeitangabe, weil „hace“ selbst ein Verb ist; sie hielt den Teil darum für einen Satz. Die Vorab-Prüfung vom 13.12. fand 3 Fassungen, die nur daran scheiterten.
+- **Was erkannt wird:** hace oder desde hace mit Zahlwort und Einheit (hace tres meses, hace un rato, hace medio año), auch hace más de diez años, hace ya dos años, hace un par de semanas, dazu hace años, hace tiempo, hace poco, hace mucho (tiempo).
+- **Was nicht umgestellt wird:** „Hace tres años que vivo aquí“ (ein eigener Satz mit que), Wetter (hace frío, hace buen tiempo, hace un tiempo horrible), „lo hace poco“ (macht es selten), „hace mucho frío“, eine Angabe in der Mitte oder vor y. Nach einem Infinitiv wechselt „hace …“ trotzdem nach vorn (Dejé de fumar hace un año), anders als andere Zeitangaben, weil sie zurückliegt und zum gebeugten Verb gehört.
+- **Wirkung:** 24 Fassungen mehr in 10 Sätzen, alle gelesen. Eine ausgeschlossen: Aus „Vivo aquí hace tres años“ (lateinamerikanisch für „seit drei Jahren“) würde vorn „Hace tres años, vivo aquí“, das hieße „vor drei Jahren“. Zwei Alternativen entfallen, weil die App sie jetzt selbst bildet (Dejé de fumar hace un año, Abrieron un nuevo restaurante en mi calle hace tres meses).
+- **Tests:** 10 Umstellungen, 9 Fälle ohne, Prüfung beim Übersetzen samt dem ausgeschlossenen Fall.
+- Doku: ARCHITECTURE.md, CONTENT.md, IDEEN.md.
+
 ## 24.144.3
 **Vorab-Prüfung mit deinem Backup vom 13.12.: deine 29 gespeicherten falschen Antworten neu gewertet, 19 noch ungeprüfte geübte Sätze und die nächsten 50 neuen je Sprache in deiner echten Reihenfolge, 194 Alternativen neu.**
 - **Deine falschen Antworten:** 28 von 29 sind echte Fehler und bleiben es (länge statt långa, Läget statt Lagen, stå upp, hitta ut, listo hasta el viernes, recogido a la estación …). Eine war richtig und gilt ab dem Update: „Cuando al final encontré las llaves …“. Die App wertet sie beim ersten Start selbst neu. Wo deine Antwort an anderer Stelle falsch war, die Nachbarfassung aber richtig, steht diese jetzt in den Alternativen (Säg till mig ifall …, som om han inte hade vetat om det, en el invierno pasado, Después de la pelea).

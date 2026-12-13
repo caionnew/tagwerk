@@ -2079,6 +2079,8 @@ Mañana los resultados se publicarán.
 Mañana los resultados se publican.
 Se publicarán los resultados mañana.
 Se publican los resultados mañana.
+# es serestar | Está despierta desde hace horas.
+Desde hace horas, está despierta.
 # es serestar | Este vino está riquísimo, aunque la etiqueta no promete mucho.
 Aunque la etiqueta no promete mucho, este vino está riquísimo.
 Aunque la etiqueta no promete mucho, este vino está buenísimo.
@@ -2092,6 +2094,9 @@ Mientras busca trabajo de ingeniero, mi hermano está de mesero en un hotel.
 Mientras busca trabajo de ingeniero, mi hermano trabaja de mesero en un hotel.
 # es serestar | El documental era tan aburrido que la mitad del público se quedó dormida.
 El documental fue tan aburrido que la mitad del público se durmió.
+# es serestar | Todas las entradas están vendidas desde hace semanas.
+Desde hace semanas, todas las entradas están vendidas.
+Desde hace semanas, todas las entradas están agotadas.
 # es serestar | La gerente está de baja hasta el lunes, así que no se puede firmar nada.
 La gerente está de licencia hasta el lunes, así que no podemos firmar nada.
 # es serestar | Estamos a martes y todavía no ha llegado el pedido.
@@ -2260,6 +2265,8 @@ Alguien entró sin llamar mientras el profesor explicaba la tarea.
 Alguien entró sin llamar mientras el profesor explicaba los deberes.
 Alguien entró sin tocar mientras el profesor explicaba la tarea.
 Alguien entró sin tocar mientras el profesor explicaba los deberes.
+# es pasado | Conocí a mi pareja en un curso de baile hace diez años.
+Hace diez años, conocí a mi pareja en un curso de baile.
 # es pasado | Pretendía terminar la tesis en junio, pero no lo logré.
 Quería terminar la tesis en junio, pero no lo conseguí.
 Pretendía acabar la tesis en junio, pero no lo conseguí.
@@ -2356,7 +2363,12 @@ El lunes pasado, el curso empezó.
 Comenzó el curso el lunes pasado.
 # es perfecto | Hace tres meses abrieron un restaurante nuevo en mi calle.
 Hace tres meses inauguraron un nuevo restaurante en mi calle.
+Abrieron un restaurante nuevo en mi calle hace tres meses.
+Abrieron un nuevo restaurante en mi calle hace tres meses.
+Inauguraron un restaurante nuevo en mi calle hace tres meses.
 Abrieron un restaurante nuevo hace tres meses en mi calle.
+Hace tres meses, en mi calle abrieron un restaurante nuevo.
+Inauguraron un nuevo restaurante en mi calle hace tres meses.
 # es perfecto | El verano pasado aprendí a nadar.
 Aprendí a nadar el verano pasado.
 # es perfecto | Hace dos semanas me escribió una antigua compañera de clase.
@@ -2364,6 +2376,14 @@ Hace dos semanas me escribió una excompañera de colegio.
 Una excompañera de clase me escribió hace dos semanas.
 Hace dos semanas me escribió una ex compañera de colegio.
 Una ex compañera de clase me escribió hace dos semanas.
+Me escribió una antigua compañera de clase hace dos semanas.
+Me escribió una excompañera de clase hace dos semanas.
+Me escribió una antigua compañera de colegio hace dos semanas.
+Hace dos semanas, una antigua compañera de clase me escribió.
+Me escribió una ex compañera de clase hace dos semanas.
+Me escribió una excompañera de colegio hace dos semanas.
+Me escribió una ex compañera de colegio hace dos semanas.
+Hace dos semanas, una ex compañera de clase me escribió.
 # es perfecto | El mes pasado subió el alquiler.
 Subió el alquiler el mes pasado.
 El mes pasado, el alquiler subió.
@@ -2372,6 +2392,8 @@ El mes pasado, la renta subió.
 # es perfecto | En 1992 Barcelona organizó los Juegos Olímpicos.
 Barcelona acogió los Juegos Olímpicos en 1992.
 Barcelona fue la sede de los Juegos Olímpicos en 1992.
+# es perfecto | Hace un año dejé de fumar.
+Dejé de fumar hace un año.
 # es perfecto | En 2020 el teatro cerró durante varios meses.
 El teatro cerró varios meses en 2020.
 El teatro estuvo cerrado durante varios meses en 2020.
@@ -2631,6 +2653,9 @@ Que no conteste no significa que esté enojado.
 El hecho de que no conteste no quiere decir que esté enojado.
 # es subjuntivo | Está claro que la empresa necesita más ingenieros.
 Es evidente que la compañía necesita más ingenieros.
+# es perifrasis | Llevo tres años estudiando español.
+Desde hace tres años, estudio español.
+Desde hace tres años, aprendo español.
 # es perifrasis | La película acaba de empezar.
 La peli acaba de comenzar.
 # es perifrasis | De repente se puso a nevar.
@@ -2754,6 +2779,8 @@ Cuando sonó el teléfono, me estaba yendo.
 # es perifrasis | Lleva varios días lloviendo sin parar.
 Lleva días lloviendo sin cesar.
 Hace días que llueve sin cesar.
+Desde hace días, llueve sin parar.
+Desde hace días, no para de llover.
 # es perifrasis | Después de la pelea dejaron de hablarse.
 Tras la discusión dejaron de hablarse.
 Luego de la discusión dejaron de hablarse.
@@ -5175,6 +5202,11 @@ La situación se ha vuelto insostenible en la oficina.
 La situación se ha hecho insostenible en la oficina.
 # es preposiciones | Depende del tiempo.
 Eso depende del clima.
+# es preposiciones | Vivo aquí desde hace tres años.
+Desde hace tres años, vivo aquí.
+# es preposiciones | Empecé hace dos semanas.
+Hace dos semanas, empecé.
+Hace dos semanas, comencé.
 # es preposiciones | Esto depende de lo que decida el jefe.
 Eso depende de lo que el jefe decida.
 Eso depende de qué decida el jefe.
@@ -5235,6 +5267,8 @@ Pienso muchas veces en mi tiempo en Sevilla.
 La casa tiene tres pisos.
 # es preposiciones | Me enteré de este restaurante por un amigo.
 Supe de este restaurante gracias a un amigo.
+# es preposiciones | Desde hace años se dedica a la protección de las tortugas marinas.
+Se dedica a la protección de las tortugas marinas desde hace años.
 # es preposiciones | No os preocupéis por mí, sé cuidarme sola perfectamente.
 No se preocupen por mí, sé cuidarme solo perfectamente.
 # es preposiciones | En la final, el equipo se enfrentará al campeón del año pasado.

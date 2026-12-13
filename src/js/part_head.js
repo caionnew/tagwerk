@@ -293,6 +293,36 @@ const ES_TIME_LEAD = new Set(['justo', 'poco', 'mucho', 'inmediatamente']);
 const ES_SPAN = new Set(['tiempo', 'rato', 'minutos', 'horas', 'días', 'semanas', 'meses', 'años', 'momento', 'instante']);
 // Zweite Zeitangabe im Rest: Die verschobene käme neben sie (… después de cuarenta años en la empresa la semana pasada)
 const ES_TIME_IN = new Set(['después', 'luego', 'antes', 'tras', 'durante', 'desde', 'hasta', 'ayer', 'hoy', 'anoche', 'mañana', 'pasado', 'pasada']);
+// „hace“ mit Zeitspanne (vor drei Monaten), auch „desde hace“ (seit Wochen), seit 24.145.0: hace tres meses, hace un rato, hace
+// más de diez años, hace ya dos años, hace un par de semanas, hace años, hace poco, hace mucho tiempo. Nicht: Hace tres años que …
+// (Hauptsatz mit que), hace frío, hace buen tiempo (Wetter: kein Zahlwort davor).
+const ES_HACE_Q = new Set(['un', 'una', 'unos', 'unas', 'medio', 'media', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez',
+  'once', 'doce', 'quince', 'veinte', 'treinta', 'cuarenta', 'cincuenta', 'cien', 'mil', 'varios', 'varias', 'muchos', 'muchas', 'pocos', 'pocas',
+  'algunos', 'algunas', 'bastantes', 'tantos', 'tantas']);
+const ES_HACE_U = new Set(['segundo', 'segundos', 'minuto', 'minutos', 'hora', 'horas', 'día', 'días', 'semana', 'semanas', 'mes', 'meses', 'año',
+  'años', 'siglo', 'siglos', 'década', 'décadas', 'rato', 'momento', 'instante', 'tiempo']);
+const ES_HACE_BARE = new Set(['minutos', 'horas', 'días', 'semanas', 'meses', 'años', 'siglos', 'tiempo']);
+// Länge der Angabe ab k (bei „hace“ oder „desde“), sonst 0; bare: nur „hace poco“, „hace mucho“ (dahinter könnte ein Nomen stehen: hace mucho frío)
+function esHace(low, k){
+  let i = k;
+  if (low[i] === 'desde') i++;
+  if (low[i] !== 'hace') return 0;
+  i++;
+  if (low[i] === 'ya') i++;
+  if (/^(casi|apenas|solo|sólo)$/.test(low[i])) i++;
+  else if (/^(más|menos)$/.test(low[i]) && low[i + 1] === 'de') i += 2;
+  const q = low[i];
+  if (q === 'poco' || q === 'mucho') { i++; if (low[i] === 'tiempo') i++; }
+  else if (ES_HACE_Q.has(q) || /^\d+$/.test(q || '')) {
+    i++;
+    if (low[i] === 'par' && low[i + 1] === 'de') i += 2;
+    if (!ES_HACE_U.has(low[i])) return 0;
+    i++;
+  } else if (ES_HACE_BARE.has(q)) i++;
+  else return 0;
+  return low[i] === 'que' ? 0 : i - k;
+}
+const esHaceBare = (low, k, len) => /^(poco|mucho)$/.test(low[k + len - 1]);
 // Vor si: indirekte Frage; vor cuando: Hervorhebung oder feste Wendung
 const ES_SI_ASK = new Set(['saber', 'preguntar', 'preguntarse', 'ver', 'decidir', 'comprobar', 'dudar', 'depender', 'importar', 'averiguar',
   'mirar', 'decir', 'recordar', 'acordarse', 'olvidar', 'notar', 'consultar', 'confirmar', 'entender', 'pensar', 'imaginar', 'imaginarse']);
@@ -339,6 +369,8 @@ function esReorder(s, keepCap){
     const sub = starts(0, ES_SUB), adv = starts(0, ES_TIME_ADV);
     if (commas.length === 1) {
       const c = commas[0] + 1;
+      // hace tres meses, …: „hace“ ist ein Verb, darum eigens; die Angabe muss bis zum Komma reichen
+      if (esHace(low, 0) === c) return n - c >= 2 && !rest(c, n) ? c : 0;
       const phrase = adv || (low[0] === 'al' && esInfinitive(low[1])) || ES_FRONT_PREP.has(low[0]) || (ES_TIME_DET.has(low[0]) && ES_TIME_N.has(low[1]))
         || (/^(después|antes)$/.test(low[0]) && /^(de|del)$/.test(low[1]));
       // Nach einem Begleiter ist ein Wort ein Nomen, auch wenn es wie ein Verb aussieht (el cierre, un cambio)
@@ -347,7 +379,12 @@ function esReorder(s, keepCap){
     }
     if (commas.length) return 0;
     let c = 0;
-    if (adv) c = adv.length;
+    const h = esHace(low, 0);
+    if (h) {
+      // hace poco, hace mucho: nur vor Pronomen, Begleiter, Verneinung (Hace poco me mudé, nicht Hace mucho frío hoy)
+      if (esHaceBare(low, 0, h) && !ES_MAIN_START.has(low[h])) return 0;
+      c = h;
+    } else if (adv) c = adv.length;
     else if (ES_TIME_DET.has(low[0]) && ES_TIME_N.has(low[1])) c = /^(pasado|pasada|siguiente|anterior)$/.test(low[2]) ? 3 : low[2] === 'que' && low[3] === 'viene' ? 4 : 2;
     else if (/^(después|antes)$/.test(low[0]) && low[1] === 'del') c = 3;
     else if (/^(después|antes)$/.test(low[0]) && low[1] === 'de') c = ES_DET.has(low[2]) ? 4 : esInfinitive(low[2]) ? 3 : 0;
@@ -360,7 +397,7 @@ function esReorder(s, keepCap){
   // Nebensatz oder Zeitangabe hinten → vorn, mit Komma. Ein Komma darf nur direkt vor dem Nebensatz stehen (Llegó a ser ministro, aunque …)
   const sc = commas.length === 1 && starts(commas[0] + 1, ES_SUB) && low.slice(0, commas[0] + 1).some(esFinite) ? commas[0] + 1 : 0;
   if (!commas.length || sc) {
-    let k = -1, lead = null, time = false;
+    let k = -1, lead = null, time = false, hz = false;
     // Hauptsatz aus einem Wort nur, wenn es ein Verb ist (Leía cuando sonó el teléfono)
     for (let i = sc || (esFinite(low[0]) ? 1 : 2); i < n && k < 0 && (!sc || i === sc); i++) {
       const sub = i < n - 1 && starts(i, ES_SUB);
@@ -376,6 +413,8 @@ function esReorder(s, keepCap){
         k = i;
       } else if (sc) continue;
       else if (i === n - 1) { if (/^(ayer|hoy|anoche|anteayer)$/.test(low[i]) || (low[i] === 'mañana' && !ES_MANANA_NOT.has(low[i - 1]))) k = i; }
+      // hace … am Ende; nicht nach einem Objektpronomen oder no (lo hace poco = er macht es selten)
+      else if (esHace(low, i) && i + esHace(low, i) === n && !(low[i] === 'hace' && /^(lo|la|los|las|le|les|me|te|se|nos|os|no|desde)$/.test(low[i - 1]))) { k = i; hz = true; }
       else if (low[i] === 'al' && esInfinitive(low[i + 1])) k = i;
       else if (/^(después|antes)$/.test(low[i]) && /^(de|del)$/.test(low[i + 1]) && n - i <= 6) k = i;
       else if (/^(tras|durante)$/.test(low[i]) && ES_DET.has(low[i + 1]) && n - i <= 5) k = i;
@@ -383,8 +422,9 @@ function esReorder(s, keepCap){
       else if (/^(este|esta|cada)$/.test(low[i]) && ES_TIME_N.has(low[i + 1]) && i + 2 === n) k = i;
       else if (ES_TIME_DET.has(low[i]) && ES_TIME_N.has(low[i + 1]) && /^(pasado|pasada|siguiente|anterior)$/.test(low[i + 2]) && i + 3 === n) k = i;
     }
-    // Zeitangabe nach einem Infinitiv gehört zu ihm (Sería mejor ir mañana): bleibt hinten
-    if (k >= 1 && time && esInfinitive(low[k - 1])) k = -1;
+    // Zeitangabe nach einem Infinitiv gehört zu ihm (Sería mejor ir mañana): bleibt hinten; „hace …“ liegt zurück und gehört
+    // zum gebeugten Verb (Dejé de fumar hace un año)
+    if (k >= 1 && time && !hz && esInfinitive(low[k - 1])) k = -1;
     if (k === n - 1 && /^(ayer|hoy|anoche|anteayer|mañana)$/.test(low[k]) && n >= 3) { if (!rest(0, k) && !low.slice(0, k).some(x => ES_TIME_IN.has(x))) out.push(join(W.slice(k), W.slice(0, k), false)); }
     else if (k >= 1) {
       if (ES_SPAN.has(low[k - 1])) k = -1;

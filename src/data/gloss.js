@@ -9566,6 +9566,71 @@ valparaíso||Valparaíso (Hafenstadt in Chile)
 veracruz||Veracruz (Hafenstadt in Mexiko)
 vichy||Vichy (Sitz der mit Deutschland zusammenarbeitenden französischen Regierung)
 winnipeg||Winnipeg (französischer Frachter)
+aplaudir||applaudieren, Beifall klatschen
+asumir||übernehmen
+coincidir||übereinstimmen; zusammenfallen
+desmontar||abbauen, zerlegen
+hallar||finden
+invocar||sich berufen auf; anrufen
+legalizar||legalisieren, zulassen
+pertenecer||gehören
+restablecer||wiederherstellen
+vincular||verbinden, verknüpfen
+adn||ADN = DNA, Erbgut
+arqueólogo||Archäologe
+arqueólogos|arqueólogo|Archäologen
+arte||Kunst; Museo de Arte Moderno = Museum für moderne Kunst
+ataúd||Sarg
+aviador||Flieger, Pilot
+blindado||gepanzert; cristal blindado = Panzerglas
+bombardeo||Bombardierung, Luftangriff
+reconoció|reconocer|erkannte an, gestand ein; erkannte (wieder) (Indefinido)
+competente||zuständig; fähig
+destrucción||Zerstörung
+fianza||Kaution
+franquismo||Franquismus (Francos Diktatur)
+féretro||Sarg
+féretros|féretro|Särge
+helicóptero||Hubschrauber
+imposible||unmöglich
+impunidad||Straflosigkeit
+individual||individuell, Einzel-
+intención||Absicht
+laboralista||Arbeitsrechts-; abogado laboralista = Anwalt für Arbeitsrecht
+nieto||Enkel
+peluca||Perücke
+prescripción||Verjährung
+realidad||Wirklichkeit; en realidad = eigentlich
+rencor||Groll
+rencores|rencor|Groll (Mehrzahl)
+voluntad||Wille
+votante||Wähler, Wählerin
+atocha||Atocha (Straße und Bahnhof in Madrid)
+baltasar||Baltasar (Vorname)
+bierzo||El Bierzo (Gegend in der Provinz León)
+borbón||Borbón (Bourbon, spanisches Königshaus)
+camacho||Camacho (Marcelino Camacho, Gewerkschafter)
+casón||Casón del Buen Retiro (Nebengebäude des Prado)
+dumas||Dumas (Roland Dumas, Picassos Anwalt)
+faba||Faba (Familienname)
+frank-walter||Frank-Walter (deutscher Vorname)
+garzón||Garzón (Baltasar Garzón, Richter)
+herzog||Herzog (Roman Herzog, deutscher Bundespräsident)
+iberia||Iberia (spanische Fluggesellschaft); Iberische Halbinsel
+ibárruri||Ibárruri (Dolores Ibárruri, die Pasionaria)
+julius||Julius (Vorname)
+marcelino||Marcelino (Vorname)
+mingorrubio||Mingorrubio (Friedhof in El Pardo bei Madrid)
+moma||MoMA (Museum of Modern Art in New York)
+priaranza||Priaranza del Bierzo (Dorf in der Provinz León)
+roland||Roland (Vorname)
+roman||Roman (deutscher Vorname)
+ruiz||Ruiz (Familienname, etwa Julius Ruiz, Historiker)
+silva||Silva (Emilio Silva, Journalist)
+sofía||Sofía (Vorname); Museo Reina Sofía = Museum für moderne Kunst in Madrid
+steinmeier||Steinmeier (Frank-Walter Steinmeier, deutscher Bundespräsident)
+villafranca||Villafranca del Bierzo (Kleinstadt in der Provinz León)
+york||Nueva York = New York
 estallar||explodieren, ausbrechen (Feuer, Krieg)
 estalló|estallar|brach aus (Indefinido)
 extinguir||löschen (Feuer)

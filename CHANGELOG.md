@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.159.0
+**„La guerra larga“ ist fertig: die letzten drei Teile.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 27 bis 29:** je 390 bis 420 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen oder Deutungen umstritten sind, stehen die Positionen mit Namen da; Zahlen, die sich noch ändern, nennen ihren Stand.
+- **Abschluss:** Die Ankündigung eines nächsten Teils ist weg. Geprüft mit allen Teilen gelesen: Die Karte zeigt „Alle 29 Teile gelesen“, die Übersicht „29 Teile“ und „Von vorn lesen“, der letzte Teil endet mit „Ende der Reihe“.
+- **Wörterbuch:** 65 neue Einträge, 10 neue Verben (jetzt 616 spanische). Drei Verben, deren erste Bedeutung im Satz falsch gewirkt hätte, sind im Text ersetzt.
+- Doku: REIHEN.md (Stand, Erfahrungen, Pflege), IDEEN.md, CLAUDE.md (Verweis auf REIHEN.md).
+
 ## 24.158.0
 **„La guerra larga“: Buch IV beginnt mit vier neuen Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 23 bis 26:** je 375 bis 415 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen umstritten sind, steht die Spanne mit den Quellen da; wo eine verbreitete Erzählung nicht belegt ist, sagt der Text das.

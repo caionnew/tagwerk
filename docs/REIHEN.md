@@ -203,7 +203,7 @@ Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A,
 Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
 Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
 
-**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0, 9 bis 12 in 24.149.0, 13 bis 17 in 24.150.0, 18 bis 22 in 24.151.0, 23 bis 26 in 24.158.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern, abgeschlossen; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0, 9 bis 12 in 24.149.0, 13 bis 17 in 24.150.0, 18 bis 22 in 24.151.0, 23 bis 26 in 24.158.0, 27 bis 29 in 24.159.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
 Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
 der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
 das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
@@ -231,20 +231,21 @@ das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia di
   festgenommen, nicht von der Gestapo (im Text „la policía alemana“); ob Serrano Suñer die Deportation nach Mauthausen erbat, ist
   umstritten (Pike: kein Beleg, Hernández: Verantwortung belegt), der Text sagt das; die Zahl der Häftlinge am Bau von Cuelgamuros ist
   unbekannt (2000 bis 20 000 je nach Quelle, Ruiz Casero 2023: nicht feststellbar).
-- *Stand nach 24.158.0:* Teile 1 bis 26, Buch IV zur Hälfte; `more` kündigt Teil 27 an. Jeder Teil ab 3 hat eine Frage zu einem
-  früheren Teil (Teil 8 jetzt zu Teil 7: Azañas Angebot an die Offiziere, statt der Frage zu Azañas Verantwortung in Casas Viejas).
-  Inhalt der Lieferung: 23 Represión (Gesetz über politische Verantwortlichkeiten, Kriegsgerichte, „justicia al revés“, Besteiro,
-  Companys, Gefängnisse und Lager, Säuberung der Lehrer, Zahlen, Ende des Kriegszustands), 24 Mauthausen (CTE, Stalags, Konvoi der
-  927 aus Angoulême, blaues Dreieck, Streit um Madrids Rolle, Gusen, Boix, Befreiung, Nürnberg), 25 Exilio (Cárdenas, Bosques, Sinaia,
-  Winnipeg, Stanbrook-Passagiere in Algerien und Transsaharabahn, La Nueve in Paris, niños de Rusia, Negrín tritt 1945 zurück),
-  26 Cuelgamuros (Dekret 1940, Häftlinge 1943 bis 1950, Einweihung 1959, José Antonio, Rundschreiben von 1958, 33 833 Tote,
-  Brüder Lapeña, Franco 1975 beigesetzt).
-- *Nächste Schritte:* Teile 27 bis 29 in einer Lieferung. Nach Teil 29 `more` streichen; prüfen, dass Karte, Übersicht und Ende der
-  Reihe „alle 29 Teile gelesen“ zeigen. Fäden für 27 bis 29 (Fakten vor dem Schreiben an Quellen prüfen): Paracuellos und Carrillo
-  (15 → 27); Picasso und Guernica (3, 17, 18 → 28); Lorcas Grab (15 → 29); die Brüder Lapeña und die Kisten in den Krypten
-  (26 → 29, ihr Rechtsstreit ab 2016 gehört nach 29); Franco in Cuelgamuros (26 → 29, Exhumierung 2019); Mexikos Beziehungen erst 1977
-  (25 → 27 nur verweisen).
-- *Arbeitsweise je Lieferung:* je Teil mehrere Suchen, Fakten nur mit Quelle; schreiben; `node tools/reihe.js es guerralarga <erster neuer Teil>`
+- *Erfahrungen aus der zweiten Lieferung von Buch IV:* Verben, deren erste Bedeutung im Satz falsch wirkt (aprobar zeigt
+  „bestehen“, reclamar „sich beschweren“), im Text ersetzt (vota sí, recibe, piden); „reconoció“ hat eine eigene Formzeile („erkannte an“).
+  Zahlen mit Stand und Quelle: Exhumierungen in Cuelgamuros seit Juni 2023, Anfragen aus dem Baskenland 1997 und 2026, Steinmeier in
+  Gernika im November 2025. Verbreitete Erzählung geprüft: Das Guernica „kehrte“ 1981 nicht zurück, es war nie in Spanien; der Text sagt das.
+- *Stand nach 24.159.0:* Reihe abgeschlossen, 29 Teile, ohne `more`. Karte „Alle 29 Teile gelesen“, Übersicht „29 Teile“ mit
+  „Von vorn lesen“, Ende des letzten Teils „Du hast alle 29 Teile gelesen“ (geprüft mit allen Teilen gelesen). Jeder Teil ab 3 hat eine
+  Frage zu einem früheren Teil, Teil 29 zum Rahmen in Teil 1. Inhalt der Lieferung: 23 bis 26 wie oben; 27 Transición y amnistía
+  (Juan Carlos, Suárez, Reform und Referendum, Carrillo mit Perücke und der Streit um Paracuellos nach Preston und Ruiz, Atocha,
+  Legalisierung des PCE, Pasionaria, Wahlen, Amnestiegesetz mit Camacho und Artikel 2 e und f), 28 Guernica vuelve (MoMA, Francos
+  Anfrage 1969, Dumas und die „libertades públicas“, 23-F, Flug vom 9.9.1981, Casón, Reina Sofía, Anfragen aus Bilbao, Herzog 1997,
+  Bundestag 1998, Steinmeier 2025), 29 Las fosas (Silva und Priaranza 2000, ARMH, Gesetz 2007, Garzón 2008 und Urteil 2012, Franco
+  2019 nach Mingorrubio, Gesetz 2022, Krypten seit 2023, Manuel Lapeña gestorben 2021, Lorcas Grab, Schluss mit dem letzten Heeresbericht).
+- *Pflege:* Zahlen mit Stand (Exhumierungen in den Krypten, Anfragen für das Guernica, Suche nach Lorca) bei Bedarf nachführen;
+  Quellen nennen den Stand. Neue Teile nur, wenn eine Fortsetzung gewünscht ist (dann `books` und `more` wieder setzen).
+- *Arbeitsweise je Lieferung (für künftige Reihen):* je Teil mehrere Suchen, Fakten nur mit Quelle; schreiben; `node tools/reihe.js es guerralarga <erster neuer Teil>`
   bis „Ohne Wörterbucheintrag (0)“, keine auffällig lange Antwort und je neuer Teil eine Frage zu einem früheren Teil; die Liste der
   Verbformen lesen; neue Verben mit `node tools/verbformen.js` gegen die Listen prüfen, dann `--write`; ändern sich erzeugte Fassungen,
   lesen und `node tools/kombinationen.js --write`. Der erste neue Teil übernimmt `more.hook` als `hook`, `recap` fasst den Teil davor zusammen.

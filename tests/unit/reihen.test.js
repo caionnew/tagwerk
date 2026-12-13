@@ -54,6 +54,8 @@ function problems(lang, s, { length = true, lookup = true } = {}){
     if (!p.keep || p.keep.length < 2) bad(`${at}: zwei Sätze zum Übernehmen`);
     (p.keep || []).forEach(([x, de]) => { if (!sents.includes(x) || !de) bad(`${at}: „${x}“ ist kein ganzer Satz im Text`); });
   });
+  // Bücher (books): Titel und geplante Teile; zusammen mindestens so viele wie erschienen
+  if (s.books && (!s.books.every(b => b[0] && b[1] >= 1) || s.books.reduce((n, b) => n + b[1], 0) < N)) bad('Bücher: Titel, Zahl der Teile');
   // Nächster geplanter Teil (more): Titel, Zeitangabe, Vorschau; erscheint am Ende des letzten Teils
   if (s.more && (!s.more.title || !s.more.when || !/[.!?]$/.test(s.more.hook || ''))) bad('Nächster Teil (more): Titel, Zeitangabe oder Vorschau');
   if (lookup) {
@@ -152,6 +154,28 @@ test('Reihenfolge: Zu den Fragen gehen macht den Teil gelesen und öffnet den n�
   // Fragen beantworten: das beste Ergebnis kommt dazu, gelesen bleibt
   run(`(() => { S.text.quiz = true; [0, 1, 2].forEach(k => readCmd('tpick', { dataset:{ k:String(k), i:'0' } })); })()`);
   assert.equal(run(`DB.used.texts['sv:test-2'].best`), 3);
+});
+
+test('Lange Reihe mit Büchern (24.148.0): Karte mit einem Abschnitt je Buch, Schiene und Personen nach Büchern, Titel erst offen, Kopf mit Buch', () => {
+  const T = "SERIES.sv.find(s => s.id === 'test')";
+  run(`${T}.books = [['Första', 2], ['Andra', 3]]; ${T}.more = { title:'Spåren', when:'1987', hook:'Polisen letar vidare.' }`);
+  try {
+    reset('mittel', readPart(1));
+    let h = run('viewTexts()'); h = h.slice(h.indexOf('data-s="test"'));
+    assert.match(h, /<span class="sdash sbooks" aria-label="1 von 3 Teilen gelesen"><i style="flex:2"><b style="width:50%"><\/b><\/i><i style="flex:3"><b style="width:0%"><\/b><\/i><\/span>/);
+    run(`S.series = { lang:'sv', id:'test' }`);
+    h = run('viewSeries()');
+    assert.match(h, /<span class="tag">3 von 5 Teilen<\/span>/);
+    assert.match(h, /<section class="mile srail"><p class="sbook" lang="sv">Bok I · Första<\/p><ol class="mrail rl-sv">/);
+    assert.match(h, /<p class="sbook" lang="sv">Bok II<\/p><ol class="mrail rl-sv"><li class="mr next">/, 'Titel des zweiten Buchs erst, wenn sein erster Teil offen ist');
+    assert.match(h, /<li class="mr next"><i><\/i><span class="mr-b"><span class="mr-t">Teil 4<\/span><span class="mr-d">folgt<\/span><\/span><\/li><\/ol><\/section>/);
+    assert.match(h, /<h2 class="grp">Personen bisher<\/h2><p class="sbook" lang="sv">Bok I<\/p><div class="rows">/);
+    reset('mittel', readPart(1) + readPart(2));
+    run(`S.series = { lang:'sv', id:'test' }`);
+    assert.match(run('viewSeries()'), /<p class="sbook" lang="sv">Bok II · Andra<\/p>/);
+    run(`openPart('sv', ${T}, 2)`);
+    assert.match(run('viewText()'), /<div class="tchips"><span class="tag" lang="sv">Bok II<\/span><span class="tag">Teil 3 von 5<\/span>/);
+  } finally { run(`delete ${T}.books; delete ${T}.more`); }
 });
 
 test('Teil im Leser: Kopf, Datumszeile, „Bisher“ je Niveau, am Ende die Vorschau auf den nächsten Teil oder das Ende der Reihe', () => {

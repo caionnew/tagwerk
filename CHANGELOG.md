@@ -2,14 +2,23 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.148.0
+**„La guerra larga“: drei neue Teile (Buch I fertig, Buch II begonnen), schwerere Fragen und eine Übersicht, die für lange Reihen taugt.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 6 bis 8:** je 360 bis 410 Wörter, Quellen je Teil, 80 neue Wörterbucheinträge, 20 neue Verben.
+- **Fragen neu (alle 24):** Bis 24.147 ließen sich viele über ein Stichwort im Text finden, und die falschen Antworten waren zu leicht als falsch zu erkennen. Jetzt fragen sie nach dem Warum und nach dem, was ein Satz meint. Die falschen Antworten nehmen Dinge aus dem Text, die hier nicht passen, oder Fehlannahmen, die naheliegen. Ab Teil 3 fragt fast jeder Teil auch nach einem früheren, wenn ein Strang wiederkommt.
+- **Bücher:** In der Übersicht stehen die Teile nach Büchern, mit eigener Überschrift. Der Titel eines Buchs erscheint erst, wenn sein erster Teil offen ist. Die Personen sind nach dem Buch gruppiert, in dem sie zuerst vorkommen, und der nächste geplante Teil steht als „folgt“ in der Schiene.
+- **Karte:** statt eines Strichs je Teil (29 hätten nicht in die Karte gepasst) ein Abschnitt je Buch, so breit wie seine Teile, gefüllt mit den gelesenen.
+- **Kopf im Leser und Übersicht:** „Libro II“ und „Teil 7 von 29“, in der Übersicht „8 von 29 Teilen“.
+- Neuer Test für Bücher in der Übersicht (709 Einheitstests).
+- Doku: REIHEN.md (Fragen beim Sachbuch, Bücher), ARCHITECTURE.md, IDEEN.md.
+
 ## 24.147.0
-**Neue Reihe „La guerra larga“: der Spanische Bürgerkrieg als Sachbuch in Fortsetzungen, Buch I mit fünf Teilen (1921 bis 1931).** Auf deinen Wunsch vom 13.12.: wahr, tief, spannend erzählt, ohne erfundene Figur.
-- **Die Teile:** El último parte (der Heeresbericht vom 1.4.1939 als Rahmen), Annual (1921), El expediente (General Picasso, Prieto, die Gefangenen, der Putsch vor der Debatte), El dictador (1923–1930), Catorce de abril (Jaca, Wahlen, Eibar, Machado in Segovia). Je Teil 360 bis 410 Wörter, drei Fragen auf Deutsch und Spanisch, Quellen je Teil.
-- **Stränge, die wiederkommen:** Franco und das Afrika-Heer, der Name Picasso (der Ermittler von Annual war ein Cousin der Mutter des Malers), Machado (1931 hilft er in Segovia beim Hissen der Fahne, 1939 flieht er mit einer halben Million über die Pyrenäen), Abd el-Krim, Berenguer.
-- **Neue Erzählform `sachbuch`:** 300 bis 450 Wörter je Teil, beliebig viele Teile in Büchern. Gliederung aller 29 Teile in REIHEN.md.
-- **Reihe im Entstehen:** Am Ende des letzten erschienenen Teils steht der nächste geplante („La tierra“) mit „Noch nicht erschienen.“ statt „Ende der Reihe“.
+**Neue Reihe „La guerra larga“: der Spanische Bürgerkrieg als Sachbuch in Fortsetzungen, Buch I mit fünf Teilen.** Auf deinen Wunsch vom 13.12.: wahr, tief, spannend erzählt, ohne erfundene Figur. (Eintrag am 13.12. ohne Inhaltsangabe neu gefasst, damit er nichts vorwegnimmt.)
+- **Teile:** je 360 bis 410 Wörter, drei Fragen auf Deutsch und Spanisch, Quellen je Teil.
+- **Neue Erzählform `sachbuch`:** 300 bis 450 Wörter je Teil, beliebig viele Teile in Büchern. Gliederung in REIHEN.md (enthält die ganze Handlung).
+- **Reihe im Entstehen:** Am Ende des letzten erschienenen Teils steht der nächste geplante mit „Noch nicht erschienen.“ statt „Ende der Reihe“.
 - **Regel zu Umstrittenem** nach deinem Hinweis: je nach Stoff und Form mehrere Perspektiven oder Sachbuch mit klarer Einordnung, in jedem Fall objektiv.
-- **Wörterbuch:** 175 Einträge (Namen, alto comisario, cacique, jornalero, dictablanda …), el parte = Heeresbericht, retirada = Rückzug. Verbformen: 36 neue Verben, desterrar mit Stammwechsel.
+- **Wörterbuch:** 175 Einträge, el parte = Heeresbericht, retirada = Rückzug. Verbformen: 36 neue Verben, desterrar mit Stammwechsel.
 - Doku: REIHEN.md, IDEEN.md, ARCHITECTURE.md.
 
 ## 24.146.0

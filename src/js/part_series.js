@@ -23,6 +23,16 @@ function seriesState(lang, s){
   return { read, next, n:read.filter(Boolean).length, all:first < 0, last:rec.reduce((m, d) => (d && d.last > m ? d.last : m), '') };
 }
 const partOpen = (st, i) => st.read[i] || i === st.next;
+// Bücher (seit 24.148.0, lange Reihen): books = [[Titel, geplante Teile], …]; plan = Teile insgesamt (geplant), sonst die erschienenen.
+// bookOf gibt Nummer und Titel des Buchs zu Teil i; die Teile füllen die Bücher der Reihe nach.
+const seriesPlan = s => Math.max(s.parts.length, (s.books || []).reduce((n, b) => n + b[1], 0));
+function bookOf(s, i){
+  let k = 0;
+  for (let b = 0; b < (s.books || []).length; b++) { if (i < k + s.books[b][1]) return { b, title:s.books[b][0], first:k }; k += s.books[b][1]; }
+  return null;
+}
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const bookName = (lang, b) => `${lang === 'es' ? 'Libro' : 'Bok'} ${ROMAN[b] || b + 1}`;
 // Beim Gang zu den Fragen (Knopf oder Ende des Vorlesens): Teil gilt als gelesen, der nächste öffnet sich
 function markRead(T){
   if (!T || !T.id || !seriesPart(T.lang, T.id)) return;
@@ -48,8 +58,18 @@ function seriesCards(lang){
     const cta = st.all ? `Alle ${N} Teile gelesen` : st.n ? `Weiter mit Teil ${st.next + 1} ›` : 'Beginnen ›';
     return `<button type="button" class="tcard scard" data-a="sopen" data-s="${s.id}"><span class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span></span>
       <span class="ttitle" lang="${lang}">${esc(s.title)}</span><span class="tteaser" lang="${lang}">${esc(s.teaser)}</span>
-      <span class="sprog"><span class="sdash" aria-label="${st.n} von ${N} Teilen gelesen">${st.read.map(r => `<i${r ? ' class="on"' : ''}></i>`).join('')}</span><span class="scta">${cta}</span></span></button>`;
+      <span class="sprog">${seriesBar(s, st)}<span class="scta">${cta}</span></span></button>`;
   }).join('')}</div><h2 class="grp">Einzelne Texte</h2>`;
+}
+
+// Fortschritt auf der Karte: ein Strich je Teil; bei Büchern ein Abschnitt je Buch, so breit wie seine geplanten Teile, gefüllt mit
+// den gelesenen (29 Striche passen nicht in die Karte)
+function seriesBar(s, st){
+  const N = s.parts.length, label = `${st.n} von ${N} Teilen gelesen`;
+  if (!s.books) return `<span class="sdash" aria-label="${label}">${st.read.map(r => `<i${r ? ' class="on"' : ''}></i>`).join('')}</span>`;
+  let k = 0;
+  const seg = s.books.map(([, n]) => { const r = st.read.slice(k, k + n).filter(Boolean).length; k += n; return `<i style="flex:${n}"><b style="width:${Math.round(100 * r / n)}%"></b></i>`; });
+  return `<span class="sdash sbooks" aria-label="${label}">${seg.join('')}</span>`;
 }
 
 /* Übersicht einer Reihe */
@@ -57,33 +77,47 @@ function viewSeries(){
   const P = S.series, lang = P && P.lang, s = P && seriesById(lang, P.id);
   if (!s) return backBar('Lesen und Hören', 'texts') + '<p class="lead">Keine Reihe geöffnet.</p>';
   const st = seriesState(lang, s), N = s.parts.length, reach = seriesReach(st);
-  const rail = s.parts.map((p, i) => {
+  const rows = s.parts.map((p, i) => {
     const open = partOpen(st, i), cls = st.read[i] ? 'done' : i === st.next ? 'now' : 'next';
     // Gesperrt: statt Titel „Teil n“, statt Zeitangabe ein geschwärzter Balken, damit man sieht, dass dort etwas kommt
     const inner = open ? `<span class="mr-t" lang="${lang}">${esc(p.title)}</span><span class="mr-d">${esc(p.when || '')}</span>`
       : `<span class="mr-t">Teil ${i + 1}</span><span class="mr-d mr-hid" aria-hidden="true"></span>`;
     return `<li class="mr ${cls}"><i></i>${open ? `<button type="button" class="mr-b" data-a="spart" data-s="${s.id}" data-i="${i}" aria-label="Teil ${i + 1}: ${esc(p.title)}${st.read[i] ? ', gelesen, noch einmal lesen' : ''}">${inner}</button>` : `<span class="mr-b">${inner}</span>`}</li>`;
-  }).join('');
+  });
+  // Reihe im Entstehen: der nächste geplante Teil als gesperrte Zeile, „folgt“ statt Zeitangabe
+  if (s.more) rows.push(`<li class="mr next"><i></i><span class="mr-b"><span class="mr-t">Teil ${N + 1}</span><span class="mr-d">folgt</span></span></li>`);
+  // Bücher: je Buch eine Überschrift und eine eigene Schiene; der Titel erst, wenn sein erster Teil offen ist
+  const groups = [];
+  rows.forEach((r, i) => {
+    const bk = bookOf(s, i), b = bk ? bk.b : -1;
+    if (!groups.length || groups[groups.length - 1].b !== b) groups.push({ b, head:bk ? bookName(lang, b) + (partOpen(st, bk.first) ? ` · ${bk.title}` : '') : '', rows:[] });
+    groups[groups.length - 1].rows.push(r);
+  });
+  const rail = groups.map(g => `${g.head ? `<p class="sbook" lang="${lang}">${esc(g.head)}</p>` : ''}<ol class="mrail rl-${lang}">${g.rows.join('')}</ol>`).join('');
   // Personen erst nach dem Teil, in dem sie vorkommen; Wörter schon vor Teil 1, zum Vorbereiten
   const cast = (s.cast || []).filter(c => (c[2] || 1) <= st.n);
+  // Bei Büchern nach dem Buch, in dem jemand zuerst vorkommt
+  const castRow = ([n, d]) => `<div class="row static"><span class="txt"><span class="rt">${esc(n)}</span><span class="rd">${esc(d)}</span></span></div>`;
+  const castHtml = !s.books ? `<div class="rows">${cast.map(castRow).join('')}</div>`
+    : s.books.map((_, b) => { const c = cast.filter(x => (bookOf(s, (x[2] || 1) - 1) || {}).b === b); return c.length ? `<p class="sbook" lang="${lang}">${esc(bookName(lang, b))}</p><div class="rows">${c.map(castRow).join('')}</div>` : ''; }).join('');
   const words = (s.words || []).filter(w => (w[1] || 1) <= reach);
   const go = st.all ? [0, 'Von vorn lesen'] : [st.next, st.n ? `Weiter mit Teil ${st.next + 1}` : 'Beginnen'];
   return backBar('Lesen und Hören', 'texts') + `<header class="rhero">
-      <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span><span class="tag">${N} Teile</span></div>
+      <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span><span class="tag">${seriesPlan(s) > N ? `${N} von ${seriesPlan(s)} Teilen` : `${N} Teile`}</span></div>
       <h1 class="rtitle" lang="${lang}">${hangLead(esc(s.title))}</h1>
       ${tlOrDe(s.intro, lang, 'shook', P.de)}${niveau(lang) !== 'grund' && !P.de ? '<p class="vocab"><button type="button" class="link dim" data-a="sde">Auf Deutsch</button></p>' : ''}
     </header>
     ${s.real ? `<div class="sreal"><b>Was ist echt?</b> ${esc(s.real)}</div>` : ''}
-    <h2 class="grp">Teile</h2><section class="mile srail"><ol class="mrail rl-${lang}">${rail}</ol></section>
-    ${cast.length ? `<h2 class="grp">${st.all ? 'Personen' : 'Personen bisher'}</h2><div class="rows">${cast.map(([n, d]) => `<div class="row static"><span class="txt"><span class="rt">${esc(n)}</span><span class="rd">${esc(d)}</span></span></div>`).join('')}</div>` : ''}
+    <h2 class="grp">Teile</h2><section class="mile srail">${rail}</section>
+    ${cast.length ? `<h2 class="grp">${st.all ? 'Personen' : 'Personen bisher'}</h2>${castHtml}` : ''}
     ${words.length ? `<h2 class="grp">Wörter der Reihe</h2><div class="wtray">${words.map(([w]) => { const e = lookupWord(lang, w); return `<button type="button" class="wchip" data-a="lookup" data-w="${esc(w)}"><b lang="${lang}">${esc(w)}</b>${e ? `<span>${esc(e.de.split(/[;(]/)[0].trim())}</span>` : ''}</button>`; }).join('')}</div>` : ''}
     <div class="actionbar"><div class="in"><button type="button" class="primary" data-a="spart" data-s="${s.id}" data-i="${go[0]}">${go[1]}</button></div></div>`;
 }
 
 /* Im Leser: Kopf, „Bisher“ und Ende eines Teils */
 function seriesHero(t, T){
-  const s = seriesById(T.lang, t.series), N = s ? s.parts.length : 0;
-  return `<div class="tchips"><span class="tag">Teil ${t.part + 1} von ${N}</span><span class="tag">${t.level}</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`;
+  const s = seriesById(T.lang, t.series), N = s ? seriesPlan(s) : 0, bk = s && bookOf(s, t.part);
+  return `<div class="tchips">${bk ? `<span class="tag" lang="${T.lang}">${bookName(T.lang, bk.b)}</span>` : ''}<span class="tag">Teil ${t.part + 1} von ${N}</span><span class="tag">${t.level}</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`;
 }
 const seriesDate = t => (t.date ? `<p class="rdate">${esc(t.date)}</p>` : '');
 const seriesRecap = (t, lang) => (t.part > 0 && t.recap ? `<div class="sbisher"><p class="sbisher-k">Bisher</p>${tlOrDe(t.recap, lang, 'sbisher-t')}</div>` : '');

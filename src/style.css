@@ -977,6 +977,10 @@ button.mrow:active{ background:var(--accent-soft); }
 .sdash{ display:flex; gap:4px; }
 .sdash i{ width:22px; height:4px; border-radius:var(--r-pill); background:var(--line); }
 .sdash i.on{ background:var(--accent); }
+.sdash.sbooks{ flex:1; max-width:220px; gap:3px; }
+.sdash.sbooks i{ width:auto; min-width:8px; overflow:hidden; } .sdash.sbooks b{ display:block; height:100%; background:var(--accent); border-radius:var(--r-pill); }
+.sbook{ margin:12px 0 2px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); letter-spacing:.02em; }
+.srail .sbook:first-child{ margin-top:2px; }
 .scta{ font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--accent-ink); white-space:nowrap; }
 .shook{ margin:10px 0 0; font-size:var(--fs-6); line-height:1.5; }
 .shook.wordrow{ font-family:var(--serif); font-size:var(--fs-7); }

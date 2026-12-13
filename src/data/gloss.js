@@ -8854,7 +8854,7 @@ izar||hissen
 jaca||Jaca (Stadt in den Pyrenäen, Aragonien)
 jerez||Jerez de la Frontera (Stadt in Andalusien); Sherry
 joaquín||Joaquín (Vorname)
-jornalero||Tagelöhner, Landarbeiter ohne eigenes Land
+jornalero||Tagelöhner; Landarbeiter ohne eigenes Land
 latifundio||Latifundium, Großgrundbesitz
 legión||Legion; la Legión = die Spanische Legion (gegründet 1920)
 librarse||sich befreien; librarse de = um etwas herumkommen
@@ -8919,6 +8919,86 @@ víveres||Lebensmittel, Proviant
 responsabilidad||Verantwortung; las responsabilidades = die Schuldfrage (nach Annual)
 chocar||zusammenstoßen; aneinandergeraten
 autorizar||erlauben, genehmigen; autorizar a alguien = jemandem freie Hand geben
+aceituna||Olive; Olivenernte
+afiliado||Mitglied; afiliado a = Mitglied in
+africanista||Afrikanist, Offizier des spanischen Afrika-Heers
+agrario||landwirtschaftlich, Agrar-; reforma agraria = Agrarreform
+amanecer||Tagesanbruch; antes del amanecer = vor Sonnenaufgang
+ametrallar||mit Maschinengewehren beschießen
+anarquista||Anarchist; anarchistisch
+arder||brennen
+aristocracia||Aristokratie, Adel
+atascado||festgefahren, blockiert
+autonomía||Autonomie, Selbstverwaltung; Estatuto de Autonomía = Autonomiestatut
+azaña||Azaña (Manuel Azaña, republikanischer Politiker)
+badajoz||Badajoz (Provinz und Stadt in Extremadura)
+barraca||Baracke, Hütte; La Barraca = Wanderbühne der Studenten unter García Lorca
+cadete||Kadett
+capataz||Vorarbeiter, Aufseher
+católico||katholisch; Katholik
+choza||Hütte
+claridad||Klarheit; con claridad = deutlich
+comunismo||Kommunismus; comunismo libertario = Kommunismus ohne Staat, das Ziel der Anarchisten
+conmutar||umwandeln; conmutar una pena = eine Strafe umwandeln
+contratar||einstellen, anwerben
+convento||Kloster
+creyente||Gläubiger; gläubig
+cáceres||Cáceres (Provinz und Stadt in Extremadura)
+discurso||Rede
+disimulado||versteckt, verhohlen
+disolución||Auflösung
+docena||Dutzend
+ejercer||ausüben
+ejerciéndola|ejercer|indem man sie ausübt
+estatuto||Statut; Estatuto de Autonomía = Autonomiestatut
+exaltado||Fanatiker, Hitzkopf; erregt
+expropiar||enteignen
+extremadura||Extremadura (Region im Westen Spaniens)
+federico||Federico (Vorname)
+gobernador||Gouverneur; gobernador civil = staatlicher Vertreter in einer Provinz
+hectárea||Hektar
+humeante||rauchend, qualmend
+indemnización||Entschädigung
+intervenir||eingreifen
+intolerable||unerträglich
+jornal||Tageslohn
+labrar||bestellen, bearbeiten (Land)
+libertario||libertär, anarchistisch
+lorca||Lorca (Federico García Lorca, Dichter)
+marqués||Marquis (Adelstitel)
+membrío||Membrío (Dorf in der Provinz Cáceres)
+mixto||gemischt; jurado mixto = Schlichtungsausschuss aus Arbeitgebern und Arbeitern
+municipio||Gemeinde
+obligar||zwingen, verpflichten
+obrero||Arbeiter
+oro||Gold; Siglo de Oro = Goldenes Zeitalter der spanischen Literatur
+patrono||Arbeitgeber
+perpetuo||lebenslang, ewig; cadena perpetua = lebenslange Haft
+pisar||betreten, treten auf
+poseer||besitzen
+prender||anzünden, festnehmen; prender fuego a = Feuer legen an
+probar||beweisen; probieren
+prohibir||verbieten
+prohíbe|prohibir|verbietet
+pronunciar||aussprechen; pronunciar una frase = einen Satz sagen
+rebelde||Rebell, Aufständischer
+reconquista||Reconquista, die Rückeroberung der Halbinsel durch die christlichen Reiche
+recorrer||durchreisen, durchqueren
+refugiarse||sich flüchten, Schutz suchen
+religioso||religiös; Ordensmann
+reparto||Verteilung; el reparto = die Landverteilung
+reprender||tadeln, zurechtweisen
+reproche||Vorwurf
+revolución||Revolution
+sanjurjo||Sanjurjo (José Sanjurjo, General)
+sargento||Sergeant, Feldwebel
+seisdedos||Seisdedos, „Sechsfinger“ (Spitzname von Francisco Cruz in Casas Viejas)
+siega||Mahd, Getreideernte
+sindicalista||Gewerkschafter
+sublevarse||sich erheben, putschen
+tardar||dauern, brauchen; tardar en = lange brauchen, um
+tercio||Drittel; el Tercio = die Legion
+urna||Urne, Wahlurne; las urnas = die Wahlen
 `
 };
 

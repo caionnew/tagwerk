@@ -53,7 +53,9 @@ Fragen mit Textstelle, „Ins Tagwerk“, Lückentext). Neu ist die Ebene darüb
 Kennung eines Teils: `palme-1`, `palme-2` … (Speicher: `DB.used.texts["sv:palme-2"]`, wie bei Einzeltexten). Erzählformen (`form`):
 live (Wie es geschah), figur (Mit erfundener Figur), stimmen (Viele Stimmen), chronik (Familienchronik), briefe (Briefe und
 Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entscheidest), tage (Ein Tag, der alles änderte), reise
-(Reisetagebuch), sachbuch (Sachbuch in Fortsetzungen, seit 24.147.0). Eine Reihe im Entstehen hat `more:{ title, when, hook }`: Am Ende
+(Reisetagebuch), sachbuch (Sachbuch in Fortsetzungen, seit 24.147.0). Lange Reihen haben `books:[[Titel, geplante Teile], …]` (seit
+24.148.0): Die Übersicht gliedert Teile und Personen nach Büchern (Titel erst, wenn der erste Teil des Buchs offen ist), die Karte zeigt
+einen Abschnitt je Buch statt eines Strichs je Teil, der Kopf im Leser „Libro II“ und „Teil 7 von 29“. Eine Reihe im Entstehen hat `more:{ title, when, hook }`: Am Ende
 des letzten Teils steht dann der nächste geplante Teil mit „Noch nicht erschienen.“ statt „Ende der Reihe“.
 
 ## Regeln für den Inhalt
@@ -85,6 +87,10 @@ des letzten Teils steht dann der nächste geplante Teil mit „Noch nicht erschi
   nahelegt; eine Detailfrage ist gut, wenn das Detail zählt. Falsche Antworten sind plausibel: etwas aus dem Text, das hier nicht
   passt, eine verbreitete Fehlannahme, das Naheliegende, das nicht stimmt. Die richtige Antwort sagt es gern mit eigenen Worten
   statt im Wortlaut der Textstelle.
+  Beim Sachbuch (seit 24.148.0, nach deiner Frage, ob die Fragen noch fordern): keine Frage, die ein Stichwort im Text beantwortet;
+  mindestens zwei nach dem Warum oder nach dem, was ein Satz meint; falsche Antworten aus Tatsachen des Textes, die hier nicht passen
+  (die Kontakte zu Deutschland als Grund für Abd el-Krims Stärke), oder aus naheliegenden Fehlannahmen; ab Teil 3 eine Frage zu
+  einem früheren Teil, wenn ein Strang wiederkommt.
 - **Sprache:** idiomatisch, alle Fassungen lesen. Spanisch neutral, wo es geht (casa statt piso, teléfono statt móvil).
 
 ## Ablauf je Paket
@@ -197,14 +203,15 @@ Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A,
 Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
 Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
 
-**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Buch I bis Teil 5 umgesetzt in 24.147.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
 Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
 der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
 das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
 - *Libro I, Raíces:* 1 El último parte (1.4.1939), 2 Annual (1921), 3 El expediente (1921–23: Picasso, Prieto, die Gefangenen, der
   Putsch vor der Debatte), 4 El dictador (1923–30), 5 Catorce de abril (Jaca, Wahlen, Eibar, Machado in Segovia), 6 La tierra
-  (Latifundien, Tagelöhner; als `more` angekündigt).
-- *Libro II, La República:* 7 Reformas, 8 Sanjurjo y Casas Viejas (1932–33), 9 La CEDA (1933), 10 Asturias (1934), 11 Febrero (1936),
+  (Latifundien, Tagelöhner, die ersten Dekrete).
+- *Libro II, La República:* 7 Reformas (Frauenwahlrecht, Kirche, Heer, La Barraca), 8 Sanjurjo y Casas Viejas (1932–33), 9 Las urnas
+  (1933, als `more` angekündigt), 10 Asturias (1934), 11 Febrero (1936),
   12 Calvo Sotelo (der Putsch war schon geplant).
 - *Libro III, La guerra:* 13 Dragon Rapide, 14 Puente aéreo (Bayreuth, Nichteinmischung), 15 Terror (Badajoz, Paracuellos, Lorca),
   16 El oro, 17 Madrid, 18 Gernika, 19 Mayo de 1937 (Barcelona, Nin, Orwell), 20 Ebro y Múnich, 21 La Retirada (Machado),

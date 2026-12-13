@@ -1017,6 +1017,9 @@ function next(){
         DB.genus = DB.genus || {}; const gl = DB.genus[r.lang] = DB.genus[r.lang] || {};
         const w = gl[ex.data.word] = gl[ex.data.word] || { ok:0, bad:0 };
         if (good) w.ok++; else w.bad++; w.last = good ? 1 : 0;
+        // Seit 24.142.0: richtig in Folge (Abstand bis zur nächsten Frage, genusDue), Tag und Genus (Wörter aus deinen Sätzen
+        // stehen nicht in der Liste GENUS; „Genus-Fallen“ im Fortschritt nennt sie mit Artikel)
+        w.c = good ? (w.c != null ? w.c : w.ok - 1) + 1 : 0; w.d = today(); w.g = ex.data.answer;
       }
     }
   }

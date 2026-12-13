@@ -18,6 +18,31 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 
 Die Arbeit geht in die Inhalte, Schwedisch zuerst. Daneben die Punkte der Durchsicht vom 28.11. Beauftragt am 10.12.: zuerst die Punkte der Analyse zur Fehlerquote (erste freie Übersetzung, Leiter je Thema, Reparatur nach falscher Wertung, Ruhen zu schwerer Sätze und Niveau je Sprache mit Vorschlag erledigt). In Arbeit: falsch gewertete Antworten vorab finden (unten); Spanisch für die nächsten 14 Tage erledigt (24.135.1, 24.136.1), Regel für die Wortstellung im Spanischen (24.137.0), Schwedisch für die nächsten 14 Tage (24.137.1), alle übrigen geübten Sätze beider Sprachen (24.137.2), die nächsten 50 neuen Sätze je Sprache (24.137.3). Damit ist jeder geübte Satz und der Nachschub der nächsten Wochen einmal durchgesehen. Davor auf deinen Wunsch („Erst Wörterbuch genau“) das Nachschlagen mit Zusammenhang (24.136.0: Wendungen aus den Nachbarwörtern, Bedeutung je Stelle in `data/hier.js`, Durchsicht aller Postkarten, Lesetexte und Reihen). Offen dabei: die Satzbank hat keine Bedeutung je Stelle, dort helfen nur Wendungen und die Reihenfolge im Eintrag; ob das reicht, zeigt die Vorab-Prüfung, die jeden Satz ohnehin liest.
 
+### Durchsicht der Statistiken vom 13.12. (kurz und über Jahre)
+
+Deine Frage: Sind die Diagramme und Zahlen gut ausgelegt, kurzfristig als wichtigster Teil und über Jahre erfüllend, und bleiben sie nutzbar? Durchgesehen mit drei Profilen: zehn Tage, sechs Wochen (`verlaufDB`) und drei Jahre mit beiden Sprachen (`jahreDB`, nach `pruneLog` und `compactSnaps` wie nach echter Nutzung). Befund und Plan, in dieser Reihenfolge:
+
+1. **Wochenleiste auf Heute (A), erledigt in 24.142.0.** Das Kästchen „beide Sprachen, nur etwas geübt“ stand neben der Reihe (Klasse `.pb` doppelt belegt), der Ring für heute fehlte dort.
+2. **Kalender nach 400 Tagen (A).** Das Protokoll fasst ältere Tage zu Monatssummen zusammen; der Kalender und „Wann geübt“ lesen nur das Protokoll. Nach drei Jahren steht „400 von 1091 Tagen geübt“, und Tage, an denen nur etwas geübt wurde, sind grau. Plan: je Monat eine Zeichenkette mit der Sprache jedes Tags in `logArch`, `dayPracticed` liest sie; für schon gefasste Tage hilft `DB.done`.
+3. **Verlauf mit Lücken an Pausetagen (A−).** Die Flächen brechen an jedem Tag ohne Tagesstand ab, kurzfristig sieht es zerrissen aus. Plan: Bestand über solche Tage fortschreiben (gefestigt, verankert, Wörter, Behaltensdauer ändern sich ohne Üben nicht), „abrufbar“ dazwischen verbinden.
+4. **Jahr für Jahr als Tabelle (B+).** Jetzt Textzeilen je Sprache mit Nullen („0 neue Sätze, 0 gefestigt“, sobald die Satzbank durch ist). Plan: je Jahr eine kleine Tabelle Sprache × Tagwerke, neue Sätze, gefestigt, Stunden, Nullen als „–“.
+5. **Lernzeit über Monate (B).** Langfristig gibt es Lernzeit nur als Text („Stärkster Monat“). Plan: in „Lernminuten“ ein zweiter Reiter mit Stunden je Monat seit Beginn, wie die Säulen der Lernminuten, zum Wischen nach mehr als zwölf Monaten.
+6. **Kalender vor dem ersten Übungstag (B−).** Graue Felder wie „nicht geübt“; blass wie bei Lernminuten und Behalten.
+7. **Wischstellen (C+).** Kalender und Behalten merken sich die Stelle in Pixeln; nach einer Größenänderung stimmt sie nicht mehr. Vom rechten Rand aus merken.
+8. **Wörter „+-394“ (B+), erledigt in 24.142.0.**
+9. **Gut so:** Fehlerquote im Verlauf seit Beginn, Themen mit Pfeilen, Behalten (24.141.0), „Wie du Fehler machst“, Dein Weg mit zuklappbaren Jahren, Wann du übst (60 Tage, kurzfristig gemeint).
+10. **Später (C+):** Behalten vor dem Protokoll als Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig).
+
+Dabei aufgefallen, schon bekannt (Lagebild): Die Satzbank reicht bei einem Tagwerk am Tag nicht über ein Jahr. Im Drei-Jahres-Profil stehen ab dem zweiten Jahr „0 neue Sätze“; ohne Nachschub sinkt dann auch der Nutzen der Statistik zum Lernstand.
+
+### Genus (Frage vom 13.12.), erledigt in 24.142.0
+
+Bis 24.141 kamen die Wörter nur aus `GENUS` in forms.js (80 schwedische, 67 spanische Grundwörter), zufällig, die letzten zwölf ausgenommen. Nicht genutzt: rund 1000 Nomen mit Genus im Wörterbuch (744 „en-Wort“, 265 „ett-Wort“) und die Nomen der Satzbank. Genutzt wurde das Genus umgekehrt schon an anderer Stelle: `svGenus` (Listen und Wörterbuch) nennt en/ett-Fehler in der Rückmeldung beim Übersetzen.
+
+- **Nomen aus geübten Sätzen mit Abstand und eigenem Satz (A−, umgesetzt).** 247 und 330 Wörter dazu, von Hand durchgesehen. Gefragt nur aus Sätzen, die du geübt hast: Wortschatz, den du gerade lernst, nicht den ganzen Bestand.
+- **Alle Nomen des Wörterbuchs (C):** Viele stehen in Sätzen, die du noch nicht kennst; ohne eigenen Satz fehlt der Zusammenhang.
+- **Genus in der Lücke eines eigenen Satzes („_ avtalet“) (B−):** Die bestimmte Form verrät das Genus schon; als Lücke vor einem Adjektiv („ett nytt avtal“) später denkbar.
+
 ### Falsch gewertete Antworten vorab finden (Probe vom 10.12.)
 
 Deine Frage vom 10.12.: im Voraus durchgehen und auf falsch Negative prüfen? Probe mit den 15 spanischen Sätzen, die als Nächstes frei übersetzt fällig sind: Für jeden Satz habe ich nur aus dem Deutschen drei bis sieben natürliche Übersetzungen geschrieben, wie sie jemand auf B1/B2 schreiben würde, und mit derselben Prüfung wie beim Üben gewertet (`rejudgeEntry`). **33 von 78 galten als falsch, 31 davon sind richtig** (die zwei anderen grenzwertig, aufgenommen). Die Lücken: Synonyme und Wendungen (alrededor de, cuidadoso, enmudecer, tendríamos que), etwa 25; Wortstellung von Adverbien (ya, por fin, más a menudo), 4; Pronomen vor oder nach dem Verb (os pudierais quedar), 1; Hauptsatz vor dem si-Satz, 1. Alle 33 sind seit 24.135.1 Alternativen. Die Quote gilt für meine Fassungen, nicht für deine Antworten; sie zeigt aber, dass die Durchsicht vom 5.12. (Klassen gleichwertiger Wörter) den Großteil nicht erreicht.

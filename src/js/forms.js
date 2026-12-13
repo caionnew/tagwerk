@@ -422,13 +422,109 @@ function genusHint(lang, item){
   const contrast = guess && guess !== g ? `Deutsch ${de}, aber ${g} ${w}.` : '';
   return [contrast, extra || ''].filter(Boolean).join(' ');
 }
+// Genus aus deinen Sätzen (seit 24.142.0). Bis dahin nur die Liste oben (80 und 67 Grundwörter), zufällig gezogen. Jetzt dazu jedes
+// Nomen aus der Satzbank mit Beleg fürs Genus: im Schwedischen „(en-Wort)“/„(ett-Wort)“ im Wörterbuch oder die Nomenlisten
+// (svGenus), im Spanischen der Artikel davor in den Sätzen (el, la, un, una), überall derselbe. Gefragt werden nur Nomen aus Sätzen,
+// die du schon geübt hast, und nur, wo sie dort als Nomen stehen (bestimmte oder Mehrzahlform, Begleiter davor); so kommt nach der
+// Antwort ein eigener Satz mit dem Wort. Nicht im Spanischen: Wörter mit beiden Artikeln je nach Bedeutung oder Person
+// (la gerente, el/la policía, el orden/la orden) und weibliche Wörter mit el vor betontem a (el área); die stehen, wo nötig, oben.
+const GENUS_ES_SKIP = new Set(['orden', 'capital', 'cometa', 'corte', 'cura', 'frente', 'papa', 'parte', 'pendiente', 'radio', 'final', 'coma', 'guía', 'policía', 'margen', 'mar', 'arte', 'azúcar', 'calor', 'internet', 'maratón', 'sartén', 'ave', 'hambre', 'modelo', 'tema', 'génesis', 'mañana', 'vocal', 'clave', 'editorial', 'génera', 'pez', 'canal', 'cólera', 'doble', 'cámara', 'líder', 'joven', 'estudiante', 'cantante', 'paciente', 'cliente', 'presidente', 'representante', 'turista', 'periodista', 'artista', 'colega', 'testigo', 'bebé', 'pianista', 'dentista', 'deportista', 'especialista', 'economista', 'socialista', 'atleta', 'policía', 'agente', 'adolescente', 'habitante', 'pariente', 'familiar', 'militar', 'compañero']);
+// Begleiter, nach denen ein Nomen steht, mit dem Genus, das sie verlangen (null: beide). Nicht den und det: Sie sind oft Pronomen
+// („det man säger“). Passt das Genus nicht, ist das Wort dort kein Nomen („en kort promenad“, nicht ett kort)
+const SV_DET = { en:'en', ett:'ett', min:'en', mitt:'ett', din:'en', ditt:'ett', sin:'en', sitt:'ett', vår:'en', vårt:'ett', er:'en', ert:'ett', någon:'en', något:'ett', ingen:'en', inget:'ett', denna:'en', detta:'ett', vilken:'en', vilket:'ett', hans:null, hennes:null, deras:null, dess:null, varje:null };
+const genusMemo = {};
+// Deutsch zum Nomen ohne Vermerke: im Schwedischen die Bedeutung mit „(en-Wort)“/„(ett-Wort)“, sonst die erste mit großem Anfang
+// (fråga: „fragen; Frage (en-Wort)“), im Spanischen nur die erste, und nur, wenn sie ein deutsches Nomen ist (nicht „nuevo“:
+// „neu; Año Nuevo = Neujahr“)
+function genusDe(de, lang){
+  const segs = String(de || '').split(';').map(x => x.trim());
+  const seg = lang === 'es' ? (/^\p{Lu}/u.test(segs[0]) ? segs[0] : '') : segs.find(x => /\((?:en|ett)-Wort\)/.test(x) && /^\p{Lu}/u.test(x)) || segs.find(x => /^\p{Lu}/u.test(x));
+  return seg ? seg.replace(/\s*\((?:en|ett)-Wort\)/g, '').replace(/\s*\([^)]*\)/g, '').split(' = ')[0].trim() : '';
+}
+function genusPool(lang){
+  const key = BANK[lang].length + ':' + Object.keys(GLOSS[lang] || {}).length;
+  if (genusMemo[lang] && genusMemo[lang].key === key) return genusMemo[lang].list;
+  const map = new Map(), cur = new Map(GENUS[lang].map(x => [x[0], x]));
+  const add = (w, g, de, id, tok, rev) => {
+    const e = map.get(w) || { w, g, de, items:[] };
+    if (e.g !== g) { e.bad = true; map.set(w, e); return; }
+    if (!e.items.some(x => x.id === id)) e.items.push(rev ? { id, tok, rev:1 } : { id, tok });
+    map.set(w, e);
+  };
+  BANK[lang].forEach(it => {
+    if (it.tat || it.own) return;
+    const T = String(it.target).split(/[^\p{L}-]+/u).filter(Boolean);
+    T.forEach((tok, i) => {
+      const t = tok.toLowerCase(), prev = i ? T[i - 1].toLowerCase() : '';
+      if (tok.length > 1 && tok === tok.toUpperCase()) return; // Abkürzungen (IVA)
+      if (lang === 'sv') {
+        const e = lookupWord('sv', t); if (!e || e.multi) return;
+        const base = e.l || t, g = cur.has(base) ? cur.get(base)[1] : svGenus(base); if (!g) return;
+        // Als Nomen: bestimmte oder Mehrzahlform (das Wörterbuch nennt dort ein deutsches Nomen) oder ein Begleiter davor
+        const det = prev in SV_DET, asNoun = (e.l && e.l !== t && /^(?:der |die |das |den )?\p{Lu}/u.test(String(e.de))) || (det && t === base && (!SV_DET[prev] || SV_DET[prev] === g));
+        if (det && SV_DET[prev] && SV_DET[prev] !== g) return;
+        const de = cur.has(base) ? cur.get(base)[2] : genusDe((lookupWord('sv', base) || {}).de, 'sv');
+        // Der Satz zeigt das Genus, wenn ein Begleiter es verlangt (ett avtal, mitt hus) oder die bestimmte Einzahl (bilen, huset)
+        const rev = !!SV_DET[prev] || (t !== base && (g === 'en' ? /n$/ : /t$/).test(t) && !/na$/.test(t));
+        if (asNoun && de) add(base, g, de, it.id, tok, rev);
+      } else {
+        const A = { el:'el', la:'la', un:'el', una:'la' }[prev]; if (!A) return;
+        const e = lookupWord('es', t); if (!e || e.multi || (e.l && e.l !== t)) return;
+        // Grundwörter: Beispielsatz, wo der Artikel zu ihnen passt (el agua, el problema)
+        if (cur.has(t)) { if (A === cur.get(t)[1]) add(t, A, cur.get(t)[2], it.id, tok, true); return; }
+        if (GENUS_ES_SKIP.has(t) || /\b(?:el|la) /.test(String(e.de)) || /(\p{Lu}\p{Ll}+), \1in\b/u.test(String(e.de))) return;
+        // el vor betontem a: el área ist weiblich. Mit la steht das Genus fest; mit el nur, wenn das Wort nicht auf -a endet
+        if (/^h?[aá]/.test(t) && A === 'el' && /a$/.test(t)) return;
+        const de = genusDe(e.de, 'es');
+        if (de) add(t, A, de, it.id, tok, true);
+      }
+    });
+  });
+  // Die Grundwörter bleiben, auch ohne Satz; aus den Sätzen kommt bei ihnen nur der Beispielsatz
+  GENUS[lang].forEach(x => { const e = map.get(x[0]); if (e && !e.bad) Object.assign(e, { g:x[1], de:x[2], cur:x }); else map.set(x[0], { w:x[0], g:x[1], de:x[2], cur:x, items:e && !e.bad ? e.items : [] }); });
+  const list = [...map.values()].filter(e => !e.bad);
+  genusMemo[lang] = { key, list };
+  return list;
+}
+// Faustregel nach der Endung, nur wo sie für das Wort stimmt (oder als Ausnahme lehrreich ist)
+function genusRule(lang, w, g){
+  if (lang === 'sv') {
+    if (/(het|ing|ion)$/.test(w) && w.length > 5) return g === 'en' ? `Auf -${w.match(/(het|ing|ion)$/)[1]} fast immer en.` : '';
+    if (/(eri|um)$/.test(w) && w.length > 4) return g === 'ett' ? `Auf -${w.match(/(eri|um)$/)[1]} fast immer ett.` : '';
+    return '';
+  }
+  if (/(ción|sión|dad|tad|tud)$/.test(w)) return g === 'la' ? `Wörter auf -${w.match(/(ción|sión|dad|tad|tud)$/)[1]} sind weiblich.` : '';
+  if (/aje$/.test(w)) return g === 'el' ? 'Wörter auf -aje sind männlich.' : '';
+  if (/ma$/.test(w) && g === 'el') return 'Viele Wörter auf -ma sind männlich.';
+  if (/a$/.test(w) && g === 'el') return 'Ausnahme: endet auf -a, ist aber männlich.';
+  if (/o$/.test(w) && g === 'la') return 'Ausnahme: endet auf -o, ist aber weiblich.';
+  return '';
+}
+// Abstand je Wort nach richtigen Antworten in Folge (c): falsch sofort wieder, dann 1, 3, 7, 21, 60 Tage
+const GENUS_GAP = [0, 1, 3, 7, 21, 60];
+function genusDue(s, t){
+  if (!s) return true;
+  if (s.last === 0) return true;
+  const c = s.c != null ? s.c : (s.last === 1 ? 1 : 0);
+  return !s.d || dayDiff(t, s.d) >= GENUS_GAP[Math.min(GENUS_GAP.length - 1, c)];
+}
 function genGenus(lang){
-  const list = GENUS[lang], st = (DB.genus && DB.genus[lang]) || {};
-  // Wörter, die zuletzt falsch waren, kommen öfter
-  const weak = list.filter(x => st[x[0]] && st[x[0]].last === 0);
-  const item = weak.length && Math.random() < 0.4 ? pick(weak) : pick(list);
+  const st = (DB.genus && DB.genus[lang]) || {}, t = today();
+  const mine = e => e.items.some(x => stOf(x.id));
+  const pool = genusPool(lang).filter(e => e.cur || mine(e));
+  // Gewichte: zuletzt falsch 3, neu aus deinen Sätzen 2, wieder fällig 2, neues Grundwort 1; ist nichts fällig, alle
+  const wt = e => { const s = st[e.w]; if (s && s.last === 0) return 3; if (!s) return e.cur && !mine(e) ? 1 : 2; return genusDue(s, t) ? 2 : 0; };
+  let W = pool.map(e => [e, wt(e)]).filter(x => x[1] > 0);
+  if (!W.length) W = pool.map(e => [e, 1]);
+  let r = Math.random() * W.reduce((a, x) => a + x[1], 0), e = W[0][0];
+  for (const [x, w] of W) { r -= w; if (r <= 0) { e = x; break; } }
   const opts = lang === 'sv' ? ['en', 'ett'] : ['el', 'la'];
-  return { kind:'genus', word:item[0], answer:item[1], options:opts, deLine:item[2], answers:[item[1]], full:`${item[1]} ${item[0]}`, note:genusHint(lang, item), label:lang === 'sv' ? 'en oder ett?' : 'el oder la?', trap:'genus' };
+  // Ein eigener Satz mit dem Wort: zuerst einer, der das Genus zeigt (huset, ett avtal; nicht söndagar), dann der jüngst geübte
+  const ex = e.items.filter(x => stOf(x.id)).sort((a, b) => (b.rev || 0) - (a.rev || 0) || String(stOf(b.id).last || '').localeCompare(String(stOf(a.id).last || '')))[0];
+  const it = ex && itemById(ex.id);
+  const note = e.cur ? genusHint(lang, e.cur) : genusRule(lang, e.w, e.g);
+  return { kind:'genus', word:e.w, answer:e.g, options:opts, deLine:e.de, answers:[e.g], full:`${e.g} ${e.w}`, note, label:lang === 'sv' ? 'en oder ett?' : 'el oder la?', trap:'genus',
+    ex:it ? { target:it.target, tok:ex.tok, de:it.de } : null };
 }
 
 /* ---------- Registrierung: als Generatoren mit Kennzeichen „form“ ---------- */

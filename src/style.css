@@ -640,6 +640,13 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .genus-o:not([disabled]):active{ transform:scale(.97); }
 .genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); color:var(--ok); }
 .genus-o.wrong{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color:var(--bad); color:var(--bad); }
+/* Das Wort in einem deiner Sätze (seit 24.142.0): abgesetzt unter der Rückmeldung, die Form im Satz fett */
+.genus-ex{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); }
+.genus-ex .solrow{ margin-top:6px; }
+.gx-t{ flex:1; margin:0; font-family:var(--serif); font-size:var(--fs-8); line-height:1.4; }
+.gx-t b{ color:var(--accent-ink); }
+.gx-de{ margin:4px 0 0; font-size:var(--fs-4); color:var(--muted); }
+.genus-ex .solrow .speak{ margin-top:calc((var(--fs-8) * 1.4 - 40px) / 2); }
 /* Uhrzeiten & Zahlen */
 .clockbig{ font-size:var(--fs-13); font-weight:var(--fw-bold); letter-spacing:.02em; margin:6px 0 14px; font-variant-numeric:tabular-nums; }
 .numin{ font-size:var(--fs-11); font-variant-numeric:tabular-nums; max-width:220px; }
@@ -1174,13 +1181,14 @@ section.ex #fb:empty{ display:none; }
 .wks{ display:flex; gap:4px; }
 /* margin:0: Die Klasse „de“ (Tagwerk Spanisch) trifft sonst auch die Regel für den deutschen Satz (.de, 16 px Abstand unten), und
    im Spanischen stand die Woche bis 24.88 über der Grundlinie des Grußes */
-.wk{ display:block; width:14px; margin:0; }
+.wk{ display:block; width:14px; margin:0; padding:0; border-radius:var(--r-mark); }
 .wk i{ display:block; width:14px; height:14px; border-radius:var(--r-mark); background:var(--line); box-sizing:border-box; }
 .wk.ds i{ background:var(--sv); } .wk.de i{ background:var(--es); } .wk.db i{ background:linear-gradient(135deg, var(--sv) 50%, var(--es) 50%); }
 .wk.ps i, .wk.pe i{ background:transparent; border:1.6px solid var(--muted); }
 .wk.ps i{ border-color:var(--sv); } .wk.pe i{ border-color:var(--es); }
 .wk.fr i{ background:transparent; border:1.2px dashed var(--muted); }
-.wk.now i{ outline:1.5px solid var(--ink); outline-offset:1.5px; }
+/* Ring für heute am Platz, nicht am Kästchen: Die Maske des geteilten Rands (pb) schnitt ihn sonst ab */
+.wk.now{ outline:1.5px solid var(--ink); outline-offset:1.5px; }
 .wk.fut{ opacity:.45; }
 .wk.fillnow i{ animation:dotPop .5s var(--ease-spring) .15s both; }
 .wkc.warn{ color:var(--warn); font-weight:var(--fw-semibold); }
@@ -1402,7 +1410,9 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .noimg .pimg{ display:none; }
 .noimg .pnone{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-family:var(--serif); font-size:var(--fs-8); color:var(--pacc); }
 .pnone .pmo{ width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
-.pb{ padding:14px 16px 10px; }
+/* Mit .pcard davor: Die Wochenleiste und die Legende nutzen „pb“ für „beide Sprachen, nur etwas geübt“, und die Regel gab dem
+   Kästchen sonst Innenabstand (am 13.12. stand es rechts unterhalb der Reihe) */
+.pcard .pb{ padding:14px 16px 10px; }
 .pcorner{ float:right; position:relative; width:112px; margin:0 0 4px 12px; display:flex; flex-direction:column; align-items:flex-end; }
 .pstamp{ width:54px; height:64px; display:block; transform:rotate(2deg); filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
 .pst-p{ fill:var(--ptint, #FFFDF8); }

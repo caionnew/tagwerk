@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.142.0
+**Genus aus deinen Sätzen: „en oder ett?“ und „el oder la?“ fragen jetzt auch die Nomen der Sätze, die du geübt hast, mit Abstand je Wort, und zeigen danach einen deiner Sätze mit dem Wort. Dazu die Wochenleiste oben rechts auf Heute repariert.**
+- **Woher die Wörter kamen:** nur aus einer festen Liste in forms.js, 80 schwedische und 67 spanische Grundwörter (hus, bil, el día, la mano), zufällig gezogen, die letzten zwölf ausgenommen. Nach acht Runden kannte man alle, und mit B2-Wortschatz hatten sie wenig zu tun.
+- **Jetzt dazu:** jedes Nomen der Satzbank mit Beleg fürs Genus, 247 schwedische und 330 spanische. Schwedisch: „(en-Wort)“/„(ett-Wort)“ im Wörterbuch oder die Nomenlisten der Übungen, und das Wort steht im Satz als Nomen (avtalet, ett avtal, mitt hus; nicht „en kort promenad“ für ett kort). Spanisch: der Artikel davor (el, la, un, una), überall derselbe. Nicht dabei sind Wörter mit beiden Artikeln (la gerente, el/la policía, el orden/la orden) und weibliche Wörter mit el vor betontem a (el área). Gefragt werden nur Nomen aus Sätzen, die du schon geübt hast, solange keine geübt sind, nur die Grundwörter.
+- **Abstand je Wort:** falsch heißt in der nächsten Runde wieder, sonst nach 1, 3, 7, 21 und 60 Tagen mit richtigen Antworten in Folge. Neue Wörter aus deinen Sätzen kommen doppelt so oft wie neue Grundwörter.
+- **Nach der Antwort ein eigener Satz** mit dem Wort, die Form im Satz fett, dazu Deutsch und Vorlesen. Zuerst einer, der das Genus zeigt (huset, ett avtal), sonst der zuletzt geübte. Bei Wörtern aus der Satzbank dazu die Faustregel, wo sie passt (auf -het, -ing, -ion fast immer en; -ción, -dad weiblich; „endet auf -a, ist aber männlich“).
+- **Genus-Fallen** im Sprach-Tab nennen auch diese Wörter mit Artikel.
+- **Wochenleiste:** Das Kästchen für „beide Sprachen, nur etwas geübt“ stand rechts unterhalb der Reihe (dein Screenshot von heute). Die Regel für die Rückseite der Postkarten hieß auch `.pb` und gab ihm 14 und 16 px Innenabstand. Dazu schnitt die Maske des geteilten Rands den Ring für heute ab; der Ring liegt jetzt am Platz, nicht am Kästchen.
+- **Wörter im Sprach-Tab:** Lag der Wortschatz vor 30 Tagen höher, stand „Wörter +-394“ da. Jetzt steht ein Zuwachs nur, wenn es einer ist.
+- **Tests:** Einheitstests für die Wortliste (Beleg, Deutsch als Nomen, Ausschlüsse, Sätze nur mit passendem Begleiter), Auswahl und Abstände, Antwort und Rückmeldung; Browser-Test für die Wochenleiste mit allen Arten von Tagen. Sichtprüfung mit `genus-satz-sv` und `genus-satz-es`. Testprofil `jahreDB` (drei Jahre, beide Sprachen) für die Durchsicht der Statistiken.
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.141.0
 **„Behalten“ im Sprach-Tab ohne Textwand: das Urteil als Zeile neben der Zahl, die Wochen seit Beginn zum Antippen, darunter eine Tabelle nach Übungsform und Stand mit dem, was der Plan erwartet hätte.**
 - **Urteil als Zeile:** „73 % unter dem Ziel von 90 %“, darunter „329 von 450 fälligen Sätzen beim ersten Versuch gewusst.“ Vorher ein Absatz mit Gründen („Oft fallen wenige Sätze immer wieder …“, „Galt eine richtige Antwort als falsch …“), der bei jedem Wert fast gleich lautete. Die Gründe stehen jetzt als Zahlen in der Tabelle. Geblieben ist nur „Ein längeres Tagwerk würde dich nicht überfordern.“, wenn du deutlich darüber liegst.

@@ -193,4 +193,42 @@ function behaltenDB(lang){
   }
   return db;
 }
-module.exports = { verlaufDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+// Drei Jahre mit beiden Sprachen (Durchsicht der Statistiken am 13.12.): fast täglich, zwei Pausen je Jahr, Satzbank nach gut
+// anderthalb Jahren durchgeübt, Behalten steigt von 80 auf 90 %, Lernzeit morgens und abends. Protokoll über alle Tage; die App
+// fasst beim Laden nichts zusammen, darum ruft der Aufrufer danach pruneLog() und compactSnaps() (wie nach einem Jahr Nutzung).
+function jahreDB(lang){
+  let a = 11; const rnd = () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; };
+  const pad = n => String(n).padStart(2, '0'), t = new Date();
+  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const D = 1095, db = freshDB(lang); db.settings.niveau = 'mittel'; db.tlog = {}; db.tweek = {}; db.snap = {}; db.doneLang = {};
+  const B = { sv:bankIds('sv', 9999), es:bankIds('es', 9999) }, cum = { sv:{ n:0, m:0, a:0 }, es:{ n:0, m:0, a:0 } };
+  const T = { sv:['inversion', 'bisats', 'tempus', 'species', 'prep', 'tid', 'plural'], es:['serestar', 'porpara', 'subj', 'pret', 'pron', 'cond', 'genus'] };
+  for (let k = D; k >= 1; k--) {
+    const pause = (k % 365) >= 200 && (k % 365) < 210 || (k % 365) >= 20 && (k % 365) < 24 || rnd() < 0.04;
+    if (pause) continue;
+    const f = (D - k) / D, d = ds(k), L = {}, done = {};
+    ['sv', 'es'].forEach((l, j) => {
+      if (rnd() < (j ? 0.12 : 0.06)) return;
+      const c = cum[l], fresh = c.n < B[l].length ? Math.min(B[l].length - c.n, 3 + Math.round(rnd() * 3)) : 0, rev = 12 + Math.round(rnd() * 10), ret = 0.8 + 0.1 * f + (rnd() - 0.5) * 0.08;
+      c.n += fresh; const mat = c.m < c.n * 0.85 && rnd() < 0.8 ? 1 + Math.round(rnd()) : 0; c.m = Math.min(c.n, c.m + mat); if (c.a < c.m * 0.7 && rnd() < 0.6) c.a++;
+      const revOk = Math.round(rev * Math.min(0.97, ret)), revM = Math.round(rev * (0.2 + 0.5 * f));
+      L[l] = { n:fresh + rev + 4, a:fresh + rev + 4, ok:Math.round((fresh + rev + 4) * 0.8), secs:420 + Math.round(rnd() * 420), fresh, rev, revOk, revM, revMOk:Math.round(revM * Math.min(0.98, ret + 0.05)), mat, mc:c.m, ac:c.a };
+      if (k <= 400) Object.assign(L[l], { revR:Math.round(rev * (880 + 20 * f) - 1500 * rnd()), revF:Math.round(rev * 0.5), revFOk:Math.round(rev * 0.5 * (ret - 0.12)), revFR:Math.round(rev * 0.5 * 900), revMR:revM * 905 });
+      done[l] = rnd() < 0.9;
+    });
+    if (!Object.keys(L).length) continue;
+    db.log[d] = L;
+    if (Object.values(done).some(Boolean)) { db.done[d] = true; db.doneLang[d] = Object.fromEntries(Object.entries(done).filter(([, v]) => v).map(([l]) => [l, true])); }
+    db.snap[d] = Object.fromEntries(Object.keys(L).map(l => { const c = cum[l]; return [l, { n:c.n, m:c.m, a:c.a, k:Math.round(c.n * 0.88), w:Math.round(250 + c.n * 2.1), wf:Math.round(c.m * 1.6), sp:[Math.round(3 + 40 * f), Math.round(9 + 160 * f), Math.round(25 + 420 * f)] }]; }));
+    const hr = rnd() < 0.7 ? 7 + Math.round(rnd()) : 20 + Math.round(rnd() * 2), tl = { h:{ [hr]:Object.values(L).reduce((x, y) => x + y.n, 0) } };
+    Object.keys(L).forEach(l => { const o = tl[l] = {}; T[l].forEach((id, j) => { const n = 1 + Math.round(rnd() * 2), r = [0.3, 0.25, 0.08, 0.35, 0.2, 0.15, 0.22][j] * (1 - 0.4 * f); o['p:' + id] = [n, rnd() < r * n ? 1 : 0]; });
+      o['t:free'] = [6, Math.round(6 * (0.35 - 0.1 * f))]; o['t:gap'] = [8, Math.round(8 * 0.12)]; o['t:tiles'] = [3, rnd() < 0.2 ? 1 : 0]; o['w:verb'] = [5, Math.round(rnd() * 2)]; o['w:prep'] = [3, rnd() < 0.3 ? 1 : 0]; });
+    if (k <= 120) db.tlog[d] = tl;
+    else { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k), mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - ((dt.getDay() + 6) % 7)), mk = `${mon.getFullYear()}-${pad(mon.getMonth() + 1)}-${pad(mon.getDate())}`, W = db.tweek[mk] = db.tweek[mk] || {};
+      Object.keys(L).forEach(l => { const o = W[l] = W[l] || {}; Object.keys(tl[l]).forEach(x => { o[x] = [(o[x] || [0, 0])[0] + tl[l][x][0], (o[x] || [0, 0])[1] + tl[l][x][1]]; }); }); }
+  }
+  ['sv', 'es'].forEach(l => B[l].slice(0, cum[l].n).forEach((id, i) => { const s = 2 + Math.round(rnd() * rnd() * 600), last = ds(1 + Math.round(rnd() * Math.min(s, 120))); db.st[id] = { s, d:3 + rnd() * 5, ivl:s, last, due:ds(-Math.round(s * 0.5)), reps:4 + Math.round(rnd() * 12), ok:5, bad:1, lapses:rnd() < 0.3 ? 1 : 0, alts:[], matured:i < cum[l].m }; }));
+  db.gen = { genus_sv:{ ok:40, bad:9 }, genus_es:{ ok:36, bad:12 } };
+  return db;
+}
+module.exports = { verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

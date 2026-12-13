@@ -453,3 +453,14 @@ test('Behalten: Tabelle frei übersetzt, Lücke, gefestigt, im Aufbau mit „erw
   assert.ok(['rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR'].every(k => run('ARCH_KEYS').includes(k)));
   assert.match(txt(run(`termSheetHtml({ type:'term', k:'erwartet', lang:'sv' })`)), /erwartet ist der Durchschnitt\. Kommt ein Satz pünktlich, sind es 90 %\./);
 });
+
+// 13.12. (Durchsicht der Statistiken): Lag der Wortschatz vor 30 Tagen höher (Sätze ruhen, zurückgesetzt), stand „Wörter +-394“ da
+test('Wörter im Sprach-Tab: Zuwachs nur, wenn es einer ist', () => {
+  run(`(() => { DB = freshDB(); DB.st = {}; S.ptab = 'sv'; S.lang = 'sv'; BANK.sv.slice(0, 20).forEach(i => { DB.st[i.id] = { s:5, d:5, ivl:5, last:today(), due:addDays(today(), 3), reps:1, ok:1, bad:0, alts:[] }; });
+    DB.log[today()] = { sv:{ n:20 } }; DB.snap = { [addDays(today(), -30)]: { sv:{ n:30, m:0, k:30, w:9999 } } }; })()`);
+  const h = run('viewProgress()');
+  assert.match(h, /<span>Wörter<\/span>/);
+  assert.doesNotMatch(h, /\+-/);
+  run(`DB.snap[addDays(today(), -30)].sv.w = 10`);
+  assert.match(run('viewProgress()'), /<span>Wörter <span class="up">\+\d+<\/span><\/span>/);
+});

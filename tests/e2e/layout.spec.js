@@ -138,3 +138,26 @@ test('Wiederholungen und neue Sätze: alle 14 Säulen gleich breit', async ({ pa
   expect(w).toHaveLength(14);
   expect(Math.max(...w) - Math.min(...w)).toBeLessThan(0.5);
 });
+// 13.12.: Das Kästchen für heute („beide Sprachen, nur etwas geübt“, pb) stand rechts unterhalb der Reihe. Die Regel für die
+// Rückseite der Postkarten (.pb) gab ihm Innenabstand, und die Maske des geteilten Rands schnitt den Ring für heute ab.
+// Alle Arten von Tagen auf einmal: jedes Kästchen 14 px, auf einer Linie, im Abstand von 18 px; der Ring liegt am Platz.
+test('Wochenleiste: jede Art von Tag steht an ihrem Platz, der Ring für heute ist sichtbar', async ({ page }) => {
+  const db = richDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date();
+  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  for (let k = 0; k <= 6; k++) { delete db.done[ds(k)]; delete db.log[ds(k)]; }
+  db.doneLang = {};
+  const day = (k, sv, es, done) => { db.log[ds(k)] = Object.assign({}, sv ? { sv:{ n:12 } } : {}, es ? { es:{ n:12 } } : {}); if (done) { db.done[ds(k)] = true; db.doneLang[ds(k)] = Object.assign({}, sv ? { sv:true } : {}, es ? { es:true } : {}); } };
+  day(6, 1, 0, 1); day(5, 0, 1, 1); day(4, 1, 1, 1); day(3, 1, 0, 0); day(2, 0, 1, 0); day(1, 1, 1, 1); day(0, 1, 1, 0);
+  await seed(page, db);
+  await page.goto(APP);
+  await expect(page.locator('.weekstrip .wk')).toHaveCount(7);
+  const m = await page.evaluate(() => [...document.querySelectorAll('.weekstrip .wk')].map(w => { const r = w.querySelector('i').getBoundingClientRect(), o = w.getBoundingClientRect(); return { cls:w.className, x:r.left, y:r.top, w:r.width, h:r.height, dx:r.left - o.left, dy:r.top - o.top, ring:getComputedStyle(w).outlineStyle }; }));
+  expect(m.map(c => c.cls.split(' ')[1])).toEqual(['ds', 'de', 'db', 'ps', 'pe', 'db', 'pb']);
+  m.forEach((c, i) => {
+    expect([c.w, c.h, c.dx, c.dy]).toEqual([14, 14, 0, 0]);
+    expect(Math.abs(c.y - m[0].y)).toBeLessThan(0.5);
+    expect(Math.abs(c.x - m[0].x - 18 * i)).toBeLessThan(0.5);
+  });
+  expect(m[6].ring).toBe('solid');
+  expect(m.slice(0, 6).every(c => c.ring === 'none')).toBe(true);
+});

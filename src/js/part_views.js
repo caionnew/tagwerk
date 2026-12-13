@@ -496,6 +496,9 @@ function feedbackHtml(r, ex, c){
     const d = ex.data;
     out += `<div class="solrow"><p class="sol" lang="${lang}"><b>${esc(d.answer)}</b> ${esc(d.word)}</p>${speakBtn(d.full, lang)}</div>`;
     if (d.note) out += `<p class="expl">${termify(d.note)}</p>`;
+    // Seit 24.142.0: das Wort in einem deiner Sätze, die Form dort fett (bilen, huset zeigen das Genus noch einmal)
+    if (d.ex) { const i = d.ex.target.indexOf(d.ex.tok), t = i < 0 ? esc(d.ex.target) : `${esc(d.ex.target.slice(0, i))}<b>${esc(d.ex.tok)}</b>${esc(d.ex.target.slice(i + d.ex.tok.length))}`;
+      out += `<div class="genus-ex"><p class="dc-h">Aus deinen Sätzen</p><div class="solrow"><p class="gx-t" lang="${lang}">${t}</p>${speakBtn(d.ex.target, lang)}</div><p class="gx-de">${esc(d.ex.de)}</p></div>`; }
     return out;
   }
   if (ex.type === 'gen' && ex.data.kind === 'time') {
@@ -1399,7 +1402,7 @@ function viewProgress(){
     ${practiced ? (() => { const v = vocabCount(lang), ago = snapAgo(lang, 30), dv = ago && ago.w != null ? v.all - ago.w : null;
       return `<div class="kpis">
         <div><b>${known}</b><span>von ${practiced} <button type="button" class="term" data-a="term" data-k="abrufbar">abrufbar</button></span></div>
-        <div><b>${v.all.toLocaleString('de-DE')}</b><span>Wörter${dv ? ` <span class="up">+${dv}</span>` : ''}</span></div>
+        <div><b>${v.all.toLocaleString('de-DE')}</b><span>Wörter${dv > 0 ? ` <span class="up">+${dv}</span>` : ''}</span></div>
         <div><b>${secs14 ? bigTime(secs14)[0] : '–'}</b><span>${secs14 ? bigTime(secs14)[1] : 'Minuten'}, letzte 14 Tage</span></div>
       </div>`; })() : ''}
   </section>
@@ -1412,7 +1415,7 @@ function viewProgress(){
   ${errorWaysHtml(lang)}
   ${writingTrendHtml(lang)}
   ${(() => { const gl = (DB.genus && DB.genus[lang]) || {}, traps = Object.keys(gl).filter(w => gl[w].last === 0);
-    return traps.length ? `<p class="legend below">Genus-Fallen: ${esc(traps.slice(0, 6).map(w => { const it = GENUS[lang].find(x => x[0] === w); return it ? `${it[1]} ${w}` : w; }).join(', '))}. <button type="button" class="link inl" data-a="form" data-g="genus_${lang}">Genus üben</button></p>` : ''; })()}
+    return traps.length ? `<p class="legend below">Genus-Fallen: ${esc(traps.slice(0, 6).map(w => { const it = GENUS[lang].find(x => x[0] === w), g = gl[w].g || (it && it[1]); return g ? `${g} ${w}` : w; }).join(', '))}. <button type="button" class="link inl" data-a="form" data-g="genus_${lang}">Genus üben</button></p>` : ''; })()}
   ${collected.length ? `<h2 class="grp">Gesammelte Sätze (${collected.length})</h2><div class="rows">${collected.slice().reverse().slice(0, S.colAll ? 9999 : 5).map(o => `<div class="row static"><span class="txt"><span class="rt" lang="${lang}">${esc(o.target)}</span><span class="rd">${esc(o.de)}</span></span><button type="button" class="link${S.armed === 'del:' + o.id ? ' armed' : ''}" data-a="coldel" data-id="${o.id}">${S.armed === 'del:' + o.id ? 'Wirklich entfernen?' : 'Entfernen'}</button>${S.armed === 'del:' + o.id ? '<span class="armnote">Der Lernstand geht verloren.</span>' : ''}</div>`).join('')}</div>${collected.length > 5 ? `<div class="btnrow"><button type="button" class="ghost" data-a="colall">${S.colAll ? 'Weniger anzeigen' : `Alle ${collected.length} anzeigen`}</button></div>` : ''}` : ''}
 
 `;

@@ -669,6 +669,7 @@ es entender: entiendo entiende entendemos, entendí entendió entendieron, entie
 es enterarse: entero entera enteramos, enteré enteró enteraron, entere enteremos, enteraré, enterara, enterado, enterando, entera enterad
 es entrar: entro entra entramos, entré entró entraron, entre entremos, entraré, entrara, entrado, entrando, entra entrad
 es entregar: entrego entrega entregamos, entregué entregó entregaron, entregue entreguemos, entregaré, entregara, entregado, entregando, entrega entregad
+es entrenar: entreno entrena entrenamos, entrené entrenó entrenaron, entrene entrenemos, entrenaré, entrenara, entrenado, entrenando, entrena entrenad
 es enviar: envío envía enviamos, envié envió enviaron, envíe enviemos, enviaré, enviara, enviado, enviando, envía enviad
 es enviudar: enviudo enviuda enviudamos, enviudé enviudó enviudaron, enviude enviudemos, enviudaré, enviudara, enviudado, enviudando, enviuda enviudad
 es equivocarse: equivoco equivoca equivocamos, equivoqué equivocó equivocaron, equivoque equivoquemos, equivocaré, equivocara, equivocado, equivocando, equivoca equivocad

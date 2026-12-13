@@ -4576,6 +4576,44 @@ investerat|investera|investiert (Supinum)
 spön|spö|Ruten; det står som spön i backen = es schüttet wie aus Eimern
 backen|backe|der Hang, der Boden; som spön i backen = in Strömen
 agera||handeln, agieren
+ytterligare||weitere, zusätzlich; ytterligare en fråga = noch eine Frage
+hejdå||tschüss (auch hej då)
+avsked||Abschied (ett-Wort); ta avsked = sich verabschieden
+accepterar|acceptera|akzeptiert (Präsens)
+övertog|överta|übernahm (Präteritum)
+pajade|paja|ging kaputt (umgangssprachlich, Präteritum)
+blommorna|blomma|die Blumen
+försenas|försena|verspätet sich, wird verzögert (Passiv)
+arbetskamrater|arbetskamrat|Arbeitskollegen
+forskarinnan|forskarinna|die Forscherin (veraltet, heute meist forskaren)
+huruvida||ob (förmlich)
+förlåtelse||Verzeihung, Vergebung (en-Wort); be om förlåtelse = um Verzeihung bitten
+jättesträng||sehr streng (umgangssprachlich)
+ombyggs|ombygga|wird umgebaut (Passiv, förmlich für byggs om)
+ombyggt|ombyggd|umgebaut
+återfanns|återfinna|wurde wiedergefunden (Präteritum Passiv)
+handlare||Händler (en-Wort)
+såväl||sowohl; såväl … som = sowohl … als auch
+betvivlas|betvivla|wird angezweifelt (Passiv)
+mediciner|medicin|Medikamente
+rundan|runda|die Runde
+bedrägerirättegången|bedrägerirättegång|der Betrugsprozess
+skolans|skola|der Schule (Genitiv)
+bibliotek||Bibliothek (ett-Wort)
+pressar|pressa|setzt unter Druck (Präsens)
+fackförbundet|fackförbund|die Gewerkschaft
+utlöst|utlösa|ausgelöst (Supinum)
+orsakat|orsaka|verursacht (Supinum)
+chansen|chans|die Chance; ta chansen = die Gelegenheit nutzen
+knipa||Klemme, Patsche (en-Wort); vara i knipa = in der Klemme sitzen
+serverat|servera|serviert (Supinum); få något serverat på silverfat = etwas auf dem Silbertablett bekommen
+silverfat||Silbertablett (ett-Wort)
+detaljerna|detalj|die Details
+dalgång||Tal (en-Wort)
+dimman|dimma|der Nebel
+timmars|timme|Stunden (Genitiv); tre timmars försening = drei Stunden Verspätung
+kartonger|kartong|Kartons
+flyttkartonger|flyttkartong|Umzugskartons
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8674,6 +8712,29 @@ perdón||Entschuldigung, Verzeihung
 huevo||Ei; buscarle el pelo al huevo = das Haar in der Suppe suchen (Lateinamerika)
 loro||Papagei; hablar como un loro = ununterbrochen reden
 arrojes|arrojar|wirfst (Subjuntivo); no arrojes la toalla = wirf nicht das Handtuch
+film||Film (el film)
+narraba|narrar|erzählte (Imperfecto)
+acá||hier (Lateinamerika)
+agrada|agradar|gefällt
+gustarte|gustar|dir gefallen
+agotan|agotar|gehen aus; se me agotan = mir gehen … aus
+entrenar||trainieren
+reporte||Bericht (Lateinamerika)
+materia||Fach, Stoff, Materie
+etapa||Abschnitt, Etappe
+compuesta|compuesto|zusammengesetzt; estar compuesto de = bestehen aus
+compone|componer|setzt zusammen; se compone de = besteht aus
+deslizamiento||Rutschen; deslizamiento de tierra = Erdrutsch
+obligó|obligar|zwang (Indefinido)
+chistoso||witzig (Lateinamerika)
+arrogante||arrogant, eingebildet
+tablet||Tablet (el oder la tablet)
+lección||Lektion, Unterrichtsstunde
+chuzos|chuzo|Spieße; caen chuzos de punta = es schüttet wie aus Eimern
+topo||Maulwurf; más ciego que un topo = blind wie ein Maulwurf
+anteojos||Brille (Lateinamerika)
+torta||Torte, Kuchen; no ver ni torta = nichts sehen
+librero||Bücherregal (Lateinamerika)
 `
 };
 

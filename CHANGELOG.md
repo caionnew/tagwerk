@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.145.1
+**Vorab-Prüfung: die nächsten 50 ungeprüften Sätze je Sprache in deiner Reihenfolge (Backup vom 13.12.), 247 Alternativen neu.**
+- **Reihenfolge:** wie in 24.144.3 aus Leiter und Wochenthema deines Backups, jetzt Rang 116 bis 168 im Schwedischen und 125 bis 180 im Spanischen.
+- **Schwedisch:** 50 Sätze, 334 Fassungen, 213 galten als falsch, 124 richtig und jetzt Alternativen (åkt bort, återfanns, efter två dygn, i knipa, passade på, utnyttjade tillfället, inte se skogen för bara träd …), 89 nicht (står tomt sedan tio år, att sina kollegor, kastar upp frågor, gick kaputt, manteln für den Mantel).
+- **Spanisch:** 50 Sätze, 342 Fassungen, 218 galten als falsch, 123 richtig und jetzt Alternativen (llueve a mares, caen chuzos de punta, más ciego que un topo, me quedé helado, se me agotan las ideas, librero, boletos …), 95 nicht (Tenía que volver a hacer, Es brillante ohne Vermutung, el aula für die Aula, cartas für Eintrittskarten).
+- **Erzeugte Fassungen** gelesen (rund 420 neue), 6 mit „nicht:“ ausgeschlossen: „fuera“ (draußen) wurde wieder zu „fuese“, „så att vi hann inte“ hat im Nebensatz die falsche Stellung, „Este film … apta“ passt nicht zusammen.
+- **Wörterbuch:** 61 neue Einträge (ytterligare, huruvida, såväl … som, vara i knipa, på silverfat; caen chuzos de punta, no ver ni torta, librero, anteojos …). Verbformen: entrenar.
+- Doku: BEFUNDE.md, IDEEN.md.
+
 ## 24.145.0
 **Wortstellung im Spanischen: „hace tres meses“ und „desde hace años“ dürfen vorn oder hinten stehen.** „Nos casamos hace dos años.“ gilt jetzt auch als „Hace dos años, nos casamos.“, „Desde hace años se dedica a …“ auch mit der Angabe am Ende, für jede Fassung eines Satzes. Punkt 2 im Fahrplan, auf dein „Ja“ vom 13.12.
 - **Warum eigens:** Die Regel für Nebensatz und Zeitangabe (seit 24.137.0) kannte „hace“ nicht als Zeitangabe, weil „hace“ selbst ein Verb ist; sie hielt den Teil darum für einen Satz. Die Vorab-Prüfung vom 13.12. fand 3 Fassungen, die nur daran scheiterten.

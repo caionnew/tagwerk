@@ -23,7 +23,7 @@ test('„Behalten, letzte 30 Tage“ erst ab 10 Wiederholungen, ohne Platzhalter
   assert.doesNotMatch(h, /Behalten, letzte 30 Tage|Noch keine Wiederholungen|Ab 10 gibt es/);
   run(`DB.log = { [today()]: { sv:{ n:20, rev:12, revOk:10 } } };`);
   h = text(run('viewProgress()'));
-  assert.match(h, /Behalten, letzte 30 Tage 83 ?% Von 12 fälligen Sätzen wusstest du 10/);
+  assert.match(h, /Behalten, letzte 30 Tage 83 ?% .* 10 von 12 fälligen Sätzen beim ersten Versuch gewusst\./);
 });
 test('Sprachen im Überblick: Kachel allein in voller Breite, antippbar', () => {
   run(`DB = freshDB(); const id = BANK.sv[0].id; DB.st[id] = { s:3, d:5, ivl:3, last:today(), due:addDays(today(), 3), reps:1, ok:1, bad:0, alts:[] }; DB.log = { [today()]: { sv:{ n:5 } } }; S.ptab = 'all';`);

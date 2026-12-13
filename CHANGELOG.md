@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.141.0
+**„Behalten“ im Sprach-Tab ohne Textwand: das Urteil als Zeile neben der Zahl, die Wochen seit Beginn zum Antippen, darunter eine Tabelle nach Übungsform und Stand mit dem, was der Plan erwartet hätte.**
+- **Urteil als Zeile:** „73 % unter dem Ziel von 90 %“, darunter „329 von 450 fälligen Sätzen beim ersten Versuch gewusst.“ Vorher ein Absatz mit Gründen („Oft fallen wenige Sätze immer wieder …“, „Galt eine richtige Antwort als falsch …“), der bei jedem Wert fast gleich lautete. Die Gründe stehen jetzt als Zahlen in der Tabelle. Geblieben ist nur „Ein längeres Tagwerk würde dich nicht überfordern.“, wenn du deutlich darüber liegst.
+- **Tabelle:** frei übersetzt gegen Lücke und Wortkästchen, gefestigt gegen im Aufbau, je fällig, gewusst und **erwartet**. „Erwartet“ ist die mittlere Abrufwahrscheinlichkeit, die der Plan (FSRS) jedem Satz vor der Wiederholung gab: 90 %, wenn alles pünktlich kommt, weniger bei überfälligen Sätzen. Liegt „gewusst“ weit darunter, passt der Plan zu dieser Übungsform nicht; liegt beides gleich tief, waren die Sätze überfällig. Im Testprofil: frei übersetzt 63 % bei 93 % erwartet, Lücken 87 % bei 86 %. Die Tabelle fehlt, wenn sie nur die Zahl oben wiederholen würde.
+- **Neu im Protokoll:** je Tag die Erwartung (Tausendstel, damit die Summen ganz bleiben) und die frei übersetzten Wiederholungen. Gilt ab dem Tag des Updates; solange nicht alle 30 Tage die Felder haben, steht über der Tabelle „Seit“ mit diesem Datum. Ein Tag, der vor dem Update schon Wiederholungen hatte (oder aus dem Backup einer älteren Version kommt), bleibt ohne die Felder, sonst stünde „erwartet“ über einen Teil der Wiederholungen da.
+- **Wochen seit Beginn:** Säulen ab der ersten Woche mit Wiederholungen, davor blass wie bei den Lernminuten (vorher vier leere Wochen mit „–“). Ab neun Wochen zum Wischen, die jüngste im Bild, links ragt die vorige halb herein. Antippen zeigt die Woche in der Tabelle, noch einmal zurück zu den 30 Tagen. In jeder Säule ein Strich für „erwartet“, sobald die Woche die Felder hat.
+- **Nach Jahren:** Das Protokoll behält 400 Tage, danach bleiben Monatssummen. Die Zahlen zum Behalten gehen jetzt mit in die Monatssummen (`ARCH_KEYS`), vorher fielen sie nach 400 Tagen weg.
+- **Begriff „erwartet“** mit Rechenbeispiel (20 pünktliche mit je 90 %, 10 überfällige mit je 70 %: erwartet 83 %).
+- **Backup:** geprüft mit einem offenen Tagwerk aus 24.140.0, auf leerem Gerät eingespielt, weitergeübt, wieder exportiert und eingespielt: gleicher Stand, alte Tage unverändert.
+- **Tests:** Einheitstests für Tabelle, „Seit“, Wochenwahl, Strich „erwartet“, Wischen, Erfassung mit Erwartung und Übungsform, Tag von vor dem Update, Monatssummen; Browser-Test für Wischen, Woche antippen und zurück, Begriff. Sichtprüfung mit drei neuen Ansichten (`behalten-neu`, `behalten-woche`, `behalten-lang`).
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.140.0
 **„Deine Zahlen“ im Themenblatt neu gegliedert: die Zahlen zur Schätzung als Tabelle, die Veränderung als zwei Zeiträume, der Verlauf seit Beginn zum Antippen, der Stand als Balken. Auf Heute stehen nur noch Themen über deinem Schnitt.**
 - **Zahlen zur Schätzung als Tabelle:** 95-%-Bereich, dein Schnitt, Wahrscheinlichkeit darüber, letzte 30 Tage und seit Beginn, Begriff links, Zahl rechts. Vorher zwei Sätze in verschiedenen Farben („Wahrscheinlich 6 % bis 23 %; mit 28 % Wahrscheinlichkeit …“, darunter „In den letzten 30 Tagen …“). „Seit“ steht da, sobald es mehr ist als 30 Tage, nach 120 Tagen mit Monat und Jahr.

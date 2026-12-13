@@ -347,21 +347,30 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   setup(e); fresh();
   assert.equal(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), '<div class="chart"><p class="stat">In den nächsten sieben Tagen ist nichts fällig.</p></div>');
 });
-// 24.128.0: Behalten je Woche wie die Lernminuten, ab 0 % (bis dahin ab 50 %: 73 sah aus wie die Hälfte von 99)
-test('Behalten je Woche: Säulen ab 0 %, Wert darüber, grün ab 80, gelb darunter, Ziel 90 als Linie, zu wenig Daten „–“', () => {
+// 24.128.0: Behalten je Woche wie die Lernminuten, ab 0 % (bis dahin ab 50 %: 73 sah aus wie die Hälfte von 99). Seit 24.141.0 ab der
+// ersten Woche mit Wiederholungen (davor blass wie bei den Lernminuten), antippbar, „erwartet“ als Strich, über acht Wochen zum Wischen
+test('Behalten je Woche: Säulen ab 0 %, Wert darüber, grün ab 80, gelb darunter, Ziel 90 als Linie, zu wenig Daten „–“, davor blass', () => {
   const d = blank(), mo = run('mondayOf(today())');
-  // drei Wochen mit Daten: 99 %, 88 %, 73 %, davor eine mit nur 5 Wiederholungen
+  // vier Wochen: 99 %, 88 %, 73 %, die älteste mit nur 5 Wiederholungen
   [[0, 100, 99], [-7, 50, 44], [-14, 30, 22], [-21, 5, 5]].forEach(([off, rev, ok]) => { d.log[run(`addDays('${mo}', ${off})`)] = { es:{ rev, revOk:ok } }; });
   setup(d);
-  const h = run(`retTrend('es')`);
-  assert.equal((h.match(/class="mc" role="listitem"/g) || []).length, 8);
+  const W = run(`retWeeks('es')`), h = run(`retChart(retWeeks('es'), null)`);
+  assert.equal(W.length, 8); assert.equal(W.filter(w => w.pre).length, 4, 'vor der ersten Woche mit Wiederholungen');
+  assert.equal((h.match(/class="mc pre"/g) || []).length, 4);
   assert.match(h, /<span class="mcv">99<\/span><span class="mcb"><i class="k-ok" style="height:95\.0px"><\/i><\/span>/);
   assert.match(h, /<span class="mcv">88<\/span><span class="mcb"><i class="k-ok" style="height:84\.5px"><\/i><\/span>/);
   assert.match(h, /<span class="mcv">73<\/span><span class="mcb"><i class="k-low" style="height:70\.4px"><\/i><\/span>/);
-  assert.equal((h.match(/<span class="mcv">–<\/span><span class="mcb"><\/span>/g) || []).length, 5);
+  assert.equal((h.match(/<span class="mcv">–<\/span><span class="mcb"><\/span>/g) || []).length, 1, 'die Woche mit 5');
   assert.ok(h.includes('<span class="mavg" style="top:26.6px" aria-hidden="true"></span>'));
-  assert.match(h, /Ziel 90 %/);
-  assert.doesNotMatch(h, /<svg|rtsvg/);
+  assert.equal((h.match(/data-a="rtpick"/g) || []).length, 4, 'jede Woche mit Wiederholungen antippbar');
+  assert.doesNotMatch(h, /rtscroll|class="rexp"/, 'acht Wochen passen, ohne Felder kein „erwartet“');
+  // Mit den Feldern seit 24.141.0: Strich bei der Erwartung; über acht Wochen zum Wischen, achteinhalb Säulen breit im Bild
+  d.log[mo].es = Object.assign(d.log[mo].es, { revR:85000, revF:0, revFOk:0, revFR:0 });
+  for (let k = 5; k <= 11; k++) d.log[run(`addDays('${mo}', ${-7 * k})`)] = { es:{ rev:20, revOk:18 } };
+  setup(d);
+  const h2 = run(`retChart(retWeeks('es'), null)`);
+  assert.match(h2, /<b class="rexp" style="bottom:81\.6px"><\/b>/, 'erwartet 85 %');
+  assert.match(h2, /^<div class="rtscroll" id="rtscroll"><div class="mchart rtchart" role="group" aria-label="Behalten je Woche" style="width:141\.18%">/, '12 Wochen');
 });
 test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen bringt, nicht alles, was fällig ist', () => {
   setup(mixDB(ds(-1)));

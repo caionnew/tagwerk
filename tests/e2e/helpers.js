@@ -181,4 +181,16 @@ const test = base.test.extend({
     base.expect(errors, 'JavaScript-Fehler auf der Seite').toEqual([]);
   }
 });
-module.exports = { verlaufDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+// Behalten (24.141.0): 12 Wochen Wiederholungen, an den letzten 10 Tagen mit Übungsform und Erwartung; frei übersetzt seltener gewusst
+function behaltenDB(lang){
+  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
+  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  for (let k = 84; k >= 0; k--) {
+    const x = Object.assign({ n:20 }, db.log[ds(k)] && db.log[ds(k)][lang]), r = 15 + (k % 4);
+    Object.assign(x, { rev:r, revOk:Math.round(r * 0.85) });
+    if (k <= 9) { const f = Math.round(r * 0.6), fOk = Math.round(f * 0.65); Object.assign(x, { revF:f, revFOk:fOk, revOk:fOk + (r - f), revFR:f * 920, revR:f * 920 + (r - f) * 880, revM:4, revMOk:4, revMR:3600 }); }
+    db.log[ds(k)] = { [lang]:x };
+  }
+  return db;
+}
+module.exports = { verlaufDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

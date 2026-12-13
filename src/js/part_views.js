@@ -1261,40 +1261,89 @@ function forecast(lang){
     long:p.ds === t ? 'Heute' : p.ds === addDays(t, 1) ? 'Morgen' : WDAYS_FULL[dateOf(p.ds).getDay()]
   }));
 }
-// Behalten pro Woche, damit man Trends sieht (etwa wenn zu viel Neues dazukam). Seit 24.128.0 Säulen wie die Lernminuten, ab 0 %:
-// Bis dahin begann die Achse bei 50 %, und 73 sah aus wie die Hälfte von 99. Grün ab 80 %, darunter gelb; das Ziel 90 % als Linie
-// wie der Schnitt bei den Lernminuten. Wochen mit weniger als 10 Wiederholungen: leere Bahn, „–“.
-const RT_H = 96;
-function retTrend(lang){
-  const weeks = [], mo = mondayOf(today());
-  for (let w = 7; w >= 0; w--) {
-    const start = addDays(mo, -7 * w); let rev = 0, ok = 0;
-    for (let k = 0; k < 7; k++) { const x = dayLog(addDays(start, k), lang); rev += x.rev || 0; ok += x.revOk || 0; }
-    weeks.push({ start, rev, ok });
-  }
-  if (weeks.filter(x => x.rev >= 10).length < 3) return '';
-  const cols = weeks.map(x => {
-    const d = dateOf(x.start), lab = `${d.getDate()}.${d.getMonth() + 1}.`;
-    if (x.rev < 10) return `<span class="mc" role="listitem" aria-label="Woche ab ${lab}: zu wenige Wiederholungen"><span class="mcv">–</span><span class="mcb"></span><span class="mcl">${lab}</span></span>`;
-    const p = x.ok / x.rev, v = Math.round(p * 100);
-    return `<span class="mc" role="listitem" aria-label="Woche ab ${lab}: ${pct(p)}, ${x.ok} von ${x.rev}"><span class="mcv">${v}</span><span class="mcb"><i class="${p < 0.8 ? 'k-low' : 'k-ok'}" style="height:${(p * RT_H).toFixed(1)}px"></i></span><span class="mcl">${lab}</span></span>`;
-  }).join('');
-  return `<div class="mchart rtchart" role="list" aria-label="Behalten pro Woche, letzte acht Wochen"><span class="mavg" style="top:${(17 + 0.1 * RT_H).toFixed(1)}px" aria-hidden="true"></span>${cols}</div>
-  <p class="legend keyrow mkey"><span><i class="mavgk"></i>Ziel 90 %</span></p>`;
+/* ---------- Behalten (neu gegliedert in 24.141.0) ---------- */
+// Oben die Quote der letzten 30 Tage mit dem Urteil gegen das Ziel 90 % in einer Zeile, darunter was sie zählt. Dann je Woche
+// eine Säule seit Beginn (mehr als acht Wochen: zum Wischen, die jüngste im Bild), mit dem, was der Plan erwartet, als Strich.
+// Darunter eine Tabelle: frei übersetzt und Lücke/Wortkästchen, gefestigt und im Aufbau, zusammen; je fällig, gewusst, erwartet.
+// Antippen einer Woche zeigt sie in der Tabelle, ein zweiter Tipp wieder die 30 Tage. Bis 24.140 stand unter den Säulen ein Absatz
+// mit allgemeinen Gründen („Am Umfang des Tagwerks liegt das kaum …“, „Meine ist auch richtig“); jetzt zeigen die Zahlen, wo es
+// hakt. Übungsform und Erwartung zählt die App seit 24.141.0 (revR, revF in DB.log), für frühere Tage fehlen sie.
+// Summen über Tage. full: Jeder Tag mit Wiederholungen hat die neuen Felder; sonst stehen Übungsform und Erwartung nicht da,
+// statt nur über einen Teil der Tage gerechnet zu werden.
+function retSum(lang, days){
+  const z = { n:0, ok:0, m:0, mOk:0, R:0, f:0, fOk:0, fR:0, mR:0, full:true };
+  days.forEach(d => {
+    const x = dayLog(d, lang); if (!x.rev) return;
+    z.n += x.rev; z.ok += x.revOk || 0; z.m += x.revM || 0; z.mOk += x.revMOk || 0;
+    if (x.revR == null) { z.full = false; return; }
+    z.R += x.revR; z.f += x.revF || 0; z.fOk += x.revFOk || 0; z.fR += x.revFR || 0; z.mR += x.revMR || 0;
+  });
+  if (!z.n) z.full = false;
+  return z;
 }
-// Urteil unter „Behalten“ (seit 24.135.0): mit der Wahrscheinlichkeit, dass die wahre Quote unter 90 % liegt (pLow, Beta-Verteilung
-// mit Jeffreys-Prior), ab 95 % Sicherheit in eine Richtung. Bis 24.134 urteilte der Text erst unter 80 % und riet dann zu einem
-// kürzeren Tagwerk; zwischen 80 und 95 % hieß es immer „im Plan“, auch bei 81 % aus 368 Wiederholungen. Ein kürzeres Tagwerk
-// ändert am Behalten wenig (FSRS plant jeden Satz auf 90 %), nimmt aber neue Sätze weg. Woran es liegt, zeigen die Zahlen:
-// meist wenige Sätze, die immer wieder fallen, und als falsch gewertete richtige Antworten (Analyse vom 10.12., docs/IDEEN.md).
-function retAdvice(lang, ret, n, pLow){
-  if (pLow >= 0.95) {
-    const k = restCount(lang);
-    return `Du liegst ${ret < 0.8 ? 'deutlich ' : ''}darunter. Am Umfang des Tagwerks liegt das kaum: Jeder Satz kommt, wenn du ihn wahrscheinlich noch weißt. Oft fallen wenige Sätze immer wieder; die über deinem Stand ruhen${k ? ` (gerade ${k})` : ''}. Galt eine richtige Antwort als falsch: „Meine ist auch richtig“.`;
+const daysFrom = (from, n) => Array.from({ length:n }, (_, k) => addDays(from, k));
+// Wochen seit der ersten Woche mit Wiederholungen im Protokoll (400 Tage), mindestens acht Plätze; davor blass wie bei den Lernminuten
+function retWeeks(lang){
+  const mo = mondayOf(today()), first = Object.keys(DB.log).filter(d => dayLog(d, lang).rev).sort()[0];
+  const start = first ? mondayOf(first) : mo, from = start < addDays(mo, -49) ? start : addDays(mo, -49), out = [];
+  for (let w = from; w <= mo; w = addDays(w, 7)) out.push({ mon:w, pre:w < start, z:retSum(lang, daysFrom(w, 7)) });
+  return out;
+}
+const RT_H = 96, RT_MIN = 10;
+const retWeekLabel = mon => { const d = dateOf(mon); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+const retWeekName = mon => { const mo = mondayOf(today()); return mon === mo ? 'Diese Woche' : mon === addDays(mo, -7) ? 'Letzte Woche' : `Woche ab ${fmtDM(mon)}`; };
+// Säulen je Woche wie bei den Lernminuten (seit 24.128.0 ab 0 %, grün ab 80, darunter gelb, Ziel als Linie); seit 24.141.0 antippbar,
+// mit „erwartet“ als Strich in der Säule, und über acht Wochen hinaus zum Wischen statt nur der letzten acht
+function retChart(W, sel){
+  const mo = mondayOf(today());
+  const cols = W.map(w => {
+    const lab = retWeekLabel(w.mon), z = w.z;
+    if (w.pre) return `<span class="mc pre" aria-hidden="true"><span class="mcv"></span><span class="mcb"></span><span class="mcl">${lab}</span></span>`;
+    const p = z.n ? z.ok / z.n : 0, few = z.n < RT_MIN, E = z.full ? z.R / 1000 / z.n : null;
+    const aria = `${retWeekName(w.mon)}: ${few ? (z.n ? `nur ${plural(z.n, 'Wiederholung', 'Wiederholungen')}` : 'keine Wiederholungen') : `${pct(p)} gewusst, ${z.ok} von ${z.n}${E != null ? `, erwartet ${pct(E)}` : ''}`}`;
+    const bar = few ? '' : `<i class="${p < 0.8 ? 'k-low' : 'k-ok'}" style="height:${(p * RT_H).toFixed(1)}px"></i>${E != null ? `<b class="rexp" style="bottom:${(E * RT_H).toFixed(1)}px"></b>` : ''}`;
+    const tag = z.n ? 'button' : 'span';
+    return `<${tag}${z.n ? ` type="button" data-a="rtpick" data-k="${w.mon}" aria-pressed="${w.mon === sel}"` : ''} class="mc${w.mon === sel ? ' sel' : ''}${w.mon === mo ? ' now' : ''}" aria-label="${esc(aria)}"><span class="mcv">${few ? '–' : Math.round(p * 100)}</span><span class="mcb">${bar}</span><span class="mcl">${lab}</span></${tag}>`;
+  }).join('');
+  // Zum Wischen: achteinhalb Säulen breit im Bild, die halbe links zeigt, dass es weitergeht
+  const long = W.length > 8, chart = `<div class="mchart rtchart" role="group" aria-label="Behalten je Woche"${long ? ` style="width:${(W.length / 8.5 * 100).toFixed(2)}%"` : ''}><span class="mavg" style="top:${(17 + 0.1 * RT_H).toFixed(1)}px" aria-hidden="true"></span>${cols}</div>`;
+  return long ? `<div class="rtscroll" id="rtscroll">${chart}</div>` : chart;
+}
+// Tabelle: Zeilen nur mit Wiederholungen; Übungsform und „erwartet“ nur, wenn die Tage vollständig sind
+function retTable(z, title, always){
+  const col = z.full, row = (label, n, ok, R, cls) => (n ? `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${label}</th><td>${n}</td><td>${pct(ok / n)}</td>${col ? `<td>${pct(R / 1000 / n)}</td>` : ''}</tr>` : '');
+  // Je eine Aufteilung nur, wenn beide Teile Wiederholungen haben; sonst stünde dieselbe Zeile zweimal da
+  const form = col && z.f && z.n - z.f, stand = z.m && z.n - z.m;
+  // Ohne Aufteilung stünde nur „Zusammen“ da, dieselben Zahlen wie oben: dann keine Tabelle (außer für eine gewählte Woche)
+  if (!form && !stand && !always) return '';
+  const body = (form ? row('Frei übersetzt', z.f, z.fOk, z.fR) + row('Lücke, Wortkästchen', z.n - z.f, z.ok - z.fOk, z.R - z.fR) : '')
+    + (stand ? row(termBtn('gefestigt', 'Gefestigt'), z.m, z.mOk, z.mR, form ? 'rt-g' : '') + row('Im Aufbau', z.n - z.m, z.ok - z.mOk, z.R - z.mR) : '')
+    + row('Zusammen', z.n, z.ok, z.R, form || stand ? 'rt-sum' : '');
+  return `<div class="rtdet" aria-live="polite"><p class="dc-h">${esc(title)}</p><table class="dt rtt"><thead><tr><th scope="col"><span class="sr-only">Wiederholungen</span></th><th scope="col">fällig</th><th scope="col">gewusst</th>${col ? `<th scope="col">${termBtn('erwartet', 'erwartet')}</th>` : ''}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+// Urteil (seit 24.135.0): mit der Wahrscheinlichkeit, dass die wahre Quote unter 90 % liegt (pLow, Beta-Verteilung mit
+// Jeffreys-Prior), ab 95 % Sicherheit in eine Richtung. Seit 24.141.0 eine Zeile neben der Zahl statt eines Absatzes.
+function retVerdict(ret, pLow){
+  if (pLow >= 0.95) return `${ret < 0.8 ? 'deutlich ' : ''}unter dem Ziel von 90 %`;
+  if (pLow <= 0.05 && ret > 0.95) return 'deutlich über dem Ziel von 90 %';
+  if (pLow > 0.05 && (ret < 0.8 || ret > 0.95)) return 'Ziel 90 %, für ein Urteil noch zu wenige';
+  return 'im Plan, Ziel 90 %';
+}
+function retHtml(lang, ret, n, ok, pLow){
+  const W = retWeeks(lang), cur = W.find(w => w.mon === S.rtWeek && w.z.n), t = today();
+  // Tabelle: die gewählte Woche, sonst die letzten 30 Tage; fehlen dort an einem Teil der Tage die neuen Felder, ab dem ersten Tag mit ihnen
+  let tab;
+  if (cur) tab = retTable(cur.z, retWeekName(cur.mon), true);
+  else {
+    const d30 = daysFrom(addDays(t, -29), 30), z = retSum(lang, d30), firstR = d30.find(d => dayLog(d, lang).revR != null);
+    const zs = !z.full && firstR ? retSum(lang, d30.filter(d => d >= firstR)) : null;
+    tab = zs && zs.full && zs.n >= RT_MIN ? retTable(zs, `Seit ${fmtDM(firstR)}`) : retTable(z, 'Letzte 30 Tage');
   }
-  if (pLow <= 0.05 && ret > 0.95) return 'Du liegst deutlich darüber. Ein längeres Tagwerk würde dich nicht überfordern. Schwerere Sätze kommen je Thema von selbst.';
-  if (pLow > 0.05 && (ret < 0.8 || ret > 0.95)) return `Für ein sicheres Urteil sind ${n} Wiederholungen noch zu wenige.`;
-  return 'Du liegst im Plan.';
+  const showChart = W.filter(w => !w.pre && w.z.n >= RT_MIN).length >= 2, anyE = W.some(w => !w.pre && w.z.full && w.z.n >= RT_MIN);
+  const key = showChart ? `<p class="legend keyrow mkey"><span><i class="mavgk"></i>Ziel 90 %</span>${anyE ? `<span><i class="rexpk"></i>${termBtn('erwartet', 'erwartet')}</span>` : ''}</p>` : '';
+  const more = pLow <= 0.05 && ret > 0.95 ? '<p class="legend rtmore">Ein längeres Tagwerk würde dich nicht überfordern.</p>' : '';
+  const k = restCount(lang), rest = k ? `<p class="legend">${k === 1 ? 'Ein Satz über deinem Stand ruht' : `${k} Sätze über deinem Stand ruhen`} gerade und ${k === 1 ? 'zählt' : 'zählen'} hier nicht mit.</p>` : '';
+  return `<div class="chart rtcard"><p class="pcstat"><b>${pct(ret)}</b> ${retVerdict(ret, pLow)}</p><p class="rtsub">${ok} von ${n} fälligen Sätzen beim ersten Versuch gewusst.</p>${more}${showChart ? retChart(W, cur ? cur.mon : null) + key : ''}${tab}${rest}</div>`;
 }
 function viewProgress(){
   const tab = S.ptab || 'all';
@@ -1307,7 +1356,7 @@ function viewProgress(){
   const mature = matureCount(lang), hiM = matureHigh(lang), nm = wayEvents().next.find(n => n.k === 'mature' && n.l === lang), nextM = nm ? nm.v : nextMilestone(hiM), prevM = prevMilestone(hiM);
   const known = Math.round(knownEstimate(lang));
   const secs14 = sumLog(lang, 14, 'secs');
-  const rev30 = sumLog(lang, 30, 'rev'), revOk30 = sumLog(lang, 30, 'revOk'), revM30 = sumLog(lang, 30, 'revM'), revMOk30 = sumLog(lang, 30, 'revMOk');
+  const rev30 = sumLog(lang, 30, 'rev'), revOk30 = sumLog(lang, 30, 'revOk');
   const fc = forecast(lang);
   const collected = DB.own[lang].map(o => ({ id:o.id, de:o.de, target:o.target })).concat(DB.tat[lang].filter(o => !o.auto).map(o => ({ id:o.id, de:o.de, target:o.target })));
   const firstDate = tot.first ? dateOf(tot.first) : null;
@@ -1355,11 +1404,7 @@ function viewProgress(){
       </div>`; })() : ''}
   </section>
   ${progressChart(lang)}
-  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>
-  <div class="chart"><p class="stat"><b>${pct(ret)}</b> Von ${rev30} fälligen Sätzen wusstest du ${revOk30} beim ersten Versuch noch.</p>
-  ${retTrend(lang)}
-  ${revM30 >= 10 ? `<p class="legend">Bei gefestigten Sätzen: ${pct(revMOk30 / revM30)} (${revMOk30} von ${revM30}).</p>` : ''}
-  <p class="legend">Ziel: etwa 90 %. ${retAdvice(lang, ret, rev30, pLow)}</p></div>` : ''}
+  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>${retHtml(lang, ret, rev30, revOk30, pLow)}` : ''}
   <h2 class="grp">Wiederholungen und neue Sätze</h2>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
   ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
@@ -1507,6 +1552,9 @@ function render(){
   if (S.run && S.run.cur) { S.run.cur.enter = false; S.run.cur.intro = false; }
   const cs = $('#calscroll');
   if (cs) { cs.scrollLeft = S.calScroll != null ? S.calScroll : cs.scrollWidth; cs.addEventListener('scroll', () => { S.calScroll = cs.scrollLeft; }, { passive:true }); }
+  // Behalten je Woche über mehr als acht Wochen: wie der Kalender mit der jüngsten Woche im Bild, die Stelle bleibt beim Antippen
+  const rs = $('#rtscroll');
+  if (rs) { rs.scrollLeft = S.rtScroll != null ? S.rtScroll : rs.scrollWidth; rs.addEventListener('scroll', () => { S.rtScroll = rs.scrollLeft; }, { passive:true }); }
   if (S.view === 'progress') armVerlauf();
   if (S.view === 'runDone') armPost();
   if (S.view === 'runDone' && S.run) S.run.stamped = true;

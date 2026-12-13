@@ -71,7 +71,8 @@ test('Behalten deutlich über Plan: auf jedem Niveau längeres Tagwerk; schwerer
   for (const niv of ['grund', 'mittel', 'fort']) {
     run(`DB.settings.niveau = '${niv}'`);
     const html = run('viewProgress()');
-    assert.match(html, /Ein längeres Tagwerk würde dich nicht überfordern\. Schwerere Sätze kommen je Thema von selbst\./, niv);
+    assert.match(html, /Ein längeres Tagwerk würde dich nicht überfordern\./, niv);
+    assert.doesNotMatch(html, /Schwerere Sätze kommen je Thema von selbst/, 'Verfahren, keine Auskunft (seit 24.141.0)');
     assert.doesNotMatch(html, /bringt längere und schwerere/);
   }
 });
@@ -229,16 +230,17 @@ test('Heute, „Höchste Fehlerquoten“: bis zu drei Themen über dem Schnitt u
 // Runde 2 (24.73): eine Zahl je Sache, Urteile nur mit genug Daten
 test('Behalten: „deutlich darüber/darunter“ nur, wenn es mit 95 % stimmt; 10 von 10 reichen dafür nicht', () => {
   const view = (ok, n, niv) => text(run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv || 'mittel'}'; DB.log = { [today()]: { sv: { n: ${n}, rev: ${n}, revOk: ${ok} } } }; DB.st = {}; S.view = 'progress'; S.ptab = 'sv'; S.lang = 'sv'; return viewProgress(); })()`));
-  assert.match(view(10, 10), /Für ein sicheres Urteil sind 10 Wiederholungen noch zu wenige\./);
-  assert.match(view(90, 93, 'fort'), /Du liegst deutlich darüber\. Ein längeres Tagwerk würde dich nicht überfordern\./);
-  assert.match(view(7, 10), /Du liegst deutlich darunter\./, '7 von 10 liegen weit genug unter 90 %: P(darunter) 97 %');
-  assert.match(view(30, 50), /Du liegst deutlich darunter\./);
-  assert.match(view(45, 50), /Du liegst im Plan\./);
+  // Seit 24.141.0 als Zeile neben der Zahl statt eines Absatzes
+  assert.match(view(10, 10), /Behalten, letzte 30 Tage 100\u00a0% Ziel 90\u00a0%, für ein Urteil noch zu wenige 10 von 10 fälligen Sätzen beim ersten Versuch gewusst\./);
+  assert.match(view(90, 93, 'fort'), /97\u00a0% deutlich über dem Ziel von 90\u00a0% 90 von 93 fälligen Sätzen beim ersten Versuch gewusst\. Ein längeres Tagwerk würde dich nicht überfordern\./);
+  assert.match(view(7, 10), /70\u00a0% deutlich unter dem Ziel von 90\u00a0%/, '7 von 10 liegen weit genug unter 90 %: P(darunter) 97 %');
+  assert.match(view(30, 50), /deutlich unter dem Ziel/);
+  assert.match(view(45, 50), /90\u00a0% im Plan, Ziel 90\u00a0%/);
   // Seit 24.135.0: Zwischen 80 und 95 % urteilt die Sicherheit, nicht die Grenze (Schwedisch am 10.12.: 81 % aus 368 hieß „im Plan“)
   const sv81 = view(298, 368);
-  assert.match(sv81, /Du liegst darunter\. Am Umfang des Tagwerks liegt das kaum/);
-  assert.doesNotMatch(sv81, /im Plan|kürzeres Tagwerk|deutlich/);
-  assert.match(view(88, 93), /Du liegst im Plan\./, '95 % aus 93: sicher nicht darunter, aber nicht deutlich darüber');
+  assert.match(sv81, /81\u00a0% unter dem Ziel von 90\u00a0%/);
+  assert.doesNotMatch(sv81, /im Plan|kürzeres Tagwerk|deutlich|Am Umfang des Tagwerks|Meine ist auch richtig/);
+  assert.match(view(88, 93), /im Plan, Ziel 90/, '95 % aus 93: sicher nicht darunter, aber nicht deutlich darüber');
 });
 
 test('Erzeugte Themen: keine zweite Quote „zuletzt richtig“ in der Themenliste und im Themenblatt; Genus-Fallen bleiben', () => {
@@ -418,4 +420,36 @@ test('Erklärung „Schätzung“: klar über Schnitt (90/60), Pfeile, Unterschi
   const st = text(run('viewSettings()'));
   assert.match(st, /bei „Fortgeschritten“ auf B2; dort stehen auch die Aufgaben in der Sprache selbst\./);
   assert.doesNotMatch(st, /Einfache nur in Themen|FSRS|Gilt ab dem nächsten Tagwerk/);
+});
+
+// 24.141.0: „Behalten“ ohne Absatz. Tabelle nach Übungsform und Stand, mit dem, was der Plan erwartet; Woche antippen
+test('Behalten: Tabelle frei übersetzt, Lücke, gefestigt, im Aufbau mit „erwartet“; nur vollständige Tage; Woche antippen', () => {
+  const card = () => run(`retHtml('sv', 0.8, 0, 0, 0.5)`), txt = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // Zehn Tage ohne die neuen Felder, dann drei mit: 30 Wiederholungen je Tag, 18 frei (12 gewusst), 6 gefestigt (6 gewusst)
+  run(`(() => { DB = freshDB(); DB.st = {}; S.rtWeek = null; DB.log = {};
+    for (let k = 12; k >= 0; k--) { const x = { n:30, rev:30, revOk:24, revM:6, revMOk:6 }; if (k <= 2) Object.assign(x, { revOk:22, revR:27000, revF:18, revFOk:12, revFR:17100, revMR:5400 }); DB.log[addDays(today(), -k)] = { sv:x }; } })()`);
+  const z = run(`retSum('sv', daysFrom(addDays(today(), -29), 30))`);
+  assert.equal(z.full, false, 'ein Teil der Tage ohne Felder');
+  let h = txt(card());
+  // Ab dem ersten Tag mit den Feldern, nicht über einen Teil der Tage gemischt
+  assert.match(h, new RegExp(`Seit ${run(`fmtDM(addDays(today(), -2))`)} Wiederholungen fällig gewusst erwartet Frei übersetzt 54 67 % 95 % Lücke, Wortkästchen 36 83 % 83 % Gefestigt 18 100 % 90 % Im Aufbau 72 67 % 90 % Zusammen 90 73 % 90 %`));
+  assert.match(card(), /<th scope="col"><button type="button" class="term" data-a="term" data-k="erwartet">erwartet<\/button><\/th>/);
+  // Alle 30 Tage vollständig: „Letzte 30 Tage“
+  run(`Object.keys(DB.log).forEach(d => Object.assign(DB.log[d].sv, { revOk:22, revR:27000, revF:18, revFOk:12, revFR:17100, revMR:5400 }))`);
+  assert.match(txt(card()), /Letzte 30 Tage Wiederholungen fällig gewusst erwartet Frei übersetzt 234 /);
+  // Ohne jede Aufteilung (alte Tage, nichts gefestigt) keine Tabelle: Sie wiederholte nur die Zahl oben
+  run(`DB.log = { [today()]: { sv:{ n:30, rev:30, revOk:24 } }, [addDays(today(), -8)]: { sv:{ n:30, rev:30, revOk:27 } } }`);
+  assert.doesNotMatch(card(), /class="rtdet"/);
+  // Woche antippen: ihre Zahlen, auch ohne Aufteilung; der Strich „erwartet“ fehlt ohne Felder
+  run(`S.rtWeek = mondayOf(today())`);
+  h = card();
+  assert.match(txt(h), /Diese Woche Wiederholungen fällig gewusst Zusammen 30 80 %/);
+  assert.match(h, /class="mc sel now" aria-label="Diese Woche: 80\u00a0% gewusst, 24 von 30"/);
+  assert.doesNotMatch(h, /rexp/);
+  run(`S.rtWeek = null`);
+  // Bis 24.140: Absatz mit Gründen und Bedienhinweis
+  assert.doesNotMatch(txt(card()), /Am Umfang des Tagwerks|Oft fallen|Meine ist auch richtig|Ziel: etwa/);
+  // Nach 400 Tagen bleiben die Zahlen zum Behalten als Monatssumme
+  assert.ok(['rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR'].every(k => run('ARCH_KEYS').includes(k)));
+  assert.match(txt(run(`termSheetHtml({ type:'term', k:'erwartet', lang:'sv' })`)), /erwartet ist der Durchschnitt\. Kommt ein Satz pünktlich, sind es 90 %\./);
 });

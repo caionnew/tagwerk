@@ -603,8 +603,9 @@ function logDay(lang, f){
 }
 // Das Protokoll behält 400 Tage. Was herausfällt, bleibt als Monatssumme erhalten (DB.logArch.m, je Sprache Aufgaben,
 // Sekunden, neue und gefestigte Sätze, dazu die Übungstage), die Etappen bis dahin stehen vorher in DB.way. So behalten
-// „Dein Weg“, die Gesamtzahlen und „Jahr für Jahr“ nach mehr als einem Jahr ihren Anfang.
-const ARCH_KEYS = ['n', 'secs', 'fresh', 'mat'];
+// „Dein Weg“, die Gesamtzahlen und „Jahr für Jahr“ nach mehr als einem Jahr ihren Anfang. Seit 24.141.0 auch die Zahlen zum Behalten
+// (Wiederholungen, gewusst, gefestigt, frei übersetzt, erwartet), damit sie nach Jahren noch je Monat vorliegen.
+const ARCH_KEYS = ['n', 'secs', 'fresh', 'mat', 'rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR'];
 function pruneLog(){
   const keys = Object.keys(DB.log).sort();
   if (keys.length <= 400) return;

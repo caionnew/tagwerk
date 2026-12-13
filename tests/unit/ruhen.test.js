@@ -108,7 +108,10 @@ test('Sichtbar: Themenblatt, „Wie du Fehler machst“ und „Behalten“ nenne
   assert.match(e, /Cambio[^·]*· ruht|· ruht/);
   assert.match(e, /„Ruht“: kommt erst wieder, wenn neue Sätze des Themas seine Stufe erreichen\./);
   run(`S.errTab = null`);
-  assert.match(run(`retAdvice('es', 0.74, 200, 0.999)`), /Oft fallen wenige Sätze immer wieder; die über deinem Stand ruhen \(gerade 1\)\. Galt eine richtige Antwort als falsch/);
+  // „Behalten“ (seit 24.141.0 ohne Absatz): eine Zeile, dass ruhende Sätze dort nicht mitzählen
+  const rh = run(`retHtml('es', 0.74, 200, 148, 0.999)`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(rh, /Ein Satz über deinem Stand ruht gerade und zählt hier nicht mit\./);
+  assert.doesNotMatch(rh, /Oft fallen|Meine ist auch richtig/);
 });
 
 test('Mindestens ein neuer Satz am Tag, auch bei großem Rückstand; ohne neue Sätze in der Länge keiner', () => {

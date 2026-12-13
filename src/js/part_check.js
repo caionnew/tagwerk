@@ -955,9 +955,15 @@ function next(){
     r.secs = (r.secs || 0) + f.secs;
     // Eigenes Tempo je Übungsart für die Zeitschätzung (nur erste Versuche, wie sie im Plan stehen)
     if (counts) notePace(r.lang, ex.type, f.secs);
+    // Behalten nach Übungsform und gegen die Erwartung (seit 24.141.0): die Abrufwahrscheinlichkeit des Plans (FSRS) vor dieser
+    // Wiederholung in Tausendsteln, damit die Summen ganze Zahlen bleiben; revF frei übersetzt (Lücke und Wortkästchen sind der Rest).
+    // Immer gesetzt, auch als 0: Ein Tag mit revR ist vollständig (Tage davor haben die Felder nicht). Hat der Tag schon
+    // Wiederholungen ohne die Felder (Tagwerk vor dem Update begonnen, Backup einer älteren Version), bleibt er ohne sie.
+    const R0 = ex.id && c.wasDue && DB.st[ex.id] ? Math.round(FSRS.retrievability(DB.st[ex.id], today()) * 1000) : 0;
+    const day0 = dayLog(today(), r.lang), mixed = day0.rev > 0 && day0.revR == null;
     if (ex.id && ex.type !== 'dict' && counts) {
       if (!c.wasSeen) f.fresh = 1;
-      else if (c.wasDue) { f.rev = 1; f.revOk = good ? 1 : 0; }
+      else if (c.wasDue) { const free = ex.type === 'free'; Object.assign(f, { rev:1, revOk:good ? 1 : 0 }, mixed ? {} : { revR:R0, revF:free ? 1 : 0, revFOk:free && good ? 1 : 0, revFR:free ? R0 : 0 }); }
     }
     logDay(r.lang, f);
     // Oberste Sprosse beim ersten Kontakt: vor recordAnswer feststellen, denn dort rückt die Leiter schon weiter (stairStep)
@@ -992,7 +998,7 @@ function next(){
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
         if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}));
         if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }
-        if (c.wasDue && wasMature) logDay(r.lang, { revM:1, revMOk:good ? 1 : 0 });
+        if (c.wasDue && wasMature) logDay(r.lang, Object.assign({ revM:1, revMOk:good ? 1 : 0 }, mixed ? {} : { revMR:R0 }));
         DB.st[ex.id] = st;
         if (r.res && r.res.length) Object.assign(r.res[r.res.length - 1], { ivl:st.ivl, pivl:oldIvl });
         const item = itemById(ex.id);

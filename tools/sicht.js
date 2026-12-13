@@ -31,6 +31,13 @@ const rich = () => richDB('sv'), long = () => longDB('sv');
 // Acht Wochen Wiederholungen im Tageslog: Behalten je Woche und die geübten Tage links in „Wiederholungen und neue Sätze“
 const retDB = () => { const db = rich(); for (let k = 1; k <= 56; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, r = 16 + (k % 6);
   db.log[ds] = Object.assign({}, db.log[ds]); db.log[ds].sv = Object.assign({}, db.log[ds].sv, { rev:r, revOk:Math.round(r * (k > 28 ? 0.94 : k > 7 ? 0.87 : 0.74)), fresh:k % 4 ? 5 : 2 }); } return db; };
+// Behalten mit den Feldern seit 24.141.0 (frei übersetzt, gefestigt, erwartet) an den letzten 12 Tagen; frei übersetzt seltener
+// gewusst als erwartet, Lücken wie erwartet
+const retNewDB = () => { const db = retDB(); for (let k = 0; k <= 11; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, x = db.log[ds] && db.log[ds].sv; if (!x || !x.rev) continue;
+  const f = Math.round(x.rev * 0.6), fOk = Math.round(f * 0.64), m = Math.round(x.rev * 0.25); Object.assign(x, { revF:f, revFOk:fOk, revOk:fOk + Math.round((x.rev - f) * 0.86), revFR:f * 930, revR:f * 930 + (x.rev - f) * 860, revM:m, revMOk:m - (k % 3 ? 0 : 1), revMR:m * 900 }); } return db; };
+// Behalten über 30 Wochen: zum Wischen, die jüngste Woche im Bild
+const retLongDB = () => { const db = rich(); for (let k = 1; k <= 210; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, r = 14 + (k % 7);
+  db.log[ds] = Object.assign({}, db.log[ds]); db.log[ds].sv = Object.assign({}, db.log[ds].sv, { n:r + 3, rev:r, revOk:Math.round(r * (0.7 + 0.2 * (1 - k / 210) + (k % 5) * 0.01)) }); } return db; };
 // Nach einem Update gilt eine früher falsch gewertete Antwort (24.134.0): ein Satz mit gespeicherter Eingabe, die eine Alternative ist
 const fixDB = () => { const db = rich(), it = topicItems('sv', 'bisats').find(x => x.target), last = new Date(FIXED_NOW - 2 * 86400000), ds = `${last.getFullYear()}-${pad(last.getMonth() + 1)}-${pad(last.getDate())}`;
   db.rjv = '0'; db.st[it.id] = { ok:2, bad:1, alts:[], s:0.4, d:7.4, ivl:1, last:ds, due:TODAY, reps:2, lapses:1, h0:{ s:11, d:2.1, last:ds, reps:2, ok:2, bad:0 }, h:[{ d:ds, g:1, t:'f', i:it.target, l:1 }] }; return db; };
@@ -155,6 +162,10 @@ const SCENES = [
   ['wiederholungen-tag', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=5'), toHead('Wiederholungen und neue Sätze')]],
   ['wiederholungen-plan', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=9'), toHead('Wiederholungen und neue Sätze')]],
   ['behalten', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
+  // 24.141.0: mit Übungsform und „erwartet“, eine Woche angetippt, über 30 Wochen zum Wischen
+  ['behalten-neu', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
+  ['behalten-woche', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=rtpick] >> nth=-2'), toHead('Behalten, letzte 30 Tage')]],
+  ['behalten-lang', retLongDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['fehlerquoten-schaetzung', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mkey [data-a=term][data-k=schaetzung]')]],
   ['thema-zahlen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0')]],
   ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],

@@ -54,7 +54,24 @@ test('„Weiß ich nicht“ bei einer fälligen Wiederholung: zählt als Wiederh
   assert.equal(log.fresh || 0, 0, 'kein neuer Satz');
   assert.equal(log.rev, 1); assert.equal(log.revOk, 0);
   assert.equal(log.revM, 1, 'gefestigter Satz: zählt beim Behalten gefestigter Sätze'); assert.equal(log.revMOk, 0);
+  // Seit 24.141.0: was der Plan erwartete (Abrufwahrscheinlichkeit vor der Wiederholung, in Tausendsteln), Übungsform
+  const R = J(`Math.round(FSRS.recallP(25, 20) * 1000)`);
+  assert.ok(R > 850 && R < 900, String(R));
+  assert.deepEqual([log.revR, log.revF, log.revFOk, log.revFR, log.revMR], [R, 0, 0, 0, R], 'Lücke: nicht frei übersetzt');
   assert.equal(st.lapses, 1);
+});
+// Am Tag des Updates (oder nach einem Backup einer älteren Version) hat der Tag schon Wiederholungen ohne die Felder: Er bleibt
+// ohne sie, sonst stünde „erwartet“ über einen Teil der Wiederholungen da (gefunden beim Weiterüben nach dem Einspielen)
+test('Behalten: Ein Tag mit Wiederholungen von vor dem Update bekommt keine Felder für Erwartung und Übungsform', () => {
+  const id = BANK.sv.find(i => i.kind === 'form' && i.gap).id;
+  app.setDB(blank('fort'));
+  app.run(`buildBank(); DB.log[today()] = { sv:{ n:3, rev:2, revOk:1, revM:1, revMOk:1 } };
+    DB.st[${JSON.stringify(id)}] = { s:20, d:5, ivl:25, last:addDays(today(), -25), due:today(), reps:3, ok:3, bad:0, lapses:0, alts:[] };
+    S.lang = 'sv'; S.view = 'run'; S.run = { kind:'daily', lang:'sv', queue:[{ type:'cloze', id:${JSON.stringify(id)} }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0 };
+    S.run.cur = { input:'', state:'answer' }; giveUp(); next();`);
+  const log = J(`dayLog(today(), 'sv')`);
+  assert.deepEqual([log.rev, log.revOk, log.revM, log.revMOk], [3, 1, 2, 1]);
+  assert.deepEqual(['revR', 'revF', 'revFOk', 'revFR', 'revMR'].filter(k => k in log), []);
 });
 test('„Weiß ich nicht“ bei einem neuen Satz: neuer Satz, kein Rückfall', () => {
   const id = BANK.sv.find(i => i.kind === 'form' && i.gap).id;

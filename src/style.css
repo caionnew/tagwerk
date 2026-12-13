@@ -305,6 +305,22 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .dt th[scope="row"], .dt thead th:first-child{ padding-left:0; text-align:left; width:100%; }
 .dt th[scope="row"]{ font-size:var(--fs-4); }
 .dt .sq{ width:10px; height:10px; margin:0 8px 0 0; vertical-align:0; }
+/* Behalten (seit 24.141.0): Zahl mit Urteil, darunter was sie zählt; Säulen je Woche zum Antippen, über acht Wochen zum Wischen;
+   „erwartet“ als Strich in der Säule; darunter die Tabelle der letzten 30 Tage oder der gewählten Woche */
+.rtsub{ margin:2px 0 0; font-size:var(--fs-4); color:var(--muted); line-height:1.45; }
+.rtscroll{ overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 -4px; padding:0 4px; }
+.rtscroll::-webkit-scrollbar{ display:none; }
+.rtchart .mcb{ position:relative; }
+.rtchart .rexp{ position:absolute; left:0; right:0; height:2px; margin-bottom:-1px; background:var(--ink); opacity:.7; }
+.rexpk{ display:inline-block; width:14px; height:2px; background:var(--ink); opacity:.7; }
+.rtdet{ margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
+.rtt{ margin-top:6px; }
+.rtt tr.rt-g > *{ padding-top:10px; }
+.rtt tr.rt-sum > *{ padding-top:8px; border-top:1px solid var(--line); }
+.rtt tr.rt-sum th[scope="row"]{ font-weight:var(--fw-bold); }
+.rtt tbody td{ font-weight:var(--fw-medium); }
+.rtt tr.rt-sum td{ font-weight:var(--fw-bold); }
+.legend.rtmore{ margin-top:4px; }
 .sq.ps{ box-sizing:border-box; background:transparent; border:1.6px solid var(--sv); }
 .sq.pe{ box-sizing:border-box; background:transparent; border:1.6px solid var(--es); }
 .m-sv{ display:block; width:100%; background:var(--sv); } .sq.m-sv{ background:var(--sv); }

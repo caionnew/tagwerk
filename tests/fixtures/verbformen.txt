@@ -1,4 +1,5 @@
 sv adoptera (Gruppe 1): adopterar, adopterade, adopterat; adopterad, adopterat, adopterade; adopteras, adopterades
+sv agera (Gruppe 1): agerar, agerade, agerat; agerad, agerat, agerade; ageras, agerades
 sv akta (Gruppe 1): aktar, aktade, aktat; aktad, aktat, aktade; aktas, aktades
 sv aktivera (Gruppe 1): aktiverar, aktiverade, aktiverat; aktiverad, aktiverat, aktiverade; aktiveras, aktiverades
 sv ana (Gruppe 1): anar, anade, anat; anad, anat, anade; anas, anades
@@ -416,6 +417,7 @@ sv utgöra (unregelmäßig): utgör, utgjorde, utgjort; utgjord, utgjort, utgjor
 sv utlysa (Gruppe 2): utlyser, utlyste, utlyst; utlyst, utlyst, utlysta; utlyses, utlystes
 sv utnyttja (Gruppe 1): utnyttjar, utnyttjade, utnyttjat; utnyttjad, utnyttjat, utnyttjade; utnyttjas, utnyttjades
 sv utsätta (unregelmäßig): utsätter, utsatte, utsatt; utsatt, utsatt, utsatta; utsätts, utsattes
+sv uttrycka (Gruppe 2): uttrycker, uttryckte, uttryckt; uttryckt, uttryckt, uttryckta; uttrycks, uttrycktes
 sv utvandra (Gruppe 1): utvandrar, utvandrade, utvandrat; utvandrad, utvandrat, utvandrade; utvandras, utvandrades
 sv utveckla (Gruppe 1): utvecklar, utvecklade, utvecklat; utvecklad, utvecklat, utvecklade; utvecklas, utvecklades
 sv vakna (Gruppe 1): vaknar, vaknade, vaknat

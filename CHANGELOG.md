@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.144.3
+**Vorab-Prüfung mit deinem Backup vom 13.12.: deine 29 gespeicherten falschen Antworten neu gewertet, 19 noch ungeprüfte geübte Sätze und die nächsten 50 neuen je Sprache in deiner echten Reihenfolge, 194 Alternativen neu.**
+- **Deine falschen Antworten:** 28 von 29 sind echte Fehler und bleiben es (länge statt långa, Läget statt Lagen, stå upp, hitta ut, listo hasta el viernes, recogido a la estación …). Eine war richtig und gilt ab dem Update: „Cuando al final encontré las llaves …“. Die App wertet sie beim ersten Start selbst neu. Wo deine Antwort an anderer Stelle falsch war, die Nachbarfassung aber richtig, steht diese jetzt in den Alternativen (Säg till mig ifall …, som om han inte hade vetat om det, en el invierno pasado, Después de la pelea).
+- **Reihenfolge:** aus Leiter und Wochenthema im Backup. Die nächsten 50 hatten frühere Durchgänge großteils schon geprüft (36 schwedische, 49 spanische); jetzt sind es die nächsten 50 ungeprüften, Rang 15 bis 118 im Schwedischen, 50 bis 127 im Spanischen.
+- **Schwedisch:** 54 Sätze (4 geübte, 50 neue), 313 Fassungen, 181 galten als falsch, 89 richtig und jetzt Alternativen, 92 echte Fehler oder am Thema vorbei (Det ösregnar statt einer Redewendung, Valet äger rum ohne Passiv, var fjärde år).
+- **Spanisch:** 65 Sätze (15 geübte, 50 neue), 371 Fassungen, 212 galten als falsch, 100 richtig und jetzt Alternativen, 112 nicht (Aunque llueva, ¿Te molesta si …? ohne Konditional, Hemos salido … a las siete). Im Thema Vermutung gelten probablemente und seguramente wie vereinbart.
+- **Erzeugte Fassungen** gelesen (rund 300 neue), 2 mit „nicht:“ ausgeschlossen: Aus „en el invierno pasado“ wurde beim Umstellen „El invierno pasado, mi abuela se puso enferma en.“
+- **Wörterbuch:** 27 neue Einträge (i motsats till, ha för avsikt, det står som spön i backen, varefter; buscarle el pelo al huevo, hablar como un loro, arrojar la toalla …). Verbformen: uttrycka in Gruppe 2 (uttryckte).
+- **Tests:** ein Einheitstest mit deinen echten Antworten: die Fehler bleiben Fehler, die richtigen Nachbarn gelten.
+- Doku: BEFUNDE.md, IDEEN.md.
+
 ## 24.144.2
 **Vorab-Prüfung für die nächsten 50 neuen Sätze je Sprache: 224 Alternativen neu, zwei allgemeine Lücken in der Prüfung geschlossen (Zahlen über 20, „hade“ vor einem Supinum im Passiv).**
 - **Verfahren wie bisher:** je Satz drei bis sechs Übersetzungen nur aus dem Deutschen, wie man sie auf B1/B2 schreibt, mit derselben Prüfung wie beim Üben gewertet. Die Sätze in der Reihenfolge, in der die Leiter sie bringt, nachgestellt ohne Backup.

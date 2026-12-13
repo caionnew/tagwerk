@@ -173,6 +173,7 @@ Säg till ifall du inte kan komma ändå.
 Hör av dig om du inte kan komma ändå.
 Säg till mig om du inte kan komma ändå.
 Meddela mig om du inte kan komma ändå.
+Säg till mig ifall du inte kan komma ändå.
 # sv bisats | Många vet inte att man nästan alltid betalar med kort i Sverige.
 Många vet inte om att man i Sverige nästan alltid betalar med kort.
 Många känner inte till att man i Sverige nästan alltid betalar med kort.
@@ -180,6 +181,7 @@ Många känner inte till att man i Sverige nästan alltid betalar med kort.
 Han låtsas som att han inte visste något om det.
 Han låtsas som att han inte hade vetat någonting om det.
 Han låtsas som att han inte hade känt till det.
+Han låtsas som att han inte hade vetat om det.
 # sv bisats | Det var tydligt att vi inte skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna till tåget.
@@ -620,15 +622,24 @@ Helt plötsligt slocknade alla lampor i huset på en gång.
 Plötsligt släcktes alla lampor i huset samtidigt.
 Helt plötsligt släcktes alla lampor i huset samtidigt.
 Helt plötsligt slocknade alla lampor i huset samtidigt.
+Helt plötsligt slocknade samtidigt alla lampor i huset.
+Plötsligt slocknade samtidigt alla lampor i huset.
 Plötsligt släcktes alla lampor i hela huset på en gång.
 Helt plötsligt släcktes alla lampor i hela huset på en gång.
 Helt plötsligt slocknade alla lampor i hela huset på en gång.
 Helt plötsligt släcktes alla lampor i hela huset samtidigt.
+Helt plötsligt slocknade samtidigt alla lampor i hela huset.
 # sv inversion | Till skillnad från sin syster har Johan aldrig varit intresserad av politik.
 Johan har till skillnad från sin syster aldrig intresserat sig för politik.
+I motsats till sin syster har Johan aldrig intresserat sig för politik.
 Johan har till skillnad från sin syster aldrig brytt sig om politik.
+I motsats till sin syster har Johan aldrig brytt sig om politik.
 # sv inversion | Trots det dåliga vädret kom över tusen personer till demonstrationen.
 Trots det dåliga vädret kom fler än tusen människor till demonstrationen.
+Trots dåligt väder kom fler än tusen människor till demonstrationen.
+Trots dåligt väder kom fler än tusen personer till demonstrationen.
+Trots dåligt väder kom över tusen människor till demonstrationen.
+Trots dåligt väder kom mer än tusen människor till demonstrationen.
 # sv inversion | Sedan i vintras pendlar hon med elcykel till kontoret.
 Sedan förra vintern pendlar hon till kontoret med elcykel.
 # sv inversion | Utan stödet från sin familj skulle hon aldrig ha klarat studierna.
@@ -643,18 +654,42 @@ I efterhand förstår jag att jag skulle ha förhandlat om lönen.
 I efterhand förstår jag att jag skulle ha förhandlat om min lön.
 I efterhand förstår jag att jag borde ha förhandlat om min lön.
 I efterhand inser jag att jag skulle ha förhandlat om min lön.
+I efterhand är det klart för mig att jag skulle ha förhandlat om min lön.
+Efteråt inser jag att jag skulle ha förhandlat om min lön.
+I efterhand står det klart för mig att jag skulle ha förhandlat om min lön.
+I efterhand är det klart för mig att jag skulle ha förhandlat om lönen.
+Efteråt inser jag att jag skulle ha förhandlat om lönen.
+I efterhand står det klart för mig att jag skulle ha förhandlat om lönen.
+I efterhand är det klart för mig att jag borde ha förhandlat om min lön.
+Efteråt inser jag att jag borde ha förhandlat om min lön.
+I efterhand står det klart för mig att jag borde ha förhandlat om min lön.
 # sv inversion | I år har elpriserna i södra Sverige stigit kraftigare än väntat.
 Elpriserna i södra Sverige har i år stigit mer än väntat.
+# sv inversion | Först efter tre timmar vid vägkanten kom bärgningsbilen äntligen.
+Först efter tre timmar vid vägen kom äntligen bärgningsbilen.
+Först efter tre timmar vid vägen kom bärgaren äntligen.
+Först efter tre timmar vid vägen kom bärgningsbilen till slut.
+Inte förrän efter tre timmar vid vägen kom bärgningsbilen.
 # sv inversion | Efter mycket om och men har kommunfullmäktige till slut ändå godkänt detaljplanen.
 Kommunfullmäktige har efter mycket om och men till slut godkänt detaljplanen.
+Efter mycket fram och tillbaka har kommunfullmäktige till slut godkänt detaljplanen.
+Efter mycket om och men godkände kommunfullmäktige slutligen ändå detaljplanen.
+Efter mycket fram och tillbaka har kommunfullmäktige slutligen ändå godkänt detaljplanen.
 # sv inversion | Utomlands saknar jag framför allt allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag särskilt allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag särskilt allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag framför allt allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag speciellt allemansrätten och lugnet i skogen.
+När jag är utomlands saknar jag främst allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag speciellt allemansrätten och tystnaden i skogen.
+När jag är utomlands saknar jag främst allemansrätten och tystnaden i skogen.
+När jag är utomlands saknar jag mest av allt allemansrätten och skogens tystnad.
 Utomlands saknar jag särskilt allemansrätten och lugnet i skogen.
+I utlandet saknar jag särskilt allemansrätten och stillheten i skogen.
 Utomlands saknar jag speciellt allemansrätten och lugnet i skogen.
+Utomlands saknar jag främst allemansrätten och lugnet i skogen.
+I utlandet saknar jag speciellt allemansrätten och stillheten i skogen.
+I utlandet saknar jag främst allemansrätten och stillheten i skogen.
 # sv inversion | Knappt hade konserten tagit slut förrän det började ösa ner.
 Konserten hade knappt tagit slut förrän det började ösregna.
 Konserten hade knappt tagit slut innan det började ösregna.
@@ -665,13 +700,28 @@ Knappt var konserten slut innan det började ösa ner.
 Knappt hade konserten tagit slut innan det började ösregna.
 # sv inversion | Som tur var upptäckte grannen röken innan elden spred sig.
 Grannen upptäckte som tur var röken innan branden spred sig.
+Grannen upptäckte som tur var röken innan elden spridde sig.
 Lyckligtvis upptäckte grannen röken innan branden spred sig.
+Lyckligtvis upptäckte grannen röken innan elden spridde sig.
 Som tur var märkte grannen röken innan branden spred sig.
+Som tur var märkte grannen röken innan elden spridde sig.
+Lyckligtvis upptäckte grannkvinnan röken innan branden spred sig.
+Lyckligtvis upptäckte grannkvinnan röken innan elden spridde sig.
 # sv inversion | Inför valet i september pratar kandidaterna knappt om äldreomsorgen.
 Inför valet i september talar kandidaterna nästan inte om äldreomsorgen.
 Inför valet i september talar kandidaterna nästan inte om äldrevården.
+Före valet i september talar kandidaterna nästan inte om äldrevården.
+Före valet i september talar kandidaterna nästan inte om äldreomsorgen.
 Inför valet i september talar kandidaterna knappt om äldrevården.
+Före valet i september talar kandidaterna knappt om äldrevården.
+Före valet i september talar kandidaterna knappt om äldreomsorgen.
+Före valet i september talar kandidaterna knappast om äldrevården.
+Inför valet i september talar kandidaterna knappast om äldrevården.
 Inför valet i september pratar kandidaterna nästan inte om äldrevården.
+Före valet i september pratar kandidaterna nästan inte om äldrevården.
+Före valet i september pratar kandidaterna nästan inte om äldreomsorgen.
+Före valet i september pratar kandidaterna knappt om äldrevården.
+Före valet i september pratar kandidaterna knappast om äldrevården.
 # sv tempus | Igår träffade jag en gammal vän.
 Igår stötte jag på en gammal kompis.
 # sv tempus | Jag har aldrig sett filmen.
@@ -1033,9 +1083,19 @@ Hon frågade om hans pappa fortfarande levde.
 Hon frågade om hans far fortfarande levde.
 Hon frågade om hans pappa lever än.
 # sv sin | Alla ska få säga sin åsikt.
+Alla ska få framföra sin mening.
+Alla borde få framföra sin mening.
+Alla borde få framföra sin åsikt.
 Alla ska kunna säga sina åsikter.
+Alla ska kunna säga sin mening.
+Alla borde få säga sina åsikter.
+Alla ska få uttrycka sin mening.
+Alla borde få uttrycka sin mening.
+Alla borde få säga sin mening.
+Alla borde få uttrycka sin åsikt.
 # sv sin | Hunden vek inte från sin ägares sida.
 Hunden lämnade inte sin husses sida.
+Hunden gick inte från sin husses sida.
 # sv sin | Många föräldrar tycker att deras tonåringar tillbringar för mycket tid med mobilen.
 Många föräldrar tycker att deras tonåringar sitter för mycket med telefonen.
 # sv sin | Mamma ringde verkstaden och frågade om hennes bil var klar.
@@ -1243,11 +1303,20 @@ Han ska vara mycket rik.
 Han sägs vara mycket rik.
 # sv framtid | Jag tänkte ringa dig, men sedan kom något emellan.
 Jag hade tänkt ringa dig, men sen kom något emellan.
+Jag hade tänkt ringa dig, men så kom något emellan.
 Jag skulle ringa dig, men sen kom något emellan.
+Jag skulle ringa dig, men så kom något emellan.
+Jag hade planerat att ringa dig, men sen kom något i vägen.
+Jag hade för avsikt att ringa dig, men sen kom något emellan.
+Jag hade planerat att ringa dig, men så kom något i vägen.
+Jag hade för avsikt att ringa dig, men så kom något emellan.
 # sv framtid | Till dess kommer allt att vara klart.
 Då kommer allt vara klart.
+Då kommer allt vara färdigt.
 # sv framtid | Du får inte glömma att skriva under blanketten.
 Glöm inte att underteckna blanketten.
+Glöm inte att skriva på blanketten.
+Glöm inte att skriva under formuläret.
 # sv framtid | Hon borde egentligen redan vara här.
 Hon bör egentligen vara här redan.
 # sv framtid | Patienter får inte äta något efter midnatt före operationen.
@@ -1332,6 +1401,12 @@ Boken blev översatt till fler än trettio språk.
 # sv passiv | Det finns allt färre bondgårdar.
 Det finns färre och färre gårdar.
 Det blir allt färre gårdar.
+# sv passiv | Valet hålls vart fjärde år.
+Val hålls varje fjärde år.
+# sv passiv | Felet upptäcktes först senare.
+Felet blev upptäckt först efteråt.
+Misstaget upptäcktes inte förrän senare.
+Misstaget upptäcktes först efteråt.
 # sv passiv | Det sägs att han är väldigt sträng.
 Man säger att han är mycket sträng.
 # sv passiv | De försvunna barnen hittades efter två dagar.
@@ -1547,14 +1622,32 @@ Kulturministern avgick sedan det hade kommit fram vad hon hade spenderat skattep
 Konserten orkestern hade repeterat i månader blev inställd på grund av ett strömavbrott.
 Konserten orkestern hade övat på i månader blev inställd på grund av ett strömavbrott.
 Konserten orkestern hade övat på i månader blev inställd på grund av ett elavbrott.
+Konserten orkestern hade övat på i månader blev inställd på grund av strömavbrott.
 Konserten orkestern hade repeterat i månader blev inställd på grund av ett elavbrott.
+Konserten orkestern repeterat i flera månader blev inställd på grund av ett elavbrott.
+Konserten orkestern repeterat i flera månader blev inställd på grund av ett strömavbrott.
+Konserten orkestern repeterat i flera månader blev inställd på grund av strömavbrott.
+Konserten orkestern hade repeterat i månader blev inställd på grund av strömavbrott.
 Konserten orkestern hade övat på i månader ställdes in på grund av ett strömavbrott.
 Konserten orkestern hade övat på i månader ställdes in på grund av ett elavbrott.
+Konserten orkestern hade övat på i månader ställdes in på grund av strömavbrott.
 Konserten orkestern hade repeterat i månader ställdes in på grund av ett elavbrott.
+Konserten orkestern repeterat i flera månader ställdes in på grund av ett elavbrott.
+Konserten orkestern repeterat i flera månader ställdes in på grund av ett strömavbrott.
+Konserten orkestern repeterat i flera månader ställdes in på grund av strömavbrott.
+Konserten orkestern hade repeterat i månader ställdes in på grund av strömavbrott.
 Konserten som orkestern hade övat på i månader blev inställd på grund av ett strömavbrott.
 Konserten som orkestern hade övat på i månader blev inställd på grund av ett elavbrott.
+Konserten som orkestern hade övat på i månader blev inställd på grund av strömavbrott.
 Konserten som orkestern hade repeterat i månader blev inställd på grund av ett elavbrott.
+Konserten som orkestern repeterat i flera månader blev inställd på grund av ett elavbrott.
+Konserten som orkestern repeterat i flera månader blev inställd på grund av ett strömavbrott.
+Konserten som orkestern repeterat i flera månader blev inställd på grund av strömavbrott.
+Konserten som orkestern hade repeterat i månader blev inställd på grund av strömavbrott.
 Konserten som orkestern hade övat på i månader ställdes in på grund av ett elavbrott.
+Konserten som orkestern hade övat på i månader ställdes in på grund av strömavbrott.
+Konserten som orkestern repeterat i flera månader ställdes in på grund av ett elavbrott.
+Konserten som orkestern repeterat i flera månader ställdes in på grund av strömavbrott.
 # sv relativ | Allt som vi bråkade om verkar löjligt i dag.
 Allt vi grälade om verkar löjligt i dag.
 Allt vi grälade om känns löjligt i dag.
@@ -1567,7 +1660,9 @@ Allt som vi har bråkat om känns löjligt i dag.
 Allt som vi har grälat om känns löjligt i dag.
 # sv relativ | Tunneln vars bygge tog tolv år och kostade miljarder invigs äntligen i morgon.
 Tunneln vars byggande tog tolv år och kostade miljarder invigs till slut i morgon.
+Tunneln vars byggande tog tolv år och kostade miljarder kommer äntligen att invigas imorgon.
 Tunneln vars bygge pågick i tolv år och kostade miljarder invigs till slut i morgon.
+Tunneln vars bygge pågick i tolv år och kostade miljarder kommer äntligen att invigas imorgon.
 # sv relativ | Landet som hennes föräldrar hade flytt från kände hon bara genom berättelser.
 Landet hennes föräldrar hade flytt ifrån kände hon bara genom berättelser.
 Landet hennes föräldrar hade flytt ifrån kände hon bara till genom berättelser.
@@ -1778,8 +1873,15 @@ Konferensen kommer att äga rum i Göteborg i början på mars.
 Konferensen kommer att äga rum i början av mars i Göteborg.
 # sv kollok | Forskarna varnar för att dra förhastade slutsatser av studien.
 Forskarna varnar för att dra för snabba slutsatser utifrån studien.
+Forskarna varnar för att dra för snabba slutsatser från studien.
 # sv kollok | Experterna menar att viruset inte utgör något hot mot människor.
 Experterna anser att viruset inte utgör något hot för människor.
+Experterna anser att viruset inte utgör någon fara för människor.
+# sv kollok | Ingen vill ta ansvar för förseningarna i tunnelbanebygget.
+Ingen vill ta ansvaret för förseningarna i bygget av tunnelbanan.
+Ingen vill ta ansvaret för förseningarna med tunnelbanebygget.
+Ingen vill ta på sig ansvaret för förseningarna i bygget av tunnelbanan.
+Ingen vill ta på sig ansvaret för förseningarna med tunnelbanebygget.
 # sv kollok | Domstolen fäller sin dom i bedrägerimålet först nästa vecka.
 Rätten fäller inte sin dom i bedrägerimålet förrän nästa vecka.
 # sv kollok | Beslutet att stänga skolbiblioteket väcker många frågor bland föräldrarna.
@@ -1898,8 +2000,12 @@ Mot slutet av filmen grät nästan alla i biosalongen.
 # sv falska | Enligt min åsikt borde man ha agerat tidigare.
 Enligt min mening borde man ha handlat tidigare.
 Jag tycker att man borde ha handlat tidigare.
+Jag anser att man borde ha handlat tidigare.
 # sv falska | Många familjer i trakten var mycket fattiga på den tiden.
 Många familjer i området var väldigt fattiga på den tiden.
+Många familjer i området var då mycket fattiga.
+# sv falska | Barnen lekte kurragömma i trädgården hela eftermiddagen.
+Barnen lekte kurragömma i trädgården under hela eftermiddan.
 # sv falska | Ta på dig rocken, det är minus tio grader ute.
 Sätt på dig kappan, det är minus tio grader ute.
 # sv falska | Affären på hörnet har öppet dygnet runt och säljer även frimärken.
@@ -1959,9 +2065,15 @@ La conferencia tiene lugar en el ayuntamiento, que se está renovando.
 # es serestar | La sala estaba llena cuando llegamos.
 Cuando llegamos, la sala estaba llena.
 Cuando llegamos, el salón estaba lleno.
+# es serestar | Mi abuelo era pescador, como su padre.
+Mi abuelo fue pescador, igual que su padre.
+# es serestar | El vestido que llevaba era de seda pura.
+El vestido que llevaba estaba hecho de pura seda.
 # es serestar | ¿Estás seguro de que esta es la dirección correcta?
 ¿Estás segura de que es la dirección correcta?
+¿Estás segura de que esa es la dirección correcta?
 ¿Seguro que es la dirección correcta?
+¿Seguro que esa es la dirección correcta?
 # es serestar | Los resultados serán publicados mañana.
 Mañana los resultados se publicarán.
 Mañana los resultados se publican.
@@ -2033,13 +2145,16 @@ Los niños jugaban en el jardín mientras hacía la cena.
 # es pasado | Cuando por fin encontré las llaves, el tren ya se había ido.
 Cuando al fin encontré las llaves, el tren ya había salido.
 Cuando finalmente encontré las llaves, el tren ya había salido.
+Cuando al final encontré las llaves, el tren ya había salido.
 El tren ya se había ido cuando por fin encontré las llaves.
 El tren ya había salido cuando por fin encontré las llaves.
 El tren ya se había ido cuando al fin encontré las llaves.
 El tren ya se había ido cuando finalmente encontré las llaves.
 El tren ya se había marchado cuando encontré por fin las llaves.
+El tren ya se había ido cuando al final encontré las llaves.
 El tren ya había salido cuando al fin encontré las llaves.
 El tren ya había salido cuando finalmente encontré las llaves.
+El tren ya había salido cuando al final encontré las llaves.
 # es pasado | Llevábamos dos horas esperando cuando nos dijeron que el vuelo estaba cancelado.
 Hacía dos horas que esperábamos cuando nos dijeron que el vuelo había sido cancelado.
 Ya llevábamos dos horas esperando cuando nos dijeron que el vuelo había sido cancelado.
@@ -2100,14 +2215,22 @@ Era un día de sol y las calles estaban repletas de gente.
 Era un día de sol y las calles estaban repletas de personas.
 Era un día de sol y las calles estaban llenas de personas.
 Era un día soleado y las calles estaban repletas de personas.
+# es pasado | De repente sonó el timbre y todos se callaron.
+De pronto sonó el timbre y todos se quedaron callados.
+De repente llamaron a la puerta y todos se quedaron callados.
+De pronto llamaron a la puerta y todos se quedaron callados.
 # es pasado | Quería llamar, pero no tenía cobertura.
 Quiso llamar, pero no tenía señal.
+Quiso llamar, pero no había cobertura.
 # es pasado | Ayer por fin supe quién era el culpable.
 Ayer por fin me enteré de quién fue el culpable.
 Ayer al fin me enteré de quién fue el culpable.
 Ayer al fin supe quién fue el culpable.
+Ayer al fin descubrí quién fue el autor.
 Ayer finalmente supe quién fue el culpable.
+Ayer por fin descubrí quién fue el autor.
 Ayer al fin me enteré de quién era el culpable.
+Ayer al fin descubrí quién era el autor.
 # es pasado | Justo cuando salí de casa, empezó a llover.
 En el momento en que salí de casa, comenzó a llover.
 # es pasado | Vivimos diez años en Chile y luego volvimos.
@@ -2382,15 +2505,31 @@ Estoy buscando a alguien que me eche una mano con la mudanza.
 Estoy buscando a alguien que me pueda ayudar con la mudanza.
 # es subjuntivo | Es normal que estés nervioso.
 Es lógico que estés nerviosa.
+# es subjuntivo | En cuanto llegues, escríbeme.
+Tan pronto como llegues, mándame un mensaje.
+Apenas llegues, mándame un mensaje.
+Cuando llegues, mándame un mensaje.
+Mándame un mensaje en cuanto llegues.
+Mándame un mensaje cuando llegues.
 # es subjuntivo | Aunque llueve, vamos a dar un paseo.
 Aunque está lloviendo, vamos a pasear.
+Aunque está lloviendo, vamos de paseo.
 A pesar de que llueve, salimos a pasear.
 A pesar de que llueve, vamos a pasear.
+A pesar de que llueve, vamos de paseo.
+A pesar de que llueve, damos un paseo.
 Vamos a dar un paseo aunque llueve.
 Vamos a dar un paseo aunque está lloviendo.
 Salimos a pasear aunque llueve.
 Vamos a pasear aunque llueve.
+Salimos a pasear aunque está lloviendo.
+Vamos de paseo aunque llueve.
+Damos un paseo aunque llueve.
 Vamos a pasear aunque está lloviendo.
+Vamos de paseo aunque está lloviendo.
+# es subjuntivo | Dudo que diga la verdad.
+Dudo de que esté diciendo la verdad.
+No creo que esté diciendo la verdad.
 # es subjuntivo | Nos vamos sin que nadie se dé cuenta.
 Nos iremos sin que nadie lo note.
 # es subjuntivo | Espero que hayáis tenido un buen viaje.
@@ -2643,6 +2782,8 @@ Ha cedido al final.
 # es perifrasis | La situación va empeorando día a día.
 La situación está empeorando día tras día.
 La situación empeora día tras día.
+La situación está empeorando de día en día.
+Cada día, la situación se pone peor.
 # es perifrasis | Al oír la noticia, se echó a llorar.
 Cuando oyó la noticia, se puso a llorar.
 Cuando oyó la noticia, rompió a llorar.
@@ -2650,6 +2791,8 @@ Se echó a llorar al oír la noticia.
 Se puso a llorar al oír la noticia.
 Rompió a llorar al oír la noticia.
 Se echó a llorar cuando oyó la noticia.
+Rompió a llorar cuando escuchó la noticia.
+Empezó a llorar cuando oyó la noticia.
 Se puso a llorar cuando oyó la noticia.
 Rompió a llorar cuando oyó la noticia.
 # es perifrasis | Debe de estar enfermo, porque no ha venido.
@@ -2657,8 +2800,10 @@ Debe estar enfermo, no ha venido.
 Estará enfermo, no ha venido.
 Debe estar enfermo, ya que no ha venido.
 Debe estar enfermo, puesto que no ha venido.
+Debe estar enfermo, no vino.
 Estará enfermo, ya que no ha venido.
 Estará enfermo, puesto que no ha venido.
+Estará enfermo, no vino.
 Ya que no ha venido, debe de estar enfermo.
 Puesto que no ha venido, debe de estar enfermo.
 Ya que no ha venido, debe estar enfermo.
@@ -2861,10 +3006,15 @@ En cuanto lo sepas, dímelo.
 Cuando lo sepas, me lo dices.
 # es pronombres | Ya se lo he dicho cien veces.
 Se lo dije cien veces.
+# es pronombres | ¡No se lo cuentes a nadie!
+¡No lo digas a nadie!
 # es pronombres | Devuélveme los libros cuando los hayas leído, por favor.
 Cuando los hayas leído, devuélveme los libros.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.
 Se lo tenemos que decir antes de que lo sepa por otros.
+Se lo tenemos que decir antes de que lo sepa por otras personas.
+Se lo tenemos que decir antes de que se entere por otras personas.
+Tenemos que decírselo antes de que lo sepa por otras personas.
 # es pronombres | Te lo llevo en cuanto pueda.
 En cuanto pueda, te lo traigo.
 # es pronombres | Si necesitas las llaves, te las dejo aquí.
@@ -2925,6 +3075,17 @@ Esos colores no te favorecen.
 Esos colores no te van.
 # es gustar | Me da igual lo que piensen los demás.
 No me importa lo que piensen los otros.
+No me importa lo que piensan los otros.
+Me da igual lo que piensan los otros.
+Me es igual lo que piensan los otros.
+Me da lo mismo lo que piensan los otros.
+Me es igual lo que piensen los otros.
+Me da lo mismo lo que piensen los otros.
+No me importa lo que piensan los demás.
+Me es igual lo que piensan los demás.
+Me da lo mismo lo que piensan los demás.
+# es gustar | A mis padres no les gustan los nuevos vecinos.
+A mis padres no les caen bien los vecinos nuevos.
 # es gustar | Después del entrenamiento me duelen todos los músculos.
 Me duelen todos los músculos tras el entrenamiento.
 # es gustar | Me alegraría que vinieras.
@@ -3468,12 +3629,19 @@ Ya nos hubiésemos puesto de acuerdo si él no fuera tan obstinado.
 # es condicional | ¿Te molestaría que pusiera la radio?
 ¿Te importaría que pusiese la radio?
 ¿Te importaría que encendiera la radio?
+¿Te importaría que pusiera el radio?
+¿Te molestaría si pusiera el radio?
+¿Te importaría si pusiera el radio?
 ¿Te molestaría que encendiese la radio?
 ¿Te molestaría si pusiese la radio?
 ¿Te molestaría si encendiese la radio?
 ¿Te importaría si pusiese la radio?
 ¿Te importaría si encendiese la radio?
+¿Te molestaría que pusiese el radio?
 ¿Te importaría que encendiese la radio?
+¿Te importaría que pusiese el radio?
+¿Te molestaría si pusiese el radio?
+¿Te importaría si pusiese el radio?
 # es condicional | Me gustaría saber por qué nadie avisó.
 Quisiera saber por qué nadie ha avisado.
 Quisiera saber por qué no avisó nadie.
@@ -3949,11 +4117,13 @@ En aquella época no debía de tener dinero para pagar la matrícula, por ello d
 En aquella época no debía de tener dinero para pagar la matrícula, por lo tanto dejó los estudios.
 En aquella época no tendría dinero para pagar la matrícula, por ello dejó los estudios.
 En aquella época no tendría dinero para pagar la matrícula, por lo tanto dejó los estudios.
+En aquella época no tendría plata para pagar la matrícula, así que dejó los estudios.
 En aquella época no debía de tener dinero para pagar la matrícula, por eso dejó la carrera.
 En aquella época no debía de tener dinero para pagar la matrícula, por ello dejó la carrera.
 En aquella época no debía de tener dinero para pagar la matrícula, por lo tanto dejó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por ello dejó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por lo tanto dejó la carrera.
+En aquella época no tendría plata para pagar la matrícula, así que dejó la carrera.
 En aquella época no tendría dinero para la matrícula, por eso abandonó los estudios.
 En aquella época no debía de tener dinero para la matrícula, por eso abandonó los estudios.
 En aquella época no tendría dinero para la matrícula, por eso dejó los estudios.
@@ -3962,11 +4132,13 @@ En aquella época no debía de tener dinero para la matrícula, por ello dejó l
 En aquella época no debía de tener dinero para la matrícula, por lo tanto dejó los estudios.
 En aquella época no tendría dinero para la matrícula, por ello dejó los estudios.
 En aquella época no tendría dinero para la matrícula, por lo tanto dejó los estudios.
+En aquella época no tendría plata para la matrícula, así que dejó los estudios.
 En aquella época no debía de tener dinero para la matrícula, por eso dejó la carrera.
 En aquella época no debía de tener dinero para la matrícula, por ello dejó la carrera.
 En aquella época no debía de tener dinero para la matrícula, por lo tanto dejó la carrera.
 En aquella época no tendría dinero para la matrícula, por ello dejó la carrera.
 En aquella época no tendría dinero para la matrícula, por lo tanto dejó la carrera.
+En aquella época no tendría plata para la matrícula, así que dejó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por eso abandonó los estudios.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por eso abandonó los estudios.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por eso abandonó los estudios.
@@ -3979,14 +4151,19 @@ Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por 
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por lo tanto dejó los estudios.
 Por aquel entonces no tendría dinero para pagar la matrícula, por ello dejó los estudios.
 Por aquel entonces no tendría dinero para pagar la matrícula, por lo tanto dejó los estudios.
+Por aquel entonces no tendría plata para pagar la matrícula, así que dejó los estudios.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por eso dejó la carrera.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por lo tanto dejó la carrera.
+En ese entonces no debía de tener dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por eso dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por lo tanto dejó la carrera.
+En ese entonces probablemente no tenía dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por lo tanto dejó la carrera.
+En ese entonces no tendría dinero para pagar la matrícula, por eso abandonó la carrera.
+Por aquel entonces no tendría plata para pagar la matrícula, así que dejó la carrera.
 Por aquel entonces no debía de tener dinero para la matrícula, por eso abandonó los estudios.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por eso abandonó los estudios.
 Por aquel entonces no debía de tener dinero para la matrícula, por eso dejó los estudios.
@@ -3997,34 +4174,53 @@ Por aquel entonces probablemente no tenía dinero para la matrícula, por ello d
 Por aquel entonces probablemente no tenía dinero para la matrícula, por lo tanto dejó los estudios.
 Por aquel entonces no tendría dinero para la matrícula, por ello dejó los estudios.
 Por aquel entonces no tendría dinero para la matrícula, por lo tanto dejó los estudios.
+Por aquel entonces no tendría plata para la matrícula, así que dejó los estudios.
 Por aquel entonces no debía de tener dinero para la matrícula, por ello dejó la carrera.
 Por aquel entonces no debía de tener dinero para la matrícula, por lo tanto dejó la carrera.
+En ese entonces no debía de tener dinero para la matrícula, por eso abandonó la carrera.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por ello dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por lo tanto dejó la carrera.
+En ese entonces probablemente no tenía dinero para la matrícula, por eso abandonó la carrera.
 # es conjetura | En la concentración frente al Parlamento habría unas doscientas personas.
 En la concentración ante el Parlamento habría alrededor de doscientas personas.
 En la concentración ante el Parlamento habría unas 200 personas.
 En la concentración ante el Parlamento debía de haber unas 200 personas.
 En la concentración ante el Parlamento probablemente había unas 200 personas.
+En la concentración ante el Parlamento estarían unas 200 personas.
 Habría unas doscientas personas en la concentración ante el Parlamento.
 En la concentración ante el Parlamento debía de haber unas doscientas personas.
 En la concentración ante el Parlamento probablemente había unas doscientas personas.
+En la concentración ante el Parlamento estarían unas doscientas personas.
 En la concentración delante del Parlamento habría alrededor de doscientas personas.
 En la concentración delante del Parlamento habría unas 200 personas.
 En la concentración delante del Parlamento debía de haber unas 200 personas.
 En la concentración delante del Parlamento probablemente había unas 200 personas.
+En la concentración delante del Parlamento estarían unas 200 personas.
 Habría unas doscientas personas en la concentración delante del Parlamento.
 En la concentración delante del Parlamento debía de haber unas doscientas personas.
 En la concentración delante del Parlamento probablemente había unas doscientas personas.
+En la concentración delante del Parlamento estarían unas doscientas personas.
 En la manifestación frente al Parlamento habría alrededor de doscientas personas.
 En la manifestación frente al Parlamento habría unas 200 personas.
 En la manifestación frente al Parlamento debía de haber unas 200 personas.
 En la manifestación frente al Parlamento probablemente había unas 200 personas.
+En la manifestación frente al Parlamento estarían unas 200 personas.
 Habría unas doscientas personas en la manifestación frente al Parlamento.
 En la manifestación frente al Parlamento debía de haber unas doscientas personas.
 En la manifestación frente al Parlamento probablemente había unas doscientas personas.
+En la manifestación frente al Parlamento estarían unas doscientas personas.
+En la manifestación delante del Parlamento habría alrededor de doscientas personas.
 En la concentración frente al Parlamento debía de haber unas 200 personas.
+En la manifestación delante del Parlamento debía de haber unas 200 personas.
 En la concentración frente al Parlamento probablemente había unas 200 personas.
+En la manifestación delante del Parlamento probablemente había unas 200 personas.
+En la manifestación delante del Parlamento habría unas 200 personas.
+En la manifestación delante del Parlamento estarían unas 200 personas.
+En la concentración frente al Parlamento estarían unas 200 personas.
+Habría unas doscientas personas en la manifestación delante del Parlamento.
+En la manifestación delante del Parlamento debía de haber unas doscientas personas.
+En la manifestación delante del Parlamento probablemente había unas doscientas personas.
+En la manifestación delante del Parlamento estarían unas doscientas personas.
 # es conjetura | Hay un atasco enorme en la autopista; habrá habido algún accidente.
 Hay un atasco tremendo en la autopista; habrá habido un accidente.
 Hay un atasco tremendo en la autopista; debe de haber habido un accidente.
@@ -4047,26 +4243,44 @@ Cuida a su suegra enferma y trabaja en el turno de noche; apenas tendrá tiempo 
 Cuida a su suegra enferma y trabaja en el turno de noche; casi no tendrá tiempo de descansar.
 Cuida a su suegra enferma y trabaja en el turno de noche; no tendrá apenas tiempo de descansar.
 Cuida a su suegra enferma y trabaja en el turno de noche; probablemente apenas tiene tiempo de descansar.
+Cuida a su suegra enferma y trabaja en el turno de noche; no tendrá casi tiempo de descansar.
 Cuida a su suegra enferma y trabaja en el turno de noche; casi no tendrá tiempo para descansar.
 Cuida a su suegra enferma y trabaja en el turno de noche; no tendrá apenas tiempo para descansar.
 Cuida a su suegra enferma y trabaja en el turno de noche; probablemente apenas tiene tiempo para descansar.
+Cuida a su suegra enferma y trabaja en el turno de noche; no tendrá casi tiempo para descansar.
 Cuida a su suegra enferma y hace turnos de noche; apenas tendrá tiempo de descansar.
 Cuida a su suegra enferma y hace turnos de noche; casi no tendrá tiempo de descansar.
 Cuida a su suegra enferma y hace turnos de noche; no tendrá apenas tiempo de descansar.
 Cuida a su suegra enferma y hace turnos de noche; probablemente apenas tiene tiempo de descansar.
+Cuida a su suegra enferma y hace turnos de noche; no tendrá casi tiempo de descansar.
 Cuida a su suegra enferma y hace turnos de noche; casi no tendrá tiempo para descansar.
 Cuida a su suegra enferma y hace turnos de noche; no tendrá apenas tiempo para descansar.
 Cuida a su suegra enferma y hace turnos de noche; probablemente apenas tiene tiempo para descansar.
+Cuida a su suegra enferma y hace turnos nocturnos; apenas tendrá tiempo de descansar.
+Cuida a su suegra enferma y hace turnos de noche; no tendrá casi tiempo para descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; apenas tendrá tiempo de descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; casi no tendrá tiempo de descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; no tendrá apenas tiempo de descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; probablemente apenas tiene tiempo de descansar.
+Cuida de su suegra enferma y trabaja en el turno de noche; no tendrá casi tiempo de descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; casi no tendrá tiempo para descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; no tendrá apenas tiempo para descansar.
 Cuida de su suegra enferma y trabaja en el turno de noche; probablemente apenas tiene tiempo para descansar.
+Cuida de su suegra enferma y trabaja en el turno de noche; no tendrá casi tiempo para descansar.
 Cuida de su suegra enferma y hace turnos de noche; casi no tendrá tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; casi no tendrá tiempo de descansar.
 Cuida de su suegra enferma y hace turnos de noche; no tendrá apenas tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; no tendrá apenas tiempo de descansar.
 Cuida de su suegra enferma y hace turnos de noche; probablemente apenas tiene tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; probablemente apenas tiene tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; apenas tendrá tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; no tendrá casi tiempo de descansar.
+Cuida de su suegra enferma y hace turnos de noche; no tendrá casi tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; casi no tendrá tiempo para descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; no tendrá apenas tiempo para descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; probablemente apenas tiene tiempo para descansar.
+Cuida a su suegra enferma y trabaja en turnos nocturnos; apenas tendrá tiempo de descansar.
+Cuida a su suegra enferma y trabaja en turnos de noche; no tendrá casi tiempo para descansar.
 # es conjetura | Será verdad lo que dice el informe, pero las cifras no me convencen.
 Será cierto lo que dice el informe, pero los números no me convencen.
 Lo que dice el informe será verdad, pero los números no me convencen.
@@ -4605,7 +4819,10 @@ Mi abuela se enfermó el último invierno.
 Mi abuela se puso mala el último invierno.
 Mi abuela enfermó el último invierno.
 Mi abuela cayó enferma el último invierno.
+Mi abuela cayó enferma en el último invierno.
+Mi abuela se puso enferma en el último invierno.
 El invierno pasado mi abuela cayó enferma.
+Mi abuela cayó enferma en el invierno pasado.
 El invierno pasado, mi abuela se enfermó.
 El invierno pasado, mi abuela se puso mala.
 El invierno pasado, mi abuela enfermó.
@@ -4857,14 +5074,22 @@ Cada vez me es más duro levantarme pronto.
 # es cambio | Después de la discusión se quedó callada el resto de la noche.
 Tras la discusión enmudeció el resto de la noche.
 Tras la discusión se calló durante el resto de la velada.
+Tras la pelea se calló durante el resto de la velada.
+Tras la pelea se quedó callada el resto de la noche.
 Luego de la discusión enmudeció el resto de la noche.
 Luego de la discusión se calló durante el resto de la velada.
+Luego de la pelea se calló durante el resto de la velada.
+Luego de la pelea se quedó callada el resto de la noche.
+Tras la pelea se quedó callada durante el resto de la noche.
+Después de la pelea se calló durante el resto de la velada.
 Se quedó callada el resto de la noche después de la discusión.
 Se quedó callada el resto de la noche tras la discusión.
 Se quedó callada durante el resto de la noche tras la discusión.
 Enmudeció el resto de la noche después de la discusión.
 Se quedó en silencio el resto de la noche tras la pelea.
+Se quedó callada el resto de la noche después de la pelea.
 Enmudeció el resto de la noche tras la discusión.
+Se quedó callada el resto de la noche tras la pelea.
 # es cambio | Si sigues trabajando así, vas a acabar enfermo.
 Como sigas trabajando así, al final vas a terminar enfermo.
 Si continúas trabajando así, al final vas a terminar enfermo.
@@ -4998,6 +5223,7 @@ Ya me he habituado al clima.
 # es preposiciones | Hablamos mucho rato del problema.
 Estuvimos hablando mucho rato sobre el problema.
 Hablamos largo rato sobre el problema.
+Hemos hablado largo rato sobre el problema.
 Estuvimos hablando mucho tiempo sobre el problema.
 # es preposiciones | Pienso a menudo en mi época en Sevilla.
 A menudo pienso en mi tiempo en Sevilla.
@@ -5177,12 +5403,17 @@ La bodega donde trabaja exporta vinos a cuatro continentes.
 El momento en el que recibió el diagnóstico cambió su vida.
 El momento en el que le dieron el diagnóstico cambió su vida.
 El momento en el que le dieron el diagnóstico le cambió la vida.
+El momento en el que le dieron el diagnóstico le ha cambiado la vida.
+El momento en el que recibió el diagnóstico le ha cambiado la vida.
 El momento en que le dieron el diagnóstico cambió su vida.
+El momento en que le dieron el diagnóstico le ha cambiado la vida.
 # es relativ | El museo, cuya colección reúne más de diez mil fotografías, cierra por reformas.
 El museo, cuya colección abarca más de diez mil fotos, cierra por reformas.
 El museo, cuya colección abarca más de diez mil fotos, cierra por obras.
 El museo, cuya colección reúne más de diez mil fotos, cierra por obras.
+El museo, cuya colección incluye más de diez mil fotos, cierra por renovación.
 El museo, cuya colección abarca más de diez mil fotografías, cierra por obras.
+El museo, cuya colección comprende más de diez mil fotos, cierra por obras.
 # es relativ | Muchos estudiantes, la mayoría de los cuales trabajan a tiempo parcial, no pueden permitirse un piso.
 Muchos estudiantes, la mayoría de los cuales trabaja a tiempo parcial, no pueden pagar un piso.
 Muchos estudiantes, la mayoría de los cuales trabaja a tiempo parcial, no pueden pagar un apartamento.
@@ -5195,7 +5426,12 @@ Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden 
 Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden permitirse un apartamento.
 Muchos estudiantes, la mayoría de quienes trabajan a tiempo parcial, no pueden permitirse un departamento.
 Muchos estudiantes, la mayoría de los cuales trabajan a tiempo parcial, no pueden pagar un apartamento.
+Muchos estudiantes, de los cuales la mayoría trabaja además, no pueden pagar un apartamento.
 Muchos estudiantes, la mayoría de los cuales trabajan a tiempo parcial, no pueden pagar un departamento.
+Muchos estudiantes, de los cuales la mayoría trabaja además, no pueden pagar un departamento.
+Muchos estudiantes, de los cuales la mayoría trabaja además, no pueden pagar un piso.
+Muchos estudiantes, de los cuales la mayoría trabaja además, no pueden permitirse un apartamento.
+Muchos estudiantes, de los cuales la mayoría trabaja además, no pueden permitirse un departamento.
 # es relativ | Suspendieron el tren por un desprendimiento, por lo que tuvimos que tomar un taxi.
 Suspendieron el tren por un desprendimiento, por lo cual tuvimos que coger un taxi.
 Cancelaron el tren por un desprendimiento, por lo cual tuvimos que coger un taxi.
@@ -5410,11 +5646,17 @@ Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el próximo me
 El mes que viene mi bisabuelo, que todavía cultiva su huerto, cumplirá noventa años.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años.
 Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el mes que viene.
+Mi bisabuelo, quien todavía cultiva su huerto, cumplirá noventa años el mes próximo.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años el próximo mes.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumple noventa años.
+El mes que viene mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años.
 # es kollok | Me hace mucha ilusión volver a ver a mis primos lejanos.
 Me hace muchísima ilusión ver de nuevo a mis primos lejanos.
 Me hace muchísima ilusión reencontrarme con mis primos lejanos.
+# es kollok | Tuvimos que hacer cola bajo un sol abrasador para entrar a la exposición de cerámica.
+Tuvimos que hacer fila bajo un sol abrasador para entrar en la exposición de cerámica.
+Tuvimos que hacer fila bajo un sol ardiente para entrar en la exposición de cerámica.
 # es kollok | Mi hijo adolescente nunca me hace caso cuando le digo que se abrigue.
 Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue.
 Mi hijo adolescente jamás me hace caso cuando le pido que se abrigue bien.
@@ -5498,6 +5740,9 @@ Cuando le digo que se abrigue bien, mi hijo adolescente no me hace caso nunca.
 Cuando le digo que se abrigue bien, mi hijo adolescente nunca me escucha.
 Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente no me hace caso nunca.
 Cuando le digo que se ponga ropa de abrigo, mi hijo adolescente nunca me escucha.
+# es kollok | Les quiero dar las gracias a todos por su paciencia y su generosidad.
+Quiero agradecer a todos su paciencia y su generosidad.
+Quisiese agradecer a todos su paciencia y su generosidad.
 # es kollok | Hay que tener en cuenta que el plazo de preinscripción termina el lunes.
 Hay que tener presente que el plazo de preinscripción vence el lunes.
 Tenemos que tener presente que el plazo de preinscripción vence el lunes.
@@ -5537,11 +5782,52 @@ La compañía de seguros llevó a cabo una profunda reestructuración.
 La aseguradora hizo una profunda reestructuración.
 # es kollok | Leí la novela de un tirón y no me di cuenta de que ya era medianoche.
 Me leí la novela de un tirón y no me di cuenta de que ya eran las doce.
+Me leí la novela de una sentada y no me di cuenta de que ya eran las doce.
+Me leí la novela de una sentada y no noté que ya eran las doce.
+Me leí la novela de un tirón y no noté que ya eran las doce.
+Leí la novela de una sentada y no me di cuenta de que ya eran las doce.
+He leído la novela de una sentada y no me he dado cuenta de que ya eran las doce.
+Leí la novela de una sentada y no noté que ya eran las doce.
+He leído la novela de un tirón y no me he dado cuenta de que ya eran las doce.
+Leí la novela de un tirón y no noté que ya eran las doce.
+Me leí la novela de una sentada y no me di cuenta de que ya era medianoche.
+Me leí la novela de una sentada y no noté que ya era medianoche.
+Me leí la novela de un tirón y no noté que ya era medianoche.
+He leído la novela de una sentada y no me he dado cuenta de que ya era medianoche.
+Leí la novela de una sentada y no noté que ya era medianoche.
 # es kollok | Lo siento, no puedo quedarme a la sobremesa, hoy tengo mucha prisa.
 Perdona, no me puedo quedar a la sobremesa, hoy tengo mucha prisa.
 Perdona, no me puedo quedar a la sobremesa, hoy voy con mucha prisa.
+Perdona, no me puedo quedar a la sobremesa, hoy tengo mucho apuro.
 Lo siento, no me puedo quedar a la sobremesa, hoy voy con mucha prisa.
+Perdón, no me puedo quedar a la sobremesa, hoy estoy muy apurado.
+Lo siento, no me puedo quedar a la sobremesa, hoy tengo mucho apuro.
 Perdona, no puedo quedarme a la sobremesa, hoy voy con mucha prisa.
+Perdona, no puedo quedarme después de comer, hoy voy con mucha prisa.
+Perdona, no puedo quedarme sentado después de la comida, hoy voy con mucha prisa.
+Perdona, no puedo quedarme de sobremesa, hoy voy con mucha prisa.
+Perdona, no puedo quedarme en la sobremesa, hoy voy con mucha prisa.
+Perdona, no puedo quedarme después de comer, hoy tengo mucha prisa.
+Perdona, no puedo quedarme después de comer, hoy tengo mucho apuro.
+Perdona, no puedo quedarme sentado después de la comida, hoy tengo mucha prisa.
+Perdona, no puedo quedarme sentado después de la comida, hoy tengo mucho apuro.
+Perdona, no puedo quedarme de sobremesa, hoy tengo mucha prisa.
+Perdona, no puedo quedarme de sobremesa, hoy tengo mucho apuro.
+Perdona, no puedo quedarme en la sobremesa, hoy tengo mucha prisa.
+Perdona, no puedo quedarme en la sobremesa, hoy tengo mucho apuro.
+Perdona, no puedo quedarme a la sobremesa, hoy tengo mucho apuro.
+Lo siento, no puedo quedarme después de comer, hoy voy con mucha prisa.
+Lo siento, no puedo quedarme sentado después de la comida, hoy voy con mucha prisa.
+Lo siento, no puedo quedarme de sobremesa, hoy voy con mucha prisa.
+Lo siento, no puedo quedarme en la sobremesa, hoy voy con mucha prisa.
+Perdón, no puedo quedarme después de comer, hoy estoy muy apurado.
+Lo siento, no puedo quedarme después de comer, hoy tengo mucho apuro.
+Perdón, no puedo quedarme sentado después de la comida, hoy estoy muy apurado.
+Lo siento, no puedo quedarme sentado después de la comida, hoy tengo mucho apuro.
+Perdón, no puedo quedarme de sobremesa, hoy estoy muy apurado.
+Perdón, no puedo quedarme en la sobremesa, hoy estoy muy apurado.
+Lo siento, no puedo quedarme de sobremesa, hoy tengo mucho apuro.
+Lo siento, no puedo quedarme en la sobremesa, hoy tengo mucho apuro.
 # es kollok | Después de la disputa por la herencia, los dos hermanos hicieron las paces.
 Tras la disputa por la herencia, los dos hermanos se reconciliaron.
 Luego de la disputa por la herencia, los dos hermanos se reconciliaron.
@@ -5634,6 +5920,10 @@ La semana pasada mi prima dio a luz a mellizos por cesárea.
 La semana pasada mi prima tuvo gemelos por cesárea.
 # es kollok | Tienes que hacer un esfuerzo si quieres aprobar estadística.
 Tienes que esforzarte si quieres aprobar el examen de estadística.
+# es idiom | No te preocupes, no pasa nada.
+Tranquilo, no importa.
+Tranquila, no importa.
+No hay problema, no importa.
 # es idiom | Después del trabajo estoy hecho polvo.
 Luego del trabajo estoy hecha polvo.
 Después de trabajar estoy hecha polvo.
@@ -5663,9 +5953,17 @@ La prueba fue un juego de niños.
 # es idiom | Fue la gota que colmó el vaso.
 Esa fue la gota que derramó el vaso.
 Eso fue la gota que derramó el vaso.
+# es idiom | Mi compañero habla por los codos.
+Mi colega habla como un loro.
+# es idiom | Esos dos son uña y carne.
+Los dos son como uña y carne.
 # es idiom | ¡No tires la toalla tan pronto!
 ¡No te rindas tan rápido!
+¡No arrojes la toalla tan rápido!
 ¡No te rindas tan deprisa!
+¡No te rindas tan rápidamente!
+¡No arrojes la toalla tan deprisa!
+¡No arrojes la toalla tan rápidamente!
 # es idiom | Fuera está lloviendo a cántaros.
 Afuera está diluviando.
 Está diluviando.
@@ -5804,10 +6102,15 @@ Puesto que todavía tengo que trabajar, igual llego más tarde.
 Llévate una bufanda, que fuera hace un frío que pela.
 Llévate una bufanda, afuera hace un frío que pela.
 Coge una bufanda, afuera hace un frío que pela.
+# es falsos | ¿Puedes poner las flores en un florero antes de que se marchiten?
+¿Puedes poner las flores en un jarrón antes de que se mueran?
+¿Puedes meter las flores en un jarrón antes de que se mueran?
 # es falsos | Mis compañeros de trabajo me regalaron una bicicleta de despedida.
 Mis compañeros me han regalado una bicicleta de despedida.
 Mis colegas me han regalado una bicicleta de despedida.
 Mis colegas de trabajo me han regalado una bicicleta de despedida.
+Mis colegas me han regalado una bicicleta como despedida.
+Mis compañeros me han regalado una bici por mi despedida.
 # es falsos | Para mi cumpleaños, mi abuela me preparó una tarta de chocolate con nata.
 Mi abuela me preparó una tarta de chocolate con nata para mi cumpleaños.
 # es falsos | El domingo desayunamos en la cama con todo servido en una bandeja.

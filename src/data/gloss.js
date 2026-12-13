@@ -4558,6 +4558,24 @@ klok||klug; inte riktigt klok = nicht ganz bei Trost
 andras|annan|anderer (Genitiv); andras saker = die Angelegenheiten anderer
 bilverkstad||Autowerkstatt (en-Wort)
 bilverkstaden|bilverkstad|die Autowerkstatt
+motsats||Gegenteil, Gegensatz (en-Wort); i motsats till = im Gegensatz zu
+utbildningen|utbildning|die Ausbildung, das Studium
+sydsverige||Südschweden
+utlandet|utland|das Ausland; i utlandet = im Ausland
+stillheten|stillhet|die Stille, die Ruhe
+skogens|skog|des Waldes
+grannkvinnan|grannkvinna|die Nachbarin
+pensionerades|pensionera|wurde pensioniert (Präteritum Passiv)
+uttrycka||ausdrücken
+avsikt||Absicht (en-Wort); ha för avsikt att = vorhaben zu
+formuläret|formulär|das Formular
+misstaget|misstag|der Fehler
+varefter||wonach, woraufhin
+doktorsavhandling||Doktorarbeit (en-Wort)
+investerat|investera|investiert (Supinum)
+spön|spö|Ruten; det står som spön i backen = es schüttet wie aus Eimern
+backen|backe|der Hang, der Boden; som spön i backen = in Strömen
+agera||handeln, agieren
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -8647,6 +8665,15 @@ aprieto||Klemme, Notlage; estar en un aprieto = in der Klemme stecken
 helar||gefrieren; está helando = es friert
 helando|helar|gefrierend; está helando = es friert, es ist eiskalt
 glacial||eisig
+autor||Urheber, Autor; Täter (el autor del crimen)
+peor||schlechter, schlimmer; ponerse peor = schlimmer werden
+intereso|interesar|interessiere; me intereso por = ich interessiere mich für
+incluye|incluir|umfasst, schließt ein
+ardiente||brennend, glühend heiß
+perdón||Entschuldigung, Verzeihung
+huevo||Ei; buscarle el pelo al huevo = das Haar in der Suppe suchen (Lateinamerika)
+loro||Papagei; hablar como un loro = ununterbrochen reden
+arrojes|arrojar|wirfst (Subjuntivo); no arrojes la toalla = wirf nicht das Handtuch
 `
 };
 

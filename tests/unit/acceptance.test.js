@@ -164,3 +164,29 @@ test('Satzbank: „Den här filmen“ für „Den Film“ (Fall aus dem Screensh
   assert.equal(res('Den här filmen har jag redan sett', [it.target].concat(it.alts), 'sv'), 'ok');
   assert.equal(res('Den här filmen jag har redan sett', [it.target].concat(it.alts), 'sv') === 'ok', false);
 });
+// Gespeicherte falsche Antworten aus dem Backup vom 13.12. (alle 29 neu gewertet): Die echten Fehler bleiben Fehler,
+// die richtigen Nachbarfassungen gelten seit 24.144.3.
+test('Echte Antworten vom 13.12.: Fehler bleiben Fehler, richtige Nachbarn gelten', () => {
+  const judge = (lang, target, input) => { const it = BANK[lang].find(i => i.target === target); return res(input, [it.target].concat(it.alts), lang, judgeOpts({ type:'free', id:it.id })); };
+  const bad = [
+    ['sv', 'Mest saknar jag de långa sommarkvällarna.', 'Mest saknar jag de länge sommarkvällarna'],
+    ['sv', 'Lagen antogs efter en lång debatt.', 'Läget antogs efter en lång debatt'],
+    ['sv', 'Jag undrar om han verkligen har förstått vad det handlar om.', 'Jag undrar om han har verkligen förstått vad det handlar om'],
+    ['sv', 'Du behöver inte gå upp tidigt i morgon.', 'Du behöver inte stå upp tidigt imorgon'],
+    ['sv', 'Kan du ta reda på när affären öppnar?', 'Kan du hitta ut när affären öppna'],
+    ['sv', 'Han låtsas som om han inte hade vetat något om det.', 'Han låtsas som om han inte visste om det'],
+    ['es', 'Si me hubieras avisado, te habría recogido en la estación.', 'Si me hubieras avisado te habría recogido a la estación'],
+    ['es', 'El informe tiene que estar listo para el viernes.', 'El informe tiene que estar listo hasta el viernes'],
+    ['es', 'Las hojas se han puesto amarillas por el calor.', 'Las hojas se pusieron amarillo por el calor'],
+    ['es', 'Mi abuela se puso enferma el invierno pasado.', 'Mi abuela se puso enferma en invierno pasado']
+  ];
+  for (const [lang, t, v] of bad) assert.equal(judge(lang, t, v), 'bad', v);
+  const ok = [
+    ['sv', 'Säg till om du ändå inte kan komma.', 'Säg till mig ifall du ändå inte kan komma.'],
+    ['sv', 'Han låtsas som om han inte hade vetat något om det.', 'Han låtsas som om han inte hade vetat om det.'],
+    ['es', 'Cuando por fin encontré las llaves, el tren ya se había ido.', 'Cuando al final encontré las llaves, el tren ya se había ido.'],
+    ['es', 'Mi abuela se puso enferma el invierno pasado.', 'Mi abuela se puso enferma en el invierno pasado.'],
+    ['es', 'Después de la discusión se quedó callada el resto de la noche.', 'Después de la pelea se quedó callada el resto de la noche.']
+  ];
+  for (const [lang, t, v] of ok) assert.equal(judge(lang, t, v), 'ok', v);
+});

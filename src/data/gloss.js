@@ -6298,7 +6298,7 @@ sierra||Gebirge, Bergkette; Säge
 francisco||Francisco (Vorname)
 monumento||Denkmal
 construyó|construir|bauen (Indefinido); construirse = gebaut werden
-parte||Teil; en parte = teilweise; por todas partes = überall
+parte||Teil; el parte = Bericht, Heeresbericht; en parte = teilweise; por todas partes = überall
 presos|preso|Gefangene
 preso||Gefangener; gefangen
 político||politisch; Politiker
@@ -8744,6 +8744,181 @@ librero||Bücherregal (Lateinamerika)
 paño||Tuch, Lappen
 acta||Protokoll, Urkunde (el acta)
 donado|donar|gespendet (Partizip)
+abandonar||verlassen, aufgeben
+abarrán||Abarrán (spanische Stellung im Rif, fiel am 1.6.1921)
+abd||Abd (Teil des Namens Abd el-Krim)
+el-krim||el-Krim (Abd el-Krim, Anführer im Rif 1921–1926)
+abdicar||abdanken
+academia||Akademie; Academia General Militar = Militärakademie in Zaragoza
+alhucemas||Alhucemas (Bucht an der Küste des Rif, heute Al Hoceima)
+annual||Annual (spanisches Feldlager im Rif, Juli 1921)
+apellido||Nachname, Familienname
+apoyar||unterstützen
+arma||Waffe (el arma, las armas)
+arruit||Arruit (Monte Arruit, spanische Stellung bei Melilla)
+ascender||aufsteigen, befördert werden; ascender a alguien = jemanden befördern
+ascienden|ascender|befördern; lo ascienden a general = er wird zum General befördert
+atacar||angreifen
+avance||Vormarsch, Fortschritt
+avanzar||vorrücken, vorankommen
+ben||ben (arabisch „Sohn des“, in Namen)
+berenguer||Berenguer (Dámaso Berenguer, General, Hochkommissar in Marokko 1919–1922)
+borrar||löschen, auslöschen
+breve||kurz
+burgos||Burgos (Stadt in Kastilien, im Krieg Sitz Francos)
+caballero||Herr, Ritter; Largo Caballero = Francisco Largo Caballero, sozialistischer Gewerkschafter
+cacique||Kazike, örtlicher Machthaber, der die Stimmen kontrolliert
+calendario||Kalender
+cansar||ermüden; cansarse de = genug haben von
+caos||Chaos
+capital||Hauptstadt (la capital); Kapital (el capital)
+cargo||Amt, Posten
+catalanes|catalán|katalanisch, Katalanen
+cautiverio||Gefangenschaft
+cautivo||gefangen; Gefangener
+chopo||Pappel
+cirujano||Chirurg; cirujano de hierro = „eiserner Chirurg“, Joaquín Costas Bild für einen starken Mann, der das Land heilt
+cojear||hinken
+colaborar||zusammenarbeiten, mitarbeiten
+colgar||aufhängen
+colonial||kolonial, Kolonial-
+columna||Kolonne (militärisch); Säule
+comandante||Major (Dienstgrad); Befehlshaber; comandante general = Militärbefehlshaber eines Gebiets
+combate||Kampf, Gefecht
+combatir||kämpfen; se combatía = es wurde gekämpft
+comisario||Kommissar; alto comisario = Hochkommissar, oberster Vertreter Spaniens im Protektorat Marokko
+complicar||kompliziert machen; complicarse = schwierig werden
+concejal||Gemeinderat, Stadtrat (Person)
+confianza||Vertrauen
+conjunto||Gesamtheit; en el conjunto de = insgesamt in
+consagración||Durchbruch, Krönung einer Laufbahn; Weihe
+convocar||einberufen; convocar elecciones = Wahlen ausschreiben
+corregir||korrigieren, berichtigen
+corrijan|corregir|korrigieren (Subjuntivo); consigue que la corrijan = er erreicht, dass man sie korrigiert
+curar||heilen
+córdoba||Córdoba (Stadt in Andalusien); Fernández de Córdoba = Nachname
+derrota||Niederlage
+retirada||Rückzug; Ruhestand
+desacreditado||in Verruf geraten, diskreditiert
+desarmado||entwaffnet, unbewaffnet
+desembarcar||an Land gehen, landen (von Schiffen)
+desmoralizado||demoralisiert, entmutigt
+desterrar||verbannen
+devolver||zurückgeben; devolver el poder = die Macht zurückgeben
+dictablanda||„Dictablanda“, weiche Diktatur (Wortspiel: dictadura mit dura = hart, blanda = weich)
+dictador||Diktator
+disolver||auflösen
+disuelve|disolver|löst auf
+dámaso||Dámaso (Vorname)
+echevarrieta||Echevarrieta (Horacio Echevarrieta, Unternehmer aus Bilbao)
+eibar||Eibar (Industriestadt im Baskenland)
+ejecución||Hinrichtung; Ausführung
+ejecuciones|ejecución|Hinrichtungen
+empresario||Unternehmer
+encarcelar||einsperren, ins Gefängnis werfen
+estimación||Schätzung
+fama||Ruf; tener fama de = im Ruf stehen
+felipe||Felipe (Vorname)
+fermín||Fermín (Vorname)
+fernando||Fernando (Vorname)
+fernández||Fernández (Nachname)
+folio||Blatt (Papier)
+francesa|francés|französisch
+franceses|francés|Franzosen; französisch
+fuerteventura||Fuerteventura (Insel der Kanaren)
+funcionario||Beamter
+fusilar||erschießen, standrechtlich hinrichten
+galán||Galán (Fermín Galán, Hauptmann); Liebhaber, Galan
+generación||Generation
+grieta||Riss, Spalt
+hernández||Hernández (Nachname)
+hierro||Eisen
+horacio||Horacio (Vorname)
+huesca||Huesca (Stadt in Aragonien)
+huida||Flucht
+huir||fliehen
+huido|huir|geflohen (Partizip)
+huyen|huir|fliehen
+hundir||versenken; hundirse = zusammenbrechen, untergehen
+igueriben||Igueriben (spanische Stellung im Rif, fiel am 21.7.1921)
+impaciente||ungeduldig
+impulsivo||impulsiv
+incómodo||unbequem, unangenehm
+indalecio||Indalecio (Vorname)
+influencia||Einfluss
+interesante||interessant
+interrogar||befragen, verhören
+investigación||Untersuchung, Ermittlung
+islámico||islamisch
+izar||hissen
+jaca||Jaca (Stadt in den Pyrenäen, Aragonien)
+jerez||Jerez de la Frontera (Stadt in Andalusien); Sherry
+joaquín||Joaquín (Vorname)
+jornalero||Tagelöhner, Landarbeiter ohne eigenes Land
+latifundio||Latifundium, Großgrundbesitz
+legión||Legion; la Legión = die Spanische Legion (gegründet 1920)
+librarse||sich befreien; librarse de = um etwas herumkommen
+local||örtlich, lokal; Lokal (el local)
+locutor||Sprecher, Ansager (Radio)
+machado||Machado (Antonio Machado, Dichter)
+marruecos||Marokko
+materno||mütterlich, Mutter-; apellido materno = Nachname der Mutter
+moderno||modern; historia moderna = jüngere Geschichte
+mohamed||Mohamed (Vorname)
+monarquía||Monarchie
+monte||Berg
+monárquico||monarchistisch; Monarchist
+multitud||Menschenmenge
+municipal||städtisch, Gemeinde-; elecciones municipales = Kommunalwahlen
+mártir||Märtyrer
+nacionalista||Nationalist; nationalistisch
+navarro||navarrisch; Navarro (Felipe Navarro, General)
+negociar||verhandeln
+nombrar||ernennen, einsetzen
+normalidad||Normalität
+objetivo||Ziel; sachlich, objektiv
+operación||Operation, Einsatz
+operaciones|operación|Operationen; planes de operaciones = Einsatzpläne
+oponerse||sich widersetzen, dagegen sein
+opone|oponerse|widersetzt sich; se opone = ist dagegen
+paréntesis||Klammer; Zwischenspiel, kurze Pause
+parís||Paris
+pensador||Denker
+picasso||Picasso: Juan Picasso González (General) oder Pablo Picasso (Maler)
+poeta||Dichter
+posición||Stellung (militärisch), Position
+posiciones|posición|Stellungen, Positionen
+precisamente||gerade, genau
+prieto||Prieto (Indalecio Prieto, sozialistischer Politiker); eng, dicht
+proclamar||ausrufen, verkünden
+refuerzo||Verstärkung
+represión||Unterdrückung, Verfolgung
+resistir||Widerstand leisten, standhalten
+rif||Rif (Gebirgsregion im Norden Marokkos)
+rifeño||aus dem Rif; Rifkabyle
+rivera||Rivera (Teil des Namens Primo de Rivera); Flussufer
+silvestre||wild (Pflanze, Tier); Silvestre (Manuel Fernández Silvestre, General)
+soñar||träumen; soñar con = träumen von
+sublevación||Aufstand, Erhebung
+sultán||Sultan
+sustituir||ersetzen; nachfolgen
+telegrama||Telegramm; El Telegrama del Rif = Zeitung in Melilla
+traductor||Übersetzer
+tribu||Stamm (Volksstamm)
+tricolor||dreifarbig; la tricolor = die Fahne der Republik, rot, gelb und violett
+ugt||UGT (Unión General de Trabajadores, sozialistische Gewerkschaft)
+unamuno||Unamuno (Miguel de Unamuno, Schriftsteller)
+valiente||mutig, tapfer
+ventaja||Vorteil
+vigente||geltend, in Kraft
+violencia||Gewalt
+víveres||Lebensmittel, Proviant
+ángel||Engel; Ángel (Vorname)
+índico||indisch; océano Índico = Indischer Ozean
+íntegro||integer, rechtschaffen; vollständig
+responsabilidad||Verantwortung; las responsabilidades = die Schuldfrage (nach Annual)
+chocar||zusammenstoßen; aneinandergeraten
+autorizar||erlauben, genehmigen; autorizar a alguien = jemandem freie Hand geben
 `
 };
 

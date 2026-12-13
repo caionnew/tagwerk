@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.147.0
+**Neue Reihe „La guerra larga“: der Spanische Bürgerkrieg als Sachbuch in Fortsetzungen, Buch I mit fünf Teilen (1921 bis 1931).** Auf deinen Wunsch vom 13.12.: wahr, tief, spannend erzählt, ohne erfundene Figur.
+- **Die Teile:** El último parte (der Heeresbericht vom 1.4.1939 als Rahmen), Annual (1921), El expediente (General Picasso, Prieto, die Gefangenen, der Putsch vor der Debatte), El dictador (1923–1930), Catorce de abril (Jaca, Wahlen, Eibar, Machado in Segovia). Je Teil 360 bis 410 Wörter, drei Fragen auf Deutsch und Spanisch, Quellen je Teil.
+- **Stränge, die wiederkommen:** Franco und das Afrika-Heer, der Name Picasso (der Ermittler von Annual war ein Cousin der Mutter des Malers), Machado (1931 hilft er in Segovia beim Hissen der Fahne, 1939 flieht er mit einer halben Million über die Pyrenäen), Abd el-Krim, Berenguer.
+- **Neue Erzählform `sachbuch`:** 300 bis 450 Wörter je Teil, beliebig viele Teile in Büchern. Gliederung aller 29 Teile in REIHEN.md.
+- **Reihe im Entstehen:** Am Ende des letzten erschienenen Teils steht der nächste geplante („La tierra“) mit „Noch nicht erschienen.“ statt „Ende der Reihe“.
+- **Regel zu Umstrittenem** nach deinem Hinweis: je nach Stoff und Form mehrere Perspektiven oder Sachbuch mit klarer Einordnung, in jedem Fall objektiv.
+- **Wörterbuch:** 175 Einträge (Namen, alto comisario, cacique, jornalero, dictablanda …), el parte = Heeresbericht, retirada = Rückzug. Verbformen: 36 neue Verben, desterrar mit Stammwechsel.
+- Doku: REIHEN.md, IDEEN.md, ARCHITECTURE.md.
+
 ## 24.146.0
 **Fehler finden aus deinen vorhandenen Sätzen: 426 statt 159 Aufgaben aus echten Sätzen, 14 und 15 Fehlerarten statt je 9.** Auf deinen Wunsch vom 13.12.
 - **Neue typische Fehler (`falsch:`) in vorhandenen Sätzen, 265 Stück:** Wortstellung (Idag jag jobbar inte, att han kommer inte), Zeiten (Igår har jag träffat, Jag bor här i två år), ser/estar, por/para, Pronomen (Lo te doy, le lo), dazu die eindeutigen Fehler aus den Vorab-Prüfungen (ta slutsatser, I min åsikt, Av måndag, pensé a, de mi época, el acta für den Aktenordner …). Jeder Satz von Hand gelesen; weggelassen, wo eine Lesart den Satz rettet (es rica, por sus hijos, sin statt hans, Vermutungen).

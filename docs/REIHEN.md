@@ -53,11 +53,14 @@ Fragen mit Textstelle, „Ins Tagwerk“, Lückentext). Neu ist die Ebene darüb
 Kennung eines Teils: `palme-1`, `palme-2` … (Speicher: `DB.used.texts["sv:palme-2"]`, wie bei Einzeltexten). Erzählformen (`form`):
 live (Wie es geschah), figur (Mit erfundener Figur), stimmen (Viele Stimmen), chronik (Familienchronik), briefe (Briefe und
 Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entscheidest), tage (Ein Tag, der alles änderte), reise
-(Reisetagebuch).
+(Reisetagebuch), sachbuch (Sachbuch in Fortsetzungen, seit 24.147.0). Eine Reihe im Entstehen hat `more:{ title, when, hook }`: Am Ende
+des letzten Teils steht dann der nächste geplante Teil mit „Noch nicht erschienen.“ statt „Ende der Reihe“.
 
 ## Regeln für den Inhalt
 
-- **Länge:** 200 bis 300 Wörter je Teil (zwei bis drei Minuten), 4 bis 7 Teile, eine Reihe auf einem Niveau.
+- **Länge:** 200 bis 300 Wörter je Teil (zwei bis drei Minuten), 4 bis 7 Teile, eine Reihe auf einem Niveau. Sachbuch: 300 bis 450
+  Wörter je Teil (drei bis vier Minuten), so viele Teile, wie der Stoff braucht, in Büchern; der Test lässt 180 bis 330 und beim Sachbuch
+  300 bis 450 zu.
 - **Tiefe (Leitlinie, keine Checkliste):** Die Erzählform trägt den Stoff. Gut ist, wenn die Teile auch erklären: warum etwas
   geschah, wer welches Interesse hatte, wie die Stimmung war, was damals umstritten war. Viele Stoffe gewinnen, wenn die Reihe
   irgendwo sagt, was man heute darüber denkt, wo man sich etwas schöngeredet hat oder welche verbreitete Annahme nicht stimmt.
@@ -71,7 +74,7 @@ Dokumente), spuren (Ermittlung), ding (Ein Gegenstand erzählt), wahl (Du entsch
   Kein Hinweis auf die Quellen (stehen am Ende jedes Teils) und keiner auf die Form („Wer erzählt, ist erfunden“). Jede erfundene Figur wird in „Was ist echt?“ genannt. Echte Personen bekommen keine erfundenen Zitate, nur
   belegte oder sinngemäß wiedergegebene. Unsicheres und Legenden als solche benennen (Nobels zu früher Nachruf).
 - **Quellen:** je Teil zwei bis vier, jede Tatsache aus mindestens einer. Daten, Zahlen und Namen gegen die Quellen prüfen.
-- **Objektiv, nicht ausgewogen (seit 24.146.0, vorher „aus mehreren Perspektiven“):** Was die Forschung gesichert hat, steht als Tatsache da, auch wenn es einer Seite nicht gefällt: Der Juli 1936 war ein Militärputsch gegen eine gewählte Regierung, Gernika bombardierten die Legion Condor und die italienische Luftwaffe. Verbrechen aller Seiten werden genannt, mit dem, was die Forschung über Umfang, Befehl und Dauer weiß, ohne Unterschiede einzuebnen und ohne eine Seite zu entlasten, damit die Rechnung aufgeht. Propaganda heißt Propaganda. Zahlen mit Spanne und Quelle, wo die Forschung streitet; Umstrittenes als umstritten, nicht als Meinung gegen Meinung. Gewalt benennen, nicht ausmalen.
+- **Umstrittenes (Bürgerkrieg, Katalonien, Samen):** je nach Stoff und Form aus mehreren Perspektiven (Viele Stimmen, Ermittlung, Familienchronik: die Sicht der Beteiligten ist dann selbst der Stoff) oder als Sachbuch mit klarer Einordnung (seit 24.147.0, Wunsch vom 13.12.: beides ist richtig, die Geschichte entscheidet). In jedem Fall objektiv, was nicht dasselbe ist wie ausgewogen: Was die Forschung gesichert hat, steht als Tatsache da, auch wenn es einer Seite nicht gefällt (der Juli 1936 war ein Militärputsch gegen eine gewählte Regierung, Gernika bombardierten die Legion Condor und die italienische Luftwaffe). Verbrechen aller Seiten werden genannt, mit dem, was die Forschung über Umfang, Befehl und Dauer weiß, ohne Unterschiede einzuebnen. Eine Figur darf parteiisch sprechen, der Rahmen ordnet ein. Propaganda heißt Propaganda. Zahlen mit Spanne und Quelle, wo die Forschung streitet. Gewalt benennen, nicht ausmalen.
 - **Wortschatz:** Schlüsselwörter kommen in mehreren Teilen wieder (dasselbe Thema über viele Texte ist der eigentliche Lerngewinn);
   sie stehen in `words`. Jedes Wort aus Titel, Text, Vorschau, „Bisher“ und Einleitung ist nachschlagbar (wie bei Lesetexten).
 - **Fragen:** drei je Teil, erste Antwort richtig, Textstelle wörtlich; gleich in beiden Sprachen schreiben. Fest ist nur, was die
@@ -113,7 +116,7 @@ du entscheidest, erst „Was würdest du tun?“, dann was geschah (B); Reisetag
 unterscheiden: möglichst jede in einer Form, die noch keine hat, nie zweimal dieselbe hintereinander. Mit Figur, ohne Figur, viele
 Stimmen, Briefe, ein Gegenstand, je nachdem, was der Stoff trägt; bei jedem Thema unten steht die gewählte Form mit Grund. Vergeben:
 Wie es geschah (Palme), erfundene Figur (Los 33), du entscheidest (23-F), Briefe (Två mammor), viele Stimmen (Beredskap), ein Gegenstand erzählt (Cuenca),
-Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa). Frei: ein Tag, der alles änderte; Reisetagebuch.
+Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch (La guerra larga). Frei: ein Tag, der alles änderte; Reisetagebuch.
 
 **Abwägung Paket 3 (28.11.):**
 - 23-F: du entscheidest (A, gewählt: Die Nacht hing an Entscheidungen weniger Menschen, die Frage am Ende jedes Teils macht die
@@ -185,7 +188,7 @@ statsminister Olof Palme ihjäl på väg hem från bion. Det här är berättels
 - **B:** Boca gegen River 2018 in Madrid, Athletic Club mit nur baskischen Spielern.
 - **B−:** Katalonien 2017, nur mit vielen Stimmen und später.
 
-**Sachbuch-Reihen (Wunsch vom 13.12., geplant):** Bisher hat keine Reihe mehr als 6 Teile oder mehr als 250 Wörter je Teil, und
+**Sachbuch-Reihen (Wunsch vom 13.12., Form seit 24.147.0):** Bisher hat keine Reihe mehr als 6 Teile oder mehr als 250 Wörter je Teil, und
 jede wahre Geschichte steckt in einem erzählerischen Rahmen, meist mit erfundener Figur (Los 33, La guerra en casa). Was fehlt: wahre
 Geschichte ohne Rahmen, tief und lang, geschrieben wie ein gutes Sachbuch, in vielen Teilen zum Verschlingen. Neue Form `sachbuch`
 (Sachbuch in Fortsetzungen): ein Erzähler, der weiß, wie es ausgeht, und es trotzdem spannend erzählt; Stränge, die getrennt beginnen
@@ -194,19 +197,22 @@ Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A,
 Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
 Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
 
-**La guerra larga (A, geplant, Spanisch, B2, 28 Teile in vier Büchern):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Buch I bis Teil 5 umgesetzt in 24.147.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
 Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
 der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
 das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
-- *Libro I, Raíces:* 1 El último parte (1.4.1939), 2 Annual (1921), 3 El dictador (1923–30), 4 Catorce de abril (1931), 5 La tierra
-  (Latifundien, Tagelöhner).
-- *Libro II, La República:* 6 Reformas, 7 Sanjurjo y Casas Viejas (1932–33), 8 La CEDA (1933), 9 Asturias (1934), 10 Febrero (1936),
-  11 Calvo Sotelo (der Putsch war schon geplant).
-- *Libro III, La guerra:* 12 Dragon Rapide, 13 Puente aéreo (Bayreuth, Nichteinmischung), 14 Terror (Badajoz, Paracuellos, Lorca),
-  15 El oro, 16 Madrid, 17 Gernika, 18 Mayo de 1937 (Barcelona, Nin, Orwell), 19 Ebro y Múnich, 20 La Retirada (Machado),
-  21 Casado y el Stanbrook.
-- *Libro IV, Después:* 22 Represión, 23 Mauthausen (Rotspanier, Francisco Boix), 24 Exilio (México, niños de Rusia), 25 Cuelgamuros,
-  26 Transición y amnistía (1977), 27 Guernica vuelve (1981), 28 Las fosas (Emilio Silva 2000, Gesetze 2007 und 2022, Franco exhumiert 2019).
+- *Libro I, Raíces:* 1 El último parte (1.4.1939), 2 Annual (1921), 3 El expediente (1921–23: Picasso, Prieto, die Gefangenen, der
+  Putsch vor der Debatte), 4 El dictador (1923–30), 5 Catorce de abril (Jaca, Wahlen, Eibar, Machado in Segovia), 6 La tierra
+  (Latifundien, Tagelöhner; als `more` angekündigt).
+- *Libro II, La República:* 7 Reformas, 8 Sanjurjo y Casas Viejas (1932–33), 9 La CEDA (1933), 10 Asturias (1934), 11 Febrero (1936),
+  12 Calvo Sotelo (der Putsch war schon geplant).
+- *Libro III, La guerra:* 13 Dragon Rapide, 14 Puente aéreo (Bayreuth, Nichteinmischung), 15 Terror (Badajoz, Paracuellos, Lorca),
+  16 El oro, 17 Madrid, 18 Gernika, 19 Mayo de 1937 (Barcelona, Nin, Orwell), 20 Ebro y Múnich, 21 La Retirada (Machado),
+  22 Casado y el Stanbrook.
+- *Libro IV, Después:* 23 Represión, 24 Mauthausen (Rotspanier, Francisco Boix), 25 Exilio (México, niños de Rusia), 26 Cuelgamuros,
+  27 Transición y amnistía (1977), 28 Guernica vuelve (1981), 29 Las fosas (Emilio Silva 2000, Gesetze 2007 und 2022, Franco exhumiert 2019).
+- *Erfahrungen aus Buch I:* Teile mit 360 bis 410 Wörtern; je Teil rund 30 neue Wörterbucheinträge, vor allem Namen und Fachwörter
+  (alto comisario, cacique, jornalero). Wörter der Reihe nur mit passender erster Bedeutung (golpe zeigt „Schlag“, parte „Teil“).
 
 **Bewusst nicht (D):** Katastrophen als tägliche Lektüre (Estonia, Tsunami), erfundene Geschichten über echte Opfer, erfundene
 Zitate echter Personen.

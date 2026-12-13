@@ -955,6 +955,151 @@ En casa pongo las tres fotos juntas: Tomás en 1938, Julián en 1938 y los dos e
          ['Was ändert sich mit Lucía?', ['Das Schweigen in der Familie endet', 'Die Familie zieht zurück ins Dorf', 'Lucía gibt die Fotos dem Archiv'], 'Ahora hablo yo.', '¿Qué cambia con Lucía?', ['Se rompe el silencio de la familia', 'La familia vuelve al pueblo', 'Lucía da las fotos al archivo']]],
       keep:[['Ni ellos ni nadie.', 'Weder sie noch sonst jemand.'], ['Ahora hablo yo.', 'Jetzt rede ich.']],
       src:['Wikipedia (englisch), „Political prisoners in Francoist Spain“ (Amnestiegesetz 46/1977 vom 15. Oktober 1977)', 'Govern de les Illes Balears, Normativa estatal (Ley 52/2007)', 'BOE, Ley 20/2022, de 19 de octubre, de Memoria Democrática'] }
+  ] },
+// Paket 6 (24.147.0): La guerra larga, „Sachbuch in Fortsetzungen“, Buch I (Teile 1–5, 1921–1931). Nichts erfunden; Fakten geprüft
+// am 13.12.2026 an den Quellen je Teil. Gliederung aller 29 Teile in docs/REIHEN.md, „more“ ist der nächste geplante Teil.
+{ id:'guerralarga', title:'La guerra larga', topic:'Geschichte', level:'B2', form:'sachbuch',
+  teaser:'De Annual a las fosas: la Guerra Civil española, con todo lo que vino antes y después.',
+  intro:['El 1 de abril de 1939, Franco anuncia por radio el final de la Guerra Civil. Esta serie cuenta cómo se llegó hasta ahí, desde una derrota en Marruecos en 1921, y todo lo que vino después, hasta hoy.',
+    'Am 1. April 1939 verkündet Franco im Radio das Ende des Bürgerkriegs. Diese Reihe erzählt, wie es dazu kam, von einer Niederlage in Marokko 1921 an, und alles, was danach kam, bis heute.'],
+  real:'Nichts ist erfunden. Wörtlich zitiert sind nur der Heeresbericht und einzelne Worte von Prieto und Machado; anderes Gesagte steht sinngemäß da.',
+  cast:[['Francisco Franco', 'Offizier des Afrika-Heers, unterzeichnet 1939 den letzten Heeresbericht', 1],
+    ['Fernando Fernández de Córdoba', 'Schauspieler, Sprecher von Radio Nacional', 1],
+    ['Alfonso XIII', 'König von Spanien seit 1902', 2],
+    ['Manuel Fernández Silvestre', 'General, Kommandant von Melilla', 2],
+    ['Abd el-Krim', 'früher Übersetzer, Richter und Journalist im spanischen Melilla, dann Anführer im Rif', 2],
+    ['Felipe Navarro', 'General, ergibt sich in Monte Arruit', 2],
+    ['Juan Picasso González', 'General, untersucht Annual; Cousin der Mutter des Malers', 3],
+    ['Dámaso Berenguer', 'General, Hochkommissar in Marokko, Silvestres Vorgesetzter', 3],
+    ['Indalecio Prieto', 'sozialistischer Abgeordneter aus Bilbao', 3],
+    ['Horacio Echevarrieta', 'Unternehmer aus Bilbao, holt 1923 die Gefangenen heim', 3],
+    ['Miguel Primo de Rivera', 'General aus Jerez, Generalkapitän von Katalonien', 3],
+    ['Miguel de Unamuno', 'Schriftsteller, Professor in Salamanca', 4],
+    ['Francisco Largo Caballero', 'Gewerkschaftsführer der UGT', 4],
+    ['Fermín Galán', 'Hauptmann in Jaca', 5],
+    ['Ángel García Hernández', 'Hauptmann in Jaca', 5],
+    ['Antonio Machado', 'Dichter, Französischlehrer in Segovia', 5]],
+  words:[['derrota', 1], ['tropa', 1], ['posición', 2], ['retirada', 2], ['rendición', 2], ['prisionero', 2], ['expediente', 3],
+    ['responsabilidad', 3], ['dictador', 4], ['sublevación', 5], ['concejal', 5], ['ayuntamiento', 5]],
+  more:{ title:'La tierra', when:'1931', hook:'En los latifundios del sur, los jornaleros esperan de la República una sola cosa: tierra.' },
+  parts:[
+    { title:'El último parte', when:'1 abr 1939', date:'Burgos, 1 de abril de 1939',
+      body:`Burgos, sábado 1 de abril de 1939, once y cuarto de la noche. Radio Nacional interrumpe su programa y un locutor, el actor Fernando Fernández de Córdoba, lee un texto muy breve. Lo ha firmado ese mismo día el general Francisco Franco.
+
+«En el día de hoy, cautivo y desarmado el Ejército Rojo, han alcanzado las tropas nacionales sus últimos objetivos militares. La guerra ha terminado.»
+
+Son veinticuatro palabras. Detrás de ellas hay casi mil días de guerra, cientos de miles de muertos y casi medio millón de personas que en los dos últimos meses han huido a Francia, la mayoría a pie. Ese mismo día, Estados Unidos reconoce al Gobierno de Franco. Francia y el Reino Unido lo habían hecho ya a finales de febrero, cuando todavía se combatía.
+
+El parte dice que la guerra ha terminado. Es verdad solo a medias. Terminan los combates, pero el estado de guerra seguirá vigente hasta 1948, y los tribunales militares seguirán juzgando a los vencidos. Una estimación muy aceptada habla de unas cincuenta mil ejecuciones en los diez años siguientes. Para muchos españoles, el 1 de abril no fue el final de nada, sino el comienzo de otra cosa.
+
+Esta serie intenta responder a una pregunta sencilla: ¿cómo se llegó hasta aquí? Durante casi cuarenta años, la dictadura dio una respuesta corta: la República había sido un caos y el Ejército había salvado a España. La respuesta larga es más interesante, y bastante más incómoda.
+
+Una guerra así no empieza un día. Empieza muchas veces, en muchos lugares, a veces lejos de España. Muchos de los militares que dirigieron el golpe de julio de 1936 se conocían desde hacía quince o veinte años. Habían hecho carrera en Marruecos, en una guerra colonial muy dura, donde se ascendía deprisa y donde la violencia contra la población civil se convirtió en un método.
+
+La Guerra Civil empezó en Melilla, en la tarde del 17 de julio de 1936. No fue una casualidad. A unos cien kilómetros de esa ciudad, quince años antes, el Ejército español había sufrido la peor derrota de su historia moderna. El lugar se llamaba Annual.`,
+      q:[['Was ist an diesem Bericht nur halb wahr?', ['Dass der Krieg vorbei ist', 'Dass Franco ihn unterschrieben hat', 'Dass die USA Franco anerkennen'], 'Es verdad solo a medias.', '¿Qué es verdad solo a medias en el parte?', ['Que la guerra ha terminado', 'Que lo ha firmado Franco', 'Que Estados Unidos reconoce a Franco']],
+         ['Wo hatten viele Offiziere des Putsches Karriere gemacht?', ['Im Kolonialkrieg in Marokko', 'In den Ministerien in Madrid', 'Im Ersten Weltkrieg in Frankreich'], 'Habían hecho carrera en Marruecos', '¿Dónde habían hecho carrera muchos militares del golpe?', ['En la guerra colonial de Marruecos', 'En los ministerios de Madrid', 'En la Primera Guerra Mundial']],
+         ['Was verbindet den Kriegsbeginn 1936 mit Annual?', ['Beides geschah nahe bei Melilla', 'Beide Male führte Franco das Heer', 'Beides geschah an einem 17. Juli'], 'A unos cien kilómetros de esa ciudad, quince años antes', '¿Qué une el comienzo de la guerra con Annual?', ['Los dos ocurrieron cerca de Melilla', 'Las dos veces mandaba Franco', 'Los dos ocurrieron un 17 de julio']]],
+      keep:[['Son veinticuatro palabras.', 'Es sind vierundzwanzig Wörter.'], ['Es verdad solo a medias.', 'Das stimmt nur zur Hälfte.']],
+      src:['El Faro de Ceuta, 2.4.1939 (Fernández de Córdoba verliest den Bericht um 23.15 Uhr), La Almudaina, 3.4.1939 (Wortlaut, Bericht Nr. 982 nach 988 Kriegstagen), beide in der Hemeroteca Digital des Kulturministeriums',
+        'Daily Racing Form, 3.4.1939 (Anerkennung durch die USA am 1. April); Hansard, House of Lords, 28.2.1939 (Großbritannien am 27. Februar, zusammen mit Frankreich)',
+        'Muy Interesante, Represión franquista (rund 50 000 Hinrichtungen in zehn Jahren, Schätzung); Universität Edinburgh, „A Spanish Genocide? Reflections on the post-war Francoist repression“ (Kriegszustand bis April 1948)',
+        'Sebastian Balfour, „Abrazo mortal“ (2002), nach der Besprechung in Reviews in History (die Afrikanisten und ihre Methoden)'] },
+    { title:'Annual', when:'jul 1921', date:'Annual, Marruecos, 22 de julio de 1921',
+      hook:'Un general impaciente, un antiguo funcionario de Melilla y tres semanas de julio que España no olvidará.',
+      recap:['El 1 de abril de 1939, Franco anuncia por radio el final de la guerra, aunque la represión seguirá durante años. Para entender cómo se llegó hasta ahí, hay que volver a Marruecos, donde se formaron muchos militares del golpe de 1936.',
+        'Am 1. April 1939 verkündet Franco im Radio das Kriegsende, doch die Verfolgung geht noch jahrelang weiter. Um zu verstehen, wie es dazu kam, muss man zurück nach Marokko, wo viele Offiziere des Putsches von 1936 geprägt wurden.'],
+      body:`En 1912, Francia y España se reparten Marruecos. Francia se queda con casi todo el país. A España le toca una franja estrecha en el norte, sobre todo montañas. Al este de esa franja está el Rif, una región pobre, de tribus que el sultán nunca había controlado del todo.
+
+En 1921 manda allí el general Manuel Fernández Silvestre, comandante general de Melilla. Es valiente, impulsivo y tiene la confianza del rey Alfonso XIII. Su idea fija es llegar a la bahía de Alhucemas, en el corazón del Rif. En un año avanza unos 130 kilómetros y abre cuarenta y seis posiciones nuevas. Muchas son pequeñas y están aisladas, y algunas no tienen agua propia. Los soldados son casi todos hijos de familias pobres, porque quien tiene dinero puede pagar para librarse de ir a África.
+
+Enfrente hay un hombre que conoce muy bien a los españoles. Mohamed ben Abd el-Krim ha trabajado años para ellos en Melilla: como traductor en la Oficina de Asuntos Indígenas, como juez islámico y como periodista de El Telegrama del Rif, donde defendía las ventajas de la técnica europea. En 1915, los españoles lo encarcelan por sus contactos con Alemania. Intenta escapar por la muralla del fuerte, cae y se rompe una pierna. Cojeará el resto de su vida. Cuando vuelve al Rif, sabe exactamente lo débiles que son las líneas españolas.
+
+El 1 de junio de 1921, los rifeños toman la posición de Abarrán. El 21 de julio cae Igueriben. Al día siguiente, Silvestre ordena abandonar Annual, y la retirada se convierte en una huida. En unas tres semanas se pierde todo lo ocupado desde 1912. Silvestre muere ese día, y su cuerpo no aparecerá nunca. En total morirán entre ocho mil y diez mil soldados españoles; las cifras cambian según quién cuente.
+
+Lo peor llega después. En Monte Arruit, a unos treinta y cinco kilómetros de Melilla, unos tres mil hombres resisten doce días. El 9 de agosto, el general Felipe Navarro acuerda la rendición a cambio de sus vidas. Pero cuando salen sin armas, más de dos mil son asesinados. Navarro y algunos oficiales quedan prisioneros, y Abd el-Krim pedirá dinero por ellos.
+
+Melilla casi no tiene tropas y está a punto de caer. Entre los primeros refuerzos llega una unidad creada el año anterior: la Legión. Su segundo jefe es un comandante de veintiocho años, bajo, serio, con fama de no tener miedo. Se llama Francisco Franco.`,
+      q:[['Warum kannte Abd el-Krim die Spanier so gut?', ['Er hatte jahrelang für sie gearbeitet', 'Er war in Madrid zur Schule gegangen', 'Sein Vater war spanischer Offizier'], 'ha trabajado años para ellos en Melilla', '¿Por qué conocía tan bien Abd el-Krim a los españoles?', ['Había trabajado años para ellos', 'Había estudiado en un colegio de Madrid', 'Su padre era un oficial español']],
+         ['Was geschah in Monte Arruit nach der Kapitulation?', ['Die meisten Soldaten wurden getötet', 'Die Soldaten zogen frei nach Melilla', 'Die Legion befreite die Festung'], 'más de dos mil son asesinados', '¿Qué pasó en Monte Arruit después de la rendición?', ['Mataron a la mayoría de los soldados', 'Los soldados volvieron libres a Melilla', 'La Legión liberó la posición']],
+         ['Warum waren die Soldaten fast alle arm?', ['Wer Geld hatte, kaufte sich frei', 'Nur Arme meldeten sich freiwillig', 'Der König wollte keine Reichen im Heer'], 'quien tiene dinero puede pagar para librarse de ir a África', '¿Por qué los soldados eran casi todos pobres?', ['Quien tenía dinero pagaba para no ir', 'Solo los pobres se presentaban voluntarios', 'El rey no quería ricos en el Ejército']]],
+      keep:[['Lo peor llega después.', 'Das Schlimmste kommt danach.'], ['Cojeará el resto de su vida.', 'Er wird für den Rest seines Lebens hinken.']],
+      src:['Vozpópuli, „Annual 1921: el colapso militar en el Rif“ (130 km und 46 Stellungen, 100 km von Melilla, Dar Quebdani, 3000 Mann in Monte Arruit)',
+        'Wikipedia (englisch), „Massacre of Monte Arruit“ (35 km von Melilla, 12 Tage, über 2000 Tote nach der Kapitulation, Navarro als Geisel)',
+        'El Faro de Ceuta, „Centenario del desastre de Annual“ (Abd el-Krim: Übersetzer, Richter, El Telegrama del Rif, Haft 1915, Beinbruch); Wikipedia (englisch), „Abd el-Krim“; Centro de Historia y Cultura Militar de Melilla (Tote: 7875 bis 8668 nach Prieto)',
+        'Alejandro Quiroga in Vozpópuli (Freikauf vom Kriegsdienst); Wikipedia (spanisch), „Legión Española“ (gegründet 1920, Franco führt die I. Bandera und ist zweiter Kommandeur)'] },
+    { title:'El expediente', when:'1921–1923', date:'Madrid, 1921–1923',
+      hook:'En Madrid empieza otra batalla, la de las culpas, y un general con un apellido famoso recibe un encargo incómodo.',
+      recap:['En el verano de 1921, el Ejército español se hunde en Annual y pierde en tres semanas todo lo que había ocupado en el Rif. Miles de soldados mueren, y Abd el-Krim tiene cientos de prisioneros.',
+        'Im Sommer 1921 bricht das spanische Heer bei Annual zusammen und verliert in drei Wochen alles, was es im Rif besetzt hatte. Tausende Soldaten sterben, und Abd el-Krim hält Hunderte Gefangene.'],
+      body:`Mientras la Legión combate en Melilla, en Madrid empieza otra batalla: la de las culpas. El 4 de agosto de 1921, el ministro de la Guerra encarga una investigación al general Juan Picasso González, de sesenta y tres años, un militar con fama de íntegro. Su apellido hoy suena a otra cosa, y no por casualidad. Era primo hermano de la madre de un pintor que vivía en París y que firmaba con el apellido materno: Pablo Picasso.
+
+El general viaja a Melilla, interroga a supervivientes y pide documentos. No todos colaboran. El alto comisario, el general Dámaso Berenguer, no le entrega los planes de operaciones. Desde Madrid, una real orden le recuerda que las decisiones del alto mando quedan fuera de su investigación. Picasso protesta y consigue que la corrijan. En abril de 1922 entrega 2.433 folios.
+
+Lo que describen es una catástrofe anunciada: posiciones levantadas deprisa, sin agua ni víveres suficientes, tropas mal armadas y desmoralizadas, un avance sin reservas. El Consejo Supremo de Guerra y Marina procesa a decenas de militares, con Berenguer a la cabeza. A ningún político: el encargo de Picasso era solo militar.
+
+Ese silencio lo llenan otros. En el Congreso, el diputado socialista Indalecio Prieto acusa al Gobierno y va más lejos. Dice que Berenguer debía su cargo a la influencia de «cierta personalidad», y que esa misma persona había autorizado a Silvestre. Todo el mundo entiende de quién habla: del rey.
+
+Mientras tanto, cientos de prisioneros siguen en manos de Abd el-Krim, que pide cuatro millones de pesetas. Durante meses, el Gobierno se niega a pagar, porque el dinero serviría para comprar armas. Casi la mitad de los prisioneros muere en el cautiverio. En enero de 1923, un empresario vasco, Horacio Echevarrieta, cierra el trato en una playa del Rif y vuelve con 357 supervivientes.
+
+En julio de 1923, el Congreso nombra una nueva comisión para estudiar el expediente. Las Cortes se van de vacaciones con una fecha en el calendario: el 20 de septiembre empezarán a discutir las responsabilidades. Ese debate nunca llega. El 13 de septiembre, el capitán general de Cataluña, Miguel Primo de Rivera, da un golpe de Estado en Barcelona. Al día siguiente, el rey lo acepta. Las Cortes se cierran y el expediente se archiva.
+
+Para varios historiadores, una de las razones del rey fue precisamente esa: que el debate sobre Annual no llegara hasta él.`,
+      q:[['Was verbindet den General Picasso mit dem Maler?', ['Er war ein Cousin seiner Mutter', 'Er war der Bruder seines Vaters', 'Er kaufte seine ersten Bilder'], 'Era primo hermano de la madre de un pintor', '¿Qué relación tenía el general Picasso con el pintor?', ['Era primo de su madre', 'Era hermano de su padre', 'Le compró sus primeros cuadros']],
+         ['Warum kam es nie zur Debatte über die Verantwortung?', ['Primo de Rivera putschte vorher', 'Picasso zog seinen Bericht zurück', 'Die Kommission fand keine Schuldigen'], 'Ese debate nunca llega.', '¿Por qué nunca hubo debate sobre las responsabilidades?', ['Primo de Rivera dio antes un golpe', 'Picasso retiró su informe', 'La comisión no encontró culpables']],
+         ['Wen meinte Prieto mit „cierta personalidad“?', ['Den König', 'Berenguer selbst', 'Den Kriegsminister'], 'Todo el mundo entiende de quién habla: del rey.', '¿A quién se refería Prieto con «cierta personalidad»?', ['Al rey', 'Al propio Berenguer', 'Al ministro de la Guerra']]],
+      keep:[['No todos colaboran.', 'Nicht alle arbeiten mit.'], ['Ese debate nunca llega.', 'Diese Debatte kommt nie.']],
+      src:['El Debate, 15.7.2022, „Expediente Picasso“ (Auftrag, Berenguers Weigerung, Königliche Order vom 24.8.1921, 2433 Blatt, Verfahren gegen 76 Offiziere, kein Politiker)',
+        'Junta de Andalucía, Archivo Histórico Provincial de Málaga, „Otros Picassos“ (Verwandtschaft mit dem Maler); María Rosa de Madariaga, „El desastre de Annual a través del Expediente Picasso“ (2022)',
+        'Hispanopedia, „Expediente Picasso“ (Prieto: „cierta personalidad“); Fundación Juan March, Zeitschrift (Kommission vom 11.7.1923, Beratung ab 20.9.); Francisco Alía Miranda, Studia Historica 2022 (Rolle des Königs)',
+        'El Faro de Ceuta, „Sargento Bassallo y prisioneros de Annual“ (vier Millionen Peseten, 357 Befreite) und „Axdir, 1921“ (etwa die Hälfte stirbt); eldiario.es, 29.1.2023 (Echevarrieta am 27.1.1923 am Strand von Axdir)'] },
+    { title:'El dictador', when:'1923–1930', date:'Madrid, 1923–1930',
+      hook:'Un general simpático promete un paréntesis breve.',
+      recap:['El general Picasso investiga el desastre de Annual, y en el Congreso las preguntas llegan hasta el rey. Antes de que empiece el debate, Primo de Rivera da un golpe de Estado y el rey lo acepta.',
+        'General Picasso untersucht die Katastrophe von Annual, und im Parlament reichen die Fragen bis zum König. Bevor die Debatte beginnt, putscht Primo de Rivera, und der König nimmt es hin.'],
+      body:`Miguel Primo de Rivera tiene cincuenta y tres años, es de Jerez, habla mucho y cae simpático. Promete que su gobierno será un paréntesis breve: el tiempo justo para curar al enfermo y volver a los cuarteles. Durará más de seis años.
+
+Suspende la Constitución, disuelve las Cortes y pone a militares al frente de las provincias. Al principio casi nadie protesta. Los partidos del viejo sistema estaban desacreditados, y muchos ven en el general al «cirujano de hierro» que había pedido años antes el pensador Joaquín Costa. Quien protesta, lo paga. En febrero de 1924, el escritor Miguel de Unamuno, catedrático en Salamanca, es desterrado a la isla de Fuerteventura por sus ataques al rey y al dictador. De allí se marcha a Francia, y no vuelve hasta 1930.
+
+Una parte de la izquierda, en cambio, colabora. El sindicato socialista UGT, dirigido por Francisco Largo Caballero, acepta sentarse en los comités que negocian salarios y condiciones de trabajo. Indalecio Prieto se opone. Es la primera gran grieta entre dos hombres que volverán a chocar muchas veces.
+
+El mayor éxito del dictador llega en Marruecos. En 1925, Abd el-Krim ataca también la zona francesa, y Francia y España se unen contra él. El 8 de septiembre de 1925, miles de soldados desembarcan en la bahía de Alhucemas, el objetivo con el que soñaba Silvestre. En la primera ola va una columna mandada por el coronel Francisco Franco. En mayo de 1926, Abd el-Krim se rinde a los franceses, que lo envían a una isla del océano Índico.
+
+Para Franco es la consagración. En enero de 1926, con treinta y tres años, lo ascienden a general: el más joven de Europa. Dos años después, el dictador le encarga dirigir la nueva Academia General Militar de Zaragoza, donde se formará una generación entera de oficiales.
+
+Pero la economía se complica, los estudiantes salen a la calle y una parte del Ejército se cansa del dictador. En enero de 1930, Primo de Rivera pregunta a los capitanes generales si todavía lo apoyan. Las respuestas son frías. El 28 de enero presenta su dimisión. Se va a París, enfermo, y muere allí siete semanas después, en la habitación de un hotel.
+
+Alfonso XIII quiere volver al sistema anterior como si nada hubiera pasado. Pero fue él quien aceptó el golpe de 1923, y muchos españoles ya no separan la corona del dictador.`,
+      q:[['Wie reagierte die sozialistische UGT auf die Diktatur?', ['Sie arbeitete in Lohnausschüssen mit', 'Sie rief zum Generalstreik auf', 'Sie ging geschlossen ins Exil'], 'acepta sentarse en los comités que negocian salarios', '¿Cómo reaccionó el sindicato UGT ante la dictadura?', ['Entró en los comités de salarios', 'Convocó una huelga general en España', 'Se marchó entera al exilio']],
+         ['Was beendete den Krieg in Marokko?', ['Spanien und Frankreich zusammen', 'Ein Friedensvertrag mit Abd el-Krim', 'Abd el-Krims Tod bei Alhucemas'], 'Francia y España se unen contra él', '¿Qué puso fin a la guerra de Marruecos?', ['La unión de Francia y España', 'Un tratado de paz con Abd el-Krim', 'La muerte de Abd el-Krim en Alhucemas']],
+         ['Warum wurde Unamuno verbannt?', ['Er griff König und Diktator an', 'Er hatte Abd el-Krim unterstützt', 'Er führte einen Streik der Studenten'], 'por sus ataques al rey y al dictador', '¿Por qué desterraron a Unamuno?', ['Por atacar al rey y al dictador', 'Por apoyar a Abd el-Krim', 'Por dirigir una huelga de estudiantes']]],
+      keep:[['Durará más de seis años.', 'Sie wird mehr als sechs Jahre dauern.'], ['Las respuestas son frías.', 'Die Antworten sind kühl.']],
+      src:['Wikipedia (englisch), „Dictatorship of Primo de Rivera“ und „Fall of the dictatorship of Primo de Rivera“ (Putsch, Militärgouverneure, Rücktritt am 28.1.1930); UNED, Kurs Geschichte Spaniens („paréntesis“); encyclopedia.com, „Primo de Rivera, Miguel“ (Umfrage bei den Generalkapitänen, Tod in Paris am 16.3.1930)',
+        'Cambridge, „A Companion to Miguel de Unamuno“, Kap. 3 (Verbannung im Februar 1924 und ihr Grund); Wikipedia (englisch), „Civil Directory of Primo de Rivera“ (UGT, Largo Caballero, Prieto)',
+        'Wikipedia (englisch), „Alhucemas landing“ und „Military career and honours of Francisco Franco“ (General am 31.1.1926 mit 33, Akademie ab Januar 1928); meer.com (Franco führt die erste Kolonne)'] },
+    { title:'Catorce de abril', when:'1930–1931', date:'Eibar, Segovia y Madrid, 14 de abril de 1931',
+      hook:'Dos capitanes que no quieren esperar y unas elecciones municipales que acaban con una monarquía.',
+      recap:['Primo de Rivera gobierna más de seis años, gana la guerra de Marruecos con Francia y hace de Franco el general más joven de Europa. En 1930 se queda sin apoyos y dimite, y la corona queda tocada.',
+        'Primo de Rivera regiert mehr als sechs Jahre, gewinnt mit Frankreich den Krieg in Marokko und macht Franco zum jüngsten General Europas. 1930 verliert er den Rückhalt und tritt zurück, und die Krone ist beschädigt.'],
+      body:`Para sustituir a Primo de Rivera, el rey elige a un viejo conocido: Dámaso Berenguer, el alto comisario de Annual. Lo habían condenado en 1924, pero pocos días después una amnistía borró la condena, y el rey se lo llevó a su Casa Militar. Ahora debe devolver España a la normalidad constitucional. La prensa llama a su gobierno la «dictablanda».
+
+No funciona. En agosto de 1930, republicanos de varias tendencias y nacionalistas catalanes se reúnen en San Sebastián y se ponen de acuerdo en un objetivo: acabar con la monarquía. Poco después se suman los socialistas. Preparan una sublevación militar para diciembre. Pero en Jaca, en el Pirineo, dos capitanes, Fermín Galán y Ángel García Hernández, no esperan. El 12 de diciembre, a las cinco de la mañana, sacan a la tropa a la calle y proclaman la República. Al día siguiente todo ha terminado. Un consejo de guerra los condena a muerte, y el domingo 14 de diciembre los fusilan en Huesca. Los dos tienen treinta y un años. La República todavía no existe, pero ya tiene sus primeros mártires.
+
+El Gobierno convoca elecciones municipales para el 12 de abril de 1931. Sobre el papel son elecciones locales, pero el país las vive como un referéndum sobre el rey. En el conjunto de España, los monárquicos sacan más concejales, sobre todo en los pueblos, donde los caciques todavía controlan el voto. En las ciudades ganan los republicanos: en 41 de las 50 capitales de provincia.
+
+El martes 14 de abril, a las seis de la mañana, el ayuntamiento de Eibar, en el País Vasco, proclama la República e iza la bandera tricolor. A lo largo del día lo siguen otras ciudades. En Segovia, un profesor de francés de cincuenta y cinco años ayuda a colgar la bandera en el balcón del ayuntamiento. Se llama Antonio Machado, y es uno de los grandes poetas de la lengua.
+
+Por la tarde, Alfonso XIII comprende que ha perdido. No abdica, pero se marcha. Esa noche sale de Madrid en coche hacia Cartagena, y desde allí en barco hacia Francia. En la Puerta del Sol, una multitud celebra la República sin violencia.
+
+Machado escribirá después que aquella República llegó con las primeras hojas de los chopos. Ocho años más tarde, él cruzará los Pirineos, enfermo, junto a medio millón de españoles que huyen.`,
+      q:[['Warum waren die Wahlen vom 12. April mehr als Kommunalwahlen?', ['Sie galten als Votum über den König', 'Es ging um eine neue Verfassung', 'Die Monarchisten traten nicht an'], 'el país las vive como un referéndum sobre el rey', '¿Por qué las elecciones del 12 de abril eran más que locales?', ['Se vivieron como un voto sobre el rey', 'Se votaba una nueva Constitución', 'Los monárquicos no se presentaron']],
+         ['Wer hatte landesweit mehr Gemeinderäte?', ['Die Monarchisten', 'Die Republikaner', 'Die Sozialisten'], 'los monárquicos sacan más concejales', '¿Quién sacó más concejales en el conjunto de España?', ['Los monárquicos', 'Los republicanos', 'Los socialistas']],
+         ['Wen wählt der König als Nachfolger Primo de Riveras?', ['Den Hochkommissar von Annual', 'Den General, der Annual untersuchte', 'Den Helden von Alhucemas'], 'Dámaso Berenguer, el alto comisario de Annual', '¿A quién elige el rey para sustituir a Primo de Rivera?', ['Al alto comisario de Annual', 'Al general que investigó Annual', 'Al héroe de Alhucemas']]],
+      keep:[['No funciona.', 'Es funktioniert nicht.'], ['No abdica, pero se marcha.', 'Er dankt nicht ab, aber er geht.']],
+      src:['El Debate, 26.6.2024, „Cien años de las responsabilidades de Annual“ (Urteil am 26.6.1924, Amnestie am 4.7.1924); buscabiografias, „Dámaso Berenguer“ (Casa Militar des Königs, Regierungschef ab Januar 1930)',
+        'Wikipedia (englisch), „Pact of San Sebastián“ und „Jaca uprising“ (Erschießung am 14.12.1930 in Huesca); El Faro de Ceuta, „Sublevación de Jaca“ (5 Uhr früh)',
+        'El Cronista (22 150 monarchistische und 5875 republikanische Gemeinderäte, 41 Hauptstädte); BOE vom 14.4.2025, Eibar als Erinnerungsort (Protokoll von 6 Uhr früh); Público, „La Puerta del Sol y las proclamaciones“ (Machado und die Fahne in Segovia)',
+        'Rebelión, „12 de abril de 1931“ (Machados Satz über Pappeln und Mandelblüten); Presentació „La proclamació de la República“ (Abreise des Königs über Cartagena und Marseille)'] }
   ] }
 ]
 };

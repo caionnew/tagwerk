@@ -6,7 +6,7 @@
    (busqué, conozco, sigo, cojo, construyo, envío). Ein Verb mit Stammwechsel, das in keiner Liste steht, bekäme regelmäßige Formen:
    neue Verben mit e oder o im Stamm darum gegen die Listen prüfen. */
 const ES_PERS6 = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas'];
-const ES_IE = new Set(('pensar empezar comenzar cerrar despertar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
+const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
   'merendar temblar tropezar confesar apretar quebrar entender perder querer defender extender encender tender atender descender ascender sentir preferir ' +
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +

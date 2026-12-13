@@ -93,8 +93,12 @@ function seriesEnd(t, lang){
   const nx = s.parts[t.part + 1];
   const src = t.src && t.src.length ? `<p class="legend">Quellen: ${t.src.map(esc).join('; ')}.</p>` : '';
   const gap = `<button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button>`;
+  const back = `<div class="btnrow">${gap}<button type="button" class="primary" data-a="tab" data-v="series">Zur Übersicht</button></div>`;
+  // Reihe im Entstehen (more, seit 24.147.0): der nächste geplante Teil steht da wie sonst, nur ohne „Weiter“
+  if (!nx && s.more) return `<section class="snext"><p class="find-k">Im nächsten Teil${s.more.when ? ` · ${esc(s.more.when)}` : ''}</p><p class="snext-h" lang="${lang}">${esc(s.more.title)}</p>
+    <p class="snext-t wordrow" lang="${lang}">${linkWords(s.more.hook, lang)}</p><p class="snext-t">Noch nicht erschienen.</p>${back}</section>${src}`;
   if (!nx) return `<section class="snext"><p class="find-k">Ende der Reihe</p><p class="snext-t">Du hast alle ${s.parts.length} Teile gelesen.</p>
-    <div class="btnrow">${gap}<button type="button" class="primary" data-a="tab" data-v="series">Zur Übersicht</button></div></section>${src}`;
+    ${back}</section>${src}`;
   return `<section class="snext"><p class="find-k">Im nächsten Teil${nx.when ? ` · ${esc(nx.when)}` : ''}</p><p class="snext-h" lang="${lang}">${esc(nx.title)}</p>
     ${nx.hook ? `<p class="snext-t wordrow" lang="${lang}">${linkWords(nx.hook, lang)}</p>` : ''}
     <div class="btnrow">${gap}<button type="button" class="primary" data-a="snext" data-s="${s.id}" data-i="${t.part + 1}" aria-label="Weiter mit Teil ${t.part + 2}">Weiter</button></div></section>${src}`;

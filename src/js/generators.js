@@ -655,7 +655,7 @@ function gapA2(lang){
 // Wörterbuch beginnt mit „alte Schreibung“: hvad, lefva; wer sie übt, lernt falsch schreiben), Wörter einer anderen Sprache
 // (finnisch in „Två mammor“) und Namen für genau eine Sache (der Spottname stavningsukasen, ein Ministeramt, das es seit 1967 nicht
 // mehr gibt). Nachschlagen geht weiter. Neue Kandidaten: Wortschatz einer Reihe durchsehen, der nur dort vorkommt (docs/REIHEN.md).
-const GAP_NEVER = { sv:new Set(['stavningsukasen', 'ecklesiastikministern', 'äiti', 'hyvää', 'yötä']), es:new Set() };
+const GAP_NEVER = { sv:new Set(['stavningsukasen', 'ecklesiastikministern', 'äiti', 'hyvää', 'yötä']), es:new Set(['dictablanda']) };
 const gapNever = (lang, w) => GAP_NEVER[lang].has(w) || /^alte Schreibung/.test((lookupWord(lang, w) || {}).de || '');
 const gapToken = t => punctKey(t);
 const gapWordOk = (w, i) => w.length >= 4 && /^[a-zà-ÿ]+$/i.test(w) && (i === 0 || w[0] === w[0].toLowerCase());

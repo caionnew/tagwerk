@@ -9,7 +9,10 @@ const app = loadApp();
 const run = code => app.run(code);
 // Erzählformen (nur intern, die App zeigt sie nicht); dieselbe Liste in docs/REIHEN.md
 const FORMS = { live:'Wie es geschah', figur:'Mit erfundener Figur', stimmen:'Viele Stimmen', chronik:'Familienchronik', briefe:'Briefe und Dokumente',
-  spuren:'Ermittlung', ding:'Ein Gegenstand erzählt', wahl:'Du entscheidest', tage:'Ein Tag, der alles änderte', reise:'Reisetagebuch' };
+  spuren:'Ermittlung', ding:'Ein Gegenstand erzählt', wahl:'Du entscheidest', tage:'Ein Tag, der alles änderte', reise:'Reisetagebuch',
+  sachbuch:'Sachbuch in Fortsetzungen' };
+// Länge eines Teils in Wörtern; das Sachbuch braucht Platz für Vorlauf und Folgen (seit 24.147.0)
+const LEN = form => (form === 'sachbuch' ? [300, 450] : [180, 330]);
 const SERIES = app.get('SERIES'), SHIPPED = JSON.parse(JSON.stringify(SERIES)), TEXTS = app.get('TEXTS'), textSentences = app.get('textSentences'), tokens = app.get('tokens'), lookupWord = app.get('lookupWord');
 
 // Prüft eine Reihe nach docs/REIHEN.md; gibt die Mängel zurück
@@ -33,7 +36,7 @@ function problems(lang, s, { length = true, lookup = true } = {}){
   s.parts.forEach((p, i) => {
     const at = `Teil ${i + 1}`, sents = textSentences(p.body || '').flat();
     if (!p.title || !p.when || !p.body) bad(`${at}: Titel, Zeitangabe oder Text`);
-    if (length) { const n = p.body.split(/\s+/).length; if (n < 180 || n > 330) bad(`${at}: ${n} Wörter (180 bis 330)`); }
+    if (length) { const n = p.body.split(/\s+/).length, [lo, hi] = LEN(s.form); if (n < lo || n > hi) bad(`${at}: ${n} Wörter (${lo} bis ${hi})`); }
     sents.forEach(x => { if (!/[.!?»”"]$/.test(x)) bad(`${at}: Satzende „${x}“`); });
     if (i > 0 && (!p.hook || !Array.isArray(p.recap) || p.recap.length !== 2)) bad(`${at}: Vorschau oder „Bisher“ fehlt`);
     if (!p.src || !p.src.length) bad(`${at}: Quellen fehlen`);
@@ -51,8 +54,10 @@ function problems(lang, s, { length = true, lookup = true } = {}){
     if (!p.keep || p.keep.length < 2) bad(`${at}: zwei Sätze zum Übernehmen`);
     (p.keep || []).forEach(([x, de]) => { if (!sents.includes(x) || !de) bad(`${at}: „${x}“ ist kein ganzer Satz im Text`); });
   });
+  // Nächster geplanter Teil (more): Titel, Zeitangabe, Vorschau; erscheint am Ende des letzten Teils
+  if (s.more && (!s.more.title || !s.more.when || !/[.!?]$/.test(s.more.hook || ''))) bad('Nächster Teil (more): Titel, Zeitangabe oder Vorschau');
   if (lookup) {
-    const words = [s.title, s.teaser, s.intro[0]].concat(s.parts.flatMap(p => [p.title, p.body, p.hook || '', p.recap ? p.recap[0] : '']));
+    const words = [s.title, s.teaser, s.intro[0]].concat(s.parts.flatMap(p => [p.title, p.body, p.hook || '', p.recap ? p.recap[0] : '']), s.more ? [s.more.title, s.more.hook] : []);
     const miss = new Set(); words.forEach(t => tokens(t).forEach(w => { if (/[a-zà-ÿ]/i.test(w) && !lookupWord(lang, w)) miss.add(w); }));
     if (miss.size) bad(`nicht nachschlagbar: ${[...miss].join(', ')}`);
   }
@@ -167,6 +172,14 @@ test('Teil im Leser: Kopf, Datumszeile, „Bisher“ je Niveau, am Ende die Vors
   assert.match(run('viewText()'), /<p class="sbisher-t">Olof Palme wird auf der Sveavägen erschossen/);
   run(`S.text.quiz = true; S.text.picks = { 0:0, 1:0, 2:0 }; S.text.qi = 3;`);
   assert.match(run('viewText()'), /<p class="find-k">Ende der Reihe<\/p><p class="snext-t">Du hast alle 3 Teile gelesen\.<\/p>/);
+  // Reihe im Entstehen (more): Vorschau auf den geplanten Teil, ohne „Weiter“, zurück zur Übersicht
+  run(`SERIES.sv.find(s => s.id === 'test').more = { title:'Spåren', when:'1987', hook:'Polisen letar vidare.' }`);
+  h = run('viewText()');
+  assert.match(h, /<p class="find-k">Im nächsten Teil · 1987<\/p><p class="snext-h" lang="sv">Spåren<\/p>/);
+  assert.match(h, /<p class="snext-t">Noch nicht erschienen\.<\/p>/);
+  assert.match(h, /data-a="tab" data-v="series">Zur Übersicht/);
+  assert.doesNotMatch(h, /Ende der Reihe|data-a="snext"/);
+  run(`delete SERIES.sv.find(s => s.id === 'test').more`);
   reset(); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 0)`);
   assert.doesNotMatch(run('viewText()'), /sbisher/, 'Teil 1 ohne „Bisher“');
 });

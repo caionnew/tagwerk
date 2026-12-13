@@ -7,14 +7,14 @@
    neue Verben mit e oder o im Stamm darum gegen die Listen prüfen. */
 const ES_PERS6 = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas'];
 const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
-  'merendar temblar tropezar confesar apretar quebrar entender perder querer defender extender encender tender atender descender ascender sentir preferir ' +
+  'enterrar merendar temblar tropezar confesar apretar quebrar entender perder querer defender extender encender tender atender descender ascender sentir preferir ' +
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +
   'poblar apostar almorzar colgar rogar forzar esforzar tostar consolar rodar volver devolver envolver resolver disolver absolver mover remover promover llover doler ' +
-  'morder soler torcer cocer dormir morir colar').split(' '));
+  'morder soler torcer cocer dormir morir colar descontar').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
-const ES_ACC_IAR = new Set('enviar confiar desconfiar desviar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar'.split(' '));
+const ES_ACC_IAR = new Set('enviar confiar desconfiar desviar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar perpetuar'.split(' '));
 // Einsilbige Formen schreibt die Ortografía von 2010 ohne Akzent: crie, crio, criais, crieis (früher crié, crió)
 const ES_MONO = new Set('criar guiar fiar liar piar'.split(' '));
 // betontes u/i vor dem letzten Konsonanten des Stamms (reúno, prohíbe)

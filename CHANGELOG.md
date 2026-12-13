@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.158.0
+**„La guerra larga“: Buch IV beginnt mit vier neuen Teilen.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
+- **Teile 23 bis 26:** je 375 bis 415 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen umstritten sind, steht die Spanne mit den Quellen da; wo eine verbreitete Erzählung nicht belegt ist, sagt der Text das.
+- **Teil 8** hat jetzt wie alle Teile ab 3 eine Frage zu einem früheren Teil; sie ersetzt eine der drei bisherigen Fragen.
+- **Wörterbuch:** 108 neue Einträge, 15 neue Verben (jetzt 606 spanische). Einige Substantive, die das Wörterbuch bisher als Verbform las, zeigen jetzt die gemeinte Bedeutung; ein Satz ist umformuliert, weil die erste Bedeutung im Wörterbuch nicht passte.
+- Doku: REIHEN.md, IDEEN.md.
+
 ## 24.157.0
 **Vorab-Prüfung, fünfter Durchgang: 256 richtige Übersetzungen galten als falsch und gelten jetzt.** Die nächsten 50 ungeprüften neuen Sätze je Sprache in deiner Reihenfolge (aus dem Backup vom 13.12.), Schwedisch Rang 166 bis 222, Spanisch 168 bis 233.
 - **Schwedisch:** 284 eigene Fassungen nur aus dem Deutschen, 204 galten als falsch, 134 davon richtig und jetzt Alternativen in 48 Sätzen. Drei Redewendungen hatten bisher gar keine Alternative (ana ugglor i mossen, kasta in handduken, prata i nattmössan).

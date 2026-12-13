@@ -4711,6 +4711,7 @@ prudente||vorsichtig, umsichtig
 pálido||blass
 pálida|pálido|blass
 resto||Rest
+restos|resto|Überreste (eines Toten); Reste
 separación||Trennung
 sueldos|sueldo|Gehälter (Plural)
 tenso||angespannt
@@ -9458,6 +9459,113 @@ excelente||ausgezeichnet, hervorragend
 practicante||Praktikant, Praktikantin (in Lateinamerika, in Spanien becario)
 ensayar||proben, üben
 ensayó|ensayar|probte, übte (Indefinido)
+acoger||aufnehmen (Flüchtlinge, Gäste)
+alistarse||sich (zum Militär) melden
+castigar||bestrafen
+contribuir||beitragen
+deportar||deportieren, verschleppen
+descontar||abziehen, anrechnen
+enterrar||begraben, beerdigen
+excavar||ausgraben, aushöhlen
+identificar||identifizieren
+organizar||organisieren
+perpetuar||verewigen, bewahren
+rebelarse||sich erheben, rebellieren
+redimir||abbüßen, abarbeiten (eine Strafe); erlösen
+zarpar||auslaufen (Schiff)
+abasto||Versorgung; no dar abasto = nicht nachkommen, überfordert sein
+adhesión||Anschluss, Unterstützung; adhesión a la rebelión = Beteiligung an der Rebellion
+adulto||erwachsen; Erwachsener
+aniversario||Jahrestag
+antifascista||antifaschistisch; Antifaschist
+apátrida||staatenlos; Staatenloser
+apátridas|apátrida|Staatenlose
+asturiano||asturisch; Asturier
+basílica||Basilika
+carguero||Frachter
+cantera||Steinbruch
+chabola||Hütte, Baracke
+circular||Rundschreiben; kreisförmig
+científico||wissenschaftlich; Wissenschaftler
+científicos|científico|Wissenschaftler (Mehrzahl)
+condena||Strafe, Verurteilung
+convoy||Konvoi, Transport
+cruz||Kreuz
+cruzada||Kreuzzug (so nannten die Sieger ihren Krieg); auch Partizip von cruzar
+depuración||Säuberung (politische Überprüfung und Bestrafung)
+diplomático||diplomatisch; Diplomat
+distinción||Unterscheidung; sin distinción = ohne Unterschied
+documento||Dokument, Urkunde
+emigración||Auswanderung, Emigration
+inmigración||Einwanderung
+educativo||Bildungs-, erzieherisch; reforma educativa = Bildungsreform
+sancionar||bestrafen, sanktionieren
+víspera||Vortag, Vorabend; la víspera = am Tag davor
+exactitud||Genauigkeit; con exactitud = genau
+exiliado||im Exil; Exilant
+formación||Ausbildung; Bildung
+fortificación||Befestigung
+fortificaciones|fortificación|Befestigungen
+fotográfico||fotografisch, Foto-
+frecuente||häufig
+fundador||Gründer
+glorioso||glorreich
+granito||Granit
+libertador||befreiend; Befreier
+libertadoras|libertador|befreiend (weiblich, Mehrzahl); fuerzas libertadoras = Befreiungstruppen
+mercancía||Ware; tren de mercancías = Güterzug
+mercancías|mercancía|Waren; tren de mercancías = Güterzug
+monasterio||Kloster
+mortífero||tödlich
+negativos|negativo|Negative (Filmnegative)
+opositor||Gegner, Oppositioneller
+pancarta||Transparent, Spruchband
+pasividad||Untätigkeit, Passivität
+peldaño||Stufe
+poema||Gedicht
+rebelión||Rebellion, Aufstand
+reconciliación||Versöhnung
+redención||Erlösung; redención de penas = Strafnachlass durch Arbeit
+relaciones|relación|Beziehungen
+revés||Rückseite; al revés = verkehrt herum, umgekehrt
+sanción||Strafe, Sanktion
+subversión||Umsturz, Subversion
+sumarísimo||Schnell- (Verfahren); juicio sumarísimo = Schnellverfahren
+triángulo||Dreieck
+vapor||Dampfer; Dampf
+vehículo||Fahrzeug
+vehículos|vehículo|Fahrzeuge
+vía||Weg; vía de tren = Gleis, Bahnstrecke
+angulema||Angulema, spanisch für Angoulême (Stadt in Frankreich)
+boix||Boix (Francisco Boix, Fotograf)
+bosques|bosque|Wälder; Bosques = Gilberto Bosques, mexikanischer Diplomat
+carmona||Carmona (Stadt bei Sevilla)
+cárdenas||Cárdenas (Lázaro Cárdenas, Präsident Mexikos)
+danubio||Donau
+escorial||El Escorial (Ort mit Kloster bei Madrid)
+gilberto||Gilberto (Vorname)
+guadarrama||Guadarrama (Gebirge nördlich von Madrid)
+gusen||Gusen (Nebenlager von Mauthausen)
+lapeña||Lapeña (Familienname)
+lázaro||Lázaro (Vorname)
+leclerc||Leclerc (französischer General)
+mauthausen||Mauthausen (Konzentrationslager in Österreich)
+montjuïc||Montjuïc (Burgberg in Barcelona)
+neruda||Neruda (Pablo Neruda, chilenischer Dichter)
+núremberg||Nürnberg
+ramiro||Ramiro (Vorname)
+ramón||Ramón (Vorname)
+s||S (Buchstabe)
+serrano||aus dem Gebirge; Serrano = Ramón Serrano Suñer, Francos Schwager
+sinaia||Sinaia (französischer Dampfer)
+spanier||Spanier (deutsches Wort auf der Häftlingskleidung)
+ss||SS (nationalsozialistische Schutzstaffel)
+suñer||Suñer (Ramón Serrano Suñer)
+transahariano||Transsaharabahn (Eisenbahn durch die Sahara)
+valparaíso||Valparaíso (Hafenstadt in Chile)
+veracruz||Veracruz (Hafenstadt in Mexiko)
+vichy||Vichy (Sitz der mit Deutschland zusammenarbeitenden französischen Regierung)
+winnipeg||Winnipeg (französischer Frachter)
 estallar||explodieren, ausbrechen (Feuer, Krieg)
 estalló|estallar|brach aus (Indefinido)
 extinguir||löschen (Feuer)

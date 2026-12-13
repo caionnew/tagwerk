@@ -203,7 +203,7 @@ Minuten), gegliedert in Bücher. Abwägung: eigene Form mit längeren Teilen (A,
 Teile ohnehin hintereinander lesen); viele kurze Teile im alten Maß (B: 200 Wörter reichen für eine Szene, nicht für Vorlauf und
 Folgen); eine erfundene Figur als Klammer (C: lenkt ab, und genau das soll die Reihe nicht haben).
 
-**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0, 9 bis 12 in 24.149.0, 13 bis 17 in 24.150.0, 18 bis 22 in 24.151.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
+**La guerra larga (A, Spanisch, B2, 29 Teile in vier Büchern; Teile 1 bis 5 in 24.147.0, 6 bis 8 in 24.148.0, 9 bis 12 in 24.149.0, 13 bis 17 in 24.150.0, 18 bis 22 in 24.151.0, 23 bis 26 in 24.158.0):** der Bürgerkrieg mit Vorlauf ab 1921 und Nachlauf bis heute.
 Rahmen: der letzte Heeresbericht vom 1. April 1939. Stränge: das Afrika-Heer und Franco (Annual, Asturien, Putsch, Luftbrücke, Badajoz);
 der Name Picasso (der General, der Annual untersuchte, war ein Cousin der Mutter des Malers; Guernica 1937 und 1981); Lorca (Mord 1936,
 das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia die Fahne, stirbt 1939 in Collioure); das Gold; Mauthausen.
@@ -225,13 +225,25 @@ das Grab, das bis heute niemand gefunden hat); Machado (hisst 1931 in Segovia di
   Mehrzahl auf -iones und Wörter mit Akzent (catalanes, aviones) brauchen eigene Formzeilen; kein Semikolon in Klammern.
   Verbreitete Erzählungen an den Quellen prüfen, bevor sie in den Text kommen (Pasionarias Abschiedsrede fiel nicht beim Umzug).
   Quellenangaben ohne Datum, wenn die Quelle keines nennt. CHANGELOG, Commit und Antworten im Chat ohne Inhaltsangabe (Wunsch des Nutzers).
-- *Stand nach 24.151.0:* Bücher I bis III fertig, 22 Teile; `more` kündigt Teil 23 an. Teil 8 hat als einziger ab Teil 3 keine Frage
-  zu einem früheren Teil (beim Überarbeiten nachholen).
-- *Nächste Schritte:* Buch IV in zwei Lieferungen, Teile 23 bis 26, dann 27 bis 29. Nach Teil 29 `more` streichen; prüfen, dass Karte,
-  Übersicht und Ende der Reihe „alle 29 Teile gelesen“ zeigen. Fäden, die Buch IV aufnimmt (Fakten vor dem Schreiben an Quellen prüfen):
-  der Kriegszustand bis 1948 aus Teil 1 (→ 23); Besteiro, der in Madrid bleibt (22 → 23); die Lager in Frankreich und Algerien (21, 22 → 24, 25);
-  Negrín im Exil (16, schon bis 1956 erzählt → in 25 nur verweisen); Paracuellos und Carrillo (15 → 27); Picasso und Guernica
-  (3, 17, 18 → 28); Lorcas Grab (15 → 29).
+- *Erfahrungen aus Buch IV, erste Lieferung:* Substantive, die das Wörterbuch sonst als Verbform liest (condena, documento,
+  relaciones), brauchen eigene Einträge; ebenso Cruzada (sonst Partizip von cruzar) und restos (sonst „Rest“). „comprometido“ zeigt
+  zuerst „verlobt“: im Text umformuliert. Verbreitete Erzählungen geprüft: Companys wurde nach Solé i Sabaté von deutscher Militärpolizei
+  festgenommen, nicht von der Gestapo (im Text „la policía alemana“); ob Serrano Suñer die Deportation nach Mauthausen erbat, ist
+  umstritten (Pike: kein Beleg, Hernández: Verantwortung belegt), der Text sagt das; die Zahl der Häftlinge am Bau von Cuelgamuros ist
+  unbekannt (2000 bis 20 000 je nach Quelle, Ruiz Casero 2023: nicht feststellbar).
+- *Stand nach 24.158.0:* Teile 1 bis 26, Buch IV zur Hälfte; `more` kündigt Teil 27 an. Jeder Teil ab 3 hat eine Frage zu einem
+  früheren Teil (Teil 8 jetzt zu Teil 7: Azañas Angebot an die Offiziere, statt der Frage zu Azañas Verantwortung in Casas Viejas).
+  Inhalt der Lieferung: 23 Represión (Gesetz über politische Verantwortlichkeiten, Kriegsgerichte, „justicia al revés“, Besteiro,
+  Companys, Gefängnisse und Lager, Säuberung der Lehrer, Zahlen, Ende des Kriegszustands), 24 Mauthausen (CTE, Stalags, Konvoi der
+  927 aus Angoulême, blaues Dreieck, Streit um Madrids Rolle, Gusen, Boix, Befreiung, Nürnberg), 25 Exilio (Cárdenas, Bosques, Sinaia,
+  Winnipeg, Stanbrook-Passagiere in Algerien und Transsaharabahn, La Nueve in Paris, niños de Rusia, Negrín tritt 1945 zurück),
+  26 Cuelgamuros (Dekret 1940, Häftlinge 1943 bis 1950, Einweihung 1959, José Antonio, Rundschreiben von 1958, 33 833 Tote,
+  Brüder Lapeña, Franco 1975 beigesetzt).
+- *Nächste Schritte:* Teile 27 bis 29 in einer Lieferung. Nach Teil 29 `more` streichen; prüfen, dass Karte, Übersicht und Ende der
+  Reihe „alle 29 Teile gelesen“ zeigen. Fäden für 27 bis 29 (Fakten vor dem Schreiben an Quellen prüfen): Paracuellos und Carrillo
+  (15 → 27); Picasso und Guernica (3, 17, 18 → 28); Lorcas Grab (15 → 29); die Brüder Lapeña und die Kisten in den Krypten
+  (26 → 29, ihr Rechtsstreit ab 2016 gehört nach 29); Franco in Cuelgamuros (26 → 29, Exhumierung 2019); Mexikos Beziehungen erst 1977
+  (25 → 27 nur verweisen).
 - *Arbeitsweise je Lieferung:* je Teil mehrere Suchen, Fakten nur mit Quelle; schreiben; `node tools/reihe.js es guerralarga <erster neuer Teil>`
   bis „Ohne Wörterbucheintrag (0)“, keine auffällig lange Antwort und je neuer Teil eine Frage zu einem früheren Teil; die Liste der
   Verbformen lesen; neue Verben mit `node tools/verbformen.js` gegen die Listen prüfen, dann `--write`; ändern sich erzeugte Fassungen,

@@ -111,6 +111,9 @@ document.addEventListener('click', e => {
     case 'check': check(); break;
     case 'giveup': giveUp(); setTimeout(() => { DB.used = DB.used || {}; DB.used.gaveup = true; save(); }, 0); break;
     case 'accept': selfAccept(); break;
+    case 'slip': slipped(); break;
+    // Verdächtiges Wort im Eingabefeld markieren, damit man es gleich überschreiben kann
+    case 'hesitsel': selectSlip(); break;
     case 'next': next(); break;
     case 'endrun': if (r) { r.ended = true; if (r.cur && r.cur.state === 'done') { r.endless = false; r.queue = r.queue.slice(0, r.idx + 1); next(); } else finishRun(); } break;
     case 'quit': {

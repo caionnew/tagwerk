@@ -429,7 +429,7 @@ function viewRun(){
   if (!done) {
     const giveup = `<button type="button" class="ghost" data-a="giveup">${ui('Weiß ich nicht', lang, c)}</button>`;
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
-      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui('Prüfen', lang, c)}</button>`;
+      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'So prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
     // Eindeutige Aufgaben: Auswahl (Fehler finden, Genus, ser/estar, por/para), Verbform in der Lücke, Uhrzeit als Zahl
     const fixedAnswer = ex.type === 'gen' && (['spot', 'genus'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
@@ -437,7 +437,7 @@ function viewRun(){
     actions = `${canAccept ? `<button type="button" class="ghost" data-a="accept">${ui('Meine ist auch richtig', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
   body = body.replace('<div class="ex-a">', '<div class="ex-sp" aria-hidden="true"></div><div class="ex-a">');
-  return runBar(r) + `<section class="ex${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
+  return runBar(r) + `<section class="ex${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
 }
 // Die Lösung, die im Rückmeldefeld steht. Genau sie wird vorgelesen, automatisch und über den Knopf daneben.
 // Erzeugte Aufgaben: der ganze Satz (bei Lücken nie nur das Wort). Satzbank: deine nächstliegende richtige Fassung.
@@ -467,6 +467,11 @@ function solShown(lang, ex, c){
 }
 // Lösungssatz mit dem gesuchten Teil fett, wenn er darin vorkommt (Uhrzeit oder Preis in Worten)
 const boldIn = (full, part) => { const i = part ? full.toLowerCase().indexOf(part.toLowerCase()) : -1; return i < 0 ? esc(full) : `${esc(full.slice(0, i))}<b>${esc(full.slice(i, i + part.length))}</b>${esc(full.slice(i + part.length))}`; };
+// Zögern vor dem Prüfen (seit 24.155.0): das verdächtige Wort mit seiner Bedeutung; Antippen markiert es im Eingabefeld
+function hesitHtml(c, lang){
+  const h = c.hesit;
+  return `<p class="expl hesit"><button type="button" class="link" data-a="hesitsel" lang="${lang}">„${esc(h.typed)}“</button>${h.mean ? ` heißt „${esc(h.mean)}“` : ' steht so im Wörterbuch'}. So gemeint?</p>`;
+}
 function feedbackHtml(r, ex, c){
   const lang = r.lang;
   const near = lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
@@ -543,6 +548,7 @@ function feedbackHtml(r, ex, c){
   const keyVocab = c.result === 'bad' && c.keyOk && !c.refl && !c.form && vocabPairs;
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += vocabLine;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
+  else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig: richtig nach dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? `Zählt als richtig, nur ein Tippfehler: <span lang="${lang}">„${esc(c.why.typed)}“</span> statt <span lang="${lang}">„${esc(c.why.want)}“</span>.` : near}</p>`;
   if (c.result === 'bad' && vocabLine && !keyVocab) out += vocabLine;
   if (c.result === 'bad') {
@@ -557,7 +563,8 @@ function feedbackHtml(r, ex, c){
     // Nennt die Erklärung des Satzes ein Wort der anderen Stelle (sedan bei „Sedan“ statt „Så länge“), steht sie auch bei
     // „Der knifflige Teil stimmt“ da: Sie sagt dann, warum die Stelle anders ist (seit 24.154.0)
     const spotWords = c.spot ? (Array.isArray(c.spot[0]) ? c.spot.flatMap(x => [x[0], x[1]]) : [c.spot[0], c.spot[1]]).filter(Boolean).map(w => w.toLowerCase()) : [];
-    const noteHit = !!(item && noteOf(item) && spotWords.some(w => (' ' + noteOf(item).toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ').includes(' ' + w + ' ')));
+    // Nicht neben einem benannten Fehler (tenso statt tensa, ya no): Der erklärt die Stelle schon, die Regel des Satzes wäre doppelt
+    const noteHit = !c.refl && !c.form && !!(item && noteOf(item) && spotWords.some(w => (' ' + noteOf(item).toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ').includes(' ' + w + ' ')));
     if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>${noteHit ? `<p class="expl">${termify(noteOf(item))}</p>` : ''}`;
     // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
     // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
@@ -569,8 +576,9 @@ function feedbackHtml(r, ex, c){
     }
     else if (ex.type === 'gen') out += `<p class="expl">${termify(ex.data.note)}</p>`;
     // Nur eine Stelle anders, ohne geprüften Teil (der Satz hat keine Lücke): zuerst diese Stelle, dann die Regel des Satzes (seit 24.154.0)
-    else if (tr && (item.note || tr.short)) { out += `${spotTxt ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
+    else if (tr && (item.note || tr.short)) { out += `${spotTxt && !vocabLine && !c.refl && !c.form ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
     if (!originShown) { out += originLine; originShown = true; }
+    if (c.result === 'bad' && c.slipPair && !c.gaveUp) out += `<p class="hint"><button type="button" class="link" data-a="slip">Vertippt</button></p>`;
     if (ex.type === 'free' && !c.gaveUp && c.input) {
       if (c.lt === undefined) out += `<p class="hint"><button type="button" class="link" data-a="ltfree">Mit LanguageTool prüfen</button></p>`;
       else if (c.lt === 'loading') out += `<p class="hint"><span class="dots">Prüfe</span></p>`;

@@ -653,6 +653,54 @@ function normForms(ex, c){
   return { want:item.gapAlts.find(x => normOf(item, x) !== o && has(c.best || item.target)(x)) || '', mine:item.gapAlts.find(x => normOf(item, x) === o && has(c.input)(x)) || '' };
 }
 const NORM_LABEL = { es:'wie in Spanien', la:'wie in Lateinamerika' };
+// Autokorrektur und Wischtippen (seit 24.155.0): Die Tastatur setzt ein echtes Wort ein, das anfängt und aufhört wie das gemeinte
+// (corrupción statt construcción, gömmer statt glömmer). Erkennen lässt sich das nicht sicher, darum wertet die App nicht gleich:
+// Ist das die einzige andere Stelle, ein Wort aus dem Wörterbuch mit anderer Grundform, nicht im geprüften Teil, und passt seine
+// Bedeutung nicht zur Aufgabe, steht es mit seiner Bedeutung da, und du änderst es oder lässt so prüfen. Einmal je Aufgabe.
+// Die Lösung bleibt verborgen; zögert die App bei einem echten Fehler, erfährst du nur, welches Wort nicht passt.
+const DE_STOP = new Set(('der die das des dem den ein eine einen einem einer eines und oder aber auch nicht kein keine keinen ist sind war waren hat haben ' +
+  'hatte wird werden mit von für auf aus bei nach über unter vor zu zum zur im in am an als wie wenn dass ich du er sie es wir ihr man sich mich dich ' +
+  'uns euch mein dein sein was wer noch schon sehr nur mehr doch so da hier dort').split(' '));
+const deStem = w => { const v = w.length > 6 && w.startsWith('ge') ? w.slice(2) : w; return v.length > 5 ? v.slice(0, -2) : v; };
+const deWords = t => String(t || '').toLowerCase().replace(/\([^()]*\)/g, ' ').split(/[^\p{L}]+/u).filter(w => w.length >= 3 && !DE_STOP.has(w)).map(deStem);
+function meaningFits(gloss, de){
+  const G = deWords(gloss), D = deWords(de);
+  return G.some(g => D.some(d => g.startsWith(d) || d.startsWith(g)));
+}
+function slipSuspect(ex, input, lang){
+  const d = ex.type === 'gen' ? ex.data : null;
+  if (ex.type !== 'free' && !(d && !d.gap && !['spot', 'genus', 'time'].includes(d.kind))) return null;
+  const best = closest(input, keyAnswers(ex, input, lang), lang, ex.type === 'free'), s = oneSpot(input, best);
+  if (!s || !s[0] || !s[1] || /\s/.test(s[0] + s[1])) return null;
+  const [x, y] = s, a = deacc(x.toLowerCase()), b = deacc(y.toLowerCase());
+  if (a === b || a.length < 4 || b.length < 4 || a[0] !== b[0] || a.slice(-1) !== b.slice(-1)) return null;
+  const wx = lookupWord(lang, x), wy = lookupWord(lang, y);
+  if (!wx || !wx.de || wx.multi) return null;
+  // Dieselbe Grundform (vengo statt vienes): eine Formfrage, kein fremdes Wort
+  if (deacc(String(wx.l || x).toLowerCase()) === deacc(String((wy && wy.l) || y).toLowerCase())) return null;
+  // Im geprüften Teil wäre schon der Hinweis die halbe Lösung
+  const nw = t => norm(t, lang).split(' ').map(deacc), yn = deacc(norm(y, lang));
+  const item = ex.type === 'free' ? itemById(ex.id) : null;
+  const tested = item ? item.gapAlts.concat(item.gap ? [item.gap] : []) : [].concat(d.key || [], (d.pos || []).filter(w => w !== '*'), (d.parts || []).flatMap(p => p.s));
+  if (tested.some(t => nw(t).includes(yn))) return null;
+  // Umbauen: Steht das Wort im Ausgangssatz, ist es abgeschrieben, nicht ersetzt
+  if (d && d.src && nw(d.src).includes(deacc(norm(x, lang)))) return null;
+  // Passt die Bedeutung zur Aufgabe (obra für „Bau“), ist es eine Wortwahl
+  const de = item ? item.de : d && d.kind !== 'trans' ? d.deLine || d.prompt : '';
+  if (de && meaningFits(wx.de, de)) return null;
+  return { typed:x, mean:spotMeaning(lang, x) };
+}
+// Das verdächtige Wort im Eingabefeld markieren: Antippen, dann gleich überschreiben (oder neu wischen)
+function selectSlip(){
+  const box = $('#answer'), h = S.run && S.run.cur && S.run.cur.hesit;
+  if (!box || !h) return;
+  const v = box.value, low = v.toLowerCase(), w = h.typed.toLowerCase(), isL = ch => !!ch && /\p{L}/u.test(ch);
+  for (let i = low.indexOf(w); i >= 0; i = low.indexOf(w, i + 1)) {
+    if (!isL(v[i - 1]) && !isL(v[i + w.length])) { box.focus(); box.setSelectionRange(i, i + w.length); return; }
+  }
+}
+// Zählerstand für die spätere Durchsicht (IDEEN.md, „Nach echter Nutzung nachstellen“): gezögert, danach richtig, unverändert geprüft; „Vertippt“
+function slipCount(k){ DB.used = DB.used || {}; const v = DB.used.slips = DB.used.slips || { hes:0, fixed:0, same:0, slip:0 }; v[k] = (v[k] || 0) + 1; }
 function check(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur;
   if (!c || c.state !== 'answer') return;
@@ -687,6 +735,18 @@ function check(){
     if (!j) return;
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:ex.norm } }; }
+    // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
+    // Nach dem Zögern: richtig geändert zählt als fast richtig (die App weiß nicht, ob es die Tastatur war oder der Hinweis half);
+    // unverändert geprüft heißt „so gemeint“, dann gibt es für dieses Wort kein „Vertippt“
+    if (c.hesit) {
+      const h = c.hesit; c.hesit = null; c.hesitKept = c.input === h.input;
+      slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
+      if (j.res === 'ok') j = { res:'near', why:{ kind:'hesit', typed:h.typed } };
+    }
+    else if (j.res === 'bad' && !c.hesitDone) {
+      const h = slipSuspect(ex, c.input, r.lang);
+      if (h) { c.hesit = Object.assign(h, { input:c.input }); c.hesitDone = true; slipCount('hes'); save(); render(); return; }
+    }
     const res = j.res;
     c.result = res; c.why = j.why; markSeen(c, ex.id);
     if (res !== 'ok') {
@@ -772,6 +832,7 @@ function check(){
       }
     }
   }
+  c.slipPair = c.result === 'bad' ? slipOffer(ex, c, r.lang) : null;
   finishAnswer(r, ex, c);
 }
 // Antwort per Antippen: Fehler finden (Wort) und Genus (Artikel)
@@ -796,7 +857,7 @@ function choose(value){
 function finishAnswer(r, ex, c){
   c.state = 'done'; c.enter = true; buzz(c.result === 'bad' ? 'bad' : 'ok');
   // Serie in der Runde: zählt nur erste Versuche
-  if (!ex.requeue) { r.combo = c.result === 'bad' ? 0 : (r.combo || 0) + 1; r.best = Math.max(r.best || 0, r.combo); c.combo = r.combo; }
+  if (!ex.requeue) { c.combo0 = r.combo || 0; r.combo = c.result === 'bad' ? 0 : (r.combo || 0) + 1; r.best = Math.max(r.best || 0, r.combo); c.combo = r.combo; }
   answered(r, c); render(); scrollFb(); autoSpeak(r, ex);
 }
 // Nach der Antwort: Bedenkzeit merken und das Tagwerk mit der Rückmeldung speichern (Pause oder Neustart verlieren sie nicht)
@@ -918,7 +979,44 @@ function selfAccept(){
     if (ex.type === 'cloze') add('gapAlts', c.input.trim());
     if (ex.type === 'tiles') add('tileAlts', c.input.toLowerCase());
   }
-  c.result = 'ok'; c.accepted = true; next();
+  c.result = 'ok'; c.accepted = true; keepCombo(r, ex, c); next();
+}
+// „Vertippt“ (seit 24.155.0): Nur ein Wort ist anders (oder fehlt, oder ist zu viel), und du sagst, die Tastatur war es. Zählt als
+// fast richtig wie ein erkannter Tippfehler, deine Fassung kommt nicht zu den richtigen Lösungen, die Serie läuft weiter.
+// Angeboten nur, wo es nach Tastatur aussieht und nicht nach dem Fehler, den die Übung prüft: genau ein Wort ersetzt, gleicher oder
+// benachbarter erster Buchstabe, andere Grundform (tenso statt tensa ist eine Formfrage), außerhalb des geprüften Teils, ohne benannten Grammatikfehler. Gemessen an der
+// nächsten richtigen Fassung (erzeugte Aufgaben zeigen die Standardlösung). Nach „So gemeint“ beim Zögern nicht.
+function slipOffer(ex, c, lang){
+  const d = ex.type === 'gen' ? ex.data : null;
+  if (!c.input || c.gaveUp || c.hesitKept || c.form || c.refl || c.miss) return null;
+  if (!['free', 'dict'].includes(ex.type) && !(d && !d.gap && !['spot', 'genus', 'time'].includes(d.kind))) return null;
+  const item = ex.id ? itemById(ex.id) : null;
+  const best = ex.type === 'dict' ? item.target : d ? closest(c.input, answersFor(ex), lang) : c.best;
+  const p = best && oneSpot(c.input, best);
+  if (!p || !p[0] || !p[1] || /\s/.test(p[0] + p[1])) return null;
+  // Die Tastatur trifft den ersten Buchstaben fast immer (oder seinen Nachbarn): volver statt ir ist ein anderes Wort, kein Tippen
+  const a = deacc(p[0].toLowerCase()), b = deacc(p[1].toLowerCase());
+  if (!kbNear(a[0], b[0])) return null;
+  const lem = w => { const e = lookupWord(lang, w); return deacc(String((e && e.l) || w).toLowerCase()); };
+  if (lem(p[0]) === lem(p[1])) return null;
+  const nw = t => norm(t, lang).split(' ').map(deacc), yn = deacc(norm(p[1], lang));
+  const tested = ex.type === 'free' ? item.gapAlts.concat(item.gap ? [item.gap] : []) : d ? [].concat(d.key || [], (d.pos || []).filter(w => w !== '*'), (d.parts || []).flatMap(q => q.s)) : [];
+  if (tested.some(t => nw(t).includes(yn))) return null;
+  if (c.parts && c.parts.miss.length) return null;
+  return p;
+}
+function slipped(){
+  const r = S.run, ex = r.queue[r.idx], c = r.cur;
+  if (!c || c.state !== 'done' || c.result !== 'bad' || !c.slipPair || c.gaveUp) return;
+  c.result = 'near'; c.why = { kind:'slip', typed:c.slipPair[0], want:c.slipPair[1] }; c.slipped = true;
+  // Das Thema der Aufgabe bekommt die Antwort, nicht das der fehlenden Anpassung (Umbauen)
+  delete c.partTrap;
+  slipCount('slip'); keepCombo(r, ex, c); next();
+}
+// Serie: Galt die Antwort zuerst als falsch und dann doch (Meine ist auch richtig, Vertippt), läuft sie weiter
+function keepCombo(r, ex, c){
+  if (ex.requeue || c.combo0 == null) return;
+  r.combo = c.combo0 + 1; r.best = Math.max(r.best || 0, r.combo); c.combo = r.combo;
 }
 function mineHtml(typed, target, lang){
   const Y = String(typed).split(/\s+/).filter(Boolean), yb = Y.map(w => deacc(norm(w, lang)));
@@ -952,6 +1050,8 @@ function roundWhy(c, kind, lang){
   const cap = s => s[0].toUpperCase() + s.slice(1);
   const other = p => `${/\s/.test(p[0]) || /\s/.test(p[1]) ? 'Andere Wörter' : 'Anderes Wort'}: „${p[0]}“ statt „${p[1]}“`;
   if (c.result === 'near' && c.why && c.why.kind === 'norm') return `Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}`;
+  if (c.result === 'near' && c.why && c.why.kind === 'hesit') return `Nach dem Hinweis auf „${c.why.typed}“`;
+  if (c.result === 'near' && c.why && c.why.kind === 'slip') return `Vertippt: ${c.why.typed && c.why.want ? `„${c.why.typed}“ statt „${c.why.want}“` : c.why.typed ? `„${c.why.typed}“ war zu viel` : `„${c.why.want}“ fehlte`}`;
   if (c.result === 'near') return c.why && c.why.kind === 'typo' ? `Tippfehler: „${c.why.typed}“ statt „${c.why.want}“` : c.vocab && c.vocab[0] ? other(c.vocab[0]) : lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   if (c.gaveUp) return '';
   if (c.keyOk) return `${c.keyOk}. ${c.refl ? `Aber ${c.refl}` : c.form ? `Aber ${c.form}.` : c.vocab && c.vocab[0] ? `${other(c.vocab[0])}.` : c.miss ? `Aber „${c.miss}“ fehlt.` : c.spot ? spotSay(c.spot) : 'Der Unterschied liegt woanders.'}`;

@@ -223,7 +223,7 @@ const comboText = (n, lang, c) => (tlTask(c, lang) && VERDICT_TL[lang] ? `<span 
 // Was sonst auf dem Aufgabenbildschirm steht (seit 24.123.0): Knöpfe, Leiste oben, Platzhalter, Etiketten der Hinweise, Norm.
 // Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
 const UI_TL = {
-  sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
+  sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'So prüfen':'Kontrollera så', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
     'Meine ist auch richtig':'Mitt är också rätt', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud',
     'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
@@ -231,7 +231,7 @@ const UI_TL = {
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
     q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel` },
-  es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
+  es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'So prüfen':'Comprobar así', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
     'Meine ist auch richtig':'La mía también vale', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
     'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',

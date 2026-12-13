@@ -8,6 +8,11 @@ for (const lang of ['sv', 'es']) {
     await page.click('[data-a=tab][data-v=extra]');
     await page.click(`[data-a=form][data-g=trans_${lang}]`);
     await expect(page.locator('textarea#answer')).toBeVisible();
+    // Nomen tauschen (seit 24.154.0 auch im Umbauen) hat keinen Satzanfang: weiter bis zu einer Aufgabe mit Satzanfang
+    for (let k = 0; k < 12 && !(await caret(page)).len; k++) {
+      await page.click('[data-a=giveup]'); await page.click('[data-a=next]');
+      await expect(page.locator('textarea#answer')).toBeVisible();
+    }
     let c = await caret(page);
     const start = c.val;
     expect(c.len).toBeGreaterThan(0);

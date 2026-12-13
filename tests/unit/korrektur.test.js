@@ -374,6 +374,7 @@ test('Screenshots vom 13.12.: Erklärung zur anderen Stelle, die Stelle vor der 
   assert.match(text(w.fb), /Der knifflige Teil stimmt.*sedan nennt den Zeitpunkt, an dem es anfing/);
   const v = answer(WELT, 'free', 'Det är väl inte världens slut.');
   assert.equal(v.result, 'bad');
-  assert.match(text(v.fb), /Nur ein Wort ist anders: „slut“ statt „undergång“\..*det är inte hela världen = das ist nicht so schlimm/);
+  assert.match(text(v.fb), /nur ein Wort ist anders: „slut“ statt „undergång“\..*det är inte hela världen = das ist nicht so schlimm/);
+  assert.equal(text(v.fb).split('„slut“ statt').length, 2, 'die Stelle steht einmal da, nicht noch einmal als „Nur …“');
   assert.equal(answer(TAG, 'free', 'Inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.').result, 'ok');
 });

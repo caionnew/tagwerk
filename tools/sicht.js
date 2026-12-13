@@ -197,6 +197,9 @@ const SCENES = [
   ['uebersetzung-falsch', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [mockLT, click('[data-a=daily]'), answer('La sesión se puso tenso cuando surgió el tema de los sueldos'), click('[data-a=ltfree]'), p => p.waitForSelector('#fb a[href="https://languagetool.org"]')]],
   ['uebersetzung-teil-richtig', runDB('es', 'free', 'Después de la mudanza, los libros siguen en las cajas.'), [click('[data-a=daily]'), answer('Después de la mudanza los libros todavía quedan en las cajas')]],
   ['uebersetzung-ein-wort', runDB('es', 'free', 'Sería mejor ir mañana.'), [click('[data-a=daily]'), answer('Sería mejor volver mañana')]],
+  // 24.155.0: Autokorrektur-Verdacht (erst zögern, Wort antippen markiert es); ein anderes Wort außerhalb des geprüften Teils mit „Vertippt“
+  ['uebersetzung-zoegern', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La corrupción del aeropuerto nuevo costó más de mil millones de euros'), click('[data-a=hesitsel]')]],
+  ['uebersetzung-vertippt', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La construcción del aeropuerto nuevo costó más de mil millones de dólares')]],
   // 24.129.0: andere Wendung an einer Stelle, Wortschatz statt Grammatik, ohne Zeile „Thema“
   ['uebersetzung-wendung', runDB('es', 'free', 'Si necesitas el coche, te lo dejo sin problema.'), [click('[data-a=daily]'), answer('Si necesitas el coche, te lo dejo por las buenas')]],
   // 24.131.0: nur etwas zu viel („Nur „muy“ ist zu viel.“) und ya no statt todavía no beim Namen

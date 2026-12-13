@@ -674,10 +674,18 @@ function slipSuspect(ex, input, lang){
   if (!s || !s[0] || !s[1] || /\s/.test(s[0] + s[1])) return null;
   const [x, y] = s, a = deacc(x.toLowerCase()), b = deacc(y.toLowerCase());
   if (a === b || a.length < 4 || b.length < 4 || a[0] !== b[0] || a.slice(-1) !== b.slice(-1)) return null;
-  const wx = lookupWord(lang, x), wy = lookupWord(lang, y);
-  if (!wx || !wx.de || wx.multi) return null;
+  const wx = lookupWord(lang, x), wy = lookupWord(lang, y), known = !!(wx && wx.de && !wx.multi);
+  const lemY = deacc(String((wy && wy.l) || y).toLowerCase());
   // Dieselbe Grundform (vengo statt vienes): eine Formfrage, kein fremdes Wort
-  if (deacc(String(wx.l || x).toLowerCase()) === deacc(String((wy && wy.l) || y).toLowerCase())) return null;
+  if (known && deacc(String(wx.l || x).toLowerCase()) === lemY) return null;
+  // Kennt das Wörterbuch das Wort nicht (seit 24.156.0; es hat je Sprache rund 4700 Einträge, contratación fehlt), zögert die App
+  // ohne Bedeutung, aber strenger: mindestens zwei Änderungen (eine ist ein Tippfehler) und kein gemeinsamer Wortanfang über die
+  // halbe Länge mit dem gemeinten Wort oder seiner Grundform (pongó für puso: ein Versuch mit poner, kein fremdes Wort)
+  if (!known) {
+    const pre = (u, v) => { let k = 0; while (k < u.length && k < v.length && u[k] === v[k]) k++; return k; };
+    const same = v => pre(a, v) * 2 >= Math.min(a.length, v.length);
+    if (a.length < 5 || b.length < 5 || lev(a, b) < 2 || same(b) || same(lemY)) return null;
+  }
   // Im geprüften Teil wäre schon der Hinweis die halbe Lösung
   const nw = t => norm(t, lang).split(' ').map(deacc), yn = deacc(norm(y, lang));
   const item = ex.type === 'free' ? itemById(ex.id) : null;
@@ -687,8 +695,8 @@ function slipSuspect(ex, input, lang){
   if (d && d.src && nw(d.src).includes(deacc(norm(x, lang)))) return null;
   // Passt die Bedeutung zur Aufgabe (obra für „Bau“), ist es eine Wortwahl
   const de = item ? item.de : d && d.kind !== 'trans' ? d.deLine || d.prompt : '';
-  if (de && meaningFits(wx.de, de)) return null;
-  return { typed:x, mean:spotMeaning(lang, x) };
+  if (known && de && meaningFits(wx.de, de)) return null;
+  return { typed:x, mean:known ? spotMeaning(lang, x) : '' };
 }
 // Das verdächtige Wort im Eingabefeld markieren: Antippen, dann gleich überschreiben (oder neu wischen)
 function selectSlip(){
@@ -736,12 +744,12 @@ function check(){
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:ex.norm } }; }
     // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
-    // Nach dem Zögern: richtig geändert zählt als fast richtig (die App weiß nicht, ob es die Tastatur war oder der Hinweis half);
-    // unverändert geprüft heißt „so gemeint“, dann gibt es für dieses Wort kein „Vertippt“
+    // Nach dem Zögern: richtig geändert zählt als richtig (seit 24.156.0; vorher fast richtig). Ob der Hinweis geholfen hat, weißt
+    // nur du: „Hinweis gebraucht“ macht daraus fast richtig. Unverändert geprüft heißt „so gemeint“: kein „Vertippt“ für das Wort.
     if (c.hesit) {
       const h = c.hesit; c.hesit = null; c.hesitKept = c.input === h.input;
       slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
-      if (j.res === 'ok') j = { res:'near', why:{ kind:'hesit', typed:h.typed } };
+      if (j.res === 'ok') j = { res:'ok', why:{ kind:'hesit', typed:h.typed } };
     }
     else if (j.res === 'bad' && !c.hesitDone) {
       const h = slipSuspect(ex, c.input, r.lang);
@@ -981,37 +989,31 @@ function selfAccept(){
   }
   c.result = 'ok'; c.accepted = true; keepCombo(r, ex, c); next();
 }
-// „Vertippt“ (seit 24.155.0): Nur ein Wort ist anders (oder fehlt, oder ist zu viel), und du sagst, die Tastatur war es. Zählt als
-// fast richtig wie ein erkannter Tippfehler, deine Fassung kommt nicht zu den richtigen Lösungen, die Serie läuft weiter.
-// Angeboten nur, wo es nach Tastatur aussieht und nicht nach dem Fehler, den die Übung prüft: genau ein Wort ersetzt, gleicher oder
-// benachbarter erster Buchstabe, andere Grundform (tenso statt tensa ist eine Formfrage), außerhalb des geprüften Teils, ohne benannten Grammatikfehler. Gemessen an der
-// nächsten richtigen Fassung (erzeugte Aufgaben zeigen die Standardlösung). Nach „So gemeint“ beim Zögern nicht.
+// „Vertippt“ (seit 24.156.0 überall, wo genau eine Stelle anders ist): Ob es die Tastatur war, weißt nur du. Bis 24.155.1 nur bei
+// einem Wort mit gleichem Anfang, anderer Grundform und außerhalb des geprüften Teils; dabei setzt die Autokorrektur gern die
+// häufigere Form ein (tenso statt tensa). Gemessen an der nächsten richtigen Fassung. Nach „So gemeint“ beim Zögern nicht.
 function slipOffer(ex, c, lang){
   const d = ex.type === 'gen' ? ex.data : null;
-  if (!c.input || c.gaveUp || c.hesitKept || c.form || c.refl || c.miss) return null;
-  if (!['free', 'dict'].includes(ex.type) && !(d && !d.gap && !['spot', 'genus', 'time'].includes(d.kind))) return null;
+  if (!c.input || c.gaveUp || c.hesitKept) return null;
+  if (!['free', 'dict', 'cloze'].includes(ex.type) && !(d && !['spot', 'genus'].includes(d.kind) && !(d.kind === 'time' && d.mode !== 'write'))) return null;
   const item = ex.id ? itemById(ex.id) : null;
   const best = ex.type === 'dict' ? item.target : d ? closest(c.input, answersFor(ex), lang) : c.best;
-  const p = best && oneSpot(c.input, best);
-  if (!p || !p[0] || !p[1] || /\s/.test(p[0] + p[1])) return null;
-  // Die Tastatur trifft den ersten Buchstaben fast immer (oder seinen Nachbarn): volver statt ir ist ein anderes Wort, kein Tippen
-  const a = deacc(p[0].toLowerCase()), b = deacc(p[1].toLowerCase());
-  if (!kbNear(a[0], b[0])) return null;
-  const lem = w => { const e = lookupWord(lang, w); return deacc(String((e && e.l) || w).toLowerCase()); };
-  if (lem(p[0]) === lem(p[1])) return null;
-  const nw = t => norm(t, lang).split(' ').map(deacc), yn = deacc(norm(p[1], lang));
-  const tested = ex.type === 'free' ? item.gapAlts.concat(item.gap ? [item.gap] : []) : d ? [].concat(d.key || [], (d.pos || []).filter(w => w !== '*'), (d.parts || []).flatMap(q => q.s)) : [];
-  if (tested.some(t => nw(t).includes(yn))) return null;
-  if (c.parts && c.parts.miss.length) return null;
-  return p;
+  return (best && oneSpot(c.input, best)) || null;
 }
 function slipped(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur;
   if (!c || c.state !== 'done' || c.result !== 'bad' || !c.slipPair || c.gaveUp) return;
-  c.result = 'near'; c.why = { kind:'slip', typed:c.slipPair[0], want:c.slipPair[1] }; c.slipped = true;
+  // Zählt als richtig (seit 24.156.0; vorher fast richtig): Du hast es gewusst. Deine Fassung kommt nicht zu den Lösungen.
+  c.result = 'ok'; c.why = { kind:'slip', typed:c.slipPair[0], want:c.slipPair[1] }; c.slipped = true;
   // Das Thema der Aufgabe bekommt die Antwort, nicht das der fehlenden Anpassung (Umbauen)
   delete c.partTrap;
   slipCount('slip'); keepCombo(r, ex, c); next();
+}
+// „Hinweis gebraucht“: Nach dem Zögern richtig, aber erst durch den Hinweis. Dann fast richtig (bleibt auf dem Bildschirm).
+function hesitHelped(){
+  const c = S.run && S.run.cur;
+  if (!c || c.state !== 'done' || c.result !== 'ok' || !c.why || c.why.kind !== 'hesit') return;
+  c.result = 'near'; slipCount('help'); render();
 }
 // Serie: Galt die Antwort zuerst als falsch und dann doch (Meine ist auch richtig, Vertippt), läuft sie weiter
 function keepCombo(r, ex, c){

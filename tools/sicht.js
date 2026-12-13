@@ -199,6 +199,9 @@ const SCENES = [
   ['uebersetzung-ein-wort', runDB('es', 'free', 'Sería mejor ir mañana.'), [click('[data-a=daily]'), answer('Sería mejor volver mañana')]],
   // 24.155.0: Autokorrektur-Verdacht (erst zögern, Wort antippen markiert es); ein anderes Wort außerhalb des geprüften Teils mit „Vertippt“
   ['uebersetzung-zoegern', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La corrupción del aeropuerto nuevo costó más de mil millones de euros'), click('[data-a=hesitsel]')]],
+  // 24.156.0: Wort, das das Wörterbuch nicht kennt (zögern ohne Bedeutung); nach dem Zögern geändert: richtig, mit „Hinweis gebraucht“
+  ['uebersetzung-zoegern-unbekannt', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La contratación del aeropuerto nuevo costó más de mil millones de euros')]],
+  ['uebersetzung-nach-hinweis', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La corrupción del aeropuerto nuevo costó más de mil millones de euros'), answer('La construcción del aeropuerto nuevo costó más de mil millones de euros')]],
   ['uebersetzung-vertippt', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La construcción del aeropuerto nuevo costó más de mil millones de dólares')]],
   // 24.129.0: andere Wendung an einer Stelle, Wortschatz statt Grammatik, ohne Zeile „Thema“
   ['uebersetzung-wendung', runDB('es', 'free', 'Si necesitas el coche, te lo dejo sin problema.'), [click('[data-a=daily]'), answer('Si necesitas el coche, te lo dejo por las buenas')]],

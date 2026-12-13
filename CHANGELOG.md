@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.156.0
+**Autokorrektur: Die App zögert auch bei Wörtern, die ihr Wörterbuch nicht kennt, und deine Selbstauskunft gilt.**
+- **Unbekannte Wörter:** Das Wörterbuch hat je Sprache rund 4700 Einträge; contratación, tröttnar oder hänger fehlen. Auch bei solchen Wörtern zögert die App jetzt, ohne Bedeutung („contratación“: so gemeint?). Die Regel ist dafür strenger: mindestens zwei Änderungen und kein gemeinsamer Wortanfang über die halbe Länge mit dem gemeinten Wort oder seiner Grundform. Ein Tippfehler im selben Wort (construccón) oder eine erfundene Form (pongó für puso) löst kein Zögern aus.
+- **Nach dem Zögern richtig** zählt als richtig, nicht mehr als fast richtig. Hat der Hinweis geholfen, macht „Hinweis gebraucht“ daraus fast richtig.
+- **„Vertippt“** gibt es jetzt überall, wo genau eine Stelle anders ist, auch bei einer Form desselben Wortes (die Autokorrektur setzt gern tenso statt tensa ein), im geprüften Teil und in Lücken. Es zählt als richtig, nicht mehr als fast richtig. Nur nach „So gemeint“ beim Zögern gibt es es für dieses Wort nicht.
+- Grund: Die Einschränkungen von 24.155.0 schützten vor Selbsttäuschung; du hast entschieden, dass deine Auskunft gilt (es geht ums Lernen). Die Zähler in `DB.used.slips` bleiben.
+- Tests angepasst und ergänzt (726). Doku: RESEARCH.md, CLAUDE.md, ARCHITECTURE.md, IDEEN.md, ZURUECKGESTELLT.md.
+
 ## 24.155.1
 **Umbauen, Antwort mit Pronomen: Ein falsches Pronomen zählt nicht mehr auch als falsche Stellung von „inte“.** Gefunden beim Durchsehen der Bildschirmfotos: „Nej, jag tar den inte“ (statt det) hieß „Noch nicht: Pronomen, Verneinung“, obwohl inte richtig stand. Die Stellung wird jetzt mit jedem der drei Pronomen geprüft, wie im Spanischen schon seit 24.154.0. Unit-Test ergänzt (jetzt 726).
 

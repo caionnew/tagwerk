@@ -470,7 +470,9 @@ const boldIn = (full, part) => { const i = part ? full.toLowerCase().indexOf(par
 // Zögern vor dem Prüfen (seit 24.155.0): das verdächtige Wort mit seiner Bedeutung; Antippen markiert es im Eingabefeld
 function hesitHtml(c, lang){
   const h = c.hesit;
-  return `<p class="expl hesit"><button type="button" class="link" data-a="hesitsel" lang="${lang}">„${esc(h.typed)}“</button>${h.mean ? ` heißt „${esc(h.mean)}“` : ' steht so im Wörterbuch'}. So gemeint?</p>`;
+  // Kennt das Wörterbuch das Wort nicht (seit 24.156.0), steht nur das Wort da
+  const w = `<button type="button" class="link" data-a="hesitsel" lang="${lang}">„${esc(h.typed)}“</button>`;
+  return `<p class="expl hesit">${h.mean ? `${w} heißt „${esc(h.mean)}“. So gemeint?` : `${w}: so gemeint?`}</p>`;
 }
 function feedbackHtml(r, ex, c){
   const lang = r.lang;
@@ -548,7 +550,9 @@ function feedbackHtml(r, ex, c){
   const keyVocab = c.result === 'bad' && c.keyOk && !c.refl && !c.form && vocabPairs;
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += vocabLine;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
-  else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig: richtig nach dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p>`;
+  // Nach dem Zögern richtig (seit 24.156.0): Ob der Hinweis geholfen hat, sagst du selbst
+  else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
+  else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? `Zählt als richtig, nur ein Tippfehler: <span lang="${lang}">„${esc(c.why.typed)}“</span> statt <span lang="${lang}">„${esc(c.why.want)}“</span>.` : near}</p>`;
   if (c.result === 'bad' && vocabLine && !keyVocab) out += vocabLine;
   if (c.result === 'bad') {

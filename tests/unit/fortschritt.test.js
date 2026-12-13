@@ -30,7 +30,10 @@ test('Themenblatt „Deine Zahlen“: Stand nennt Sätze, geübt und gefestigt (
     BANK.sv.filter(i => i.trap === 'inversion').slice(0, 3).forEach((i, k) => { DB.st[i.id] = { ok: 2, bad: 0, alts: [], s: 30, d: 5, ivl: k ? 5 : 30, last: t, due: addDays(t, 5), reps: 2 }; }); })()`);
   const n = run(`BANK.sv.filter(i => i.trap === 'inversion').length`);
   assert.ok(n > 3);
-  assert.match(text(run(`topicNumbersHtml('sv', 'inversion')`)), new RegExp(`Stand ${n} Sätze im Thema, 3 geübt, 1 gefestigt ?\\.`));
+  // Seit 24.140.0 als Balken mit Legende: gefestigt, im Aufbau, noch nicht geübt (zusammen alle Sätze des Themas)
+  const st = run(`topicNumbersHtml('sv', 'inversion')`);
+  assert.match(text(st), new RegExp(`Stand, ${n} Sätze 1 gefestigt 2 im Aufbau ${n - 3} noch nicht geübt`));
+  assert.match(st, new RegExp(`<div class="sbar" role="img" aria-label="1 gefestigt, 2 im Aufbau, ${n - 3} noch nicht geübt von ${n} Sätzen"><span class="sfill"><i class="s-m" style="width:${(100 / n).toFixed(1)}%"></i><i class="s-y" style="width:${(200 / n).toFixed(1)}%"></i></span></div>`));
   // Ohne Schätzungen führt die Themenliste zu Regel und Beispielen aller Themen; kein Raster mehr
   const list = run(`topicListHtml('sv')`);
   assert.match(text(list), /^Themen Regel und Beispiele: /);
@@ -166,18 +169,19 @@ test('Grammatik-Training zählt nur den Generator (ab 10 Aufgaben als Anteil), �
   assert.doesNotMatch(topic, /richtig/);
 });
 
-test('Heute, „Höchste Fehlerquoten“: die drei höchsten Schätzungen und jedes Thema klar über Schnitt, sobald das Modell rechnet', () => {
+test('Heute, „Höchste Fehlerquoten“: bis zu drei Themen über dem Schnitt und jedes klar darüber, sobald das Modell rechnet', () => {
   run(`(() => { DB = freshDB(); const t = today(); DB.st = {};
     BANK.es.filter(i => i.trap === 'serestar').slice(0, 5).forEach(i => { DB.st[i.id] = { ok: 1, bad: 0, alts: [], s: 2, d: 5, ivl: 2, last: t, due: addDays(t, 2), reps: 1 }; }); })()`);
   assert.equal(run(`weakHtml('es')`), '');
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[40, 16], 'p:prep':[24, 10], 'p:perfecto':[20, 9], 'p:porpara':[30, 1], 'p:serestar':[30, 1], 'p:pasado':[30, 2], 'p:genus':[20, 9], 'p:subjuntivo':[2, 2], 't:gap':[196, 50] } } };`);
   const M = run(`topicModel('es')`), ids = run(`weakTopics('es').map(x => x.id)`), clear = run(`[...clearSet('es')]`);
-  // Drei höchste Schätzungen in der Reihenfolge des Modells; unter 3 Aufgaben nicht. Genus ist seit 24.109.0 ein Thema mit Themenblatt.
+  // Höchste Schätzungen über dem Schnitt in der Reihenfolge des Modells; unter 3 Aufgaben nicht. Genus ist seit 24.109.0 ein Thema mit Themenblatt.
   // Seit 24.139.0 dazu Konditional: 16 von 40 falsch sind klar über dem Schnitt, die Schätzung (39 %) liegt aber unter der von
   // Verben mit Präposition (10 von 24, 40 %, noch nicht klar). Nach der Schätzung allein stand es auf Platz 4 und fehlte.
   const est = M.topics.filter(x => x.id !== 'subjuntivo' && x.n >= 3);
   assert.deepEqual(ids.slice(0, 3), est.slice(0, 3).map(x => x.id));
-  assert.deepEqual(ids, est.filter((x, i) => i < 3 || clear.includes(x.id)).map(x => x.id));
+  const above = est.filter(x => x.mean > M.mu);
+  assert.deepEqual(ids, est.filter(x => clear.includes(x.id) || above.indexOf(x) > -1 && above.indexOf(x) < 3).map(x => x.id));
   assert.deepEqual(ids, ['perfecto', 'genus', 'prep', 'condicional']);
   assert.ok(clear.includes('condicional') && !clear.includes('prep'), JSON.stringify(M.topics.map(x => [x.id, x.pAbove])));
   const html = run(`weakHtml('es')`);
@@ -203,13 +207,20 @@ test('Heute, „Höchste Fehlerquoten“: die drei höchsten Schätzungen und je
   run(`DB.clear = {}; DB.tlog[today()].es = { 'p:prep':[24, 10], 'p:perfecto':[20, 9], 'p:genus':[20, 9], 'p:pasado':[30, 2] };`);
   const one = run(`weakHtml('es')`).split('class="row mrest"')[1].split('</button>')[0];
   assert.match(text('<x' + one), new RegExp(`^1 weiteres Thema ${pc(run(`topicModel('es').topics.find(x => x.id === 'pasado').mean`))}$`));
-  // Auch wenig Fehler (unter 8) oder alle gleich: die Liste steht trotzdem, ohne Markierung
+  // Seit 24.140.0 nur Themen über dem Schnitt: Liegen alle gleich, gibt es keine „höchsten“; alle stehen in der Punktzeile
   run(`DB.clear = {}; DB.tlog = { [today()]: { es: { 'p:condicional':[30, 3], 'p:prep':[30, 3], 'p:perfecto':[30, 3], 'p:porpara':[30, 3], 't:gap':[120, 7] } } };`);
-  assert.equal(run(`weakTopics('es').length`), 3);
-  assert.doesNotMatch(run(`weakHtml('es')`), /mpct cl|klar über/);
-  // Nur die Themen in Zeilen, keine übrigen: keine Zeile dafür
+  assert.deepEqual(run(`weakTopics('es')`), []);
+  const eq = run(`weakHtml('es')`);
+  assert.match(eq, /^<h2 class="grp">Fehlerquoten<\/h2>/);
+  assert.match(eq, /<button type="button" class="row mrest" data-a="toerr" aria-label="4 Themen: geschätzt \d+\u00a0% falsch\. Alle Themen im Fortschritt">/, 'eine Zahl statt Spanne, alle gleich');
+  assert.equal((eq.match(/class="mpt"/g) || []).length, 4);
+  assert.doesNotMatch(eq, /mpct cl|klar über|class="row mrowh"/);
+  // Eins darüber, zwei darunter: eine Zeile, die beiden anderen als Punkte (bis 24.139 standen alle drei als „höchste“ da)
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[30, 9], 'p:prep':[30, 3], 'p:perfecto':[30, 3] } } };`);
-  assert.doesNotMatch(run(`weakHtml('es')`), /mrest|toerr/);
+  assert.deepEqual(run(`weakTopics('es').map(x => x.id)`), ['condicional']);
+  const one2 = run(`weakHtml('es')`);
+  assert.match(one2, /^<h2 class="grp">Höchste Fehlerquoten<\/h2>/);
+  assert.match(text('<x' + one2.split('class="row mrest"')[1].split('</button>')[0]), /^2 weitere Themen /);
   // Rechnet das Modell nicht (weniger als 3 Themen mit Daten), bleibt die Liste weg
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[30, 9], 'p:prep':[30, 3] } } };`);
   assert.deepEqual(run(`weakTopics('es')`), []);
@@ -321,20 +332,20 @@ test('Pfeile: die vier Wochen bis Sonntag gegen die vier davor, Stufen nach Sich
   assert.match(html, /aria-label="Adjektivendungen[^"]*, besser mit über 99\u00a0% Wahrscheinlichkeit"/);
   // Jede Zeile mit Pfeil sagt es auch zum Vorlesen; welche das sind, hängt vom Wochentag ab (Zeiträume bis Sonntag)
   for (const [id, c] of Object.entries(C.topics)) if (c.lvl) assert.match(html, new RegExp(`data-t="${id}"[^>]*aria-label="[^"]*, (besser|schlechter) mit [^"]+ Wahrscheinlichkeit"`), id);
-  // „Deine Zahlen“ nennt dieselben Zahlen
-  const z = text(run(`topicNumbersHtml('sv', 'species')`));
-  assert.match(z, new RegExp(`Vier Wochen bis \\d+\\. \\S+( \\d{4})?: \\d+\u00a0% \\(${sp.A.k} von 84\\) falsch, die vier davor \\d+\u00a0% \\(${sp.B.k} von 84\\): besser mit ${run(`probPct(${sp.p})`)} Wahrscheinlichkeit ?\\.`));
-  assert.match(text(run(`topicNumbersHtml('sv', 'tempus')`)), /\(0 von 28\): besser und schlechter gleich wahrscheinlich, kein Pfeil\./);
+  // „Deine Zahlen“ nennt dieselben Zahlen, seit 24.140.0 als zwei Zeilen (erst die vier Wochen davor, dann die letzten vier) und das Urteil
+  const z = text(run(`topicNumbersHtml('sv', 'species')`)), dm = d => run(`fmtDM('${d}')`);
+  assert.match(z, new RegExp(`Veränderung ${dm(C.bFrom)} bis ${dm(run(`addDays('${C.aFrom}', -1)`))} ${sp.B.k} von 84 falsch · \\d+\u00a0% ${dm(C.aFrom)} bis ${dm(run(`addDays('${C.mon}', -1)`))} ${sp.A.k} von 84 falsch · \\d+\u00a0% besser mit ${run(`probPct(${sp.p})`)} Wahrscheinlichkeit ?\\.`));
+  assert.match(text(run(`topicNumbersHtml('sv', 'tempus')`)), /0 von 28 falsch · 0\u00a0% Besser und schlechter gleich wahrscheinlich, kein Pfeil\./);
   // Unter acht Wochen: kein Pfeil, kein Abschnitt „Veränderung“, keine Ankündigung
   run(`Object.keys(DB.tlog).filter(d => d < addDays(today(), -40)).forEach(d => delete DB.tlog[d])`);
   const C2 = run(`topicChange('sv')`);
   assert.ok(!C2.ready);
   assert.equal(C2.from, run(`(() => { const f = Object.keys(DB.tlog).sort()[0], d = addDays(f, 56); return mondayOf(d) === d ? d : addDays(mondayOf(d), 7); })()`));
   const z2 = text(run(`topicNumbersHtml('sv', 'species')`));
-  assert.doesNotMatch(z2, /Veränderung|vergleicht|Ab \d+\./); assert.match(z2, /In den letzten 30 Tagen \d+ von \d+ Aufgaben falsch\./);
+  assert.doesNotMatch(z2, /Veränderung|vergleicht|Ab \d+\./); assert.match(z2, /Letzte 30 Tage \d+ von \d+ falsch/);
 });
 
-test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Verlauf über 12 Wochen, Etappen, nicht gewusste Sätze', () => {
+test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Zahlen als Tabelle, Verlauf seit Beginn zum Antippen, Etappen, nicht gewusste Sätze', () => {
   run(`(() => { DB = freshDB(); DB.st = {}; DB.clear = {}; S.lang = 'sv'; S.view = 'progress'; const t = today(); DB.tlog = {};
     for (let k = 30; k >= 0; k--) DB.tlog[addDays(t, -k)] = { sv: { 'p:inversion':[4, k % 3 ? 0 : 1], 'p:bisats':[3, 1], 'p:tempus':[3, 0] } };
     const it = BANK.sv.filter(i => i.trap === 'inversion'); DB.st[it[0].id] = { ok:1, bad:2, lapses:2, alts:[], s:2, d:5, ivl:1, last:t, due:t, reps:3 };
@@ -342,20 +353,35 @@ test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Verlauf 
   run(`openTopic('sv', 'inversion')`);
   let h = run('topicSheetHtml(S.pop)');
   assert.match(h, /aria-checked="true" data-a="toptab" data-t="rule">Regel/);
-  assert.match(h, /Beispiele/); assert.doesNotMatch(h, /Verlauf, 12 Wochen/);
+  assert.match(h, /Beispiele/); assert.doesNotMatch(h, /Verlauf seit|class="pcsvg/);
   run(`openTopic('sv', 'inversion', 'num')`);
   h = run('topicSheetHtml(S.pop)');
   assert.match(h, /aria-checked="true" data-a="toptab" data-t="num">Deine Zahlen/);
   assert.doesNotMatch(h, /Typischer Fehler/);
-  assert.match(text(h), /Verlauf, 12 Wochen/);
-  assert.match(h, /<svg viewBox="0 0 320 140" class="dsvg" role="img"/);
-  // Punkte = Wochen mit Aufgaben; Linie = Schätzung je Woche
-  const H = run(`topicHistory('sv', 'inversion')`);
-  assert.equal(H.length, 12); assert.equal(H[11].end, run('today()'));
-  assert.equal((h.match(/class="craw"/g) || []).length, H.filter(w => w.n).length);
-  assert.equal(H.reduce((a, w) => a + w.n, 0), 124);
+  // Zahlen zur Schätzung als Tabelle; „seit“ nur, weil es mehr ist als die letzten 30 Tage (31 Tage Protokoll)
+  const M = run(`topicModel('sv')`), x = M.topics.find(y => y.id === 'inversion'), pc = v => run(`pct(${v})`), first = run(`addDays(today(), -30)`);
+  assert.match(text(h), new RegExp(`\\d+\u00a0% geschätzt falsch .*95-%-Bereich ${Math.round(x.lo * 100)}–${pc(x.hi)} Dein Schnitt ${pc(M.mu)} Wahrscheinlichkeit darüber ${run(`probPct(${x.pAbove})`)} Letzte 30 Tage 10 von 120 falsch Seit ${run(`fmtDM('${first}')`)} 11 von 124 falsch`));
+  // Verlauf seit dem ersten Tag des Themas (bis 24.139: zwölf Wochen fest, auch wenn das Thema erst vier alt war); beim Öffnen einmal eingeblendet
+  assert.match(text(h), new RegExp(`Verlauf seit ${run(`fmtDM('${first}')`)}`));
+  assert.match(h, /<svg viewBox="0 0 340 176" class="pcsvg enter" id="tpsvg" tabindex="0" role="img"/);
+  assert.match(h, /<div class="sbar enter"/);
+  assert.doesNotMatch(run('topicSheetHtml(S.pop)'), /class="pcsvg enter"|sbar enter/, 'nur beim ersten Zeichnen');
+  const R = run(`topicTrend('sv', 'inversion')`), D = JSON.parse(h.match(/data-pc="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+  assert.equal(R.step, 2, '31 Tage: alle zwei Tage');
+  assert.equal(R.pts[R.pts.length - 1].ds, run('today()'));
+  assert.equal(R.pts.reduce((a, p) => a + p.n, 0), 124, 'jede Aufgabe in genau einem Abschnitt');
+  assert.equal(R.pts.reduce((a, p) => a + p.k, 0), 11);
+  assert.equal(D.x.length, R.pts.length);
+  assert.equal(D.v[0][D.v[0].length - 1], pc(x.mean), 'letzte Stelle = Schätzung oben');
+  assert.equal(D.v[3][D.v[3].length - 1], `${R.pts[R.pts.length - 1].k} von ${R.pts[R.pts.length - 1].n}`);
+  assert.match(D.d[D.d.length - 1], / bis heute$/);
+  // Achse mit Einheit an jeder Zahl (bis 24.139: „50 %“, „25“, „0“), keine rohen Quoten als Punkte mehr
+  const yl = [...h.matchAll(/class="yl">([^<]+)</g)].map(m => m[1]);
+  assert.ok(yl.length >= 3 && yl.every(v => /^\d+\u00a0%$/.test(v)), yl.join(' | '));
+  assert.doesNotMatch(h, /Woche, Größe nach Anzahl|class="craw"|Verlauf, 12 Wochen/);
   assert.match(text(h), /Etappen \d+\. \S+( \d{4})? Fehler halbiert: 25\u00a0% → 10\u00a0%/);
-  assert.match(text(h), /Bei Wiederholungen nicht gewusst .* · 2×/);
+  assert.match(text(h), /Bei Wiederholungen nicht gewusst \S.* 2× \S/);
+  assert.match(h, /<span class="exc" aria-label="2-mal nicht gewusst">2×<\/span>/);
   // Umschalten bleibt im Blatt
   run(`S.pop.tab = 'rule'`);
   assert.match(run('topicSheetHtml(S.pop)'), /Typischer Fehler|Beispiele/);

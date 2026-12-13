@@ -56,6 +56,22 @@ function longDB(lang){
   }
   return db;
 }
+// Zweieinhalb Jahre Nutzung (24.140.0, Verlauf im Themenblatt über Jahre): richDB, davor Tage bis 120 zurück im Fehlerprotokoll und
+// Wochensummen bis 130 Wochen zurück. Inversion wird langsam besser (45 → 20 %), Nebensätze bleiben bei 30 %, Tempus bei 5 %.
+function yearsDB(lang){
+  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
+  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const rate = (id, k) => ({ inversion:0.2 + 0.25 * Math.min(1, k / 900), bisats:0.3, tempus:0.05, species:0.35 })[id];
+  for (let k = 119; k > 40; k--) { if (k % 5 === 0) continue; const L = {}; ['inversion', 'bisats', 'tempus', 'species'].forEach((id, j) => { const n = 2 + (j % 2); L['p:' + id] = [n, Math.round(n * rate(id, k) + ((k + j) % 3 === 0 ? 0.4 : -0.2))]; }); db.tlog[ds(k)] = { [lang]:L }; }
+  db.tweek = {};
+  for (let w = 130; w >= 18; w--) {
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 7 * w), mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+    const key = `${mon.getFullYear()}-${pad(mon.getMonth() + 1)}-${pad(mon.getDate())}`, L = {};
+    ['inversion', 'bisats', 'tempus', 'species'].forEach((id, j) => { const n = 8 + 4 * (j % 2) + (w % 4); L['p:' + id] = [n, Math.round(n * rate(id, 7 * w) + ((w + j) % 3 - 1) * 0.6)]; });
+    db.tweek[key] = { [lang]:L };
+  }
+  return db;
+}
 // Heute mit einem Thema klar über Schnitt auf Platz 4 (24.139.0): Inversion mit vielen Aufgaben (gut 40 % falsch, klar darüber),
 // darüber Modalverben und Pluralformen aus nur vier Aufgaben der letzten Tage, Pluralformen noch nicht klar. Nur Schwedisch.
 function klar4DB(){
@@ -165,4 +181,4 @@ const test = base.test.extend({
     base.expect(errors, 'JavaScript-Fehler auf der Seite').toEqual([]);
   }
 });
-module.exports = { verlaufDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+module.exports = { verlaufDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

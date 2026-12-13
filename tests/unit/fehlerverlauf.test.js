@@ -114,3 +114,32 @@ test('Rundenende: „x von y auf Anhieb richtig“ zählt nur erste Versuche; de
   assert.deepEqual([h.ok, h.bad], [1, 1]);
   assert.match(h.lead, /1 von 2 auf Anhieb richtig\./);
 });
+
+// 24.140.0: Verlauf je Thema über die ganze Zeit, auch über Jahre (Wochensummen), mit den Aufgaben je Abschnitt
+test('Verlauf über Jahre: Stützstellen bis zum Quartal, höchstens 20; je Thema ab dem ersten Tag, jede Aufgabe in genau einem Abschnitt', () => {
+  setup(900);
+  assert.equal(run(`errHistory('sv').step`), 56, '900 Tage: alle acht Wochen');
+  setup(1500);
+  assert.equal(run(`errHistory('sv').step`), 91, 'vier Jahre: jedes Quartal');
+  assert.ok(run(`errHistory('sv').pts.length`) <= 20);
+  // Wochensummen nach 120 Tagen: der Verlauf je Thema behält alle Aufgaben, der erste Tag ist der Montag der ersten Woche
+  setup(400);
+  const sum = id => run(`(() => { let n = 0, k = 0; Object.values(DB.tlog).forEach(d => { const v = d.sv['p:${id}']; if (v) { n += v[0]; k += v[1]; } }); return [n, k]; })()`);
+  const all = sum('species');
+  app.run('pruneTlog()');
+  const T = run(`topicTotals('sv', 'species')`);
+  assert.deepEqual([T.n, T.k], all, 'nichts geht verloren');
+  assert.equal(T.first, run(`mondayOf(addDays(today(), -400))`));
+  const R = run(`topicTrend('sv', 'species')`);
+  assert.equal(R.step, 28);
+  assert.deepEqual([R.pts.reduce((a, p) => a + p.n, 0), R.pts.reduce((a, p) => a + p.k, 0)], all, 'jede Aufgabe in genau einem Abschnitt');
+  // Letzte Stelle = Schätzung von heute; jede Stelle mit Schätzung liegt in ihrem 50-%-Bereich
+  const M = run(`topicModel('sv')`), x = M.topics.find(y => y.id === 'species'), z = R.pts[R.pts.length - 1];
+  assert.ok(Math.abs(z.mean - x.mean) < 1e-12 && Math.abs(z.mu - M.mu) < 1e-12);
+  for (const p of R.pts.filter(q => q.mean != null)) assert.ok(p.lo50 <= p.mean && p.mean <= p.hi50, p.ds);
+  assert.ok(R.pts[1].mean > z.mean + 0.05, 'die Quote sinkt auch im Thema');
+  // Im Themenblatt: „seit“ mit Monat, wenn nur noch Wochensummen da sind
+  run(`S.view = 'progress'; S.lang = 'sv'; openTopic('sv', 'species', 'num')`);
+  const h = text(run('topicSheetHtml(S.pop)')), mon = run(`(() => { const x = dateOf(mondayOf(addDays(today(), -400))); return MONTHS_FULL[x.getMonth()] + ' ' + x.getFullYear(); })()`);
+  assert.match(h, new RegExp(`Seit ${mon} \\d+ von \\d+ falsch .*Verlauf seit ${mon}`));
+});

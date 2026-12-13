@@ -177,11 +177,15 @@ function muBand(list, m){
   const q = p => { let c = 0; for (let i = 0; i < G; i++) { c += ws[i] / tot; if (c >= p) return xs[i]; } return xs[G - 1]; };
   return [q(0.25), q(0.75)];
 }
-// Stützstellen rückwärts ab heute im Abstand von 1, 2, 3, 7, 14 oder 28 Tagen, höchstens 20: Kurze Verläufe zeigen jeden Tag,
-// lange jede Woche oder alle vier Wochen. Vergangene Stellen ändern sich nicht mehr (das Protokoll wächst nur nach vorn) und bleiben
-// in der Sitzung gemerkt, neu gerechnet wird nur heute; eine Stelle kostet im Browser etwa 15 ms.
-const errMemo = {};
-function errHistory(lang){
+// Stützstellen rückwärts ab heute im Abstand von 1, 2, 3, 7, 14, 28, 56 oder 91 Tagen, höchstens 20: Kurze Verläufe zeigen jeden
+// Tag, lange jede Woche, nach Jahren jedes Quartal (56 und 91 seit 24.140.0; vorher blieb es bei 28, nach drei Jahren 39 Stellen).
+// Vergangene Stellen ändern sich nicht mehr (das Protokoll wächst nur nach vorn) und bleiben in der Sitzung gemerkt, neu gerechnet
+// wird nur heute; eine Stelle kostet im Browser etwa 5 ms, mit dem Bereich des Schnitts (muBand) etwa 15 ms.
+// from: erste Stelle nicht vor diesem Tag (Verlauf eines Themas ab seinem ersten Tag); was davor liegt, zählt im Modell trotzdem mit.
+// Je Stelle: μ, m, Bereich von μ (nur mit band), gewichtete Aufgaben und Fehler je Thema (tp) und die rohen Zahlen je Thema im
+// Abschnitt seit der Stelle davor (raw, bei der ersten Stelle die Schrittweite zurück), from = erster Tag des Abschnitts.
+const errMemo = {}, HIST_STEPS = [1, 2, 3, 7, 14, 28, 56, 91];
+function rateHistory(lang, from, band){
   const t = today(), ent = [];
   Object.keys(DB.tweek || {}).forEach(mon => { const L = DB.tweek[mon][lang]; if (L) ent.push({ d:addDays(mon, 3), L }); });
   Object.keys(DB.tlog || {}).forEach(d => { const L = DB.tlog[d] && DB.tlog[d][lang]; if (L && d <= t) ent.push({ d, L }); });
@@ -189,26 +193,60 @@ function errHistory(lang){
   const keys = e => Object.keys(e.L).filter(k => k.startsWith('p:') && Array.isArray(e.L[k]));
   const first = ent.find(e => keys(e).length);
   if (!first) return { step:1, pts:[] };
-  const span = dayDiff(t, first.d), step = [1, 2, 3, 7, 14, 28].find(s => span / s <= 20) || 28;
+  const start = from && from > first.d ? from : first.d;
+  const span = Math.max(0, dayDiff(t, start)), step = HIST_STEPS.find(s => span / s <= 20) || HIST_STEPS[HIST_STEPS.length - 1];
   const ends = []; for (let k = 0; k * step <= span; k++) ends.unshift(addDays(t, -k * step));
   const acc = {}, pts = [];
   let ref = null, ei = 0, cn = 0, ck = 0;
-  ends.forEach(end => {
+  ends.forEach((end, j) => {
+    const lo = j ? ends[j - 1] : addDays(end, -step), raw = {};
     if (ref) { const f = Math.pow(2, -dayDiff(end, ref) / MODEL.H); Object.values(acc).forEach(x => { x.n *= f; x.k *= f; }); }
     ref = end;
     while (ei < ent.length && ent[ei].d <= end) {
-      const e = ent[ei], w = Math.pow(2, -dayDiff(end, e.d) / MODEL.H);
-      keys(e).forEach(key => { const x = acc[key] = acc[key] || { id:key.slice(2), n:0, k:0 }; x.n += w * e.L[key][0]; x.k += w * e.L[key][1]; cn += e.L[key][0]; ck += e.L[key][1]; });
+      const e = ent[ei], w = Math.pow(2, -dayDiff(end, e.d) / MODEL.H), inside = e.d > lo;
+      keys(e).forEach(key => {
+        const id = key.slice(2), v = e.L[key], x = acc[key] = acc[key] || { id, n:0, k:0 };
+        x.n += w * v[0]; x.k += w * v[1]; cn += v[0]; ck += v[1];
+        if (inside) { const r = raw[id] = raw[id] || [0, 0]; r[0] += v[0]; r[1] += v[1]; }
+      });
       ei++;
     }
     const mk = `${lang}|${end}|${cn}|${ck}`;
-    if (!errMemo[mk]) {
-      const list = Object.values(acc), F = fitPrior(list), band = F.fitted ? muBand(list, F.m) : null;
-      errMemo[mk] = { mu:F.fitted ? F.mu : null, lo:band ? band[0] : null, hi:band ? band[1] : null };
+    let z = errMemo[mk];
+    if (!z) {
+      const list = Object.values(acc), F = fitPrior(list), tp = {};
+      list.forEach(x => { tp[x.id] = [x.n, x.k]; });
+      z = errMemo[mk] = { mu:F.fitted ? F.mu : null, m:F.fitted ? F.m : null, tp, list:list.map(x => ({ n:x.n, k:x.k })) };
     }
-    pts.push(Object.assign({ end }, errMemo[mk]));
+    if (band && z.lo === undefined) { const b = z.mu != null ? muBand(z.list, z.m) : null; z.lo = b ? b[0] : null; z.hi = b ? b[1] : null; }
+    pts.push(Object.assign({ end, from:addDays(lo, 1), raw }, z));
   });
   return { step, pts };
+}
+// Dein Schnitt über alle Themen (Themenliste im Sprach-Tab), mit 50-%-Bereich
+const errHistory = lang => rateHistory(lang, null, true);
+// Aufgaben und Fehler eines Themas seit dem ersten Tag (Wochensummen und Fehlerprotokoll); first: erster Tag mit Aufgaben, bei
+// Wochensummen deren Montag
+function topicTotals(lang, id){
+  const key = 'p:' + id, t = today(); let n = 0, k = 0, first = null;
+  const add = (d, v) => { if (!Array.isArray(v) || !v[0]) return; n += v[0]; k += v[1]; if (!first || d < first) first = d; };
+  Object.keys(DB.tweek || {}).forEach(mon => add(mon, DB.tweek[mon][lang] && DB.tweek[mon][lang][key]));
+  Object.keys(DB.tlog || {}).forEach(d => { if (d <= t) add(d, DB.tlog[d] && DB.tlog[d][lang] && DB.tlog[d][lang][key]); });
+  return { n, k, first };
+}
+// Verlauf eines Themas über die ganze Zeit (seit 24.140.0; bis 24.139 zwölf Wochen, auch wenn das Thema erst seit zwei geübt wurde):
+// dieselben Stützstellen wie beim Schnitt, ab dem ersten Tag des Themas. Je Stelle die Schätzung mit 50-%-Bereich aus μ und m
+// dieser Stelle, der Schnitt und die Aufgaben im Abschnitt davor. Die letzte Stelle ist genau die Schätzung von heute (topicModel).
+function topicTrend(lang, id){
+  const T = topicTotals(lang, id); if (!T.first) return null;
+  const H = rateHistory(lang, T.first), M = topicModel(lang), now = M.fitted ? M.topics.find(x => x.id === id && x.n >= MODEL.MIN_N) : null;
+  const pts = H.pts.map((p, i) => {
+    const x = p.tp && p.tp[id], r = p.raw[id] || [0, 0], o = { ds:p.end, from:p.from, mu:p.mu, mean:null, lo50:null, hi50:null, n:r[0], k:r[1] };
+    if (i === H.pts.length - 1) return Object.assign(o, M.fitted ? { mu:M.mu } : {}, now ? { mean:now.mean, lo50:now.lo50, hi50:now.hi50 } : {});
+    if (p.mu != null && x && x[0] >= MODEL.MIN_N) { const a = p.mu * p.m + x[1], b = (1 - p.mu) * p.m + x[0] - x[1]; Object.assign(o, { mean:a / (a + b), lo50:betaQ(0.25, a, b), hi50:betaQ(0.75, a, b) }); }
+    return o;
+  });
+  return { step:H.step, pts, totals:T };
 }
 function typeModel(lang){ return rateModel(lang, 't'); }
 // Thompson-Sampling: je Thema ein θ aus der Posterior (ohne Daten: aus der Vorverteilung), absteigend sortiert.
@@ -273,15 +311,4 @@ function topicChange(lang){
   const v = { ready:!!first && first <= bFrom, from, mon, aFrom, bFrom, topics };
   changeCache[lang] = { sig, v };
   return v;
-}
-// Verlauf eines Themas über 12 Wochen: je Woche die Schätzung am Sonntag (diese Woche: heute) und die rohe Wochenquote
-function topicHistory(lang, id){
-  const t = today(), mon = mondayOf(t), out = [];
-  for (let w = 11; w >= 0; w--) {
-    const from = addDays(mon, -7 * w), end = w ? addDays(from, 6) : t, M = rateModel(lang, 'p', w ? end : null), x = M.fitted ? M.topics.find(y => y.id === id) : null;
-    let n = 0, k = 0;
-    for (let d = from; d <= end; d = addDays(d, 1)) { const v = DB.tlog && DB.tlog[d] && DB.tlog[d][lang] && DB.tlog[d][lang]['p:' + id]; if (Array.isArray(v)) { n += v[0]; k += v[1]; } }
-    out.push({ from, end, mu:M.mu, fitted:M.fitted, mean:x && x.n >= MODEL.MIN_N ? x.mean : null, lo50:x ? x.lo50 : null, hi50:x ? x.hi50 : null, n, k });
-  }
-  return out;
 }

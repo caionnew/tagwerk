@@ -14,11 +14,11 @@ test('Verhältnisse: „20 von 22“ heute, „6 von 48“ im Themenblatt, kein 
   setDB(d);
   const h = run(`todayHtml('sv')`);
   assert.match(text(h), /20 von 22 Wiederholungen gewusst/);
-  // Acht Wochen Protokoll: „Deine Zahlen“ nennt beide Zeiträume als „k von n“
+  // Acht Wochen Protokoll: „Deine Zahlen“ nennt beide Zeiträume als „k von n falsch“, dahinter die Quote (seit 24.140.0 als Tabelle)
   for (let k = 70; k >= 0; k--) d.tlog[ds(k)] = { sv:{ 'p:inversion':[4, k % 5 ? 0 : 2], 'p:tempus':[3, k % 3 ? 0 : 1], 'p:bisats':[3, 1], 't:gap':[10, 2] } };
   setDB(d);
   const z = text(run(`topicNumbersHtml('sv', 'inversion')`));
-  assert.match(z, /Vier Wochen bis .*: \d+ % \(\d+ von \d+\) falsch, die vier davor \d+ % \(\d+ von \d+\)/);
+  assert.match(z, /Veränderung \d+\. \S+ bis \d+\. \S+ \d+ von \d+ falsch · \d+ % \d+\. \S+ bis \d+\. \S+ \d+ von \d+ falsch · \d+ %/);
   assert.doesNotMatch(text(h) + z + text(run(`errorWaysHtml('sv')`)), /\d\/\d/);
 });
 

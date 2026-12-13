@@ -198,15 +198,22 @@ function topicRows(lang){
 }
 const rowText = r => `<span class="txt"><span class="rt">${esc(keepHyph(r.label))}</span><span class="rd">${r.est ? `geschätzt ${pctPill(r.mean, r.clear)} falsch${r.base ? ' · ' : ''}` : ''}${esc(r.base)}</span></span>`;
 const barRow = r => rowText(r) + (r.gen ? '' : `<span class="bar" aria-hidden="true"><span style="width:${Math.max(3, r.pct)}%"></span></span>`);
-// Heute, „Höchste Fehlerquoten“: die drei höchsten Schätzungen unter den übbaren Themen (topRates, part_model.js), immer, sobald
-// das Modell rechnet, auch wenn alle Themen gleich liegen. „Klar über Schnitt“ (Hysterese) ist rot hinterlegt. Antippen öffnet
+// Heute, „Höchste Fehlerquoten“: die höchsten Schätzungen unter den übbaren Themen (topRates, part_model.js), sobald das Modell
+// rechnet (bis 24.139 immer drei, auch wenn alle Themen gleich lagen; seit 24.140.0 nur über dem Schnitt, siehe weakSplit). „Klar über Schnitt“ (Hysterese) ist rot hinterlegt. Antippen öffnet
 // das Themenblatt auf „Regel“, von dort „10 Aufgaben üben“ (bis 24.88 ging es gleich in die Übung); Themen ohne Blatt zur Übung.
 // Bis 24.73 „Fehlerquellen“: nur Themen mit P ≥ 75 % und erst ab 8 Fehlern in 30 Tagen.
 // Seit 24.139.0 dazu jedes Thema „klar über Schnitt“, auch wenn es nach der Schätzung weiter unten steht: Danach handelt die App
 // („Als Nächstes“, Leiter), es darf hier nicht fehlen. Ein Thema mit vielen Aufgaben ist bei 39 % klar darüber, eins mit wenigen
 // bei 40 % noch nicht; nach der Schätzung allein stand das erste auf Platz 4 und war nicht zu sehen.
+// Seit 24.140.0 nur Themen über deinem Schnitt (Punkt rechts vom Strich): Bis dahin standen immer drei da, auch eins unter dem
+// Schnitt, und lagen alle gleich, waren die drei Zufall. Jetzt bis zu drei darüber und jedes klar darüber; liegt keins darüber,
+// stehen alle in der Punktzeile. Die Punktzeile zeigt den Rest ohnehin, eine kürzere Liste verdeckt nichts.
 // top: was in eigenen Zeilen steht; rest: die übrigen Themen mit Schätzung
-const weakSplit = lang => { const all = topRates(lang, Infinity), top = all.filter((x, i) => i < 3 || x.clear); return { top, rest:all.filter(x => !top.includes(x)) }; };
+const weakSplit = lang => {
+  const all = topRates(lang, Infinity), mu = topicModel(lang).mu, above = all.filter(x => x.mean > mu + 1e-6);
+  const top = all.filter(x => { const r = above.indexOf(x); return x.clear || (r > -1 && r < 3); });
+  return { top, rest:all.filter(x => !top.includes(x)) };
+};
 const weakTopics = lang => weakSplit(lang).top;
 // Darunter die übrigen Themen mit Schätzung in einer Zeile: je Thema ein kleiner Punkt auf derselben Skala wie die Zeilen darüber,
 // mit dem Schnitt. So steht das Ganze auf einen Blick da (liegen die oberen weit vorn oder dicht bei den anderen?); Antippen führt
@@ -215,15 +222,15 @@ const weakTopics = lang => weakSplit(lang).top;
 // Darunter die Achse wie in der Themenliste (24.139.0; Noten der Varianten in IDEEN.md).
 function weakHtml(lang){
   const { top:list, rest } = weakSplit(lang);
-  if (!list.length) return '';
-  const M = topicModel(lang), max = modelScale(list, M.mu);
+  if (!list.length && !rest.length) return '';
+  const M = topicModel(lang), max = modelScale(list.length ? list : rest, M.mu);
   const rows = list.map(x => `<${topicOpen(lang, x.id) || `button type="button" data-a="trapgo" data-t="${x.id}"`} class="row mrowh" aria-label="${esc(modelAria(x.label, x) + (x.clear ? ', klar über Schnitt' : ''))}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(x.label))}</span>`, modelRight(x))}${modelStripHtml(x, M.mu, max)}</span></button>`).join('');
-  return `<h2 class="grp">Höchste Fehlerquoten</h2><div class="rows">${rows}${rest.length ? restRowHtml(rest, M.mu, max) : ''}<div class="raxis">${modelAxisHtml(max)}</div><p class="legend inrows">${modelKeyHtml(M.mu, { clear:list.some(x => x.clear) })}</p></div>`;
+  return `<h2 class="grp">${list.length ? 'Höchste Fehlerquoten' : 'Fehlerquoten'}</h2><div class="rows">${rows}${rest.length ? restRowHtml(rest, M.mu, max, !list.length) : ''}<div class="raxis">${modelAxisHtml(max)}</div><p class="legend inrows">${modelKeyHtml(M.mu, { clear:list.some(x => x.clear) })}</p></div>`;
 }
-// Die übrigen Themen als eine Zeile: Anzahl, Spanne der Schätzungen, Punkte
-function restRowHtml(rest, mu, max){
+// Die übrigen Themen als eine Zeile: Anzahl, Spanne der Schätzungen, Punkte. all: keine Zeile darüber, die Zeile zeigt alle Themen
+function restRowHtml(rest, mu, max, all){
   const lo = Math.min(...rest.map(x => x.mean)), hi = Math.max(...rest.map(x => x.mean)), one = pct(lo) === pct(hi);
-  const label = rest.length === 1 ? '1 weiteres Thema' : `${rest.length} weitere Themen`;
+  const label = all ? plural(rest.length, 'Thema', 'Themen') : rest.length === 1 ? '1 weiteres Thema' : `${rest.length} weitere Themen`;
   const aria = `${label}: geschätzt ${one ? pct(hi) : `${pct(lo)} bis ${pct(hi)}`} falsch. Alle Themen im Fortschritt`;
   return `<button type="button" class="row mrest" data-a="toerr" aria-label="${esc(aria)}"><span class="txt">${mLine(`<span class="rt">${label}</span>`, `<span class="mval">${one ? pct(hi) : `${Math.round(lo * 100)}–${pct(hi)}`}</span>`)}${modelDotsHtml(rest, mu, max)}</span></button>`;
 }
@@ -1390,7 +1397,16 @@ function popupHtml(){
     <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button><span class="poplinks"><button type="button" class="link" data-a="popext">Bei ${P.lang === 'es' ? 'LEO' : 'dict.cc'}</button></span></div>
   </div>`;
 }
-function renderPopup(){ const el = document.getElementById('pop'); if (el) el.innerHTML = popupHtml(); document.body.classList.toggle('has-pop', !!S.pop); armBack(); }
+// Neu gezeichnet, ohne dass das Blatt wieder hereingleitet: Ein Reiterwechsel tauscht nur den Inhalt (bis 24.139 sprang das ganze
+// Blatt bei jedem Tipp auf „Regel“ oder „Deine Zahlen“ von unten herein). Diagramme darin lassen sich antippen.
+// Ein anderes Blatt (Begriff, Wort) gleitet weiter herein.
+let popKey = '';
+function renderPopup(){
+  const el = document.getElementById('pop'), key = S.pop ? `${S.pop.type}|${S.pop.trap || S.pop.k || S.pop.w || ''}` : '', same = !!(el && el.querySelector('.pop')) && key === popKey;
+  if (el) { el.innerHTML = popupHtml(); if (same) el.querySelectorAll('.pop, .popov').forEach(x => x.classList.add('stay')); }
+  popKey = key;
+  document.body.classList.toggle('has-pop', !!S.pop); armBack(); armVerlauf();
+}
 // Speicher: Balken bis zur Grenze von etwa 5 MB, Anteil anderer Seiten unter derselben Adresse, dauerhaft ja oder nein
 const fmtMB = n => (n >= 1024 * 1024 ? `${(n / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const storePct = () => Math.min(100, Math.round(storeUsed() / STORE.limit * 100));

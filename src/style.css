@@ -437,7 +437,10 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .pcx circle{ stroke:var(--surface); stroke-width:2; }
 .pcx .d-y{ fill:color-mix(in srgb, var(--accent) 55%, var(--surface)); } .pcx .d-m{ fill:var(--accent-ink); } .pcx .d-a{ fill:var(--ink); } .pcx .d-k{ fill:var(--muted); }
 @keyframes pcin{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0 0 0 0); } }
-.pcsvg.enter .pcd{ animation:pcin var(--dur-2) var(--ease); }
+/* Einblenden von links, sobald es ins Bild kommt (armReveal); im Themenblatt auch der Stand. Ein Reiterwechsel lässt das Blatt stehen */
+.pcsvg.enter .pcd, .sbar.enter .sfill{ animation:pcin var(--dur-2) var(--ease) both; animation-play-state:paused; }
+.pcsvg.enter.inview .pcd, .sbar.enter.inview .sfill{ animation-play-state:running; }
+.pop.stay, .popov.stay{ animation:none; }
 .pcvals{ display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:2px 12px; margin:2px 0 0; padding-top:10px; border-top:1px solid var(--line); }
 .pcdate{ grid-column:1 / -1; margin:0 0 4px; font-size:var(--fs-2); color:var(--muted); font-variant-numeric:tabular-nums; }
 .pcv{ min-width:0; display:flex; flex-direction:column; gap:2px; }
@@ -715,18 +718,38 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .dbig{ display:flex; align-items:baseline; gap:8px; margin:6px 0 0; font-size:var(--fs-4); color:var(--muted); }
 .dbig .mpct{ margin:0; font-size:var(--fs-8); color:var(--ink); }
 .dbig .mpct.cl{ margin:0; padding:0 8px; color:var(--bad); }
-.dsub{ margin:6px 0 0; font-size:var(--fs-3); color:var(--muted); line-height:1.45; }
 .dtxt{ margin:2px 0 6px; font-size:var(--fs-4); line-height:1.5; }
-.dsvg{ display:block; width:100%; height:auto; margin:4px 0 0; overflow:visible; }
-.dsvg .gl{ stroke:var(--line); stroke-width:1; }
-.dsvg text{ font-family:var(--sans); font-size:var(--fs-1); fill:var(--muted); }
-.dsvg .yl{ text-anchor:end; } .dsvg .xl{ text-anchor:middle; } .dsvg .xl.xe{ text-anchor:end; }
-.dsvg .cband{ fill:var(--bad); opacity:.18; } .dsvg .cline{ fill:none; stroke:var(--bad); stroke-width:2; stroke-linejoin:round; }
-.dsvg .cmu{ fill:none; stroke:var(--ink); stroke-opacity:.4; stroke-width:1.2; stroke-dasharray:3 3; }
-.dsvg .craw{ fill:var(--ink); opacity:.28; } .dsvg .cnow{ fill:var(--bad); stroke:var(--surface); stroke-width:2; }
-.mkey .dk-line{ display:inline-block; width:16px; height:2px; background:var(--bad); }
-.mkey .dk-raw{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ink); opacity:.3; }
-.mkey .dk-mu{ display:inline-block; width:16px; border-top:1.5px dashed color-mix(in srgb, var(--ink) 45%, transparent); }
+/* Zahlen zur Schätzung und Veränderung als kleine Tabelle: Begriff links, Zahl rechts, Ziffern untereinander (seit 24.140.0) */
+.dkvs{ margin:10px 0 2px; border-top:1px solid var(--line); }
+.dkv{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); font-size:var(--fs-4); }
+.dkv .dk{ color:var(--muted); min-width:0; }
+.dkv .dv{ flex:none; text-align:right; font-variant-numeric:tabular-nums; }
+.dkv .dv b{ font-weight:var(--fw-semibold); }
+.dverd{ margin:6px 0 2px; font-size:var(--fs-4); line-height:1.5; }
+/* Verlauf im Themenblatt: Rahmen wie im Sprach-Tab; Schnitt gestrichelt, Aufgaben je Abschnitt als Säulen, Fehler rot von unten */
+.tpchart .pcsvg{ margin-top:4px; }
+.tpchart .pcvals{ row-gap:8px; }
+.pcsvg .l-mu{ stroke:var(--ink); stroke-opacity:.45; stroke-width:1.2; stroke-dasharray:3 3; }
+.lk.l-mu{ border-top:1.5px dashed color-mix(in srgb, var(--ink) 45%, transparent); }
+.pcsvg .vb{ fill:var(--ink); opacity:.13; }
+.pcsvg .vk{ fill:var(--bad); opacity:.7; }
+.pcv .k-vol{ background:linear-gradient(to top, color-mix(in srgb, var(--bad) 75%, var(--surface)) 0 45%, color-mix(in srgb, var(--ink) 16%, var(--surface)) 45%); }
+/* Stand der Sätze im Thema: ein Balken in den Farben des Verlaufs „Sätze“, die Bahn steht für noch nicht geübte */
+.sbar{ height:10px; margin:6px 0 0; border-radius:var(--r-mark); overflow:hidden; background:var(--line); }
+.sfill{ display:flex; height:100%; }
+.sfill i{ display:block; height:100%; }
+.sfill .s-a, .skey .k-a{ background:var(--accent-ink); }
+.sfill .s-m, .skey .k-m{ background:color-mix(in srgb, var(--accent) 78%, var(--surface)); }
+.sfill .s-y, .skey .k-y{ background:color-mix(in srgb, var(--accent) 22%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.skey .k-o{ background:var(--line); }
+.legend.skey{ margin:6px 0 2px; line-height:1.6; }
+.skey .sq{ margin:0 5px 0 0; width:10px; height:10px; }
+.skey .nobr{ margin-right:10px; }
+.skey b{ color:var(--ink); font-weight:var(--fw-semibold); font-variant-numeric:tabular-nums; }
+/* Nicht gewusste Sätze: Zahl rechts neben dem Satz */
+.exl li.exn{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:12px; }
+.exn .exc{ grid-column:2; grid-row:1; align-self:baseline; font-size:var(--fs-4); font-weight:var(--fw-semibold); font-variant-numeric:tabular-nums; }
+.exn .exg{ grid-column:1; }
 .dlist{ list-style:none; margin:2px 0 6px; padding:0; font-size:var(--fs-4); }
 .dlist li{ padding:3px 0; } .dl-d{ display:inline-block; min-width:5.2em; color:var(--muted); font-variant-numeric:tabular-nums; }
 .errseg button{ padding:5px 9px; }

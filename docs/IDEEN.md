@@ -2,7 +2,7 @@
 
 Lohnende, noch nicht umgesetzte Ideen, mit Bewertung (A bis D) und den Gründen, dazu der Fahrplan für die nächsten Updates. Was umgesetzt ist, kommt hier heraus und steht im [Änderungsverlauf](../CHANGELOG.md). Themen für weitere Lesetexte stehen unten; Leitlinien und die Liste der geschriebenen Texte in [CONTENT.md](CONTENT.md#lesetexte-srcdatatextejs).
 
-Stand: 13. Dezember 2026 (nach 24.139.0, „Höchste Fehlerquoten“ auf Heute; Screenshots vom 12.12.; Analyse zur Fehlerquote vom 10.12.; Durchsicht vom 28.11.)
+Stand: 13. Dezember 2026 (nach 24.140.0, „Deine Zahlen“ und „Höchste Fehlerquoten“; Screenshots vom 12.12.; Analyse zur Fehlerquote vom 10.12.; Durchsicht vom 28.11.)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -94,7 +94,7 @@ So entsteht ein Paket:
 
 ### Danach
 
-1. **Neue Sätze beim ersten Mal richtig, je Thema und Monat (B+, Anzeige ab Januar):** „Konditional, neue B2-Sätze: November 14 von 20, Januar 26 von 30.“ Misst, ob die Grammatik bei Sätzen sitzt, die du noch nie gesehen hast; „gefestigt“ zählt dagegen das Gedächtnis für bekannte Sätze und wächst vor allem mit der Zeit. Gezählt wird seit 24.61.0 (`DB.first`, unsichtbar), immer in derselben Übungsform und getrennt nach Stufe. Anzeige gestalten, wenn zwei Monate Daten da sind, mit echtem Backup: nur gleiche Stufe im Vergleich (bei „Fortgeschritten“ B2), Anzahlen statt Prozent bei kleinen Mengen. Ersetzt die Wochenbilanz zum Schwerpunkt, die an wechselnden Übungsarten und Niveaus gescheitert wäre.
+1. **Neue Sätze beim ersten Mal richtig, je Thema und Monat (B+, Anzeige ab Januar, Ort: „Deine Zahlen“):** „Konditional, neue B2-Sätze: November 14 von 20, Januar 26 von 30.“ Misst, ob die Grammatik bei Sätzen sitzt, die du noch nie gesehen hast; „gefestigt“ zählt dagegen das Gedächtnis für bekannte Sätze und wächst vor allem mit der Zeit. Gezählt wird seit 24.61.0 (`DB.first`, unsichtbar), immer in derselben Übungsform und getrennt nach Stufe. Anzeige gestalten, wenn zwei Monate Daten da sind, mit echtem Backup: nur gleiche Stufe im Vergleich (bei „Fortgeschritten“ B2), Anzahlen statt Prozent bei kleinen Mengen. Ersetzt die Wochenbilanz zum Schwerpunkt, die an wechselnden Übungsarten und Niveaus gescheitert wäre.
 
 2. **Reihen, Inhaltspakete (A):** Rahmen steht seit 24.97.0; Natten på Sveavägen seit 24.98.0, Los 33 seit 24.99.0, La noche de los transistores und Två mammor seit 24.101.0, Beredskap und El crimen de Cuenca seit 24.102.0, Från hvad till hen und La guerra en casa seit 24.103.0. Weitere Pakete auf Wunsch, je Paket eine Reihe aus [Reihen](#reihen-lesen-in-fortsetzungen-konzept-vom-2811-rahmen-seit-24970).
    Leitlinien zu Tiefe und Fragen in docs/REIHEN.md (seit 24.119.0, als Leitlinien statt Regeln seit 24.120.0); alle 123 Fragen der
@@ -306,6 +306,19 @@ Spanisch:
 - **Tempo bei Tatoeba-Aufnahmen.** Das genaue Urteil gibt es nur, wenn der Tatoeba-Server das Auslesen der Datei erlaubt (CORS). Ungetestet; sonst steht dort „ca.“ ohne Urteil.
 
 ## Geprüft und zurückgestellt
+
+- **Themenblatt „Deine Zahlen“, weitere Varianten (geprüft am 13.12.; umgesetzt in 24.140.0: Zahlen als Tabelle, Veränderung als zwei Zeilen, Verlauf seit Beginn zum Antippen mit Aufgaben je Abschnitt, Stand als Balken, Einblenden, wenn es ins Bild kommt).** Deine Linie: Statistik gern genau, und die App läuft über Jahre.
+  - **Rohe Quote je Woche als Punkte, Größe nach Anzahl (bis 24.139) (C+):** 1 von 3 falsch stand als 33 % weit über allem, und Punkte bei 0 % lagen auf der Achse. Als Anzahl unter der Linie liest es sich richtig.
+  - **Zeitraum wählbar („Letztes Jahr | Seit Beginn“ wie im Verlauf „Sätze“) (B−):** Mit höchstens 20 Stellen bleibt auch der ganze Verlauf lesbar; das Jüngste zeigen Tabelle und Veränderung. Wieder ansehen, wenn nach Jahren ein Quartal je Stelle zu grob wirkt.
+  - **Gefestigt je Thema im Verlauf (B):** Die Tagesstände haben die Zahl je Thema schon (`snap.t`), ein zweiter Reiter im Diagramm wäre wenig Aufwand. Lohnt, wenn Themen über Monate gefestigt werden; jetzt stünde fast überall eine flache Linie bei 0 bis 3.
+  - **Punkt gleitet beim Öffnen vom Schnitt zur Schätzung (C+):** zeigte schön, wie die Antworten die Schätzung vom Schnitt wegziehen, läse sich aber wie eine Veränderung über die Zeit.
+  - **Wahrscheinlichkeit über dem Schnitt als Anzeige mit den Schwellen 60 und 90 % (B, schon am 26.11.):** bleibt eine Zeile der Tabelle.
+  - **„Neue Sätze beim ersten Mal richtig“ je Thema (Fahrplan, B+):** gehört als Zeile in diese Tabelle oder als eigener Abschnitt darunter, sobald zwei Monate Daten da sind.
+- **„Höchste Fehlerquoten“: wie viele Zeilen (geprüft am 13.12.; umgesetzt in 24.140.0: bis zu drei über dem Schnitt, dazu jedes klar darüber).** Deine Frage: fest drei?
+  - **Fest drei (bis 24.139) (B−):** stellte auch ein Thema unter dem Schnitt als „höchste“ dar, und lagen alle gleich, waren die drei Zufall der Reihenfolge.
+  - **Nur klar über Schnitt (B):** genau das, wonach die App handelt, und stabil durch die Hysterese; aber oft wochenlang leer (eine neue Schwäche kommt im Median nach 27 Tagen dazu), und der kurze Weg zum Üben fehlte.
+  - **Nach der Wahrscheinlichkeit, unter den drei schwächsten zu sein (B−):** genau, aber eine neue Zahl, schwer greifbar; braucht Ziehungen bei jedem Öffnen.
+  - **Fest fünf (C+):** zwei Zeilen mehr, die Punktzeile zeigt den Rest ohnehin.
 
 - **Heute, „Höchste Fehlerquoten“: weitere Varianten (geprüft am 13.12.; umgesetzt in 24.139.0: die übrigen Themen als eine Zeile mit Punkten auf derselben Skala, die zur Themenliste führt; jedes Thema klar über Schnitt steht oben, auch auf Platz 4 und tiefer; Achse wie in der Themenliste).** Deine Frage: Es steht nur ein Teil da, was sollte dort stehen, und wie kommt man von dort an alle? Heute zeigt, wo Üben sich lohnt, und das Ganze als Zusammenhang; alles Weitere steht einen Tipp entfernt in der Themenliste.
   - **Alle Themen auf Heute aufklappen (B−):** in der Sache gut, aber dieselbe Liste wie im Sprach-Tab ein zweites Mal, mit 15 bis 20 Zeilen fast zwei Bildschirme, und dort fehlten Verlauf, Pfeile und „Wie du Fehler machst“.

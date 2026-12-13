@@ -96,6 +96,7 @@ const signed = n => (n > 0 ? `+${vFmt(n)}` : n < 0 ? `−${vFmt(-n)}` : '0');
 const pcDate = (ds, withYear) => { const x = dateOf(ds), d = dayDiff(today(), ds); return d === 0 ? 'Heute' : d === 1 ? 'Gestern' : `${x.getDate()}. ${MONTHS[x.getMonth()]}${withYear ? ` ${x.getFullYear()}` : ''}`; };
 
 // Rahmen eines Diagramms: Gitter, Achsen, Zeichnung, Fadenkreuz. dots: je Reihe die y-Werte (Pixel) für die Punkte beim Antippen.
+// D.enter: einmal von links einblenden (Verlauf im Themenblatt beim Öffnen von „Deine Zahlen“).
 const PC = { W:340, H:176, L:34, R:10, T:8, B:22 };
 function pcSvg(D, inner, grid, dots, label, id = 'pcsvg'){
   const { W, H, L, R, B } = PC, n = D.pts.length, X = i => L + (n === 1 ? 0 : i / (n - 1)) * (W - L - R);
@@ -107,7 +108,7 @@ function pcSvg(D, inner, grid, dots, label, id = 'pcsvg'){
   });
   const cross = `<g class="pcx" aria-hidden="true"><line x1="${X(lastI)}" x2="${X(lastI)}" y1="${PC.T}" y2="${H - B}"/>${dots.map((d, s) => (d.y[lastI] == null ? '' : `<circle data-s="${s}" class="${d.cls}" cx="${X(lastI).toFixed(1)}" cy="${d.y[lastI].toFixed(1)}" r="3.5"/>`)).join('')}</g>`;
   const json = { w:W, x:D.pts.map((p, i) => +X(i).toFixed(1)), d:D.pts.map(p => p.label || pcDate(p.ds, longAx)), p:dots.map(d => d.y.map(y => (y == null ? null : +y.toFixed(1)))), v:D.cells.map(c => c.v) };
-  return `<svg viewBox="0 0 ${W} ${H}" class="pcsvg${S.pcEnter && id === 'pcsvg' ? ' enter' : ''}" id="${id}" tabindex="0" role="img" aria-label="${esc(label)}" data-pc="${esc(JSON.stringify(json))}">${grid}<g class="pcd">${inner}</g>${ax}${cross}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="pcsvg${(S.pcEnter && id === 'pcsvg') || D.enter ? ' enter' : ''}" id="${id}" tabindex="0" role="img" aria-label="${esc(label)}" data-pc="${esc(JSON.stringify(json))}">${grid}<g class="pcd">${inner}</g>${ax}${cross}</svg>`;
 }
 function linearGrid(max, Y){
   const st = niceStep(max), top = Math.ceil(max / st) * st;
@@ -115,10 +116,11 @@ function linearGrid(max, Y){
   for (let v = 0; v <= top; v += st) g += `<line x1="${PC.L}" x2="${PC.W - PC.R}" y1="${Y(v, top).toFixed(1)}" y2="${Y(v, top).toFixed(1)}" class="gl"/><text x="${PC.L - 6}" y="${(Y(v, top) + 3).toFixed(1)}" class="yl">${v.toLocaleString('de-DE')}</text>`;
   return { g, top };
 }
-// Werte unter dem Diagramm: Datum und je Reihe Zahl, Farbe und Name. Beim Antippen zeigen sie den gewählten Tag.
+// Werte unter dem Diagramm: Datum und je Reihe Zahl, Farbe und Name. Beim Antippen zeigen sie den gewählten Tag. D.cols: Spalten,
+// sonst eine je Reihe (vier im Themenblatt in zwei Spalten, die Zahlen sind dort breiter).
 function pcCells(D){
   const lastI = D.pts.length - 1;
-  return `<div class="pcvals" style="--n:${D.cells.length}"><p class="pcdate">${esc(D.pts[lastI].label || pcDate(D.pts[lastI].ds))}</p>${D.cells.map((c, j) => `<div class="pcv"><b data-pv="${j}">${esc(c.v[lastI] == null ? '–' : c.v[lastI])}</b><span><i class="${c.key}" aria-hidden="true"></i>${c.label}</span></div>`).join('')}</div>`;
+  return `<div class="pcvals" style="--n:${D.cols || D.cells.length}"><p class="pcdate">${esc(D.pts[lastI].label || pcDate(D.pts[lastI].ds))}</p>${D.cells.map((c, j) => `<div class="pcv"><b data-pv="${j}">${esc(c.v[lastI] == null ? '–' : c.v[lastI])}</b><span><i class="${c.key}" aria-hidden="true"></i>${c.label}</span></div>`).join('')}</div>`;
 }
 const termBtn = (k, t) => `<button type="button" class="term" data-a="term" data-k="${k}">${t}</button>`;
 // Veränderung: gegen den Punkt etwa 30 Tage zurück, bei kürzerem Verlauf gegen den Anfang
@@ -232,13 +234,24 @@ function progressChart(lang){
   return `<h2 class="grp">Verlauf</h2>${rangeSeg}<div class="chart pcchart">${seg}${body}</div>`;
 }
 
-// Antippen und Ziehen zeigt die Werte eines Tages (Verlauf und Fehlerquote im Sprach-Tab); Pfeiltasten gehen Punkt für Punkt. Ohne neues Rendern: nur Fadenkreuz und Zahlen.
-function armVerlauf(){ document.querySelectorAll('svg[data-pc]').forEach(armChart); }
+// Antippen und Ziehen zeigt die Werte eines Tages (Verlauf und Fehlerquote im Sprach-Tab, seit 24.140.0 auch der Verlauf im Themenblatt);
+// Pfeiltasten gehen Punkt für Punkt. Ohne neues Rendern: nur Fadenkreuz und Zahlen.
+function armVerlauf(){ document.querySelectorAll('svg[data-pc]').forEach(armChart); document.querySelectorAll('.pcsvg.enter, .sbar.enter').forEach(armReveal); }
+// Einblenden erst, wenn es ins Bild kommt (seit 24.140.0): Verlauf und Stand liegen im Themenblatt meist unter dem Rand, dort lief die
+// Bewegung ungesehen ab. Bis dahin pausiert; ohne IntersectionObserver gleich.
+function armReveal(el){
+  if (el.dataset.rev) return;
+  el.dataset.rev = '1';
+  const go = () => el.classList.add('inview');
+  if (typeof IntersectionObserver !== 'function') { go(); return; }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { go(); io.disconnect(); } }, { threshold:0.4 });
+  io.observe(el);
+}
 function armChart(svg){
   if (svg.dataset.armed) return;
   let D; try { D = JSON.parse(svg.dataset.pc); } catch (e) { return; }
   svg.dataset.armed = '1';
-  const box = svg.closest('.chart'), cells = box.querySelectorAll('[data-pv]'), date = box.querySelector('.pcdate'), cross = svg.querySelector('.pcx');
+  const box = svg.closest('.chart, .tpchart'), cells = box.querySelectorAll('[data-pv]'), date = box.querySelector('.pcdate'), cross = svg.querySelector('.pcx');
   const last = D.x.length - 1;
   let cur = last;
   const show = i => {

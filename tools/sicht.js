@@ -11,11 +11,12 @@
 // Eigenes Chromium: CHROMIUM_PATH=/pfad/zu/chrome. Zufall und Datum sind festgelegt (18.11.2026, 14 Uhr; Postkarten an ihrem
 // Tag), damit beide Stände dasselbe zeigen und die Bilder nicht vom heutigen Tag abhängen.
 // Zwischenspeicher (seit 24.119.0) in ~/.cache/tagwerk-sicht: je Bild ein Schlüssel aus dem gebauten Stand, der Ansicht (ihre
-// Zeile in SCENES), dem übrigen Code dieser Datei, den Testdaten und der Browser-Version. Gleicher Schlüssel, gleiches Bild:
-// Der alte Stand wird meist nicht neu fotografiert, und eine neue Ansicht kostet nur sich selbst.
+// Zeile in SCENES), den Hilfen und Testdaten, die sie nennt (seit 24.140.0, depKey), der Fotografie und der Browser-Version.
+// Gleicher Schlüssel, gleiches Bild: Der alte Stand wird meist nicht neu fotografiert, und eine neue Ansicht, Hilfe oder ein neues
+// Testprofil kostet nur sich selbst. Fotografiert wird je Kern gleichzeitig (höchstens vier, SICHT_PAR=1 für einen nach dem anderen).
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
+const { freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
@@ -98,6 +99,8 @@ const answerOneWrong = bad => async p => {
 // Nebensätze klar über dem Schnitt, Inversion knapp darunter; danach ist es umgekehrt.
 const klarTagwerk = () => klarDB('sv', 'bisats', 'inversion');
 const answerKlar = p => answerOnly(p, topicItems('sv', 'bisats'));
+// Im Themenblatt bis zu einer Zwischenüberschrift scrollen (Anfang des Texts, etwa „Verlauf seit …“)
+const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = document.querySelector('.pop'); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);
 const toHead = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === t); if (h) h.scrollIntoView({ block:'start' }); }, text);
 // Nomen tauschen: das typische Versehen, nur das Nomen ersetzt und den Rest stehen gelassen
 const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = await p.textContent('.ex .de b'), b = await p.textContent('.vocab .swapto'); await p.fill('#answer', src.trim().replace(a.trim(), b.trim())); await p.click('[data-a=check]'); };
@@ -155,6 +158,12 @@ const SCENES = [
   ['fehlerquoten-schaetzung', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mkey [data-a=term][data-k=schaetzung]')]],
   ['thema-zahlen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0')]],
   ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  // 24.140.0: Verlauf im Themenblatt über die ganze Zeit, zum Antippen; kurz (sechs Wochen), lang (zehn Wochen) und über Jahre
+  ['thema-zahlen-verlauf', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), popTo('Verlauf')]],
+  // Antippen ohne Scrollen (page.click rollt das Blatt sonst je nach Laufzeit anders)
+  ['thema-zahlen-tippen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), popTo('Verlauf'), async p => { const b = await p.locator('#tpsvg').boundingBox(); await p.mouse.click(b.x + b.width * 0.35, b.y + b.height * 0.34); }]],
+  ['thema-zahlen-kurz', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z][data-t=inversion]'), popTo('Verlauf')]],
+  ['thema-zahlen-jahre', () => yearsDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z][data-t=inversion]'), popTo('Verlauf')]],
   // Satz-Thema: unten „Stand“ mit der Stufe neuer Sätze nach der Leiter (seit 24.133.0)
   ['thema-zahlen-satz', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   ['aufgabe', rich, [click('[data-a=daily]')]],
@@ -190,7 +199,8 @@ const SCENES = [
   // die falsche Aufgabe gleich offen; dazu fehlerfrei
   ['rundenende-thema', rich, [...speciesOpen, answerOneWrong(8)]],
   ['rundenende-thema-fehlerfrei', rich, [...speciesOpen, answerOneWrong(-1)]],
-  ['bonus', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll, click('[data-a=bonus]'), p => p.fill('#bonusText', 'Jag tycker att det är skönt att jobba hemma.'), click('[data-a=bonuscheck]'), p => p.evaluate(() => document.querySelector('.bonus').scrollIntoView({ block:'end' }))]],
+  // Mit LanguageTool ohne Netz (feste Antwort) und erst nach dessen Antwort: Vorher hing das Bild an der Laufzeit der Anfrage
+  ['bonus', rich, [mockLT, click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll, click('[data-a=bonus]'), p => p.fill('#bonusText', 'Jag tycker att det är skönt att jobba hemma.'), click('[data-a=bonuscheck]'), p => p.waitForFunction(() => !/Wird geprüft/.test(document.querySelector('.bonus').textContent)), p => p.evaluate(() => document.querySelector('.bonus').scrollIntoView({ block:'end' }))]],
   // Postkarte am Ende des Tagwerks (Geschichte, umgedreht, Festkarte); Album, Blatt und Reise
   ['postkarte', storyDB, postArrive, '2026-12-10T18:00:00'],
   ['postkarte-bild', storyDB, [...postArrive, click('.ppost .pflip'), p => p.waitForTimeout(600)], '2026-12-10T18:00:00'],
@@ -243,40 +253,98 @@ const SOURCE = (() => {
   for (let i = a + 1; i < b; i++) { const m = lines[i].match(/^  \['([^']+)'/); if (m) { cur = m[1]; scenes[cur] = ''; } if (cur && !/^\s*\/\//.test(lines[i])) scenes[cur] += lines[i] + '\n'; }
   return { scenes, rest:lines.slice(0, a).concat(lines.slice(b)).join('\n') };
 })();
+// Schlüssel je Bild (seit 24.140.0): nur, was die Ansicht braucht. Oberste Deklarationen dieser Datei und der Testdaten
+// (tests/e2e/helpers.js) mit ihrem Text; eine Ansicht hängt an den Namen in ihrer Zeile und, über deren Text, an allem, was diese
+// nennen. Dazu die Fotografie selbst (shoot mit ihren Hilfen). Bis 24.139 ging der ganze Rest dieser Datei und ganz helpers.js in jeden
+// Schlüssel: Eine neue Hilfe oder ein neues Testprofil machte alle Bilder beider Stände ungültig (zweimal zehn Minuten).
+function topDecls(src){
+  const out = Object.create(null); let cur = [];
+  src.split('\n').forEach(l => {
+    const m = l.match(/^(?:const|let|var|(?:async )?function\*?)\s+([A-Za-z_$][\w$]*)/);
+    if (m) {
+      // Mehrere Namen in einer Zeile (const a = …, b = …): jeder Name bekommt den ganzen Text; nur Kommas außerhalb von Klammern
+      // und Zeichenketten, sonst würden Namen aus dem Inneren einzeiliger Funktionen (t, ds) zu Abhängigkeiten
+      cur = [m[1]];
+      let d = 0, q = null;
+      for (let i = 0; i < l.length; i++) {
+        const c = l[i];
+        if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+        if (c === "'" || c === '"' || c === '`') q = c;
+        else if ('([{'.includes(c)) d++;
+        else if (')]}'.includes(c)) d--;
+        else if (c === ',' && !d) { const x = l.slice(i + 1).match(/^\s*([A-Za-z_$][\w$]*)\s*=(?![=>])/); if (x) cur.push(x[1]); }
+      }
+      cur.forEach(n => { out[n] = (out[n] || '') + l + '\n'; });
+    } else if (/^[^\s}\])]/.test(l)) cur = [];
+    else cur.forEach(n => { out[n] += l + '\n'; });
+  });
+  return out;
+}
+const DECLS = (() => { const a = topDecls(SOURCE.rest), b = topDecls(fs.readFileSync(path.join(ROOT, 'tests', 'e2e', 'helpers.js'), 'utf8')); Object.keys(b).forEach(k => { a[k] = (a[k] || '') + b[k]; }); return a; })();
+function depKey(text){
+  const seen = new Set(), walk = t => { for (const id of new Set(t.match(/[A-Za-z_$][\w$]*/g) || [])) if (DECLS[id] && !seen.has(id)) { seen.add(id); walk(DECLS[id]); } };
+  walk(text);
+  return sha(...[...seen].sort().map(id => `${id}\n${DECLS[id]}`));
+}
 const distHash = dir => sha(...fs.readdirSync(dir, { recursive:true }).sort().map(f => path.join(dir, f)).filter(f => fs.statSync(f).isFile()).map(f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')));
 let BASE = '';
 const fmtTime = ms => `${Math.floor(ms / 60000)}:${pad(Math.round(ms / 1000) % 60)}`;
+// Gleichzeitig fotografieren (seit 24.140.0): je Kern ein Kontext, höchstens vier; SICHT_PAR=1 für einen nach dem anderen
+const PAR = Math.max(1, Math.min(4, Number(process.env.SICHT_PAR) || os.cpus().length));
+
+// Vor dem Foto: Schriften und Bilder geladen, dann zwei Frames (seit 24.140.0; vorher fest 300 ms je Bild, ein Drittel der Zeit).
+// SICHT_WAIT=300 wartet wie früher fest, zum Vergleich.
+const WAIT = Number(process.env.SICHT_WAIT) || 0;
+async function settle(page){
+  if (WAIT) { await page.waitForTimeout(WAIT); return; }
+  await page.evaluate(async () => {
+    if (document.fonts) await document.fonts.ready;
+    await Promise.all([...document.images].filter(i => !i.complete).map(i => new Promise(r => { i.onload = i.onerror = r; })));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+}
+// Ein Bild: eigener Kontext mit festem Tag und Zufall, Startdaten, Schritte der Ansicht, dann das Foto
+async function shoot(browser, html, j){
+  const ctx = await browser.newContext({ viewport:{ width:j.w, height:j.h }, deviceScaleFactor:2, colorScheme:j.scheme, reducedMotion:'reduce' });
+  const t = j.start ? new Date(j.start).getTime() : FIXED_NOW;
+  await ctx.clock.setFixedTime(t);
+  await ctx.addInitScript(SEED_RANDOM);
+  await ctx.addInitScript(fakeVoice);
+  await ctx.addInitScript(v => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.setItem('tagwerk-offline-v1', v); } }, JSON.stringify((d => { if (NIV) d.settings = Object.assign({}, d.settings, { niveau:NIV }); return d; })(fixedDate(j.db, t))));
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(5000);
+  try {
+    await page.goto('file://' + html);
+    for (const s of j.steps) await s(page);
+    await settle(page);
+    await page.screenshot({ path:j.file, fullPage:FULL });
+  } finally { await ctx.close(); }
+}
 
 async function tour(browser, html, dir, label){
   fs.mkdirSync(dir, { recursive:true }); fs.mkdirSync(CACHE, { recursive:true });
-  const files = [], dist = distHash(path.dirname(html)), t0 = Date.now(), slow = {};
+  const dist = distHash(path.dirname(html)), t0 = Date.now(), slow = {}, jobs = [];
   let hits = 0;
   for (const [name, db, steps, start] of SCENES) for (const [w, h] of SIZES) for (const scheme of SCHEMES) {
-    const file = path.join(dir, `${name}-${w}-${scheme === 'light' ? 'hell' : 'dunkel'}.png`);
-    const cached = path.join(CACHE, sha(BASE, dist, SOURCE.scenes[name] || name, w, h, scheme) + '.png');
-    if (fs.existsSync(cached)) { fs.copyFileSync(cached, file); fs.utimesSync(cached, new Date(), new Date()); files.push(file); hits++; continue; }
-    const ts = Date.now();
-    const ctx = await browser.newContext({ viewport:{ width:w, height:h }, deviceScaleFactor:2, colorScheme:scheme, reducedMotion:'reduce' });
-    const t = start ? new Date(start).getTime() : FIXED_NOW;
-    await ctx.clock.setFixedTime(t);
-    await ctx.addInitScript(SEED_RANDOM);
-    await ctx.addInitScript(fakeVoice);
-    await ctx.addInitScript(v => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.setItem('tagwerk-offline-v1', v); } }, JSON.stringify((d => { if (NIV) d.settings = Object.assign({}, d.settings, { niveau:NIV }); return d; })(fixedDate(db, t))));
-    const page = await ctx.newPage();
-    page.setDefaultTimeout(5000);
-    try {
-      await page.goto('file://' + html);
-      for (const s of steps) await s(page);
-      await page.waitForTimeout(300);
-      await page.screenshot({ path:file, fullPage:FULL });
-      fs.copyFileSync(file, cached);
-      files.push(file);
-    } catch (e) { console.log(`  ${label}: ${path.basename(file)} nicht möglich (${e.message.split('\n')[0]})`); }
-    await ctx.close();
-    slow[name] = (slow[name] || 0) + Date.now() - ts;
+    const scene = SOURCE.scenes[name] || name;
+    jobs.push({ name, db, steps, start, w, h, scheme, file:path.join(dir, `${name}-${w}-${scheme === 'light' ? 'hell' : 'dunkel'}.png`),
+      cached:path.join(CACHE, sha(BASE, dist, scene, depKey(scene), w, h, scheme) + '.png') });
   }
+  const ok = new Array(jobs.length).fill(false);
+  let next = 0;
+  await Promise.all(Array.from({ length:PAR }, async () => {
+    while (next < jobs.length) {
+      const i = next++, j = jobs[i];
+      if (fs.existsSync(j.cached)) { fs.copyFileSync(j.cached, j.file); fs.utimesSync(j.cached, new Date(), new Date()); ok[i] = true; hits++; continue; }
+      const ts = Date.now();
+      try { await shoot(browser, html, j); fs.copyFileSync(j.file, j.cached); ok[i] = true; }
+      catch (e) { console.log(`  ${label}: ${path.basename(j.file)} nicht möglich (${e.message.split('\n')[0]})`); }
+      slow[j.name] = (slow[j.name] || 0) + Date.now() - ts;
+    }
+  }));
+  const files = jobs.filter((j, i) => ok[i]).map(j => j.file);
   const top = Object.entries(slow).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([n, t]) => `${n} ${Math.round(t / 1000)} s`).join(', ');
-  console.log(`${label}: ${files.length} Bilder in ${fmtTime(Date.now() - t0)}, ${hits} aus dem Zwischenspeicher${top ? `; am längsten: ${top}` : ''}`);
+  console.log(`${label}: ${files.length} Bilder in ${fmtTime(Date.now() - t0)}, ${hits} aus dem Zwischenspeicher${PAR > 1 ? `, ${PAR} gleichzeitig` : ''}${top ? `; am längsten: ${top}` : ''}`);
   return files;
 }
 
@@ -302,7 +370,7 @@ async function compare(browser, a, b, out, label){
   execFileSync('node', ['tools/build.js'], { cwd:ROOT, stdio:'ignore' });
   fs.rmSync(OUT, { recursive:true, force:true });
   const browser = await chromium.launch(LAUNCH);
-  BASE = sha(SOURCE.rest, fs.readFileSync(path.join(ROOT, 'tests', 'e2e', 'helpers.js'), 'utf8'), browser.version(), FULL, NIV || '');
+  BASE = sha(depKey(shoot.toString() + settle.toString()), browser.version(), FULL, NIV || '', WAIT);
   const now = await tour(browser, path.join(ROOT, 'dist', 'index.html'), OUT, 'jetzt');
   if (VS) {
     const before = await tour(browser, buildRef(VS), path.join(OUT, 'vorher'), `vorher (${VS})`);

@@ -52,11 +52,11 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   await rows.first().click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('.pop')).toContainText('geschätzt falsch');
-  await expect(page.locator('.pop')).toContainText(/Vier Wochen bis .*: (besser|schlechter|besser und schlechter)/);
-  await expect(page.locator('.pop svg.dsvg')).toBeVisible();
+  await expect(page.locator('.pop .dverd')).toHaveText(/(besser|schlechter|Besser und schlechter|Zu wenige)/);
+  await expect(page.locator('.pop svg#tpsvg')).toBeVisible();
   await page.click('.pop [data-a=toptab][data-t=rule]');
   await expect(page.locator('.pop [data-a=toptab][data-t=rule]')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('.pop svg.dsvg')).toHaveCount(0);
+  await expect(page.locator('.pop svg#tpsvg')).toHaveCount(0);
   await expect(page.locator('.pop .popde')).toBeVisible();
 });
 test('Karte „Wie du Fehler machst“, Reiter „Sätze“: hartnäckige Sätze in beiden Sprachen, Aufbau wie die anderen Reiter, Tipp öffnet die Regel', async ({ page }) => {
@@ -93,15 +93,17 @@ test('Themenblatt „werden“: Übersicht mit fünf Verben, Hauptknopf ohne Scr
   await expect(page.locator('.pop .ttab .tt-r')).toHaveCount(5);
   await expect(page.locator('.pop [data-a=trapgo]')).toBeInViewport();
 });
-test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich; „Thema üben“ mit denselben drei oben', async ({ page }) => {
+test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über dem Schnitt; „Thema üben“ mit denselben oben', async ({ page }) => {
   const db = richDB('sv'); db.gen = { np:{ ok:2, bad:1, recent:[1, 0, 1] }, textgap_sv:{ ok:9, bad:3, recent:[1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0] } };
   await seed(page, db);
   await page.goto(APP);
   await expect(page.locator('h2.grp', { hasText:'Höchste Fehlerquoten' })).toHaveCount(1);
   await expect(page.locator('h2.grp', { hasText:'Fehlerquelle' })).toHaveCount(0);
+  // Seit 24.140.0 nur Themen über dem Schnitt: zwei (Inversion liegt mit 20 % darunter und steht bei den Punkten)
   const rows = page.locator('.row.mrowh');
-  await expect(rows).toHaveCount(3);
+  await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText('Adjektivendungen');
+  await expect(page.locator('.row.mrest .mname')).toHaveText('2 weitere Themen');
   await expect(rows.first().locator('.mpct')).toHaveText(/^\d+\u00a0%$/);
   const names = await rows.locator('.rt').allTextContents();
   // Punkt im Bereich, Bereich im Streifen; Legende innen unter den Zeilen, mit „Schätzung“ zum Antippen
@@ -179,6 +181,45 @@ test('Heute „Höchste Fehlerquoten“: ein Thema klar über Schnitt auf Platz 
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=pickTopic]');
   expect(await page.locator('.rows >> nth=0').locator('.rt').allTextContents()).toEqual(names);
+});
+
+// 24.140.0: „Deine Zahlen“ mit Tabelle, Verlauf seit Beginn zum Antippen (Abschnitt und Aufgaben), Stand als Balken; Reiterwechsel
+// ohne neues Hereingleiten des Blatts
+test('Themenblatt „Deine Zahlen“: Verlauf seit Beginn zum Antippen, Einblenden nur beim Öffnen, Blatt bleibt beim Reiterwechsel stehen', async ({ page }) => {
+  await seed(page, longDB('sv'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=progress]');
+  await page.click('[data-a=ptab][data-t=sv]');
+  await page.click('.mrow[data-z][data-t=species]');
+  const pop = page.locator('.pop');
+  await expect(pop.locator('.dkv')).toHaveCount(7);
+  await expect(pop.locator('.dkv').first()).toContainText(/^95-%-Bereich\s*\d+–\d+\u00a0%$/);
+  const svg = pop.locator('svg#tpsvg');
+  await expect(svg).toHaveClass(/enter/);
+  const date = pop.locator('.tpchart .pcdate'), vals = pop.locator('.tpchart [data-pv]');
+  await expect(date).toHaveText(/ bis heute$/);
+  await expect(vals.nth(3)).toHaveText(/^\d+ von \d+$/);
+  const before = await vals.allTextContents();
+  // Antippen links: ein früherer Abschnitt, Fadenkreuz sichtbar, Zahlen ändern sich ohne neues Zeichnen (Einblenden bleibt aus)
+  await svg.scrollIntoViewIfNeeded();
+  await expect(svg).toHaveClass(/inview/);
+  const b = await svg.boundingBox();
+  await page.mouse.click(b.x + b.width * 0.3, b.y + b.height * 0.4);
+  await expect(date).toHaveText(/^\d+\.(\s\S+)?–\d+\. \S+$/);
+  await expect(pop.locator('.pcx')).toHaveClass(/on/);
+  expect(await vals.allTextContents()).not.toEqual(before);
+  // Säulen: so viele wie Abschnitte mit Aufgaben, alle unter der Linie
+  const g = await svg.evaluate(s => { const base = [...s.querySelectorAll('.gl')].pop().getAttribute('y1'); return { bars:s.querySelectorAll('.vb').length, base:+base, bottoms:[...s.querySelectorAll('.vb')].map(r => +r.getAttribute('y') + +r.getAttribute('height')) }; });
+  expect(g.bars).toBeGreaterThan(5);
+  for (const y of g.bottoms) expect(Math.abs(y - g.base)).toBeLessThan(0.2);
+  // Reiterwechsel: das Blatt gleitet nicht noch einmal herein; zurück auf „Deine Zahlen“ blendet der Verlauf wieder ein
+  await page.click('.pop [data-a=toptab][data-t=rule]');
+  await expect(page.locator('.pop')).toHaveClass(/stay/);
+  await page.click('.pop [data-a=toptab][data-t=num]');
+  await expect(page.locator('.pop svg#tpsvg')).toHaveClass(/enter/);
+  // Ein anderes Blatt (Begriff) gleitet wie bisher herein
+  await page.click('.pop .dkv [data-a=term][data-k=schaetzung]');
+  await expect(page.locator('.pop')).not.toHaveClass(/stay/);
 });
 
 // 24.127.0: Wiederholungen und neue Sätze, links die letzten sieben Tage, rechts die Vorschau; Antippen zeigt den Tag als Karte

@@ -427,6 +427,8 @@ document.addEventListener('click', e => {
     case 'fcpick': { S.fcDay = S.fcDay === b.dataset.k ? null : b.dataset.k; render(); break; }
     // Behalten: Woche in der Tabelle zeigen, zweiter Tipp zurück zu den 30 Tagen; die Tabelle blendet kurz über (seit 24.141.0)
     case 'rtpick': { S.rtWeek = S.rtWeek === b.dataset.k ? null : b.dataset.k; render(); const d = $('.rtdet'); if (d && d.animate && !calmMotion()) d.animate([{ opacity:0.3 }, { opacity:1 }], { duration:MOTION.fast, easing:MOTION.ease }); break; }
+    case 'minmode': S.minMode = b.dataset.v; S.minDay = null; S.moMonth = null; S.moScroll = null; render(); break;
+    case 'mopick': { const was = S.moMonth; S.moMonth = was === b.dataset.k ? null : b.dataset.k; render(); const d = $('.mins .dcard'); if (d && d.animate && !calmMotion()) d.animate([{ opacity:0.3 }, { opacity:1 }], { duration:MOTION.fast, easing:MOTION.ease }); break; }
     case 'mpick': { const was = S.minDay; S.minDay = was === b.dataset.k ? null : b.dataset.k; render(); dayAnim(S.minDay, 'mins', !!was); cardIntoView(S.minDay, 'mins'); break; }
     case 'toSettings': case 'settings': S.notice = null; S.settingsFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'home'; goView('settings'); break;
     case 'colall': S.colAll = !S.colAll; render(); break;

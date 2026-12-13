@@ -1059,7 +1059,8 @@ function calendarSvg(){
   let out = '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>', active = 0, total = 0, lastMonth = -1;
   for (let w = 0; w < weeks; w++) {
     const dw = dateOf(addDays(start, w * 7)), mo = dw.getMonth();
-    if (mo !== lastMonth) { out += `<text x="${w * step}" y="9">${MONTHS[mo]}${mo === 0 ? ' ' + String(dw.getFullYear()).slice(2) : ''}</text>`; lastMonth = mo; }
+    // Beginnt der Monat erst eine Woche nach dem linken Rand, kein Name in der ersten Spalte: sonst standen „JulAug“ ineinander
+    if (mo !== lastMonth) { if (w || weeks < 2 || dateOf(addDays(start, 7)).getMonth() === mo) out += `<text x="${w * step}" y="9">${MONTHS[mo]}${mo === 0 ? ' ' + String(dw.getFullYear()).slice(2) : ''}</text>`; lastMonth = mo; }
     for (let k = 0; k < 7; k++) {
       const ds = addDays(start, w * 7 + k);
       if (ds > t) continue;
@@ -1071,6 +1072,8 @@ function calendarSvg(){
       const x = w * step, y = top + k * step, lang = kind === 'd' ? (ts && te ? 'b' : ts ? 's' : te ? 'e' : sv && es ? 'b' : sv ? 's' : 'e') : sv && es ? 'b' : sv ? 's' : es ? 'e' : '';
       const state = `${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}`;
       if (kind === 'd' && lang === 'b') out += `<g data-a="calday" data-d="${ds}"><rect class="ds" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3"/><path class="de" d="M${x + cell} ${y + 1.5}V${y + cell - 3}Q${x + cell} ${y + cell} ${x + cell - 3} ${y + cell}H${x + 1.5}Z"/><rect class="ov${state}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3"/></g>`;
+      // Vor dem ersten Übungstag blass wie bei Lernminuten und Behalten (seit 24.144.0; vorher grau wie „nicht geübt“)
+      else if (first && ds < first) out += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" class="c0 pre"/>`;
       else out += `<rect data-a="calday" data-d="${ds}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" class="${kind ? kind + lang : 'c0'}${free.has(ds) && !n ? ' fr' : ''}${state}"/>`;
     }
   }
@@ -1170,8 +1173,70 @@ function dayCard(ds){
   if (archDay(ds)) return detailCard(title, sub, [], `Geübt: ${rows.map(r => `${LANG[r.l].deName}${doneIn(ds, r.l) ? ' mit Tagwerk' : ''}`).join(', ')}.`, extra);
   return detailCard(title, sub, rows, empty, extra);
 }
+// Lernzeit je Monat (seit 24.144.0): Protokoll und Monatssummen zusammen, je Sprache Sekunden, Aufgaben, neue Sätze, Übungstage
+// (aus den Zeichen je Tag, sonst unbekannt) und Tagwerke; lückenlos vom ersten Monat bis jetzt
+function monthStats(){
+  const first = lifeTotals().first; if (!first) return [];
+  const by = {}, L = () => ({ secs:0, n:0, fresh:0, days:0, tw:0 }), M = ym => by[ym] = by[ym] || { ym, days:0, sv:L(), es:L() };
+  Object.keys(DB.log).forEach(d => {
+    const o = M(d.slice(0, 7)); let any = false;
+    ['sv', 'es'].forEach(l => { if (!dayPracticed(d, l)) return; any = true; const x = dayLog(d, l), a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.days++; });
+    if (any) o.days++;
+  });
+  Object.entries((DB.logArch && DB.logArch.m) || {}).forEach(([ym, A]) => {
+    const o = M(ym); o.days += A.days || 0;
+    ['sv', 'es'].forEach(l => { const x = A[l] || {}, a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; if (A.p) a.days += [...A.p].filter(c => c === 'b' || c === (l === 'sv' ? 's' : 'e')).length; else a.noDays = true; });
+  });
+  Object.keys(DB.done || {}).forEach(d => { const o = DB.done[d] && by[d.slice(0, 7)]; if (o) ['sv', 'es'].forEach(l => { if (doneIn(d, l)) o[l].tw++; }); });
+  const out = [], end = today().slice(0, 7);
+  for (let ym = first.slice(0, 7); ym <= end; ym = nextYm(ym)) out.push(by[ym] || M(ym));
+  return out;
+}
+const nextYm = ym => { const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5)); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; };
+const prevYm = ym => { const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5)); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
+const ymName = ym => `${MONTHS_FULL[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
+// Stunden kurz: unter 10 mit einer Stelle hinter dem Komma
+const hrsTxt = secs => { const h = secs / 3600; return h >= 9.95 ? Math.round(h).toLocaleString('de-DE') : h.toFixed(1).replace('.', ','); };
+function monthChart(data, sel, avg){
+  const H = 96, t = today().slice(0, 7), hrs = data.map(o => o.pre ? 0 : (o.sv.secs + o.es.secs) / 3600), max = Math.max(1, ...hrs);
+  const seg = (o, l) => (o[l].secs ? `<i class="m-${l}" style="height:${Math.max(3, o[l].secs / 3600 / max * H).toFixed(1)}px"></i>` : '');
+  const cols = data.map((o, i) => {
+    const m = Number(o.ym.slice(5)), jan = m === 1 && i ? ' mon' : '', lab = `<span class="mcl">${m === 1 ? o.ym.slice(0, 4) : MONTHS[m - 1]}</span>`;
+    if (o.pre) return `<span class="mc pre${jan}" aria-hidden="true"><span class="mcv"></span><span class="mcb"></span>${lab}</span>`;
+    const h = hrs[i], val = h >= 0.05 ? hrsTxt(h * 3600) : '';
+    return `<button type="button" class="mc${o.ym === sel ? ' sel' : ''}${o.ym === t ? ' now' : ''}${jan}" data-a="mopick" data-k="${o.ym}" aria-pressed="${o.ym === sel}" aria-label="${ymName(o.ym)}: ${h >= 0.05 ? fmtMin(h * 3600) : 'nicht geübt'}"><span class="mcv">${val}</span><span class="mcb">${seg(o, 'es')}${seg(o, 'sv')}</span>${lab}</button>`;
+  }).join('');
+  const i0 = Math.max(0, data.findIndex(o => !o.pre)), left = i0 ? `left:calc(${i0} * (100% + 3px) / ${data.length});` : '';
+  const line = avg ? `<span class="mavg" style="${left}top:${(17 + (1 - avg / max) * H).toFixed(1)}px" aria-hidden="true"></span>` : '';
+  const chart = `<div class="mchart moc" role="group" aria-label="Lernzeit je Monat"${data.length > 12 ? ` style="width:${(data.length / 9.5 * 100).toFixed(2)}%"` : ''}>${line}${cols}</div>`;
+  return data.length > 12 ? `<div class="rtscroll" id="moscroll">${chart}</div>` : chart;
+}
+function monthDetail(o){
+  const langs = ['sv', 'es'].filter(l => o[l].secs || o[l].n || o[l].tw);
+  const rows = langs.map(l => { const a = o[l]; return `<tr><th scope="row"><i class="sq ${a.tw ? 'd' : 'p'}${l === 'sv' ? 's' : 'e'}" aria-hidden="true"></i>${LANG[l].deName}</th><td>${a.noDays ? '–' : a.days}</td><td>${a.tw || '–'}</td><td>${a.secs ? hrsTxt(a.secs) : '–'}</td><td>${a.fresh || '–'}</td></tr>`; }).join('');
+  const sub = o.days ? `${plural(o.days, 'Übungstag', 'Übungstage')}${o.ym === today().slice(0, 7) ? ', der Monat läuft noch' : ''}` : '';
+  return `<div class="dcard" aria-live="polite"><p class="dc-h">${ymName(o.ym)}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${rows ? `<table class="dt"><thead><tr><th scope="col"><span class="sr-only">Sprache</span></th><th scope="col">Tage</th><th scope="col">Tagwerke</th><th scope="col">Std.</th><th scope="col">neu</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="dc-n">Nicht geübt.</p>'}</div>`;
+}
+function monthsHtml(data){
+  const t = today().slice(0, 7), first = data[0].ym;
+  // Mindestens sechs Plätze, davor blass wie bei den Lernminuten
+  let pad = data.slice(); while (pad.length < 6) { const ym = prevYm(pad[0].ym); pad.unshift({ ym, pre:true, days:0, sv:{ secs:0 }, es:{ secs:0 } }); }
+  const sel = S.moMonth && data.some(o => o.ym === S.moMonth) ? S.moMonth : null;
+  const total = data.reduce((a, o) => a + o.sv.secs + o.es.secs, 0);
+  // Schnitt über volle Monate: ohne den laufenden und ohne einen angefangenen ersten
+  const full = data.filter(o => o.ym !== t && !(o.ym === first && lifeTotals().first.slice(8) !== '01'));
+  const avg = full.length >= 2 ? full.reduce((a, o) => a + o.sv.secs + o.es.secs, 0) / full.length / 3600 : 0;
+  const act = data.filter(o => o.sv.secs + o.es.secs > 0 || o.days > 0).length;
+  const kp = [[hrsTxt(total), `Stunden seit ${MONTHS[Number(first.slice(5)) - 1]} ${first.slice(0, 4)}`], [`${act} von ${data.length}`, 'Monaten geübt'], [avg ? hrsTxt(avg * 3600) : '–', 'Stunden pro Monat']];
+  const key = `<p class="legend keyrow mkey">${activeLangs().length > 1 ? '<span><i class="sq m-sv"></i>Schwedisch</span><span><i class="sq m-es"></i>Spanisch</span>' : ''}${avg ? '<span><i class="mavgk"></i>Schnitt pro Monat</span>' : ''}</p>`;
+  return `<div class="kpis mk">${kp.map(([v, lab]) => `<div><b>${v}</b><span>${lab}</span></div>`).join('')}</div>${monthChart(pad, sel, avg)}${key.includes('<span>') ? key : ''}${sel ? monthDetail(data.find(o => o.ym === sel)) : ''}`;
+}
 function minutesHtml(){
   const first = lifeTotals().first;
+  // Je Monat nach acht Wochen (seit 24.144.0; vorher gab es die Lernzeit über Monate nur als „Stärkster Monat“ in „Jahr für Jahr“)
+  const canM = !!first && dayDiff(today(), first) >= 56, mo = canM ? monthStats() : [], modeM = canM && S.minMode === 'm';
+  const mseg = canM ? `<div class="seg2 pcr" role="radiogroup" aria-label="Zeitraum">${[['d', 'Letzte 14 Tage'], ['m', 'Je Monat']].map(([v, l]) => `<button type="button" role="radio" aria-checked="${(modeM ? 'm' : 'd') === v}" data-a="minmode" data-v="${v}">${l}</button>`).join('')}</div>` : '';
+  if (modeM) return `<h2 class="grp">Lernzeit</h2>${mseg}<div class="chart mins">${monthsHtml(mo)}</div>`;
   const data = minSpan().map(x => Object.assign(x, { pre:!!first && x.key < first, act:Object.fromEntries(MIN_LANGS.map(l => [l, actOf(x.days, l)])) }));
   if (!data.some(x => minTasks(x) > 0) && !Object.keys(DB.log).some(k => MIN_LANGS.some(l => (dayLog(k, l).secs || 0) > 0))) return '';
   const sel = minPicked(data), t = today();
@@ -1197,7 +1262,7 @@ function minutesHtml(){
   const free = streakData().free, freeKey = data.some(x => !x.pre && free.has(x.key) && !minTasks(x)) ? '<span><i class="sq c0 fr"></i>Pausetag</span>' : '';
   const key = none ? '' : activeLangs().length > 1 ? `<p class="legend keyrow mkey"><span><i class="sq m-sv"></i>Schwedisch</span><span><i class="sq m-es"></i>Spanisch</span>${avgKey}${freeKey}</p>` : avgKey || freeKey ? `<p class="legend keyrow mkey">${avgKey}${freeKey}</p>` : '';
   const unm = data.some(x => minTasks(x) > 0 && !minSecs(x)) ? '<p class="legend">„–“: geübt, noch ohne Zeitmessung.</p>' : '';
-  return `<h2 class="grp">Lernminuten, letzte 14 Tage</h2><div class="chart mins">
+  return `<h2 class="grp">${canM ? 'Lernzeit' : 'Lernminuten, letzte 14 Tage'}</h2>${mseg}<div class="chart mins">
     <div class="kpis mk">${kp.map(([v, lab]) => `<div><b>${v}</b><span>${lab}</span></div>`).join('')}</div>
     ${prevTxt ? `<p class="legend mprev">${prevTxt}</p>` : ''}
     ${ch}${key}${unm}
@@ -1558,7 +1623,7 @@ function render(){
   if (S.run && S.run.cur) { S.run.cur.enter = false; S.run.cur.intro = false; }
   // Kalender und Behalten je Woche: die jüngste Woche im Bild, die Stelle bleibt beim Antippen. Seit 24.143.0 vom rechten Rand aus
   // gemerkt: Nach einer Größenänderung (Drehen, Schriftgröße) stand sonst eine andere Woche am Rand.
-  [['#calscroll', 'calScroll'], ['#rtscroll', 'rtScroll']].forEach(([sel, k]) => {
+  [['#calscroll', 'calScroll'], ['#rtscroll', 'rtScroll'], ['#moscroll', 'moScroll']].forEach(([sel, k]) => {
     const el = $(sel); if (!el) return;
     el.scrollLeft = el.scrollWidth - el.clientWidth - (S[k] || 0);
     el.addEventListener('scroll', () => { S[k] = Math.max(0, el.scrollWidth - el.clientWidth - el.scrollLeft); }, { passive:true });

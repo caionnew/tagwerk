@@ -321,6 +321,8 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .rtt tbody td{ font-weight:var(--fw-medium); }
 .rtt tr.rt-sum td{ font-weight:var(--fw-bold); }
 .legend.rtmore{ margin-top:4px; }
+/* Lernzeit je Monat (seit 24.144.0): wie die Lernminuten, über zwölf Monate zum Wischen (rtscroll), Jahreswechsel mit Strich */
+.moc .mc.mon::before{ top:17px; }
 .sq.ps{ box-sizing:border-box; background:transparent; border:1.6px solid var(--sv); }
 .sq.pe{ box-sizing:border-box; background:transparent; border:1.6px solid var(--es); }
 .m-sv{ display:block; width:100%; background:var(--sv); } .sq.m-sv{ background:var(--sv); }
@@ -415,6 +417,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 
 /* Übungstage: gefüllt = Tagwerk, kräftiger = mehr, Ring = nur etwas geübt */
 .cal .c0, .sq.c0{ fill:var(--line); background:var(--line); }
+.cal .pre{ opacity:.45; }
 .sq.c0.fr{ background:transparent; box-shadow:inset 0 0 0 1.2px var(--muted); border:0; outline:1.2px dashed var(--muted); outline-offset:-1.2px; box-shadow:none; }
 /* Legende in zwei gleichen Spalten: Einträge stehen untereinander, nichts bricht ungleich um */
 .calleg{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px 14px; }
@@ -1128,9 +1131,12 @@ section.ex #fb:empty{ display:none; }
 .ycard{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 16px; }
 .y-h{ font-weight:var(--fw-bold); font-size:var(--fs-8); margin:0; }
 .kpis.yk{ margin-top:10px; padding-top:10px; }
-.y-l{ margin:10px 0 0; font-size:var(--fs-4); color:var(--muted); line-height:1.5; }
-.y-l b{ color:var(--ink); font-weight:var(--fw-semibold); margin-right:4px; }
-.y-l .sq{ margin-right:6px; }
+/* Jahr für Jahr als Tabelle (seit 24.144.0): Sprachen als Spalten mit Farbfeld */
+.dt.yt{ margin-top:12px; }
+.dt.yt thead th{ font-size:var(--fs-3); color:var(--ink); font-weight:var(--fw-semibold); }
+.dt.yt thead .sq{ width:9px; height:9px; margin:0 5px 0 0; vertical-align:0; }
+.dt.yt tbody th[scope="row"]{ font-weight:var(--fw-regular); color:var(--muted); }
+.dt.yt tbody td{ font-weight:var(--fw-semibold); }
 .pcr{ margin:0 0 10px; }
 
 .hintw.tipbtn{ border:1px dashed currentColor; background:none; cursor:pointer; font:inherit; font-size:inherit; }

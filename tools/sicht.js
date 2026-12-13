@@ -16,7 +16,7 @@
 // Testprofil kostet nur sich selbst. Fotografiert wird je Kern gleichzeitig (höchstens vier, SICHT_PAR=1 für einen nach dem anderen).
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
+const { freshDB, richDB, longDB, yearsDB, jahreDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
@@ -163,6 +163,10 @@ const SCENES = [
   ['wiederholungen-plan', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=9'), toHead('Wiederholungen und neue Sätze')]],
   ['behalten', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   // 24.141.0: mit Übungsform und „erwartet“, eine Woche angetippt, über 30 Wochen zum Wischen
+  // 24.144.0: drei Jahre Nutzung, Lernzeit je Monat (ein Monat angetippt), Jahr für Jahr als Tabelle, Kalender seit Beginn (24.143.0)
+  ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'), click('[data-a=mopick] >> nth=-2'), toHead('Lernzeit')]],
+  ['jahr-fuer-jahr', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Jahr für Jahr')]],
+  ['kalender-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')]],
   ['behalten-neu', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['behalten-woche', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=rtpick] >> nth=-2'), toHead('Behalten, letzte 30 Tage')]],
   ['behalten-lang', retLongDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],

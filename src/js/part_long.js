@@ -377,7 +377,15 @@ function yearsHtml(){
     const langs = ['sv', 'es'].filter(l => Y[l].n);
     return `<div class="ycard"><p class="y-h">${Y.y}${Y.current ? ' <span class="dim">bisher</span>' : ''}</p>
       <div class="kpis yk"><div><b>${Y.days}</b><span>Übungstage${Y.done ? `, ${Y.done} mit Tagwerk` : ''}</span></div><div><b>${bigTime(Y.secs)[0]}</b><span>${bigTime(Y.secs)[1]} gelernt</span></div><div><b>${Y.run}</b><span>Tage längste Serie</span></div></div>
-      ${(inMin => langs.map(l => `<p class="y-l"><span class="sq rl-${l}-sq"></span><b>${LANG[l].deName}</b> ${tagwerkCount(l, Y.y + '-01-01', Y.y + '-12-31').toLocaleString('de-DE')} Tagwerke, ${Y[l].fresh.toLocaleString('de-DE')} neue Sätze, ${Y[l].mat.toLocaleString('de-DE')} gefestigt, ${Y[l].n.toLocaleString('de-DE')} Aufgaben, ${fmtMin(Y[l].secs, inMin)}</p>`).join('') + (Y.topMonth != null && Y.days >= 20 ? `<p class="legend mt-8">Stärkster Monat: ${MONTHS_FULL[Y.topMonth]} mit ${fmtMin(Y.topSecs, inMin)}</p>` : ''))(bigTime(Y.secs)[1] !== 'Stunden')}</div>`;
+      ${(inMin => {
+        // Seit 24.144.0 eine Tabelle, Sprachen als Spalten: vorher je Sprache eine Textzeile („274 Tagwerke, 0 neue Sätze, 0 gefestigt,
+        // 6.538 Aufgaben, 52 Std. 32 Min.“), schwer zu vergleichen, und Nullen standen als Zahl da
+        const v = n => (n ? n.toLocaleString('de-DE') : '–'), tm = secs => (!secs ? '–' : inMin ? `${Math.round(secs / 60).toLocaleString('de-DE')} Min.` : `${hrsTxt(secs)} Std.`);
+        const row = (lab, f) => `<tr><th scope="row">${lab}</th>${langs.map(l => `<td>${f(l)}</td>`).join('')}</tr>`;
+        return `<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl</span></th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${
+          row('Tagwerke', l => v(tagwerkCount(l, Y.y + '-01-01', Y.y + '-12-31'))) + row('Neue Sätze', l => v(Y[l].fresh)) + row('Gefestigt', l => v(Y[l].mat)) + row('Aufgaben', l => v(Y[l].n)) + row('Lernzeit', l => tm(Y[l].secs))
+        }</tbody></table>` + (Y.topMonth != null && Y.days >= 20 ? `<p class="legend mt-8">Stärkster Monat: ${MONTHS_FULL[Y.topMonth]} mit ${fmtMin(Y.topSecs, inMin)}</p>` : '');
+      })(bigTime(Y.secs)[1] !== 'Stunden')}</div>`;
   };
   return `<h2 class="grp">Jahr für Jahr</h2><div class="ygrid">${ys.map(card).join('')}</div>`;
 }

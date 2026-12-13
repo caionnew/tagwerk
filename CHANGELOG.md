@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.144.0
+**Statistiken über Jahre, Teil 2: Lernzeit je Monat seit Beginn, „Jahr für Jahr“ als Tabelle, der Kalender vor dem ersten Übungstag blass.**
+- **Lernzeit je Monat:** Langfristig gab es die Lernzeit nur als Satz („Stärkster Monat: August mit 10 Std. 26 Min.“). Nach acht Wochen hat der Abschnitt „Lernzeit“ zwei Reiter, „Letzte 14 Tage“ wie bisher und „Je Monat“. Dort stehen Stunden je Monat seit dem ersten, nach Sprachen gestapelt, wie die Lernminuten. Darüber: Stunden seit Beginn, Monate geübt, Schnitt pro Monat (nur volle Monate, auch als Linie). Über zwölf Monate wischt man, der jüngste Monat ist im Bild, Januar trägt die Jahreszahl. Antippen zeigt den Monat: Übungstage, je Sprache Tage, Tagwerke, Stunden, neue Sätze. Gilt auch für Monate, die schon zu Monatssummen gefasst sind.
+- **Jahr für Jahr als Tabelle:** Sprachen als Spalten, Tagwerke, neue Sätze, gefestigt, Aufgaben, Lernzeit als Zeilen. Vorher je Sprache eine Textzeile, schwer zu vergleichen, mit „0 neue Sätze, 0 gefestigt“, sobald die Satzbank durch ist. Nullen stehen jetzt als Strich da.
+- **Kalender:** Wochen vor dem ersten Übungstag sind blass wie bei Lernminuten und Behalten, vorher grau wie ein Tag ohne Übung. Beginnt der nächste Monat eine Woche nach dem linken Rand, steht in der ersten Spalte kein Name mehr; vorher stand dort „JulAug“ ineinander.
+- **Tests:** Einheitstests für die Monatssummen (Protokoll und gefasste Monate, Tage je Sprache, Tagwerke), Umschalter, Schnitt, Monatskarte, Tabelle und blasse Wochen; Browser-Test mit drei Jahren Nutzung. Sichtprüfung mit `lernzeit-monate`, `jahr-fuer-jahr` und `kalender-jahre` (Testprofil `jahreDB`).
+- Doku: ARCHITECTURE.md, IDEEN.md.
+
 ## 24.143.0
 **Statistiken über Jahre, Teil 1: Der Kalender kennt jeden Tag auch nach 400 Tagen und zeigt alles seit Beginn, der Verlauf bricht an Pausetagen nicht mehr ab.**
 - **Kalender nach 400 Tagen:** Das Protokoll fasst ältere Tage zu Monatssummen zusammen, der Kalender las nur das Protokoll. Im Drei-Jahres-Profil stand „400 von 1091 Tagen geübt“, und Tage, an denen du nur etwas geübt hast, waren grau. Jetzt bleibt je Tag die Sprache als ein Zeichen in den Monatssummen (31 Zeichen je Monat). Für Monate, die schon vorher zusammengefasst wurden, zählen die Tage mit Tagwerk. Ein alter Tag zeigt beim Antippen Sprache und Tagwerk („Geübt: Schwedisch mit Tagwerk, Spanisch.“), Zahlen des Tages gibt es dort nicht mehr.

@@ -83,8 +83,11 @@ test('Ältere Stände: zwei richtige Lücken ohne Fehler zählen als erster frei
 test('Vorschau der Wiederholungen rechnet mit der Regel: der Satz nach der zweiten Lücke ist morgen wieder da', () => {
   // Ein Satz mit einer richtigen Lücke, heute fällig: heute Lücke, morgen frei (vorher erst nach rund elf Tagen)
   fresh({ ok:1, bad:0, alts:[], s:2.3065, d:2.118, ivl:2, last:ago(2), due:T, reps:1 });
-  run(`DB.settings.size = 'kurz'; planMemo.es = null;`);
+  // Alle übrigen Sätze warten: Sonst spielt die Vorschau neue Sätze durch, und ein heute falsch beantworteter wäre morgen
+  // wieder da. Im Mittel der Läufe liegt morgen dann um 1,5, und der Startwert (je Datum) entschied über 1 oder 2.
+  run(`DB.settings.size = 'kurz'; BANK.es.forEach(i => { if (!DB.st[i.id]) DB.st[i.id] = { rest:today() }; }); planMemo.es = null;`);
   const P = run(`reviewPlan('es', today(), 4)`);
+  assert.ok(P.every(p => p.fresh === 0), 'keine neuen Sätze in der Vorschau');
   assert.equal(P[0].n, 1);
   assert.equal(P[1].n, 1, 'morgen die erste freie Übersetzung');
 });

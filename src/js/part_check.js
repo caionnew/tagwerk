@@ -786,6 +786,8 @@ function check(){
         // Ein Wort zu viel: mit seiner Bedeutung (seit 24.138.0)
         const de = c.spot && !Array.isArray(c.spot[0]) && c.spot[0] && !c.spot[1] ? spotMeaning(r.lang, c.spot[0]) : '';
         if (de) c.spot.push(de);
+        // Umgeht die nächste richtige Fassung, was der Satz übt, steht die Fassung damit darunter (aimFor, seit 24.160.0)
+        c.aim = res === 'bad' ? aimFor(ex, best, c.input, r.lang) : null;
       }
       // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken); beim Übersetzen auch das
       // Adjektiv nach är (seit 24.138.0: „området“ ist ein ett-Wort: området … är känt)
@@ -949,6 +951,43 @@ function rejudgeEntry(item, e){
   let j = judgeX(e.i, answersFor(ex), item.lang, judgeOpts(ex));
   if (j && j.res === 'bad' && otherNorm(ex)) { const o = judgeX(e.i, otherAnswers(ex), item.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near' }; }
   return j ? j.res : 'bad';
+}
+// Die geübte Form (seit 24.160.0): Fehlt der nächsten richtigen Fassung, was der Satz übt, steht unter der Lösung die Fassung damit.
+// Geübt ist die Lücke des Satzes (Fassungen ohne sie gelten, umgehen aber die Form: „se alegraron“ statt „se pusieron contentos“)
+// oder, bei Sätzen ohne Lücke, die Wendung, die die Erklärung nennt („kolla“ statt „ta reda på“, Bildschirmfotos vom 15.12.).
+// Bis dahin stand nur die nächste Fassung da, und die Erklärung darunter sprach von einer Form, die im Lösungssatz fehlte.
+// Rückgabe { text, hit } (Satz und geübter Teil darin) oder null.
+function aimFor(ex, best, input, lang){
+  const item = ex.type === 'free' && ex.id ? itemById(ex.id) : null;
+  if (!item || item.own || item.tat || !best) return null;
+  const o = otherNorm(ex), words = x => norm(x, lang).split(' ').filter(Boolean), has = (t, p) => seqCount(words(t), words(p)) > 0;
+  const nt = ' ' + norm(noteOf(item), lang) + ' ', lem = w => { const e = lookupWord(lang, w); return e && e.l && !/\s/.test(e.l) ? norm(e.l, lang) : w; };
+  const named = w => nt.includes(' ' + w + ' ') || (lem(w).length >= 4 && nt.includes(' ' + lem(w)));
+  // Nennt die Erklärung schon ein Wort der Fassung, das der geübten fehlt („flytta mötet geht auch“, „gilla heißt dasselbe“),
+  // passen Lösung und Erklärung zusammen: keine Zeile
+  const covered = text => { const T = new Set(words(text)); return words(best).some(w => w.length >= 4 && !T.has(w) && named(w)); };
+  const gaps = (item.gapAlts || []).filter(g => g && !(o && normOf(item, g) === o));
+  if (gaps.length) {
+    if (gaps.some(g => has(best, g))) return null;
+    // Nur, wenn ein Wort der Lücke in der Fassung ganz fehlt (auch nicht in anderer Form) und die Erklärung es oder seine
+    // Grundform nennt (pusieron: „ponerse contento“). Umgestellte Fassungen (Filmen har jag aldrig sett) und Synonyme bei
+    // Zeit- oder Stellungsthemen (stötte på statt träffade, die Erklärung spricht vom Präteritum) bleiben ohne Zeile.
+    const B = words(best), BL = new Set(B.concat(B.map(lem)));
+    if (!gaps.some(g => words(g).some(w => w.length >= 3 && !BL.has(w) && !BL.has(lem(w)) && named(w)))) return null;
+    const pool = answersFor(ex).filter(a => gaps.some(g => has(a, g)));
+    if (!pool.length) return null;
+    const text = closest(input, pool, lang, true);
+    return covered(text) ? null : { text, hit:gaps.find(g => has(text, g)) };
+  }
+  // Ohne Lücke: Beginnt die Erklärung mit einer Wendung und ihrer Bedeutung („ta reda på = herausfinden“, so bei den
+  // Partikelverben), ist sie das Geübte. Fehlen der Fassung ihre Partikeln (reda, på), die der Zielsatz hat, steht er darunter.
+  // Erklärungen zur Wortstellung beginnen mit einer Regel und lösen nichts aus.
+  const target = taskTarget(ex), m = noteOf(item).match(/^(?:Feste Verbindung:\s*)?([^=;:,.()„“]+?)\s*(?:\([^()]*\)\s*)?=/);
+  if (!m) return null;
+  // ner und ned sind dieselbe Partikel (läggas ned)
+  const pw = x => words(x).map(w => (w === 'ned' ? 'ner' : w)), def = pw(m[1]), rest = def.slice(1), T = pw(target), B = pw(best);
+  if (def.length < 2 || !rest.every(w => T.includes(w)) || rest.every(w => B.includes(w))) return null;
+  return covered(target) ? null : { text:target, hit:m[1].trim() };
 }
 // Nach einem Update einmal je Version (DB.rjv): gespeicherte falsche Antworten neu prüfen. Rückgabe: wie viele jetzt gelten.
 // Gezählt je Sprache und Monat in DB.rj, für die Auswertung, wie oft die Prüfung zu streng war.

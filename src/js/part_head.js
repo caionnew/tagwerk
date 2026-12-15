@@ -1093,15 +1093,25 @@ function startRun(kind, opts){
   let queue = [], empty = 'Dafür gibt es gerade nichts zu üben.';
   if (kind === 'daily') queue = dailyPlan(lang).queue;
   else if (kind === 'quick') {
-    queue = dueItems(lang).slice(0, 6).map(exFor);
-    if (queue.length < 6) {
-      const t = today(), have = new Set(queue.map(x => x.id));
-      const weak = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && !have.has(i.id) && s.last !== t; })
+    // Seit 24.160.0 gemischt wie das Tagwerk: höchstens zwei Sätze je Thema. Nach dem Tagwerk sind die fälligen Sätze genau die
+    // wartenden, und die liegen meist in wenigen Themen (über dem Viertel je Thema, pickFrom). Bis dahin kamen die sechs am längsten
+    // fälligen am Stück, oft aus einem Thema: geblockt, leichter als im Tagwerk, und FSRS plante danach zu lange Abstände.
+    // Reihenfolge: Fällige (die am längsten fälligen zuerst), Schwache aus anderen Themen, weitere Fällige, dann Grammatik.
+    const QUICK = 6, CAP_Q = 2, t = today(), n = {}, out = [], topicOf = i => taskTopic({ id:i.id });
+    const fits = i => topicOf(i).startsWith('eigene:') || (n[topicOf(i)] || 0) < CAP_Q;
+    const take = i => { out.push(i); n[topicOf(i)] = (n[topicOf(i)] || 0) + 1; };
+    const due = dueItems(lang);
+    due.forEach(i => { if (out.length < QUICK && fits(i)) take(i); });
+    if (out.length < QUICK) {
+      const weak = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && s.due > t && s.last !== t; })
         .sort((a, b) => FSRS.retrievability(stOf(a.id), t) - FSRS.retrievability(stOf(b.id), t));
-      queue = queue.concat(weak.slice(0, 6 - queue.length).map(exFor));
+      weak.forEach(i => { if (out.length < QUICK && fits(i)) take(i); });
+      due.forEach(i => { if (out.length < QUICK && !out.includes(i)) take(i); });
     }
+    queue = out.map(exFor);
     const g = genIds(lang);
-    while (queue.length < 6 && g.length) queue.push({ type:'gen', gen:pick(g) });
+    while (queue.length < QUICK && g.length) queue.push({ type:'gen', gen:pick(g) });
+    queue = spreadTopics(queue);
   } else if (kind === 'trap') {
     const tr = trapMeta(lang, opts.trap);
     if (tr.kind === 'gen') { if (genOk(tr.gen)) for (let i = 0; i < 10; i++) queue.push({ type:'gen', gen:tr.gen }); else empty = GENS[tr.gen].unavail; }

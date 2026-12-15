@@ -329,30 +329,36 @@ function svYesterday(){
 }
 // Wiedergegebene Rede: aus „jag“ wird „hon“ oder „han“ (aus „du“ wird „jag“), im att-Satz Nebensatzstellung, nach sa oder
 // berättade meist Präteritum. Nach säger und skriver bleibt die Zeitform: Der Rahmen sieht gleich aus, verlangt aber weniger.
-const SV_REPORT = [['sa att', 1], ['säger att', 0], ['berättade att', 1], ['skriver att', 0]];
+// Mit „du“ nennt der Satzanfang, zu wem gesprochen wurde (sa till mig att), wie im Spanischen „me pide que“ (seit 24.160.0):
+// Ohne das war „Lisa säger att du …“ ebenso richtig (du gibst Lisas Satz an die Person weiter, zu der sie sprach). Ohne „till mig“
+// gilt die Antwort weiter, wenn „jag“ stimmt.
+const SV_REPORT = [['sa att', 1, 'sa till mig att'], ['säger att', 0, 'säger till mig att'], ['berättade att', 1, 'berättade för mig att'], ['skriver att', 0, 'skriver till mig att']];
 function svTold(){
-  const vp = pick(vpTold()), adv = pick(vp[2]), [name, pron] = pick(SV_WHO), [frame, past] = pick(SV_REPORT), you = Math.random() < 0.35;
-  const subj = you ? 'jag' : pron, lead = `${name} ${frame}`, forms = vpForms(vp);
-  const mk = f => forms.map(([p, r]) => `${lead} ${subj} ${adv} ${f(p)}${restOf(r)}.`);
-  const answers = past ? mk(p => SV_PAST[p]).concat(mk(p => p)) : mk(p => p);
+  const vp = pick(vpTold()), adv = pick(vp[2]), [name, pron] = pick(SV_WHO), [frame0, past, frameMe] = pick(SV_REPORT), you = Math.random() < 0.35;
+  const subj = you ? 'jag' : pron, frame = you ? frameMe : frame0, lead = `${name} ${frame}`, forms = vpForms(vp);
+  const mk = (f, ld = lead) => forms.map(([p, r]) => `${ld} ${subj} ${adv} ${f(p)}${restOf(r)}.`);
+  const mkAll = f => mk(f).concat(you ? mk(f, `${name} ${frame0}`) : []);
+  const answers = past ? mkAll(p => SV_PAST[p]).concat(mkAll(p => p)) : mkAll(p => p);
   const v0 = past ? SV_PAST[vp[0]] : vp[0];
   const note = `${you ? 'Aus „du“ wird „jag“' : `Aus „jag“ wird „${pron}“`}, und im att-Satz steht „${adv}“ vor dem Verb: att ${subj} ${adv} ${v0}.`
-    + (past ? ` Nach „${frame.split(' ')[0]}“ meist Präteritum; ${vp[0]} geht auch, wenn es noch gilt.` : ' Die Zeitform bleibt.');
+    + (past ? ` Nach „${frame0.split(' ')[0]}“ meist Präteritum; ${vp[0]} geht auch, wenn es noch gilt.` : ' Die Zeitform bleibt.');
   return transData(`${name}: ”${you ? 'Du' : 'Jag'} ${vp[0]} ${adv}${restOf(vp[1])}.”`, lead + ' ', answers, note, 'bisats', '',
     [tPart('Pronomen', '', `att ${subj}`), tPart('Wortstellung', 'bisats', forms.flatMap(([p]) => [`${adv} ${p}`].concat(past ? [`${adv} ${SV_PAST[p]}`] : [])))]);
 }
-// Indirekte Frage: om (ob) oder das Fragewort, dann Nebensatzstellung (Subjekt, Adverb, Verb), aus „du“ wird „jag“
+// Indirekte Frage: om (ob) oder das Fragewort, dann Nebensatzstellung (Subjekt, Adverb, Verb), aus „du“ wird „jag“. Der Satzanfang
+// nennt, wen Lisa fragt (frågar mig, seit 24.160.0); vorher war „Lisa frågar om du …“ ebenso richtig (Bildschirmfoto vom 15.12.).
+// Ohne „mig“ gilt die Antwort weiter, wenn „jag“ stimmt.
 function svAsked(){
   const vp = pick(vpTold()), adv = pick(vp[2]), [name] = pick(SV_WHO), past = Math.random() < 0.5, why = Math.random() < 0.4;
-  const frame = past ? 'frågade' : 'frågar', w = why ? 'varför' : 'om', lead = `${name} ${frame}`, forms = vpForms(vp);
+  const frame = past ? 'frågade' : 'frågar', w = why ? 'varför' : 'om', lead = `${name} ${frame} mig`, forms = vpForms(vp);
   const q = `${why ? `Varför ${vp[0]}` : capFirst(vp[0])} du ${adv}${restOf(vp[1])}?`;
-  const mk = f => forms.map(([p, r]) => `${lead} ${w} jag ${adv} ${f(p)}${restOf(r)}.`);
+  const mk = f => [lead, `${name} ${frame}`].flatMap(ld => forms.map(([p, r]) => `${ld} ${w} jag ${adv} ${f(p)}${restOf(r)}.`));
   const answers = past ? mk(p => SV_PAST[p]).concat(mk(p => p)) : mk(p => p);
   const v0 = past ? SV_PAST[vp[0]] : vp[0];
   const note = `Indirekte Frage: ${why ? '„varför“ bleibt vorn' : '„om“ (ob) leitet sie ein'}, dann wie im Nebensatz Subjekt, „${adv}“, Verb: ${w} jag ${adv} ${v0}. Aus „du“ wird „jag“.`
     + (past ? ` Nach „frågade“ meist Präteritum; ${vp[0]} geht auch.` : '');
   return transData(`${name}: ”${q}”`, lead + ' ', answers, note, 'bisats', '',
-    (why ? [] : [tPart('om', '', `${frame} om`)]).concat([tPart('Pronomen', '', `${w} jag`), tPart('Wortstellung', 'bisats', forms.flatMap(([p]) => [`${adv} ${p}`].concat(past ? [`${adv} ${SV_PAST[p]}`] : [])))]));
+    (why ? [] : [tPart('om', '', [`${frame} mig om`, `${frame} om`])]).concat([tPart('Pronomen', '', `${w} jag`), tPart('Wortstellung', 'bisats', forms.flatMap(([p]) => [`${adv} ${p}`].concat(past ? [`${adv} ${SV_PAST[p]}`] : [])))]));
 }
 // Antwort mit Pronomen: den, det oder dem nach Genus und Zahl. Verneint mit einfachem Verb rückt das Pronomen meist vor „inte“
 // (jag läser den inte), mit har nicht (jag har inte läst den). „jag läser inte den“ geht auch, betont.

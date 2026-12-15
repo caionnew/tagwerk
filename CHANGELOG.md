@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.160.0
+**Screenshots vom 15.12.: eine richtige Antwort galt als falsch, vier Übersetzungen fehlten, und die Lösung passte zweimal nicht zur Erklärung. Dazu eine gemischte Kurze Runde und zwei Zahlen im Fortschritt.**
+- **Umbauen, „du“ in der Rede:** „Lisa frågar om du ofta kommer för sent“ galt als falsch, war aber richtig gelesen (du gibst Lisas Frage an die Person weiter, die sie meinte). Der Satzanfang nennt jetzt wie im Spanischen, zu wem gesprochen wurde: „Lisa frågar mig …“, „sa till mig att“, „berättade för mig att“. Ohne „mig“ gilt die Antwort weiter, wenn „jag“ stimmt.
+- **Neue Alternativen:** Oroa dig inte, det gör ingenting (und inget); se echó a ladrar, rompió a ladrar, El perro de pronto …; Aunque llueva mañana, salimos a la excursión (Grenzfall, aufgenommen). „Ingen oro“ bleibt falsch. Erzeugte Fassungen alle gelesen.
+- **Die geübte Form unter der Lösung:** Ist die nächste richtige Fassung eine, die umgeht, was der Satz übt, steht darunter „Mit der geübten Form:“ und der Satz damit, was anders ist fett. „hitta ut“ zeigte „Kan du kolla …“, die Erklärung sprach von „ta reda på“; „se alegraban“ zeigte „se alegraron“, die Erklärung von „ponerse contento“. Keine Zeile bei Umstellungen, Synonymen in Zeit- und Stellungsthemen und wenn die Erklärung die andere Fassung selbst nennt.
+- **Kurze Runde gemischt:** höchstens zwei Sätze je Thema, aufgefüllt aus anderen Themen. Nach dem Tagwerk übt sie die wartenden Sätze; die lagen meist in einem Thema und kamen bisher am Stück.
+- **Fortschritt:** Im Sprach-Tab oben „neue Sätze übrig“ mit der Reichweite nach deinem Tempo statt der Minuten der letzten 14 Tage (die zeigt die Lernzeit im Überblick). In der Sprachen-Kachel der Zuwachs an gefestigten Sätzen in 7 Tagen statt „heute geübt“ (das zeigt der Kalender).
+- Geprüft und bewusst nicht: Lernminuten mit geplanten Tagen (D), ein Knopf „Wartende üben“ (C+), beides mit Gründen in ZURUECKGESTELLT.md; Zahlen in BEFUNDE.md.
+- Tests: 5 neue (731 Einheitstests), Sichtprüfung mit zwei neuen Bildern (geübte Form, Sprachen-Kachel). Doku: ARCHITECTURE.md, CONTENT.md, RESEARCH.md, IDEEN.md, BEFUNDE.md, ZURUECKGESTELLT.md.
+
 ## 24.159.0
 **„La guerra larga“ ist fertig: die letzten drei Teile.** Ohne Inhaltsangabe, damit nichts vorweggenommen wird.
 - **Teile 27 bis 29:** je 390 bis 420 Wörter, Fragen nach den Regeln von 24.148.0 (je Teil eine zu einem früheren Teil), Quellen je Teil. Wo Zahlen oder Deutungen umstritten sind, stehen die Positionen mit Namen da; Zahlen, die sich noch ändern, nennen ihren Stand.

@@ -378,3 +378,34 @@ test('Screenshots vom 13.12.: Erklärung zur anderen Stelle, die Stelle vor der 
   assert.equal(text(v.fb).split('„slut“ statt').length, 2, 'die Stelle steht einmal da, nicht noch einmal als „Nur …“');
   assert.equal(answer(TAG, 'free', 'Inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.').result, 'ok');
 });
+
+// Screenshots vom 15.12. (24.160.0): fehlende Alternativen (oroa dig inte, se echó a ladrar, salimos a la excursión) und die geübte
+// Form unter der Lösung, wenn die nächste richtige Fassung sie umgeht („kolla“ statt „ta reda på“, „se alegraron“ statt
+// „se pusieron contentos“); bis dahin sprach die Erklärung von einer Form, die im Lösungssatz fehlte.
+const SORGE = item('sv', 'Keine Sorge, das macht nichts.');
+const HUND = item('es', 'Plötzlich wurde der Hund aggressiv und fing an zu bellen.');
+const LADEN = item('sv', 'Kannst du herausfinden, wann der Laden aufmacht?');
+const SCHNEE = item('es', 'Die Kinder freuten sich sehr, als sie den Schnee sahen.');
+test('Screenshots vom 15.12.: oroa dig inte, se echó a ladrar, rompió a ladrar und salimos a la excursión gelten; ingen oro und morder nicht', () => {
+  for (const [it, v] of [[SORGE, 'Oroa dig inte, det gör ingenting'], [SORGE, 'Oroa dig inte, det gör inget.'], [HUND, 'De repente el perro se puso agresivo y se echó a ladrar'],
+    [HUND, 'De repente el perro se puso agresivo y rompió a ladrar.'], [AUSFLUG, 'Aunque llueva mañana salimos a la excursión']]) assert.equal(answer(it, 'free', v).result, 'ok', v);
+  assert.equal(answer(SORGE, 'free', 'Ingen oro det gör ingenting').result, 'bad');
+  // morder (beißen) bleibt falsch; jetzt mit der einen Stelle statt „echó a morder“ statt „puso a ladrar“
+  const h = answer(HUND, 'free', 'De repente el perro se puso agresivo y se echó a morder');
+  assert.equal(h.result, 'bad');
+  assert.match(text(h.fb), /Der knifflige Teil stimmt: „se puso“\. Nur ein Wort ist anders: „morder“ statt „ladrar“\./);
+});
+test('Geübte Form unter der Lösung: nur, wenn die nächste Fassung sie umgeht und die Erklärung von ihr spricht', () => {
+  const l = answer(LADEN, 'free', 'Kan du hitta ut när affären öppnar');
+  assert.equal(l.sol, 'Kan du kolla när affären öppnar?');
+  assert.match(text(l.fb), /Mit der geübten Form: Kan du ta reda på när affären öppnar\?/);
+  assert.match(l.fb, /<b><span data-a="lookup" data-w="ta">ta<\/span><\/b> <b><span data-a="lookup" data-w="reda">reda<\/span><\/b> <b><span data-a="lookup" data-w="på">på<\/span><\/b>/);
+  const s = answer(SCHNEE, 'free', 'Los niños se alegraban mucho cuando vieron la nieve');
+  assert.match(text(s.fb), /Mit der geübten Form: Los niños se pusieron muy contentos cuando vieron la nieve\./);
+  // Mit der geübten Form schon in der nächsten Fassung, richtig, oder die Erklärung nennt die andere Fassung („flytta mötet geht auch“): keine Zeile
+  assert.doesNotMatch(answer(LADEN, 'free', 'Kan du ta reda på när butiken öppnar idag').fb, /geübten Form/);
+  assert.doesNotMatch(answer(LADEN, 'free', 'Kan du kolla när affären öppnar?').fb, /geübten Form/);
+  assert.doesNotMatch(answer(item('sv', 'Wir müssen das Treffen auf nächste Woche verschieben.'), 'free', 'Vi måste flytta mötet till nästa veckan').fb, /geübten Form/);
+  // Umgestellt, das Geübte steht aber da: keine Zeile
+  assert.doesNotMatch(answer(item('sv', 'Ich habe den Film noch nie gesehen.'), 'free', 'Filmen har jag aldrig sett ännu').fb, /geübten Form/);
+});

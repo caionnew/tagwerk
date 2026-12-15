@@ -2218,6 +2218,7 @@ Ta det lugnt, vi klarar det nog.
 # sv idiom | Ingen fara, det gör ingenting.
 Det är ingen fara, det gör inget.
 Det är ingen fara, det är lugnt.
+Oroa dig inte, det är lugnt.
 # sv idiom | Det är väl inte hela världen.
 Det är ju inte världens undergång.
 Det är inte världens undergång.
@@ -2882,6 +2883,11 @@ Es obvio que hoy viene.
 # es subjuntivo | Cada vez que tengo tiempo, te llamo.
 Te llamo cada vez que tengo tiempo.
 Te llamo siempre que tengo tiempo.
+# es subjuntivo | Aunque llueva mañana, saldremos de excursión.
+A pesar de que llueva mañana, salimos a la excursión.
+Incluso si llueve mañana, salimos a la excursión.
+Salimos a la excursión aunque llueva mañana.
+Salimos a la excursión incluso si llueve mañana.
 # es subjuntivo | Busco un piso que tenga terraza y no sea muy caro.
 Busco un apartamento que tenga terraza y que no sea muy caro.
 Busco un departamento que tenga terraza y que no sea muy caro.
@@ -5724,8 +5730,16 @@ El problema ha pasado a ser una crisis que afecta al sector entero.
 # es cambio | De repente el perro se puso agresivo y empezó a ladrar.
 De pronto el perro se puso agresivo y se puso a ladrar.
 El perro de repente se puso agresivo y se puso a ladrar.
+El perro de pronto se puso agresivo y se puso a ladrar.
+De pronto el perro se puso agresivo y se echó a ladrar.
+El perro de repente se puso agresivo y se echó a ladrar.
+El perro de pronto se puso agresivo y se echó a ladrar.
+De pronto el perro se puso agresivo y rompió a ladrar.
+El perro de repente se puso agresivo y rompió a ladrar.
+El perro de pronto se puso agresivo y rompió a ladrar.
 De pronto el perro se puso agresivo y comenzó a ladrar.
 El perro de repente se puso agresivo y comenzó a ladrar.
+El perro de pronto se puso agresivo y comenzó a ladrar.
 # es cambio | La situación en la oficina se volvió insostenible.
 La situación de la oficina se hizo insostenible.
 En la oficina la situación se hizo insostenible.

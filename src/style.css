@@ -669,6 +669,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .ls-n{ font-size:var(--fs-12); font-weight:var(--fw-bold); line-height:1.1; font-variant-numeric:tabular-nums; }
 .ls-l{ font-size:var(--fs-4); color:var(--muted); }
 .ls-s{ font-size:var(--fs-3); color:var(--faint); margin-top:4px; }
+.ls-s .up{ color:var(--accent-ink); font-weight:var(--fw-semibold); }
 .bar.mini{ height:6px; }
 .link.inl{ font-size:inherit; padding:0; }
 /* Themenblatt und Listen */

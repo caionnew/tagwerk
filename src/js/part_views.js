@@ -453,6 +453,12 @@ function normPairHtml(ex, c, lang){
   const row = (k, form, tag, cls) => form ? `<span class="np-l ${cls}">${NORM_NAME[k]}</span><span class="np-f ${cls}" lang="${lang}">${esc(form)}</span><span class="np-t ${cls}">${tag}</span>` : '';
   return `<div class="np">${row(n, f.want, 'gefragt', 'want')}${row(o, f.mine, 'deine', 'mine')}</div><p class="expl">${termify(normReason(ex, c))}</p>`;
 }
+// Satz mit den Wörtern fett, die im Vergleichssatz fehlen (über die längste gemeinsame Folge), antippbar wie die Lösung
+function aimHtml(text, other, lang){
+  const T = String(text).split(/\s+/).filter(Boolean), key = w => deacc(norm(w, lang));
+  const same = new Set(lcsPairs(T.map(key), String(other).split(/\s+/).filter(Boolean).map(key)).map(([i]) => i));
+  return T.map((w, i) => { const x = linkWords(w, lang); return same.has(i) ? x : `<b>${x}</b>`; }).join(' ');
+}
 function solShown(lang, ex, c){
   if (ex.type === 'gen' && ['spot', 'genus', 'time'].includes(ex.data.kind)) return ex.data.full;
   // Lücke falsch: der Satz mit der Füllung, die deiner Antwort am nächsten ist (clozeFix), so wie sie in der Lücke steht
@@ -541,6 +547,8 @@ function feedbackHtml(r, ex, c){
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
   if (gapTask) out = vrow(sBtn) + (altGap || clozeFix(ex, c) ? `<p class="legend also">Auch richtig: <span lang="${lang}">${linkWords(cz.gap, lang)}</span></p>` : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
+  // Die geübte Form (aimFor, seit 24.160.0): Was ihr gegenüber der Lösung darüber anders ist, steht fett
+  if (c.aim && c.result === 'bad' && !c.gaveUp && !gapTask) out += `<p class="legend also aim">Mit der geübten Form: <span lang="${lang}">${aimHtml(c.aim.text, sol, lang)}</span></p>`;
   // Eine andere Wendung („con gusto“ statt „sin problema“) ist ein Paar aus mehreren Wörtern: „eine Stelle ist anders“
   // Mehrere Paare: „zwei Wörter sind anders“ (bis 24.137 „nur Wörter sind anders“), ab drei „einige …, etwa“ mit den ersten zwei
   const vocabWhat = v => (v.length === 1 ? spotWhat(v[0]) : `${v.length === 2 ? 'zwei' : 'einige'} ${v.some(p => /\s/.test(p[0]) || /\s/.test(p[1])) ? 'Stellen' : 'Wörter'} sind`);
@@ -1438,6 +1446,25 @@ function retHtml(lang, ret, n, ok, pLow){
   const k = restCount(lang), rest = k ? `<p class="legend">${k === 1 ? 'Ein Satz über deinem Stand ruht' : `${k} Sätze über deinem Stand ruhen`} gerade und ${k === 1 ? 'zählt' : 'zählen'} hier nicht mit.</p>` : '';
   return `<div class="chart rtcard"><p class="pcstat"><b>${pct(ret)}</b> ${retVerdict(ret, pLow)}</p><p class="rtsub">${ok} von ${n} fälligen Sätzen beim ersten Versuch gewusst.</p>${more}${showChart ? retChart(W, cur ? cur.mon : null) + key : ''}${tab}${rest}</div>`;
 }
+// Neue Sätze, die noch kommen (seit 24.160.0, statt der Minuten der letzten 14 Tage, die „Lernzeit“ im Überblick zeigt): alle
+// ungesehenen Sätze, aus denen pickNew wählt, wie bei „Weitere neue Sätze lernen“. Reichweite nach deinem Tempo der letzten
+// 28 Tage (neue Sätze je Kalendertag, auch Tage ohne Übung), erst ab 14 Tagen mit Daten; grob, damit es nicht genauer wirkt,
+// als es ist: Tage, Wochen, sonst Monat und Jahr.
+function newLeft(lang){
+  const left = BANK[lang].filter(i => !stOf(i.id)).length, t = today(), first = lifeTotals().first;
+  const span = first ? Math.min(28, dayDiff(t, first) + 1) : 0;
+  let fresh = 0; for (let k = 0; k < span; k++) fresh += dayLog(addDays(t, -k), lang).fresh || 0;
+  if (!left || span < 14 || !fresh) return { left, reach:'' };
+  const days = Math.round(left / (fresh / span));
+  const end = dateOf(addDays(t, days));
+  return { left, days, reach:days < 21 ? `für etwa ${days} Tage` : days < 70 ? `für etwa ${Math.round(days / 7)} Wochen` : `bis etwa ${MONTHS_FULL[end.getMonth()]} ${end.getFullYear()}` };
+}
+// Zuwachs an gefestigten Sätzen seit dem Tagesstand vor 7 bis 10 Tagen (der nächste, den es gibt): { d, days } oder null
+function matureGain(lang){
+  const t = today();
+  for (let k = 7; k <= 10; k++) { const x = DB.snap && DB.snap[addDays(t, -k)]; if (x && x[lang] && x[lang].m != null) return { d:matureCount(lang) - x[lang].m, days:k }; }
+  return null;
+}
 function viewProgress(){
   const tab = S.ptab || 'all';
   const lang = tab === 'all' ? S.lang : tab, L = LANG[lang];
@@ -1448,7 +1475,6 @@ function viewProgress(){
   // Nächstes Ziel wie in Dein Weg und am Rundenende (wayEvents): über dem höchsten erreichten Stand
   const mature = matureCount(lang), hiM = matureHigh(lang), nm = wayEvents().next.find(n => n.k === 'mature' && n.l === lang), nextM = nm ? nm.v : nextMilestone(hiM), prevM = prevMilestone(hiM);
   const known = Math.round(knownEstimate(lang));
-  const secs14 = sumLog(lang, 14, 'secs');
   const rev30 = sumLog(lang, 30, 'rev'), revOk30 = sumLog(lang, 30, 'revOk');
   const fc = forecast(lang);
   const collected = DB.own[lang].map(o => ({ id:o.id, de:o.de, target:o.target })).concat(DB.tat[lang].filter(o => !o.auto).map(o => ({ id:o.id, de:o.de, target:o.target })));
@@ -1465,7 +1491,11 @@ function viewProgress(){
       const r30 = sumLog(l, 30, 'rev'), ok30 = sumLog(l, 30, 'revOk');
       const lastDay = Object.keys(DB.log).filter(k => dayPracticed(k, l)).sort().pop();
       const ago = lastDay ? dayDiff(today(), lastDay) : null;
-      return `<button type="button" class="langsum" data-a="ptab" data-t="${l}"><span class="ls-h">${LANG[l].deName}</span><span class="ls-n">${matureCount(l)}</span><span class="ls-l">gefestigte Sätze</span><span class="ls-s">${r30 >= 10 ? `Behalten ${pct(ok30 / r30)}` : `${n} Sätze geübt`}${ago != null ? `<br>${ago === 0 ? 'heute geübt' : ago === 1 ? 'gestern geübt' : `vor ${ago} Tagen geübt`}` : ''}</span></button>`;
+      // Zuwachs an gefestigten Sätzen (seit 24.160.0) statt „heute geübt“, das der Kalender darüber schon zeigt; ohne Tagesstand von
+      // vor einer Woche (die ersten Tage, lange Pause) wie bisher, wann zuletzt geübt wurde
+      const g = matureGain(l), gain = g ? `${g.d > 0 ? `<span class="up">+${g.d}</span>` : g.d < 0 ? `−${-g.d}` : '±0'} in ${g.days} Tagen` : '';
+      const when = ago != null ? (ago === 0 ? 'heute geübt' : ago === 1 ? 'gestern geübt' : `vor ${ago} Tagen geübt`) : '';
+      return `<button type="button" class="langsum" data-a="ptab" data-t="${l}"><span class="ls-h">${LANG[l].deName}</span><span class="ls-n">${matureCount(l)}</span><span class="ls-l">gefestigte Sätze</span><span class="ls-s">${[gain || when, r30 >= 10 ? `Behalten ${pct(ok30 / r30)}` : `${n} Sätze geübt`].filter(Boolean).join('<br>')}</span></button>`;
     }).filter(Boolean).join('');
     return `<div class="topline"><h1 class="vt">Fortschritt</h1>${gearBtn()}</div>${noticeHtml()}${tabs}
   <section class="today">
@@ -1493,7 +1523,7 @@ function viewProgress(){
       return `<div class="kpis">
         <div><b>${known}</b><span>von ${practiced} <button type="button" class="term" data-a="term" data-k="abrufbar">abrufbar</button></span></div>
         <div><b>${v.all.toLocaleString('de-DE')}</b><span>Wörter${dv > 0 ? ` <span class="up">+${dv}</span>` : ''}</span></div>
-        <div><b>${secs14 ? bigTime(secs14)[0] : '–'}</b><span>${secs14 ? bigTime(secs14)[1] : 'Minuten'}, letzte 14 Tage</span></div>
+        ${(() => { const nl = newLeft(lang); return `<div><b>${nl.left.toLocaleString('de-DE')}</b><span>neue Sätze übrig${nl.reach ? `, ${nl.reach}` : ''}</span></div>`; })()}
       </div>`; })() : ''}
   </section>
   ${progressChart(lang)}

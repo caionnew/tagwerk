@@ -14,7 +14,7 @@ test('Lernzeit als Kennzahl: bis 10 Stunden in Minuten, nie „1 Stunden“', ()
   assert.deepEqual(run('bigTime(150 * 3600)'), ['150', 'Stunden']);
 });
 
-test('Überblick: 81 Minuten statt „1 Stunden“, Sprachkarte nennt „heute geübt“ in eigener Zeile', () => {
+test('Überblick: 81 Minuten statt „1 Stunden“, Sprachkarte nennt „heute geübt“, solange es keinen Tagesstand von vor einer Woche gibt', () => {
   run(`(() => { DB = freshDB(); const t = today(); DB.log = { [t]: { sv: { n: 30, a: 30, ok: 28, secs: 4865, rev: 12, revOk: 12, fresh: 3 } } }; DB.done = { [t]: true };
     DB.st = {}; BANK.sv.slice(0, 5).forEach(i => { DB.st[i.id] = { ok: 1, bad: 0, alts: [], s: 2, d: 5, ivl: 2, last: t, due: addDays(t, 2), reps: 1 }; });
     S.view = 'progress'; S.ptab = 'all'; })()`);
@@ -22,7 +22,20 @@ test('Überblick: 81 Minuten statt „1 Stunden“, Sprachkarte nennt „heute g
   assert.match(html, /81 Minuten/);
   assert.doesNotMatch(html, /\b1 Stunden/);
   assert.match(html, /1 Übungstag 1 Tagwerk 30 Aufgaben/);
-  assert.match(html, /Behalten 100[\u00a0 ]% heute geübt/);
+  assert.match(html, /gefestigte Sätze heute geübt Behalten 100[\u00a0 ]%/);
+});
+
+// Seit 24.160.0: Zuwachs an gefestigten Sätzen statt „heute geübt“ (das zeigt der Kalender darüber), gegen den Tagesstand vor 7 bis 10 Tagen
+test('Sprachkarte: Zuwachs an gefestigten Sätzen in 7 Tagen, sonst der nächste Tagesstand bis 10 Tage zurück', () => {
+  const tile = (back, m) => { run(`(() => { DB = freshDB(); const t = today(); DB.log = { [t]: { sv: { n: 30, secs: 600, rev: 12, revOk: 11 } } }; DB.done = { [t]: true }; DB.st = {};
+    BANK.sv.slice(0, 20).forEach((i, k) => { DB.st[i.id] = { ok: 3, bad: 0, alts: [], s: 30, d: 5, ivl: k < 12 ? 30 : 3, last: t, due: addDays(t, 3), reps: 3 }; });
+    DB.snap = ${back} ? { [addDays(t, -${back})]: { sv: { n: 15, m: ${m}, k: 14 } } } : {}; S.view = 'progress'; S.ptab = 'all'; })()`);
+    return text(run('viewProgress()')).match(/Sprachen Schwedisch (.*?) Dein Weg/)[1]; };
+  assert.match(tile(7, 5), /^12 gefestigte Sätze \+7 in 7 Tagen Behalten 92[\u00a0 ]%$/);
+  assert.match(tile(9, 12), /^12 gefestigte Sätze ±0 in 9 Tagen /);
+  assert.match(tile(8, 14), /^12 gefestigte Sätze −2 in 8 Tagen /);
+  assert.match(tile(12, 5), /^12 gefestigte Sätze heute geübt /);
+  assert.match(tile(0, 0), /^12 gefestigte Sätze heute geübt /);
 });
 
 test('Themenblatt „Deine Zahlen“: Stand nennt Sätze, geübt und gefestigt (bis 24.74 auf der Themenkachel)', () => {
@@ -392,12 +405,25 @@ test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Zahlen a
   assert.doesNotMatch(text(run(`topicNumbersHtml('sv', 'inversion')`)), /Etappen|Geprüft wird|Noch keine/);
 });
 
-test('Sprach-Tab: Minuten der letzten 14 Tage wie im Überblick; Lernminuten erklären den gestrichelten Pausetag', () => {
-  run(`(() => { DB = freshDB(); DB.st = {}; const t = today(); for (let k = 0; k < 20; k++) if (k !== 3) DB.log[addDays(t, -k)] = { sv:{ n:10, secs:600 } }; DB.done = {}; for (let k = 0; k < 20; k++) if (k !== 3) DB.done[addDays(t, -k)] = true;
-    BANK.sv.slice(0, 3).forEach(i => { DB.st[i.id] = { ok:1, bad:0, alts:[], s:2, d:5, ivl:2, last:t, due:addDays(t, 2), reps:1 }; }); S.view = 'progress'; S.ptab = 'sv'; S.lang = 'sv'; })()`);
-  const p = text(run('viewProgress()'));
-  assert.match(p, /\b130 Minuten, letzte 14 Tage/);
-  assert.doesNotMatch(p, /letzte 7 Tage/);
+// Seit 24.160.0 statt der Minuten der letzten 14 Tage (die zeigt „Lernzeit“ im Überblick): neue Sätze, die noch kommen, mit Reichweite
+// nach dem Tempo der letzten 28 Tage, erst ab 14 Tagen mit Daten, grob in Tagen, Wochen oder Monat und Jahr
+test('Sprach-Tab: neue Sätze übrig mit Reichweite; Lernminuten erklären den gestrichelten Pausetag', () => {
+  const setup = (days, fresh) => run(`(() => { DB = freshDB(); DB.st = {}; const t = today(); DB.done = {}; for (let k = 0; k < ${days}; k++) if (k !== 3) { DB.log[addDays(t, -k)] = { sv:{ n:10, secs:600, fresh:${fresh} } }; DB.done[addDays(t, -k)] = true; }
+    BANK.sv.slice(0, 3).forEach(i => { DB.st[i.id] = { ok:1, bad:0, alts:[], s:2, d:5, ivl:2, last:t, due:addDays(t, 2), reps:1 }; }); S.view = 'progress'; S.ptab = 'sv'; S.lang = 'sv';
+    return BANK.sv.length - 3; })()`);
+  const left = setup(20, 3), p = text(run('viewProgress()'));
+  assert.doesNotMatch(p, /Minuten, letzte 14 Tage/);
+  // 19 Übungstage mit je 3 neuen in 20 Tagen: 2,85 am Tag
+  const end = run(`(() => { const d = dateOf(addDays(today(), Math.round(${left} / (57 / 20)))); return MONTHS_FULL[d.getMonth()] + ' ' + d.getFullYear(); })()`);
+  assert.ok(p.includes(`${left.toLocaleString('de-DE')} neue Sätze übrig, bis etwa ${end}`), p.slice(0, 200));
+  // Weniger als 14 Tage Daten oder keine neuen Sätze: ohne Reichweite
+  setup(10, 3); assert.match(text(run('viewProgress()')), /neue Sätze übrig Verlauf/);
+  setup(20, 0); assert.match(text(run('viewProgress()')), /neue Sätze übrig Verlauf/);
+  assert.equal(run(`(() => { const x = Object.assign({}, newLeft('sv')); return x.reach; })()`), '');
+  // Viel Tempo: Tage und Wochen statt eines Monats
+  const l2 = setup(20, 120), d2 = Math.round(l2 / (19 * 120 / 20)); assert.equal(run(`newLeft('sv').reach`), `für etwa ${d2} Tage`);
+  const l3 = setup(20, 25), d3 = Math.round(l3 / (19 * 25 / 20)); assert.equal(run(`newLeft('sv').reach`), `für etwa ${Math.round(d3 / 7)} Wochen`);
+  setup(20, 3);
   const free = run(`streakData().free.has(addDays(today(), -3))`), m = text(run('minutesHtml()'));
   if (free) assert.match(m, /Pausetag/); else assert.doesNotMatch(m, /Pausetag/);
 });

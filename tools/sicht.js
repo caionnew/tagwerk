@@ -146,6 +146,9 @@ const SCENES = [
   ['ueben', rich, [click('[data-a=tab][data-v=extra]')]],
   ['fortschritt', rich, [click('[data-a=tab][data-v=progress]')]],
   ['fortschritt-sprache', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]')]],
+  // 24.160.0: Sprachen-Kachel mit dem Zuwachs an gefestigten Sätzen seit dem Tagesstand vor 7 Tagen
+  ['sprachen-kachel', () => { const db = rich(), d = new Date(FIXED_NOW - 7 * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; db.snap = Object.assign({}, db.snap, { [ds]:{ sv:{ n:70, m:18, k:62 } } }); return db; },
+    [click('[data-a=tab][data-v=progress]'), toHead('Sprachen')]],
   // Fehlerquoten auf Heute nach dem Tagwerk (wie im Screenshot vom 24.11.); im Sprach-Tab die Themenliste mit Pfeilen (zehn Wochen
   // Protokoll), die Karte „Wie du Fehler machst“ und das Themenblatt auf „Deine Zahlen“
   ['heute-fehlerquoten', doneDB, [p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Höchste Fehlerquoten'); if (h) h.scrollIntoView({ block:'start' }); })]],
@@ -203,6 +206,8 @@ const SCENES = [
   ['uebersetzung-zoegern-unbekannt', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La contratación del aeropuerto nuevo costó más de mil millones de euros')]],
   ['uebersetzung-nach-hinweis', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La corrupción del aeropuerto nuevo costó más de mil millones de euros'), answer('La construcción del aeropuerto nuevo costó más de mil millones de euros')]],
   ['uebersetzung-vertippt', runDB('es', 'free', 'La construcción del nuevo aeropuerto costó más de mil millones de euros.'), [click('[data-a=daily]'), answer('La construcción del aeropuerto nuevo costó más de mil millones de dólares')]],
+  // 24.160.0: Die nächste richtige Fassung umgeht, was der Satz übt (kolla statt ta reda på): die geübte Form darunter, fett, was anders ist
+  ['uebersetzung-geuebte-form', runDB('sv', 'free', 'Kan du ta reda på när affären öppnar?'), [click('[data-a=daily]'), answer('Kan du hitta ut när affären öppnar')]],
   // 24.129.0: andere Wendung an einer Stelle, Wortschatz statt Grammatik, ohne Zeile „Thema“
   ['uebersetzung-wendung', runDB('es', 'free', 'Si necesitas el coche, te lo dejo sin problema.'), [click('[data-a=daily]'), answer('Si necesitas el coche, te lo dejo por las buenas')]],
   // 24.131.0: nur etwas zu viel („Nur „muy“ ist zu viel.“) und ya no statt todavía no beim Namen

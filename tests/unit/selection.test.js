@@ -44,3 +44,22 @@ test('Fundstück: nie dieselbe Karte an zwei Tagen hintereinander (120 Tage, bei
     assert.equal(same, 0, lang);
   }
 });
+
+// Seit 24.160.0: Die Kurze Runde mischt wie das Tagwerk. Nach dem Tagwerk sind die fälligen Sätze die wartenden, und die liegen meist
+// in einem Thema (über dem Viertel je Thema); bis dahin kamen sechs davon am Stück.
+test('Kurze Runde: höchstens zwei Sätze je Thema, aufgefüllt aus anderen Themen; ohne andere doch weitere Fällige', () => {
+  const a = loadApp();
+  const setup = others => a.run(`(() => { DB = freshDB(); DB.used = { intro:true }; const t = today();
+    BANK.sv.filter(i => i.trap === 'bisats').slice(0, 10).forEach((i, k) => { DB.st[i.id] = { s:3, d:5, ivl:3, due:addDays(t, -1 - k), last:addDays(t, -5), reps:2, ok:2, bad:0, alts:[] }; });
+    if (${others}) ['inversion', 'tempus', 'kollok', 'idiom'].forEach(tr => BANK.sv.filter(i => i.trap === tr).slice(0, 3).forEach(i => { DB.st[i.id] = { s:4, d:5, ivl:4, due:addDays(t, 2), last:addDays(t, -3), reps:2, ok:2, bad:0, alts:[] }; }));
+    S.lang = 'sv'; S.run = null; startRun('quick'); return S.run.queue.map(x => ({ id:x.id || null, t:x.id ? taskTopic(x) : 'gen', due:x.id ? DB.st[x.id].due <= t : false })); })()`);
+  const q = setup(true), per = {};
+  q.forEach(x => { per[x.t] = (per[x.t] || 0) + 1; });
+  assert.equal(q.length, 6);
+  assert.ok(Object.values(per).every(n => n <= 2), JSON.stringify(per));
+  // Die zwei am längsten fälligen kommen mit
+  assert.equal(q.filter(x => x.due).length, 2);
+  // Ohne andere geübte Themen: weiter mit Fälligen, nichts bleibt leer
+  const only = setup(false);
+  assert.equal(only.filter(x => x.due).length, 6);
+});

@@ -51,25 +51,48 @@ test('Spanisch Modus: Auch Auslöser mit Indikativ (creo que, sé que), sonst w�
   assert.ok(seen.size >= 3, [...seen].join(', '));
 });
 
-const TOLD = { kind:'trans', src:'Johan: ”Du glömmer ofta nycklarna.”', start:'Johan berättade att ', answers:['Johan berättade att jag ofta glömde nycklarna.', 'Johan berättade att jag ofta glömmer nycklarna.'],
-  full:'Johan berättade att jag ofta glömde nycklarna.', note:'n', trap:'bisats', aim:'', label:'Bau den Satz um',
+const TOLD = { kind:'trans', src:'Johan: ”Du glömmer ofta nycklarna.”', start:'Johan berättade för mig att ', answers:['Johan berättade för mig att jag ofta glömde nycklarna.', 'Johan berättade för mig att jag ofta glömmer nycklarna.', 'Johan berättade att jag ofta glömde nycklarna.', 'Johan berättade att jag ofta glömmer nycklarna.'],
+  full:'Johan berättade för mig att jag ofta glömde nycklarna.', note:'n', trap:'bisats', aim:'', label:'Bau den Satz um',
   parts:[{ l:'Pronomen', t:'', s:['att jag'] }, { l:'Wortstellung', t:'bisats', s:['ofta glömmer', 'ofta glömde'] }] };
 
 test('Rückmeldung je Anpassung: was schon stimmt, was noch nicht; der Fehler zählt beim Thema der fehlenden', () => {
-  const order = play('sv', TOLD, 'Johan berättade att jag glömde ofta nycklarna.');
+  const order = play('sv', TOLD, 'Johan berättade för mig att jag glömde ofta nycklarna.');
   assert.equal(order.result, 'bad');
   assert.deepEqual(order.parts, { ok:['Pronomen'], miss:['Wortstellung'] });
   assert.equal(order.partTrap, 'bisats');
   assert.match(order.html, /Stimmt schon: Pronomen\. Noch nicht: Wortstellung\./);
   // Nur das Pronomen fehlt: kein Grammatikthema, die Stellung im Nebensatz zählt als getroffen
-  const pron = play('sv', TOLD, 'Johan berättade att du ofta glömde nycklarna.');
+  const pron = play('sv', TOLD, 'Johan berättade för mig att du ofta glömde nycklarna.');
   assert.deepEqual(pron.parts, { ok:['Wortstellung'], miss:['Pronomen'] });
   assert.equal(pron.partTrap, ''); assert.ok(pron.posOk);
   // Alles Geprüfte stimmt, der Fehler liegt woanders: die eine andere Stelle steht da
-  const other = play('sv', TOLD, 'Johan berättade att jag ofta glömde nyckeln.');
+  const other = play('sv', TOLD, 'Johan berättade för mig att jag ofta glömde nyckeln.');
   assert.deepEqual(other.parts, { ok:['Pronomen', 'Wortstellung'], miss:[] });
   assert.match(other.html, /Stimmt schon: Pronomen, Wortstellung\./);
   assert.match(other.html, /nyckeln/);
+});
+
+// Bildschirmfoto vom 15.12. (24.160.0): „Lisa frågar om du ofta kommer för sent“ galt als falsch, war aber eine richtige Lesart
+// (Lisas Frage an die Person weitergegeben, die sie meinte). Seit 24.160.0 nennt der Satzanfang wie im Spanischen (me pide que), zu
+// wem gesprochen wurde: frågar mig, sa till mig att. Ohne „mig“ gilt die Antwort weiter, wenn „jag“ stimmt; „du“ ist dann falsch.
+test('Wiedergegebene Rede und indirekte Frage mit „du“: Der Satzanfang nennt „mig“, „du“ gilt dann nicht', () => {
+  const ds = withSeed(15, () => Array.from({ length:600 }, () => run('Math.random() < 0.5 ? svAsked() : svTold()'))).filter(d => /”(Du |[^”]* du )/.test(d.src));
+  assert.ok(ds.length > 100, String(ds.length));
+  for (const d of ds) {
+    assert.match(d.start, / (frågar|frågade) mig $| till mig att $| för mig att $/, d.start);
+    assert.ok(d.answers.every(a => / jag /.test(a) && !/ du /.test(a)), d.answers[0]);
+    assert.ok(d.answers.some(a => a.startsWith(d.start)) && d.answers.some(a => !/ mig /.test(a)), d.answers.join(' / '));
+  }
+  const q = ds.find(d => /frågar mig $/.test(d.start) && d.parts.some(p => p.l === 'om'));
+  const right = q.answers[0], plain = q.answers.find(a => !/ mig /.test(a)), you = right.replace(' om jag ', ' om du ');
+  assert.equal(play('sv', q, right).result, 'ok');
+  assert.equal(play('sv', q, plain).result, 'ok');
+  const y = play('sv', q, you);
+  assert.equal(y.result, 'bad');
+  assert.deepEqual(y.parts.miss, ['Pronomen']);
+  // „Jag …“ bleibt ohne „mig“: aus „jag“ wird „hon“ oder „han“, das ist eindeutig
+  const own = withSeed(3, () => Array.from({ length:300 }, () => run('svTold()'))).filter(d => /”Jag /.test(d.src));
+  assert.ok(own.length > 50 && own.every(d => !/mig/.test(d.start)));
 });
 
 test('Antwort mit Pronomen: ein falsches Genus macht die Stellung von inte nicht falsch (Bildschirmfoto vom 13.12.)', () => {

@@ -1256,16 +1256,19 @@ section.ex #fb:empty{ display:none; }
 .shs .w.kar{ background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft); }
 .shs .w.p-ok{ color:var(--ok); }
 .shs .w.p-miss{ color:var(--bad); text-decoration:underline wavy; text-decoration-thickness:1px; text-underline-offset:6px; }
-.ph-st{ color:var(--accent-ink); font-weight:var(--fw-bold); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+/* Hilfen kosten keine Breite (seit 24.162.1): Mit und ohne bricht der Satz gleich um. Fett machte die betonte Silbe breiter, der
+   Bogen war breiter als ein Leerzeichen; 49 von 1516 Sätzen bekamen so eine Zeile mehr. Die Kontur macht dicker, ohne zu verschieben. */
+.ph-st{ color:var(--accent-ink); -webkit-text-stroke:.035em currentColor; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
 .ph-rx{ text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:3px; text-underline-offset:6px; }
 .ph-si{ color:var(--faint); }
 .ph-say{ position:relative; }
 .ph-say::before{ content:attr(data-say); position:absolute; left:50%; bottom:100%; margin-bottom:-.32em; transform:translateX(-50%); font-family:var(--sans); font-size:var(--fs-3); line-height:1; font-weight:var(--fw-semibold); color:var(--accent-ink); white-space:nowrap; letter-spacing:.01em; pointer-events:none; }
 .ph-sj, .ph-tj{ text-decoration:underline dotted; text-decoration-color:var(--accent); text-decoration-thickness:3px; text-underline-offset:6px; }
-.ph-l{ display:inline-block; width:.45em; height:.32em; vertical-align:-.16em; border:2px solid var(--accent); border-top:0; border-radius:0 0 .45em .45em; margin:0 .04em; }
+/* Bogen über dem Leerzeichen: Ränder heben seine Breite auf (−.45em), Mitte etwa auf der Mitte des Leerzeichens */
+.ph-l::before{ content:''; display:inline-block; width:.45em; height:.32em; vertical-align:-.16em; border:2px solid var(--accent); border-top:0; border-radius:0 0 .45em .45em; margin:0 -.33em 0 -.12em; }
 .shleg{ display:flex; flex-wrap:wrap; gap:2px 14px; font-size:var(--fs-3); color:var(--muted); margin:8px 0 0; line-height:1.6; }
 .shleg .ph-st, .shleg .ph-rx, .shleg .ph-si, .shleg .ph-sj, .shleg .ph-tj{ font-family:var(--serif); font-size:var(--fs-5); margin-right:3px; }
-.shleg .ph-l{ width:.9em; height:.45em; vertical-align:.05em; margin-right:4px; }
+.shleg .ph-l::before{ width:.9em; height:.45em; vertical-align:.05em; margin:0 4px 0 0; }
 .shstage{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 14px 12px; }
 .shsteps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); }
 .shsteps li{ position:relative; }

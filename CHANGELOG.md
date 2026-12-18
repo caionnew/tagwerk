@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.162.1
+**Farbe in Fortschritt, rote CI vom 18.12., Legende zu „vos“.**
+- **Fortschritt in der falschen Farbe** (dein Screenshot vom 18.12.): Reiter Schwedisch, auf Heute Spanisch gewählt, zurück in Fortschritt stand Schwedisch in der Farbe von Spanisch. Jetzt folgt der Reiter der Sprache, die überall gilt; „Überblick“ bleibt Überblick.
+- **CI rot bei „Nachsprechen“:** Mit Aussprachehilfen brauchten 49 von 1516 Sätzen eine Zeile mehr (die betonte Silbe war fett, der Bogen zwischen zwei Wörtern breiter als ein Leerzeichen), beim Umschalten sprang der Satz. Der Test nimmt einen zufälligen Satz und traf in etwa 1 von 40 Läufen einen davon, schon vor 24.162.0. Jetzt kosten die Hilfen keine Breite: Kontur statt Fett, der Bogen liegt über dem echten Leerzeichen. Ein neuer Browser-Test prüft alle Sätze in zwei Breiten.
+- **Legende der vos-Karte:** Dreimal „vos sos“, der Unterschied stand nur im Text. Jetzt vorn in jeder Zeile: „landesweit: Argentinien, Uruguay, Paraguay“, „neben tú, usted: Mittelamerika“, „regional: Bolivien, Kolumbien, Ecuador“.
+- Befund zum Schwerpunkt der Woche (wirkt nur auf neue Sätze, zurzeit einer am Tag) in BEFUNDE.md, Vorschlag in IDEEN.md, Fahrplan 9.
+- Tests: 740 Einheitstests, 140 Browser-Tests (zwei neue: Reiter und Farbe in Fortschritt, Aussprachehilfen über alle Sätze).
+
 ## 24.162.0
 **„Doch gewusst“ nach jeder falschen Antwort, „Meine ist auch richtig“ dahinter.** Dein Wunsch vom 18.12.: immer sagen können „ich hatte doch recht“, auch wenn ein Wort abgeschnitten war oder der Finger zu früh auf „Prüfen“ kam.
 - **Knopf unten links:** „Doch gewusst“ (bei „Fortgeschritten“ „Det kunde jag“, „Lo sabía“) bei allen Aufgabenarten, auch Auswahl, Wortkästchen und Diktat; nur nach „Weiß ich nicht“ nicht. Er ersetzt „Vertippt“ (bisher nur bei genau einer anderen Stelle).

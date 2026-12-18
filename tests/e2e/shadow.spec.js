@@ -140,6 +140,29 @@ test('Nachsprechen: gesperrtes Mikrofon wird erklärt, Aussprachehilfen lassen s
   expect(Math.abs(after.height - before.height)).toBeLessThan(0.5);
   await expect.poll(async () => (await stored(page)).settings.shHints).toBe(false);
 });
+// CI vom 18.12.: Der Test darüber schlug fehl, weil der Satz mit Hilfen eine Zeile mehr brauchte (betonte Silbe fett, Bogen breiter
+// als ein Leerzeichen; 49 von 1516 Sätzen). Seit 24.162.1 kosten die Hilfen keine Breite. Hier alle Sätze beider Sprachen in zwei Breiten.
+test('Aussprachehilfen: kein Satz bricht mit Hilfen anders um', async ({ page }) => {
+  const { loadApp } = require('../helpers/load.js');
+  const app = loadApp(); app.run('buildBank()');
+  const all = JSON.parse(JSON.stringify(app.run(`['sv', 'es'].flatMap(lang => BANK[lang].map(it => ({ lang, t:it.target, on:shSentenceHtml(it.target, lang, true, null), off:shSentenceHtml(it.target, lang, false, null) })))`)));
+  expect(all.length).toBeGreaterThan(1000);
+  await open(page);
+  for (const width of [412, 360]) {
+    await page.setViewportSize({ width, height:860 });
+    const jump = await page.evaluate(H => {
+      const el = document.querySelector('.shs'), out = [];
+      H.forEach(x => {
+        el.setAttribute('lang', x.lang);
+        el.className = 'shs hints'; el.innerHTML = x.on; const a = el.getBoundingClientRect().height;
+        el.className = 'shs'; el.innerHTML = x.off; const b = el.getBoundingClientRect().height;
+        if (Math.abs(a - b) > 0.5) out.push(x.t);
+      });
+      return out;
+    }, all);
+    expect(jump, `Breite ${width}`).toEqual([]);
+  }
+});
 
 test('Nachsprechen: Spracherkennung färbt verstandene Wörter schon beim Sprechen', async ({ page }) => {
   // Erkennung zum Testen: erst die ersten zwei Wörter als Zwischenstand, dann der Satz ohne das letzte Wort

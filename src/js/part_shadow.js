@@ -161,8 +161,9 @@ function shSentenceHtml(text, lang, hints, hits){
     const hit = hits && hits[i] != null ? (hits[i] ? ' p-ok' : ' p-miss') : '';
     const inner = hints ? shWordHtml(c.core, H.words[i] || {}, H.links[i] === 'retro', i > 0 && H.links[i - 1] === 'retro') : esc(c.core);
     const word = c.core ? `<span class="w${hit}" data-a="lookup" data-w="${esc(c.core)}" data-k="${i}">${inner}</span>` : '';
-    // Bogen fest ans vordere Wort (Wortverbinder), damit er nie am Zeilenanfang steht; das versteckte Leerzeichen hält Kopieren und Vorlesehilfen richtig
-    const gap = i === H.chunks.length - 1 ? '' : hints && H.links[i] ? `\u2060<span class="ph-l ${H.links[i] === 'es' ? 'ph-les' : 'ph-lrx'}" aria-hidden="true"></span><span class="sr-only"> </span>` : ' ';
+    // Bogen fest ans vordere Wort (Wortverbinder), damit er nie am Zeilenanfang steht. Seit 24.162.1 liegt er über dem echten
+    // Leerzeichen und hat keine eigene Breite (style.css): Mit und ohne Hilfen bricht der Satz gleich um, beim Umschalten springt nichts.
+    const gap = i === H.chunks.length - 1 ? '' : hints && H.links[i] ? `\u2060<span class="ph-l ${H.links[i] === 'es' ? 'ph-les' : 'ph-lrx'}"> </span>` : ' ';
     return esc(c.pre) + word + esc(c.post) + gap;
   }).join('');
 }

@@ -1638,6 +1638,9 @@ function render(){
   // Nachsprechen verlassen: Mikrofon und Wiedergabe sofort aus, Aufnahmen verwerfen
   if (S.view !== 'shadow' && S.shadow) { shTeardown(); S.shadow = null; }
   if ((S.view === 'run' || S.view === 'runDone') && !S.run) S.view = 'home';
+  // Eine Sprache für alle Ansichten: Der Reiter in Fortschritt setzt sie (case 'ptab'), und wechselt sie anderswo (Heute, Thema üben,
+  // Tagwerk der anderen Sprache), folgt der Reiter. Bis 24.162: Reiter Schwedisch in der Farbe von Spanisch (Screenshot vom 18.12.).
+  if (S.ptab && S.ptab !== 'all' && S.ptab !== S.lang) S.ptab = S.lang;
   const lang = (S.view === 'run' || S.view === 'runDone') ? S.run.lang : S.lang;
   document.body.dataset.lang = lang;
   tabs();

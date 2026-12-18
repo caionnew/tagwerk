@@ -255,3 +255,22 @@ test('Wiederholungen und neue Sätze: 14 Säulen ohne Überlauf, Trennlinie vor 
   await page.click('[data-a=ptab][data-t=es]');
   await expect(card).toHaveCount(0);
 });
+// Screenshot vom 18.12.: Fortschritt auf Schwedisch, auf Heute Spanisch gewählt, zurück in Fortschritt stand der Reiter noch auf
+// Schwedisch, Farbe aber Spanisch. Jetzt folgt der Reiter der Sprache; „Überblick“ bleibt Überblick.
+test('Reiter in Fortschritt folgt der Sprache von Heute, Farbe passt', async ({ page }) => {
+  await seed(page, richDB('es'));
+  await page.goto(APP);
+  const state = () => page.evaluate(() => ({ body:document.body.dataset.lang, tab:(document.querySelector('[data-a=ptab][aria-selected=true]') || {}).dataset.t }));
+  await page.click('[data-a=tab][data-v=progress]');
+  await page.click('[data-a=ptab][data-t=sv]');
+  expect(await state()).toEqual({ body:'sv', tab:'sv' });
+  await page.click('[data-a=tab][data-v=home]');
+  await page.click('[data-a=lang][data-l=es]');
+  await page.click('[data-a=tab][data-v=progress]');
+  expect(await state()).toEqual({ body:'es', tab:'es' });
+  await page.click('[data-a=ptab][data-t=all]');
+  await page.click('[data-a=tab][data-v=home]');
+  await page.click('[data-a=lang][data-l=sv]');
+  await page.click('[data-a=tab][data-v=progress]');
+  expect(await state()).toEqual({ body:'sv', tab:'all' });
+});

@@ -192,6 +192,9 @@ const SCENES = [
   }]]),
   ['aufgabe', rich, [click('[data-a=daily]')]],
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
+  // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“
+  ['aufgabe-gewusst', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
+  ['aufgabe-gewusst-fort', () => { const db = runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.')(); db.settings.niveau = 'fort'; return db; }, [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],

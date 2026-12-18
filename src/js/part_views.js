@@ -431,10 +431,10 @@ function viewRun(){
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
       : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'So prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
-    // Eindeutige Aufgaben: Auswahl (Fehler finden, Genus, ser/estar, por/para), Verbform in der Lücke, Uhrzeit als Zahl
-    const fixedAnswer = ex.type === 'gen' && (['spot', 'genus'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
-    const canAccept = c.result === 'bad' && !c.gaveUp && !!c.input && ex.type !== 'dict' && ex.type !== 'tiles' && !fixedAnswer;
-    actions = `${canAccept ? `<button type="button" class="ghost" data-a="accept">${ui('Meine ist auch richtig', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
+    // „Doch gewusst“ (seit 24.162.0) nach jeder falschen Antwort, außer nach „Weiß ich nicht“: ein Schalter, die Rückmeldung bleibt
+    // stehen (knewToggle). Vorher stand hier „Meine ist auch richtig“; das kommt jetzt erst danach, als Verweis in der Rückmeldung.
+    const canKnow = c.result === 'bad' && !c.gaveUp;
+    actions = `${canKnow ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
   body = body.replace('<div class="ex-a">', '<div class="ex-sp" aria-hidden="true"></div><div class="ex-a">');
   return runBar(r) + `<section class="ex${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
@@ -480,11 +480,20 @@ function hesitHtml(c, lang){
   const w = `<button type="button" class="link" data-a="hesitsel" lang="${lang}">„${esc(h.typed)}“</button>`;
   return `<p class="expl hesit">${h.mean ? `${w} heißt „${esc(h.mean)}“. So gemeint?` : `${w}: so gemeint?`}</p>`;
 }
+// „Meine ist auch richtig“: nur, wo es mehrere richtige Fassungen geben kann. Nicht bei eindeutigen Aufgaben (Auswahl wie Fehler finden,
+// Genus, ser/estar, por/para; Verbform in der Lücke; Uhrzeit als Zahl), im Diktat und bei Wortkästchen (jede richtige Reihenfolge
+// steht in den Alternativen). Seit 24.162.0 erst nach „Doch gewusst“, als Verweis in der Rückmeldung statt als Knopf unten.
+function canAcceptMine(ex, c){
+  const fixedAnswer = ex.type === 'gen' && (['spot', 'genus'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
+  return c.result === 'bad' && !c.gaveUp && !!c.input && ex.type !== 'dict' && ex.type !== 'tiles' && !fixedAnswer;
+}
+// Erst nach „Doch gewusst“ und nur, wo deine Fassung eine weitere Lösung sein kann: Sie kommt dann zu den Lösungen
+const acceptLink = (ex, c) => (c.knew && canAcceptMine(ex, c) ? '<p class="hint"><button type="button" class="link" data-a="accept">Meine ist auch richtig</button></p>' : '');
 function feedbackHtml(r, ex, c){
   const lang = r.lang;
   const near = lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   // Form der anderen Norm: richtiges Spanisch, nur nicht gefragt. „Fast richtig“ hieße, an der Form fehle etwas.
-  const pill = c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? 'Andere Norm' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
+  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? 'Andere Norm' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
   const combo = c.combo >= 3 && (c.combo === 3 || c.combo % 5 === 0) ? `<span class="combo">${comboText(c.combo, lang, c)}</span>` : '';
   // Bei Lücken steht rechts der Knopf zum Vorlesen; Urteil und Serie brechen links davon um.
   // Wann der Satz wiederkommt, steht nicht da (bis 24.106: „übermorgen wieder“): Planung, die beim Lernen nicht hilft.
@@ -521,7 +530,7 @@ function feedbackHtml(r, ex, c){
     const also = d.mode === 'write' && d.clock ? d.answers.slice(1).filter(a => !/^(son|es) /.test(a) && a !== d.answers[0]) : [];
     if (also.length) out += `<p class="legend">Auch richtig: ${esc(also.join(', '))}</p>`;
     if (d.note) out += `<p class="expl">${termify(d.note)}</p>`;
-    return out;
+    return out + acceptLink(ex, c);
   }
   if (ex.type === 'dict') {
     const item = itemById(ex.id);
@@ -590,7 +599,7 @@ function feedbackHtml(r, ex, c){
     // Nur eine Stelle anders, ohne geprüften Teil (der Satz hat keine Lücke): zuerst diese Stelle, dann die Regel des Satzes (seit 24.154.0)
     else if (tr && (item.note || tr.short)) { out += `${spotTxt && !vocabLine && !c.refl && !c.form ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
     if (!originShown) { out += originLine; originShown = true; }
-    if (c.result === 'bad' && c.slipPair && !c.gaveUp) out += `<p class="hint"><button type="button" class="link" data-a="slip">Vertippt</button></p>`;
+    out += acceptLink(ex, c);
     if (ex.type === 'free' && !c.gaveUp && c.input) {
       if (c.lt === undefined) out += `<p class="hint"><button type="button" class="link" data-a="ltfree">Mit LanguageTool prüfen</button></p>`;
       else if (c.lt === 'loading') out += `<p class="hint"><span class="dots">Prüfe</span></p>`;

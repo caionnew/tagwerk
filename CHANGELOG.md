@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.162.0
+**„Doch gewusst“ nach jeder falschen Antwort, „Meine ist auch richtig“ dahinter.** Dein Wunsch vom 18.12.: immer sagen können „ich hatte doch recht“, auch wenn ein Wort abgeschnitten war oder der Finger zu früh auf „Prüfen“ kam.
+- **Knopf unten links:** „Doch gewusst“ (bei „Fortgeschritten“ „Det kunde jag“, „Lo sabía“) bei allen Aufgabenarten, auch Auswahl, Wortkästchen und Diktat; nur nach „Weiß ich nicht“ nicht. Er ersetzt „Vertippt“ (bisher nur bei genau einer anderen Stelle).
+- **Ein Schalter statt eines Sprungs:** Antippen färbt das Urteil grün („Doch gewusst“), Lösung und Erklärung bleiben stehen, noch einmal Antippen nimmt es zurück. Gezählt wird bei „Weiter“, als richtig, die Serie läuft weiter; deine Fassung wird keine Lösung. Übersteht Pause und Neustart.
+- **„Meine ist auch richtig“** erscheint erst nach „Doch gewusst“, als Verweis in der Rückmeldung (neben „Mit LanguageTool prüfen“), und macht deine Fassung zur Lösung wie bisher. Gilt auch für Uhrzeiten und Preise in Worten (dort fehlte der Verweis zuerst, der Browser-Test fand es); nicht bei Lücken mit einer Lösung, Fehler finden, Genus, Diktat, Wortkästchen und Zahlen nach Gehör.
+- **Zähler:** `knew` für „Doch gewusst“, `slip` weiter für genau eine andere Stelle (Durchsicht der Autokorrektur-Regel, IDEEN.md).
+- Geprüft mit offenem Tagwerk: Export aus 24.161.0 mitten in einer falschen Antwort, Einspielen auf leerem Gerät, weiterüben mit „Doch gewusst“, erneut exportieren und einspielen.
+- Tests: `vertippt.test.js` heißt jetzt `gewusst.test.js` (740 Einheitstests), Browser-Test „Meine ist auch richtig“ angepasst, Sichtprüfung mit zwei neuen Bildern. Doku: CLAUDE.md (Regel), ARCHITECTURE.md, RESEARCH.md, IDEEN.md, ZURUECKGESTELLT.md.
+
 ## 24.161.0
 **Screenshots vom 18.12.: zwei richtige Antworten galten als falsch, das ¿ hing nicht, die Karte zu vos war zu grob. Dazu die Fehlerquote über die Zeit genauer.**
 - **Umbauen mit „ayer“:** „Ayer Ana estaba en casa“ galt als falsch, ist aber richtig (der Zustand als Rahmen). estar kommt jetzt mit abgeschlossenem Zeitraum („Ayer Ana estuvo en casa todo el día“, dort nur Indefinido, die Erklärung sagt warum), tener mit „ayer“ gar nicht mehr.

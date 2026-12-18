@@ -107,7 +107,7 @@ test('Pause nach der Antwort: Die Rückmeldung wird mit dem Tagwerk gespeichert 
   assert.equal(run('DB.run.cur'), undefined, 'die nächste Aufgabe ist noch offen');
 });
 
-test('Gespeicherte Rückmeldung: falsche Antwort mit „Meine ist auch richtig“ nach dem Neustart, LanguageTool unterwegs, alte und kaputte Stände', () => {
+test('Gespeicherte Rückmeldung: falsche Antwort mit „Doch gewusst“ und „Meine ist auch richtig“ nach dem Neustart, LanguageTool unterwegs, alte und kaputte Stände', () => {
   run(`(() => { DB = freshDB(); const ex = { type:'free', id:${JSON.stringify(SITZUNG.id)} };
     S.run = { kind:'daily', lang:'es', queue:[ex, { type:'cloze', id:${JSON.stringify(JAHRE.id)} }], idx:0, ok:0, bad:0, res:[], combo:0, best:0, secs:0 }; prepCur();
     S.run.cur.input = 'La sesión se puso tenso cuando surgió el tema de los sueldos'; check(); S.run.cur.lt = 'loading'; persistRun(); })()`);
@@ -115,8 +115,11 @@ test('Gespeicherte Rückmeldung: falsche Antwort mit „Meine ist auch richtig�
   assert.equal(run('"lt" in DB.run.cur'), false, 'eine laufende Prüfung wird nicht gespeichert');
   run('DB = JSON.parse(JSON.stringify(DB)); runsFromDB(); resumeDaily();');
   const v = run('viewRun()');
-  assert.match(v, /data-a="accept"/);
+  assert.match(v, /data-a="knew"/);
   assert.match(v, /data-a="ltfree"/, 'LanguageTool lässt sich neu starten');
+  // „Meine ist auch richtig“ seit 24.162.0 erst nach „Doch gewusst“
+  run('knewToggle()');
+  assert.match(run('viewRun()'), /data-a="accept"/);
   run('selfAccept()');
   assert.deepEqual(run(`DB.st[${JSON.stringify(SITZUNG.id)}].alts`), ['La sesión se puso tenso cuando surgió el tema de los sueldos']);
   assert.equal(run('S.run.ok'), 1);

@@ -211,8 +211,8 @@ const promptTL = (lang, de) => { const i = WRITE_PROMPTS.indexOf(de); return i <
 // Aufgabe bis auf die Erklärung zielsprachig ist. Die Farbe trägt die Bedeutung. „Andere Norm“ bleibt deutsch: eine Erklärung, kein
 // Urteil. Wer auf die Anweisung tippt, bekommt auch das Urteil deutsch (c.kickDe).
 const VERDICT_TL = {
-  sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', combo:n => `${n} i rad` },
-  es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', combo:n => `${n} seguidas` }
+  sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', 'Doch gewusst':'Det kunde jag', combo:n => `${n} i rad` },
+  es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', 'Doch gewusst':'Lo sabía', combo:n => `${n} seguidas` }
 };
 const tlTask = (c, lang) => niveau(lang) === 'fort' && !(c && c.kickDe);
 function verdictPill(cls, de, lang, c){
@@ -224,7 +224,7 @@ const comboText = (n, lang, c) => (tlTask(c, lang) && VERDICT_TL[lang] ? `<span 
 // Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
 const UI_TL = {
   sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'So prüfen':'Kontrollera så', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
-    'Meine ist auch richtig':'Mitt är också rätt', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud',
+    'Doch gewusst':'Det kunde jag', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud',
     'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
     'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
@@ -232,7 +232,7 @@ const UI_TL = {
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
     q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel` },
   es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'So prüfen':'Comprobar así', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
-    'Meine ist auch richtig':'La mía también vale', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
+    'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
     'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
     'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',

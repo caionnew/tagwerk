@@ -131,9 +131,13 @@ test('Aufgabe bei „Fortgeschritten“: Knöpfe und Pause in der Zielsprache, n
   assert.equal(bar(runView('es', 'fort', freeEx('es'), {})), 'No lo sé Comprobar');
   assert.match(top(runView('sv', 'fort', freeEx('sv'), {})), /^Paus(\s|$)/);
   assert.match(top(runView('es', 'fort', freeEx('es'), {})), /^Pausa(\s|$)/);
-  // Nach dem Prüfen, falsch: eigene Antwort anerkennen und weiter
-  assert.equal(bar(runView('sv', 'fort', freeEx('sv'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'Mitt är också rätt Fortsätt');
-  assert.equal(bar(runView('es', 'fort', freeEx('es'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'La mía también vale Continuar');
+  // Nach dem Prüfen, falsch: „Doch gewusst“ (seit 24.162.0; vorher „Meine ist auch richtig“) und weiter, das Urteil dazu passend
+  assert.equal(bar(runView('sv', 'fort', freeEx('sv'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'Det kunde jag Fortsätt');
+  assert.equal(bar(runView('es', 'fort', freeEx('es'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0 })), 'Lo sabía Continuar');
+  const knew = runView('es', 'fort', freeEx('es'), { state:'done', result:'bad', input:'x', nextIvl:1, combo:0, knew:true });
+  assert.equal(bar(knew), '✓ Lo sabía Continuar');
+  assert.match(knew, /<span class="verdict v-ok" lang="es" title="Doch gewusst">Lo sabía<\/span>/);
+  assert.match(knew, /data-a="accept">Meine ist auch richtig</, 'der Verweis in der Rückmeldung bleibt deutsch wie „Mit LanguageTool prüfen“');
   assert.equal(bar(runView('es', 'fort', freeEx('es'), { kickDe:true })), 'Weiß ich nicht Prüfen');
   assert.equal(bar(runView('sv', 'mittel', freeEx('sv'), {})), 'Weiß ich nicht Prüfen');
   assert.match(top(runView('sv', 'mittel', freeEx('sv'), {})), /^Pause(\s|$)/);

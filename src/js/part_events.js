@@ -111,7 +111,7 @@ document.addEventListener('click', e => {
     case 'check': check(); break;
     case 'giveup': giveUp(); setTimeout(() => { DB.used = DB.used || {}; DB.used.gaveup = true; save(); }, 0); break;
     case 'accept': selfAccept(); break;
-    case 'slip': slipped(); break;
+    case 'knew': knewToggle(); break;
     case 'hesithelp': hesitHelped(); break;
     // Verdächtiges Wort im Eingabefeld markieren, damit man es gleich überschreiben kann
     case 'hesitsel': selectSlip(); break;

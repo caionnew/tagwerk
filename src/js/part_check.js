@@ -1041,9 +1041,9 @@ function selfAccept(){
   }
   c.result = 'ok'; c.accepted = true; keepCombo(r, ex, c); next();
 }
-// „Vertippt“ (seit 24.156.0 überall, wo genau eine Stelle anders ist): Ob es die Tastatur war, weißt nur du. Bis 24.155.1 nur bei
-// einem Wort mit gleichem Anfang, anderer Grundform und außerhalb des geprüften Teils; dabei setzt die Autokorrektur gern die
-// häufigere Form ein (tenso statt tensa). Gemessen an der nächsten richtigen Fassung. Nach „So gemeint“ beim Zögern nicht.
+// Die eine Stelle, die anders ist (seit 24.162.0 nur noch für den Zähler und die Begründung): Gemessen an der nächsten richtigen
+// Fassung, bei erzeugten Aufgaben an der nächsten Lösung, nicht an der gezeigten. Bis 24.161.0 bot sie „Vertippt“ an (seit 24.156.0
+// überall, wo genau eine Stelle anders war, nach „So gemeint“ beim Zögern nicht); das ist in „Doch gewusst“ aufgegangen.
 function slipOffer(ex, c, lang){
   const d = ex.type === 'gen' ? ex.data : null;
   if (!c.input || c.gaveUp || c.hesitKept) return null;
@@ -1052,14 +1052,23 @@ function slipOffer(ex, c, lang){
   const best = ex.type === 'dict' ? item.target : d ? closest(c.input, answersFor(ex), lang) : c.best;
   return (best && oneSpot(c.input, best)) || null;
 }
-function slipped(){
-  const r = S.run, ex = r.queue[r.idx], c = r.cur;
-  if (!c || c.state !== 'done' || c.result !== 'bad' || !c.slipPair || c.gaveUp) return;
-  // Zählt als richtig (seit 24.156.0; vorher fast richtig): Du hast es gewusst. Deine Fassung kommt nicht zu den Lösungen.
-  c.result = 'ok'; c.why = { kind:'slip', typed:c.slipPair[0], want:c.slipPair[1] }; c.slipped = true;
-  // Das Thema der Aufgabe bekommt die Antwort, nicht das der fehlenden Anpassung (Umbauen)
-  delete c.partTrap;
-  slipCount('slip'); keepCombo(r, ex, c); next();
+// „Doch gewusst“ (seit 24.162.0, statt „Vertippt“): Nach jeder falschen Antwort sagst du, dass du es gewusst hast, gleich warum
+// (Autokorrektur, ein abgeschnittenes Wort, zu früh auf Prüfen, verrutscht bei einer Auswahl). Nur nicht nach „Weiß ich nicht“.
+// Die Rückmeldung bleibt stehen, das Urteil wird „Doch gewusst“, noch einmal Antippen nimmt es zurück: Ein Fehlgriff auf dem Knopf
+// selbst kostet nichts. Gezählt wird erst bei „Weiter“ (next), als richtig; deine Fassung kommt nicht zu den Lösungen (dafür
+// „Meine ist auch richtig“, das erst jetzt erscheint). Die Selbstauskunft gilt (CLAUDE.md). Bis 24.161.0 „Vertippt“: nur bei
+// genau einer anderen Stelle und gleich weiter.
+function knewToggle(){
+  const r = S.run, ex = r && r.queue[r.idx], c = r && r.cur;
+  if (!c || c.state !== 'done' || c.result !== 'bad' || c.gaveUp) return;
+  c.knew = !c.knew;
+  // Serie: wie bei einer richtigen Antwort weiter, beim Zurücknehmen wieder bei null
+  if (!ex.requeue && c.combo0 != null) {
+    if (c.knew) { c.comboBest0 = r.best || 0; keepCombo(r, ex, c); }
+    else { r.combo = 0; c.combo = 0; if (c.comboBest0 != null) r.best = c.comboBest0; }
+  }
+  if (r.kind === 'daily') persistRun();
+  render();
 }
 // „Hinweis gebraucht“: Nach dem Zögern richtig, aber erst durch den Hinweis. Dann fast richtig (bleibt auf dem Bildschirm).
 function hesitHelped(){
@@ -1067,7 +1076,7 @@ function hesitHelped(){
   if (!c || c.state !== 'done' || c.result !== 'ok' || !c.why || c.why.kind !== 'hesit') return;
   c.result = 'near'; slipCount('help'); render();
 }
-// Serie: Galt die Antwort zuerst als falsch und dann doch (Meine ist auch richtig, Vertippt), läuft sie weiter
+// Serie: Galt die Antwort zuerst als falsch und dann doch (Meine ist auch richtig, Doch gewusst), läuft sie weiter
 function keepCombo(r, ex, c){
   if (ex.requeue || c.combo0 == null) return;
   r.combo = c.combo0 + 1; r.best = Math.max(r.best || 0, r.combo); c.combo = r.combo;
@@ -1118,6 +1127,12 @@ function roundWhy(c, kind, lang){
 function next(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur;
   if (c && c.state === 'done') {
+    // „Doch gewusst“ (knewToggle): zählt als richtig. Das Thema der Aufgabe bekommt die Antwort, nicht das der fehlenden Anpassung
+    // (Umbauen). Zähler: knew immer, slip dazu, wenn genau eine Stelle anders war (wie „Vertippt“ bis 24.161.0, für die Durchsicht).
+    if (c.knew && c.result === 'bad') {
+      c.result = 'ok'; c.why = Object.assign({ kind:'knew' }, c.slipPair ? { typed:c.slipPair[0], want:c.slipPair[1] } : {}); delete c.partTrap;
+      slipCount('knew'); if (c.slipPair) slipCount('slip');
+    }
     const good = c.result === 'ok' || c.result === 'near';
     // Für die Fortschrittsleiste: Ergebnis an der Aufgabe merken (auch beim zweiten Versuch)
     ex.got = good ? c.result : 'bad';

@@ -1,4 +1,5 @@
 // „Meine ist auch richtig“ nur, wo es mehrere richtige Fassungen geben kann. Lücken mit genau einer Lösung (auch innerhalb gemischter Übungen wie np) zeigen ihn nie.
+// Seit 24.162.0 erst nach „Doch gewusst“, das es nach jeder falschen Antwort gibt; der Knopf ist ein Schalter, die Rückmeldung bleibt.
 const { test, expect, APP, seed, freshDB, answerWrong } = require('./helpers');
 const cases = [
   ['es', 'serestar', false], ['es', 'porpara', false], ['es', 'conj', false],
@@ -16,7 +17,15 @@ for (const [lang, gen, shown] of cases) {
     for (let k = 0; k < 6; k++) {
       const gap = !!(await page.$('.cloze'));
       await answerWrong(page);
-      if (await page.$('.fb-bad')) await expect(page.locator('[data-a=accept]')).toHaveCount(shown && !gap ? 1 : 0);
+      // Fehler finden: answerWrong nimmt „Weiß ich nicht“, danach gibt es „Doch gewusst“ nicht
+      const gaveUp = (await page.$$eval('.verdict', v => v.map(e => e.textContent))).includes('Lösung');
+      if (await page.$('.fb-bad') && gaveUp) await expect(page.locator('[data-a=knew]')).toHaveCount(0);
+      else if (await page.$('.fb-bad')) {
+        await expect(page.locator('[data-a=accept]')).toHaveCount(0);
+        await page.click('[data-a=knew]');
+        await expect(page.locator('[data-a=knew]')).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.locator('[data-a=accept]')).toHaveCount(shown && !gap ? 1 : 0);
+      }
       await page.click('[data-a=next]');
     }
   });
@@ -29,6 +38,7 @@ test('Uhrzeiten: Knopf nur beim Schreiben in Worten', async ({ page }) => {
   for (let k = 0; k < 10 && await page.$('.runbar'); k++) {
     const mode = await page.$eval('#answer', e => e.getAttribute('inputmode') || 'text');
     await page.fill('#answer', 'zzz'); await page.click('[data-a=check]');
+    await page.click('[data-a=knew]');
     await expect(page.locator('[data-a=accept]')).toHaveCount(mode === 'text' ? 1 : 0);
     await page.click('[data-a=next]');
   }

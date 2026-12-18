@@ -121,6 +121,8 @@ label.row{ cursor:pointer; }
 .actionbar .primary{ flex:1; width:auto; }
 .actionbar .ghost{ flex:0 1 auto; }
 .actionbar .ghost.wide{ flex:1; }
+/* „Doch gewusst“ gedrückt: grün wie das Urteil darüber (seit 24.162.0) */
+.actionbar .ghost.knew[aria-pressed="true"]{ background:var(--ok-soft); border-color:transparent; color:var(--ok); }
 
 /* Übung */
 .runbar{ display:flex; align-items:center; gap:12px; margin:6px 0 2px; }

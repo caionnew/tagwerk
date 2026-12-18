@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.163.0
+**Schwerpunkt der Woche: sichtbar nach dem Üben, mehr Gewicht im Tagwerk bei gleicher Zahl Aufgaben.** Deine Fragen vom 18.12. Bisher nahm er nur bis zu einem Drittel der neuen Sätze, und seit der Rückstand die neuen bremst, war das ein Satz am Tag.
+- **Zusammenstellung, nicht mehr Aufgaben:** Gezählt wird wie bisher, dann gewählt mit Schwerpunkt. Seine fälligen Sätze kommen zuerst, bis zu einem Drittel der Wiederholungen statt einem Viertel; dafür warten andere fällige Sätze einen Tag länger, früher als geplant kommt keiner. „Fehler finden“ und „Umbauen“ fragen nach dem Thema, wo es solche Aufgaben gibt, und hat das Thema eine eigene Übung (Wortstellung im Nebensatz, Präteritum oder Perfekt, ser/estar, Perífrasis, por/para), ist sie die Übung des Tages. Mit deinem Backup: Schwedisch „Feste Verbindungen“ 7 statt 5 Wiederholungen plus „Fehler finden“, Spanisch „Perfecto“ zusätzlich „Fehler finden“ und „Umbauen“; je 27 Aufgaben wie vorher.
+- **Sichtbar:** nach dem Tagwerk auf Heute als Zeile „Schwerpunkt der Woche: …“ mit den Aufgaben seit Montag (gezählt wie in „Deine Zahlen“), antippen übt 10 Aufgaben; am Rundenende und in der Themenliste ein Kennzeichen „Schwerpunkt“ am Thema (am Rundenende immer aufgeklappt); im Themenblatt „Thema · Schwerpunkt der Woche“. Vor dem Tagwerk wie bisher mit „Ändern“.
+- Erklärung „Schwerpunkt der Woche“ angepasst. Geprüft mit einem offenen Tagwerk aus 24.162.1 (einspielen, weiterüben, exportieren, wieder einspielen).
+- Tests: 746 Einheitstests (neu `schwerpunkt.test.js`), 140 Browser-Tests. Doku: ARCHITECTURE.md, RESEARCH.md, BEFUNDE.md, IDEEN.md.
+
 ## 24.162.1
 **Farbe in Fortschritt, rote CI vom 18.12., Legende zu „vos“.**
 - **Fortschritt in der falschen Farbe** (dein Screenshot vom 18.12.): Reiter Schwedisch, auf Heute Spanisch gewählt, zurück in Fortschritt stand Schwedisch in der Farbe von Spanisch. Jetzt folgt der Reiter der Sprache, die überall gilt; „Überblick“ bleibt Überblick.

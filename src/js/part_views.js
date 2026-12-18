@@ -129,6 +129,7 @@ function viewHome(){
     card = `<p class="eyebrow">Heute</p><p class="num">Tagwerk erledigt</p>${todayHtml(lang)}${postHomeHtml(lang)}<p class="breakdown">Wenn du noch Zeit hast:</p>
       <div class="choices">
         ${otherRow}
+        ${focusRowHtml(lang)}
         <button type="button" class="row" data-a="tab" data-v="extra"><span class="txt"><span class="rt">Weiter üben</span><span class="rd">Kurze Runden, Grammatik, Lesen, Schreiben</span></span></button>
         ${(() => { const avail = BANK[lang].filter(i => !stOf(i.id)).length; if (!avail) return ''; const opts = [3, 6, 10].filter(n => n <= avail); if (!opts.length) opts.push(avail);
           return `<div class="row chiprow"><span class="txt"><span class="rt">Weitere neue Sätze lernen</span></span><span class="chips" role="group" aria-label="Wie viele?">${opts.map(n => `<button type="button" class="chip" data-a="moreNew" data-n="${n}">${n}</button>`).join('')}</span></div>`; })()}
@@ -154,6 +155,15 @@ function viewHome(){
   return `${topLine()}${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero">${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
+// Schwerpunkt der Woche nach dem Tagwerk (seit 24.163.0; vorher stand er nur vor dem Tagwerk): Aufgaben seit Montag, gezählt wie in
+// „Deine Zahlen“, und antippen für „Thema üben“ (10 Aufgaben)
+function focusRowHtml(lang){
+  const fw = focusWeek(lang); if (!fw.trap || !trapMeta(lang, fw.trap)) return '';
+  const week = fw.n ? `Diese Woche ${plural(fw.n, 'Aufgabe', 'Aufgaben')}, ${fw.k} falsch` : 'Diese Woche noch keine Aufgabe';
+  return `<button type="button" class="row" data-a="trapgo" data-l="${lang}" data-t="${fw.trap}"><span class="txt"><span class="rt">Schwerpunkt der Woche: ${esc(keepHyph(trapLabel(lang, fw.trap)))}</span><span class="rd">${week}. ${fw.n ? '10 weitere' : '10 Aufgaben'} üben</span></span></button>`;
+}
+// Kennzeichen am Thema in Listen (Rundenende, Themenliste in Fortschritt)
+const focusTag = (lang, trap) => (trap && trap === focusTrap(lang) ? ' <span class="mfocus">Schwerpunkt</span>' : '');
 function todayHtml(lang){
   const x = dayLog(today(), lang);
   if (!x.n) return '';
@@ -785,12 +795,15 @@ function topicsHtml(r){
   const bundle = worst && go(worst) ? `<p class="hint bundle">${worst.bad === nBad ? (nBad === 2 ? 'Beide Fehler' : `Alle ${nBad} Fehler`) : `${worst.bad} von ${nBad} Fehlern`}: <b>${esc(worst.label)}</b>. <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
   const dot = d => `<i class="d-${d}"></i>`;
   // Jedes Thema mit Fehler steht da, aufgefüllt bis fünf Zeilen; der Rest ist fehlerfrei und klappt auf
-  const nShow = Math.max(5, tps.filter(t => t.bad || t.off).length), rest = tps.length - nShow;
+  // Der Schwerpunkt der Woche steht immer da (seit 24.163.0), als zusätzliche Zeile, wenn er sonst zugeklappt wäre
+  const n0 = Math.max(5, tps.filter(t => t.bad || t.off).length), ft = r.kind === 'trap' ? null : focusTrap(lang), fi = tps.findIndex(t => t.trap && t.trap === ft);
+  if (fi >= n0) tps.splice(n0, 0, tps.splice(fi, 1)[0]);
+  const nShow = n0 + (fi >= n0 ? 1 : 0), rest = tps.length - nShow;
   // Antippen klappt die Aufgaben des Themas auf (eins auf einmal); darin Regel und Üben
   const rows = (S.topicsAll ? tps : tps.slice(0, nShow)).map((t, i) => {
     const ok = t.dots.length - t.bad - t.off, aria = `${ok} richtig${t.bad ? `, ${t.bad} falsch` : ''}${t.off ? `, ${t.off} mit Fehler außerhalb des Themas` : ''}`;
     const open = S.topicOpen === t.key, sheet = t.trap && t.trap !== 'eigene';
-    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span></span><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 12).map(dot).join('')}${t.dots.length > 12 ? `<b>+${t.dots.length - 12}</b>` : ''}</span></button>`;
+    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}${ft ? focusTag(lang, t.trap) : ''}</span></span><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 12).map(dot).join('')}${t.dots.length > 12 ? `<b>+${t.dots.length - 12}</b>` : ''}</span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
     return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${estInnerHtml(r, t)}${roundTasksHtml(t.list, lang)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;

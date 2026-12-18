@@ -507,13 +507,13 @@ function topicListHtml(lang){
   const M = topicModel(lang), C = topicChange(lang), cl = clearSet(lang), head = '<h2 class="grp" id="themen">Themen</h2>' + errTrendHtml(lang);
   const est = M.fitted ? M.topics.filter(x => x.n >= MODEL.MIN_N) : [], known = new Set(est.map(x => x.id));
   const rest = topicIds(lang).filter(id => !known.has(id) && trapMeta(lang, id));
-  const restLine = rest.length ? `<p class="legend">${est.length ? 'Noch ohne Schätzung' : 'Regel und Beispiele'}: ${rest.map((id, i) => nobr(`<button type="button" class="link inl" data-a="topic" data-t="${id}">${esc(keepHyph(trapLabel(lang, id)))}</button>${i < rest.length - 1 ? ',' : '.'}`)).join(' ')}</p>` : '';
+  const restLine = rest.length ? `<p class="legend">${est.length ? 'Noch ohne Schätzung' : 'Regel und Beispiele'}: ${rest.map((id, i) => nobr(`<button type="button" class="link inl" data-a="topic" data-t="${id}">${esc(keepHyph(trapLabel(lang, id)))}</button>${focusTag(lang, id) ? ' (Schwerpunkt)' : ''}${i < rest.length - 1 ? ',' : '.'}`)).join(' ')}</p>` : '';
   if (!est.length) return restLine ? `${head}<div class="chart">${restLine.replace('class="legend"', 'class="legend m0"')}</div>` : '';
   const max = modelScale(est, M.mu), arrows = C.ready;
   const rows = est.map((x, i) => {
     const c = C.topics[x.id], label = trapLabel(lang, x.id), open = topicOpen(lang, x.id, true), clear = cl.has(x.id);
-    const aria = modelAria(label, x) + (clear ? ', klar über Schnitt' : '') + (arrows && c && c.lvl ? `, ${changeWord(c)}` : '');
-    return `<${open || 'div'} class="mrow${i === est.length - 1 ? ' mlast' : ''}" aria-label="${esc(aria)}">${mLine(esc(keepHyph(label)), (arrows ? changeSlot(c) : '') + `<span class="mval">${pctPill(x.mean, clear)}</span>`)}${modelStripHtml(x, M.mu, max)}</${open ? 'button' : 'div'}>`;
+    const aria = modelAria(label, x) + (clear ? ', klar über Schnitt' : '') + (arrows && c && c.lvl ? `, ${changeWord(c)}` : '') + (focusTag(lang, x.id) ? ', Schwerpunkt der Woche' : '');
+    return `<${open || 'div'} class="mrow${i === est.length - 1 ? ' mlast' : ''}" aria-label="${esc(aria)}">${mLine(esc(keepHyph(label)) + focusTag(lang, x.id), (arrows ? changeSlot(c) : '') + `<span class="mval">${pctPill(x.mean, clear)}</span>`)}${modelStripHtml(x, M.mu, max)}</${open ? 'button' : 'div'}>`;
   }).join('');
   const change = arrows ? changeKeyHtml() : '';
   return `${head}<div class="chart"><div class="erows">${rows}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(M.mu, { clear:true })}</p>${change}${restLine}</div>`;

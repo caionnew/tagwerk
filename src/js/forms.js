@@ -291,6 +291,12 @@ function genSpot(lang){
 // Gedächtnis für das halbe Gewicht: schreibt makeFresh über seen(), erst wenn die Aufgabe wirklich gezeigt wird
 function spotSeen(lang, d){ const u = DB.used = DB.used || {}; (u.spotLast = u.spotLast || {})[lang] = d.cat; }
 const genSpotSv = () => genSpot('sv'), genSpotEs = () => genSpot('es');
+// Schwerpunkt der Woche im Tagwerk (seit 24.163.0, makeFresh mit ex.focus): eine Aufgabe aus diesem Thema, wenn es welche gibt, sonst null
+function spotFor(lang, t){
+  const gen = SPOT_CATS[lang][t]; if (!gen) return null;
+  for (let k = 0; k < 40; k++) { const d = gen(); if (d.trap === t) return Object.assign(spotVariant(d), { cat:t }); }
+  return null;
+}
 
 /* ---------- 2) Umbauen: einen Satz umformen, ohne Deutsch ----------
    Seit 24.154.0 verrät der Auslöser nicht mehr, was sich ändert. Dieselbe Art Auslöser (Satzanfang, Zitat, Frage, anderes Nomen)
@@ -413,6 +419,11 @@ const svIdag = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x])
 const TRANS_SV = [[svBisats, 12], [svFront, 10], [svYesterday, 12], [svTold, 18], [svAsked, 16], [svIt, 16], [svAgree, 16]];
 const transPick = list => { let r = Math.random() * list.reduce((a, x) => a + x[1], 0); for (const [f, w] of list) { r -= w; if (r <= 0) return f(); } return list[0][0](); };
 const genTransSv = () => transPick(TRANS_SV);
+// Umbauen mit einer Anpassung aus dem Thema t (Schwerpunkt der Woche), sonst null
+function transFor(list, t){
+  for (let k = 0; k < 60; k++) { const d = transPick(list); if (d.trap === t || (d.parts || []).some(p => p.t === t)) return d; }
+  return null;
+}
 
 // Spanisch: Modus nach dem Auslöser. Neben den Auslösern mit Subjuntivo stehen solche mit Indikativ (creo que, sé que):
 // Der Satzanfang sieht gleich aus, die Entscheidung muss man treffen.
@@ -784,10 +795,10 @@ function genGenus(lang){
 
 /* ---------- Registrierung: als Generatoren mit Kennzeichen „form“ ---------- */
 Object.assign(GENS, {
-  spot_sv:{ lang:'sv', form:true, daily:true, label:'Fehler finden', make:genSpotSv, seen:d => spotSeen('sv', d) },
-  spot_es:{ lang:'es', form:true, daily:true, label:'Fehler finden', make:genSpotEs, seen:d => spotSeen('es', d) },
-  trans_sv:{ lang:'sv', form:true, daily:true, label:'Umbauen', make:genTransSv },
-  trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs },
+  spot_sv:{ lang:'sv', form:true, daily:true, label:'Fehler finden', make:genSpotSv, makeFor:t => spotFor('sv', t), seen:d => spotSeen('sv', d) },
+  spot_es:{ lang:'es', form:true, daily:true, label:'Fehler finden', make:genSpotEs, makeFor:t => spotFor('es', t), seen:d => spotSeen('es', d) },
+  trans_sv:{ lang:'sv', form:true, daily:true, label:'Umbauen', make:genTransSv, makeFor:t => transFor(TRANS_SV, t) },
+  trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs, makeFor:t => transFor(TRANS_ES, t) },
   time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('sv') },
   time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('es') },
   genus_sv:{ lang:'sv', form:true, label:'en oder ett?', make:() => genGenus('sv') },

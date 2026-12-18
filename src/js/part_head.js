@@ -921,6 +921,17 @@ function focusCandidates(lang){
   const rest = ids.filter(id => !data.includes(id)).map(id => ({ id, open:open(id) })).sort((a, b) => b.open - a.open).map(x => x.id);
   return (data.length ? thompsonOrder(lang, data, focusSeed(lang, mondayOf(today()))) : []).concat(rest);
 }
+// Eigene Übung des Schwerpunkts (Satzthema mit Generator), wenn es sie gerade gibt
+function focusGen(lang){
+  const ft = focusTrap(lang), tr = ft && trapMeta(lang, ft);
+  return tr && tr.gen && GENS[tr.gen] && GENS[tr.gen].lang === lang && !GENS[tr.gen].form && genOk(tr.gen) ? tr.gen : null;
+}
+// Aufgaben im Schwerpunkt seit Montag ([Aufgaben, Fehler] aus tlog, wie „Deine Zahlen“) für Heute nach dem Tagwerk
+function focusWeek(lang){
+  const ft = focusTrap(lang), out = { trap:ft, n:0, k:0 }; if (!ft) return out;
+  for (let d = mondayOf(today()); d <= today(); d = addDays(d, 1)) { const x = DB.tlog && DB.tlog[d] && DB.tlog[d][lang] && DB.tlog[d][lang]['p:' + ft]; if (Array.isArray(x)) { out.n += x[0]; out.k += x[1]; } }
+  return out;
+}
 function pickNew(lang, n, onlyTrap){
   // Nach der Sprosse des Themas: erst die passende Stufe, dann die Nachbarstufen (bei gleichem Abstand die leichtere);
   // zwei Stufen daneben erst, wenn sonst nichts mehr da ist
@@ -968,16 +979,26 @@ function taskTopic(ex){
 // Wiederholungen fürs Tagwerk: je Thema höchstens ein Viertel der Plätze, damit nicht ein Thema das Tagwerk füllt und man
 // vorher weiß, was kommt. Was darüber hinausgeht, bleibt fällig und kommt am nächsten Tag zuerst. Ist danach noch Platz,
 // kommen Sätze, die schon zwei Tage überfällig sind, auch über die Grenze hinaus dran.
-function pickDue(lang, max){ const t = today(); return pickFrom(dueItems(lang), max, i => taskTopic({ id:i.id }), i => dayDiff(t, stOf(i.id).due)); }
-// list: fällige Sätze, nach Fälligkeit sortiert; topicOf: Thema, late: Tage überfällig (auch für die Vorschau, reviewPlan)
-function pickFrom(list, max, topicOf, late){
-  const cap = Math.max(3, Math.ceil(max / 4)), n = {}, out = [], over = [];
-  list.forEach(i => {
+// Schwerpunkt der Woche (seit 24.163.0): bei gleicher Zahl Wiederholungen zuerst seine fälligen Sätze, bis zu einem Drittel der Plätze
+// statt einem Viertel. Gezählt wird ohne ihn (base), dann neu gewählt: Er ändert, welche Fälligen heute drankommen, nie wie viele.
+function pickDue(lang, max){
+  const t = today(), list = dueItems(lang), topicOf = i => taskTopic({ id:i.id }), late = i => dayDiff(t, stOf(i.id).due);
+  const base = pickFrom(list, max, topicOf, late), ft = focusTrap(lang);
+  if (!ft || !list.some(i => i.trap === ft)) return base;
+  return pickFrom(list, max, topicOf, late, { n:base.length, focus:ft });
+}
+// list: fällige Sätze, nach Fälligkeit sortiert; topicOf: Thema, late: Tage überfällig (auch für die Vorschau, reviewPlan, dort
+// ohne Schwerpunkt: Er verschiebt nur, welche warten). opt.n: höchstens so viele (sonst max), opt.focus: Thema mit einem Drittel.
+function pickFrom(list, max, topicOf, late, opt){
+  const o = opt || {}, cap = Math.max(3, Math.ceil(max / 4)), capF = Math.max(cap, Math.ceil(max / 3)), lim = o.n != null ? o.n : max, n = {}, out = [], over = new Set();
+  // Der Schwerpunkt zuerst (bis zu seinem Drittel); was über den Grenzen liegt, danach in der Reihenfolge der Fälligkeit
+  const seq = o.focus ? list.filter(i => topicOf(i) === o.focus).concat(list.filter(i => topicOf(i) !== o.focus)) : list;
+  seq.forEach(i => {
     const k = topicOf(i);
-    if (k.startsWith('eigene:') || (n[k] || 0) < cap) { if (out.length < max) { out.push(i); n[k] = (n[k] || 0) + 1; } }
-    else over.push(i);
+    if (k.startsWith('eigene:') || (n[k] || 0) < (k === o.focus ? capF : cap)) { if (out.length < lim) { out.push(i); n[k] = (n[k] || 0) + 1; } }
+    else over.add(i);
   });
-  over.filter(i => late(i) >= 2).forEach(i => { if (out.length < max) out.push(i); });
+  list.filter(i => over.has(i) && late(i) >= 2).forEach(i => { if (out.length < lim) out.push(i); });
   return out;
 }
 // Wiederholungen der nächsten Tagwerke (seit 24.109.0), ab from für days Tage: Erwartungswert über PLAN_SIMS Läufe mit festem
@@ -1042,16 +1063,19 @@ function dailyPlan(lang){
   const sz = size();
   const due = pickDue(lang, sz.maxRev);
   const fresh = pickNew(lang, newToday(sz.newPer, dueItems(lang).length - due.length));
-  const g = dayGen(lang);
+  // Schwerpunkt der Woche mit eigener Übung (bisats → inte, tempus, ser/estar, Perífrasis, por/para): Sie ist die Übung des Tages,
+  // in der Zahl des Generators, der sonst dran wäre (seit 24.163.0)
+  const g0 = dayGen(lang), ft = focusTrap(lang), fg = focusGen(lang), g = fg || g0;
   const base = due.map(exFor).concat(fresh.map(exFor));
   // Die Hälfte der Grammatik-Aufgaben aus dem Generator des Tages, der Rest aus den anderen Übungsformen, täglich wechselnd
   const fx = formIds(lang).filter(f => GENS[f].daily), day = Math.floor(Date.now() / 86400000);
   const nForm = fx.length ? Math.floor(sz.gen / 2) : 0;
   // Fortgeschritten und der Generator des Tages sitzt (85 % der letzten 15+ richtig): nur noch zwei Aufgaben davon
-  const rec = g && DB.gen[g] && DB.gen[g].recent || [];
+  const rec = g0 && DB.gen[g0] && DB.gen[g0].recent || [];
   const sure = niveau(lang) === 'fort' && rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
   const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => ({ type:'gen', gen:g })) : [];
-  for (let i = 0; i < nForm; i++) drills.push({ type:'gen', gen:fx[(day + i) % fx.length] });
+  // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
+  for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
   // Sätze (Wiederholungen und neue) und Grammatik-Aufgaben in einer Reihe, nach Thema gemischt
   const queue = spreadTopics(base.concat(drills));
   const genLabels = [...new Set(drills.slice().sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))];
@@ -1166,12 +1190,13 @@ function freshFirst(items, slot, n, prefer){
 const GEN_MEMORY = 12;
 // rep: gleiche Vorlage mit anderen Wörtern zählt als Wiederholung (Nomen tauschen)
 const genKey = d => String(d.rep || d.word || d.full || (d.answers && d.answers[0]) || d.prompt || '').toLowerCase();
-function makeFresh(g){
+// focus: Thema des Schwerpunkts (Tagwerk, seit 24.163.0); gibt es dazu keine Aufgabe, wie immer
+function makeFresh(g, focus){
   const mem = DB.used.genRecent = DB.used.genRecent || {};
-  const list = mem[g] = mem[g] || [];
-  let d = GENS[g].make(), k = genKey(d);
+  const list = mem[g] = mem[g] || [], G = GENS[g], make = () => (focus && G.makeFor && G.makeFor(focus)) || G.make();
+  let d = make(), k = genKey(d);
   // Viele Versuche: Kleine Listen (15 Fälle bei 12 gemerkten) brauchen sonst Glück
-  for (let tries = 0; tries < 200 && list.includes(k); tries++) { d = GENS[g].make(); k = genKey(d); }
+  for (let tries = 0; tries < 200 && list.includes(k); tries++) { d = make(); k = genKey(d); }
   list.push(k); if (list.length > GEN_MEMORY) list.splice(0, list.length - GEN_MEMORY);
   if (GENS[g].seen) GENS[g].seen(d);
   return d;
@@ -1180,7 +1205,7 @@ function prepCur(){
   const r = S.run; const ex = r.queue[r.idx];
   r.shownAt = Date.now();
   if (!ex) { r.cur = null; return; }
-  if (ex.type === 'gen' && !ex.data) ex.data = makeFresh(ex.gen);
+  if (ex.type === 'gen' && !ex.data) ex.data = makeFresh(ex.gen, ex.focus);
   // Nach „Ohne Ton“ für den Rest der Runde keine Hörvarianten, auch nicht bei der Wiederholung einer falschen Aufgabe
   if (r.quiet && ex.type === 'gen') timeQuiet(ex.data);
   exNorm(ex);

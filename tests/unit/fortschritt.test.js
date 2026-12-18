@@ -346,7 +346,7 @@ test('Pfeile: die vier Wochen bis Sonntag gegen die vier davor, Stufen nach Sich
   assert.match(text(html), /besser, schlechter als die vier Wochen davor; kräftiger = sicherer/);
   assert.match(html, /aria-label="Adjektivendungen[^"]*, besser mit über 99\u00a0% Wahrscheinlichkeit"/);
   // Jede Zeile mit Pfeil sagt es auch zum Vorlesen; welche das sind, hängt vom Wochentag ab (Zeiträume bis Sonntag)
-  for (const [id, c] of Object.entries(C.topics)) if (c.lvl) assert.match(html, new RegExp(`data-t="${id}"[^>]*aria-label="[^"]*, (besser|schlechter) mit [^"]+ Wahrscheinlichkeit"`), id);
+  for (const [id, c] of Object.entries(C.topics)) if (c.lvl) assert.match(html, new RegExp(`data-t="${id}"[^>]*aria-label="[^"]*, (besser|schlechter) mit [^"]+ Wahrscheinlichkeit(, Schwerpunkt der Woche)?"`), id);
   // „Deine Zahlen“ nennt dieselben Zahlen, seit 24.140.0 als zwei Zeilen (erst die vier Wochen davor, dann die letzten vier) und das Urteil
   const z = text(run(`topicNumbersHtml('sv', 'species')`)), dm = d => run(`fmtDM('${d}')`);
   assert.match(z, new RegExp(`Veränderung ${dm(C.bFrom)} bis ${dm(run(`addDays('${C.aFrom}', -1)`))} ${sp.B.k} von 84 falsch · \\d+\u00a0% ${dm(C.aFrom)} bis ${dm(run(`addDays('${C.mon}', -1)`))} ${sp.A.k} von 84 falsch · \\d+\u00a0% besser mit ${run(`probPct(${sp.p})`)} Wahrscheinlichkeit ?\\.`));

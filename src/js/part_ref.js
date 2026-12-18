@@ -51,7 +51,7 @@ function topicSheetHtml(P){
   // Einblenden nur beim ersten Zeichnen nach dem Öffnen des Reiters, nicht bei jedem weiteren (Nachschlagen, Begriff)
   const body = num ? topicNumbersHtml(lang, P.trap, P.enter) : rule; P.enter = false;
   return `<div class="popov" data-a="popclose"></div><div class="pop tall" role="dialog" aria-label="${esc(tr.label)}">
-    <p class="find-k">Thema</p><p class="pop-h">${esc(keepHyph(tr.label))}</p>${seg}
+    <p class="find-k">${P.trap === focusTrap(lang) ? 'Thema · Schwerpunkt der Woche' : 'Thema'}</p><p class="pop-h">${esc(keepHyph(tr.label))}</p>${seg}
     ${body}
     <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button>${S.view === 'run' ? '' : `<button type="button" class="primary" data-a="trapgo" data-l="${lang}" data-t="${P.trap}">10 Aufgaben üben</button>`}</div>
   </div>`;

@@ -439,7 +439,10 @@ function esMood(){
   const note = subjMood ? `Nach „${trig.toLowerCase()}“ folgt der Subjuntivo: ${subjF}.` : `${ES_MOOD_WHY[trig]}: ${pres}.`;
   return transData(src, trig + ' ', answers, note, 'subjuntivo', '', [tPart('Modus', 'subjuntivo', form)]);
 }
-const ES_DAY = [['trabajar', 'mucho'], ['comer', 'en casa'], ['salir', 'temprano'], ['ver', 'una película'], ['leer', 'el periódico'], ['estar', 'en casa'], ['tener', 'tiempo'], ['dormir', 'bien'], ['hacer', 'deporte'], ['ir', 'al cine'],
+// Zustände gehen mit „ayer“ auch im Imperfecto: „Ayer Ana estaba en casa“ ist richtig, wenn es den Rahmen beschreibt (Screenshot vom
+// 18.12., galt als falsch). Darum hat estar einen abgeschlossenen Zeitraum (todo el día: nur Indefinido), und tener kommt mit „ayer“
+// nicht vor (tuve tiempo und tenía tiempo gehen beide), nur mit „de niño“ und „mañana“.
+const ES_DAY = [['trabajar', 'mucho'], ['comer', 'en casa'], ['salir', 'temprano'], ['ver', 'una película'], ['leer', 'el periódico'], ['estar', 'en casa todo el día'], ['tener', 'tiempo'], ['dormir', 'bien'], ['hacer', 'deporte'], ['ir', 'al cine'],
   ['escribir', 'un correo largo'], ['correr', 'por el parque'], ['comprar', 'fruta en el mercado'], ['estudiar', 'para el examen'], ['escuchar', 'la radio'], ['viajar', 'en tren'], ['cocinar', 'para todos'], ['bailar', 'salsa'], ['recibir', 'un paquete'], ['aprender', 'algo nuevo'], ['llamar', 'a la abuela'], ['ayudar', 'a los vecinos']];
 // Was als Gewohnheit eines Kindes passt (de niño …): nicht „una película“, „un paquete“ oder „para el examen“
 const ES_HABIT = new Set(['trabajar', 'comer', 'salir', 'leer', 'tener', 'dormir', 'hacer', 'ir', 'correr', 'escuchar', 'viajar', 'bailar', 'llamar', 'ayudar']);
@@ -448,9 +451,10 @@ const IR_ES = ['voy', 'vas', 'va', 'vamos', 'van'];
 function esWhen(){
   const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '', r = Math.random();
   const src = `Hoy ${who}${conjugate(inf, 'pres', p)} ${comp}.`;
-  if (r < 0.4 || !ES_HABIT.has(inf) && r < 0.75) {
+  if ((r < 0.4 || !ES_HABIT.has(inf) && r < 0.75) && inf !== 'tener') {
     const f = conjugate(inf, 'indef', p), ans = `Ayer ${who}${f} ${comp}.`;
-    return transData(src, 'Ayer ', withPron([ans], 'Ayer', p), `Mit „ayer“ steht Indefinido: ${f}.`, 'pasado', '', [tPart('Zeitform', 'pasado', f)]);
+    const note = inf === 'estar' ? `Ayer, todo el día: ein abgeschlossener Zeitraum, darum Indefinido: ${f}. „${conjugate(inf, 'imp', p)}“ beschriebe nur, wie es war, während etwas anderes geschah.` : `Mit „ayer“ steht Indefinido: ${f}.`;
+    return transData(src, 'Ayer ', withPron([ans], 'Ayer', p), note, 'pasado', '', [tPart('Zeitform', 'pasado', f)]);
   }
   if (r < 0.75) {
     const lead = p === 2 ? 'De niña' : p === 3 ? 'De niños' : pick(['De niño', 'De niña']), f = conjugate(inf, 'imp', p);

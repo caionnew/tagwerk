@@ -144,3 +144,18 @@ test('Redewendungen: Satzthema in beiden Sprachen, Lücke auf dem Schlüsselwort
     for (const i of items) assert.ok(i.note && i.gap && i.note.includes('='), i.target);
   }
 });
+// Screenshot vom 18.12. (24.161.0): „Hoy Ana está en casa“ → „Ayer Ana estaba en casa“ galt als falsch, ist aber richtig (der Zustand
+// als Rahmen). Mit „ayer“ kommt estar nur mit abgeschlossenem Zeitraum (todo el día), tener gar nicht (tuve und tenía gehen beide).
+test('Umbauen „ayer“: keine Zustände, bei denen auch das Imperfecto stimmt', () => {
+  const seen = { estar:0, tener:0, ayer:0 };
+  withSeed(11, () => {
+    for (let i = 0; i < 600; i++) {
+      const d = run('esWhen()');
+      if (d.start !== 'Ayer ') { if (/^Hoy \S* ?(tengo|tiene|tenemos)/.test(d.src)) seen.tener++; continue; }
+      seen.ayer++;
+      assert.doesNotMatch(d.full, /\btuv/, d.full);
+      if (/\bestuv/.test(d.full)) { seen.estar++; assert.match(d.full, /todo el día\.$/, d.full); assert.match(d.note, /abgeschlossener Zeitraum/); }
+    }
+  });
+  assert.ok(seen.ayer > 100 && seen.estar > 5 && seen.tener > 5, JSON.stringify(seen));
+});

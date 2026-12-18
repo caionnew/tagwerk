@@ -245,7 +245,8 @@ test('„Zum Glück hat niemand etwas gemerkt“: har märkt gilt wie märkte; b
   // „hade märkt“ ist Plusquamperfekt (hatte gemerkt): falsch, aber wegen hade. Bis 24.124 hieß es „„märkte“ statt „märkt““.
   const a = answer(it, 'free', 'Som tur var hade ingen märkt någonting');
   assert.equal(a.result, 'bad'); assert.equal(a.best, 'Som tur var har ingen märkt någonting.');
-  assert.match(text(a.fb), /„har“ \([^)]*\) statt „hade“/); assert.doesNotMatch(text(a.fb), /statt „märkt“/);
+  // Seit 24.161.0 mit der Zeitform beim Namen statt „„har“ (hat, habe) statt „hade““ (Backup vom 18.12.: dreimal dieselbe Antwort)
+  assert.match(text(a.fb), /„hade“ ist Plusquamperfekt \(hatte …\), hier passt Perfekt: „har ingen märkt“/); assert.doesNotMatch(text(a.fb), /statt „märkt“/);
 });
 
 test('Lücke „Im Laufe des Abends“: under kvällens lopp gilt wie under kvällens gång', () => {

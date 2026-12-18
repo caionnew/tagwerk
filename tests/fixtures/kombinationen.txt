@@ -5748,10 +5748,28 @@ En la oficina la situación se ha vuelto insostenible.
 La situación de la oficina se ha hecho insostenible.
 En la oficina la situación se ha hecho insostenible.
 La situación de la oficina llegó a ser insostenible.
+La situación de la oficina se volvió insoportable.
+La situación de la oficina se hizo insoportable.
+La situación de la oficina se ha vuelto insoportable.
+La situación de la oficina se ha hecho insoportable.
+La situación de la oficina se puso insostenible.
+La situación de la oficina se puso insoportable.
+En la oficina la situación se volvió insoportable.
+En la oficina la situación se hizo insoportable.
+En la oficina la situación se ha vuelto insoportable.
+En la oficina la situación se ha hecho insoportable.
+En la oficina la situación se puso insostenible.
+En la oficina la situación se puso insoportable.
 La situación se volvió insostenible en la oficina.
 La situación se hizo insostenible en la oficina.
 La situación se ha vuelto insostenible en la oficina.
 La situación se ha hecho insostenible en la oficina.
+La situación se volvió insoportable en la oficina.
+La situación se hizo insoportable en la oficina.
+La situación se ha vuelto insoportable en la oficina.
+La situación se ha hecho insoportable en la oficina.
+La situación se puso insostenible en la oficina.
+La situación se puso insoportable en la oficina.
 # es preposiciones | Depende del tiempo.
 Eso depende del clima.
 # es preposiciones | Vivo aquí desde hace tres años.

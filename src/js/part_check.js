@@ -167,6 +167,19 @@ function svArtWhy(input, best){
   }
   return '';
 }
+// hade statt har oder umgekehrt (seit 24.161.0, Backup vom 18.12.: „Som tur var hade ingen märkt något“ dreimal für „hat … gemerkt“):
+// Ist genau dieses eine Wort anders, nennt die Rückmeldung die Zeitform. Vorher stand nur „„har“ (hat, habe) statt „hade“.“ da,
+// ohne dass hade als Plusquamperfekt (hatte …) benannt war. Das Supinum dahinter (höchstens zwei Wörter dazwischen: har ingen märkt)
+// kommt mit in die richtige Form.
+function svPlupWhy(input, best){
+  const s = spotAt(input, best);
+  if (!s || s.a1 - s.a0 !== 1 || s.b1 - s.b0 !== 1) return '';
+  const want = altKey(s.B[s.a0]), typed = altKey(s.I[s.b0]);
+  if (!(typed === 'hade' && want === 'har') && !(typed === 'har' && want === 'hade')) return '';
+  const k = s.B.slice(s.a0 + 1, s.a0 + 4).findIndex(w => /(at|it|tt|t)$/.test(altKey(w)) && altKey(w).length > 2);
+  const form = s.B.slice(s.a0, k < 0 ? s.a0 + 1 : s.a0 + 2 + k).map(wordCore).join(' ');
+  return typed === 'hade' ? `„hade“ ist Plusquamperfekt (hatte …), hier passt Perfekt: „${form}“.` : `„har“ ist Perfekt (hat …), hier passt Plusquamperfekt: „${form}“.`;
+}
 // Adjektiv nach är, var, blir … (seit 24.138.0): Ist genau ein Wort anders, die t-Form gegen die Grundform (känt statt känd, stor
 // statt stort), und beginnt der Satz mit einem Nomen, dessen Genus zur richtigen Form passt, sagt die Rückmeldung das:
 // „området“ ist ein ett-Wort: området … är känt. Passt das Genus des ersten Nomens nicht zur Lösung, ist es nicht das Subjekt
@@ -791,7 +804,7 @@ function check(){
       }
       // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken); beim Übersetzen auch das
       // Adjektiv nach är (seit 24.138.0: „området“ ist ein ett-Wort: området … är känt)
-      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best) || (ex.type === 'free' ? svAgreeWhy(c.input, best) : '');
+      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best) || (ex.type === 'free' ? svAgreeWhy(c.input, best) : '') || svPlupWhy(c.input, best);
       // Ganzer Satz getippt: fehlt nur ein Reflexivpronomen, sagt der Hinweis, was das Verb ohne es bedeutet; steht im si-Satz
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {

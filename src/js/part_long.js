@@ -13,8 +13,10 @@ function snapshotExtra(snap){
   });
 }
 // Stand von vor etwa 30 Tagen (25 bis 40 Tage zurück), falls vorhanden
-function snapAgo(lang, days){
-  for (let b = 0; b <= 15; b++) for (const d of [days + b, days - b]) { const x = DB.snap && DB.snap[addDays(today(), -d)]; if (x && x[lang] && d >= 25) return x[lang]; }
+function snapAgo(lang, days){ const r = snapAgoAt(lang, days); return r ? r.s : null; }
+// Dasselbe mit dem Abstand in Tagen (seit 24.161.0, für „+356 in 30 Tagen“ in der Sprachen-Kachel): { s, d } oder null
+function snapAgoAt(lang, days){
+  for (let b = 0; b <= 15; b++) for (const d of [days + b, days - b]) { const x = DB.snap && DB.snap[addDays(today(), -d)]; if (x && x[lang] && d >= 25) return { s:x[lang], d }; }
   return null;
 }
 // Etappen aus den gespeicherten Tagesdaten rekonstruieren. Gefestigt, Serie und verankert nutzen die Listen aus part_head.js,

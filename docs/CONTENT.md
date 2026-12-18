@@ -66,7 +66,7 @@ Eine Zeile pro Form: `Form|Grundform|Deutsch`. Verbformen der Generatoren erzeug
 
 ## Karten
 
-Karten hängen an Einträgen in `kultur.js`: `map:{ v:'hisp' | 'nord' | 'iber', g:[[…Ländercodes Gruppe 1], [… Gruppe 2]], ctx:[…], pts:[…], soft:[Gruppen heller], half:[einzelne Gebiete heller] }`. Gruppe *i* bekommt dieselbe Farbe wie der Punkt an Variante *i*. Ländercodes und Orte stehen in `tools/build_geo.js`; neue Orte dort ergänzen und `npm run geo` ausführen.
+Karten hängen an Einträgen in `kultur.js`: `map:{ v:'hisp' | 'nord' | 'iber', g:[[…Ländercodes Gruppe 1], [… Gruppe 2]], ctx:[…], pts:[…], soft:[Gruppen heller], half:[einzelne Gebiete heller], col:[Farbe je Gruppe] }`. Gruppe *i* bekommt dieselbe Farbe wie der Punkt an Variante *i*, die Farbe *i* (vier Farben, 0 bis 3) oder mit `col` eine andere (seit 24.161.0): Bei „vos“ teilen sich Mittelamerika (voll) und das regionale Voseo in Bolivien, Kolumbien und Ecuador (`soft`) eine Farbe, `col:[0, 1, 1, 2]`. Ländercodes und Orte stehen in `tools/build_geo.js`; neue Orte dort ergänzen und `npm run geo` ausführen.
 
 Der Ausschnitt `iber` zeigt Spanien mit seinen autonomen Gemeinschaften, Schlüssel nach ISO 3166-2 (`ES-CT` Katalonien, `ES-GA` Galicien, `ES-PV` Baskenland, `ES-NC` Navarra, `ES-CE` Ceuta usw.), dazu `AND` für Andorra; die Kanaren (`ES-CN`) stehen im Kasten unten links. Grundlage sind die Provinzen aus Natural Earth „admin 1“ (10m, gemeinfrei), zusammengelegt mit topojson. Die Datei ist rund 40 MB groß und bleibt außerhalb von Git; den Befehl zum Laden nennt der Kopf von `tools/build_geo.js`. `half` färbt ein Gebiet heller, wenn die Aussage dort nur für einen Teil gilt (Baskisch im Norden Navarras).
 

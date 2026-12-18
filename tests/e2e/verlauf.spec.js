@@ -70,7 +70,7 @@ test('Themen: Fehlerquote über die Zeit, Ziehen zeigt eine frühere Schätzung'
   await page.click('[data-a=ptab][data-t=sv]');
   const card = page.locator('.erchart');
   await card.scrollIntoViewIfNeeded();
-  await expect(card.locator('.pcstat')).toContainText(/\d+\s% Fehlerquote, vor 4 Wochen \d+\s%/);
+  await expect(card.locator('.pcstat')).toContainText(/\d+\s% Fehlerquote, vor 4 Wochen (\d+–)?\d+\s%/);
   await expect(card.locator('.pcdate')).toHaveText('Heute');
   const r = await card.locator('#ercsvg').boundingBox();
   await page.mouse.move(r.x + r.width * 0.3, r.y + r.height / 2);

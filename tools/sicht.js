@@ -259,6 +259,8 @@ const SCENES = [
   ['thema-ueben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=pickTopic]')]],
   ['grammatik', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]')]],
   ['land-und-leute', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=kultur]')]],
+  // Karte vos (seit 24.161.0): regionales Voseo in eigener, heller Gruppe, ¿ am Beispielsatz vor der Kante
+  ['land-und-leute-vos', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=kultur]'), p => p.evaluate(() => { const c = [...document.querySelectorAll('.kcard')].find(x => x.textContent.includes('vos sos, vos tenés')); if (c) c.scrollIntoView({ block:'start' }); })]],
   ['wort', rich, [click('.find [data-a=lookup] >> nth=1')]],
   ['thema', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=inversion]')]],
   ['thema-relativ', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]')]],

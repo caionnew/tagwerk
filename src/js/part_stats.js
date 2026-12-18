@@ -493,7 +493,10 @@ function errTrendHtml(lang){
   const cells = [{ v:pts.map(p => (p.mu == null ? null : pct(p.mu))), key:'lk l-bad', label:'Schnitt' },
     { v:pts.map(p => (p.lo == null ? null : `${Math.round(p.lo * 100)}–${pct(p.hi)}`)), key:'sq k-bad', label:'50-%-Bereich' }];
   const back = pts.findIndex(p => dayDiff(z.ds, p.ds) <= 28 && p.mu != null), a = back >= 0 && dayDiff(z.ds, pts[back].ds) >= 6 ? pts[back] : null;
-  const extra = a ? `, ${dayDiff(z.ds, a.ds) >= 27 ? 'vor 4 Wochen' : `am ${pcDate(a.ds)}`} ${pct(a.mu)}` : '';
+  // War der Schnitt damals noch unsicher (50-%-Bereich über 3,5 Punkte, etwa in den ersten Wochen oder nach einer Pause), steht der
+  // Bereich da statt einer Zahl (seit 24.161.0): „vor 4 Wochen 13 %“ wirkte am 18.12. genauer, als es war (11 bis 17 %).
+  const then = a ? (a.lo != null && a.hi - a.lo > 0.035 ? `${Math.round(a.lo * 100)}–${pct(a.hi)}` : pct(a.mu)) : '';
+  const extra = a ? `, ${dayDiff(z.ds, a.ds) >= 27 ? 'vor 4 Wochen' : `am ${pcDate(a.ds)}`} ${then}` : '';
   const D = { pts, cells, span:dayDiff(z.ds, pts[0].ds) };
   const dots = [{ y:pts.map(p => (p.mu == null ? null : Y(p.mu))), cls:'d-bad' }];
   return `<div class="chart erchart"><p class="pcstat"><b>${pct(z.mu)}</b> ${termBtn('schaetzung', 'Fehlerquote')}${extra}</p>`

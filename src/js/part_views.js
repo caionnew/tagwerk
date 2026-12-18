@@ -74,7 +74,7 @@ function findHtml(lang){
     return `<section class="find"><p class="find-k">${lang === 'sv' ? 'Bald in Schweden' : 'Bald in der spanischsprachigen Welt'} · ${when}</p>
       <p class="find-h">${esc(f.ev[0])}<span class="find-d"> · ${f.dt.getDate()}. ${MONTHS_FULL[f.dt.getMonth()]}</span></p>
       <p class="find-t">${esc(f.ev[2])}</p>
-      <div class="find-p"><span class="wordrow" lang="${lang}">${linkWords(f.ev[3], lang)}</span>${speakBtn(f.ev[3], lang)}<span class="find-g">${esc(f.ev[4])}</span></div>
+      <div class="find-p"><span class="wordrow" lang="${lang}">${hangLead(linkWords(f.ev[3], lang))}</span>${speakBtn(f.ev[3], lang)}<span class="find-g">${esc(f.ev[4])}</span></div>
       <button type="button" class="link find-more" data-a="ref" data-r="feasts">Alle Feste im Jahr</button></section>`;
   }
   if (f.kind === 'recall') {
@@ -82,7 +82,7 @@ function findHtml(lang){
     const ago = f.ago < 14 ? `vor ${f.ago} Tagen` : f.ago < 60 ? `vor ${Math.round(f.ago / 7)} Wochen` : `vor ${Math.round(f.ago / 30)} Monaten`;
     return `<section class="find"><p class="find-k">Erinnerst du dich? · zuletzt ${ago} geübt</p>
       <p class="find-h find-de" lang="de">${esc(f.item.de)}</p>
-      ${open ? `<div class="find-p reveal"><span class="wordrow" lang="${lang}">${linkWords(f.item.target, lang)}</span>${speakBtn(f.item.target, lang)}</div>` : `<button type="button" class="link" data-a="findopen" data-id="${f.item.id}">Auflösen</button>`}</section>`;
+      ${open ? `<div class="find-p reveal"><span class="wordrow" lang="${lang}">${hangLead(linkWords(f.item.target, lang))}</span>${speakBtn(f.item.target, lang)}</div>` : `<button type="button" class="link" data-a="findopen" data-id="${f.item.id}">Auflösen</button>`}</section>`;
   }
   if (f.kind === 'kultur') return `<section class="find"><p class="find-k">Land & Leute · ${KULTUR_CATS[f.e.cat]}</p>${kulturBody(f.e, lang, true)}<button type="button" class="link find-more" data-a="ref" data-r="kultur">Alle ${KULTUR[lang].length} ansehen</button></section>`;
   const ff = f.ff;
@@ -1519,10 +1519,10 @@ function viewProgress(){
     <p class="num">${mature} <button type="button" class="term" data-a="term" data-k="gefestigt">${mature === 1 ? 'gefestigter Satz' : 'gefestigte Sätze'}</button></p>
     <div class="mbar" aria-hidden="true"><span style="width:${Math.max(0, Math.round((mature - prevM) / Math.max(1, nextM - prevM) * 100))}%"></span></div>
     <p class="hint mt-8">Nächstes Ziel: ${nextM}${mature ? `, ${nm ? nm.rest : `noch ${nextM - mature}`}` : ''}.</p>
-    ${practiced ? (() => { const v = vocabCount(lang), ago = snapAgo(lang, 30), dv = ago && ago.w != null ? v.all - ago.w : null;
+    ${practiced ? (() => { const v = vocabCount(lang), ag = snapAgoAt(lang, 30), ago = ag && ag.s, dv = ago && ago.w != null ? v.all - ago.w : null;
       return `<div class="kpis">
         <div><b>${known}</b><span>von ${practiced} <button type="button" class="term" data-a="term" data-k="abrufbar">abrufbar</button></span></div>
-        <div><b>${v.all.toLocaleString('de-DE')}</b><span>Wörter${dv > 0 ? ` <span class="up">+${dv}</span>` : ''}</span></div>
+        <div><b>${v.all.toLocaleString('de-DE')}</b><span>Wörter${dv > 0 ? `, <span class="up">+${dv}</span> in ${ag.d} Tagen` : ''}</span></div>
         ${(() => { const nl = newLeft(lang); return `<div><b>${nl.left.toLocaleString('de-DE')}</b><span>neue Sätze übrig${nl.reach ? `, ${nl.reach}` : ''}</span></div>`; })()}
       </div>`; })() : ''}
   </section>

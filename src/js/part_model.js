@@ -164,17 +164,21 @@ function topicModel(lang){ return rateModel(lang, 'p'); }
 // An jeder Stützstelle dasselbe Modell wie in der Themenliste: μ ist dein Schnitt, jedes Thema zählt gleich,
 // darum verschiebt der Schwerpunkt der Woche (mehr Aufgaben im schwächsten Thema) die Zahl nicht. Der letzte Wert ist genau
 // „dein Schnitt“ in „Thema üben“. Gewichte 2^(−Alter/14) wie dort, laufend fortgeschrieben statt je Woche neu summiert.
-// Bereich: 25 bis 75 % der Posterior von μ bei festem m (dessen Modus), auf 160 Punkten; die Hyperprior ist in μ flach.
+// Bereich: 25 bis 75 % der Posterior von μ bei festem m (dessen Modus); die Hyperprior ist in μ flach.
 // Quellen: Fehlerprotokoll (120 Tage) und die Wochensummen davor, die als Donnerstag ihrer Woche zählen.
+// Gerechnet auf zwei Gittern (seit 24.161.0): grob über 0,5 bis 95 %, dann fein, wo die Posterior Gewicht hat (bis e^−12 unter dem
+// Gipfel), Quantile linear zwischen den Punkten. Vorher ein Gitter mit 160 Punkten im Abstand von 0,59 Punkten: Bei einem Bereich
+// von gut 2 Punkten (Backup vom 18.12.) sprangen die Ränder in Stufen. Gleich viele Auswertungen wie vorher.
 function muBand(list, m){
-  const use = list.filter(x => x.n >= MODEL.MIN_N), G = 160, xs = [], ls = [];
-  for (let i = 0; i < G; i++) {
-    const mu = 0.005 + (0.95 - 0.005) * (i + 0.5) / G, a = mu * m, b = (1 - mu) * m, l0 = lbeta(a, b);
-    let s = 0; for (const x of use) s += lbeta(a + x.k, b + x.n - x.k) - l0;
-    xs.push(mu); ls.push(s);
-  }
-  const mx = Math.max(...ls), ws = ls.map(l => Math.exp(l - mx)), tot = ws.reduce((a, b) => a + b, 0);
-  const q = p => { let c = 0; for (let i = 0; i < G; i++) { c += ws[i] / tot; if (c >= p) return xs[i]; } return xs[G - 1]; };
+  const use = list.filter(x => x.n >= MODEL.MIN_N);
+  const ll = mu => { const a = mu * m, b = (1 - mu) * m, l0 = lbeta(a, b); let s = 0; for (const x of use) s += lbeta(a + x.k, b + x.n - x.k) - l0; return s; };
+  const grid = (lo, hi, G) => { const xs = [], ls = []; for (let i = 0; i < G; i++) { const mu = lo + (hi - lo) * (i + 0.5) / G; xs.push(mu); ls.push(ll(mu)); } return { xs, ls, h:(hi - lo) / G }; };
+  const c = grid(0.005, 0.95, 50), cm = Math.max(...c.ls);
+  const on = c.ls.map(l => l >= cm - 12), i0 = on.indexOf(true), i1 = on.lastIndexOf(true);
+  const f = grid(Math.max(0.005, c.xs[i0] - c.h), Math.min(0.95, c.xs[i1] + c.h), 110);
+  const mx = Math.max(...f.ls), ws = f.ls.map(l => Math.exp(l - mx)), tot = ws.reduce((a, b) => a + b, 0);
+  // Verteilungsfunktion an den Rändern der Zellen; Quantil linear innerhalb der Zelle
+  const q = p => { let c0 = 0; for (let i = 0; i < ws.length; i++) { const c1 = c0 + ws[i] / tot; if (c1 >= p) return f.xs[i] - f.h / 2 + f.h * (p - c0) / Math.max(1e-12, c1 - c0); c0 = c1; } return f.xs[ws.length - 1] + f.h / 2; };
   return [q(0.25), q(0.75)];
 }
 // Stützstellen rückwärts ab heute im Abstand von 1, 2, 3, 7, 14, 28, 56 oder 91 Tagen, höchstens 20: Kurze Verläufe zeigen jeden

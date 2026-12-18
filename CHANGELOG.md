@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.161.0
+**Screenshots vom 18.12.: zwei richtige Antworten galten als falsch, das ¿ hing nicht, die Karte zu vos war zu grob. Dazu die Fehlerquote über die Zeit genauer.**
+- **Umbauen mit „ayer“:** „Ayer Ana estaba en casa“ galt als falsch, ist aber richtig (der Zustand als Rahmen). estar kommt jetzt mit abgeschlossenem Zeitraum („Ayer Ana estuvo en casa todo el día“, dort nur Indefinido, die Erklärung sagt warum), tener mit „ayer“ gar nicht mehr.
+- **„Die Lage im Büro wurde unhaltbar“:** insoportable gilt (unhaltbare Zustände sind unerträglich), mit volverse, hacerse und im Perfecto; „se puso“ als Grenzfall mit der Zeile „Mit der geübten Form“. Erzeugte Fassungen alle gelesen.
+- **hade statt har:** Die Rückmeldung nennt die Zeitform („„hade“ ist Plusquamperfekt (hatte …), hier passt Perfekt: „har ingen märkt““), ebenso umgekehrt. Vorher stand nur die Bedeutung von har da; im Backup dreimal dieselbe Antwort.
+- **¿ und ¡ vor der Kante** auch im Beispielsatz von Land & Leute und im Fundstück (Fest, „Erinnerst du dich?“).
+- **Karte zu vos:** regionales Voseo in Bolivien, Kolumbien und Ecuador als eigene, hellere Gruppe, Venezuela (Zulia) und Chile im Text; die Legende sagt, was die Farben trennt (Mittelamerika „neben tú, usted“). Karten können zwei Gruppen dieselbe Farbe geben (`col`).
+- **Fehlerquote über die Zeit:** Der 50-%-Bereich ist auf einem feinen Gitter gerechnet (vorher Stufen von 0,59 Punkten), und „vor 4 Wochen“ zeigt einen Bereich, solange der Schnitt damals unsicher war (am 18.12.: 11–17 % statt „13 %“). Ob die Bereiche immer schmaler werden: nein, sie nähern sich bei gleichem Pensum gut 2 Punkten und werden nach Pausen wieder breiter (Zahlen in BEFUNDE.md).
+- **Sprachen-Kachel:** „Wörter, +356 in 30 Tagen“ statt „Wörter +356“.
+- **Geprüft und bewusst nicht:** ein eigener Abstand für die freie Übersetzung. Die Lücke beim Behalten stammt aus ersten freien Versuchen nach altem Abstand und aus Sätzen nach einem Fehler; Nachprüfung im Januar, getrennt nach beidem (BEFUNDE.md, IDEEN.md).
+- Tests: 6 neue (737 Einheitstests), Sichtprüfung mit einem neuen Bild (Karte zu vos). Doku: BEFUNDE.md, IDEEN.md, CONTENT.md.
+
 ## 24.160.0
 **Screenshots vom 15.12.: eine richtige Antwort galt als falsch, vier Übersetzungen fehlten, und die Lösung passte zweimal nicht zur Erklärung. Dazu eine gemischte Kurze Runde und zwei Zahlen im Fortschritt.**
 - **Umbauen, „du“ in der Rede:** „Lisa frågar om du ofta kommer för sent“ galt als falsch, war aber richtig gelesen (du gibst Lisas Frage an die Person weiter, die sie meinte). Der Satzanfang nennt jetzt wie im Spanischen, zu wem gesprochen wurde: „Lisa frågar mig …“, „sa till mig att“, „berättade för mig att“. Ohne „mig“ gilt die Antwort weiter, wenn „jag“ stimmt.

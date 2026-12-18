@@ -488,5 +488,8 @@ test('Wörter im Sprach-Tab: Zuwachs nur, wenn es einer ist', () => {
   assert.match(h, /<span>Wörter<\/span>/);
   assert.doesNotMatch(h, /\+-/);
   run(`DB.snap[addDays(today(), -30)].sv.w = 10`);
-  assert.match(run('viewProgress()'), /<span>Wörter <span class="up">\+\d+<\/span><\/span>/);
+  // Mit dem Zeitraum (seit 24.161.0): „+356“ allein sagte nicht, seit wann
+  assert.match(run('viewProgress()'), /<span>Wörter, <span class="up">\+\d+<\/span> in 30 Tagen<\/span>/);
+  run(`DB.snap = { [addDays(today(), -33)]: { sv:{ n:30, m:0, k:30, w:10 } } }`);
+  assert.match(run('viewProgress()'), /<span class="up">\+\d+<\/span> in 33 Tagen<\/span>/, 'der nächste Stand, den es gibt');
 });

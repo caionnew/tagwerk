@@ -7,12 +7,12 @@ const run = code => { const v = app.run(code); return v && typeof v === 'object'
 const text = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[ \t\n]+/g, ' ').trim();
 
 // days Tage Protokoll, vier Themen, Fehlerquote sinkt von etwa 40 auf 20 %
-function setup(days){
+function setup(days, scale = 1){
   app.run(`(() => {
     DB = freshDB(); DB.tlog = {}; DB.tweek = {}; S.lang = 'sv';
     for (let k = ${days}; k >= 0; k--) {
       const d = addDays(today(), -k), f = k / ${days}, L = {};
-      ['inversion', 'bisats', 'species', 'tempus'].forEach((id, j) => { const n = 4 + j; L['p:' + id] = [n, Math.round(n * (0.2 + 0.2 * f) + (j === 2 ? 1 : 0))]; });
+      ['inversion', 'bisats', 'species', 'tempus'].forEach((id, j) => { const n = (4 + j) * ${scale}; L['p:' + id] = [n, Math.round(n * (0.2 + 0.2 * f) + (j === 2 ? 1 : 0))]; });
       L['t:free'] = [6, 2];
       DB.tlog[d] = { sv:L };
     }
@@ -56,7 +56,7 @@ test('Themen: Karte mit Fehlerquote über die Zeit, Vergleich mit vor 4 Wochen; 
   setup(40);
   const h = run(`topicListHtml('sv')`);
   assert.match(h, /<h2 class="grp" id="themen">Themen<\/h2><div class="chart erchart">/);
-  assert.match(text(h), /^Themen \d+\s% Fehlerquote ?, vor 4 Wochen \d+\s% (Heute|\S+) \d+\s% Schnitt \d+–\d+\s% 50-%-Bereich /);
+  assert.match(text(h), /^Themen \d+\s% Fehlerquote ?, vor 4 Wochen (\d+–)?\d+\s% (Heute|\S+) \d+\s% Schnitt \d+–\d+\s% 50-%-Bereich /);
   assert.match(h, /data-k="schaetzung">Fehlerquote<\/button>/);
   assert.match(h, /id="ercsvg"/);
   const mu = run(`topicModel('sv').mu`);
@@ -65,6 +65,27 @@ test('Themen: Karte mit Fehlerquote über die Zeit, Vergleich mit vor 4 Wochen; 
   assert.doesNotMatch(run(`topicListHtml('sv')`), /erchart/, 'zwei Tage, zwei Schätzungen');
 });
 
+// Vergleich mit vor 4 Wochen (seit 24.161.0): unsicherer Schnitt damals (50-%-Bereich über 3,5 Punkte) als Bereich, sonst als Zahl
+test('Themen: vor 4 Wochen als Bereich, solange der Schnitt damals unsicher war', () => {
+  const head = () => text(run(`topicListHtml('sv')`)).match(/vor 4 Wochen ([^%]+%)/)[1];
+  const back = () => run(`(() => { const H = errHistory('sv'), z = H.pts[H.pts.length - 1]; return H.pts.find(p => dayDiff(z.end, p.end) <= 28 && p.mu != null); })()`);
+  setup(32);
+  let a = back();
+  assert.ok(a.hi - a.lo > 0.035, `wenige Tage Daten: ${a.lo}–${a.hi}`);
+  assert.match(head(), /^\d+–\d+\s%$/);
+  setup(80, 20);
+  a = back();
+  assert.ok(a.hi - a.lo <= 0.035, `viele Aufgaben: ${a.lo}–${a.hi}`);
+  assert.match(head(), /^\d+\s%$/);
+});
+// Bereich des Schnitts auf feinem Gitter (seit 24.161.0): die Ränder bewegen sich stetig, nicht in Stufen von 0,59 Punkten
+test('Bereich des Schnitts: feine Ränder, Quantile passen zur Posterior', () => {
+  const band = (k, n) => run(`muBand(${JSON.stringify([0, 1, 2, 3].map(j => ({ n, k:k + j })))}, 40)`);
+  const [lo, hi] = band(10, 80), [lo2, hi2] = band(10.2, 80);
+  assert.ok(lo < hi && hi - lo < 0.06);
+  assert.ok(lo2 > lo && lo2 - lo < 0.005, `etwas mehr Fehler, Rand etwas höher: ${lo} → ${lo2}`);
+  assert.ok(hi2 > hi && hi2 - hi < 0.005);
+});
 test('Rückmeldung: kein „wann wieder“, Thema nur bei falscher Antwort; Lösung in der gefragten Norm; „tiene lugar“ und „gran sala“ gelten', () => {
   const answer = (target, input, extra = '') => run(`(() => { DB = freshDB(); const it = BANK.es.find(i => i.target === ${JSON.stringify(target)}); const ex = Object.assign({ type:'free', id:it.id }, ${extra || '{}'});
     S.run = { kind:'daily', lang:'es', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check();

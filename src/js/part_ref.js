@@ -195,8 +195,8 @@ function kulturBody(e, lang, small){
   return `<div class="khead"><p class="find-h"><span class="wordrow" lang="${lang}">${linkWords(e.title, lang)}</span></p>${add}</div>
     <p class="find-t">${esc(e.text)}</p>
     ${e.map ? mapSvg(e.map, mapLabel(e), small) : ''}
-    ${e.vars ? `<div class="kvars">${e.vars.map((v, i) => `<div class="kvar${v[0] ? '' : ' nf'}">${v[0] ? `<span class="kf" aria-hidden="true">${v[0]}</span>` : ''}<span class="kw" lang="${lang}">${e.map && e.map.g && i < e.map.g.length ? `<span class="kdot mg${i}${(e.map.soft || []).includes(i) ? ' msoft' : ''}" aria-hidden="true"></span>` : ''}${esc(v[1])}</span><span class="kr">${esc(v[2])}</span></div>`).join('')}</div>` : ''}
-    <div class="find-p"><span class="wordrow" lang="${lang}">${linkWords(e.ex[0], lang)}</span>${speakBtn(e.ex[0], lang)}<span class="find-g">${esc(e.ex[1])}</span></div>
+    ${e.vars ? `<div class="kvars">${e.vars.map((v, i) => `<div class="kvar${v[0] ? '' : ' nf'}">${v[0] ? `<span class="kf" aria-hidden="true">${v[0]}</span>` : ''}<span class="kw" lang="${lang}">${e.map && e.map.g && i < e.map.g.length ? `<span class="kdot mg${mapCol(e.map, i)}${(e.map.soft || []).includes(i) ? ' msoft' : ''}" aria-hidden="true"></span>` : ''}${esc(v[1])}</span><span class="kr">${esc(v[2])}</span></div>`).join('')}</div>` : ''}
+    <div class="find-p"><span class="wordrow" lang="${lang}">${hangLead(linkWords(e.ex[0], lang))}</span>${speakBtn(e.ex[0], lang)}<span class="find-g">${esc(e.ex[1])}</span></div>
     ${texts.length ? `<p class="kmore">${texts.length > 1 ? 'Lesetexte' : 'Lesetext'}: ${texts.map(t => `<button type="button" class="link" data-a="textopen" data-id="${t.id}" data-back="ref">${esc(t.title)}</button>`).join(' · ')}</p>` : ''}`;
 }
 // Übersicht: Filter nach Kategorie (mit Anzahl), Kategorien mit den Karten zuerst
@@ -211,16 +211,19 @@ function viewKultur(back){
 }
 
 // Karten: Länder in Gruppenfarben, passend zu den Punkten an den Zeilen darunter. Daten aus geo.js (Natural Earth).
+// Farbe einer Gruppe: sonst ihre Nummer; col gibt zwei Gruppen dieselbe Farbe, etwa vos in Mittelamerika voll und regional heller
+// (soft), seit 24.161.0
+const mapCol = (m, i) => (m.col && m.col[i] != null ? m.col[i] : i);
 let mapSeq = 0;
 function mapSvg(m, label, small){
   const g = GEO[m.v]; if (!g) return '';
   const col = {}; (m.g || []).forEach((keys, i) => keys.forEach(k => { col[k] = i; }));
-  // soft: ganze Gruppe heller (Minderheit), half: einzelne Gebiete heller (gilt dort nur in einem Teil)
-  const cls = k => col[k] != null ? `mg${col[k]}${(m.soft || []).includes(col[k]) || (m.half || []).includes(k) ? ' msoft' : ''}` : (m.ctx || []).includes(k) ? 'mctx' : 'mland';
+  // soft: ganze Gruppe heller (Minderheit), half: einzelne Gebiete heller (gilt dort nur in einem Teil); Farbe der Gruppe: mapCol
+  const cls = k => col[k] != null ? `mg${mapCol(m, col[k])}${(m.soft || []).includes(col[k]) || (m.half || []).includes(k) ? ' msoft' : ''}` : (m.ctx || []).includes(k) ? 'mctx' : 'mland';
   let extra = '';
   if (m.norrland && g.c.SWE) { const id = 'nc' + (++mapSeq); extra += `<clipPath id="${id}"><path d="${g.norrClip}"/></clipPath><path d="${g.c.SWE}" clip-path="url(#${id})" class="mnorr"/>`; }
   // Ein Teil eines Landes in Gruppenfarbe, etwa Schonen: das Land, beschnitten auf die Region
-  if (m.clip && g.c[m.clip.k] && g[m.clip.p]) { const id = 'kc' + (++mapSeq); extra += `<clipPath id="${id}"><path d="${g[m.clip.p]}"/></clipPath><path d="${g.c[m.clip.k]}" clip-path="url(#${id})" class="mg${m.clip.g}"/>`; }
+  if (m.clip && g.c[m.clip.k] && g[m.clip.p]) { const id = 'kc' + (++mapSeq); extra += `<clipPath id="${id}"><path d="${g[m.clip.p]}"/></clipPath><path d="${g.c[m.clip.k]}" clip-path="url(#${id})" class="mg${mapCol(m, m.clip.g)}"/>`; }
   if (m.polar && g.polar) extra += `<path d="${g.polar}" class="mpolar"/><text x="6" y="${(g.pts.Kiruna ? g.pts.Kiruna[1] + 12 : 40)}" class="mlab mlab-s">Polarkreis</text>`;
   // Ortsname rechts vom Punkt, mit „<“ am Ende links davon
   (m.pts || []).forEach(raw => { const left = raw.endsWith('<'), n = raw.replace(/[<>]$/, ''), p = g.pts[n]; if (!p) return; const right = raw.endsWith('>') || (!left && p[0] < g.w * 0.62); extra += `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" class="mpt"/><text x="${p[0] + (right ? 5 : -5)}" y="${p[1] + 3.5}" text-anchor="${right ? 'start' : 'end'}" class="mlab">${n}</text>`; });

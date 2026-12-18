@@ -409,3 +409,15 @@ test('Geübte Form unter der Lösung: nur, wenn die nächste Fassung sie umgeht 
   // Umgestellt, das Geübte steht aber da: keine Zeile
   assert.doesNotMatch(answer(item('sv', 'Ich habe den Film noch nie gesehen.'), 'free', 'Filmen har jag aldrig sett ännu').fb, /geübten Form/);
 });
+
+// Backup vom 18.12. (24.161.0): „Som tur var hade ingen märkt något“ dreimal für „hat … gemerkt“; die Rückmeldung nannte nur „har“
+test('hade statt har und umgekehrt: Zeitform beim Namen, mit dem Supinum der Lösung', () => {
+  const a = answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var hade ingen märkt något');
+  assert.equal(a.result, 'bad');
+  assert.equal(a.refl, '„hade“ ist Plusquamperfekt (hatte …), hier passt Perfekt: „har ingen märkt“.');
+  assert.doesNotMatch(text(a.fb), /\(hat, habe\) statt „hade“/, 'statt der Bedeutung von har allein');
+  const b = answer(item('sv', 'Sie war enttäuscht, als sie merkte, dass sich niemand auch nur an ihren Geburtstag erinnert hatte.'), 'free', 'Hon blev besviken när hon märkte att ingen ens har kommit ihåg hennes födelsedag');
+  assert.equal(b.refl, '„har“ ist Perfekt (hat …), hier passt Plusquamperfekt: „hade kommit“.');
+  // Anderes Wort anders: kein Satz zur Zeitform
+  assert.equal(answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var har ingen sett något').refl, null);
+});

@@ -44,6 +44,18 @@ test('Liste je Sprache: Supinum nur Schwedisch, Subjuntivo nur Spanisch, Perfekt
   assert.match(es, /He comido/); assert.doesNotMatch(es, /Jag har/);
   assert.match(sv, /Jag har aldrig/); assert.doesNotMatch(sv, /haber/);
 });
+// Große Zeilen mit ¡ oder ¿ hängen vor der Kante (hangLead), auch der Beispielsatz einer Karte (Screenshot vom 18.12.: ¿Vos sos …)
+test('Land & Leute: ¿ am Anfang des Beispielsatzes hängt vor der Kante', () => {
+  const h = app.run(`kulturBody(KULTUR.es.find(e => e.id === 'vos'), 'es')`);
+  assert.match(h, /<div class="find-p"><span class="wordrow" lang="es">(?:<[^>]+>)*<span class="hang q">¿<\/span>Vos/);
+});
+// Zwei Gruppen in derselben Farbe (col): vos in Mittelamerika voll, regional heller; Punkte der Legende passen dazu
+test('Land & Leute: Gruppenfarbe col für Karte und Legende', () => {
+  const h = app.run(`kulturBody(KULTUR.es.find(e => e.id === 'vos'), 'es')`);
+  const dots = [...h.matchAll(/class="kdot (mg\d)( msoft)?"/g)].map(m => m[1] + (m[2] ? '+' : ''));
+  assert.deepEqual(dots, ['mg0', 'mg1', 'mg1+', 'mg2']);
+  assert.match(h, /class="mg1 msoft"/); assert.doesNotMatch(h, /class="mg3/);
+});
 test('Land & Leute: Kategorien, eindeutige ids, Karten mit passenden Varianten, Lesetexte und Ausschnitte gibt es', () => {
   for (const lang of ['sv', 'es']) {
     const ids = KULTUR[lang].map(e => e.id);
@@ -58,6 +70,8 @@ test('Land & Leute: Kategorien, eindeutige ids, Karten mit passenden Varianten, 
       if (e.map.clip) { assert.ok(GEO[e.map.v][e.map.clip.p], e.id); assert.ok(GEO[e.map.v].c[e.map.clip.k], e.id); assert.ok(e.map.clip.g < e.vars.length, e.id); }
       (e.map.pts || []).forEach(p => assert.ok(GEO[e.map.v].pts[p.replace(/[<>]$/, '')], `${e.id} ${p}`));
       (e.map.half || []).forEach(k => assert.ok((e.map.g || []).flat().includes(k), `${e.id} half ${k}`));
+      // Gruppenfarbe (seit 24.161.0): eine je Gruppe, aus den vier Farben der Karte
+      if (e.map.col) { assert.equal(e.map.col.length, (e.map.g || []).length, `${e.id} col`); e.map.col.forEach(c => assert.ok([0, 1, 2, 3].includes(c), `${e.id} col ${c}`)); }
     }
   }
 });

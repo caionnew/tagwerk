@@ -4683,6 +4683,36 @@ servitör||Kellner, Bedienung (en-Wort, auch für Frauen)
 servitören|servitör|der Kellner, die Bedienung
 lördagarna|lördag|die Samstage; på lördagarna = samstags
 kortärmad||kurzärmelig
+reseersättningarna|reseersättning|die Reisekostenerstattungen
+resekostnaderna|resekostnad|die Reisekosten
+reseräkningarna|reseräkning|die Reisekostenabrechnungen
+bedragarnätverk||das Betrügernetzwerk
+tågstationen|tågstation|der Bahnhof
+utlovade|utlova|versprechen, in Aussicht stellen (Präteritum)
+upplever|uppleva|erleben, empfinden; uppleva något som = etwas als … empfinden
+indraget|indragen|eingezogen (Führerschein); körkortet blev indraget = der Führerschein wurde eingezogen
+återkallats|återkalla|widerrufen, entzogen (Passiv, Supinum)
+förblir|förbli|bleiben (unverändert); förblir stängt = bleibt geschlossen
+nyåret|nyår|Neujahr
+tag|tag|der Griff; ett tag = eine Weile
+strömmar|ström|die Ströme; regna i strömmar = in Strömen regnen
+hälla|hälla|gießen; det häller ner = es schüttet
+lantbruk||die Landwirtschaft, der Bauernhof
+betraktas|betrakta|gelten, angesehen werden; betraktas som = gelten als
+författarna|författare|die Schriftsteller, die Schriftstellerinnen
+fånigt|fånig|albern, lächerlich
+omkull|omkull|um, zu Boden; gå omkull = pleitegehen, umfallen
+restaurangägaren|restaurangägare|der Restaurantbesitzer
+noll|noll|null; börja om från noll = bei null anfangen
+hetsar|hetsa|hetzen; hetsa upp sig över = sich aufregen über
+rättvisa|rättvis|gerechte; den mest rättvisa = der gerechteste
+mattelärare||der Mathelehrer, die Mathelehrerin
+strängast|sträng|am strengsten
+rättvisast|rättvis|am gerechtesten
+nyhetssida||die Nachrichtenseite
+termoskannan|termoskanna|die Thermoskanne
+festsal||der Festsaal
+festvåning||die Festräume (für Feiern zu mieten)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)
@@ -9656,6 +9686,17 @@ crema||Creme; in Lateinamerika auch Sahne (in Spanien nata)
 inclinar||neigen; inclinarse = sich verbeugen
 inclinó|inclinar|neigte (Indefinido); se inclinó = verbeugte sich
 profundamente|profundo|tief (Adverb)
+ejercicio||die Übung, die Aufgabe
+modesta|modesto|bescheiden; de forma modesta = bescheiden (Adverb)
+proyectado|proyectar|entworfen, geplant (Partizip)
+entrégaselo|entregar|gib es ihm/ihr, überreiche es ihm/ihr (Imperativ)
+hortera||geschmacklos, kitschig (Spanien, umgangssprachlich)
+kitsch||Kitsch, kitschig
+aldea||das Dorf, der Weiler
+fallecido|fallecer|verstorben
+enlace||die Verbindung; vuelo de enlace = Anschlussflug
+posada||der Gasthof, die Herberge
+enigma||das Rätsel
 `
 };
 

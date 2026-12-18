@@ -846,6 +846,11 @@ function check(){
       }
       const kw = ex.type === 'free' && (c.kind === 'vocab' || c.kind === 'word') ? kollokWhy(r.lang, itemById(ex.id), m.pairs || []) : '';
       if (kw) { c.refl = kw; c.kind = 'vocab'; }
+      // In Grammatik-Übungen nur, wo Grammatik zu sehen ist (seit 24.163.1): „zzz qqq“ zu „gamla böcker“ war dort „fast richtig“ mit
+      // „Die Grammatik passt“ (CI vom 18.12., etwa jede zehnte Aufgabe „Adjektiv und Nomen“ im Plural). Jedes andere Wort ist ein Wort
+      // des Wörterbuchs oder endet wie das ersetzte (snygga für fina: die Endung stimmt), sonst falsch
+      const sameEnd = (x, w) => { const a = deacc(String(x).toLowerCase()), b = deacc(String(w).toLowerCase()); return a.length > 1 && a.slice(-1) === b.slice(-1); };
+      if (c.kind === 'vocab' && ex.type === 'gen' && !(m.pairs || []).every(([x, w]) => lookupWord(r.lang, x) || sameEnd(x, w))) c.kind = 'word';
       if (c.kind === 'vocab') {
         c.vocabTopic = !!m.topic || !!kw;
         // Einzelnes Lückenwort: Die Lösung steht schon da, der Satz „Die Grammatik passt …“ wäre dort schief

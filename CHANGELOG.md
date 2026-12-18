@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.163.1
+**Vorab-Prüfung, sechster Durchgang: 209 richtige Übersetzungen als Alternativen; Unsinn in Grammatik-Übungen nicht mehr „fast richtig“ (CI vom 18.12.).**
+- **Die nächsten 50 neuen Sätze je Sprache** in deiner Reihenfolge aus dem Backup vom 18.12.: je Satz meine Übersetzungen nur aus dem Deutschen, gewertet wie beim Üben. Schwedisch 226 Fassungen, 142 galten als falsch, 101 davon richtig (112 Alternativen in 44 Sätzen); Spanisch 232, 135 als falsch, 88 richtig (97 Alternativen in 40 Sätzen). Darunter zwei Zielsätze, die mehr verlangten als das Deutsche: „Bei diesen Verhandlungen“ galt nur in der Einzahl, „bringt sie uns gerade“ nur mit „ahora mismo“. Einzelheiten in BEFUNDE.md.
+- **Firefox-Fehler der CI:** In „Adjektiv und Nomen“ galt „zzz qqq“ für „gamla böcker“ als „fast richtig“ (zwei andere Wörter sahen aus wie ein anderes Wort bei richtiger Grammatik), etwa bei jeder zehnten Aufgabe im Plural. Jetzt nur, wenn jedes andere Wort im Wörterbuch steht oder wie das ersetzte endet (snygga für fina).
+- Wörterbuch: 30 schwedische und 11 spanische Einträge; „hälla“ bildet die Formen der Gruppe 2 (häller, hällde, hällt). 344 neue Kombinationen, alle gelesen.
+- Neu: `tools/vorab.js` für die nächsten Durchgänge (Reihenfolge aus dem Backup, Wertung, Eintrag). Doku: CLAUDE.md, CONTENT.md, ARCHITECTURE.md, BEFUNDE.md, IDEEN.md.
+- Tests: 747 Einheitstests, 140 Browser-Tests.
+
 ## 24.163.0
 **Schwerpunkt der Woche: sichtbar nach dem Üben, mehr Gewicht im Tagwerk bei gleicher Zahl Aufgaben.** Deine Fragen vom 18.12. Bisher nahm er nur bis zu einem Drittel der neuen Sätze, und seit der Rückstand die neuen bremst, war das ein Satz am Tag.
 - **Zusammenstellung, nicht mehr Aufgaben:** Gezählt wird wie bisher, dann gewählt mit Schwerpunkt. Seine fälligen Sätze kommen zuerst, bis zu einem Drittel der Wiederholungen statt einem Viertel; dafür warten andere fällige Sätze einen Tag länger, früher als geplant kommt keiner. „Fehler finden“ und „Umbauen“ fragen nach dem Thema, wo es solche Aufgaben gibt, und hat das Thema eine eigene Übung (Wortstellung im Nebensatz, Präteritum oder Perfekt, ser/estar, Perífrasis, por/para), ist sie die Übung des Tages. Mit deinem Backup: Schwedisch „Feste Verbindungen“ 7 statt 5 Wiederholungen plus „Fehler finden“, Spanisch „Perfecto“ zusätzlich „Fehler finden“ und „Umbauen“; je 27 Aufgaben wie vorher.

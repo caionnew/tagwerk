@@ -60,7 +60,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
 - src/js/verbformen.js: Verbformen beider Sprachen an einer Stelle (esConj, conjugate, svConj, svGroup), für Wörterbuch, Prüfung und Übungsformen.
 - src/data/reihen.js: Reihen, Inhalte in Paketen; Aufbau und Regeln in docs/REIHEN.md (Fakten mit Quellen, „Was ist echt?“, keine erfundenen Zitate). REIHEN.md enthält die Gliederung geplanter Teile, also Spoiler: In Antworten, CHANGELOG und Commit-Nachrichten nichts vom Inhalt erzählen, auch keine Titel ungelesener Teile, nur Teilnummern.
 - src/data/texte.js: Lesetexte; kultur.js, geo.js: Land & Leute; terms.js: Fachbegriffe; fundstueck.js: Feste, falsche Freunde.
-- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js, tools/gleichwertig.js, tools/wortbedeutung.js, tools/reihe.js.
+- tests/unit (App in Node über tests/helpers/load.js), tests/e2e (helpers.js: freshDB, richDB, seed, answerWrong, stored); tools/sicht.js, tools/einspielen.sh, tools/kombinationen.js, tools/verbformen.js, tools/gleichwertig.js, tools/vorab.js (Vorab-Prüfung: Reihenfolge aus dem Backup, Wertung, Eintrag), tools/wortbedeutung.js, tools/reihe.js.
 
 ## Festgelegte Entscheidungen
 - Ein Tagwerk am Tag ist die Einheit, in einer Sprache, gewählt nach Bedarf. Die andere Sprache steht auf „Heute“ mit Stand und „Tagwerk starten“. Die Serie zählt je Tag, Tagwerke werden je Sprache gezählt.

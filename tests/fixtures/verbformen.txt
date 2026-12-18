@@ -165,6 +165,7 @@ sv hugga (unregelmäßig): hugger, högg, huggit; huggen, hugget, huggna; huggs,
 sv hylla (Gruppe 1): hyllar, hyllade, hyllat; hyllad, hyllat, hyllade; hyllas, hyllades
 sv hyra (Gruppe 2): hyr, hyrde, hyrt; hyrd, hyrt, hyrda; hyrs, hyrdes
 sv hålla (unregelmäßig): håller, höll, hållit; hållen, hållet, hållna; hålls, hölls
+sv hälla (Gruppe 2): häller, hällde, hällt; hälld, hällt, hällda; hälls, hälldes
 sv hälsa (Gruppe 1): hälsar, hälsade, hälsat; hälsad, hälsat, hälsade; hälsas, hälsades
 sv hämnas (unregelmäßig): hämnas, hämnades, hämnats
 sv hämta (Gruppe 1): hämtar, hämtade, hämtat; hämtad, hämtat, hämtade; hämtas, hämtades

@@ -421,3 +421,21 @@ test('hade statt har und umgekehrt: Zeitform beim Namen, mit dem Supinum der Lö
   // Anderes Wort anders: kein Satz zur Zeitform
   assert.equal(answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var har ingen sett något').refl, null);
 });
+// CI vom 18.12. (Firefox, Kurze Runde): „zzz qqq“ zu „gamla böcker“ galt in „Adjektiv und Nomen“ als „fast richtig“, weil beide Wörter
+// anders waren und das wie ein anderes Wort bei richtiger Grammatik aussah. Seit 24.163.1 nur mit Wörtern des Wörterbuchs oder der
+// richtigen Endung (snygga für fina).
+test('Grammatik-Übungen: Unsinn ist falsch, ein anderes Wort mit richtiger Endung fast richtig', () => {
+  const judge = (gen, lang, data, input) => run(`(() => { DB = freshDB(); const ex = { type:'gen', gen:'${gen}', data:${JSON.stringify(data)} };
+    S.run = { kind:'quick', lang:'${lang}', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; prepCur(); S.run.cur.input = ${JSON.stringify(input)};
+    check(); if (S.run.cur.state !== 'done') check(); return S.run.cur.result; })()`);
+  const np = { prompt:'alte Bücher', answers:['gamla böcker'], note:'Plural unbestimmt: Adjektiv auf -a, Substantiv im Plural (böcker).', label:'Übersetze ins Schwedische' };
+  assert.equal(judge('np', 'sv', np, 'zzz qqq'), 'bad');
+  assert.equal(judge('np', 'sv', np, 'gamla böcker'), 'ok');
+  const fina = { prompt:'schöne Städte', answers:['fina städer', 'vackra städer'], note:'', label:'Übersetze ins Schwedische' };
+  assert.equal(judge('np', 'sv', fina, 'snygga städer'), 'near');
+  assert.equal(judge('np', 'sv', fina, 'zza qqq'), 'bad');
+  for (const g of ['np', 'det_es']) for (let k = 0; k < 60; k++) {
+    const d = run(`GENS['${g}'].make()`);
+    assert.equal(judge(g, g === 'np' ? 'sv' : 'es', d, 'zzz qqq'), 'bad', JSON.stringify(d));
+  }
+});

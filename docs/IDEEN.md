@@ -31,6 +31,15 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 7. **Behalten vor dem Protokoll (C+, später):** Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig).
 8. **Offen aus der Durchsicht vom 28.11.** (Gründe in [BEFUNDE.md](BEFUNDE.md#durchsicht-vom-2811)): Eigennamen an einer Stelle (B−); Tagwerk-Ende kürzen (B−); LanguageTool beim Übersetzen (B−, deine Entscheidung); Vorgaben für alle Speicherfelder in `freshDB` (C+); Zeilenformat der Satzbank (C+); lange Vorlagenzeilen in `part_views.js` (C+). Benannte Verwechslungen im Schwedischen stehen unten als Idee 4.
 
+9. **Neue Übungen, beauftragt am 19.12.** („wie von dir bewertet, Richtung mehr und besserer Content“; Zahlen und Begründung in [BEFUNDE.md](BEFUNDE.md)). Erledigt: Umbauen ohne Selbstverrat und Genus überall (24.165.0), Zeitstrahl (24.166.0), Feinschliff daran (24.167.0), „werden“ (24.168.0). Als Nächstes in dieser Reihenfolge, jeweils mit Bewertung unter „Inhalte und Niveau“:
+    1. Umbauen: Verneinen mit ingen oder inte … någon (B+).
+    2. Umbauen: Imperativ mit Pronomen, Dímelo → No me lo digas (B+).
+    3. Umbauen: si-Satz wirklich → unwirklich (A−, steht schon länger da, passt in dieselbe Runde wie 2).
+    4. Fehler im Absatz (B).
+    5. Zeitstrahl, weitere Bilder (B).
+    6. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
+   Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md) und visuelles Flair (Entwürfe unter „Charakter und Ton“, Punkt 7a, Entscheidung offen).
+
 ### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 9 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88 und 24.124)
 
 Befund vom 19.11. (`tools/vielfalt.js`, Häufigkeitslisten): Die Satzbank übt Grammatik mit schmalem Alltagswortschatz (590 Grundformen im Schwedischen, am häufigsten gå, komma, morgon). B2-Sätze hatten im Schnitt 7,8 Wörter, und je Thema reichten 12 bis 16 B2-Sätze bei „Fortgeschritten“ für gut eine Woche als Schwerpunkt. Darum je Thema neue B2-Sätze, länger und mit Wörtern, die der Satzbank fehlen.
@@ -83,6 +92,15 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
 5. **Woher der Name kommt (C+).** Einmal, beim ersten Start oder unten in den Einstellungen: Ein Tagwerk war das Stück Land, das ein Bauer an einem Tag pflügen konnte, in Bayern gut ein Drittel Hektar.
 6. **Jahrestag im Gruß (C+).** Am Jahrestag des ersten Übungstags „Ett år i dag!“ / „¡Un año ya!“, zum ersten Mal am 15.11.2027.
 7. **Seltene Zustände mit etwas Haltung (C+).** Nur wo sie selten sind, sonst nutzt sich der Witz ab: „Alle Sätze sind eingeführt.“ mit Anerkennung und dem Weg zum Nachschub, die erste fehlerfreie Runde eines Themas, das erste Tagwerk in der zweiten Sprache.
+7a. **Visuelles Flair (Entwürfe vom 19.12., als Bilder gezeigt, Entscheidung offen).** Wunsch: die Oberfläche weniger nüchtern und kalt, abwechslungsreich und poliert, nicht aufdringlich oder kitschig. Gezeigt auf „Heute“ (Schwedisch hell, Spanisch dunkel), in der Aufgabe und als Zeitraffer. Alles nur Dekor hinter dem Inhalt (`::before`/`::after`, `pointer-events:none`), Bewegung nur ohne `prefers-reduced-motion`, Farben aus `--accent`.
+   - **Korn und Glas (B+):** feines Papierkorn über der ganzen Seite (SVG-`feTurbulence`, Deckkraft um 0,1), Leiste unten aus Milchglas (`backdrop-filter`), Tageskarte mit heller Innenkante und farbigem Schatten. Ohne Bewegung, wirkt überall, auch in der Aufgabe. Auf schwachen Handys das Korn ohne `mix-blend-mode` prüfen.
+   - **Höhenlinien (B+):** Linien wie auf einer Wanderkarte in der Ecke der Tageskarte, drehen sich in 40 s kaum merklich. Passt zum Namen (ein Tagwerk ist ein Stück Land); aus dem Datum erzeugt, wäre jeden Tag ein anderes Gelände zu sehen.
+   - **Wort des Tages (B):** ein Wort groß und blass im Hintergrund der Tageskarte, kursiv in der Serifenschrift. Damit es nichts verrät, aus den gestern geübten Sätzen; antippen zeigt die Bedeutung.
+   - **Glut (B):** Licht steigt mit dem Fortschritt des Tagwerks am unteren Rand der Tageskarte; in der Aufgabe schimmert der laufende Abschnitt des Fortschritts. Hat Bedeutung, ist aber vor dem ersten Tagwerk unsichtbar.
+   - **Nordlicht (B−):** weichgezeichnete Farbwolken hinter Gruß und Tageskarte, ziehen in 26 s hin und her, Tageskarte aus Milchglas; Schwedisch Blau, Türkis, Violett, Spanisch Bernstein, Koralle, Rosa. Am meisten Wirkung, aber nah am üblichen Look von Startseiten, und eine große weichgezeichnete Fläche in Bewegung kostet Akku. In der Aufgabe nur ein schmaler Streifen oben.
+   - **Moiré (B−):** zwei Ringraster in der Ecke, eines wandert, die Überlagerung bildet Wellen. Reizvoll, aber unruhig; kann beim Scrollen flimmern.
+   - **Halbton (C+):** Punktraster, das aus der Ecke ausläuft, ohne Bewegung. Ruhig, aber schwach.
+   - **Tageszeit (C):** Tönung der Tageskarte morgens pfirsich, abends violett. Widerspricht Punkt 8 (Farben tragen Bedeutung); nur der Vollständigkeit halber gezeigt.
 8. **Bewusst nicht (D):** Sprüche nach jeder richtigen Antwort, Farbstimmung nach Tageszeit (Farben tragen Bedeutung: Sprache, Fehler), Maskottchen, Konfettiregen, Schneefall über der Seite.
 
 ### Inhalte und Niveau

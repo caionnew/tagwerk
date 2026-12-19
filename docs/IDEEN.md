@@ -41,6 +41,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
    Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
 10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
 11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
+12. **Sprachwechsel als kleine Reise (B−, aus den Ideen vom 19.12.):** Beim Tippen auf SV/ES blenden Karte und Liste kurz über (wie beim Wischen), statt hart zu springen; der Himmel gleitet schon. Nur, wenn es das Tippen nicht träge macht.
 
 ### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 9 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88 und 24.124)
 

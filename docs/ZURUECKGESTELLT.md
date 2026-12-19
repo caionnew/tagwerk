@@ -4,6 +4,13 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Leiste unten, Sprache und Wischen, verworfene Ideen (gezeigt am 19.12.; umgesetzt in 24.172.0: Wischen der ganzen Ansicht zwischen den Sprachen, Wahl „Alle · SV · ES“ im Fortschritt, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel):**
+  - **Wischen nur auf der Tageskarte (B−):** Dein Einwand: Es geht ums Erreichen mit dem Daumen, nicht um die Karte. Jetzt wischt die ganze Ansicht.
+  - **Sprache unten in der Leiste (B−):** gut erreichbar, mischt aber Wege und Wahl; „Alle“ für den Fortschritt passte schlecht. Das Wischen löst die Erreichbarkeit.
+  - **Leiste aus Milchglas (C+):** Im Dunkeln fast kein Unterschied.
+  - **Leiste beim Scrollen ausblenden (C), nur Symbole ohne Text (C):** unruhig und wenig Gewinn.
+  - **Zwischen den Reitern wischen (C):** Die waagrechte Geste hat eine Bedeutung, die Sprache.
+  - **Scrollstelle je Reiter merken (C+), Punkt am Schalter bei pausiertem Tagwerk der anderen Sprache (C+), lange drücken auf „Heute“ startet das Tagwerk (C).**
 - **„Heute“ neu, verworfene Entwürfe (zwei Runden am 19.12., dein Urteil; umgesetzt in 24.171.0: Kopf in einer Zeile ohne Datum, Woche oben rechts auf der Karte, drei Zahlen in den Farben der Leiste, Leiste sortiert in allen Zuständen, danach richtig/fast richtig/falsch mit Beschriftung, Angebote unter der Karte):**
   - **Leiste allein, mit Legende (B):** Die Legende brauchte zwei Zeilen, bei 40 Aufgaben werden die Felder winzig. Die drei Zahlen über der Leiste sind ihre Legende.
   - **Leiste in der echten Reihenfolge der Runde:** verrät vorher, was kommt, und sagt sonst nichts (dein Einwand). Die Leiste zeigt Anteile.

@@ -38,12 +38,41 @@ function tabs(){
   if (focus) return;
   let active = S.view;
   if (S.view === 'runDone') active = S.run && S.run.kind === 'daily' ? 'home' : 'extra';
-  nav.innerHTML = [['home','Heute'], ['extra','Üben'], ['progress','Fortschritt']].map(([v, l]) => `<button type="button" data-a="tab" data-v="${v}"${active === v ? ' aria-current="page"' : ''}>${ICONS[v]}<span>${l}</span></button>`).join('');
+  const ring = tagRing();
+  const ringSvg = ring ? `<svg class="tring${ring.f >= 1 ? ' full' : ''}" viewBox="0 0 32 32" aria-hidden="true"><circle class="tr-bg" cx="16" cy="16" r="14"/><circle class="tr-fg" cx="16" cy="16" r="14" stroke-dasharray="${(2 * Math.PI * 14 * ring.f).toFixed(1)} 99" transform="rotate(-90 16 16)"/>${ring.f >= 1 ? '<circle class="tr-ok" cx="27" cy="5" r="5"/><path class="tr-ck" d="M24.7 5.1l1.6 1.6 2.9-3.1"/>' : ''}</svg>` : '';
+  const say = v => (v === 'home' && ring ? ` aria-label="Heute, Tagwerk ${ring.f >= 1 ? 'erledigt' : `zu ${pct(ring.f)} erledigt`}"` : '');
+  nav.innerHTML = `<span class="tabind" aria-hidden="true"></span>` + [['home','Heute'], ['extra','Üben'], ['progress','Fortschritt']].map(([v, l]) => `<button type="button" data-a="tab" data-v="${v}"${active === v ? ' aria-current="page"' : ''}${say(v)}>${v === 'home' ? ringSvg : ''}${ICONS[v]}<span>${l}</span></button>`).join('');
+  tabIndicator(nav);
+}
+// Markierung des Reiters gleitet zum neuen (seit 24.172.0; vorher Fläche am Knopf, die beim Wechsel sprang): eigene Fläche hinter
+// den Knöpfen, beim Neuzeichnen von der letzten Stelle aus (TABIND). Ohne Bewegung (reduzierte Bewegung) springt sie.
+let TABIND = null;
+function tabIndicator(nav){
+  const ind = nav.querySelector('.tabind'), cur = nav.querySelector('[aria-current]');
+  if (!ind || !cur || !nav.getBoundingClientRect().width) { if (ind) ind.hidden = true; TABIND = null; return; }
+  const nb = nav.getBoundingClientRect(), cb = cur.getBoundingClientRect(), x = cb.left - nb.left, w = cb.width, prev = TABIND;
+  TABIND = { x, w };
+  if (prev && (prev.x !== x || prev.w !== w) && !calmMotion()) {
+    ind.style.transition = 'none'; ind.style.transform = `translateX(${prev.x}px)`; ind.style.width = `${prev.w}px`;
+    void ind.offsetWidth; ind.style.transition = '';
+  }
+  ind.style.transform = `translateX(${x}px)`; ind.style.width = `${w}px`;
+}
+// Ring um „Heute“ in der Leiste unten (seit 24.172.0): wie weit das Tagwerk des Tages ist (erste Versuche), sobald es begonnen hat,
+// voll mit Haken, wenn es erledigt ist. Vorher nichts, damit er nicht drängelt.
+function tagRing(){
+  if (DB.done[today()]) return { f:1 };
+  const od = openDaily(); if (!od || !od.queue || !od.queue.length) return null;
+  const first = od.queue.filter(ex => !ex.requeue).length, done = od.queue.slice(0, od.idx).filter(ex => !ex.requeue).length;
+  return first ? { f:Math.min(0.99, done / first) } : null;
 }
 const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
 const gearBtn = () => `<button type="button" class="iconbtn" data-a="settings" aria-label="Einstellungen">${GEAR}</button>`;
 // Werkzeuge oben rechts (Sprache, Einstellungen); links der Titel des Reiters, auf „Heute“ der Gruß
-const toolsHtml = () => `<div class="tools">${langSeg()}${gearBtn()}</div>`;
+const toolsHtml = (seg = langSeg()) => `<div class="tools">${seg}${gearBtn()}</div>`;
+// Fortschritt (seit 24.172.0): derselbe Schalter oben rechts mit „Alle“ für den Überblick, statt der Reiterleiste darunter.
+// SV und ES setzen wie bisher auch die Sprache der App (ptab), „Alle“ nur die Ansicht.
+const progSeg = tab => `<div class="langseg" role="radiogroup" aria-label="Ansicht">${[['all', 'Alle', 'Überblick, beide Sprachen'], ['sv', 'SV', LANG.sv.name], ['es', 'ES', LANG.es.name]].map(([k, l, say]) => `<button type="button" role="radio" aria-checked="${tab === k}" data-a="ptab" data-t="${k}"${k === 'sv' || k === 'es' ? ` lang="${k}"` : ''} aria-label="${say}">${l}</button>`).join('')}</div>`;
 // Woche oben rechts auf der Tageskarte (seit 24.171.0, vorher im Kopf neben dem Gruß): Der heutige Punkt füllt sich mit dem
 // Tagwerk, die Serie zählt Tagwerke. Dieselbe Kodierung wie die Übungstage (gefüllt = Tagwerk, Farbe = Sprache, beide geteilt;
 // Rand = nur geübt; gestrichelt = Pausetag, die Serie hält). Quadrate und Serie führen zum Kalender; vorgelesen wird nur das erste.

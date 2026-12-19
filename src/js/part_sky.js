@@ -153,12 +153,23 @@ function skyZone(){
   const r = z.getBoundingClientRect();
   s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', mode === 'home' ? `${Math.round(r.bottom + y)}px` : far);
 }
+// Farbe am oberen Rand des Himmels für die Statusleiste (seit 24.172.0): der Grund mit der Mischung der beiden oberen Wolken zu 47 %,
+// abgelesen an Bildschirmfotos zu sechs Tageszeiten (Polarlicht macht den Rand in Wirklichkeit etwas heller). Ohne Himmel leer.
+function skyTopColor(){
+  const root = document.documentElement, a = root.style.getPropertyValue('--sk1'), b = root.style.getPropertyValue('--sk2');
+  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+  if (!a || !b || !/^#[0-9a-f]{6}$/i.test(bg)) return '';
+  const p = v => (v.match(/[\d.]+/g) || []).slice(0, 3).map(Number), x = p(a), y = p(b), g = hexRgb(bg);
+  if (x.length < 3 || y.length < 3) return '';
+  return '#' + g.map((v, i) => Math.round(v + 0.47 * ((x[i] + y[i]) / 2 - v)).toString(16).padStart(2, '0')).join('');
+}
 function skyRender(tick){
   const lang = document.body.dataset.lang || S.lang, now = Date.now(), st = skyState(now, lang, today()), el = skyLayer();
   const bg = hexRgb((getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#F3F5F4').padEnd(7, '0'));
   const root = document.documentElement;
   root.dataset.sky = lum(bg) < 0.2 ? 'dark' : 'light';
   st.c.forEach((c, i) => root.style.setProperty(`--sk${i + 1}`, skyTint(c, bg)));
+  syncThemeColor();
   el.dataset.mode = S.view === 'home' ? 'home' : FOCUS_VIEWS.includes(S.view) ? 'strip' : 'tab';
   el.style.setProperty('--au', st.aurora.toFixed(2)); el.style.setProperty('--fog', st.fog);
   SKY.st = st;

@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.172.0
+**Zwischen den Sprachen wischen, Fortschritt mit der Sprachwahl oben rechts, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel.** Nach den Entwürfen vom 19.12. mit deiner Wahl; das Wischen auf deinen Wunsch für die ganze Ansicht, damit du nicht oben den kleinen Schalter treffen musst.
+- **Wischen:** Auf Heute, Üben und Fortschritt folgt die ganze Ansicht dem Finger zur Seite. Ab einem Viertel der Breite oder mit schnellem Wischen kommt die nächste Sprache von der anderen Seite herein, in beide Richtungen; der Himmel gleitet dabei nach Stockholm oder Madrid. Ein Schild am Rand sagt beim Ziehen, wohin es geht („Español“), und wird größer, sobald Loslassen wechselt. Im Fortschritt geht es der Reihe nach durch Alle, SV und ES. Nicht ausgelöst wird es vom Rand aus (dort ist die Zurück-Geste), auf Diagrammen, über die man mit dem Finger fährt, auf waagrecht scrollenden Streifen (Kalender, Behalten), in Eingabefeldern und Blättern, und auch nicht, solange die Bewegung eher senkrecht ist. Mit reduzierter Bewegung wechselt die Sprache ohne Gleiten.
+- **Fortschritt:** Oben rechts steht dieselbe Wahl wie auf Heute und Üben, mit „Alle“ für den Überblick („Alle“ neutral gefärbt). Die Reiterleiste darunter ist weg, der Kopf ist auf allen drei Reitern gleich.
+- **Leiste unten:** Ein Ring um „Heute“ zeigt, wie weit das Tagwerk ist, sobald es begonnen hat; ist es erledigt, ist er voll und hat einen Haken. Vorgelesen wird „Heute, Tagwerk zu 40 % erledigt“. Die Markierung des Reiters gleitet in 0,2 s zum neuen, statt zu springen.
+- **Statusleiste:** Die App gibt dem Handy die Farbe vom oberen Rand des Himmels statt ihrer Grundfarbe (`theme-color`). Ob Firefox sie in der installierten App unterwegs übernimmt, zeigt erst dein Handy.
+
 ## 24.171.0
 **„Heute“ neu: Kopf in einer Zeile, Woche auf der Tageskarte, drei Zahlen mit Leiste, Ergebnis nach dem Tagwerk; Mond als Kugel mit Sternen.** Nach zwei Runden Entwürfen vom 19.12. mit deiner Wahl. Leitgedanke: Die Karte ist das Tagwerk von heute.
 - **Kopf:** Gruß, SV/ES und Zahnrad stehen in einer Zeile. Das Datum (in der Zielsprache) fällt weg, die Woche wandert auf die Karte. Üben hat dieselben Werkzeuge rechts, links steht „Üben“ wie „Fortschritt“ im Fortschritt.

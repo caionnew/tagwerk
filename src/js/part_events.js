@@ -48,6 +48,77 @@ function flyFrom(from, sel){
 }
 function goView(v){ S.view = v; render(); window.scrollTo(0, 0); }
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-c]')) e.preventDefault(); });
+// Sprache wählen (Schalter oben, Wischen): gilt als Wahl für heute; Fortschritt: Ansicht Alle, SV oder ES, SV und ES setzen die Sprache
+function setLang(l){ S.lang = l; DB.settings.lang = S.lang; DB.dayLang = { d:today(), l:S.lang, manual:true }; S.notice = null; save(); render(); }
+function setPtab(t){ S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; S.fcDay = null; S.rtWeek = null; S.rtScroll = null; render(); }
+// Wischen zwischen den Sprachen (seit 24.172.0; Wunsch vom 19.12.: nicht immer den kleinen Schalter oben treffen müssen). Auf Heute,
+// Üben und Fortschritt folgt die ganze Ansicht dem Finger zur Seite; ab einem Viertel der Breite oder schnell gewischt kommt die
+// nächste Sprache (Fortschritt: Alle, SV, ES), in beide Richtungen, am Ende wieder von vorn. Ein Schild am Rand sagt, wohin es geht.
+// Nicht vom Rand aus (Zurück-Geste des Systems), nicht auf Eingabefeldern, Blättern und der Leiste unten, nicht auf Diagrammen, die
+// selbst waagrecht reagieren (touch-action), und Streifen, die waagrecht scrollen; erst, wenn die Bewegung klar waagrecht ist.
+const SWIPE_VIEWS = ['home', 'extra', 'progress'];
+let swipe = null;
+const swipeOrder = () => (S.view === 'progress' ? ['all', 'sv', 'es'] : ['sv', 'es']);
+const swipeNext = dir => { const o = swipeOrder(), i = Math.max(0, o.indexOf(S.view === 'progress' ? S.ptab || 'all' : S.lang)); return o[(i + dir + o.length) % o.length]; };
+function swipeFree(t){
+  for (let el = t; el && el.nodeType === 1 && el !== document.body; el = el.parentElement) {
+    if (el.matches('input, textarea, select, [contenteditable], .pop, .popov, #tabs')) return false;
+    const cs = getComputedStyle(el);
+    if (/pan-y|none/.test(cs.touchAction) || (/auto|scroll/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1)) return false;
+  }
+  return true;
+}
+function swipeHint(to, side){
+  let h = $('.swipehint');
+  if (!h) { h = document.createElement('div'); h.setAttribute('aria-hidden', 'true'); document.body.append(h); }
+  if (h.dataset.l !== to || !h.classList.contains(side)) { h.className = `swipehint ${side}`; h.dataset.l = to; h.innerHTML = `<i></i>${to === 'all' ? 'Alle' : LANG[to].name}`; }
+  return h;
+}
+document.addEventListener('touchstart', e => {
+  swipe = null;
+  if (!SWIPE_VIEWS.includes(S.view) || S.pop || e.touches.length !== 1) return;
+  const t = e.touches[0], w = window.innerWidth;
+  if (t.clientX < 24 || t.clientX > w - 24 || !swipeFree(e.target)) return;
+  swipe = { x0:t.clientX, y0:t.clientY, t0:e.timeStamp, dx:0, on:false, w };
+}, { passive:true });
+document.addEventListener('touchmove', e => {
+  const s = swipe;
+  if (!s || e.touches.length !== 1) return;
+  const t = e.touches[0], dx = t.clientX - s.x0, dy = t.clientY - s.y0;
+  if (!s.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { swipe = null; return; }
+    if (Math.abs(dx) < 14 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    s.on = true; s.app = $('#app'); s.app.style.transition = 'none';
+  }
+  e.preventDefault();
+  s.dx = dx; s.to = swipeNext(dx < 0 ? 1 : -1);
+  const p = Math.min(1, Math.abs(dx) / (s.w * 0.25));
+  s.app.style.transform = `translateX(${dx}px)`; s.app.style.opacity = String(1 - Math.min(0.4, Math.abs(dx) / s.w * 0.6));
+  const h = swipeHint(s.to, dx < 0 ? 'r' : 'l'); h.style.opacity = String(p); h.classList.toggle('go', p >= 1);
+}, { passive:false });
+document.addEventListener('touchend', e => swipeEnd(e.timeStamp));
+document.addEventListener('touchcancel', () => swipeEnd(0, true));
+function swipeEnd(ts, cancel){
+  const s = swipe; swipe = null;
+  if (!s || !s.on) return;
+  const h = $('.swipehint'); if (h) h.remove();
+  const app = s.app, calm = calmMotion(), fast = Math.abs(s.dx) > 40 && Math.abs(s.dx) / Math.max(1, ts - s.t0) > 0.5;
+  if (cancel || !(Math.abs(s.dx) > s.w * 0.25 || fast)) {
+    app.style.transition = calm ? 'none' : 'transform .2s var(--ease), opacity .2s var(--ease)'; app.style.transform = ''; app.style.opacity = '';
+    return;
+  }
+  const sign = s.dx < 0 ? -1 : 1, go = () => (S.view === 'progress' ? setPtab(s.to) : setLang(s.to));
+  if (calm) { app.style.transition = 'none'; app.style.transform = ''; app.style.opacity = ''; go(); return; }
+  // Hinaus in Wischrichtung, die neue Sprache kommt von der anderen Seite herein
+  app.style.transition = 'transform .14s ease-in, opacity .14s ease-in'; app.style.transform = `translateX(${sign * s.w * 0.5}px)`; app.style.opacity = '0';
+  setTimeout(() => {
+    go();
+    app.style.transition = 'none'; app.style.transform = `translateX(${-sign * s.w * 0.3}px)`; app.style.opacity = '0';
+    void app.offsetWidth;
+    app.style.transition = 'transform .22s var(--ease), opacity .22s var(--ease)'; app.style.transform = ''; app.style.opacity = '';
+    setTimeout(() => { if (!swipe) app.style.transition = ''; }, 260);
+  }, 140);
+}
 // Fenster nach unten wegziehen (seit 24.91.0): Steht sein Inhalt ganz oben, folgt das Fenster dem Finger nach unten; ab 80 px oder
 // bei schnellem Wischen schließt es, sonst federt es zurück. Solange es folgt, verhindert preventDefault, dass der Browser die Seite
 // durch Herunterziehen neu lädt; overscroll-behavior (style.css) hält das Scrollen im Fenster.
@@ -93,7 +164,7 @@ const ACTIONS = {
     if (r && r.finished) S.run = null;
     goView(b.dataset.v);
   },
-  'lang'(b, e, r, a){ S.lang = b.dataset.l; DB.settings.lang = S.lang; DB.dayLang = { d:today(), l:S.lang, manual:true }; S.notice = null; save(); render(); },
+  'lang'(b, e, r, a){ setLang(b.dataset.l); },
   'langmode'(b, e, r, a){ DB.settings.langMode = b.dataset.v === 'last' ? 'last' : 'auto'; save(); render(); },
   'daily'(b, e, r, a){ const d = openDaily(); if (d && d.lang === S.lang) { resumeDaily(); render(); window.scrollTo(0, 0); } else startRun('daily'); },
   'quick'(b, e, r, a){ startRun('quick'); },
@@ -325,9 +396,7 @@ const ACTIONS = {
   'genuspick'(b, e, r, a){ choose(b.dataset.v); },
   'tplay'(b, e, r, a){ const ex = r && r.queue[r.idx]; if (ex && ex.data) speak(ex.data.say, r.lang, Number(b.dataset.rate)); },
   'tquiet'(b, e, r, a){ if (r) { goQuiet(r); S.focus = true; render(); } },
-  'ptab'(b, e, r, a){
-    const t = b.dataset.t; S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; S.fcDay = null; S.rtWeek = null; S.rtScroll = null; render(); window.scrollTo(0, 0);
-  },
+  'ptab'(b, e, r, a){ setPtab(b.dataset.t); window.scrollTo(0, 0); },
   'term'(b, e, r, a){ S.pop = { type:'term', k:b.dataset.k, lang:(S.view === 'run' && S.run && S.run.lang) || S.lang }; renderPopup(); },
   'topic'(b, e, r, a){ openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); },
   'toptab'(b, e, r, a){ if (S.pop && S.pop.type === 'topic') { S.pop.enter = b.dataset.t === 'num' && S.pop.tab !== 'num'; S.pop.tab = b.dataset.t; renderPopup(); } },
@@ -586,10 +655,11 @@ window.addEventListener('popstate', () => {
 ['online', 'offline'].forEach(ev => window.addEventListener(ev, () => { if (['extra', 'texts'].includes(S.view)) render(); }));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S.shadow) { shRecStop(); shStopPlay(); } if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); } });
 // Hell/Dunkel: Statusleiste in der Farbe der App und neu zeichnen, wenn das System umschaltet (auch mitten in einer Übung)
+// Seit 24.172.0 die Farbe am oberen Rand des Himmels (skyTopColor), damit die Statusleiste des Handys in ihn übergeht
 function syncThemeColor(){
   try {
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.setAttribute('content', bg); });
+    const c = skyTopColor() || getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (c) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); if (m.getAttribute('content') !== c) m.setAttribute('content', c); });
   } catch (e) {}
 }
 try {

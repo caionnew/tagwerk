@@ -84,8 +84,9 @@ function fullDB(){
 }
 // Die App ergänzt beim Anzeigen eigene Merker (Sprache des Tages, Schwerpunkt der Woche, Tagesstand) und speichert verzögert.
 // Deshalb ohne Zeitabhängigkeit: Nichts aus dem Ausgangsstand fehlt; das Backup gleicht dem gespeicherten Stand (der Export
-// speichert vorher), bis auf das danach gesetzte Datum des letzten Backups.
-const noStamp = d => { const x = Object.assign({}, d); delete x.lastBackup; return x; };
+// speichert vorher), bis auf das danach gesetzte Datum des letzten Backups und die Marke rjv: Die setzt die Prüfung gespeicherter
+// Antworten 0,8 s nach dem Start; kam der Export davor, fehlte sie im Backup (unter Last ab und zu, zuletzt am 19.12.).
+const noStamp = d => { const x = Object.assign({}, d); delete x.lastBackup; delete x.rjv; return x; };
 test('Backup: der ganze Stand kommt zurück, auch alles, was in späteren Versionen dazukam', async ({ page, browser }) => {
   const start = fullDB();
   await seed(page, start);

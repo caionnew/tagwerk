@@ -53,11 +53,26 @@ body.has-actions .wrap{ display:flex; flex-direction:column; min-height:calc(100
 .langseg{ display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); padding:3px; }
 .langseg button{ border:0; background:none; padding:7px 12px; border-radius:var(--r-pill); font-weight:var(--fw-semibold); font-size:var(--fs-4); letter-spacing:.04em; color:var(--muted); }
 .langseg button[aria-checked="true"]{ background:var(--accent); color:var(--on-accent); }
+/* „Alle“ im Fortschritt: beide Sprachen, darum neutral statt in der Farbe einer Sprache */
+.langseg button[data-t="all"][aria-checked="true"]{ background:var(--ink); color:var(--bg); }
+/* Wischen zwischen den Sprachen: Schild am Rand, wohin es geht; ab dem Punkt, an dem Loslassen wechselt, etwas größer */
+.swipehint{ position:fixed; top:44%; z-index:20; display:flex; align-items:center; gap:8px; padding:9px 14px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line); color:var(--ink); font-size:var(--fs-5); font-weight:var(--fw-semibold); box-shadow:0 6px 20px rgba(0,0,0,.18); pointer-events:none; opacity:0; transition:transform var(--dur-1) var(--ease); }
+.swipehint.r{ right:14px; } .swipehint.l{ left:14px; }
+.swipehint.go{ transform:scale(1.08); }
+.swipehint i{ width:10px; height:10px; border-radius:var(--r-mark); background:var(--sv); }
+.swipehint[data-l="es"] i{ background:var(--es); }
+.swipehint[data-l="all"] i{ background:linear-gradient(135deg, var(--sv) 50%, var(--es) 50%); }
 .streak{ font-size:var(--fs-4); color:var(--muted); }
 .bottomnav{ position:fixed; left:0; right:0; bottom:0; z-index:10; display:flex; justify-content:center; gap:4px; background:var(--surface); border-top:1px solid var(--line); padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px)); }
 .bottomnav[hidden]{ display:none; }
 .bottomnav button{ flex:1; max-width:190px; border:0; background:none; padding:11px 4px; border-radius:var(--r-s); font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--muted); }
-.bottomnav button[aria-current="page"]{ background:var(--accent-soft); color:var(--accent-ink); }
+.bottomnav button[aria-current="page"]{ color:var(--accent-ink); }
+/* Markierung des Reiters (seit 24.172.0 eigene Fläche, gleitet beim Wechsel; tabIndicator) */
+.tabind{ position:absolute; left:0; top:6px; bottom:calc(6px + env(safe-area-inset-bottom,0px)); border-radius:var(--r-s); background:var(--accent-soft); pointer-events:none; transition:transform var(--dur-2) var(--ease), width var(--dur-2) var(--ease); }
+/* Ring um „Heute“: wie weit das Tagwerk ist, voll mit Haken, wenn erledigt (tagRing); um das Symbol (oben 7 px, 21 px groß) */
+.tring{ position:absolute; top:1.5px; left:50%; width:32px; height:32px; margin-left:-16px; fill:none; pointer-events:none; }
+.tr-bg{ stroke:var(--line); stroke-width:2; } .tr-fg{ stroke:var(--accent); stroke-width:2.2; stroke-linecap:round; }
+.tr-ok{ fill:var(--accent); } .tr-ck{ stroke:var(--on-accent); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .backbar{ display:flex; align-items:center; gap:12px; margin:6px 0 18px; }
 .vt{ font-size:var(--fs-9); font-weight:var(--fw-bold); margin:0 0 0 4px; }
 .x{ flex:none; min-width:40px; height:40px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:var(--fs-10); line-height:1; padding:0 12px; }
@@ -546,7 +561,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .row.has-ico{ gap:14px; }
 .rico{ flex:none; width:38px; height:38px; border-radius:var(--r-s); display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-ink); }
 .row[disabled] .rico{ background:var(--line); color:var(--muted); }
-#tabs button{ display:flex; flex-direction:column; align-items:center; gap:2px; font-size:var(--fs-3); padding-top:7px; padding-bottom:7px; }
+#tabs button{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:var(--fs-3); padding-top:7px; padding-bottom:7px; }
 #tabs .ico{ width:21px; height:21px; }
 /* Begrüßung */
 .hello-g{ margin:0; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); white-space:nowrap; }
@@ -800,9 +815,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .spot.enter, .genus.enter{ animation:fadeIn var(--dur-2) var(--ease); }
 
 /* Fortschritt: Reiter und Sprachübersicht */
-.ptabs{ display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-m); padding:4px; margin:0 0 16px; }
-.ptabs button{ border:0; background:none; border-radius:var(--r-s); padding:9px 0; font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--muted); }
-.ptabs button[aria-selected="true"]{ background:var(--accent-soft); color:var(--accent-ink); }
 .langsums{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .langsums.one{ grid-template-columns:1fr; }
 /* Antippbar wie eine Zeile: Pfeil oben rechts (seit 24.111.0) */

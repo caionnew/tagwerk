@@ -98,7 +98,7 @@ for (const lang of ['sv', 'es']) test(`Kopf von „Heute“ (${lang}): Gruß und
   expect(Math.abs(m.outlineRight - m.textRight)).toBeLessThan(1.5);
   await expect(page.locator('.wkc')).toHaveAttribute('aria-hidden', 'true');
   await page.click('.wkc');
-  await expect(page.locator('.ptabs')).toBeVisible();
+  await expect(page.locator('.topline [data-t=all]')).toBeVisible();
 });
 // 28.11. (24.109.0): Über und unter dem Zuruf am Rundenende gleich viel Luft, von der Unterlänge der Schrift (gemessen an „g“)
 // bis zur Versalhöhe der nächsten Zeile; vorher 2 und 10 px. Säulen der Vorschau gleich breit, auch unter „morgen“ (vorher breiter, weil die Beschriftung länger ist).
@@ -133,7 +133,7 @@ test('Wiederholungen und neue Sätze: alle 14 Säulen gleich breit', async ({ pa
   await seed(page, richDB('sv'));
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=progress]');
-  await page.click('.ptabs [role=tab]:has-text("Schwedisch")');
+  await page.click('.topline [data-a=ptab][data-t=sv]');
   await expect(page.locator('.fchart .mc.now')).toHaveCount(1);
   const w = await page.locator('.fchart .mcb').evaluateAll(els => els.map(e => e.getBoundingClientRect().width));
   expect(w).toHaveLength(14);

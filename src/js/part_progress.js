@@ -419,7 +419,8 @@ function viewProgress(){
   // „Deutlich darüber/darunter“ nur, wenn es mit 95 % Wahrscheinlichkeit stimmt: Beta(richtig + ½, falsch + ½) gegen die
   // geplanten 90 % (bis 24.72 schon ab 10 Wiederholungen; 10 von 10 sind mit dem Plan noch gut vereinbar)
   const pLow = ret != null ? ibeta(0.9, revOk30 + 0.5, rev30 - revOk30 + 0.5) : 0.5;
-  const tabs = `<div class="ptabs" role="tablist">${[['all', 'Überblick'], ['sv', 'Schwedisch'], ['es', 'Spanisch']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-a="ptab" data-t="${k}">${l}</button>`).join('')}</div>`;
+  // Kopf wie auf Heute und Üben: Titel links, rechts Ansicht (Alle, SV, ES) und Zahnrad (seit 24.172.0 statt Reiterleiste)
+  const head = `<div class="topline"><h1 class="vt">Fortschritt</h1>${toolsHtml(progSeg(tab))}</div>`;
   if (tab === 'all') {
     const tw = activeLangs().reduce((a, l) => a + tagwerkCount(l), 0);
     const summary = ['sv', 'es'].map(l => {
@@ -433,7 +434,7 @@ function viewProgress(){
       const when = ago != null ? (ago === 0 ? 'heute geübt' : ago === 1 ? 'gestern geübt' : `vor ${ago} Tagen geübt`) : '';
       return `<button type="button" class="langsum" data-a="ptab" data-t="${l}"><span class="ls-h">${LANG[l].deName}</span><span class="ls-n">${matureCount(l)}</span><span class="ls-l">gefestigte Sätze</span><span class="ls-s">${[gain || when, r30 >= 10 ? `Behalten ${pct(ok30 / r30)}` : `${n} Sätze geübt`].filter(Boolean).join('<br>')}</span></button>`;
     }).filter(Boolean).join('');
-    return `<div class="topline"><h1 class="vt">Fortschritt</h1>${gearBtn()}</div>${noticeHtml()}${tabs}
+    return `${head}${noticeHtml()}
   <section class="today">
     <p class="num">${plural(sd.current, 'Tag', 'Tage')} in Folge</p>
     <p class="breakdown">Längste Serie: ${plural(sd.longest, 'Tag', 'Tage')}.</p>
@@ -449,7 +450,7 @@ function viewProgress(){
   ${summary ? `<h2 class="grp">Sprachen</h2><div class="langsums${(summary.match(/class="langsum"/g) || []).length === 1 ? ' one' : ''}">${summary}</div>` : ''}
   ${wayHtml()}${yearsHtml()}`;
   }
-  return `<div class="topline"><h1 class="vt">Fortschritt</h1>${gearBtn()}</div>${noticeHtml()}${tabs}
+  return `${head}${noticeHtml()}
   <section class="today">
     <p class="eyebrow">${L.deName}</p>
     <p class="num">${mature} <button type="button" class="term" data-a="term" data-k="gefestigt">${mature === 1 ? 'gefestigter Satz' : 'gefestigte Sätze'}</button></p>

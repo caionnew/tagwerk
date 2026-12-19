@@ -162,7 +162,7 @@ test('Heute „Höchste Fehlerquoten“: übrige Themen als Punkte auf derselben
   // Keine Pfeile auf Heute (die stehen in der Themenliste)
   await expect(card.locator('.arw')).toHaveCount(0);
   await rest.click();
-  await expect(page.locator('[data-a=ptab][data-t=sv]')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-a=ptab][data-t=sv]')).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('[data-a=tab][data-v=progress]')).toHaveAttribute('aria-current', 'page');
   const top = await page.locator('#themen').evaluate(e => e.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(-1); expect(top).toBeLessThan(40);
@@ -260,7 +260,7 @@ test('Wiederholungen und neue Sätze: 14 Säulen ohne Überlauf, Trennlinie vor 
 test('Reiter in Fortschritt folgt der Sprache von Heute, Farbe passt', async ({ page }) => {
   await seed(page, richDB('es'));
   await page.goto(APP);
-  const state = () => page.evaluate(() => ({ body:document.body.dataset.lang, tab:(document.querySelector('[data-a=ptab][aria-selected=true]') || {}).dataset.t }));
+  const state = () => page.evaluate(() => ({ body:document.body.dataset.lang, tab:(document.querySelector('[data-a=ptab][aria-checked=true]') || {}).dataset.t }));
   await page.click('[data-a=tab][data-v=progress]');
   await page.click('[data-a=ptab][data-t=sv]');
   expect(await state()).toEqual({ body:'sv', tab:'sv' });

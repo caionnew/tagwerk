@@ -247,7 +247,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 
 /* Fortschritt */
 .lenlink{ margin:10px 0 0; }
-.mbar{ height:8px; border-radius:var(--r-mark); background:var(--line); overflow:hidden; }
+.mbar{ display:block; position:relative; height:6px; margin:7px 0 0; border-radius:var(--r-mark); background:var(--line); overflow:hidden; }
 .mbar span{ display:block; height:100%; background:var(--accent); border-radius:var(--r-mark); }
 .chart{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 16px; }
 .cal{ display:block; width:100%; height:auto; }
@@ -292,7 +292,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .mc.pre.mon::before{ display:none; }
 .mavg{ position:absolute; left:0; right:0; height:0; border-top:1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); pointer-events:none; z-index:1; }
 .mavgk{ display:inline-block; width:16px; height:0; border-top:1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent); }
-.mkey{ margin-top:8px; }
 .mhint, .chint{ margin-top:6px; }
 /* Tag im Detail: Titel, eine Zeile Datum/Uhrzeit, kleine Tabelle je Sprache, eine Zeile Fehlerthemen */
 .dcard{ margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
@@ -355,12 +354,11 @@ button.row.toggle::after{ display:none; }
 .eyebrow{ font-size:var(--fs-4); color:var(--muted); margin:0 0 2px; font-weight:var(--fw-semibold); }
 .today .num{ font-size:var(--fs-11); }
 .plan2{ list-style:none; padding:0; margin:12px 0 16px; }
-.plan2 li{ display:grid; grid-template-columns:1.6em 1fr; column-gap:8px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:var(--fs-6); }
+/* Die Bezeichnung links bricht nie um, die Erklärung rechts darf umbrechen */
+.plan2 li{ display:grid; grid-template-columns:1.6em 1fr; column-gap:8px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:var(--fs-6); white-space:normal; }
 .plan2 li:first-child{ border-top:0; }
 .today .focusline{ margin:0 0 16px; line-height:1.5; }
 .plan2 b{ min-width:1.4em; text-align:right; font-variant-numeric:tabular-nums; }
-/* Die Bezeichnung links bricht nie um, die Erklärung rechts darf umbrechen */
-.plan2 li{ white-space:normal; }
 .plan2 span{ grid-column:2; color:var(--muted); font-size:var(--fs-4); margin-top:1px; line-height:1.4; }
 .choices{ border:1px solid var(--line); border-radius:var(--r-m); overflow:hidden; margin-top:4px; }
 /* Auf „Heute“ (seit 24.126.0) ohne eigenen Rahmen: Die Zeilen fluchten mit dem Text der Karte */
@@ -371,7 +369,6 @@ button.row.toggle::after{ display:none; }
 .intro p{ margin:0 0 6px; }
 .intro .intro-h{ font-weight:var(--fw-bold); }
 .lead-s{ color:var(--muted); font-size:var(--fs-5); margin:-6px 4px 16px; }
-.wleg{ font-size:var(--fs-3); color:var(--muted); margin:4px 0 0; }
 .topic-sp{ height:14px; }
 
 /* Lücke: feste Mindestbreite für alle Lücken, wächst mit dem Text, bricht notfalls um */
@@ -427,7 +424,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .calleg .sq{ flex:none; margin:4px 0 0; }
 
 /* Diagramme */
-.pcsvg{ display:block; width:100%; height:auto; margin:10px 0 4px; overflow:visible; }
+.pcsvg{ display:block; width:100%; height:auto; margin:10px 0 4px; overflow:visible; touch-action:pan-y; cursor:crosshair; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; border-radius:var(--r-mark); }
 .pcsvg .gl{ stroke:var(--line); stroke-width:1; }
 .pcsvg text{ font-family:var(--sans); font-size:var(--fs-1); fill:var(--muted); }
 .pcsvg .yl{ text-anchor:end; }
@@ -439,7 +436,6 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .pcseg{ margin:0 0 10px; }
 .pcstat{ margin:0; font-size:var(--fs-4); color:var(--muted); line-height:1.5; }
 .pcstat b{ font-size:var(--fs-9); font-weight:var(--fw-bold); color:var(--ink); font-variant-numeric:tabular-nums; margin-right:2px; }
-.pcsvg{ touch-action:pan-y; cursor:crosshair; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; border-radius:var(--r-mark); }
 .pcsvg:focus{ outline:none; } .pcsvg:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
 .pcsvg .pca{ stroke:none; }
 .pcsvg .a-y{ fill:color-mix(in srgb, var(--accent) 22%, var(--surface)); }
@@ -492,7 +488,6 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .legend .sq.m-sv, .legend .sq.m-es{ display:inline-block; width:10px; height:10px; border-radius:var(--r-mark); vertical-align:-1px; margin-right:4px; }
 
 /* Kopfzeile mit Einstellungen */
-.topline{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .iconbtn{ flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; border:0; background:none; color:var(--muted); }
 .iconbtn:active{ background:var(--surface); }
 /* Optisch bündig: Das Symbol endet 4 px innerhalb der Karten, wie Gruß, Titel und Überschriften links */
@@ -544,8 +539,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 #tabs button{ display:flex; flex-direction:column; align-items:center; gap:2px; font-size:var(--fs-3); padding-top:7px; padding-bottom:7px; }
 #tabs .ico{ width:21px; height:21px; }
 /* Begrüßung */
-.hello{ margin:6px 4px 14px; }
-.hello-g{ margin:0; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); }
+.hello-g{ margin:0; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); white-space:nowrap; }
 .hello-d{ margin:0; font-size:var(--fs-4); color:var(--muted); }
 .hello-d [data-a="lookup"]{ cursor:pointer; }
 /* Anweisung in der Zielsprache („Fortgeschritten“): wie die Anweisung, gepunktet unterstrichen, Tipp zeigt sie deutsch */
@@ -585,9 +579,8 @@ html[data-sky="dark"] .sky-aurora{ opacity:calc(var(--au, 0) * .95); mix-blend-m
 .sky-aurora i:nth-child(3){ top:-110px; left:-10%; right:30%; opacity:.6; }
 /* Morgennebel: Schwaden über dem Gruß, nicht dahinter */
 .sky-fog{ opacity:var(--fog, 0); transition:opacity .5s var(--ease); }
-.sky-fog i{ position:absolute; left:-40%; width:180%; height:120px; border-radius:50%; background:radial-gradient(closest-side, rgba(250,251,252,.95), rgba(240,243,246,.55) 55%, transparent); }
+.sky-fog i{ position:absolute; top:calc(var(--t0) - 120px); left:-40%; width:180%; height:120px; border-radius:50%; background:radial-gradient(closest-side, rgba(250,251,252,.95), rgba(240,243,246,.55) 55%, transparent); }
 html[data-sky="dark"] .sky-fog i{ background:radial-gradient(closest-side, rgba(200,212,222,.4), rgba(200,212,222,.16) 55%, transparent); }
-.sky-fog i{ top:calc(var(--t0) - 120px); }
 .sky-fog i:nth-child(2){ top:calc(var(--t0) - 70px); height:90px; }
 .sky-fog i:nth-child(3){ top:-70px; }
 /* Tageskarte aus Milchglas; der Schmuck liegt in ihr ganz hinten */
@@ -739,7 +732,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .genus-o{ font-family:var(--serif); font-size:var(--fs-12); padding:18px 0; border-radius:var(--r-m); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease); }
 .genus-o:not([disabled]):active{ transform:scale(.97); }
 .genus-o.long{ font-size:var(--fs-9); }
-.tl{ margin:4px 0 12px; }
+.tl{ margin:0 0 6px; padding-left:4px; }
 .tl svg{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; overflow:visible; }
 .tl-axis{ stroke:var(--muted); stroke-width:1.5; fill:none; }
 .tl-arrow{ fill:var(--muted); }
@@ -782,7 +775,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tlsheet{ list-style:none; margin:0 0 6px; padding:0; }
 .tlsheet li{ padding:6px 0 10px; border-bottom:1px solid var(--line); }
 .tlsheet li:last-child{ border-bottom:0; }
-.tl-de{ display:block; color:var(--muted); font-size:var(--fs-4); }
 .genus-fill{ color:var(--ok); }
 .genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); color:var(--ok); }
 .genus-o.wrong{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color:var(--bad); color:var(--bad); }
@@ -958,7 +950,6 @@ button.mrow:active{ background:var(--accent-soft); }
 .arw.l1{ opacity:.3; } .arw.l2{ opacity:.62; } .arw.l3{ stroke-width:2; }
 .akey .arw{ width:16px; height:12px; vertical-align:-1px; margin-right:3px; }
 .dchg .arw{ width:16px; height:12px; margin:0 5px -1px 0; }
-.mbar{ display:block; position:relative; height:6px; margin:7px 0 0; border-radius:var(--r-mark); background:var(--line); }
 /* Schätzung mit Bereich: hell 95 %, dunkel 50 %, Punkt, Strich beim Schnitt */
 .mstrip{ display:block; position:relative; height:12px; margin:6px 0 0; }
 .mstrip::before{ content:''; position:absolute; left:0; right:0; top:5px; height:2px; border-radius:var(--r-mark); background:var(--line); }
@@ -990,7 +981,7 @@ button.mrow:active{ background:var(--accent-soft); }
 .estfig .ef-mu{ fill:var(--ink); opacity:.45; }
 .estfig .ef-dot{ fill:var(--bad); stroke:var(--surface); stroke-width:2; }
 /* Legende mit Zeichen statt Sätzen */
-.mkey{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; }
+.mkey{ display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px; margin-top:8px; }
 .mkey > span{ display:inline-flex; align-items:center; gap:6px; }
 .mkey .mk-mu{ display:inline-block; height:12px; }
 .mkey .mk-dot{ display:inline-block; }
@@ -1013,7 +1004,6 @@ button.mrow:active{ background:var(--accent-soft); }
 .kpis span{ font-size:var(--fs-3); color:var(--muted); line-height:1.3; }
 .kpis .up{ color:var(--accent-ink); font-weight:var(--fw-semibold); }
 /* Dein Weg */
-.tl{ list-style:none; margin:0 0 6px; padding:0 0 0 4px; }
 .num .term{ text-decoration-thickness:2px; text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); }
 .tl-t{ grid-column:2; font-size:var(--fs-4); padding-left:8px; }
 .tl-d{ font-size:var(--fs-3); color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
@@ -1045,7 +1035,6 @@ button.mrow:active{ background:var(--accent-soft); }
 .warch ul{ list-style:none; margin:0; padding:0; }
 .warch li{ padding:7px 0; border-top:1px solid var(--line); font-size:var(--fs-4); }
 .wtext-old{ margin:6px 0 0; font-family:var(--serif); font-size:var(--fs-6); white-space:pre-wrap; }
-.kpis.k4{ grid-template-columns:repeat(2, 1fr); margin-top:0; padding-top:0; border-top:0; row-gap:12px; }
 
 /* Karten */
 :root{ --m0:#5aa9e6; --m1:#e8a33d; --m2:#6cc28f; --m3:#c58be0; }
@@ -1130,7 +1119,8 @@ button.mrow:active{ background:var(--accent-soft); }
 .scta{ font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--accent-ink); white-space:nowrap; }
 .shook{ margin:10px 0 0; font-size:var(--fs-6); line-height:1.5; }
 .shook.wordrow{ font-family:var(--serif); font-size:var(--fs-7); }
-.tl-de{ margin:6px 0 0; font-size:var(--fs-5); color:var(--muted); line-height:1.45; }
+/* Deutsche Zeile unter einem Satz: Reihen und Zeitstrahl im Themenblatt */
+.tl-de{ display:block; margin:6px 0 0; font-size:var(--fs-5); color:var(--muted); line-height:1.45; }
 .rhero .vocab{ margin:8px 0 0; }
 .sreal{ margin:14px 0 0; padding:10px 12px; border-radius:var(--r-m); background:var(--accent-soft); font-size:var(--fs-4); line-height:1.45; }
 .srail .mr-b{ grid-column:2 / 4; display:flex; align-items:center; justify-content:space-between; gap:10px; background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-align:left; }
@@ -1189,9 +1179,8 @@ button.mrow:active{ background:var(--accent-soft); }
 .tdone .rows .row{ padding-left:0; padding-right:0; }
 .wtray{ display:flex; flex-wrap:wrap; gap:8px; }
 .wchip{ display:inline-flex; gap:6px; align-items:baseline; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:var(--r-m); padding:6px 12px; font-family:var(--serif); font-size:var(--fs-6); }
-.wchip span{ font-family:var(--sans); font-size:var(--fs-4); }
+.wchip span{ font-family:var(--sans); font-size:var(--fs-4); color:var(--muted); }
 .wchip b{ font-family:var(--serif); font-weight:var(--fw-semibold); font-size:var(--fs-6); }
-.wchip span{ color:var(--muted); }
 
 .tmode{ margin:2px 0 10px; }
 .tag.on{ color:var(--accent-ink); }
@@ -1225,10 +1214,10 @@ section.ex #fb:empty{ display:none; }
 .sq.pb, .wk.pb i{ box-sizing:border-box; border:0; padding:1.6px; background:linear-gradient(135deg, var(--sv) 50%, var(--es) 50%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
 .cal .ov{ fill:transparent; }
 /* Dein Weg als Gleisplan */
-.wleg{ display:flex; gap:14px; margin:0 0 6px; }
+.wleg{ display:flex; gap:14px; margin:0 0 6px; font-size:var(--fs-3); color:var(--muted); }
 .sq.rl-sv-sq{ background:var(--sv); } .sq.rl-x-sq{ background:var(--muted); } .sq.rl-es-sq{ background:var(--es); }
 .wrail{ list-style:none; margin:0 0 6px; padding:0; }
-.wl{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:10px; min-height:38px; }
+.wl{ position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:10px; min-height:38px; }
 .rail{ display:grid; align-self:stretch; }
 .rl{ position:relative; }
 .rl.on::before{ content:""; position:absolute; left:7px; top:0; bottom:0; width:2px; background:var(--faint); opacity:.6; }
@@ -1240,9 +1229,8 @@ section.ex #fb:empty{ display:none; }
 .rl-sv i.open{ color:var(--sv); } .rl-es i.open{ color:var(--es); } .rl-x i.open{ color:var(--muted); }
 .wl-next .tl-t{ color:var(--muted); }
 .wl-lang{ font-size:var(--fs-3); color:var(--muted); }
-.wrail .tl-t{ font-size:var(--fs-4); padding:8px 0; }
+.wrail .tl-t{ font-size:var(--fs-4); padding:6px 0; }
 /* Dein Weg: Zeit zwischen Etappen (Höhe nach Zeit), Pausen gestrichelt, Jahreswechsel, „heute“, gefaltete Jahre */
-.wl{ position:relative; }
 .wgap{ min-height:0; }
 .wg-svg{ grid-column:1; display:block; align-self:stretch; overflow:visible; }
 .wg-l{ stroke-width:2; } .wg-sv{ stroke:var(--sv); opacity:.45; } .wg-es{ stroke:var(--es); opacity:.5; } .wg-x{ stroke:var(--faint); opacity:.6; }
@@ -1264,7 +1252,6 @@ section.ex #fb:empty{ display:none; }
 /* Zeilen knapper, damit die Abstände nach Zeit neben ihnen sichtbar werden */
 .wrail .wl{ min-height:34px; }
 .wrail .wl.wgap, .wrail .wl.wfold, .wrail .wl.wtoday{ min-height:0; }
-.wrail .tl-t{ padding:6px 0; }
 /* Zweite Zeile unter einer Etappe: wann voraussichtlich, beim Anfang wie lange her */
 .tl-s{ display:block; font-size:var(--fs-3); line-height:16px; color:var(--muted); }
 .wg-br{ stroke-linecap:round; }
@@ -1311,10 +1298,9 @@ section.ex #fb:empty{ display:none; }
 /* Kopf von „Heute“: Gruß links, Woche rechts */
 /* Kopf: zwei Zeilen, zwei gemeinsame Grundlinien. Oben Gruß und Woche (die Quadrate stehen auf der Grundlinie des Grußes),
    unten Datum und Serie in gleicher Schrift. Rechte Kante: Umrandung von heute und Text der Serie bündig. */
-.hello{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:12px; row-gap:2px; align-items:baseline; }
-/* Schmale Geräte (360 px): eine Stufe kleiner. Der Gruß bricht nie um; ist er in der Schrift des Geräts zu breit („¡Feliz Nochebuena!“
-   mit Stern), macht fitGreeting ihn passend kleiner. */
-.hello-g{ white-space:nowrap; }
+.hello{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:12px; row-gap:2px; align-items:baseline; margin:6px 4px 14px; }
+/* Schmale Geräte (360 px): eine Stufe kleiner. Der Gruß bricht nie um (.hello-g); ist er in der Schrift des Geräts zu breit
+   („¡Feliz Nochebuena!“ mit Stern), macht fitGreeting ihn passend kleiner. */
 /* ¡ und ¿ am Zeilenanfang großer Zeilen hängen vor der Kante (hangLead); Näherung für Noto Serif, fitHang misst genau */
 .hang{ margin-left:-.33em; } .hang.q{ margin-left:-.47em; }
 @media (max-width:374px){ .hello-g{ font-size:var(--fs-11); } }
@@ -1349,8 +1335,8 @@ section.ex #fb:empty{ display:none; }
 .wk.fillnow i{ animation:dotPop .5s var(--ease-spring) .15s both; }
 .wkc.warn{ color:var(--warn); font-weight:var(--fw-semibold); }
 /* Andere Sprache: eine Zeile */
-/* Überblick: vier Kacheln */
-.kpis.k4{ grid-template-columns:repeat(4, 1fr); }
+/* Vier Kacheln nebeneinander: Überblick und Schreiben */
+.kpis.k4{ grid-template-columns:repeat(4, 1fr); margin-top:0; padding-top:0; border-top:0; row-gap:12px; }
 /* Unter den Zahlen, je in eigener Zeile: Tagwerke nach Sprache, Startdatum. Gleiche Schrift, gleichmäßige Abstände */
 .kmeta{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:14px 0 0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); font-variant-numeric:tabular-nums; }
 .kmeta + .kmeta{ margin-top:4px; }

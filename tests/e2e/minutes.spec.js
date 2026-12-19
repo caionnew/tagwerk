@@ -1,7 +1,7 @@
 // Lernminuten: Tag antippen zeigt die Karte, nochmal schließt sie, Thema aus der Karte öffnet in der richtigen Sprache, Kalender nutzt dieselbe Karte.
-const { test, expect, APP, seed, freshDB, bankIds } = require('./helpers');
-const pad = n => String(n).padStart(2, '0'), now = new Date();
-const ds = k => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const { test, expect, APP, seed, freshDB, bankIds, dayStr } = require('./helpers');
+const now = new Date();
+const ds = k => dayStr(k, now);
 function db(){
   const d = freshDB('sv'); d.tlog = {}; d.doneLang = {};
   bankIds('sv', 20).forEach(id => { d.st[id] = { s:10, d:4, ivl:6, last:ds(2), due:ds(-3), reps:3, ok:3, bad:0, alts:[] }; });

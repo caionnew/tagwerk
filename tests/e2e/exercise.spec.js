@@ -1,5 +1,5 @@
 // Übungen: Tagwerk vollständig durchlaufen, Wortkästchen bleiben beim Antippen an ihrem Platz.
-const { test, expect, APP, seed, freshDB, richDB, answerWrong, stored } = require('./helpers');
+const { test, expect, APP, seed, freshDB, richDB, answerWrong, stored, dayStr } = require('./helpers');
 test('Tagwerk von Anfang bis Ende, Ergebnis zählt nur den ersten Versuch', async ({ page }) => {
   await seed(page, freshDB('sv'));
   await page.goto(APP);
@@ -16,8 +16,8 @@ test('Tagwerk von Anfang bis Ende, Ergebnis zählt nur den ersten Versuch', asyn
 });
 // Mit fester Runde statt Suchen im Zufallstagwerk: bis 24.118 übersprang sich der Test, wenn keine Wortkästchen kamen
 test('Wortkästchen: Antippen verschiebt die übrigen Kästchen nicht', async ({ page }) => {
-  const db = richDB('sv'), t = new Date(), pad = n => String(n).padStart(2, '0');
-  db.run = { date:`${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`, lang:'sv', queue:[{ type:'tiles', id:Object.keys(db.st)[0] }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 };
+  const db = richDB('sv'), t = new Date();
+  db.run = { date:dayStr(0, t), lang:'sv', queue:[{ type:'tiles', id:Object.keys(db.st)[0] }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 };
   await seed(page, db);
   await page.goto(APP);
   await page.click('[data-a=daily]');

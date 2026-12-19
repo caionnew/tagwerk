@@ -30,9 +30,18 @@ async function lint(){
     return { file:'src/' + x.f, line:m.line - x.start + 1, rule:m.ruleId, message:m.message };
   });
 }
-module.exports = { lint };
+// Tests und Werkzeuge (seit 24.170.0): jede Datei für sich (Node), dieselben Regeln. Code in page.evaluate läuft im Browser;
+// Namen der App darin stehen als Text oder gehen über window, darum reichen die Browser-Namen als bekannt.
+async function lintTests(){
+  const ROOT = path.join(__dirname, '..');
+  const eslint = new ESLint({ cwd:ROOT, overrideConfigFile:true, overrideConfig:[{ files:['**/*.js'],
+    languageOptions:{ ecmaVersion:'latest', sourceType:'commonjs', globals:{ ...globals.node, ...globals.browser } }, rules:RULES }] });
+  const res = await eslint.lintFiles(['tests/**/*.js', 'tools/*.js']);
+  return res.flatMap(r => r.messages.map(m => ({ file:path.relative(ROOT, r.filePath), line:m.line, rule:m.ruleId, message:m.message })));
+}
+module.exports = { lint, lintTests };
 
-if (require.main === module) lint().then(found => {
+if (require.main === module) Promise.all([lint(), lintTests()]).then(([a, b]) => a.concat(b)).then(found => {
   found.forEach(m => console.log(`${m.file}:${m.line}  ${m.message}  (${m.rule})`));
   console.log(found.length ? `${found.length} Funde` : 'Keine Funde');
   process.exitCode = found.length ? 1 : 0;

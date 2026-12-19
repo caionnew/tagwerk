@@ -1,7 +1,6 @@
 // 24.54.0: Zeitschätzung aus dem eigenen Tempo; Verbformen als ganze Sätze, vorgelesen wird genau der angezeigte Lösungssatz.
-const { test, expect, APP, seed, freshDB } = require('./helpers');
-const pad = n => String(n).padStart(2, '0');
-const ds = k => { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const { test, expect, APP, seed, freshDB, dayStr } = require('./helpers');
+const ds = k => dayStr(k);
 
 test('Heute: Die Zeitschätzung folgt dem Tempo der letzten Übungstage', async ({ page }) => {
   const db = freshDB('es');

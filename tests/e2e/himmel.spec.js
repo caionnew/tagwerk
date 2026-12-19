@@ -1,6 +1,6 @@
 // Himmel über Stockholm und Madrid (24.169.0, part_sky.js): Ebene hinter allem, Farben und Polarlicht nach dem Sonnenstand,
 // Halbton-Sonne mit freiem Text, Glut nach dem Fortschritt, und Gruß, Datum und Karte bleiben zu jeder Stunde lesbar.
-const { test, expect, APP, seed, richDB } = require('./helpers');
+const { test, expect, APP, seed, richDB, dayStr } = require('./helpers');
 const at = s => Date.parse(s);
 // Neu rechnen wie nach der Rückkehr in die App
 const wake = page => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
@@ -67,7 +67,7 @@ test('Spanisch: Sonne als Halbtonraster auf der Tageskarte, Text bleibt frei', a
 });
 
 test('Glut: aus vor dem Tagwerk, nach dem Tagwerk voll, mit Funken', async ({ page }) => {
-  const db = richDB('es'), d = new Date(), pad = n => String(n).padStart(2, '0'), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const db = richDB('es'), d = new Date(), ds = dayStr(0, d);
   db.done[ds] = true; db.doneLang = { [ds]:{ es:true } }; db.log[ds] = { es:{ n:12, ok:11, secs:500 } };
   await seed(page, db);
   await page.goto(APP);
@@ -149,7 +149,7 @@ for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dun
     await page.close();
   }
   for (const [lang, iso, done] of [['es', '2026-12-19T21:00:00+01:00', true], ['sv', '2027-04-30T21:30:00+02:00', false]]) {
-    const page = await ctx.newPage(), t = at(iso), db = richDB(lang), d = new Date(t), pad = n => String(n).padStart(2, '0'), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const page = await ctx.newPage(), t = at(iso), db = richDB(lang), d = new Date(t), ds = dayStr(0, d);
     if (done) { db.done[ds] = true; db.doneLang = { [ds]:{ [lang]:true } }; db.log[ds] = { [lang]:{ n:12, ok:11, secs:500 } }; }
     await page.setViewportSize({ width:390, height:1300 });
     await page.clock.setFixedTime(t);

@@ -1,5 +1,5 @@
 // Kleine Korrekturen: Wochenpunkt bleibt in der Reihe; Grundform bei „Fortgeschritten“ erst auf Tipp.
-const { test, expect, APP, seed, freshDB, richDB } = require('./helpers');
+const { test, expect, APP, seed, freshDB, richDB, dayStr } = require('./helpers');
 test('Wochenstreifen sitzt im Kopf von „Heute“, der Punkt für heute bleibt dort', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -47,8 +47,8 @@ test('Lücke nach dem Prüfen: falsch = durchgestrichen + Lösung, kein Eingabef
   expect(words.some((w, i) => w === want && words[i + 1] === want), words.join(' ')).toBe(false);
 });
 test('Wochenstreifen färbt nach Sprache des Tagwerks, beide geteilt', async ({ page }) => {
-  const db = richDB('sv'); const pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB('sv'); const t = new Date();
+  const ds = k => dayStr(k, t);
   db.done[ds(1)] = true; db.done[ds(2)] = true; db.doneLang = { [ds(1)]:{ es:true }, [ds(2)]:{ sv:true, es:true } };
   db.log[ds(1)] = { es:{ n:12 } }; db.log[ds(2)] = { sv:{ n:12 }, es:{ n:12 } };
   await seed(page, db);

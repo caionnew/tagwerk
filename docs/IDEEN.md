@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 18. Dezember 2026 (nach 24.163.1)
+Stand: 19. Dezember 2026 (nach 24.170.0)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -29,7 +29,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 5. **Hartnäckige Sätze auf dem eigenen Stand (Idee 17, B).** Seit 24.135.0 ruhen hartnäckige Sätze über dem Stand ihres Themas und beginnen danach mit Lücken. Offen für die übrigen: ab drei Fehlschlägen erst die Lücke mit der Regel, dann frei. Vorher die Alternativen prüfen: Bei 9 deiner 24 hartnäckigen spanischen Sätze fehlten sie.
 6. **Fehlerquote nach Übungsform (B).** Die Kurve getrennt für frei und Lücke oder auf eine feste Mischung gewichtet (direkte Standardisierung), damit sie nicht steigt, nur weil mehr frei übersetzt wird.
 7. **Behalten vor dem Protokoll (C+, später):** Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig).
-8. **Offen aus der Durchsicht vom 28.11.** (Gründe in [BEFUNDE.md](BEFUNDE.md#durchsicht-vom-2811)): Eigennamen an einer Stelle (B−); Tagwerk-Ende kürzen (B−); LanguageTool beim Übersetzen (B−, deine Entscheidung); Vorgaben für alle Speicherfelder in `freshDB` (C+); Zeilenformat der Satzbank (C+); lange Vorlagenzeilen in `part_views.js` (C+). Benannte Verwechslungen im Schwedischen stehen unten als Idee 4.
+8. **Offen aus der Durchsicht vom 28.11.** (Gründe in [BEFUNDE.md](BEFUNDE.md#durchsicht-vom-2811)): Eigennamen an einer Stelle (B−); Tagwerk-Ende kürzen (B−); LanguageTool beim Übersetzen (B−, deine Entscheidung); Vorgaben für alle Speicherfelder in `freshDB` (C+); Zeilenformat der Satzbank (C+); lange Vorlagenzeilen in den Ansichten (C+, seit 24.170.0 auf vier Dateien verteilt). Benannte Verwechslungen im Schwedischen stehen unten als Idee 4.
 
 9. **Neue Übungen, beauftragt am 19.12.** („wie von dir bewertet, Richtung mehr und besserer Content“; Zahlen und Begründung in [BEFUNDE.md](BEFUNDE.md)). Erledigt: Umbauen ohne Selbstverrat und Genus überall (24.165.0), Zeitstrahl (24.166.0), Feinschliff daran (24.167.0), „werden“ (24.168.0). Als Nächstes in dieser Reihenfolge, jeweils mit Bewertung unter „Inhalte und Niveau“:
     1. Umbauen: Verneinen mit ingen oder inte … någon (B+).
@@ -39,6 +39,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
     5. Zeitstrahl, weitere Bilder (B).
     6. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
    Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
+10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
 
 ### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 9 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88 und 24.124)
 

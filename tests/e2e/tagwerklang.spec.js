@@ -1,8 +1,8 @@
 // Tagwerk je Sprache: Nach dem spanischen Tagwerk zeigt Schwedisch sein eigenes (freiwilliges) Tagwerk; im erledigten Spanisch steht Schwedisch als Wahl für „Wenn du noch Zeit hast“.
-const { test, expect, APP, seed, richDB } = require('./helpers');
+const { test, expect, APP, seed, richDB, dayStr } = require('./helpers');
 test('Spanisch erledigt, Schwedisch-Tagwerk zusätzlich startbar, Stand stimmt', async ({ page }) => {
-  const db = richDB('sv'); const pad = n => String(n).padStart(2, '0'), t = new Date();
-  const today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = richDB('sv'); const t = new Date();
+  const today = dayStr(0, t);
   db.done[today] = true; db.doneLang = { [today]:{ es:true } };
   db.log[today] = { es:{ n:12, secs:300 } };
   db.settings.lang = 'sv'; db.settings.langMode = 'last';

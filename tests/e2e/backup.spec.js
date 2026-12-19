@@ -1,6 +1,6 @@
 // Backup: exportieren, Speicher leeren, wieder einspielen, Stand vergleichen. Rückgängig und falsche Dateien.
 const fs = require('fs'), os = require('os'), path = require('path');
-const { test, expect, APP, seed, richDB, stored, bankIds } = require('./helpers');
+const { test, expect, APP, seed, richDB, stored, bankIds, dayStr } = require('./helpers');
 const KEYS = ['st', 'log', 'done', 'own', 'tat', 'settings', 'tlog', 'gen'];
 const pick = d => Object.fromEntries(KEYS.map(k => [k, d[k]]));
 test('Export und Import ergeben denselben Stand, auch auf einem leeren Gerät', async ({ page, browser }) => {
@@ -36,7 +36,7 @@ test('Export und Import ergeben denselben Stand, auch auf einem leeren Gerät', 
 test('Nach dem Einspielen zeigt „Heute“ die Sprache des Backups, ohne Neustart', async ({ page }) => {
   await page.goto(APP);
   await expect(page.locator('.today')).toContainText('Schwedisch');
-  const t = new Date(), pad = n => String(n).padStart(2, '0'), today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const t = new Date(), today = dayStr(0, t);
   const db = Object.assign(richDB('es'), { dayLang:{ d:today, l:'es' } });
   const file = path.join(os.tmpdir(), `tw-es-${Date.now()}.json`);
   fs.writeFileSync(file, JSON.stringify(db));
@@ -141,8 +141,8 @@ test('Rückgängig nach dem Einspielen bringt auch nachgeschlagene Wörter und T
 });
 test('Backup aus einer alten Version: wird übernommen und umgerechnet', async ({ page }) => {
   await page.goto(APP);
-  const [a, b] = bankIds('sv', 2), t = new Date(), pad = n => String(n).padStart(2, '0');
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const [a, b] = bankIds('sv', 2), t = new Date();
+  const ds = k => dayStr(k, t);
   // Alte Form: Wiederholung nach Stufen (lv, ok, bad), „neue Sätze pro Tag“ statt Länge, ohne eigene Sätze, Tatoeba und Tagwerk je Sprache
   const old = { v:1, settings:{ newPerDay:3, lang:'sv' }, st:{ [a]:{ lv:3, ok:4, bad:1, due:ds(-2) }, [b]:{ lv:1, ok:1, bad:2, due:ds(0) } },
     log:{ [ds(1)]:{ sv:{ n:12, secs:400 } }, [ds(2)]:{ sv:{ n:9, secs:300 } } }, done:{ [ds(1)]:true, [ds(2)]:true } };
@@ -166,9 +166,9 @@ test('Backup aus einer alten Version: wird übernommen und umgerechnet', async (
   await expect(page.locator('.runbar')).toBeVisible();
 });
 test('Backup mit offenem Tagwerk: auf einem leeren Gerät eingespielt, geht es mit denselben Farben weiter', async ({ page, browser }) => {
-  const db = richDB('sv'), ids = Object.keys(db.st), t = new Date(), pad = n => String(n).padStart(2, '0');
+  const db = richDB('sv'), ids = Object.keys(db.st), t = new Date();
   const queue = [{ type:'free', id:ids[0], got:'ok' }, { type:'free', id:ids[1], got:'bad' }, { type:'free', id:ids[2], got:'near' }, { type:'free', id:ids[3] }, { type:'free', id:ids[1], requeue:true }];
-  db.run = { date:`${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`, lang:'sv', queue, idx:3, ok:2, bad:1, res:[], missed:[], secs:60, combo:0, best:1 };
+  db.run = { date:dayStr(0, t), lang:'sv', queue, idx:3, ok:2, bad:1, res:[], missed:[], secs:60, combo:0, best:1 };
   await seed(page, db);
   await page.goto(APP);
   await page.click('[data-a=settings] >> nth=0');

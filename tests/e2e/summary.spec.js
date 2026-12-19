@@ -1,5 +1,5 @@
 // Rundenende: Ergebnisleiste, Fehler je Thema ohne sofortige Übungsrunde, passende Knöpfe. Tagesbilanz auf „Heute“.
-const { test, expect, APP, seed, richDB, klarRunDB, topicItems, answerOnly, answerWrong, stored } = require('./helpers');
+const { test, expect, APP, seed, richDB, klarRunDB, topicItems, answerOnly, answerWrong, dayStr } = require('./helpers');
 test('Kurze Runde: Leiste je Aufgabe, Fehler beim Thema, keine sofortige Übungsrunde', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -35,7 +35,7 @@ test('Tagwerk: Stempel, Leiste, Lesetipps, Fertig und Weiter üben', async ({ pa
   await expect(page.locator('.today-kpis')).toContainText('Aufgaben');
 });
 test('Heute nach dem Tagwerk: Zeit, neue Sätze, Wiederholungen und Gefestigtes des Tages', async ({ page }) => {
-  const db = richDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date(), ds = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = richDB('sv'), t = new Date(), ds = dayStr(0, t);
   db.done[ds] = true; db.doneLang = { [ds]:{ sv:true } };
   db.log[ds] = { sv:{ n:31, ok:26, secs:742, fresh:5, rev:22, revOk:20, mat:2 } };
   await seed(page, db);
@@ -48,7 +48,7 @@ test('Heute nach dem Tagwerk: Zeit, neue Sätze, Wiederholungen und Gefestigtes 
   await expect(page.locator('.today-mat')).toHaveText('2 Sätze heute gefestigt.');
 });
 test('Heute: wenig geübt zeigt die Zahl der Aufgaben, ohne Übung keine Bilanz', async ({ page }) => {
-  const db = richDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date(), ds = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = richDB('sv'), t = new Date(), ds = dayStr(0, t);
   db.done[ds] = true; db.doneLang = { [ds]:{ sv:true, es:true } };
   db.log[ds] = { sv:{ n:4, secs:20 } };
   await seed(page, db);

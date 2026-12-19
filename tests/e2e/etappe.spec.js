@@ -1,8 +1,7 @@
 // Etappe am Rundenende (seit 24.63): Siegel, Ausschnitt aus „Dein Weg“ direkt unter dem Titel, Sprung zu „Dein Weg“;
 // Monatsbilanz beim ersten Tagwerk eines Monats.
-const { test, expect, APP, seed, richDB, answerWrong } = require('./helpers');
-const pad = n => String(n).padStart(2, '0');
-const ds = k => { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const { test, expect, APP, seed, richDB, answerWrong, dayStr } = require('./helpers');
+const ds = k => dayStr(k);
 // Fast fertiges Tagwerk (zwei Aufgaben) für die Monatsbilanz, die am Abschluss hängt. Die Etappe braucht eine echte Runde: Ihr
 // Vorher-Stand entsteht beim Anlegen des Tagwerks.
 const shortRun = db => { const [a, b] = Object.keys(db.st); db.run = { date:ds(0), lang:'sv', queue:[{ type:'free', id:a }, { type:'free', id:b }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };

@@ -1,7 +1,7 @@
 // Aufgabe oben, Antwort unten: Bei jeder Übungsart sitzt die Antwortzone in der unteren Bildhälfte, höchstens 30 % der
 // Bildhöhe unter der Aufgabe (auf kleinen Handys direkt über der Leiste); nach dem Antworten steht die Rückmeldung
 // zwischen Antwort und „Weiter“. Keine Übung schaltet von selbst weiter.
-const { test, expect, APP, seed, freshDB, richDB, answerWrong } = require('./helpers');
+const { test, expect, APP, seed, freshDB, richDB, answerWrong, dayStr } = require('./helpers');
 const gap = page => page.evaluate(() => {
   const a = document.querySelector('.ex-a'), sp = document.querySelector('.ex-sp'), bar = document.querySelector('.actionbar');
   if (!a || !sp || !bar) return null;
@@ -114,7 +114,7 @@ const baseGaps = page => page.evaluate(() => {
   return [m[1].capTop - m[0].desc, m[2].capTop - m[1].desc];
 });
 test('Rundenende: Zuruf mit gleichem Abstand nach oben und unten', async ({ page }) => {
-  const db = richDB('sv'), t = new Date(), pad = n => String(n).padStart(2, '0'), today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = richDB('sv'), t = new Date(), today = dayStr(0, t);
   db.run = { date:today, lang:'sv', queue:[{ type:'free', id:Object.keys(db.st)[0] }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 };
   await seed(page, db);
   await page.goto(APP);
@@ -143,8 +143,8 @@ test('Wiederholungen und neue Sätze: alle 14 Säulen gleich breit', async ({ pa
 // Rückseite der Postkarten (.pb) gab ihm Innenabstand, und die Maske des geteilten Rands schnitt den Ring für heute ab.
 // Alle Arten von Tagen auf einmal: jedes Kästchen 14 px, auf einer Linie, im Abstand von 18 px; der Ring liegt am Platz.
 test('Wochenleiste: jede Art von Tag steht an ihrem Platz, der Ring für heute ist sichtbar', async ({ page }) => {
-  const db = richDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB('sv'), t = new Date();
+  const ds = k => dayStr(k, t);
   for (let k = 0; k <= 6; k++) { delete db.done[ds(k)]; delete db.log[ds(k)]; }
   db.doneLang = {};
   const day = (k, sv, es, done) => { db.log[ds(k)] = Object.assign({}, sv ? { sv:{ n:12 } } : {}, es ? { es:{ n:12 } } : {}); if (done) { db.done[ds(k)] = true; db.doneLang[ds(k)] = Object.assign({}, sv ? { sv:true } : {}, es ? { es:true } : {}); } };

@@ -16,7 +16,6 @@ const leech = (extra = {}) => JSON.stringify(Object.assign({ s:2, d:7, ivl:3, la
 function setup(o = -1, st = {}){
   run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; DB.stair = { es:{ cambio:{ o:${o}, k:0 } } }; DB.st['${B2[0].id}'] = ${leech(st)}; S.lang = 'es'; S.run = null; S.dailyRun = null; planMemo.es = null; return true; })()`);
 }
-const ids = list => list.map(i => i.id);
 
 test('Ein hartnäckiger B2-Satz ruht, solange neue Sätze seines Themas auf B1 kommen; nicht im Tagwerk, nicht in der Vorschau', () => {
   setup();

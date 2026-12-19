@@ -4,7 +4,6 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const wc = (lang, words, vt = false) => words.split(' ').map(w => run(`wordClassOf('${lang}', ${JSON.stringify(w)}, ${vt})`));
 
 test('Wortart eines Wortes: Präposition, Artikel/Pronomen, Verb (auch Hilfs- und Modalverben), Konjunktion/Partikel, Nomen/Adjektiv', () => {

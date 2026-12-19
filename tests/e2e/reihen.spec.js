@@ -1,8 +1,7 @@
 // Reihen (24.97.0) im Browser, mit der Testreihe aus tests/fixtures/reihe.js: Sie wird beim Laden vor die Reihen der App gesetzt. Weg: Karte, Übersicht, Teil 1 lesen, Fragen, weiter mit Teil 2, zurück, Teil 1 noch einmal; Fortsetzung auf „Heute“.
-const { test, expect, APP, seed, freshDB, stored } = require('./helpers');
+const { test, expect, APP, seed, freshDB, stored, dayStr } = require('./helpers');
 const FIX = require('../fixtures/reihe.js');
-const pad = n => String(n).padStart(2, '0');
-const day = k => { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const day = k => { const t = new Date(), d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return dayStr(0, d); };
 const inject = page => page.route(APP, async r => {
   const res = await r.fetch(), html = await res.text(), start = 'const SERIES = {\nsv:[\n';
   if (!html.includes(start)) throw new Error('Anfang von SERIES nicht gefunden');

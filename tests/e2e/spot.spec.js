@@ -1,12 +1,12 @@
 // Fehler finden: „Kein Fehler“ bei richtigen Sätzen, gefundene Formfehler verbessern, Rückmeldung je Fall.
-const { test, expect, APP, seed, freshDB } = require('./helpers');
+const { test, expect, APP, seed, freshDB, dayStr } = require('./helpers');
 const base = { kind:'spot', note:'Wo sich jemand befindet: estar.', trap:'serestar', label:'' };
 const RIGHT = Object.assign({}, base, { deLine:'Pablo ist im Zug.', words:['Pablo', 'está', 'en', 'el', 'tren.'], wrong:[], full:'Pablo está en el tren.', answers:['Pablo está en el tren.'], fix:null });
 const WRONG = Object.assign({}, base, { deLine:'Ana ist zu Hause.', words:['Ana', 'es', 'en', 'casa.'], wrong:[1], full:'Ana está en casa.', answers:['Ana está en casa.'], fix:null });
 const FORM = Object.assign({}, base, { deLine:'Ich hoffe, dass du kommst.', note:'Nach esperar que (Wunsch) steht der Subjuntivo.', trap:'subjuntivo', words:['Espero', 'que', 'vienes.'], wrong:[2], full:'Espero que vengas.', answers:['Espero que vengas.'], fix:['vengas'] });
 function withRun(queue){
-  const db = freshDB('es'), t = new Date(), pad = n => String(n).padStart(2, '0');
-  db.run = { date:`${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`, lang:'es', queue:queue.map(data => ({ type:'gen', gen:'spot_es', data })), idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
+  const db = freshDB('es'), t = new Date();
+  db.run = { date:dayStr(0, t), lang:'es', queue:queue.map(data => ({ type:'gen', gen:'spot_es', data })), idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
   return db;
 }
 test('Fehler finden: richtiger Satz, übersehener Fehler, Form verbessern', async ({ page }) => {

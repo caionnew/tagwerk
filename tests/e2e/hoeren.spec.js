@@ -1,8 +1,7 @@
 // Uhrzeit und Preis hören im Tagwerk (24.117): spielt beim Erscheinen selbst, wenn „Lösung vorlesen“ an ist; die vorgelesene Lösung davor
 // endet sofort; „Ohne Ton“ macht daraus die Lesevariante und schaltet Hören und Vorlesen für den Rest der Runde ab.
-const { test, expect, APP, seed, richDB } = require('./helpers');
-const pad = n => String(n).padStart(2, '0');
-const today = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+const { test, expect, APP, seed, richDB, dayStr } = require('./helpers');
+const today = () => { const t = new Date(); return dayStr(0, t); };
 const price = (num, say) => ({ type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say, num, answers:[String(num)], full:say, note:'', label:'Hör zu und schreib den Preis als Zahl', trap:'zahl' } });
 const clock = { type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say:'Klockan är kvart över sju.', clock:'7:15', h:7, m:15, answers:['7:15'], full:'Klockan är kvart över sju.', note:'', label:'Hör zu und schreib die Uhrzeit als Zahl', trap:'zeit' } };
 const withRun = autoplay => {

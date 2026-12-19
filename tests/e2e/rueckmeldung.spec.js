@@ -1,8 +1,7 @@
 // 24.77: Fälle aus den Screenshots vom 25.11. Pause nach der Antwort übersteht einen Neustart, Urteil und „wann wieder“ auf einer
 // Höhe, Lücken ohne wiederholten Satz, zweiter Versuch als ganzer Satz, wenn die Lücke schon stimmte.
-const { test, expect, APP, seed, richDB, stored, hash, fakeVoice } = require('./helpers');
-const pad = n => String(n).padStart(2, '0');
-const today = () => { const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`; };
+const { test, expect, APP, seed, richDB, stored, hash, fakeVoice, dayStr } = require('./helpers');
+const today = () => { const t = new Date(); return dayStr(0, t); };
 const JAHRE = 'sv:' + hash('Jag har inte sett dig på flera år!'), SITZUNG = 'es:' + hash('La reunión se puso tensa cuando salió el tema de los sueldos.');
 // Offenes Tagwerk mit genau diesen Aufgaben
 const withRun = (lang, queue) => { const db = richDB(lang); db.run = { date:today(), lang, queue, idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };

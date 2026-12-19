@@ -62,6 +62,23 @@ test('Kein totes CSS: jede Klasse aus style.css kommt im Code vor (auch zusammen
   assert.deepEqual([...classes].filter(c => !used(c)).sort(), []);
 });
 
+// Seit 24.170.0: Eine zweite Regel für denselben Selektor überschrieb die erste stillschweigend, und zwei Bauteile teilten
+// sich Klassen (.tl für Zeitstrahl und alte Etappenliste, .kpis.k4 für Überblick mit vier und Schreiben mit zwei Spalten,
+// .mbar mit zwei Höhen). Je Selektor eine Regel auf oberster Ebene; ausgenommen sind Regeln, die nach Zweck gebündelt stehen:
+// Bewegung (.row, .pop, .popov), Himmel (html, .seg.s-done), Berührung (.tile) und die Variablen (:root).
+test('Je Selektor eine Regel auf oberster Ebene (außer nach Zweck gebündelten)', () => {
+  const seen = new Map(); let depth = 0, buf = '';
+  const at = [];
+  for (const ch of css) {
+    if (ch === '{') { const sel = buf.trim().replace(/\s+/g, ' '); if (sel.startsWith('@')) at.push(depth); else if (!at.length && depth === 0) seen.set(sel, (seen.get(sel) || 0) + 1); depth++; buf = ''; }
+    else if (ch === '}') { depth--; if (at.length && at[at.length - 1] === depth) at.pop(); buf = ''; }
+    else if (ch === ';' && depth > 0) buf = '';
+    else buf += ch;
+  }
+  const OK = new Set([':root', 'html', '.row', '.pop', '.popov', '.seg.s-done', '.tile']);
+  assert.deepEqual([...seen].filter(([sel, n]) => n > 1 && !OK.has(sel)).map(([sel]) => sel), []);
+});
+
 test('Keine festen Abstände in den Vorlagen: Abstände über Klassen (m0, mt-8, legend below …)', () => {
   assert.deepEqual(js.match(/style="margin[^"]*"/g) || [], []);
 });

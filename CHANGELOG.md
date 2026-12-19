@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.170.0
+**Technische Durchsicht: Klick-Verteiler als Tabelle, Ansichten aufgeteilt, CSS ohne geteilte Klassen.** Dein Auftrag vom 19.12. (Umbaubedarf, Doppeltes, Wachstum, Vereinfachung, Wartbarkeit). Sichtbar ändert sich nichts: Die Sichtprüfung über alle 133 Ansichten (hell und dunkel, ganze Seite) gegen 24.169.3 zeigt nur drei Bilder anders, und die schwanken auch zwischen zwei Läufen desselben Stands (Aufnahme beim Nachsprechen, Vorlese-Knopf, ein Farbwert Rauschen im See). Befunde mit Noten und Zahlen in BEFUNDE.md.
+- **Klicks:** Der Verteiler war eine Funktion von 407 Zeilen mit 124 Fällen in einem `switch`. Jetzt steht je Name ein Handler in der Tabelle `ACTIONS`, gleiche Handler unter mehreren Namen in `ACTION_ALIAS`. Umgebaut über den Syntaxbaum, nicht von Hand. Ein Test prüft, dass jedes feste `data-a` einen Handler hat.
+- **Ansichten:** `part_views.js` (1 785 Zeilen, 180 KB) ist nach Ansicht geteilt: `part_run.js` (laufende Runde), `part_rundone.js` (Rundenende), `part_progress.js` (Fortschritt). Reine Verschiebung.
+- **CSS:** Vier Klassen trafen zwei Bauteile zugleich, und die spätere Regel galt für beide (`.tl` Zeitstrahl und alte Etappenliste, `.tl-de`, `.kpis.k4`, `.mbar`). Sie sind zusammengeführt, dazu 11 doppelte Regeln; das Aussehen bleibt, wie es war. Ein Test erlaubt je Selektor eine Regel auf oberster Ebene.
+- **Tests:** ESLint prüft auch `tests/` und `tools/` (3 unbenutzte Namen entfernt). Das Datum als Text stand 48-mal einzeln in den Browser-Tests, jetzt einmal als `dayStr`.
+- **Gemessen, nicht geändert:** Start mit deinem Backup bei vierfach gedrosselter CPU 1,2 s, davon rechnet die App etwa 300 ms, den Rest braucht der Browser, um die 2,9 MB große Seite zu lesen. Auf dem Handy messen steht als Punkt 10 im Fahrplan. Speicher: 144 KB, alles wächst begrenzt.
+
 ## 24.169.3
 **Tageskarte ohne Trennlinien, Sonne und See weichen den Buchstaben aus, Firefox-Fehler der CI.** Deine Rückfragen vom 19.12.: Sollen die Striche überhaupt da sein? Und die Kästen?
 - **Keine Trennlinien mehr auf der Tageskarte:** Sie trennten zwei, drei kurze Zeilen, die der Abstand schon trennt (die Zahlen stehen in einer Spalte), und liefen quer durch Sonne und See. Auch die Linien zwischen den Angeboten nach dem Tagwerk sind weg; dort trennen Abstand und Pfeile.

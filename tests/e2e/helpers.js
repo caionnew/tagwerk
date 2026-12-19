@@ -10,12 +10,14 @@ function bankItems(lang, n){
   const part = lang === 'sv' ? src.slice(0, src.indexOf('es: {')) : src.slice(src.indexOf('es: {'));
   return part.split('\n').map(l => l.split('|').map(x => x.trim())).filter(p => p.length >= 5 && !p[0].startsWith('/*')).map(p => ({ id:`${lang}:${hash(p[1])}`, target:p[1] })).slice(0, n);
 }
+// Datum als JJJJ-MM-TT nach Ortszeit wie today() in der App, k Tage vor from (Vorgabe: jetzt)
+const dayStr = (k = 0, from = new Date()) => { const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const bankIds = (lang, n) => bankItems(lang, n).map(x => x.id);
 const freshDB = lang => ({ v:3, settings:{ size:'normal', lang, refill:false }, st:{}, own:{ sv:[], es:[] }, tat:{ sv:[], es:[] }, log:{}, done:{}, gen:{}, run:null, used:{ intro:true, lookup:true } });
 // Sechs Wochen Nutzung: Übungstage, Lernzeit, Fehlerquellen, Uhrzeiten, 90 geübte Sätze
 function richDB(lang){
-  const pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const t = new Date();
+  const ds = k => dayStr(k, t);
   const db = freshDB(lang); db.tlog = {};
   for (let k = 40; k >= 1; k--) {
     if (k % 6 === 0) continue;
@@ -27,8 +29,8 @@ function richDB(lang){
 }
 // Verlauf (24.106.0): Tagesstände zu richDB, Wörter in gefestigten Sätzen die letzten 8 Tage, Behaltensdauer die letzten 20
 function verlaufDB(lang){
-  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB(lang), t = new Date();
+  const ds = k => dayStr(k, t);
   db.snap = {};
   for (let k = 40; k >= 1; k--) {
     if (!db.log[ds(k)]) continue;
@@ -43,8 +45,8 @@ function verlaufDB(lang){
 // Zehn Wochen Protokoll: dieselben Muster wie richDB, nur weiter zurück, damit die Veränderungspfeile erscheinen (ab acht Wochen);
 // die Adjektivendungen mit zwei von drei falsch, also klar über dem Schnitt (rot hinterlegt)
 function longDB(lang){
-  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB(lang), t = new Date();
+  const ds = k => dayStr(k, t);
   for (let k = 70; k > 40; k--) db.tlog[ds(k)] = { [lang]:{ 'p:inversion':[3, k % 3 ? 1 : 2], 'p:bisats':[3, k % 3 ? 1 : 0], 'p:species':[2, k % 2], 'p:tempus':[2, 0], 't:free':[4, k % 2], 't:tiles':[4, 0], 't:gap':[3, k % 4 ? 0 : 1] } };
   Object.values(db.tlog).forEach(d => { d[lang]['p:species'] = [3, 2]; });
   // Schwedisch: acht weitere Themen mit fester Zufallsfolge, einige besser, einige schlechter (Quote vor → nach dem Wechsel vor 5 Wochen)
@@ -59,14 +61,14 @@ function longDB(lang){
 // Zweieinhalb Jahre Nutzung (24.140.0, Verlauf im Themenblatt über Jahre): richDB, davor Tage bis 120 zurück im Fehlerprotokoll und
 // Wochensummen bis 130 Wochen zurück. Inversion wird langsam besser (45 → 20 %), Nebensätze bleiben bei 30 %, Tempus bei 5 %.
 function yearsDB(lang){
-  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB(lang), t = new Date();
+  const ds = k => dayStr(k, t);
   const rate = (id, k) => ({ inversion:0.2 + 0.25 * Math.min(1, k / 900), bisats:0.3, tempus:0.05, species:0.35 })[id];
   for (let k = 119; k > 40; k--) { if (k % 5 === 0) continue; const L = {}; ['inversion', 'bisats', 'tempus', 'species'].forEach((id, j) => { const n = 2 + (j % 2); L['p:' + id] = [n, Math.round(n * rate(id, k) + ((k + j) % 3 === 0 ? 0.4 : -0.2))]; }); db.tlog[ds(k)] = { [lang]:L }; }
   db.tweek = {};
   for (let w = 130; w >= 18; w--) {
     const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 7 * w), mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-    const key = `${mon.getFullYear()}-${pad(mon.getMonth() + 1)}-${pad(mon.getDate())}`, L = {};
+    const key = dayStr(0, mon), L = {};
     ['inversion', 'bisats', 'tempus', 'species'].forEach((id, j) => { const n = 8 + 4 * (j % 2) + (w % 4); L['p:' + id] = [n, Math.round(n * rate(id, 7 * w) + ((w + j) % 3 - 1) * 0.6)]; });
     db.tweek[key] = { [lang]:L };
   }
@@ -91,8 +93,8 @@ function topicItems(lang, trap){
 // je fünf Sätze aus beiden, frei zu übersetzen (zwei Tage überfällig, damit die Grenze je Thema nicht greift). Wer out richtig und
 // inn falsch beantwortet, sieht out herausfallen und inn dazukommen; das Tagwerk ist kurz, damit wenig anderes dazwischenkommt.
 function klarDB(lang, out, inn){
-  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB(lang), t = new Date();
+  const ds = k => dayStr(k, t);
   // Vorher: out 67 % über dem Schnitt (bleibt durch die Hysterese), inn 78 %. Allein die fünf eigenen Antworten bringen sie auf
   // 46 und 98 % (gerechnet mit dem Modell). Was das Tagwerk sonst bringt, verschiebt den Schnitt mit; darum prüfen die Browser-Tests
   // mit klarRunDB, wo das Tagwerk nur aus diesen zehn Sätzen besteht.
@@ -106,7 +108,7 @@ function klarDB(lang, out, inn){
 // Dasselbe als offenes Tagwerk aus genau diesen zehn Sätzen, abwechselnd (wie nach einer Pause): unabhängig davon, welche neuen
 // Sätze und erzeugten Aufgaben ein Tagwerk sonst brächte. Fortgesetzt fehlt der Stand beim Start, verglichen wird mit gestern.
 function klarRunDB(lang, out, inn){
-  const db = klarDB(lang, out, inn), t = new Date(), pad = n => String(n).padStart(2, '0'), today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = klarDB(lang, out, inn), t = new Date(), today = dayStr(0, t);
   const a = topicItems(lang, out).slice(0, 5), b = topicItems(lang, inn).slice(0, 5);
   db.run = { date:today, lang, queue:a.flatMap((x, i) => [{ type:'free', id:x.id }, { type:'free', id:b[i].id }]), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 };
   return db;
@@ -183,8 +185,8 @@ const test = base.test.extend({
 });
 // Behalten (24.141.0): 12 Wochen Wiederholungen, an den letzten 10 Tagen mit Übungsform und Erwartung; frei übersetzt seltener gewusst
 function behaltenDB(lang){
-  const db = richDB(lang), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB(lang), t = new Date();
+  const ds = k => dayStr(k, t);
   for (let k = 84; k >= 0; k--) {
     const x = Object.assign({ n:20 }, db.log[ds(k)] && db.log[ds(k)][lang]), r = 15 + (k % 4);
     Object.assign(x, { rev:r, revOk:Math.round(r * 0.85) });
@@ -198,8 +200,8 @@ function behaltenDB(lang){
 // fasst beim Laden nichts zusammen, darum ruft der Aufrufer danach pruneLog() und compactSnaps() (wie nach einem Jahr Nutzung).
 function jahreDB(lang){
   let a = 11; const rnd = () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; };
-  const pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const t = new Date();
+  const ds = k => dayStr(k, t);
   const D = 1095, db = freshDB(lang); db.settings.niveau = 'mittel'; db.tlog = {}; db.tweek = {}; db.snap = {}; db.doneLang = {};
   const B = { sv:bankIds('sv', 9999), es:bankIds('es', 9999) }, cum = { sv:{ n:0, m:0, a:0 }, es:{ n:0, m:0, a:0 } };
   const T = { sv:['inversion', 'bisats', 'tempus', 'species', 'prep', 'tid', 'plural'], es:['serestar', 'porpara', 'subj', 'pret', 'pron', 'cond', 'genus'] };
@@ -224,11 +226,11 @@ function jahreDB(lang){
     Object.keys(L).forEach(l => { const o = tl[l] = {}; T[l].forEach((id, j) => { const n = 1 + Math.round(rnd() * 2), r = [0.3, 0.25, 0.08, 0.35, 0.2, 0.15, 0.22][j] * (1 - 0.4 * f); o['p:' + id] = [n, rnd() < r * n ? 1 : 0]; });
       o['t:free'] = [6, Math.round(6 * (0.35 - 0.1 * f))]; o['t:gap'] = [8, Math.round(8 * 0.12)]; o['t:tiles'] = [3, rnd() < 0.2 ? 1 : 0]; o['w:verb'] = [5, Math.round(rnd() * 2)]; o['w:prep'] = [3, rnd() < 0.3 ? 1 : 0]; });
     if (k <= 120) db.tlog[d] = tl;
-    else { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k), mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - ((dt.getDay() + 6) % 7)), mk = `${mon.getFullYear()}-${pad(mon.getMonth() + 1)}-${pad(mon.getDate())}`, W = db.tweek[mk] = db.tweek[mk] || {};
+    else { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k), mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - ((dt.getDay() + 6) % 7)), mk = dayStr(0, mon), W = db.tweek[mk] = db.tweek[mk] || {};
       Object.keys(L).forEach(l => { const o = W[l] = W[l] || {}; Object.keys(tl[l]).forEach(x => { o[x] = [(o[x] || [0, 0])[0] + tl[l][x][0], (o[x] || [0, 0])[1] + tl[l][x][1]]; }); }); }
   }
   ['sv', 'es'].forEach(l => B[l].slice(0, cum[l].n).forEach((id, i) => { const s = 2 + Math.round(rnd() * rnd() * 600), last = ds(1 + Math.round(rnd() * Math.min(s, 120))); db.st[id] = { s, d:3 + rnd() * 5, ivl:s, last, due:ds(-Math.round(s * 0.5)), reps:4 + Math.round(rnd() * 12), ok:5, bad:1, lapses:rnd() < 0.3 ? 1 : 0, alts:[], matured:i < cum[l].m }; }));
   db.gen = { genus_sv:{ ok:40, bad:9 }, genus_es:{ ok:36, bad:12 } };
   return db;
 }
-module.exports = { verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+module.exports = { dayStr, verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

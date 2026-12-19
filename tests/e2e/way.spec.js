@@ -1,9 +1,9 @@
 // Fortschritt: Übungstage nach Sprache und Einsatz, „Dein Weg“ als Gleisplan mit Spuren je Sprache, Abständen nach Zeit und
 // aufklappbaren Jahren (seit 24.64), Startpunkt und Schätzung (seit 24.66). Dazu die Herkunft fester Wendungen in der Übung.
-const { test, expect, APP, seed, richDB, freshDB, hash } = require('./helpers');
+const { test, expect, APP, seed, richDB, freshDB, hash, dayStr } = require('./helpers');
 test('Kalender kodiert Sprache und Einsatz, Dein Weg zeigt Spuren und nächste Ziele', async ({ page }) => {
-  const db = richDB('sv'); const pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = richDB('sv'); const t = new Date();
+  const ds = k => dayStr(k, t);
   db.log[ds(3)] = Object.assign({}, db.log[ds(3)], { es:{ n:8, secs:200 } }); db.done[ds(3)] = true; db.doneLang = { [ds(3)]:{ sv:true, es:true } };
   db.log[ds(4)] = { es:{ n:3, secs:60 } }; delete db.done[ds(4)];
   await seed(page, db);
@@ -26,8 +26,8 @@ test('Kalender kodiert Sprache und Einsatz, Dein Weg zeigt Spuren und nächste Z
 });
 
 test('Dein Weg: Abstände nach Zeit, ältere Etappen je Jahr auf- und zuklappbar, erster Übungstag bleibt sichtbar', async ({ page }) => {
-  const db = freshDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const ds = k => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  const db = freshDB('sv'), t = new Date();
+  const ds = k => dayStr(k, t);
   db.doneLang = {};
   for (let k = 430; k >= 1; k--) { if (k >= 200 && k <= 220) continue; db.log[ds(k)] = { sv:{ n:30, secs:400 }, es:{ n:30, secs:400 } }; db.done[ds(k)] = true; }
   await seed(page, db);
@@ -50,8 +50,8 @@ test('Dein Weg: Abstände nach Zeit, ältere Etappen je Jahr auf- und zuklappbar
 });
 
 test('Feste Wendung: Herkunft beim ersten Kontakt auch bei richtiger Antwort', async ({ page }) => {
-  const db = freshDB('sv'), pad = n => String(n).padStart(2, '0'), t = new Date();
-  const today = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  const db = freshDB('sv'), t = new Date();
+  const today = dayStr(0, t);
   db.run = { date:today, lang:'sv', queue:[{ type:'cloze', id:'sv:' + hash('Det är ingen ko på isen, vi har fortfarande tid.') }], idx:0, ok:0, bad:0, res:[], missed:[] };
   await seed(page, db);
   await page.goto(APP);

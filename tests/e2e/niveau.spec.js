@@ -1,5 +1,5 @@
 // Niveau in den Einstellungen: gespeichert, beschrieben, Lesetexte danach sortiert.
-const { test, expect, APP, seed, freshDB, stored } = require('./helpers');
+const { test, expect, APP, seed, freshDB, stored, dayStr } = require('./helpers');
 const { loadApp } = require('../helpers/load.js');
 // Themen mit Sätzen der Satzbank, für eine Leiter, die überall eine Sprosse unter dem Start steht
 const TOPICS = (() => { const a = loadApp(); return lang => a.run(`TRAPS['${lang}'].map(t => t.id).filter(id => BANK['${lang}'].some(i => i.trap === id && !i.own && !i.tat))`); })();
@@ -37,7 +37,7 @@ test('Schwerpunkt der Woche auf „Heute“, wechselbar', async ({ page }) => {
 test('Vorschlag zum Niveau auf „Heute“: wechseln lässt die Themen auf ihrer Stufe; „Nein“ blendet ihn aus', async ({ page }) => {
   const db = freshDB('es'); db.settings.niveau = 'fort'; db.settings.langMode = 'last';
   db.stair = { es:Object.fromEntries(TOPICS('es').map(id => [id, { o:-1, k:0 }])) };
-  const pad = n => String(n).padStart(2, '0'), d = new Date(), t = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const d = new Date(), t = dayStr(0, d);
   db.nivS = { es:{ d:-1, n:14, last:t } };
   await seed(page, db);
   await page.goto(APP);

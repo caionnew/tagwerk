@@ -174,7 +174,6 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Prüfungsvorbereitung (Swedex, DELE) (D).** Andere Ziele, andere Inhalte.
 - **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
 - **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
-- **`part_views.js` aufteilen (C+, geprüft am 22.11.).** Wäre billig, weil der Build die Dateien aneinanderhängt, bringt aber nichts Sichtbares.
 - **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.
 - Ranglisten, Herzen, Belohnungen, Konfettiregen, Wortschatz-Schätzungen als Spielerei; KI, Konto, Tracker. Sie widersprechen den Grundsätzen der App oder bringen beim Lernen wenig.
 - **Aus der Analyse vom 10.12.:** „Prüfen lassen“ statt „Meine ist auch richtig“ (D, verworfen am 10.12.: eine Antwort in der Schwebe passt nicht zu einer App, die einfach zu bedienen sein soll); die Fehlerquote selbst als Ziel (sie hängt an der Mischung der Übungsformen); die Ziel-Behaltensquote senken (Idee 19), solange die Quote von falschen Wertungen und dem Formsprung verzerrt ist.

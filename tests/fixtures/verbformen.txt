@@ -3,6 +3,7 @@ sv agera (Gruppe 1): agerar, agerade, agerat; agerad, agerat, agerade; ageras, a
 sv akta (Gruppe 1): aktar, aktade, aktat; aktad, aktat, aktade; aktas, aktades
 sv aktivera (Gruppe 1): aktiverar, aktiverade, aktiverat; aktiverad, aktiverat, aktiverade; aktiveras, aktiverades
 sv ana (Gruppe 1): anar, anade, anat; anad, anat, anade; anas, anades
+sv andas (unregelmäßig): andas, andades, andats
 sv ange (unregelmäßig): anger, angav, angett/angivit; angiven, angivet, angivna; anges, angavs
 sv anlägga (unregelmäßig): anlägger, anla/anlade, anlagt; anlagd, anlagt, anlagda; anläggs, anlades
 sv anpassa (Gruppe 1): anpassar, anpassade, anpassat; anpassad, anpassat, anpassade; anpassas, anpassades
@@ -146,6 +147,7 @@ sv gripa (unregelmäßig): griper, grep, gripit; gripen, gripet, gripna; grips, 
 sv grunda (Gruppe 1): grundar, grundade, grundat; grundad, grundat, grundade; grundas, grundades
 sv gråta (unregelmäßig): gråter, grät, gråtit
 sv gräla (Gruppe 1): grälar, grälade, grälat; grälad, grälat, grälade; grälas, grälades
+sv gräva (Gruppe 2): gräver, grävde, grävt; grävd, grävt, grävda; grävs, grävdes
 sv gå (unregelmäßig): går, gick, gått
 sv gälla (Gruppe 2): gäller, gällde, gällt
 sv gömma (Gruppe 2): gömmer, gömde, gömt; gömd, gömt, gömda; göms, gömdes
@@ -228,6 +230,7 @@ sv likna (Gruppe 1): liknar, liknade, liknat; liknad, liknat, liknade; liknas, l
 sv lita (Gruppe 1): litar, litade, litat; litad, litat, litade; litas, litades
 sv locka (Gruppe 1): lockar, lockade, lockat; lockad, lockat, lockade; lockas, lockades
 sv lova (Gruppe 1): lovar, lovade, lovat; lovad, lovat, lovade; lovas, lovades
+sv lukta (Gruppe 1): luktar, luktade, luktat; luktad, luktat, luktade; luktas, luktades
 sv lura (Gruppe 1): lurar, lurade, lurat; lurad, lurat, lurade; luras, lurades
 sv luta (Gruppe 1): lutar, lutade, lutat; lutad, lutat, lutade; lutas, lutades
 sv lyckas (unregelmäßig): lyckas, lyckades, lyckats
@@ -263,6 +266,7 @@ sv neka (Gruppe 1): nekar, nekade, nekat; nekad, nekat, nekade; nekas, nekades
 sv nicka (Gruppe 1): nickar, nickade, nickat; nickad, nickat, nickade; nickas, nickades
 sv nå (Gruppe 3): når, nådde, nått; nådd, nått, nådda; nås, nåddes
 sv nämna (Gruppe 2): nämner, nämnde, nämnt; nämnd, nämnt, nämnda; nämns, nämndes
+sv odla (Gruppe 1): odlar, odlade, odlat; odlad, odlat, odlade; odlas, odlades
 sv operera (Gruppe 1): opererar, opererade, opererat; opererad, opererat, opererade; opereras, opererades
 sv ordna (Gruppe 1): ordnar, ordnade, ordnat; ordnad, ordnat, ordnade; ordnas, ordnades
 sv oroa (Gruppe 1): oroar, oroade, oroat; oroad, oroat, oroade; oroas, oroades
@@ -363,6 +367,7 @@ sv sticka (unregelmäßig): sticker, stack, stuckit; stucken, stucket, stuckna; 
 sv stiga (unregelmäßig): stiger, steg, stigit
 sv stjäla (unregelmäßig): stjäl, stal, stulit; stulen, stulet, stulna; stjäls, stals
 sv stoppa (Gruppe 1): stoppar, stoppade, stoppat; stoppad, stoppat, stoppade; stoppas, stoppades
+sv storma (Gruppe 1): stormar, stormade, stormat; stormad, stormat, stormade; stormas, stormades
 sv stranda (Gruppe 1): strandar, strandade, strandat
 sv strida (unregelmäßig): strider, stred, stridit
 sv sträcka (Gruppe 2): sträcker, sträckte, sträckt; sträckt, sträckt, sträckta; sträcks, sträcktes
@@ -376,6 +381,7 @@ sv stänga (Gruppe 2): stänger, stängde, stängt; stängd, stängt, stängda; 
 sv stödja (unregelmäßig): stöder, stödde, stött; stödd, stött, stödda; stöds, stöddes
 sv störa (Gruppe 2): stör, störde, stört; störd, stört, störda; störs, stördes
 sv störta (Gruppe 1): störtar, störtade, störtat; störtad, störtat, störtade; störtas, störtades
+sv sucka (Gruppe 1): suckar, suckade, suckat; suckad, suckat, suckade; suckas, suckades
 sv sudda (Gruppe 1): suddar, suddade, suddat; suddad, suddat, suddade; suddas, suddades
 sv svamla (Gruppe 1): svamlar, svamlade, svamlat; svamlad, svamlat, svamlade; svamlas, svamlades
 sv svara (Gruppe 1): svarar, svarade, svarat; svarad, svarat, svarade; svaras, svarades
@@ -399,6 +405,7 @@ sv tilltala (Gruppe 1): tilltalar, tilltalade, tilltalat; tilltalad, tilltalat, 
 sv tillträda (unregelmäßig): tillträder, tillträdde, tillträtt; tillträdd, tillträtt, tillträdda; tillträds, tillträddes
 sv titta (Gruppe 1): tittar, tittade, tittat; tittad, tittat, tittade; tittas, tittades
 sv tjäna (Gruppe 1): tjänar, tjänade, tjänat; tjänad, tjänat, tjänade; tjänas, tjänades
+sv torka (Gruppe 1): torkar, torkade, torkat; torkad, torkat, torkade; torkas, torkades
 sv trilla (Gruppe 1): trillar, trillade, trillat
 sv trivas (unregelmäßig): trivs, trivdes, trivts
 sv tro (Gruppe 3): tror, trodde, trott; trodd, trott, trodda; tros, troddes
@@ -425,6 +432,7 @@ sv ursäkta (Gruppe 1): ursäktar, ursäktade, ursäktat; ursäktad, ursäktat, 
 sv utgöra (unregelmäßig): utgör, utgjorde, utgjort; utgjord, utgjort, utgjorda; utgörs, utgjordes
 sv utlysa (Gruppe 2): utlyser, utlyste, utlyst; utlyst, utlyst, utlysta; utlyses, utlystes
 sv utnyttja (Gruppe 1): utnyttjar, utnyttjade, utnyttjat; utnyttjad, utnyttjat, utnyttjade; utnyttjas, utnyttjades
+sv utrota (Gruppe 1): utrotar, utrotade, utrotat; utrotad, utrotat, utrotade; utrotas, utrotades
 sv utsätta (unregelmäßig): utsätter, utsatte, utsatt; utsatt, utsatt, utsatta; utsätts, utsattes
 sv uttrycka (Gruppe 2): uttrycker, uttryckte, uttryckt; uttryckt, uttryckt, uttryckta; uttrycks, uttrycktes
 sv utvandra (Gruppe 1): utvandrar, utvandrade, utvandrat; utvandrad, utvandrat, utvandrade; utvandras, utvandrades
@@ -453,6 +461,7 @@ sv vända (Gruppe 2): vänder, vände, vänt; vänd, vänt, vända; vänds, vän
 sv vänja (unregelmäßig): vänjer, vande, vant; van, vant, vana; vänjs, vandes
 sv vänta (Gruppe 1): väntar, väntade, väntat; väntad, väntat, väntade; väntas, väntades
 sv växa (unregelmäßig): växer, växte, vuxit/växt
+sv växla (Gruppe 1): växlar, växlade, växlat; växlad, växlat, växlade; växlas, växlades
 sv åka (Gruppe 2): åker, åkte, åkt; åkt, åkt, åkta; åks, åktes
 sv ångra (Gruppe 1): ångrar, ångrade, ångrat; ångrad, ångrat, ångrade; ångras, ångrades
 sv åtala (Gruppe 1): åtalar, åtalade, åtalat; åtalad, åtalat, åtalade; åtalas, åtalades

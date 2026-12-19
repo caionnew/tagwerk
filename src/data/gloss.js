@@ -4713,6 +4713,169 @@ nyhetssida||die Nachrichtenseite
 termoskannan|termoskanna|die Thermoskanne
 festsal||der Festsaal
 festvåning||die Festräume (für Feiern zu mieten)
+acre||Acre (englisches Flächenmaß, etwa 0,4 Hektar)
+acres|acre|Acres (englisches Flächenmaß); 160 acres = etwa 65 Hektar
+advokat||Anwalt, Rechtsanwalt (en-Wort)
+agent||Agent, Vermittler (en-Wort)
+agenten|agent|der Agent, der Vermittler
+alvesta||Alvesta (Ort in Småland)
+amerika||Amerika
+andas||atmen
+annans|annan|eines anderen; någon annans = jemand anderem gehörend
+armen|arm|der Arm; dra någon i armen = jemanden am Arm ziehen
+atlanten||der Atlantik
+bark||Rinde, Borke (en-Wort)
+blicken|blick|der Blick
+bläcket|bläck|die Tinte
+bonde||Bauer (en-Wort)
+bonden|bonde|der Bauer
+bondfångare||Bauernfänger, Betrüger (en-Wort)
+borta||weg, fort; där borta = dort drüben
+bänkar|bänk|Bänke
+castle||Castle (englisch: Burg); Castle Garden = Einwanderungsstation in New York
+chicago||Chicago
+dakota||Dakota (Volk im Gebiet des heutigen Minnesota)
+dakotafolk||das Volk der Dakota (ett-Wort)
+dakotafolket|dakotafolk|das Volk der Dakota
+dakotafolkets|dakotafolk|des Volkes der Dakota (Genitiv)
+dakotakrigare||Dakota-Krieger (en-Wort, Mehrzahl gleich)
+dakotamän|dakota|Dakota-Männer
+däck||Deck (ett-Wort); under däck = unter Deck, på däck = an Deck
+därifrån||von dort, von da aus
+döden|död|der Tod; döma till döden = zum Tode verurteilen
+england||England
+famn||Arme, Schoß (en-Wort); i famnen = in den Armen
+famnen|famn|die Arme; hålla någon i famnen = jemanden in den Armen halten
+flod||Fluss, Strom (en-Wort)
+floder|flod|Flüsse
+flyttningsbetyg||Umzugszeugnis (ett-Wort): Bescheinigung des Pfarrers beim Wegzug aus der Gemeinde
+garden||Garden (englisch: Garten); Castle Garden = Einwanderungsstation in New York
+gemensamt|gemensam|gemeinsam (ett-Form); ha något gemensamt = etwas gemeinsam haben
+gratis||umsonst, kostenlos
+grind||Tor, Gatter (en-Wort)
+grinden|grind|das Tor, das Gatter
+gräva||graben; gräva upp = umgraben
+gräver|gräva|graben (Präsens); gräva upp = umgraben
+grått|grå|grau (ett-Form)
+gul||gelb
+guvernör||Gouverneur (en-Wort)
+guvernören|guvernör|der Gouverneur
+handlarna|handlare|die Händler
+hanna||Hanna (Vorname)
+hull||Hull (Hafenstadt in England)
+hundrasextio||hundertsechzig
+hängdes|hänga|wurde gehängt, wurden gehängt (Passiv, Präteritum)
+härbärge||Herberge, Unterkunft (ett-Wort)
+irland||Irland
+kastas|kasta|geworfen werden (Passiv, Präsens)
+kista||Truhe (en-Wort); auch: Sarg
+knyte||Bündel (ett-Wort)
+knyten|knyte|die Bündel
+koj||Koje (en-Wort)
+kojer|koj|Kojen
+kon|ko|die Kuh
+kontrakt||Vertrag (ett-Wort)
+kredit||Kredit (en-Wort); på kredit = auf Kredit, anschreiben lassen
+landkontor||Landamt (ett-Wort): Amt, das in den USA Staatsland an Siedler vergab
+landkontoret|landkontor|das Landamt
+lillebror||kleiner Bruder
+liverpool||Liverpool
+luften|luft|die Luft
+lukta||riechen; lukta fisk = nach Fisch riechen
+luktade|lukta|riechen (Präteritum); lukta fisk = nach Fisch riechen
+löften|löfte|Versprechen (Mehrzahl)
+lönerna|lön|die Löhne
+mankato||Mankato (Stadt in Minnesota)
+mellandäck||Zwischendeck (ett-Wort): billigste Klasse auf Auswandererschiffen
+mellandäcket|mellandäck|das Zwischendeck
+minnesota||Minnesota (Bundesstaat der USA)
+mississippi||Mississippi (Fluss in den USA)
+mjöl||Mehl (ett-Wort)
+mjölet|mjöl|das Mehl
+morbror||Onkel (Bruder der Mutter)
+morbrors|morbror|des Onkels (Genitiv)
+månsson||Månsson (Familienname)
+new||New (englisch: neu); New York
+nordsjön||die Nordsee
+nybyggare||Siedler, Neusiedler (en-Wort, Mehrzahl gleich)
+nödår||Notjahr, Hungerjahr (ett-Wort)
+nödåren|nödår|die Notjahre, die Hungerjahre
+odla||anbauen, bebauen
+odlar|odla|anbauen, bebauen (Präsens)
+orkade|orka|schaffen, die Kraft haben (Präteritum)
+oro||Unruhe, Sorge (en-Wort)
+oxkärra||Ochsenkarren (en-Wort)
+paul||Paul; Saint Paul = Hauptstadt von Minnesota
+plånbok||Brieftasche, Portemonnaie (en-Wort)
+plånboken|plånbok|die Brieftasche, das Portemonnaie
+president||Präsident (en-Wort)
+presidenten|president|der Präsident
+prärie||Prärie (en-Wort)
+prärien|prärie|die Prärie
+präst||Pfarrer, Priester (en-Wort)
+prästen|präst|der Pfarrer
+reling||Reling (en-Wort)
+relingen|reling|die Reling
+resten||der Rest; resten av = der Rest von
+riktiga|riktig|richtig, echt (Mehrzahl)
+räls||Schiene, Gleis (en-Wort)
+rälsen|räls|die Schienen, das Gleis
+rättegångar|rättegång|Gerichtsverfahren, Prozesse
+saint||Saint (englisch: heilig); Saint Paul = Hauptstadt von Minnesota
+sikte||Sicht (ett-Wort); land i sikte = Land in Sicht
+sjöman||Seemann (en-Wort)
+sjösjuk||seekrank
+sjösjuka|sjösjuk|seekrank (Mehrzahl); auch: die Seekrankheit
+sjöss|sjö|till sjöss = auf See
+skorsten||Schornstein (en-Wort)
+skorstenar|skorsten|Schornsteine
+skörd||Ernte (en-Wort)
+skörden|skörd|die Ernte
+snelling||Snelling; Fort Snelling = Fort bei Saint Paul
+socken||Kirchspiel, Gemeinde (en-Wort)
+socknen|socken|das Kirchspiel, die Gemeinde
+stickar|sticka|stricken (Präsens)
+stilla||still, ruhig
+stock||Baumstamm, Balken (en-Wort)
+stockar|stock|Baumstämme, Balken
+storma||stürmen; det stormar = es stürmt
+stormar|storma|stürmen (Präsens); det stormar = es stürmt
+strukit|stryka|gestrichen (Supinum)
+stuga||Hütte, Häuschen (en-Wort)
+stugan|stuga|die Hütte
+sucka||seufzen
+suckade|sucka|seufzen (Präteritum)
+svalt|svälta|hungerte, hungerten (Präteritum von svälta); auch: kühl (ett-Form von sval)
+svält||Hunger, Hungersnot (en-Wort)
+säd||Getreide, Saat (en-Wort)
+säden|säd|das Getreide
+tiggare||Bettler (en-Wort, Mehrzahl gleich)
+torka||Dürre (en-Wort); auch: trocknen, abtrocknen
+torkan|torka|die Dürre
+torp||Kate, kleiner Pachthof (ett-Wort)
+torpare||Kätner, Häusler (en-Wort): pachtete ein Torp gegen Arbeit beim Bauern
+torpet|torp|die Kate, der Pachthof
+trehundra||dreihundert
+träden|träd|die Bäume
+tvärs||quer; tvärs över = quer über
+utrota||ausrotten
+utrotas|utrota|ausgerottet werden (Passiv)
+varor|vara|Waren
+väggarna|vägg|die Wände
+värsta|värst|schlimmste; den värsta = der, die, das schlimmste
+väster||Westen; i väster = im Westen, väster om = westlich von
+västergötland||Västergötland (Landschaft in Westschweden)
+växla||wechseln; växla pengar = Geld wechseln
+växlade|växla|wechseln (Präteritum); växla pengar = Geld wechseln
+våg||Welle, Woge (en-Wort)
+vågen|våg|die Welle
+york||York; New York
+åkrar||Äcker, Felder (Mehrzahl von åker)
+ångbåt||Dampfer, Dampfschiff (en-Wort)
+ångbåten|ångbåt|der Dampfer
+östergötland||Östergötland (Landschaft in Ostschweden)
+fången||gefangen; hålla någon fången = jemanden gefangen halten
+fångna|fången|gefangen (Mehrzahl); hållas fångna = gefangen gehalten werden
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)

@@ -122,7 +122,8 @@ du entscheidest, erst „Was würdest du tun?“, dann was geschah (B); Reisetag
 unterscheiden: möglichst jede in einer Form, die noch keine hat, nie zweimal dieselbe hintereinander. Mit Figur, ohne Figur, viele
 Stimmen, Briefe, ein Gegenstand, je nachdem, was der Stoff trägt; bei jedem Thema unten steht die gewählte Form mit Grund. Vergeben:
 Wie es geschah (Palme), erfundene Figur (Los 33), du entscheidest (23-F), Briefe (Två mammor), viele Stimmen (Beredskap), ein Gegenstand erzählt (Cuenca),
-Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch (La guerra larga). Frei: ein Tag, der alles änderte; Reisetagebuch.
+Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch (La guerra larga), Reisetagebuch (Mot Amerika). Frei: ein Tag, der
+alles änderte.
 
 **Abwägung Paket 3 (28.11.):**
 - 23-F: du entscheidest (A, gewählt: Die Nacht hing an Entscheidungen weniger Menschen, die Frage am Ende jedes Teils macht die
@@ -147,6 +148,13 @@ Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch 
   Thema, die Archive sind echt, und beide Seiten kommen vor, ohne dass die Erzählung Partei ergreift); ein Tag, der alles änderte
   (A−: zu distanziert für eine Familiengeschichte); Familienchronik (B+: im selben Paket schon vergeben).
 
+**Abwägung Paket 6, Schwedisch (19.12.):**
+- Mot Amerika: Reisetagebuch (A, gewählt: die einzige noch freie Form außer „ein Tag“, und eine Auswanderung ist eine Reise; die
+  Schreiberin weiß nur, was sie unterwegs erfährt, und entscheidet am Ende selbst, was sie nach Hause schreibt); Briefe (B+:
+  vergeben an Två mammor, die Amerikabriefe kommen als Stoff vor); ein Tag, der alles änderte (B: Stationen ohne Figur, die Reise
+  würde zur Chronik). Sechs statt fünf Teile, weil der Krieg von 1862 nicht in einen halben Teil passt; Fakten geprüft am 19.12. an
+  den Quellen je Teil.
+
 **Lernfunktionen:** dasselbe Thema über viele Texte, Schlüsselwörter kehren wieder (A, der eigentliche Gewinn); „Bisher“ (A);
 Cliffhanger und Vorschau (A−); Personen und Wörter der Reihe, ohne Vorgriff (A−); „Erinnerst du dich?“, eine Frage zu einem früheren
 Teil (B+, seit 24.119.0: ab Teil 3 eine je Teil, Textstelle „In Teil …“); Fragen in beiden Sprachen, bei „Fortgeschritten“ zielsprachig (B+,
@@ -168,7 +176,8 @@ statsminister Olof Palme ihjäl på väg hem från bion. Det här är berättels
 - **Beredskap (A, umgesetzt in 24.102.0):** viele Stimmen, weil jede eine andere Haltung zur Neutralität zeigt, 6 Teile, B2: Rekrut an der norwegischen
   Grenze, Eisenbahner an den deutschen Urlauberzügen, Journalistin unter Zensur, dänische Juden über den Öresund 1943, die Weißen
   Busse 1945.
-- **Mot Amerika (A−):** Form neu abwägen (Briefe hat Två mammor), erfundene Familie aus Småland, Hungerjahre um 1867, Überfahrt, Minnesota, 5 Teile, B1.
+- **Mot Amerika (A−, umgesetzt in 24.164.0, Reisetagebuch):** erfundene Familie aus Småland, Hungerjahre 1867–1869, Überfahrt,
+  Minnesota, 6 Teile, B1.
 - **Sverige på tio dagar (A−):** zehn Tage von 1520 bis zum NATO-Beitritt 2024.
 - **Ålandsfrågan 1917–21 (B+)** und **Unionen 1905 (B+):** zwei Unabhängigkeitsfragen, beide ohne Krieg gelöst.
 - **Spanienfrivilliga (B+):** erfundener Waldarbeiter aus Norrland unter den gut 500 schwedischen Freiwilligen; Schwedisch über

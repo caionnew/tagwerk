@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.164.0
+**Neue Reihe auf Schwedisch: „Mot Amerika“, B1, sechs Teile, als Reisetagebuch.** Dein Wunsch vom 19.12.: neuer Inhalt. Die Form hatte noch keine Reihe; Inhalt hier bewusst nicht beschrieben.
+- Fakten je Teil an zwei bis vier Quellen geprüft (Stand 19.12.), erfundene Personen in „Was ist echt?“ genannt. Sechs statt der geplanten fünf Teile, Grund in REIHEN.md.
+- Wörterbuch: 163 schwedische Einträge, damit jedes Wort der Reihe nachschlagbar ist; neun neue Verben in `tests/fixtures/verbformen.txt`, alle gelesen. Sieben Wörter kommen nie als Lücke (englische Maßeinheit, Namen für genau eine Sache).
+- Doku: REIHEN.md (Abwägung Paket 6, vergebene Formen, Themenliste), IDEEN.md.
+- Tests: 747 Einheitstests, 140 Browser-Tests.
+
 ## 24.163.1
 **Vorab-Prüfung, sechster Durchgang: 209 richtige Übersetzungen als Alternativen; Unsinn in Grammatik-Übungen nicht mehr „fast richtig“ (CI vom 18.12.).**
 - **Die nächsten 50 neuen Sätze je Sprache** in deiner Reihenfolge aus dem Backup vom 18.12.: je Satz meine Übersetzungen nur aus dem Deutschen, gewertet wie beim Üben. Schwedisch 226 Fassungen, 142 galten als falsch, 101 davon richtig (112 Alternativen in 44 Sätzen); Spanisch 232, 135 als falsch, 88 richtig (97 Alternativen in 40 Sätzen). Darunter zwei Zielsätze, die mehr verlangten als das Deutsche: „Bei diesen Verhandlungen“ galt nur in der Einzahl, „bringt sie uns gerade“ nur mit „ahora mismo“. Einzelheiten in BEFUNDE.md.

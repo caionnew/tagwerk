@@ -530,6 +530,153 @@ Love tar en penna och skriver något längst ner på den sista sidan. Ett litet 
          ['Erinnerst du dich: Was sagte Elin 1967 über das Du?', ['Beim h seien die Leute auch wütend gewesen', 'Das Du klinge freundlich und modern', 'Ein Minister habe das Du eingeführt'], 'Det var likadant med h:et, säger hon.', 'Minns du: Vad sa Elin 1967 om duet?', ['Att folk blev arga för h:et också', 'Att du låter vänligt och modernt', 'Att en minister hade infört duet']]],
       keep:[['Läraren skriver ordet på tavlan.', 'Die Lehrerin schreibt das Wort an die Tafel.'], ['Love tänker att det låter bekant.', 'Love denkt, dass das bekannt klingt.']],
       src:['LexicoNordica, Silén, „Den fjortonde upplagan av SAOL“ (April 2015, mehr als 13 000 neue Wörter)', 'Sveriges Radio, „Hen in i Svenska Akademiens ordlista“ (23.3.2015)', 'SVT, „Hen med i Akademiens ordlista“', 'Göteborgs universitet, „Svenska Akademiens ordlista får tusentals nya ord“ (erste Ausgabe 1874)'] }
+  ] },
+// Paket 6 (24.164.0): Auswanderung nach Minnesota 1868–1869, „Reisetagebuch“. Familie, Onkel und Nachbar erfunden; Hungerjahre,
+// Reiseweg, Castle Garden, Heimstättengesetz und der Krieg von 1862 geprüft am 19.12.2026 an den Quellen je Teil.
+{ id:'amerika', title:'Mot Amerika', topic:'Geschichte', level:'B1', form:'reise',
+  teaser:'Från ett torp i Småland till prärien i Minnesota, 1868–1869.',
+  intro:['Mellan 1850 och 1930 lämnar över en miljon svenskar sitt land, de flesta för att resa till Amerika. Den första stora vågen kommer efter nödåren 1867–1869. Hanna, nitton år, skriver dagbok på vägen.',
+    'Zwischen 1850 und 1930 verlassen über eine Million Schweden ihr Land, die meisten, um nach Amerika zu gehen. Die erste große Welle kommt nach den Hungerjahren 1867–1869. Hanna, neunzehn, führt unterwegs Tagebuch.'],
+  real:'Hanna, ihre Familie, Onkel Anders und der Nachbar Lars Månsson sind erfunden. Belegt sind Hungerjahre, Reiseweg, Castle Garden, Heimstättengesetz und der Krieg von 1862.',
+  cast:[['Hanna', 'erfunden: Tochter eines Kätners in Småland, neunzehn Jahre alt, schreibt das Tagebuch', 1], ['Far', 'erfunden: Hannas Vater, Kätner', 1],
+    ['Mor', 'erfunden: Hannas Mutter', 1], ['Johan', 'erfunden: Hannas kleiner Bruder', 1], ['Mormor', 'erfunden: Hannas Großmutter, zu alt für die Reise', 1],
+    ['Morbror Anders', 'erfunden: Hannas Onkel, seit fünf Jahren in Minnesota', 1], ['Lars Månsson', 'erfunden: Nachbar in Minnesota, Siedler seit 1861', 5]],
+  words:[['torka', 1], ['skörd', 1], ['odla', 1], ['jord', 1], ['brev', 1], ['biljett', 2], ['flyttningsbetyg', 2], ['ångbåt', 2], ['mellandäck', 3], ['sjösjuk', 3],
+    ['bondfångare', 4], ['nybyggare', 5], ['landkontor', 5], ['rättegång', 6]],
+  parts:[
+    { title:'Torkan', when:'aug 1868', date:'Ett torp i Småland, 9 augusti 1868',
+      body:`Mormor gav mig den här boken i dag. ”Skriv ner allt”, sa hon, ”så att jag får veta hur ni har det.” Jag förstod inte vad hon menade förrän i kväll.
+
+Det har knappt regnat på hela sommaren. Säden på våra små åkrar är gul och torr, och korna hittar inget gräs. Mormor säger att det är den värsta torkan hon minns. Förra sommaren var kall och skörden dålig. Nu blir skörden dålig igen, och mjölet räcker inte till jul. I socknen har några redan börjat baka bröd av bark.
+
+Vi är torpare. Far arbetar tre dagar i veckan åt bonden på gården, och resten av tiden sköter han vårt torp. Men vad hjälper det, när jorden inte ger något?
+
+I söndags kom ett brev från morbror Anders. Han reste till Amerika för fem år sedan och bor nu i Minnesota. Far läste brevet högt vid bordet. Där borta får man jord nästan gratis, skrev morbror: 160 acres till den som bor på jorden och odlar den i fem år. Det är mer jord än hela vår by har. Allt är bättre i Amerika, skrev han: maten, lönerna och folket.
+
+Mor sa ingenting. Hon tittade bara på mormor, som är för gammal för en så lång resa.
+
+I kväll satt far länge ute på trappan. Sedan kom han in och sa: ”Vi kan inte bo kvar här. Till våren reser vi.”
+
+Johan, min lillebror, hoppade av glädje. Jag gjorde inte det. Jag tänkte på mormor.`,
+      q:[['Warum will der Vater Småland verlassen?', ['Die Ernte fällt das zweite Jahr in Folge aus', 'Der Bauer will ihm das Torp wegnehmen', 'Onkel Anders braucht Hilfe auf seinem Hof'], 'Nu blir skörden dålig igen, och mjölet räcker inte till jul.', 'Varför vill far lämna Småland?', ['Skörden blir dålig för andra året', 'Bonden vill ta torpet från honom', 'Morbror Anders behöver hjälp på gården']],
+         ['Was verspricht der Brief des Onkels?', ['Land fast umsonst, wenn man es bebaut', 'Gut bezahlte Arbeit für die ganze Familie', 'Eine Fahrkarte, die er schon bezahlt hat'], 'Där borta får man jord nästan gratis', 'Vad lovar morbrors brev?', ['Jord nästan gratis om man odlar den', 'Bra betalt arbete åt hela familjen', 'En biljett som han redan har betalat']],
+         ['Warum freut sich Hanna nicht wie Johan?', ['Die Großmutter bleibt zurück', 'Sie fürchtet sich vor der langen Seereise', 'Sie glaubt dem Brief des Onkels nicht'], 'Jag tänkte på mormor.', 'Varför blir Hanna inte glad som Johan?', ['Mormor ska stanna kvar', 'Hon är rädd för den långa resan över havet', 'Hon tror inte på morbrors brev']]],
+      keep:[['Det har knappt regnat på hela sommaren.', 'Es hat den ganzen Sommer kaum geregnet.'], ['Jag tänkte på mormor.', 'Ich dachte an Großmutter.']],
+      src:['SMHI, „1868 – ett av nödåren“ (Dürresommer 1868 auch in Teilen Smålands, Brot mit Rinde)', 'SVT, „150 år sedan Sverige svalt“ (kalter Sommer 1867, Dürre 1868, die letzte Hungersnot in Schweden)', 'National Archives (USA), „Homestead Act (1862)“ (160 Acres nach fünf Jahren Wohnen und Bebauen)', 'Augustana College, Swenson Center, Dauerausstellung (Amerikabriefe, oft zu rosig, ziehen Verwandte nach)'] },
+    { title:'Tåget', when:'april 1869', date:'Göteborg, 22 april 1869',
+      hook:'Familjen lämnar torpet, och Hanna åker tåg för första gången.',
+      recap:['Sommaren 1868 regnar det knappt i Småland, och skörden blir dålig igen. Ett brev från morbror Anders i Minnesota lovar jord nästan gratis, och far bestämmer att familjen ska resa.',
+        'Im Sommer 1868 regnet es in Småland kaum, und die Ernte fällt wieder schlecht aus. Ein Brief von Onkel Anders aus Minnesota verspricht Land fast umsonst, und der Vater beschließt, dass die Familie auswandert.'],
+      body:`Vintern var den värsta jag minns. Vi åt gröt utan mjölk och bröd med bark i, och på vägarna gick tiggare från gård till gård. Far sålde kon, och mor sålde sin kista. Resten av pengarna till biljetterna skickade morbror.
+
+Pass behöver man inte längre, men prästen måste skriva ett flyttningsbetyg. Utan det får man ingen biljett. Prästen suckade när han skrev. Halva socknen vill till Amerika nu, sa han.
+
+I måndags åkte vi till stationen i Alvesta med grannens häst och vagn. Mormor följde oss till grinden, längre orkade hon inte. Hon höll min hand länge och sa bara: ”Glöm inte boken.”
+
+Sedan åkte jag tåg för första gången i mitt liv. Det gick så fort att träden flög förbi. Johan stod vid fönstret hela dagen och räknade kor.
+
+Nu är vi i Göteborg. Staden är full av folk som ska till Amerika, från Värmland, från Dalarna, från hela landet. Vi bor i ett härbärge nära hamnen, tjugo personer i samma rum. I går köpte far biljetterna av en agent. Agenten skrev in våra namn och vår socken i en stor bok och gav far ett kontrakt.
+
+I morgon går ångbåten. Men den går inte till Amerika, utan till England. Det finns ingen båt härifrån direkt till Amerika, sa agenten. Först två dagar till Hull, sedan tåg till Liverpool och därifrån ett stort skepp över havet.
+
+Jag har aldrig sett havet förut. Det är grått och tar aldrig slut.`,
+      q:[['Warum braucht die Familie ein Papier vom Pfarrer?', ['Ohne Umzugszeugnis gibt es keine Fahrkarte', 'Ohne Pass darf man Schweden nicht verlassen', 'Die Kirche verlangt Geld für die Ausreise'], 'Utan det får man ingen biljett.', 'Varför behöver familjen ett papper från prästen?', ['Utan flyttningsbetyg får man ingen biljett', 'Utan pass får man inte lämna Sverige', 'Kyrkan tar betalt när man reser ut']],
+         ['Was zeigt die Bemerkung des Pfarrers?', ['Viele wollen damals fort', 'Die halbe Gemeinde ist verarmt', 'Er möchte selbst nach Amerika'], 'Halva socknen vill till Amerika nu, sa han.', 'Vad visar prästens ord?', ['Många vill resa nu', 'Halva socknen har blivit fattig', 'Han vill själv resa till Amerika']],
+         ['Wie kommt die Familie nach Amerika?', ['Über England, weil kein Schiff direkt fährt', 'Mit einem Segelschiff direkt von Göteborg', 'Mit dem Zug nach Hamburg, dann per Schiff'], 'Det finns ingen båt härifrån direkt till Amerika, sa agenten.', 'Hur kommer familjen till Amerika?', ['Via England, för ingen båt går direkt', 'Med ett segelfartyg direkt från Göteborg', 'Med tåg till Hamburg och sedan båt']]],
+      keep:[['Utan det får man ingen biljett.', 'Ohne das bekommt man keine Fahrkarte.'], ['Jag har aldrig sett havet förut.', 'Ich habe das Meer noch nie gesehen.']],
+      src:['Hans Högman, „The Emigrant Journey“ (Umzugszeugnis vom Pfarrer als Bedingung für die Fahrkarte, Agenten in Göteborg)', 'Hans Högman, „Domestic travel certificates“ (Passpflicht im Inland und ins Ausland am 21.9.1860 abgeschafft)', 'Wikipedia (schwedisch), „Södra stambanan“ (über Alvesta, 1864 bis Falköping, Anschluss nach Göteborg)', 'Port of Gothenburg, Geschichte des Hafens (seit Ende der 1860er Jahre meist über Hull, keine direkte Linie nach Amerika)'] },
+    { title:'Mellandäcket', when:'maj 1869', date:'Atlanten, maj 1869',
+      hook:'Först Nordsjön, sedan England och till sist det stora havet.',
+      recap:['Efter en vinter med svält lämnar familjen torpet och mormor och åker tåg till Göteborg. Där väntar de på en ångbåt till England, eftersom ingen båt går direkt till Amerika.',
+        'Nach einem Hungerwinter verlässt die Familie das Torp und die Großmutter und fährt mit dem Zug nach Göteborg. Dort wartet sie auf einen Dampfer nach England, weil kein Schiff direkt nach Amerika fährt.'],
+      body:`Två dagar på Nordsjön. Båten luktade fisk och olja, och nästan alla var sjösjuka. Mor låg stilla hela tiden och sa inte ett ord.
+
+I Hull gick vi i en lång rad från hamnen till stationen, med kistor och knyten. Folk på gatan stod och tittade på oss. Tåget gick tvärs över England på en dag, och jag har aldrig sett så många skorstenar.
+
+I Liverpool låg vårt skepp och väntade, större än en kyrka. Vi bor i mellandäcket, under däck, där det är mörkt nästan hela dagen. Hundratals människor sover i kojer längs väggarna, från Sverige, Norge, Irland och Tyskland. Vi förstår inte varandra, men alla har samma oro i blicken.
+
+Vi får mat varje dag, mer än vi fick hemma i vintras. Johan säger att han gärna stannar på båten för alltid.
+
+Men nätterna är svåra. När det stormar kastas allt omkring, barn gråter, och luften blir så tung att man knappt kan andas. En natt trodde jag att skeppet skulle gå under. Far satt uppe och höll Johan i famnen tills det blev ljust.
+
+Mor har börjat äta igen. På dagarna sitter hon på däck med en kvinna från Irland. De har inget språk gemensamt, men de stickar tillsammans och skrattar.
+
+I dag har vi varit till sjöss i tolv dagar. En sjöman sa att vi ser land om två eller tre dagar. Jag har stått vid relingen sedan i morse.
+
+Mormor, du skulle se det här havet. Det är så stort att jag inte kan tänka på något annat, och ändå längtar jag hem till vår lilla sjö.`,
+      q:[['Erinnerst du dich: Worum bat die Großmutter Hanna am Tor?', ['Das Buch nicht zu vergessen', 'Bald wieder heimzukommen', 'Ihr oft Briefe zu schreiben'], 'Glöm inte boken.', 'Minns du: Vad bad mormor Hanna om vid grinden?', ['Att inte glömma boken', 'Att snart komma hem igen', 'Att skriva brev ofta']],
+         ['Was überrascht Hanna am Essen auf dem Schiff?', ['Es gibt mehr als zu Hause im Winter', 'Es gibt nur Fisch und Brot', 'Man muss es selbst mitbringen'], 'Vi får mat varje dag, mer än vi fick hemma i vintras.', 'Vad är överraskande med maten på skeppet?', ['Det är mer än hemma i vintras', 'Det är bara fisk och bröd', 'Man måste ta med den själv']],
+         ['Was zeigt die Szene mit der Frau aus Irland?', ['Nähe geht auch ohne gemeinsame Sprache', 'Die Mutter lernt an Bord Englisch', 'Iren und Schweden streiten unter Deck'], 'De har inget språk gemensamt, men de stickar tillsammans och skrattar.', 'Vad visar det som händer med kvinnan från Irland?', ['Man kan komma nära varandra utan språk', 'Mor lär sig engelska på skeppet', 'Irländare och svenskar bråkar under däck']]],
+      keep:[['Vi förstår inte varandra, men alla har samma oro i blicken.', 'Wir verstehen einander nicht, aber alle haben dieselbe Sorge im Blick.'], ['Men nätterna är svåra.', 'Aber die Nächte sind schwer.']],
+      src:['Hans Högman, „The Emigrant Journey 1880“ (zwei Tage nach Hull, Zug nach Liverpool, dort die großen Linien nach New York)', 'Port of Gothenburg, Geschichte des Hafens (Wilson Line nach Hull)', 'Norway Heritage, „Port of Hull“ (Verhältnisse an Bord und der Weg durch Hull)', 'Saints by Sea, Dampferfahrten Liverpool–New York 1869 (13 bis 15 Tage)'] },
+    { title:'Castle Garden', when:'maj 1869', date:'New York och Chicago, maj 1869',
+      hook:'Land i sikte, men i New York väntar inte bara vänner.',
+      recap:['Familjen åker ångbåt till Hull, tåg genom England och sedan över Atlanten i mellandäcket på ett stort skepp från Liverpool. Efter nästan två veckor till sjöss väntar de på att se land.',
+        'Die Familie fährt mit dem Dampfer nach Hull, mit dem Zug durch England und dann im Zwischendeck eines großen Schiffes von Liverpool über den Atlantik. Nach fast zwei Wochen auf See warten sie darauf, Land zu sehen.'],
+      body:`Vi kom fram till New York en morgon i regn. Ingen fick gå direkt ut i staden. Alla fördes först till Castle Garden, ett stort runt hus vid vattnet.
+
+Där inne var det fullt av människor och kistor. En läkare tittade på oss, och en man vid ett bord skrev in våra namn. Vid ett annat bord växlade far våra pengar, och vid ett tredje köpte vi biljetter till tåget västerut. En svensk som arbetade där sa: ”Lita inte på någon utanför dörren, inte ens om de pratar svenska.”
+
+Han hade rätt. Utanför väntade män som ville bära våra kistor och visa oss till billiga hotell. En av dem talade svenska och kallade far för bror. Han sa att våra biljetter var falska och att han kunde byta dem mot riktiga. Far hade redan tagit fram plånboken när jag drog honom i armen. Hemma skulle man kalla en sådan man för bondfångare.
+
+Sedan satt vi två dygn på tåget till Chicago, på hårda bänkar av trä. Genom fönstret såg jag skogar, städer och floder, större än något i Småland.
+
+I Chicago bor tusentals svenskar. Vi hörde vårt eget språk på gatan och köpte bröd av en kvinna från Östergötland. Hon sa att resten av resan är lätt: tåg till floden Mississippi och sedan båt uppför floden till Saint Paul.
+
+Morbror har skrivit att han möter oss där rälsen tar slut, väster om Saint Paul. Om en vecka har vi kommit hela vägen.
+
+Johan frågar varje dag hur Amerika ser ut. ”Det här är Amerika”, säger jag. Men jag vet vad han menar. Han väntar på landet i morbrors brev.`,
+      q:[['Warum warnt der Schwede in Castle Garden auch vor Landsleuten?', ['Betrüger gewinnen so leichter Vertrauen', 'Viele Schweden in New York sind Diebe', 'Er will selbst an den Neuen verdienen'], 'Lita inte på någon utanför dörren, inte ens om de pratar svenska.', 'Varför varnar svensken även för folk som pratar svenska?', ['Med språket vinner bedragare förtroende', 'Många svenskar i New York är tjuvar', 'Han vill själv tjäna pengar på dem']],
+         ['Wie rettet Hanna das Geld der Familie?', ['Sie hält den Vater zurück', 'Sie versteckt die Fahrkarten im Kleid', 'Sie ruft einen Polizisten zu Hilfe'], 'Far hade redan tagit fram plånboken när jag drog honom i armen.', 'Hur räddar Hanna familjens pengar?', ['Hon hindrar far', 'Hon gömmer biljetterna i klänningen', 'Hon ropar på en polis']],
+         ['Worauf wartet Johan?', ['Auf das Land aus den Briefen des Onkels', 'Auf das Meer, das er vermisst', 'Auf die Großmutter, die nachkommt'], 'Han väntar på landet i morbrors brev.', 'Vad väntar Johan på?', ['På landet i morbrors brev', 'På havet som han saknar', 'På mormor som ska komma efter']]],
+      keep:[['Han hade rätt.', 'Er hatte recht.'], ['Han väntar på landet i morbrors brev.', 'Er wartet auf das Land aus Onkels Briefen.']],
+      src:['National Park Service, „Castle Garden“ (Einwanderungsstation 1855 bis 1890, Untersuchung, Registrierung, Geldwechsel und Bahnfahrkarten im Haus, Schutz vor Betrügern)', 'Encyclopedia of Chicago, „Swedes“ (6 154 Schweden in Chicago 1870)', 'MNHS, MNopedia, „Swedish Immigration to Minnesota“ (Bahn nach Chicago und an den Mississippi, Dampfer nach St. Paul)', 'MNHS, MNopedia, „St. Paul and Pacific Railroad“ (Bau der Strecke nach Westen)'] },
+    { title:'Hundrasextio acres', when:'juli 1869', date:'Kandiyohi County, Minnesota, juli 1869',
+      hook:'Jorden blir deras, men vems var den förut?',
+      recap:['I New York blir far nästan lurad av en bondfångare. Sedan reser familjen med tåg och båt till Minnesota, där morbror Anders ska möta dem.',
+        'In New York fällt der Vater fast auf einen Betrüger herein. Dann reist die Familie mit Zug und Schiff nach Minnesota, wo Onkel Anders sie abholen will.'],
+      body:`Morbror Anders väntade där rälsen tog slut, med en oxkärra. Han har blivit gammal på fem år, och händerna är hårda som trä. Men han skrattade när han såg mor, och mor grät.
+
+I förra veckan for far och morbror till landkontoret. Far skrev sitt namn på ett papper och betalade en liten avgift. Nu har vi 160 acres vid en sjö, en halv dags väg från morbror. Om vi bor här och odlar jorden i fem år, blir den vår för alltid.
+
+Här finns ingenting, bara gräs så högt att Johan försvinner i det och några träd vid sjön. Far och morbror bygger en stuga av stockar. Mor och jag gräver upp jorden för potatis. Det är för sent att så säd i år.
+
+I söndags kom grannen Lars Månsson på besök. Han kom hit från Västergötland redan 1861. På kvällen pekade han mot sjön i väster och berättade.
+
+Hela landet här var dakotafolkets. De hade sålt det mesta till USA mot löften om pengar och varor varje år. Men sommaren 1862 kom pengarna för sent, handlarna ville inte ge dem mat på kredit, och barnen svalt. Då började kriget. På sex veckor dödade dakotakrigare fler än femhundra nybyggare, bland dem tretton svenskar vid sjön där borta. Lars och hans familj flydde och kom tillbaka först efter fyra år.
+
+”Alla dakota var inte med”, sa han. ”Några gömde sina vita grannar.”
+
+Jag frågade vad som hände med dakotafolket efter kriget. Lars tittade ner i marken och svarade inte.
+
+Morbror har bott här i fem år. Han skrev aldrig ett ord om det här.`,
+      q:[['Was muss die Familie tun, damit das Land ihr gehört?', ['Fünf Jahre darauf wohnen und es bebauen', 'Es in Raten an den Staat abbezahlen', 'Den Onkel als Bürgen eintragen lassen'], 'Om vi bor här och odlar jorden i fem år, blir den vår för alltid.', 'Vad måste familjen göra för att jorden ska bli deras?', ['Bo där och odla jorden i fem år', 'Betala staten lite i taget', 'Skriva in morbror som borgensman']],
+         ['Warum kam es laut Lars 1862 zum Krieg?', ['Die Dakota hungerten, weil Versprochenes ausblieb', 'Die Dakota wollten die Schweden vertreiben', 'Die Siedler hatten die Dakota angegriffen'], 'Men sommaren 1862 kom pengarna för sent, handlarna ville inte ge dem mat på kredit, och barnen svalt.', 'Varför blev det krig 1862, enligt Lars?', ['Dakota svalt när det som lovats inte kom', 'Dakota ville driva bort svenskarna', 'Nybyggarna hade anfallit dakotafolket']],
+         ['Erinnerst du dich: Wie beschrieb der Onkel Amerika im ersten Brief?', ['Dort sei alles besser', 'Dort werde jeder schnell reich', 'Die Reise sei leicht und billig'], 'Allt är bättre i Amerika, skrev han', 'Minns du: Hur beskrev morbror Amerika i sitt första brev?', ['Allt var bättre där', 'Där blev alla snabbt rika', 'Resan var lätt och billig']]],
+      keep:[['Det är för sent att så säd i år.', 'Für die Aussaat ist es dieses Jahr zu spät.'], ['Lars tittade ner i marken och svarade inte.', 'Lars sah zu Boden und antwortete nicht.']],
+      src:['MNHS, „The US-Dakota War of 1862“ (Verträge, verspätete Zahlungen, Händler ohne Kredit, Hunger)', 'MNHS, MNopedia, „Ramsey, Alexander“ (sechs Wochen Krieg, rund 530 getötete Zivilisten, etwa 70 Soldaten, ungezählte Dakota)', 'MNHS, „The West Lake Attack“ (13 Schweden der Familien Broberg und Lundborg am 20.8.1862, die Siedler kamen 1861 aus Västergötland)', 'History.com, Dakota-Prozesse 1862 (manche Dakota verschonten oder schützten Siedler, die sie kannten)'] },
+    { title:'Boken', when:'dec 1869', date:'Kandiyohi County, december 1869',
+      hook:'Vintern kommer, och Hanna måste bestämma vad hon ska skriva hem.',
+      recap:['Familjen får 160 acres vid en sjö i Minnesota och börjar bygga en stuga. Grannen Lars berättar att landet var dakotafolkets och att det var krig här 1862, men morbror har aldrig skrivit om det.',
+        'Die Familie bekommt 160 Acres an einem See in Minnesota und beginnt, eine Hütte zu bauen. Der Nachbar Lars erzählt, dass das Land den Dakota gehörte und dass hier 1862 Krieg war, doch der Onkel hat nie darüber geschrieben.'],
+      body:`Snön kom i november, och nu är det så kallt att bläcket fryser om jag inte håller det nära elden. Stugan är liten, men den är vår. Vi har potatis till våren och en ko som morbror har lånat oss.
+
+I går kväll frågade jag morbror om dakotafolket. Först ville han inte svara. Sedan berättade han.
+
+Efter kriget dömde en domstol av soldater över trehundra dakotamän till döden. Några rättegångar tog bara fem minuter, och ingen fick en advokat. Presidenten ändrade de flesta domarna, men den 26 december 1862 hängdes trettioåtta män i Mankato, alla på samma dag. Kvinnor, barn och gamla hölls fångna i ett läger vid Fort Snelling hela vintern, och många dog där. Sedan fördes de bort från Minnesota. Guvernören hade sagt att dakotafolket skulle utrotas eller drivas bort för alltid.
+
+”Därför var jorden fri”, sa morbror. ”Ingen här pratar om det.”
+
+”Och dina brev?” frågade jag. ”Du skrev att allt är bättre här.”
+
+Han var tyst länge. ”Man skriver om det som går bra”, sa han till slut. ”Ingen vill läsa om resten. Och jag ville att ni skulle komma.”
+
+I kväll har jag läst hela den här boken, från torkan hemma till snön här. Mormor, nu skickar jag den till dig. Jag har inte strukit något. Här finns mat och jord, och Johan har blivit stark. Men allt är inte bättre i Amerika, och jorden var inte fri. Den var någon annans.`,
+      q:[['Was erfährt Hanna über die Prozesse nach dem Krieg?', ['Sie waren hastig und ohne Verteidiger', 'Der Präsident ließ alle Verurteilten hängen', 'Nur die Anführer wurden angeklagt'], 'Några rättegångar tog bara fem minuter, och ingen fick en advokat.', 'Vad får Hanna veta om rättegångarna efter kriget?', ['De gick fort och utan advokat', 'Presidenten lät hänga alla som dömdes', 'Bara ledarna ställdes inför rätta']],
+         ['Warum schrieb der Onkel nur Gutes?', ['Er wollte, dass die Familie nachkommt', 'Seine Briefe wurden von Beamten gelesen', 'Er wusste damals nichts vom Krieg'], 'Och jag ville att ni skulle komma.', 'Varför skrev morbror bara om det som var bra?', ['Han ville att familjen skulle komma', 'Hans brev lästes av tjänstemän', 'Han visste inget om kriget då']],
+         ['Was meint Hanna mit dem letzten Satz?', ['Man hat das Land den Dakota genommen', 'Es gehört eigentlich noch dem Onkel', 'Es gehört der Eisenbahngesellschaft'], 'Den var någon annans.', 'Vad menar Hanna med den sista meningen?', ['Den togs från dakotafolket', 'Den tillhör egentligen morbror', 'Den tillhör järnvägsbolaget']]],
+      keep:[['Stugan är liten, men den är vår.', 'Die Hütte ist klein, aber sie gehört uns.'], ['Jag har inte strukit något.', 'Ich habe nichts gestrichen.']],
+      src:['MNHS, Historic Fort Snelling, „The US-Dakota War of 1862“ (392 Angeklagte, 303 Todesurteile, manche Prozesse nicht länger als fünf Minuten)', 'Equal Justice Initiative, 5. November 1862 (keine Anwälte, Lincoln wandelt die meisten Urteile um, 26.12.1862 größte Massenhinrichtung der USA)', 'MNHS, „Alexander Ramsey“ (Rede vom 9.9.1862: die Dakota seien auszurotten oder für immer zu vertreiben)', 'Star Tribune, Zeittafel zum Krieg von 1862 (Winterlager bei Fort Snelling, viele Tote, danach Vertreibung aus Minnesota)'] }
   ] }
 ],
 es:[

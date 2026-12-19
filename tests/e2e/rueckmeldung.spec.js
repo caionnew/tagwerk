@@ -47,7 +47,8 @@ test('Rückmeldung: Urteil und „wann wieder“ auf einer Höhe; Lücke ohne wi
   await expect(page.locator('#fb .sol')).toHaveCount(0);
   // In einem Schritt messen, nachdem die Karte eingeblendet ist: Sie gleitet 8 px herauf (fbIn). Bis 24.78.1 maß der Test in drei
   // Schritten; in Firefox lag dazwischen ein Stück Bewegung (1,9 px statt höchstens 1,5, CI am 25. und 26.11.).
-  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'));
+  // Endlose Bewegung (Himmel, Schimmer im Fortschritt, seit 24.169.0) zählt nicht
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getTiming().iterations === Infinity));
   const [pill, btn, fb, word] = await page.evaluate(() => {
     const r = s => document.querySelector(s).getBoundingClientRect().toJSON(), rg = document.createRange();
     rg.selectNodeContents(document.querySelector('#fb .verdict'));
@@ -68,7 +69,8 @@ test('Rückmeldung: Urteil und „wann wieder“ auf einer Höhe; Lücke ohne wi
   await page.fill('#answer', 'Jag har inte sett dig i flera år');
   await page.click('[data-a=check]');
   // Wie oben in einem Schritt nach dem Einblenden: In zwei Schritten lag dazwischen ein Stück fbIn (Firefox, CI am 3.12.: 3,18 px)
-  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'));
+  // Endlose Bewegung (Himmel, Schimmer im Fortschritt, seit 24.169.0) zählt nicht
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getTiming().iterations === Infinity));
   const [line, knob] = await page.evaluate(() => { const rg = document.createRange(); rg.selectNodeContents(document.querySelector('#fb .sol'));
     const b = rg.getClientRects()[0], k = document.querySelector('#fb .solrow .speak').getBoundingClientRect(); return [b.top + b.height / 2, k.top + k.height / 2]; });
   expect(Math.abs(knob - line)).toBeLessThan(3);

@@ -550,8 +550,97 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .hello-d [data-a="lookup"]{ cursor:pointer; }
 /* Anweisung in der Zielsprache („Fortgeschritten“): wie die Anweisung, gepunktet unterstrichen, Tipp zeigt sie deutsch */
 .kick-tl{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; border-bottom:1.5px dotted color-mix(in srgb, currentColor 45%, transparent); }
-/* Hauptkarte in der Farbe der Sprache */
-.today.hero{ background:linear-gradient(155deg, color-mix(in srgb, var(--accent) 14%, var(--surface)) 0%, var(--surface) 62%); border-color:color-mix(in srgb, var(--accent) 25%, var(--line)); }
+/* Himmel über Stockholm und Madrid (seit 24.169.0, part_sky.js). Die Farben der drei Wolken setzt skyRender auf <html> (--sk1 bis
+   --sk3, schon passend gemischt für hell und dunkel); sie gleiten, wenn die Sonne weiterzieht oder die Sprache wechselt. Die Ebene
+   liegt hinter allem (z-index:-1), scrollt mit und läuft unten aus. Hinter Gruß und Datum steht sie zu 40 %, auf Üben, Fortschritt und in der Aufgabe ganz (--sky-t0 bis
+   --sky-t1). Bewegt wird nur transform und opacity, weich sind die Formen durch Verläufe statt Filter. */
+@property --sk1{ syntax:'<color>'; inherits:true; initial-value:transparent; }
+@property --sk2{ syntax:'<color>'; inherits:true; initial-value:transparent; }
+@property --sk3{ syntax:'<color>'; inherits:true; initial-value:transparent; }
+@property --gi{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --gp{ syntax:'<number>'; inherits:true; initial-value:0; }
+html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(--ease); }
+.sky{ position:absolute; left:0; right:0; top:0; height:640px; z-index:-1; pointer-events:none; overflow:hidden; --t0:var(--sky-t0, 0px); --t1:var(--sky-t1, 0px);
+  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px), #000 60%, transparent);
+  mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px), #000 60%, transparent); }
+.sky[data-mode="tab"]{ height:380px; opacity:.4; }
+.sky[data-mode="strip"]{ height:170px; opacity:.4; }
+.sky[data-mode="strip"] .sky-aurora{ --au-end:46px; }
+.sky-clouds, .sky-aurora, .sky-fog{ position:absolute; inset:0; }
+.sky-clouds i{ position:absolute; border-radius:50%; }
+.sky-clouds i:nth-child(1){ width:84%; height:340px; left:-20%; top:-140px; background:radial-gradient(closest-side, var(--sk1), color-mix(in srgb, var(--sk1) 45%, transparent) 55%, transparent); }
+.sky-clouds i:nth-child(2){ width:76%; height:300px; right:-18%; top:-120px; background:radial-gradient(closest-side, var(--sk2), color-mix(in srgb, var(--sk2) 45%, transparent) 55%, transparent); }
+.sky-clouds i:nth-child(3){ width:96%; height:400px; left:8%; top:70px; background:radial-gradient(closest-side, var(--sk3), color-mix(in srgb, var(--sk3) 45%, transparent) 55%, transparent); }
+/* Polarlicht: drei Vorhänge, unten grün, oben violett, mit senkrechten Strahlen; nur über dem Gruß (bis --sky-t0) */
+.sky-aurora{ left:-25%; right:-25%; opacity:calc(var(--au, 0) * .5); transition:opacity .5s var(--ease);
+  -webkit-mask:linear-gradient(#000 calc(var(--au-end) - 30px), transparent var(--au-end)); mask:linear-gradient(#000 calc(var(--au-end) - 30px), transparent var(--au-end)); --au-end:max(60px, calc(var(--t0) - 2px)); }
+html[data-sky="dark"] .sky-aurora{ opacity:calc(var(--au, 0) * .95); mix-blend-mode:screen; }
+.sky-aurora i{ position:absolute; left:0; right:0; height:170px; border-radius:50%; transform-origin:50% 100%;
+  background:linear-gradient(to top, transparent 0%, #3CE0A0 14%, rgba(43,195,201,.75) 42%, rgba(130,100,240,.45) 74%, transparent 100%);
+  -webkit-mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); }
+.sky-aurora i:nth-child(1){ top:-70px; }
+.sky-aurora i:nth-child(2){ top:-40px; left:25%; right:-15%; opacity:.85; }
+.sky-aurora i:nth-child(3){ top:-100px; left:-10%; right:30%; opacity:.6; }
+/* Morgennebel: Schwaden über dem Gruß, nicht dahinter */
+.sky-fog{ opacity:var(--fog, 0); transition:opacity .5s var(--ease); }
+.sky-fog i{ position:absolute; left:-40%; width:180%; height:120px; border-radius:50%; background:radial-gradient(closest-side, rgba(250,251,252,.95), rgba(240,243,246,.55) 55%, transparent); }
+html[data-sky="dark"] .sky-fog i{ background:radial-gradient(closest-side, rgba(200,212,222,.4), rgba(200,212,222,.16) 55%, transparent); }
+.sky-fog i{ top:calc(var(--t0) - 120px); }
+.sky-fog i:nth-child(2){ top:calc(var(--t0) - 70px); height:90px; }
+.sky-fog i:nth-child(3){ top:-70px; }
+/* Tageskarte aus Milchglas; der Schmuck liegt in ihr ganz hinten */
+.today.hero{ position:relative; isolation:isolate; box-shadow:0 18px 34px -22px rgba(255,128,40,calc(min(1, var(--gi)) * .85)); transition:--gi 1.4s var(--ease), --gp 1.4s var(--ease); background:color-mix(in srgb, var(--surface) 62%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-color:color-mix(in srgb, var(--accent) 25%, var(--line)); }
+html[data-sky="dark"] .today.hero{ background:color-mix(in srgb, var(--surface) 74%, transparent); }
+.sky-deco{ position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; border-radius:var(--r-l); }
+.sky-art{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s var(--ease); }
+.sky-art.on{ opacity:1; }
+/* Glut: Feuerschein am unteren Rand, wächst mit dem Tagwerk (--gp Fortschritt, --gi Stärke, auf der Karte); er bleibt im Rand unter
+   der letzten Zeile und fällt als Schein unter die Karte (box-shadow), damit kein Text auf hellem Grund steht. Die Glutlinie zeigt den
+   Stand. */
+.sky-glut{ position:absolute; left:0; right:0; bottom:0; height:80px; opacity:min(1, var(--gi)); }
+.sky-g1, .sky-g2{ position:absolute; inset:0; transform-origin:50% 100%; }
+.sky-g1{ background:radial-gradient(80% calc(30px * var(--gi)) at 50% 100%, rgba(255,122,40,.62), rgba(255,90,30,.2) 55%, transparent); }
+.sky-g2{ background:radial-gradient(42% calc(20px * var(--gi)) at 44% 100%, rgba(255,190,80,.75), transparent); }
+.sky-ember{ position:absolute; left:0; bottom:0; height:3px; width:calc(var(--gp) * 100%); border-radius:0 var(--r-xs) var(--r-xs) 0; background:linear-gradient(90deg, rgba(255,140,50,.35), #FFB347); box-shadow:0 0 10px 1px rgba(255,140,50,.75); }
+.sky-glut b{ position:absolute; bottom:6px; left:var(--x); width:3px; height:3px; border-radius:50%; background:#FFD59A; box-shadow:0 0 6px 2px rgba(255,150,60,.85); opacity:0; }
+html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px rgba(255,110,30,.7); }
+.today.hero[data-fest="candle"] .sky-g1{ background:radial-gradient(70% 26px at 50% 100%, rgba(255,214,120,.62), rgba(255,180,80,.2) 55%, transparent); }
+.today.hero[data-fest="candle"] .sky-g2{ background:radial-gradient(26% 18px at 50% 100%, rgba(255,236,170,.8), transparent); }
+.today.hero[data-fest="spark"] .sky-g1, .today.hero[data-fest="spark"] .sky-g2{ display:none; }
+.today.hero[data-fest="spark"] .sky-glut b{ background:#FFE7A8; }
+.today.hero[data-fest="candle"] .sky-ember, .today.hero[data-fest="fire"] .sky-ember, .today.hero[data-fest="spark"] .sky-ember{ display:none; }
+.today.hero[data-fest="spark"] .sky-glut{ opacity:1; }
+.today.hero[data-fest="candle"]{ box-shadow:0 18px 34px -22px rgba(255,205,110,calc(min(1, var(--gi)) * .85)); }
+/* Aufgabe: laufender Abschnitt schimmert, fertige leuchten leicht */
+.seg.s-done{ box-shadow:0 0 6px color-mix(in srgb, var(--accent) 45%, transparent); }
+@media (prefers-reduced-motion: no-preference){
+  .sky{ animation:skyIn 1.2s var(--ease) both; }
+  .sky-clouds i:nth-child(1){ animation:skyB1 17s ease-in-out infinite alternate; }
+  .sky-clouds i:nth-child(2){ animation:skyB2 21s ease-in-out infinite alternate; }
+  .sky-clouds i:nth-child(3){ animation:skyB3 25s ease-in-out infinite alternate; }
+  .sky-aurora i:nth-child(1){ animation:skyA1 9s ease-in-out infinite alternate; }
+  .sky-aurora i:nth-child(2){ animation:skyA2 12s ease-in-out infinite alternate; }
+  .sky-aurora i:nth-child(3){ animation:skyA3 15s ease-in-out infinite alternate; }
+  .sky-fog i:nth-child(1){ animation:skyF 26s ease-in-out infinite alternate; }
+  .sky-fog i:nth-child(2){ animation:skyF 33s ease-in-out -9s infinite alternate-reverse; }
+  .sky-fog i:nth-child(3){ animation:skyF 40s ease-in-out -4s infinite alternate; }
+  .sky-g1{ animation:skyFl1 2.3s steps(1) infinite; }
+  .sky-g2{ animation:skyFl2 1.7s ease-in-out infinite; }
+  .sky-sparks .sky-glut b{ animation:skySp var(--d) linear var(--dl) infinite; }
+  .seg.s-cur{ background:linear-gradient(90deg, var(--muted) 0%, color-mix(in srgb, var(--accent) 70%, #fff) 50%, var(--muted) 100%) 0 0 / 200% 100%; animation:skySheen 2.4s ease-in-out infinite; }
+}
+@keyframes skyIn{ from{ opacity:0; } }
+@keyframes skyB1{ to{ transform:translate(70px, 50px) scale(1.15); } }
+@keyframes skyB2{ to{ transform:translate(-80px, 70px) scale(.9); } }
+@keyframes skyB3{ to{ transform:translate(50px, -60px) scale(1.2); } }
+@keyframes skyA1{ 0%{ transform:translateX(-6%) skewX(-14deg) scaleY(.85); } 50%{ transform:translateX(2%) skewX(8deg) scaleY(1.1); } 100%{ transform:translateX(7%) skewX(-6deg) scaleY(.95); } }
+@keyframes skyA2{ 0%{ transform:translateX(6%) skewX(12deg) scaleY(1.05); } 50%{ transform:translateX(-3%) skewX(-10deg) scaleY(.8); } 100%{ transform:translateX(-8%) skewX(6deg) scaleY(1.15); } }
+@keyframes skyA3{ 0%{ transform:translateX(-4%) skewX(6deg) scaleY(.9); } 100%{ transform:translateX(9%) skewX(-12deg) scaleY(1.2); } }
+@keyframes skyF{ from{ transform:translateX(-14%); } to{ transform:translateX(14%); } }
+@keyframes skyFl1{ 0%{ opacity:.85; transform:scaleY(1); } 18%{ opacity:1; transform:scaleY(1.06); } 33%{ opacity:.78; transform:scaleY(.96); } 52%{ opacity:.95; transform:scaleY(1.03); } 70%{ opacity:.82; transform:scaleY(.98); } 86%{ opacity:1; transform:scaleY(1.08); } }
+@keyframes skyFl2{ 0%, 100%{ opacity:.7; transform:scale(1, .94) translateX(0); } 40%{ opacity:1; transform:scale(1.04, 1.08) translateX(6px); } 70%{ opacity:.8; transform:scale(.98, 1) translateX(-5px); } }
+@keyframes skySp{ 0%{ opacity:0; transform:translate(0, 0) scale(1); } 12%{ opacity:1; } 100%{ opacity:0; transform:translate(var(--sx), -150px) scale(.35); } }
+@keyframes skySheen{ from{ background-position:100% 0; } to{ background-position:-100% 0; } }
 /* Mikrofon */
 .inrow{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
 .inrow .chars{ flex:1; }

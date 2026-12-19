@@ -41,6 +41,7 @@ const retLongDB = () => { const db = rich(); for (let k = 1; k <= 210; k++) { co
 // Nach einem Update gilt eine früher falsch gewertete Antwort (24.134.0): ein Satz mit gespeicherter Eingabe, die eine Alternative ist
 const fixDB = () => { const db = rich(), it = topicItems('sv', 'bisats').find(x => x.target), last = new Date(FIXED_NOW - 2 * 86400000), ds = `${last.getFullYear()}-${pad(last.getMonth() + 1)}-${pad(last.getDate())}`;
   db.rjv = '0'; db.st[it.id] = { ok:2, bad:1, alts:[], s:0.4, d:7.4, ivl:1, last:ds, due:TODAY, reps:2, lapses:1, h0:{ s:11, d:2.1, last:ds, reps:2, ok:2, bad:0 }, h:[{ d:ds, g:1, t:'f', i:it.target, l:1 }] }; return db; };
+const skyDoneDB = lang => { const db = richDB(lang), d = new Date(), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; db.settings.lang = lang; db.done[ds] = true; db.doneLang = { [ds]:{ [lang]:true } }; db.log[ds] = { [lang]:{ n:12, ok:11, secs:500 } }; return db; };
 const doneDB = () => { const db = rich(); db.done[TODAY] = true; db.doneLang = { [TODAY]:{ sv:true } }; db.log[TODAY] = { sv:{ n:31, ok:26, secs:742, fresh:5, rev:22, revOk:20, mat:2 } }; return db; };
 // Vorgetäuschtes Mikrofon (Testsignal mit einer Pause) und eine Test-Stimme, damit Nachsprechen überall gleich aussieht
 const LAUNCH = { ...(process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {}), args:fakeMicArgs(speechWav(path.join(os.tmpdir(), 'tagwerk-sicht-mikro.wav'), [['s', 0.5], ['v', 0.8], ['s', 0.6], ['v', 0.7], ['s', 5]])) };
@@ -219,6 +220,16 @@ const SCENES = [
   // 24.167.0: Themenblatt mit der Übersicht „Am Zeitstrahl“
   ['thema-zeitstrahl-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=tid]'), popTo('Am Zeitstrahl')]],
   ['thema-zeitstrahl-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=pasado]'), popTo('Am Zeitstrahl')]],
+  // Himmel über Stockholm und Madrid (24.169.0): Zeitpunkte in UTC; Stockholm und Madrid sind eine Stunde voraus
+  ['himmel-stockholm-nacht', rich, [], '2026-12-19T20:00:00'],
+  ['himmel-stockholm-mittag', rich, [], '2026-12-19T10:45:00'],
+  ['himmel-madrid-mittag', () => richDB('es'), [], '2026-12-19T13:00:00'],
+  ['himmel-madrid-nacht-glut', () => skyDoneDB('es'), [], '2026-12-19T21:00:00'],
+  ['himmel-see-sommer', rich, [], '2027-07-15T11:00:00'],
+  ['himmel-lucia', rich, [], '2026-12-13T16:00:00'],
+  ['himmel-valborg', rich, [], '2027-04-30T19:30:00'],
+  ['himmel-aufgabe-nacht', rich, [click('[data-a=daily]')], '2026-12-19T20:00:00'],
+  ['himmel-ueben-nacht', rich, [click('[data-a=tab][data-v=extra]')], '2026-12-19T20:00:00'],
   ['aufgabe', rich, [click('[data-a=daily]')]],
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
   // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“

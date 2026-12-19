@@ -2,6 +2,20 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.169.0
+**Himmel über Stockholm und Madrid.** Dein Wunsch vom 19.12.: die Oberfläche weniger nüchtern und kalt, gern mit etwas Bewegung, mehrere Ideen klug nach Tageszeit, Jahreszeit und Anlass. Entwürfe in zwei Runden als Bilder und Videos, dann „mach bitte alles“.
+- **Der Himmel nach dem echten Sonnenstand:** Hinter „Heute“ steht der Himmel über Stockholm (Schwedisch) oder Madrid (Spanisch), gerechnet aus Datum und Uhrzeit, ohne Internet. Die Farben gleiten mit der Sonnenhöhe von der Nacht über Blaue Stunde, Morgen- oder Abendrot und goldenes Licht zum Tag; drei Farbwolken ziehen langsam. In Stockholm steht die Sonne im Dezember höchstens 7° hoch, das Licht bleibt den ganzen Tag golden, kurz nach 15 Uhr beginnt die Blaue Stunde; in Madrid geht sie im Juli erst um Viertel vor zehn unter.
+- **Schwedisch:** Polarlicht von September bis März, sobald es dunkel ist (Vorhänge mit Strahlen über dem Gruß), Morgennebel im Herbst, im Sommer ein See auf der Tageskarte: zwei Kreise von Wellen, deren Überlagerung wandert.
+- **Spanisch:** die Sonne als Halbtonraster auf der Tageskarte, an ihrem Ort am Himmel (morgens links, abends rechts, mittags oben); Wellen laufen nach außen, im Sommer flimmert sie vor Hitze. Nachts der Mond in seiner Phase. Text und Knopf bleiben frei, wie im Druck ausgespart.
+- **Glut:** Am unteren Rand der Tageskarte wächst ein Feuerschein mit dem Tagwerk und fällt als Schein unter die Karte; eine Glutlinie zeigt den Stand. Geschafft: voller Schein, dann steigen Funken. Nach einer Runde wächst die Glut sichtbar vom alten Stand weiter.
+- **Feste:** Kerzenschein an den Adventssonntagen und an Lucia (Schwedisch), Feuer an Valborg, Fallas und San Juan ab Sonnenuntergang, Funken an Silvester und Neujahr, passend zu den Grüßen.
+- **Überall ein wenig:** auf Üben und Fortschritt schwächer, in der Aufgabe nur ein schmaler Streifen oben; dort schimmert der laufende Abschnitt des Fortschritts, fertige leuchten leicht. Beim Sprachwechsel gleitet der Himmel von Stockholm nach Madrid, und kommst du nach Stunden zurück, steht er sofort richtig.
+- **Lesbar zu jeder Stunde:** Hinter Gruß und Datum steht der Himmel nur zu 40 %, die Farben sind so gemischt, dass kleine Schrift mindestens 4,5 : 1 behält. Geprüft alle drei Stunden im Dezember und im Juli, beide Sprachen, hell und dunkel, dazu die Karte mit Glut und Feuer: niedrigster Wert hell 4,9, dunkel 5,8. Im Dunkeln satte, dunkle Farben statt grauer Pastelltöne, Gelb wird Bernstein (dunkles Gelb wirkt oliv); vom goldenen Licht zum Tag über blasse Töne statt durch Grau.
+- **Sparsam:** Bewegt wird nur Lage und Deckkraft, weiche Formen sind Verläufe statt Weichzeichner; die Leinwand zeichnet höchstens 20-mal je Sekunde und nur, solange die Karte zu sehen ist. Beim ersten Öffnen blendet der Himmel ein und das Bild wächst einmal. Bei „Bewegung reduzieren“ bleibt ein Standbild.
+- Die Tageskarte ist jetzt Milchglas statt Farbverlauf.
+- Sichtprüfung: neun neue Ansichten (Stockholm nachts und mittags, Madrid mittags und nachts mit Glut, See im Sommer, Lucia, Valborg, Aufgabe und Üben nachts). Doku: ARCHITECTURE.md (Gestaltungssystem, Bewegung), IDEEN.md, ZURUECKGESTELLT.md, CLAUDE.md.
+- Tests: 776 Einheitstests (neu `himmel.test.js`: Sonnenauf- und -untergang gegen Sonnentabellen, Mondalter, Farben, Mischung, Feste), 147 Browser-Tests (neu `himmel.spec.js` mit Kontrastprüfung über den Tag, auch in Firefox). `rueckmeldung.spec.js` wartet nur noch auf Bewegungen, die enden.
+
 ## 24.168.0
 **Neue Übung „werden“: ponerse, quedarse, hacerse, volverse, convertirse en, llegar a ser.** Punkt 3 aus meiner Einschätzung vom 19.12.: neue B2-Sätze zu diesem Thema waren beim ersten Versuch zu 9 von 12 falsch, und bisher gab es dazu nur die 36 Sätze.
 - **42 Sätze mit Lücke** für Verb samt Pronomen (se puso, nos quedamos, se convirtió en, llegó a ser), dazu der deutsche Satz. In Präsens, Indefinido und Perfecto, mit verschiedenen Personen.

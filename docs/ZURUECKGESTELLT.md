@@ -4,7 +4,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
-- **Visuelles Flair, verworfene Entwürfe (gezeigt am 19.12., dein Urteil):** Gewählt wurde der Himmel über Stockholm und Madrid ([IDEEN.md](IDEEN.md), Charakter und Ton, 7a).
+- **Visuelles Flair, verworfene Entwürfe (gezeigt am 19.12., dein Urteil):** Gewählt wurde der Himmel über Stockholm und Madrid (umgesetzt in 24.169.0).
   - **Korn und Glas (C):** Papierkorn über der Seite, Leiste aus Milchglas, helle Innenkante der Karte. Kein sichtbarer Unterschied zu heute.
   - **Wort des Tages (D):** ein Wort groß und blass im Hintergrund der Tageskarte. Gefällt nicht.
   - **Höhenlinien (C):** Linien wie auf einer Wanderkarte in der Ecke der Tageskarte. Gehören nicht in einen Himmel, und neben Wolken, Polarlicht oder Sonne wird es zu viel. Vielleicht später als Karte im Kopf einer Reise-Reihe.

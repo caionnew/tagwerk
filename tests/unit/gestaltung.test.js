@@ -25,8 +25,11 @@ test('Radien nur aus den Stufen: Flächen 18, Bedienelemente 14, darin 10, Marki
   assert.match(css, /--r-l:18px; --r-m:14px;/);
 });
 
-test('Übergänge: zwei Dauern und eine Kurve (langsam nur Füllstand und Abblenden beim Vorlesen)', () => {
-  const bad = values('transition').flatMap(v => v.split(',')).map(s => s.trim()).filter(t => t !== 'none !important' && !/ var\(--dur-[12]\) var\(--ease\)$/.test(t) && !/^(width|filter|opacity) \.5s var\(--ease\)$/.test(t));
+// Seit 24.169.0 gleiten die Farben des Himmels (--sk1 bis --sk3) und die Glut (--gi, --gp) langsam: ein Wechsel der Sprache oder die
+// Glut, die nach einer Runde wächst, soll man sehen
+test('Übergänge: zwei Dauern und eine Kurve (langsam nur Füllstand, Abblenden beim Vorlesen, Himmel und Glut)', () => {
+  const bad = values('transition').flatMap(v => v.split(',')).map(s => s.trim()).filter(t => t !== 'none !important' && !/ var\(--dur-[12]\) var\(--ease\)$/.test(t) && !/^(width|filter|opacity) \.5s var\(--ease\)$/.test(t)
+    && !/^--(sk[1-3]|gi|gp) 1\.[46]s var\(--ease\)$/.test(t));
   assert.deepEqual(bad, []);
   assert.deepEqual(values('animation').filter(v => /(?<![-\w])ease(-out)?(?![-\w])/.test(v)), [], 'Einblenden mit var(--ease)');
   assert.match(js, /const MOTION = \{ fast:120, base:200, ease:'cubic-bezier\(\.2,\.7,\.3,1\)' \}/);

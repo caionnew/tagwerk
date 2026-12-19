@@ -152,7 +152,7 @@ function viewHome(){
   const dnow = dateOf(today());
   const ws = weekStrip();
   const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}${niveau(lang) === 'grund' ? `<p class="hello-d">${fmtDayLong(fmt(dnow))}</p>` : `<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>`}${ws.count}</header>`;
-  return `${topLine()}${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero">${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
+  return `${topLine()}${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero"${skyHeroStyle(lang)}>${skyDecoHtml()}${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
 // Schwerpunkt der Woche nach dem Tagwerk (seit 24.163.0; vorher stand er nur vor dem Tagwerk): Aufgaben seit Montag, gezählt wie in
@@ -1725,6 +1725,7 @@ function render(){
   fitHang();
   if (S.view === 'home') fitGreeting();
   renderPopup();
+  skyRender();
   document.body.classList.toggle('has-actions', !!$('#app .actionbar'));
   if (S.view === 'tat') { const w = $('#tatWord'); if (w) w.addEventListener('input', ev => { S.tat.word = ev.target.value; }); }
   sizeGap($('#answer'));

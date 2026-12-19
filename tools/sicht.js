@@ -203,6 +203,17 @@ const SCENES = [
     // Die Form der anderen Norm: „Ayer“ durch „Hoy“ ersetzt, das Verb abgeschrieben
     const src = await p.textContent('.de'); await p.fill('#answer', src.replace(/^Ayer /, 'Hoy ')); await p.click('[data-a=check]');
   }]],
+  // 24.166.0: Zeitstrahl. Eine Runde des Generators über einen eingefügten Knopf (der Generator steht nicht in der Übungsliste),
+  // dann so lange weiter, bis das gesuchte Bild kommt; je Bildart eine Ansicht, eine davon mit Rückmeldung
+  ...[['sv', 'point'], ['sv', 'span'], ['sv', 'days'], ['sv', 'seasons'], ['es', 'bg'], ['es', 'habit'], ['es', 'today']].map(([l, t]) => [`zeitstrahl-${l}-${t}`, () => richDB(l), [async p => {
+    const go = () => p.evaluate(g => { const b = document.createElement('button'); b.dataset.a = 'form'; b.dataset.g = g; document.body.appendChild(b); b.click(); }, `strahl_${l}`);
+    await go();
+    for (let k = 0; k < 60 && !(await p.$(`.tl[data-t=${t}]`)); k++) {
+      if (!(await p.$('#answer'))) { await go(); continue; }
+      await p.fill('#answer', 'x'); await p.click('[data-a=check]'); await p.click('[data-a=next]');
+    }
+    if (t === 'seasons' || t === 'today') { await p.fill('#answer', t === 'today' ? await p.evaluate(() => { const h = document.querySelector('.kicker .hintw:not(.norm)'); return h ? h.textContent.replace(/[()]/g, '') : 'x'; }) : 'i sommar'); await p.click('[data-a=check]'); }
+  }]]),
   ['aufgabe', rich, [click('[data-a=daily]')]],
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
   // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“

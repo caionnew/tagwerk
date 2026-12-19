@@ -19,7 +19,7 @@ const TRAPS = {
       table:[['ju', 'doch, ja: das ist bekannt', 'det vet du ju'], ['väl', 'doch, oder? (Zustimmung)', 'du kommer väl?'], ['nog', 'wohl, vermutlich', 'han kommer nog snart'], ['visst', 'doch, sicher, klar', 'visst är det fint här?'], ['då', 'denn (in Fragen)', 'vad gör du här då?'], ['nämligen', 'nämlich: der Grund folgt', 'jag är nämligen sjuk'], ['bara', 'einfach (Aufforderung)', 'ring bara!'], ['egentligen', 'eigentlich', 'jag vet egentligen inte'], ['ändå', 'trotzdem, immerhin', 'det gick ändå bra'], ['nu en gång', 'nun einmal', 'så är det nu en gång']],
       rule:'Im Nebensatz vor dem Verb: eftersom han ju är sjuk. Seltener: faktiskt = tatsächlich, alltså = also, minsann = wirklich. Widerspruch auf eine verneinte Frage: jo, nicht ja.' },
     { id:'sin', label:'sin/sitt/sina vs. hans/hennes', kind:'form', short:'sin/sitt/sina nur, wenn der Besitzer Subjekt desselben Satzes ist.', rule:'Anna ringer sin mamma. Aber: Lisa och hennes man bor i Lund, und im Nebensatz: …att hennes bror är sjuk.' },
-    { id:'tid', label:'Präpositionen bei Zeit & Ort', kind:'form', short:'Dauer: i två år. Vor: för … sedan. In (Zukunft): om.', rule:'på måndag = kommenden Montag, i måndags = letzten Montag. Verneinte Dauer mit på: inte på flera veckor. Ort: på jobbet, hos läkaren.' },
+    { id:'tid', label:'Präpositionen bei Zeit & Ort', kind:'form', gen:'strahl_sv', short:'Dauer: i två år. Vor: för … sedan. In (Zukunft): om.', rule:'på måndag = kommenden Montag, i måndags = letzten Montag. Verneinte Dauer mit på: inte på flera veckor. Ort: på jobbet, hos läkaren.' },
     { id:'framtid', label:'Zukunft & Modalverben', kind:'form', short:'behöver inte = muss nicht, får = darf, ska = Plan, kommer att = Prognose.', rule:'„Du musst nicht“ heißt du behöver inte. „måste inte“ ist mehrdeutig, „får inte“ heißt „darf nicht“. bli = werden, stanna = bleiben.' },
     { id:'passiv', label:'s-Passiv, „man“ & „det finns“', kind:'form', short:'Passiv mit -s (öppnas, byggdes). „es gibt“ heißt det finns.', rule:'Allgemeine Aussagen oft mit man: Här talar man svenska.' },
     { id:'relativ', label:'Relativsätze', kind:'form', short:'som heißt der, die, das, ohne Fall; eine Präposition rückt ans Ende: staden som hon bor i.',
@@ -42,7 +42,7 @@ const TRAPS = {
     { id:'verbind', label:'Konnektoren', kind:'gen', gen:'verbind_es', short:'sin embargo, por lo tanto, en cambio, es decir verbinden Sätze und zeigen Folge, Zusatz, Gegensatz.', rule:'para que, en cuanto (Zukunft), antes de que und siempre que verlangen Subjuntivo. Nach Verneinung heißt „sondern“ sino, vor einem Verb sino que.' },
     { id:'konjugation', label:'Verbformen', kind:'gen', gen:'conj', short:'Signale: normalmente = Präsens, ayer = Indefinido, antes/siempre = Imperfecto, es importante que = Subjuntivo.', rule:'Unregelmäßige Formen wie tuve, hice, fui, sea, vaya lohnen sich auswendig.' },
     { id:'serestar', label:'ser oder estar', kind:'form', gen:'serestar', short:'ser für Identität und Eigenschaften, estar für Zustand und Ort.', rule:'Auch ser: Uhrzeit und wo ein Ereignis stattfindet (la fiesta es en casa de Ana). Auch estar: Ergebnis und estar + Gerundium.' },
-    { id:'pasado', label:'Indefinido vs. Imperfecto', kind:'form', short:'Indefinido für abgeschlossene Ereignisse, Imperfecto für Hintergrund und Gewohnheit.', rule:'Estaba leyendo (laufende Handlung) cuando sonó el teléfono (Ereignis). Begrenzte Dauer ebenfalls Indefinido: Estuvo tres años en Berlín.' },
+    { id:'pasado', label:'Indefinido vs. Imperfecto', kind:'form', gen:'strahl_es', short:'Indefinido für abgeschlossene Ereignisse, Imperfecto für Hintergrund und Gewohnheit.', rule:'Estaba leyendo (laufende Handlung) cuando sonó el teléfono (Ereignis). Begrenzte Dauer ebenfalls Indefinido: Estuvo tres años en Berlín.' },
     { id:'perfecto', label:'Perfecto vs. Indefinido', kind:'form', short:'Die Zeitangabe entscheidet. Spanien und Lateinamerika unterscheiden sich nur, wo die Zeit bis jetzt reicht.',
       table:[['ayer, en 2018', 'abgeschlossen: überall Indefinido', 'ayer perdí el autobús'], ['hoy, ya', 'Spanien Perfecto, Lateinamerika meist Indefinido', 'hoy he perdido · hoy perdí'],
         ['nunca, este año', 'Spanien Perfecto, Lateinamerika beides', 'nunca he ido · nunca fui']],
@@ -1073,7 +1073,7 @@ function dailyPlan(lang){
   // Fortgeschritten und der Generator des Tages sitzt (85 % der letzten 15+ richtig): nur noch zwei Aufgaben davon
   const rec = g0 && DB.gen[g0] && DB.gen[g0].recent || [];
   const sure = niveau(lang) === 'fort' && rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
-  const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => ({ type:'gen', gen:g })) : [];
+  const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
   for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
   // Sätze (Wiederholungen und neue) und Grammatik-Aufgaben in einer Reihe, nach Thema gemischt
@@ -1150,7 +1150,8 @@ function startRun(kind, opts){
       const nGen = tr.gen ? 3 : 0;
       queue = due.concat(fresh, seen).slice(0, 10 - nGen).map(exFor);
       mem['trap_' + tr.id] = queue.map(x => x.id);
-      for (let i = 0; i < nGen; i++) queue.splice(Math.round((i + 1) * queue.length / (nGen + 1)) + i, 0, { type:'gen', gen:tr.gen });
+      // Generatoren mit Aufgaben aus mehreren Themen (Zeitstrahl: tid und tempus) liefern hier die des Themas (makeFor)
+      for (let i = 0; i < nGen; i++) queue.splice(Math.round((i + 1) * queue.length / (nGen + 1)) + i, 0, Object.assign({ type:'gen', gen:tr.gen }, GENS[tr.gen].makeFor ? { focus:tr.id } : {}));
     }
   } else if (kind === 'gen') { if (genOk(opts.gen)) queue = [{ type:'gen', gen:opts.gen }]; else empty = GENS[opts.gen].unavail; }
   else if (kind === 'form') queue = Array.from({ length:10 }, () => ({ type:'gen', gen:opts.gen }));

@@ -124,6 +124,16 @@ Familien mit Gewicht in `TRANS_SV` und `TRANS_ES`, gezogen mit `transPick`. Schw
 
 Jede Aufgabe trägt `parts`: Name, Thema (leer, wenn die Anpassung kein Grammatikthema ist, etwa das Pronomen nach „sa att“) und die Wortfolgen, an denen sie zu erkennen ist. Regeln, die `tests/unit/umbauen.test.js` prüft: Jede richtige Fassung enthält jede Anpassung; nur Wortstellung ist die Ausnahme; Prüfstellen ohne Änderung kommen vor, sind aber selten; seit 24.165.0 verrät weder ein Artikel noch die Endung eines bestimmten Nomens das Pronomen, und gleich aussehende Anfänge verlangen Verschiedenes. Beim Schreiben einer neuen Familie nachzählen, ob ein einfacher Trick genügt (Verb abschreiben, Pronomen aus dem Artikel, Genus aus der Endung). Beim Schreiben: alle Fassungen einer Familie ausgeben und lesen (jedes Nomen mit jeder Vorlage, jede Person), weitere richtige Fassungen in die Lösungen (Präsens nach „sa att“, wenn es noch gilt; lo und le bei Personen; beide Stellungen des Pronomens bei voy a).
 
+### Zeitstrahl (`src/js/forms.js`, seit 24.166.0)
+
+Ein Bild statt eines deutschen Satzes, darunter ein Satz mit Lücke. Schwedisch (`strahlSv`, Thema tid, die Familie mit bodde/har bott tempus): Sätze mit `{T}` in `SV_TL` (past: för … sedan, fut: om, now: i mit Perfekt, done: i mit Präteritum) mit passenden Mengen je Satz, Wochenleiste `SV_TL_DAY` (i måndags, på måndag, på måndagar), Jahreszeiten `SV_TL_SEASON` (i somras, i sommar, på somrarna), `SV_TL_TENSE` (der vorbei-Satz endet mit einem Ereignis danach). Spanisch (`strahlEs`, pasado und perfecto): einmal `ES_TL_ONCE`, wiederholt `ES_TL_HABIT`, Hintergrund mit Ereignis `ES_TL_BG`, abgeschlossene Dauer `ES_TL_SPAN`, Kasten „hoy“ mit Norm. Das Bild (`tl`) beschriftet nur in der Zielsprache; `alt` beschreibt es auf Deutsch für Bildschirmleser. Gezeichnet wird in `strahlSvg` (part_views.js).
+
+Regeln, die `tests/unit/zeitstrahl.test.js` prüft oder die beim Schreiben gelten:
+- Das Bild entscheidet, der Satz verrät es nicht allein; aber kein Satz, in dem die andere Form auch richtig wäre. Darum fehlen på für eine Dauer bis zum Ziel (på två timmar oder i två timmar, je nach Sicht) und verneinte Dauer (inte på/i tre år).
+- Spanisch immer mit Subjekt (Ana, yo, nosotros, mis padres), sonst wüsste man die Person nicht. Hintergrund gilt auch mit estar + Gerundium.
+- Wochentage: vorbei Montag bis Mittwoch dieser Woche (heute ist Donnerstag), kommend Montag bis Mittwoch der nächsten. Jahreszeiten: jetzt zwischen Winter und Frühling, darum kein Frühling.
+- Alle Sätze ausgeben und lesen (`node -e`, je Generator ein paar tausend Aufgaben, als Menge).
+
 ### Nomen tauschen (`SWAP_ES` in `src/js/generators.js`)
 
 Eine Zeile je Vorlage: der Satz und die Nomen, die inhaltlich hineinpassen. `{N}` ist das Nomen, `{w}` richtet sich nach ihm und steht in der Form, die bei einem männlichen Nomen dort stünde (`{buen}`, `{primer}`, `{ningún}`, `{lo}`, `{frío}`); die weibliche Form bildet `femEs()` (Endung -o → -a, dazu el, del, al, un, este, ese, aquel, lo, mío und die verkürzten Formen). `{=w}` bleibt gleich und wird in der Erklärung genannt, wenn sich das Geschlecht ändert (`{=gran}`, `{=importante}`, `{=mucho}` als Adverb). Nomen stehen in `SWAP_N_ES` mit Geschlecht und Deutsch samt Artikel; `á` markiert weibliche Wörter mit betontem a (agua, aula, área, hambre, águila).

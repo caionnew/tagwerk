@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.166.0
+**Zeitstrahl: ein Bild statt eines deutschen Satzes.** Punkt 2 aus meiner Einschätzung vom 19.12., deine Freigabe „Richtung mehr und besserer Content“. Er trifft deine schwächsten Stellen: schwedische Zeit-Präpositionen (8 von 14 neuen Sätzen beim ersten Versuch falsch), Präteritum oder Perfekt (41 % Fehler), im Spanischen Indefinido und Imperfecto.
+- **Das Bild trägt die Bedeutung:** eine Achse mit „nu“/„ahora“, darauf ein Punkt, eine Strecke bis jetzt oder eine vorbei, wiederholte Punkte, eine laufende Handlung mit einem Ereignis darin, ein Kasten „hoy“, eine Wochen- oder Jahreszeitenleiste. Beschriftet nur in der Zielsprache (2 år, 20 minuter, leer, llegar), kein Deutsch. Darunter der Satz mit Lücke.
+- **Schwedisch:** för två år sedan, om tjugo minuter, i tre år (bis jetzt mit Perfekt oder vorbei); i måndags, på måndag, på måndagar; i somras, i sommar, på somrarna; dazu bodde oder har bott an derselben Strecke. Die Zahl gilt als Wort oder Ziffer.
+- **Spanisch:** einmal (perdió), immer wieder (tomaba), was gerade lief, als etwas geschah (leía oder estaba leyendo, und sonó), eine abgeschlossene Dauer (vivió tres años) und heute wie in Spanien (ha perdido; das Indefinido ist Andere Norm).
+- **Wo er kommt:** als Generator des Tages im Wechsel mit den anderen, in „Thema üben“ bei „Präpositionen bei Zeit & Ort“ und „Indefinido vs. Imperfecto“ (je drei Aufgaben des Themas) und als Übung des Schwerpunkts, wenn eines dieser Themen dran ist.
+- Bewusst nicht: på für eine Dauer bis zum Ziel und verneinte Dauer, weil dort oft auch i richtig ist.
+- Wörterbuch: 14 schwedische Einträge. Sichtprüfung: sieben neue Ansichten, eine je Bildart.
+- Doku: CONTENT.md (Regeln für neue Bilder und Sätze), ARCHITECTURE.md, IDEEN.md.
+- Tests: 760 Einheitstests (neu `zeitstrahl.test.js`), 140 Browser-Tests.
+
 ## 24.165.0
 **Umbauen ohne Abkürzungen, Genus überall.** Deine Fragen vom 19.12.: Verraten sich Aufgaben selbst, und gibt es bei „el oder la?“ genug Stoff? Nachgezählt an je 4000 Aufgaben.
 - **Pronomen ohne Artikel:** Im Spanischen stand das Pronomen im Artikel (el pan → lo), im Schwedischen sagte die bestimmte Form das Genus (nyckeln → den, in 94 % richtig geraten). Jetzt mit Possessiv oder Genitiv: ¿Has visto mi foto? → la, Har du sett Saras paraply? → det. Dazu Fallen wie la foto, el mapa, el paraguas, en bok, ett äpple. Ein falsches Pronomen zählt dort beim Genus.

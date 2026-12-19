@@ -4880,6 +4880,20 @@ eriks|erik|Eriks (Genitiv)
 täcke||Bettdecke (ett-Wort)
 prova||probieren, anprobieren
 provat|prova|probiert, anprobiert (Supinum)
+banken|bank|die Bank
+höstas|höst|i höstas = letzten Herbst
+höstarna|höst|die Herbste; på höstarna = jeden Herbst
+italien||Italien
+kontakten|kontakt|der Kontakt; tappa kontakten = den Kontakt verlieren
+måndagarna|måndag|die Montage; på måndagarna = montags
+onsdagarna|onsdag|die Mittwoche; på onsdagarna = mittwochs
+onsdags|onsdag|i onsdags = letzten Mittwoch
+tisdagar|tisdag|Dienstage; på tisdagar = dienstags
+tisdagarna|tisdag|die Dienstage; på tisdagarna = dienstags
+tisdags|tisdag|i tisdags = letzten Dienstag
+torsdagar|torsdag|Donnerstage; på torsdagar = donnerstags
+torsdagarna|torsdag|die Donnerstage; på torsdagarna = donnerstags
+bank||Bank (Geldinstitut, en-Wort)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)

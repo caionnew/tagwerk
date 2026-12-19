@@ -422,7 +422,7 @@ function viewRun(){
       const pos = d.prompt.indexOf('___');
       const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
       const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${d.ph ? ` placeholder="${esc(d.ph)}"` : ''}${done ? ' readonly' : ''} aria-label="Lücke${d.ph ? `, beginnt mit ${esc(d.ph.replace('…', ''))}` : ''}">${done && c.result !== 'ok' ? ` <span class="gapfix">${esc(d.answers[0])}</span>` : ''}`;
-      body = `<p class="kicker">${kick(d.label, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}</p>${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
+      body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}</p>${d.tl ? strahlSvg(d.tl, d.alt, lang) : ''}${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
         <div class="ex-a"><p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>
         ${done ? '' : charbar(lang)}</div>`;
     } else {
@@ -458,6 +458,36 @@ function viewRun(){
 const doneAnswer = (c, lang) => (String(c.input || '').trim() ? `<p class="tw-done" lang="${lang}">${c.mine && c.result !== 'ok' && !c.gaveUp ? c.mine : esc(c.input)}</p>` : '');
 // Norm der Aufgabe sichtbar neben der Anweisung („wie in Spanien“), immer offen: Sie gehört zur Frage, nicht zur Hilfe,
 // darum mit Rahmen statt Fläche wie die Hinweise
+// Zeitstrahl (seit 24.166.0): Bild statt deutschem Satz. Achse mit Pfeil nach rechts, „jetzt“ als senkrechter Strich; Punkt,
+// Strecke (bis jetzt oder vorbei), wiederholte Punkte, Hintergrund mit Ereignis, Kasten „hoy“, Wochen- und Jahreszeitenleiste.
+// Beschriftung nur in der Zielsprache; alt beschreibt das Bild auf Deutsch für Bildschirmleser.
+function strahlSvg(tl, alt, lang){
+  const T = (x, y, t, cls) => `<text x="${x}" y="${y}" class="${cls || 'tl-lab'}">${esc(t)}</text>`;
+  const axis = (x0 = 12) => `<line x1="${x0}" y1="66" x2="302" y2="66" class="tl-axis"/><polygon points="310,66 300,61 300,71" class="tl-arrow"/>`;
+  const now = x => `<line x1="${x}" y1="48" x2="${x}" y2="78" class="tl-now"/>${T(x, 93, tl.now, 'tl-nowt')}`;
+  const dot = (x, cls = 'tl-ev', r = 6) => `<circle cx="${x}" cy="66" r="${r}" class="${cls}"/>`;
+  const bar = (a, b) => `<rect x="${a}" y="60" width="${b - a}" height="12" rx="3" class="tl-bar"/>`;
+  const cells = (list, xs, w, on, extra) => list.map((t, i) => `<rect x="${xs[i]}" y="36" width="${w}" height="26" rx="4" class="tl-cell${on.includes(i) ? ' on' : ''}${extra(i)}"/>${T(xs[i] + w / 2, 53, t, `tl-ct${on.includes(i) ? ' on' : ''}`)}`).join('');
+  let g = '';
+  if (tl.t === 'point' && tl.label) {
+    const N = 170, x = tl.side < 0 ? 60 : 270, a = Math.min(x, N), b = Math.max(x, N);
+    g = axis() + `<path d="M${a} 40 V46 H${b} V40" class="tl-brk"/>` + T((a + b) / 2, 34, tl.label) + dot(x) + now(N);
+  } else if (tl.t === 'point') g = axis() + T(150, 50, tl.verb) + dot(150) + now(250);
+  else if (tl.t === 'span' || tl.t === 'closed') {
+    const N = tl.to === 'now' ? 220 : 250, a = tl.to === 'now' ? 70 : 40, b = tl.to === 'now' ? N : 150;
+    g = axis() + bar(a, b) + T((a + b) / 2, 50, tl.label) + now(N);
+  } else if (tl.t === 'habit') g = axis() + `<circle cx="18" cy="66" r="4" class="tl-ev tl-faint"/>` + [45, 80, 115, 150, 185, 220].map(x => dot(x, 'tl-ev', 5)).join('') + T(132, 50, tl.verb) + now(260);
+  else if (tl.t === 'bg') g = axis() + bar(40, 215) + T(127, 50, tl.verb) + dot(150, 'tl-ev2', 7) + T(150, 93, tl.verb2, 'tl-lab tl-ev2t') + now(265);
+  else if (tl.t === 'today') g = `<rect x="186" y="30" width="122" height="52" rx="7" class="tl-box"/>` + T(196, 44, tl.box, 'tl-lab tl-start') + axis() + dot(222) + now(268);
+  else if (tl.t === 'days') {
+    const xs = tl.cells.map((_, i) => 10 + i * 21 + (i >= 7 ? 8 : 0));
+    g = cells(tl.cells, xs, 20, tl.on, i => (i === tl.today ? ' today' : '')) + T(xs[tl.today] + 10, 80, tl.now, 'tl-nowt');
+  } else if (tl.t === 'seasons') {
+    const xs = tl.cells.map((_, i) => 4 + i * 38 + (i >= 4 ? 8 : 0)), nx = (xs[tl.nowAt - 1] + 36 + xs[tl.nowAt]) / 2;
+    g = cells(tl.cells, xs, 36, tl.on, () => '') + `<line x1="${nx}" y1="30" x2="${nx}" y2="70" class="tl-now"/>` + T(nx, 85, tl.now, 'tl-nowt');
+  }
+  return `<div class="tl" data-t="${tl.t}" role="img" aria-label="${esc(alt || 'Zeitstrahl')}"><svg viewBox="0 0 320 100" lang="${lang}" aria-hidden="true">${g}</svg></div>`;
+}
 const normChip = (ex, lang, c) => { const n = exNorm(ex); return n ? `<span class="hintw norm">${ui(NORM_LABEL[n], lang, c)}</span>` : ''; };
 // Rückmeldung bei der Form der anderen Norm: beide Formen untereinander, die gefragte vorn und kräftig, dann ein Satz mit dem Signalwort
 function normPairHtml(ex, c, lang){

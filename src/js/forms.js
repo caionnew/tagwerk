@@ -903,6 +903,134 @@ function genGenus(lang, carry){
     label:`${c.opts[0]} oder ${c.opts[1]}?`, trap:'genus', ex:exm };
 }
 
+/* ---------- 4) Zeitstrahl (seit 24.166.0) ----------
+   Ein gezeichneter Strahl statt eines deutschen Satzes: wann etwas war, wie lange, ob es noch andauert oder sich wiederholt.
+   Das Bild trägt die Bedeutung, der Satz hat eine Lücke. Im Bild steht nur Zielsprache (nu, idag, 2 år, Verben), kein Deutsch.
+   Schwedisch (Thema tid, eine Familie tempus): för … sedan (Punkt davor), om (Punkt danach), i + Zeitraum (Strecke bis jetzt
+   oder vorbei), i måndags, på måndag, på måndagar (Wochenleiste), i somras, i sommar, på somrarna (Jahreszeiten), dazu bodde
+   gegen har bott an derselben Strecke. Spanisch (pasado, perfecto): Punkt (Indefinido), wiederholt (Imperfecto), Hintergrund
+   mit Ereignis darin (Imperfecto und Indefinido im selben Satz), abgeschlossene Dauer (Indefinido), ein Punkt im Kasten „hoy“
+   (Perfecto wie in Spanien, das Indefinido ist Andere Norm). Nicht dabei, weil beides richtig sein kann: på für eine Dauer bis
+   zum Ziel (på två timmar oder i två timmar, je nach Sicht) und verneint (inte på/i tre år).
+   tl: Bild (t: point, span, days, seasons, habit, bg, closed, today), alt: Beschreibung für Bildschirmleser. */
+const SV_NUMW = { 2:'två', 3:'tre', 4:'fyra', 5:'fem', 6:'sex', 10:'tio', 20:'tjugo' };
+const SV_UNIT = { år:['år', 'år', 'ett'], månad:['månad', 'månader', 'en'], vecka:['vecka', 'veckor', 'en'], dag:['dag', 'dagar', 'en'], timme:['timme', 'timmar', 'en'], minut:['minut', 'minuter', 'en'] };
+// Menge in Worten und als Ziffer (beides gilt), dazu die Beschriftung im Bild
+function svAmount(n, u){
+  const [sg, pl, g] = SV_UNIT[u], unit = n === 1 ? sg : pl;
+  return { words:`${n === 1 ? (g === 'ett' ? 'ett' : 'en') : SV_NUMW[n]} ${unit}`, digits:`${n} ${unit}`, label:`${n} ${unit}` };
+}
+// Sätze mit {T} und passenden Mengen [Zahl, Einheit]
+const SV_TL = {
+  past:[['Jag flyttade hit {T}.', [[2, 'år'], [3, 'månad'], [10, 'år']]], ['Vi träffades {T}.', [[5, 'år'], [2, 'vecka'], [1, 'år']]], ['Hon slutade röka {T}.', [[2, 'år'], [6, 'månad']]],
+    ['Tåget gick {T}.', [[5, 'minut'], [10, 'minut']]], ['Han ringde {T}.', [[1, 'timme'], [20, 'minut']]]],
+  fut:[['Vi flyttar {T}.', [[2, 'månad'], [1, 'år'], [3, 'vecka']]], ['Tåget går {T}.', [[5, 'minut'], [10, 'minut']]], ['Filmen börjar {T}.', [[20, 'minut'], [1, 'timme']]],
+    ['Jag är tillbaka {T}.', [[10, 'minut'], [2, 'dag']]], ['Hon fyller år {T}.', [[2, 'vecka'], [3, 'dag']]]],
+  now:[['Jag har bott här {T}.', [[2, 'år'], [6, 'månad'], [10, 'år']]], ['Vi har väntat {T}.', [[20, 'minut'], [1, 'timme']]], ['Hon har jobbat där {T}.', [[3, 'år'], [5, 'månad']]],
+    ['Jag har läst svenska {T}.', [[1, 'år'], [4, 'månad']]]],
+  done:[['Vi bodde i Lund {T}.', [[3, 'år'], [6, 'månad']]], ['Han jobbade i Norge {T}.', [[2, 'år'], [5, 'månad']]], ['Det regnade {T}.', [[3, 'dag'], [4, 'timme']]],
+    ['Hon sov {T}.', [[10, 'timme']]]]
+};
+const SV_TL_NOTE = {
+  past:'Ein Zeitpunkt vor jetzt, von jetzt aus gezählt: för … sedan (vor). Nicht „i“: i två år hieße zwei Jahre lang.',
+  fut:'Ein Zeitpunkt nach jetzt, von jetzt aus gezählt: om (in). Nicht „i“: i två månader hieße zwei Monate lang.',
+  now:'Eine Dauer bis jetzt: i + Zeitraum, mit Perfekt (har bott i två år). Deutsch „seit zwei Jahren“, aber nicht „sedan två år“.',
+  done:'Eine Dauer, die vorbei ist: i + Zeitraum (i tre år = drei Jahre lang). Ein Zeitpunkt wäre för … sedan.'
+};
+const SV_DAYS = ['måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag', 'söndag'], SV_DAY_SHORT = ['må', 'ti', 'on', 'to', 'fr', 'lö', 'sö'];
+const DE_DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+// Wochenleiste: diese und nächste Woche, heute ist Donnerstag. Vorbei: Montag bis Mittwoch dieser Woche; kommend: Montag bis
+// Mittwoch der nächsten (der Donnerstag wäre heute, Freitag bis Sonntag dieser Woche hießen auch på fredag); jede Woche: beide
+const SV_TL_DAY = { past:['Jag var hos tandläkaren {T}.', 'Vi åt middag hos Lisa {T}.', 'Det snöade {T}.'], fut:['Jag ska till tandläkaren {T}.', 'Vi äter middag hos Lisa {T}.', 'Hon kommer hem {T}.'],
+  habit:['Jag tränar {T}.', 'Vi äter middag hos Lisa {T}.', 'Hon jobbar hemifrån {T}.'] };
+// Jahreszeiten: zwei Jahre, jetzt zwischen Winter und Frühling. Der letzte, der kommende, jeder (Frühling nicht: jetzt beginnt er)
+const SV_SEASONS = ['vår', 'sommar', 'höst', 'vinter'];
+const SV_SEASON = { sommar:['i somras', 'i sommar', ['på somrarna', 'på sommaren']], höst:['i höstas', 'i höst', ['på höstarna', 'på hösten']], vinter:['i vintras', 'i vinter', ['på vintrarna', 'på vintern']] };
+const SV_TL_SEASON = { past:['Vi var i Italien {T}.'], fut:['Vi åker till Italien {T}.'], habit:['Vi bor i stugan {T}.'],
+  sommar:{ past:['Vi badade i sjön varje dag {T}.'], fut:['Vi ska bada mycket {T}.'], habit:['Vi badar i sjön {T}.'] },
+  vinter:{ past:['Vi åkte skidor {T}.'], fut:['Vi ska åka skidor {T}.'], habit:['Vi åker skidor {T}.'] } };
+// bodde oder har bott an derselben Strecke; der vorbei-Satz endet mit einem Ereignis danach
+const SV_TL_TENSE = [['Vi {V} i Lund i tre år', 'bo', 'bodde', 'bott', 'sedan flyttade vi', 3, 'år'], ['Hon {V} på banken i fem år', 'jobba', 'jobbade', 'jobbat', 'sedan bytte hon jobb', 5, 'år'],
+  ['Jag {V} henne i tio år', 'känna', 'kände', 'känt', 'sedan tappade vi kontakten', 10, 'år'], ['De {V} gifta i tjugo år', 'vara', 'var', 'varit', 'sedan skilde de sig', 20, 'år']];
+const tlData = (prompt, answers, note, trap, tl, alt, extra) => Object.assign({ prompt, answers:[...new Set(answers)], label:'Ergänze nach dem Zeitstrahl', note, gap:true,
+  full:capFirst(prompt.replace('___', answers[0])), trap, tl, alt }, extra || {});
+function strahlSv(){
+  const kind = transPick([['past', 18], ['fut', 16], ['now', 14], ['done', 10], ['day', 16], ['season', 12], ['tense', 14]].map(([k, w]) => [() => k, w]));
+  if (kind === 'day') {
+    const sub = pick(['past', 'fut', 'habit']), d = Math.floor(Math.random() * (sub === 'habit' ? 7 : 3)), day = SV_DAYS[d], de = DE_DAYS[d];
+    const ans = sub === 'past' ? [`i ${day}s`] : sub === 'fut' ? [`på ${day}`] : [`på ${day}ar`, `på ${day}arna`];
+    const note = { past:`Letzter ${de}: i ${day}s, mit -s wie igår.`, fut:`Kommender ${de}: på ${day}.`, habit:`Jeden ${de}: på ${day}ar (Mehrzahl).` }[sub]
+      + ' ' + { past:`Der kommende hieße på ${day}, jeder på ${day}ar.`, fut:`Der letzte hieße i ${day}s, jeder på ${day}ar.`, habit:`Nur der kommende hieße på ${day}, der letzte i ${day}s.` }[sub];
+    const on = sub === 'past' ? [d] : sub === 'fut' ? [7 + d] : [d, 7 + d];
+    return tlData(pick(SV_TL_DAY[sub]).replace('{T}', '___'), ans, note, 'tid', { t:'days', cells:SV_DAY_SHORT.concat(SV_DAY_SHORT), today:3, on, now:'idag' },
+      { past:`Wochenleiste: ${de} dieser Woche, vor heute`, fut:`Wochenleiste: ${de} der nächsten Woche`, habit:`Wochenleiste: jeder ${de}` }[sub]);
+  }
+  if (kind === 'season') {
+    const sub = pick(['past', 'fut', 'habit']), se = pick(Object.keys(SV_SEASON)), [p, f, h] = SV_SEASON[se], i = SV_SEASONS.indexOf(se);
+    const frames = SV_TL_SEASON[sub].concat((SV_TL_SEASON[se] || {})[sub] || []);
+    const ans = sub === 'past' ? [p] : sub === 'fut' ? [f] : h;
+    const note = `Der letzte ${{ sommar:'Sommer', höst:'Herbst', vinter:'Winter' }[se]}: ${p} (eigene Form auf -as). Der kommende: ${f}. Jeder: ${h.join(' oder ')}.`;
+    const on = sub === 'past' ? [i] : sub === 'fut' ? [4 + i] : [i, 4 + i];
+    return tlData(pick(frames).replace('{T}', '___'), ans, note, 'tid', { t:'seasons', cells:SV_SEASONS.concat(SV_SEASONS), nowAt:4, on, now:'nu' },
+      { past:'Jahreszeiten: die letzte', fut:'Jahreszeiten: die kommende', habit:'Jahreszeiten: jedes Jahr dieselbe' }[sub]);
+  }
+  if (kind === 'tense') {
+    const [frame, inf, pret, sup, after, n, u] = pick(SV_TL_TENSE), open = Math.random() < 0.5, a = svAmount(n, u);
+    const prompt = open ? `${frame.replace('{V}', '___')}.` : `${frame.replace('{V}', '___')}, ${after}.`;
+    return tlData(prompt, open ? [`har ${sup}`] : [pret], open ? `Der Zeitraum reicht bis jetzt: Perfekt, har ${sup} (deutsch mit „seit“ und Präsens).` : `Der Zeitraum ist vorbei: Präteritum, ${pret}. „har ${sup}“ hieße, dass es noch andauert.`,
+      'tempus', { t:'span', to:open ? 'now' : 'past', label:a.label, now:'nu' }, open ? `Eine Strecke von ${a.label} bis jetzt` : `Eine Strecke von ${a.label}, vorbei`, { hint:`(${inf})` });
+  }
+  const [frame, amounts] = pick(SV_TL[kind]), [n, u] = pick(amounts), a = svAmount(n, u), w = [a.words, a.digits];
+  const ans = kind === 'past' ? w.flatMap(x => [`för ${x} sedan`, `för ${x} sen`]) : kind === 'fut' ? w.map(x => `om ${x}`) : w.map(x => `i ${x}`);
+  const tl = kind === 'past' || kind === 'fut' ? { t:'point', side:kind === 'past' ? -1 : 1, label:a.label, now:'nu' } : { t:'span', to:kind === 'now' ? 'now' : 'past', label:a.label, now:'nu' };
+  const alt = { past:`Ein Zeitpunkt, ${a.label} vor jetzt`, fut:`Ein Zeitpunkt, ${a.label} nach jetzt`, now:`Eine Strecke von ${a.label} bis jetzt`, done:`Eine Strecke von ${a.label}, vorbei` }[kind];
+  return tlData(frame.replace('{T}', '___'), ans, SV_TL_NOTE[kind], 'tid', tl, alt);
+}
+// Spanisch. Subjekt immer genannt (sonst wüsste man die Person nicht); Formen von conjugate
+const ES_TL_WHO = [['Ana', 2], ['Yo', 0], ['Nosotros', 3], ['Mis padres', 4]];
+// Einmal (Punkt) und im Kasten „hoy“: dieselben Handlungen
+const ES_TL_ONCE = [['llamar', 'a su madre', 'a mi madre', 'a nuestra madre'], ['perder', 'las llaves'], ['ver', 'a Luis en el mercado'], ['romper', 'un vaso'], ['escribir', 'una carta larga'], ['comprar', 'un coche nuevo']];
+const ES_TL_HABIT = [['nadar', 'en el río'], ['visitar', 'a los abuelos'], ['jugar', 'en la calle'], ['leer', 'el periódico'], ['ir', 'al cine'], ['tomar', 'el autobús']];
+// Hintergrund mit Ereignis: [Verb, Rest, Ereignis-Verb, Ereignis-Rest, Person des Ereignisses]
+const ES_TL_BG = [['leer', '', 'sonar', 'el teléfono', 2], ['cocinar', '', 'llegar', 'los invitados', 4], ['dormir', '', 'empezar', 'la tormenta', 2], ['trabajar', 'en el jardín', 'llamar', 'Luis', 2],
+  ['pasear', 'por el parque', 'empezar', 'a llover', 2], ['ver', 'la tele', 'llegar', 'Pedro', 2]];
+const ES_TL_SPAN = [['vivir', 'en Madrid', 3, 'tres'], ['trabajar', 'en un banco', 5, 'cinco'], ['estudiar', 'en Salamanca', 4, 'cuatro'], ['vivir', 'en Lima', 2, 'dos']];
+const esRest = (x, p) => (x[2] && p === 0 ? x[2] : x[3] && p === 3 ? x[3] : x[1]);
+const esSubj = (who, form, rest) => `${who} ${form}${rest ? ' ' + rest : ''}`;
+function strahlEs(){
+  const kind = transPick([['once', 16], ['habit', 16], ['bg', 26], ['span', 14], ['today', 14]].map(([k, w]) => [() => k, w]));
+  const [who, p] = pick(ES_TL_WHO), cap = x => capFirst(x);
+  if (kind === 'once' || kind === 'today') {
+    const x = pick(ES_TL_ONCE), [inf] = x, rest = esRest(x, p), ind = conjugate(inf, 'indef', p);
+    if (kind === 'once') {
+      return tlData(cap(esSubj(who, '___', rest)) + '.', [ind], `Ein Ereignis, einmal und abgeschlossen: Indefinido, ${ind}. Wiederholt oder als Hintergrund stünde das Imperfecto (${conjugate(inf, 'imp', p)}).`,
+        'pasado', { t:'point', side:-1, verb:inf, now:'ahora' }, 'Ein einzelnes Ereignis vor jetzt', { hint:`(${inf})` });
+    }
+    const pf = `${HABER[p]} ${participle(inf)}`;
+    return tlData(cap(esSubj(who, '___', rest)) + '.', [pf], `Geschehen heute, der Tag läuft noch: in Spanien Perfecto, ${pf}. In Lateinamerika meist Indefinido (${ind}).`,
+      'perfecto', { t:'today', verb:inf, now:'ahora', box:'hoy' }, 'Ein Ereignis heute, vor jetzt', { hint:`(${inf})`, norm:'es', other:[ind], nf:{ want:pf, mine:ind } });
+  }
+  if (kind === 'habit') {
+    const [inf, rest] = pick(ES_TL_HABIT), imp = conjugate(inf, 'imp', p);
+    return tlData(cap(esSubj(who, '___', rest)) + '.', [imp], `Immer wieder, eine Gewohnheit in der Vergangenheit: Imperfecto, ${imp}. Einmal hieße ${conjugate(inf, 'indef', p)}.`,
+      'pasado', { t:'habit', verb:inf, now:'ahora' }, 'Immer wieder vor jetzt, eine Gewohnheit', { hint:`(${inf})` });
+  }
+  if (kind === 'span') {
+    const [inf, rest, n, nw] = pick(ES_TL_SPAN), ind = conjugate(inf, 'indef', p);
+    return tlData(cap(esSubj(who, '___', `${nw} años ${rest}`)) + '.', [ind], `Eine abgeschlossene Dauer: Indefinido, auch wenn sie lange dauerte (${ind} ${nw} años). Das Imperfecto (${conjugate(inf, 'imp', p)}) beschriebe nur den Hintergrund.`,
+      'pasado', { t:'closed', label:`${n} años`, now:'ahora' }, `Eine abgeschlossene Strecke von ${n} años, vor jetzt`, { hint:`(${inf})` });
+  }
+  const [bg, bgRest, pt, ptRest, pp] = pick(ES_TL_BG), imp = conjugate(bg, 'imp', p), prog = `${conjugate('estar', 'imp', p)} ${esConj(bg).ger}`, ind = conjugate(pt, 'indef', pp);
+  const tl = { t:'bg', verb:bg, verb2:pt, now:'ahora' }, alt = `Eine Strecke vor jetzt (${bg}), darin ein Ereignis (${pt})`;
+  if (Math.random() < 0.6) {
+    return tlData(cap(esSubj(who, '___', bgRest)) + ` cuando ${ind} ${ptRest}.`, [imp, prog], `Was gerade lief, als etwas geschah: Imperfecto, ${imp} (oder ${prog}). Das Ereignis selbst steht im Indefinido: ${ind}.`,
+      'pasado', tl, alt, { hint:`(${bg})` });
+  }
+  return tlData(cap(esSubj(who, imp, bgRest)) + ` cuando ___ ${ptRest}.`, [ind], `Das Ereignis mitten in einer laufenden Handlung: Indefinido, ${ind}. Was gerade lief, steht im Imperfecto: ${imp}.`,
+    'pasado', tl, alt, { hint:`(${pt})` });
+}
+const tlFor = make => t => { for (let k = 0; k < 60; k++) { const d = make(); if (d.trap === t) return d; } return null; };
+
 /* ---------- Registrierung: als Generatoren mit Kennzeichen „form“ ---------- */
 Object.assign(GENS, {
   spot_sv:{ lang:'sv', form:true, daily:true, label:'Fehler finden', make:genSpotSv, makeFor:t => spotFor('sv', t), seen:d => spotSeen('sv', d) },
@@ -911,6 +1039,8 @@ Object.assign(GENS, {
   trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs, makeFor:t => transFor(TRANS_ES, t) },
   time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('sv') },
   time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('es') },
+  strahl_sv:{ lang:'sv', trap:'tid', short:'Zeitstrahl', label:'Zeitstrahl', make:strahlSv, makeFor:tlFor(strahlSv) },
+  strahl_es:{ lang:'es', trap:'pasado', short:'Zeitstrahl', label:'Zeitstrahl', make:strahlEs, makeFor:tlFor(strahlEs) },
   genus_sv:{ lang:'sv', form:true, label:'en oder ett?', make:() => genGenus('sv') },
   genus_es:{ lang:'es', form:true, label:'el oder la?', make:() => genGenus('es') },
   // Nur für „Thema üben“ bei Uhrzeiten und Zahlen (nicht im Tagwerk, nicht in den Listen)

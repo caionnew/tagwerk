@@ -1049,6 +1049,78 @@ function genPerifrasis(){
   return { prompt:p, deLine:de, answers:ans.map(a => a.toLowerCase()), label:'Setz die passende Form ein', hint:`(${pat})`, tip:'Muster', note, gap:true, full:p.replace('___', ans[0]) };
 }
 
+/* „werden“: ponerse, quedarse, hacerse, volverse, convertirse en, llegar a ser (seit 24.168.0)
+   Ein Satz mit Lücke für Verb samt Pronomen (se puso, me quedé, llegó a ser) und der deutsche Satz. Je Satz alle Verben, die dort
+   richtig sind (rico: hacerse und volverse; directora: llegar a ser und convertirse en; pálido: ponerse und quedarse), Maßstab sind
+   die Lösungen der Satzbank (se volvió vegetariano gilt dort neben se hizo). Zeiten: Indefinido, Präsens oder Perfecto; wo das
+   Deutsche „ist … geworden“ sagt, gilt Perfecto und Indefinido (Spanien und Lateinamerika). Personen: 0 yo … 4 ellos.
+   [Satz, Deutsch, Person, Zeiten, Verben]; Verben: Schlüssel aus CAMBIO_V, das erste ist die Lösung, die oben steht. */
+const CAMBIO_V = { ponerse:[1, 'poner', ''], quedarse:[1, 'quedar', ''], hacerse:[1, 'hacer', ''], volverse:[1, 'volver', ''], convertirse:[1, 'convertir', ' en'], llegar:[0, 'llegar', ' a ser'], caer:[0, 'caer', ''] };
+const CAMBIO_REFL = ['me', 'te', 'se', 'nos', 'se'];
+const CAMBIO_WHY = {
+  ponerse:'ponerse + Adjektiv: ein Zustand, der kommt und geht (Gefühl, Farbe, Gesundheit, Stimmung).',
+  quedarse:'quedarse: die Folge eines Ereignisses, oft ein Verlust oder ein Zustand, der bleibt (sin trabajo, viuda, ciego, callados, dormido).',
+  hacerse:'hacerse: allmählich oder mit eigenem Zutun (Beruf, Überzeugung, rico, amigos, mayor; se hace tarde).',
+  volverse:'volverse: eine tiefe Veränderung des Wesens, oft unerwartet (loco, arrogante, desconfiado).',
+  convertirse:'convertirse en + Nomen: zu etwas anderem werden.',
+  llegar:'llegar a ser: ein Ziel nach langer Zeit oder Mühe.'
+};
+const CAMBIO = [
+  ['Cuando la vio, Pablo ___ rojo.', 'Als er sie sah, wurde Pablo rot.', 2, ['indef'], ['ponerse']],
+  ['Antes de un examen siempre ___ nerviosa.', 'Vor einer Prüfung werde ich immer nervös.', 0, ['pres'], ['ponerse']],
+  ['Cuando hablo en público, ___ muy nervioso.', 'Wenn ich vor Leuten spreche, werde ich sehr nervös.', 0, ['pres'], ['ponerse']],
+  ['Mi abuela ___ muy contenta con la noticia.', 'Meine Oma hat sich sehr über die Nachricht gefreut.', 2, ['indef', 'perf'], ['ponerse']],
+  ['Los niños ___ enfermos después de la excursión.', 'Die Kinder wurden nach dem Ausflug krank.', 4, ['indef'], ['ponerse', 'caer']],
+  ['El cielo ___ gris y empezó a llover.', 'Der Himmel wurde grau, und es fing an zu regnen.', 2, ['indef'], ['ponerse']],
+  ['El jefe ___ furioso al ver los números.', 'Der Chef wurde wütend, als er die Zahlen sah.', 2, ['indef'], ['ponerse']],
+  ['¿Por qué ___ tan serio de repente?', 'Warum bist du plötzlich so ernst geworden?', 1, ['indef', 'perf'], ['ponerse']],
+  ['Al oír su nombre, Ana ___ pálida.', 'Als sie ihren Namen hörte, wurde Ana blass.', 2, ['indef'], ['ponerse', 'quedarse']],
+  ['Lucía ___ muy triste cuando murió su gato.', 'Lucía wurde sehr traurig, als ihre Katze starb.', 2, ['indef'], ['ponerse', 'quedarse']],
+  ['Con la crisis, mi padre ___ sin trabajo.', 'Mit der Krise wurde mein Vater arbeitslos.', 2, ['indef'], ['quedarse']],
+  ['Después del accidente, el conductor ___ ciego de un ojo.', 'Nach dem Unfall erblindete der Fahrer auf einem Auge.', 2, ['indef'], ['quedarse']],
+  ['Mi tía ___ viuda muy joven.', 'Meine Tante wurde sehr jung Witwe.', 2, ['indef'], ['quedarse']],
+  ['Todos ___ callados cuando entró la directora.', 'Alle verstummten, als die Direktorin hereinkam.', 4, ['indef'], ['quedarse']],
+  ['Ana ___ embarazada a los treinta años.', 'Ana wurde mit dreißig schwanger.', 2, ['indef'], ['quedarse']],
+  ['La sopa ___ fría mientras hablábamos.', 'Die Suppe wurde kalt, während wir redeten.', 2, ['indef'], ['quedarse']],
+  ['___ muy sorprendidos con su respuesta.', 'Wir waren sehr überrascht von seiner Antwort.', 3, ['indef'], ['quedarse']],
+  ['Anoche ___ dormido en el sofá.', 'Gestern Abend bin ich auf dem Sofa eingeschlafen.', 0, ['indef'], ['quedarse']],
+  ['A final de mes ___ sin dinero.', 'Am Monatsende hatten wir kein Geld mehr.', 3, ['indef'], ['quedarse']],
+  ['Esta casa ___ pequeña para nosotros.', 'Dieses Haus ist zu klein für uns geworden.', 2, ['perf', 'indef'], ['quedarse']],
+  ['Después de la carrera, Marta ___ médica.', 'Nach dem Studium wurde Marta Ärztin.', 2, ['indef'], ['hacerse', 'llegar']],
+  ['Mi hermano ___ vegetariano el año pasado.', 'Mein Bruder wurde letztes Jahr Vegetarier.', 2, ['indef'], ['hacerse', 'volverse', 'convertirse']],
+  ['Con los años, ___ muy amigos.', 'Mit den Jahren wurden wir sehr gute Freunde.', 3, ['indef'], ['hacerse']],
+  ['Ya ___ tarde, me voy a casa.', 'Es ist schon spät geworden, ich gehe nach Hause.', 2, ['perf', 'indef'], ['hacerse']],
+  ['Con ese negocio, mi vecino ___ rico en pocos años.', 'Mit diesem Geschäft wurde mein Nachbar in wenigen Jahren reich.', 2, ['indef'], ['hacerse', 'volverse']],
+  ['Los niños ___ mayores muy rápido.', 'Die Kinder sind sehr schnell groß geworden.', 4, ['perf', 'indef'], ['hacerse']],
+  ['Mis padres ___ socios del club de tenis.', 'Meine Eltern sind Mitglieder im Tennisclub geworden.', 4, ['perf', 'indef'], ['hacerse']],
+  ['Desde que ganó la lotería, ___ muy arrogante.', 'Seit er im Lotto gewonnen hat, ist er sehr arrogant geworden.', 2, ['perf', 'indef'], ['volverse']],
+  ['El perro ___ loco con los fuegos artificiales.', 'Der Hund drehte beim Feuerwerk völlig durch.', 2, ['indef'], ['volverse']],
+  ['Con la edad, mi abuelo ___ desconfiado.', 'Mit dem Alter wurde mein Großvater misstrauisch.', 2, ['indef'], ['volverse', 'hacerse']],
+  ['En pocos días, la situación ___ insoportable.', 'In wenigen Tagen wurde die Lage unerträglich.', 2, ['indef'], ['volverse', 'hacerse', 'ponerse']],
+  ['Mi hija ___ muy independiente en Madrid.', 'Meine Tochter ist in Madrid sehr selbstständig geworden.', 2, ['perf', 'indef'], ['volverse', 'hacerse']],
+  ['Con los años, ___ más tranquila.', 'Mit den Jahren bin ich ruhiger geworden.', 0, ['perf', 'indef'], ['volverse', 'hacerse']],
+  ['El pequeño pueblo ___ una ciudad turística.', 'Das kleine Dorf wurde zu einer Touristenstadt.', 2, ['indef', 'perf'], ['convertirse']],
+  ['Su hobby ___ su profesión.', 'Sein Hobby wurde zu seinem Beruf.', 2, ['indef', 'perf'], ['convertirse']],
+  ['La pequeña discusión ___ una pelea.', 'Der kleine Streit wurde zu einer Schlägerei.', 2, ['indef'], ['convertirse']],
+  ['En el cuento, el príncipe ___ rana.', 'Im Märchen wurde der Prinz in einen Frosch verwandelt.', 2, ['indef'], ['convertirse']],
+  ['Con el frío, el agua ___ hielo.', 'Bei der Kälte wurde das Wasser zu Eis.', 2, ['indef'], ['convertirse']],
+  ['Mis padres ___ abuelos el año pasado.', 'Meine Eltern sind letztes Jahr Großeltern geworden.', 4, ['indef'], ['convertirse']],
+  ['Después de veinte años en la empresa, Carmen ___ directora.', 'Nach zwanzig Jahren in der Firma wurde Carmen Direktorin.', 2, ['indef'], ['llegar', 'convertirse']],
+  ['Nunca ___ famoso, pero vivió de su música.', 'Er wurde nie berühmt, aber er lebte von seiner Musik.', 2, ['indef'], ['llegar', 'hacerse']],
+  ['Con mucho esfuerzo, el joven ___ campeón del mundo.', 'Mit viel Mühe wurde der junge Mann Weltmeister.', 2, ['indef'], ['llegar', 'convertirse']]
+];
+function cambioChunk(lemma, tense, p){
+  const [refl, inf, tail] = CAMBIO_V[lemma], pre = refl ? CAMBIO_REFL[p] + ' ' : '';
+  return tense === 'perf' ? `${pre}${HABER[p]} ${participle(inf)}${tail}` : `${pre}${conjugate(inf, tense, p)}${tail}`;
+}
+function genCambio(){
+  const [es, de, p, tenses, lemmas] = pick(CAMBIO);
+  const answers = lemmas.flatMap(l => tenses.map(t => cambioChunk(l, t, p)));
+  const others = lemmas.slice(1).map(l => cambioChunk(l, tenses[0], p));
+  const note = CAMBIO_WHY[lemmas[0]] + (others.length ? ` Hier geht auch: ${others.join(', ')}.` : '') + (tenses.length > 1 ? ` Auch ${cambioChunk(lemmas[0], tenses[1], p)}.` : '');
+  return { prompt:es, deLine:de, answers, label:'Welches Verb für „werden“?', note, gap:true, full:capFirst(es.replace('___', answers[0])) };
+}
+
 const GENS = {
   // Abwechslung: Adjektivendungen und Begleiter (min/mitt/mina, den här + bestimmte Form) im selben Thema
   plural_sv:{ lang:'sv', trap:'plural', short:'Pluralformen', label:'Pluralklassen', make:genPluralSv },
@@ -1059,6 +1131,7 @@ const GENS = {
   serestar:{ lang:'es', trap:'serestar', short:'ser/estar', label:'ser oder estar', make:genSerEstar },
   perifrasis:{ lang:'es', trap:'perifrasis', short:'Periphrasen', label:'Verbalperiphrasen', make:genPerifrasis },
   porpara:{ lang:'es', trap:'porpara', short:'por/para', label:'por oder para', make:genPorPara },
+  cambio_es:{ lang:'es', trap:'cambio', short:'werden', label:'„werden“: ponerse & Co.', make:genCambio },
   det_es:{ lang:'es', trap:'concord', short:'Übereinstimmung', label:'Nomen tauschen', make:genSwapEs },
   verbind_sv:{ lang:'sv', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_SV) },
   verbind_es:{ lang:'es', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_ES) },

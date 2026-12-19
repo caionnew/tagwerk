@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.168.0
+**Neue Übung „werden“: ponerse, quedarse, hacerse, volverse, convertirse en, llegar a ser.** Punkt 3 aus meiner Einschätzung vom 19.12.: neue B2-Sätze zu diesem Thema waren beim ersten Versuch zu 9 von 12 falsch, und bisher gab es dazu nur die 36 Sätze.
+- **42 Sätze mit Lücke** für Verb samt Pronomen (se puso, nos quedamos, se convirtió en, llegó a ser), dazu der deutsche Satz. In Präsens, Indefinido und Perfecto, mit verschiedenen Personen.
+- **Jedes richtige Verb gilt:** rico mit hacerse oder volverse, directora mit llegar a ser oder convertirse en, pálida mit ponerse oder quedarse, enfermos auch mit caer; wo das Deutsche „ist … geworden“ sagt, Perfecto und Indefinido. Maßstab sind die Lösungen der Satzbank.
+- **Wo sie kommt:** als Generator des Tages im Wechsel, mit drei Aufgaben in „Thema üben“ bei „werden“: ponerse & Co. und als Übung des Schwerpunkts, wenn das Thema dran ist.
+- Wörterbuch: 5 spanische Einträge; „el cuento“ zeigt beim Antippen „die Erzählung, das Märchen“ statt „ich zähle“.
+- Doku: CONTENT.md (Regeln für neue Sätze), ARCHITECTURE.md, IDEEN.md.
+- Tests: 769 Einheitstests (neu `cambio.test.js`), 142 Browser-Tests.
+
 ## 24.167.0
 **Feinschliff an Zeitstrahl und Genus.** Dein Wunsch vom 19.12.: noch eine Runde UI, UX und Details zu den jüngsten Änderungen, Animationen wo sie helfen.
 - **Zeitstrahl direkt über dem Satz:** Das Bild stand oben, der Satz mit der Lücke unten im Daumenbereich, dazwischen viel Leere. Jetzt gehören beide sichtbar zusammen.

@@ -134,6 +134,13 @@ Regeln, die `tests/unit/zeitstrahl.test.js` prüft oder die beim Schreiben gelte
 - Wochentage: vorbei Montag bis Mittwoch dieser Woche (heute ist Donnerstag), kommend Montag bis Mittwoch der nächsten. Jahreszeiten: jetzt zwischen Winter und Frühling, darum kein Frühling.
 - Alle Sätze ausgeben und lesen (`node -e`, je Generator ein paar tausend Aufgaben, als Menge).
 
+### „werden“ (`CAMBIO` in `src/js/generators.js`, seit 24.168.0)
+
+Eine Zeile je Satz: Satz mit `___` für Verb samt Pronomen und Ergänzung (se puso, nos quedamos, se convirtió en, llegó a ser), der deutsche Satz, die Person (0 yo bis 4 ellos), die Zeiten (`indef`, `pres`, `perf`; die erste steht als Lösung oben) und die Verben aus `CAMBIO_V` (das erste ist die Lösung, die übrigen gelten auch). Regeln, die `tests/unit/cambio.test.js` prüft oder die beim Schreiben gelten:
+- Jedes Verb, das im Satz richtig ist, steht in der Liste; Maßstab sind die Lösungen der Satzbank (se volvió vegetariano gilt neben se hizo). Im Zweifel lieber ein Verb mehr als eine richtige Antwort, die als falsch gilt.
+- Steht im Deutschen „ist … geworden“ ohne abgeschlossenen Zeitpunkt, gelten Perfecto und Indefinido.
+- Ergänzungen, die ein Verb verraten (en bei convertirse, a ser bei llegar), gehören in die Lücke.
+
 ### Nomen tauschen (`SWAP_ES` in `src/js/generators.js`)
 
 Eine Zeile je Vorlage: der Satz und die Nomen, die inhaltlich hineinpassen. `{N}` ist das Nomen, `{w}` richtet sich nach ihm und steht in der Form, die bei einem männlichen Nomen dort stünde (`{buen}`, `{primer}`, `{ningún}`, `{lo}`, `{frío}`); die weibliche Form bildet `femEs()` (Endung -o → -a, dazu el, del, al, un, este, ese, aquel, lo, mío und die verkürzten Formen). `{=w}` bleibt gleich und wird in der Erklärung genannt, wenn sich das Geschlecht ändert (`{=gran}`, `{=importante}`, `{=mucho}` als Adverb). Nomen stehen in `SWAP_N_ES` mit Geschlecht und Deutsch samt Artikel; `á` markiert weibliche Wörter mit betontem a (agua, aula, área, hambre, águila).

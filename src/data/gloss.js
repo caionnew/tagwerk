@@ -4895,7 +4895,12 @@ torsdagar|torsdag|Donnerstage; på torsdagar = donnerstags
 torsdagarna|torsdag|die Donnerstage; på torsdagarna = donnerstags
 bank||Bank (Geldinstitut, en-Wort)
 `,
-es: `accidente||Unfall
+es: `tenis||Tennis (el tenis)
+independiente||unabhängig, selbstständig
+hobby||Hobby (el hobby)
+profesión||Beruf (la profesión)
+príncipe||Prinz (el príncipe)
+accidente||Unfall
 afecta|afectar|betrifft (Präsens)
 agresivo||aggressiv
 blanco||weiß; quedarse en blanco = einen Blackout haben
@@ -5182,7 +5187,7 @@ dedica|dedicarse|widmet sich; dedicarse a = beruflich machen
 enseñanza||Unterricht, Lehrberuf
 atrevo|atreverse|ich traue mich; atreverse a = sich trauen zu
 decírselo|decir|es ihm/ihr sagen
-cuento|contar|ich zähle; contar con = zählen auf
+cuento|contar|ich zähle; contar con = zählen auf; el cuento = die Erzählung, das Märchen
 reímos|reírse|wir lachten; reírse de = lachen über
 chistes|chiste|Witze
 actor||Schauspieler

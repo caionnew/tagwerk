@@ -138,13 +138,16 @@ function skyLayer(){
   }
   return el;
 }
-// Hinter Gruß und Datum (auf „Heute“) oder dem Titel (Üben, Fortschritt) ist der Himmel halb so stark
+// Hinter Text steht der Himmel zu 40 % (SKY_ZONE): auf „Heute“ hinter Gruß und Datum, darunter wieder ganz (hinter dem Milchglas der
+// Karte); auf Üben und Fortschritt ab der ersten Überschrift bis unten, in der Aufgabe ganz. Darüber ist er überall gleich stark,
+// so bleibt beim Wechsel der Reiter der obere Rand gleich (seit 24.169.2; vorher Üben und Fortschritt insgesamt nur zu 40 %).
 function skyZone(){
   if (!SKY) return;
-  const z = $('#app .hello') || $('#app .topline .vt'), s = SKY.el.style;
-  if (!z) { s.removeProperty('--sky-t0'); s.removeProperty('--sky-t1'); return; }
-  const r = z.getBoundingClientRect(), y = window.scrollY || 0;
-  s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', `${Math.round(r.bottom + y)}px`);
+  const s = SKY.el.style, mode = SKY.el.dataset.mode, y = window.scrollY || 0, far = '100000px';
+  const z = mode === 'home' ? $('#app .hello') : mode === 'tab' ? [...document.querySelectorAll('#app h1, #app h2, #app .notice, #app .row, #app section')].filter(e => e.getBoundingClientRect().height)[0] : null;
+  if (mode === 'strip' || !z) { s.setProperty('--sky-t0', '0px'); s.setProperty('--sky-t1', far); return; }
+  const r = z.getBoundingClientRect();
+  s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', mode === 'home' ? `${Math.round(r.bottom + y)}px` : far);
 }
 function skyRender(tick){
   const lang = document.body.dataset.lang || S.lang, now = Date.now(), st = skyState(now, lang, today()), el = skyLayer();
@@ -161,6 +164,7 @@ function skyRender(tick){
   const p = skyProgress(lang), prev = SKY.lastP[lang] != null ? SKY.lastP[lang] : 0;
   const cv = deco.querySelector('.sky-art'), art = st.sun || !!st.lake;
   cv.classList.toggle('on', art);
+  deco.parentElement.classList.toggle('sky-drawn', art);
   SKY.acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
   // Glut: im nächsten Bild auf den neuen Stand, damit der Übergang greift; Funken, wenn das Tagwerk geschafft ist (nach dem Wachsen)
   // oder an Feuer- und Funkenabenden
@@ -193,22 +197,48 @@ function skyArtLoop(cv, lang){
   };
   if (still) skyArtDraw(cv, 0, 1e9); else SKY.raf = requestAnimationFrame(step);
 }
+// Textzeilen und Knöpfe der Karte (eng, ohne Rand) und ihre Trennlinien: Die Linien zeichnet die Leinwand selbst, blasser, wo das Bild
+// dicht ist; sonst liefen sie quer durch Sonne oder See (Hinweis vom 19.12.)
 function skyBoxes(cv, r){
-  const boxes = [], hero = cv.closest('.today'), tw = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
+  const boxes = [], lines = [], hero = cv.closest('.today'), tw = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
   for (let n; (n = tw.nextNode());) {
     if (!n.textContent.trim() || n.parentElement.closest('.sky-deco')) continue;
     const rg = document.createRange(); rg.selectNodeContents(n);
-    for (const b of rg.getClientRects()) boxes.push([b.left - r.left - 5, b.top - r.top - 3, b.right - r.left + 5, b.bottom - r.top + 3]);
+    for (const b of rg.getClientRects()) boxes.push([b.left - r.left - 1, b.top - r.top, b.right - r.left + 1, b.bottom - r.top]);
   }
-  hero.querySelectorAll('button.primary').forEach(e => { const b = e.getBoundingClientRect(); boxes.push([b.left - r.left - 4, b.top - r.top - 4, b.right - r.left + 4, b.bottom - r.top + 4]); });
-  return boxes;
+  hero.querySelectorAll('button.primary').forEach(e => { const b = e.getBoundingClientRect(); boxes.push([b.left - r.left, b.top - r.top, b.right - r.left, b.bottom - r.top]); });
+  hero.querySelectorAll('li, .row, hr').forEach(e => {
+    const cs = getComputedStyle(e), b = e.getBoundingClientRect();
+    if (b.width < r.width * 0.5) return;
+    // Farbe merken, bevor .sky-sep die Linie ausblendet (danach läse sich „transparent“)
+    for (const [side, y] of [['Top', b.top], ['Bottom', b.bottom - 1]]) if (parseFloat(cs[`border${side}Width`]) >= 1 && cs[`border${side}Style`] !== 'none') {
+      const k = `sep${side}`; if (!e.dataset[k]) e.dataset[k] = cs[`border${side}Color`];
+      e.classList.add('sky-sep'); lines.push([b.left - r.left, b.right - r.left, y - r.top + 0.5, e.dataset[k]]);
+    }
+  });
+  return { boxes, lines };
+}
+// Abstand zur nächsten Textfläche; Punkte werden bis 14 px davor kleiner statt hart abzubrechen
+const skyGap = (boxes, x, y) => { let d = 99; for (const b of boxes) { const dx = Math.max(b[0] - x, 0, x - b[2]), dy = Math.max(b[1] - y, 0, y - b[3]); if (!dx && !dy) return 0; d = Math.min(d, Math.hypot(dx, dy)); } return d; };
+const skySoft = d => { const v = Math.min(1, d / 14); return v * v * (3 - 2 * v); };
+// Trennlinie in kurzen Stücken, je blasser, je dichter das Bild an der Stelle (tone 0 bis 1)
+function skySepDraw(x, lines, toneAt){
+  for (const [x0, x1, y, col] of lines) {
+    x.strokeStyle = col; x.lineWidth = 1;
+    for (let a = x0; a < x1; a += 4) {
+      x.globalAlpha = Math.max(0, 1 - toneAt(a + 2, y) * 1.8);
+      if (x.globalAlpha < 0.02) continue;
+      x.beginPath(); x.moveTo(a, y); x.lineTo(Math.min(x1, a + 4), y); x.stroke();
+    }
+  }
+  x.globalAlpha = 1;
 }
 function skyArtDraw(cv, t, grow){
   const st = SKY.st, r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = r.width, H = r.height;
   if (!W || !H) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); SKY.boxes = null; }
   if (!SKY.boxes || t - (SKY.boxAt || 0) > 1500) { SKY.boxes = skyBoxes(cv, r); SKY.boxAt = t; }
-  const boxes = SKY.boxes, inText = (x, y) => boxes.some(b => x > b[0] && x < b[2] && y > b[1] && y < b[3]);
+  const { boxes, lines } = SKY.boxes;
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
   const dark = document.documentElement.dataset.sky === 'dark', night = st.h < -7;
   if (st.lake) {
@@ -221,15 +251,16 @@ function skyArtDraw(cv, t, grow){
       x.strokeStyle = col;
       for (let r = 7; r < reach; r += 7) { x.globalAlpha = (dark ? 0.42 : 0.36) * Math.pow(1 - r / R, 1.3); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); }
     }
-    x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out';
-    boxes.forEach(b => x.fillRect(b[0], b[1], b[2] - b[0], b[3] - b[1]));
-    x.globalCompositeOperation = 'source-over';
+    // Text frei, mit weichem Rand: innen ganz, dann drei Säume zu je 3 px
+    x.globalCompositeOperation = 'destination-out';
+    for (const [pad, a] of [[0, 1], [3, 0.45], [6, 0.3], [9, 0.2]]) { x.globalAlpha = a; boxes.forEach(b => x.fillRect(b[0] - pad, b[1] - pad, b[2] - b[0] + 2 * pad, b[3] - b[1] + 2 * pad)); }
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    skySepDraw(x, lines, (px, py) => Math.max(...C.map(([cx, cy]) => Math.max(0, 1 - Math.hypot(px - cx, py - cy) / R))) * 0.9);
     return;
   }
   const ease = v => 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3);
   const dot = (cx, cy, rd, tone, col, alpha, dist) => {
-    rd *= grow >= 1e9 ? 1 : ease((grow - dist * 1.4) / 700);
-    if (inText(cx, cy)) return;
+    rd *= (grow >= 1e9 ? 1 : ease((grow - dist * 1.4) / 700)) * skySoft(skyGap(boxes, cx, cy));
     if (rd < 0.35) return;
     x.fillStyle = `rgba(${col},${(alpha * Math.min(1, 0.3 + tone)).toFixed(3)})`; x.beginPath(); x.arc(cx, cy, rd, 0, 7); x.fill();
   };
@@ -245,6 +276,7 @@ function skyArtDraw(cv, t, grow){
       if (grow >= 1e9 && t) tone *= 0.9 + 0.1 * Math.sin(t / 700 + xx * 0.9 + y * 1.3);
       dot(xx, y, g * 0.5 * tone, tone, col, alpha, Math.hypot(xx - mx, y - my) * 3);
     }
+    skySepDraw(x, lines, (px, py) => Math.max(0, 1 - Math.hypot(px - mx, py - my) / (mr * 1.6)));
     return;
   }
   // Sonne: waagrecht nach der Richtung (Osten links, Westen rechts), senkrecht nach der Höhe; unter dem Horizont sinkt sie
@@ -253,9 +285,10 @@ function skyArtDraw(cv, t, grow){
   const R = W * (st.h > 0 ? 0.34 : 0.42), amp = st.heat ? 0.34 : 0.16, lam = 34, per = st.heat ? 2600 : 5200;
   const dim = Math.max(0.25, Math.min(1, (st.h + 7) / 9));
   const col = st.h < 6 ? (dark ? '247,150,90' : '235,120,60') : (dark ? '246,190,80' : '232,150,30'), alpha = dark ? 0.6 : 0.46;
+  const toneAt = (px, py) => { const dd = Math.hypot(px - sx, (py - sy) * 1.15); return (Math.exp(-Math.pow(dd / R, 2) * 2.4) + amp * Math.sin(2 * Math.PI * (dd / lam - t / per)) * Math.exp(-dd / (R * 1.1))) * dim; };
   for (let y = g / 2; y < H; y += g) for (let xx = g / 2; xx < W; xx += g) {
-    const dd = Math.hypot(xx - sx, (y - sy) * 1.15), base = Math.exp(-Math.pow(dd / R, 2) * 2.4);
-    const tone = (base + amp * Math.sin(2 * Math.PI * (dd / lam - t / per)) * Math.exp(-dd / (R * 1.1))) * dim;
-    dot(xx, y, Math.min(g * 0.47, g * 0.5 * Math.max(0, tone)), tone, col, alpha, dd);
+    const tone = toneAt(xx, y);
+    dot(xx, y, Math.min(g * 0.47, g * 0.5 * Math.max(0, tone)), tone, col, alpha, Math.hypot(xx - sx, (y - sy) * 1.15));
   }
+  skySepDraw(x, lines, (px, py) => Math.max(0, Math.min(1, toneAt(px, py) * 1.3)));
 }

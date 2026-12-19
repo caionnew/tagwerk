@@ -75,7 +75,7 @@ test('Glut: aus vor dem Tagwerk, nach dem Tagwerk voll, mit Funken', async ({ pa
 async function contrastBad(page){
   const lines = await page.evaluate(() => {
     const out = [];
-    for (const root of document.querySelectorAll('#app .hello, #app .today.hero')) {
+    for (const root of document.querySelectorAll('#app .hello, #app .today.hero, #app .topline .vt, #app h2')) {
       const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let n; (n = tw.nextNode());) {
         if (!n.textContent.trim() || n.parentElement.closest('.sky-deco')) continue;
@@ -107,7 +107,7 @@ async function contrastBad(page){
 // spätem Sonnenuntergang, heller Nacht. Dazu die Karte mit Glut (Tagwerk geschafft) und mit Valborgsfeuer.
 const MOMENTS = ['2026-12-19T08:30:00+01:00', '2026-12-19T12:00:00+01:00', '2026-12-19T15:30:00+01:00', '2026-12-19T21:00:00+01:00',
   '2027-07-15T05:00:00+02:00', '2027-07-15T15:00:00+02:00', '2027-07-15T21:45:00+02:00', '2027-07-15T23:30:00+02:00'];
-for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dunkel' : 'hell'}: Kopf und Tageskarte zu jeder Tageszeit lesbar, auch mit Glut und Feuer`, async ({ browser }) => {
+for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dunkel' : 'hell'}: Kopf, Tageskarte, Üben und Fortschritt zu jeder Tageszeit lesbar, auch mit Glut und Feuer`, async ({ browser }) => {
   const ctx = await browser.newContext({ viewport:{ width:390, height:844 }, colorScheme:scheme, reducedMotion:'reduce' });
   const bad = [];
   for (const lang of ['sv', 'es']) {
@@ -119,6 +119,15 @@ for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dun
       await page.clock.setFixedTime(at(m));
       await wake(page);
       (await contrastBad(page)).forEach(b => bad.push(`${lang} ${m}: ${b}`));
+    }
+    // Üben und Fortschritt: oben derselbe Himmel, ab der ersten Überschrift zu 40 % (nachts mit Polarlicht, mittags)
+    for (const tab of ['extra', 'progress']) {
+      await page.click(`[data-a=tab][data-v=${tab}]`);
+      for (const m of [MOMENTS[3], MOMENTS[1]]) {
+        await page.clock.setFixedTime(at(m));
+        await wake(page);
+        (await contrastBad(page)).forEach(b => bad.push(`${lang} ${tab} ${m}: ${b}`));
+      }
     }
     await page.close();
   }

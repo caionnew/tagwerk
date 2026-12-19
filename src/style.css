@@ -552,7 +552,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .kick-tl{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; border-bottom:1.5px dotted color-mix(in srgb, currentColor 45%, transparent); }
 /* Himmel über Stockholm und Madrid (seit 24.169.0, part_sky.js). Die Farben der drei Wolken setzt skyRender auf <html> (--sk1 bis
    --sk3, schon passend gemischt für hell und dunkel); sie gleiten, wenn die Sonne weiterzieht oder die Sprache wechselt. Die Ebene
-   liegt hinter allem (z-index:-1), scrollt mit und läuft unten aus. Hinter Gruß und Datum steht sie zu 40 %, auf Üben, Fortschritt und in der Aufgabe ganz (--sky-t0 bis
+   liegt hinter allem (z-index:-1), scrollt mit und läuft unten aus. Hinter Gruß und Datum steht sie zu 40 %, auf Üben und Fortschritt ab der ersten Überschrift, in der Aufgabe ganz; darüber überall gleich stark (--sky-t0 bis
    --sky-t1). Bewegt wird nur transform und opacity, weich sind die Formen durch Verläufe statt Filter. */
 @property --sk1{ syntax:'<color>'; inherits:true; initial-value:transparent; }
 @property --sk2{ syntax:'<color>'; inherits:true; initial-value:transparent; }
@@ -561,26 +561,28 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 @property --gp{ syntax:'<number>'; inherits:true; initial-value:0; }
 html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(--ease); }
 .sky{ position:absolute; left:0; right:0; top:0; height:640px; z-index:-1; pointer-events:none; overflow:hidden; --t0:var(--sky-t0, 0px); --t1:var(--sky-t1, 0px);
-  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px), #000 60%, transparent);
-  mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px), #000 60%, transparent); }
-.sky[data-mode="tab"]{ height:380px; opacity:.4; }
-.sky[data-mode="strip"]{ height:170px; opacity:.4; }
-.sky[data-mode="strip"] .sky-aurora{ --au-end:46px; }
+  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 55%, transparent); -webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 55%, transparent); mask-composite:intersect; }
+.sky[data-mode="strip"]{ height:170px; }
 .sky-clouds, .sky-aurora, .sky-fog{ position:absolute; inset:0; }
 .sky-clouds i{ position:absolute; border-radius:50%; }
 .sky-clouds i:nth-child(1){ width:84%; height:340px; left:-20%; top:-140px; background:radial-gradient(closest-side, var(--sk1), color-mix(in srgb, var(--sk1) 45%, transparent) 55%, transparent); }
 .sky-clouds i:nth-child(2){ width:76%; height:300px; right:-18%; top:-120px; background:radial-gradient(closest-side, var(--sk2), color-mix(in srgb, var(--sk2) 45%, transparent) 55%, transparent); }
 .sky-clouds i:nth-child(3){ width:96%; height:400px; left:8%; top:70px; background:radial-gradient(closest-side, var(--sk3), color-mix(in srgb, var(--sk3) 45%, transparent) 55%, transparent); }
-/* Polarlicht: drei Vorhänge, unten grün, oben violett, mit senkrechten Strahlen; nur über dem Gruß (bis --sky-t0) */
+/* Polarlicht: drei Vorhänge, unten grün, oben violett, mit senkrechten Strahlen; über dem Gruß voll, hinter Gruß und Datum nur ein
+   Hauch (zusammen mit der Ebene 6 %, es ist hell), darunter hinter dem Milchglas der Karte wieder kräftiger (seit 24.169.2; vorher
+   endete es am Gruß und wirkte oben abgeschnitten). In der Aufgabe nur über dem Fortschritt. */
 .sky-aurora{ left:-25%; right:-25%; opacity:calc(var(--au, 0) * .5); transition:opacity .5s var(--ease);
-  -webkit-mask:linear-gradient(#000 calc(var(--au-end) - 30px), transparent var(--au-end)); mask:linear-gradient(#000 calc(var(--au-end) - 30px), transparent var(--au-end)); --au-end:max(60px, calc(var(--t0) - 2px)); }
+  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 24px), rgba(0,0,0,.15) var(--t0), rgba(0,0,0,.15) var(--t1), rgba(0,0,0,.6) calc(var(--t1) + 24px), transparent calc(var(--t1) + 220px));
+  mask:linear-gradient(#000 calc(var(--t0) - 24px), rgba(0,0,0,.15) var(--t0), rgba(0,0,0,.15) var(--t1), rgba(0,0,0,.6) calc(var(--t1) + 24px), transparent calc(var(--t1) + 220px)); }
+.sky[data-mode="strip"] .sky-aurora{ -webkit-mask:linear-gradient(#000 26px, transparent 56px); mask:linear-gradient(#000 26px, transparent 56px); }
 html[data-sky="dark"] .sky-aurora{ opacity:calc(var(--au, 0) * .95); mix-blend-mode:screen; }
-.sky-aurora i{ position:absolute; left:0; right:0; height:170px; border-radius:50%; transform-origin:50% 100%;
+.sky-aurora i{ position:absolute; left:0; right:0; height:240px; border-radius:50%; transform-origin:50% 100%;
   background:linear-gradient(to top, transparent 0%, #3CE0A0 14%, rgba(43,195,201,.75) 42%, rgba(130,100,240,.45) 74%, transparent 100%);
   -webkit-mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); }
-.sky-aurora i:nth-child(1){ top:-70px; }
-.sky-aurora i:nth-child(2){ top:-40px; left:25%; right:-15%; opacity:.85; }
-.sky-aurora i:nth-child(3){ top:-100px; left:-10%; right:30%; opacity:.6; }
+.sky-aurora i:nth-child(1){ top:-60px; }
+.sky-aurora i:nth-child(2){ top:-10px; left:25%; right:-15%; opacity:.85; }
+.sky-aurora i:nth-child(3){ top:-110px; left:-10%; right:30%; opacity:.6; }
 /* Morgennebel: Schwaden über dem Gruß, nicht dahinter */
 .sky-fog{ opacity:var(--fog, 0); transition:opacity .5s var(--ease); }
 .sky-fog i{ position:absolute; left:-40%; width:180%; height:120px; border-radius:50%; background:radial-gradient(closest-side, rgba(250,251,252,.95), rgba(240,243,246,.55) 55%, transparent); }
@@ -594,6 +596,8 @@ html[data-sky="dark"] .today.hero{ background:color-mix(in srgb, var(--surface) 
 .sky-deco{ position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; border-radius:var(--r-l); }
 .sky-art{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s var(--ease); }
 .sky-art.on{ opacity:1; }
+/* Solange die Leinwand zeichnet, zeichnet sie auch die Trennlinien der Karte (blasser im Bild) */
+.today.hero.sky-drawn .sky-sep{ border-color:transparent; }
 /* Glut: Feuerschein am unteren Rand, wächst mit dem Tagwerk (--gp Fortschritt, --gi Stärke, auf der Karte); er bleibt im Rand unter
    der letzten Zeile und fällt als Schein unter die Karte (box-shadow), damit kein Text auf hellem Grund steht. Die Glutlinie zeigt den
    Stand. */

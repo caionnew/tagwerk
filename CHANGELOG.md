@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.169.2
+**Himmel: weiche Ränder, Trennlinien, gleiche Stärke auf allen Reitern.** Dein Screenshot vom 19.12. (Madrid, 16:49) und deine Fragen.
+- **Keine Kästen mehr um den Text:** Die Punkte der Sonne brachen an jeder Zeile hart ab. Jetzt werden sie bis 14 px vor dem Text kleiner; der See im Sommer bekommt einen weichen Saum.
+- **Trennlinien:** Die Linien zwischen „Wiederholungen“ und „neuer Satz“ liefen quer durch Sonne und See. Solange das Bild gezeichnet wird, zeichnet es die Linien selbst, blasser, wo es dicht ist; außerhalb bleiben sie wie bisher.
+- **Schwedisch oben abgeschnitten:** Das Polarlicht endete hart über dem Gruß. Jetzt reicht es weiter: hinter Gruß und Datum nur ein Hauch, darunter hinter dem Milchglas der Karte wieder sichtbar. Die Farbwolken liegen in beiden Sprachen gleich; in Stockholm sind sie nachmittags im Dezember dunkles Blau (die Sonne ist schon unter), darum wirkte dort nur der Rand.
+- **Gleiche Stärke beim Wechsel der Reiter:** Üben und Fortschritt hatten den ganzen Himmel nur zu 40 %, der obere Rand sprang beim Wechsel. Jetzt ist er oben überall gleich stark und erst ab der ersten Überschrift zu 40 %. Fortschritt hat oben den Titel, dort bleibt es ruhiger.
+- Die Kontrastprüfung prüft jetzt auch Üben und Fortschritt (nachts mit Polarlicht, mittags). Doku: ARCHITECTURE.md.
+
 ## 24.169.1
 **Tests und Ablauf schneller, CI wieder grün.** Deine Frage vom 19.12.: Sind die Tests langwierig, was bremst? Gemessen und umgebaut, Zahlen in BEFUNDE.md.
 - **CI-Fehler behoben:** Der Test zur Halbton-Sonne zählte die Punkte, während sie noch wuchsen (209 statt über 500 auf dem GitHub-Rechner). Er läuft jetzt ohne Bewegung, da ist das Bild sofort fertig.

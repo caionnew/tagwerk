@@ -394,7 +394,9 @@ function viewRun(){
   } else if (ex.type === 'gen' && ex.data.kind === 'genus') {
     const d = ex.data;
     // Seit 24.165.0 auch mit anderem Träger als dem Artikel: der Rahmen mit Lücke (___ äpple, Es ___ problema.), die Formen als Knöpfe
-    const shownW = d.frame ? esc(d.frame).replace('___', '<span class="genus-gap">___</span>') : esc(d.word), long = d.options.some(o => o.length > 6);
+    // Nach der Antwort füllt die richtige Form die Lücke (seit 24.167.0), beim Artikel steht sie vor dem Wort: ett träd, Vilket fint bord!
+    const fill = done ? `<span class="genus-fill${c.enter ? ' enter' : ''}">${esc(d.answer)}</span>` : '<span class="genus-gap">___</span>';
+    const shownW = d.frame ? esc(d.frame).replace('___', fill) : done ? `${fill} ${esc(d.word)}` : esc(d.word), long = d.options.some(o => o.length > 6);
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>
       <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.deLine)}</p></div>
       <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
@@ -422,8 +424,9 @@ function viewRun(){
       const pos = d.prompt.indexOf('___');
       const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
       const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${d.ph ? ` placeholder="${esc(d.ph)}"` : ''}${done ? ' readonly' : ''} aria-label="Lücke${d.ph ? `, beginnt mit ${esc(d.ph.replace('…', ''))}` : ''}">${done && c.result !== 'ok' ? ` <span class="gapfix">${esc(d.answers[0])}</span>` : ''}`;
-      body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}</p>${d.tl ? strahlSvg(d.tl, d.alt, lang) : ''}${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
-        <div class="ex-a"><p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>
+      // Zeitstrahl direkt über dem Satz (seit 24.167.0; vorher oben, durch die Lücke zum Daumenbereich vom Satz getrennt)
+      body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}</p>${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
+        <div class="ex-a">${d.tl ? strahlSvg(d.tl, d.alt, lang, { done, enter:c.intro, solved:done && c.enter }) : ''}<p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>
         ${done ? '' : charbar(lang)}</div>`;
     } else {
       body = `<p class="kicker">${kick(d.label, lang, c)}</p><p class="de" lang="${d.sub ? lang : 'de'}">${esc(d.prompt)}</p>${d.sub ? `<p class="vocab">${esc(d.sub)}</p>` : ''}
@@ -461,32 +464,41 @@ const doneAnswer = (c, lang) => (String(c.input || '').trim() ? `<p class="tw-do
 // Zeitstrahl (seit 24.166.0): Bild statt deutschem Satz. Achse mit Pfeil nach rechts, „jetzt“ als senkrechter Strich; Punkt,
 // Strecke (bis jetzt oder vorbei), wiederholte Punkte, Hintergrund mit Ereignis, Kasten „hoy“, Wochen- und Jahreszeitenleiste.
 // Beschriftung nur in der Zielsprache; alt beschreibt das Bild auf Deutsch für Bildschirmleser.
-function strahlSvg(tl, alt, lang){
-  const T = (x, y, t, cls) => `<text x="${x}" y="${y}" class="${cls || 'tl-lab'}">${esc(t)}</text>`;
-  const axis = (x0 = 12) => `<line x1="${x0}" y1="66" x2="302" y2="66" class="tl-axis"/><polygon points="310,66 300,61 300,71" class="tl-arrow"/>`;
+// Seit 24.167.0: o.done zeigt die Lösung im Bild (ans unter dem Gefragten, f und f2 statt der Infinitive), o.enter baut das Bild
+// beim ersten Zeichnen auf (Strecke wächst bis jetzt, Punkte nacheinander, das Ereignis zuletzt; --i ist die Reihenfolge),
+// o.solved blendet die Lösung ein, o.mini schneidet den leeren Rand oben ab (Rundenende, Themenblatt).
+function strahlSvg(tl, alt, lang, o = {}){
+  const done = !!o.done;
+  const T = (x, y, t, cls, i) => `<text x="${x}" y="${y}" class="${cls || 'tl-lab'}"${i != null ? ` style="--i:${i}"` : ''}>${esc(t)}</text>`;
+  const V = (x, y, inf, form, extra) => T(x, y, done && form ? form : inf, `tl-lab${done && form ? ' tl-sol' : ''}${extra || ''}`);
+  const sol = (x, y, t, anchor) => (done && t ? T(x, y, t, `tl-sol${anchor ? ' ' + anchor : ''}`) : '');
+  const axis = () => '<line x1="12" y1="66" x2="302" y2="66" class="tl-axis"/><polygon points="310,66 300,61 300,71" class="tl-arrow"/>';
   const now = x => `<line x1="${x}" y1="48" x2="${x}" y2="78" class="tl-now"/>${T(x, 93, tl.now, 'tl-nowt')}`;
-  const dot = (x, cls = 'tl-ev', r = 6) => `<circle cx="${x}" cy="66" r="${r}" class="${cls}"/>`;
+  const dot = (x, cls = 'tl-ev', r = 6, i = 0) => `<circle cx="${x}" cy="66" r="${r}" class="${cls}" style="--i:${i}"/>`;
   const bar = (a, b) => `<rect x="${a}" y="60" width="${b - a}" height="12" rx="3" class="tl-bar"/>`;
-  const cells = (list, xs, w, on, extra) => list.map((t, i) => `<rect x="${xs[i]}" y="36" width="${w}" height="26" rx="4" class="tl-cell${on.includes(i) ? ' on' : ''}${extra(i)}"/>${T(xs[i] + w / 2, 53, t, `tl-ct${on.includes(i) ? ' on' : ''}`)}`).join('');
+  const cells = (list, xs, w, extra) => list.map((t, i) => { const on = tl.on.includes(i), at = on ? ` style="--i:${tl.on.indexOf(i)}"` : '';
+    return `<rect x="${xs[i]}" y="36" width="${w}" height="26" rx="4" class="tl-cell${on ? ' on' : ''}${extra(i)}"${at}/>${T(xs[i] + w / 2, 53, t, `tl-ct${on ? ' on' : ''}`, on ? tl.on.indexOf(i) : null)}`; }).join('');
   let g = '';
   if (tl.t === 'point' && tl.label) {
     const N = 170, x = tl.side < 0 ? 60 : 270, a = Math.min(x, N), b = Math.max(x, N);
-    g = axis() + `<path d="M${a} 40 V46 H${b} V40" class="tl-brk"/>` + T((a + b) / 2, 34, tl.label) + dot(x) + now(N);
-  } else if (tl.t === 'point') g = axis() + T(150, 50, tl.verb) + dot(150) + now(250);
+    g = axis() + `<path d="M${a} 40 V46 H${b} V40" class="tl-brk"/>` + T((a + b) / 2, 34, tl.label) + dot(x, 'tl-ev', 6, 1) + now(N) + sol(tl.side < 0 ? 12 : 308, 90, tl.ans, tl.side < 0 ? 'tl-start' : 'tl-end');
+  } else if (tl.t === 'point') g = axis() + V(150, 50, tl.verb, tl.f) + dot(150, 'tl-ev', 6, 1) + now(250);
   else if (tl.t === 'span' || tl.t === 'closed') {
     const N = tl.to === 'now' ? 220 : 250, a = tl.to === 'now' ? 70 : 40, b = tl.to === 'now' ? N : 150;
-    g = axis() + bar(a, b) + T((a + b) / 2, 50, tl.label) + now(N);
-  } else if (tl.t === 'habit') g = axis() + `<circle cx="18" cy="66" r="4" class="tl-ev tl-faint"/>` + [45, 80, 115, 150, 185, 220].map(x => dot(x, 'tl-ev', 5)).join('') + T(132, 50, tl.verb) + now(260);
-  else if (tl.t === 'bg') g = axis() + bar(40, 215) + T(127, 50, tl.verb) + dot(150, 'tl-ev2', 7) + T(150, 93, tl.verb2, 'tl-lab tl-ev2t') + now(265);
-  else if (tl.t === 'today') g = `<rect x="186" y="30" width="122" height="52" rx="7" class="tl-box"/>` + T(196, 44, tl.box, 'tl-lab tl-start') + axis() + dot(222) + now(268);
-  else if (tl.t === 'days') {
-    const xs = tl.cells.map((_, i) => 10 + i * 21 + (i >= 7 ? 8 : 0));
-    g = cells(tl.cells, xs, 20, tl.on, i => (i === tl.today ? ' today' : '')) + T(xs[tl.today] + 10, 80, tl.now, 'tl-nowt');
-  } else if (tl.t === 'seasons') {
-    const xs = tl.cells.map((_, i) => 4 + i * 38 + (i >= 4 ? 8 : 0)), nx = (xs[tl.nowAt - 1] + 36 + xs[tl.nowAt]) / 2;
-    g = cells(tl.cells, xs, 36, tl.on, () => '') + `<line x1="${nx}" y1="30" x2="${nx}" y2="70" class="tl-now"/>` + T(nx, 85, tl.now, 'tl-nowt');
+    g = axis() + bar(a, b) + T((a + b) / 2, 50, tl.label) + now(N) + sol((a + b) / 2, 90, tl.ans);
+  } else if (tl.t === 'habit') g = axis() + '<circle cx="18" cy="66" r="4" class="tl-ev tl-faint"/>' + [45, 80, 115, 150, 185, 220].map((x, i) => dot(x, 'tl-ev', 5, i)).join('') + V(132, 50, tl.verb, tl.f) + now(260);
+  else if (tl.t === 'bg') g = axis() + bar(40, 215) + V(127, 50, tl.verb, tl.f) + dot(150, 'tl-ev2', 7, 4) + V(150, 93, tl.verb2, tl.f2, ' tl-ev2t') + now(265);
+  else if (tl.t === 'today') g = '<rect x="186" y="30" width="122" height="52" rx="7" class="tl-box"/>' + T(196, 44, tl.box, 'tl-lab tl-start') + V(252, 44, tl.verb, tl.f) + axis() + dot(222, 'tl-ev', 6, 1) + now(268);
+  else if (tl.t === 'days' || tl.t === 'seasons') {
+    const days = tl.t === 'days', w = days ? 20 : 41, xs = tl.cells.map((_, i) => (days ? 10 + i * 21 + (i >= 7 ? 8 : 0) : 4 + i * 44 + (i >= tl.nowAt ? 8 : 0)));
+    const first = tl.on[0], right = xs[first] + w > 250;
+    g = cells(tl.cells, xs, w, i => (days && i === tl.today ? ' today' : '')) + sol(right ? xs[first] + w : xs[first], 96, tl.ans, right ? 'tl-end' : 'tl-start');
+    if (days) g += T(xs[tl.today] + 10, 80, tl.now, 'tl-nowt');
+    else { const nx = (xs[tl.nowAt - 1] + w + xs[tl.nowAt]) / 2; g += `<line x1="${nx}" y1="30" x2="${nx}" y2="70" class="tl-now"/>` + T(nx, 85, tl.now, 'tl-nowt'); }
   }
-  return `<div class="tl" data-t="${tl.t}" role="img" aria-label="${esc(alt || 'Zeitstrahl')}"><svg viewBox="0 0 320 100" lang="${lang}" aria-hidden="true">${g}</svg></div>`;
+  const said = done ? [tl.ans, tl.f, tl.f2].filter(Boolean).join(', ') : '';
+  const cls = ['tl', o.mini ? 'mini' : '', o.enter ? 'enter' : '', o.solved ? 'solved' : ''].filter(Boolean).join(' ');
+  return `<div class="${cls}" data-t="${tl.t}" role="img" aria-label="${esc((alt || 'Zeitstrahl') + (said ? `: ${said}` : ''))}"><svg viewBox="${o.mini ? '0 22 320 80' : '0 0 320 100'}" lang="${lang}" aria-hidden="true">${g}</svg></div>`;
 }
 const normChip = (ex, lang, c) => { const n = exNorm(ex); return n ? `<span class="hintw norm">${ui(NORM_LABEL[n], lang, c)}</span>` : ''; };
 // Rückmeldung bei der Form der anderen Norm: beide Formen untereinander, die gefragte vorn und kräftig, dann ein Satz mit dem Signalwort
@@ -732,7 +744,7 @@ function nextTopicHtml(r){
 // Eine Aufgabe der Runde: was gefragt war, deine Antwort (überzählige Wörter gestrichen), die richtige Fassung, die ihr am nächsten
 // ist (abweichende Stellen markiert), und der Grund. Runden aus älteren Fassungen ohne Antwort zeigen Aufgabe und Lösung.
 function roundTaskHtml(x, lang){
-  const want = x.best || x.target, q = x.q ? `<span class="rk-q">${esc(x.q)}</span>` : '';
+  const want = x.best || x.target, q = x.tl ? strahlSvg(x.tl, x.alt, lang, { mini:true }) : x.q ? `<span class="rk-q">${esc(x.q)}</span>` : '';
   if (x.good && !x.near) return `<li class="rk ok">${q}<span class="rk-s" lang="${lang}">${esc(x.target)}</span></li>`;
   const typed = ['free', 'tiles', 'dict', 'trans'].includes(x.ty), gap = x.ty === 'cloze';
   const you = x.gu ? '<span class="rk-you">Weiß ich nicht</span>'

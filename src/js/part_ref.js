@@ -38,6 +38,12 @@ function openTopic(lang, trap, tab){
   S.pop = { type:'topic', lang, trap, examples, err:typicalError(lang, trap), tab:tab || 'rule', enter:tab === 'num' };
   renderPopup();
 }
+// Am Zeitstrahl (seit 24.167.0): dieselben Bilder wie in der Übung, mit der Lösung im Bild und der Bedeutung darunter
+function strahlSheetHtml(lang, trap){
+  const list = (STRAHL_SHEET[lang] || {})[trap];
+  if (!list) return '';
+  return `<p class="pop-sub">Am Zeitstrahl</p><ul class="tlsheet">${list.map(([tl, de]) => `<li>${strahlSvg(tl, de, lang, { done:true, mini:true })}<span class="tl-de">${esc(de)}</span></li>`).join('')}</ul>`;
+}
 // Themenblatt mit zwei Reitern (seit 24.75): „Regel“ (Erklärung, Beispiele, typischer Fehler) und „Deine Zahlen“. Aus der
 // Themenliste in Fortschritt öffnet es auf „Deine Zahlen“, sonst auf „Regel“.
 function topicSheetHtml(P){
@@ -46,6 +52,7 @@ function topicSheetHtml(P){
   const rule = `<p class="popde"><b>${termify(tr.short)}</b></p>
     ${tr.table ? `<div class="ttab">${tr.table.map(([v, when, ex]) => `<div class="tt-r"><span class="tt-v" lang="${lang}">${esc(v)}</span><span class="tt-d">${esc(when)}<span class="tt-x" lang="${lang}">${esc(ex)}</span></span></div>`).join('')}</div>` : ''}
     ${tr.rule ? `<p class="pop-t">${termify(tr.rule)}</p>` : ''}
+    ${strahlSheetHtml(lang, P.trap)}
     ${P.examples.length ? `<p class="pop-sub">Beispiele</p><ul class="exl">${P.examples.map(x => `<li><span class="wordrow" lang="${lang}">${linkWords(x.target, lang)}</span>${x.de ? `<span class="exg">${esc(x.de)}</span>` : ''}</li>`).join('')}</ul>` : ''}
     ${err ? `<p class="pop-sub">Typischer Fehler</p><p class="errx" lang="${lang}">${err.words.map((w, i) => err.wrong.includes(i) ? `<span class="w-bad">${esc(w)}</span>` : esc(w)).join(' ')}</p><p class="okx" lang="${lang}">${esc(err.full)}</p>` : ''}`;
   // Einblenden nur beim ersten Zeichnen nach dem Öffnen des Reiters, nicht bei jedem weiteren (Nachschlagen, Begriff)

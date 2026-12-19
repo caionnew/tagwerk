@@ -1107,6 +1107,8 @@ function resDetail(x, ex, c, ra, lang){
   // Lesetext-Lücke: das gesuchte Wort mit Bedeutung, nicht die Bedeutung allein (sähe aus wie eine Übersetzung)
   const q = item ? item.de : d.kind === 'trans' ? d.src : d.mean ? `${d.answers[0]} = ${d.mean}` : d.deLine || (d.gap ? '' : d.prompt);
   if (q) x.q = String(q).slice(0, 240);
+  // Zeitstrahl (seit 24.167.0): das Bild als Frage, am Rundenende klein gezeichnet
+  if (d && d.tl) { x.tl = d.tl; x.alt = d.alt; }
   if (c.gaveUp) x.gu = 1; else if (c.input) x.ans = String(c.input).slice(0, 240);
   if (x.good && !x.near) return x;
   // Form der anderen Norm: zählt in der Runde nicht als „auf Anhieb richtig“ (die Frage nannte die Norm)

@@ -84,3 +84,47 @@ test('Thema üben: Zeitstrahl liefert Aufgaben des Themas (tid, nicht tempus); i
   assert.ok(run(`Array.from({ length:40 }, () => makeFresh('strahl_sv', 'tid').trap)`).every(t => t === 'tid'));
   assert.ok(run(`Array.from({ length:40 }, () => makeFresh('strahl_es', 'perfecto').trap)`).every(t => t === 'perfecto'));
 });
+
+// 24.167.0: Bild über dem Satz, Aufbau beim ersten Zeichnen, Lösung im Bild, Rundenende, Themenblatt
+test('Nach dem Prüfen steht die Lösung im Bild; das Bild sitzt direkt über dem Satz und baut sich beim ersten Zeichnen auf', () => {
+  const bg = many('strahl_es', 300, 41).find(d => d.tl.t === 'bg' && d.answers.length === 2);
+  const before = run(`(() => { S.run = { kind:'form', lang:'es', queue:[{ type:'gen', gen:'strahl_es', data:${JSON.stringify(bg)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'', state:'answer', intro:true } }; return viewRun(); })()`);
+  assert.match(before, /<div class="ex-a"><div class="tl enter" data-t="bg"[^>]*>.*<\/div><p class="cloze"/s);
+  assert.match(before, new RegExp(`>${bg.tl.verb}</text>`)); assert.match(before, new RegExp(`>${bg.tl.verb2}</text>`));
+  const after = play('es', bg, 'xyz');
+  assert.match(after.view, /class="tl solved" data-t="bg"/);
+  assert.match(after.view, new RegExp(`class="tl-lab tl-sol">${bg.tl.f}</text>`)); assert.match(after.view, new RegExp(`class="tl-lab tl-sol tl-ev2t">${bg.tl.f2}</text>`));
+  assert.match(after.view, new RegExp(`aria-label="[^"]*: ${bg.tl.f}, ${bg.tl.f2}"`));
+  // Schwedisch: die Zeitangabe unter dem Punkt oder der Strecke
+  const sv = many('strahl_sv', 300, 42).find(d => d.tl.t === 'point');
+  assert.match(play('sv', sv, 'xyz').view, new RegExp(`class="tl-sol tl-(start|end)">${sv.tl.ans}</text>`));
+});
+
+test('Jahreszeiten: sieben Felder, der letzte vor jetzt, der kommende danach', () => {
+  for (const d of many('strahl_sv', 1500, 43).filter(x => x.tl.t === 'seasons')) {
+    assert.equal(d.tl.cells.length, 7); assert.equal(d.tl.nowAt, 3);
+    const se = d.answers[0].match(/(som|höst|vint)/)[1];
+    for (const i of d.tl.on) assert.ok(d.tl.cells[i].startsWith(se === 'som' ? 'sommar' : se === 'höst' ? 'höst' : 'vinter'), JSON.stringify(d.tl));
+    assert.ok(d.tl.on.length === 2 ? d.tl.on[0] < 3 && d.tl.on[1] > 3 : /as$/.test(d.answers[0]) === d.tl.on[0] < 3, JSON.stringify(d.tl) + d.answers[0]);
+  }
+});
+
+test('Rundenende: Zeitstrahl-Aufgaben zeigen das Bild klein als Frage', () => {
+  const d = many('strahl_sv', 50, 44)[0];
+  const h = run(`(() => { DB = freshDB(); S.run = { kind:'form', lang:'sv', queue:[{ type:'gen', gen:'strahl_sv', data:${JSON.stringify(d)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'xyz', state:'answer', result:null } };
+    check(); next(); const x = S.run.res[0]; return { x, html:roundTaskHtml(x, 'sv') }; })()`);
+  assert.deepEqual(h.x.tl, d.tl);
+  assert.match(h.html, /<li class="rk bad"><div class="tl mini" data-t="/);
+  assert.match(h.html, /viewBox="0 22 320 80"/);
+});
+
+test('Themenblatt: „Am Zeitstrahl“ bei Zeit-Präpositionen, Tempus, Indefinido/Imperfecto und Perfecto, mit Lösung und Bedeutung', () => {
+  for (const [lang, trap, n] of [['sv', 'tid', 8], ['sv', 'tempus', 2], ['es', 'pasado', 4], ['es', 'perfecto', 2]]) {
+    const h = run(`strahlSheetHtml('${lang}', '${trap}')`);
+    assert.equal((h.match(/<li>/g) || []).length, n, `${lang} ${trap}`);
+    assert.equal((h.match(/class="tl mini"/g) || []).length, n);
+    assert.ok((h.match(/tl-sol/g) || []).length >= n, `${lang} ${trap}: Lösung im Bild`);
+  }
+  assert.equal(run(`strahlSheetHtml('sv', 'bisats')`), '');
+  assert.match(run(`(() => { openTopic('sv', 'tid'); return topicSheetHtml(S.pop); })()`), /<p class="pop-sub">Am Zeitstrahl<\/p>/);
+});

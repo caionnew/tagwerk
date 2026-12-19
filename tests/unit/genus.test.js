@@ -127,3 +127,15 @@ test('Genus, Schwedisch: Hinweis bei zusammengesetzten Nomen, nicht bei Vorsilbe
   assert.match(run(`genusCompound('årsmöte', 'ett')`), /ett möte → ett årsmöte/);
   for (const [w, g] of [['person', 'en'], ['försvar', 'ett'], ['barndom', 'en'], ['frukost', 'en']]) assert.equal(run(`genusCompound('${w}', '${g}')`), '', w);
 });
+
+test('Genus: Nach der Antwort steht die richtige Form in der Lücke oder vor dem Wort (24.167.0)', () => {
+  run(`DB = freshDB(); DB.st = {}; DB.genus = {};`);
+  const show = (k, w, pickV) => run(`(() => { let d; for (let i = 0; i < 4000 && (!d || d.word !== '${w}'); i++) d = genGenus('sv', '${k}');
+    S.run = { kind:'form', lang:'sv', gen:'genus_sv', queue:[{ type:'gen', gen:'genus_sv', data:d }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
+    S.run.cur = { input:'', state:'answer' }; const a = viewRun(); choose(${JSON.stringify(pickV)}); return [a, viewRun()]; })()`);
+  const [a, b] = show('poss', 'hus', 'min');
+  assert.match(a, /<span class="genus-gap">___<\/span> hus/);
+  assert.match(b, /<span class="genus-fill enter">mitt<\/span> hus/);
+  const [, c] = show('art', 'hus', 'ett');
+  assert.match(c, /<p class="genus-w" lang="sv"><span class="genus-fill enter">ett<\/span> hus<\/p>/);
+});

@@ -665,6 +665,32 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .tl-cell{ fill:var(--surface); stroke:var(--line); stroke-width:1; }
 .tl-cell.on{ fill:var(--accent); stroke:var(--accent); }
 .tl-cell.today{ stroke:var(--ink); stroke-width:2; }
+.tl .tl-end{ text-anchor:end; }
+.tl .tl-sol{ fill:var(--accent-ink); font-weight:var(--fw-bold); }
+.tl.mini{ margin:2px 0 6px; }
+.tl.mini svg{ max-width:360px; margin:0; }
+/* Zeitstrahl (seit 24.167.0): beim ersten Zeichnen baut sich das Bild auf, wie man es lesen soll. Die Strecke wächst von links
+   bis zu ihrem Ende (bis jetzt oder davor), Punkte erscheinen nacheinander, das Ereignis in der laufenden Handlung zuletzt; die
+   Beschriftung kommt danach. Nach dem Prüfen erscheint die Lösung im Bild. Zusammen unter einer halben Sekunde. */
+@media (prefers-reduced-motion: no-preference){
+  .tl.enter .tl-bar{ animation:tlGrow .42s var(--ease) both; transform-box:fill-box; transform-origin:left center; }
+  .tl.enter .tl-ev, .tl.enter .tl-ev2{ animation:tlPop .28s var(--ease-spring) both; animation-delay:calc(.12s + var(--i, 0) * 65ms); transform-box:fill-box; transform-origin:center; }
+  .tl.enter .tl-cell.on{ animation:tlFill .3s var(--ease) both; animation-delay:calc(.1s + var(--i, 0) * 90ms); }
+  .tl.enter .tl-ct.on{ animation:tlInk .3s var(--ease) both; animation-delay:calc(.1s + var(--i, 0) * 90ms); }
+  .tl.enter .tl-lab, .tl.enter .tl-brk, .tl.enter .tl-box{ animation:fadeIn .3s var(--ease) .18s both; }
+  .tl.solved .tl-sol{ animation:tlSol .3s var(--ease) both; }
+  .genus-fill.enter{ display:inline-block; animation:tlPop .28s var(--ease-spring) both; }
+}
+@keyframes tlGrow{ from{ transform:scaleX(0); } }
+@keyframes tlPop{ from{ transform:scale(.2); opacity:0; } }
+@keyframes tlFill{ from{ fill:var(--surface); stroke:var(--line); } }
+@keyframes tlInk{ from{ fill:var(--muted); } }
+@keyframes tlSol{ from{ opacity:0; transform:translateY(4px); } }
+.tlsheet{ list-style:none; margin:0 0 6px; padding:0; }
+.tlsheet li{ padding:6px 0 10px; border-bottom:1px solid var(--line); }
+.tlsheet li:last-child{ border-bottom:0; }
+.tl-de{ display:block; color:var(--muted); font-size:var(--fs-4); }
+.genus-fill{ color:var(--ok); }
 .genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); color:var(--ok); }
 .genus-o.wrong{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color:var(--bad); color:var(--bad); }
 /* Das Wort in einem deiner Sätze (seit 24.142.0): abgesetzt unter der Rückmeldung, die Form im Satz fett */

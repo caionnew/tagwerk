@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.167.0
+**Feinschliff an Zeitstrahl und Genus.** Dein Wunsch vom 19.12.: noch eine Runde UI, UX und Details zu den jüngsten Änderungen, Animationen wo sie helfen.
+- **Zeitstrahl direkt über dem Satz:** Das Bild stand oben, der Satz mit der Lücke unten im Daumenbereich, dazwischen viel Leere. Jetzt gehören beide sichtbar zusammen.
+- **Das Bild baut sich auf, wie man es lesen soll:** Die Strecke wächst von links bis zu ihrem Ende (bis „nu“ oder davor), wiederholte Punkte erscheinen nacheinander, das Ereignis fällt zuletzt in die laufende Handlung; Felder der Wochen- und Jahreszeitenleiste füllen sich der Reihe nach. Unter einer halben Sekunde, nur beim ersten Zeichnen, nicht bei „Bewegung reduzieren“.
+- **Lösung im Bild:** Nach dem Prüfen werden aus den Infinitiven die Formen (leer → leía, sonar → sonó), im Schwedischen steht die Zeitangabe unter dem Punkt oder der Strecke (för tre år sedan, på måndagar).
+- **Jahreszeitenleiste:** sieben statt acht Felder; „sommar“ passte nicht in die Felder, und der erste Frühling wurde nie gefragt.
+- **Rundenende:** Zeitstrahl-Aufgaben zeigen das Bild klein als Frage, statt einer leeren Zeile.
+- **Themenblatt „Am Zeitstrahl“:** bei Präpositionen bei Zeit & Ort, Präteritum oder Perfekt, Indefinido vs. Imperfecto und Perfecto vs. Indefinido die Bilder mit Lösung und Bedeutung, als Übersicht zum Nachschlagen.
+- **Genus:** Nach der Antwort füllt die richtige Form die Lücke (min söndag, Vilket fint bord!), beim Artikel steht sie vor dem Wort.
+- Sichtprüfung: drei neue Ansichten (beide Themenblätter, Zeitstrahl mit Rückmeldung). Doku: CONTENT.md, ARCHITECTURE.md.
+- Tests: 765 Einheitstests, 142 Browser-Tests (neu `zeitstrahl.spec.js`, auch in Firefox).
+
 ## 24.166.0
 **Zeitstrahl: ein Bild statt eines deutschen Satzes.** Punkt 2 aus meiner Einschätzung vom 19.12., deine Freigabe „Richtung mehr und besserer Content“. Er trifft deine schwächsten Stellen: schwedische Zeit-Präpositionen (8 von 14 neuen Sätzen beim ersten Versuch falsch), Präteritum oder Perfekt (41 % Fehler), im Spanischen Indefinido und Imperfecto.
 - **Das Bild trägt die Bedeutung:** eine Achse mit „nu“/„ahora“, darauf ein Punkt, eine Strecke bis jetzt oder eine vorbei, wiederholte Punkte, eine laufende Handlung mit einem Ereignis darin, ein Kasten „hoy“, eine Wochen- oder Jahreszeitenleiste. Beschriftet nur in der Zielsprache (2 år, 20 minuter, leer, llegar), kein Deutsch. Darunter der Satz mit Lücke.

@@ -51,7 +51,7 @@ body.has-actions .wrap{ display:flex; flex-direction:column; min-height:calc(100
 /* Kopfzeile & Navigation */
 .topline{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 0 18px; }
 .langseg{ display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); padding:3px; }
-.langseg button{ border:0; background:none; padding:8px 16px; border-radius:var(--r-pill); font-weight:var(--fw-semibold); font-size:var(--fs-5); color:var(--muted); }
+.langseg button{ border:0; background:none; padding:7px 12px; border-radius:var(--r-pill); font-weight:var(--fw-semibold); font-size:var(--fs-4); letter-spacing:.04em; color:var(--muted); }
 .langseg button[aria-checked="true"]{ background:var(--accent); color:var(--on-accent); }
 .streak{ font-size:var(--fs-4); color:var(--muted); }
 .bottomnav{ position:fixed; left:0; right:0; bottom:0; z-index:10; display:flex; justify-content:center; gap:4px; background:var(--surface); border-top:1px solid var(--line); padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px)); }
@@ -64,7 +64,7 @@ body.has-actions .wrap{ display:flex; flex-direction:column; min-height:calc(100
 .x.armed{ color:var(--bad); font-size:var(--fs-5); font-weight:var(--fw-semibold); }
 
 /* Heute */
-.today{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:20px 18px; margin:0 0 8px; }
+.today{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:20px 18px; margin:0 0 8px; --t-gen:color-mix(in srgb, var(--accent-ink) 50%, var(--muted)); }
 .num{ font-size:var(--fs-12); font-weight:var(--fw-bold); letter-spacing:-0.015em; line-height:1.15; margin:0; }
 .breakdown{ color:var(--muted); font-size:var(--fs-5); margin:6px 0 16px; }
 .grp{ font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--muted); margin:24px 4px 8px; }
@@ -246,7 +246,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 @keyframes blink{ 0%{ width:0 } 100%{ width:1.2em } }
 
 /* Fortschritt */
-.lenlink{ margin:10px 0 0; }
 .mbar{ display:block; position:relative; height:6px; margin:7px 0 0; border-radius:var(--r-mark); background:var(--line); overflow:hidden; }
 .mbar span{ display:block; height:100%; background:var(--accent); border-radius:var(--r-mark); }
 .chart{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 16px; }
@@ -353,13 +352,22 @@ button.row.toggle::after{ display:none; }
 #fb{ margin-top:18px; padding:16px; border-radius:var(--r-l); background:var(--surface); border:1px solid var(--line); }
 .eyebrow{ font-size:var(--fs-4); color:var(--muted); margin:0 0 2px; font-weight:var(--fw-semibold); }
 .today .num{ font-size:var(--fs-11); }
-.plan2{ list-style:none; padding:0; margin:12px 0 16px; }
-/* Die Bezeichnung links bricht nie um, die Erklärung rechts darf umbrechen */
-.plan2 li{ display:grid; grid-template-columns:1.6em 1fr; column-gap:8px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:var(--fs-6); white-space:normal; }
-.plan2 li:first-child{ border-top:0; }
 .today .focusline{ margin:0 0 16px; line-height:1.5; }
-.plan2 b{ min-width:1.4em; text-align:right; font-variant-numeric:tabular-nums; }
-.plan2 span{ grid-column:2; color:var(--muted); font-size:var(--fs-4); margin-top:1px; line-height:1.4; }
+/* Tageskarte (seit 24.171.0): oben links was es ist, rechts die Woche mit der Serie; darunter drei Zahlen in den Farben der
+   Leiste (ihre Legende), die Leiste nach Anteilen. Danach richtig, fast richtig, falsch wie in der Runde, beschriftet ist das
+   Nicht-Richtige am Ende. --t-gen (an .today): Grammatik, zwischen Akzent und Grau, für Zahl und Feld */
+.ctop{ display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:start; column-gap:12px; margin:0 0 6px; }
+.ctop .eyebrow{ margin:0; padding-top:1px; }
+.cwk{ display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+.today .plan-kpis{ margin:2px 0 12px; padding-top:0; }
+.plan-kpis .t-due{ color:var(--accent-ink); } .plan-kpis .t-new{ color:var(--ink); } .plan-kpis .t-gen{ color:var(--t-gen); }
+.tbar{ display:flex; gap:3px; margin:0 0 16px; }
+.tbar.d1{ gap:2px; } .tbar.d2{ gap:1px; }
+.seg.t-due{ background:var(--accent-ink); } .seg.t-new{ background:var(--ink); } .seg.t-gen{ background:var(--t-gen); } .seg.t-open{ opacity:.35; }
+.today-kpis + .tbar{ margin-top:-6px; }
+.today .num + .tbar{ margin-top:12px; }
+.tbar-k{ margin:-10px 0 14px; text-align:right; font-size:var(--fs-3); color:var(--muted); }
+.tk-ok{ color:var(--ok); } .tk-near{ color:var(--warn); } .tk-bad{ color:var(--bad); }
 .choices{ border:1px solid var(--line); border-radius:var(--r-m); overflow:hidden; margin-top:4px; }
 /* Auf „Heute“ (seit 24.126.0) ohne eigenen Rahmen: Die Zeilen fluchten mit dem Text der Karte */
 .today .choices{ border:0; border-radius:0; overflow:visible; }
@@ -491,7 +499,9 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .iconbtn{ flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; border:0; background:none; color:var(--muted); }
 .iconbtn:active{ background:var(--surface); }
 /* Optisch bündig: Das Symbol endet 4 px innerhalb der Karten, wie Gruß, Titel und Überschriften links */
-.topline .iconbtn{ margin-right:-6px; }
+.topline .iconbtn, .hello .iconbtn{ margin-right:-6px; }
+/* Werkzeuge oben rechts: Sprache und Einstellungen (Heute, Üben) */
+.tools{ display:flex; align-items:center; gap:4px; flex:none; }
 /* Fundstück */
 .find{ margin:22px 0 0; padding:14px 16px; border-radius:var(--r-l); border:1px solid var(--line); background:var(--surface); }
 .find-k{ margin:0 0 4px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
@@ -540,8 +550,6 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 #tabs .ico{ width:21px; height:21px; }
 /* Begrüßung */
 .hello-g{ margin:0; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); white-space:nowrap; }
-.hello-d{ margin:0; font-size:var(--fs-4); color:var(--muted); }
-.hello-d [data-a="lookup"]{ cursor:pointer; }
 /* Anweisung in der Zielsprache („Fortgeschritten“): wie die Anweisung, gepunktet unterstrichen, Tipp zeigt sie deutsch */
 .kick-tl{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; border-bottom:1.5px dotted color-mix(in srgb, currentColor 45%, transparent); }
 /* Himmel über Stockholm und Madrid (seit 24.169.0, part_sky.js). Die Farben der drei Wolken setzt skyRender auf <html> (--sk1 bis
@@ -555,8 +563,8 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 @property --gp{ syntax:'<number>'; inherits:true; initial-value:0; }
 html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(--ease); }
 .sky{ position:absolute; left:0; right:0; top:0; height:640px; z-index:-1; pointer-events:none; overflow:hidden; --t0:var(--sky-t0, 0px); --t1:var(--sky-t1, 0px);
-  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 55%, transparent); -webkit-mask-composite:source-in;
-  mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 55%, transparent); mask-composite:intersect; }
+  -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 calc(var(--sky-t2, 100%) - 45%), transparent var(--sky-t2, 100%)); -webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 calc(var(--sky-t2, 100%) - 45%), transparent var(--sky-t2, 100%)); mask-composite:intersect; }
 .sky[data-mode="strip"]{ height:170px; }
 .sky-clouds, .sky-aurora, .sky-fog{ position:absolute; inset:0; }
 .sky-clouds i{ position:absolute; border-radius:50%; }
@@ -590,7 +598,7 @@ html[data-sky="dark"] .today.hero{ background:color-mix(in srgb, var(--surface) 
 .sky-art{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s var(--ease); }
 .sky-art.on{ opacity:1; }
 /* Die Tageskarte ohne Trennlinien (seit 24.169.3): Ihre wenigen Zeilen trennt der Abstand, und Linien liefen quer durch Sonne und See */
-.today.hero .plan2 li, .today.hero .choices .row, .today.hero .kpis{ border-top:0; }
+.today.hero .choices .row, .today.hero .kpis{ border-top:0; }
 /* Glut: Feuerschein am unteren Rand, wächst mit dem Tagwerk (--gp Fortschritt, --gi Stärke, auf der Karte); er bleibt im Rand unter
    der letzten Zeile und fällt als Schein unter die Karte (box-shadow), damit kein Text auf hellem Grund steht. Die Glutlinie zeigt den
    Stand. */
@@ -1295,10 +1303,9 @@ section.ex #fb:empty{ display:none; }
 .gapdone.near{ color:var(--ink); background-image:linear-gradient(var(--warn), var(--warn)); }
 .gapdone.bad{ color:var(--bad); text-decoration-line:line-through; text-decoration-color:var(--bad); font-weight:var(--fw-medium); }
 
-/* Kopf von „Heute“: Gruß links, Woche rechts */
-/* Kopf: zwei Zeilen, zwei gemeinsame Grundlinien. Oben Gruß und Woche (die Quadrate stehen auf der Grundlinie des Grußes),
-   unten Datum und Serie in gleicher Schrift. Rechte Kante: Umrandung von heute und Text der Serie bündig. */
-.hello{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:12px; row-gap:2px; align-items:baseline; margin:6px 4px 14px; }
+/* Kopf von „Heute“ (seit 24.171.0 eine Zeile): Gruß links, Sprache und Zahnrad rechts. Bis 24.170 zwei Zeilen mit Datum und
+   Woche darunter und darüber eine eigene Zeile für Sprache und Zahnrad. */
+.hello{ display:grid; grid-template-columns:minmax(0, 1fr) auto; column-gap:12px; align-items:center; margin:8px 0 14px 4px; }
 /* Schmale Geräte (360 px): eine Stufe kleiner. Der Gruß bricht nie um (.hello-g); ist er in der Schrift des Geräts zu breit
    („¡Feliz Nochebuena!“ mit Stern), macht fitGreeting ihn passend kleiner. */
 /* ¡ und ¿ am Zeilenanfang großer Zeilen hängen vor der Kante (hangLead); Näherung für Noto Serif, fitHang misst genau */
@@ -1318,8 +1325,8 @@ section.ex #fb:empty{ display:none; }
 @keyframes ornTwinkle{ from{ transform:scale(.3) rotate(-50deg); opacity:0; } 60%{ transform:scale(1.18) rotate(8deg); opacity:1; } to{ transform:none; } }
 @keyframes ornBurst{ from{ stroke-dashoffset:6; transform:scale(.5); } to{ stroke-dashoffset:0; transform:none; } }
 @keyframes ornRise{ from{ transform:rotate(-40deg) scale(.55); opacity:0; } to{ transform:none; opacity:1; } }
-.weekstrip{ justify-self:end; background:none; border:0; padding:0; margin:0 3px 0 0; color:inherit; line-height:0; }
-.wkc{ justify-self:end; background:none; border:0; padding:0; margin:0; font:inherit; font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
+.weekstrip{ background:none; border:0; padding:0; margin:0 3px 0 0; color:inherit; line-height:0; }
+.wkc{ background:none; border:0; padding:0; margin:0; font:inherit; font-size:var(--fs-3); color:var(--muted); font-variant-numeric:tabular-nums; }
 .wks{ display:flex; gap:4px; }
 /* margin:0: Die Klasse „de“ (Tagwerk Spanisch) trifft sonst auch die Regel für den deutschen Satz (.de, 16 px Abstand unten), und
    im Spanischen stand die Woche bis 24.88 über der Grundlinie des Grußes */
@@ -1465,8 +1472,6 @@ section.ex #fb:empty{ display:none; }
 .shrow .rt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.35; }
 
 /* Feinschliff */
-/* Überschrift der Tagwerk-Karte: Zahl groß, Dauer klein daneben (bricht nicht mehr um) */
-.num .num-s{ font-size:var(--fs-7); font-weight:var(--fw-medium); letter-spacing:0; color:var(--muted); margin-left:10px; white-space:nowrap; }
 /* Antippen spürbar: Listenzeilen hellen kurz auf, kleine Knöpfe geben nach (nur als Antwort aufs Tippen) */
 .row{ transition:background-color var(--dur-1) var(--ease); }
 button.row:not([disabled]):active, label.row:active, .langsum:active, .tq-b:not([disabled]):active{ background:var(--bg); }

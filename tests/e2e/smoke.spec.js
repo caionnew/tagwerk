@@ -17,5 +17,5 @@ test('Spanisch: Sprachwechsel auf der Startseite', async ({ page }) => {
   await seed(page, freshDB('sv'));
   await page.goto(APP);
   await page.click('.langseg [aria-checked=false]');
-  await expect(page.locator('.langseg [aria-checked=true]')).toContainText('Español');
+  await expect(page.locator('.langseg [aria-checked=true]')).toHaveAttribute('aria-label', 'Español');
 });

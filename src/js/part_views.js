@@ -22,7 +22,9 @@ function monthRecap(){
   }
   return yearLine + `<p class="recap"><b>${MONTHS_FULL[pm - 1]}:</b> an ${plural(days, 'Tag', 'Tagen')} geübt, ${n} Aufgaben${secs ? `, ${fmtMin(secs)}` : ''}${mat ? `, ${plural(mat, 'Satz', 'Sätze')} neu gefestigt` : ''}.</p>`;
 }
-const langSeg = () => `<div class="langseg" role="radiogroup" aria-label="Sprache">${['sv', 'es'].map(k => `<button type="button" role="radio" aria-checked="${S.lang === k}" data-a="lang" data-l="${k}" lang="${k}">${LANG[k].name}</button>`).join('')}</div>`;
+// Sprachschalter als Kürzel (seit 24.171.0; vorher „Svenska“ und „Español“ als große Pille links): steht rechts neben dem Zahnrad,
+// auf „Heute“ in der Zeile des Grußes. Vorgelesen wird der Name der Sprache.
+const langSeg = () => `<div class="langseg" role="radiogroup" aria-label="Sprache">${['sv', 'es'].map(k => `<button type="button" role="radio" aria-checked="${S.lang === k}" data-a="lang" data-l="${k}" lang="${k}" aria-label="${LANG[k].name}">${k.toUpperCase()}</button>`).join('')}</div>`;
 const noticeHtml = () => (S.notice ? `<div class="notice ${S.notice.kind}" role="status"><span>${esc(S.notice.text)}</span>${S.notice.action ? `<button type="button" class="link" data-a="${S.notice.action.a}">${esc(S.notice.action.label)}</button>` : ''}</div>` : '');
 const charbar = lang => `<div class="chars">${LANG[lang].chars.map(c => `<button type="button" class="ch" data-a="char" data-c="${c}" lang="${lang}" aria-label="${c} einfügen">${c}</button>`).join('')}</div>`;
 const backBar = (title, to) => `<div class="backbar"><button type="button" class="x" data-a="tab" data-v="${to || 'extra'}" aria-label="Zurück">‹</button><h1 class="vt">${esc(title)}</h1></div>`;
@@ -40,10 +42,11 @@ function tabs(){
 }
 const GEAR = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>';
 const gearBtn = () => `<button type="button" class="iconbtn" data-a="settings" aria-label="Einstellungen">${GEAR}</button>`;
-function topLine(){ return `<div class="topline">${langSeg()}${gearBtn()}</div>`; }
-// Woche im Kopf von „Heute“: dieselbe Kodierung wie die Übungstage (gefüllt = Tagwerk, Farbe = Sprache, beide geteilt;
-// Rand = nur geübt; gestrichelt = Pausetag, die Serie hält). Zwei Teile für zwei Zeilen: die Quadrate stehen auf der
-// Grundlinie des Grußes, die Serie auf der Grundlinie des Datums. Beide führen zum Kalender; vorgelesen wird nur das erste.
+// Werkzeuge oben rechts (Sprache, Einstellungen); links der Titel des Reiters, auf „Heute“ der Gruß
+const toolsHtml = () => `<div class="tools">${langSeg()}${gearBtn()}</div>`;
+// Woche oben rechts auf der Tageskarte (seit 24.171.0, vorher im Kopf neben dem Gruß): Der heutige Punkt füllt sich mit dem
+// Tagwerk, die Serie zählt Tagwerke. Dieselbe Kodierung wie die Übungstage (gefüllt = Tagwerk, Farbe = Sprache, beide geteilt;
+// Rand = nur geübt; gestrichelt = Pausetag, die Serie hält). Quadrate und Serie führen zum Kalender; vorgelesen wird nur das erste.
 function weekStrip(){
   // Die letzten sieben Tage bis heute (statt Kalenderwoche): auch montags aussagekräftig
   const sd = streakData(), t = today(), y = addDays(t, -1);
@@ -112,22 +115,52 @@ function nivHintHtml(lang){
   const where = lv.map(x => LVL_LABEL[x]).join(' oder ');
   return `<div class="notice ok col nivhint"><span>${LANG[lang].deName}: In ${h.d < 0 ? h.s.below : h.s.above} von ${h.s.n} Themen kommen neue Sätze inzwischen auf ${where}. ${NIV_EFFECT[`${niveau(lang)}>${h.to}`] || ''} Jedes Thema bleibt auf seiner Stufe.</span><span class="nbtns"><button type="button" class="link" data-a="nivset" data-l="${lang}" data-v="${h.to}">Auf „${NIV_NAME[h.to]}“ wechseln</button><button type="button" class="link dim" data-a="nivno" data-l="${lang}">Nein</button></span></div>`;
 }
+// Leiste der Tageskarte (seit 24.171.0): zeigt Anteile, nie die Reihenfolge (die Runde mischt die Aufgaben selbst). Vorher die
+// Arten (Wiederholungen, neue Sätze, Grammatik) in den Farben ihrer Zahlen darüber, während des Tagwerks vorn das Erledigte nach
+// Ergebnis und dahinter der Rest nach Art, danach richtig, fast richtig und falsch in den Farben der Fortschrittsleiste der Runde.
+function tagBar(parts, aria){
+  const n = parts.reduce((a, x) => a + x[0], 0); if (!n) return '';
+  return `<div class="tbar${n > 44 ? ' d2' : n > 30 ? ' d1' : ''}" role="img" aria-label="${esc(aria)}">${parts.map(([k, cls]) => `<i class="seg ${cls}"></i>`.repeat(k)).join('')}</div>`;
+}
+// Ergebnis des heutigen Tagwerks einer Sprache ([richtig, fast richtig, falsch] der ersten Versuche, DB.tagRes seit 24.171.0;
+// gilt nur für den Tag, an dem es gemacht wurde). Ohne Eintrag (Tagwerk vor dem Update) steht nur „Heute“ mit den Zahlen.
+function tagResHtml(lang){
+  const x = DB.tagRes && DB.tagRes.d === today() && DB.tagRes[lang];
+  if (!Array.isArray(x) || !(x[0] + x[1] + x[2])) return '';
+  const [ok, near, bad] = x, words = [ok && `${ok} richtig`, near && `${near} fast richtig`, bad && `${bad} falsch`].filter(Boolean);
+  // Beschriftet wird, was nicht richtig war (am Ende der Leiste); Farbe allein reicht nicht (Rot und Grün, gleich hell im Dunkeln)
+  const key = near || bad ? [near && `<span class="tk-near">${near} fast richtig</span>`, bad && `<span class="tk-bad">${bad} falsch</span>`].filter(Boolean).join(' · ') : '<span class="tk-ok">alles richtig</span>';
+  return `${tagBar([[ok, 's-ok'], [near, 's-near'], [bad, 's-bad']], `Tagwerk: ${words.join(', ')}`)}<p class="tbar-k" aria-hidden="true">${key}</p>`;
+}
 function viewHome(){
   const lang = S.lang;
   const od = openDaily();
   const running = od && od.lang === lang;
   const doneToday = doneIn(today(), lang), dayDone = !!DB.done[today()], doneOther = dayDone && !doneToday ? activeLangs().find(l => l !== lang && doneIn(today(), l)) : null;
   const intro = !(DB.used && DB.used.intro) ? `<section class="intro"><p class="intro-h">So funktioniert Tagwerk</p><p>Einmal am Tag eine Runde von 5 bis 10 Minuten. Jeder Satz kommt wieder, bevor du ihn vergessen würdest.</p><button type="button" class="link" data-a="introok">Verstanden</button></section>` : '';
-  let card;
+  // Die Karte ist das Tagwerk von heute (24.171.0): oben was es ist und rechts die Woche, darunter was ansteht und der Start,
+  // danach das Ergebnis. Datum, Sprachwahl, Länge (Einstellungen) und die Angebote für danach stehen nicht darin.
+  const ws = weekStrip(), top = eb => `<div class="ctop"><p class="eyebrow">${eb}</p><div class="cwk">${ws.strip}${ws.count}</div></div>`;
+  let card, more = '';
   if (running) {
-    const left = od.queue.length - od.idx;
-    card = `<p class="eyebrow">Tagwerk läuft</p><p class="num">Noch ${plural(left, 'Aufgabe', 'Aufgaben')}</p><p class="breakdown">Etwa ${minutes(od.queue.slice(od.idx), od.lang)} Minuten.</p><button type="button" class="primary" data-a="daily">Fortsetzen</button>`;
+    const left = od.queue.length - od.idx, marks = runMarks(od), got = { ok:0, near:0, bad:0, done:0 }, rest = { due:0, fresh:0, gen:0 };
+    // Erledigt zählen die ersten Versuche (wie das Ergebnis danach); offen ist alles ab der Stelle, auch zweite Versuche, damit die
+    // Felder zu „Noch … Aufgaben“ passen
+    od.queue.forEach((ex, i) => {
+      if (i < od.idx) { if (!ex.requeue) { const m = marks[i]; got[got[m] != null ? m : 'done']++; } return; }
+      rest[ex.type === 'gen' ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
+    });
+    const n = got.ok + got.near + got.bad + got.done;
+    const bar = tagBar([[got.ok, 's-ok'], [got.near, 's-near'], [got.bad, 's-bad'], [got.done, 's-done'], [rest.due, 't-due t-open'], [rest.fresh, 't-new t-open'], [rest.gen, 't-gen t-open']], `${n} erledigt, noch ${left} offen`);
+    card = `${top('Tagwerk läuft')}<p class="num">Noch ${plural(left, 'Aufgabe', 'Aufgaben')}</p>${bar}<p class="tbar-k" aria-hidden="true">noch etwa ${minutes(od.queue.slice(od.idx), od.lang)} Min.</p><button type="button" class="primary" data-a="daily">Fortsetzen</button>`;
   } else if (doneToday) {
     // Die andere Sprache erst hier, als Angebot: vorher wählt die App die Sprache des Tages nach Bedarf, und oben lässt sie sich wechseln
     const other = activeLangs().find(l => l !== lang), op = other && !doneIn(today(), other) ? dailyPlan(other) : null;
     const otherRow = op && op.queue.length ? `<button type="button" class="row" data-a="otherdaily" data-l="${other}"><span class="txt"><span class="rt">${LANG[other].deName}-Tagwerk zusätzlich</span><span class="rd">Etwa ${minutes(op.queue, other)} Minuten${[op.due ? plural(op.due, 'Wiederholung', 'Wiederholungen') : '', op.fresh ? plural(op.fresh, 'neuer Satz', 'neue Sätze') : '', op.genN ? plural(op.genN, 'Grammatik-Aufgabe', 'Grammatik-Aufgaben') : ''].filter(Boolean).map((x, i) => (i ? ', ' : ': ') + x).join('')}.</span></span></button>` : '';
-    card = `<p class="eyebrow">Heute</p><p class="num">Tagwerk erledigt</p>${todayHtml(lang)}${postHomeHtml(lang)}<p class="breakdown">Wenn du noch Zeit hast:</p>
-      <div class="choices">
+    card = `${top('Heute')}<p class="num">Tagwerk erledigt</p>${todayHtml(lang)}${tagResHtml(lang)}${postHomeHtml(lang)}`;
+    // Die Angebote unter der Karte (seit 24.171.0): Die Karte zeigt, was erledigt ist, die Liste, was noch geht
+    more = `<h2 class="grp">Wenn du noch Zeit hast</h2>
+      <div class="rows offers">
         ${otherRow}
         ${focusRowHtml(lang)}
         <button type="button" class="row" data-a="tab" data-v="extra"><span class="txt"><span class="rt">Weiter üben</span><span class="rd">Kurze Runden, Grammatik, Lesen, Schreiben</span></span></button>
@@ -135,24 +168,25 @@ function viewHome(){
           return `<div class="row chiprow"><span class="txt"><span class="rt">Weitere neue Sätze lernen</span></span><span class="chips" role="group" aria-label="Wie viele?">${opts.map(n => `<button type="button" class="chip" data-a="moreNew" data-n="${n}">${n}</button>`).join('')}</span></div>`; })()}
       </div>`;
   } else {
-    const p = dailyPlan(lang);
-    const parts = [];
-    if (p.due) parts.push(`<li><b>${p.due}</b> ${p.due === 1 ? 'Wiederholung' : 'Wiederholungen'}</li>`);
-    if (p.fresh) parts.push(`<li><b>${p.fresh}</b> ${p.fresh === 1 ? 'neuer Satz' : 'neue Sätze'}</li>`);
-    if (p.genN) { const lab = p.genLabels; parts.push(`<li><b>${p.genN}</b> Grammatik-Aufgaben<span>${esc(lab.length > 2 ? `${lab.slice(0, 2).join(', ')} und ${lab.length - 2} weitere` : lab.join(' und '))}</span></li>`); }
-    card = `<p class="eyebrow">${doneOther ? `Zusätzlich · ${LANG[lang].deName}-Tagwerk` : `Heute · ${LANG[lang].deName}-Tagwerk`}</p><p class="num">${plural(p.queue.length, 'Aufgabe', 'Aufgaben')}<span class="num-s">etwa ${minutes(p.queue, lang)} Min.</span></p>${doneOther ? `<p class="hint mt-4">Dein Tagwerk für heute ist mit ${LANG[doneOther].deName} erledigt. Dieses ist freiwillig.</p>` : ''}
-      <ul class="plan2">${parts.join('')}</ul>
-      ${(() => { const ft = focusTrap(lang); return ft ? `<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt der Woche</button>: <b class="nobr">${esc(keepHyph(trapMeta(lang, ft).label))}</b> <button type="button" class="link" data-a="focusnext">Ändern</button></p>` : ''; })()}
-      <button type="button" class="primary" data-a="daily">${LANG[lang].deName}-Tagwerk starten</button>
-      <p class="hint lenlink">Länge: <b>${size().label}</b>, bis zu ${size().newPer} neue Sätze <button type="button" class="link" data-a="toSettings">Ändern</button></p>`;
+    const p = dailyPlan(lang), lab = p.genLabels;
+    // Drei Zahlen in den Farben der Leiste darunter: Sie sind ihre Legende. „Wiederholungen“ ist das längste Wort und bekommt die
+    // breitere Spalte, sonst stößt es auf 360 px an „neuer Satz“
+    const kp = [[p.due, p.due === 1 ? 'Wiederholung' : 'Wiederholungen', 't-due'], [p.fresh, p.fresh === 1 ? 'neuer Satz' : 'neue Sätze', 't-new'], [p.genN, 'Grammatik', 't-gen']].filter(x => x[0]);
+    const genWhat = lab.length ? ` (${lab.length > 2 ? `${lab.slice(0, 2).join(', ')} und ${lab.length - 2} weitere` : lab.join(' und ')})` : '';
+    const aria = `${plural(p.queue.length, 'Aufgabe', 'Aufgaben')}: ${[p.due && plural(p.due, 'Wiederholung', 'Wiederholungen'), p.fresh && plural(p.fresh, 'neuer Satz', 'neue Sätze'), p.genN && plural(p.genN, 'Grammatik-Aufgabe', 'Grammatik-Aufgaben') + genWhat].filter(Boolean).join(', ')}`;
+    card = `${top(`${doneOther ? 'Zusätzlich' : 'Tagwerk'} · etwa ${minutes(p.queue, lang)} Min.`)}${doneOther ? `<p class="hint mt-4">Dein Tagwerk für heute ist mit ${LANG[doneOther].deName} erledigt. Dieses ist freiwillig.</p>` : ''}
+      ${kp.length ? `<div class="kpis today-kpis plan-kpis" style="grid-template-columns:${kp.map(x => (x[2] === 't-due' ? '1.25fr' : '1fr')).join(' ')}">${kp.map(([v, l, c]) => `<div><b class="${c}">${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
+      ${tagBar([[p.due, 't-due'], [p.fresh, 't-new'], [p.genN, 't-gen']], aria)}
+      ${(() => { const ft = focusTrap(lang); return ft ? `<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt</button>: <b class="nobr">${esc(keepHyph(trapMeta(lang, ft).label))}</b> <button type="button" class="link" data-a="focusnext">Ändern</button></p>` : ''; })()}
+      <button type="button" class="primary" data-a="daily">${LANG[lang].deName}-Tagwerk starten</button>`;
     // Nur, wenn wirklich kein Satz mehr offen ist. Bremst der Rückstand die neuen Sätze (newToday), steht nichts da (24.126.1):
     // Vorher hieß es dann „Gerade keine neuen Sätze, neue kommen, sobald du online bist“, mit Hunderten offener Sätze.
     if (!p.fresh && !BANK[lang].some(i => !stOf(i.id))) card += DB.settings.refill ? `<p class="hint">Gerade keine neuen Sätze, neue kommen, sobald du online bist.</p>` : `<p class="hint">Alle Sätze sind eingeführt. <button type="button" class="link" data-a="tat">Beispielsätze suchen</button></p>`;
   }
-  const dnow = dateOf(today());
-  const ws = weekStrip();
-  const hello = `<header class="hello">${greetHtml(lang)}${ws.strip}${niveau(lang) === 'grund' ? `<p class="hello-d">${fmtDayLong(fmt(dnow))}</p>` : `<p class="hello-d" lang="${lang}">${dateHtml(lang, dnow)}</p>`}${ws.count}</header>`;
-  return `${topLine()}${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero"${skyHeroStyle(lang)}>${skyDecoHtml()}${card}</section>${weakHtml(lang)}${findHtml(lang)}`;
+  // Kopf in einer Zeile (seit 24.171.0): Gruß in der Zielsprache, rechts Sprache und Einstellungen. Das Datum stand bis 24.170
+  // darunter (in der Zielsprache), die Woche daneben; die Woche steht jetzt auf der Karte, das Datum nicht mehr auf „Heute“.
+  const hello = `<header class="hello">${greetHtml(lang)}${toolsHtml()}</header>`;
+  return `${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero"${skyHeroStyle(lang)}>${skyDecoHtml()}${card}</section>${more}${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
 // Schwerpunkt der Woche nach dem Tagwerk (seit 24.163.0; vorher stand er nur vor dem Tagwerk): Aufgaben seit Montag, gezählt wie in
@@ -256,7 +290,7 @@ function viewExtra(){
   const noHear = 'Diese Ansicht kann nicht vorlesen. In Chrome oder der installierten App geht es.';
   const off = !canHear || seen < 3 ? ' disabled' : '';
   const g = (k, t, dsc, ico) => row('form', t, dsc, ` data-g="${k}_${lang}"`, ico);
-  return `${topLine()}${noticeHtml()}
+  return `<div class="topline"><h1 class="vt">Üben</h1>${toolsHtml()}</div>${noticeHtml()}
   ${noVoice && !(DB.used && DB.used.voiceWarn && dayDiff(today(), DB.used.voiceWarn) < 30) ? `<div class="notice warn"><span>Zum Vorlesen fehlt eine ${L.deName}-Stimme. Du kannst sie in den Android-Einstellungen unter „Sprachausgabe“ herunterladen.</span><button type="button" class="link dim" data-a="voiceoff">Ausblenden</button></div>` : ''}
   <h2 class="grp">Kurz zwischendurch</h2>
   <div class="rows">${row('quick', 'Kurze Runde', seen < 3 ? '6 Grammatik-Aufgaben für den Anfang' : '6 Aufgaben aus bekannten Sätzen')}${g('genus', lang === 'sv' ? 'en oder ett?' : 'el oder la?', 'Das Genus in schnellen Runden', 'genus')}${g('time', 'Uhrzeiten & Zahlen', '', 'time')}</div>

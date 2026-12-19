@@ -1,4 +1,4 @@
-// Tagwerk je Sprache: Nach dem spanischen Tagwerk zeigt Schwedisch sein eigenes (freiwilliges) Tagwerk; im erledigten Spanisch steht Schwedisch als Wahl für „Wenn du noch Zeit hast“.
+// Tagwerk je Sprache: Nach dem spanischen Tagwerk zeigt Schwedisch sein eigenes (freiwilliges) Tagwerk; im erledigten Spanisch steht Schwedisch als erste Wahl unter „Wenn du noch Zeit hast“ (seit 24.171.0 unter der Karte).
 const { test, expect, APP, seed, richDB, dayStr } = require('./helpers');
 test('Spanisch erledigt, Schwedisch-Tagwerk zusätzlich startbar, Stand stimmt', async ({ page }) => {
   const db = richDB('sv'); const t = new Date();
@@ -16,7 +16,7 @@ test('Spanisch erledigt, Schwedisch-Tagwerk zusätzlich startbar, Stand stimmt',
   await page.click('[data-a=lang][data-l=es]');
   await expect(page.locator('.today')).toContainText('Tagwerk erledigt');
   // Nach dem Tagwerk: die andere Sprache als erste Wahl unter „Wenn du noch Zeit hast“, mit Dauer und Inhalt
-  const row = page.locator('.today .choices .row').first();
+  const row = page.locator('.offers .row').first();
   await expect(row).toHaveAttribute('data-a', 'otherdaily');
   await expect(row.locator('.rt')).toHaveText('Schwedisch-Tagwerk zusätzlich');
   await expect(row.locator('.rd')).toContainText(/^Etwa \d+ Minuten/);

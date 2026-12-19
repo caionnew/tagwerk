@@ -145,6 +145,10 @@ function skyZone(){
   if (!SKY) return;
   const s = SKY.el.style, mode = SKY.el.dataset.mode, y = window.scrollY || 0, far = '700px';
   const z = mode === 'home' ? $('#app .hello') : mode === 'tab' ? [...document.querySelectorAll('#app h1, #app h2, #app .notice, #app .row, #app section')].filter(e => e.getBoundingClientRect().height)[0] : null;
+  // Auf „Heute“ endet der Himmel unter der Tageskarte (--sky-t2, seit 24.171.0): Die Karte ist kürzer geworden, die Überschrift
+  // darunter lag sonst noch im Himmel (hell 4,4 : 1). Sonst blendet er über die untere Hälfte der Ebene aus.
+  const hero = mode === 'home' && $('#app .today.hero');
+  if (hero) s.setProperty('--sky-t2', `${Math.round(hero.getBoundingClientRect().bottom + y + 24)}px`); else s.removeProperty('--sky-t2');
   if (mode === 'strip' || !z) { s.setProperty('--sky-t0', '0px'); s.setProperty('--sky-t1', far); return; }
   const r = z.getBoundingClientRect();
   s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', mode === 'home' ? `${Math.round(r.bottom + y)}px` : far);
@@ -221,6 +225,12 @@ function skyTextMask(cv, r){
       x.strokeText(word, b.left - r.left, base); x.fillText(word, b.left - r.left, base);
     }
   }
+  // Kästchen der Woche und Felder der Leiste sind keine Schrift, bleiben aber auch frei (seit 24.171.0; vorher lag die Sonne darüber)
+  x.lineWidth = 6;
+  for (const el of hero.querySelectorAll('.wk i, .tbar .seg')) {
+    const b = el.getBoundingClientRect(); if (!b.width) continue;
+    x.strokeRect(b.left - r.left, b.top - r.top, b.width, b.height); x.fillRect(b.left - r.left, b.top - r.top, b.width, b.height);
+  }
   const d = x.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H);
   for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
   SKY.mask = { sig, W, H, a, cv:m };
@@ -257,16 +267,53 @@ function skyArtDraw(cv, t, grow){
     x.fillStyle = `rgba(${col},${(alpha * Math.min(1, 0.3 + tone)).toFixed(3)})`; x.beginPath(); x.arc(cx, cy, rd, 0, 7); x.fill();
   };
   if (night) {
-    // Mond oben rechts: beleuchteter Teil nach dem Mondalter (zunehmend rechts hell), Erdschein schwach, ein schmaler Hof
-    const mx = W - 46, my = 50, mr = 24, g = 3.8, ph = st.moon / SKY_MONTH * 2 * Math.PI;
-    const col = dark ? '226,232,245' : '110,122,165', alpha = dark ? 0.6 : 0.5;
-    for (let y = my - mr * 2.2; y < my + mr * 2.2; y += g) for (let xx = mx - mr * 2.2; xx < mx + mr * 2.2; xx += g) {
-      const u = (xx - mx) / mr, v = (y - my) / mr, rr = u * u + v * v;
-      let tone;
-      if (rr > 1) tone = Math.max(0, 0.3 - (Math.sqrt(rr) - 1) * 0.3);
-      else { const w = Math.sqrt(1 - v * v), lit = ph < Math.PI ? u > Math.cos(ph) * w : -u > Math.cos(2 * Math.PI - ph) * w; tone = lit ? 1 : 0.2; }
-      if (grow >= 1e9 && t) tone *= 0.9 + 0.1 * Math.sin(t / 700 + xx * 0.9 + y * 1.3);
-      dot(xx, y, g * 0.5 * tone, tone, col, alpha, Math.hypot(xx - mx, y - my) * 3);
+    // Mond (seit 24.171.0 als Kugel): sechseckiges Raster, Punktgröße nach Helligkeit wie bei der Sonne, weiche Grenze zwischen Licht
+    // und Schatten, schwacher Erdschein auf dem dunklen Teil, Meere grob nach der Mondkarte, Hof nur auf der hellen Seite. Bis 24.170
+    // ein grobes quadratisches Raster mit gleich großen Punkten und eckigem Hof, das wie eine Raute aussah (Hinweis vom 19.12.).
+    // Er steht rechts auf der Höhe der Zahlen (oben rechts ist die Woche), so groß, wie dort neben der Schrift Platz ist (Radius 14
+    // bis 24 px, gemessen wie die Maske höchstens alle 1,5 s); im Dunkeln dazu Sterne, die leise funkeln.
+    if (!SKY.moonPos || t - (SKY.moonAt || 0) > 1500 || SKY.moonPos.W !== W) {
+      const hero = cv.closest('.today'), row = hero && (hero.querySelector('.today-kpis') || hero.querySelector('.num'));
+      let right = W * 0.7, cy = 70;
+      if (row) {
+        const rb = row.getBoundingClientRect(), rg = document.createRange(); right = 0;
+        for (const el of row.querySelectorAll('b, span').length ? row.querySelectorAll('b, span') : [row]) { rg.selectNodeContents(el); right = Math.max(right, rg.getBoundingClientRect().right - r.left); }
+        cy = rb.top - r.top + rb.height / 2;
+      }
+      const rad = Math.max(14, Math.min(24, (W - right - 8) / 2));
+      SKY.moonPos = { W, mr:rad, mx:W - 4 - rad, my:Math.max(rad + 6, Math.min(H - rad - 6, cy)) }; SKY.moonAt = t;
+    }
+    const { mr, mx, my } = SKY.moonPos, g = Math.max(2.2, 2.9 * mr / 26);
+    const ph = st.moon / SKY_MONTH * 2 * Math.PI, Lx = Math.sin(ph), Lz = -Math.cos(ph), lit0 = (1 - Math.cos(ph)) / 2;
+    const col = dark ? '226,232,245' : '110,122,165', alpha = dark ? 0.62 : 0.52, moving = grow >= 1e9 && t;
+    if (dark) {
+      // Sterne: je Tag dieselben Stellen (Zufall aus dem Datum), nicht beim Mond; Schrift bleibt frei (skyFree in dot)
+      let seed = [...today()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
+      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 14; i++) {
+        const sx = 8 + rnd() * (W - 16), sy = 8 + rnd() * (H - 16), big = rnd() > 0.72, ph2 = rnd() * 6.3;
+        if (Math.hypot(sx - mx, sy - my) < mr * 1.9) continue;
+        const tw = moving ? 0.65 + 0.35 * Math.sin(t / 1300 + ph2) : 0.85;
+        dot(sx, sy, (big ? 1.15 : 0.75) * tw, tw, col, big ? 0.75 : 0.5, Math.hypot(sx - mx, sy - my) * 2);
+      }
+    }
+    const MARIA = [[-0.32, -0.38, 0.30], [0.18, -0.30, 0.20], [0.30, -0.02, 0.22], [0.62, -0.18, 0.12], [-0.55, 0.05, 0.32], [-0.18, 0.38, 0.18], [0.30, 0.30, 0.16]];
+    const rows = Math.ceil(mr * 1.7 / (g * 0.866));
+    for (let j = -rows; j <= rows; j++) {
+      const y = my + j * g * 0.866, off = j & 1 ? g / 2 : 0;
+      for (let xx = mx - mr * 1.7 + off; xx < mx + mr * 1.7; xx += g) {
+        const u = (xx - mx) / mr, v = (y - my) / mr, rr = u * u + v * v, dd = Math.sqrt(rr);
+        let tone;
+        if (rr > 1) tone = 0.18 * (0.6 * lit0 + 0.5 * Math.max(0, (u / dd) * Lx)) * Math.exp(-Math.pow((dd - 1) / 0.26, 2));
+        else {
+          const z = Math.sqrt(1 - rr);
+          let lit = Math.max(0, Math.min(1, (u * Lx + z * Lz) * 4 + 0.15));
+          MARIA.forEach(([a, b, w]) => { lit *= 1 - 0.38 * Math.exp(-(Math.pow(u - a, 2) + Math.pow(v - b, 2)) / (w * w)); });
+          tone = Math.max(0.08, lit * (1 - 0.18 * Math.pow(dd, 4)));
+        }
+        if (moving) tone *= 0.94 + 0.06 * Math.sin(t / 900 + xx * 0.7 + y * 1.1);
+        dot(xx, y, g * 0.5 * Math.sqrt(tone), tone, col, alpha, Math.hypot(xx - mx, y - my) * 3);
+      }
     }
     return;
   }

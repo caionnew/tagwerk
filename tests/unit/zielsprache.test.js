@@ -163,12 +163,10 @@ test('Rundenende: Kopf je Niveau. Fortgeschritten Titel, Zuruf, Ergebnis zielspr
   assert.match(head('sv', 'grund', 10, 0), /^Tagwerk erledigt (Fehlerfrei!|Makellos!) Alle 10 auf Anhieb richtig\.$/);
 });
 
-test('Datum im Kopf: ab „Mittel“ in der Zielsprache, bei „Grundlagen“ deutsch; der Gruß immer', () => {
+test('Gruß im Kopf immer in der Zielsprache, auch bei „Grundlagen“', () => {
   const hello = niv => run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv}'; S.lang = 'sv'; S.view = 'home'; return viewHome().match(/<header class="hello">[\\s\\S]*?<\\/header>/)[0]; })()`);
-  const wd = run("WDAYS_FULL[new Date().getDay()]"), sv = run("DATE_WORDS.sv.d[new Date().getDay()]");
-  assert.match(hello('grund'), new RegExp(`<p class="hello-d">${wd}, `));
-  assert.match(hello('mittel'), new RegExp(`<p class="hello-d" lang="sv">.*${sv}`));
   assert.match(hello('grund'), /<p class="hello-g wordrow" lang="sv">/);
+  assert.match(hello('fort'), /<p class="hello-g wordrow" lang="sv">/);
 });
 
 test('jedes zielsprachige Wort der Aufgabe und des Rundenendes ist nachschlagbar', () => {

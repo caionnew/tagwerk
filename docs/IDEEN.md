@@ -40,6 +40,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
     6. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
    Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
 10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
+11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
 
 ### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 9 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88 und 24.124)
 
@@ -95,7 +96,7 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
 7. **Seltene Zustände mit etwas Haltung (C+).** Nur wo sie selten sind, sonst nutzt sich der Witz ab: „Alle Sätze sind eingeführt.“ mit Anerkennung und dem Weg zum Nachschub, die erste fehlerfreie Runde eines Themas, das erste Tagwerk in der zweiten Sprache.
 7a. **Himmel, nächste Schritte (umgesetzt in 24.169.0: Himmel über Stockholm und Madrid; Aufbau in ARCHITECTURE.md, Gestaltungssystem und Bewegung).**
    - **Aufleuchten am Rundenende (B−):** beim Abschluss des Tagwerks im Streifen oben kurz heller: Polarlicht flammt auf, die Sonne strahlt, Funken. Der Stempel trägt den Moment schon; nur, wenn es nicht doppelt wirkt.
-   - **Sterne in klaren Nächten ohne Polarlicht (C+):** ein paar Punkte, die schwach funkeln, in Stockholm von April bis August, in Madrid neben dem Mond. Vorsicht vor Kitsch.
+   - **Sterne:** in Madrid neben dem Mond umgesetzt in 24.171.0 (14 Punkte, leise funkelnd, nur dunkel). Offen: Stockholm in klaren Nächten ohne Polarlicht von April bis August (C+).
    - **Nebel im Hellen sichtbarer (C+):** weiße Schwaden auf hellem Grund verschwinden fast; eine Spur Blaugrau würde helfen.
    - **Nach echter Nutzung (B):** auf deinem Handy in Firefox prüfen, ob die Bewegung flüssig läuft und der Akku es merkt; sonst Wolken langsamer oder die Leinwand seltener zeichnen.
 8. **Bewusst nicht (D):** Sprüche nach jeder richtigen Antwort, Maskottchen, Konfettiregen, Schneefall über der Seite.

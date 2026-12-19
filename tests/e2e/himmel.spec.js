@@ -42,8 +42,8 @@ test('Spanisch: Sonne als Halbtonraster auf der Tageskarte, Text bleibt frei', a
   await page.goto(APP);
   const art = page.locator('.today.hero .sky-art.on');
   await expect(art).toHaveCount(1);
-  // Wo die Zeile „12 Aufgaben“ Schrift hat (Foto mit und ohne Text), liegt auf der Leinwand kein Punkt
-  const box = await page.locator('.today .num').evaluate(e => { const rg = document.createRange(); rg.selectNodeContents(e); const q = rg.getBoundingClientRect(); return { x:q.left, y:q.top, width:q.width, height:q.height }; });
+  // Wo die Zahlen der Karte Schrift haben (Foto mit und ohne Text), liegt auf der Leinwand kein Punkt
+  const box = await page.locator('.today .plan-kpis').evaluate(e => { const rg = document.createRange(); rg.selectNodeContents(e); const q = rg.getBoundingClientRect(); return { x:q.left, y:q.top, width:q.width, height:q.height }; });
   const shown = await page.screenshot({ clip:box });
   const tag = await page.addStyleTag({ content:'#app *{ color:transparent !important; }' });
   const hidden = await page.screenshot({ clip:box });
@@ -113,7 +113,8 @@ async function contrastBad(page){
       const row = new Uint8Array(w * h);
       for (let y = 0; y < h; y++) { let last = -1e9; for (let xx = 0; xx < w; xx++) { if (ink[y * w + xx]) last = xx; if (xx - last <= R) row[y * w + xx] = 1; } last = 1e9; for (let xx = w - 1; xx >= 0; xx--) { if (ink[y * w + xx]) last = xx; if (last - xx <= R) row[y * w + xx] = 1; } }
       for (let xx = 0; xx < w; xx++) { let last = -1e9; for (let y = 0; y < h; y++) { if (row[y * w + xx]) last = y; if (y - last <= R) near[y * w + xx] = 1; } last = 1e9; for (let y = h - 1; y >= 0; y--) { if (row[y * w + xx]) last = y; if (last - y <= R) near[y * w + xx] = 1; } }
-      const t = l.color.match(/[\d.]+/g).map(Number), lt = L(t[0], t[1], t[2]);
+      // Farben aus color-mix kommen als color(srgb 0–1 …), die übrigen als rgb(0–255 …)
+      const t = l.color.match(/[\d.]+/g).map(Number), u = /^color\(/.test(l.color) ? 255 : 1, lt = L(t[0] * u, t[1] * u, t[2] * u);
       let worst = 99;
       for (let i = 0; i < w * h; i++) if (near[i]) { const lb = L(b[i * 4], b[i * 4 + 1], b[i * 4 + 2]); worst = Math.min(worst, (Math.max(lt, lb) + 0.05) / (Math.min(lt, lb) + 0.05)); }
       return worst < l.need ? `„${l.text}“ ${worst.toFixed(2)}` : '';

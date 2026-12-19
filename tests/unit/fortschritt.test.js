@@ -276,7 +276,7 @@ test('Kurznamen der Generatoren auf Deutsch, in beiden Sprachen gleich', () => {
 
 test('Schwerpunkt der Woche: auf „Heute“ als Begriff erklärt; „Alle Begriffe“ führt zu einer Liste mit den Begriffen der App', () => {
   run(`DB = freshDB(); DB.st = {}; DB.focus = {}; S.lang = 'sv'; DB.settings.lang = 'sv';`);
-  assert.match(run('viewHome()'), /<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt der Woche<\/button>: <b class="nobr">/);
+  assert.match(run('viewHome()'), /<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt<\/button>: <b class="nobr">/);
   run(`S.pop = { type:'term', k:'schwerpunkt', lang:'sv' }`);
   const sheet = text(run('termSheetHtml(S.pop)'));
   assert.match(sheet, /so oft Schwerpunkt, wie wahrscheinlich es gerade dein schwächstes ist/);

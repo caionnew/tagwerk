@@ -1,11 +1,11 @@
 // Kleine Korrekturen: Wochenpunkt bleibt in der Reihe; Grundform bei „Fortgeschritten“ erst auf Tipp.
 const { test, expect, APP, seed, freshDB, richDB, dayStr } = require('./helpers');
-test('Wochenstreifen sitzt im Kopf von „Heute“, der Punkt für heute bleibt dort', async ({ page }) => {
+test('Wochenstreifen sitzt auf der Tageskarte (seit 24.171.0, vorher im Kopf), der Punkt für heute bleibt dort', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
-  const r = await page.evaluate(() => { const el = document.querySelector('.weekstrip .wk.now'); el.classList.add('fillnow'); return { pos:getComputedStyle(el).position, inHeader:!!el.closest('.hello') }; });
+  const r = await page.evaluate(() => { const el = document.querySelector('.weekstrip .wk.now'); el.classList.add('fillnow'); return { pos:getComputedStyle(el).position, inCard:!!el.closest('.today.hero .cwk') }; });
   expect(r.pos).not.toBe('fixed');
-  expect(r.inHeader).toBe(true);
+  expect(r.inCard).toBe(true);
 });
 test('Fortgeschritten: Grundform verdeckt, Tipp zeigt sie, Eingabe bleibt; Lesetext-Lücke mit Bedeutung und Anfangsbuchstabe', async ({ page }) => {
   const db = freshDB('es'); db.settings.niveau = 'fort'; db.used.texts = { 'es:campoamor':{ best:3, n:1, last:'2026-01-01' } };

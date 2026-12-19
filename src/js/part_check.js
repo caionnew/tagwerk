@@ -1231,6 +1231,9 @@ function next(){
 function finishRun(){
   const r = S.run;
   r.finished = true;
+  // Ergebnis des Tagwerks für die Leiste auf „Heute“ (seit 24.171.0): nur die ersten Versuche, nur für heute (DB.tagRes)
+  if (r.kind === 'daily') { const g = { ok:0, near:0, bad:0 }; r.queue.forEach(ex => { if (!ex.requeue && g[ex.got] != null) g[ex.got]++; });
+    DB.tagRes = Object.assign(DB.tagRes && DB.tagRes.d === today() ? DB.tagRes : { d:today() }, { [r.lang]:[g.ok, g.near, g.bad] }); }
   if (r.kind === 'daily') { r.post = postAfterDaily(r.lang); DB.done[today()] = true; DB.doneLang = DB.doneLang || {}; DB.doneLang[today()] = Object.assign({}, DB.doneLang[today()], { [r.lang]:true }); S.justDone = today(); S.dailyRun = null; DB.run = null; setTimeout(() => refill(r.lang), 500); }
   snapshot();
   // Etappen dieser Runde: was nach der Runde in „Dein Weg“ steht und vorher nicht (A2), dazu Themen-Etappen und die Sätze,

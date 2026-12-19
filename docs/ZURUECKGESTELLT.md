@@ -4,6 +4,16 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **„Heute“ neu, verworfene Entwürfe (zwei Runden am 19.12., dein Urteil; umgesetzt in 24.171.0: Kopf in einer Zeile ohne Datum, Woche oben rechts auf der Karte, drei Zahlen in den Farben der Leiste, Leiste sortiert in allen Zuständen, danach richtig/fast richtig/falsch mit Beschriftung, Angebote unter der Karte):**
+  - **Leiste allein, mit Legende (B):** Die Legende brauchte zwei Zeilen, bei 40 Aufgaben werden die Felder winzig. Die drei Zahlen über der Leiste sind ihre Legende.
+  - **Leiste in der echten Reihenfolge der Runde:** verrät vorher, was kommt, und sagt sonst nichts (dein Einwand). Die Leiste zeigt Anteile.
+  - **Plan als ein Satz (C+):** ruhig, aber Zahlen im Satz liest man schlechter als drei Zahlen.
+  - **Schwerpunkt als Karte statt der Themenliste (C+):** 350 px kürzer, nimmt aber zurück, was am 13.12. für „Heute“ entschieden wurde (wo sich Üben lohnt, im Vergleich).
+  - **Schwerpunkt nur als Marke in der Themenliste (B−):** verschwindet von „Heute“, wenn das Thema nicht unter den gezeigten ist (Spanisch am 19.12.: „Perfecto vs. Indefinido“ in „22 weitere Themen“).
+  - **Tagesblatt mit Datum auf der Karte (B):** Die Woche oben rechts auf der Karte ist geblieben; das Datum gehört nicht zum Tagwerk.
+  - **Kopf wie bisher ohne Woche (C+) und mit Datum und Sprachpille in Zeile 2 (B):** zwei Zeilen für wenig; die Sprachen stehen jetzt als SV und ES rechts neben dem Zahnrad.
+  - **Legende mit Kästchen für richtig und falsch, Erklärung per Antippen:** Die Farben kennt man aus der Runde; beschriftet wird das Nicht-Richtige („2 falsch“), weil Rot und Grün nicht für alle zu unterscheiden sind. Antippen nur zum Erklären wäre eine versteckte Legende.
+  - **Datum in der Zielsprache (seit 24.91.0):** mit dem Kopf weggefallen. Wochentage und Monate kamen so täglich vorbei; für dich unwichtig und an der Stelle fehl am Platz (dein Urteil).
 - **Visuelles Flair, verworfene Entwürfe (gezeigt am 19.12., dein Urteil):** Gewählt wurde der Himmel über Stockholm und Madrid (umgesetzt in 24.169.0).
   - **Korn und Glas (C):** Papierkorn über der Seite, Leiste aus Milchglas, helle Innenkante der Karte. Kein sichtbarer Unterschied zu heute.
   - **Wort des Tages (D):** ein Wort groß und blass im Hintergrund der Tageskarte. Gefällt nicht.

@@ -43,9 +43,10 @@ test('Genus: auch nach richtiger Antwort erst mit „Weiter“, wie überall', a
   await expect(page.locator('#fb')).toBeVisible();
   await expect(page.locator('[data-a=next]')).toBeVisible();
 });
-// Feiertag (24.90.0): langer Gruß mit Zeichen bleibt auf schmalem Gerät in einer Zeile neben der Woche. fitGreeting misst in der
-// Schrift des Geräts; geprüft auch mit DejaVu Serif, die breiter läuft als alles auf Handys (in 24.90.0 brach er in der CI so um).
-for (const wide of [false, true]) test(`Kopf am Heiligabend auf 360 px${wide ? ', breite Schrift' : ''}: „¡Feliz Nochebuena!“ mit Stern in einer Zeile neben der Woche`, async ({ page }) => {
+// Feiertag (24.90.0): langer Gruß mit Zeichen bleibt auf schmalem Gerät in einer Zeile, seit 24.171.0 neben Sprache und Zahnrad.
+// fitGreeting misst in der Schrift des Geräts; geprüft auch mit DejaVu Serif, die breiter läuft als alles auf Handys (in 24.90.0
+// brach er in der CI so um).
+for (const wide of [false, true]) test(`Kopf am Heiligabend auf 360 px${wide ? ', breite Schrift' : ''}: „¡Feliz Nochebuena!“ mit Stern in einer Zeile neben Sprache und Zahnrad`, async ({ page }) => {
   await page.setViewportSize({ width:360, height:780 });
   await page.clock.setFixedTime(new Date('2026-12-24T10:30:00'));
   const db = richDB('es'); db.settings.lang = 'es';
@@ -61,41 +62,40 @@ for (const wide of [false, true]) test(`Kopf am Heiligabend auf 360 px${wide ? '
   const m = await page.evaluate(() => {
     const g = document.querySelector('.hello-g'), rg = document.createRange(); rg.selectNodeContents(g);
     const t = rg.getBoundingClientRect();
-    return { h:t.height, fs:parseFloat(getComputedStyle(g).fontSize), right:t.right, strip:document.querySelector('.weekstrip').getBoundingClientRect().left };
+    return { h:t.height, fs:parseFloat(getComputedStyle(g).fontSize), right:t.right, tools:document.querySelector('.hello .tools').getBoundingClientRect().left };
   });
   expect(m.h).toBeLessThan(m.fs * 1.8);
-  expect(m.right).toBeLessThanOrEqual(m.strip);
-  // ¡ hängt vor der Kante (24.94.0): „F“ fluchtet mit dem Datum darunter, gemessen in der Schrift des Geräts
+  expect(m.right).toBeLessThanOrEqual(m.tools);
+  // ¡ hängt vor der Kante (24.94.0): „F“ steht an der linken Kante des Kopfs, gemessen in der Schrift des Geräts
   const al = await page.evaluate(() => {
-    const first = (el, i) => { const tn = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode:n => (n.textContent.trim() ? 1 : 3) }).nextNode(), r = document.createRange(); r.setStart(tn, i); r.setEnd(tn, i + 1); return r.getBoundingClientRect().left; };
     const g = document.querySelector('.hello-g [data-w]'), tn = [...g.childNodes].find(n => n.nodeType === 3), r = document.createRange(); r.setStart(tn, 0); r.setEnd(tn, 1);
-    return { letter:r.getBoundingClientRect().left, date:first(document.querySelector('.hello-d'), 0), mark:document.querySelector('.hello-g .hang').getBoundingClientRect().left };
+    return { letter:r.getBoundingClientRect().left, edge:document.querySelector('.hello').getBoundingClientRect().left, mark:document.querySelector('.hello-g .hang').getBoundingClientRect().left };
   });
-  expect(Math.abs(al.letter - al.date)).toBeLessThan(1);
-  expect(al.mark).toBeLessThan(al.date - 3);
+  expect(Math.abs(al.letter - al.edge)).toBeLessThan(1);
+  expect(al.mark).toBeLessThan(al.edge - 3);
   // Untergrenze von fitGreeting; mit DejaVu Serif in der CI knapp unter 14 px (auf Handys um 20 px)
   expect(m.fs).toBeGreaterThanOrEqual(wide ? 12 : 14);
 });
-// Auch im Spanischen: Bis 24.88 traf die Regel für den deutschen Satz (.de) die Felder mit spanischem Tagwerk (wk de), die Woche stand
-// dort 16 px über der Grundlinie des Grußes
-for (const lang of ['sv', 'es']) test(`Kopf von „Heute“ (${lang}): zwei Zeilen mit gemeinsamen Grundlinien, rechte Kante bündig, Serie führt zum Kalender`, async ({ page }) => {
+// Kopf in einer Zeile, Woche auf der Karte (24.171.0). Auch im Spanischen: Bis 24.88 traf die Regel für den deutschen Satz (.de)
+// die Felder mit spanischem Tagwerk (wk de), die Woche stand damals 16 px über der Grundlinie des Grußes
+for (const lang of ['sv', 'es']) test(`Kopf von „Heute“ (${lang}): Gruß und Werkzeuge in einer Zeile; Woche oben rechts auf der Karte, rechte Kante mit der Serie bündig, Serie führt zum Kalender`, async ({ page }) => {
   const db = richDB(lang); db.settings.lang = lang;
   await seed(page, db);
   await page.goto(APP);
   const m = await page.evaluate(() => {
-    const base = el => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(s); const y = s.getBoundingClientRect().top; s.remove(); return y; };
-    const g = document.querySelector('.hello-g'), d = document.querySelector('.hello-d'), c = document.querySelector('.wkc');
-    const sq = [...document.querySelectorAll('.weekstrip .wk i')], last = sq[sq.length - 1].getBoundingClientRect();
-    const rg = document.createRange(); rg.selectNodeContents(c);
-    return { greet:base(g), sqBottom:sq[0].getBoundingClientRect().bottom, sqSpread:Math.max(...sq.map(x => x.getBoundingClientRect().bottom)) - Math.min(...sq.map(x => x.getBoundingClientRect().bottom)), date:base(d), streak:base(c), fd:getComputedStyle(d).fontSize, fc:getComputedStyle(c).fontSize,
-      outlineRight:last.right + 3, textRight:rg.getBoundingClientRect().right, gearRight:document.querySelector('.topline .iconbtn svg').getBoundingClientRect().right };
+    const mid = el => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+    const g = document.querySelector('.hello-g'), c = document.querySelector('.today .wkc');
+    const sq = [...document.querySelectorAll('.today .weekstrip .wk i')], last = sq[sq.length - 1].getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(c); rg.selectNodeContents(g); const gt = rg.getBoundingClientRect(); rg.selectNodeContents(c);
+    return { greet:(gt.top + gt.bottom) / 2, tools:mid(document.querySelector('.hello .tools')), lines:document.querySelectorAll('.hello > *').length,
+      sqSpread:Math.max(...sq.map(x => x.getBoundingClientRect().bottom)) - Math.min(...sq.map(x => x.getBoundingClientRect().bottom)),
+      outlineRight:last.right + 3, textRight:rg.getBoundingClientRect().right, date:!!document.querySelector('.hello-d') };
   });
-  expect(Math.abs(m.sqBottom - m.greet)).toBeLessThan(1);
+  expect(m.lines).toBe(2);
+  expect(m.date).toBe(false);
+  expect(Math.abs(m.greet - m.tools)).toBeLessThan(4);
   expect(m.sqSpread).toBeLessThan(0.5);
-  expect(Math.abs(m.streak - m.date)).toBeLessThan(1);
-  expect(m.fc).toBe(m.fd);
   expect(Math.abs(m.outlineRight - m.textRight)).toBeLessThan(1.5);
-  expect(Math.abs(m.gearRight - m.textRight)).toBeLessThan(1.5);
   await expect(page.locator('.wkc')).toHaveAttribute('aria-hidden', 'true');
   await page.click('.wkc');
   await expect(page.locator('.ptabs')).toBeVisible();

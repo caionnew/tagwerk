@@ -8,8 +8,9 @@ test('Heute: Die Zeitschätzung folgt dem Tempo der letzten Übungstage', async 
   for (let k = 1; k <= 10; k++) { db.log[ds(k)] = { es:{ n:36, secs:330 } }; db.done[ds(k)] = true; }
   await seed(page, db);
   await page.goto(APP);
-  const n = Number((await page.locator('.today .num').first().textContent()).match(/(\d+) Aufgaben/)[1]);
-  await expect(page.locator('.today .num-s')).toHaveText(`etwa ${Math.max(1, Math.round(n * 330 / 36 * 1.1 / 60))} Min.`);
+  // Zahl der Aufgaben: die Felder der Leiste (seit 24.171.0 statt „26 Aufgaben“), die Schätzung oben links auf der Karte
+  const n = await page.locator('.today .tbar .seg').count();
+  await expect(page.locator('.today .ctop .eyebrow')).toHaveText(`Tagwerk · etwa ${Math.max(1, Math.round(n * 330 / 36 * 1.1 / 60))} Min.`);
 });
 
 test('Verbformen: ganzer Satz mit Ergänzung; vorgelesen wird der Lösungssatz, wie er dasteht', async ({ page }) => {

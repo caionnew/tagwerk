@@ -49,7 +49,7 @@ test('Genus: gefragt werden Grundwörter und Nomen aus geübten Sätzen; falsch 
   assert.ok(ws.includes('avtal'));
   assert.ok(!ws.some(w => other.some(e => e.w === w && !e.items.some(x => x.id === mineE.items[0].id))));
   // Mit eigenem Satz und Satz dazu
-  const d = run(`(() => { let d; for (let k = 0; k < 400 && (!d || d.word !== 'avtal'); k++) d = genGenus('sv'); return d; })()`);
+  const d = run(`(() => { let d; for (let k = 0; k < 400 && (!d || d.word !== 'avtal'); k++) d = genGenus('sv', 'art'); return d; })()`);
   assert.equal(d.answer, 'ett'); assert.equal(d.deLine, 'Vertrag, Abkommen');
   assert.ok(d.ex && d.ex.target.includes(d.ex.tok) && d.ex.de, JSON.stringify(d.ex));
   // Alle Grundwörter heute dreimal richtig: nicht fällig. Dann kommt nur, was fällig ist
@@ -69,7 +69,7 @@ test('Genus: Antwort merkt Treffer in Folge, Tag und Genus; Rückmeldung mit eig
   run(`DB = freshDB(); DB.st = {}; DB.genus = {}; S.lang = 'sv';`);
   const e = pool('sv').find(x => x.w === 'avtal');
   run(`DB.st[${JSON.stringify(e.items[0].id)}] = { s:5, d:5, ivl:5, last:addDays(today(), -2), due:today(), reps:2, ok:2, bad:0, alts:[] }`);
-  const answer = v => run(`(() => { let d; for (let k = 0; k < 400 && (!d || d.word !== 'avtal'); k++) d = genGenus('sv');
+  const answer = v => run(`(() => { let d; for (let k = 0; k < 400 && (!d || d.word !== 'avtal'); k++) d = genGenus('sv', 'art');
     S.run = { kind:'form', lang:'sv', gen:'genus_sv', queue:[{ type:'gen', gen:'genus_sv', data:d }, { type:'gen', gen:'genus_sv', data:d }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
     S.view = 'run'; S.run.cur = { input:'', state:'answer' }; choose('${v}'); const h = feedbackHtml(S.run, S.run.queue[0], S.run.cur); next(); return h; })()`);
   const h = answer('ett');
@@ -80,4 +80,50 @@ test('Genus: Antwort merkt Treffer in Folge, Tag und Genus; Rückmeldung mit eig
   answer('en');
   assert.deepEqual(run(`[DB.genus.sv.avtal.c, DB.genus.sv.avtal.last, DB.genus.sv.avtal.bad]`), [0, 0, 1]);
   assert.match(run(`S.ptab = 'sv'; viewProgress()`), /Genus-Fallen: ett avtal\./);
+});
+
+// 24.165.0 Genus überall: Das Genus steckt auch in Possessiv, ingen/inget, Ausruf, Demonstrativ, otro/otra, mucho/mucha
+test('Genus überall: wechselnder Träger, gespeichert je Wort mit dem Genus, el agua weiblich', () => {
+  run(`DB = freshDB(); DB.st = {}; DB.genus = {};`);
+  for (const lang of ['sv', 'es']) {
+    const ds = run(`Array.from({ length:600 }, () => genGenus('${lang}'))`), kinds = new Set(ds.map(d => d.carry || 'art'));
+    assert.deepEqual([...kinds].sort(), lang === 'sv' ? ['art', 'ingen', 'poss', 'vilken'] : ['art', 'dem', 'mucho', 'otro']);
+    // Der Artikel ist nur noch ein Träger unter mehreren, aber der häufigste
+    const art = ds.filter(d => !d.carry).length;
+    assert.ok(art > 150 && art < 300, `${lang}: ${art}`);
+    for (const d of ds.filter(x => x.carry)) {
+      assert.ok(d.options.includes(d.answer) && d.options.length === 2, JSON.stringify(d));
+      assert.ok(d.frame.includes('___') && d.full === d.frame.replace('___', d.answer).replace(/^\p{Ll}/u, m => /[.!?]$/.test(d.frame) ? m.toUpperCase() : m), d.full);
+      assert.equal(d.label, `${d.options[0]} oder ${d.options[1]}?`);
+      assert.ok(['en', 'ett', 'el', 'la'].includes(d.g), d.word);
+    }
+  }
+  const find = (lang, k, w) => run(`(() => { for (let i = 0; i < 4000; i++) { const d = genGenus('${lang}', '${k}'); if (d.word === '${w}') return d; } return null; })()`);
+  assert.equal(find('sv', 'poss', 'hus').full, 'mitt hus');
+  assert.equal(find('sv', 'ingen', 'bil').full, 'Det finns ingen bil här.');
+  assert.equal(find('sv', 'vilken', 'bord').full, 'Vilket fint bord!');
+  assert.equal(find('es', 'otro', 'problema').full, 'Es otro problema.');
+  assert.equal(find('es', 'dem', 'mano').full, 'esta mano');
+  // el agua: el nur direkt davor, sonst weiblich; gespeichert bleibt el (Genus-Fallen: el agua)
+  for (const k of ['dem', 'otro', 'mucho']) { const d = find('es', k, 'agua'); assert.match(d.answer, /^(esta|otra|mucha)$/); assert.equal(d.g, 'el'); assert.match(d.note, /weiblich/); }
+  // Träger, die zum Wort nicht passen, kommen nicht: mucho nur bei Stoffnamen, ingen nicht bei dag, Ausruf nur bei Grundwörtern
+  assert.equal(find('es', 'mucho', 'mesa').carry, undefined, 'Artikel statt mucho');
+  assert.ok(!run(`Array.from({ length:3000 }, () => genGenus('sv')).some(d => d.carry === 'ingen' && d.word === 'dag')`));
+  // Antwort: richtig ist die Form, gespeichert das Genus
+  const d = find('sv', 'poss', 'hus');
+  run(`(() => { S.run = { kind:'form', lang:'sv', gen:'genus_sv', queue:[{ type:'gen', gen:'genus_sv', data:${JSON.stringify(d)} }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
+    S.view = 'run'; S.run.cur = { input:'', state:'answer' }; choose('mitt'); next(); })()`);
+  assert.equal(run('DB.genus.sv.hus.g'), 'ett'); assert.equal(run('DB.genus.sv.hus.last'), 1);
+  // Ansicht: Rahmen mit Lücke, Formen als Knöpfe, lange Formen kleiner; Rückmeldung mit der Form fett
+  const v = run(`(() => { const d = ${JSON.stringify(find('sv', 'vilken', 'bord'))}; S.run = { kind:'form', lang:'sv', gen:'genus_sv', queue:[{ type:'gen', gen:'genus_sv', data:d }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
+    S.run.cur = { input:'', state:'answer' }; const a = viewRun(); choose('Vilket fint'); return [a, feedbackHtml(S.run, S.run.queue[0], S.run.cur)]; })()`);
+  assert.match(v[0], /<p class="genus-w genus-f" lang="sv"><span class="genus-gap">___<\/span> bord!<\/p>/);
+  assert.match(v[0], /class="genus-o long" data-a="genuspick" data-v="Vilket fint"/);
+  assert.match(v[1], /<b>Vilket fint<\/b> bord!/);
+});
+
+test('Genus, Schwedisch: Hinweis bei zusammengesetzten Nomen, nicht bei Vorsilben und -dom', () => {
+  assert.match(run(`genusCompound('sjukhus', 'ett')`), /ett hus → ett sjukhus/);
+  assert.match(run(`genusCompound('årsmöte', 'ett')`), /ett möte → ett årsmöte/);
+  for (const [w, g] of [['person', 'en'], ['försvar', 'ett'], ['barndom', 'en'], ['frukost', 'en']]) assert.equal(run(`genusCompound('${w}', '${g}')`), '', w);
 });

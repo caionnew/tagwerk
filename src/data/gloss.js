@@ -4876,6 +4876,10 @@ york||York; New York
 östergötland||Östergötland (Landschaft in Ostschweden)
 fången||gefangen; hålla någon fången = jemanden gefangen halten
 fångna|fången|gefangen (Mehrzahl); hållas fångna = gefangen gehalten werden
+eriks|erik|Eriks (Genitiv)
+täcke||Bettdecke (ett-Wort)
+prova||probieren, anprobieren
+provat|prova|probiert, anprobiert (Supinum)
 `,
 es: `accidente||Unfall
 afecta|afectar|betrifft (Präsens)

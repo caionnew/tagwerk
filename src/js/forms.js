@@ -327,11 +327,42 @@ function svFront(){
   return transData(`${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`, vp[6] + ' ', svIdag(`${vp[6]} ${vp[0]} ${s[0]} ${adv}${rest}.`), `Das Verb bleibt an zweiter Stelle, das Subjekt rückt dahinter: ${vp[6]} ${vp[0]} ${s[0]}.`, 'inversion', '',
     [tPart('Wortstellung', 'inversion', `${vp[0]} ${s[0]} ${adv}`)]);
 }
-function svYesterday(){
-  const v = pick(VERBS_SV), s = pick(SUBJ_SV);
-  const ans = `Igår ${v[1]} ${s[1]} ${v[4]}.`;
-  return transData(`${capFirst(s[1])} ${SV_PRES[v[0]]} ${v[4]}.`, 'Igår ', [ans, ans.replace('Igår', 'I går')], `Zwei Dinge ändern sich: Präteritum (${v[1]}) und Inversion, weil „igår“ vorn steht.`, 'tempus', '',
-    [tPart('Zeitform', 'tempus', v[1]), tPart('Wortstellung', 'inversion', `${v[1]} ${s[1]}`)]);
+// Zeitangabe vorn (seit 24.165.0 mehrere): „igår“ und „förra veckan“ verlangen Präteritum und Inversion, „i morgon“ und „varje dag“
+// nur die Inversion. Bis dahin stand immer „Igår“ da, und der Anfang sagte, was zu tun war. Mit „i morgon“ gelten Präsens, ska
+// und kommer att. „Varje dag“ nur mit Verben, die als Gewohnheit passen (nicht: varje dag köper hon en ny mobil).
+const SV_WHEN = [['Igår', 'past', 35, ['I går']], ['Förra veckan', 'past', 15, []], ['I morgon', 'fut', 28, ['Imorgon']], ['Varje dag', 'now', 22, []]];
+const SV_HABIT = new Set(['äta', 'dricka', 'skriva', 'gå', 'komma', 'göra', 'ta', 'träffa', 'springa', 'simma', 'glömma', 'sjunga', 'sova', 'åka']);
+function svWhen(){
+  const s = pick(SUBJ_SV), [lead, kind, , also] = transPick(SV_WHEN.map(w => [() => w, w[2]]));
+  const v = pick(VERBS_SV.filter(x => kind !== 'now' || SV_HABIT.has(x[0]))), pres = SV_PRES[v[0]], src = `${capFirst(s[1])} ${pres} ${v[4]}.`;
+  const leads = [lead].concat(also), mk = body => leads.map(l => `${l} ${body}.`);
+  if (kind === 'past') {
+    return transData(src, lead + ' ', mk(`${v[1]} ${s[1]} ${v[4]}`), `Zwei Dinge ändern sich: Präteritum (${v[1]}) und Inversion, weil „${lead.toLowerCase()}“ vorn steht.`, 'tempus', '',
+      [tPart('Zeitform', 'tempus', v[1]), tPart('Wortstellung', 'inversion', `${v[1]} ${s[1]}`)]);
+  }
+  if (kind === 'fut') {
+    const answers = mk(`${pres} ${s[1]} ${v[4]}`).concat(mk(`ska ${s[1]} ${v[0]} ${v[4]}`), mk(`kommer ${s[1]} att ${v[0]} ${v[4]}`));
+    return transData(src, lead + ' ', answers, `Mit „i morgon“ geht wie im Deutschen das Präsens (${pres}); ska ${v[0]} und kommer att ${v[0]} auch. Es bleibt die Inversion: ${pres} ${s[1]}.`, 'inversion', '',
+      [tPart('Wortstellung', 'inversion', [`${pres} ${s[1]}`, `ska ${s[1]}`, `kommer ${s[1]}`])]);
+  }
+  return transData(src, lead + ' ', mk(`${pres} ${s[1]} ${v[4]}`), `Eine Gewohnheit: Das Präsens bleibt (${pres}), nur das Verb rückt vor das Subjekt.`, 'inversion', '',
+    [tPart('Wortstellung', 'inversion', `${pres} ${s[1]}`)]);
+}
+// Begründung: „eftersom“ und „därför att“ leiten einen Nebensatz ein (inte vor das Verb), „för“ (denn) verbindet zwei Hauptsätze, die
+// Wortstellung bleibt (seit 24.165.0). Derselbe Sinn, verschiedene Stellung: Der Anfang allein sagt nicht mehr, was sich ändert.
+const SV_CAUSE = [['Jag frågar, eftersom', 1], ['Jag frågar, för', 0], ['Jag frågar, därför att', 1], ['Jag vet det, eftersom', 1], ['Jag vet det, för', 0]];
+function svCause(){
+  const vp = pick(VP_SV), adv = pick(vp[2]), s = pick(SUBJ_INTE), rest = restOf(vp[1]), [lead, sub] = pick(SV_CAUSE);
+  const conj = lead.split(', ')[1];
+  if (sub) {
+    const note = conj === 'därför att' ? `„därför att“ (weil) leitet einen Nebensatz ein, anders als „därför“ (deshalb) allein: „${adv}“ vor das Verb, … ${s[0]} ${adv} ${vp[0]}.`
+      : `„eftersom“ leitet einen Nebensatz ein: „${adv}“ rückt vor das Verb, … ${s[0]} ${adv} ${vp[0]}. Nach „för“ bliebe die Wortstellung.`;
+    return transData(`${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`, lead + ' ', svIdag(`${lead} ${s[0]} ${adv} ${vp[0]}${rest}.`), note, 'bisats', '',
+      [tPart('Wortstellung', 'bisats', `${adv} ${vp[0]}`)]);
+  }
+  return transData(`${capFirst(s[0])} ${vp[0]} ${adv}${rest}.`, lead + ' ', svIdag(`${lead} ${s[0]} ${vp[0]} ${adv}${rest}.`),
+    `„för“ (denn) verbindet zwei Hauptsätze: Die Wortstellung bleibt, „${adv}“ steht nach dem Verb. Anders nach „eftersom“: … ${s[0]} ${adv} ${vp[0]}.`, 'bisats', '',
+    [tPart('Wortstellung', 'bisats', `${vp[0]} ${adv}`)]);
 }
 // Wiedergegebene Rede: aus „jag“ wird „hon“ oder „han“ (aus „du“ wird „jag“), im att-Satz Nebensatzstellung, nach sa oder
 // berättade meist Präteritum. Nach säger und skriver bleibt die Zeitform: Der Rahmen sieht gleich aus, verlangt aber weniger.
@@ -368,34 +399,45 @@ function svAsked(){
 }
 // Antwort mit Pronomen: den, det oder dem nach Genus und Zahl. Verneint mit einfachem Verb rückt das Pronomen meist vor „inte“
 // (jag läser den inte), mit har nicht (jag har inte läst den). „jag läser inte den“ geht auch, betont.
+// Seit 24.165.0 nach einem Genitiv (Lisas cykel): Bis dahin stand das Nomen in bestimmter Form da (nyckeln, huset), und die Endung
+// sagte das Pronomen (-et det, -na dem, sonst den: in 94 % der Aufgaben). Nach dem Genitiv steht die Grundform, das Genus muss man
+// wissen. Ett-Wörter nur mit eigener Mehrzahl (äpple, äpplen), sonst ginge auch dem (Eriks brev: einer oder mehrere). Dazu Fallen
+// aus dem Deutschen: das Buch, das Fahrrad (en), der Apfel, der Schirm (ett). Keine Personen in der Einzahl (honom, henne).
 const SV_IT = { en:'den', ett:'det', pl:'dem' };
-const SV_ASKNOUN = [['sett', 'nyckeln', 'en', 1], ['läst', 'boken', 'en', 1], ['läst', 'brevet', 'ett', 1], ['sett', 'nycklarna', 'pl', 1], ['hittat', 'glasögonen', 'pl', 1],
-  ['köpt', 'biljetterna', 'pl', 1], ['fått', 'paketet', 'ett', 1], ['hört', 'nyheten', 'en', 1], ['sett', 'filmen', 'en', 1], ['läst', 'mejlet', 'ett', 1],
-  ['gillar', 'filmen', 'en', 0], ['känner', 'grannarna', 'pl', 0], ['förstår', 'frågan', 'en', 0], ['behöver', 'bilen', 'en', 0], ['tar', 'tåget', 'ett', 0],
-  ['vet', 'svaret', 'ett', 0], ['har', 'nycklarna', 'pl', 0], ['ser', 'huset', 'ett', 0]];
+const SV_ASKNOUN = [['sett', 'Lisas cykel', 'en', 1], ['lånat', 'Eriks bok', 'en', 1], ['hittat', 'Saras paraply', 'ett', 1], ['sett', 'Johans nya dator', 'en', 1],
+  ['ätit', 'Lisas äpple', 'ett', 1], ['sett', 'Saras foto', 'ett', 1], ['hittat', 'Johans plånbok', 'en', 1], ['hittat', 'Eriks nycklar', 'pl', 1],
+  ['sett', 'Saras glasögon', 'pl', 1], ['provat', 'Lisas äppelkaka', 'en', 1], ['sparat', 'Johans kvitto', 'ett', 1], ['sett', 'Lisas nya klänning', 'en', 1],
+  ['gillar', 'Johans nya lägenhet', 'en', 0], ['behöver', 'Lisas cykel', 'en', 0], ['tar', 'Eriks paraply', 'ett', 0], ['känner', 'Saras grannar', 'pl', 0],
+  ['minns', 'Lisas födelsedag', 'en', 0], ['förstår', 'Eriks fråga', 'en', 0], ['har', 'Eriks nycklar', 'pl', 0], ['gillar', 'Saras nya frisyr', 'en', 0],
+  ['förstår', 'Johans schema', 'ett', 0]];
 function svIt(){
-  const [v, n, g, perf] = pick(SV_ASKNOUN), it = SV_IT[g], no = Math.random() < 0.55;
+  const [v, phrase, g, perf] = pick(SV_ASKNOUN), n = phrase.split(' ').pop(), it = SV_IT[g], no = Math.random() < 0.55;
   const answers = perf ? [no ? `Nej, jag har inte ${v} ${it}.` : `Ja, jag har ${v} ${it}.`] : no ? [`Nej, jag ${v} ${it} inte.`, `Nej, jag ${v} inte ${it}.`] : [`Ja, jag ${v} ${it}.`];
   const note = `${g === 'pl' ? `${n} ist Mehrzahl: dem` : `${n} ist ein ${g}-Wort: ${it}`}.`
     + (!no ? '' : perf ? ` Mit har steht das Pronomen hinter dem Partizip: har inte ${v} ${it}.` : ` Mit einfachem Verb rückt das Pronomen meist vor „inte“: jag ${v} ${it} inte.`);
-  return transData(perf ? `Har du ${v} ${n}?` : `${capFirst(v)} du ${n}?`, no ? 'Nej, jag ' : 'Ja, jag ', answers, note, no ? 'inversion' : g === 'pl' ? '' : 'genus', 'Mit Pronomen statt Nomen',
+  return transData(perf ? `Har du ${v} ${phrase}?` : `${capFirst(v)} du ${phrase}?`, no ? 'Nej, jag ' : 'Ja, jag ', answers, note, no ? 'inversion' : g === 'pl' ? '' : 'genus', 'Mit Pronomen statt Nomen',
     // Die Stellung von inte prüft jedes der drei Pronomen: Ein falsches Genus (den statt det) ist kein Stellungsfehler
     [tPart('Pronomen', g === 'pl' ? '' : 'genus', it)].concat(no ? [tPart('Verneinung', 'inversion', perf ? `har inte ${v}` : ['den', 'det', 'dem'].flatMap(p => [`${v} ${p} inte`, `${v} inte ${p}`]))] : []));
 }
 // Anderes Nomen: Begleiter und Adjektive richten sich nach Genus und Zahl (en, ett, Mehrzahl). Hat das neue Nomen dasselbe Genus,
 // bleibt alles; gamla und nya nach min oder vår haben nur eine Form. Das Nomen wird nie nach seinem Genus gewählt.
-const SV_AGREE_W = { 'den här':['den här', 'det här', 'de här'], min:['min', 'mitt', 'mina'], vår:['vår', 'vårt', 'våra'], ny:['ny', 'nytt', 'nya'], dyr:['dyr', 'dyrt', 'dyra'],
-  fin:['fin', 'fint', 'fina'], öppen:['öppen', 'öppet', 'öppna'], stängd:['stängd', 'stängt', 'stängda'] };
+// Seit 24.165.0 steht das neue Nomen in der Grundform (nach min, vår, hans, Lisas oder einem Adjektiv): Vorher kam es in 70 % der
+// Aufgaben in bestimmter Form (huset, affären), und die Endung sagte das Genus. Ein ett-Wort ohne eigene Mehrzahl (kök, rum,
+// bibliotek) kann auch Mehrzahl sein: Dann gilt die Mehrzahl auch (Våra nya kök är fina).
+const SV_AGREE_W = { min:['min', 'mitt', 'mina'], vår:['vår', 'vårt', 'våra'], ny:['ny', 'nytt', 'nya'], dyr:['dyr', 'dyrt', 'dyra'],
+  fin:['fin', 'fint', 'fina'], öppen:['öppen', 'öppet', 'öppna'], stängd:['stängd', 'stängt', 'stängda'], stor:['stor', 'stort', 'stora'] };
 const SV_G = { en:0, ett:1, pl:2 };
 const SV_AGREE = [
-  ['{den här} {N} är {min}.', 'bilen:en huset:ett skorna:pl väskan:en kortet:ett jackan:en glasögonen:pl'],
-  ['{N} är {ny} men ganska {dyr}.', 'bilen:en huset:ett skorna:pl jackan:en köket:ett mobilen:en'],
+  ['{min} {N} är {ny} men ganska {dyr}.', 'jacka:en paraply:ett skor:pl väska:en täcke:ett mobil:en cykel:en'],
+  ['Eriks {N} är {fin} men lite för {stor}.', 'lägenhet:en kök:ett skor:pl jacka:en rum:ett tröja:en'],
   ['Var är {min} gamla {N}?', 'jacka:en paraply:ett skor:pl mössa:en väska:en cykel:en'],
   ['{vår} nya {N} är {fin}.', 'lägenhet:en kök:ett hus:ett soffa:en grannar:pl'],
-  ['{N} är {öppen} till nio i kväll.', 'affären:en kaféet:ett butikerna:pl biblioteket:ett restaurangen:en museet:ett'],
-  ['{N} var {stängd} hela dagen.', 'affären:en kaféet:ett butikerna:pl biblioteket:ett restaurangen:en museet:ett']
+  ['{vår} {N} är {öppen} till nio i kväll.', 'affär:en kafé:ett butiker:pl bibliotek:ett restaurang:en museum:ett'],
+  ['Hans {N} var {stängd} hela dagen.', 'affär:en kafé:ett butiker:pl bibliotek:ett restaurang:en museum:ett']
 ];
-const SV_AGREE_ADJ = new Set(['ny', 'dyr', 'fin', 'öppen', 'stängd']);
+// ett-Wörter, deren Mehrzahl gleich lautet
+const SV_ZERO_PL = new Set(['kök', 'rum', 'hus', 'bibliotek']);
+const SV_AGREE_ADJ = new Set(['ny', 'dyr', 'fin', 'öppen', 'stängd', 'stor']);
 function svAgreeRender(tpl, n, g){
   const words = [], keys = [];
   const text = tpl.replace(/\{([^}]+)\}/g, (m, w) => { if (w === 'N') return n; const f = SV_AGREE_W[w][SV_G[g]]; words.push(f); keys.push(w); return f; });
@@ -406,8 +448,9 @@ function svAgreeTask(i, from, to){
   const what = G[to] === 'pl' ? `${to} ist Mehrzahl` : `${to} ist ein ${G[to]}-Wort`;
   const fixed = /gamla|nya/.exec(tpl), poss = B.keys[0];
   const note = (G[to] === G[from] ? `${what} wie ${from}: Es bleibt alles, wie es ist.` : `${what}: ${B.words.join(', ')}.`) + (fixed ? ` Nach ${SV_AGREE_W[poss].join(', ')} heißt es immer ${fixed[0]}.` : '');
-  return { kind:'trans', src:A.text, start:'', answers:[B.text], full:B.text, swap:[from, to], note, trap:'species', label:'Tausch das Nomen aus und pass den Satz an',
-    parts:B.words.map((w, k) => tPart(`„${w}“`, SV_AGREE_ADJ.has(B.keys[k]) ? 'species' : 'genus', w)), rep:'svagree' + i };
+  const P = SV_ZERO_PL.has(to) && G[to] === 'ett' ? svAgreeRender(tpl, to, 'pl') : null;
+  return { kind:'trans', src:A.text, start:'', answers:[B.text].concat(P ? [P.text] : []), full:B.text, swap:[from, to], note, trap:'species', label:'Tausch das Nomen aus und pass den Satz an',
+    parts:B.words.map((w, k) => tPart(`„${w}“`, SV_AGREE_ADJ.has(B.keys[k]) ? 'species' : 'genus', P ? [w, P.words[k]] : w)), rep:'svagree' + i };
 }
 function svAgree(){
   const i = Math.floor(Math.random() * SV_AGREE.length), ns = SV_AGREE[i][1].split(' ').map(x => x.split(':')[0]);
@@ -415,8 +458,9 @@ function svAgree(){
   return svAgreeTask(i, from, pick(ns.filter(w => w !== from)));
 }
 const svIdag = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x]);
-// Anteile: die alten drei Arten zusammen ein gutes Drittel, die neuen je etwa ein Sechstel
-const TRANS_SV = [[svBisats, 12], [svFront, 10], [svYesterday, 12], [svTold, 18], [svAsked, 16], [svIt, 16], [svAgree, 16]];
+// Anteile: Satzanfänge (Nebensatz, Begründung, vorangestellt, Zeitangabe) zusammen gut ein Drittel, die übrigen je etwa ein Sechstel;
+// nur die Wortstellung ändert sich in gut einem Viertel der Aufgaben (Test: unter 30 %)
+const TRANS_SV = [[svBisats, 6], [svCause, 8], [svFront, 6], [svWhen, 13], [svTold, 17], [svAsked, 15], [svIt, 16], [svAgree, 15]];
 const transPick = list => { let r = Math.random() * list.reduce((a, x) => a + x[1], 0); for (const [f, w] of list) { r -= w; if (r <= 0) return f(); } return list[0][0](); };
 const genTransSv = () => transPick(TRANS_SV);
 // Umbauen mit einer Anpassung aus dem Thema t (Schwerpunkt der Woche), sonst null
@@ -430,24 +474,35 @@ function transFor(list, t){
 const ES_VP = [['venir', 'mañana'], ['llegar', 'a tiempo'], ['estudiar', 'más'], ['tener', 'paciencia'], ['hacer', 'los deberes'], ['estar', 'en casa'], ['decir', 'la verdad'], ['salir', 'temprano'], ['llamar', 'a los abuelos'], ['volver', 'pronto'],
   ['escribir', 'más a menudo'], ['comer', 'mejor'], ['trabajar', 'menos'], ['aprender', 'a nadar'], ['viajar', 'en verano'], ['ayudar', 'en casa']];
 const ES_SUBJ = [['', 1], ['Ana', 2], ['', 3], ['Los niños', 4]];
-const ES_MOOD = [['Quiero que', 1], ['Es importante que', 1], ['Ojalá', 1], ['Espero que', 1], ['No creo que', 1], ['Dudo que', 1], ['Creo que', 0], ['Sé que', 0], ['Es verdad que', 0], ['Me parece que', 0]];
+// Seit 24.165.0 dazu Paare, die gleich aussehen und Verschiedenes verlangen: para que und porque, cuando mit Kommendem und mit
+// Gewohnheit, es cierto que und no es cierto que. third: nur mit Ana oder los niños (te aviso cuando vengas wäre schief),
+// habit: nicht mit „mañana“ (siempre … cuando viene mañana).
+const ES_MOOD = [['Quiero que', 1], ['Es importante que', 1], ['Ojalá', 1], ['Espero que', 1], ['No creo que', 1], ['Dudo que', 1], ['Creo que', 0], ['Sé que', 0], ['Es verdad que', 0], ['Me parece que', 0],
+  ['Te lo digo para que', 1], ['Te lo digo porque', 0], ['Te aviso cuando', 1, 'third'], ['Siempre me alegro cuando', 0, 'habit'], ['Es cierto que', 0], ['No es cierto que', 1]];
 const ES_MOOD_WHY = {
   'Creo que':'Nach „creo que“ (Überzeugung) steht der Indikativ; erst „no creo que“ verlangt den Subjuntivo',
   'Sé que':'Nach „sé que“ (Wissen, eine Tatsache) steht der Indikativ',
   'Es verdad que':'Nach „es verdad que“ (eine Tatsache) steht der Indikativ; erst „no es verdad que“ verlangt den Subjuntivo',
-  'Me parece que':'Nach „me parece que“ (eine Meinung) steht der Indikativ; verneint, „no me parece que“, der Subjuntivo'
+  'Me parece que':'Nach „me parece que“ (eine Meinung) steht der Indikativ; verneint, „no me parece que“, der Subjuntivo',
+  'Te lo digo porque':'Nach „porque“ (weil, ein Grund) steht der Indikativ; „para que“ (damit) verlangt den Subjuntivo',
+  'Siempre me alegro cuando':'„cuando“ mit etwas, das immer wieder so ist: Indikativ. Bei etwas, das erst kommt („te aviso cuando …“), stünde der Subjuntivo',
+  'Es cierto que':'Nach „es cierto que“ (eine Tatsache) steht der Indikativ; erst „no es cierto que“ verlangt den Subjuntivo',
+  'Te lo digo para que':'Nach „para que“ (damit, ein Zweck) folgt der Subjuntivo; „porque“ (weil) hätte den Indikativ',
+  'Te aviso cuando':'„cuando“ mit etwas, das erst noch kommt, verlangt den Subjuntivo; bei etwas, das immer wieder so ist („siempre … cuando“), stünde der Indikativ',
+  'No es cierto que':'Eine verneinte Tatsache (no es cierto que) verlangt den Subjuntivo; „es cierto que“ hätte den Indikativ'
 };
 // Das Subjektpronomen darf im Spanischen dastehen (betont): „Quiero que tú vengas“, „Ayer yo trabajé“ sind auch richtig
 const ES_PRON = ['yo', 'tú', '', 'nosotros'];
 const withPron = (list, lead, p) => (ES_PRON[p] ? list.concat(list.map(a => a.replace(lead + ' ', `${lead} ${ES_PRON[p]} `))) : list);
 function esMood(){
-  const [inf, comp] = pick(ES_VP), [subj, p] = pick(ES_SUBJ), [trig, subjMood] = pick(ES_MOOD);
+  const [trig, subjMood, lim] = pick(ES_MOOD), [inf, comp] = pick(ES_VP.filter(v => lim !== 'habit' || v[1] !== 'mañana'));
+  const [subj, p] = pick(ES_SUBJ.filter(x => lim !== 'third' || x[1] === 2 || x[1] === 4));
   const pres = conjugate(inf, 'pres', p), subjF = conjugate(inf, 'subj', p), form = subjMood ? subjF : pres;
   const src = `${subj ? subj + ' ' : ''}${subj ? pres : capFirst(pres)} ${comp}.`;
   const ans = `${trig} ${subj ? subj.toLowerCase() === 'los niños' ? 'los niños ' : subj + ' ' : ''}${form} ${comp}.`;
   const answers = withPron([ans], trig, subj ? 2 : p);
   if (trig === 'Ojalá') answers.slice().forEach(a => answers.push(a.replace('Ojalá ', 'Ojalá que ')));
-  const note = subjMood ? `Nach „${trig.toLowerCase()}“ folgt der Subjuntivo: ${subjF}.` : `${ES_MOOD_WHY[trig]}: ${pres}.`;
+  const note = subjMood ? `${ES_MOOD_WHY[trig] || `Nach „${trig.toLowerCase()}“ folgt der Subjuntivo`}: ${subjF}.` : `${ES_MOOD_WHY[trig]}: ${pres}.`;
   return transData(src, trig + ' ', answers, note, 'subjuntivo', '', [tPart('Modus', 'subjuntivo', form)]);
 }
 // Zustände gehen mit „ayer“ auch im Imperfecto: „Ayer Ana estaba en casa“ ist richtig, wenn es den Rahmen beschreibt (Screenshot vom
@@ -463,13 +518,16 @@ function esWhen(){
   const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '', r = Math.random();
   const src = `Hoy ${who}${conjugate(inf, 'pres', p)} ${comp}.`;
   if ((r < 0.4 || !ES_HABIT.has(inf) && r < 0.75) && inf !== 'tener') {
-    const f = conjugate(inf, 'indef', p), ans = `Ayer ${who}${f} ${comp}.`;
-    const note = inf === 'estar' ? `Ayer, todo el día: ein abgeschlossener Zeitraum, darum Indefinido: ${f}. „${conjugate(inf, 'imp', p)}“ beschriebe nur, wie es war, während etwas anderes geschah.` : `Mit „ayer“ steht Indefinido: ${f}.`;
-    return transData(src, 'Ayer ', withPron([ans], 'Ayer', p), note, 'pasado', '', [tPart('Zeitform', 'pasado', f)]);
+    // Seit 24.165.0 auch „el lunes pasado“: derselbe Fall, anderer Anfang
+    const lead = Math.random() < 0.3 ? 'El lunes pasado' : 'Ayer', f = conjugate(inf, 'indef', p), ans = `${lead} ${who}${f} ${comp}.`;
+    const note = inf === 'estar' ? `${lead}, todo el día: ein abgeschlossener Zeitraum, darum Indefinido: ${f}. „${conjugate(inf, 'imp', p)}“ beschriebe nur, wie es war, während etwas anderes geschah.` : `Mit „${lead.toLowerCase()}“ steht Indefinido: ${f}.`;
+    return transData(src, lead + ' ', withPron([ans], lead, p), note, 'pasado', '', [tPart('Zeitform', 'pasado', f)]);
   }
   if (r < 0.75) {
-    const lead = p === 2 ? 'De niña' : p === 3 ? 'De niños' : pick(['De niño', 'De niña']), f = conjugate(inf, 'imp', p);
-    return transData(src, lead + ' ', withPron([`${lead} ${who}${f} ${comp}.`], lead, p), `Was früher regelmäßig so war (${lead.toLowerCase()} = als Kind): Imperfecto, ${f}. Ein einzelnes Ereignis (ayer) stünde im Indefinido.`,
+    // Seit 24.165.0 auch „antes“ (früher), für jede Person
+    const lead = Math.random() < 0.35 ? 'Antes' : p === 2 ? 'De niña' : p === 3 ? 'De niños' : pick(['De niño', 'De niña']), f = conjugate(inf, 'imp', p);
+    const what = lead === 'Antes' ? 'antes = früher' : `${lead.toLowerCase()} = als Kind`;
+    return transData(src, lead + ' ', withPron([`${lead} ${who}${f} ${comp}.`], lead, p), `Was früher regelmäßig so war (${what}): Imperfecto, ${f}. Ein einzelnes Ereignis (ayer) stünde im Indefinido.`,
       'pasado', '', [tPart('Zeitform', 'pasado', f)]);
   }
   const pres = conjugate(inf, 'pres', p), fut = conjugate(inf, 'fut', p), ira = `${IR_ES[p]} a ${inf}`;
@@ -478,10 +536,12 @@ function esWhen(){
 }
 function esToday(){
   const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '';
-  const perf = `Hoy ${who}${HABER[p]} ${participle(inf)} ${comp}.`;
-  return transData(`Ayer ${who}${conjugate(inf, 'indef', p)} ${comp}.`, 'Hoy ', withPron([perf, `Hoy ${who}${conjugate(inf, 'indef', p)} ${comp}.`], 'Hoy', p),
-    `Mit „hoy“ nimmt man in Spanien das Perfecto (${HABER[p]} ${participle(inf)}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Dieselbe Handlung, nur heute schon passiert (nicht: passiert gerade).',
-    [tPart('Zeitform', 'perfecto', [`${HABER[p]} ${participle(inf)}`, conjugate(inf, 'indef', p)])]);
+  const pf = `${HABER[p]} ${participle(inf)}`, ind = conjugate(inf, 'indef', p), perf = `Hoy ${who}${pf} ${comp}.`;
+  // Seit 24.165.0 „wie in Spanien“ wie bei den Sätzen: Vorher galt das Indefinido auch, und wer nur „ayer“ durch „hoy“ ersetzte und
+  // das Verb abschrieb, hatte immer recht. Das Indefinido ist jetzt „Andere Norm“ (fast richtig, zählt beim Thema als Fehler).
+  return Object.assign(transData(`Ayer ${who}${ind} ${comp}.`, 'Hoy ', withPron([perf], 'Hoy', p),
+    `Mit „hoy“ nimmt man in Spanien das Perfecto (${pf}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Dieselbe Handlung, nur heute schon passiert (nicht: passiert gerade).',
+    [tPart('Zeitform', 'perfecto', pf)]), { norm:'es', other:withPron([`Hoy ${who}${ind} ${comp}.`], 'Hoy', p), nf:{ want:pf, mine:ind } });
 }
 // Wiedergegebene Rede: Aussage (1. → 3. Person; nach dijo que Imperfecto) oder Bitte (pedir que + Subjuntivo, nach pidió que -ra/-se)
 const ES_WHO = [['Ana', 'a', 0], ['Luis', 'o', 0], ['Mis padres', 'os', 1]];
@@ -515,9 +575,17 @@ function esTold(){
 // Antwort mit Objektpronomen: Genus und Zahl (lo, la, los, las), vor dem konjugierten Verb oder an den Infinitiv gehängt,
 // le vor lo/la wird se. Bei Personen männlich ist le statt lo in Spanien üblich (Leísmo, von der RAE zugelassen).
 // [Verb, Objekt, Pronomen, indirektes Objekt, Infinitiv mit beiden Pronomen]
-const ES_OBJ = [['comprar', 'el pan', 'lo'], ['comprar', 'la leche', 'la'], ['ver', 'la película', 'la'], ['leer', 'el libro', 'lo'], ['traer', 'las llaves', 'las'], ['hacer', 'los deberes', 'los'],
-  ['ver', 'a Luis', 'lo'], ['llamar', 'a Ana', 'la'], ['probar', 'la tortilla', 'la'], ['pagar', 'las facturas', 'las'], ['regar', 'las plantas', 'las'],
-  ['dar', 'las llaves', 'las', 'a Marta', 'dárselas'], ['enviar', 'el paquete', 'lo', 'a tu madre', 'enviárselo']];
+// Seit 24.165.0 mit Possessiv statt Artikel: Vorher stand das Pronomen schon im Artikel (el pan → lo, las llaves → las, in allen
+// Aufgaben ohne Person). tu, mi, tus und mis zeigen das Genus nicht; dazu Nomen, deren Endung es auch nicht zeigt (coche, llave,
+// reloj) oder in die Irre führt (la foto, la moto, el mapa, el problema, el paraguas als Einzahl). Einige mit -o/-a bleiben dabei.
+const ES_OBJ = [['traer', 'tu pasaporte', 'lo'], ['encontrar', 'tu llave', 'la'], ['ver', 'mis llaves', 'las'], ['lavar', 'tu coche', 'lo'], ['comprar', 'tu billete', 'lo'],
+  ['ver', 'mi foto', 'la'], ['traer', 'tu mapa', 'lo'], ['arreglar', 'tu moto', 'la'], ['resolver', 'tu problema', 'lo'], ['leer', 'mi mensaje', 'lo'],
+  ['hacer', 'tus deberes', 'los'], ['encontrar', 'tu paraguas', 'lo'], ['buscar', 'tu reloj', 'lo'], ['cerrar', 'tu maleta', 'la'], ['pagar', 'tus facturas', 'las'],
+  ['regar', 'mis plantas', 'las'], ['ver', 'a Luis', 'lo'], ['llamar', 'a Ana', 'la'],
+  ['dar', 'tus llaves', 'las', 'a Marta', 'dárselas'], ['enviar', 'tu paquete', 'lo', 'a tu madre', 'enviárselo']];
+const ES_IT_ART = { lo:'el', la:'la', los:'los', las:'las' };
+const ES_IT_WHY = { foto:'Kurz für la fotografía, darum weiblich.', moto:'Kurz für la motocicleta, darum weiblich.', mapa:'Endet auf -a, ist aber männlich.',
+  problema:'Viele Wörter auf -ma sind männlich.', paraguas:'Sieht aus wie eine Mehrzahl, ist aber Einzahl: el paraguas, los paraguas.' };
 function esIt(){
   const [inf, obj, pr, io, both] = pick(ES_OBJ), no = Math.random() < 0.45, fut = Math.random() < 0.35, yes = no ? 'No, no' : 'Sí,';
   const cl = io ? `se ${pr}` : pr, ioMine = io ? io.replace(/\btu\b/, 'mi') : '', le = obj === 'a Luis';
@@ -526,7 +594,9 @@ function esIt(){
   let answers = fut ? tail(`${yes} voy a ${both || inf + pr}`).concat(tail(`${yes} ${cl} voy a ${inf}`)) : tail(`${yes} ${cl} he ${participle(inf)}`);
   if (le) answers = answers.concat(answers.map(a => a.replace(/\blo\b/, 'le').replace('verlo', 'verle')));
   const what = { lo:'männlich, Einzahl', la:'weiblich, Einzahl', los:'männlich, Mehrzahl', las:'weiblich, Mehrzahl' }[pr];
-  const note = `${obj.replace(/^a /, '')} → ${pr} (${what})${io ? `, ${io} → le, und vor ${pr} wird le zu se: se ${pr}` : ''}.`
+  // Das Genus steht nicht da: Possessiv und ein Nomen, dessen Endung es nicht oder falsch zeigt. Dann zählt ein falsches Pronomen beim Genus
+  const noun = obj.split(' ').pop(), poss = /^(tu|tus|mi|mis) /.test(obj), hidden = poss && (!/[oa]s?$/.test(noun) || !!ES_IT_WHY[noun]);
+  const note = `${poss ? `${ES_IT_ART[pr]} ${noun}` : obj.replace(/^a /, '')} → ${pr} (${what})${io ? `, ${io} → le, und vor ${pr} wird le zu se: se ${pr}` : ''}.${ES_IT_WHY[noun] ? ' ' + ES_IT_WHY[noun] : ''}`
     + (fut ? ` Bei voy a + Infinitiv vorn oder angehängt: ${cl} voy a ${inf} oder voy a ${both || inf + pr}.` : ` Vor dem konjugierten Verb: ${cl} he ${participle(inf)}.`)
     + (le ? ' Bei einem Mann ist in Spanien auch le üblich.' : '');
   // Zwei Anpassungen: wohin das Pronomen kommt (lo he, no lo he, voy a comprarlo; nicht: he lo, lo no he) und welches (lo, la, los, las).
@@ -536,7 +606,7 @@ function esIt(){
   const where = any.flatMap(p => (fut ? [`${n0}${se}${p} voy a`, `${n0}voy a ${encl(p)}`] : [`${n0}${se}${p} he`]));
   const which = [cl].concat(le ? ['le'] : [], fut ? [encl(pr)].concat(le ? [encl('le')] : []) : []);
   return transData(q, no ? 'No, ' : 'Sí, ', answers, note, 'pronombres', 'Mit Pronomen statt Nomen',
-    [tPart('Stellung', 'pronombres', where), tPart('Pronomen', 'concord', which)]);
+    [tPart('Stellung', 'pronombres', where), tPart('Pronomen', hidden ? 'genus' : 'concord', which)]);
 }
 // Andere Person: Begleiter, Verb und Adjektiv richten sich nach Genus und Zahl. amable hat für beide Geschlechter eine Form.
 const ES_PEOPLE = { hermano:['hermano', 'hermana', 'hermanos', 'hermanas'], vecino:['vecino', 'vecina', 'vecinos', 'vecinas'], profesor:['profesor', 'profesora', 'profesores', 'profesoras'], amigo:['amigo', 'amiga', 'amigos', 'amigas'] };
@@ -774,7 +844,40 @@ function genusDue(s, t){
   const c = s.c != null ? s.c : (s.last === 1 ? 1 : 0);
   return !s.d || dayDiff(t, s.d) >= GENUS_GAP[Math.min(GENUS_GAP.length - 1, c)];
 }
-function genGenus(lang){
+// Genus überall (seit 24.165.0): Das Genus steckt nicht nur im Artikel. Je Frage ein Träger: Artikel (en/ett, el/la), Possessiv
+// (min/mitt), ingen/inget, Ausruf mit Adjektiv (Vilken fin/Vilket fint), Demonstrativ (este/esta), otro/otra, mucho/mucha bei
+// Stoffnamen. Bis dahin nur der Artikel am nackten Wort: 43 von 43 richtig im Schwedischen, 65 von 70 im Spanischen (Backup vom
+// 18.12.). Den Artikel kann man auswendig wissen; ob das Genus sitzt, zeigt sich an den anderen Formen. Gespeichert wird wie bisher
+// je Wort (DB.genus), der Träger wechselt. only: nur Grundwörter (konkrete Dinge, der Satz passt), skip: Wörter, zu denen er nicht passt.
+// el agua: el nur direkt vor dem Nomen, sonst weiblich (esta agua, otra agua, mucha agua).
+const GENUS_CARRY = {
+  sv:[{ k:'art', w:35, opts:['en', 'ett'] }, { k:'poss', w:25, opts:['min', 'mitt'], frame:'___ {w}' },
+    { k:'ingen', w:20, opts:['ingen', 'inget'], frame:'Det finns ___ {w} här.', only:1, skip:['dag', 'år', 'vecka', 'ögonblick', 'väder', 'hjärta', 'land'] },
+    { k:'vilken', w:20, opts:['Vilken fin', 'Vilket fint'], frame:'___ {w}!', only:1, skip:['problem'] }],
+  es:[{ k:'art', w:35, opts:['el', 'la'] }, { k:'dem', w:25, opts:['este', 'esta'], frame:'___ {w}' }, { k:'otro', w:25, opts:['otro', 'otra'], frame:'Es ___ {w}.' },
+    { k:'mucho', w:15, opts:['mucho', 'mucha'], mass:1 }]
+};
+const GENUS_MASS = { agua:'Bebe ___ agua.', leche:'Bebe ___ leche.', café:'Bebe ___ café.', carne:'Come ___ carne.', gente:'Hay ___ gente.', luz:'Hay ___ luz.',
+  viento:'Hace ___ viento.', miedo:'Tengo ___ miedo.', papel:'Gastamos ___ papel.', sal:'Le pone ___ sal.' };
+const GENUS_FEM_EL = new Set(['agua']);
+// Zusammengesetzte Nomen im Schwedischen: Das letzte Glied bestimmt das Genus (ett hus → ett sjukhus). Nur wenn das letzte Glied
+// selbst im Vorrat steht, dasselbe Genus hat und der Anfang ein Wort ist (sjuk, bad, kör, flyg; nicht „fruk“ in frukost)
+// Nicht: Vorsilben und Wörter, die nur so aussehen (för-svar, per-son), und die Nachsilbe -dom (barndom)
+const GENUS_NOT_HEAD = new Set(['för', 'per', 'be', 'an']), GENUS_NOT_LAST = new Set(['dom']);
+function genusCompound(w, g){
+  const pool = genusPool('sv');
+  for (let i = 3; i <= w.length - 3; i++) {
+    const head = w.slice(0, i), last = w.slice(i), e = pool.find(x => x.w === last);
+    if (!e || e.g !== g || GENUS_NOT_HEAD.has(head) || GENUS_NOT_LAST.has(last)) continue;
+    if (lookupWord('sv', head) || (/s$/.test(head) && head.length > 3 && lookupWord('sv', head.slice(0, -1)))) return `Zusammengesetzt: Das letzte Glied bestimmt das Genus, ${g} ${last} → ${g} ${w}.`;
+  }
+  return '';
+}
+function genusCarrier(lang, e, k){
+  const list = GENUS_CARRY[lang].filter(c => (!k || c.k === k) && (!c.only || e.cur) && !(c.skip || []).includes(e.w) && (!c.mass || GENUS_MASS[e.w]));
+  return list.length ? transPick(list.map(c => [() => c, c.w])) : GENUS_CARRY[lang][0];
+}
+function genGenus(lang, carry){
   const st = (DB.genus && DB.genus[lang]) || {}, t = today();
   const mine = e => e.items.some(x => stOf(x.id));
   const pool = genusPool(lang).filter(e => e.cur || mine(e));
@@ -788,9 +891,16 @@ function genGenus(lang){
   // Ein eigener Satz mit dem Wort: zuerst einer, der das Genus zeigt (huset, ett avtal; nicht söndagar), dann der jüngst geübte
   const ex = e.items.filter(x => stOf(x.id)).sort((a, b) => (b.rev || 0) - (a.rev || 0) || String(stOf(b.id).last || '').localeCompare(String(stOf(a.id).last || '')))[0];
   const it = ex && itemById(ex.id);
-  const note = e.cur ? genusHint(lang, e.cur) : genusRule(lang, e.w, e.g);
-  return { kind:'genus', word:e.w, answer:e.g, options:opts, deLine:e.de, answers:[e.g], full:`${e.g} ${e.w}`, note, label:lang === 'sv' ? 'en oder ett?' : 'el oder la?', trap:'genus',
-    ex:it ? { target:it.target, tok:ex.tok, de:it.de } : null };
+  const base = e.cur ? genusHint(lang, e.cur) : genusRule(lang, e.w, e.g), comp = lang === 'sv' ? genusCompound(e.w, e.g) : '';
+  const c = genusCarrier(lang, e, carry), exm = it ? { target:it.target, tok:ex.tok, de:it.de } : null;
+  if (c.k === 'art') return { kind:'genus', word:e.w, g:e.g, answer:e.g, options:opts, deLine:e.de, answers:[e.g], full:`${e.g} ${e.w}`, note:[base, comp].filter(Boolean).join(' '),
+    label:lang === 'sv' ? 'en oder ett?' : 'el oder la?', trap:'genus', ex:exm };
+  const fem = GENUS_FEM_EL.has(e.w), first = fem ? false : e.g === opts[0], ans = c.opts[first ? 0 : 1];
+  const frame = (c.mass ? GENUS_MASS[e.w] : c.frame).replace('{w}', e.w), whole = endsSentence(frame), full = (whole ? capFirst : x => x)(frame.replace('___', ans));
+  const a = ans.toLowerCase(), what = lang === 'sv' ? `${e.w} ist ein ${e.g}-Wort: ${a}.` : fem ? `${e.w} ist weiblich: ${a} ${e.w}. Nur direkt davor steht el (el ${e.w}), weil das betonte a am Anfang steht.`
+    : `${e.w} ist ${first ? 'männlich' : 'weiblich'} (${e.g} ${e.w}): ${a}.`;
+  return { kind:'genus', word:e.w, g:e.g, carry:c.k, frame:whole ? capFirst(frame) : frame, answer:ans, options:c.opts, deLine:e.de, answers:[ans], full, note:[what, fem ? '' : base, comp].filter(Boolean).join(' '),
+    label:`${c.opts[0]} oder ${c.opts[1]}?`, trap:'genus', ex:exm };
 }
 
 /* ---------- Registrierung: als Generatoren mit Kennzeichen „form“ ---------- */

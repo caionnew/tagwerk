@@ -393,9 +393,11 @@ function viewRun(){
       ${done ? '' : charbar(lang)}` : ''}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'genus') {
     const d = ex.data;
+    // Seit 24.165.0 auch mit anderem Träger als dem Artikel: der Rahmen mit Lücke (___ äpple, Es ___ problema.), die Formen als Knöpfe
+    const shownW = d.frame ? esc(d.frame).replace('___', '<span class="genus-gap">___</span>') : esc(d.word), long = d.options.some(o => o.length > 6);
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>
-      <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w" lang="${lang}">${esc(d.word)}</p><p class="genus-de">${esc(d.deLine)}</p></div>
-      <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${o}"${done ? ' disabled' : ''} lang="${lang}">${o}</button>`).join('')}</div></div>`;
+      <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.deLine)}</p></div>
+      <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
     const shown = d.mode === 'write' ? `<p class="clockbig">${d.clock ? esc(d.clock) : `${d.num} ${lang === 'sv' ? 'kr' : '€'}`}</p>`
@@ -411,7 +413,7 @@ function viewRun(){
     // Nomen tauschen: das alte Nomen im Satz fett, darunter das neue (antippbar für die Bedeutung). Kein Satzanfang vorgegeben.
     const src = d.swap ? d.src.split(' ').map(t => { const m = wordParts(t); return m.core.toLowerCase() === d.swap[0].toLowerCase() ? `${esc(m.pre)}<b>${esc(m.core)}</b>${esc(m.post)}` : esc(t); }).join(' ') : esc(d.src);
     const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} <span lang="${lang}">${esc(uiQ(d.start.trim() + ' …', lang, c))}</span>${d.aim ? `. ${ui(d.aim, lang, c)}` : ''}`;
-    body = `<p class="kicker">${kick(d.label, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
+    body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Umgebauter Satz">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'gen') {
@@ -526,7 +528,7 @@ function feedbackHtml(r, ex, c){
   }
   if (ex.type === 'gen' && ex.data.kind === 'genus') {
     const d = ex.data;
-    out += `<div class="solrow"><p class="sol" lang="${lang}"><b>${esc(d.answer)}</b> ${esc(d.word)}</p>${speakBtn(d.full, lang)}</div>`;
+    out += `<div class="solrow"><p class="sol" lang="${lang}">${d.frame ? boldIn(d.full, d.answer) : `<b>${esc(d.answer)}</b> ${esc(d.word)}`}</p>${speakBtn(d.full, lang)}</div>`;
     if (d.note) out += `<p class="expl">${termify(d.note)}</p>`;
     // Seit 24.142.0: das Wort in einem deiner Sätze, die Form dort fett (bilen, huset zeigen das Genus noch einmal)
     if (d.ex) { const i = d.ex.target.indexOf(d.ex.tok), t = i < 0 ? esc(d.ex.target) : `${esc(d.ex.target.slice(0, i))}<b>${esc(d.ex.tok)}</b>${esc(d.ex.target.slice(i + d.ex.tok.length))}`;

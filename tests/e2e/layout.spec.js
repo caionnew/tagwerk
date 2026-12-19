@@ -34,9 +34,10 @@ test('Genus: auch nach richtiger Antwort erst mit „Weiter“, wie überall', a
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=form][data-g=genus_es]');
-  for (const v of ['el', 'la']) {
+  // Seit 24.165.0 wechselt der Träger (el/la, este/esta, otro/otra …): der erste Knopf, dann der zweite, falls die Wahl noch offen ist
+  for (let k = 0; k < 2; k++) {
     if (!(await page.$('[data-a=genuspick]:not([disabled])'))) break;
-    await page.click(`[data-a=genuspick][data-v=${v}]`);
+    await page.locator('[data-a=genuspick]:not([disabled])').first().click();
   }
   await page.waitForTimeout(1200);
   await expect(page.locator('#fb')).toBeVisible();

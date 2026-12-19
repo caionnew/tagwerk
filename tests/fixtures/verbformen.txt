@@ -281,6 +281,7 @@ sv plugga (Gruppe 1): pluggar, pluggade, pluggat; pluggad, pluggat, pluggade; pl
 sv prata (Gruppe 1): pratar, pratade, pratat; pratad, pratat, pratade; pratas, pratades
 sv presentera (Gruppe 1): presenterar, presenterade, presenterat; presenterad, presenterat, presenterade; presenteras, presenterades
 sv protestera (Gruppe 1): protesterar, protesterade, protesterat
+sv prova (Gruppe 1): provar, provade, provat; provad, provat, provade; provas, provades
 sv publicera (Gruppe 1): publicerar, publicerade, publicerat; publicerad, publicerat, publicerade; publiceras, publicerades
 sv putsa (Gruppe 1): putsar, putsade, putsat; putsad, putsat, putsade; putsas, putsades
 sv pynta (Gruppe 1): pyntar, pyntade, pyntat; pyntad, pyntat, pyntade; pyntas, pyntades

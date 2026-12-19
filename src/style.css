@@ -640,9 +640,12 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .genus{ text-align:center; margin:18px 0 6px; }
 .genus-w{ font-family:var(--serif); font-size:var(--fs-13); line-height:1.1; margin:0; color:var(--ink); }
 .genus-de{ margin:6px 0 0; color:var(--muted); font-size:var(--fs-5); }
+.genus-w.genus-f{ font-size:var(--fs-11); line-height:1.3; }
+.genus-gap{ display:inline-block; min-width:2.2em; border-bottom:2px solid var(--accent); color:transparent; }
 .genus-opts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 0; }
 .genus-o{ font-family:var(--serif); font-size:var(--fs-12); padding:18px 0; border-radius:var(--r-m); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease); }
 .genus-o:not([disabled]):active{ transform:scale(.97); }
+.genus-o.long{ font-size:var(--fs-9); }
 .genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); color:var(--ok); }
 .genus-o.wrong{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color:var(--bad); color:var(--bad); }
 /* Das Wort in einem deiner Sätze (seit 24.142.0): abgesetzt unter der Rückmeldung, die Form im Satz fett */

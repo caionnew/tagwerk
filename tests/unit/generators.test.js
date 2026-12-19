@@ -26,8 +26,9 @@ test('Uhrzeit in Worten: „klockan är …“, „en punto“ und die Digitalfo
 });
 test('Umbauen Spanisch: Subjektpronomen und „Ojalá que“ sind auch richtig, kein „su madre“ bei tú', () => {
   const seen = { pron:0, ojala:0 };
+  // 800 Aufgaben: Seit 24.165.0 hat der Modus 16 statt 10 Auslöser, „Ojalá“ kommt seltener
   withSeed(5, () => {
-    for (let i = 0; i < 400; i++) {
+    for (let i = 0; i < 800; i++) {
       const d = run('GENS.trans_es.make()');
       assert.ok(!/su madre/.test(d.src), d.src);
       if (d.answers.some(a => / (tú|nosotros|yo) /.test(a))) seen.pron++;

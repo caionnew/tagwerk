@@ -109,7 +109,7 @@ test('„Doch gewusst“ bei jeder falschen Antwort, auch bei mehreren Stellen, 
   // Auswahl (Genus): verrutscht
   const g = run(`(() => { DB = freshDB(); const d = GENS.genus_sv.make(); const ex = { type:'gen', gen:'genus_sv', data:d };
     S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run'; S.run.cur = { input:'', state:'answer' };
-    choose(d.answer === 'en' ? 'ett' : 'en'); const v = viewRun(); knewToggle(); next(); return { v, ok:S.run.ok, gen:DB.gen.genus_sv }; })()`);
+    choose(d.options.find(o => o !== d.answer)); const v = viewRun(); knewToggle(); next(); return { v, ok:S.run.ok, gen:DB.gen.genus_sv }; })()`);
   assert.match(g.v, /data-a="knew"/); assert.doesNotMatch(g.v, /data-a="accept"/);
   assert.equal(g.ok, 1); assert.deepEqual([g.gen.ok, g.gen.bad], [1, 0]);
   // Weiß ich nicht: kein „Doch gewusst“

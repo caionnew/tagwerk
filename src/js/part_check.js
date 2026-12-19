@@ -554,7 +554,9 @@ function testedPart(ex){
 // Nur Übersetzen und Lücke: Diktat und Nachsprechen prüfen den gehörten Satz.
 // Sätze, in denen Lateinamerika beides zulässt (Erfahrung, Andauerndes: nur LA-Formen markiert), fragen immer „wie in Spanien“:
 // Dort änderte „wie in Lateinamerika“ nichts, und ein Hinweis, der oft folgenlos bleibt, wird überlesen (Bewertung vom 27.11.).
+// Erzeugte Aufgaben mit Norm (seit 24.165.0: Umbauen „Hoy …“): data.norm, data.other (Fassungen der anderen Norm), data.nf (die Formen)
 function exNorm(ex){
+  if (ex && ex.type === 'gen') return (ex.data && ex.data.norm) || '';
   if (!ex || !ex.id || !['free', 'cloze'].includes(ex.type)) return '';
   const item = itemById(ex.id);
   if (!item || !item.norms) return '';
@@ -624,6 +626,7 @@ function taskTarget(ex){
 function otherAnswers(ex){
   const o = otherNorm(ex);
   if (!o) return [];
+  if (ex.type === 'gen') return ex.data.other || [];
   const item = itemById(ex.id);
   return ex.type === 'cloze' ? clozeOf(ex).other : [item.target].concat(item.alts).filter(x => normOf(item, x) === o);
 }
@@ -652,14 +655,15 @@ function normCue(sentence, forms){
 const NORM_NAME = { es:'Spanien', la:'Lateinamerika' };
 // Ein Satz Begründung zum Formenpaar in der Rückmeldung, mit dem Signalwort aus dem Satz
 function normReason(ex, c){
-  const item = itemById(ex.id), cz = ex.type === 'cloze' ? clozeOf(ex) : null;
-  const cue = cz ? normCue(cz.target, [cz.gap]) : normCue(c.best || item.target, item.gapAlts);
+  const gen = ex.type === 'gen' ? ex.data : null, item = gen ? null : itemById(ex.id), cz = ex.type === 'cloze' ? clozeOf(ex) : null;
+  const cue = gen ? normCue(gen.full, [gen.nf.want]) : cz ? normCue(cz.target, [cz.gap]) : normCue(c.best || item.target, item.gapAlts);
   if (c.why.norm === 'es') return cue ? `„${cue.cue}“ ${cue.why}, darum in Spanien Perfecto.` : 'Der Zeitraum reicht bis jetzt, darum in Spanien Perfecto.';
   return `In Lateinamerika steht für Abgeschlossenes meist Indefinido${cue ? `, auch mit „${cue.cue}“` : ''}.`;
 }
 // Die beiden Formen nebeneinander: gefragt (Norm der Aufgabe) und deine (andere Norm). Bei der Lücke deine Eingabe,
 // beim Übersetzen die markierte Form aus deinem Satz und die passende aus der gezeigten Lösung.
 function normForms(ex, c){
+  if (ex.type === 'gen') { const f = ex.data.nf, inp = ' ' + norm(c.input || '', 'es') + ' '; return { want:f.want, mine:inp.includes(' ' + norm(f.mine, 'es') + ' ') ? f.mine : '' }; }
   const item = itemById(ex.id), o = otherNorm(ex);
   if (ex.type === 'cloze') return { want:clozeOf(ex).gap, mine:String(c.input || '').trim() };
   const has = t => x => (' ' + norm(t || '', item.lang) + ' ').includes(' ' + norm(x, item.lang) + ' ');
@@ -755,7 +759,7 @@ function check(){
     let j = judgeX(c.input, answersFor(ex), r.lang, judgeOpts(ex));
     if (!j) return;
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
-    if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:ex.norm } }; }
+    if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:exNorm(ex) } }; }
     // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
     // Nach dem Zögern: richtig geändert zählt als richtig (seit 24.156.0; vorher fast richtig). Ob der Hinweis geholfen hat, weißt
     // nur du: „Hinweis gebraucht“ macht daraus fast richtig. Unverändert geprüft heißt „so gemeint“: kein „Vertippt“ für das Wort.
@@ -1213,7 +1217,7 @@ function next(){
         if (good) w.ok++; else w.bad++; w.last = good ? 1 : 0;
         // Seit 24.142.0: richtig in Folge (Abstand bis zur nächsten Frage, genusDue), Tag und Genus (Wörter aus deinen Sätzen
         // stehen nicht in der Liste GENUS; „Genus-Fallen“ im Fortschritt nennt sie mit Artikel)
-        w.c = good ? (w.c != null ? w.c : w.ok - 1) + 1 : 0; w.d = today(); w.g = ex.data.answer;
+        w.c = good ? (w.c != null ? w.c : w.ok - 1) + 1 : 0; w.d = today(); w.g = ex.data.g || ex.data.answer;
       }
     }
   }

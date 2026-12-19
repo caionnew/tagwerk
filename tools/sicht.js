@@ -190,6 +190,19 @@ const SCENES = [
   ...['sv', 'es'].map(l => [`genus-satz-${l}`, () => richDB(l), [click('[data-a=tab][data-v=extra]'), click(`[data-a=form][data-g=genus_${l}]`), async p => {
     for (let k = 0; k < 10; k++) { await p.click('.genus-o >> nth=0'); if (await p.$('.genus-ex')) break; await p.click('[data-a=next]'); }
   }]]),
+  // 24.165.0: Genus mit anderem Träger (Rahmen mit Lücke, lange Formen kleiner) und Umbauen „Hoy …“ mit Norm und „Andere Norm“
+  ...['sv', 'es'].map(l => [`genus-traeger-${l}`, () => richDB(l), [click('[data-a=tab][data-v=extra]'), click(`[data-a=form][data-g=genus_${l}]`), async p => {
+    for (let k = 0; k < 20 && !(await p.$(l === 'sv' ? '.genus-o.long' : '.genus-f')); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
+  }]]),
+  ['genus-traeger-sv-rueck', () => richDB('sv'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=genus_sv]'), async p => {
+    for (let k = 0; k < 20 && !(await p.$('.genus-o.long')); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
+    await p.click('.genus-o >> nth=1');
+  }]],
+  ['umbauen-hoy-norm', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=trans_es]'), async p => {
+    for (let k = 0; k < 40 && !(await p.$('.hintw.norm')); k++) { await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); }
+    // Die Form der anderen Norm: „Ayer“ durch „Hoy“ ersetzt, das Verb abgeschrieben
+    const src = await p.textContent('.de'); await p.fill('#answer', src.replace(/^Ayer /, 'Hoy ')); await p.click('[data-a=check]');
+  }]],
   ['aufgabe', rich, [click('[data-a=daily]')]],
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
   // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“

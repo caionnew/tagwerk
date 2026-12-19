@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.165.0
+**Umbauen ohne Abkürzungen, Genus überall.** Deine Fragen vom 19.12.: Verraten sich Aufgaben selbst, und gibt es bei „el oder la?“ genug Stoff? Nachgezählt an je 4000 Aufgaben.
+- **Pronomen ohne Artikel:** Im Spanischen stand das Pronomen im Artikel (el pan → lo), im Schwedischen sagte die bestimmte Form das Genus (nyckeln → den, in 94 % richtig geraten). Jetzt mit Possessiv oder Genitiv: ¿Has visto mi foto? → la, Har du sett Saras paraply? → det. Dazu Fallen wie la foto, el mapa, el paraguas, en bok, ett äpple. Ein falsches Pronomen zählt dort beim Genus.
+- **Nomen tauschen, Schwedisch:** Das neue Nomen kommt in der Grundform (Hans kafé, Eriks lägenhet), nicht mehr in bestimmter Form (huset), die das Genus zeigte. Bei kök, rum, hus und bibliotek gilt auch die Mehrzahl.
+- **Gleiche Anfänge, verschiedene Folgen:** eftersom und därför att (Nebensatz) gegen för (nichts ändert sich); igår und förra veckan gegen i morgon und varje dag (nur Inversion, mit i morgon auch ska und kommer att). Spanisch: para que gegen porque, te aviso cuando gegen siempre me alegro cuando, no es cierto que gegen es cierto que; dazu el lunes pasado und antes.
+- **„Hoy …“ wie in Spanien:** Bisher galt das Indefinido immer, „ayer“ ersetzen und abschreiben reichte. Jetzt nennt die Aufgabe die Norm wie bei den Sätzen; das Indefinido ist „Andere Norm“ mit beiden Formen und dem Grund („Hoy“ läuft noch).
+- **Genus überall:** Stoff gibt es genug (Spanisch 121 Wörter jetzt fragbar, Schwedisch 133), aber der Artikel am nackten Wort war zu leicht (43 von 43 richtig). Jetzt steckt das Genus mal im Artikel, mal in min/mitt, ingen/inget, Vilken fin/Vilket fint, este/esta, otro/otra oder mucho/mucha (Bebe mucha agua: el agua ist weiblich). Gespeichert wird weiter je Wort. Bei schwedischen Zusammensetzungen ein Hinweis: ett hus → ett sjukhus.
+- Wörterbuch: 4 schwedische Einträge, „prova“ in den Verbformen. Sichtprüfung: drei neue Ansichten (Genus mit Rahmen, Rückmeldung, Umbauen mit Norm).
+- Doku: BEFUNDE.md (Zahlen und was fehlt), IDEEN.md (Zeitstrahl, „werden“, weitere Umbau-Familien), RESEARCH.md, CONTENT.md, ARCHITECTURE.md.
+- Tests: 753 Einheitstests (neue Fälle in `umbauen.test.js` und `genus.test.js`), 140 Browser-Tests.
+
 ## 24.164.0
 **Neue Reihe auf Schwedisch: „Mot Amerika“, B1, sechs Teile, als Reisetagebuch.** Dein Wunsch vom 19.12.: neuer Inhalt. Die Form hatte noch keine Reihe; Inhalt hier bewusst nicht beschrieben.
 - Fakten je Teil an zwei bis vier Quellen geprüft (Stand 19.12.), erfundene Personen in „Was ist echt?“ genannt. Sechs statt der geplanten fünf Teile, Grund in REIHEN.md.

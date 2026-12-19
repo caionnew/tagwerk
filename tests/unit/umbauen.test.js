@@ -96,7 +96,8 @@ test('Wiedergegebene Rede und indirekte Frage mit „du“: Der Satzanfang nennt
 });
 
 test('Antwort mit Pronomen: ein falsches Genus macht die Stellung von inte nicht falsch (Bildschirmfoto vom 13.12.)', () => {
-  const it = withSeed(2, () => { for (let i = 0; i < 2000; i++) { const d = run('svIt()'); if (d.src === 'Tar du tåget?' && /^Nej/.test(d.start)) return d; } });
+  // Seit 24.165.0 nach einem Genitiv (Eriks paraply statt tåget)
+  const it = withSeed(2, () => { for (let i = 0; i < 2000; i++) { const d = run('svIt()'); if (d.src === 'Tar du Eriks paraply?' && /^Nej/.test(d.start)) return d; } });
   assert.deepEqual(play('sv', it, 'Nej, jag tar den inte.').parts, { ok:['Verneinung'], miss:['Pronomen'] });
   assert.equal(play('sv', it, 'Nej, jag tar den inte.').partTrap, 'genus');
   assert.deepEqual(play('sv', it, 'Nej, jag inte tar det.').parts, { ok:['Pronomen'], miss:['Verneinung'] });
@@ -122,4 +123,81 @@ test('Übersetzen mit „inte“: Steht die Angabe im Deutschen vorn, darf sie h
   });
   assert.ok(n > 30, String(n));
   assert.ok(run('VP_SV').some(v => v[6] === 'På morgonen' && v[0] === 'glömmer'));
+});
+
+// 24.165.0: Aufgaben, die sich selbst verrieten (Nachzählung vom 19.12. an je 4000 Aufgaben)
+test('Pronomen: Das Genus steht nicht im Artikel oder in der Endung des Nomens', () => {
+  const sv = withSeed(21, () => Array.from({ length:500 }, () => run('svIt()')));
+  // Schwedisch: nie die bestimmte Form, immer nach einem Genitiv; den, det und dem kommen alle vor
+  for (const d of sv) assert.match(d.src, /\b(Lisas|Eriks|Saras|Johans) /, d.src);
+  assert.deepEqual([...new Set(sv.map(d => d.full.match(/\b(den|det|dem)\b/)[1]))].sort(), ['dem', 'den', 'det']);
+  // Ett-Wörter nur mit eigener Mehrzahl, sonst ginge auch dem
+  const svIt0 = run('SV_ASKNOUN').filter(x => x[2] === 'ett').map(x => x[1].split(' ').pop());
+  for (const n of svIt0) assert.match(n, /[aeiouyåäö]$/, n);
+  // Spanisch: außer bei Personen ein Possessiv statt Artikel, das Pronomen also nicht aus el/la ablesbar
+  const es = withSeed(22, () => Array.from({ length:500 }, () => run('esIt()')));
+  for (const d of es) assert.doesNotMatch(d.src, /\b(el|la|los|las) [a-zñáéíóú]/, d.src);
+  // Fallen: la foto, la moto, el mapa, el problema, el paraguas (Einzahl); ein falsches Pronomen zählt dort beim Genus
+  const foto = es.find(d => /^¿Has visto mi foto/.test(d.src) && /^Sí/.test(d.start));
+  assert.ok(foto, 'mi foto');
+  assert.deepEqual(foto.answers, ['Sí, la he visto.']);
+  assert.match(foto.note, /la fotografía/);
+  assert.equal(foto.parts.find(p => p.l === 'Pronomen').t, 'genus');
+  const par = es.find(d => /tu paraguas/.test(d.src));
+  assert.ok(par && par.answers.every(a => /\blo\b|lo\.$/.test(a)), par && par.answers.join(' / '));
+});
+
+test('Nomen tauschen, Schwedisch: das neue Nomen in der Grundform; ett-Wort ohne eigene Mehrzahl gilt auch als Mehrzahl', () => {
+  const ds = withSeed(23, () => Array.from({ length:600 }, () => run('svAgree()')));
+  // Keine bestimmte Form mehr (huset, affären, butikerna), die das Genus zeigte
+  const old = new Set(['bilen', 'huset', 'skorna', 'väskan', 'kortet', 'jackan', 'glasögonen', 'köket', 'mobilen', 'affären', 'kaféet', 'butikerna', 'biblioteket', 'restaurangen', 'museet']);
+  assert.ok(ds.length && ds.every(d => !old.has(d.swap[0]) && !old.has(d.swap[1])));
+  const kok = run(`svAgreeTask(3, 'lägenhet', 'kök')`);
+  assert.deepEqual(kok.answers, ['Vårt nya kök är fint.', 'Våra nya kök är fina.']);
+  assert.equal(play('sv', kok, 'Våra nya kök är fina.').result, 'ok');
+  const hans = run(`svAgreeTask(5, 'affär', 'kafé')`);
+  assert.equal(hans.full, 'Hans kafé var stängt hela dagen.');
+  assert.deepEqual(hans.answers, ['Hans kafé var stängt hela dagen.']);
+});
+
+test('Satzanfänge, Schwedisch: eftersom und därför att mit Nebensatz, för ohne; i morgon und varje dag nur Inversion', () => {
+  const cause = withSeed(24, () => Array.from({ length:300 }, () => run('svCause()')));
+  const by = k => cause.filter(d => d.start.endsWith(k + ' '));
+  assert.ok(by('för').length > 30 && by('eftersom').length > 30 && by('därför att').length > 20);
+  // Nach för steht das Adverb hinter dem Verb, nach eftersom davor
+  for (const d of by('för')) { const [, s, v, adv] = d.src.replace(/\.$/, '').match(/^(\S+) (\S+) (\S+)/); assert.ok(d.answers[0].includes(` ${s.toLowerCase()} ${v} ${adv}`), d.answers[0]); }
+  for (const d of by('eftersom')) { const [, s, v, adv] = d.src.replace(/\.$/, '').match(/^(\S+) (\S+) (\S+)/); assert.ok(d.answers[0].includes(` ${s.toLowerCase()} ${adv} ${v}`), d.answers[0]); }
+  const when = withSeed(25, () => Array.from({ length:600 }, () => run('svWhen()')));
+  const starts = new Set(when.map(d => d.start.trim()));
+  assert.deepEqual([...starts].sort(), ['Förra veckan', 'I morgon', 'Igår', 'Varje dag']);
+  // I morgon: Präsens, ska und kommer att gelten; Varje dag: Präsens; Igår und förra veckan: Präteritum
+  const mor = when.find(d => d.start === 'I morgon ');
+  assert.ok(mor.answers.some(a => / ska /.test(a)) && mor.answers.some(a => / kommer \S+ att /.test(a)) && mor.answers.some(a => a.startsWith('Imorgon ')));
+  assert.equal(play('sv', mor, mor.answers[0]).result, 'ok');
+  for (const d of when.filter(x => x.start === 'Varje dag ')) assert.ok(d.answers[0].includes(d.src.split(' ')[1]), d.answers[0]);
+  // varje dag nur mit Verben, die als Gewohnheit passen
+  assert.ok(!when.some(d => d.start === 'Varje dag ' && /\b(köper|hittar|vinner|flyger|ser|läser|ringer|får)\b/.test(d.answers[0])));
+});
+
+test('Spanisch: para que und porque, cuando, es cierto que; „el lunes pasado“ und „antes“; „Hoy“ wie in Spanien', () => {
+  const ds = many('es', 3000, 26), mood = ds.filter(d => d.trap === 'subjuntivo' && /^(Te |Siempre |Es cierto|No es cierto)/.test(d.start));
+  const S = k => mood.filter(d => d.start === k + ' ');
+  assert.ok(S('Te lo digo para que').length && S('Te lo digo porque').length && S('Te aviso cuando').length && S('Siempre me alegro cuando').length);
+  for (const d of S('Te lo digo porque').concat(S('Siempre me alegro cuando'), S('Es cierto que'))) assert.match(d.note, /Indikativ/);
+  // te aviso cuando nur mit Ana oder los niños, siempre … cuando nicht mit mañana
+  for (const d of S('Te aviso cuando')) assert.match(d.answers[0], /cuando (Ana|los niños) /, d.answers[0]);
+  for (const d of S('Siempre me alegro cuando')) assert.doesNotMatch(d.answers[0], /mañana/);
+  const when = ds.filter(d => /^(El lunes pasado|Antes) $/.test(d.start));
+  assert.ok(when.some(d => d.start === 'Antes ') && when.some(d => d.start === 'El lunes pasado '));
+  for (const d of when.filter(x => x.start === 'Antes ')) assert.match(d.note, /Imperfecto/);
+  // Hoy: nur das Perfecto gilt, das Indefinido ist „Andere Norm“ (fast richtig), die Aufgabe nennt die Norm
+  const hoy = ds.find(d => d.start === 'Hoy ');
+  assert.equal(hoy.norm, 'es');
+  assert.ok(hoy.answers.every(a => /\b(he|has|ha|hemos|han) /.test(a)), hoy.answers.join(' / '));
+  assert.equal(play('es', hoy, hoy.answers[0]).result, 'ok');
+  const other = play('es', hoy, hoy.other[0]);
+  assert.equal(other.result, 'near');
+  assert.match(other.html, /Andere Norm/);
+  assert.match(other.html, /„Hoy“ läuft noch, darum in Spanien /);
+  assert.match(run(`(() => { S.run = { kind:'form', lang:'es', queue:[{ type:'gen', gen:'trans_es', data:${JSON.stringify(hoy)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'', state:'answer' } }; return viewRun(); })()`), /wie in Spanien/);
 });

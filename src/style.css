@@ -596,8 +596,8 @@ html[data-sky="dark"] .today.hero{ background:color-mix(in srgb, var(--surface) 
 .sky-deco{ position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; border-radius:var(--r-l); }
 .sky-art{ position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .5s var(--ease); }
 .sky-art.on{ opacity:1; }
-/* Solange die Leinwand zeichnet, zeichnet sie auch die Trennlinien der Karte (blasser im Bild) */
-.today.hero.sky-drawn .sky-sep{ border-color:transparent; }
+/* Die Tageskarte ohne Trennlinien (seit 24.169.3): Ihre wenigen Zeilen trennt der Abstand, und Linien liefen quer durch Sonne und See */
+.today.hero .plan2 li, .today.hero .choices .row, .today.hero .kpis{ border-top:0; }
 /* Glut: Feuerschein am unteren Rand, wächst mit dem Tagwerk (--gp Fortschritt, --gi Stärke, auf der Karte); er bleibt im Rand unter
    der letzten Zeile und fällt als Schein unter die Karte (box-shadow), damit kein Text auf hellem Grund steht. Die Glutlinie zeigt den
    Stand. */

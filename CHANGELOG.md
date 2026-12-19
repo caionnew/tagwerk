@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.169.3
+**Tageskarte ohne Trennlinien, Sonne und See weichen den Buchstaben aus, Firefox-Fehler der CI.** Deine Rückfragen vom 19.12.: Sollen die Striche überhaupt da sein? Und die Kästen?
+- **Keine Trennlinien mehr auf der Tageskarte:** Sie trennten zwei, drei kurze Zeilen, die der Abstand schon trennt (die Zahlen stehen in einer Spalte), und liefen quer durch Sonne und See. Auch die Linien zwischen den Angeboten nach dem Tagwerk sind weg; dort trennen Abstand und Pfeile.
+- **Keine Kästen mehr:** Die Aussparung folgt jetzt der Schrift selbst. Jedes Wort der Karte wird mit seiner Schrift an seiner Stelle unsichtbar nachgezeichnet, dick nachgezogen und weich gemacht; Punkte werden dort kleiner, die Ringe des Sees verblassen. Vorher waren es die Rechtecke der Zeilen, auch mit weichem Rand als Kästen zu sehen. Dabei behoben: Der See ließ seine Ringe durch den Text laufen, weil das Ausradieren mit der Deckkraft des letzten Rings lief.
+- **Firefox (CI):** Auf Üben hielt die erste Überschrift den Kontrast nicht (2,9 statt 4,5). Wahrscheinlich rechnete Firefox den Verlauf hinter dem Text über eine sehr lange Strecke (bis 100 000 px) ungenau; er endet jetzt innerhalb der Ebene, und die Lage der Überschrift wird bei jedem Neuberechnen gemessen. Hier ist Firefox nicht installierbar, die CI zeigt es.
+- **Kontrastprüfung:** misst jetzt um die Buchstaben (Foto mit und ohne Text, 2 px Umgebung) statt im ganzen Zeilenkasten; Gegenprobe mit zu kräftigem Himmel schlägt weiter an. Doku: ARCHITECTURE.md.
+
 ## 24.169.2
 **Himmel: weiche Ränder, Trennlinien, gleiche Stärke auf allen Reitern.** Dein Screenshot vom 19.12. (Madrid, 16:49) und deine Fragen.
 - **Keine Kästen mehr um den Text:** Die Punkte der Sonne brachen an jeder Zeile hart ab. Jetzt werden sie bis 14 px vor dem Text kleiner; der See im Sommer bekommt einen weichen Saum.

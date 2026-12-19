@@ -2,6 +2,17 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.169.1
+**Tests und Ablauf schneller, CI wieder grün.** Deine Frage vom 19.12.: Sind die Tests langwierig, was bremst? Gemessen und umgebaut, Zahlen in BEFUNDE.md.
+- **CI-Fehler behoben:** Der Test zur Halbton-Sonne zählte die Punkte, während sie noch wuchsen (209 statt über 500 auf dem GitHub-Rechner). Er läuft jetzt ohne Bewegung, da ist das Bild sofort fertig.
+- **Genus-Aufgaben 60-mal schneller, auch in der App:** Der Zwischenspeicher der Wortliste zählte bei jedem Aufruf das ganze Wörterbuch (32 000 Einträge), 5 ms je Aufgabe; jetzt 0,08 ms.
+- **Einheitstests 101 → 37 s:** alle Kerne statt einem (`tools/unit.js`), der Genus-Speicher, und „Jede Fassung wird erkannt“ prüft Schreibvarianten gegen die eigene Fassung statt gegen alle (vorher quadratisch). Geprüft wird dasselbe.
+- **Zeitzonen auf GitHub:** Die CI prüft in UTC, Pages vor dem Veröffentlichen in deiner Zeitzone; lokal reicht damit ein Lauf.
+- **Kontrastprüfung des Himmels:** ein Foto je Zeitpunkt statt je Element, acht gezielte Zeitpunkte statt alle drei Stunden, und jetzt jede Zeile von Kopf und Karte: 19 statt 36 s.
+- **Sichtprüfung:** Standard eine Größe (390 px, beide mit `--beide`), die zwei Ansichten mit ganzem Tagwerk über ein offenes Tagwerk aus zehn Sätzen (8 statt 25 s je Bild). Halbiert einen vollen Durchlauf.
+- **Ablauf (CLAUDE.md):** Beim Arbeiten nur betroffene Testdateien, alle Suiten einmal am Ende, Browser-Tests im Hintergrund während der Doku; Sichtprüfung mit `--nur`, alle Ansichten nur bei gemeinsamem CSS. Testzahlen nicht mehr im README.
+- Geblieben: alle Tests (fast alle unter 0,1 s), Trockenlauf, Chromium und Firefox in der CI.
+
 ## 24.169.0
 **Himmel über Stockholm und Madrid.** Dein Wunsch vom 19.12.: die Oberfläche weniger nüchtern und kalt, gern mit etwas Bewegung, mehrere Ideen klug nach Tageszeit, Jahreszeit und Anlass. Entwürfe in zwei Runden als Bilder und Videos, dann „mach bitte alles“.
 - **Der Himmel nach dem echten Sonnenstand:** Hinter „Heute“ steht der Himmel über Stockholm (Schwedisch) oder Madrid (Spanisch), gerechnet aus Datum und Uhrzeit, ohne Internet. Die Farben gleiten mit der Sonnenhöhe von der Nacht über Blaue Stunde, Morgen- oder Abendrot und goldenes Licht zum Tag; drei Farbwolken ziehen langsam. In Stockholm steht die Sonne im Dezember höchstens 7° hoch, das Licht bleibt den ganzen Tag golden, kurz nach 15 Uhr beginnt die Blaue Stunde; in Madrid geht sie im Juli erst um Viertel vor zehn unter.

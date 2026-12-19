@@ -3,7 +3,8 @@
 // Mit --vs <Git-Stand> zusätzlich derselbe Rundgang mit dem älteren Stand und je Ansicht ein Bild „vorher | jetzt“
 // in sicht/vergleich/. Die Ausgabe nennt, welche Bilder sich geändert haben.
 //
-//   node tools/sicht.js                         alle Ansichten, 390×844 und 411×923, hell und dunkel
+//   node tools/sicht.js                         alle Ansichten, 390×844, hell und dunkel
+//   node tools/sicht.js --beide                 dazu 411×923 (seit 24.169.1 nur auf Wunsch: unterschied sich selten, kostete die Hälfte)
 //   node tools/sicht.js --vs origin/main        dazu Vergleich mit origin/main
 //   node tools/sicht.js --nur heute,aufgabe     nur diese Ansichten
 //   node tools/sicht.js --ganz                  ganze Seite statt nur Bildschirmhöhe
@@ -16,11 +17,11 @@
 // Testprofil kostet nur sich selbst. Fotografiert wird je Kern gleichzeitig (höchstens vier, SICHT_PAR=1 für einen nach dem anderen).
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, yearsDB, jahreDB, klarDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
+const { freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
-const SIZES = [[390, 844], [411, 923]], SCHEMES = ['light', 'dark'];
+const SIZES = process.argv.includes('--beide') ? [[390, 844], [411, 923]] : [[390, 844]], SCHEMES = ['light', 'dark'];
 
 // Fester Tag für Testdaten (in Node) und App (im Browser)
 const FIXED_NOW = new Date(2026, 10, 18, 14, 0, 0).getTime();
@@ -105,7 +106,9 @@ const answerOneWrong = bad => async p => {
 };
 // Tagwerk mit Wechsel bei „klar über Schnitt“ (klarDB): Nebensätze richtig übersetzt, alles andere falsch. Gestern waren die
 // Nebensätze klar über dem Schnitt, Inversion knapp darunter; danach ist es umgekehrt.
-const klarTagwerk = () => klarDB('sv', 'bisats', 'inversion');
+// Offenes Tagwerk aus den zehn Sätzen der beiden Themen (wie in summary.spec.js): Ergebnis wie nach einem ganzen Tagwerk, in einem
+// Drittel der Zeit (bis 24.169.0 ein ganzes kurzes Tagwerk, 25 s je Bild)
+const klarTagwerk = () => klarRunDB('sv', 'bisats', 'inversion');
 const answerKlar = p => answerOnly(p, topicItems('sv', 'bisats'));
 // Im Themenblatt bis zu einer Zwischenüberschrift scrollen (Anfang des Texts, etwa „Verlauf seit …“)
 const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = document.querySelector('.pop'); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);

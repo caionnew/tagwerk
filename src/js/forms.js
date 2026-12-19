@@ -777,9 +777,11 @@ function genusDe(de, lang){
   const seg = lang === 'es' ? (/^\p{Lu}/u.test(segs[0]) ? segs[0] : '') : segs.find(x => /\((?:en|ett)-Wort\)/.test(x) && /^\p{Lu}/u.test(x)) || segs.find(x => /^\p{Lu}/u.test(x));
   return seg ? seg.replace(/\s*\((?:en|ett)-Wort\)/g, '').replace(/\s*\([^)]*\)/g, '').split(' = ')[0].trim() : '';
 }
+// Gemerkt je Sprache, bis sich die Satzbank ändert oder das Wörterbuch neu gebaut wird (buildGloss legt ein neues Objekt an). Bis
+// 24.169.0 zählte der Schlüssel die Einträge des Wörterbuchs; das waren nach dem Nachschlagen 32 000 Schlüssel, 5 ms je Aufgabe.
 function genusPool(lang){
-  const key = BANK[lang].length + ':' + Object.keys(GLOSS[lang] || {}).length;
-  if (genusMemo[lang] && genusMemo[lang].key === key) return genusMemo[lang].list;
+  const key = BANK[lang].length, m = genusMemo[lang];
+  if (m && m.key === key && m.gloss === GLOSS[lang]) return m.list;
   const map = new Map(), cur = new Map(GENUS[lang].map(x => [x[0], x]));
   const add = (w, g, de, id, tok, rev) => {
     const e = map.get(w) || { w, g, de, items:[] };
@@ -819,7 +821,7 @@ function genusPool(lang){
   // Die Grundwörter bleiben, auch ohne Satz; aus den Sätzen kommt bei ihnen nur der Beispielsatz
   GENUS[lang].forEach(x => { const e = map.get(x[0]); if (e && !e.bad) Object.assign(e, { g:x[1], de:x[2], cur:x }); else map.set(x[0], { w:x[0], g:x[1], de:x[2], cur:x, items:e && !e.bad ? e.items : [] }); });
   const list = [...map.values()].filter(e => !e.bad);
-  genusMemo[lang] = { key, list };
+  genusMemo[lang] = { key, gloss:GLOSS[lang], list };
   return list;
 }
 // Faustregel nach der Endung, nur wo sie für das Wort stimmt (oder als Ausnahme lehrreich ist)

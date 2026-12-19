@@ -2,6 +2,15 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Tests und Ablauf: was bremst (Frage vom 19.12.), erledigt in 24.169.1
+
+Gemessen in der Arbeitsumgebung (zwei Kerne). Pro Lieferung kamen zusammen: Einheitstests zweimal (UTC und Berlin) je 101 s, Browser-Tests 262 s (oft zweimal), Sichtprüfung ohne Speicher 6 Minuten je Stand (zwei Größen, oft zweimal), Trockenlauf eine Minute; dazu eigene Probebilder.
+- **Einheitstests:** 776 Tests, die Summe der Testzeiten 87 s, aber sechs Tests machten 42 s aus. Genus-Generator: Der Merkschlüssel von `genusPool` zählte bei jedem Aufruf die Einträge des Wörterbuchs (nach dem Nachschlagen 32 000), 5 ms je Aufgabe; jetzt 0,08 ms, auch in der App. Die Wiederholungsprüfung und „Genus überall“ fielen von 12 s auf unter eine. „Jede Fassung wird erkannt“ prüfte jede Schreibvariante gegen alle Lösungen, quadratisch: 7,5 auf 2,5 s. `node --test` nutzte auf zwei Kernen nur einen: `tools/unit.js` nimmt alle. Zusammen 101 auf 37 s; der zweite Lauf in Berliner Zeit entfällt lokal, GitHub prüft jetzt vor dem Veröffentlichen in Berlin und in der CI in UTC.
+- **Browser-Tests:** 147 Tests, Median 2,5 s, kein einzelner Fresser außer echten Abläufen mit Ton (Nachsprechen 26 s, Hörrunde 14 s) und der neuen Kontrastprüfung (36 s). Feste Wartezeiten zusammen nur 13 s; ohne Service Worker kein Unterschied (43 statt 44 s, darum geblieben). Die Kontrastprüfung macht jetzt ein Foto je Zeitpunkt statt je Element, mit acht ausgewählten Zeitpunkten statt aller drei Stunden und prüft dabei jede Zeile der Karte: 19 statt 36 s.
+- **Sichtprüfung:** 133 Ansichten in zwei Größen und zwei Farben, 532 Bilder. Standard jetzt eine Größe (390 px; 411 px mit `--beide`), die beiden Ansichten mit ganzem Tagwerk über ein offenes Tagwerk aus zehn Sätzen (25 auf 8 s je Bild). Ablauf: `--nur` für die betroffenen Ansichten, alle nur bei gemeinsamem CSS.
+- **Ablauf:** Beim Arbeiten nur die betroffenen Testdateien, alle Suiten einmal am Ende, die Browser-Tests im Hintergrund während der Doku. Testzahlen stehen nicht mehr im README (jedes Mal Handarbeit, nichts prüfte sie).
+- **Bewusst geblieben:** die Zahl der Tests (fast alle unter 0,1 s; Streichen spart wenig und kostet Schutz), der Trockenlauf (eine Minute, fängt Konflikte beim Einspielen), Chromium und Firefox in der CI.
+
 ## Umbauen, Genus und was fehlt (Fragen vom 19.12.), Umbauen und Genus erledigt in 24.165.0
 
 Gezählt an je 4000 erzeugten Aufgaben und mit dem Backup vom 18.12.

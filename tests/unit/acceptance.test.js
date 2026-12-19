@@ -10,8 +10,11 @@ test('Satzbank: jede Zielfassung und jede Alternative wird erkannt, auch klein, 
   const bad = [];
   for (const lang of ['sv', 'es']) for (const it of BANK[lang]) {
     const answers = [it.target].concat(it.alts);
+    // Jede Fassung gilt unter allen Lösungen; Kleinschreibung, ohne Satzzeichen und mit Leerzeichen gegen die eigene Fassung
+    // (gegen alle Lösungen geprüft wuchs die Zeit mit dem Quadrat der Alternativen: 7 s, seit 24.169.1 so)
     for (const a of answers) {
-      for (const v of [a, a.toLowerCase(), a.replace(/[.!?¡¿,]/g, ''), '  ' + a.replace(/ /g, '  ') + ' ']) if (res(v, answers, lang) !== 'ok') bad.push(`${lang}: ${v}`);
+      if (res(a, answers, lang) !== 'ok') bad.push(`${lang}: ${a}`);
+      for (const v of [a.toLowerCase(), a.replace(/[.!?¡¿,]/g, ''), '  ' + a.replace(/ /g, '  ') + ' ']) if (res(v, [a], lang) !== 'ok') bad.push(`${lang}: ${v}`);
     }
   }
   assert.deepEqual(bad, []);

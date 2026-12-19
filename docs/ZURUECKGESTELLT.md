@@ -4,6 +4,11 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Visuelles Flair, verworfene Entwürfe (gezeigt am 19.12., dein Urteil):** Gewählt wurde der Himmel über Stockholm und Madrid ([IDEEN.md](IDEEN.md), Charakter und Ton, 7a).
+  - **Korn und Glas (C):** Papierkorn über der Seite, Leiste aus Milchglas, helle Innenkante der Karte. Kein sichtbarer Unterschied zu heute.
+  - **Wort des Tages (D):** ein Wort groß und blass im Hintergrund der Tageskarte. Gefällt nicht.
+  - **Höhenlinien (C):** Linien wie auf einer Wanderkarte in der Ecke der Tageskarte. Gehören nicht in einen Himmel, und neben Wolken, Polarlicht oder Sonne wird es zu viel. Vielleicht später als Karte im Kopf einer Reise-Reihe.
+  - **Halbton und Moiré als bloßes Muster in der Ecke:** zu schwach; verfeinert als Sonne (Spanisch) und See (Schwedisch) im Himmel.
 - **Themenblatt „Deine Zahlen“, weitere Varianten (geprüft am 13.12.; umgesetzt in 24.140.0: Zahlen als Tabelle, Veränderung als zwei Zeilen, Verlauf seit Beginn zum Antippen mit Aufgaben je Abschnitt, Stand als Balken, Einblenden, wenn es ins Bild kommt).** Deine Linie: Statistik gern genau, und die App läuft über Jahre.
   - **Rohe Quote je Woche als Punkte, Größe nach Anzahl (bis 24.139) (C+):** 1 von 3 falsch stand als 33 % weit über allem, und Punkte bei 0 % lagen auf der Achse. Als Anzahl unter der Linie liest es sich richtig.
   - **Zeitraum wählbar („Letztes Jahr | Seit Beginn“ wie im Verlauf „Sätze“) (B−):** Mit höchstens 20 Stellen bleibt auch der ganze Verlauf lesbar; das Jüngste zeigen Tabelle und Veränderung. Wieder ansehen, wenn nach Jahren ein Quartal je Stelle zu grob wirkt.

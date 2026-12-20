@@ -1012,8 +1012,8 @@ button.mrow:active{ background:var(--accent-soft); }
 .mrow.msent .msub.stp{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--accent-ink); margin-top:4px; }
 /* Wann du übst */
 .hours{ width:100%; height:auto; display:block; }
-.hours .hb{ fill:color-mix(in srgb, var(--accent) 45%, transparent); }
-.hours .hb.hi{ fill:var(--accent); }
+.hours .hb{ fill:color-mix(in srgb, var(--ink) 30%, transparent); }
+.hours .hb.hi{ fill:var(--ink); }
 .hours text{ font-size:var(--fs-1); fill:var(--muted); }
 .hours .axis{ stroke:var(--line); }
 

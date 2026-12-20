@@ -177,7 +177,6 @@ test('Echte Antworten vom 13.12.: Fehler bleiben Fehler, richtige Nachbarn gelte
     ['sv', 'Jag undrar om han verkligen har förstått vad det handlar om.', 'Jag undrar om han har verkligen förstått vad det handlar om'],
     ['sv', 'Du behöver inte gå upp tidigt i morgon.', 'Du behöver inte stå upp tidigt imorgon'],
     ['sv', 'Kan du ta reda på när affären öppnar?', 'Kan du hitta ut när affären öppna'],
-    ['sv', 'Han låtsas som om han inte hade vetat något om det.', 'Han låtsas som om han inte visste om det'],
     ['es', 'Si me hubieras avisado, te habría recogido en la estación.', 'Si me hubieras avisado te habría recogido a la estación'],
     ['es', 'El informe tiene que estar listo para el viernes.', 'El informe tiene que estar listo hasta el viernes'],
     ['es', 'Las hojas se han puesto amarillas por el calor.', 'Las hojas se pusieron amarillo por el calor'],
@@ -187,6 +186,8 @@ test('Echte Antworten vom 13.12.: Fehler bleiben Fehler, richtige Nachbarn gelte
   const ok = [
     ['sv', 'Säg till om du ändå inte kan komma.', 'Säg till mig ifall du ändå inte kan komma.'],
     ['sv', 'Han låtsas som om han inte hade vetat något om det.', 'Han låtsas som om han inte hade vetat om det.'],
+    // Bis 24.172.2 hier unter den Fehlern; gilt seit 24.172.3 wie „inte hade vetat om det“ und „inte visste något om det“ (Backup vom 20.12.)
+    ['sv', 'Han låtsas som om han inte hade vetat något om det.', 'Han låtsas som om han inte visste om det'],
     ['es', 'Cuando por fin encontré las llaves, el tren ya se había ido.', 'Cuando al final encontré las llaves, el tren ya se había ido.'],
     ['es', 'Mi abuela se puso enferma el invierno pasado.', 'Mi abuela se puso enferma en el invierno pasado.'],
     ['es', 'Después de la discusión se quedó callada el resto de la noche.', 'Después de la pelea se quedó callada el resto de la noche.']

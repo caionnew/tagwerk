@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.172.3
+**Neun richtige Antworten aus deinem Backup gelten jetzt, „Wann du übst“ ohne Sprachfarbe.** Backup und Rückmeldung vom 20.12.
+- **Antworten:** Von den 82 gespeicherten falschen freien Übersetzungen waren 9 richtig: „fue solo una broma“, „salir a cenar“ ohne „juntos“, „¿Me pasas la sal?“, „he escogido el apartamento“, „atomkraftsfrågan“, „inte visste om det“ (bis 24.172.2 bewusst als Fehler geführt, aber „inte hade vetat om det“ galt schon), „så snart som“, „måste inte … i morgon bitti“, „fanns här bara skog“. Sie gelten jetzt. Wo sie die geübte Form umgehen (pasarías, decidirse por, behöver inte), steht die Fassung damit wie gewohnt darunter. Die App prüft deine gespeicherten Antworten nach dem Update neu und rechnet die Sätze nach.
+- **„Wann du übst“:** Die Säulen hatten die Farbe der zuletzt gewählten Sprache. Die Uhrzeiten zählen beide Sprachen zusammen, darum stehen sie jetzt in der Farbe von „Alle“.
+
 ## 24.172.2
 **Statusleiste wieder im Himmel, zwei richtige Antworten von deinen Fotos, verschobene Wörter verständlich gesagt.** Deine Fotos und Rückfragen vom 20.12.
 - **Statusleiste:** Auf allen deinen Fotos seit dem 18.12. hat die Leiste genau die Farbe des Manifests (`#F3F5F4`), vor 24.172.0 wie danach. Firefox nimmt die Farbe der Seite also gar nicht, die Änderung in 24.172.1 hat dir nichts gebracht. Wie von dir vorgeschlagen, gibt die App wieder die Farbe vom oberen Rand des Himmels weiter: In Chrome wirkt sie, und kann Firefox es eines Tages, ist sie schon da. Der Schalter ist wieder weg.

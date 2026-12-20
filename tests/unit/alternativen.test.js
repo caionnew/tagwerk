@@ -108,3 +108,20 @@ test('Fotos vom 19.12.: „la alarma saltó“ und „la construcción“ gelten
   ok('Als die Polizei kam, waren die Diebe gerade dabei, den Tresor auszuräumen.', 'Cuando la policía llegó, los ladrones estaban vaciando la caja fuerte.');
   bad('Als die Polizei kam, waren die Diebe gerade dabei, den Tresor auszuräumen.', 'Cuando la policía llegaba, los ladrones estaban vaciando la caja fuerte.');
 });
+
+// Backup vom 20.12.: 82 gespeicherte falsche freie Übersetzungen durchgesehen, 9 davon waren richtig (BEFUNDE.md). Die übrigen
+// sind echte Fehler, meist Formen (Endung, Genus, Zeit) und Präpositionen; zwei davon bleiben hier als Gegenprobe.
+test('Backup vom 20.12.: richtige Antworten gelten jetzt, Formfehler bleiben falsch', () => {
+  const ok = (lang, de, v) => assert.equal(judge(lang, de, v), 'ok', v), bad = (lang, de, v) => assert.notEqual(judge(lang, de, v), 'ok', v);
+  ok('es', 'Werd nicht wütend, es war nur ein Witz.', 'No te pongas furioso fue solo una broma');
+  ok('es', 'Wir sollten öfter zusammen essen gehen.', 'Deberíamos salir a cenar más a menudo');
+  ok('es', 'Würdest du mir das Salz reichen?', 'Me pasas la sal');
+  ok('es', 'Am Ende habe ich mich für die kleinere Wohnung entschieden.', 'Al final he escogido el apartamento más pequeño');
+  ok('sv', 'Die Partei will in der Atomkraftfrage immer noch nicht Stellung beziehen.', 'Partiet vill fortfarande inte ta ställning i atomkraftsfrågan');
+  ok('sv', 'Er tut so, als ob er nichts davon gewusst hätte.', 'Han låtsas som om han inte visste om det');
+  ok('sv', 'Ich melde mich in ein paar Tagen, sobald ich mehr weiß.', 'Jag hör av mig om några dagar så snart som jag vet mer');
+  ok('sv', 'Du brauchst morgen nicht früh aufzustehen.', 'Du måste inte gå upp imorgon bitti');
+  ok('sv', 'Vor über hundert Jahren gab es hier nur Wald.', 'För över hundra år sedan fanns här bara skog');
+  bad('es', 'Die Blätter sind wegen der Hitze gelb geworden.', 'Las hojas se pusieron amarillo por el calor');
+  bad('sv', 'Die neue Chefin stellt hohe Anforderungen an alle im Team.', 'Den nya chef ställer höga krav på alla i teamet');
+});

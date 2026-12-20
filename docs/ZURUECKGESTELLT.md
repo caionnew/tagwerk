@@ -4,6 +4,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Wortwahl-Regel: „fast richtig“, wenn ein Inhaltswort laut Wörterbuch zum deutschen Satz passt (20.12., C).** An der Satzbank vielversprechend, an deinen echten Fehlern wertlos: 8 der 9 Antworten, die sie gehoben hätte, waren Formfehler am richtigen Wort. Zahlen in BEFUNDE.md. Wer es wieder versucht: gleiche Grundform und Funktionswörter ausschließen; dann blieb im Backup vom 20.12. eine einzige Antwort.
 - **Leiste unten, Sprache und Wischen, verworfene Ideen (gezeigt am 19.12.; umgesetzt in 24.172.0: Wischen der ganzen Ansicht zwischen den Sprachen, Wahl „Alle · SV · ES“ im Fortschritt, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel):**
   - **Wischen nur auf der Tageskarte (B−):** Dein Einwand: Es geht ums Erreichen mit dem Daumen, nicht um die Karte. Jetzt wischt die ganze Ansicht.
   - **Sprache unten in der Leiste (B−):** gut erreichbar, mischt aber Wege und Wahl; „Alle“ für den Fortschritt passte schlecht. Das Wischen löst die Erreichbarkeit.

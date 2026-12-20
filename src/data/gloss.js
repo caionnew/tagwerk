@@ -3286,6 +3286,9 @@ förhandlingserfarenhet||Verhandlungserfahrung (en-Wort)
 kärnkraft||Atomkraft, Kernkraft (en-Wort)
 kärnkraftsfråga||Atomkraftfrage (en-Wort)
 kärnkraftsfrågan|kärnkraftsfråga|die Atomkraftfrage
+atomkraft||Atomkraft (en-Wort, üblicher ist kärnkraft)
+atomkraftsfråga||Atomkraftfrage (en-Wort)
+atomkraftsfrågan|atomkraftsfråga|die Atomkraftfrage
 budgetförslag||Haushaltsentwurf (ett-Wort)
 skogskant||Waldrand (en-Wort)
 skogskanten|skogskant|der Waldrand

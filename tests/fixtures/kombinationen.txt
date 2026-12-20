@@ -196,6 +196,7 @@ Han låtsas som att han inte visste något om det.
 Han låtsas som att han inte hade vetat någonting om det.
 Han låtsas som att han inte hade känt till det.
 Han låtsas som att han inte hade vetat om det.
+Han låtsas som att han inte visste om det.
 # sv bisats | Det var tydligt att vi inte skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna med tåget.
 Det var klart att vi inte längre skulle hinna till tåget.
@@ -1373,18 +1374,25 @@ Inför jul är det alltid mycket att göra här.
 Jag hör av mig om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet mer.
+Jag återkommer om ett par dagar, så snart som jag vet mer.
+Jag hör av mig om ett par dagar, så snart som jag vet mer.
 Jag återkommer om några dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet något mer.
 Jag hör av mig om ett par dagar, så snart jag vet något mer.
 Jag återkommer om ett par dagar när jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet något mer.
+Jag återkommer om ett par dagar, så snart som jag vet något mer.
+Jag återkommer om några dagar, så snart som jag vet mer.
+Jag hör av mig om ett par dagar, så snart som jag vet något mer.
 # sv tid | För över hundra år sedan fanns det bara skog här.
 För mer än hundra år sen fanns det bara skog här.
 För mer än hundra år sen fanns det endast skog här.
+För mer än hundra år sen fanns här bara skog.
 Det fanns bara skog här för mer än hundra år sedan.
 För mer än hundra år sedan fanns det endast skog här.
 Här fanns det bara skog för mer än hundra år sedan.
 För över hundra år sen fanns det endast skog här.
+För över hundra år sen fanns här bara skog.
 För drygt hundra år sedan var det endast skog här.
 # sv tid | Vi ses på torsdag nästa vecka.
 Vi ses torsdag i nästa vecka.
@@ -1439,6 +1447,11 @@ Jag har tänkt ta ett friår nästa år.
 Jag har planer på att ta ett friår nästa år.
 # sv framtid | Om vi inte skyndar oss kommer vi att missa sista bussen.
 Om vi inte skyndar oss kommer vi missa den sista bussen.
+# sv framtid | Du behöver inte gå upp tidigt i morgon.
+Du måste inte stiga upp tidigt i morgon.
+Du måste inte stiga upp i morgon bitti.
+Du behöver inte stiga upp i morgon bitti.
+Du måste inte gå upp i morgon bitti.
 # sv framtid | Det lär bli varmare igen i morgon.
 Det blir nog varmare i morgon igen.
 Det kommer nog att bli varmare i morgon igen.
@@ -1774,6 +1787,7 @@ Vi söker en lägenhet som det även får plats ett piano i.
 Vi söker en lägenhet i vilken det även får plats ett piano.
 Vi söker en lägenhet som det också finns plats för ett piano i.
 Vi söker en lägenhet i vilken det också finns plats för ett piano.
+Vi söker en lägenhet som också har plats för ett piano.
 Vi letar efter en lägenhet som det även finns plats för ett piano i.
 Vi letar efter en lägenhet i vilken det även finns plats för ett piano.
 Vi letar efter en lägenhet som det också får plats ett piano i.
@@ -2209,6 +2223,8 @@ Partiet vill ännu inte ta ställning i kärnkraftsfrågan.
 Partiet vill ännu inte ta ställning till kärnkraftsfrågan.
 Partiet vill ännu inte ta ställning i frågan om kärnkraften.
 Partiet vill ännu inte ta ställning när det gäller kärnkraften.
+Partiet vill ännu inte ta ställning i atomkraftsfrågan.
+Partiet vill ännu inte ta ställning i frågan om atomkraft.
 # sv kollok | Regeringen lägger fram sitt budgetförslag för infrastrukturen i september.
 Regeringen presenterar sitt budgetförslag för infrastruktur i september.
 Regeringen kommer att lägga fram sitt budgetförslag för infrastruktur i september.
@@ -4346,10 +4362,13 @@ Tendríamos que salir a comer juntos con más frecuencia.
 Deberíamos salir a comer juntos más seguido.
 Deberíamos salir a comer juntos con más frecuencia.
 Tendríamos que salir a cenar juntos más seguido.
+Tendríamos que salir a cenar más seguido.
 Tendríamos que salir a cenar juntos con más frecuencia.
+Tendríamos que salir a cenar más a menudo.
 Deberíamos ir a comer juntos más seguido.
 Tendríamos que ir a comer juntos más seguido.
 Deberíamos comer fuera juntos más seguido.
+Deberíamos salir a cenar más seguido.
 Deberíamos ir a comer juntos con más frecuencia.
 Tendríamos que ir a comer juntos con más frecuencia.
 Deberíamos comer fuera juntos con más frecuencia.
@@ -5811,6 +5830,10 @@ A los treinta años, enviudó.
 # es cambio | Se hizo rico con su empresa.
 Se hizo rico gracias a su compañía.
 Se enriqueció con su compañía.
+# es cambio | No te pongas furioso, solo era una broma.
+No te pongas furiosa, solo fue una broma.
+No te enfades, solo fue una broma.
+No te enojes, solo fue una broma.
 # es cambio | Desde que es famoso, se ha vuelto insoportable.
 Desde que se hizo famoso, se volvió insoportable.
 Desde que se hizo famoso, se ha vuelto inaguantable.
@@ -6155,12 +6178,16 @@ Finalmente me he decidido por el apartamento más pequeño.
 Al final elegí el apartamento más pequeño.
 Finalmente me decidí por el apartamento más pequeño.
 Me decidí al final por el apartamento más pequeño.
+Al final he escogido el apartamento más pequeño.
+Al final escogí el apartamento más pequeño.
 Al final opté por el departamento más pequeño.
 Al final me he decidido por el departamento más pequeño.
 Finalmente me he decidido por el departamento más pequeño.
 Al final elegí el departamento más pequeño.
 Finalmente me decidí por el departamento más pequeño.
 Me decidí al final por el departamento más pequeño.
+Al final he escogido el departamento más pequeño.
+Al final escogí el departamento más pequeño.
 Finalmente me he decidido por el piso más pequeño.
 Me decidí por el piso más pequeño al final.
 Me decidí por el apartamento más pequeño al final.
@@ -6169,16 +6196,22 @@ Me decidí por el departamento más pequeño al final.
 Me he decidido por el piso más pequeño al final.
 Elegí el piso más pequeño al final.
 Me decidí por el piso más pequeño finalmente.
+He escogido el piso más pequeño al final.
+Escogí el piso más pequeño al final.
 Opté por el apartamento más pequeño al final.
 Me he decidido por el apartamento más pequeño al final.
 Me he decidido por el apartamento más pequeño finalmente.
 Elegí el apartamento más pequeño al final.
 Me decidí por el apartamento más pequeño finalmente.
+He escogido el apartamento más pequeño al final.
+Escogí el apartamento más pequeño al final.
 Opté por el departamento más pequeño al final.
 Me he decidido por el departamento más pequeño al final.
 Me he decidido por el departamento más pequeño finalmente.
 Elegí el departamento más pequeño al final.
 Me decidí por el departamento más pequeño finalmente.
+He escogido el departamento más pequeño al final.
+Escogí el departamento más pequeño al final.
 Me he decidido por el piso más pequeño finalmente.
 # es preposiciones | Siempre se queja de todo, pero nunca hace nada.
 Se queja siempre de todo, pero no hace nunca nada.

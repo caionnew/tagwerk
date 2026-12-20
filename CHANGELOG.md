@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.174.0
+**Alle 46 Regeln neu durchgesehen, Satzbau bei der Wortstellung, Übungsart klappt auf wie Wortart.** Deine Bitte vom 20.12.
+- **Regeln:** Jede Regel hat jetzt denselben Aufbau: oben der Kernsatz, darunter die Übersicht, dann kurze Punkte unter „Gut zu wissen“, jeder mit einem Beispiel in einer eigenen Zeile, wo nötig mit Übersetzung. Bisher stand der Rest in einem Absatz, Erklärung und Beispiele durcheinander. Schwedische und spanische Wörter im Text stehen kursiv in der Schrift der Beispiele, so sieht man auf einen Blick, was Sprache und was Erklärung ist.
+- **Neu gefasst oder ergänzt:** 31 von 46 Themen haben jetzt eine Übersicht (vorher 8), etwa Präteritum oder Perfekt, Pluralformen, Adjektivendungen, Konnektoren (mit der Wortstellung, die jeweils folgt), Zukunft & Modalverben, Uhrzeiten, Falsche Freunde, Subjuntivo, por oder para, si-Sätze. Neue Punkte sind zum Beispiel: Die schwedische Präposition bleibt in Fragen hinten (Vad tänker du på?), die spanische steht vorn (¿En qué piensas?); y media zählt ab der vollen Stunde, anders als „halb vier“; nach si nie Futur; kein persönliches a nach tener. Fehler korrigiert: Bei den spanischen Konnektoren stand „Zusatz“, obwohl keiner der genannten einen Zusatz zeigt.
+- **Satzbau:** Wortstellung im Nebensatz, Inversion und Partikelverben zeigen den Satz als Tabelle mit den Stellen (Vorfeld, Verb, Subjekt, inte …). Die Stelle, um die es geht, ist farbig.
+- **Übungsart klappt auf:** Wie bei Wortart steht dort jetzt, was die Übungsart verlangt, die letzten 30 Tage, in welchen Themen die meisten Fehler lagen und bei Übungsarten mit Tippen die Art der Fehler (Form oder Funktionswort, Wortstellung, Wortschatz, fehlendes Wort, Tippfehler, „Weiß ich nicht“). Themen und Fehlerarten je Übungsart zählt die App erst ab dieser Version; bis genug zusammenkommt, stehen dort nur die 30 Tage.
+- **Wortart:** Die aufgeklappte Zeile sagt jetzt, welche Wörter zur Wortart gehören (Präpositionen wie i, på, om, till). Lagen alle Fehler in einem Thema, stand dieselbe Zahl zweimal da („5 von 75“ oben und beim Thema); jetzt steht dort nur „Alle Fehler im Thema …“ mit dem Verweis.
+- **Dein Stand:** Neu sind zwei Zähler je Tag im Fehlerprotokoll; alte Stände und Backups laden wie bisher.
+
 ## 24.173.0
 **Die Stufe misst die App selbst, die Einstellung „Niveau“ wird zur Zielsprache der Aufgaben.** Deine Frage vom 20.12.: Soll ich das Niveau senken, oder kümmert sich die App? Zahlen in docs/BEFUNDE.md, Simulation in docs/RESEARCH.md.
 - **Erster freier Versuch zählt für die Leiter:** Bisher maß die Leiter je Thema nur den ersten Kontakt mit einem neuen Satz (die Lücke), und die traf die Stufe: Schwedisch B2 im Dezember 81 % richtig. Die erste freie Übersetzung desselben Satzes gelang aber nur zu 44 % (Schwedisch) und 48 % (Spanisch). Jetzt zählt sie mit: misslungen eine Sprosse tiefer, drei gelungene Messungen in Folge eine höher. Neue Sätze kommen dann öfter auf B1 oder A2, bis du sie frei bildest; in der Simulation sinken die Fehlschläge je neuem Satz um etwa ein Viertel.

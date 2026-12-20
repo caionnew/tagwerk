@@ -8,7 +8,7 @@ const termsFor = app.get('termsFor'), termSheetHtml = app.get('termSheetHtml');
 const other = { sv:'es', es:'sv' };
 const reOf = t => new RegExp('(?<![A-Za-zÄÖÜäöüß-])(?:' + t.re + ')(?![A-Za-zÄÖÜäöüß])');
 // Was die App in einer Sprache an Erklärungen zeigt: Themen, Satzbank, Wörterbuch
-const explanations = lang => [...TRAPS[lang].flatMap(t => [t.short || '', t.rule || '']), ...BANK[lang].map(i => i.note || ''), ...GLOSS_RAW[lang].split('\n').map(l => l.split('|')[2] || '')];
+const explanations = lang => [...TRAPS[lang].flatMap(t => [t.short || '', ...[].concat(t.rule || []).flat(), ...(t.table || []).map(r => r[1])]), ...BANK[lang].map(i => i.note || ''), ...GLOSS_RAW[lang].split('\n').map(l => l.split('|')[2] || '')];
 
 test('Begriffe: jeder hat eine Fassung je Sprache oder ist ein App-Begriff, Themen gibt es', () => {
   const keys = new Set();

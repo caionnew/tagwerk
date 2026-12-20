@@ -365,7 +365,7 @@ function feedbackHtml(r, ex, c){
     }
     else if (ex.type === 'gen') out += `<p class="expl">${termify(ex.data.note)}</p>`;
     // Nur eine Stelle anders, ohne geprüften Teil (der Satz hat keine Lücke): zuerst diese Stelle, dann die Regel des Satzes (seit 24.154.0)
-    else if (tr && (item.note || tr.short)) { out += `${spotTxt && !vocabLine && !c.refl && !c.form ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${termify(noteOf(item) || tr.short)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
+    else if (tr && (item.note || tr.short)) { out += `${spotTxt && !vocabLine && !c.refl && !c.form ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${ruleHtml(noteOf(item) || tr.short, lang)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
     if (!originShown) { out += originLine; originShown = true; }
     out += acceptLink(ex, c);
     if (ex.type === 'free' && !c.gaveUp && c.input) {

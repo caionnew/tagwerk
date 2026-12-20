@@ -146,8 +146,9 @@ test('Regelblatt: Übersicht nach Signalwort, beide Normen je Zeile, die Abfrage
   const tr = run("TRAPS.es.find(t => t.id === 'perfecto')");
   assert.deepEqual(tr.table.map(r => r[0]), ['ayer, en 2018', 'hoy, ya', 'nunca, este año']);
   assert.ok(tr.table.slice(1).every(r => /Spanien/.test(r[1]) && /Lateinamerika/.test(r[1])));
-  assert.match(tr.rule, /„wie in Spanien“ oder „wie in Lateinamerika“/);
-  assert.match(tr.rule, /„Andere Norm“, kommt gleich noch einmal/);
+  const rule = run("rulePoints(trapMeta('es', 'perfecto')).flat().map(rulePlain).join(' ')");
+  assert.match(rule, /„wie in Spanien“ oder „wie in Lateinamerika“/);
+  assert.match(rule, /„Andere Norm“, kommt gleich noch einmal/);
 });
 test('Rundenende: Grund bei der anderen Norm', () => {
   assert.equal(app.get('roundWhy')({ result:'near', why:{ kind:'norm', norm:'la' } }, null, 'es'), 'Andere Norm, gefragt war Lateinamerika');

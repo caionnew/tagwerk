@@ -45,9 +45,18 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   await expect(card.locator('.mname', { hasText:'Verben' })).toBeVisible();
   expect(await page.locator('.errseg ~ .erows .mrow').count()).toBeGreaterThan(2);
   await page.click('[data-a=wcopen][data-t=verb]');
-  await expect(page.locator('.wcdet .wccap')).toContainText('Letzte 30 Tage:');
-  await expect(page.locator('.wcdet .wct').first()).toContainText('Präteritum oder Perfekt');
+  await expect(page.locator('.wcdet .wccap')).toContainText('Verbformen');
+  await expect(page.locator('.wcdet .wct').first()).toContainText('Letzte 30 Tage');
+  await expect(page.locator('.wcdet .wct .link').first()).toContainText('Präteritum oder Perfekt');
   await expect(page.locator('[data-a=wcopen][data-t=verb]')).toHaveAttribute('aria-expanded', 'true');
+  // Übungsart klappt genauso auf (seit 24.174.0)
+  await page.click('[data-a=errtab][data-t=t]');
+  await page.click('[data-a=etopen] >> nth=0');
+  await expect(page.locator('[data-a=etopen] >> nth=0')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.wcdet .wct').first()).toContainText('Letzte 30 Tage');
+  await page.click('[data-a=etopen] >> nth=0');
+  await expect(page.locator('.wcdet')).toHaveCount(0);
+  await page.click('[data-a=errtab][data-t=e]');
   // Tipp auf ein Thema: Themenblatt auf „Deine Zahlen“ mit Verlauf; „Regel“ zeigt die Erklärung
   await rows.first().click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');

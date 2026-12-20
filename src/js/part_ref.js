@@ -44,14 +44,43 @@ function strahlSheetHtml(lang, trap){
   if (!list) return '';
   return `<p class="pop-sub">Am Zeitstrahl</p><ul class="tlsheet">${list.map(([tl, de]) => `<li>${strahlSvg(tl, de, lang, { done:true, mini:true })}<span class="tl-de">${esc(de)}</span></li>`).join('')}</ul>`;
 }
+// Regeltexte (seit 24.174.0): ‹…› markiert Wörter der Zielsprache. Sie stehen in der Schrift der Beispiele, so trennt das Auge
+// Erklärung und Sprache, ohne Anführungszeichen. Gilt für short, rule und die mittlere Spalte von table.
+const TL_MARK = /‹([^‹›]+)›/g;
+// Endungen (‹-or›, -ción) brechen nicht nach dem Bindestrich um: geschützter Bindestrich am Wortanfang
+const endHyph = s => String(s).replace(/(^|[\s(])-(?=\p{L})/gu, '$1\u2011');
+function ruleHtml(text, lang){ return termify(text).replace(TL_MARK, (m, x) => `<span class="tlw" lang="${lang}">${endHyph(x)}</span>`); }
+function rulePlain(text){ return String(text || '').replace(TL_MARK, '$1'); }
+// rule: Punkte, jeder ein Satz oder [Satz, Beispiel, Übersetzung]; das Beispiel steht in einer eigenen Zeile, die Übersetzung
+// dahinter in Anführungszeichen. Ein einzelner Punkt ohne Aufzählungszeichen.
+const rulePoints = tr => [].concat(tr.rule || []).filter(Boolean);
+// Nach Satzbau oder Übersicht stehen die Punkte unter „Gut zu wissen“, sonst direkt unter dem Kernsatz.
+function rulePointsHtml(tr, lang){
+  const pts = rulePoints(tr);
+  if (!pts.length) return '';
+  const one = p => { const [t, ex, de] = Array.isArray(p) ? p : [p]; return `${ruleHtml(t, lang)}${ex ? `<span class="rpx"><span lang="${lang}">${esc(ex)}</span>${de ? ` <span class="rpg">„${esc(de)}“</span>` : ''}</span>` : ''}`; };
+  const head = tr.table || tr.schema ? '<p class="pop-sub">Gut zu wissen</p>' : '';
+  return head + (pts.length === 1 ? `<p class="pop-t">${one(pts[0])}</p>` : `<ul class="rpts${head ? ' m0' : ''}">${pts.map(p => `<li>${one(p)}</li>`).join('')}</ul>`);
+}
+// Satzbau (seit 24.174.0) für Themen der Wortstellung: Spalten sind die Stellen im Satz, Zeilen Beispielsätze. Die Spalte, um die
+// es im Thema geht (hi), ist farbig; eine leere Stelle zeigt einen Strich. Eine echte Tabelle: Spalten richten sich nach dem längsten Wort.
+function schemaHtml(sc, lang){
+  if (!sc) return '';
+  const hi = i => (i === sc.hi ? ' class="sc-hi"' : '');
+  const cell = (x, i) => `<td${i === sc.hi ? ` class="sc-hi${x ? '' : ' sc-0'}"` : x ? '' : ' class="sc-0"'}>${x ? esc(x) : '–'}</td>`;
+  return `<div class="schema"><table aria-label="Satzbau"><thead><tr>${sc.cols.map((c, i) => `<th scope="col"${hi(i)}>${esc(c)}</th>`).join('')}</tr></thead>`
+    + `<tbody lang="${lang}">${sc.rows.map(r => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 // Themenblatt mit zwei Reitern (seit 24.75): „Regel“ (Erklärung, Beispiele, typischer Fehler) und „Deine Zahlen“. Aus der
 // Themenliste in Fortschritt öffnet es auf „Deine Zahlen“, sonst auf „Regel“.
+// Reihenfolge (seit 24.174.0): Kernsatz, Satzbau, Übersicht, Punkte, Zeitstrahl, Beispiele, typischer Fehler
 function topicSheetHtml(P){
   const tr = trapMeta(P.lang, P.trap), lang = P.lang, num = P.tab === 'num', err = P.err;
   const seg = `<div class="minseg dseg" role="radiogroup">${[['rule', 'Regel'], ['num', 'Deine Zahlen']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(P.tab || 'rule') === k}" data-a="toptab" data-t="${k}">${l}</button>`).join('')}</div>`;
-  const rule = `<p class="popde"><b>${termify(tr.short)}</b></p>
-    ${tr.table ? `<div class="ttab">${tr.table.map(([v, when, ex]) => `<div class="tt-r"><span class="tt-v" lang="${lang}">${esc(v)}</span><span class="tt-d">${esc(when)}<span class="tt-x" lang="${lang}">${esc(ex)}</span></span></div>`).join('')}</div>` : ''}
-    ${tr.rule ? `<p class="pop-t">${termify(tr.rule)}</p>` : ''}
+  const rule = `<p class="popde"><b>${ruleHtml(tr.short, lang)}</b></p>
+    ${schemaHtml(tr.schema, lang)}
+    ${tr.table ? `<div class="ttab">${tr.table.map(([v, when, ex]) => `<div class="tt-r"><span class="tt-v" lang="${lang}">${esc(endHyph(v))}</span><span class="tt-d">${ruleHtml(when, lang)}<span class="tt-x" lang="${lang}">${esc(ex)}</span></span></div>`).join('')}</div>` : ''}
+    ${rulePointsHtml(tr, lang)}
     ${strahlSheetHtml(lang, P.trap)}
     ${P.examples.length ? `<p class="pop-sub">Beispiele</p><ul class="exl">${P.examples.map(x => `<li><span class="wordrow" lang="${lang}">${linkWords(x.target, lang)}</span>${x.de ? `<span class="exg">${esc(x.de)}</span>` : ''}</li>`).join('')}</ul>` : ''}
     ${err ? `<p class="pop-sub">Typischer Fehler</p><p class="errx" lang="${lang}">${err.words.map((w, i) => err.wrong.includes(i) ? `<span class="w-bad">${esc(w)}</span>` : esc(w)).join(' ')}</p><p class="okx" lang="${lang}">${esc(err.full)}</p>` : ''}`;
@@ -179,7 +208,7 @@ function nextDateOf(ev){
 function viewRef(){
   const lang = S.lang, kind = S.ref, back = S.refFrom || 'extra';
   if (kind === 'topics') {
-    return backBar('Grammatik kurz erklärt', back) + `<div class="rows">${TRAPS[lang].map(tr => `<button type="button" class="row" data-a="topic" data-t="${tr.id}"><span class="txt"><span class="rt">${esc(tr.label)}</span><span class="rd">${esc(tr.short.length > 90 ? tr.short.slice(0, 88).replace(/\s\S*$/, '') + ' …' : tr.short)}</span></span></button>`).join('')}</div>`;
+    return backBar('Grammatik kurz erklärt', back) + `<div class="rows">${TRAPS[lang].map(tr => `<button type="button" class="row" data-a="topic" data-t="${tr.id}"><span class="txt"><span class="rt">${esc(tr.label)}</span><span class="rd">${esc((x => (x.length > 90 ? x.slice(0, 88).replace(/\s\S*$/, '') + ' …' : x))(rulePlain(tr.short)))}</span></span></button>`).join('')}</div>`;
   }
   if (kind === 'kultur') return viewKultur(back);
   if (kind === 'post') return viewPost(back);

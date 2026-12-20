@@ -22,7 +22,7 @@ function richDB(lang, t = new Date()){
   for (let k = 40; k >= 1; k--) {
     if (k % 6 === 0) continue;
     db.done[ds(k)] = true; db.log[ds(k)] = { [lang]:{ n:14, secs:420 + (k % 5) * 60, fresh:k % 3 ? 2 : 0, mat:k % 4 ? 0 : 1 } };
-    db.tlog[ds(k)] = { h:{ [k % 3 ? 7 : 21]:10 }, [lang]:{ 'p:inversion':[3, k % 2], 'p:bisats':[3, k % 3 ? 1 : 0], 'p:species':[2, k % 2], 'p:tempus':[2, 0], 't:free':[4, k % 2], 'w:verb':[4, k % 2], 'w:prep':[3, k % 3 ? 0 : 1], 'w:art':[3, 0], 'w:form':[2, k % 2], 'y:verb|tempus':[2, k % 2], 'y:prep|tid':[3, k % 3 ? 0 : 1], 'y:form|species':[2, k % 2], 't:tiles':[4, 0], 't:gap':[3, k % 4 ? 0 : 1], 'e:order':k % 2, 'e:word':k % 3 ? 0 : 1, 'e:spell':k % 7 ? 0 : 1 } };
+    db.tlog[ds(k)] = { h:{ [k % 3 ? 7 : 21]:10 }, [lang]:{ 'p:inversion':[3, k % 2], 'p:bisats':[3, k % 3 ? 1 : 0], 'p:species':[2, k % 2], 'p:tempus':[2, 0], 't:free':[4, k % 2], 'w:verb':[4, k % 2], 'w:prep':[3, k % 3 ? 0 : 1], 'w:art':[3, 0], 'w:form':[2, k % 2], 'y:verb|tempus':[2, k % 2], 'y:prep|tid':[3, k % 3 ? 0 : 1], 'y:form|species':[2, k % 2], 't:tiles':[4, 0], 't:gap':[3, k % 4 ? 0 : 1], 'x:free|tempus':[2, k % 2], 'x:free|bisats':[2, 0], 'x:tiles|inversion':[4, 0], 'x:gap|species':[3, k % 4 ? 0 : 1], 'f:free|word':k % 4 === 1 ? 1 : 0, 'f:free|order':k % 4 === 3 ? 1 : 0, 'f:gap|word':k % 4 ? 0 : 1, 'e:order':k % 2, 'e:word':k % 3 ? 0 : 1, 'e:spell':k % 7 ? 0 : 1 } };
   }
   bankIds(lang, 90).forEach((id, i) => { db.st[id] = { s:10 + i, d:4, ivl:i % 3 === 0 ? 30 : 6, last:ds(2), due:ds(-3), reps:3, ok:3, bad:0, alts:[] }; });
   return db;
@@ -224,10 +224,13 @@ function jahreDB(lang){
     db.snap[d] = Object.fromEntries(Object.keys(L).map(l => { const c = cum[l]; return [l, { n:c.n, m:c.m, a:c.a, k:Math.round(c.n * 0.88), w:Math.round(250 + c.n * 2.1), wf:Math.round(c.m * 1.6), sp:[Math.round(3 + 40 * f), Math.round(9 + 160 * f), Math.round(25 + 420 * f)] }]; }));
     const hr = rnd() < 0.7 ? 7 + Math.round(rnd()) : 20 + Math.round(rnd() * 2), tl = { h:{ [hr]:Object.values(L).reduce((x, y) => x + y.n, 0) } };
     Object.keys(L).forEach(l => { const o = tl[l] = {}; T[l].forEach((id, j) => { const n = 1 + Math.round(rnd() * 2), r = [0.3, 0.25, 0.08, 0.35, 0.2, 0.15, 0.22][j] * (1 - 0.4 * f); o['p:' + id] = [n, rnd() < r * n ? 1 : 0]; });
-      o['t:free'] = [6, Math.round(6 * (0.35 - 0.1 * f))]; o['t:gap'] = [8, Math.round(8 * 0.12)]; o['t:tiles'] = [3, rnd() < 0.2 ? 1 : 0]; o['w:verb'] = [5, Math.round(rnd() * 2)]; o['w:prep'] = [3, rnd() < 0.3 ? 1 : 0]; });
+      o['t:free'] = [6, Math.round(6 * (0.35 - 0.1 * f))]; o['t:gap'] = [8, Math.round(8 * 0.12)]; o['t:tiles'] = [3, rnd() < 0.2 ? 1 : 0]; o['w:verb'] = [5, Math.round(rnd() * 2)]; o['w:prep'] = [3, rnd() < 0.3 ? 1 : 0];
+      // Je Übungsart Thema und Fehlerart (seit 24.174.0)
+      const m = o['t:free'][1], g = rnd(); o['x:free|' + T[l][0]] = [3, Math.ceil(m / 2)]; o['x:free|' + T[l][1]] = [3, Math.floor(m / 2)];
+      o['f:free|word'] = g < 0.6 ? m : 0; o['f:free|order'] = g >= 0.6 && g < 0.85 ? m : 0; o['f:free|gave'] = g >= 0.85 ? m : 0; o['x:gap|' + T[l][2]] = o['t:gap'].slice(); });
     if (k <= 120) db.tlog[d] = tl;
     else { const dt = new Date(t.getFullYear(), t.getMonth(), t.getDate() - k), mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() - ((dt.getDay() + 6) % 7)), mk = dayStr(0, mon), W = db.tweek[mk] = db.tweek[mk] || {};
-      Object.keys(L).forEach(l => { const o = W[l] = W[l] || {}; Object.keys(tl[l]).forEach(x => { o[x] = [(o[x] || [0, 0])[0] + tl[l][x][0], (o[x] || [0, 0])[1] + tl[l][x][1]]; }); }); }
+      Object.keys(L).forEach(l => { const o = W[l] = W[l] || {}; Object.keys(tl[l]).filter(x => /^[pt]:/.test(x)).forEach(x => { o[x] = [(o[x] || [0, 0])[0] + tl[l][x][0], (o[x] || [0, 0])[1] + tl[l][x][1]]; }); }); }
   }
   ['sv', 'es'].forEach(l => B[l].slice(0, cum[l].n).forEach((id, i) => { const s = 2 + Math.round(rnd() * rnd() * 600), last = ds(1 + Math.round(rnd() * Math.min(s, 120))); db.st[id] = { s, d:3 + rnd() * 5, ivl:s, last, due:ds(-Math.round(s * 0.5)), reps:4 + Math.round(rnd() * 12), ok:5, bad:1, lapses:rnd() < 0.3 ? 1 : 0, alts:[], matured:i < cum[l].m }; }));
   db.gen = { genus_sv:{ ok:40, bad:9 }, genus_es:{ ok:36, bad:12 } };

@@ -73,11 +73,17 @@ test('Karte „Wie du Fehler machst“, Reiter Wortart: Quote mit Bereich, gleic
   run(`S.wcOpen = 'verb'`);
   h = run(`errorWaysHtml('sv')`);
   assert.match(h, /class="mrow open" data-a="wcopen" data-t="verb" aria-expanded="true"/);
-  assert.match(h, /<div class="wcdet" id="wcd-verb"><p class="wccap">Letzte 30 Tage: 12 von 40 falsch<\/p><p class="wct"><button type="button" class="link" data-a="topic" data-t="tempus">Präteritum oder Perfekt<\/button><span>9 von 25<\/span><\/p><p class="wct"><button type="button" class="link" data-a="topic" data-t="passiv">[^<]+<\/button><span>3 von 15<\/span><\/p><\/div>/);
+  // Seit 24.174.0: erst was zur Wortart gehört, dann die 30 Tage als Zeile, die Themen unter einer Überschrift
+  assert.match(h, /<div class="wcdet" id="wcd-verb"><p class="wccap">Verbformen, auch Hilfs- und Modalverben wie <span class="tlw" lang="sv">är<\/span>, <span class="tlw" lang="sv">har<\/span>, <span class="tlw" lang="sv">ska<\/span>\.<\/p><p class="wct"><span class="wck">Letzte 30 Tage<\/span><span><b>12<\/b> von 40 falsch<\/span><\/p><p class="wcsub">Am häufigsten falsch in<\/p><p class="wct"><button type="button" class="link" data-a="topic" data-t="tempus">Präteritum oder Perfekt<\/button><span>9 von 25<\/span><\/p><p class="wct"><button type="button" class="link" data-a="topic" data-t="passiv">[^<]+<\/button><span>3 von 15<\/span><\/p><\/div>/);
+  // Alles aus einem Thema: nur der Verweis, nicht dieselbe Zahl ein zweites Mal
+  run(`S.wcOpen = 'prep'`);
+  h = run(`errorWaysHtml('sv')`);
+  assert.match(h, /<p class="wct"><span class="wck">Letzte 30 Tage<\/span><span><b>12<\/b> von 30 falsch<\/span><\/p><p class="wct"><span class="wck">Alle Fehler im Thema <button type="button" class="link inl" data-a="topic" data-t="tid">Präpositionen bei Zeit &amp; Ort<\/button><\/span><\/p><\/div>/);
+  assert.doesNotMatch(h, /12 von 30<\/span>/);
   // Ohne Fehler: nur die Anzahl; letzte Zeile ohne Linie darunter
   run(`S.wcOpen = 'form'`);
   h = run(`errorWaysHtml('sv')`);
-  assert.match(h, /<div class="wcdet mlast" id="wcd-form"><p class="wccap">Letzte 30 Tage: 1 von 20 falsch<\/p><\/div>/);
+  assert.match(h, /<div class="wcdet mlast" id="wcd-form"><p class="wccap">Endungen von Nomen und Adjektiven für Zahl, Genus und Bestimmtheit\.<\/p><p class="wct"><span class="wck">Letzte 30 Tage<\/span><span><b>1<\/b> von 20 falsch<\/span><\/p><\/div>/);
   // Ohne Wortart-Daten fehlt der Reiter
   run(`DB.tlog = { [today()]: { sv: { 't:gap':[30, 5], 't:free':[20, 3], 't:tiles':[20, 1] } } }; S.errTab = 'e';`);
   h = run(`errorWaysHtml('sv')`);

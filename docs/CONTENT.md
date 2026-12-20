@@ -30,7 +30,14 @@ Ich bleibe zu Hause, weil … | Jag stannar hemma eftersom jag inte mår bra. | 
 - **Herkunft einer Wendung**: nur, wo sie belegt ist und sich in einem Satz erklären lässt, als `(Herkunft: …)` ganz am Ende der Erklärung, ohne Klammern darin, höchstens etwa 190 Zeichen. Sie erscheint als eigene Zeile unter der Lösung, beim ersten Kontakt auch bei richtiger Antwort, danach bei falscher. Keine Volksetymologie und keine Legenden: Wo die Quellen mehrere Theorien nennen oder nur eine Geschichte erzählen (el quinto pino, tomar el pelo, hablar por los codos), bleibt sie weg. Bisher bei ingen ko på isen, ana ugglor i mossen, buscarle tres pies al gato, dar gato por liebre, un cero a la izquierda.
 - Die Kennung eines Satzes ist ein Hash des Zielsatzes. **Einen Zielsatz zu ändern, setzt seinen Lernstand zurück.** Tippfehler im Deutschen sind unkritisch.
 
-Themen (Schlüssel wie `bisats`, `subjuntivo`) und ihre Regeltexte stehen in `TRAPS` in `src/js/part_head.js`. `short` ist die fette Einleitung im Themenblatt und bleibt kurz (etwa ein Satz); wo mehrere Formen nebeneinanderstehen, zeigt `table` sie als kleine Übersicht (Zeilen aus Form, Gebrauch, Beispiel; bisher bei „werden“ und den Verbalperiphrasen), `rule` ergänzt danach nur noch, was nicht in die Übersicht passt.
+Themen (Schlüssel wie `bisats`, `subjuntivo`) und ihre Regeltexte stehen in `TRAPS` in `src/js/part_head.js`. Das Themenblatt zeigt sie in dieser Reihenfolge:
+- `short`: der Kernsatz, fett, höchstens 110 Zeichen. Er erscheint auch in der Rückmeldung und in „Grammatik kurz erklärt“.
+- `schema` (nur Wortstellung): Satzbau als Tabelle, `{ cols, hi, rows }`; `hi` ist die farbige Spalte (nie die erste), leere Stellen bleiben `''`.
+- `table`: Übersicht, Zeilen aus Form, Gebrauch, Beispiel. Wo mehrere Formen nebeneinanderstehen, gehört das in die Übersicht, nicht in die Punkte.
+- `rule`: höchstens vier Punkte, nach Satzbau oder Übersicht unter „Gut zu wissen“. Ein Punkt ist ein Satz oder `[Satz, Beispiel]` oder `[Satz, Beispiel, Übersetzung]`; das Beispiel steht in einer eigenen Zeile, also nicht noch einmal im Satz. Nichts aus der Übersicht wiederholen, keine Hinweise darauf, wie die App rechnet.
+- Wörter der Zielsprache in `short`, `rule` und in der mittleren Spalte von `table` stehen in `‹…›` (kursiv in der Schrift der Beispiele). Beispiele und die erste und dritte Spalte der Übersicht sind schon Zielsprache und bleiben ohne Zeichen.
+
+`tests/unit/regeltexte.test.js` prüft Länge, Zahl der Punkte, geschlossene Zeichen und den Satzbau.
 
 ### Neue Satzpakete: Abwechslung
 

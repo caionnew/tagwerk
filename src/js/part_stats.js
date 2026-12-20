@@ -163,7 +163,8 @@ function vocabTrap(ex){
 // Lösung von derselben Fassung sprechen: „Trots att hon länge har bott i Sverige talar …“ war ein Stellungsfehler gegen die Fassung
 // mit „länge talar“, gezeigt wurde aber die mit „pratar“.
 const mistakeFor = (ex, input, lang, ref) => mistake(input, ref ? [ref] : answersFor(ex), lang, testedPart(ex), vocabTrap(ex), ex.type === 'free');
-// Pro Tag und Sprache: Thema (p:), Übungsart (t:) jeweils [Aufgaben, Fehler], Fehlerart (e:) als Anzahl; dazu die Stunde (h)
+// Pro Tag und Sprache: Thema (p:), Übungsart (t:) jeweils [Aufgaben, Fehler], Fehlerart (e:) als Anzahl; dazu die Stunde (h),
+// Wortart (w:, y:) und je Übungsart Thema und Fehlerart (x:, f:)
 function recordAnswer(lang, ex, c, good){
   DB.tlog = DB.tlog || {};
   const t = today(), day = DB.tlog[t] = DB.tlog[t] || {}, L = day[lang] = day[lang] || {};
@@ -185,6 +186,11 @@ function recordAnswer(lang, ex, c, good){
   const trap = c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
   if (trap) { add('p:' + trap, topicOk); blockAdd(lang, trap, topicOk); }
   if (type) add('t:' + type, good);
+  // Je Übungsart (seit 24.174.0) auch das Thema (x:Übungsart|Thema, gewertet wie die Übungsart) und die Art des Fehlers als Anzahl
+  // (f:Übungsart|Art, nur getippte Antworten; „Weiß ich nicht“ als gave). Für die aufgeklappte Zeile im Reiter Übungsart.
+  if (type && trap && trap !== 'eigene') add('x:' + type + '|' + trap, good);
+  const fk = k || (!good && typed && c.gaveUp ? 'gave' : null);
+  if (type && fk) L['f:' + type + '|' + fk] = (L['f:' + type + '|' + fk] || 0) + 1;
   wordClassAdd(lang, ex, c, topicOk, k, trap, add);
   if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) { noteFirst(lang, ex.id, trap, topicOk); stairStep(lang, itemById(ex.id), topicOk); }
   const h = new Date().getHours(); day.h = day.h || {}; day.h[h] = (day.h[h] || 0) + 1;
@@ -518,25 +524,49 @@ function topicListHtml(lang){
   return `${head}<div class="chart"><div class="erows">${rows}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(M.mu, { clear:true })}</p>${change}${restLine}</div>`;
 }
 // Karte „Wie du Fehler machst“ im Sprach-Tab (bis 24.74 „Fehler“ mit dem Reiter „Thema“, der jetzt die Themenliste ist).
-// Übungsart: Fehlerquote mit demselben Modell wie die Themen (Vergessen, Schnitt der Übungsarten, rot wie jede Fehlerquote).
-// Fehlerart: Aufteilung der getippten Fehler, also Anteile in Grau, keine Quote. Sätze: hartnäckige Sätze.
-// Je Wortart die Summe der letzten 30 Tage (tot) und die Themen mit [Aufgaben, Fehler] aus y:Wortart|Thema (top), nach Fehlern,
-// dann Quote
-function wcByTopic(lang){
-  const t = today(), by = {}, tot = {};
+// Übungsart und Wortart: Fehlerquote mit demselben Modell wie die Themen (Vergessen, eigener Schnitt, rot wie jede Fehlerquote),
+// jede Zeile klappt auf. Sätze: hartnäckige Sätze.
+// Letzte 30 Tage für die aufgeklappten Zeilen: je Übungsart (t:) oder Wortart (w:) die Summe (tot), die Themen mit
+// [Aufgaben, Fehler] aus x:Übungsart|Thema oder y:Wortart|Thema (top, nach Fehlern, dann Quote) und bei Übungsarten die Arten
+// der Fehler aus f:Übungsart|Art (kinds, nach Anzahl)
+function errDetData(lang, tp, xp){
+  const t = today(), by = {}, tot = {}, kn = {};
   Object.keys(DB.tlog || {}).forEach(d => {
     const L = DB.tlog[d] && DB.tlog[d][lang], age = dayDiff(t, d); if (!L || age < 0 || age >= 30) return;
     Object.keys(L).forEach(key => {
-      if (key.startsWith('w:') && Array.isArray(L[key])) { const x = tot[key.slice(2)] = tot[key.slice(2)] || { n:0, k:0 }; x.n += L[key][0]; x.k += L[key][1]; return; }
-      if (!key.startsWith('y:') || !Array.isArray(L[key])) return;
-      const [cls, id] = key.slice(2).split('|'); if (!id || !trapMeta(lang, id)) return;
-      const m = by[cls] = by[cls] || {}, x = m[id] = m[id] || { id, n:0, k:0 };
-      x.n += L[key][0]; x.k += L[key][1];
+      const v = L[key], [pre, rest] = [key.slice(0, 2), key.slice(2)];
+      if (pre === tp + ':' && Array.isArray(v)) { const x = tot[rest] = tot[rest] || { n:0, k:0 }; x.n += v[0]; x.k += v[1]; return; }
+      const [a, b] = rest.split('|'); if (!b) return;
+      if (pre === xp + ':' && Array.isArray(v) && trapMeta(lang, b)) { const m = by[a] = by[a] || {}, x = m[b] = m[b] || { id:b, n:0, k:0 }; x.n += v[0]; x.k += v[1]; }
+      else if (xp === 'x' && pre === 'f:' && typeof v === 'number') { const m = kn[a] = kn[a] || {}; m[b] = (m[b] || 0) + v; }
     });
   });
-  const top = {};
-  Object.keys(by).forEach(c => { top[c] = Object.values(by[c]).sort((a, b) => b.k - a.k || b.k / b.n - a.k / a.n); });
-  return { tot, top };
+  const top = {}, kinds = {};
+  Object.keys(by).forEach(c => { top[c] = Object.values(by[c]).sort((p, q) => q.k - p.k || q.k / q.n - p.k / p.n); });
+  Object.keys(kn).forEach(c => { kinds[c] = Object.entries(kn[c]).filter(([k, n]) => KIND_LABEL(k) && n > 0).sort((p, q) => q[1] - p[1]); });
+  return { tot, top, kinds };
+}
+const KIND_LABEL = k => (k === 'gave' ? 'Weiß ich nicht' : ERR_KINDS[k] ? ERR_KINDS[k][0] : '');
+// Was eine Übungsart verlangt und was zu einer Wortart gehört: die erste Zeile der aufgeklappten Zeile
+const ERR_TYPE_DESC = { free:'Den ganzen Satz übersetzen.', gap:'Ein Wort oder eine Form im Satz ergänzen.', tiles:'Wörter in die richtige Reihenfolge bringen.',
+  hear:'Einen gehörten Satz oder Preis aufschreiben.', spot:'Das falsche Wort im Satz finden.', genus:'Das Genus eines Nomens wählen.',
+  time:'Uhrzeiten und Preise in Worten oder Ziffern schreiben.', trans:'Einen Satz umbauen, etwa in eine andere Zeitform.' };
+const WC_DESC = { verb:['Verbformen, auch Hilfs- und Modalverben', { sv:'är, har, ska', es:'he, estaba, fuera' }], prep:['Präpositionen', { sv:'i, på, om, till', es:'a, en, de, por, para' }],
+  art:['Artikel und Pronomen', { sv:'en, den, sin, honom', es:'el, la, lo, le, se' }], form:[{ sv:'Endungen von Nomen und Adjektiven für Zahl, Genus und Bestimmtheit', es:'Endungen von Nomen und Adjektiven für Zahl und Geschlecht' }, null],
+  func:['Konjunktionen, Partikeln und kleine Adverbien', { sv:'då, där, ju, nog', es:'como, donde, ya, también' }] };
+const wcDesc = (lang, id) => { const [t0, ex] = WC_DESC[id] || ['', null], t = typeof t0 === 'string' ? t0 : t0[lang]; return ex ? `${t} wie ${ex[lang].split(', ').map(w => `<span class="tlw" lang="${lang}">${w}</span>`).join(', ')}.` : `${t}.`; };
+// Aufgeklappte Zeile, bei Übungsart und Wortart gleich gebaut (seit 24.174.0): worum es geht, die letzten 30 Tage, die Themen mit
+// den meisten Fehlern (kommt alles aus einem Thema, nur der Verweis darauf, ohne dieselbe Zahl ein zweites Mal), bei Übungsarten
+// mit Tippen die Art der Fehler. Bis 24.173 klappte nur Wortart auf, mit Zahl und Themen.
+function errDetHtml(lang, id, cls, desc, t30, topics, kinds){
+  const link = (y, inl) => `<button type="button" class="link${inl ? ' inl' : ''}" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button>`;
+  const row = (l, r) => `<p class="wct">${l}<span>${r}</span></p>`;
+  const tops = topics.filter(y => y.k).slice(0, 3);
+  let h = `<p class="wccap">${desc}</p>` + row('<span class="wck">Letzte 30 Tage</span>', t30.n ? ofWrong(t30.k, t30.n) : 'keine Aufgaben');
+  if (topics.length === 1 && tops.length) h += `<p class="wct"><span class="wck">Alle Fehler im Thema ${link(topics[0], true)}</span></p>`;
+  else if (tops.length) h += '<p class="wcsub">Am häufigsten falsch in</p>' + tops.map(y => row(link(y), `${y.k} von ${y.n}`)).join('');
+  if (kinds && kinds.length) h += '<p class="wcsub">Art der Fehler</p>' + kinds.map(([k, n]) => row(`<span class="wck">${KIND_LABEL(k)}</span>`, n)).join('');
+  return `<div class="wcdet${cls}" id="${id}">${h}</div>`;
 }
 function errorWaysHtml(lang){
   const hard = hardSentences(lang), T = typeModel(lang), W = rateModel(lang, 'w');
@@ -556,22 +586,17 @@ function errorWaysHtml(lang){
     const pat = hardPattern(lang, hard);
     note = !hard.length ? 'Gerade kein Satz, den du bei Wiederholungen mehrmals nicht wusstest.'
       : `${pat ? `<b>${esc(keepHyph(trapLabel(lang, pat.trap)))}</b> steckt in ${pat.n} von ${hard.length} Sätzen. ` : ''}Mindestens zweimal nicht gewusst.${hard.some(i => stOf(i.id).rest) ? ' „Ruht“: kommt erst wieder, wenn neue Sätze des Themas seine Stufe erreichen.' : ''}`;
-  } else if (tab === 't') {
-    {
-      const max = modelScale(types, T.mu);
-      body = `<div class="erows">${types.map((x, i) => `<div class="mrow${last(i, types.length)}" aria-label="${esc(modelAria(ERR_TYPES[x.id], x))}">${mLine(esc(ERR_TYPES[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, T.mu, max)}</div>`).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(T.mu, { mu:'Schnitt der Übungsarten' })}</p>`;
-    }
   } else {
-    // Wortart: Fehlerquote mit Bereich wie bei Übungsart. Jede Zeile klappt auf (Pfeil wie am Rundenende): die Anzahl der letzten
-    // 30 Tage und bis zu drei Themen, in denen die Wortart am häufigsten falsch war, je Zeile Thema links, Anzahl rechts
-    const max = modelScale(classes, W.mu), Y = wcByTopic(lang);
-    body = `<div class="erows">${classes.map((x, i) => {
-      const open = S.wcOpen === x.id, lastRow = last(i, classes.length), t30 = Y.tot[x.id] || { n:0, k:0 };
-      const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="wcopen" data-t="${x.id}" aria-expanded="${open}" aria-controls="wcd-${x.id}" aria-label="${esc(modelAria(WC_LABEL[x.id], x))}">${mLine(esc(WC_LABEL[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, W.mu, max)}</button>`;
+    // Übungsart und Wortart: Fehlerquote mit Bereich. Jede Zeile klappt auf (Pfeil wie am Rundenende), siehe errDetHtml;
+    // Übungsarten seit 24.174.0, vorher nur Wortarten
+    const ty = tab === 't', M = ty ? T : W, rows = ty ? types : classes, names = ty ? ERR_TYPES : WC_LABEL, max = modelScale(rows, M.mu);
+    const D = errDetData(lang, ty ? 't' : 'w', ty ? 'x' : 'y'), openId = ty ? S.etOpen : S.wcOpen, act = ty ? 'etopen' : 'wcopen', pre = ty ? 'etd-' : 'wcd-';
+    body = `<div class="erows">${rows.map((x, i) => {
+      const open = openId === x.id, lastRow = last(i, rows.length);
+      const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="${act}" data-t="${x.id}" aria-expanded="${open}" aria-controls="${pre}${x.id}" aria-label="${esc(modelAria(names[x.id], x))}">${mLine(esc(names[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, M.mu, max)}</button>`;
       if (!open) return row;
-      const top = (Y.top[x.id] || []).filter(y => y.k).slice(0, 3);
-      return row + `<div class="wcdet${lastRow ? ' mlast' : ''}" id="wcd-${x.id}"><p class="wccap">${t30.n ? `Letzte 30 Tage: ${t30.k} von ${t30.n} falsch` : 'Letzte 30 Tage: keine Aufgaben'}</p>${top.map(y => `<p class="wct"><button type="button" class="link" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button><span>${y.k} von ${y.n}</span></p>`).join('')}</div>`;
-    }).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(W.mu, { mu:'Schnitt der Wortarten' })}</p>`;
+      return row + errDetHtml(lang, pre + x.id, lastRow, ty ? ERR_TYPE_DESC[x.id] : wcDesc(lang, x.id), D.tot[x.id] || { n:0, k:0 }, D.top[x.id] || [], ty ? D.kinds[x.id] : null);
+    }).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(M.mu, { mu:ty ? 'Schnitt der Übungsarten' : 'Schnitt der Wortarten' })}</p>`;
   }
   return `${head}<div class="chart">${seg}${body}${note ? `<p class="legend">${note}</p>` : ''}</div>`;
 }

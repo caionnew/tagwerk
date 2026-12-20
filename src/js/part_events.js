@@ -427,6 +427,7 @@ const ACTIONS = {
   },
   'errtab'(b, e, r, a){ S.errTab = b.dataset.t; render(); },
   'wcopen'(b, e, r, a){ S.wcOpen = S.wcOpen === b.dataset.t ? null : b.dataset.t; render(); },
+  'etopen'(b, e, r, a){ S.etOpen = S.etOpen === b.dataset.t ? null : b.dataset.t; render(); },
   'postflip'(b, e, r, a){
     const id = b.dataset.id, side = S.postSide && S.postSide[id] === 'front' ? 'back' : 'front';
     S.postSide = Object.assign({}, S.postSide, { [id]:side });

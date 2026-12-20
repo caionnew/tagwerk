@@ -16,7 +16,7 @@ test('je Sprache 48 Sätze, 16 davon B1; Themenblatt, Suchmuster für den Nachsc
     assert.equal(items(lang).length, 48, lang);
     assert.equal(items(lang).filter(i => i.lvl === 2).length, 16, lang);
     assert.ok(items(lang).every(i => i.lvl === 2 || i.lvl === 3), lang);
-    const m = run(`(() => { const m = trapMeta('${lang}', 'relativ'); return { label:m.label, kind:m.kind, rows:m.table.length, short:m.short, rule:m.rule }; })()`);
+    const m = run(`(() => { const m = trapMeta('${lang}', 'relativ'); return { label:m.label, kind:m.kind, rows:m.table.length, short:rulePlain(m.short), rule:rulePoints(m).flat().map(rulePlain).join(' ') }; })()`);
     assert.equal(m.label, 'Relativsätze');
     assert.equal(m.kind, 'form');
     assert.ok(m.rows >= 8 && m.short.length <= 110, lang);

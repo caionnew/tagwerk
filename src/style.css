@@ -837,6 +837,24 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tt-v{ font-weight:var(--fw-semibold); font-size:var(--fs-5); }
 .tt-d{ font-size:var(--fs-4); line-height:1.4; color:var(--muted); }
 .tt-x{ display:block; font-family:var(--serif); font-size:var(--fs-6); color:var(--ink); }
+/* Regeltexte (seit 24.174.0): Wörter der Zielsprache im Text kursiv in der Schrift der Beispiele, wie im Lehrbuch; Punkte mit eigener Beispielzeile */
+.tlw{ font-family:var(--serif); font-size:1.05em; font-style:italic; color:var(--ink); }
+.rpts{ list-style:none; margin:10px 0 0; padding:0; }
+.rpts li{ position:relative; padding:0 0 0 15px; font-size:var(--fs-5); line-height:1.5; }
+.rpts li + li{ margin-top:9px; }
+.rpts li::before{ content:''; position:absolute; left:2px; top:.6em; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.rpx{ display:block; margin-top:1px; font-family:var(--serif); font-size:var(--fs-6); color:var(--ink); }
+.rpg{ font-family:var(--sans); font-size:var(--fs-4); color:var(--muted); }
+/* Satzbau: Stellen im Satz als Spalten, die Stelle des Themas farbig hinterlegt */
+.schema{ margin:12px 0 2px; overflow-x:auto; }
+.schema table{ border-collapse:collapse; }
+.schema th{ padding:0 7px 5px; font-size:var(--fs-2); font-weight:var(--fw-semibold); color:var(--muted); text-align:left; white-space:nowrap; }
+.schema td{ padding:5px 7px; border-top:1px solid var(--line); font-family:var(--serif); font-size:var(--fs-6); white-space:nowrap; }
+.schema th:first-child, .schema td:first-child{ padding-left:0; }
+.schema .sc-hi{ background:var(--accent-soft); color:var(--accent-ink); }
+.schema th.sc-hi{ border-radius:var(--r-xs) var(--r-xs) 0 0; }
+.schema td.sc-hi{ font-weight:var(--fw-semibold); }
+.schema .sc-0{ color:var(--faint); }
 .pop-h{ margin:0 0 6px; font-size:var(--fs-9); font-weight:var(--fw-bold); }
 .pop-t{ margin:6px 0 0; font-size:var(--fs-5); line-height:1.5; color:var(--ink); }
 .pop-sub{ margin:14px 0 4px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
@@ -945,12 +963,15 @@ button.mrow:active{ background:var(--accent-soft); }
 .mrow[aria-expanded] .mright::after{ content:''; flex:none; width:7px; height:7px; margin:0 3px 0 10px; align-self:center; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); transition:transform var(--dur-2) var(--ease); }
 .mrow[aria-expanded="true"] .mright::after{ transform:translateY(-2px) rotate(135deg); }
 .mrow.open{ border-bottom:0; }
+/* Aufgeklappte Zeile bei Übungsart und Wortart: worum es geht, letzte 30 Tage, Themen, Art der Fehler (seit 24.174.0 gleich gebaut) */
 .wcdet{ padding:0 0 10px; border-bottom:1px solid var(--line); }
 .wcdet.mlast{ border-bottom:0; }
-.wccap{ margin:0 0 2px; font-size:var(--fs-3); color:var(--muted); }
+.wccap{ margin:0 0 4px; font-size:var(--fs-3); line-height:1.45; color:var(--muted); }
+.wcsub{ margin:8px 0 1px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
 .wct{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0; padding:3px 0; font-size:var(--fs-4); line-height:1.4; }
 .wct .link{ min-width:0; text-align:left; }
 .wct span{ flex:none; color:var(--muted); font-variant-numeric:tabular-nums; }
+.wct .wck{ flex:1 1 auto; min-width:0; color:var(--ink); font-variant-numeric:normal; }
 .mtop{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
 .mname{ flex:1; min-width:0; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
 .msub{ display:block; font-size:var(--fs-3); color:var(--muted); }

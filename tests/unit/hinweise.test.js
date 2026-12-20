@@ -129,7 +129,7 @@ test('„se me hace difícil“: Regel und Erklärung passen zusammen, me result
   assert.match(it.note, /^hacerse für eine allmähliche Entwicklung; mit me sagt es, wie es dir vorkommt/);
   const tr = app.run("TRAPS.es.find(t => t.id === 'cambio')");
   assert.deepEqual(JSON.parse(JSON.stringify(tr.table.find(r => r[0] === 'hacerse'))), ['hacerse', 'allmählich, oft mit eigenem Zutun: Beruf, Zeit', 'se hizo médico, se hace tarde']);
-  assert.match(tr.rule, /se me hace difícil \(es fällt mir schwer\)/);
+  assert.deepEqual(JSON.parse(JSON.stringify(tr.rule.find(p => Array.isArray(p) && p[1] === 'se me hace difícil'))).slice(2), ['es fällt mir schwer']);
   for (const g of ['me resulta', 'me es']) assert.equal(show({ type:'cloze', id:it.id }, { input:g, check:true }).result, 'ok', g);
   assert.equal(judgeX('Cada vez me resulta más difícil madrugar', [it.target].concat(it.alts), 'es').res, 'ok');
 });

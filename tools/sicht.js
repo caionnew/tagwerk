@@ -159,6 +159,8 @@ const SCENES = [
   ['themenliste-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); }), p => p.evaluate(() => window.scrollBy(0, -360))]],
   ['fehler-karte', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   ['fehler-wortart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=e]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=wcopen][data-t=prep]') || document.querySelector('[data-a=wcopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  // Übungsart klappt auf wie Wortart (seit 24.174.0)
+  ['fehler-uebungsart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=t]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=etopen][data-t=free]') || document.querySelector('[data-a=etopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   // Wiederholungen und neue Sätze (seit 24.127.0): letzte und nächste sieben Tage, dazu ein angetippter Tag
   ['wiederholungen', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wiederholungen und neue Sätze')]],
   ['wiederholungen-tag', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=5'), toHead('Wiederholungen und neue Sätze')]],
@@ -306,6 +308,14 @@ const SCENES = [
   ['thema', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=inversion]')]],
   ['thema-relativ', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]')]],
   ['thema-relativ-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]')]],
+  // Regeltexte (seit 24.174.0): Satzbau bei Wortstellung, Punkte mit Beispielzeile, Übersicht mit „Gut zu wissen“
+  ['thema-satzbau', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=bisats]')]],
+  ['thema-punkte', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=sin]')]],
+  ['thema-punkte-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=pronombres]')]],
+  ['thema-tabelle-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=subjuntivo]')]],
+  ['thema-tabelle-es-unten', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=subjuntivo]'), popTo('Gut zu wissen')]],
+  ['thema-punkte-unten', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=sin]'), popTo('Beispiele')]],
+  ['thema-satzbau-unten', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=inversion]'), popTo('Gut zu wissen')]],
   ['luecke-relativ', runDB('es', 'cloze', 'Hemos alquilado una casa cuyo jardín llega hasta el río.'), [click('[data-a=daily]'), answer('cuya')]],
   ['lesen', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]')]],
   // Nachschlagen im Lesetext: erst was das Wort hier heißt, dann der Eintrag (seit 24.136.0)

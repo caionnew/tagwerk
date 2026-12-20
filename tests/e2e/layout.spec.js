@@ -49,7 +49,7 @@ test('Genus: auch nach richtiger Antwort erst mit „Weiter“, wie überall', a
 for (const wide of [false, true]) test(`Kopf am Heiligabend auf 360 px${wide ? ', breite Schrift' : ''}: „¡Feliz Nochebuena!“ mit Stern in einer Zeile neben Sprache und Zahnrad`, async ({ page }) => {
   await page.setViewportSize({ width:360, height:780 });
   await page.clock.setFixedTime(new Date('2026-12-24T10:30:00'));
-  const db = richDB('es'); db.settings.lang = 'es';
+  const db = richDB('es', new Date('2026-12-24T10:30:00')); db.settings.lang = 'es';
   await seed(page, db);
   // Vor dem ersten Zeichnen und stärker als :root der App, sonst misst fitGreeting noch die alte Schrift
   if (wide) await page.addInitScript(() => {

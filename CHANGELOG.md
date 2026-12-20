@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.172.1
+**Statusleiste wieder in der Grundfarbe der App.** Deine Rückmeldung vom 20.12.: Bei dir blieb die Leiste hell.
+- **Statusleiste:** Firefox für Android übernimmt die Farbe der Seite (`theme-color`) in der installierten App nicht. Der Bericht dazu ist seit Jahren offen (Bugzilla 1538943); der alte Bericht von 2017 wurde beim Umzug der Android-Entwicklung zu GitHub nur geschlossen, nicht behoben. Die Leiste bekommt ihre Farbe dort vermutlich aus dem Manifest, und das ist hell. Die App gibt deshalb wieder ihre Grundfarbe weiter, wie vor 24.172.0. Die Himmelsfarbe bleibt im Code und lässt sich mit einem Schalter wieder einschalten (`SKY_STATUSBAR` in `part_sky.js`), sobald Firefox es kann; ihre Rechnung prüft weiter ein Test.
+- **Tests:** Drei Himmel-Tests liefen mit fester Uhr am 19.12., ihr Lernstand aber zum echten Datum. Seit dem 20.12. war der Vortag darin schon erledigt, und die Tageskarte fehlte. Am vierten Advent hatte Schwedisch zudem Kerzen und damit Glut, wo der Test keine erwartet. Der Lernstand für die Tests (`richDB`) nimmt jetzt den Tag der festen Uhr; der Glut-Test läuft an einem Tag ohne Fest.
+
 ## 24.172.0
 **Zwischen den Sprachen wischen, Fortschritt mit der Sprachwahl oben rechts, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel.** Nach den Entwürfen vom 19.12. mit deiner Wahl; das Wischen auf deinen Wunsch für die ganze Ansicht, damit du nicht oben den kleinen Schalter treffen musst.
 - **Wischen:** Auf Heute, Üben und Fortschritt folgt die ganze Ansicht dem Finger zur Seite. Ab einem Viertel der Breite oder mit schnellem Wischen kommt die nächste Sprache von der anderen Seite herein, in beide Richtungen; der Himmel gleitet dabei nach Stockholm oder Madrid. Ein Schild am Rand sagt beim Ziehen, wohin es geht („Español“), und wird größer, sobald Loslassen wechselt. Im Fortschritt geht es der Reihe nach durch Alle, SV und ES. Nicht ausgelöst wird es vom Rand aus (dort ist die Zurück-Geste), auf Diagrammen, über die man mit dem Finger fährt, auf waagrecht scrollenden Streifen (Kalender, Behalten), in Eingabefeldern und Blättern, und auch nicht, solange die Bewegung eher senkrecht ist. Mit reduzierter Bewegung wechselt die Sprache ohne Gleiten.

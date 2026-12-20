@@ -14,9 +14,9 @@ function bankItems(lang, n){
 const dayStr = (k = 0, from = new Date()) => { const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const bankIds = (lang, n) => bankItems(lang, n).map(x => x.id);
 const freshDB = lang => ({ v:3, settings:{ size:'normal', lang, refill:false }, st:{}, own:{ sv:[], es:[] }, tat:{ sv:[], es:[] }, log:{}, done:{}, gen:{}, run:null, used:{ intro:true, lookup:true } });
-// Sechs Wochen Nutzung: Übungstage, Lernzeit, Fehlerquellen, Uhrzeiten, 90 geübte Sätze
-function richDB(lang){
-  const t = new Date();
+// Sechs Wochen Nutzung: Übungstage, Lernzeit, Fehlerquellen, Uhrzeiten, 90 geübte Sätze; mit fester Uhr deren Tag mitgeben (`t`),
+// sonst passt der Stand nur an dem Tag, an dem der Test geschrieben wurde
+function richDB(lang, t = new Date()){
   const ds = k => dayStr(k, t);
   const db = freshDB(lang); db.tlog = {};
   for (let k = 40; k >= 1; k--) {

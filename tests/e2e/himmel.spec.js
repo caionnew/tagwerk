@@ -7,7 +7,7 @@ const wake = page => page.evaluate(() => document.dispatchEvent(new Event('visib
 
 test('Himmel: eine Ebene hinter allem, Farben und Polarlicht nach dem Sonnenstand über Stockholm', async ({ page }) => {
   await page.clock.setFixedTime(at('2026-12-19T21:00:00+01:00'));
-  await seed(page, richDB('sv'));
+  await seed(page, richDB('sv', new Date(at('2026-12-19T21:00:00+01:00'))));
   await page.goto(APP);
   const sky = page.locator('body > .sky');
   await expect(sky).toHaveCount(1);
@@ -38,7 +38,7 @@ test('Spanisch: Sonne als Halbtonraster auf der Tageskarte, Text bleibt frei', a
   // Ohne Bewegung ist das Bild sofort fertig; sonst wachsen die Punkte gut eine Sekunde lang (CI vom 19.12.: 209 statt über 500)
   await page.emulateMedia({ reducedMotion:'reduce' });
   await page.clock.setFixedTime(at('2026-12-19T14:00:00+01:00'));
-  await seed(page, richDB('es'));
+  await seed(page, richDB('es', new Date(at('2026-12-19T14:00:00+01:00'))));
   await page.goto(APP);
   const art = page.locator('.today.hero .sky-art.on');
   await expect(art).toHaveCount(1);
@@ -67,7 +67,9 @@ test('Spanisch: Sonne als Halbtonraster auf der Tageskarte, Text bleibt frei', a
 });
 
 test('Glut: aus vor dem Tagwerk, nach dem Tagwerk voll, mit Funken', async ({ page }) => {
-  const db = richDB('es'), d = new Date(), ds = dayStr(0, d);
+  // Feste Uhr an einem Tag ohne Fest (am vierten Advent hätte Schwedisch Kerzen und damit Glut)
+  const t = at('2026-12-17T12:00:00+01:00'), db = richDB('es', new Date(t)), d = new Date(t), ds = dayStr(0, d);
+  await page.clock.setFixedTime(t);
   db.done[ds] = true; db.doneLang = { [ds]:{ es:true } }; db.log[ds] = { es:{ n:12, ok:11, secs:500 } };
   await seed(page, db);
   await page.goto(APP);
@@ -131,7 +133,7 @@ for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dun
   for (const lang of ['sv', 'es']) {
     const page = await ctx.newPage();
     await page.clock.setFixedTime(at(MOMENTS[0]));
-    await seed(page, richDB(lang));
+    await seed(page, richDB(lang, new Date(at(MOMENTS[0]))));
     await page.goto(APP);
     for (const m of MOMENTS) {
       await page.clock.setFixedTime(at(m));
@@ -150,7 +152,7 @@ for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dun
     await page.close();
   }
   for (const [lang, iso, done] of [['es', '2026-12-19T21:00:00+01:00', true], ['sv', '2027-04-30T21:30:00+02:00', false]]) {
-    const page = await ctx.newPage(), t = at(iso), db = richDB(lang), d = new Date(t), ds = dayStr(0, d);
+    const page = await ctx.newPage(), t = at(iso), db = richDB(lang, new Date(t)), d = new Date(t), ds = dayStr(0, d);
     if (done) { db.done[ds] = true; db.doneLang = { [ds]:{ [lang]:true } }; db.log[ds] = { [lang]:{ n:12, ok:11, secs:500 } }; }
     await page.setViewportSize({ width:390, height:1300 });
     await page.clock.setFixedTime(t);

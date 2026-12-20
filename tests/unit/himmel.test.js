@@ -97,3 +97,21 @@ test('Glut: aus vor der ersten Aufgabe, wächst mit dem Tagwerk, an Festen fest'
   assert.equal(glutLevel(0, 'candle'), 0.8);
   assert.equal(glutLevel(0, 'fire'), 1.25);
 });
+
+// Statusleiste im Himmel (24.172.0): abgeschaltet seit 24.172.1, weil Firefox für Android `theme-color` in der installierten App
+// nicht übernimmt. Die Rechnung bleibt für später und wird hier weiter geprüft.
+test('Statusleiste: abgeschaltet, die Farbe vom oberen Rand des Himmels liegt aber bereit', () => {
+  assert.equal(app.get('SKY_STATUSBAR'), false);
+  const mix = app.get('skyTopMix');
+  for (const [lang, iso] of [['sv', '2026-12-20T12:00:00+01:00'], ['sv', '2026-12-20T15:30:00+01:00'], ['es', '2027-06-21T21:40:00+02:00'], ['es', '2026-12-20T02:00:00+01:00']]) {
+    for (const bg of ['#F3F5F4', '#111715']) {
+      const c = skyState(at(iso), lang, iso.slice(0, 10)).c.map(x => skyTint(x, bg)), got = mix(c[0], c[1], bg);
+      assert.match(got, /^#[0-9a-f]{6}$/, `${lang} ${iso} ${bg}`);
+      // zwischen dem Grund und der Mischung der beiden oberen Wolken, näher am Grund
+      const g = hexRgb(bg), m = hexRgb(got), w = [0, 1, 2].map(i => (c[0].match(/[\d.]+/g).map(Number)[i] + c[1].match(/[\d.]+/g).map(Number)[i]) / 2);
+      m.forEach((v, i) => assert.ok(Math.abs(v - (g[i] + 0.47 * (w[i] - g[i]))) <= 1, `${lang} ${iso} ${bg}: ${got}`));
+    }
+  }
+  assert.equal(mix('', 'rgba(1,2,3,0.5)', '#111715'), '', 'ohne Himmel leer');
+  assert.equal(mix('rgba(1,2,3,0.5)', 'rgba(1,2,3,0.5)', 'rgb(0,0,0)'), '', 'Grund nicht als #rrggbb');
+});

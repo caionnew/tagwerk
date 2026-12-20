@@ -334,13 +334,7 @@ const ACTIONS = {
     render();
   },
   'size'(b, e, r, a){ DB.settings.size = b.dataset.s; save(); render(); },
-  'niveau'(b, e, r, a){ if (setNiveau(b.dataset.l || S.lang, b.dataset.v)) save(); render(); },
-  'nivset'(b, e, r, a){
-    const l = b.dataset.l;
-    if (setNiveau(l, b.dataset.v)) { save(); note(`${LANG[l].deName} steht jetzt auf „${NIV_NAME[niveau(l)]}“. Jedes Thema bleibt auf seiner Stufe.`, 'ok'); }
-    render();
-  },
-  'nivno'(b, e, r, a){ const N = DB.nivS = DB.nivS || {}; N[b.dataset.l] = { d:0, n:0, no:today() }; save(); render(); },
+  'niveau'(b, e, r, a){ if (setTlPref(b.dataset.l || S.lang, b.dataset.v)) save(); render(); },
   'undoimport'(b, e, r, a){
     if (S.undoDB) { DB = JSON.parse(S.undoDB); S.undoDB = null; save(); buildBank(); runsFromDB(); note('Vorheriger Stand wiederhergestellt.', 'ok'); render(); }
   },
@@ -546,7 +540,6 @@ const ACTIONS = {
       if (DB.ff) delete DB.ff[lang];
       if (DB.stair) delete DB.stair[lang];
       if (DB.rj) delete DB.rj[lang];
-      if (DB.nivS) delete DB.nivS[lang];
       // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
       if (DB.tlog) Object.values(DB.tlog).forEach(d => { delete d[lang]; });
       if (DB.tweek) Object.values(DB.tweek).forEach(d => { delete d[lang]; });

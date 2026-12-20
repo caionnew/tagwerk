@@ -89,7 +89,7 @@ function weekStrip(){
   }).join('');
   const risk = sd.current && !DB.done[t] && sd.free.has(y);
   // Ab „Mittel“ in der Zielsprache (STREAK_TL); vorgelesen wird weiter das Deutsche (aria-label)
-  const tl = niveau() !== 'grund' && STREAK_TL[S.lang];
+  const tl = tlPref() !== 'grund' && STREAK_TL[S.lang];
   const cap = sd.current ? (tl ? tl.n(sd.current) : `${sd.current} in Folge`) : tl ? tl.start : 'Serie startet heute';
   const label = `${plural(sd.current, 'Tag', 'Tage')} in Folge${DB.done[t] ? ', heute erledigt' : risk ? ', gestern war dein Pausetag, heute braucht es ein Tagwerk' : ''}`;
   return {
@@ -130,19 +130,6 @@ function backupHint(){
   const nag = DB.used && DB.used.backupNag;
   if (since < 90 || (nag && dayDiff(t, nag) < 30)) return '';
   return `<div class="notice ok"><span>${DB.lastBackup ? `Dein letztes Backup ist ${Math.round(since / 30)} Monate her.` : `Du übst seit ${tot.dayCount} Tagen und hast noch kein Backup.`}</span><button type="button" class="link" data-a="export">Sichern</button><button type="button" class="link dim" data-a="nagoff">Später</button></div>`;
-}
-// Vorschlag zum Niveau (nivHint, part_head.js): was die Leiter zeigt, was der Wechsel ändert, annehmen oder nicht
-const NIV_EFFECT = {
-  'fort>mittel':'Mit „Mittel“ stehen die Aufgaben auf Deutsch, und neue Themen beginnen auf B1.',
-  'mittel>grund':'Mit „Grundlagen“ beginnen neue Themen auf A2, und Einleitungen stehen auf Deutsch.',
-  'grund>mittel':'Mit „Mittel“ beginnen neue Themen auf B1, und mehr steht in der Sprache selbst.',
-  'mittel>fort':'Mit „Fortgeschritten“ stehen auch die Aufgaben in der Sprache selbst, und neue Themen beginnen auf B2.'
-};
-function nivHintHtml(lang){
-  const h = nivHint(lang); if (!h) return '';
-  const lv = h.d < 0 ? [1, 2, 3].filter(x => x < h.s.lvl).reverse() : [1, 2, 3].filter(x => x > h.s.lvl);
-  const where = lv.map(x => LVL_LABEL[x]).join(' oder ');
-  return `<div class="notice ok col nivhint"><span>${LANG[lang].deName}: In ${h.d < 0 ? h.s.below : h.s.above} von ${h.s.n} Themen kommen neue Sätze inzwischen auf ${where}. ${NIV_EFFECT[`${niveau(lang)}>${h.to}`] || ''} Jedes Thema bleibt auf seiner Stufe.</span><span class="nbtns"><button type="button" class="link" data-a="nivset" data-l="${lang}" data-v="${h.to}">Auf „${NIV_NAME[h.to]}“ wechseln</button><button type="button" class="link dim" data-a="nivno" data-l="${lang}">Nein</button></span></div>`;
 }
 // Leiste der Tageskarte (seit 24.171.0): zeigt Anteile, nie die Reihenfolge (die Runde mischt die Aufgaben selbst). Vorher die
 // Arten (Wiederholungen, neue Sätze, Grammatik) in den Farben ihrer Zahlen darüber, während des Tagwerks vorn das Erledigte nach
@@ -215,7 +202,7 @@ function viewHome(){
   // Kopf in einer Zeile (seit 24.171.0): Gruß in der Zielsprache, rechts Sprache und Einstellungen. Das Datum stand bis 24.170
   // darunter (in der Zielsprache), die Woche daneben; die Woche steht jetzt auf der Karte, das Datum nicht mehr auf „Heute“.
   const hello = `<header class="hello">${greetHtml(lang)}${toolsHtml()}</header>`;
-  return `${hello}${noticeHtml() || nivHintHtml(lang) || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero"${skyHeroStyle(lang)}>${skyDecoHtml()}${card}</section>${more}${weakHtml(lang)}${findHtml(lang)}`;
+  return `${hello}${noticeHtml() || storeHint() || backupHint()}${intro}${monthRecap()}<section class="today hero"${skyHeroStyle(lang)}>${skyDecoHtml()}${card}</section>${more}${weakHtml(lang)}${findHtml(lang)}`;
 }
 // Was heute in dieser Sprache passiert ist: Zeit, Neues, Wiederholungen, alles Üben des Tages zusammen
 // Schwerpunkt der Woche nach dem Tagwerk (seit 24.163.0; vorher stand er nur vor dem Tagwerk): Aufgaben seit Montag, gezählt wie in
@@ -353,7 +340,7 @@ function viewWrite(){
   const w = S.write, lang = w.lang, L = LANG[lang];
   // Bei „Fortgeschritten“ steht die Aufgabe in der Zielsprache (antippbar); „Auf Deutsch“ oder Tipp auf die Anweisung stellt die
   // deutsche Fassung darunter, die zielsprachige bleibt als Wortvorrat stehen
-  const tlP = niveau(lang) === 'fort' ? promptTL(lang, w.prompt) : '';
+  const tlP = tlPref(lang) === 'fort' ? promptTL(lang, w.prompt) : '';
   const ex = w.extra && W_EXTRA[lang].find(x => x.k === w.extra);
   const ltBlock = w.lt === 'loading' ? '<p class="hint"><span class="dots">Wird geprüft</span></p>'
     : typeof w.lt === 'string' ? `<p class="hint">${esc(w.lt)}</p>`
@@ -460,9 +447,14 @@ function viewSettings(){
   <h2 class="grp">Sprache beim Start</h2>
   <div class="seg2" role="radiogroup">${[['auto', 'Nach Bedarf'], ['last', 'Zuletzt gewählte']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.langMode || 'auto') === k}" data-a="langmode" data-v="${k}">${l}</button>`).join('')}</div>
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}
-  <h2 class="grp">Mein Niveau</h2>
-  ${['sv', 'es'].map(l => `<p class="setl-l">${LANG[l].deName}</p><div class="seg3" role="radiogroup" aria-label="Niveau ${LANG[l].deName}">${NIVS.map(k => `<button type="button" role="radio" aria-checked="${niveau(l) === k}" data-a="niveau" data-l="${l}" data-v="${k}">${NIV_NAME[k]}</button>`).join('')}</div>`).join('')}
-  <p class="setl-n">Neue Themen beginnen bei „Grundlagen“ auf A2, bei „Mittel“ auf B1, bei „Fortgeschritten“ auf B2; dort stehen auch die Aufgaben in der Sprache selbst. Je Thema werden neue Sätze danach leichter oder schwerer, je nachdem, wie sie dir beim ersten Mal gelingen. Ein Wechsel lässt jedes Thema auf seiner Stufe.${['sv', 'es'].some(l => niveau(l) === 'fort') && !DB.settings.refill ? ' Bei „Fortgeschritten“ reichen die eingebauten Sätze etwa zwei Wochen, danach hilft „Neue Sätze automatisch von Tatoeba holen“.' : ''}</p>
+  <h2 class="grp">Zielsprache in den Aufgaben</h2>
+  ${(() => {
+    // Wie die übrigen Einstellungen: unter der Wahl nur, was sie bewirkt (seit 24.173.0); gleiche Wahl, eine Zeile
+    const seg = l => `<p class="setl-l">${LANG[l].deName}</p><div class="seg3" role="radiogroup" aria-label="Zielsprache ${LANG[l].deName}">${NIVS.map(k => `<button type="button" role="radio" aria-checked="${tlPref(l) === k}" data-a="niveau" data-l="${l}" data-v="${k}">${TL_NAME[k]}</button>`).join('')}</div>`;
+    const same = tlPref('sv') === tlPref('es'), line = l => `<p class="setl-n">${TL_DESC[tlPref(l)]}</p>`;
+    return same ? seg('sv') + seg('es') + line('sv') : seg('sv') + line('sv') + seg('es') + line('es');
+  })()}
+  <p class="setl-n">Wie schwer neue Sätze sind, passt die App je Thema selbst an.</p>
   <h2 class="grp">Vorlesen</h2>
   <div class="rows">
     <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung nach dem Prüfen vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>

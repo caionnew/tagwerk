@@ -1615,7 +1615,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 @media (prefers-reduced-motion: reduce){ .pcard.arrive, .pcard.arrive .pmark, .pcard.turn-f .pin, .pcard.turn-b .pin{ animation:none; } }
 /* Hinweis mit längerem Text: Knöpfe unter dem Text (Vorschlag zum Niveau, seit 24.135.0) */
 .notice.col{ flex-direction:column; align-items:stretch; gap:6px; }
-.notice.col .nbtns{ display:flex; gap:18px; }
 .setl-l{ font-size:var(--fs-4); font-weight:var(--fw-medium); color:var(--ink); margin:0 4px 6px; }
 /* Wörterbuch: was das Wort hier heißt, über dem Eintrag (seit 24.136.0) */
 .pophere{ margin:8px 0 2px; font-size:var(--fs-7); line-height:1.45; }

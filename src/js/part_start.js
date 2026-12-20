@@ -149,18 +149,20 @@ function fitGreeting(){
   if (sw <= w) return;
   g.style.fontSize = Math.max(12, Math.floor(parseFloat(getComputedStyle(g).fontSize) * w / sw * 10) / 10) + 'px';
 }
-// Zielsprache je Niveau (Regel seit 24.123.0, je Stufe ein Satz):
-// - Grundlagen: Inhalte (Sätze, Texte) und der Gruß.
-// - Mittel: dazu der Rahmen: Serie auf der Tageskarte, Zuruf am Rundenende, Einleitungen der Reihen. Das Datum in der
+// Zielsprache der Aufgaben (Regel seit 24.123.0, je Stufe ein Satz; bis 24.172 hießen die Stufen Grundlagen, Mittel, Fortgeschritten
+// und setzten zugleich den Start der Leiter, seit 24.173.0 misst die App die Stufe selbst, Leiter in part_head.js):
+// - Inhalte (grund): Inhalte (Sätze, Texte) und der Gruß.
+// - Mehr (mittel): dazu der Rahmen: Serie auf der Tageskarte, Zuruf am Rundenende, Einleitungen der Reihen. Das Datum in der
 //   Zielsprache (seit 24.91.0) ist mit 24.171.0 weggefallen: Der Kopf von „Heute“ hat nur noch eine Zeile.
-// - Fortgeschritten: dazu die ganze Aufgabe: Anweisung, Hinweis-Etiketten, Knöpfe und Leiste oben, Urteil, Kopf des Rundenendes
+// - Alles (fort): dazu die ganze Aufgabe: Anweisung, Hinweis-Etiketten, Knöpfe und Leiste oben, Urteil, Kopf des Rundenendes
 //   (Titel und Ergebnis), Bonus-Satz, Fragen der Reihen. Tipp auf die Anweisung zeigt die Aufgabe deutsch.
 // Immer deutsch: Erklärungen, Zahlen und Auswertung, die Leiste unten, Einstellungen. Bis 24.122 blieben Knöpfe und Rundenende
-// auch bei „Fortgeschritten“ deutsch; die Grenze lief mitten durch die Aufgabe („Incorrecto“ neben „Meine ist auch richtig“).
-// Niveau je Sprache (seit 24.135.0): settings.nivL[sprache], sonst das gemeinsame settings.niveau (ältere Stände, und solange
-// noch keine Sprache eigens eingestellt ist). Ohne Angabe die Sprache, die gerade gezeigt wird.
-const NIVS = ['grund', 'mittel', 'fort'], NIV_NAME = { grund:'Grundlagen', mittel:'Mittel', fort:'Fortgeschritten' };
-const niveau = lang => { const m = DB.settings.nivL, l = lang || S.lang; return (m && NIVS.includes(m[l]) && m[l]) || DB.settings.niveau || 'mittel'; };
+// auch bei „Fortgeschritten“ (heute „Alles“) deutsch; die Grenze lief mitten durch die Aufgabe („Incorrecto“ neben „Meine ist auch richtig“).
+// Je Sprache (seit 24.135.0): settings.nivL[sprache], sonst das gemeinsame settings.niveau (ältere Stände, und solange noch keine
+// Sprache eigens eingestellt ist). Die Namen der Felder stammen aus der Zeit als Niveau. Ohne Angabe die gezeigte Sprache.
+const NIVS = ['grund', 'mittel', 'fort'], TL_NAME = { grund:'Inhalte', mittel:'Mehr', fort:'Alles' };
+const TL_DESC = { grund:'Sätze und Texte in der Sprache, alles andere auf Deutsch.', mittel:'Sätze, Texte, Serie und Zuruf in der Sprache, die Aufgaben auf Deutsch.', fort:'Auch die Aufgaben in der Sprache, Deutsch auf Tipp.' };
+const tlPref = lang => { const m = DB.settings.nivL, l = lang || S.lang; return (m && NIVS.includes(m[l]) && m[l]) || DB.settings.niveau || 'mittel'; };
 const STREAK_TL = {
   sv:{ n:n => `${n} ${n === 1 ? 'dag' : 'dagar'} i rad`, start:'Serien börjar i dag', risk:'Öva i dag!' },
   es:{ n:n => `${n} ${n === 1 ? 'día seguido' : 'días seguidos'}`, start:'Hoy empieza la racha', risk:'¡Hoy toca!' }
@@ -203,7 +205,7 @@ const VERDICT_TL = {
   sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', 'Doch gewusst':'Det kunde jag', combo:n => `${n} i rad` },
   es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', 'Doch gewusst':'Lo sabía', combo:n => `${n} seguidas` }
 };
-const tlTask = (c, lang) => niveau(lang) === 'fort' && !(c && c.kickDe);
+const tlTask = (c, lang) => tlPref(lang) === 'fort' && !(c && c.kickDe);
 function verdictPill(cls, de, lang, c){
   const tl = tlTask(c, lang) && VERDICT_TL[lang] && VERDICT_TL[lang][de];
   return `<span class="verdict ${cls}"${tl ? ` lang="${lang}" title="${de}"` : ''}>${tl || de}</span>`;

@@ -45,7 +45,7 @@ function progressBar(r){
 // Text kommt deutsch („Grundform: hacer“, „wörtlich: …“); das Etikett steht bei „Fortgeschritten“ in der Zielsprache (seit 24.123.0).
 function tipChip(text, lang, c, kind0){
   const kind = kind0 || (/^Grundform/.test(text) ? 'Grundform' : /^wörtlich/.test(text) ? 'Wörtlich' : '');
-  const hide = niveau(S.run ? S.run.lang : lang) === 'fort' && kind && !c.tip && c.state !== 'done';
+  const hide = tlPref(S.run ? S.run.lang : lang) === 'fort' && kind && !c.tip && c.state !== 'done';
   const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`);
   return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }

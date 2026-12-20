@@ -444,7 +444,7 @@ test('Erklärung „Schätzung“: klar über Schnitt (90/60), Pfeile, Unterschi
   assert.doesNotMatch(all, /Fehlerquelle/);
   run(`DB = freshDB(); DB.settings.niveau = 'fort'; S.view = 'settings'`);
   const st = text(run('viewSettings()'));
-  assert.match(st, /bei „Fortgeschritten“ auf B2; dort stehen auch die Aufgaben in der Sprache selbst\./);
+  assert.match(st, /Auch die Aufgaben in der Sprache, Deutsch auf Tipp\. Wie schwer neue Sätze sind, passt die App je Thema selbst an\./);
   assert.doesNotMatch(st, /Einfache nur in Themen|FSRS|Gilt ab dem nächsten Tagwerk/);
 });
 

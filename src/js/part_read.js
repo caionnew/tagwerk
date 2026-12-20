@@ -99,7 +99,7 @@ function keepAboveBar(sel){
   window.scrollBy({ top:Math.min(over, Math.max(0, room)) || over, behavior:calm ? 'auto' : 'smooth' });
 }
 function viewTexts(){
-  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = niveau(lang), rank = { A2:1, B1:2, B2:3, C1:4 };
+  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = measuredNiv(lang), rank = { A2:1, B1:2, B2:3, C1:4 };
   const list = niv === 'mittel' ? TEXTS[lang] : TEXTS[lang].slice().sort((a, b) => (niv === 'fort' ? rank[b.level] - rank[a.level] : rank[a.level] - rank[b.level]));
   const cards = list.map(t => { const d = done[lang + ':' + t.id];
     const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '';

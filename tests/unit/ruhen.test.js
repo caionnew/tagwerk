@@ -14,7 +14,7 @@ const B1 = BANK.es.filter(i => i.trap === 'cambio' && i.lvl === 2 && !i.own && !
 const leech = (extra = {}) => JSON.stringify(Object.assign({ s:2, d:7, ivl:3, last:run('addDays(today(), -3)'), due:T, ok:2, bad:3, lapses:2, reps:2, alts:[] }, extra));
 // Fortgeschritten, Thema cambio eine Sprosse unter dem Start (B1), ein B2-Satz hartnäckig
 function setup(o = -1, st = {}){
-  run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; DB.stair = { es:{ cambio:{ o:${o}, k:0 } } }; DB.st['${B2[0].id}'] = ${leech(st)}; S.lang = 'es'; S.run = null; S.dailyRun = null; planMemo.es = null; return true; })()`);
+  run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; DB.stairBase = { sv:2, es:2 }; DB.stair = { es:{ cambio:{ o:${o}, k:0 } } }; DB.st['${B2[0].id}'] = ${leech(st)}; S.lang = 'es'; S.run = null; S.dailyRun = null; planMemo.es = null; return true; })()`);
 }
 
 test('Ein hartnäckiger B2-Satz ruht, solange neue Sätze seines Themas auf B1 kommen; nicht im Tagwerk, nicht in der Vorschau', () => {
@@ -46,10 +46,10 @@ test('Kein Ruhen: auf der Stufe der Leiter, ein Fehler, gefestigt, eigene Sätze
   assert.deepEqual(run(`syncRest('es')`), { n:0, w:1 });
   // Kommen neue Sätze des Themas schon auf B2 (auf der Sprosse B1 sind keine mehr übrig), ruht kein B2-Satz
   setup(); run(`BANK.es.forEach(i => { if (i.trap === 'cambio' && i.lvl < 3 && !DB.st[i.id]) DB.st[i.id] = { s:30, d:5, ivl:30, last:today(), due:addDays(today(), 30), reps:3, lapses:0, ok:3, bad:0, alts:[] }; })`);
-  assert.deepEqual(run(`stairFor('es').cambio`), { r:1, lvl:3 });
+  assert.deepEqual(run(`stairFor('es').cambio`), { r:1, lvl:3, measured:true });
   assert.deepEqual(run(`syncRest('es')`), { n:0, w:0 });
   // Eigene Sätze haben keine Stufe
-  run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; DB.stair = { es:{ cambio:{ o:-2, k:0 } } }; return true; })()`);
+  run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; DB.stairBase = { sv:2, es:2 }; DB.stair = { es:{ cambio:{ o:-2, k:0 } } }; return true; })()`);
   assert.equal(run(`restOk({ own:true, trap:'cambio', lvl:3 }, ${leech()}, stairFor('es').cambio, true)`), false);
 });
 

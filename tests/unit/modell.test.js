@@ -98,11 +98,15 @@ test('Klar über Schnitt mit Hysterese: rein ab 90 %, raus unter 60 %, Stand vom
   run(`DB.clear = { sv:{ day:addDays(today(), -1), prev:[], cur:['species', 'bisats'] } }`);
   assert.deepEqual(run(`[...clearSet('sv')]`), ['species']);
   assert.deepEqual(run(`DB.clear.sv`), { day:run('today()'), prev:['species', 'bisats'], cur:['species'] });
-  // Leiter ohne Eintrag (seit 24.133.0): bei „Fortgeschritten“ beginnen Themen klar über Schnitt eine Sprosse tiefer (B1 statt B2)
-  run(`DB.settings.niveau = 'fort'; delete DB.stair`);
-  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r < rungStart()).map(([k, v]) => k + ':' + v.r)`), ['species:1'], 'nur dort tiefer');
-  run(`DB.settings.niveau = 'mittel'`);
-  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r !== rungStart()).map(([k]) => k)`), [], 'bei „Mittel“ nicht');
+  // Leiter ohne Eintrag (seit 24.133.0): Themen klar über Schnitt beginnen eine Sprosse tiefer (B1 statt B2); seit 24.173.0 auf jeder
+  // Basis außer der untersten (vorher nur bei „Fortgeschritten“)
+  run(`DB.stairBase = { sv:2, es:2 }; delete DB.stair`);
+  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r < stairBase('sv')).map(([k, v]) => k + ':' + v.r)`), ['species:1'], 'nur dort tiefer');
+  run(`DB.stairBase = { sv:1, es:1 }`);
+  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r < stairBase('sv')).map(([k, v]) => k + ':' + v.r)`), ['species:0']);
+  run(`DB.stairBase = { sv:0, es:0 }`);
+  assert.deepEqual(run(`Object.entries(stairFor('sv')).filter(([k, v]) => v.r !== 0).map(([k]) => k)`), [], 'unten nicht tiefer');
+  run(`DB.stairBase = { sv:1, es:1 }`);
   // Am selben Tag gilt weiter der Stand von gestern (prev), nicht der eben gerechnete: kein Hin und Her innerhalb eines Tages
   run(`DB.clear.sv.cur = []`);
   assert.deepEqual(run(`[...clearSet('sv')]`), ['species']);

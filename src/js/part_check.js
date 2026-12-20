@@ -1198,8 +1198,10 @@ function next(){
         const wasMature = (prev.ivl || 0) >= MATURE, oldIvl = prev.ivl || 0, prevReps = prev.reps || 0, fa = freeAfter(prev);
         // Für die Reparatur nach falscher Wertung (noteHist): Lernstand vor der Wiederholung, nur Sätze der Satzbank
         const it0 = itemById(ex.id), hist = it0 && !it0.own && !it0.tat && ['free', 'cloze', 'tiles'].includes(ex.type), pre = hist ? histSnap(prev) : null;
-        // Erster freier Versuch: vor der Wiederholung zählen, solange prev noch der alte Stand ist (review schreibt hinein)
-        if (ex.type === 'free') noteFirstFree(r.lang, ex.id, prev, good);
+        // Erster freier Versuch: vor der Wiederholung zählen, solange prev noch der alte Stand ist (review schreibt hinein). Seit
+        // 24.173.0 misst er auch die Leiter des Themas (stairStep): Die Lücke allein traf die Stufe (im Dezember 81 % auf B2), der
+        // Schritt zur freien Übersetzung misslang mehr als jedes zweite Mal (Simulation in tools/zweiteleiter.js, docs/RESEARCH.md).
+        if (ex.type === 'free') { if (isFirstFree(prev) && it0 && !it0.own && !it0.tat) stairStep(r.lang, it0, good); noteFirstFree(r.lang, ex.id, prev, good); }
         const st = Object.assign(prev, FSRS.review(prev, g, today()));
         st.reps = (st.reps || 0) + (good ? 1 : 0);
         // Letzte Lücke geschafft: Die erste freie Übersetzung kommt morgen (freeAfter, part_head.js), markiert für noteFirstFree
@@ -1256,8 +1258,8 @@ function finishRun(){
   persistWay(); S.mileAll = false; S.topicsAll = false; S.topicOpen = null;
   if (r.kind === 'daily') r.month = monthCard();
   if (r.miles.length) buzz('mile');
-  // Ruhen und Vorschlag zum Niveau nach dem Stand der Leiter (seit 24.135.0)
-  syncRest(r.lang); noteNiv(r.lang);
+  // Ruhen nach dem Stand der Leiter (seit 24.135.0; der Vorschlag zum Niveau ist mit 24.173.0 entfallen)
+  syncRest(r.lang);
   save(); S.view = 'runDone'; render(); window.scrollTo(0, 0);
 }
 // Sätze, deren Abstand in dieser Runde die Schwelle überschritten hat; der mit den meisten Fehlern zuerst

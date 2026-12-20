@@ -40,7 +40,7 @@ test('Filter: Tom und Mary raus, fast gleiche Sätze raus, häufige Anfänge rau
 });
 test('Nachschub: nimmt brauchbare Sätze, lässt Tom, Dubletten und Bekanntes weg, Thema laut Suchplan', async () => {
   const bank = app.get('BANK').sv, known = bank[0].target;
-  app.run(`DB.settings.refill = true; DB.settings.niveau = 'fort'; navigator.onLine = true; DB.tatFetch = {}; DB.tat.sv = [];
+  app.run(`DB.settings.refill = true; DB.settings.niveau = 'fort'; DB.stairBase = { sv:2, es:2 }; navigator.onLine = true; DB.tatFetch = {}; DB.tat.sv = [];
     BANK.sv.forEach(i => { DB.st[i.id] = { s:5, d:5, ivl:3, last:today(), due:today(), reps:1, ok:1, bad:0, alts:[] }; });`);
   const sent = (id, text) => ({ id, text, owner:'x', license:'CC BY 2.0 FR', translations:[[{ lang:'deu', text:'Übersetzung ' + id, is_direct:true }]], audios:[] });
   const data = [sent(1, 'Tom har aldrig varit i Stockholm förut.'), sent(2, known), sent(3, 'Regeringen presenterade i går en ny plan för landsbygden.'),

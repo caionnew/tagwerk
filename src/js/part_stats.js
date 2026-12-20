@@ -276,10 +276,9 @@ function noteFirst(lang, id, trap, ok){
 // FSRS-Abstand von rund zwei Wochen). Zeigt, ob die frühe erste Übersetzung öfter klappt. Gezählt wird nur, was sicher der erste
 // freie Versuch ist: markiert (fp, beim Schritt zur freien Übersetzung gesetzt) oder in älteren Ständen zwei richtige Lücken ohne
 // Fehler. Nur Sätze der Satzbank (eigene und Tatoeba-Sätze haben keine geprüften Alternativen). Wenige Zahlen je Monat, ohne Löschfrist.
+const isFirstFree = prev => { const reps = prev.reps || 0, fa = freeAfter(prev); return reps === fa && (prev.fp === 1 || (prev.fp == null && (prev.ok || 0) === fa && !prev.bad)); };
 function noteFirstFree(lang, id, prev, ok){
-  const it = itemById(id); if (!it || it.own || it.tat) return;
-  const reps = prev.reps || 0, fa = freeAfter(prev);
-  if (reps !== fa || !(prev.fp === 1 || (prev.fp == null && (prev.ok || 0) === fa && !prev.bad))) return;
+  const it = itemById(id); if (!it || it.own || it.tat || !isFirstFree(prev)) return;
   const gap = prev.last ? dayDiff(today(), prev.last) : 0, b = gap <= 1 ? '1' : gap <= 6 ? '2-6' : '7+';
   const F = DB.ff = DB.ff && typeof DB.ff === 'object' ? DB.ff : {}, L = F[lang] = F[lang] || {};
   const M = L[today().slice(0, 7)] = L[today().slice(0, 7)] || {}, v = M[b] = M[b] || [0, 0];

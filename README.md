@@ -38,7 +38,7 @@ npx playwright install chromium
 npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server
 npm run serve               # lokal unter http://localhost:8080 ansehen
 npm run sicht -- --vs origin/main   # Bildschirmfotos aller Ansichten, vorher/nachher
-npm run sicht -- --niveau fort      # dieselben Ansichten mit Niveau „Fortgeschritten“
+npm run sicht -- --niveau fort      # dieselben Ansichten mit Zielsprache „Alles“ (Feld heißt noch niveau)
 ```
 
 Eigenes Chromium statt Download: `CHROMIUM_PATH=/pfad/zu/chrome npm run test:e2e`. Zusätzlich in Firefox: `npx playwright install firefox`, dann `PW_FIREFOX=1 npx playwright test --project=firefox` (Nachsprechen mit vorgetäuschtem Mikrofon nur in Chromium). Die CI prüft Chromium und Firefox in zwei Jobs; beide müssen grün sein.

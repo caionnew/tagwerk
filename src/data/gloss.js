@@ -5142,7 +5142,7 @@ prisa|prisa|die Eile; tener prisa = es eilig haben
 vergüenza|vergüenza|die Scham; dar vergüenza = peinlich sein
 público|público|öffentlich; als Nomen: das Publikum (el público)
 paces|paz|der Frieden; hacer las paces = sich versöhnen
-loco|loco|verrückt
+loco|loco|verrückt; volver loco = verrückt werden, mit Objekt: verrückt machen
 cae|caer|fallen (Präsens, er/sie); caer bien = sympathisch sein
 fía|fiarse|vertrauen (Präsens, er/sie)
 instinto|instinto|der Instinkt
@@ -5540,7 +5540,7 @@ fuera||draußen; fuera de = außerhalb; si fuera = wenn ich wäre (ser)
 fuimos|ir|wir gingen, fuhren
 fútbol||Fußball
 gimnasio||Fitnessstudio
-gracias||danke
+gracias||danke; gracias a = dank
 grande||groß
 gusta|gustar|gefällt
 gustan|gustar|gefallen
@@ -5787,7 +5787,7 @@ lunes||Montag
 media||halb; y media = halb (bei Uhrzeiten)
 guapo||hübsch, gutaussehend
 guapa|guapo|hübsch
-ahorro|ahorrar|ich spare
+ahorro||das Sparen, Ersparnis; auch: ich spare (ahorrar)
 dinero||Geld
 bici||Fahrrad
 libro||Buch
@@ -6080,7 +6080,7 @@ marchiten|marchitarse|welken (Subjuntivo)
 compañeros|compañero|Kollegen, Mitschüler
 regalaron|regalar|schenkten (Indefinido)
 despedida|despedida|Abschied
-nota|nota|Notiz; Note
+nota||Notiz; Note; auch: bemerkt (notar); se nota que = man merkt, dass
 olvidarlo|olvidar|es vergessen
 contratos|contrato|Verträge
 carpeta|carpeta|Mappe
@@ -7105,7 +7105,7 @@ madrileño||aus Madrid; Madrilene
 copiado|copiar|kopieren, abschauen (Partizip)
 copiar||kopieren, abschauen
 francia||Frankreich
-moda||Mode
+moda||Mode; estar de moda = in Mode sein; poner de moda = in Mode bringen, mit se: modern werden
 champán||Champagner, Sekt
 nochevieja||Silvester
 imitarla|imitar|sie nachahmen (Infinitiv mit Pronomen)
@@ -8131,7 +8131,7 @@ pretender||beabsichtigen, vorhaben
 currículum||Lebenslauf
 ojeada||flüchtiger Blick; echar una ojeada = einen Blick werfen
 acusado||der Angeklagte; beschuldigt
-silencio||Stille, Schweigen; guardar silencio = schweigen
+silencio||Stille, Schweigen; guardar silencio = schweigen; quedar en silencio = still werden, verstummen
 permanecer||bleiben
 robo||Diebstahl, Raub
 comisaría||Polizeiwache, Polizeirevier
@@ -8415,7 +8415,7 @@ emilio||Emilio (Vorname)
 olabarrieta||Olabarrieta (Nachname)
 grito||Schrei
 grabar||aufnehmen, aufzeichnen
-capitán||Hauptmann; capitán general = Generalkapitän (oberster General einer Militärregion)
+capitán||Kapitän; Hauptmann; capitán general = Generalkapitän (oberster General einer Militärregion)
 jaime||Jaime (Vorname)
 milans||Milans del Bosch (Jaime Milans del Bosch, Generalkapitän in Valencia)
 bosch||Milans del Bosch (Nachname)
@@ -9819,7 +9819,7 @@ laboralista||Arbeitsrechts-; abogado laboralista = Anwalt für Arbeitsrecht
 nieto||Enkel
 peluca||Perücke
 prescripción||Verjährung
-realidad||Wirklichkeit; en realidad = eigentlich
+realidad||Wirklichkeit; en realidad = eigentlich; hacerse realidad = wahr werden
 rencor||Groll
 rencores|rencor|Groll (Mehrzahl)
 voluntad||Wille
@@ -9886,6 +9886,40 @@ fallecido|fallecer|verstorben
 enlace||die Verbindung; vuelo de enlace = Anschlussflug
 posada||der Gasthof, die Herberge
 enigma||das Rätsel
+interrogatorio||Verhör, Vernehmung
+cantante||Sänger, Sängerin
+bufete||Anwaltskanzlei
+lectura||Lesen, Lektüre; Verlesung (lectura de la sentencia = Urteilsverkündung)
+astillero||Werft
+contemporáneo||zeitgenössisch; arte contemporáneo = zeitgenössische Kunst
+lesión||Verletzung
+capitana|capitán|Kapitänin
+selección||Auswahl; Nationalmannschaft (la selección)
+interminable||endlos
+eterno||ewig; endlos
+sección||Abteilung; jefe de sección = Abteilungsleiter
+pantalones|pantalón|Hose (meist im Plural: los pantalones); pantalones de campana = Schlaghosen
+campana||Glocke; pantalones de campana = Schlaghosen
+ladrido||Bellen (Plural: Gebell)
+caniche||Pudel
+nevada||Schneefall; auch: geschneit (nevar)
+visita||Besuch; auch: besucht (visitar)
+volverse||werden (dauerhaft, im Wesen)
+visiblemente||sichtlich
+claramente||deutlich, klar
+continuo||ständig, andauernd
+jueza|juez|Richterin
+notablemente||deutlich, merklich
+acortar||kürzen, verkürzen; acortarse = kürzer werden
+explosión||Explosion
+sordo||taub; Gehörloser
+orador||Redner
+inquieto||unruhig, besorgt
+inquieta|inquieto|unruhig, besorgt; auch: beunruhigt (inquietar, Präsens)
+inquietar||beunruhigen; inquietarse = unruhig werden
+envejecer||altern, alt werden
+incomunicado||abgeschnitten, ohne Verbindung
+exterior||äußerer; el exterior = Außenwelt, Ausland
 `
 };
 

@@ -43,13 +43,13 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
 12. **Sprachwechsel als kleine Reise (B−, aus den Ideen vom 19.12.):** Beim Tippen auf SV/ES blenden Karte und Liste kurz über (wie beim Wischen), statt hart zu springen; der Himmel gleitet schon. Nur, wenn es das Tippen nicht träge macht.
 
-### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 9 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88 und 24.124)
+### Inhalte: Satzpakete (ab 24.56; Pakete 1 bis 10 erledigt, 24.56 bis 24.60, 24.84, 24.87, 24.88, 24.124 und 26.12.2)
 
 Befund vom 19.11. (`tools/vielfalt.js`, Häufigkeitslisten): Die Satzbank übt Grammatik mit schmalem Alltagswortschatz (590 Grundformen im Schwedischen, am häufigsten gå, komma, morgon). B2-Sätze hatten im Schnitt 7,8 Wörter, und je Thema reichten 12 bis 16 B2-Sätze bei „Fortgeschritten“ für gut eine Woche als Schwerpunkt. Darum je Thema neue B2-Sätze, länger und mit Wörtern, die der Satzbank fehlen.
 
-**Paket 10 ist fällig (Befund vom 20.12., BEFUNDE.md „Bestand und Abwechslung“, A):** Spanisch „werden“ (cambio) hat keine neuen B2-Sätze mehr, Konditional noch 19, Reflexivverben 20, Schwedisch Präpositionen bei Zeit & Ort 15. Es sind die Themen, die du am meisten übst. Vorschlag: je 24 B2-Sätze für cambio, Konditional und Reflexivverben (Reflexivverben mit 23 % Fehlern bei dir), danach tid. `node tools/bestand.js <backup>` zeigt vor jedem Paket, wo es eng wird.
+**Paket 10, erledigt in 26.12.2:** 16 B2-Sätze für Spanisch „werden“ (cambio), das keine neuen B2-Sätze mehr hatte (Befund vom 20.12., BEFUNDE.md „Bestand und Abwechslung“). Vorgeschlagen waren je 24 für cambio, Konditional und Reflexivverben. Deine Rückfrage („irgendwann sollte ein Thema ja erledigt sein“) führte zur Paketregel in [CONTENT.md](CONTENT.md#wie-groß-ein-paket-ist-und-wann-ein-thema-fertig-ist-seit-26122): Fällig nur, wo ein Thema nicht erledigt ist und auf seiner Stufe weniger als 8 neue Sätze hat. Konditional (19), Reflexivverben (20) und Schwedisch Zeit & Ort (15) haben genug.
 
-Das nächste lohnt sich jeweils, wenn ein Thema bei „Fortgeschritten“ keine neuen B2-Sätze mehr hat oder die Sätze insgesamt zur Neige gehen (Lagebild).
+Das nächste ist fällig, wenn `node tools/bestand.js <backup>` bei einem Thema „Paket“ zeigt: nicht erledigt und weniger als 8 neue Sätze auf der Stufe seiner Sprosse und darüber. Dann 16 Sätze auf dieser Stufe, höchstens etwa 72 B2-Sätze je Thema.
 
 So entsteht ein Paket:
 - **Wortschatz steuern:** Zielwörter aus Häufigkeitslisten (wordfreq, OpenSubtitles), Rang 1500 bis 8000, die der Satzbank fehlen, quer durch Arbeit, Gesellschaft, Gesundheit, Medien, Gefühle, Argumentieren. Die Listen dienen nur der Auswahl, in die App kommt nichts davon.

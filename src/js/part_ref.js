@@ -137,7 +137,13 @@ function topicNumbersHtml(lang, trap, enter){
     const key = `<p class="legend skey">${parts.map(q => `<span class="nobr"><i class="sq k-${q[0]}"></i><b>${q[1]}</b> ${q[2]}</span>`).join(' ')}</p>`;
     // Stufe neuer Sätze nach der Leiter des Themas (seit 24.133.0), solange es neue gibt
     const sx = stairFor(lang)[trap], fresh = items.some(i => !stOf(i.id) && !i.own && !i.tat);
-    const next = sx && fresh ? `Neue Sätze kommen auf ${LVL_LABEL[sx.lvl]}${sx.r === RUNG_TOP ? ', frei übersetzt schon nach einer Lücke' : ''}.` : '';
+    // Für neue Sätze erledigt (seit 26.12.2, topicsDone): statt der Stufe; auf der obersten Sprosse, solange es noch nicht so weit
+    // ist, die Messungen dort und was fehlt
+    const hx = String((((DB.stair || {})[lang] || {})[trap] || {}).h || ''), ones = hx.split('1').length - 1, isDone = topicsDone(lang).has(trap);
+    // Oben genug richtig, aber bei den Wiederholungen klar über dem Schnitt (clearSet): sagen, warum es nicht erledigt ist
+    const meets = hx.length >= DONE_N && doneShare(hx) >= DONE_P, why = meets ? ', aber bei den Wiederholungen liegt das Thema klar über deinem Fehlerschnitt' : `, erledigt ab ${DONE_N} Versuchen mit mindestens ${pct(DONE_P)}`;
+    const next = isDone ? `Für neue Sätze erledigt: Auf der obersten Stufe waren ${ones} der letzten ${hx.length} ersten Versuche richtig. Neue kommen erst wieder, wenn andere Themen keine mehr haben.`
+      : sx && fresh ? `Neue Sätze kommen auf ${LVL_LABEL[sx.lvl]}${sx.r === RUNG_TOP ? `, frei übersetzt schon nach einer Lücke${hx ? `; erste Versuche dort: ${ones} von ${hx.length} richtig${why}` : ''}` : ''}.` : '';
     // Ruhende Sätze (seit 24.135.0, syncRest): wie viele und ab welcher Stufe sie wiederkommen
     const rest = items.filter(i => stOf(i.id) && stOf(i.id).rest), rl = [...new Set(rest.map(itemLvl))].sort();
     const restTxt = !rest.length ? '' : `${rest.length === 1 ? 'Ein Satz' : `${rest.length} Sätze`} auf ${rl.map(v => LVL_LABEL[v]).join(' und ')} ${rest.length === 1 ? 'ruht' : 'ruhen'}, bis neue wieder auf ${rl.length > 1 ? 'ihrer Stufe' : rl[0] < 3 ? `${LVL_LABEL[rl[0]]} oder höher` : LVL_LABEL[rl[0]]} kommen.`;

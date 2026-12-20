@@ -55,7 +55,7 @@ test('Unten und oben bleibt die Leiter stehen; gespeichert ist der Abstand zur S
   reset('fort', "DB.stair = { es:{ cambio:{ o:1, k:2 } } }");
   assert.deepEqual(rung('es', 'cambio'), { r:3, lvl:3 });
   first('es', 'cambio', 3, true);
-  assert.deepEqual(run('DB.stair.es.cambio'), { o:1, k:0 }, 'oberste Sprosse: bleibt, Zähler von vorn');
+  assert.deepEqual(run('DB.stair.es.cambio'), { o:1, k:0, h:'1' }, 'oberste Sprosse: bleibt, Zähler von vorn; seit 26.12.2 mit dem Ergebnis dort');
   // Der Abstand o zählt ab der Basis der Sprache (seit 24.173.0 fest in DB.stairBase): Die Einstellung zur Zielsprache verschiebt
   // nichts mehr, eine andere Basis verschiebt gemessene und ungemessene Themen gleich
   reset('fort', "DB.stair = { es:{ cambio:{ o:-1, k:0 } } }");

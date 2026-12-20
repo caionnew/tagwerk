@@ -2,8 +2,12 @@
 // Bestand und Abwechslung: was es je Sprache gibt, wie viel davon schon geübt ist und wie viel Abwechslung die Übungen bringen.
 //
 //   node tools/bestand.js                 Bestand je Thema (Sätze je Stufe, Übungen), Generatoren mit ihrer Vielfalt
-//   node tools/bestand.js <backup.json>   dazu: geübt und noch neu je Thema und Stufe, Übungsarten der letzten 35 Tage je Tag,
-//                                          Generatoren mit deinen Zahlen
+//   node tools/bestand.js <backup.json>   dazu: geübt und noch neu je Thema und Stufe, Sprosse der Leiter, ob das Thema für neue
+//                                          Sätze erledigt ist und ob ein Satzpaket fällig ist, Übungsarten je Tag, Generatoren mit
+//                                          deinen Zahlen
+//
+// Satzpaket fällig (Regel seit 26.12.2, docs/CONTENT.md): Das Thema ist nicht erledigt (topicsDone), und auf der Stufe seiner Sprosse
+// und darüber sind weniger als 8 neue Sätze übrig (B1 ist in vielen Themen dünn; dort springt die Leiter auf A2 oder B2 aus).
 //
 // Vielfalt eines Generators: verschiedene Aufgaben unter 400 gezogenen (Lösungssatz als Schlüssel) und wie oft die häufigste kam.
 // Übungen je Thema: Generator des Themas, „Fehler finden“ (SPOT_CATS), Anteil an „Umbauen“ und am Zeitstrahl (je 2000 gezogen).
@@ -44,9 +48,13 @@ for (const lang of ['sv', 'es']) {
     const seen = bank.filter(i => i.seen).length, nw = l => bank.filter(i => !i.seen && i.lvl === l).length;
     console.log(`Geübt ${seen}, noch neu ${bank.length - seen} (A2 ${nw(1)}, B1 ${nw(2)}, B2 ${nw(3)})`);
   }
-  console.log('\n' + pad('Thema', 15) + lpad('Sätze', 6) + lpad('A2', 5) + lpad('B1', 5) + lpad('B2', 5) + (backup ? lpad('neu', 5) + lpad('neuB2', 7) : '') + '  Übungen');
+  const sx = run(`stairFor('${lang}')`), rungs = run('RUNGS'), top = rungs.length - 1, done = new Set(run(`[...topicsDone('${lang}')]`)), hist = run(`(DB.stair || {}).${lang} || {}`);
+  const rungName = r => (r === top ? 'B2·1' : ['A2', 'B1', 'B2'][rungs[r].lvl - 1]);
+  console.log('\n' + pad('Thema', 15) + lpad('Sätze', 6) + lpad('A2', 5) + lpad('B1', 5) + lpad('B2', 5) + (backup ? lpad('neu', 5) + lpad('neuB2', 7) + lpad('Sprosse', 9) + lpad('oben', 7) + '  ' + pad('Stand', 9) : '') + '  Übungen');
   for (const t of traps) {
     const it = bank.filter(i => i.trap === t.id), by = l => it.filter(i => i.lvl === l).length;
+    const x = sx[t.id], h = String((hist[t.id] || {}).h || ''), atLvl = x ? it.filter(i => !i.seen && i.lvl >= rungs[x.r].lvl).length : 0;
+    const state = !it.length ? '' : done.has(t.id) ? 'erledigt' : atLvl < 8 ? 'Paket' : '';
     const ex = [];
     if (t.gen) ex.push(`Generator ${t.gen}`);
     if (spotCats.includes(t.id)) ex.push(`Fehler finden ${pctOf(sp[t.id] || 0, 2000)}`);
@@ -55,8 +63,10 @@ for (const lang of ['sv', 'es']) {
     if (it.length) ex.push(it.some(i => i.kind === 'order') ? 'Sätze: Kacheln, frei' : 'Sätze: Lücke, frei');
     const neu = it.filter(i => !i.seen);
     console.log(pad(t.id, 15) + lpad(it.length || '–', 6) + lpad(by(1) || '', 5) + lpad(by(2) || '', 5) + lpad(by(3) || '', 5)
-      + (backup ? lpad(neu.length || '', 5) + lpad(neu.filter(i => i.lvl === 3).length || '', 7) : '') + '  ' + ex.join(', '));
+      + (backup ? lpad(neu.length || '', 5) + lpad(neu.filter(i => i.lvl === 3).length || '', 7) + lpad(it.length && x ? rungName(x.r) + (x.measured ? '' : '?') : '', 9)
+        + lpad(h ? `${h.split('1').length - 1}/${h.length}` : '', 7) + '  ' + pad(state, 9) : '') + '  ' + ex.join(', '));
   }
+  if (backup) console.log('Sprosse: Stufe neuer Sätze (B2·1: B2 nach einer Lücke frei; ? = ungemessen, vom Stand der übrigen). oben: richtig/gemessen auf der obersten Sprosse.');
   console.log('\n' + pad('Generator', 13) + pad('Tagwerk', 9) + lpad('verschieden', 12) + lpad('häufigste', 10) + (backup ? lpad('deine', 8) + lpad('falsch', 8) : ''));
   const G = backup && backup.gen || {};
   for (const [g, m] of gens) {

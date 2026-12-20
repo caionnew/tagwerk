@@ -972,8 +972,23 @@ function stairStep(lang, item, ok){
   if (!x0 || itemLvl(item) !== x0.lvl) return;
   const r = x0.r, base = stairBase(lang), L = DB.stair = DB.stair && typeof DB.stair === 'object' ? DB.stair : {}, T = L[lang] = L[lang] || {};
   const x = T[item.trap] = T[item.trap] || { o:r - base, k:0 };
+  // Auf der obersten Sprosse die letzten zehn Ergebnisse (h, 1 richtig, 0 falsch), seit 26.12.2: daraus topicsDone
+  if (r === RUNG_TOP) x.h = (String(x.h || '') + (ok ? '1' : '0')).slice(-DONE_KEEP);
   if (!ok) { x.o = r - base - (r > 0 ? 1 : 0); x.k = 0; }
   else if (++x.k >= STAIR_UP) { x.o = r - base + (r < RUNG_TOP ? 1 : 0); x.k = 0; }
+}
+// Für neue Sätze erledigt (seit 26.12.2, Frage vom 20.12.: „irgendwann sollte ein Thema erledigt sein“): Das Thema steht auf der
+// obersten Sprosse (neue B2-Sätze nach einer Lücke frei), von seinen letzten Messungen dort (mindestens 8, gezählt die letzten 10)
+// sind mindestens 80 % richtig, und es liegt nicht klar über dem Schnitt. Dann bringen neue Sätze kaum noch etwas: Die Grammatik
+// sitzt auch an Sätzen, die man nie gesehen hat. Neue Sätze des Themas kommen erst, wenn die anderen Themen keine mehr haben
+// (pickNew); die Wiederholungen laufen weiter. Misslingt ein Satz auf der Sprosse, rutscht die Leiter eine Sprosse tiefer, und das
+// Thema ist wieder offen; ebenso, wenn es bei den Wiederholungen klar über den Schnitt steigt.
+const DONE_N = 8, DONE_KEEP = 10, DONE_P = 0.8;
+const doneShare = h => { const s = String(h || ''); return s.length ? (s.split('1').length - 1) / s.length : 0; };
+function topicsDone(lang){
+  const T = (DB.stair && DB.stair[lang]) || {}, sx = stairFor(lang), cl = typeof topicModel === 'function' ? clearSet(lang) : new Set();
+  return new Set(TRAPS[lang].filter(t => { const x = T[t.id], h = x && String(x.h || '');
+    return !!(h && sx[t.id] && sx[t.id].r === RUNG_TOP && !cl.has(t.id) && h.length >= DONE_N && doneShare(h) >= DONE_P); }).map(t => t.id));
 }
 // Kommt ein neuer Satz auf der obersten Sprosse, reicht eine Lücke (st.c = 1), danach frei
 const freeAfter = st => (st && st.c) || FREE_AFTER;
@@ -1059,11 +1074,12 @@ function pickNew(lang, n, onlyTrap){
   }
   // Fest dabei: eigene Sätze, von Hand geholte Tatoeba-Sätze und der Schwerpunkt (nur das Drittel, vorher bis zur Hälfte)
   const out = unseen.filter(i => i.own || (i.tat && !i.tat.auto) || fx.includes(i)).slice(0, Math.max(1, Math.ceil(n / 2)));
-  const count = {}, now = {};
+  const count = {}, now = {}, done = onlyTrap ? new Set() : topicsDone(lang);
   BANK[lang].forEach(i => { if (stOf(i.id)) count[i.trap] = (count[i.trap] || 0) + 1; });
   out.forEach(i => { now[i.trap] = (now[i.trap] || 0) + 1; });
   while (out.length < n) {
-    const rest = unseen.filter(i => !out.includes(i));
+    // Erledigte Themen (topicsDone) erst, wenn die übrigen nichts mehr haben
+    const all = unseen.filter(i => !out.includes(i)), open = all.filter(i => !done.has(i.trap)), rest = open.length ? open : all;
     if (!rest.length) break;
     const near = rest.filter(i => dist(i) <= 1), pool = near.length ? near : rest;
     // Das Thema mit den wenigsten geübten Sätzen, aber höchstens zwei neue Sätze je Thema, solange andere da sind

@@ -501,6 +501,7 @@ es aclarar: aclaro aclara aclaramos, aclaré aclaró aclararon, aclare aclaremos
 es acoger: acojo acoge acogemos, acogí acogió acogieron, acoja acojamos, acogeré, acogiera, acogido, acogiendo, acoge acoged
 es acompañar: acompaño acompaña acompañamos, acompañé acompañó acompañaron, acompañe acompañemos, acompañaré, acompañara, acompañado, acompañando, acompaña acompañad
 es acordar: acuerdo acuerda acordamos, acordé acordó acordaron, acuerde acordemos, acordaré, acordara, acordado, acordando, acuerda acordad
+es acortar: acorto acorta acortamos, acorté acortó acortaron, acorte acortemos, acortaré, acortara, acortado, acortando, acorta acortad
 es acostar: acuesto acuesta acostamos, acosté acostó acostaron, acueste acostemos, acostaré, acostara, acostado, acostando, acuesta acostad
 es acostumbrarse: acostumbro acostumbra acostumbramos, acostumbré acostumbró acostumbraron, acostumbre acostumbremos, acostumbraré, acostumbrara, acostumbrado, acostumbrando, acostumbra acostumbrad
 es actuar: actúo actúa actuamos, actué actuó actuaron, actúe actuemos, actuaré, actuara, actuado, actuando, actúa actuad
@@ -756,6 +757,7 @@ es enterrar: entierro entierra enterramos, enterré enterró enterraron, entierr
 es entrar: entro entra entramos, entré entró entraron, entre entremos, entraré, entrara, entrado, entrando, entra entrad
 es entregar: entrego entrega entregamos, entregué entregó entregaron, entregue entreguemos, entregaré, entregara, entregado, entregando, entrega entregad
 es entrenar: entreno entrena entrenamos, entrené entrenó entrenaron, entrene entrenemos, entrenaré, entrenara, entrenado, entrenando, entrena entrenad
+es envejecer: envejezco envejece envejecemos, envejecí envejeció envejecieron, envejezca envejezcamos, envejeceré, envejeciera, envejecido, envejeciendo, envejece envejeced
 es enviar: envío envía enviamos, envié envió enviaron, envíe enviemos, enviaré, enviara, enviado, enviando, envía enviad
 es enviudar: enviudo enviuda enviudamos, enviudé enviudó enviudaron, enviude enviudemos, enviudaré, enviudara, enviudado, enviudando, enviuda enviudad
 es envolver: envuelvo envuelve envolvemos, envolví envolvió envolvieron, envuelva envolvamos, envolveré, envolviera, envuelto, envolviendo, envuelve envolved
@@ -828,6 +830,7 @@ es inclinar: inclino inclina inclinamos, incliné inclinó inclinaron, incline i
 es incumplir: incumplo incumple incumplimos, incumplí incumplió incumplieron, incumpla incumplamos, incumpliré, incumpliera, incumplido, incumpliendo, incumple incumplid
 es indemnizar: indemnizo indemniza indemnizamos, indemnicé indemnizó indemnizaron, indemnice indemnicemos, indemnizaré, indemnizara, indemnizado, indemnizando, indemniza indemnizad
 es informar: informo informa informamos, informé informó informaron, informe informemos, informaré, informara, informado, informando, informa informad
+es inquietar: inquieto inquieta inquietamos, inquieté inquietó inquietaron, inquiete inquietemos, inquietaré, inquietara, inquietado, inquietando, inquieta inquietad
 es insistir: insisto insiste insistimos, insistí insistió insistieron, insista insistamos, insistiré, insistiera, insistido, insistiendo, insiste insistid
 es instalarse: instalo instala instalamos, instalé instaló instalaron, instale instalemos, instalaré, instalara, instalado, instalando, instala instalad
 es integrarse: integro integra integramos, integré integró integraron, integre integremos, integraré, integrara, integrado, integrando, integra integrad

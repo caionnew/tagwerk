@@ -201,3 +201,33 @@ test('Spanisch: para que und porque, cuando, es cierto que; „el lunes pasado�
   assert.match(other.html, /„Hoy“ läuft noch, darum in Spanien /);
   assert.match(run(`(() => { S.run = { kind:'form', lang:'es', queue:[{ type:'gen', gen:'trans_es', data:${JSON.stringify(hoy)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'', state:'answer' } }; return viewRun(); })()`), /wie in Spanien/);
 });
+// 24.175.0: si-Satz wirklich → unwirklich (jetzt und Vergangenheit) und „Si mañana …“, wo nach si das Präsens bleibt
+test('Spanisch, si-Satz: unwirklich verlangt Subjuntivo und Konditional; „si tendría“ und „si mañana tendré“ sind falsch', () => {
+  const ds = many('es', 2500, 31).filter(d => d.trap === 'condicional');
+  assert.ok(ds.length > 150, `${ds.length} si-Aufgaben`);
+  const by = re => ds.find(d => re.test(d.answers[0]));
+  const now = by(/^Si tuviera tiempo, iría al cine\.$/), past = by(/^Si hubiera tenido tiempo, habría ido al cine\.$/), tom = by(/^Si mañana tengo tiempo, voy al cine\.$/);
+  assert.ok(now && past && tom);
+  assert.equal(now.src, 'Si tengo tiempo, voy al cine.');
+  assert.match(now.aim, /^Unwirklich: Es ist nicht so\.$/);
+  for (const a of ['Si tuviera tiempo, iría al cine.', 'Si tuviese tiempo, iría al cine.', 'Si yo tuviera tiempo, iría al cine.']) assert.equal(play('es', now, a).result, 'ok', a);
+  const wrong = play('es', now, 'Si tendría tiempo, iría al cine.');
+  assert.equal(wrong.result, 'bad');
+  assert.match(wrong.html, /Stimmt schon: Hauptsatz\. Noch nicht: si\u2011Satz\./);
+  assert.doesNotMatch(wrong.html, /Nach si nie Konditional/, 'die Diagnose sagt es schon');
+  assert.equal(wrong.partTrap, 'condicional');
+  // Vergangenheit: hubiera auch im Hauptsatz
+  for (const a of ['Si hubiera tenido tiempo, habría ido al cine.', 'Si hubiese tenido tiempo, hubiera ido al cine.']) assert.equal(play('es', past, a).result, 'ok', a);
+  assert.equal(play('es', past, 'Si tuviera tiempo, iría al cine.').result, 'bad');
+  // Morgen: Präsens nach si, im Hauptsatz Präsens, Futur oder ir a
+  for (const a of ['Si mañana tengo tiempo, voy al cine.', 'Si mañana tengo tiempo, iré al cine.', 'Si mañana tengo tiempo, voy a ir al cine.']) assert.equal(play('es', tom, a).result, 'ok', a);
+  assert.equal(play('es', tom, 'Si mañana tendré tiempo, iré al cine.').result, 'bad');
+  assert.match(tom.note, /nie das Futur \(si tendré\)/);
+  // Pronomen vor dem Verb oder angehängt bei ir a; Namen und llover ohne zusätzliches Subjektpronomen
+  const ayudo = by(/^Si mañana puedo, te ayudo\.$/);
+  if (ayudo) assert.equal(play('es', ayudo, 'Si mañana puedo, voy a ayudarte.').result, 'ok');
+  assert.ok(ds.filter(d => /^Si (Ana|Luis|el tren|los niños|lloviera|hubiera llovido)/.test(d.answers[0])).every(d => !d.answers.some(a => /^Si (mañana )?(yo|tú|nosotros) /.test(a))));
+  // Anweisung in der Zielsprache bei „Alles“
+  assert.equal(run(`UI_TL.es['Unwirklich: Es ist nicht so.']`), 'Irreal: no es así.');
+  assert.equal(run(`UI_TL.es['Unwirklich, in der Vergangenheit: Es war nicht so.']`), 'Irreal, en el pasado: no fue así.');
+});

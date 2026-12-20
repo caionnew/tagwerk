@@ -360,7 +360,7 @@ function feedbackHtml(r, ex, c){
     else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;
     // Umbauen mit mehreren Anpassungen: was schon stimmt, was noch nicht (bei nur einer Anpassung genügt die Erklärung)
     else if (ex.type === 'gen' && c.parts && (c.parts.ok.length + c.parts.miss.length > 1 || !c.parts.miss.length)) {
-      const list = a => esc(a.join(', '));
+      const list = a => esc(a.map(keepHyph).join(', '));
       out += `<p class="expl">${c.parts.ok.length ? `Stimmt schon: ${list(c.parts.ok)}. ` : ''}${c.parts.miss.length ? `Noch nicht: ${list(c.parts.miss)}.` : spotTxt || 'Der Unterschied liegt woanders.'}</p><p class="expl">${termify(ex.data.note)}</p>`;
     }
     else if (ex.type === 'gen') out += `<p class="expl">${termify(ex.data.note)}</p>`;

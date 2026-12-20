@@ -34,8 +34,11 @@
 }
 :root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); }
 *,*::before,*::after{ box-sizing:inherit; }
-html{ scroll-padding-top:env(safe-area-inset-top,0px); }
-body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:var(--fs-7); line-height:1.5; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+/* Waagrecht abschneiden (seit 24.175.0): Beim Wischen zwischen den Sprachen ragt die Ansicht seitlich hinaus. Auf dem Telefon
+   wurde die Seite dadurch kurz breiter, alles brach neu um, und die Markierung unten maß in der breiten Leiste. clip statt hidden:
+   kein Scrollbereich, position:sticky bleibt. */
+html{ scroll-padding-top:env(safe-area-inset-top,0px); overflow-x:clip; }
+body{ margin:0; overflow-x:clip; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:var(--fs-7); line-height:1.5; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
 body[data-lang="es"]{ --accent:var(--es); --accent-ink:var(--es-ink); --accent-soft:var(--es-soft); --on-accent:var(--es-on); }
 body[data-lang="sv"]{ --accent:var(--sv); --accent-ink:var(--sv-ink); --accent-soft:var(--sv-soft); --on-accent:var(--sv-on); }
 button, select, input, textarea{ font:inherit; color:inherit; }

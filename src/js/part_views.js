@@ -46,18 +46,21 @@ function tabs(){
 }
 // Markierung des Reiters gleitet zum neuen (seit 24.172.0; vorher Fläche am Knopf, die beim Wechsel sprang): eigene Fläche hinter
 // den Knöpfen, beim Neuzeichnen von der letzten Stelle aus (TABIND). Ohne Bewegung (reduzierte Bewegung) springt sie.
+// Seit 24.175.0 steht die neue Fläche erst ohne Übergang an der alten Stelle (bis dahin glitt sie bei jedem Neuzeichnen vom linken
+// Rand herein, weil die frisch eingesetzte Fläche bei 0 begann), und bei geänderter Breite des Fensters misst sie neu.
 let TABIND = null;
 function tabIndicator(nav){
   const ind = nav.querySelector('.tabind'), cur = nav.querySelector('[aria-current]');
   if (!ind || !cur || !nav.getBoundingClientRect().width) { if (ind) ind.hidden = true; TABIND = null; return; }
   const nb = nav.getBoundingClientRect(), cb = cur.getBoundingClientRect(), x = cb.left - nb.left, w = cb.width, prev = TABIND;
   TABIND = { x, w };
-  if (prev && (prev.x !== x || prev.w !== w) && !calmMotion()) {
-    ind.style.transition = 'none'; ind.style.transform = `translateX(${prev.x}px)`; ind.style.width = `${prev.w}px`;
-    void ind.offsetWidth; ind.style.transition = '';
-  }
+  const from = prev && !calmMotion() ? prev : TABIND;
+  ind.style.transition = 'none'; ind.style.transform = `translateX(${from.x}px)`; ind.style.width = `${from.w}px`;
+  void ind.offsetWidth; ind.style.transition = '';
   ind.style.transform = `translateX(${x}px)`; ind.style.width = `${w}px`;
 }
+// Neue Breite (Drehen, geteilter Bildschirm): ohne Gleiten an die neue Stelle
+function tabResize(){ const nav = $('#tabs'); if (!nav || nav.hidden) return; TABIND = null; tabIndicator(nav); }
 // Ring um „Heute“ in der Leiste unten (seit 24.172.0): wie weit das Tagwerk des Tages ist (erste Versuche), sobald es begonnen hat,
 // voll mit Haken, wenn es erledigt ist. Vorher nichts, damit er nicht drängelt.
 function tagRing(){

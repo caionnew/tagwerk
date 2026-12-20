@@ -639,6 +639,7 @@ function inAppBack(){
   if (S.view !== 'home') { goView('home'); return true; }
   return false;
 }
+window.addEventListener('resize', tabResize);
 window.addEventListener('popstate', () => {
   navArmed = false;
   // Nichts mehr zurückzunehmen (alter Eintrag nach Neustart oder Tab-Wechsel): wie der Browser weiter zurück, also die App verlassen

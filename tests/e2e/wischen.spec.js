@@ -82,6 +82,30 @@ test('Leiste unten: Ring um „Heute“ erst ab begonnenem Tagwerk, voll mit Hak
   await expect(page.locator('#tabs .tring.full')).toHaveCount(0);
   await expect(page.locator('#tabs [data-v=home]')).toHaveAttribute('aria-label', /^Heute, Tagwerk zu \d+\s% erledigt$/);
 });
+// 24.175.0: Auf dem Telefon machte die seitlich hinausgeschobene Ansicht die Seite kurz breiter; die Markierung maß in der breiten
+// Leiste und blieb danach zu breit und verschoben (Foto vom 20.12.). Außerdem glitt sie bei jedem Neuzeichnen vom linken Rand herein.
+test('Leiste unten auf dem Telefon: Wischen macht die Seite nicht breiter, die Markierung bleibt unter dem Reiter, auch beim Neuzeichnen', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Touch über das Chrome-Protokoll');
+  const ctx = await browser.newContext({ viewport:{ width:390, height:844 }, deviceScaleFactor:2.75, isMobile:true, hasTouch:true, reducedMotion:'no-preference' });
+  const page = await ctx.newPage();
+  await seed(page, richDB('sv'));
+  await page.goto(APP);
+  const under = () => page.evaluate(() => { const i = document.querySelector('#tabs .tabind').getBoundingClientRect(), c = document.querySelector('#tabs [aria-current]').getBoundingClientRect(); return Math.abs(i.left - c.left) < 1 && Math.abs(i.width - c.width) < 1; });
+  await page.click('[data-a=tab][data-v=extra]');
+  await expect.poll(under).toBe(true);
+  const cdp = await ctx.newCDPSession(page), widths = [];
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x:60, y:400 }] });
+  for (let i = 1; i <= 10; i++) { await cdp.send('Input.dispatchTouchEvent', { type:'touchMove', touchPoints:[{ x:60 + 26 * i, y:402 }] }); widths.push(await page.evaluate(() => innerWidth)); }
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
+  for (let i = 0; i < 8; i++) { await page.waitForTimeout(40); widths.push(await page.evaluate(() => innerWidth)); }
+  expect(Math.max(...widths)).toBe(390);
+  await expect.poll(under).toBe(true);
+  // Neuzeichnen (Sprache oben umschalten): die Markierung steht sofort unter „Üben“, kein Hereingleiten vom Rand
+  await page.click('.langseg button[aria-checked=false]');
+  await page.waitForTimeout(30);
+  expect(await under()).toBe(true);
+  await ctx.close();
+});
 test('Leiste unten: Ring voll, wenn das Tagwerk heute erledigt ist', async ({ page }) => {
   const db = richDB('sv'), ds = dayStr(0); db.done[ds] = true; db.doneLang = { [ds]:{ sv:true } };
   await seed(page, db);

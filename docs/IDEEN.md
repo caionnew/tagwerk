@@ -32,13 +32,12 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 7. **Behalten vor dem Protokoll (C+, später):** Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig).
 8. **Offen aus der Durchsicht vom 28.11.** (Gründe in [BEFUNDE.md](BEFUNDE.md#durchsicht-vom-2811)): Eigennamen an einer Stelle (B−); Tagwerk-Ende kürzen (B−); LanguageTool beim Übersetzen (B−, deine Entscheidung); Vorgaben für alle Speicherfelder in `freshDB` (C+); Zeilenformat der Satzbank (C+); lange Vorlagenzeilen in den Ansichten (C+, seit 24.170.0 auf vier Dateien verteilt). Benannte Verwechslungen im Schwedischen stehen unten als Idee 4.
 
-9. **Neue Übungen, beauftragt am 19.12.** („wie von dir bewertet, Richtung mehr und besserer Content“; Zahlen und Begründung in [BEFUNDE.md](BEFUNDE.md)). Erledigt: Umbauen ohne Selbstverrat und Genus überall (24.165.0), Zeitstrahl (24.166.0), Feinschliff daran (24.167.0), „werden“ (24.168.0). Als Nächstes in dieser Reihenfolge, jeweils mit Bewertung unter „Inhalte und Niveau“:
+9. **Neue Übungen, beauftragt am 19.12.** („wie von dir bewertet, Richtung mehr und besserer Content“; Zahlen und Begründung in [BEFUNDE.md](BEFUNDE.md)). Erledigt: Umbauen ohne Selbstverrat und Genus überall (24.165.0), Zeitstrahl (24.166.0), Feinschliff daran (24.167.0), „werden“ (24.168.0), si-Satz wirklich → unwirklich (24.175.0). Als Nächstes in dieser Reihenfolge, jeweils mit Bewertung unter „Inhalte und Niveau“:
     1. Umbauen: Verneinen mit ingen oder inte … någon (B+).
     2. Umbauen: Imperativ mit Pronomen, Dímelo → No me lo digas (B+).
-    3. Umbauen: si-Satz wirklich → unwirklich (A−, steht schon länger da, passt in dieselbe Runde wie 2).
-    4. Fehler im Absatz (B).
-    5. Zeitstrahl, weitere Bilder (B).
-    6. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
+    3. Fehler im Absatz (B).
+    4. Zeitstrahl, weitere Bilder (B).
+    5. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
    Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
 10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
 11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
@@ -117,7 +116,6 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
 1b. **Umbauen, weitere Familien (seit 24.154.0 mehrere Anpassungen je Aufgabe, siehe RESEARCH.md).**
     - **Verneinen mit ingen oder inte … någon (B+):** Jag såg någon → Jag såg ingen, aber Jag har sett någon → Jag har inte sett någon. 22 Sätze der Bank enthalten ingen/inget/inga, ein Generator fehlt.
     - **Imperativ mit Pronomen (B+):** Dímelo → No me lo digas; Stellung und Modus zugleich. Nur 6 Sätze der Bank.
-    - **si-Satz: wirklich → unwirklich (A−):** Si tengo tiempo, voy → Si tuviera tiempo, iría. Zwei Formen zugleich, genau die Verwechslung, die die Rückmeldung schon beim Namen nennt (si tendría); mit `esConj` wenig Aufwand. Prüfstelle: si + Präsens bleibt bei „Si mañana …“.
     - **Schwedisch „När jag var liten …“ (B+):** Gewohnheit in der Vergangenheit mit brukade + Infinitiv oder Präteritum, das Gegenstück zu „De niño“. Braucht den Infinitiv zu jedem Eintrag in `VP_SV`.
     - **tú → usted (B):** Verb, Objektpronomen und Possessiv (tu → su) zugleich. In Spanien im Alltag seltener als in Lateinamerika.
     - **Schwedisch s-Passiv (B−):** Man stänger affären klockan sex → Affären stängs klockan sex. Häufig auf Schildern und in Nachrichten, die Form selbst ist leicht.

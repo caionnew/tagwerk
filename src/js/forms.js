@@ -636,7 +636,42 @@ function esAgree(){
   const i = Math.floor(Math.random() * ES_AGREE.length), a = Math.floor(Math.random() * 4);
   return esAgreeTask(i, a, pick([0, 1, 2, 3].filter(k => k !== a)));
 }
-const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16]];
+// si-Satz (seit 24.175.0): ein wirklicher Fall wird unwirklich, jetzt (si tuviera …, iría) oder in der Vergangenheit (si hubiera
+// tenido …, habría ido), oder er bleibt wirklich und rückt auf morgen (Si mañana …): Dort bleibt nach si das Präsens, die Verwechslung
+// „si tendré“ ist die Prüfstelle. Zwei Formen zugleich, je eine Anpassung im si-Satz und im Hauptsatz.
+// [si: Verb, Person, Subjekt, Rest] [Hauptsatz: Verb, Person, Pronomen davor, Rest, mit angehängtem Pronomen (bei ir a)]; nm: nicht mit „mañana“
+const ES_IF = [
+  [['tener', 0, '', 'tiempo'], ['ir', 0, '', 'al cine']], [['llover', 2, '', ''], ['quedar', 3, 'nos ', 'en casa', 'quedarnos']],
+  [['tener', 3, '', 'más dinero'], ['comprar', 3, '', 'una casa más grande'], 'nm'], [['hacer', 2, '', 'buen tiempo'], ['ir', 3, '', 'a la playa']],
+  [['estar', 2, 'Ana ', 'en casa'], ['visitar', 3, 'la ', '', 'visitarla']], [['saber', 0, '', 'la respuesta'], ['decir', 0, 'te la ', '', 'decírtela'], 'nm'],
+  [['poder', 0, '', ''], ['ayudar', 0, 'te ', '', 'ayudarte']], [['dormir', 4, 'los niños ', 'bien'], ['estar', 4, '', 'de buen humor'], 'nm'],
+  [['salir', 3, '', 'temprano'], ['llegar', 3, '', 'a tiempo']], [['venir', 2, 'Luis ', ''], ['cocinar', 0, '', 'para todos']],
+  [['tener', 1, '', 'hambre'], ['preparar', 0, 'te ', 'algo', 'prepararte'], 'nm'], [['llegar', 2, 'el tren ', 'tarde'], ['perder', 3, '', 'la conexión']]];
+const ES_IF_AIM = { now:'Unwirklich: Es ist nicht so.', past:'Unwirklich, in der Vergangenheit: Es war nicht so.' };
+function esIf(){
+  const [[si, sp, who, sRest], [mv, mp, pre, mRest, encl], nm] = pick(ES_IF), r = Math.random();
+  const sent = (s, m) => `Si ${who}${s}${restOf(sRest)}, ${pre}${m}${restOf(mRest)}.`;
+  const src = sent(conjugate(si, 'pres', sp), conjugate(mv, 'pres', mp));
+  // „Si yo tuviera …“ gilt auch, außer bei Namen und unpersönlichem llover, hacer (buen tiempo)
+  const pron = list => (who || ['llover', 'hacer'].includes(si) ? list : withPron(list, 'Si', sp));
+  if (r < 0.2 && !nm) {
+    const ps = conjugate(si, 'pres', sp), fs = conjugate(si, 'fut', sp), mains = [conjugate(mv, 'pres', mp), conjugate(mv, 'fut', mp)], ira = `${IR_ES[mp]} a ${mv}`;
+    const answers = withPron(mains.map(m => `Si mañana ${who}${ps}${restOf(sRest)}, ${pre}${m}${restOf(mRest)}.`)
+      .concat(`Si mañana ${who}${ps}${restOf(sRest)}, ${pre}${ira}${restOf(mRest)}.`, encl ? [`Si mañana ${who}${ps}${restOf(sRest)}, ${IR_ES[mp]} a ${encl}${restOf(mRest)}.`] : []), 'Si mañana', who || ['llover', 'hacer'].includes(si) ? -1 : sp);
+    return transData(src, 'Si mañana ', answers, `Der Fall bleibt wirklich, nur morgen: Nach si bleibt das Präsens (${ps}), nie das Futur (si ${fs}). Im Hauptsatz geht Präsens, Futur oder ir a.`,
+      'condicional', '', [tPart('si-Satz', 'condicional', ps), tPart('Hauptsatz', '', mains.concat(ira, encl ? [`${IR_ES[mp]} a ${encl}`] : []))]);
+  }
+  if (r < 0.6) {
+    const hs = ['ra', 'se'].map(t => `${conjugate('haber', t, sp)} ${participle(si)}`), pm = participle(mv), hm = [`${conjugate('haber', 'cond', mp)} ${pm}`, `${conjugate('haber', 'ra', mp)} ${pm}`];
+    const answers = pron(hs.flatMap(s => hm.map(m => sent(s, m))));
+    return transData(src, 'Si ', answers, `Unwirklich in der Vergangenheit: si mit hubiera und Partizip (${hs[0]}), im Hauptsatz habría und Partizip (${hm[0]}); ${hm[1]} geht auch.`,
+      'condicional', ES_IF_AIM.past, [tPart('si-Satz', 'condicional', hs), tPart('Hauptsatz', 'condicional', hm)]);
+  }
+  const ss = ['ra', 'se'].map(t => conjugate(si, t, sp)), cm = conjugate(mv, 'cond', mp);
+  return transData(src, 'Si ', pron(ss.map(s => sent(s, cm))), `Unwirklich: si mit Imperfecto de subjuntivo (${ss[0]}), im Hauptsatz Konditional (${cm}).`,
+    'condicional', ES_IF_AIM.now, [tPart('si-Satz', 'condicional', ss), tPart('Hauptsatz', 'condicional', cm)]);
+}
+const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16], [esIf, 14]];
 const genTransEs = () => transPick(TRANS_ES);
 
 /* ---------- 3) Uhrzeiten & Zahlen ---------- */

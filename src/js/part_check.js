@@ -867,6 +867,9 @@ function check(){
       // des Wörterbuchs oder endet wie das ersetzte (snygga für fina: die Endung stimmt), sonst falsch
       const sameEnd = (x, w) => { const a = deacc(String(x).toLowerCase()), b = deacc(String(w).toLowerCase()); return a.length > 1 && a.slice(-1) === b.slice(-1); };
       if (c.kind === 'vocab' && ex.type === 'gen' && !(m.pairs || []).every(([x, w]) => lookupWord(r.lang, x) || sameEnd(x, w))) c.kind = 'word';
+      // Umbauen: Fehlt eine verlangte Anpassung, ist es kein anderes Wort, sondern die falsche Form (seit 24.175.0): „si tuviera …, iría“
+      // statt „si hubiera tenido …, habría ido“ hieß „Die Grammatik passt, nur zwei Wörter sind anders“ und war fast richtig
+      if (c.kind === 'vocab' && ex.type === 'gen' && ex.data.kind === 'trans' && c.parts && c.parts.miss.length) c.kind = 'word';
       if (c.kind === 'vocab') {
         c.vocabTopic = !!m.topic || !!kw;
         // Einzelnes Lückenwort: Die Lösung steht schon da, der Satz „Die Grammatik passt …“ wäre dort schief

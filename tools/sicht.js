@@ -204,6 +204,16 @@ const SCENES = [
     // Die Form der anderen Norm: „Ayer“ durch „Hoy“ ersetzt, das Verb abgeschrieben
     const src = await p.textContent('.de'); await p.fill('#answer', src.replace(/^Ayer /, 'Hoy ')); await p.click('[data-a=check]');
   }]],
+  // 24.175.0: si-Satz unwirklich mit „si tendría“: Rückmeldung je Anpassung (Hauptsatz stimmt, si-Satz nicht)
+  ['umbauen-si', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=trans_es]'), async p => {
+    const go = () => p.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'form'; b.dataset.g = 'trans_es'; document.body.appendChild(b); b.click(); });
+    const fits = async () => (await p.$('#answer')) && /^Si (tengo|puedo|llueve|hace) /.test(await p.textContent('.de')) && (await p.textContent('.vocab')).includes('Unwirklich: Es ist nicht so');
+    for (let k = 0; k < 120 && !(await fits()); k++) { if (!(await p.$('#answer'))) { await go(); continue; } await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); }
+    const src = await p.textContent('.de'), [si, main] = src.split(', ');
+    const cond = { tengo:'tendría', puedo:'podría', llueve:'llovería', hace:'haría' }[si.split(' ')[1]];
+    const condMain = main.replace(/^(nos |te )?(\S+)/, (m, pr, v) => (pr || '') + ({ voy:'iría', ayudo:'ayudaría', quedamos:'quedaríamos', vamos:'iríamos' }[v] || v));
+    await p.fill('#answer', `${si.replace(/ (tengo|puedo|llueve|hace)\b/, ' ' + cond)}, ${condMain}`); await p.click('[data-a=check]');
+  }]],
   // 24.166.0: Zeitstrahl. Eine Runde des Generators über einen eingefügten Knopf (der Generator steht nicht in der Übungsliste),
   // dann so lange weiter, bis das gesuchte Bild kommt; je Bildart eine Ansicht, eine davon mit Rückmeldung
   ...[['sv', 'point'], ['sv', 'span'], ['sv', 'days'], ['sv', 'seasons'], ['es', 'bg'], ['es', 'habit'], ['es', 'today'], ['es', 'bg-rueck']].map(([l, t0]) => [`zeitstrahl-${l}-${t0}`, () => richDB(l), [async p => {

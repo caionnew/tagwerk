@@ -229,6 +229,7 @@ const UI_TL = {
     'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',
     'statt':'en lugar de', 'Statt':'En lugar de', 'Mit':'Con', 'Beginne mit':'Empieza con', 'Anderer Ausdruck':'Otra expresión', 'Dein Satz':'Tu frase',
     'Mit Pronomen statt Nomen':'Con pronombre en lugar de sustantivo',
+    'Unwirklich: Es ist nicht so.':'Irreal: no es así.', 'Unwirklich, in der Vergangenheit: Es war nicht so.':'Irreal, en el pasado: no fue así.',
     'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
     q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal` }
 };

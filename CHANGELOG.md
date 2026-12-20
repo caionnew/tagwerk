@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.175.0
+**Leiste unten nach dem Wischen wieder richtig, neue Übung: si-Satz wirklich → unwirklich.** Dein Foto und Auftrag vom 20.12.
+- **Leiste unten:** Beim Wischen zwischen den Sprachen ragt die Ansicht seitlich über den Rand. Auf dem Telefon wurde die Seite dadurch für einen Moment breiter (im Test 507 und 650 statt 390 Pixel), alles brach neu um, und die Markierung unter dem Reiter maß genau dann. Danach war sie zu breit und verschoben wie auf deinem Foto. Jetzt schneidet die Seite seitlich ab, die Breite bleibt gleich, und ändert sie sich doch (Drehen, geteilter Bildschirm), misst die Markierung neu. Nebenbei behoben: Bei jedem Neuzeichnen glitt die Markierung kurz vom linken Rand herein, auf „Üben“ und „Fortschritt“ deutlich zu sehen.
+- **si-Satz umbauen (Spanisch, Thema Konditional & si-Sätze):** Aus „Si tengo tiempo, voy al cine.“ wird „Si tuviera tiempo, iría al cine.“ (unwirklich, jetzt) oder „Si hubiera tenido tiempo, habría ido al cine.“ (unwirklich, früher; hubiera ido gilt auch). Als Prüfstelle kommt „Si mañana …“: Dort bleibt der Fall wirklich, und nach si steht das Präsens, nie „si tendré“. 12 Satzpaare; etwa jede achte Umbauen-Aufgabe im Tagwerk, gezielt, wenn das Thema Schwerpunkt der Woche ist. Die Rückmeldung nennt, was im si-Satz und im Hauptsatz schon stimmt.
+- **Umbauen:** Fehlte eine verlangte Anpassung, konnte die Antwort als „fast richtig“ gelten, weil die Prüfung ein anderes Wort sah („tuviera“ statt „hubiera“: „Die Grammatik passt, nur zwei Wörter sind anders“). Jetzt ist das falsch und zählt als Form.
+
 ## 24.174.0
 **Alle 46 Regeln neu durchgesehen, Satzbau bei der Wortstellung, Übungsart klappt auf wie Wortart.** Deine Bitte vom 20.12.
 - **Regeln:** Jede Regel hat jetzt denselben Aufbau: oben der Kernsatz, darunter die Übersicht, dann kurze Punkte unter „Gut zu wissen“, jeder mit einem Beispiel in einer eigenen Zeile, wo nötig mit Übersetzung. Bisher stand der Rest in einem Absatz, Erklärung und Beispiele durcheinander. Schwedische und spanische Wörter im Text stehen kursiv in der Schrift der Beispiele, so sieht man auf einen Blick, was Sprache und was Erklärung ist.

@@ -195,6 +195,12 @@ const SCENES = [
   ...['sv', 'es'].map(l => [`genus-traeger-${l}`, () => richDB(l), [click('[data-a=tab][data-v=extra]'), click(`[data-a=form][data-g=genus_${l}]`), async p => {
     for (let k = 0; k < 20 && !(await p.$(l === 'sv' ? '.genus-o.long' : '.genus-f')); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
   }]]),
+  // 26.12.1: Welches Wort passt? Zwei Nomen mit verschiedenem Genus, darunter beide Bedeutungen; einmal mit Rückmeldung
+  ...[['es', ''], ['sv', ''], ['es', '-rueck']].map(([l, r]) => [`genus-wort-${l}${r}`, () => richDB(l), [click('[data-a=tab][data-v=extra]'), click(`[data-a=form][data-g=genus_${l}]`), async p => {
+    const pickTask = async () => /Welches Wort passt|Qué palabra|Vilket ord/.test((await p.textContent('.kicker')) || '');
+    for (let k = 0; k < 30 && !(await pickTask()); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
+    if (r) await p.click('.genus-o >> nth=0');
+  }]]),
   ['genus-traeger-sv-rueck', () => richDB('sv'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=genus_sv]'), async p => {
     for (let k = 0; k < 20 && !(await p.$('.genus-o.long')); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
     await p.click('.genus-o >> nth=1');

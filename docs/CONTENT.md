@@ -70,7 +70,7 @@ Eine Zeile pro Form: `Form|Grundform|Deutsch`. Verbformen der Generatoren erzeug
 | `src/data/kultur.js` | Land & Leute: Kategorie, Titel (Zielsprache), Text, Beispielsatz, optional Varianten mit Flagge, Karte und passende Lesetexte (`txt`) |
 | `src/data/terms.js` | Grammatik- und App-Begriffe zum Antippen; Suchmuster als regulärer Ausdruck, Erklärung und Beispiel je Sprache |
 | `src/data/fundstueck.js` | Feste mit Datumsfunktion (bewegliche Feste über `easter()`), falsche Freunde, Begrüßungen |
-| `src/js/forms.js` | Genus-Wörter (`GENUS`, Träger in `GENUS_CARRY`, Stoffnamen in `GENUS_MASS`), Fehler-finden-Rahmen, Umbauen, Uhrzeiten |
+| `src/js/forms.js` | Genus-Wörter (`GENUS`, Träger in `GENUS_CARRY`, Stoffnamen in `GENUS_MASS`, Paare mit gleicher Endung und verschiedenem Genus für „Welches Wort passt?“ in `GENUS_PAIRS`), Fehler-finden-Rahmen, Umbauen, Uhrzeiten |
 | `src/js/generators.js` | Grammatik-Generatoren (Adjektivendungen, Pluralklassen `PLURAL_SV`, Zeitformen, Konjugation, ser/estar, Verbalperiphrasen `PERI_ES`, por/para, Konnektoren `VERB_SV`/`VERB_ES` (feste Verbindungen seit 24.88.0 in der Satzbank, Thema `kollok`), Verben mit Präposition `PREP_SV`/`PREP_ES`, Nomen tauschen `SWAP_ES`/`SWAP_N_ES`). Jeder Generator braucht mindestens 36 verschiedene Aufgaben, dreimal die Wiederholungssperre; `tests/unit/variety.test.js` prüft das |
 | `src/data/geo.js` | Kartendaten, **nicht von Hand bearbeiten**: `npm run geo` erzeugt sie aus Natural Earth |
 

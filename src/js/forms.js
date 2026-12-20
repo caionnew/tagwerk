@@ -770,7 +770,7 @@ const GENUS = {
     ['clima', 'el', 'das Klima', 'Viele Wörter auf -ma sind männlich.'], ['sofá', 'el', 'das Sofa'], ['planeta', 'el', 'der Planet', 'Ausnahme: endet auf -a, ist aber männlich.'],
     ['mano', 'la', 'die Hand', 'Ausnahme: endet auf -o, ist aber weiblich.'], ['foto', 'la', 'das Foto', 'Kurz für la fotografía, darum weiblich.'], ['moto', 'la', 'das Motorrad', 'Kurz für la motocicleta, darum weiblich.'],
     ['agua', 'el', 'das Wasser', 'Eigentlich weiblich (el agua fría), aber vor betontem a steht el.'],
-    ['leche', 'la', 'die Milch'], ['sal', 'la', 'das Salz'], ['coche', 'el', 'das Auto'], ['noche', 'la', 'die Nacht'], ['clase', 'la', 'der Unterricht'], ['gente', 'la', 'die Leute', 'Spanisch Einzahl: la gente es simpática.'],
+    ['leche', 'la', 'die Milch'], ['sal', 'la', 'das Salz'], ['coche', 'el', 'das Auto'], ['noche', 'la', 'die Nacht'], ['clase', 'la', 'der Unterricht'], ['gente', 'la', 'die Leute', 'Im Spanischen Einzahl: la gente es simpática (die Leute sind nett).'],
     ['puente', 'el', 'die Brücke'], ['sangre', 'la', 'das Blut'], ['color', 'el', 'die Farbe'], ['crisis', 'la', 'die Krise'], ['viaje', 'el', 'die Reise'], ['calle', 'la', 'die Straße'],
     ['carne', 'la', 'das Fleisch'], ['lunes', 'el', 'der Montag'], ['ciudad', 'la', 'die Stadt', 'Wörter auf -dad sind weiblich.'], ['nube', 'la', 'die Wolke'], ['diente', 'el', 'der Zahn'],
     ['pared', 'la', 'die Wand'], ['reloj', 'el', 'die Uhr'], ['llave', 'la', 'der Schlüssel'], ['café', 'el', 'der Kaffee'], ['verdad', 'la', 'die Wahrheit', 'Wörter auf -dad sind weiblich.'], ['flor', 'la', 'die Blume'],
@@ -887,13 +887,34 @@ function genusDue(s, t){
 // 18.12.). Den Artikel kann man auswendig wissen; ob das Genus sitzt, zeigt sich an den anderen Formen. Gespeichert wird wie bisher
 // je Wort (DB.genus), der Träger wechselt. only: nur Grundwörter (konkrete Dinge, der Satz passt), skip: Wörter, zu denen er nicht passt.
 // el agua: el nur direkt vor dem Nomen, sonst weiblich (esta agua, otra agua, mucha agua).
+// Seit 26.12.1 (Rückmeldung vom 20.12.: „egal, was kommt, links el, rechts la“): Welches Wort passt (pick) mit zwei Nomen
+// verschiedenen Genus statt zwei Formen, dazu weniger otro (vorher „Es otro pie.“, ein Viertel der Fragen, oft schief).
 const GENUS_CARRY = {
-  sv:[{ k:'art', w:35, opts:['en', 'ett'] }, { k:'poss', w:25, opts:['min', 'mitt'], frame:'___ {w}' },
-    { k:'ingen', w:20, opts:['ingen', 'inget'], frame:'Det finns ___ {w} här.', only:1, skip:['dag', 'år', 'vecka', 'ögonblick', 'väder', 'hjärta', 'land'] },
-    { k:'vilken', w:20, opts:['Vilken fin', 'Vilket fint'], frame:'___ {w}!', only:1, skip:['problem'] }],
-  es:[{ k:'art', w:35, opts:['el', 'la'] }, { k:'dem', w:25, opts:['este', 'esta'], frame:'___ {w}' }, { k:'otro', w:25, opts:['otro', 'otra'], frame:'Es ___ {w}.' },
-    { k:'mucho', w:15, opts:['mucho', 'mucha'], mass:1 }]
+  sv:[{ k:'art', w:25, opts:['en', 'ett'] }, { k:'poss', w:20, opts:['min', 'mitt'], frame:'___ {w}' },
+    { k:'ingen', w:15, opts:['ingen', 'inget'], frame:'Det finns ___ {w} här.', only:1, skip:['dag', 'år', 'vecka', 'ögonblick', 'väder', 'hjärta', 'land'] },
+    { k:'vilken', w:15, opts:['Vilken fin', 'Vilket fint'], frame:'___ {w}!', only:1, skip:['problem'] }, { k:'pick', w:25 }],
+  es:[{ k:'art', w:25, opts:['el', 'la'] }, { k:'dem', w:20, opts:['este', 'esta'], frame:'___ {w}' }, { k:'otro', w:10, opts:['otro', 'otra'], frame:'___ {w}' },
+    { k:'mucho', w:15, opts:['mucho', 'mucha'], mass:1 }, { k:'pick', w:30 }]
 };
+// Welches Wort passt (pick): Der Begleiter steht fest (otra ___, mitt ___), zur Wahl stehen zwei Nomen mit verschiedenem Genus,
+// in alphabetischer Folge, also ohne feste Seite für männlich und weiblich. Am liebsten Paare mit derselben Endung (el pie, la piel;
+// ett paket, en biljett), sonst eins mit demselben letzten Buchstaben: Dann hilft die Endung nicht, man muss beide Wörter kennen.
+const GENUS_PAIRS = {
+  sv:[['hjärta', 'kyrka'], ['möte', 'pojke'], ['glas', 'buss'], ['bröd', 'stad'], ['paket', 'biljett'], ['ägg', 'skog'], ['fönster', 'spegel'], ['papper', 'nyckel'], ['land', 'sjö'],
+    ['äpple', 'lampa'], ['hav', 'båt'], ['torg', 'säng'], ['kort', 'present'], ['problem', 'idé']],
+  es:[['pie', 'piel'], ['mano', 'día'], ['mapa', 'foto'], ['problema', 'crisis'], ['tema', 'moto'], ['sofá', 'cama'], ['color', 'flor'], ['lápiz', 'nariz'], ['examen', 'imagen'],
+    ['corazón', 'razón'], ['puente', 'noche'], ['diente', 'nube'], ['coche', 'calle'], ['billete', 'llave'], ['pasaporte', 'clase'], ['árbol', 'piel'], ['papel', 'pared']]
+};
+const GENUS_PICK = { sv:[['en', 'ett'], ['min', 'mitt']], es:[['el', 'la'], ['este', 'esta'], ['otro', 'otra']] };
+// Deutsch ohne Artikel: In der Aufgabe verriete „der“, „die“, „das“ das Genus oft schon (der Fuß → el pie)
+const genusBare = de => String(de || '').replace(/^(der|die|das) /, '');
+function genusPartner(lang, e, pool){
+  const other = pool.filter(x => x.g !== e.g && x.w !== e.w && !GENUS_FEM_EL.has(x.w)), byW = new Map(other.map(x => [x.w, x]));
+  const pair = GENUS_PAIRS[lang].filter(p => p.includes(e.w)).map(p => byW.get(p[0] === e.w ? p[1] : p[0])).filter(Boolean);
+  if (pair.length) return pick(pair);
+  const same = other.filter(x => x.w.slice(-1) === e.w.slice(-1));
+  return same.length ? pick(same) : other.length ? pick(other) : null;
+}
 const GENUS_MASS = { agua:'Bebe ___ agua.', leche:'Bebe ___ leche.', café:'Bebe ___ café.', carne:'Come ___ carne.', gente:'Hay ___ gente.', luz:'Hay ___ luz.',
   viento:'Hace ___ viento.', miedo:'Tengo ___ miedo.', papel:'Gastamos ___ papel.', sal:'Le pone ___ sal.' };
 const GENUS_FEM_EL = new Set(['agua']);
@@ -911,7 +932,7 @@ function genusCompound(w, g){
   return '';
 }
 function genusCarrier(lang, e, k){
-  const list = GENUS_CARRY[lang].filter(c => (!k || c.k === k) && (!c.only || e.cur) && !(c.skip || []).includes(e.w) && (!c.mass || GENUS_MASS[e.w]));
+  const list = GENUS_CARRY[lang].filter(c => (!k || c.k === k) && (!c.only || e.cur) && !(c.skip || []).includes(e.w) && (!c.mass || GENUS_MASS[e.w]) && !(c.k === 'pick' && GENUS_FEM_EL.has(e.w)));
   return list.length ? transPick(list.map(c => [() => c, c.w])) : GENUS_CARRY[lang][0];
 }
 function genGenus(lang, carry){
@@ -930,6 +951,15 @@ function genGenus(lang, carry){
   const it = ex && itemById(ex.id);
   const base = e.cur ? genusHint(lang, e.cur) : genusRule(lang, e.w, e.g), comp = lang === 'sv' ? genusCompound(e.w, e.g) : '';
   const c = genusCarrier(lang, e, carry), exm = it ? { target:it.target, tok:ex.tok, de:it.de } : null;
+  const mate = c.k === 'pick' ? genusPartner(lang, e, pool) : null;
+  if (mate) {
+    const [m, f] = pick(GENUS_PICK[lang]), carrier = e.g === opts[0] ? m : f, two = [e, mate].sort((a, b) => a.w.localeCompare(b.w, lang));
+    const kind = lang === 'sv' ? `${e.g}-Wort` : e.g === 'el' ? 'männlichen Nomen' : 'weiblichen Nomen';
+    const note = `${carrier} passt nur zu einem ${kind}: ${e.g} ${e.w}, aber ${mate.g} ${mate.w}.`;
+    return { kind:'genus', word:e.w, g:e.g, carry:'pick', mate:mate.w, frame:`${carrier} ___`, answer:e.w, options:two.map(x => x.w), deLine:e.de,
+      optDe:two.map(x => genusBare(x.de)).join(' · '), answers:[e.w], full:`${carrier} ${e.w}`, note:[note, base, comp].filter(Boolean).join(' '),
+      label:'Welches Wort passt?', trap:'genus', ex:exm };
+  }
   if (c.k === 'art') return { kind:'genus', word:e.w, g:e.g, answer:e.g, options:opts, deLine:e.de, answers:[e.g], full:`${e.g} ${e.w}`, note:[base, comp].filter(Boolean).join(' '),
     label:lang === 'sv' ? 'en oder ett?' : 'el oder la?', trap:'genus', ex:exm };
   const fem = GENUS_FEM_EL.has(e.w), first = fem ? false : e.g === opts[0], ans = c.opts[first ? 0 : 1];

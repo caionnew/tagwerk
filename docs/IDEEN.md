@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 19. Dezember 2026 (nach 24.170.0)
+Stand: 20. Dezember 2026 (nach 26.12.1)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -47,7 +47,9 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 
 Befund vom 19.11. (`tools/vielfalt.js`, Häufigkeitslisten): Die Satzbank übt Grammatik mit schmalem Alltagswortschatz (590 Grundformen im Schwedischen, am häufigsten gå, komma, morgon). B2-Sätze hatten im Schnitt 7,8 Wörter, und je Thema reichten 12 bis 16 B2-Sätze bei „Fortgeschritten“ für gut eine Woche als Schwerpunkt. Darum je Thema neue B2-Sätze, länger und mit Wörtern, die der Satzbank fehlen.
 
-Kein weiteres Paket geplant. Das nächste lohnt sich, wenn ein Thema bei „Fortgeschritten“ keine neuen B2-Sätze mehr hat oder die Sätze insgesamt zur Neige gehen (Lagebild).
+**Paket 10 ist fällig (Befund vom 20.12., BEFUNDE.md „Bestand und Abwechslung“, A):** Spanisch „werden“ (cambio) hat keine neuen B2-Sätze mehr, Konditional noch 19, Reflexivverben 20, Schwedisch Präpositionen bei Zeit & Ort 15. Es sind die Themen, die du am meisten übst. Vorschlag: je 24 B2-Sätze für cambio, Konditional und Reflexivverben (Reflexivverben mit 23 % Fehlern bei dir), danach tid. `node tools/bestand.js <backup>` zeigt vor jedem Paket, wo es eng wird.
+
+Das nächste lohnt sich jeweils, wenn ein Thema bei „Fortgeschritten“ keine neuen B2-Sätze mehr hat oder die Sätze insgesamt zur Neige gehen (Lagebild).
 
 So entsteht ein Paket:
 - **Wortschatz steuern:** Zielwörter aus Häufigkeitslisten (wordfreq, OpenSubtitles), Rang 1500 bis 8000, die der Satzbank fehlen, quer durch Arbeit, Gesellschaft, Gesundheit, Medien, Gefühle, Argumentieren. Die Listen dienen nur der Auswahl, in die App kommt nichts davon.
@@ -119,6 +121,15 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
     - **Schwedisch „När jag var liten …“ (B+):** Gewohnheit in der Vergangenheit mit brukade + Infinitiv oder Präteritum, das Gegenstück zu „De niño“. Braucht den Infinitiv zu jedem Eintrag in `VP_SV`.
     - **tú → usted (B):** Verb, Objektpronomen und Possessiv (tu → su) zugleich. In Spanien im Alltag seltener als in Lateinamerika.
     - **Schwedisch s-Passiv (B−):** Man stänger affären klockan sex → Affären stängs klockan sex. Häufig auf Schildern und in Nachrichten, die Form selbst ist leicht.
+
+### Abwechslung in den Übungen (Befund vom 20.12., Zahlen in BEFUNDE.md „Bestand und Abwechslung“)
+
+- **Fehler finden, wo es fast fehlt (B):** Partikelverben (1 %), Zukunft & Modalverben (2 %), Konditional und Indefinido/Imperfecto (je 1 %), dazu Reflexivverben und Modalpartikeln, die gar keins haben: typische Fehler aus der Satzbank mit `falsch:` (wie bei den Festen Verbindungen), etwa „Jag tycker om inte“, „me olvidé las llaves“. Reflexivverben zuerst (23 % Fehler bei dir).
+- **Diktat im Tagwerk (B):** Hören kommt im Tagwerk nur als Preis vor (Spanisch 4 Höraufgaben in 35 Tagen). Ein Diktat eines geübten Satzes je Tagwerk statt einer der drei Übungsformen, im Wechsel. Vorher prüfen, ob die Stimme auf deinem Handy beide Sprachen sauber spricht.
+- **Genus-Fallen ins Tagwerk (B−):** Nur Wörter, die du zuletzt falsch hattest, einmal am Tag als „Welches Wort passt?“. Bei 0 von 53 und 5 von 80 Fehlern lohnt mehr nicht; im Tagwerk steckt das Genus schon im Umbauen (24 % und 10 % der Aufgaben).
+- **Kleine Generatoren erweitern (C+, ab Frühjahr):** Konnektoren (42 verschiedene), Verbalperiphrasen (42), „werden“ (42), Verben mit Präposition (57 und 58), por/para (62). Bei rund 10 Aufgaben im Monat kommt jede nach etwa vier Monaten wieder; im zweiten Halbjahr spürbar.
+- **Umbauen für Reflexivverben (B):** Aus „Olvidé las llaves“ wird „Se me olvidaron las llaves“ (ungewollt, Zahl richtet sich nach dem Ding), dazu das unpersönliche se. Verwandt mit dem si-Satz, eine Familie in `TRANS_ES`.
+- **Bewusst nicht:** die Knöpfe beim Genus zufällig tauschen (ändert die Entscheidung nicht, nur die Stelle) und mehr Kacheln im Spanischen (die Wortstellung ist freier, die Objektpronomen haben sie schon).
 
 ### Prüfung und Rückmeldung
 

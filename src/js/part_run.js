@@ -109,10 +109,11 @@ function viewRun(){
     const d = ex.data;
     // Seit 24.165.0 auch mit anderem Träger als dem Artikel: der Rahmen mit Lücke (___ äpple, Es ___ problema.), die Formen als Knöpfe
     // Nach der Antwort füllt die richtige Form die Lücke (seit 24.167.0), beim Artikel steht sie vor dem Wort: ett träd, Vilket fint bord!
+    // Seit 26.12.1 das Deutsche ohne Artikel; bei „Welches Wort passt?“ beide Bedeutungen in der Folge der Knöpfe
     const fill = done ? `<span class="genus-fill${c.enter ? ' enter' : ''}">${esc(d.answer)}</span>` : '<span class="genus-gap">___</span>';
     const shownW = d.frame ? esc(d.frame).replace('___', fill) : done ? `${fill} ${esc(d.word)}` : esc(d.word), long = d.options.some(o => o.length > 6);
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>
-      <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.deLine)}</p></div>
+      <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.optDe || genusBare(d.deLine))}</p></div>
       <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;

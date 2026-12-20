@@ -1,6 +1,16 @@
 # Änderungsverlauf
 
-Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
+Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
+
+## 26.12.1
+**Genus mit neuer Frage „Welches Wort passt?“, neues Versionsschema, Bestand und Abwechslung durchgezählt.** Deine Rückmeldung vom 20.12.
+- **Genus:** Bisher fragte jeder Träger dieselbe Entscheidung (el/la, este/esta, otro/otra: links männlich, rechts weiblich), nur in anderer Verpackung. Neu ist „Welches Wort passt?“: Der Begleiter steht fest, zur Wahl stehen zwei Nomen mit verschiedenem Genus, alphabetisch sortiert, am liebsten mit derselben Endung (otra ___: pie oder piel; ett ___: biljett oder paket). Dann hilft weder die Seite noch die Endung, man muss beide Wörter kennen. Im Schwedischen ist jetzt etwa jede vierte Genus-Frage so, im Spanischen jede dritte. Die Knöpfe bloß zu mischen hätte nur Unruhe gebracht, wie du schon vermutet hast.
+- **otro seltener und natürlicher:** Statt in einem Viertel der Fragen kommt otro/otra in etwa jeder neunten, als „otro pie“ statt „Es otro pie.“ (Sätze wie „Es otra gente“ klangen schief).
+- **Deutsch ohne Artikel:** Unter dem Wort stand „der Fuß“, und der deutsche Artikel verriet das spanische Genus oft schon. Jetzt steht dort nur „Fuß“; die Rückmeldung nennt weiter, wo das Deutsche in die Irre führt. Bei „Welches Wort passt?“ stehen beide Bedeutungen in der Folge der Knöpfe.
+- **Im Tagwerk** kommt die Genus-Übung nicht vor, nur unter „Üben“ und im Themenblatt. Im Tagwerk steckt das Genus im Umbauen (im Schwedischen ein Viertel der Aufgaben, im Spanischen ein Zehntel). Mehr lohnt bei deinen Zahlen (0 von 53 und 5 von 80 falsch) nicht; die Idee, deine Genus-Fallen einmal am Tag zu bringen, steht in IDEEN.md.
+- **Versionsschema:** Jahr.Monat.Nummer im Monat. 26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema, die nächste ist 26.12.2, im Januar beginnt es mit 27.1.1. Vorher 24.x.y; die 24 stand schon im ersten Commit und bedeutete nichts.
+- **Bestand und Abwechslung:** Was es je Thema und Stufe gibt, was du geübt hast, welche Übungsarten wie oft kommen und wie viel Abwechslung jeder Generator bringt, mit deinem Backup durchgezählt (docs/BEFUNDE.md, neues Werkzeug `tools/bestand.js`). Wichtigstes Ergebnis: Spanisch „werden“ hat keine neuen B2-Sätze mehr, Konditional noch 19, Reflexivverben 20, Schwedisch Präpositionen bei Zeit & Ort 15; ein Satzpaket ist fällig. Vorschläge mit Bewertung in IDEEN.md.
+- **Kleinigkeit:** Bei la gente stand „Spanisch Einzahl: …“, jetzt „Im Spanischen Einzahl: la gente es simpática (die Leute sind nett)“.
 
 ## 24.175.0
 **Leiste unten nach dem Wischen wieder richtig, neue Übung: si-Satz wirklich → unwirklich.** Dein Foto und Auftrag vom 20.12.

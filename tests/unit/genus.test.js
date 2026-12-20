@@ -87,11 +87,12 @@ test('Genus überall: wechselnder Träger, gespeichert je Wort mit dem Genus, el
   run(`DB = freshDB(); DB.st = {}; DB.genus = {};`);
   for (const lang of ['sv', 'es']) {
     const ds = run(`Array.from({ length:600 }, () => genGenus('${lang}'))`), kinds = new Set(ds.map(d => d.carry || 'art'));
-    assert.deepEqual([...kinds].sort(), lang === 'sv' ? ['art', 'ingen', 'poss', 'vilken'] : ['art', 'dem', 'mucho', 'otro']);
-    // Der Artikel ist nur noch ein Träger unter mehreren, aber der häufigste
-    const art = ds.filter(d => !d.carry).length;
-    assert.ok(art > 150 && art < 300, `${lang}: ${art}`);
-    for (const d of ds.filter(x => x.carry)) {
+    assert.deepEqual([...kinds].sort(), lang === 'sv' ? ['art', 'ingen', 'pick', 'poss', 'vilken'] : ['art', 'dem', 'mucho', 'otro', 'pick']);
+    // Der Artikel ist nur noch ein Träger unter mehreren; seit 26.12.1 etwa so oft wie „Welches Wort passt?“, otro selten
+    const art = ds.filter(d => !d.carry).length, otro = ds.filter(d => d.carry === 'otro').length;
+    assert.ok(art > 100 && art < 250, `${lang}: ${art}`);
+    assert.ok(otro < 100, `otro: ${otro}`);
+    for (const d of ds.filter(x => x.carry && x.carry !== 'pick')) {
       assert.ok(d.options.includes(d.answer) && d.options.length === 2, JSON.stringify(d));
       assert.ok(d.frame.includes('___') && d.full === d.frame.replace('___', d.answer).replace(/^\p{Ll}/u, m => /[.!?]$/.test(d.frame) ? m.toUpperCase() : m), d.full);
       assert.equal(d.label, `${d.options[0]} oder ${d.options[1]}?`);
@@ -102,7 +103,7 @@ test('Genus überall: wechselnder Träger, gespeichert je Wort mit dem Genus, el
   assert.equal(find('sv', 'poss', 'hus').full, 'mitt hus');
   assert.equal(find('sv', 'ingen', 'bil').full, 'Det finns ingen bil här.');
   assert.equal(find('sv', 'vilken', 'bord').full, 'Vilket fint bord!');
-  assert.equal(find('es', 'otro', 'problema').full, 'Es otro problema.');
+  assert.equal(find('es', 'otro', 'problema').full, 'otro problema');
   assert.equal(find('es', 'dem', 'mano').full, 'esta mano');
   // el agua: el nur direkt davor, sonst weiblich; gespeichert bleibt el (Genus-Fallen: el agua)
   for (const k of ['dem', 'otro', 'mucho']) { const d = find('es', k, 'agua'); assert.match(d.answer, /^(esta|otra|mucha)$/); assert.equal(d.g, 'el'); assert.match(d.note, /weiblich/); }
@@ -138,4 +139,44 @@ test('Genus: Nach der Antwort steht die richtige Form in der Lücke oder vor dem
   assert.match(b, /<span class="genus-fill enter">mitt<\/span> hus/);
   const [, c] = show('art', 'hus', 'ett');
   assert.match(c, /<p class="genus-w" lang="sv"><span class="genus-fill enter">ett<\/span> hus<\/p>/);
+});
+
+// 26.12.1 (Rückmeldung vom 20.12.: „egal, was kommt, links el, rechts la“): Welches Wort passt? Der Begleiter steht fest, zur Wahl
+// zwei Nomen mit verschiedenem Genus, alphabetisch; am liebsten mit derselben Endung. Deutsch in der Aufgabe ohne Artikel.
+test('Genus, Welches Wort passt: zwei Nomen verschiedenen Genus, alphabetisch, gleiche Endung bevorzugt; Deutsch ohne Artikel', () => {
+  run(`DB = freshDB(); DB.st = {}; DB.genus = {};`);
+  for (const lang of ['sv', 'es']) {
+    const ds = run(`Array.from({ length:1500 }, () => genGenus('${lang}', 'pick'))`).filter(d => d.carry === 'pick');
+    assert.ok(ds.length > 1400, lang);
+    const g = run(`Object.fromEntries(genusPool('${lang}').map(e => [e.w, e.g]))`);
+    for (const d of ds) {
+      assert.equal(d.options.length, 2);
+      assert.deepEqual(d.options, d.options.slice().sort((a, b) => a.localeCompare(b, lang)), 'alphabetisch, keine feste Seite je Genus');
+      assert.notEqual(g[d.options[0]], g[d.options[1]], d.options.join('/'));
+      assert.equal(d.answer, d.word);
+      assert.equal(d.full, d.frame.replace('___', d.word));
+      assert.equal(d.label, 'Welches Wort passt?');
+      assert.doesNotMatch(d.optDe, /\b(der|die|das) /);
+      assert.ok(!d.options.includes('agua'), 'el agua nicht: el vor einem weiblichen Wort');
+    }
+    // Beide Seiten richtig: die Antwort steht etwa gleich oft links und rechts
+    const left = ds.filter(d => d.options[0] === d.answer).length;
+    assert.ok(left > ds.length * 0.3 && left < ds.length * 0.7, `${lang}: links ${left} von ${ds.length}`);
+    // Gleiche Endung bei der Mehrheit
+    assert.ok(ds.filter(d => d.options[0].slice(-1) === d.options[1].slice(-1)).length > ds.length * 0.6, lang);
+  }
+  const d = run(`(() => { for (let i = 0; i < 4000; i++) { const x = genGenus('es', 'pick'); if (x.word === 'piel' && x.mate === 'pie') return x; } return null; })()`);
+  assert.ok(d);
+  assert.match(d.note, /^(la|esta|otra) passt nur zu einem weiblichen Nomen: la piel, aber el pie\./);
+  // Ansicht: Begleiter mit Lücke, Nomen als Knöpfe, darunter beide Bedeutungen; nach der Antwort das Nomen in der Lücke
+  const v = run(`(() => { const d = ${JSON.stringify(d)}; S.run = { kind:'form', lang:'es', gen:'genus_es', queue:[{ type:'gen', gen:'genus_es', data:d }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
+    S.run.cur = { input:'', state:'answer' }; const a = viewRun(); choose('pie'); return [a, feedbackHtml(S.run, S.run.queue[0], S.run.cur), S.run.cur.result]; })()`);
+  assert.match(v[0], /<span class="genus-gap">___<\/span><\/p><p class="genus-de">Fuß · Haut<\/p>/);
+  assert.match(v[0], /data-a="genuspick" data-v="pie"[^>]*>pie<\/button><button[^>]*data-v="piel"/);
+  assert.equal(v[2], 'bad');
+  assert.match(v[1], /<b>piel<\/b>/);
+  // Vorwärts: Deutsch ohne Artikel
+  const f = run(`(() => { for (let i = 0; i < 4000; i++) { const x = genGenus('es', 'art'); if (x.word === 'pie') return x; } return null; })()`);
+  const w = run(`(() => { S.run = { kind:'form', lang:'es', gen:'genus_es', queue:[{ type:'gen', gen:'genus_es', data:${JSON.stringify(f)} }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 }; S.run.cur = { input:'', state:'answer' }; return viewRun(); })()`);
+  assert.match(w, /<p class="genus-de">Fuß<\/p>/);
 });

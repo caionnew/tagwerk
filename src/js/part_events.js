@@ -655,10 +655,10 @@ window.addEventListener('popstate', () => {
 ['online', 'offline'].forEach(ev => window.addEventListener(ev, () => { if (['extra', 'texts'].includes(S.view)) render(); }));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S.shadow) { shRecStop(); shStopPlay(); } if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); } });
 // Hell/Dunkel: Statusleiste in der Farbe der App und neu zeichnen, wenn das System umschaltet (auch mitten in einer Übung)
-// Mit SKY_STATUSBAR (24.172.0, abgeschaltet seit 24.172.1) die Farbe am oberen Rand des Himmels (skyTopColor), damit die Leiste in ihn übergeht
+// Seit 24.172.0 die Farbe am oberen Rand des Himmels (skyTopColor), damit die Statusleiste des Handys in ihn übergeht
 function syncThemeColor(){
   try {
-    const c = (SKY_STATUSBAR && skyTopColor()) || getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const c = skyTopColor() || getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     if (c) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); if (m.getAttribute('content') !== c) m.setAttribute('content', c); });
   } catch (e) {}
 }

@@ -2892,7 +2892,50 @@ No tuve tiempo aún para leer tu mensaje.
 No me ha dado tiempo todavía de leer tu mensaje.
 No me ha dado tiempo aún para leer tu mensaje.
 # es perfecto | Desde que empezó la obra, no hemos dormido bien ni una noche.
+Desde que empezaron las obras, no hemos dormido bien ninguna noche.
+Desde que empezaron las obras, no hemos podido dormir bien ninguna noche.
+Desde que empezaron las obras, no hemos podido dormir bien ni una sola noche.
+Desde que comenzó la construcción, no hemos dormido bien ni una noche.
+Desde que comenzó la construcción, no hemos dormido bien ninguna noche.
+Desde que comenzó la construcción, no hemos podido dormir bien ninguna noche.
+Desde que comenzó la construcción, no hemos dormido bien ni una sola noche.
+Desde que comenzó la construcción, no hemos podido dormir bien ni una sola noche.
+Desde que comenzó la construcción, no hemos podido dormir bien ni una noche.
+Desde que comenzó la obra, no hemos dormido bien ninguna noche.
+Desde que comenzó la obra, no hemos podido dormir bien ninguna noche.
+Desde que comenzó la obra, no hemos dormido bien ni una sola noche.
+Desde que comenzó la obra, no hemos podido dormir bien ni una sola noche.
+Desde que comenzó la obra, no hemos podido dormir bien ni una noche.
+Desde que comenzaron las obras, no hemos podido dormir bien ninguna noche.
+Desde que comenzaron las obras, no hemos dormido bien ni una sola noche.
+Desde que comenzaron las obras, no hemos podido dormir bien ni una sola noche.
+Desde que comenzaron las obras, no hemos podido dormir bien ni una noche.
+Desde que empezó la construcción, no hemos dormido bien ninguna noche.
+Desde que empezó la construcción, no hemos podido dormir bien ninguna noche.
+Desde que empezó la construcción, no hemos dormido bien ni una sola noche.
+Desde que empezó la construcción, no hemos podido dormir bien ni una sola noche.
+Desde que empezó la construcción, no hemos podido dormir bien ni una noche.
+Desde que la obra empezó, no hemos dormido bien ninguna noche.
+Desde que la obra empezó, no hemos podido dormir bien ninguna noche.
+Desde que la obra empezó, no hemos dormido bien ni una sola noche.
+Desde que la obra empezó, no hemos podido dormir bien ni una sola noche.
+Desde que la obra empezó, no hemos podido dormir bien ni una noche.
+Desde que empezó la obra, no hemos podido dormir bien ninguna noche.
+Desde que empezó la obra, no hemos podido dormir bien ni una sola noche.
 No hemos dormido bien ninguna noche desde que comenzaron las obras.
+No hemos dormido bien ninguna noche desde que empezó la obra.
+No hemos dormido bien ninguna noche desde que empezaron las obras.
+No hemos podido dormir bien ninguna noche desde que empezaron las obras.
+No hemos dormido bien ninguna noche desde que comenzó la construcción.
+No hemos podido dormir bien ninguna noche desde que comenzó la construcción.
+No hemos dormido bien ninguna noche desde que comenzó la obra.
+No hemos podido dormir bien ninguna noche desde que comenzó la obra.
+No hemos podido dormir bien ninguna noche desde que comenzaron las obras.
+No hemos dormido bien ninguna noche desde que empezó la construcción.
+No hemos podido dormir bien ninguna noche desde que empezó la construcción.
+No hemos dormido bien ninguna noche desde que la obra empezó.
+No hemos podido dormir bien ninguna noche desde que la obra empezó.
+No hemos podido dormir bien ninguna noche desde que empezó la obra.
 # es perfecto | Desde que vivo aquí, nunca he visto tanta nieve.
 Nunca he visto tanta nieve desde que vivo aquí.
 Nunca vi tanta nieve desde que vivo aquí.
@@ -3536,6 +3579,7 @@ Aunque reclamó hace dos meses, todavía no ha recibido respuesta del ayuntamien
 Aunque reclamó hace dos meses, aún no ha recibido respuesta del ayuntamiento.
 # es perifrasis | Cuando llegó la policía, los ladrones estaban vaciando la caja fuerte.
 Los ladrones estaban vaciando la caja fuerte cuando llegó la policía.
+Los ladrones estaban vaciando la caja fuerte cuando la policía llegó.
 # es porpara | Estudio español para trabajar en México.
 Aprendo español para poder trabajar en México.
 Estoy aprendiendo español para poder trabajar en México.
@@ -4633,8 +4677,14 @@ Aunque nadie nos los ha explicado, seguramente el ayuntamiento tuvo sus motivos 
 Cuando saltó la alarma, serían alrededor de las cuatro de la madrugada.
 Cuando saltó la alarma, serían alrededor de las cuatro de la mañana.
 Cuando sonó la alarma, serían alrededor de las cuatro de la mañana.
+Cuando la alarma sonó, serían alrededor de las cuatro de la mañana.
+Cuando la alarma saltó, serían alrededor de las cuatro de la mañana.
 Serían alrededor de las cuatro de la madrugada cuando sonó la alarma.
+Cuando la alarma sonó, serían alrededor de las cuatro de la madrugada.
+Cuando la alarma saltó, serían alrededor de las cuatro de la madrugada.
 Cuando saltó la alarma, serían las cuatro de la madrugada, más o menos.
+Cuando la alarma sonó, serían las cuatro de la madrugada, más o menos.
+Cuando la alarma saltó, serían las cuatro de la madrugada, más o menos.
 Cuando saltó la alarma, serían más o menos las cuatro de la mañana.
 Cuando saltó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando saltó la alarma, probablemente eran más o menos las cuatro de la mañana.
@@ -4646,15 +4696,27 @@ Cuando saltó la alarma, serían aproximadamente las cuatro de la madrugada.
 Cuando sonó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando sonó la alarma, probablemente eran más o menos las cuatro de la mañana.
 Cuando sonó la alarma, serían aproximadamente las cuatro de la mañana.
+Cuando la alarma sonó, serían aproximadamente las cuatro de la mañana.
+Cuando la alarma saltó, serían aproximadamente las cuatro de la mañana.
+Cuando la alarma sonó, serían más o menos las cuatro de la mañana.
+Cuando la alarma saltó, serían más o menos las cuatro de la mañana.
 Serían aproximadamente las cuatro de la madrugada cuando sonó la alarma.
+Cuando la alarma sonó, serían aproximadamente las cuatro de la madrugada.
+Cuando la alarma saltó, serían aproximadamente las cuatro de la madrugada.
 Serían más o menos las cuatro de la madrugada cuando saltó la alarma.
 Serían más o menos las cuatro de la mañana cuando sonó la alarma.
 Debían de ser más o menos las cuatro de la madrugada cuando sonó la alarma.
 Probablemente eran más o menos las cuatro de la madrugada cuando sonó la alarma.
 Debían de ser las cuatro de la madrugada más o menos cuando sonó la alarma.
+Serían más o menos las cuatro de la madrugada cuando la alarma sonó.
+Serían más o menos las cuatro de la madrugada cuando la alarma saltó.
 Serían alrededor de las cuatro de la madrugada cuando saltó la alarma.
 Serían alrededor de las cuatro de la mañana cuando saltó la alarma.
 Serían alrededor de las cuatro de la mañana cuando sonó la alarma.
+Serían alrededor de las cuatro de la mañana cuando la alarma sonó.
+Serían alrededor de las cuatro de la mañana cuando la alarma saltó.
+Serían alrededor de las cuatro de la madrugada cuando la alarma sonó.
+Serían alrededor de las cuatro de la madrugada cuando la alarma saltó.
 Serían más o menos las cuatro de la mañana cuando saltó la alarma.
 Debían de ser más o menos las cuatro de la mañana cuando saltó la alarma.
 Probablemente eran más o menos las cuatro de la mañana cuando saltó la alarma.
@@ -4666,6 +4728,12 @@ Serían aproximadamente las cuatro de la madrugada cuando saltó la alarma.
 Debían de ser más o menos las cuatro de la mañana cuando sonó la alarma.
 Probablemente eran más o menos las cuatro de la mañana cuando sonó la alarma.
 Serían aproximadamente las cuatro de la mañana cuando sonó la alarma.
+Serían aproximadamente las cuatro de la mañana cuando la alarma sonó.
+Serían aproximadamente las cuatro de la mañana cuando la alarma saltó.
+Serían más o menos las cuatro de la mañana cuando la alarma sonó.
+Serían más o menos las cuatro de la mañana cuando la alarma saltó.
+Serían aproximadamente las cuatro de la madrugada cuando la alarma sonó.
+Serían aproximadamente las cuatro de la madrugada cuando la alarma saltó.
 # es conjetura | Mi cuñado se ha comprado una casa con piscina; le habrá tocado la lotería.
 Mi cuñado se compró una casa con piscina; habrá ganado la lotería.
 Mi cuñado se compró una casa con piscina; le debe de haber tocado la lotería.
@@ -5085,51 +5153,98 @@ Hace una semana que las persianas están bajadas; los inquilinos de enfrente est
 Hace una semana que las persianas están bajadas; los inquilinos de enfrente probablemente se han ido de vacaciones.
 # es conjetura | Cuando llegó la grúa, el conductor ya se habría marchado, porque el coche estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría ido, porque el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría ido, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, porque el coche estaba vacío.
 Cuando llegó la grúa, el conductor se habría marchado ya, porque el carro estaba vacío.
+Cuando la grúa llegó, el conductor se habría marchado ya, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor se habría marchado ya, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor se habría marchado ya, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor se habría marchado ya, porque el coche estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, pues el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, pues el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, pues el carro estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, pues el carro estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, pues el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, pues el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, ya que el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, ya que el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, puesto que el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, puesto que el carro estaba vacío.
 Cuando vino la grúa, el conductor ya debía de haberse marchado, pues el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, ya que el carro estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, ya que el carro estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, puesto que el carro estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, puesto que el carro estaba vacío.
 Cuando vino la grúa, el conductor probablemente ya se había marchado, pues el carro estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, ya que el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, ya que el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, puesto que el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, puesto que el carro estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había ido, porque el carro estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había ido, porque el carro estaba vacío.
 Cuando vino la grúa, el conductor ya se habría marchado, pues el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría ido, ya que el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, ya que el carro estaba vacío.
 Cuando llegó la grúa, seguramente el conductor ya se había ido, porque el carro estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, porque el carro estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, pues el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, pues el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, pues el auto estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, pues el auto estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, pues el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, pues el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, porque el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, ya que el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, ya que el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, puesto que el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, puesto que el auto estaba vacío.
 Cuando vino la grúa, el conductor ya debía de haberse marchado, pues el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, porque el auto estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, porque el auto estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, ya que el auto estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, ya que el auto estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, puesto que el auto estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, puesto que el auto estaba vacío.
 Cuando vino la grúa, el conductor probablemente ya se había marchado, pues el auto estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, porque el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, ya que el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, ya que el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría marchado, puesto que el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, puesto que el auto estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había ido, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había ido, porque el auto estaba vacío.
 Cuando vino la grúa, el conductor ya se habría marchado, pues el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya se habría ido, ya que el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, ya que el auto estaba vacío.
 Cuando llegó la grúa, seguramente el conductor ya se había ido, porque el auto estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, porque el auto estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, pues el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, pues el coche estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, pues el coche estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, pues el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, pues el coche estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, ya que el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, ya que el coche estaba vacío.
 Cuando llegó la grúa, el conductor ya debía de haberse marchado, puesto que el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, puesto que el coche estaba vacío.
 Cuando vino la grúa, el conductor ya debía de haberse marchado, pues el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya debía de haberse marchado, porque el coche estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, ya que el coche estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, ya que el coche estaba vacío.
 Cuando llegó la grúa, el conductor probablemente ya se había marchado, puesto que el coche estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, puesto que el coche estaba vacío.
 Cuando vino la grúa, el conductor probablemente ya se había marchado, pues el coche estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había marchado, porque el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, ya que el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría marchado, puesto que el coche estaba vacío.
+Cuando la grúa llegó, el conductor probablemente ya se había ido, porque el coche estaba vacío.
+Cuando la grúa llegó, el conductor ya se habría ido, ya que el coche estaba vacío.
 # es conjetura | Si no ha contestado, todavía no habrá leído el correo de la gestoría.
 Si no ha contestado, aún no habrá leído el email de la gestoría.
 Si no ha contestado, aún no habrá leído el email de la asesoría.

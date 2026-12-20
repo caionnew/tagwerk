@@ -153,12 +153,10 @@ function skyZone(){
   const r = z.getBoundingClientRect();
   s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', mode === 'home' ? `${Math.round(r.bottom + y)}px` : far);
 }
-// Statusleiste im Himmel (24.172.0), seit 24.172.1 abgeschaltet: Firefox für Android übernimmt `theme-color` der Seite in der
-// installierten App nicht (Bugzilla 1538943, offen am 20.12.2026), die Leiste bleibt dort in der Farbe des Manifests. Der Code bleibt;
-// auf true setzen, sobald Firefox es kann, dann den Test zur Statusleiste in wischen.spec.js umdrehen.
-const SKY_STATUSBAR = false;
-// Farbe am oberen Rand des Himmels für die Statusleiste: der Grund mit der Mischung der beiden oberen Wolken zu 47 %,
+// Farbe am oberen Rand des Himmels für die Statusleiste (seit 24.172.0; in 24.172.1 kurz abgeschaltet): der Grund mit der Mischung der beiden oberen Wolken zu 47 %,
 // abgelesen an Bildschirmfotos zu sechs Tageszeiten (Polarlicht macht den Rand in Wirklichkeit etwas heller). Ohne Himmel leer.
+// Firefox für Android färbt die Leiste einer installierten App nur nach dem Manifest (`#F3F5F4` auf allen deinen Fotos seit dem 18.12.,
+// vor und nach 24.172.0; Bugzilla 1538943 offen am 20.12.2026), Chrome folgt `theme-color` auch unterwegs.
 function skyTopMix(a, b, bg){
   if (!a || !b || !/^#[0-9a-f]{6}$/i.test(bg)) return '';
   const p = v => (v.match(/[\d.]+/g) || []).slice(0, 3).map(Number), x = p(a), y = p(b), g = hexRgb(bg);

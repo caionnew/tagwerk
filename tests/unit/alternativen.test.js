@@ -88,3 +88,23 @@ test('Letzten Winter, letztes Jahr: el último invierno, el pasado año, i fjol,
   // Rückmeldung: zwei Änderungen um ein gleiches Wort herum sind eine Stelle
   assert.deepEqual(run(`oneSpot('Mi abuela se puso enferma el anterior invierno', 'Mi abuela se puso enferma el invierno pasado.')`), ['anterior invierno', 'invierno pasado']);
 });
+
+// Deine Fotos vom 19.12.: „Cuando la alarma saltó“ (Subjekt vor dem Verb, im Spanischen ebenso richtig) und „la construcción“ für
+// die Bauarbeiten galten als falsch. Dazu dieselbe Stellung bei llegó la grúa und llegó la policía; „ninguna noche“, „ni una sola
+// noche“ und „no hemos podido dormir“ gelten jetzt auch einzeln, nicht nur zusammen mit „empezaron las obras“.
+test('Fotos vom 19.12.: „la alarma saltó“ und „la construcción“ gelten, Fehler bleiben Fehler', () => {
+  const ok = (de, v) => assert.equal(judge('es', de, v), 'ok', v), bad = (de, v) => assert.notEqual(judge('es', de, v), 'ok', v);
+  const ALARM = 'Als der Alarm losging, dürfte es ungefähr vier Uhr morgens gewesen sein.', BAU = 'Seit die Bauarbeiten begonnen haben, haben wir keine Nacht gut geschlafen.';
+  ok(ALARM, 'Cuando la alarma saltó serían aproximadamente las cuatro de la mañana');
+  ok(ALARM, 'Cuando la alarma sonó, serían más o menos las cuatro de la madrugada.');
+  bad(ALARM, 'Cuando la alarma saltó, eran aproximadamente las cuatro de la mañana');
+  bad(ALARM, 'Cuando la alarma sonaba, serían las cuatro de la madrugada');
+  ok(BAU, 'Desde que empezó la construcción no hemos dormido bien ni una noche');
+  ok(BAU, 'Desde que comenzó la construcción, no hemos dormido bien ninguna noche');
+  ok(BAU, 'Desde que comenzó la obra, no hemos dormido bien ninguna noche');
+  ok(BAU, 'Desde que la obra empezó, no hemos podido dormir bien ni una noche');
+  bad(BAU, 'Desde que empezó la construcción, no dormimos bien ni una noche');
+  ok('Als der Abschleppwagen kam, war der Fahrer wohl schon weg, denn das Auto war leer.', 'Cuando la grúa llegó, el conductor ya se habría ido, porque el carro estaba vacío.');
+  ok('Als die Polizei kam, waren die Diebe gerade dabei, den Tresor auszuräumen.', 'Cuando la policía llegó, los ladrones estaban vaciando la caja fuerte.');
+  bad('Als die Polizei kam, waren die Diebe gerade dabei, den Tresor auszuräumen.', 'Cuando la policía llegaba, los ladrones estaban vaciando la caja fuerte.');
+});

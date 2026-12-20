@@ -133,8 +133,17 @@ function twoSpots(input, best){
     if (p && r.a0 - p.a1 <= 1 && r.b0 - p.b1 <= 1) Object.assign(p, { a1:r.a1, b1:r.b1 }); else e.push(Object.assign({}, r));
   });
   if (e.length !== 2 || !e.every(r => r.a1 - r.a0 + r.b1 - r.b0 > 0 && r.a1 - r.a0 <= 3 && r.b1 - r.b0 <= 3)) return null;
-  return e.map(r => spotPair(Object.assign({ I, B }, r)));
+  const p = e.map(r => spotPair(Object.assign({ I, B }, r)));
+  // Dasselbe Wort an anderer Stelle (seit 24.172.2): Bis dahin hieß es „„saltó“ fehlt und „saltó“ ist zu viel“. Ist der Bereich
+  // dazwischen kurz (je Seite höchstens fünf Wörter), wird er eine Stelle: „la alarma saltó“ statt „saltó la alarma“; sonst sagt
+  // spotSay, dass das Wort woanders steht.
+  if (spotMoved(p) && e[1].a1 - e[0].a0 <= 5 && e[1].b1 - e[0].b0 <= 5) return spotPair({ I, B, a0:e[0].a0, a1:e[1].a1, b0:e[0].b0, b1:e[1].b1 });
+  return p;
 }
+// Zwei Stellen, an denen dieselben Wörter einmal fehlen und einmal zu viel sind: das verschobene Wort, sonst ''
+const spotMoved = p => (Array.isArray(p[0]) && p.length === 2 && ((!p[0][1] && !p[1][0] && p[0][0].toLowerCase() === p[1][1].toLowerCase()) || (!p[0][0] && !p[1][1] && p[0][1].toLowerCase() === p[1][0].toLowerCase())) ? p[0][0] || p[0][1] : '');
+// Eine Stelle aus denselben Wörtern in anderer Reihenfolge („har äntligen“ statt „äntligen har“)
+const spotOrder = p => { const k = x => String(x).toLowerCase().split(' ').sort().join(' '); return !!(p[0] && p[1] && /\s/.test(p[0]) && p[0].toLowerCase() !== p[1].toLowerCase() && k(p[0]) === k(p[1])); };
 // Bedeutung eines einzelnen Wortes, das zu viel ist (seit 24.138.0): „Nur „emellertid“ (jedoch) ist zu viel.“ Wer „inzwischen“
 // mit emellertid übersetzt, sieht so, dass das Wort etwas anderes heißt; „ist zu viel“ allein klang, als wäre nichts zu übersetzen.
 // Erste Bedeutung aus dem Wörterbuch ohne Klammern; nichts, wenn das Wort fehlt oder mehrdeutig ist.
@@ -149,7 +158,10 @@ const spotWhat = p => (/\s/.test(p[0]) || /\s/.test(p[1]) ? 'eine Stelle ist' : 
 // m die Bedeutung (in der Rückmeldung maskiert). Zwei Stellen: eine Liste aus zwei solchen Paaren.
 const spotPart = (p, q) => (!p[1] ? `${q(p[0])} ist zu viel` : !p[0] ? `${q(p[1])} fehlt` : `${q(p[0])} statt ${q(p[1])}`);
 const spotSay = (p, q = x => `„${x}“`, m = x => x) => {
+  const mv = spotMoved(p);
+  if (mv) return `Nur die Wortstellung ist anders: ${q(mv)} steht an anderer Stelle.`;
   if (Array.isArray(p[0])) return `Zwei Stellen sind anders: ${p.map(x => spotPart(x, q)).join(' und ')}.`;
+  if (spotOrder(p)) return `Nur die Wortstellung ist anders: ${q(p[0])} statt ${q(p[1])}.`;
   const de = p[2] ? ` (${m(p[2])})` : '';
   return !p[1] ? `Nur ${q(p[0])}${de} ist zu viel.` : !p[0] ? `Aber ${q(p[1])} fehlt.` : `Nur ${spotWhat(p)} anders: ${q(p[0])} statt ${q(p[1])}.`;
 };

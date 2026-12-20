@@ -330,6 +330,19 @@ test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
   // Zwei Stellen: beide beim Namen
   assert.deepEqual(run(`twoSpots('Sedan jag bor här har jag inte upplevt en sådan kall vinter', 'Sedan jag flyttade hit har jag inte upplevt en så kall vinter.')`), [['bor här', 'flyttade hit'], ['sådan', 'så']]);
   assert.equal(run(`spotSay([['bor här', 'flyttade hit'], ['', 'inte']])`), 'Zwei Stellen sind anders: „bor här“ statt „flyttade hit“ und „inte“ fehlt.');
+  // Dasselbe Wort an anderer Stelle (seit 24.172.2; dein Foto vom 19.12.: „„saltó“ fehlt und „saltó“ ist zu viel“): kurzer Bereich als
+  // eine Stelle, langer als „steht an anderer Stelle“, zwei Wörter in anderer Reihenfolge ebenso als Wortstellung
+  const alarm = run(`twoSpots('Cuando la alarma saltó serían aproximadamente las cuatro', 'Cuando saltó la alarma, serían aproximadamente las cuatro.')`);
+  assert.deepEqual(alarm, ['la alarma saltó', 'saltó la alarma']);
+  assert.equal(run(`spotSay(${JSON.stringify(alarm)})`), 'Nur die Wortstellung ist anders: „la alarma saltó“ statt „saltó la alarma“.');
+  const far = run(`twoSpots('Ayer saltó por fin en la casa de mis padres la alarma', 'Ayer por fin en la casa de mis padres saltó la alarma.')`);
+  assert.deepEqual(far, [['saltó', ''], ['', 'saltó']]);
+  assert.equal(run(`spotSay(${JSON.stringify(far)})`), 'Nur die Wortstellung ist anders: „saltó“ steht an anderer Stelle.');
+  assert.equal(run(`spotSay([['', 'ya no'], ['ya no', '']])`), 'Nur die Wortstellung ist anders: „ya no“ steht an anderer Stelle.');
+  assert.equal(run(`spotSay(['har äntligen', 'äntligen har'])`), 'Nur die Wortstellung ist anders: „har äntligen“ statt „äntligen har“.');
+  // Andere Wörter bleiben „statt“, auch wenn ein Wort gleich ist
+  assert.equal(run(`spotSay(['en ny', 'min nya'])`), 'Nur eine Stelle ist anders: „en ny“ statt „min nya“.');
+  assert.equal(run(`spotSay([['saltó', ''], ['', 'sonó']])`), 'Zwei Stellen sind anders: „saltó“ ist zu viel und „sonó“ fehlt.');
   // talats: die Form beim Namen; die Stellung stimmte, das Thema (Wortstellung im Nebensatz) bekommt keinen Fehler
   const d = answer(AUSSPRECHEN, 'free', 'Jag är glad att vi äntligen har talats ut');
   assert.equal(d.best, 'Jag är glad att vi äntligen har talat ut.');

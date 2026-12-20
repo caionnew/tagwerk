@@ -4,7 +4,6 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
-- **Statusleiste im Himmel (in 24.172.0 gebaut, seit 24.172.1 abgeschaltet).** Firefox für Android übernimmt `theme-color` der Seite in der installierten App nicht, jedenfalls nicht unterwegs; bei dir blieb die Leiste hell, vermutlich aus dem Manifest (`#F3F5F4`). Offen ist Bugzilla 1538943 (Farbe der Seite an die App weitergeben, geplant über eine Metadaten-Schnittstelle von GeckoView, Bug 1770985), Stand 20.12.2026. Der Code bleibt: Schalter `SKY_STATUSBAR` in part_sky.js auf `true`, dann den Test zur Statusleiste in wischen.spec.js umdrehen. Wieder ansehen, wenn einer der beiden Berichte erledigt ist.
 - **Leiste unten, Sprache und Wischen, verworfene Ideen (gezeigt am 19.12.; umgesetzt in 24.172.0: Wischen der ganzen Ansicht zwischen den Sprachen, Wahl „Alle · SV · ES“ im Fortschritt, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel):**
   - **Wischen nur auf der Tageskarte (B−):** Dein Einwand: Es geht ums Erreichen mit dem Daumen, nicht um die Karte. Jetzt wischt die ganze Ansicht.
   - **Sprache unten in der Leiste (B−):** gut erreichbar, mischt aber Wege und Wahl; „Alle“ für den Fortschritt passte schlecht. Das Wischen löst die Erreichbarkeit.

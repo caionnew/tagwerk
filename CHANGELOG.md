@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch.
 
+## 24.172.2
+**Statusleiste wieder im Himmel, zwei richtige Antworten von deinen Fotos, verschobene Wörter verständlich gesagt.** Deine Fotos und Rückfragen vom 20.12.
+- **Statusleiste:** Auf allen deinen Fotos seit dem 18.12. hat die Leiste genau die Farbe des Manifests (`#F3F5F4`), vor 24.172.0 wie danach. Firefox nimmt die Farbe der Seite also gar nicht, die Änderung in 24.172.1 hat dir nichts gebracht. Wie von dir vorgeschlagen, gibt die App wieder die Farbe vom oberen Rand des Himmels weiter: In Chrome wirkt sie, und kann Firefox es eines Tages, ist sie schon da. Der Schalter ist wieder weg.
+- **„Cuando la alarma saltó serían …“ gilt jetzt:** Das Subjekt darf im Spanischen auch vor dem Verb stehen (la alarma saltó statt saltó la alarma). Dieselbe Stellung gilt jetzt bei „llegó la grúa“, „llegó la policía“ und „empezó la obra“; mehr Sätze dieser Art gibt es in der Satzbank nicht.
+- **„Desde que empezó la construcción …“ gilt jetzt:** „la construcción“ für die Bauarbeiten, neben „la obra“ und „las obras“. „ninguna noche“, „ni una sola noche“ und „no hemos podido dormir“ galten bisher nur zusammen mit „empezaron las obras“ und gelten jetzt auch einzeln.
+- **Rückmeldung bei verschobenen Wörtern:** Steht ein Wort an anderer Stelle, hieß es „„saltó“ fehlt und „saltó“ ist zu viel“. Jetzt heißt es „Nur die Wortstellung ist anders: „la alarma saltó“ statt „saltó la alarma““, bei weiter Entfernung „„saltó“ steht an anderer Stelle“. Auch zwei vertauschte Wörter heißen jetzt Wortstellung („har äntligen“ statt „äntligen har“) statt „eine Stelle ist anders“.
+
 ## 24.172.1
 **Statusleiste wieder in der Grundfarbe der App.** Deine Rückmeldung vom 20.12.: Bei dir blieb die Leiste hell.
 - **Statusleiste:** Firefox für Android übernimmt die Farbe der Seite (`theme-color`) in der installierten App nicht. Der Bericht dazu ist seit Jahren offen (Bugzilla 1538943); der alte Bericht von 2017 wurde beim Umzug der Android-Entwicklung zu GitHub nur geschlossen, nicht behoben. Die Leiste bekommt ihre Farbe dort vermutlich aus dem Manifest, und das ist hell. Die App gibt deshalb wieder ihre Grundfarbe weiter, wie vor 24.172.0. Die Himmelsfarbe bleibt im Code und lässt sich mit einem Schalter wieder einschalten (`SKY_STATUSBAR` in `part_sky.js`), sobald Firefox es kann; ihre Rechnung prüft weiter ein Test.

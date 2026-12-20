@@ -98,10 +98,8 @@ test('Glut: aus vor der ersten Aufgabe, wächst mit dem Tagwerk, an Festen fest'
   assert.equal(glutLevel(0, 'fire'), 1.25);
 });
 
-// Statusleiste im Himmel (24.172.0): abgeschaltet seit 24.172.1, weil Firefox für Android `theme-color` in der installierten App
-// nicht übernimmt. Die Rechnung bleibt für später und wird hier weiter geprüft.
-test('Statusleiste: abgeschaltet, die Farbe vom oberen Rand des Himmels liegt aber bereit', () => {
-  assert.equal(app.get('SKY_STATUSBAR'), false);
+// Statusleiste im Himmel (24.172.0): die Farbe vom oberen Rand, zu jeder Tageszeit in hell und dunkel
+test('Statusleiste: Farbe vom oberen Rand des Himmels zwischen Grund und oberen Wolken', () => {
   const mix = app.get('skyTopMix');
   for (const [lang, iso] of [['sv', '2026-12-20T12:00:00+01:00'], ['sv', '2026-12-20T15:30:00+01:00'], ['es', '2027-06-21T21:40:00+02:00'], ['es', '2026-12-20T02:00:00+01:00']]) {
     for (const bg of ['#F3F5F4', '#111715']) {

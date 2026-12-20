@@ -89,17 +89,15 @@ test('Leiste unten: Ring voll, wenn das Tagwerk heute erledigt ist', async ({ pa
   await expect(page.locator('#tabs .tring.full')).toHaveCount(1);
   await expect(page.locator('#tabs [data-v=home]')).toHaveAttribute('aria-label', 'Heute, Tagwerk erledigt');
 });
-// Die Statusleiste im Himmel (24.172.0) ist seit 24.172.1 abgeschaltet (SKY_STATUSBAR in part_sky.js), weil Firefox für Android
-// `theme-color` in der installierten App nicht übernimmt. Wird sie wieder eingeschaltet: hier „nicht im Grund“ prüfen.
-test('Statusleiste des Handys in der Grundfarbe der App, auch mit Himmel, in hell und dunkel', async ({ page }) => {
+// Statusleiste im Himmel (seit 24.172.0): Chrome färbt sie danach; Firefox für Android nimmt in der installierten App das Manifest
+test('Statusleiste des Handys in der Farbe am oberen Rand des Himmels, nicht im Grund der App, in hell und dunkel', async ({ page }) => {
   await seed(page, richDB('sv'));
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme:scheme });
     await page.goto(APP);
     await expect(page.locator('#app .today.hero')).toHaveCount(1);
-    const m = await page.evaluate(() => ({ metas:[...document.querySelectorAll('meta[name="theme-color"]')].map(e => [e.getAttribute('content'), e.getAttribute('media')]), bg:getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(), sky:document.documentElement.style.getPropertyValue('--sk1') }));
-    expect(m.sky, 'Himmel gezeichnet').not.toBe('');
+    const m = await page.evaluate(() => ({ metas:[...document.querySelectorAll('meta[name="theme-color"]')].map(e => [e.getAttribute('content'), e.getAttribute('media')]), bg:getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() }));
     expect(m.metas.length).toBeGreaterThan(0);
-    for (const [c, media] of m.metas) { expect(c.toLowerCase(), scheme).toBe(m.bg.toLowerCase()); expect(media).toBeNull(); }
+    for (const [c, media] of m.metas) { expect(c, scheme).toMatch(/^#[0-9a-f]{6}$/); expect(c.toLowerCase(), scheme).not.toBe(m.bg.toLowerCase()); expect(media).toBeNull(); }
   }
 });

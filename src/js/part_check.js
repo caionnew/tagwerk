@@ -1126,11 +1126,16 @@ function resDetail(x, ex, c, ra, lang){
   if (d && d.tl) { x.tl = d.tl; x.alt = d.alt; }
   if (c.gaveUp) x.gu = 1; else if (c.input) x.ans = String(c.input).slice(0, 240);
   if (x.good && !x.near) return x;
+  // Fehler finden, falsch beantwortet (seit 26.12.4): der gezeigte Satz mit dem Fehler und ein angetipptes falsches Wort
+  if (x.ty === 'spot' && !x.good) {
+    if (d.wrong.length) x.shown = d.words.join(' ').slice(0, 240);
+    if (c.pick != null && !d.wrong.includes(c.pick)) x.tap = 1;
+  }
   // Form der anderen Norm: zählt in der Runde nicht als „auf Anhieb richtig“ (die Frage nannte die Norm)
   if (c.why && c.why.kind === 'norm') x.nrm = 1;
   if (c.best && c.best !== x.target) x.best = c.best;
   if (!x.good && ra.topicOk) x.off = 1;
-  const why = roundWhy(c, ra.kind, lang);
+  const why = roundWhy(c, ra.kind, lang) || (x.shown || x.tap ? d.note : '');
   if (why) x.why = why.slice(0, 240);
   return x;
 }

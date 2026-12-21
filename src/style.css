@@ -747,7 +747,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .fixlbl span{ color:var(--ink); }
 .expl.spotline{ margin-top:0; }
 .expl.orig{ font-size:var(--fs-5); color:var(--muted); } .expl.orig .lbl-o{ color:var(--ink); font-weight:var(--fw-semibold); }
-.sol .w-fix{ color:var(--ok); font-weight:var(--fw-bold); }
+.sol .w-fix, .rk-s .w-fix{ color:var(--ok); font-weight:var(--fw-bold); }
 /* Genus */
 .genus{ text-align:center; margin:18px 0 6px; }
 .genus-w{ font-family:var(--serif); font-size:var(--fs-13); line-height:1.1; margin:0; color:var(--ink); }
@@ -1552,6 +1552,7 @@ button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4
 .rk-q{ font-size:var(--fs-4); color:var(--muted); }
 .rk-you{ font-family:var(--serif); font-size:var(--fs-6); color:var(--muted); overflow-wrap:anywhere; }
 .rk-you .lbl-s{ font-size:var(--fs-3); }
+.rk-miss{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--bad); }
 .rk-row{ display:flex; align-items:center; gap:10px; }
 .rk-row .rk-s{ flex:1; min-width:0; }
 .rk-s{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.4; overflow-wrap:anywhere; }

@@ -27,15 +27,31 @@ function nextTopicHtml(r){
   if (!x) return '';
   return `<h2 class="grp">Als Nächstes</h2><p class="hint bundle"><b>${esc(keepHyph(trapLabel(lang, x.id)))}</b>: geschätzt ${pct(x.mean)} falsch, dein Schnitt ${pct(M.mu)}. <button type="button" class="link inl" data-a="trapgo" data-t="${x.id}">Thema üben</button></p>`;
 }
+// Fehler finden: ein Satz, die falschen Wörter gestrichen, die richtigen an ihrer Stelle
+function shownFixHtml(shown, want){
+  const a = shown.split(' '), b = want.split(' '), out = [];
+  let i = 0, j = 0;
+  lcsPairs(a, b, (x, y) => x === y).concat([[a.length, b.length]]).forEach(([m, n]) => {
+    while (i < m) out.push(`<span class="w-extra">${esc(a[i++])}</span>`);
+    while (j < n) out.push(`<b class="w-fix">${esc(b[j++])}</b>`);
+    if (m < a.length) out.push(esc(a[m]));
+    i = m + 1; j = n + 1;
+  });
+  return out.join(' ');
+}
 // Eine Aufgabe der Runde: was gefragt war, deine Antwort (überzählige Wörter gestrichen), die richtige Fassung, die ihr am nächsten
 // ist (abweichende Stellen markiert), und der Grund. Runden aus älteren Fassungen ohne Antwort zeigen Aufgabe und Lösung.
 function roundTaskHtml(x, lang){
   const want = x.best || x.target, q = x.tl ? strahlSvg(x.tl, x.alt, lang, { mini:true }) : x.q ? `<span class="rk-q">${esc(x.q)}</span>` : '';
   if (x.good && !x.near) return `<li class="rk ok">${q}<span class="rk-s" lang="${lang}">${esc(x.target)}</span></li>`;
   const typed = ['free', 'tiles', 'dict', 'trans'].includes(x.ty), gap = x.ty === 'cloze';
+  // „Kein Fehler“ ist ein Knopf, keine eigene Antwort: Dann steht da, dass der Fehler übersehen wurde
+  const missed = x.shown && !x.tap && x.ans === 'Kein Fehler';
   const you = x.gu ? '<span class="rk-you">Weiß ich nicht</span>'
+    : missed ? '<span class="rk-miss">Übersehen</span>'
+    : x.tap ? `<span class="rk-miss">Angetippt: „<span lang="${lang}">${esc(x.ans)}</span>“</span>`
     : x.ans ? `<span class="rk-you" lang="${lang}"><span class="lbl-s">Du:</span> ${typed ? (mineHtml(x.ans, want, lang) || esc(x.ans)) : `„${esc(x.ans)}“`}</span>` : '';
-  const sol = typed && x.ans ? diffHtml(want, x.ans, lang).html : gap && x.best ? boldIn(x.target, x.best) : esc(want);
+  const sol = x.shown ? shownFixHtml(x.shown, want) : typed && x.ans ? diffHtml(want, x.ans, lang).html : gap && x.best ? boldIn(x.target, x.best) : esc(want);
   const why = [x.why ? esc(x.why) + (endsSentence(x.why) ? '' : '.') : '', x.again == null ? '' : x.again ? 'Beim zweiten Mal richtig.' : 'Auch beim zweiten Mal falsch.'].filter(Boolean).join(' ');
   return `<li class="rk ${x.near ? 'near' : x.off ? 'off' : 'bad'}">${q}${you}<span class="rk-row"><span class="rk-s" lang="${lang}">${sol}</span>${speakBtn(want, lang)}</span>${why ? `<span class="rk-why">${why}</span>` : ''}</li>`;
 }
@@ -319,7 +335,7 @@ function viewRunDone(){
   if (fresh) kp.push([fresh, fresh === 1 ? 'neuer Satz' : 'neue Sätze']);
   if ((r.best || 0) >= 3 && r.best < total) kp.push([r.best, 'richtig in Folge']);
   const kpis = kp.length >= 2 ? `<div class="kpis done-kpis" style="grid-template-columns:repeat(${Math.min(3, kp.length)}, 1fr)">${kp.slice(0, 3).map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div>` : '';
-  // Was die Wiederholungsplanung daraus macht
+  // Was die Wiederholungsplanung daraus macht. Nur ohne die Zeile „Morgen kommen …“: Beides zusammen widersprach sich
   const sits = res.filter(x => x.good && x.ivl > 1).map(x => x.ivl);
   const dWhen = n => (n === 2 ? 'übermorgen' : n < 14 ? `in ${n} Tagen` : n < 60 ? `in ${Math.round(n / 7)} Wochen` : `in ${Math.round(n / 30)} Monaten`);
   const span = sits.length ? (() => {
@@ -351,7 +367,7 @@ function viewRunDone(){
     ${strip}
     ${mileHtml(r)}
     ${postDoneHtml(r)}
-    ${kpis}${span}
+    ${kpis}${tomorrow ? '' : span}
     ${sk}${tomorrow}
     ${monthHtml(r.month)}
     ${topicsHtml(r)}

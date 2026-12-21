@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.4
+**Rundenende zeigt den übersehenen Fehler.** Dein Screenshot vom 22.12.
+- **Fehler finden:** Statt „Du: „Kein Fehler““ steht dort „Übersehen“ und der Satz mit dem falschen Wort gestrichen, das richtige daneben, darunter die Erklärung. Bei einem falsch angetippten Wort steht „Angetippt: …“. Runden von vor dem Update bleiben wie bisher.
+- **Wiederholungen:** Nach dem Tagwerk steht „Nächste Wiederholung: …“ nicht mehr über „Morgen kommen … Sätze“; beides zusammen wirkte widersprüchlich.
+
 ## 26.12.3
 **Mehr gültige Übersetzungen.** Deine Screenshots vom 22.12.
 - **Jetzt richtig:** „om några dagar när jag vet mer“, „sluta med snus(et)“, „fusionen“, „mycket på gång“ vor Weihnachten und „man behöver inte skämmas för det“.

@@ -285,3 +285,13 @@ test('Rundenende: aufgeklapptes Thema mit Schätzung und Stand vor dem Tagwerk, 
   assert.doesNotMatch(h, /class="tdest"|data-z/);
   app.run('DB.tlog = {}; DB.clear = {}; S.topicOpen = null;');
 });
+
+test('Fehler finden am Rundenende: „Übersehen“ mit Korrektur im Satz, angetipptes Wort benannt, alte Runden wie bisher', () => {
+  const html = x => run(`roundTaskHtml(${JSON.stringify(Object.assign({ good:false, ty:'spot', ans:'Kein Fehler', target:'Han tror att hans bil är röd.' }, x))}, 'sv')`);
+  const missed = html({ shown:'Han tror att sin bil är röd.' });
+  assert.match(missed, /rk-miss">Übersehen</);
+  assert.match(missed, /<span class="w-extra">sin<\/span> <b class="w-fix">hans<\/b>/);
+  assert.doesNotMatch(missed, /Kein Fehler/);
+  assert.match(html({ shown:'Han tror att sin bil är röd.', tap:1, ans:'bil' }), /Angetippt: „<span lang="sv">bil<\/span>“/);
+  assert.match(html({}), /„Kein Fehler“/);
+});

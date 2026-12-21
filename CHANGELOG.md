@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.3
+**Mehr gültige Übersetzungen.** Deine Screenshots vom 22.12.
+- **Jetzt richtig:** „om några dagar när jag vet mer“, „sluta med snus(et)“, „fusionen“, „mycket på gång“ vor Weihnachten und „man behöver inte skämmas för det“.
+- **Erklärung:** Bei „Zum Glück hat niemand etwas gemerkt“ steht jetzt der Unterschied zwischen något (Sache) und någon (Person).
+
 ## 26.12.2
 **Wann ein Thema fertig ist, 16 neue Sätze für „werden“.** Deine Frage vom 20.12.: „irgendwann sollte ein Thema ja erledigt sein“.
 - **Erledigt für neue Sätze:** Ein Thema ist fertig, wenn neue B2-Sätze schon nach einer Lücke frei kommen (oberste Stufe der Leiter) und dort mindestens 80 % der ersten Versuche richtig sind (die letzten 10, mindestens 8), solange das Thema bei den Wiederholungen nicht klar über deinem Fehlerschnitt liegt. Dann kommen seine neuen Sätze erst, wenn andere Themen keine mehr haben; die Wiederholungen laufen weiter. Ein Fehler oben öffnet das Thema wieder. Das Themenblatt sagt unter „Deine Zahlen“, wie weit es ist.

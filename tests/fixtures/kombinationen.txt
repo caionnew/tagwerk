@@ -1366,8 +1366,10 @@ Under kvällens lopp blev stämningen allt bättre.
 # sv tid | Före jul är det alltid fullt upp här.
 Innan jul är det alltid mycket folk här.
 Innan jul är det alltid mycket att göra här.
+Innan jul är det alltid mycket på gång här.
 Före julen är det alltid mycket folk här.
 Före julen är det alltid mycket att göra här.
+Före julen är det alltid mycket på gång här.
 Inför jul är det alltid mycket folk här.
 Inför jul är det alltid mycket att göra här.
 # sv tid | Jag hör av mig om några dagar, så fort jag vet mer.
@@ -1375,15 +1377,18 @@ Jag hör av mig om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet mer.
 Jag återkommer om ett par dagar, så snart som jag vet mer.
+Jag återkommer om ett par dagar när jag vet mer.
 Jag hör av mig om ett par dagar, så snart som jag vet mer.
 Jag återkommer om några dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet något mer.
 Jag hör av mig om ett par dagar, så snart jag vet något mer.
-Jag återkommer om ett par dagar när jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet något mer.
 Jag återkommer om ett par dagar, så snart som jag vet något mer.
+Jag återkommer om ett par dagar när jag vet något mer.
 Jag återkommer om några dagar, så snart som jag vet mer.
+Jag återkommer om några dagar när jag vet mer.
 Jag hör av mig om ett par dagar, så snart som jag vet något mer.
+Jag hör av mig om ett par dagar när jag vet något mer.
 # sv tid | För över hundra år sedan fanns det bara skog här.
 För mer än hundra år sen fanns det bara skog här.
 För mer än hundra år sen fanns det endast skog här.
@@ -2144,11 +2149,15 @@ Plattformen där desinformationen spreds har nu stängts av.
 Plattformen där desinformationen spreds har nu stängts ned.
 # sv kollok | Styrelsen måste fatta ett beslut om sammanslagningen till fredag.
 Styrelsen måste ta ett beslut om sammanslagningen senast på fredag.
+Styrelsen måste ta ett beslut om fusionen senast på fredag.
 Styrelsen måste fatta beslut om sammanslagningen senast på fredag.
+Styrelsen måste fatta beslut om fusionen till fredag.
+Styrelsen måste fatta beslut om fusionen senast på fredag.
 # sv kollok | Journalisten ställde en obekväm fråga till ministern om vapenexporten.
 Journalisten ställde ministern en besvärlig fråga om vapenexporten.
 # sv kollok | Alla gör misstag ibland, det är inget att skämmas för.
 Alla gör fel ibland, det är inget att skämmas över.
+Alla gör fel ibland, man behöver inte skämmas för det.
 # sv kollok | På kvällarna tar vi hänsyn till grannarna och spelar inte hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar ingen hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar inte musik högt.
@@ -2156,6 +2165,8 @@ På kvällen tar vi hänsyn till grannarna och har inte hög musik på.
 På kvällarna visar vi hänsyn mot grannarna och spelar ingen hög musik.
 På kvällarna visar vi hänsyn mot grannarna och spelar inte musik högt.
 På kvällarna visar vi hänsyn mot grannarna och har inte hög musik på.
+# sv kollok | Han gav sin mamma ett löfte att sluta snusa.
+Han gav ett löfte till sin mamma att sluta med snuset.
 # sv kollok | Det spelar ingen roll om du kommer lite senare till kräftskivan.
 Det gör ingenting om du kommer lite sent till kräftskivan.
 # sv kollok | Glöm inte att borsta tänderna innan du går och lägger dig.

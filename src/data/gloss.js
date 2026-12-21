@@ -3392,6 +3392,9 @@ annars||sonst, andernfalls
 antingen||entweder; antingen … eller = entweder … oder
 sammanslagning||Fusion, Zusammenlegung (en-Wort)
 sammanslagningen|sammanslagning|die Fusion, die Zusammenlegung
+fusion||Fusion (en-Wort)
+fusionen|fusion|die Fusion
+snuset|snus|der Snus
 vapenexport||Waffenexport (en-Wort)
 vapenexporten|vapenexport|der Waffenexport
 snus||Snus, Lutschtabak (en-Wort)

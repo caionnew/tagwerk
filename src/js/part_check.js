@@ -857,24 +857,49 @@ function giveUp(){
 // (h0) und jede Wertung danach (h: Tag d, Note g, Übungsform t, bei Fehlern die Eingabe i, Norm n, Fehler bei einer Wiederholung l).
 // Nach einem Update prüft rejudgeStored die gespeicherten Eingaben gegen die neuen Alternativen; gilt eine jetzt, rechnet replayHist
 // den Satz von h0 an neu, mit derselben Regel wie beim Üben (FSRS ohne Zufallsstreuung, erste freie Übersetzung am nächsten Tag).
-// Neu gerechnet werden nur der Plan und die Zähler am Satz; Tagesverlauf, Fehlerprotokoll, Rundenergebnisse und Etappen bleiben,
+// Neu gerechnet werden der Plan und die Zähler am Satz und seit 26.12.9 die Zahlen zum Behalten an den Tagen dieser Wiederholungen
+// (relogHist): Was die Prüfung zu streng wertete, ist kein Vergessen. Fehlerprotokoll, Rundenergebnisse und Etappen bleiben,
 // wie sie waren. Ältere Fehler fallen nach 30 Tagen heraus (pruneHist): Was davor lag, geht in h0 ein, ohne Fehler im Fenster
 // entfällt beides. So wächst der Speicher nicht mit der Zeit (etwa 30 KB bei täglichem Üben in zwei Sprachen).
 const HIST_DAYS = 30;
-const HIST_KEYS = ['s', 'd', 'last', 'ivl', 'due', 'reps', 'ok', 'bad', 'lapses', 'fp', 'rw'];
+const HIST_KEYS = ['s', 'd', 'last', 'ivl', 'due', 'reps', 'ok', 'bad', 'lapses', 'fp', 'rw', 'w'];
 const histSnap = st => Object.fromEntries(HIST_KEYS.filter(k => st[k] != null).map(k => [k, st[k]]));
-function replayHist(st, h){
+// step(e, z, card), falls angegeben: vor jeder Wiederholung mit dem Stand davor
+function replayHist(st, h, step){
   const z = Object.assign({ reps:0, ok:0, bad:0, lapses:0 }, st.h0), fa = freeAfter(st);
   let card = { s:z.s, d:z.d, last:z.last };
   for (const e of h) {
+    if (step) step(e, z, card);
     const good = e.g > 1, r = FSRS.review(card, e.g, e.d, true), r0 = z.reps;
     card = { s:r.s, d:r.d, last:r.last }; z.ivl = r.ivl; z.due = r.due;
     z.reps = r0 + (good ? 1 : 0);
     if (good && e.t !== 'f' && r0 < fa && z.reps >= fa) { z.ivl = 1; z.due = addDays(e.d, 1); if (!z.rw) z.fp = 1; }
     if (e.t === 'f') { delete z.fp; delete z.rw; }
-    if (good) z.ok++; else { z.bad++; if (e.l) z.lapses++; }
+    if (good) { z.ok++; delete z.w; } else { z.bad++; z.w = 1; if (e.l) z.lapses++; }
   }
   return Object.assign(z, card);
+}
+// In welcher Lage kommt eine Wiederholung (seit 26.12.9)? 'e' nach einem Fehler: Beim letzten Mal war der Satz falsch (st.w, für Stände
+// davor die letzte Note in h). 'n' erstmals frei: Bisher kam er nur als Lücke oder Wortkästchen. 'k' gewusst: Beim letzten Mal richtig.
+// Nur die dritte misst das Behalten, das FSRS plant. Zurückgerechnet aus dem Backup vom 23.12. (letzte 30 Tage): gewusst 87 % bei
+// erwarteten 89, nach einem Fehler 69 % bei 79, erstmals frei 59 % bei 91, und zwar nach zwei Tagen so oft wie nach zwölf; das ist Können, nicht Vergessen.
+const lastWrong = st => st.w === 1 || !!(st.h && st.h.length && st.h[st.h.length - 1].g === 1);
+const lageOf = (st, free) => (lastWrong(st) ? 'e' : free && (st.reps || 0) <= freeAfter(st) ? 'n' : 'k');
+// Eintrag für DB.log (lg): [erstmals frei, davon gewusst, erwartet in Tausendsteln, nach einem Fehler, gewusst, erwartet]; der Rest
+// der Wiederholungen des Tages ist die dritte Lage. Eine Reihe statt sechs Namen: 25 statt 80 Zeichen je Tag und Sprache.
+const lageLog = (k, good, R) => { const v = good ? 1 : 0; return k === 'n' ? [1, v, R, 0, 0, 0] : k === 'e' ? [0, 0, 0, 1, v, R] : [0, 0, 0, 0, 0, 0]; };
+// Die Zahlen zum Behalten nach einer Reparatur: jede Wiederholung des Verlaufs mit dem alten Stand abziehen und mit dem neuen
+// dazuzählen. So wandert auch die nächste Wiederholung von „nach einem Fehler“ zu „gewusst“. Nur Tage mit lg; nicht, was nicht
+// fällig war (u) und darum nie als Wiederholung zählte.
+function relogHist(st, lang, h0, before, after){
+  const run = (h, sign) => replayHist(Object.assign({}, st, { h0 }), h, (e, z, card) => {
+    const L = DB.log[e.d] && DB.log[e.d][lang]; if (!L || !L.lg || !L.rev || e.u || card.s == null) return;
+    const free = e.t === 'f', good = e.g > 1, R = Math.round(FSRS.retrievability(card, e.d) * 1000), ok = good ? 1 : 0;
+    const f = { revOk:ok, revR:R, revFOk:free ? ok : 0, revFR:free ? R : 0, lg:lageLog(lageOf(Object.assign({ c:st.c }, z), free), good, R) };
+    if ((z.ivl || 0) >= MATURE && L.revM) f.revMOk = ok;
+    Object.keys(f).forEach(k => { L[k] = logSum(L[k], Array.isArray(f[k]) ? f[k].map(v => v * sign) : f[k] * sign); });
+  });
+  run(before, -1); run(after, 1);
 }
 function pruneHist(st, t){
   if (!st.h) return;
@@ -956,7 +981,8 @@ function rejudgeStored(force){
       const x = Object.assign({}, e, { g:res === 'near' ? 2 : 3, x:1 }); delete x.i; delete x.l; return x;
     });
     if (!changed) return;
-    Object.assign(st, replayHist(st, h)); if (st.fp == null) delete st.fp;
+    relogHist(st, item.lang, st.h0, st.h, h);
+    delete st.w; Object.assign(st, replayHist(st, h)); if (st.fp == null) delete st.fp;
     st.h = h; n += changed;
     const R = DB.rj = DB.rj && typeof DB.rj === 'object' ? DB.rj : {}, L = R[item.lang] = R[item.lang] || {}, m = today().slice(0, 7);
     L[m] = (L[m] || 0) + changed;
@@ -1101,10 +1127,11 @@ function next(){
     // Immer gesetzt, auch als 0: Ein Tag mit revR ist vollständig (Tage davor haben die Felder nicht). Hat der Tag schon
     // Wiederholungen ohne die Felder (Tagwerk vor dem Update begonnen, Backup einer älteren Version), bleibt er ohne sie.
     const R0 = ex.id && c.wasDue && DB.st[ex.id] ? Math.round(FSRS.retrievability(DB.st[ex.id], today()) * 1000) : 0;
-    const day0 = dayLog(today(), r.lang), mixed = day0.rev > 0 && day0.revR == null;
+    const day0 = dayLog(today(), r.lang), mixed = day0.rev > 0 && day0.revR == null, mixedLg = day0.rev > 0 && !day0.lg;
+    const lage = ex.id && c.wasDue && DB.st[ex.id] ? lageOf(DB.st[ex.id], ex.type === 'free') : 'k';
     if (ex.id && ex.type !== 'dict' && counts) {
       if (!c.wasSeen) f.fresh = 1;
-      else if (c.wasDue) { const free = ex.type === 'free'; Object.assign(f, { rev:1, revOk:good ? 1 : 0 }, mixed ? {} : { revR:R0, revF:free ? 1 : 0, revFOk:free && good ? 1 : 0, revFR:free ? R0 : 0 }); }
+      else if (c.wasDue) { const free = ex.type === 'free'; Object.assign(f, { rev:1, revOk:good ? 1 : 0 }, mixed ? {} : { revR:R0, revF:free ? 1 : 0, revFOk:free && good ? 1 : 0, revFR:free ? R0 : 0 }, mixedLg ? {} : { lg:lageLog(lage, good, R0) }); noteHour(lage, good); }
     }
     logDay(r.lang, f);
     // Oberste Sprosse beim ersten Kontakt: vor recordAnswer feststellen, denn dort rückt die Leiter schon weiter (stairStep)
@@ -1139,7 +1166,8 @@ function next(){
         if (ex.type === 'free') { delete st.fp; delete st.rw; }
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
-        if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}));
+        if (good) delete st.w; else st.w = 1;
+        if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}, c.wasSeen && !c.wasDue ? { u:1 } : {}));
         if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }
         if (c.wasDue && wasMature) logDay(r.lang, Object.assign({ revM:1, revMOk:good ? 1 : 0 }, mixed ? {} : { revMR:R0 }));
         DB.st[ex.id] = st;

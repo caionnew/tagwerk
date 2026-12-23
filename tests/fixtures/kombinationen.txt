@@ -4729,20 +4729,29 @@ Cuando saltó la alarma, serían más o menos las cuatro de la mañana.
 Cuando saltó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando saltó la alarma, probablemente eran más o menos las cuatro de la mañana.
 Cuando saltó la alarma, serían aproximadamente las cuatro de la mañana.
+Cuando saltó la alarma, serían las cuatro de la mañana.
 Cuando saltó la alarma, debían de ser más o menos las cuatro de la madrugada.
 Cuando saltó la alarma, probablemente eran más o menos las cuatro de la madrugada.
 Cuando saltó la alarma, debían de ser las cuatro de la madrugada más o menos.
 Cuando saltó la alarma, serían aproximadamente las cuatro de la madrugada.
+Cuando saltó la alarma, serían las cuatro de la madrugada.
 Cuando sonó la alarma, debían de ser más o menos las cuatro de la mañana.
 Cuando sonó la alarma, probablemente eran más o menos las cuatro de la mañana.
 Cuando sonó la alarma, serían aproximadamente las cuatro de la mañana.
 Cuando la alarma sonó, serían aproximadamente las cuatro de la mañana.
 Cuando la alarma saltó, serían aproximadamente las cuatro de la mañana.
 Cuando la alarma sonó, serían más o menos las cuatro de la mañana.
+Cuando la alarma sonó, serían las cuatro de la mañana.
 Cuando la alarma saltó, serían más o menos las cuatro de la mañana.
+Cuando la alarma saltó, serían las cuatro de la mañana.
+Cuando sonó la alarma, serían las cuatro de la mañana.
+Cuando empezó a sonar la alarma, serían las cuatro de la mañana.
 Serían aproximadamente las cuatro de la madrugada cuando sonó la alarma.
+Serían las cuatro de la madrugada cuando sonó la alarma.
 Cuando la alarma sonó, serían aproximadamente las cuatro de la madrugada.
 Cuando la alarma saltó, serían aproximadamente las cuatro de la madrugada.
+Cuando la alarma sonó, serían las cuatro de la madrugada.
+Cuando la alarma saltó, serían las cuatro de la madrugada.
 Serían más o menos las cuatro de la madrugada cuando saltó la alarma.
 Serían más o menos las cuatro de la mañana cuando sonó la alarma.
 Debían de ser más o menos las cuatro de la madrugada cuando sonó la alarma.
@@ -4750,6 +4759,8 @@ Probablemente eran más o menos las cuatro de la madrugada cuando sonó la alarm
 Debían de ser las cuatro de la madrugada más o menos cuando sonó la alarma.
 Serían más o menos las cuatro de la madrugada cuando la alarma sonó.
 Serían más o menos las cuatro de la madrugada cuando la alarma saltó.
+Serían las cuatro de la madrugada cuando empezó a sonar la alarma.
+Serían las cuatro de la madrugada cuando la alarma empezó a sonar.
 Serían alrededor de las cuatro de la madrugada cuando saltó la alarma.
 Serían alrededor de las cuatro de la mañana cuando saltó la alarma.
 Serían alrededor de las cuatro de la mañana cuando sonó la alarma.
@@ -4761,19 +4772,27 @@ Serían más o menos las cuatro de la mañana cuando saltó la alarma.
 Debían de ser más o menos las cuatro de la mañana cuando saltó la alarma.
 Probablemente eran más o menos las cuatro de la mañana cuando saltó la alarma.
 Serían aproximadamente las cuatro de la mañana cuando saltó la alarma.
+Serían las cuatro de la mañana cuando saltó la alarma.
 Debían de ser más o menos las cuatro de la madrugada cuando saltó la alarma.
 Probablemente eran más o menos las cuatro de la madrugada cuando saltó la alarma.
 Debían de ser las cuatro de la madrugada más o menos cuando saltó la alarma.
 Serían aproximadamente las cuatro de la madrugada cuando saltó la alarma.
+Serían las cuatro de la madrugada cuando saltó la alarma.
 Debían de ser más o menos las cuatro de la mañana cuando sonó la alarma.
 Probablemente eran más o menos las cuatro de la mañana cuando sonó la alarma.
 Serían aproximadamente las cuatro de la mañana cuando sonó la alarma.
 Serían aproximadamente las cuatro de la mañana cuando la alarma sonó.
 Serían aproximadamente las cuatro de la mañana cuando la alarma saltó.
 Serían más o menos las cuatro de la mañana cuando la alarma sonó.
+Serían las cuatro de la mañana cuando la alarma sonó.
 Serían más o menos las cuatro de la mañana cuando la alarma saltó.
+Serían las cuatro de la mañana cuando la alarma saltó.
+Serían las cuatro de la mañana cuando sonó la alarma.
+Serían las cuatro de la mañana cuando empezó a sonar la alarma.
 Serían aproximadamente las cuatro de la madrugada cuando la alarma sonó.
 Serían aproximadamente las cuatro de la madrugada cuando la alarma saltó.
+Serían las cuatro de la madrugada cuando la alarma sonó.
+Serían las cuatro de la madrugada cuando la alarma saltó.
 # es conjetura | Mi cuñado se ha comprado una casa con piscina; le habrá tocado la lotería.
 Mi cuñado se compró una casa con piscina; habrá ganado la lotería.
 Mi cuñado se compró una casa con piscina; le debe de haber tocado la lotería.
@@ -5986,12 +6005,18 @@ Se ha convertido en una de las voces más relevantes del movimiento.
 Llegó a ministro a pesar de que venía de una familia humilde.
 Llegó a ministro, aunque procedía de una familia humilde.
 Llegó a ministro, aunque provenía de una familia sencilla.
+Llegó a ministro, aunque era de una familia humilde.
+Llegó a ministro, aunque era de familia humilde.
 Aunque venía de una familia humilde, llegó a ser ministro.
 Aunque venía de una familia humilde, llegó a ministro.
 Aunque procedía de una familia humilde, llegó a ser ministro.
 Aunque provenía de una familia sencilla, llegó a ser ministro.
+Aunque era de una familia humilde, llegó a ser ministro.
+Aunque era de familia humilde, llegó a ser ministro.
 Aunque procedía de una familia humilde, llegó a ministro.
 Aunque provenía de una familia sencilla, llegó a ministro.
+Aunque era de una familia humilde, llegó a ministro.
+Aunque era de familia humilde, llegó a ministro.
 # es cambio | Cuando vi la factura, me quedé sin palabras.
 Al ver la factura, me quedé de piedra.
 Al ver la cuenta, me quedé de piedra.

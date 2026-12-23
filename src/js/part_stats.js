@@ -193,8 +193,42 @@ function recordAnswer(lang, ex, c, good){
   if (type && fk) L['f:' + type + '|' + fk] = (L['f:' + type + '|' + fk] || 0) + 1;
   wordClassAdd(lang, ex, c, topicOk, k, trap, add);
   if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) { noteFirst(lang, ex.id, trap, topicOk); stairStep(lang, itemById(ex.id), topicOk); }
+  if (type === 'free') noteWords(L, lang, ex, c, good);
   const h = new Date().getHours(); day.h = day.h || {}; day.h[h] = (day.h[h] || 0) + 1;
   return { topicOk, kind:k };
+}
+// Freie Übersetzungen genauer (seit 26.12.9). Ein Satz ist falsch, sobald ein Wort falsch ist; die Quote je Satz misst darum vor allem
+// die Satzlänge (erster freier Versuch bis fünf Wörter 81 % richtig, ab zehn 37 %; 93 % Treffer je Wort erklären beides). Je Tag:
+// n:free Wörter und davon falsche, l:1 bis l:4 Aufgaben und davon falsche nach der Länge der Lösung. Falsche Wörter: was zur nächsten
+// richtigen Fassung fehlt oder zu viel ist (längste gemeinsame Wortfolge). „Weiß ich nicht“ zählt nur bei der Länge.
+const LEN_LABEL = ['bis 5 Wörter', '6 bis 7 Wörter', '8 bis 9 Wörter', 'ab 10 Wörter'];
+const lenClass = n => (n <= 5 ? 1 : n <= 7 ? 2 : n <= 9 ? 3 : 4);
+function noteWords(L, lang, ex, c, good){
+  const W = x => norm(String(x || ''), lang).split(' ').filter(Boolean), all = answersFor(ex); if (!all || !all.length) return;
+  const l = L['l:' + lenClass(W(all[0]).length)] = L['l:' + lenClass(W(all[0]).length)] || [0, 0]; l[0]++; if (!good) l[1]++;
+  if (c.gaveUp || !c.input) return;
+  const a = W(c.input), b = good ? a : W(c.best || closest(c.input, all, lang)), v = L['n:free'] = L['n:free'] || [0, 0];
+  v[0] += b.length; if (!good) v[1] += Math.min(b.length, Math.max(a.length, b.length) - lcsPairs(a, b).length);
+}
+// Fällige Wiederholungen je Stunde (seit 26.12.9, beide Sprachen zusammen): [gewusste Lage, davon gewusst, übrige Lagen, davon gewusst].
+// Noch nirgends angezeigt: Am 23.12. lagen Abende ab 20 Uhr 9 Punkte schlechter, p = 0,04 bei mehreren Tests. Ob das hält, zeigt
+// sich nach etwa drei Monaten (IDEEN.md); vorher ließe es sich nur aus Tagesmitteln schätzen.
+function noteHour(lage, good){
+  const t = today(), day = (DB.tlog = DB.tlog || {})[t] = DB.tlog[t] || {}, H = day.hr = day.hr || {}, h = new Date().getHours(), i = lage === 'k' ? 0 : 2;
+  const v = H[h] = H[h] || [0, 0, 0, 0]; v[i]++; if (good) v[i + 1]++;
+}
+// Zahlen für die Tage vor 26.12.9 (data/nachtrag.js): nur, wo Wiederholungen, gewusst und freie Übersetzungen des Tages genau stimmen
+function applyNachtrag(){
+  NACHTRAG.split('\n').forEach(line => {
+    const [head, words] = line.split(' | '), [md, lang, ...z] = head.split(' '), v = z.map(Number), w = words.split(' ').map(Number), d = '2026-' + md;
+    const x = DB.log[d] && DB.log[d][lang], L = DB.tlog && DB.tlog[d] && DB.tlog[d][lang];
+    const f = L && L['t:free'] || [0, 0];
+    if (!x || x.lg || x.rev !== v[0] || (x.revOk || 0) !== v[1] || f[0] !== w[0] || f[1] !== w[1]) return;
+    Object.assign(x, { revOk:v[2], revR:v[3], revF:v[4], revFOk:v[5], revFR:v[6], lg:v.slice(7) });
+    if (!L) return;
+    [1, 2, 3, 4].forEach(k => { if (w[2 * k]) L['l:' + k] = [w[2 * k], w[2 * k + 1]]; });
+    if (w[10]) L['n:free'] = [w[10], w[11]];
+  });
 }
 // Fehlerquote je Wortart (seit 24.112.0): dieselbe Wertung wie beim Thema (topicOk), gruppiert nach der Wortart der geprüften
 // Wörter (testedPart) statt nach dem Thema. Je Aufgabe zählt jede Wortart, die im geprüften Teil vorkommt, einmal (w:); falsch ist
@@ -311,7 +345,7 @@ function pruneTlog(){
     ['sv', 'es'].forEach(l => {
       const L = day && day[l]; if (!L) return;
       Object.keys(L).forEach(k => {
-        if (!/^[pt]:/.test(k) || !Array.isArray(L[k])) return;
+        if (!/^[pt]:|^n:free$/.test(k) || !Array.isArray(L[k])) return;
         DB.tweek = DB.tweek || {}; const W = DB.tweek[mon] = DB.tweek[mon] || {}, X = W[l] = W[l] || {}, v = X[k] = X[k] || [0, 0];
         v[0] += L[k][0]; v[1] += L[k][1];
       });
@@ -558,13 +592,22 @@ const wcDesc = (lang, id) => { const [t0, ex] = WC_DESC[id] || ['', null], t = t
 // Aufgeklappte Zeile, bei Übungsart und Wortart gleich gebaut (seit 24.174.0): worum es geht, die letzten 30 Tage, die Themen mit
 // den meisten Fehlern (kommt alles aus einem Thema, nur der Verweis darauf, ohne dieselbe Zahl ein zweites Mal), bei Übungsarten
 // mit Tippen die Art der Fehler. Bis 24.173 klappte nur Wortart auf, mit Zahl und Themen.
-function errDetHtml(lang, id, cls, desc, t30, topics, kinds){
+// Freie Übersetzungen der letzten 30 Tage: Wörter [n, falsch] und je Längenklasse [n, falsch] (noteWords)
+function wordStats(lang){
+  const t = today(), w = [0, 0], len = [[0, 0], [0, 0], [0, 0], [0, 0]];
+  Object.keys(DB.tlog || {}).forEach(d => { const L = DB.tlog[d] && DB.tlog[d][lang], age = dayDiff(t, d); if (!L || age < 0 || age >= 30) return;
+    const add = (z, v) => { if (v) { z[0] += v[0]; z[1] += v[1]; } }; add(w, L['n:free']); len.forEach((z, i) => add(z, L['l:' + (i + 1)])); });
+  return { w, len };
+}
+const WORDS_MIN = 100;
+function errDetHtml(lang, id, cls, desc, t30, topics, kinds, len){
   const link = (y, inl) => `<button type="button" class="link${inl ? ' inl' : ''}" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button>`;
   const row = (l, r) => `<p class="wct">${l}<span>${r}</span></p>`;
   const tops = topics.filter(y => y.k).slice(0, 3);
   let h = `<p class="wccap">${desc}</p>` + row('<span class="wck">Letzte 30 Tage</span>', t30.n ? ofWrong(t30.k, t30.n) : 'keine Aufgaben');
   if (topics.length === 1 && tops.length) h += `<p class="wct"><span class="wck">Alle Fehler im Thema ${link(topics[0], true)}</span></p>`;
   else if (tops.length) h += '<p class="wcsub">Am häufigsten falsch in</p>' + tops.map(y => row(link(y), `${y.k} von ${y.n}`)).join('');
+  if (len) h += '<p class="wcsub">Falsch nach Satzlänge</p>' + len.map(([n, k], i) => (n ? row(`<span class="wck">${LEN_LABEL[i]}</span>`, `${k} von ${n}`) : '')).join('');
   if (kinds && kinds.length) h += '<p class="wcsub">Art der Fehler</p>' + kinds.map(([k, n]) => row(`<span class="wck">${KIND_LABEL(k)}</span>`, n)).join('');
   return `<div class="wcdet${cls}" id="${id}">${h}</div>`;
 }
@@ -590,12 +633,14 @@ function errorWaysHtml(lang){
     // Übungsart und Wortart: Fehlerquote mit Bereich. Jede Zeile klappt auf (Pfeil wie am Rundenende), siehe errDetHtml;
     // Übungsarten seit 24.174.0, vorher nur Wortarten
     const ty = tab === 't', M = ty ? T : W, rows = ty ? types : classes, names = ty ? ERR_TYPES : WC_LABEL, max = modelScale(rows, M.mu);
-    const D = errDetData(lang, ty ? 't' : 'w', ty ? 'x' : 'y'), openId = ty ? S.etOpen : S.wcOpen, act = ty ? 'etopen' : 'wcopen', pre = ty ? 'etd-' : 'wcd-';
+    const D = errDetData(lang, ty ? 't' : 'w', ty ? 'x' : 'y'), ws = ty ? wordStats(lang) : null, openId = ty ? S.etOpen : S.wcOpen, act = ty ? 'etopen' : 'wcopen', pre = ty ? 'etd-' : 'wcd-';
     body = `<div class="erows">${rows.map((x, i) => {
-      const open = openId === x.id, lastRow = last(i, rows.length);
-      const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="${act}" data-t="${x.id}" aria-expanded="${open}" aria-controls="${pre}${x.id}" aria-label="${esc(modelAria(names[x.id], x))}">${mLine(esc(names[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`)}${modelStripHtml(x, M.mu, max)}</button>`;
+      const open = openId === x.id, lastRow = last(i, rows.length), free = ty && x.id === 'free';
+      // Ein falsches Wort macht den Satz falsch: daneben, wie viele Wörter stimmten (seit 26.12.9)
+      const sub = free && ws.w[0] >= WORDS_MIN ? `${pct(1 - ws.w[1] / ws.w[0])} der Wörter richtig` : '';
+      const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="${act}" data-t="${x.id}" aria-expanded="${open}" aria-controls="${pre}${x.id}" aria-label="${esc(modelAria(names[x.id], x) + (sub ? `, ${sub}` : ''))}">${mLine(esc(names[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`, sub)}${modelStripHtml(x, M.mu, max)}</button>`;
       if (!open) return row;
-      return row + errDetHtml(lang, pre + x.id, lastRow, ty ? ERR_TYPE_DESC[x.id] : wcDesc(lang, x.id), D.tot[x.id] || { n:0, k:0 }, D.top[x.id] || [], ty ? D.kinds[x.id] : null);
+      return row + errDetHtml(lang, pre + x.id, lastRow, ty ? ERR_TYPE_DESC[x.id] : wcDesc(lang, x.id), D.tot[x.id] || { n:0, k:0 }, D.top[x.id] || [], ty ? D.kinds[x.id] : null, free && ws.len.some(v => v[0]) ? ws.len : null);
     }).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(M.mu, { mu:ty ? 'Schnitt der Übungsarten' : 'Schnitt der Wortarten' })}</p>`;
   }
   return `${head}<div class="chart">${seg}${body}${note ? `<p class="legend">${note}</p>` : ''}</div>`;

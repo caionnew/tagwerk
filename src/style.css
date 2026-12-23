@@ -296,7 +296,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .axis{ stroke:var(--line); stroke-width:1; }
 .stack{ display:flex; height:14px; border-radius:var(--r-pill); overflow:hidden; gap:2px; background:var(--line); }
 .dim{ color:var(--muted); font-size:var(--fs-3); }
-/* Wiederholungen und neue Sätze (seit 24.127.0, wie die Lernminuten seit 24.128.0): von unten wiederholt, davon vergessen,
+/* Wiederholungen und neue Sätze (seit 24.127.0, wie die Lernminuten seit 24.128.0): von unten wiederholt, davon falsch,
    neu (schwächer); vor den geplanten Säulen eine gestrichelte Trennlinie (blasser geplant sah aus wie „neu“); Obergrenze als Linie wie der Schnitt (.mavg) */
 .k-rev{ background:var(--accent); }
 .k-bad{ background:var(--bad); }
@@ -355,6 +355,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .rtdet{ margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
 .rtt{ margin-top:6px; }
 .rtt tr.rt-g > *{ padding-top:10px; }
+.rtt tr.rt-in th[scope="row"]{ padding-left:14px; }
 .rtt tr.rt-sum > *{ padding-top:8px; border-top:1px solid var(--line); }
 .rtt tr.rt-sum th[scope="row"]{ font-weight:var(--fw-bold); }
 .rtt tbody td{ font-weight:var(--fw-medium); }

@@ -2,6 +2,34 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Backup vom 23.12.: Behalten, Können und Satzlänge, erledigt in 26.12.9
+
+Deine Frage vom 23.12.: Was fällt auf, was sagt die Statistik, und sollten die Anzeigen anders sein? 39 Tage, 340 Sätze, 2 825 Aufgaben.
+
+**Jede Wiederholung zurückgerechnet** (`tools/rueckrechnen.js`). Das Backup speichert je Satz nur den Stand. Stabilität und Schwierigkeit folgen aber aus der ganzen Folge von Noten und Abständen und stehen dort auf 15 Stellen. Umgekehrt ergibt sich für jeden der 340 Sätze genau eine Folge, zusammen 1 657 Antworten. Probe: Neue Sätze und Wiederholungen je Tag stimmen an 38 von 39 Tagen mit dem Protokoll überein (am 16.11. fünf Übungen vor der Fälligkeit mehr), die frei übersetzten seit dem 13.12. an jedem Tag. Zwei Programme (C++ und JavaScript) kommen auf dieselben Folgen. Nachträglich als richtig gewertete Antworten zählen als richtig (rund 20).
+
+**Drei Lagen, letzte 30 Tage, beide Sprachen:**
+
+| Lage | fällig | gewusst | erwartet |
+|---|---|---|---|
+| Zuletzt gewusst | 506 | 87 % | 89 % |
+| Nach einem Fehler | 314 | 69 % | 79 % |
+| Erstmals frei | 318 | 59 % | 91 % |
+
+- **Du vergisst kaum mehr, als der Plan vorsieht.** „73 %, deutlich unter dem Ziel“ kam aus der Mischung. Ab zwei freien Treffern in Folge: 114 von 127 gewusst, erwartet 113,6. Nach einem einzigen freien Treffer 78 % von 158 (erwartet 89).
+- **Erstmals frei hängt nicht vom Abstand ab** (311 Versuche): nach 2 bis 4 Tagen 57 %, nach 10 bis 13 Tagen 61 %, ab 14 Tagen 54 %; Steigung im Logit je Verdopplung der Tage 0,04 ± 0,20. Damit ist die Frage aus 24.132.0 vorab beantwortet: Der frühe erste Versuch klappt nicht öfter als der späte. Er kostet auch nichts und zeigt den Fehler früher.
+- **Satzlänge:** erster freier Versuch bis 5 Wörter 81 % richtig, 6 bis 7 62 %, 8 bis 9 52 %, ab 10 37 %. Ein Treffer je Wort mit 92,9 % (95 %: 91,6 bis 94,0) beschreibt das mit einem Parameter besser als eine feste Quote je Satz (Log-Likelihood −194 gegen −209). Nach einem Fehler 95,5 % je Wort, zuletzt gewusst 97,6 %. Neben der Länge tragen Stufe, Sprache, Woche und Abstand nichts Messbares bei.
+- **63 von 99 gespeicherten falschen freien Antworten** haben genau ein falsches Wort, im Mittel 1,6 von 9.
+- **Gefestigt ist noch kaum geprüft:** 134 der 166 Sätze sind erst einmal frei gelungen, bis zum 31.1. werden 145 fällig. Vorhersage: FSRS 15 Fehler, nach der Trefferquote je Wort bei einem Treffer in Folge 26 (19 bis 35). Bisher 7 von 7 nach 20 und mehr Tagen.
+- **Themen** unterscheiden sich beim ersten freien Versuch (Permutation p = 0,006), nach Abzug der Satzlänge nur noch schwach (p = 0,08). Auffällig unter der Erwartung: Relativsätze 1 von 7, Feste Verbindungen 6 von 18.
+- **Abends** (Anteil der Aufgaben ab 20 Uhr) rund 9 Punkte schlechter, Permutation über 31 Tage p = 0,04, bei vier geprüften Zusammenhängen ein Hinweis, kein Befund. Darum schreibt die App ab jetzt Treffer je Stunde mit.
+- **Noten in FSRS (deine Frage vom 23.12.):** 1 259-mal gewusst, 389-mal nicht gewusst, 9-mal knapp („fast richtig“), nie leicht. *Knapp statt falsch bei nur einem falschen Wort, D:* Danach sitzt der Satz beim nächsten Mal in 37 von 50 Fällen, bei mehreren falschen Wörtern in 11 von 22, zuletzt gewusste Sätze in 87 %. Knapp zählt in FSRS als gewusst: Aus 14 Tagen Stabilität würden 40 statt 1,7. *Zweiter Versuch am selben Tag als Teilerfolg, D:* FSRS höbe die Stabilität damit von 0,5 auf 0,55 Tage, der Satz käme trotzdem morgen. *Leicht, C−:* Ab zwei freien Treffern in Folge trifft der Plan genau (114 von 127, erwartet 113,6), längere Abstände hießen mehr Vergessen. *Eigene Parameter statt der Standardwerte, A−, Ende Januar:* Bei zuletzt gewussten Sätzen weicht der Erfolg vom Plan ab, je drei Wörter mehr −0,68 ± 0,40 im Logit, je zwei Punkte Schwierigkeit +0,80 ± 0,46: Lange Sätze und nie falsche Sätze (Schwierigkeit 2) sind zu optimistisch geplant, oft falsche zu vorsichtig (IDEEN.md, Fahrplan).
+- **Kein Zusammenhang:** Wochentag; welche Sprache zuerst (−1,7 ± 2,1 gegen +2,4 ± 2,2 Punkte); Fortschritt beim ersten freien Versuch über die Wochen bei gleicher Länge (−0,09 ± 0,21 im Logit je Woche).
+- **Berichtigung:** In der Antwort vom 23.12. standen 654, 364 und 302 Fälle und „nach einem Fehler 60 %“. Dort waren die ersten Kontakte neuer Sätze mitgezählt. Richtig ist die Tabelle oben.
+- **Antworten:** Von 60 falschen seit dem 19.12. waren drei richtig (se me ocurrirá algo, era de una familia humilde, Se me perdieron las llaves), dazu „serían las cuatro“ ohne „más o menos“ aufgenommen.
+
+**Speicher** (Browser etwa 5 MB, Warnung ab 3 MB), hochgerechnet mit deinen letzten zehn Tagen: heute 175 KB, nach einem halben Jahr 546, nach einem Jahr 758, nach drei Jahren 1 034 KB. Die neuen Zähler: 6, 29, 39 und 44 KB. Darum kleine Reihen statt Namen je Zahl, `w` nur bei zuletzt falschen Sätzen, und nach 120 Tagen bleiben von den Wörtern nur Wochensummen. Die Nachkommastellen von Stabilität und Schwierigkeit bleiben (etwa 8 KB): Nur mit ihnen geht die Rückrechnung.
+
 ## Mond, Tastatur und Karten auf „Heute“ (Rückmeldung vom 23.12.), erledigt in 26.12.7
 
 - **Mond über Madrid:** Um 21 Uhr steht er übers Jahr an 48 % der Abende über dem Horizont, zu jeder vollen Stunde von 19 bis 23 Uhr fast gleich. Immer zeigen hieße, ihn an gut der Hälfte der Abende dorthin zu setzen, wo er nicht ist (ein abnehmender Halbmond am Abend). Darum Sterne und Milchstraße als zweites Bild. `moonAt` gegen PyEphem an 800 zufälligen Zeitpunkten bis 2036: höchstens 0,32° daneben, beleuchteter Anteil höchstens 0,009.

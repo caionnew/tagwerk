@@ -41,6 +41,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
   - **Nach der Wahrscheinlichkeit, unter den drei schwächsten zu sein (B−):** genau, aber eine neue Zahl, schwer greifbar; braucht Ziehungen bei jedem Öffnen.
   - **Fest fünf (C+):** zwei Zeilen mehr, die Punktzeile zeigt den Rest ohnehin.
 
+- **Themenliste in Fortschritt kürzen (B+, gebaut und auf deine Rückmeldung vom 23.12. vor der Lieferung zurückgenommen).** Themen, die sich nicht vom Schnitt unterscheiden, in einer Zeile zum Aufklappen (Schwedisch 17, Spanisch 21). Deine Entscheidung: alle Themen einzeln, sonst sieht man ihre Veränderungspfeile nicht. Die Liste bleibt lang; gekürzt wird sie nicht mehr.
 - **Heute, „Höchste Fehlerquoten“: weitere Varianten (geprüft am 13.12.; umgesetzt in 24.139.0: die übrigen Themen als eine Zeile mit Punkten auf derselben Skala, die zur Themenliste führt; jedes Thema klar über Schnitt steht oben, auch auf Platz 4 und tiefer; Achse wie in der Themenliste).** Deine Frage: Es steht nur ein Teil da, was sollte dort stehen, und wie kommt man von dort an alle? Heute zeigt, wo Üben sich lohnt, und das Ganze als Zusammenhang; alles Weitere steht einen Tipp entfernt in der Themenliste.
   - **Alle Themen auf Heute aufklappen (B−):** in der Sache gut, aber dieselbe Liste wie im Sprach-Tab ein zweites Mal, mit 15 bis 20 Zeilen fast zwei Bildschirme, und dort fehlten Verlauf, Pfeile und „Wie du Fehler machst“.
   - **Eigene Ansicht „Alle Fehlerquoten“ (C+):** eine zweite Stelle für die Themenliste; die im Sprach-Tab hat schon alles.

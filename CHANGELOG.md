@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.9
+**Statistik nach der Analyse vom 23.12.**
+- **„Behalten“ misst jetzt Behalten.** Die große Zahl, die Säulen und das Urteil zählen nur Sätze, die beim letzten Mal saßen (86 % Schwedisch, 87 % Spanisch, erwartet 89 und 88). „Erstmals frei“ und „Nach einem Fehler“ stehen als eigene Zeilen in der Tabelle, dazu „davon gefestigt“, sobald gefestigte Sätze fällig waren. Vorher mischte die Zahl alles: 73 %, „deutlich unter dem Ziel“.
+- **Auch rückwirkend:** Für die Tage bis zum 23.12. sind die Zahlen aus dem Backup zurückgerechnet und werden einmal nachgetragen.
+- **Freies Übersetzen:** in der Zeile der Anteil richtiger Wörter (95 und 96 %), aufgeklappt die Fehler nach Satzlänge.
+- **Vorschau der Wiederholungen** rechnet mit deiner Trefferquote bei neuen und zuletzt falschen Sätzen statt mit der des Plans; der Rückstand kommt damit höher heraus.
+- Unter „Wiederholungen und neue Sätze“ heißt es „davon falsch“ statt „davon vergessen“.
+- **Nachträglich richtig:** Gilt eine Antwort nach einem Update doch, zählt der Tag sie auch bei „Behalten“ als gewusst.
+- Vier spanische Sätze mit neuen Lösungen, darunter deine drei: „se me ocurrirá algo“ ohne „ya“, „era de una familia humilde“, „Se me perdieron las llaves“.
+- Mitgeschrieben, noch ohne Anzeige: Treffer je Stunde, um den Abend zu prüfen.
+- **Speicher:** heute 175 KB, davon 6 KB durch diese Version; nach drei Jahren mit beiden Sprachen etwa 1 MB, davon 44 KB. Der Browser erlaubt etwa 5 MB.
+
 ## 26.12.8
 **Neue Reihe auf Spanisch: „La lengua que se fue“, B2, sieben Teile.** Dein Ja vom 23.12. zum nächsten Reihen-Paket. Die Form hatte noch keine Reihe; Inhalt hier bewusst nicht beschrieben.
 - Nichts erfunden, jeder Teil mit Quellen. Was nur Legende ist, sagt der Text.

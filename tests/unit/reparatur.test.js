@@ -38,7 +38,7 @@ test('Eine falsche Antwort wird mit Eingabe und Lernstand davor gespeichert, die
   assert.equal(answer(WITWE, 'free', 'Se quedó viuda a los treinta años.').st.h, undefined);
 });
 
-test('Nach dem Update gilt die Antwort: Plan und Zähler am Satz wie bei einer richtigen Antwort, Verlauf unverändert', () => {
+test('Nach dem Update gilt die Antwort: Plan und Zähler am Satz wie bei einer richtigen Antwort, auch beim Behalten; Fehlerprotokoll unverändert', () => {
   reset(FREE);
   without(WITWE, ENV, () => answer(WITWE, 'free', ENV));
   const before = run(`({ st:DB.st['${WITWE.id}'], log:DB.log, tlog:DB.tlog, ff:DB.ff })`);
@@ -46,7 +46,7 @@ test('Nach dem Update gilt die Antwort: Plan und Zähler am Satz wie bei einer r
   assert.equal(before.st.lapses, 1);
   // Zum Vergleich: dieselbe Antwort, mit der Alternative von Anfang an
   reset(FREE);
-  const right = answer(WITWE, 'free', ENV).st;
+  const right = answer(WITWE, 'free', ENV).st, rightLog = run('DB.log');
   // Zurück zum falsch gewerteten Stand, dann das „Update“
   run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; Object.assign(DB, ${JSON.stringify({ st:{ [WITWE.id]:before.st }, log:before.log, tlog:before.tlog, ff:before.ff })}); })()`);
   assert.equal(run('rejudgeStored(true)'), 1);
@@ -58,8 +58,10 @@ test('Nach dem Update gilt die Antwort: Plan und Zähler am Satz wie bei einer r
   assert.equal(st.lapses, 0);
   assert.equal(st.h, undefined, 'kein offener Fehler mehr: Verlauf am Satz entfällt');
   assert.equal(st.h0, undefined);
-  // Verlauf und Statistik bleiben, wie sie waren
-  assert.deepEqual(run('DB.log'), before.log);
+  // Seit 26.12.9 zählt der Tag sie auch beim Behalten als gewusst; Aufgaben, Zeit, Fehlerprotokoll und Etappen bleiben
+  const d = Object.keys(before.log)[0], RET = ['rev', 'revOk', 'revR', 'revF', 'revFOk', 'revFR', 'lg'], part = (L, on) => Object.fromEntries(Object.entries(L[d].es).filter(([k]) => RET.includes(k) === on && k !== 'secs'));
+  assert.deepEqual(part(run('DB.log'), true), part(rightLog, true));
+  assert.deepEqual(part(run('DB.log'), false), part(before.log, false));
   assert.deepEqual(run('DB.tlog'), before.tlog);
   assert.deepEqual(run('DB.ff'), before.ff);
   assert.deepEqual(run('DB.rj'), { es:{ [T.slice(0, 7)]:1 } });

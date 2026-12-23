@@ -688,6 +688,7 @@ if (!handleLaunch()) render(); else if (S.view === 'own') render();
 // Danach (seit 24.134.0) gespeicherte falsche Antworten gegen die Alternativen dieser Version prüfen, einmal je Version
 setTimeout(() => {
   glossForms();
+  applyNachtrag();
   const n = rejudgeStored();
   if (n) { syncRestAll(); save(); note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
 }, 800);

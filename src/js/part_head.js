@@ -704,7 +704,7 @@ function parseBackup(text){
   } catch (e) { return null; }
 }
 // Ein Backup aus einer älteren Version: gespeicherte falsche Antworten gleich gegen die Alternativen dieser Version prüfen
-function applyBackup(d){ adoptDB(d); buildBank(); rejudgeStored(true); syncRestAll(); flushSave(); runsFromDB(); }
+function applyBackup(d){ adoptDB(d); buildBank(); applyNachtrag(); rejudgeStored(true); syncRestAll(); flushSave(); runsFromDB(); }
 // Nach Einspielen oder Rückgängig: Ein offenes Tagwerk kommt aus dem neuen Stand, nicht aus dem Arbeitsspeicher von vorher
 // (sonst ginge „Fortsetzen“ ins alte Tagwerk, und das nächste Speichern schriebe es über das eingespielte).
 // Nach Einspielen oder Rückgängig: offene Runden aus dem neuen Stand und die Sprache des Tages wie beim Start
@@ -764,11 +764,13 @@ function persistRun(){
   save();
 }
 function dayLog(d, lang){ const x = DB.log[d] && DB.log[d][lang]; return typeof x === 'number' ? { n:x } : (x || {}); }
+// Zahlen und kleine Reihen von Zahlen (lg, seit 26.12.9) gleich zusammenzählen
+const logSum = (a, b) => (Array.isArray(b) ? b.map((v, i) => ((a && a[i]) || 0) + v) : (a || 0) + b);
 function logDay(lang, f){
   const d = today();
   DB.log[d] = DB.log[d] || {};
   const x = dayLog(d, lang);
-  Object.keys(f).forEach(k => { x[k] = (x[k] || 0) + f[k]; });
+  Object.keys(f).forEach(k => { x[k] = logSum(x[k], f[k]); });
   DB.log[d][lang] = x;
   pruneLog();
 }
@@ -776,7 +778,7 @@ function logDay(lang, f){
 // Sekunden, neue und gefestigte Sätze, dazu die Übungstage), die Etappen bis dahin stehen vorher in DB.way. So behalten
 // „Dein Weg“, die Gesamtzahlen und „Jahr für Jahr“ nach mehr als einem Jahr ihren Anfang. Seit 24.141.0 auch die Zahlen zum Behalten
 // (Wiederholungen, gewusst, gefestigt, frei übersetzt, erwartet), damit sie nach Jahren noch je Monat vorliegen.
-const ARCH_KEYS = ['n', 'secs', 'fresh', 'mat', 'rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR'];
+const ARCH_KEYS = ['n', 'secs', 'fresh', 'mat', 'rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR', 'lg'];
 function pruneLog(){
   const keys = Object.keys(DB.log).sort();
   if (keys.length <= 400) return;
@@ -791,7 +793,7 @@ function pruneLog(){
       const i = Number(k.slice(8)) - 1, p = (M.p || '').padEnd(31, '0');
       M.p = p.slice(0, i) + (sv && es ? 'b' : sv ? 's' : 'e') + p.slice(i + 1);
     }
-    ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = (a[f] || 0) + x[f]; }); });
+    ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = logSum(a[f], x[f]); }); });
     delete DB.log[k];
   }
 }
@@ -1136,31 +1138,39 @@ function pickFrom(list, max, topicOf, late, opt){
 // Wiederholungen der nächsten Tagwerke (seit 24.109.0), ab from für days Tage: Erwartungswert über PLAN_SIMS Läufe mit festem
 // Startwert, damit die Säulen beim Neuzeichnen stehen bleiben. Jeder Tag wählt wie pickDue (Obergrenze, je Thema ein Viertel,
 // zwei Tage Überfällige auch darüber); was nicht drankommt, wartet (wait). Was drankommt, plant FSRS neu: gewusst mit der
-// Abrufwahrscheinlichkeit des Tages, sonst vergessen (dann meist am nächsten Tag wieder). Dazu jeden Tag die neuen Sätze des
+// Abrufwahrscheinlichkeit des Tages, sonst falsch (dann meist am nächsten Tag wieder). Erstmals frei und nach einem Fehler gilt
+// seit 26.12.9 statt dessen deine Quote der letzten 30 Tage in dieser Lage (planLage): Mit der des Plans (91 statt 60 % beim ersten
+// freien Versuch) rechnete die Vorschau den Rückstand zu klein. Dazu jeden Tag die neuen Sätze des
 // Tagwerks (newToday, nach dem Rückstand des Tages), beim ersten Mal richtig mit 1 − dein Schnitt; sie kommen nach ein bis
 // zwei Tagen wieder. Neue Sätze zählen im Lauf zu keinem Thema: Das Tagwerk nimmt höchstens zwei neue je Thema, die Grenze je Thema liegt bei drei und mehr.
 // Angenommen ist ein Tagwerk an jedem Tag. Der erste Tag hängt von keinem Zufall ab: Er ist genau, was das Tagwerk bringt.
 const PLAN_SIMS = 64, planMemo = {};
+// Anteil richtig je Lage, letzte 30 Tage; unter 20 Antworten null (dann rechnet die Vorschau mit dem Plan)
+const PLAN_LAGE_MIN = 20;
+function planLage(lang){
+  const z = Array.from({ length:30 }, (_, k) => dayLog(addDays(today(), -k), lang).lg).filter(Boolean).reduce((a, b) => logSum(a, b), [0, 0, 0, 0, 0, 0]);
+  return { n:z[0] >= PLAN_LAGE_MIN ? z[1] / z[0] : null, e:z[3] >= PLAN_LAGE_MIN ? z[4] / z[3] : null, k:null };
+}
 function reviewPlan(lang, from, days){
   const sz = size(), max = sz.maxRev, last = addDays(from, days - 1), M = topicModel(lang);
-  const pNew = 1 - (M.mu != null ? M.mu : 0.2);
+  const pNew = 1 - (M.mu != null ? M.mu : 0.2), pL = planLage(lang);
   const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && s.due <= last; });
   const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
   // Gleiche Eingaben, gleiches Ergebnis: Fortschritt zeichnet oft neu, ohne dass sich etwas geändert hat
-  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4)].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0) + (c.c || ''); }).join();
+  const sig = [from, days, max, sz.newPer, unseen, pNew.toFixed(4), pL.n, pL.e].join('|') + '|' + items.map(i => { const c = stOf(i.id); return i.id + c.due + c.last + c.s + c.d + (c.reps || 0) + (c.c || ''); }).join();
   if (planMemo[lang] && planMemo[lang].sig === sig) return planMemo[lang].v.map(x => Object.assign({}, x));
   // Tagesnummern ab from (negativ: vorher); FSRS.step rechnet ohne Kalender
-  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from), reps:c.reps || 0, fa:freeAfter(c) }; });
+  const base = items.map(i => { const c = stOf(i.id); return { k:taskTopic({ id:i.id }), s:c.s, d:c.d, last:c.last ? dayDiff(c.last, from) : null, due:dayDiff(c.due, from), reps:c.reps || 0, fa:freeAfter(c), w:lastWrong(c) }; });
   const rnd = rng32(parseInt(hash(lang + from), 36)), sum = Array.from({ length:days }, () => [0, 0, 0]), topicOf = x => x.k;
   // Wie im Tagwerk: Nach der letzten Lücke kommt die erste freie Übersetzung am nächsten Tag (FREE_AFTER)
-  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last), r0 = x.reps || 0; x.s = y.s; x.d = y.d; x.last = d; x.reps = r0 + (g > 1 ? 1 : 0); const fa = x.fa || FREE_AFTER; x.due = d + (r0 < fa && x.reps >= fa ? 1 : FSRS.interval(y.s)); return x; };
+  const review = (x, g, d) => { const y = FSRS.step(x.s, x.d, g, x.last == null ? 0 : d - x.last), r0 = x.reps || 0; x.s = y.s; x.d = y.d; x.last = d; x.w = g === 1; x.reps = r0 + (g > 1 ? 1 : 0); const fa = x.fa || FREE_AFTER; x.due = d + (r0 < fa && x.reps >= fa ? 1 : FSRS.interval(y.s)); return x; };
   for (let r = 0; r < PLAN_SIMS; r++) {
     const pool = base.map(x => Object.assign({}, x));
     let fresh = unseen;
     for (let d = 0; d < days; d++) {
       const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf, x => d - x.due);
       sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
-      pick.forEach(x => review(x, rnd() < (x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d));
+      pick.forEach(x => { const p = pL[x.w ? 'e' : x.reps === (x.fa || FREE_AFTER) ? 'n' : 'k']; review(x, rnd() < (p != null ? p : x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d); });
       const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn; sum[d][2] += nn;
       for (let j = 0; j < nn; j++) pool.push(review({ k:`neu:${d}:${j}`, s:null, d:null, last:null, reps:0 }, rnd() < pNew ? 3 : 1, d));
     }

@@ -310,14 +310,14 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   // Obergrenze als Linie über alle Säulen (wie der Schnitt bei den Lernminuten), wenn ein Tag sie erreicht
   if (fc.some(f => f.n >= 20)) assert.ok(h.includes(`<span class="mavg" style="top:${(17 + (1 - 20 / full) * 96).toFixed(1)}px" aria-hidden="true"></span>`));
   // Legende nennt, was vorkommt; der Rückstand steht als Zeile darunter
-  assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon vergessen<\/span>/);
+  assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon falsch<\/span>/);
   assert.match(h, /<i class="mavgk"><\/i><span class="kt"><button type="button" class="term" data-a="term" data-k="obergrenze">Obergrenze<\/button> 20 Wiederholungen<\/span><\/span>/);
   assert.match(h, /<p class="legend">Fällig, aber noch nicht dran: heute 11 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
   // Antippen zeigt den Tag als Karte wie bei den Lernminuten, ein zweiter Tipp schließt
   run(`S.fcDay = '${y}'`);
   h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
   assert.match(h, /<div class="dcard" aria-live="polite"><p class="dc-h">Gestern<\/p><p class="dc-s">[^<]+ · geübt<\/p><table class="dt">/);
-  assert.match(h, /<th scope="col">wiederholt<\/th><th scope="col">davon vergessen<\/th><th scope="col">neu<\/th><\/tr><\/thead><tbody><tr><th scope="row">Sätze<\/th><td>18<\/td><td>3<\/td><td>4<\/td>/);
+  assert.match(h, /<th scope="col">wiederholt<\/th><th scope="col">davon falsch<\/th><th scope="col">neu<\/th><\/tr><\/thead><tbody><tr><th scope="row">Sätze<\/th><td>18<\/td><td>3<\/td><td>4<\/td>/);
   assert.match(h, new RegExp(`class="mc sel" data-a="fcpick" data-k="${y}" aria-pressed="true"`));
   run(`S.fcDay = '${ds(-2)}'`);
   assert.match(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), /<p class="dc-h">\S+<\/p><p class="dc-s">\d+\. \S+ · geplant, geschätzt<\/p>.*<th scope="col">wiederholt<\/th><th scope="col">neu<\/th><th scope="col">warten<\/th>/);

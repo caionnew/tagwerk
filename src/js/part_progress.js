@@ -238,7 +238,7 @@ function minutesHtml(){
 // Wiederholungen und neue Sätze je Tag (seit 24.127.0, Gestalt seit 24.128.0 wie die Lernminuten): links die letzten sieben Tage
 // aus dem Tageslog (rev: fällige Sätze beim ersten Versuch, revOk: davon gewusst, fresh: neue), rechts die sieben der Vorschau
 // (reviewPlan: n kommt dran, fresh neu; wait wartet und steht nicht in der Säule, es kommt an diesem Tag ja nicht dran).
-// Gestapelt von unten: wiederholt, davon vergessen (rot), neu (heller). Die Zahl darüber zählt die Sätze des Tages.
+// Gestapelt von unten: wiederholt, davon falsch (rot), neu (heller). Die Zahl darüber zählt die Sätze des Tages.
 // Skala: voll ist ein volles Tagwerk, Obergrenze der Wiederholungen und die neuen Sätze der Länge (bei „Normal“ 20 + 6), höher
 // nur, wenn ein Tag mehr hatte (Extrarunden). Die Obergrenze als Linie über alle Säulen wie der Schnitt bei den Lernminuten,
 // nur wenn ein Tag sie erreicht. Antippen zeigt den Tag als Karte wie bei den Lernminuten; ein zweiter Tipp schließt.
@@ -260,7 +260,7 @@ function fcDayText(f, first){
 function fcDayCard(f, first){
   const title = fcDayName(f.ds, true), long = fmtDayLong(f.ds), how = f.past ? 'geübt' : first ? 'geplant' : 'geplant, geschätzt';
   // Steht der Wochentag schon im Titel, darunter nur das Datum
-  const cols = f.past ? [['wiederholt', f.rev], ['davon vergessen', f.bad], ['neu', f.fresh]] : [['wiederholt', f.n], ['neu', f.fresh], ['warten', f.wait]];
+  const cols = f.past ? [['wiederholt', f.rev], ['davon falsch', f.bad], ['neu', f.fresh]] : [['wiederholt', f.n], ['neu', f.fresh], ['warten', f.wait]];
   const sub = title === long ? how : WDAYS_FULL.includes(title) ? `${fmtDayShort(f.ds)} · ${how}` : `${long} · ${how}`;
   return `<div class="dcard" aria-live="polite"><p class="dc-h">${esc(title)}</p><p class="dc-s">${esc(sub)}</p>${f.past && !f.rev && !f.fresh ? '<p class="dc-n">Nicht geübt.</p>'
     : `<table class="dt"><thead><tr><th scope="col"><span class="sr-only">Sätze</span></th>${cols.map(([l]) => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody><tr><th scope="row">Sätze</th>${cols.map(([, v]) => `<td>${v}</td>`).join('')}</tr></tbody></table>`}</div>`;
@@ -281,7 +281,7 @@ function forecastHtml(fc, past){
   const capHit = cols.some(f => rev(f) >= cap);
   const line = capHit ? `<span class="mavg" style="top:${(17 + (1 - cap / full) * FC_H).toFixed(1)}px" aria-hidden="true"></span>` : '';
   const anyBad = past.some(f => f.bad), anyNew = cols.some(f => f.fresh), last = fc[fc.length - 1];
-  const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon vergessen</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${capHit ? `<span><i class="mavgk"></i><span class="kt">${termBtn('obergrenze', 'Obergrenze')} ${cap} Wiederholungen</span></span>` : ''}</p>`;
+  const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon falsch</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${capHit ? `<span><i class="mavgk"></i><span class="kt">${termBtn('obergrenze', 'Obergrenze')} ${cap} Wiederholungen</span></span>` : ''}</p>`;
   // Rückstand: was fällig ist und nicht drankommt (Obergrenze, je Thema ein Viertel), am ersten geplanten Tag, am Tag mit dem
   // meisten (wenn er dazwischen liegt) und am letzten. Nicht „über der Obergrenze“: Das Viertel je Thema hält auch darunter zurück.
   const when = f => (f.ds === addDays(t, 7) ? 'in einer Woche' : `am ${WDAYS_FULL[dateOf(f.ds).getDay()]}`);
@@ -307,23 +307,50 @@ function forecast(lang){
 // hakt. Übungsform und Erwartung zählt die App seit 24.141.0 (revR, revF in DB.log), für frühere Tage fehlen sie.
 // Summen über Tage. full: Jeder Tag mit Wiederholungen hat die neuen Felder; sonst stehen Übungsform und Erwartung nicht da,
 // statt nur über einen Teil der Tage gerechnet zu werden.
+// Seit 26.12.9 nach Lagen (lageOf in part_check.js): Die große Zahl, die Säulen und das Urteil zählen nur Sätze, die beim letzten Mal
+// saßen (kn). Bis dahin standen „73 %, deutlich unter dem Ziel“ da, während diese Sätze zu 87 % saßen: Die erste freie Übersetzung
+// und der Versuch nach einem Fehler sind schwer, aber kein Vergessen; sie stehen als eigene Zeilen in der Tabelle. Wo die Tage
+// keine Lagen haben (ältere Stände), bleibt die Ansicht wie vorher.
 function retSum(lang, days){
-  const z = { n:0, ok:0, m:0, mOk:0, R:0, f:0, fOk:0, fR:0, mR:0, full:true };
+  const z = { n:0, ok:0, m:0, mOk:0, R:0, f:0, fOk:0, fR:0, mR:0, full:true, lg:[0, 0, 0, 0, 0, 0], lage:true };
   days.forEach(d => {
     const x = dayLog(d, lang); if (!x.rev) return;
     z.n += x.rev; z.ok += x.revOk || 0; z.m += x.revM || 0; z.mOk += x.revMOk || 0;
+    if (x.lg) z.lg = logSum(z.lg, x.lg); else z.lage = false;
     if (x.revR == null) { z.full = false; return; }
     z.R += x.revR; z.f += x.revF || 0; z.fOk += x.revFOk || 0; z.fR += x.revFR || 0; z.mR += x.revMR || 0;
   });
   if (!z.n) z.full = false;
+  if (!z.n || !z.full) z.lage = false;
+  const [a, aOk, aR, e, eOk, eR] = z.lg;
+  z.kn = z.lage ? { n:z.n - a - e, ok:z.ok - aOk - eOk, R:z.R - aR - eR } : { n:z.n, ok:z.ok, R:z.R };
   return z;
+}
+const last30 = () => daysFrom(addDays(today(), -29), 30);
+// Nur Tage mit Lagen: Ein einzelner ohne sie (am Tag des Updates war schon ein Tagwerk offen) zählt nicht mit, statt dass seinetwegen
+// die ganze Zeit wieder gemischt dasteht. Unter zehn gewussten Sätzen null.
+function retLage(lang, days){
+  const has = d => dayLog(d, lang).lg != null, z = retSum(lang, days.filter(has));
+  return z.lage && z.kn.n >= RT_MIN ? { z, from:days.find(has), skip:days.filter(d => d > days.find(has) && dayLog(d, lang).rev && !has(d)) } : null;
+}
+// Letzte 30 Tage nach Lagen, ab dem ersten Tag mit ihnen; sonst wie vor 26.12.9 (ab dem ersten Tag mit der Erwartung)
+function retRecent(lang){
+  const d30 = last30(), a = retLage(lang, d30), older = from => d30.some(d => d < from && dayLog(d, lang).rev);
+  if (a) return { z:a.z, from:older(a.from) ? a.from : null, skip:a.skip };
+  const z = retSum(lang, d30), from = d30.find(d => dayLog(d, lang).revR != null), zs = !z.full && from ? retSum(lang, d30.filter(d => d >= from)) : null;
+  return zs && zs.full && zs.n >= RT_MIN ? { z:zs, from, skip:[] } : { z, from:null, skip:[] };
+}
+// Die Zahl für Kopf und Kachel: { n, ok } der gewussten Lage, ohne Lagen alle Wiederholungen der 30 Tage
+function retHead(lang){
+  const r = retRecent(lang), k = r.z.lage ? r.z.kn : { n:sumLog(lang, 30, 'rev'), ok:sumLog(lang, 30, 'revOk') };
+  return { n:k.n, ok:k.ok, lage:r.z.lage };
 }
 const daysFrom = (from, n) => Array.from({ length:n }, (_, k) => addDays(from, k));
 // Wochen seit der ersten Woche mit Wiederholungen im Protokoll (400 Tage), mindestens acht Plätze; davor blass wie bei den Lernminuten
 function retWeeks(lang){
   const mo = mondayOf(today()), first = Object.keys(DB.log).filter(d => dayLog(d, lang).rev).sort()[0];
   const start = first ? mondayOf(first) : mo, from = start < addDays(mo, -49) ? start : addDays(mo, -49), out = [];
-  for (let w = from; w <= mo; w = addDays(w, 7)) out.push({ mon:w, pre:w < start, z:retSum(lang, daysFrom(w, 7)) });
+  for (let w = from; w <= mo; w = addDays(w, 7)) { const days = daysFrom(w, 7), a = retLage(lang, days); out.push({ mon:w, pre:w < start, z:a ? a.z : retSum(lang, days) }); }
   return out;
 }
 const RT_H = 96, RT_MIN = 10;
@@ -334,7 +361,7 @@ const retWeekName = mon => { const mo = mondayOf(today()); return mon === mo ? '
 function retChart(W, sel){
   const mo = mondayOf(today());
   const cols = W.map(w => {
-    const lab = retWeekLabel(w.mon), z = w.z;
+    const lab = retWeekLabel(w.mon), z = Object.assign({ full:w.z.full }, w.z.kn);
     if (w.pre) return `<span class="mc pre" aria-hidden="true"><span class="mcv"></span><span class="mcb"></span><span class="mcl">${lab}</span></span>`;
     const p = z.n ? z.ok / z.n : 0, few = z.n < RT_MIN, E = z.full ? z.R / 1000 / z.n : null;
     const aria = `${retWeekName(w.mon)}: ${few ? (z.n ? `nur ${plural(z.n, 'Wiederholung', 'Wiederholungen')}` : 'keine Wiederholungen') : `${pct(p)} gewusst, ${z.ok} von ${z.n}${E != null ? `, erwartet ${pct(E)}` : ''}`}`;
@@ -346,8 +373,15 @@ function retChart(W, sel){
   const long = W.length > 8, chart = `<div class="mchart rtchart" role="group" aria-label="Behalten je Woche"${long ? ` style="width:${(W.length / 8.5 * 100).toFixed(2)}%"` : ''}><span class="mavg" style="top:${(17 + 0.1 * RT_H).toFixed(1)}px" aria-hidden="true"></span>${cols}</div>`;
   return long ? `<div class="rtscroll" id="rtscroll">${chart}</div>` : chart;
 }
-// Tabelle: Zeilen nur mit Wiederholungen; Übungsform und „erwartet“ nur, wenn die Tage vollständig sind
+// Tabelle nach Lagen (seit 26.12.9); „davon gefestigt“, sobald gefestigte Sätze fällig waren: ob sie nach drei Wochen wirklich sitzen
+function retLageTable(z, title){
+  const [a, aOk, aR, e, eOk, eR] = z.lg, row = (label, n, ok, R, cls) => (n ? `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${label}</th><td>${n}</td><td>${pct(ok / n)}</td><td>${pct(R / 1000 / n)}</td></tr>` : '');
+  const body = row('Zuletzt gewusst', z.kn.n, z.kn.ok, z.kn.R) + row(`davon ${termBtn('gefestigt', 'gefestigt')}`, z.m, z.mOk, z.mR, 'rt-in') + row('Nach einem Fehler', e, eOk, eR) + row(termBtn('erstmalsfrei', 'Erstmals frei'), a, aOk, aR) + row('Zusammen', z.n, z.ok, z.R, 'rt-sum');
+  return `<div class="rtdet" aria-live="polite"><p class="dc-h">${esc(title)}</p><table class="dt rtt"><thead><tr><th scope="col"><span class="sr-only">Lage</span></th><th scope="col">fällig</th><th scope="col">gewusst</th><th scope="col">${termBtn('erwartet', 'erwartet')}</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+// Ältere Tage ohne Lagen: Zeilen nur mit Wiederholungen; Übungsform und „erwartet“ nur, wenn die Tage vollständig sind
 function retTable(z, title, always){
+  if (z.lage) return retLageTable(z, title);
   const col = z.full, row = (label, n, ok, R, cls) => (n ? `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${label}</th><td>${n}</td><td>${pct(ok / n)}</td>${col ? `<td>${pct(R / 1000 / n)}</td>` : ''}</tr>` : '');
   // Je eine Aufteilung nur, wenn beide Teile Wiederholungen haben; sonst stünde dieselbe Zeile zweimal da
   const form = col && z.f && z.n - z.f, stand = z.m && z.n - z.m;
@@ -366,21 +400,20 @@ function retVerdict(ret, pLow){
   if (pLow > 0.05 && (ret < 0.8 || ret > 0.95)) return 'Ziel 90 %, für ein Urteil noch zu wenige';
   return 'im Plan, Ziel 90 %';
 }
-function retHtml(lang, ret, n, ok, pLow){
-  const W = retWeeks(lang), cur = W.find(w => w.mon === S.rtWeek && w.z.n), t = today();
+function retHtml(lang, ret, n, ok, pLow, lage){
+  const W = retWeeks(lang), cur = W.find(w => w.mon === S.rtWeek && w.z.n);
   // Tabelle: die gewählte Woche, sonst die letzten 30 Tage; fehlen dort an einem Teil der Tage die neuen Felder, ab dem ersten Tag mit ihnen
   let tab;
   if (cur) tab = retTable(cur.z, retWeekName(cur.mon), true);
   else {
-    const d30 = daysFrom(addDays(t, -29), 30), z = retSum(lang, d30), firstR = d30.find(d => dayLog(d, lang).revR != null);
-    const zs = !z.full && firstR ? retSum(lang, d30.filter(d => d >= firstR)) : null;
-    tab = zs && zs.full && zs.n >= RT_MIN ? retTable(zs, `Seit ${fmtDM(firstR)}`) : retTable(z, 'Letzte 30 Tage');
+    const r = retRecent(lang), k = r.skip.length, skip = k ? `, ohne ${k > 2 ? `${k} Tage` : r.skip.map(fmtDM).join(' und ')}` : '';
+    tab = retTable(r.z, (r.from ? `Seit ${fmtDM(r.from)}` : 'Letzte 30 Tage') + skip);
   }
-  const showChart = W.filter(w => !w.pre && w.z.n >= RT_MIN).length >= 2, anyE = W.some(w => !w.pre && w.z.full && w.z.n >= RT_MIN);
+  const showChart = W.filter(w => !w.pre && w.z.kn.n >= RT_MIN).length >= 2, anyE = W.some(w => !w.pre && w.z.full && w.z.kn.n >= RT_MIN);
   const key = showChart ? `<p class="legend keyrow mkey"><span><i class="mavgk"></i>Ziel 90 %</span>${anyE ? `<span><i class="rexpk"></i>${termBtn('erwartet', 'erwartet')}</span>` : ''}</p>` : '';
   const more = pLow <= 0.05 && ret > 0.95 ? '<p class="legend rtmore">Ein längeres Tagwerk würde dich nicht überfordern.</p>' : '';
   const k = restCount(lang), rest = k ? `<p class="legend">${k === 1 ? 'Ein Satz über deinem Stand ruht' : `${k} Sätze über deinem Stand ruhen`} gerade und ${k === 1 ? 'zählt' : 'zählen'} hier nicht mit.</p>` : '';
-  return `<div class="chart rtcard"><p class="pcstat"><b>${pct(ret)}</b> ${retVerdict(ret, pLow)}</p><p class="rtsub">${ok} von ${n} fälligen Sätzen beim ersten Versuch gewusst.</p>${more}${showChart ? retChart(W, cur ? cur.mon : null) + key : ''}${tab}${rest}</div>`;
+  return `<div class="chart rtcard"><p class="pcstat"><b>${pct(ret)}</b> ${retVerdict(ret, pLow)}</p><p class="rtsub">${lage ? `Von ${n} Sätzen, die beim letzten Mal saßen, saßen ${ok} wieder.` : `${ok} von ${n} fälligen Sätzen beim ersten Versuch gewusst.`}</p>${more}${showChart ? retChart(W, cur ? cur.mon : null) + key : ''}${tab}${rest}</div>`;
 }
 // Neue Sätze, die noch kommen (seit 24.160.0, statt der Minuten der letzten 14 Tage, die „Lernzeit“ im Überblick zeigt): alle
 // ungesehenen Sätze, aus denen pickNew wählt, wie bei „Weitere neue Sätze lernen“. Reichweite nach deinem Tempo der letzten
@@ -411,7 +444,7 @@ function viewProgress(){
   // Nächstes Ziel wie in Dein Weg und am Rundenende (wayEvents): über dem höchsten erreichten Stand
   const mature = matureCount(lang), hiM = matureHigh(lang), nm = wayEvents().next.find(n => n.k === 'mature' && n.l === lang), nextM = nm ? nm.v : nextMilestone(hiM), prevM = prevMilestone(hiM);
   const known = Math.round(knownEstimate(lang));
-  const rev30 = sumLog(lang, 30, 'rev'), revOk30 = sumLog(lang, 30, 'revOk');
+  const rh = retHead(lang), rev30 = rh.n, revOk30 = rh.ok;
   const fc = forecast(lang);
   const collected = DB.own[lang].map(o => ({ id:o.id, de:o.de, target:o.target })).concat(DB.tat[lang].filter(o => !o.auto).map(o => ({ id:o.id, de:o.de, target:o.target })));
   const firstDate = tot.first ? dateOf(tot.first) : null;
@@ -425,7 +458,7 @@ function viewProgress(){
     const tw = activeLangs().reduce((a, l) => a + tagwerkCount(l), 0);
     const summary = ['sv', 'es'].map(l => {
       const n = BANK[l].filter(i => stOf(i.id)).length; if (!n) return '';
-      const r30 = sumLog(l, 30, 'rev'), ok30 = sumLog(l, 30, 'revOk');
+      const { n:r30, ok:ok30 } = retHead(l);
       const lastDay = Object.keys(DB.log).filter(k => dayPracticed(k, l)).sort().pop();
       const ago = lastDay ? dayDiff(today(), lastDay) : null;
       // Zuwachs an gefestigten Sätzen (seit 24.160.0) statt „heute geübt“, das der Kalender darüber schon zeigt; ohne Tagesstand von
@@ -464,7 +497,7 @@ function viewProgress(){
       </div>`; })() : ''}
   </section>
   ${progressChart(lang)}
-  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>${retHtml(lang, ret, rev30, revOk30, pLow)}` : ''}
+  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>${retHtml(lang, ret, rev30, revOk30, pLow, rh.lage)}` : ''}
   <h2 class="grp">Wiederholungen und neue Sätze</h2>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
   ${forecastHtml(fc, pastDays(lang, fc[0].ds))}

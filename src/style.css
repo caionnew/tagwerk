@@ -38,7 +38,8 @@
    wurde die Seite dadurch kurz breiter, alles brach neu um, und die Markierung unten maß in der breiten Leiste. clip statt hidden:
    kein Scrollbereich, position:sticky bleibt. */
 html{ scroll-padding-top:env(safe-area-inset-top,0px); overflow-x:clip; }
-body{ margin:0; overflow-x:clip; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:var(--fs-7); line-height:1.5; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+/* --ok-dim: richtig in Übersichten (Leiste, Punkte), zurückgenommen, damit auffällt, was nicht saß */
+body{ --ok-dim:color-mix(in srgb, var(--ok) 55%, var(--line)); margin:0; overflow-x:clip; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:var(--fs-7); line-height:1.5; -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
 body[data-lang="es"]{ --accent:var(--es); --accent-ink:var(--es-ink); --accent-soft:var(--es-soft); --on-accent:var(--es-on); }
 body[data-lang="sv"]{ --accent:var(--sv); --accent-ink:var(--sv-ink); --accent-soft:var(--sv-soft); --on-accent:var(--sv-on); }
 button, select, input, textarea{ font:inherit; color:inherit; }
@@ -155,7 +156,7 @@ label.row{ cursor:pointer; }
 .progress.d1 .seg.re1, .progress.d2 .seg.re1{ margin-left:4px; }
 .seg.s-cur{ background:var(--muted); }
 .seg.s-done{ background:var(--accent); }
-.seg.s-ok{ background:var(--ok); }
+.seg.s-ok{ background:var(--ok-dim); }
 .seg.s-near{ background:var(--warn); }
 .seg.s-bad{ background:var(--bad); }
 .count{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -206,13 +207,13 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .more summary{ cursor:pointer; color:var(--accent-ink); }
 .more p{ margin:6px 0 0; }
 .diff{ font-family:var(--serif); font-size:var(--fs-9); line-height:1.55; margin:0 0 6px; }
-.w-ok{ color:var(--ok); }
-.w-near{ color:var(--warn); text-decoration:underline dotted; text-underline-offset:3px; }
-.w-miss{ color:var(--bad); text-decoration:underline wavy; text-underline-offset:3px; }
-/* Lösungssatz nach einer falschen Antwort (seit 26.12.6): Was richtig gewesen wäre, ist grün wie in der Lücke, der Rest neutral. Vorher
-   stand das Richtige rot und gewellt da und sah aus wie ein Fehler. Rot ist nur noch, was von dir falsch war. */
-.sol .w-ok{ color:inherit; }
-.sol .w-miss{ color:var(--ok); text-decoration:none; font-weight:var(--fw-semibold); background:linear-gradient(var(--ok), var(--ok)) 0 100% / 100% 2px no-repeat; padding-bottom:1px; }
+/* Ergebnis und Stelle (seit 26.12.11): Farbe sagt nur, wie es ausging, und steht an einer Stelle: am Urteil und seiner Karte, bei einer
+   Auswahl auch auf dem, was du angetippt hast. Was anders ist, zeigt im Text die Form: deins grau gestrichen, das Richtige kräftig,
+   bei fehlenden Punkten oder Akzenten nur die Buchstaben. Bis 26.12.10 standen für dieselbe Stelle Rot, Grün und die Farbe der Karte
+   nebeneinander, dazu die Sprachfarbe, im Spanischen fast dieselbe wie „fast richtig“. */
+.w-miss, .w-fix, .gapfix, .dw, .gapdone.ok, .gapdone.fix, .genus-fill{ color:var(--ink); font-weight:var(--fw-bold); }
+.w-near b, .gapdone.near b{ font-weight:var(--fw-bold); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--muted); }
+.w-extra, .gapdone.bad, .errx .w-bad{ color:var(--muted); font-weight:var(--fw-regular); text-decoration:line-through; text-decoration-thickness:1.5px; }
 /* Vergleich der Stellen: deins gestrichen, darunter das Richtige, daneben was es heißt oder welche Form es ist */
 .cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; column-gap:14px; align-items:baseline; margin:12px 0 0; }
 .cmp dt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
@@ -222,8 +223,8 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .pchk{ display:flex; flex-wrap:wrap; gap:2px 16px; margin:12px 0 0; font-size:var(--fs-5); }
 .pchk span::before{ font-weight:var(--fw-bold); margin-right:6px; }
 .pc-ok{ color:var(--muted); }
-.pc-ok::before{ content:'✓'; color:var(--ok); }
-.pc-miss::before{ content:'✕'; color:var(--bad); }
+.pc-ok::before{ content:'✓'; }
+.pc-miss::before{ content:'✕'; }
 /* Weg zur Regel am Fuß der Karte, über ihre ganze Breite */
 .fbrule{ display:flex; align-items:center; gap:10px; width:calc(100% + 32px); min-height:50px; margin:16px -16px -16px; padding:12px 16px; text-align:left; background:none; border:0; border-top:1px solid var(--line); border-radius:0 0 var(--r-l) var(--r-l); color:var(--ink); font-size:var(--fs-5); transition:background-color var(--dur-1) var(--ease); }
 .fbrule:active{ background:var(--bg); }
@@ -235,9 +236,9 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .speak.native{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
 .ltlist{ list-style:none; padding:0; margin:12px 0 0; }
 .ltlist li{ padding:8px 0; border-top:1px solid var(--line); font-size:var(--fs-5); }
-.ltlist mark{ background:var(--bad-soft); color:inherit; border-radius:var(--r-mark); padding:0 3px; font-family:var(--serif); font-size:var(--fs-7); }
+.ltlist mark{ background:none; color:var(--muted); text-decoration:line-through; text-decoration-thickness:1.5px; padding:0; font-family:var(--serif); font-size:var(--fs-7); }
 .reps{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
-.rep{ font-family:var(--serif); font-size:var(--fs-6); padding:4px 10px; border-radius:var(--r-xs); border:1px solid var(--line); background:var(--ok-soft); color:var(--ok); }
+.rep{ font-family:var(--serif); font-size:var(--fs-6); padding:4px 10px; border-radius:var(--r-xs); border:1px solid var(--line); background:var(--surface); color:var(--ink); font-weight:var(--fw-semibold); }
 .lt-ok{ color:var(--ok); font-weight:var(--fw-semibold); margin:12px 0 0; }
 
 /* Sammeln */
@@ -303,7 +304,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .k-new{ background:color-mix(in srgb, var(--accent) 55%, var(--bg)); }
 .mc.f0::before{ content:''; position:absolute; left:-2.5px; top:0; bottom:4px; border-left:1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
 .lbl-s{ font-family:var(--sans); font-size:var(--fs-4); color:var(--muted); }
-.w-extra{ color:var(--bad); text-decoration:line-through; text-decoration-thickness:2px; }
 
 .cal rect{ cursor:pointer; }
 .cal .fr{ stroke:var(--muted); stroke-width:1.2; stroke-dasharray:2 2; }
@@ -371,10 +371,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .stat b{ display:block; font-size:var(--fs-12); font-weight:var(--fw-bold); letter-spacing:-0.01em; margin-bottom:2px; }
 #app .cloze input.gapin:focus{ outline:none; background:var(--accent-soft); }
 #app .cloze input.gapin[readonly]{ min-width:0;  background:transparent; border-style:solid; }
-#app .cloze input.gapin.ok{ color:var(--ok); border-color:var(--ok); }
-#app .cloze input.gapin.near{ color:var(--warn); border-color:var(--warn); }
-#app .cloze input.gapin.bad{ color:var(--bad); border-color:var(--bad); text-decoration:line-through; }
-.gapfix{ color:var(--ok); font-weight:var(--fw-semibold); }
 .sol [data-a="lookup"], .cloze [data-a="lookup"]{ cursor:pointer; border-radius:var(--r-mark); }
 .sol [data-a="lookup"]:active, .cloze [data-a="lookup"]:active{ background:var(--accent-soft); }
 .recap{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-m); padding:11px 14px; font-size:var(--fs-5); margin:0 0 14px; }
@@ -456,14 +452,13 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .popfoot .ghost{ min-height:44px; padding:0 16px; }
 .popfoot .primary{ flex:1; width:auto; min-height:44px; padding:0 16px; }
 .poplinks{ display:flex; gap:16px; white-space:nowrap; }
-.w-moved{ color:var(--bad); text-decoration:underline wavy; text-decoration-thickness:1.5px; text-underline-offset:4px; }
 
 /* Wortkästchen */
 .tile{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
 .tile.ghost{ background:transparent; color:transparent; border:1px dashed var(--line); box-shadow:none; }
-.tiles-ans .tile.ok{ background:color-mix(in srgb, var(--ok) 18%, var(--surface)); color:var(--ink); }
-.tiles-ans .tile.moved{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); color:var(--bad); }
-.tiles-ans .tile.extra{ background:transparent; border:1px dashed var(--bad); color:var(--bad); text-decoration:line-through; }
+.ex.done .tiles-ans .tile{ background:var(--surface); border-color:var(--line); }
+.ex.done .tiles-ans .tile.moved{ background:none; border:1.5px dashed var(--muted); box-shadow:none; }
+.ex.done .tiles-ans .tile.extra{ background:none; border:1px dashed var(--line); box-shadow:none; color:var(--muted); text-decoration:line-through; }
 .tile, .tile.ghost, .tile[disabled]{ font-weight:var(--fw-regular); }
 
 /* Übungstage: gefüllt = Tagwerk, kräftiger = mehr, Ring = nur etwas geübt */
@@ -566,14 +561,15 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
    die Unterstreichung der Lösung von links nach rechts. Der Strich selbst bleibt text-decoration: gezeichnet hinge seine Höhe an der Schrift. */
 @media (prefers-reduced-motion: no-preference){
   .ink .w-extra, .ink .gapdone.bad{ animation:inkSoak var(--dur-2) var(--ease) both; }
-  .ink .gapdone.ok, .ink .gapdone.fix, .ink .gapdone.near, .ink .sol .w-miss{ animation:inkLine var(--dur-2) var(--ease) var(--dur-1) both; }
+  .ink .w-miss, .ink .w-fix, .ink .gapdone.fix{ animation:rkFix var(--dur-2) var(--ease) var(--dur-1) both; }
+  .ink .cloze{ animation:inkDry .3s var(--ease); }
   /* Rundenende: Die Aufgaben eines Themas kommen nacheinander, dann färbt sich das Falsche wie beim Prüfen */
   .tdet.enter .rk{ animation:rkIn var(--dur-2) var(--ease) both; animation-delay:calc(var(--i) * 45ms); }
   .tdet.enter .rk-s .w-extra{ animation:inkSoak .3s var(--ease) both; animation-delay:calc(var(--i) * 45ms + .16s); }
   .tdet.enter .rk-s .w-fix{ animation:rkFix .3s var(--ease) both; animation-delay:calc(var(--i) * 45ms + .3s); }
 }
 @keyframes inkSoak{ from{ color:var(--ink); text-decoration-color:transparent; } }
-@keyframes inkLine{ from{ background-size:0 2px; } }
+@keyframes inkDry{ from{ color:var(--accent-ink); } }
 @keyframes rkIn{ from{ opacity:0; transform:translateY(6px); } }
 @keyframes rkFix{ from{ opacity:0; } }
 #fb.enter{ animation:fbIn var(--dur-2) var(--ease); }
@@ -753,7 +749,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .msents .txt{ flex:1; display:flex; flex-direction:column; gap:2px; }
 .msents .rt{ font-family:var(--serif); font-size:var(--fs-6); }
 .msents .rd{ font-size:var(--fs-3); color:var(--muted); }
-.ms-tag{ font-size:var(--fs-3); color:var(--ok); font-weight:var(--fw-semibold); }
+.ms-tag{ font-size:var(--fs-3); color:var(--muted); font-weight:var(--fw-semibold); }
 .mr-more{ font-size:var(--fs-4); margin:2px 0 0; }
 .mr-links{ display:flex; flex-wrap:wrap; gap:6px 20px; margin:10px 0 2px; font-size:var(--fs-4); }
 .mr-h{ font-size:var(--fs-7); font-weight:var(--fw-bold); margin:2px 0 4px; line-height:1.3; }
@@ -771,15 +767,15 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .sw-w{ font:inherit; color:var(--accent-ink); background:none; border:0; padding:1px 4px; margin:0 -2px; border-radius:var(--r-xs); border-bottom:1.5px dotted color-mix(in srgb, var(--accent) 45%, transparent); transition:background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
 .sw-w:not([disabled]):active{ background:var(--accent-soft); }
 .sw-w[disabled]{ color:var(--ink); border-bottom-color:transparent; cursor:default; }
-.sw-w.hit{ background:color-mix(in srgb, var(--ok) 22%, transparent); color:var(--ok); }
-.sw-w.was{ outline:1.5px dashed var(--bad); outline-offset:1px; color:var(--bad); }
-.sw-w.alarm{ background:color-mix(in srgb, var(--bad) 16%, transparent); color:var(--bad); }
+.sw-w.hit{ background:color-mix(in srgb, var(--ok) 22%, transparent); }
+.sw-w.was{ outline:1.5px dashed var(--muted); outline-offset:1px; }
+.sw-w.alarm{ background:color-mix(in srgb, var(--bad) 20%, transparent); }
 .sw-w.found{ background:var(--accent-soft); color:var(--accent-ink); text-decoration:line-through; text-decoration-thickness:1.5px; }
+.ex.done .sw-w.found{ background:none; color:var(--muted); }
 .fixlbl{ display:block; margin:14px 0 6px; font-size:var(--fs-5); color:var(--muted); }
 .fixlbl span{ color:var(--ink); }
 .expl.spotline{ margin-top:0; }
 .expl.orig{ font-size:var(--fs-5); color:var(--muted); } .expl.orig .lbl-o{ color:var(--ink); font-weight:var(--fw-semibold); }
-.sol .w-fix, .rk-s .w-fix, .cmp .w-fix{ color:var(--ok); font-weight:var(--fw-semibold); }
 /* Genus */
 .genus{ text-align:center; margin:18px 0 6px; }
 .genus-w{ font-family:var(--serif); font-size:var(--fs-13); line-height:1.1; margin:0; color:var(--ink); }
@@ -833,14 +829,15 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tlsheet{ list-style:none; margin:0 0 6px; padding:0; }
 .tlsheet li{ padding:6px 0 10px; border-bottom:1px solid var(--line); }
 .tlsheet li:last-child{ border-bottom:0; }
-.genus-fill{ color:var(--ok); }
-.genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); color:var(--ok); }
-.genus-o.wrong{ background:color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color:var(--bad); color:var(--bad); }
+.genus-o.right{ background:color-mix(in srgb, var(--ok) 22%, var(--surface)); border-color:var(--ok); }
+.genus-o.wrong{ background:color-mix(in srgb, var(--bad) 20%, var(--surface)); border-color:var(--bad); }
+/* Daneben getippt: Die Farbe liegt auf deinem Tipp, das Richtige ist kräftig mit festem Rand */
+.genus-opts:has(.wrong) .genus-o.right, .tq-o:has(.wrong) .tq-b.right{ background:var(--surface); border-color:var(--ink); font-weight:var(--fw-bold); }
 /* Das Wort in einem deiner Sätze (seit 24.142.0): abgesetzt unter der Rückmeldung, die Form im Satz fett */
 .genus-ex{ margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); }
 .genus-ex .solrow{ margin-top:6px; }
 .gx-t{ flex:1; margin:0; font-family:var(--serif); font-size:var(--fs-8); line-height:1.4; }
-.gx-t b{ color:var(--accent-ink); }
+.gx-t b{ font-weight:var(--fw-bold); }
 .gx-de{ margin:4px 0 0; font-size:var(--fs-4); color:var(--muted); }
 .genus-ex .solrow .speak{ margin-top:calc((var(--fs-8) * 1.4 - 40px) / 2); }
 /* Uhrzeiten & Zahlen */
@@ -899,8 +896,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .exl .wordrow, .exl .exs{ font-family:var(--serif); font-size:var(--fs-7); }
 .exg{ font-size:var(--fs-4); color:var(--muted); }
 .errx{ margin:0; font-family:var(--serif); font-size:var(--fs-7); color:var(--muted); }
-.errx .w-bad{ color:var(--bad); text-decoration:line-through; }
-.okx{ margin:2px 0 0; font-family:var(--serif); font-size:var(--fs-7); color:var(--ok); }
+.okx{ margin:2px 0 0; font-family:var(--serif); font-size:var(--fs-7); color:var(--ink); font-weight:var(--fw-semibold); }
 .find-more{ display:inline-block; margin-top:8px; font-size:var(--fs-4); }
 .ffrow .rt .wordrow{ font-family:var(--serif); color:var(--accent-ink); }
 .feast .rd{ margin-top:2px; }
@@ -1102,7 +1098,7 @@ button.mrow:active{ background:var(--accent-soft); }
 .whints{ list-style:none; margin:0; padding:0; }
 .whints li{ display:flex; flex-direction:column; gap:2px; padding:8px 0; border-top:1px solid var(--line); }
 .whints li:first-child{ border-top:0; }
-.wh-at{ font-family:var(--serif); font-size:var(--fs-6); color:var(--bad); }
+.wh-at{ font-family:var(--serif); font-size:var(--fs-6); color:var(--ink); font-weight:var(--fw-semibold); }
 .wh-m{ font-size:var(--fs-4); }
 .whints .link{ align-self:flex-start; font-size:var(--fs-4); }
 .warch{ margin:14px 0 90px; }
@@ -1143,7 +1139,7 @@ button.mrow:active{ background:var(--accent-soft); }
 .rstrip{ display:flex; gap:4px; margin:16px 0 2px; }
 .rstrip + .mile{ margin-top:22px; }
 .rs{ flex:1 1 0; min-width:3px; height:10px; border-radius:var(--r-mark); background:var(--line); }
-.rs-ok{ background:var(--ok); }
+.rs-ok{ background:var(--ok-dim); }
 .rs-near{ background:var(--warn); }
 .rs-bad{ background:var(--bad); }
 .rstrip.anim .rs{ animation:rsIn .32s var(--ease-spring) both; animation-delay:calc(var(--i) * 40ms); transform-origin:bottom; }
@@ -1367,12 +1363,8 @@ section.ex #fb:empty{ display:none; }
 .np-t{ font-size:var(--fs-3); color:var(--muted); }
 
 /* Lücke nach dem Prüfen */
-.gapdone{ font-weight:var(--fw-semibold); text-decoration-thickness:2px; text-underline-offset:5px; }
-/* Unterstrich als Hintergrund: Die Wörter darin sind einzeln antippbar, ein Unterstrich je Wort hätte Nähte zwischen den Wörtern */
-.gapdone.ok, .gapdone.fix, .gapdone.near{ background:linear-gradient(var(--ok), var(--ok)) 0 100% / 100% 2px no-repeat; padding-bottom:2px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
-.gapdone.ok, .gapdone.fix{ color:var(--ok); }
-.gapdone.near{ color:var(--ink); background-image:linear-gradient(var(--warn), var(--warn)); }
-.gapdone.bad{ color:var(--bad); text-decoration-line:line-through; text-decoration-color:var(--bad); font-weight:var(--fw-medium); }
+.ex.done .cloze{ color:var(--ink); }
+.ex.done .kicker .hintw:not(.norm){ background:color-mix(in srgb, var(--line) 60%, transparent); color:var(--muted); }
 
 /* Kopf von „Heute“ (seit 24.171.0 eine Zeile): Gruß links, Sprache und Zahnrad rechts. Bis 24.170 zwei Zeilen mit Datum und
    Woche darunter und darüber eine eigene Zeile für Sprache und Zahnrad. */
@@ -1433,7 +1425,7 @@ section.ex #fb:empty{ display:none; }
 .t-more .link{ padding:8px 0; }
 .tdots{ flex:none; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; max-width:45%; align-items:center; }
 .tdots i{ width:9px; height:9px; border-radius:50%; background:var(--line); }
-.tdots .d-ok{ background:var(--ok); }
+.tdots .d-ok{ background:var(--ok-dim); }
 .tdots .d-near{ background:var(--warn); }
 .tdots .d-bad{ background:var(--bad); }
 .tdots b{ font-size:var(--fs-2); color:var(--muted); font-weight:var(--fw-semibold); }
@@ -1461,8 +1453,8 @@ section.ex #fb:empty{ display:none; }
 .shs{ font-family:var(--serif); font-size:var(--fs-12); line-height:1.9; margin:0 0 6px; overflow-wrap:break-word; }
 .shs .w{ border-radius:var(--r-xs); transition:background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .shs .w.kar{ background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft); }
-.shs .w.p-ok{ color:var(--ok); }
-.shs .w.p-miss{ color:var(--bad); text-decoration:underline wavy; text-decoration-thickness:1px; text-underline-offset:6px; }
+.shs .w.p-ok{ color:var(--accent-ink); }
+.shs .w.p-miss{ color:var(--muted); text-decoration:underline wavy; text-decoration-thickness:1px; text-underline-offset:6px; }
 /* Hilfen kosten keine Breite (seit 24.162.1): Mit und ohne bricht der Satz gleich um. Fett machte die betonte Silbe breiter, der
    Bogen war breiter als ein Leerzeichen; 49 von 1516 Sätzen bekamen so eine Zeile mehr. Die Kontur macht dicker, ohne zu verschieben. */
 .ph-st{ color:var(--accent-ink); -webkit-text-stroke:.035em currentColor; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
@@ -1589,11 +1581,11 @@ button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4
 .rk-b > .speak + .rk-q{ margin-top:0; }
 /* Zeichen wie im Urteil (.verdict), kleiner, auf der Mitte der ersten Zeile */
 .rk-m{ flex:none; width:16px; height:16px; margin-top:2px; background:currentColor; -webkit-mask:var(--vi) center/contain no-repeat; mask:var(--vi) center/contain no-repeat; }
+.rk.ok .rk-m{ color:var(--ok-dim); }
 .rk-q{ font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
-.rk-miss{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--bad); }
+.rk-miss{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
 .rk-s{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
 .rk.ok .rk-s{ font-size:var(--fs-6); }
-.rk-s .w-near{ text-decoration-thickness:2px; }
 /* Knopf oben rechts, der Text fließt darunter weiter */
 .rk .speak{ float:right; margin:-9px -11px 0 4px; border:0; background:none; }
 .rk-why{ font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
@@ -1601,9 +1593,7 @@ button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4
 .rk .cmp dt{ font-size:var(--fs-5); }
 .rk-b > .rk-x{ display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; font-size:var(--fs-3); }
 .rk-r{ color:var(--muted); }
-.rk-2{ font-weight:var(--fw-semibold); }
-.rk-2.ok{ color:var(--ok); }
-.rk-2.bad{ color:var(--bad); }
+.rk-2{ font-weight:var(--fw-semibold); color:var(--muted); }
 .rk-links{ display:flex; flex-wrap:wrap; gap:4px 18px; margin:6px 0 0; font-size:var(--fs-4); }
 .rk-links .link{ padding:6px 0; }
 .rkbox{ padding:2px 16px; }
@@ -1705,11 +1695,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .dp{ flex:var(--n) 1 0; min-width:4px; max-width:calc(var(--n) * 30px); height:32px; padding:0; border:0; background:none; display:flex; align-items:center; }
 .dp::before{ content:''; flex:1; height:8px; border-radius:var(--r-mark); background:var(--line); transition:background-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease); }
 .dp.t::before{ background:color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.dp.ok::before{ background:var(--ok); }
-.dp.near::before{ background:var(--warn); }
-.dp.bad::before{ background:var(--bad); }
 .dp.cur::before{ background:var(--accent-soft); box-shadow:inset 0 0 0 1.5px var(--accent); height:14px; }
-.dp.open::before{ background:none; box-shadow:inset 0 0 0 1.5px var(--faint); }
+.dp.miss::before, .dp.open::before{ background:none; box-shadow:inset 0 0 0 1.5px var(--faint); }
 .dp.on::before{ background:var(--accent); transform:scaleY(1.9); }
 .dsub{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 10px; margin:0; font-size:var(--fs-4); line-height:1.4; overflow-wrap:anywhere; color:var(--muted); font-variant-numeric:tabular-nums; }
 .dgap{ display:inline-block; width:56px; height:1em; border-bottom:2px solid var(--faint); vertical-align:-.12em; }
@@ -1717,8 +1704,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .dsub .link{ flex:none; margin:-4px 0; }
 .dsent{ margin:0; font-family:var(--serif); font-size:var(--fs-9); line-height:1.6; overflow-wrap:anywhere; }
 .dsent [data-a="lookup"]{ cursor:pointer; border-radius:var(--r-mark); transition:background-color var(--dur-1) var(--ease); }
-.dsent .w-fix{ color:var(--ok); font-weight:var(--fw-semibold); }
-.dsent .w-heard{ box-shadow:inset 0 -2px 0 var(--warn); }
 .dsent .kar{ background:var(--accent-soft); box-shadow:0 0 0 3px var(--accent-soft); }
 /* Stellen: Knopf, die Wörter mit Nachbarn und Lautzeichen, dein Wort, Erklärung */
 .dspots{ list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line); }
@@ -1728,7 +1713,7 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .dspot p{ margin:0; }
 .dspot .ds-t{ font-family:var(--serif); font-size:var(--fs-9); line-height:1.6; padding-top:4px; }
 .dn{ color:var(--muted); }
-.dw{ color:var(--ok); font-weight:var(--fw-semibold); }
+.dw .ph-st{ color:inherit; }
 .dl{ font-family:var(--sans); font-size:var(--fs-4); font-weight:var(--fw-regular); color:var(--muted); }
 .dspot .ds-m{ display:flex; flex-wrap:wrap; gap:0 16px; font-family:var(--serif); font-size:var(--fs-7); line-height:1.5; }
 .dspot .ds-w{ font-size:var(--fs-5); line-height:1.45; margin-top:4px; }
@@ -1742,11 +1727,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .hb-n b{ font-size:var(--fs-12); font-weight:var(--fw-bold); color:var(--ink); font-variant-numeric:tabular-nums; margin-right:2px; }
 .hb{ display:grid; gap:5px; }
 .hb .dp{ height:8px; max-width:calc(var(--n) * 22px); }
-.hb .dp.ok::before{ background:color-mix(in srgb, var(--ok) 55%, var(--line)); }
-.hb-k{ display:flex; flex-wrap:wrap; gap:0 14px; }
-.hb-k i{ display:inline-block; width:18px; height:8px; margin-right:6px; border-radius:var(--r-mark); }
-.hbk-near{ background:var(--warn); }
-.hbk-bad{ background:var(--bad); }
 .hb-l{ margin:12px 0 0; font-size:var(--fs-5); }
 .ear{ list-style:none; margin:0; padding:0; display:grid; gap:12px; }
 .ear li{ display:grid; grid-template-columns:1fr auto; gap:4px 10px; font-size:var(--fs-5); line-height:1.4; }

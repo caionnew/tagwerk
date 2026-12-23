@@ -1201,6 +1201,13 @@ function spreadTopics(tasks){
 // je Thema still (sie misst am ersten Kontakt), und ein Rückstand aus zu schweren Sätzen hielte sich selbst fest.
 const NEW_PER_WAIT = 2;
 const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NEW_PER_WAIT)) : 0);
+// Übungsform, die dem Diktat Platz macht: die mit den meisten richtigen unter den letzten Antworten (im Dezember die Uhrzeiten, 92 %).
+// Jeden fünften Tag die zweitbeste, damit auch die beste wiederkommt. Unter zehn Antworten zählt sie als halb gekonnt.
+function formOut(fx, day){
+  const rate = f => { const a = (DB.gen[f] && DB.gen[f].recent) || []; return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
+  const rank = fx.slice().sort((a, b) => rate(b) - rate(a));
+  return rank[day % 5 === 0 && rank.length > 1 ? 1 : 0];
+}
 function dailyPlan(lang){
   const sz = size();
   const due = pickDue(lang, sz.maxRev);
@@ -1219,9 +1226,14 @@ function dailyPlan(lang){
   const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
   for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
-  // Sätze (Wiederholungen und neue) und Grammatik-Aufgaben in einer Reihe, nach Thema gemischt
+  // Ein Satz als Diktat statt der Übungsform, die am besten sitzt (seit 26.12.11, dictInPlan); alt: was „Ohne Ton“ daraus macht
+  if (nForm && dictDaily(lang)) {
+    const out = formOut(fx, day), k = drills.findIndex((d, i) => i >= drills.length - nForm && d.gen === out), at = k >= 0 ? k : drills.length - 1;
+    drills[at] = { type:'dict', alt:drills[at] };
+  }
+  // Sätze (Wiederholungen und neue) und Übungen in einer Reihe, nach Thema gemischt
   const queue = spreadTopics(base.concat(drills));
-  const genLabels = [...new Set(drills.slice().sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))];
+  const genLabels = [...new Set(drills.filter(x => x.gen).sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))].concat(drills.some(x => x.type === 'dict') ? 'Diktat' : []);
   return { queue, due:due.length, fresh:fresh.length, gen:g, genN:drills.length, genLabels };
 }
 // Zeitschätzung aus dem eigenen Tempo. DB.pace[sprache][übungsart]: Sekunden der letzten 20 ersten Versuche (ohne Pausen
@@ -1258,7 +1270,7 @@ const minutes = (queue, lang) => { const f = paceFn(lang || S.lang); return Math
 function startRun(kind, opts){
   const lang = S.lang;
   let queue = [], empty = 'Dafür gibt es gerade nichts zu üben.';
-  if (kind === 'daily') queue = dailyPlan(lang).queue;
+  if (kind === 'daily') { queue = dailyPlan(lang).queue; dictFill(lang, queue); }
   else if (kind === 'quick') {
     // Seit 24.160.0 gemischt wie das Tagwerk: höchstens zwei Sätze je Thema. Nach dem Tagwerk sind die fälligen Sätze genau die
     // wartenden, und die liegen meist in wenigen Themen (über dem Viertel je Thema, pickFrom). Bis dahin kamen die sechs am längsten
@@ -1346,9 +1358,10 @@ function makeFresh(g, focus){
   return d;
 }
 function prepCur(){
-  const r = S.run; const ex = r.queue[r.idx];
+  const r = S.run; let ex = r.queue[r.idx];
   r.shownAt = Date.now();
   if (!ex) { r.cur = null; return; }
+  if (r.quiet && ex.type === 'dict') ex = r.queue[r.idx] = dictQuiet(ex);
   if (ex.type === 'gen' && !ex.data) ex.data = makeFresh(ex.gen, ex.focus);
   // Nach „Ohne Ton“ für den Rest der Runde keine Hörvarianten, auch nicht bei der Wiederholung einer falschen Aufgabe
   if (r.quiet && ex.type === 'gen') timeQuiet(ex.data);

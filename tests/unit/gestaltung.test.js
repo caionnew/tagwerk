@@ -82,3 +82,11 @@ test('Je Selektor eine Regel auf oberster Ebene (außer nach Zweck gebündelten)
 test('Keine festen Abstände in den Vorlagen: Abstände über Klassen (m0, mt-8, legend below …)', () => {
   assert.deepEqual(js.match(/style="margin[^"]*"/g) || [], []);
 });
+
+// 26.12.11: Farbe sagt nur, wie es ausging. Im Text zeigt die Form, was anders ist (gestrichen, kräftig). Vorher standen Rot, Grün und
+// Gelb für dieselbe Stelle nebeneinander: Urteil, Karte, dein Wort, das richtige
+test('Ergebnisfarben stehen nicht in Sätzen: gestrichen und kräftig statt rot und grün', () => {
+  const bad = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => /var\(--(ok|bad|warn)(-soft|-dim)?\)/.test(m[2])).map(m => m[1].trim())
+    .filter(x => /\.(w-(ok|near|miss|fix|extra)|gapdone|gapfix|tile\.|dw|dn|dsent|dp|hb|rk-(s|2|miss)|errx|okx|genus-fill|pc-(ok|miss)|ltlist|rep|cmp|sol|ms-tag)\b/.test(x));
+  assert.deepEqual(bad, []);
+});

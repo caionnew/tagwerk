@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.11
+**Richtig und falsch in Ruhe, und ein Diktatsatz im Tagwerk.** Dein Wunsch vom 24.12.
+- **Eine Farbe statt fünf:** Farbe sagt nur noch, wie es ausging, und steht am Urteil und seiner Karte. Im Satz zeigt die Form, was anders ist: dein Wort grau gestrichen, das richtige kräftig. Vorher standen für dieselbe Stelle rote Karte, roter Strich und grünes Wort nebeneinander, dazu die Sprachfarbe, im Spanischen fast dieselbe wie „fast richtig“.
+- **Fast richtig zeigt den Buchstaben:** Fehlen nur Punkte oder Akzente, sind genau diese Buchstaben hervorgehoben.
+- **Auswahl** (Genus, Fehler finden, Fragen zu Lesetexten): Farbe nur auf dem, was du angetippt hast; das Richtige bekommt einen festen Rand.
+- **Übersichten** (Leiste, Punkte, Rundenende): Grün zurückgenommen, damit auffällt, was nicht saß.
+- **Hördiktat:** In der Klangspur ist gefüllt, was beim ersten Hören ankam, der Rest leer. Dein Wort steht nur noch einmal da, an der Stelle selbst.
+- **Diktat im Tagwerk:** ein Satz je Tagwerk, statt der Übungsform, die am besten sitzt (gerade „Uhrzeiten & Zahlen“ mit 92 % richtig; jeden fünften Tag weicht die zweitbeste). Die Zahl der Aufgaben bleibt gleich. „Ohne Ton“ macht daraus die Übung, die sonst dran wäre. Es spielt nur von selbst, wenn „Lösung vorlesen“ an ist.
+- Genommen wird kein Satz, der heute oder in den nächsten drei Tagen wiederkommt. Sonst frischte das Hören ihn auf, und „Behalten“ sähe besser aus, als es ist.
+- Die Stufe des Diktats zählt jetzt über Runden und Tagwerke hinweg, alle 40 Wörter.
+- Auf „Heute“ heißt es „6 Übungen“ statt „6 Grammatik“.
+
 ## 26.12.10
 **Das Hördiktat, neu gebaut.** Bis jetzt: hören, aufschreiben, Lösung. Dazwischen fehlte der Teil, der das Ohr schult.
 - **Noch einmal hinhören:** Was du richtig gehört hast, bleibt stehen. Jede verhörte Stelle wird zur Lücke, und genau diese Stelle spielt noch einmal, mit den Wörtern links und rechts; langsam oder der ganze Satz auf Tipp. Bei mehr als drei Stellen kommt gleich die Lösung.

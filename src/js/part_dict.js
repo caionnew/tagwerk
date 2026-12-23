@@ -186,7 +186,9 @@ function earLog(lang){ const E = DB.ear = DB.ear && typeof DB.ear === 'object' ?
 function noteEar(lang, text, al){
   const W = dictWords(text), w = earLog(lang).w;
   W.forEach((_, i) => { const g = earGroup(lang, W, i), v = w[g] = w[g] || [0, 0]; v[0]++; if (!al.st[i]) v[1]++; });
+  noteHeard(lang, W.length, al.heard);
 }
+function noteHeard(lang, n, k){ const L = earLog(lang), p = L.p = L.p || [0, 0]; p[0] += n; p[1] += k; }
 const earRows = lang => EAR[lang].map(([g, label]) => { const v = ((DB.ear && DB.ear[lang] && DB.ear[lang].w) || {})[g] || [0, 0]; return { g, label, n:v[0], k:v[1] }; }).filter(x => x.n);
 // Anteil je Gruppe als Balken (volle Bahn: alle überhört), das Schwerste zuerst. Ab 60 Wörtern; Gruppen unter zehn sagen noch nichts
 function earHtml(lang){
@@ -202,29 +204,50 @@ const dictLevel = lang => { const l = DB.ear && DB.ear[lang] && DB.ear[lang].l; 
 const dictSpan = l => (l === 5 ? 'ab 10 Wörtern' : `${DICT_LV[l][0]} bis ${DICT_LV[l][1]} Wörter`);
 const DICT_SLOW = 0.65;
 const dictCan = i => canSpeak() || !!(i.tat && i.tat.audio && !i.tat.audio.blocked);
-// Zehn geübte Sätze der Stufe, zuletzt gehörte nicht; die Hälfte davon enthält besonders viel von dem, was du überhörst
-function dictPick(lang, n = 10){
+// Zehn geübte Sätze der Stufe, zuletzt gehörte nicht; die Hälfte davon enthält besonders viel von dem, was du überhörst.
+// not: diese Sätze nicht (dictFill)
+function dictPick(lang, n = 10, not = () => false){
   const mem = DB.used.recentPick = DB.used.recentPick || {}, slot = 'dict_' + lang, recent = new Set(mem[slot] || []), len = new Map();
-  const all = BANK[lang].filter(i => stOf(i.id) && dictCan(i)); all.forEach(i => len.set(i.id, dictWords(i.target).length));
+  const all = BANK[lang].filter(i => stOf(i.id) && dictCan(i) && !not(i)); all.forEach(i => len.set(i.id, dictWords(i.target).length));
   let [lo, hi] = DICT_LV[dictLevel(lang)], pool = [];
   const inBand = () => all.filter(i => len.get(i.id) >= lo && len.get(i.id) <= hi && !recent.has(i.id));
   for (pool = inBand(); pool.length < n + 4 && (lo > 3 || hi < 20); pool = inBand()) { lo = Math.max(3, lo - 1); hi++; }
   if (pool.length < n) pool = pool.concat(shuffle(all.filter(i => !pool.includes(i))).sort((a, b) => recent.has(a.id) - recent.has(b.id)).slice(0, n - pool.length));
   const rate = Object.fromEntries(EAR[lang].map(([g]) => { const v = earLog(lang).w[g] || [0, 0]; return [g, (v[1] + 0.5) / (v[0] + 10)]; }));
   const hard = i => { const W = dictWords(i.target); return W.reduce((a, _, k) => a + rate[earGroup(lang, W, k)], 0) / W.length; };
-  const some = shuffle(pool), first = some.slice(0, n * 2).sort((a, b) => hard(b) - hard(a)).slice(0, Math.ceil(n / 2));
+  const some = shuffle(pool), first = some.slice(0, Math.max(6, n * 2)).sort((a, b) => hard(b) - hard(a)).slice(0, Math.ceil(n / 2));
   const out = first.concat(some.filter(i => !first.includes(i)).slice(0, n - first.length));
   mem[slot] = [...recent, ...out.map(i => i.id)].slice(-30);
   // Von kurz nach lang, nicht streng
   return out.map(i => [i, len.get(i.id) + Math.random() * 3]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 }
-// Nach der Runde (finishRun): ab sechs Sätzen
+// Stufe nach einer Runde oder einem Tagwerk (finishRun), sobald seit dem letzten Mal 40 Wörter zusammen sind (p: [Wörter, davon
+// gehört]): eine Runde auf einmal, im Tagwerk mit einem Satz am Tag etwa jede Woche
+const DICT_STEP = 40;
 function dictAfter(r){
-  const X = (r.res || []).filter(x => x.tr), n = X.reduce((a, x) => a + x.tr.length, 0), k = X.reduce((a, x) => a + heardAt1(x.tr), 0), l = dictLevel(r.lang);
-  if (X.length < 6) return;
-  const to = Math.max(1, Math.min(5, l + (k / n >= 0.95 ? 1 : k / n < 0.8 ? -1 : 0)));
-  earLog(r.lang).l = to; if (to !== l) r.dl = [l, to];
+  const L = DB.ear && DB.ear[r.lang], p = L && L.p; if (!p || p[0] < DICT_STEP || !(r.res || []).some(x => x.ty === 'dict')) return;
+  const l = dictLevel(r.lang), q = p[1] / p[0], to = Math.max(1, Math.min(5, l + (q >= 0.95 ? 1 : q < 0.8 ? -1 : 0)));
+  L.l = to; L.p = [0, 0]; if (to !== l) r.dl = [l, to];
 }
+/* ----- Ein Satz im Tagwerk (seit 26.12.11) ----- */
+// Nur mit einer Stimme für die Sprache und genug geübten Sätzen. dailyPlan setzt den Platz, der Satz wird erst beim Start gewählt: Die
+// Tageskarte rechnet den Plan bei jedem Zeichnen neu.
+const dictDaily = lang => canSpeak() && !!voiceFor(lang) && BANK[lang].filter(i => stOf(i.id)).length >= 20;
+// Kein Satz, der heute oder in den nächsten drei Tagen wiederkommt: Das Hören frischte ihn auf, und „Behalten“ sähe besser aus, als es ist
+function dictFill(lang, queue){
+  const here = new Set(queue.map(ex => ex.id).filter(Boolean)), soon = addDays(today(), 3);
+  queue.forEach((ex, i) => {
+    if (ex.type !== 'dict' || ex.id) return;
+    const it = dictPick(lang, 1, x => here.has(x.id) || stOf(x.id).due <= soon)[0];
+    if (it) ex.id = it.id; else queue[i] = ex.alt;
+  });
+}
+// „Ohne Ton“: die Übung, die sonst an dieser Stelle stünde; ein zweiter Versuch wird zur Lücke
+function dictQuiet(ex){
+  if (ex.alt) return ex.alt;
+  const it = itemById(ex.id); return { type:it.kind === 'order' ? 'tiles' : 'cloze', id:ex.id, requeue:true };
+}
+const dictSelf = r => r.kind === 'dict' || (!!DB.settings.autoplay && !r.quiet);
 
 /* ----- Ablauf ----- */
 // Erster Versuch: vergleichen, dann fertig oder zur ersten Lücke. In der Lücke: festhalten, weiter zur nächsten. true: Aufgabe fertig
@@ -243,7 +266,7 @@ function dictStep(r, ex, c){
   if (dk.k >= 0) buzz(dk.sp[dk.k].ok ? 'ok' : 'bad');
   if (++dk.k < dk.sp.length) {
     c.input = ''; c.intro = false; S.focus = true; kbHold(); render();
-    setTimeout(() => { if (S.run === r && r.cur === c && c.state === 'answer') dictPlay(); }, 350);
+    setTimeout(() => { if (S.run === r && r.cur === c && c.state === 'answer' && dictSelf(r)) dictPlay(); }, 350);
     return false;
   }
   return dictEnd(ex, c);
@@ -257,8 +280,12 @@ function dictEnd(ex, c){
   dk.k = dk.sp.length;
   return true;
 }
-// „Weiß ich nicht“ mit angefangenem Satz: was schon dasteht, wird trotzdem verglichen
-function dictPart(ex, c, lang){ if (ex.type === 'dict' && !c.dk && dictNorm(c.input, lang)) c.al = dictAlign(itemById(ex.id).target, c.input, lang); }
+// „Weiß ich nicht“ mit angefangenem Satz: was schon dasteht, wird trotzdem verglichen. Für die Stufe zählt, was fehlt, als überhört
+function dictPart(r, ex, c){
+  if (ex.type !== 'dict' || c.dk) return;
+  const t = itemById(ex.id).target; if (dictNorm(c.input, r.lang)) c.al = dictAlign(t, c.input, r.lang);
+  if (!ex.requeue) noteHeard(r.lang, dictWords(t).length, c.al ? c.al.heard : 0);
+}
 // „Auflösen“ in der Lücke: Rest bleibt offen
 function dictGive(r, ex, c){ c.dk.sp.forEach(x => { if (x.ok == null) x.ok = 0; }); dictEnd(ex, c); finishAnswer(r, ex, c); }
 // Falsch: am Ende der Runde noch einmal, als Lücken, wenn es wenige waren, sonst der ganze Satz
@@ -311,9 +338,10 @@ function dictPaint(k, on){
 // Klangspur: ein Balken je Wort, so breit wie seine Silben. Vor dem Prüfen füllt sie sich mit der Zahl deiner Wörter, danach zeigt sie,
 // was du beim ersten Mal gehört hast; Antippen spielt ab dort
 const sylOf = (lang, w) => (/\d/.test(w) ? Math.ceil(w.replace(/\D/g, '').length * 1.5) : Math.max(1, lang === 'es' ? esNuclei(w.toLowerCase()).length : (w.toLowerCase().match(/[aeiouyåäöé]/g) || []).length));
-// Je Wort ein Zeichen: 2 gehört, 1 gehört und anders geschrieben, 3 beim zweiten Hören, 0 nicht. Die Spur zeigt nur das Hören
+// Je Wort ein Zeichen: 2 gehört, 1 gehört und anders geschrieben, 3 beim zweiten Hören, 0 nicht. Die Spur sagt nur eins: gefüllt ist,
+// was beim ersten Hören ankam (seit 26.12.11; vorher grün, gelb und rot neben dem Urteil)
 const dictTr = c => { const st = c.al.st.slice(); if (c.dk) c.dk.sp.forEach(x => { if (x.ok) for (let i = x.a; i <= x.b; i++) st[i] = 3; }); return st.join(''); };
-const dictMarks = tr => [...tr].map(c => (c === '3' ? 'near' : c === '0' ? 'bad' : 'ok'));
+const dictMarks = tr => [...tr].map(c => (c === '3' || c === '0' ? 'miss' : 't'));
 const heardAt1 = tr => [...(tr || '')].filter(c => c === '1' || c === '2').length;
 function dictTrack(lang, W, cls, tap){
   return `<div class="dtrack">${W.map((w, i) => { const n = sylOf(lang, w.core), at = `class="dp${cls[i] ? ' ' + cls[i] : ''}" style="--n:${n}"`; return tap ? `<button type="button" ${at} data-a="dfrom" data-k="${i}" aria-label="Ab Wort ${i + 1} hören"></button>` : `<i ${at}></i>`; }).join('')}</div>`;
@@ -335,21 +363,22 @@ function dictGapHtml(W, dk, c, lang){
     if (!x) { out.push(esc(w.raw)); return; }
     if (i > x.a) return;
     const pre = esc(w.pre), post = esc(W[x.b].post), txt = esc(dictText(W, x.a, x.b));
-    out.push(pre + (k < dk.k ? `<span class="gapdone ${x.ok ? 'near' : 'fix'}">${txt}</span>` : k > dk.k ? '<span class="dgap" aria-label="offen"></span>'
+    out.push(pre + (k < dk.k ? `<span class="gapdone fix">${txt}</span>` : k > dk.k ? '<span class="dgap" aria-label="offen"></span>'
       : `<input type="text" id="answer" class="gapin" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`) + post);
   });
   return `<p class="cloze dline" lang="${lang}">${out.join(' ')}</p>`;
 }
-// Nach der Lösung: dein erster Versuch und der richtige Satz in einer Zeile, jedes Wort zum Nachschlagen und beim Abspielen markiert
+// Nach der Lösung: der Satz, kräftig, was nicht ankam; jedes Wort zum Nachschlagen und beim Abspielen markiert. Was du geschrieben
+// hast, steht an der Stelle darunter (dictSpots), nur ohne Liste schon hier
 function dictDoneHtml(W, ex, c, lang){
   const word = (i, cls) => `${esc(W[i].pre)}<span class="${cls}" data-a="lookup" data-w="${esc(W[i].core)}" data-k="${i}">${esc(W[i].core)}</span>${esc(W[i].post)}`;
   const al = c.al, dk = c.dk, out = [];
-  if (!al) { const miss = dk ? dk.sp : []; return `<p class="dsent" lang="${lang}">${W.map((_, i) => { const x = miss.find(z => i >= z.a && i <= z.b); return word(i, x ? (x.ok ? 'w-heard' : 'w-fix') : ''); }).join(' ')}</p>`; }
+  if (!al) { const miss = dk ? dk.sp : []; return `<p class="dsent" lang="${lang}">${W.map((_, i) => { const x = miss.find(z => i >= z.a && i <= z.b); return word(i, x ? 'w-fix' : ''); }).join(' ')}</p>`; }
   // Zu wenig gehört für eine Zeile: dein Satz gestrichen darüber
-  const apart = al.heard < al.n / 2 || al.sp.length > 4;
+  const apart = al.heard < al.n / 2 || al.sp.length > 4, listed = dictListed(al.sp);
   for (let i = 0; i < W.length; i++) {
     const x = al.sp.concat(al.near).find(z => z.a === i), e = al.extra.find(z => z.at === i);
-    if (!apart) { if (e) out.push(`<s class="w-extra">${esc(e.m)}</s>`); if (x && x.m) out.push(`<s class="w-extra">${esc(x.m)}</s>`); }
+    if (!apart) { if (e) out.push(`<s class="w-extra">${esc(e.m)}</s>`); if (x && x.m && !listed) out.push(`<s class="w-extra">${esc(x.m)}</s>`); }
     out.push(word(i, al.st[i] === 2 ? '' : 'w-fix'));
   }
   const tail = al.extra.find(z => z.at >= W.length); if (tail && !apart) out.push(`<s class="w-extra">${esc(tail.m)}</s>`);
@@ -359,10 +388,10 @@ function dictBody(ex, c, lang){
   const item = itemById(ex.id), W = dictWords(item.target), done = c.state === 'done', dk = c.dk, gap = dk && !done, sp = gap ? dk.sp[dk.k] : null;
   const kicker = !gap ? 'Hör zu und schreib den Satz auf' : dk.re ? 'Hör zu und ergänze die Lücke' : 'Hör noch einmal genau hin';
   const n = dictTyped(c.input), inSp = (x, i) => i >= x.a && i <= x.b;
-  const cls = done ? (c.al ? dictMarks(dictTr(c)) : dk ? W.map((_, i) => { const x = dk.sp.find(z => inSp(z, i)); return x ? (x.ok ? 'ok' : 'bad') : ''; }) : [])
-    : gap ? W.map((_, i) => { const k = dk.sp.findIndex(z => inSp(z, i)); return k < 0 ? 't' : k === dk.k ? 'cur' : k < dk.k ? (dk.sp[k].ok ? 'near' : 'bad') : 'open'; }) : W.map((_, i) => (i < n ? 't' : ''));
+  const cls = done ? (c.al ? dictMarks(dictTr(c)) : dk ? W.map((_, i) => { const x = dk.sp.find(z => inSp(z, i)); return x ? 'miss' : 't'; }) : [])
+    : gap ? W.map((_, i) => { const k = dk.sp.findIndex(z => inSp(z, i)); return k < 0 ? 't' : k === dk.k ? 'cur' : k < dk.k && dk.sp[k].ok ? 't' : k < dk.k ? 'miss' : 'open'; }) : W.map((_, i) => (i < n ? 't' : ''));
   // Nach der Lösung unter der Spur, wie viele Wörter beim ersten Mal ankamen; so bleibt der Abspieler auch gleich hoch
-  const under = done ? (c.al ? (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].heard(c.al.heard, W.length)}</span>` : `${c.al.heard} von ${plural(W.length, 'Wort', 'Wörtern')} gehört`) : '&nbsp;') : gap ? (sp.m ? `${ui('Du hattest', lang, c)} <span lang="${lang}">${esc(uiQ(sp.m, lang, c))}</span>` : tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].missing(sp.b - sp.a + 1)}</span>` : sp.b > sp.a ? `${sp.b - sp.a + 1} Wörter fehlen` : 'Ein Wort fehlt') : `<span class="dcount">${dictCount(n, W.length, lang, c)}</span>`, whole = gap ? `<button type="button" class="link" data-a="dall">${ui('Ganzer Satz', lang, c)}</button>` : '';
+  const under = done ? (c.al ? (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].heard(c.al.heard, W.length)}</span>` : `${c.al.heard} von ${plural(W.length, 'Wort', 'Wörtern')} gehört`) : '&nbsp;') : gap ? (sp.m ? `${ui('Du hattest', lang, c)} <span lang="${lang}">${esc(uiQ(sp.m, lang, c))}</span>` : tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].missing(sp.b - sp.a + 1)}</span>` : sp.b > sp.a ? `${sp.b - sp.a + 1} Wörter fehlen` : 'Ein Wort fehlt') : `<span class="dcount">${dictCount(n, W.length, lang, c)}</span>`, whole = gap ? `<button type="button" class="link" data-a="dall">${ui('Ganzer Satz', lang, c)}</button>` : !done && S.run.kind === 'daily' ? `<button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button>` : '';
   const nat = item.tat && item.tat.audio && !item.tat.audio.blocked ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : '';
   const field = done ? dictDoneHtml(W, ex, c, lang) : gap ? dictGapHtml(W, dk, c, lang)
     : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`;
@@ -388,8 +417,9 @@ function dictSpotHtml(lang, id, W, x, kind){
   return `<li class="dspot">${canSpeak() ? `<button type="button" class="speak" data-a="dspot" data-id="${esc(id)}" data-k="${lo}" data-z="${hi}" aria-label="Stelle hören">${ICON}</button>` : ''}<div><p class="ds-t" lang="${lang}">${words}${mine && !lab ? ` ${mine}` : ''}</p>${lab ? `<p class="ds-m"><span>${mine} ${de(0)}</span> <span><span class="dw" lang="${lang}">${esc(w)}</span> ${de(1)}</span></p>` : ''}${why ? `<p class="ds-w">${ruleHtml(why, lang)}</p>` : ''}</div></li>`;
 }
 // Stellen eines Satzes, höchstens drei, Verhörtes vor nur anders Geschriebenem; ab vier Stellen sagt der Satz mehr als eine Liste
+const dictListed = sp => sp.length <= 3 && sp.every(x => x.b - x.a < 3);
 function dictSpots(lang, id, sp, near){
-  const item = itemById(id); if (!item || sp.length > 3 || sp.some(x => x.b - x.a > 2)) return '';
+  const item = itemById(id); if (!item || !dictListed(sp)) return '';
   const W = dictWords(item.target), all = sp.map(x => [x, 'sp']).concat(near.map(x => [x, 'near'])).slice(0, 3).sort((a, b) => a[0].a - b[0].a);
   return all.length ? `<ul class="dspots">${all.map(([x, k]) => dictSpotHtml(lang, id, W, x, k)).join('')}</ul>` : '';
 }
@@ -405,9 +435,11 @@ function dictFeedback(r, ex, c, vrow){
 function dictRoundHtml(r){
   const lang = r.lang, X = (r.res || []).filter(x => x.ty === 'dict' && itemById(x.id));
   if (!X.length) return '';
-  const n = X.reduce((a, x) => a + (x.tr || '').length, 0), k = X.reduce((a, x) => a + heardAt1(x.tr), 0), all = X.map(x => x.tr || '').join('');
+  const n = X.reduce((a, x) => a + (x.tr || '').length, 0), k = X.reduce((a, x) => a + heardAt1(x.tr), 0);
   const rows = X.map((x, i) => { const W = dictWords(itemById(x.id).target); return `<div class="hb-r" style="--i:${i}">${dictTrack(lang, W, x.tr ? dictMarks(x.tr) : W.map(() => 'open'), false)}</div>`; }).join('');
   const lv = r.dl ? `<p class="hb-l">${r.dl[1] > r.dl[0] ? 'Eine Stufe höher' : 'Eine Stufe tiefer'}: jetzt ${dictSpan(r.dl[1])} je Satz.</p>` : '';
+  // Im Tagwerk nur, was es zu sagen gibt: der Satz, wenn etwas fehlte, und eine neue Stufe
+  const daily = r.kind === 'daily';
   const head = n ? `<p class="hb-n"><b>${k}</b> von ${n} Wörtern beim ersten Hören</p>` : '';
   const off = X.filter(x => !x.good || x.near), ear = earHtml(lang);
   const list = off.sort((a, b) => (a.good ? 1 : 0) - (b.good ? 1 : 0)).map((x, i) => {
@@ -415,7 +447,8 @@ function dictRoundHtml(r){
     const W = dictWords(item.target), miss = new Set((x.tr ? [...x.tr] : W.map(() => '0')).map((c, j) => (c === '2' ? -1 : j)));
     return `<li class="rk ${kind}" style="--i:${Math.min(i, 8)}"><span class="rk-m ${kind === 'near' ? 'v-mid' : 'v-bad'}" role="img" aria-label="${kind === 'near' ? 'Fast richtig' : 'Falsch'}"></span><div class="rk-b">${speakItemBtn(item)}<span class="rk-q">${esc(item.de)}</span><span class="rk-s" lang="${lang}">${W.map((w, j) => (miss.has(j) && x.tr ? `${esc(w.pre)}<b class="w-fix">${esc(w.core)}</b>${esc(w.post)}` : esc(w.raw))).join(' ')}</span>${x.gu ? '<span class="rk-miss">Weiß ich nicht</span>' : ''}${again ? `<span class="rk-x">${again}</span>` : ''}${dictSpots(lang, x.id, x.sp || [], x.nr || [])}</div></li>`;
   }).join('');
-  return `<h2 class="grp">Hörbild der Runde</h2><section class="chart hbild">${head}<div class="hb${r.stamped ? '' : ' enter'}" role="img" aria-label="Je Satz eine Zeile, je Wort ein Balken: ${k} von ${n} beim ersten Hören gehört">${rows}</div>${/[03]/.test(all) ? `<p class="legend hb-k">${/3/.test(all) ? '<span><i class="hbk-near"></i>beim zweiten Hören</span>' : ''}${/0/.test(all) ? '<span><i class="hbk-bad"></i>nicht gehört</span>' : ''}</p>` : ''}${lv}</section>
+  if (daily) return !list && !lv ? '' : `<h2 class="grp">Diktat</h2>${list ? `<div class="rows rkbox"><ul class="rks">${list}</ul></div>` : ''}${lv}`;
+  return `<h2 class="grp">Hörbild der Runde</h2><section class="chart hbild">${head}<div class="hb${r.stamped ? '' : ' enter'}" role="img" aria-label="Je Satz eine Zeile, je Wort ein Balken: ${k} von ${n} beim ersten Hören gehört">${rows}</div>${lv}</section>
     ${list ? `<h2 class="grp">Noch einmal hören</h2><div class="rows rkbox"><ul class="rks">${list}</ul></div>` : ''}
     ${ear ? `<h2 class="grp">Was du überhörst</h2><section class="chart">${ear}<p class="legend">Wörter beim ersten Hören, alle Runden zusammen</p></section>` : ''}`;
 }

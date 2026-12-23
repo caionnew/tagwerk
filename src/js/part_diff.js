@@ -290,7 +290,7 @@ function fixInfo(lang, ex, c){
   const words0 = d ? [d.full, ...(d.answers || []), ...(d.words || [])].join(' ') : itemText(item);
   return { spots, rows, why:noteMark(lang, why, `${words0} ${named ? c.input : ''}`), topic, own:topic === own, hit:!!found || !!byName || !outside };
 }
-// Dein Satz und die richtige Fassung in einer Zeile: Falsches gestrichen, das Richtige grün dahinter. Bleibt vom Satz weniger als die
+// Dein Satz und die richtige Fassung in einer Zeile: Falsches gestrichen, das Richtige kräftig dahinter. Bleibt vom Satz weniger als die
 // Hälfte stehen, liest sich das nicht mehr: dann untereinander.
 function mergedHtml(typed, want, lang){
   const I = diffWords(typed), B = diffWords(want), e = altEdits(B.map(diffKey), I.map(diffKey));
@@ -298,7 +298,7 @@ function mergedHtml(typed, want, lang){
   if (kept < B.length / 2 || e.length > 4) return `<s class="w-extra">${esc(typed)}</s><br>${linkWords(want, lang)}`;
   const word = (w, cls) => `<span${cls ? ` class="${cls}"` : ''} data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>`, out = [];
   let a = 0, b = 0;
-  const upto = (n) => { while (a < n) { out.push(word(B[a], altKey(B[a]) === altKey(I[b]) ? '' : 'w-near')); a++; b++; } };
+  const upto = (n) => { while (a < n) { out.push(altKey(B[a]) === altKey(I[b]) ? word(B[a], '') : nearHtml(B[a], I[b])); a++; b++; } };
   e.forEach(r => {
     upto(r.a0);
     if (r.b1 > r.b0) out.push(`<s class="w-extra">${esc(I.slice(r.b0, r.b1).join(' '))}</s>`);

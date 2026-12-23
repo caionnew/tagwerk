@@ -193,6 +193,8 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Abgleich zwischen Geräten (D).** Bräuchte Server und Konto. Das Backup leistet das von Hand.
 - **Prüfungsvorbereitung (Swedex, DELE) (D).** Andere Ziele, andere Inhalte.
 - **Aus dem Umbau des Hördiktats (23.12.):** Satz mit mehreren Lücken auf einmal (C: der Fokus springt, und es spielt nie genau die Stelle, an der man schreibt); dein falsches Wort in der Lücke vorausgefüllt (C: man verbessert Buchstaben, statt neu zu hören); die Zahl der Buchstaben je Lücke zeigen (D: verrät das Wort); Wellenbild des Satzes (C: die Stimme gibt keins her, ein erfundenes wäre falsch); höchstens dreimal abspielen (D: übt Merken, nicht Hören); Verhörtes in den Lernstand des Satzes rechnen (D: Der Abstand misst, ob du ihn sagen kannst).
+- **Farben bei richtig und falsch (24.12.):** nur blasser, sonst wie bisher (C: weiter drei Farben für eine Stelle); das richtige Wort grün, das falsche grau (B−: in der roten Karte steht dann doch wieder Grün); das richtige Wort in der Farbe des Urteils (D: das Richtige wäre rot); auch die Karte ohne Farbe (C: Das Ergebnis muss man auf einen Blick sehen).
+- **Diktat zusätzlich statt anstelle einer Übung (C, 24.12.):** Das Tagwerk würde jeden Tag eine halbe Minute länger.
 - **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
 - **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
 - **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.

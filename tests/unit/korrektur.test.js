@@ -324,7 +324,7 @@ test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
   assert.doesNotMatch(text(c.fb), /Bis heute/, 'die Regel zum richtigen Teil steht nicht da');
   assert.doesNotMatch(c.fb, /class="w-near"/);
   assert.equal(run(`diffHtml('Sedan jag flyttade hit har jag', 'Sedan jag bor här har jag', 'sv').html.match(/w-near/g)`), null);
-  assert.match(run(`diffHtml('Jag är här', 'Jag ar har', 'sv').html`), /w-near[^>]*>är<.*w-near[^>]*>här</);
+  assert.match(run(`diffHtml('Jag är här', 'Jag ar har', 'sv').html`), /w-near[^>]*><b>ä<\/b>r<.*w-near[^>]*>h<b>ä<\/b>r</);
   // Zwei Stellen: beide beim Namen
   const spots = (lang, a, b) => run(`diffRows('${lang}', diffSpots('${lang}', ${JSON.stringify(a)}, ${JSON.stringify(b)}))`);
   // Dasselbe Wort an anderer Stelle: kurz als Reihenfolge, weit weg als „andere Stelle“

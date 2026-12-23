@@ -167,7 +167,7 @@ function viewHome(){
     // Felder zu „Noch … Aufgaben“ passen
     od.queue.forEach((ex, i) => {
       if (i < od.idx) { if (!ex.requeue) { const m = marks[i]; got[got[m] != null ? m : 'done']++; } return; }
-      rest[ex.type === 'gen' ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
+      rest[ex.type === 'gen' || ex.type === 'dict' ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
     });
     const n = got.ok + got.near + got.bad + got.done;
     const bar = tagBar([[got.ok, 's-ok'], [got.near, 's-near'], [got.bad, 's-bad'], [got.done, 's-done'], [rest.due, 't-due t-open'], [rest.fresh, 't-new t-open'], [rest.gen, 't-gen t-open']], `${n} erledigt, noch ${left} offen`);
@@ -175,7 +175,7 @@ function viewHome(){
   } else if (doneToday) {
     // Die andere Sprache erst hier, als Angebot: vorher wählt die App die Sprache des Tages nach Bedarf, und oben lässt sie sich wechseln
     const other = activeLangs().find(l => l !== lang), op = other && !doneIn(today(), other) ? dailyPlan(other) : null;
-    const otherRow = op && op.queue.length ? `<button type="button" class="row" data-a="otherdaily" data-l="${other}"><span class="txt"><span class="rt">${LANG[other].deName}-Tagwerk zusätzlich</span><span class="rd">Etwa ${minutes(op.queue, other)} Minuten${[op.due ? plural(op.due, 'Wiederholung', 'Wiederholungen') : '', op.fresh ? plural(op.fresh, 'neuer Satz', 'neue Sätze') : '', op.genN ? plural(op.genN, 'Grammatik-Aufgabe', 'Grammatik-Aufgaben') : ''].filter(Boolean).map((x, i) => (i ? ', ' : ': ') + x).join('')}.</span></span></button>` : '';
+    const otherRow = op && op.queue.length ? `<button type="button" class="row" data-a="otherdaily" data-l="${other}"><span class="txt"><span class="rt">${LANG[other].deName}-Tagwerk zusätzlich</span><span class="rd">Etwa ${minutes(op.queue, other)} Minuten${[op.due ? plural(op.due, 'Wiederholung', 'Wiederholungen') : '', op.fresh ? plural(op.fresh, 'neuer Satz', 'neue Sätze') : '', op.genN ? plural(op.genN, 'Übung', 'Übungen') : ''].filter(Boolean).map((x, i) => (i ? ', ' : ': ') + x).join('')}.</span></span></button>` : '';
     card = `${top('Heute')}<p class="num">Tagwerk erledigt</p>${todayHtml(lang)}${tagResHtml(lang)}${postHomeHtml(lang)}`;
     // Die Angebote unter der Karte (seit 24.171.0): Die Karte zeigt, was erledigt ist, die Liste, was noch geht
     more = `<h2 class="grp">Wenn du noch Zeit hast</h2>
@@ -190,9 +190,9 @@ function viewHome(){
     const p = dailyPlan(lang), lab = p.genLabels;
     // Drei Zahlen in den Farben der Leiste darunter: Sie sind ihre Legende. „Wiederholungen“ ist das längste Wort und bekommt die
     // breitere Spalte, sonst stößt es auf 360 px an „neuer Satz“
-    const kp = [[p.due, p.due === 1 ? 'Wiederholung' : 'Wiederholungen', 't-due'], [p.fresh, p.fresh === 1 ? 'neuer Satz' : 'neue Sätze', 't-new'], [p.genN, 'Grammatik', 't-gen']].filter(x => x[0]);
+    const kp = [[p.due, p.due === 1 ? 'Wiederholung' : 'Wiederholungen', 't-due'], [p.fresh, p.fresh === 1 ? 'neuer Satz' : 'neue Sätze', 't-new'], [p.genN, p.genN === 1 ? 'Übung' : 'Übungen', 't-gen']].filter(x => x[0]);
     const genWhat = lab.length ? ` (${lab.length > 2 ? `${lab.slice(0, 2).join(', ')} und ${lab.length - 2} weitere` : lab.join(' und ')})` : '';
-    const aria = `${plural(p.queue.length, 'Aufgabe', 'Aufgaben')}: ${[p.due && plural(p.due, 'Wiederholung', 'Wiederholungen'), p.fresh && plural(p.fresh, 'neuer Satz', 'neue Sätze'), p.genN && plural(p.genN, 'Grammatik-Aufgabe', 'Grammatik-Aufgaben') + genWhat].filter(Boolean).join(', ')}`;
+    const aria = `${plural(p.queue.length, 'Aufgabe', 'Aufgaben')}: ${[p.due && plural(p.due, 'Wiederholung', 'Wiederholungen'), p.fresh && plural(p.fresh, 'neuer Satz', 'neue Sätze'), p.genN && plural(p.genN, 'Übung', 'Übungen') + genWhat].filter(Boolean).join(', ')}`;
     card = `${top(`${doneOther ? 'Zusätzlich' : 'Tagwerk'} · etwa ${minutes(p.queue, lang)} Min.`)}${doneOther ? `<p class="hint mt-4">Dein Tagwerk für heute ist mit ${LANG[doneOther].deName} erledigt. Dieses ist freiwillig.</p>` : ''}
       ${kp.length ? `<div class="kpis today-kpis plan-kpis" style="grid-template-columns:${kp.map(x => (x[2] === 't-due' ? '1.25fr' : '1fr')).join(' ')}">${kp.map(([v, l, c]) => `<div><b class="${c}">${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
       ${tagBar([[p.due, 't-due'], [p.fresh, 't-new'], [p.genN, 't-gen']], aria)}
@@ -446,7 +446,7 @@ function viewSettings(){
   return backBar('Einstellungen', S.settingsFrom || 'home') + noticeHtml() + `
   <h2 class="grp">Länge des Tagwerks</h2>
   <div class="seg3" role="radiogroup">${Object.entries(SIZES).map(([k, v]) => `<button type="button" role="radio" aria-checked="${DB.settings.size === k}" data-a="size" data-s="${k}">${v.label}<span>bis ${v.newPer + v.maxRev + v.gen} Aufgaben</span></button>`).join('')}</div>
-  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Grammatik-Aufgaben. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
+  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Übungen zu Grammatik und Hören. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
   <h2 class="grp">Sprache beim Start</h2>
   <div class="seg2" role="radiogroup">${[['auto', 'Nach Bedarf'], ['last', 'Zuletzt gewählte']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.langMode || 'auto') === k}" data-a="langmode" data-v="${k}">${l}</button>`).join('')}</div>
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}

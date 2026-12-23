@@ -49,12 +49,12 @@ function tipChip(text, lang, c, kind0){
   const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`);
   return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }
-// Lücke nach dem Prüfen als Text statt Eingabefeld: richtig grün; fast richtig zeigt die richtige Form (zählt ja als richtig);
-// falsch zeigt deine Antwort durchgestrichen und die Lösung daneben. So steht nie dasselbe Wort doppelt da.
+// Lücke nach dem Prüfen als Text statt Eingabefeld: das Richtige kräftig; fast richtig zeigt die richtige Form mit den Buchstaben, die
+// fehlten; falsch zeigt deine Antwort gestrichen und die Lösung daneben. So steht nie dasselbe Wort doppelt da.
 // Die Wörter der Lösung lassen sich wie im übrigen Satz antippen.
 function gapDone(c, want, lang){
   if (c.result === 'ok') return `<span class="gapdone ok" lang="${lang}">${linkWords(c.input.trim() || want, lang)}</span>`;
-  if (c.result === 'near') return `<span class="gapdone near" lang="${lang}">${linkWords(want, lang)}</span>`;
+  if (c.result === 'near') return `<span class="gapdone near" lang="${lang}">${want.split(' ').map((w, i, l) => { const y = c.input.trim().split(/\s+/); return l.length === y.length ? nearHtml(w, y[i]) : linkWords(w, lang); }).join(' ')}</span>`;
   return `${c.input.trim() && !c.gaveUp ? `<s class="gapdone bad" lang="${lang}">${esc(c.input.trim())}</s> ` : ''}<span class="gapdone fix" lang="${lang}">${linkWords(want, lang)}</span>`;
 }
 // Satz um die Lücke: nach dem Prüfen zum Nachschlagen antippbar (er ist dann die Lösung, die Rückmeldung wiederholt ihn nicht)
@@ -161,7 +161,7 @@ function viewRun(){
     actions = `${canKnow ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
   body = body.replace('<div class="ex-a">', `${kbSpacer(ex)}<div class="ex-a">`);
-  return runBar(r) + `<section class="ex${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
+  return runBar(r) + `<section class="ex${done ? ' done' : ''}${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
 }
 // Die Lösung, die im Rückmeldefeld steht. Genau sie wird vorgelesen, automatisch und über den Knopf daneben.
 // Erzeugte Aufgaben: der ganze Satz (bei Lücken nie nur das Wort). Satzbank: deine nächstliegende richtige Fassung.

@@ -441,6 +441,12 @@ function judgeX(input, answers, lang, opt){
   }
   return { res:'bad' };
 }
+// Wort der Lösung, bei dem nur Punkte oder Akzente fehlten: die betroffenen Buchstaben hervorgehoben (sv‹å›r), sonst das ganze Wort
+function nearHtml(w, typed){
+  const m = wordParts(w), a = [...m.core], t = [...wordCore(String(typed || '').toLowerCase())];
+  const inner = a.length === t.length ? a.map((ch, i) => (ch.toLowerCase() === t[i] ? esc(ch) : `<b>${esc(ch)}</b>`)).join('') : `<b>${esc(m.core)}</b>`;
+  return `<span class="w-near" data-a="lookup" data-w="${esc(m.core)}">${esc(m.pre)}${inner}${esc(m.post)}</span>`;
+}
 function diffHtml(target, typed, lang){
   const T = String(target).split(/\s+/).filter(Boolean);
   const tb = T.map(w => deacc(norm(w, lang))), te = T.map(w => norm(w, lang));
@@ -450,11 +456,11 @@ function diffHtml(target, typed, lang){
   const yb = Y.map(deacc);
   const idx = tb.map((w, i) => (w ? i : -1)).filter(i => i >= 0);
   const m = idx.length, st = T.map((_, k) => (tb[k] ? 'miss' : 'ok'));
-  let hit = 0;
+  let hit = 0; const mine = {};
   // Gleich viele Paare: lieber das genau gleiche Wort als eines, das nur ohne Akzente gleich ist (seit 24.138.0). In „Sedan jag bor
   // här har jag …“ stand „har“ der Lösung sonst bei „här“ und war gelb, als fehlte ein Akzent.
-  lcsPairsW(idx.length, yb.length, (i, j) => (tb[idx[i]] !== yb[j] ? 0 : te[idx[i]] === Y[j] ? 1001 : 1000)).forEach(([i, j]) => { st[idx[i]] = te[idx[i]] === Y[j] ? 'ok' : 'near'; if (st[idx[i]] === 'ok') hit++; });
-  return { html:T.map((w, k) => `<span class="w-${st[k]}" data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>`).join(' '), score:m ? hit / m : 0 };
+  lcsPairsW(idx.length, yb.length, (i, j) => (tb[idx[i]] !== yb[j] ? 0 : te[idx[i]] === Y[j] ? 1001 : 1000)).forEach(([i, j]) => { st[idx[i]] = te[idx[i]] === Y[j] ? 'ok' : 'near'; mine[idx[i]] = Y[j]; if (st[idx[i]] === 'ok') hit++; });
+  return { html:T.map((w, k) => st[k] === 'near' ? nearHtml(w, mine[k]) : `<span class="w-${st[k]}" data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>`).join(' '), score:m ? hit / m : 0 };
 }
 // Kommt die Wortfolge pat (mit * als beliebigem Wort) zusammenhängend in den Wörtern t vor?
 // Wie oft eine Wortfolge in einer Wortliste vorkommt (Wörter wie aus norm)
@@ -821,17 +827,17 @@ function answered(r, c){
   c.took = Math.min(120, Math.max(0, Math.round((Date.now() - (r.shownAt || Date.now())) / 1000)));
   if (r.kind === 'daily') persistRun();
 }
-// Spielt die Aufgabe beim Erscheinen selbst ab? Das Hördiktat immer (man hat es gewählt). Uhrzeit und Preis hören nur bei „Lösung
-// vorlesen“: Dann spricht die App ohnehin nach jedem Prüfen, und das Abspielen macht es nicht lauter. Nach „Ohne Ton“ nie.
+// Spielt die Aufgabe beim Erscheinen selbst ab? Das Hördiktat unter „Üben“ immer (man hat es gewählt). Uhrzeit und Preis hören und das
+// Diktat im Tagwerk nur bei „Lösung vorlesen“: Dann spricht die App ohnehin nach jedem Prüfen, und das Abspielen macht es nicht lauter. Nach „Ohne Ton“ nie.
 function selfPlays(r, ex){
   if (!r || !ex) return '';
-  if (ex.type === 'dict') return 'item';
+  if (ex.type === 'dict') return dictSelf(r) ? 'item' : '';
   return ex.type === 'gen' && ex.data && ex.data.kind === 'time' && ex.data.mode === 'hear' && DB.settings.autoplay && !r.quiet ? 'say' : '';
 }
 // „Ohne Ton“ (unterwegs, ohne Kopfhörer): diese Aufgabe als Lesevariante, für den Rest der Runde keine Hörvarianten und kein Vorlesen
 function goQuiet(r){
   r.quiet = true; stopSound();
-  const ex = r.queue[r.idx]; if (ex && ex.type === 'gen') timeQuiet(ex.data);
+  const ex = r.queue[r.idx]; if (ex && ex.type === 'gen') timeQuiet(ex.data); else if (ex && ex.type === 'dict') prepCur();
   persistRun();
 }
 function autoSpeak(r, ex){
@@ -848,7 +854,7 @@ function giveUp(){
   const r = S.run, c = r.cur; if (!c || c.state !== 'answer') return;
   const box = $('#answer'); if (box) c.input = box.value;
   if (c.dk && !c.dk.re) { dictGive(r, r.queue[r.idx], c); return; }
-  dictPart(r.queue[r.idx], c, r.lang);
+  dictPart(r, r.queue[r.idx], c);
   // Auch „Weiß ich nicht“: Vorher fehlte das hier, ein aufgegebener fälliger Satz zählte als neuer Satz und nicht als Rückfall
   c.result = 'bad'; c.gaveUp = true; c.state = 'done'; markSeen(c, r.queue[r.idx].id);
   if (!r.queue[r.idx].requeue) r.combo = 0;
@@ -1217,7 +1223,7 @@ function finishRun(){
   r.crossed = { mature:crossedIn(r, MATURE), anchored:crossedIn(r, ANCHORED) };
   persistWay(); S.mileAll = false; S.topicsAll = false; S.topicOpen = null;
   if (r.kind === 'daily') r.month = monthCard();
-  if (r.kind === 'dict') dictAfter(r);
+  dictAfter(r);
   if (r.miles.length) buzz('mile');
   // Ruhen nach dem Stand der Leiter (seit 24.135.0; der Vorschlag zum Niveau ist mit 24.173.0 entfallen)
   syncRest(r.lang);

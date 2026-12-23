@@ -79,7 +79,8 @@ test('Ablauf: eine Stelle falsch, im zweiten Hören richtig: fast richtig, kein 
   assert.deepEqual(type('  '), { state:'answer', res:null, gap:0, n:1 }, 'leer prüft nichts');
   assert.deepEqual(type('är en svår'), { state:'done', res:'near', gap:1, n:1 }, 'Nachbarwörter stören nicht');
   const f = app.run('viewRun()');
-  assert.match(f, /title="Beim zweiten Hören">På andra försöket</); assert.match(text(f), /Du hörde 4 av 5 ord/); assert.match(f, /<s class="w-extra">min<\/s> <span class="w-fix"[^>]*>en<\/span>/);
+  assert.match(f, /title="Beim zweiten Hören">På andra försöket</); assert.match(text(f), /Du hörde 4 av 5 ord/); // Im Satz nur kräftig, was fehlte; dein Wort steht einmal da, an der Stelle darunter
+  assert.match(f, /<p class="dsent".*?<span class="w-fix"[^>]*>en<\/span>/s); assert.equal(f.match(/>min<\/s>/g).length, 1); assert.match(f, /class="ds-m"><span><s class="w-extra" lang="sv">min<\/s>/);
   assert.match(f, /data-a="dspot" data-id="[^"]+" data-k="1" data-z="3"/);
   app.run('next()'); assert.equal(J('S.run.queue.length'), 1); assert.equal(J(`S.run.res[0].tr`), '22322', 'beim zweiten Hören: eigenes Zeichen');
   assert.ok(id);
@@ -92,7 +93,7 @@ test('Ablauf: auch beim zweiten Hören falsch: am Ende der Runde noch einmal als
   const v = app.run('viewRun()'); assert.match(text(v), /Andra försöket/); assert.match(text(v), /Lyssna och fyll i luckan/); assert.match(text(v), /Ett ord saknas/);
   assert.equal(type('en').res, 'ok'); app.run('next()');
   assert.deepEqual(J('[S.run.ok, S.run.bad, S.run.res.length, S.run.res[0].again]'), [0, 1, 1, 1]);
-  assert.match(text(app.run('viewRunDone()')), /4 von 5 Wörtern beim ersten Hören nicht gehört Noch einmal hören Das ist eine schwierige Frage\. Det är en svår fråga\. Im zweiten Versuch richtig/);
+  assert.match(text(app.run('viewRunDone()')), /4 von 5 Wörtern beim ersten Hören Noch einmal hören Das ist eine schwierige Frage\. Det är en svår fråga\. Im zweiten Versuch richtig/);
 });
 test('Zu viel verhört: Lösung sofort, der ganze Satz kommt noch einmal; „Weiß ich nicht“ und „Auflösen“', () => {
   start('sv', 'Det är en svår fråga.');
@@ -131,7 +132,35 @@ test('Auswahl: Länge nach Stufe, keine Wiederholung in Folge, bevorzugt was üb
     try { for (let k = 0; k < 200; k++) dictPick('sv').forEach(i => { if (/(^| )dem? /i.test(i.target)) n++; }); } finally { Math.random = orig; } return n / 2000; })()`);
   const more = share({ dom:[30, 25], klein:[200, 4], voll:[400, 4], kurz:[100, 2], a:[50, 1] }), base = share({});
   assert.ok(more > base * 1.4, `${more} gegen ${base}`);
-  const after = (l, trs) => J(`(() => { DB.ear = { sv:{ l:${l}, w:{} } }; const r = { lang:'sv', res:${S(trs)}.map(tr => ({ tr })) }; dictAfter(r); return [DB.ear.sv.l, r.dl || null]; })()`);
-  assert.deepEqual(after(3, Array(8).fill('2222222')), [4, [3, 4]]); assert.deepEqual(after(5, Array(8).fill('2222222')), [5, null]);
-  assert.deepEqual(after(3, Array(8).fill('2220222')), [3, null]); assert.deepEqual(after(3, Array(8).fill('2202002')), [2, [3, 2]]); assert.deepEqual(after(3, Array(3).fill('2222222')), [3, null]);
+  const after = (l, trs) => J(`(() => { DB.ear = { sv:{ l:${l}, w:{} } }; const r = { lang:'sv', res:[{ ty:'dict' }] }; ${S(trs)}.forEach(tr => noteHeard('sv', tr.length, heardAt1(tr))); dictAfter(r); return [DB.ear.sv.l, r.dl || null, DB.ear.sv.p[0]]; })()`);
+  assert.deepEqual(after(3, Array(8).fill('2222222')), [4, [3, 4], 0]); assert.deepEqual(after(5, Array(8).fill('2222222')), [5, null, 0]);
+  assert.deepEqual(after(3, Array(8).fill('2220222')), [3, null, 0]); assert.deepEqual(after(3, Array(8).fill('2202002')), [2, [3, 2], 0]);
+  // Im Tagwerk kommt ein Satz am Tag dazu: Es wird gesammelt, bis 40 Wörter zusammen sind
+  assert.deepEqual(after(3, Array(3).fill('2222222')), [3, null, 21]);
+});
+
+// ----- Ein Satz im Tagwerk (seit 26.12.11) -----
+const prep = (more = '') => `DB = freshDB(); DB.settings.niveau = 'fort'; S.lang = 'sv'; BANK.sv.forEach((i, k) => { if (k % 2 || i.target === 'Det är en svår fråga.') DB.st[i.id] = { ok:2, bad:0, alts:[], s:9, d:5, ivl:9, last:addDays(today(), -3), due:addDays(today(), k % 7 - 2), reps:4 }; }); ${more}`;
+const daily = more => `(() => { ${prep(more)} return true; })()`;
+test('Tagwerk: genau ein Diktat, an der Stelle der Übungsform, die am besten sitzt; ohne Stimme oder mit wenig Sätzen keins', () => {
+  app.run(daily(`DB.gen = { time_sv:{ ok:20, bad:1, recent:Array(20).fill(1) }, trans_sv:{ ok:16, bad:4, recent:[...Array(16).fill(1), 0, 0, 0, 0] }, spot_sv:{ ok:14, bad:6, recent:[...Array(12).fill(1), ...Array(8).fill(0)] } };`));
+  const P = J(`(() => { const p = dailyPlan('sv'); return { n:p.queue.length, gen:p.genN, lab:p.genLabels, dict:p.queue.filter(x => x.type === 'dict'), first:p.queue[0].type }; })()`);
+  assert.equal(P.dict.length, 1); assert.equal(P.dict[0].id, undefined, 'der Satz kommt erst beim Start'); assert.equal(P.gen, 6); assert.equal(P.lab.at(-1), 'Diktat'); assert.notEqual(P.first, 'dict');
+  assert.equal(J(`formOut(['spot_sv', 'trans_sv', 'time_sv'], 1)`), 'time_sv'); assert.equal(J(`formOut(['spot_sv', 'trans_sv', 'time_sv'], 5)`), 'trans_sv', 'jeden fünften Tag die zweitbeste');
+  const q = J(`(() => { startRun('daily'); const r = S.run, d = r.queue.find(x => x.type === 'dict'); return { d, st:DB.st[d.id], twice:r.queue.filter(x => x.id === d.id).length, soon:addDays(today(), 3), run:DB.run.queue.find(x => x.type === 'dict').id }; })()`);
+  assert.equal(q.twice, 1); assert.ok(q.st.due > q.soon, 'kein Satz, der bald wiederkommt'); assert.equal(q.run, q.d.id, 'gespeichert für die Pause'); assert.equal(q.d.alt.type, 'gen');
+  app.run(daily(`Object.keys(DB.st).slice(15).forEach(k => delete DB.st[k]);`)); assert.equal(J(`dailyPlan('sv').queue.some(x => x.type === 'dict')`), false);
+  const mute = loadApp(); mute.run(daily()); assert.equal(mute.run(`dailyPlan('sv').queue.some(x => x.type === 'dict')`), false);
+});
+const at = more => `(() => { ${prep()} const it = BANK.sv.find(i => i.target === 'Det är en svår fråga.'); S.view = 'run'; S.run = { kind:'daily', lang:'sv', queue:[{ type:'dict', id:it.id, alt:{ type:'gen', gen:'time_sv' } }, { type:'gen', gen:'genus_sv' }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 }; prepCur(); ${more} })()`;
+test('Tagwerk: spielt nur mit „Lösung vorlesen“ von selbst; „Ohne Ton“ macht die übliche Übung daraus, einen zweiten Versuch zur Lücke', () => {
+  assert.deepEqual(J(at(`DB.settings.autoplay = true; const a = selfPlays(S.run, S.run.queue[0]); DB.settings.autoplay = false; return [a, selfPlays(S.run, S.run.queue[0]), selfPlays({ kind:'dict' }, S.run.queue[0])];`)), ['item', '', 'item']);
+  assert.match(text(app.run(at(`return viewRun();`))), /0 av 5 ord Utan ljud/);
+  assert.deepEqual(J(at(`goQuiet(S.run); return [S.run.queue[0].type, S.run.queue[0].gen, S.run.queue[0].data.kind, S.run.quiet, S.run.cur.state];`)), ['gen', 'time_sv', 'time', true, 'answer']);
+  assert.deepEqual(J(at(`S.run.cur.input = 'zzz qqq'; check(); next(); const id = S.run.queue[2].id; S.run.cur = { state:'done', result:'ok', input:'' }; goQuiet(S.run); S.run.idx = 2; prepCur(); return [S.run.queue[2].type, S.run.queue[2].requeue, S.run.queue[2].id === id];`)), ['cloze', true, true]);
+});
+test('Tagwerk: am Rundenende steht das Diktat nur, wenn etwas fehlte; der Lernstand des Satzes bleibt', () => {
+  const end = y => J(at(`const id = S.run.queue[0].id, st = JSON.stringify(DB.st[id]); S.run.cur.input = ${S(y)}; check(); while (S.run.cur.state === 'answer') { S.run.cur.input = 'zz'; check(); } next(); S.run.finished = true; S.run.miles = []; S.run.crossed = {}; S.view = 'runDone'; return { h:viewRunDone(), same:JSON.stringify(DB.st[id]) === st, rev:dayLog(today(), 'sv').rev || 0 }; `));
+  const ok = end('det är en svår fråga'); assert.doesNotMatch(text(ok.h), /Diktat|Hörbild/); assert.ok(ok.same); assert.equal(ok.rev, 0);
+  const bad = end('det är min svår fråga'); assert.match(text(bad.h), /Diktat Das ist eine schwierige Frage\./); assert.doesNotMatch(text(bad.h), /Hörbild|Was du überhörst|Weitere Fehler/); assert.ok(bad.same);
 });

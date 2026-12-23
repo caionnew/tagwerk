@@ -8,14 +8,14 @@ const clock = `{ type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say
 const setup = autoplay => app.run(`DB.settings.autoplay = ${autoplay}; DB.run = null;
   S.run = { kind:'daily', lang:'sv', idx:0, ok:0, bad:0, res:[], missed:[], queue:[${hear(47, 'Det kostar fyrtiosju kronor.')}, ${clock}, { type:'dict', id:BANK.sv[0].id }, ${hear(63, 'Det kostar sextiotre kronor.')}], cur:{ state:'answer', result:null, intro:true } };`);
 
-test('Spielt selbst ab: Hördiktat immer, Uhrzeit und Preis nur bei „Lösung vorlesen“, nie nach „Ohne Ton“', () => {
+test('Spielt selbst ab: im Tagwerk Diktat, Uhrzeit und Preis nur bei „Lösung vorlesen“, nie nach „Ohne Ton“', () => {
   setup(true);
   assert.deepEqual(run(`S.run.queue.map(ex => selfPlays(S.run, ex))`), ['say', 'say', 'item', 'say']);
   setup(false);
-  assert.deepEqual(run(`S.run.queue.map(ex => selfPlays(S.run, ex))`), ['', '', 'item', '']);
+  assert.deepEqual(run(`S.run.queue.map(ex => selfPlays(S.run, ex))`), ['', '', '', '']);
   setup(true);
   app.run(`goQuiet(S.run)`);
-  assert.deepEqual(run(`S.run.queue.map(ex => selfPlays(S.run, ex))`), ['', '', 'item', '']);
+  assert.deepEqual(run(`S.run.queue.map(ex => selfPlays(S.run, ex))`), ['', '', '', '']);
 });
 test('„Ohne Ton“: diese Aufgabe als Lesevariante mit derselben Zahl, die folgenden ebenso, auch über einen Neustart', () => {
   setup(true);

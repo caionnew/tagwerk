@@ -63,7 +63,7 @@ test('Rundenende: ein Satz mit gestrichen und grün, Grund, zweiter Versuch, Reg
   // Bleibt vom Satz kaum etwas stehen, stehen beide untereinander
   assert.match(run(`mergedHtml('Hon vill inte', ${JSON.stringify(DEBATT)}, 'sv')`), /^<s class="w-extra">Hon vill inte<\/s><br>/);
   // Nur ein Akzent anders: nichts gestrichen, das Wort gelb
-  assert.match(run(`mergedHtml('pa flera år', 'på flera år', 'sv')`), /^<span class="w-near"[^>]*>på<\/span> <span data-a/);
+  assert.match(run(`mergedHtml('pa flera år', 'på flera år', 'sv')`), /^<span class="w-near"[^>]*>p<b>å<\/b><\/span> <span data-a/);
 });
 
 test('Jeder typische Fehler der Satzbank bekommt einen Vergleich oder eine Erklärung und den Weg zu einer Regel', () => {

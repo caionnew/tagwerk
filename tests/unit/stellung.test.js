@@ -30,10 +30,11 @@ test('Diktat: nur der gehörte Satz zählt, keine Alternative', () => {
   const it = item('es', 'Ayer visité a mi abuela.');
   assert.ok(it.alts.includes('Visité a mi abuela ayer.'));
   const dict = input => run(`(() => { S.lang = 'es'; S.view = 'run'; S.run = { kind:'dict', lang:'es', queue:[{ type:'dict', id:${JSON.stringify(it.id)} }], idx:0, ok:0, bad:0, res:[], missed:[], secs:0, combo:0, best:0 };
-    S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); return S.run.cur.result; })()`);
+    S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); return S.run.cur.result || S.run.cur.dk.sp.map(x => x.m); })()`);
   assert.equal(dict('ayer visité a mi abuela'), 'ok');
-  assert.equal(dict('Visité a mi abuela ayer.'), 'bad');
-  assert.equal(dict('Ayer fui a ver a mi abuela.'), 'bad');
+  // Nicht gehört: Die Stelle wird zur Lücke (seit 26.12.10, vorher gleich falsch)
+  assert.deepEqual([...dict('Visité a mi abuela ayer.')], ['']);
+  assert.deepEqual([...dict('Ayer fui a ver a mi abuela.')], ['fui a ver']);
 });
 test('Spanisch: Subjektpronomen am Anfang zählt nicht, aber nicht „tu“ (Possessiv) und nicht in „yo que tú“', () => {
   const r = (input, answer) => (judgeX(input, [answer], 'es') || {}).res;

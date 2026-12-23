@@ -244,3 +244,12 @@ Mit den Gründen von damals, Nummern wie in der Liste.
 
 13. **„Verankert“ ausblenden, bis der erste Satz es ist (B−, erledigt in 24.106.0).** Der Verlauf zeigt Fläche und Wert erst, wenn es verankerte Sätze gibt; „Stand der Sätze“ ist im Reiter „Sätze“ aufgegangen.
 18. **Neue Sätze an den Rückstand koppeln (A−, erledigt in 24.110.0).** Je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer Satz weniger, bis keiner. Befund vom 28.11.: Ein neuer Satz kommt bei deinem Schnitt nach FSRS in 3, 6 und 12 Monaten 5,3-, 6,4- und 8,7-mal wieder; die Last ist Zufluss mal diese Zahl, für 20 am Tag also etwa 3 neue (mit der echten Trefferquote: Schwedisch 4,4, Spanisch 1,5). Bei 6 festen wuchs der Rückstand bei jeder Länge. Simulation mit Regel über 180 Tage: 19 bis 20 Wiederholungen, um 10 wartend, neue Schwedisch 3 bis 4, Spanisch 1 bis 3.
+
+## Tests, die nur manchmal scheitern (23.12.)
+
+Die Veröffentlichung von 26.12.9 brach mit einem roten Test von 821 ab; hier liefen dieselben Tests elfmal grün. `tools/wackel.js` führt die Tests, die würfeln, mit festen Startwerten vielfach aus. Drei schlugen aus: „makeFresh mit Schwerpunkt“ 8-mal in 229 Runden, „Thema üben: Zeitstrahl“ 4-mal in 2 451, „Erfassung nach Wortart“ einmal in 4 023. Alle drei hatten eine Ursache in der App:
+
+- „Umbauen“ und der Zeitstrahl suchten bis zu 60 Züge nach einer Aufgabe zum Thema. Perfecto kommt in 7,8 % der Züge vor, Tempus in 7,4 %: nach 60 Zügen fehlte sie noch in 0,8 und 1,3 % der Fälle, und es kam eine zu einem anderen Thema. Jetzt 400 Züge (`seekFor`), rechnerisch ein Fehlschlag in 10¹³.
+- como (comer) ist auch Bindewort und zählte in „Verbformen“ falsch.
+
+Danach ohne Ausschlag: 2 689, 21 017 und 40 901 Runden. Der rote Test selbst stand nicht im Ausschnitt; dass es „makeFresh“ war, ist also der wahrscheinlichste Fall, nicht belegt.

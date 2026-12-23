@@ -6,6 +6,7 @@ function roundTopics(r){
   const lang = r.lang, map = new Map();
   (r.res || []).forEach(x => {
     let key, label, trap = null;
+    if (x.ty === 'dict') return; // verhört ist kein Fehler im Thema des Satzes
     if (x.id) { const it = itemById(x.id), tr = it && trapMeta(lang, it.trap); if (!tr) return; key = tr.id; label = tr.label; trap = tr.id; }
     else if (x.gen && x.trap && trapMeta(lang, x.trap)) { const tr = trapMeta(lang, x.trap); key = tr.id; label = tr.label; trap = tr.id; }
     else if (x.gen && GENS[x.gen]) { const tr = TRAPS[lang].find(t => t.gen === x.gen); key = tr ? tr.id : x.gen; label = tr ? tr.label : GENS[x.gen].label; trap = tr ? tr.id : null; }
@@ -21,7 +22,7 @@ function roundTopics(r){
 // Nach einer fehlerfreien Übungsrunde: das Thema klar über deinem Schnitt (clearSet) mit der höchsten Schätzung, das in der Runde
 // nicht vorkam. Noch eine Runde vom selben bringt dann am wenigsten. Ohne solches Thema kein Vorschlag.
 function nextTopicHtml(r){
-  if (r.kind === 'daily' || r.bad || (r.ok || 0) < 3) return '';
+  if (r.kind === 'daily' || r.kind === 'dict' || r.bad || (r.ok || 0) < 3) return '';
   const lang = r.lang, here = new Set(roundTopics(r).map(t => t.trap).filter(Boolean)), M = topicModel(lang), cl = clearSet(lang);
   const x = M.topics.find(y => y.id !== 'eigene' && trapMeta(lang, y.id) && !here.has(y.id) && cl.has(y.id));
   if (!x) return '';
@@ -325,15 +326,17 @@ function viewRunDone(){
   const total = r.ok + r.bad, res = r.res || [];
   // Antworten in der anderen Norm (Perfecto/Indefinido) sind richtiges Spanisch, aber nicht das Gefragte: kein „Fehlerfrei“
   const nNorm = res.filter(x => x.nrm).length;
-  const perfect = total > 0 && !r.bad && !nNorm;
+  // Hördiktat: erst beim zweiten Hören richtig ist nicht „auf Anhieb“
+  const first = r.kind === 'dict' ? res.filter(x => x.good && !x.near).length : r.ok - nNorm;
+  const perfect = total > 0 && !r.bad && !nNorm && first === total;
   // Kopf: Titel klein (Tagwerk oder Runde), groß der Zuruf, darunter das Ergebnis, auf das der Zuruf antwortet (seit
   // 24.95.0 im Kopf, eine Textspalte neben dem Stempel; vorher stand es unter der Etappe an der Seitenkante). „Fehlerfrei“ sagen
   // schon Ergebnis und Zuruf.
   // Bei „Fortgeschritten“ Titel und Ergebnis in der Zielsprache (DONE_TL, seit 24.123.0); Zahlen und Auswertung darunter bleiben deutsch
   const D = tlTask(null, lang) && DONE_TL[lang];
   const title = D ? (daily ? D.daily : D.round) : daily ? 'Tagwerk erledigt' : 'Runde beendet';
-  const lead = D ? (!total ? D.none : perfect ? (total === 1 ? D.one : D.all(total)) : D.some(r.ok - nNorm, total, nNorm))
-    : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${r.ok - nNorm} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
+  const lead = D ? (!total ? D.none : perfect ? (total === 1 ? D.one : D.all(total)) : D.some(first, total, nNorm))
+    : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${first} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
   const zl = tlPref(lang) === 'grund' ? 'de' : lang, la = D ? ` lang="${lang}"` : '';
   // Ergebnis je Aufgabe als Leiste: auf einen Blick, wo es gehakt hat
   const nOk = res.filter(x => x.good && !x.near).length, nNear = res.filter(x => x.near).length, nBad = res.length - nOk - nNear;
@@ -359,7 +362,7 @@ function viewRunDone(){
   const sk = daily && !(r.miles || []).some(e => e.k === 'streak') ? (() => { const n = streak(); return n >= 2 ? `<p class="hint">Tag ${n} in Folge.</p>` : ''; })() : '';
   const tomorrow = daily ? (() => { const n = reviewPlan(lang, addDays(today(), 1), 1)[0].n; return n ? `<p class="hint">Morgen ${n === 1 ? 'kommt 1 Satz' : `kommen ${n} Sätze`} zur Wiederholung.</p>` : ''; })() : '';
   // Fehler stehen bei ihrem Thema; was keins hat, hier, so wie aufgeklappt
-  const inTopics = new Set(roundTopics(r).flatMap(t => t.list)), wrong = res.filter(x => !x.good && !inTopics.has(x));
+  const inTopics = new Set(roundTopics(r).flatMap(t => t.list)), wrong = res.filter(x => !x.good && x.ty !== 'dict' && !inTopics.has(x));
   const missedHtml = wrong.length ? `<h2 class="grp">${inTopics.size ? 'Weitere Fehler' : 'Noch nicht sicher'}</h2><div class="rows rkbox">${roundTasksHtml(wrong.slice(0, 8), lang)}</div>
     ${wrong.length > 8 ? `<p class="legend">und ${wrong.length - 8} weitere</p>` : ''}` : '';
   const nudge = !daily && !DB.done[today()] && !S.dailyRun ? `<div class="notice ok"><span>Das Tagwerk für heute steht noch aus.</span><button type="button" class="link" data-a="daily">Starten</button></div>` : !daily && S.dailyRun && S.dailyRun.lang === lang ? `<div class="notice ok"><span>Dein Tagwerk ist noch offen.</span><button type="button" class="link" data-a="daily">Fortsetzen</button></div>` : '';
@@ -368,7 +371,7 @@ function viewRunDone(){
     : '<button type="button" class="ghost" data-a="tab" data-v="extra">Fertig</button><button type="button" class="primary" data-a="again">Noch eine Runde</button>';
   const reading = daily ? `<p class="hint readtip">Zum Lesen: ${READING[lang].map(readLink).join(', ').replace(/, ([^,]*)$/, ' oder $1')}.</p>` : '';
   const st = stampSvg(r, daily, !!(r.miles && r.miles.length), perfect && total >= 3);
-  const z = zurufFor(zl, r.ok - nNorm, total, perfect);
+  const z = zurufFor(zl, r.kind === 'dict' ? first + (r.ok - first) / 2 : first, total, perfect);
   const head = total ? `<div class="done-top">${st}<div class="done-tt"><h1 class="done-h done-st"${la}>${title}</h1><p class="done-z wordrow" lang="${zl}">${zl === 'de' ? esc(z) : hangLead(linkWords(z, lang))}</p><p class="done-r"${la}>${lead}</p></div></div>`
     : `${st}<h1 class="done-h"${la}>${title}</h1><p class="lead"${la}>${lead}</p>`;
   // Reihenfolge: Ergebnis (Kopf, Leiste je Aufgabe), dann die Etappe, dann Zahlen und Plan
@@ -381,6 +384,7 @@ function viewRunDone(){
     ${kpis}${tomorrow ? '' : span}
     ${sk}${tomorrow}
     ${monthHtml(r.month)}
+    ${dictRoundHtml(r)}
     ${topicsHtml(r)}
     ${nextTopicHtml(r)}
     ${missedHtml}

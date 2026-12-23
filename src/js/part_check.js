@@ -677,12 +677,9 @@ function check(){
     c.result = keys.includes(built) ? 'ok' : 'bad'; markSeen(c, item.id);
     c.input = ex.picked.map(i => ex.pool.find(p => p.i === i).t).join(' ');
   } else if (ex.type === 'dict') {
+    // Diktat: Es zählt, was zu hören war. Alternativen (andere Wortstellung, Synonyme) sind hier falsch gehört (part_dict.js).
     const box = $('#answer'); c.input = box ? box.value : c.input;
-    const item = itemById(ex.id);
-    // Diktat: Es zählt, was zu hören war. Alternativen (andere Wortstellung, Synonyme) sind hier falsch gehört.
-    const j = judgeX(c.input, [item.target], r.lang);
-    if (!j) return;
-    c.result = j.res; c.why = j.why; c.diff = diffHtml(item.target, c.input, r.lang);
+    if (!dictCheck(r, ex, c)) return;
   } else if (ex.type === 'gen' && ex.data.kind === 'spot') {
     // Zweiter Schritt bei „Fehler finden“: die richtige Form zur gefundenen Stelle (oder der ganze verbesserte Satz)
     const box = $('#answer'); c.input = box ? box.value : c.input;
@@ -838,7 +835,9 @@ function goQuiet(r){
   persistRun();
 }
 function autoSpeak(r, ex){
-  if (!DB.settings.autoplay || r.quiet || ex.type === 'dict') return;
+  if (!DB.settings.autoplay || r.quiet) return;
+  // Diktat: nach einem Fehler einmal der ganze Satz, jetzt zum Mitlesen
+  if (ex.type === 'dict') { if (r.cur && r.cur.result !== 'ok') dictPlay(); return; }
   // Vorlesen, was als Lösung dasteht: immer der ganze Satz, nie nur die Lücke (vorher bei „fast richtig“ in Lückenaufgaben)
   const sol = solShown(r.lang, ex, r.cur || {}), item = ex.id ? itemById(ex.id) : null;
   if (item && sol === item.target) playItem(item); else speak(sol, r.lang);
@@ -848,6 +847,8 @@ function markSeen(c, id){ const st = id && DB.st[id]; c.wasSeen = !!st; c.wasDue
 function giveUp(){
   const r = S.run, c = r.cur; if (!c || c.state !== 'answer') return;
   const box = $('#answer'); if (box) c.input = box.value;
+  if (c.dk && !c.dk.re) { dictGive(r, r.queue[r.idx], c); return; }
+  dictPart(r.queue[r.idx], c, r.lang);
   // Auch „Weiß ich nicht“: Vorher fehlte das hier, ein aufgegebener fälliger Satz zählte als neuer Satz und nicht als Rückfall
   c.result = 'bad'; c.gaveUp = true; c.state = 'done'; markSeen(c, r.queue[r.idx].id);
   if (!r.queue[r.idx].requeue) r.combo = 0;
@@ -1009,9 +1010,8 @@ function selfAccept(){
 function slipOffer(ex, c, lang){
   const d = ex.type === 'gen' ? ex.data : null;
   if (!c.input || c.gaveUp || c.hesitKept) return null;
-  if (!['free', 'dict', 'cloze'].includes(ex.type) && !(d && !['spot', 'genus'].includes(d.kind) && !(d.kind === 'time' && d.mode !== 'write'))) return null;
-  const item = ex.id ? itemById(ex.id) : null;
-  const best = ex.type === 'dict' ? item.target : d ? closest(c.input, answersFor(ex), lang) : c.best;
+  if (!['free', 'cloze'].includes(ex.type) && !(d && !['spot', 'genus'].includes(d.kind) && !(d.kind === 'time' && d.mode !== 'write'))) return null;
+  const best = d ? closest(c.input, answersFor(ex), lang) : c.best;
   return (best && oneSpot(c.input, best)) || null;
 }
 // „Doch gewusst“ (seit 24.162.0, statt „Vertippt“): Nach jeder falschen Antwort sagst du, dass du es gewusst hast, gleich warum
@@ -1063,6 +1063,8 @@ function resDetail(x, ex, c, ra, lang){
   // Zeitstrahl (seit 24.167.0): das Bild als Frage, am Rundenende klein gezeichnet
   if (d && d.tl) { x.tl = d.tl; x.alt = d.alt; }
   if (c.gaveUp) x.gu = 1; else if (c.input) x.ans = String(c.input).slice(0, 240);
+  // Diktat: je Wort gehört oder nicht (tr) und die Stellen, für das Hörbild am Rundenende
+  if (x.ty === 'dict') { if (c.al) Object.assign(x, { tr:dictTr(c) }, x.good && !x.near ? {} : { sp:c.al.sp, nr:c.al.near }); return x; }
   if (x.good && !x.near) return x;
   // Fehler finden, falsch beantwortet (seit 26.12.4): der gezeigte Satz mit dem Fehler und ein angetipptes falsches Wort
   if (x.ty === 'spot' && !x.good) {
@@ -1179,6 +1181,7 @@ function next(){
         if (!good || (c.why && c.why.kind === 'norm')) r.queue.push(Object.assign({ type:item.kind === 'order' ? 'tiles' : ex.type === 'free' && c.keyOk && !c.gaveUp ? 'free' : 'cloze', id:ex.id, requeue:true }, ex.norm ? { norm:ex.norm } : {}));
       }
     }
+    if (ex.type === 'dict' && counts && !good) r.queue.push(dictAgain(ex, c));
     if (ex.type === 'gen' && good && ex.data.looked) lookedDone(ex.data.looked);
     if (ex.type === 'gen'  && counts) {
       const g = DB.gen[ex.gen] || (DB.gen[ex.gen] = { ok:0, bad:0 });
@@ -1214,6 +1217,7 @@ function finishRun(){
   r.crossed = { mature:crossedIn(r, MATURE), anchored:crossedIn(r, ANCHORED) };
   persistWay(); S.mileAll = false; S.topicsAll = false; S.topicOpen = null;
   if (r.kind === 'daily') r.month = monthCard();
+  if (r.kind === 'dict') dictAfter(r);
   if (r.miles.length) buzz('mile');
   // Ruhen nach dem Stand der Leiter (seit 24.135.0; der Vorschlag zum Niveau ist mit 24.173.0 entfallen)
   syncRest(r.lang);

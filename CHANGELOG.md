@@ -2,6 +2,19 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.10
+**Das Hördiktat, neu gebaut.** Bis jetzt: hören, aufschreiben, Lösung. Dazwischen fehlte der Teil, der das Ohr schult.
+- **Noch einmal hinhören:** Was du richtig gehört hast, bleibt stehen. Jede verhörte Stelle wird zur Lücke, und genau diese Stelle spielt noch einmal, mit den Wörtern links und rechts; langsam oder der ganze Satz auf Tipp. Bei mehr als drei Stellen kommt gleich die Lösung.
+- **Verhört oder nur anders geschrieben:** Die App vergleicht den Klang. ‹tubo› statt ‹tuvo› ist richtig gehört und fast richtig, ‹pero› statt ‹perro› verhört, ‹hablo› statt ‹habló› auch, denn die Betonung hört man.
+- **Warum es schwer war:** Zu jeder Stelle steht, wie sie klingt (‹de› wie ‹dom›, ‹att› wie ‹å›, ‹va a hablar› wie ‹vablar›), mit einem Knopf für genau diese Stelle. Nur nach Regeln, die sicher gelten.
+- **Klangspur:** ein Balken je Wort, so breit wie seine Silben. Sie läuft beim Abspielen mit, füllt sich beim Tippen und zeigt danach, was du gehört hast. Ein Tipp auf einen Balken spielt ab dort.
+- **Rundenende:** das Hörbild der Runde, die Stellen zum Nachhören und über alle Runden, was du überhörst (etwa ‹och› und ‹att› gegen übrige Wörter). Auch in „Wie du Fehler machst“ unter „Hören“.
+- **Länge und Tempo passen sich an:** fünf Stufen von 3 bis 5 Wörtern bis ab 10 Wörtern; ab 95 % gehörter Wörter geht es hoch, unter 80 % herunter. Die Hälfte der Sätze ist danach ausgesucht, was du oft überhörst. Zwei-Wort-Sätze kommen nicht mehr.
+- **Verhörtes ist kein Grammatikfehler mehr.** Bisher zählte es beim Thema des Satzes, und das Rundenende riet etwa zu „gustar & Co. üben“. Synonyme gelten im Diktat nicht mehr als gehört (arbetar statt jobbar).
+- **Thema üben, behoben:** „Umbauen“ und der Zeitstrahl lieferten bei seltenen Themen in bis zu 1,3 % der Fälle still eine Aufgabe zu einem anderen Thema. Daran scheiterte am 23.12. auch die Veröffentlichung von 26.12.9: Der Test dazu schlug in jedem 29. Lauf fehl.
+- **Wortarten, behoben:** ‹como› (von comer) zählte in „Verbformen“ als Bindewort.
+- **Speicher:** etwa 100 Byte je Sprache, unabhängig davon, wie lange du übst.
+
 ## 26.12.9
 **Statistik nach der Analyse vom 23.12.**
 - **„Behalten“ misst jetzt Behalten.** Die große Zahl, die Säulen und das Urteil zählen nur Sätze, die beim letzten Mal saßen (86 % Schwedisch, 87 % Spanisch, erwartet 89 und 88). „Erstmals frei“ und „Nach einem Fehler“ stehen als eigene Zeilen in der Tabelle, dazu „davon gefestigt“, sobald gefestigte Sätze fällig waren. Vorher mischte die Zahl alles: 73 %, „deutlich unter dem Ziel“.

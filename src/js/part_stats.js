@@ -171,8 +171,11 @@ function recordAnswer(lang, ex, c, good){
   const add = (k, ok) => { const v = L[k] = L[k] || [0, 0]; v[0]++; if (!ok) v[1]++; };
   const type = errType(ex);
   const typed = ['free', 'gap', 'hear', 'trans'].includes(type) || (type === 'time' && ex.data.mode === 'write');
+  // Hördiktat (seit 26.12.10): Verhört ist kein Grammatikfehler. Es zählt nur bei „Hören“, nicht beim Thema des Satzes, der Wortart oder
+  // der Art des Fehlers; was überhört wird, steht in DB.ear (part_dict.js)
+  const dict = ex.type === 'dict';
   let k = null, topicHit = false;
-  if (!good && typed && c.input && !c.gaveUp) {
+  if (!good && typed && c.input && !c.gaveUp && !dict) {
     if (c.kind) k = c.kind, topicHit = !!c.vocabTopic;
     else { const m = mistakeFor(ex, c.input, lang); k = m && m.kind; topicHit = !!(m && m.topic); }
   }
@@ -183,15 +186,15 @@ function recordAnswer(lang, ex, c, good){
   // Stimmt der geprüfte Teil (keyOk), lag der Fehler außerhalb des Themas:
   // „cajas“ richtig, „quedan“ statt „están“ falsch belastet „Falsche Freunde“ nicht (bis 24.113.0 schon, wenn der Fehler ein Funktionswort war)
   const otherNormForm = !!(c.why && c.why.kind === 'norm');
-  const trap = c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
+  const trap = dict ? null : c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
   if (trap) { add('p:' + trap, topicOk); blockAdd(lang, trap, topicOk); }
   if (type) add('t:' + type, good);
   // Je Übungsart (seit 24.174.0) auch das Thema (x:Übungsart|Thema, gewertet wie die Übungsart) und die Art des Fehlers als Anzahl
   // (f:Übungsart|Art, nur getippte Antworten; „Weiß ich nicht“ als gave). Für die aufgeklappte Zeile im Reiter Übungsart.
   if (type && trap && trap !== 'eigene') add('x:' + type + '|' + trap, good);
-  const fk = k || (!good && typed && c.gaveUp ? 'gave' : null);
+  const fk = k || (!good && typed && c.gaveUp && !dict ? 'gave' : null);
   if (type && fk) L['f:' + type + '|' + fk] = (L['f:' + type + '|' + fk] || 0) + 1;
-  wordClassAdd(lang, ex, c, topicOk, k, trap, add);
+  if (!dict) wordClassAdd(lang, ex, c, topicOk, k, trap, add);
   if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) { noteFirst(lang, ex.id, trap, topicOk); stairStep(lang, itemById(ex.id), topicOk); }
   if (type === 'free') noteWords(L, lang, ex, c, good);
   const h = new Date().getHours(); day.h = day.h || {}; day.h[h] = (day.h[h] || 0) + 1;
@@ -292,7 +295,9 @@ function wordClassAdd(lang, ex, c, topicOk, k, trap, add){
   if (!alts.length) return;
   const inp = wcTokens(c.input).map(deacc), has = t => inp.includes(deacc(t));
   const alt = alts.slice().sort((a, b) => b.filter(has).length / b.length - a.filter(has).length / a.length)[0];
-  const vt = WC_VERB_TOPICS.has(trap), cls = alt.map(t => (WC_FUNC_TOPICS.has(trap) ? 'func' : wordClassOf(lang, t, vt)));
+  const vt = WC_VERB_TOPICS.has(trap), cls = alt.map(t => (WC_FUNC_TOPICS.has(trap) ? 'func' : wordClassOf(lang, t, vt)))
+    // „Verbformen“ fragt nur Verben: como (comer) ist dort kein Bindewort (seit 26.12.10)
+    .map(x => (trap === 'konjugation' && x === 'func' ? 'verb' : x));
   const present = [...new Set(cls.filter(Boolean))];
   if (topicOk) { present.forEach(x => both(x, true)); return; }
   const wrong = new Set(c.gaveUp || !inp.length ? present : cls.filter((x, i) => x && !has(alt[i])));
@@ -600,7 +605,7 @@ function wordStats(lang){
   return { w, len };
 }
 const WORDS_MIN = 100;
-function errDetHtml(lang, id, cls, desc, t30, topics, kinds, len){
+function errDetHtml(lang, id, cls, desc, t30, topics, kinds, len, ear){
   const link = (y, inl) => `<button type="button" class="link${inl ? ' inl' : ''}" data-a="topic" data-t="${y.id}">${esc(keepHyph(trapLabel(lang, y.id)))}</button>`;
   const row = (l, r) => `<p class="wct">${l}<span>${r}</span></p>`;
   const tops = topics.filter(y => y.k).slice(0, 3);
@@ -608,6 +613,7 @@ function errDetHtml(lang, id, cls, desc, t30, topics, kinds, len){
   if (topics.length === 1 && tops.length) h += `<p class="wct"><span class="wck">Alle Fehler im Thema ${link(topics[0], true)}</span></p>`;
   else if (tops.length) h += '<p class="wcsub">Am häufigsten falsch in</p>' + tops.map(y => row(link(y), `${y.k} von ${y.n}`)).join('');
   if (len) h += '<p class="wcsub">Falsch nach Satzlänge</p>' + len.map(([n, k], i) => (n ? row(`<span class="wck">${LEN_LABEL[i]}</span>`, `${k} von ${n}`) : '')).join('');
+  if (ear && ear.length) h += '<p class="wcsub">Im Hördiktat überhört</p>' + ear.map(x => row(`<span class="wck">${ruleHtml(x.label, lang)}</span>`, `${x.k} von ${x.n}`)).join('');
   if (kinds && kinds.length) h += '<p class="wcsub">Art der Fehler</p>' + kinds.map(([k, n]) => row(`<span class="wck">${KIND_LABEL(k)}</span>`, n)).join('');
   return `<div class="wcdet${cls}" id="${id}">${h}</div>`;
 }
@@ -640,7 +646,7 @@ function errorWaysHtml(lang){
       const sub = free && ws.w[0] >= WORDS_MIN ? `${pct(1 - ws.w[1] / ws.w[0])} der Wörter richtig` : '';
       const row = `<button type="button" class="mrow${open ? ' open' : lastRow ? ' mlast' : ''}" data-a="${act}" data-t="${x.id}" aria-expanded="${open}" aria-controls="${pre}${x.id}" aria-label="${esc(modelAria(names[x.id], x) + (sub ? `, ${sub}` : ''))}">${mLine(esc(names[x.id]), `<span class="mval">${pctPill(x.mean)}</span>`, sub)}${modelStripHtml(x, M.mu, max)}</button>`;
       if (!open) return row;
-      return row + errDetHtml(lang, pre + x.id, lastRow, ty ? ERR_TYPE_DESC[x.id] : wcDesc(lang, x.id), D.tot[x.id] || { n:0, k:0 }, D.top[x.id] || [], ty ? D.kinds[x.id] : null, free && ws.len.some(v => v[0]) ? ws.len : null);
+      return row + errDetHtml(lang, pre + x.id, lastRow, ty ? ERR_TYPE_DESC[x.id] : wcDesc(lang, x.id), D.tot[x.id] || { n:0, k:0 }, D.top[x.id] || [], ty ? D.kinds[x.id] : null, free && ws.len.some(v => v[0]) ? ws.len : null, ty && x.id === 'hear' ? earRows(lang) : null);
     }).join('')}${modelAxisHtml(max)}</div><p class="legend">${modelKeyHtml(M.mu, { mu:ty ? 'Schnitt der Übungsarten' : 'Schnitt der Wortarten' })}</p>`;
   }
   return `${head}<div class="chart">${seg}${body}${note ? `<p class="legend">${note}</p>` : ''}</div>`;

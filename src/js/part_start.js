@@ -171,7 +171,7 @@ const STREAK_TL = {
 const KICK_TL = {
   sv:{ 'Schreib 4 bis 6 Sätze auf Schwedisch':'Skriv 4–6 meningar på svenska', 'Schreib einen eigenen Satz mit':'Skriv en egen mening med',
     'Ergänze die Lücke':'Fyll i luckan', 'Übersetze ins Schwedische':'Översätt till svenska', 'Bring die Wörter in die richtige Reihenfolge':'Sätt orden i rätt ordning',
-    'Ein Wort bleibt übrig':'Ett ord blir över', 'Hör zu und schreib den Satz auf':'Lyssna och skriv meningen', 'echte Aufnahme':'riktig inspelning',
+    'Ein Wort bleibt übrig':'Ett ord blir över', 'Hör zu und schreib den Satz auf':'Lyssna och skriv meningen', 'Hör noch einmal genau hin':'Lyssna noga en gång till', 'Hör zu und ergänze die Lücke':'Lyssna och fyll i luckan', 'echte Aufnahme':'riktig inspelning',
     'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Tryck på ordet som är fel. Stämmer meningen: ”Inget fel”.', 'Gefunden. Wie heißt es richtig?':'Hittat! Hur ska det vara?',
     'Finde den Fehler':'Hitta felet', 'Bau den Satz um':'Skriv om meningen', 'Tausch das Nomen aus und pass den Satz an':'Byt ut substantivet och anpassa meningen', 'Welches Wort passt?':'Vilket ord passar?', 'Welche Präposition?':'Vilken preposition?',
     'Welches Possessivpronomen?':'Vilket possessivpronomen?', 'Welche Form nach dem Possessivpronomen?':'Vilken form efter possessivpronomenet?', 'Welche Form nach den/det här?':'Vilken form efter den/det här?',
@@ -180,7 +180,7 @@ const KICK_TL = {
     'Schreib den Preis in Worten':'Skriv priset med bokstäver', 'Schreib den Preis als Zahl':'Skriv priset med siffror', 'Hör zu und schreib den Preis als Zahl':'Lyssna och skriv priset med siffror' },
   es:{ 'Schreib 4 bis 6 Sätze auf Spanisch':'Escribe de 4 a 6 frases en español', 'Schreib einen eigenen Satz mit':'Escribe una frase propia con',
     'Ergänze die Lücke':'Completa el hueco', 'Übersetze ins Spanische':'Traduce al español', 'Bring die Wörter in die richtige Reihenfolge':'Ordena las palabras',
-    'Ein Wort bleibt übrig':'Sobra una palabra', 'Hör zu und schreib den Satz auf':'Escucha y escribe la frase', 'echte Aufnahme':'grabación real',
+    'Ein Wort bleibt übrig':'Sobra una palabra', 'Hör zu und schreib den Satz auf':'Escucha y escribe la frase', 'Hör noch einmal genau hin':'Vuelve a escuchar con atención', 'Hör zu und ergänze die Lücke':'Escucha y completa el hueco', 'echte Aufnahme':'grabación real',
     'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Toca la palabra incorrecta. Si la frase está bien: «No hay error».', 'Gefunden. Wie heißt es richtig?':'¡Bien visto! ¿Cómo se dice correctamente?',
     'Finde den Fehler':'Encuentra el error', 'Bau den Satz um':'Transforma la frase', 'Tausch das Nomen aus und pass den Satz an':'Cambia el sustantivo y adapta la frase',
     'Welches Wort passt?':'¿Qué palabra encaja?', 'Welche Präposition?':'¿Qué preposición?', 'el oder la?':'¿el o la?', 'Welches Verb für „werden“?':'¿Qué verbo de cambio?', 'Ergänze nach dem Zeitstrahl':'Completa según la línea del tiempo', 'este oder esta?':'¿este o esta?', 'otro oder otra?':'¿otro u otra?', 'mucho oder mucha?':'¿mucho o mucha?', 'Setz die passende Form ein':'Escribe la forma correcta',
@@ -202,8 +202,8 @@ const promptTL = (lang, de) => { const i = WRITE_PROMPTS.indexOf(de); return i <
 // Aufgabe bis auf die Erklärung zielsprachig ist. Die Farbe trägt die Bedeutung. „Andere Norm“ bleibt deutsch: eine Erklärung, kein
 // Urteil. Wer auf die Anweisung tippt, bekommt auch das Urteil deutsch (c.kickDe).
 const VERDICT_TL = {
-  sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', 'Doch gewusst':'Det kunde jag', combo:n => `${n} i rad` },
-  es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', 'Doch gewusst':'Lo sabía', combo:n => `${n} seguidas` }
+  sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', 'Doch gewusst':'Det kunde jag', 'Beim zweiten Hören':'På andra försöket', combo:n => `${n} i rad` },
+  es:{ 'Richtig':'Correcto', 'Fast richtig':'Casi correcto', 'Falsch':'Incorrecto', 'Lösung':'Solución', 'Doch gewusst':'Lo sabía', 'Beim zweiten Hören':'A la segunda', combo:n => `${n} seguidas` }
 };
 const tlTask = (c, lang) => tlPref(lang) === 'fort' && !(c && c.kickDe);
 function verdictPill(cls, de, lang, c){
@@ -215,15 +215,16 @@ const comboText = (n, lang, c) => (tlTask(c, lang) && VERDICT_TL[lang] ? `<span 
 // Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
 const UI_TL = {
   sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'So prüfen':'Kontrollera så', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
-    'Doch gewusst':'Det kunde jag', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud',
+    'Doch gewusst':'Det kunde jag', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud', 'Auflösen':'Visa svaret', 'Ganzer Satz':'Hela meningen', 'Du hattest':'Du skrev',
     'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
     'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
-    q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel` },
+    q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel`,
+    words:(k, n) => `${k} av ${n} ord`, heard:(k, n) => `Du hörde ${k} av ${n} ord`, missing:n => (n === 1 ? 'Ett ord saknas' : `${n} ord saknas`) },
   es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'So prüfen':'Comprobar así', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
-    'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido',
+    'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido', 'Auflösen':'Ver la solución', 'Ganzer Satz':'Frase entera', 'Du hattest':'Has escrito',
     'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
     'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',
@@ -231,7 +232,8 @@ const UI_TL = {
     'Mit Pronomen statt Nomen':'Con pronombre en lugar de sustantivo',
     'Unwirklich: Es ist nicht so.':'Irreal: no es así.', 'Unwirklich, in der Vergangenheit: Es war nicht so.':'Irreal, en el pasado: no fue así.',
     'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
-    q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal` }
+    q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal`,
+    words:(k, n) => `${k} de ${n} palabras`, heard:(k, n) => `Has oído ${k} de ${n} palabras`, missing:n => (n === 1 ? 'Falta una palabra' : `Faltan ${n} palabras`) }
 };
 // „z. B.“ im Platzhalter der Zahlenfelder (seit 24.126.0). Nicht in UI_TL: Platzhalter lassen sich nicht nachschlagen, dort aber muss jedes Wort es.
 const EG_TL = { sv:'t.ex.', es:'p. ej.' };

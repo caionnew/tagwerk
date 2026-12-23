@@ -148,16 +148,10 @@ function viewRun(){
         <div class="ex-a">${done ? doneAnswer(c, lang) : `<input type="text" id="answer" class="tw" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${esc(L.ph)}" value="${esc(c.input)}" aria-label="Antwort">`}
         ${done ? '' : charbar(lang)}</div>`;
     }
-  } else if (ex.type === 'dict') {
-    const item = itemById(ex.id);
-    body = `<p class="kicker">${kick('Hör zu und schreib den Satz auf', lang, c)}${item.tat && item.tat.audio ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : ''}</p>
-      <div class="ex-a"><div class="btnrow m0 mb-16"><button type="button" class="ghost icon" data-a="play" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="play" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>
-      ${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`}
-      ${done ? '' : charbar(lang)}</div>`;
-  }
+  } else if (ex.type === 'dict') body = dictBody(ex, c, lang);
   let actions;
   if (!done) {
-    const giveup = `<button type="button" class="ghost" data-a="giveup">${ui('Weiß ich nicht', lang, c)}</button>`;
+    const giveup = `<button type="button" class="ghost" data-a="giveup">${ui(c.dk && !c.dk.re ? 'Auflösen' : 'Weiß ich nicht', lang, c)}</button>`;
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
       : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'So prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
@@ -262,7 +256,7 @@ function feedbackHtml(r, ex, c){
   const lang = r.lang;
   const near = lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   // Form der anderen Norm: richtiges Spanisch, nur nicht gefragt. „Fast richtig“ hieße, an der Form fehle etwas.
-  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? 'Andere Norm' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
+  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? 'Andere Norm' : c.dk && !c.dk.re ? 'Beim zweiten Hören' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
   const combo = c.combo >= 3 && (c.combo === 3 || c.combo % 5 === 0) ? `<span class="combo">${comboText(c.combo, lang, c)}</span>` : '';
   // Bei Lücken steht rechts der Knopf zum Vorlesen; Urteil und Serie brechen links davon um.
   // Wann der Satz wiederkommt, steht nicht da (bis 24.106: „übermorgen wieder“): Planung, die beim Lernen nicht hilft.
@@ -305,10 +299,7 @@ function feedbackHtml(r, ex, c){
     if (d.note) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
     return out + acceptLink(ex, c) + foot(d.trap || (GENS[ex.gen] || {}).trap);
   }
-  if (ex.type === 'dict') {
-    const item = itemById(ex.id);
-    return out + `<p class="diff" lang="${lang}">${c.diff.html}</p><p class="gloss">${esc(item.de)}</p>${c.result !== 'ok' ? '<p class="legend"><span class="w-near">Gelb</span>: Schreibung falsch. <span class="w-miss">Rot</span>: Wort fehlt oder ist falsch.</p>' : ''}`;
-  }
+  if (ex.type === 'dict') return dictFeedback(r, ex, c, out);
   const item = ex.id ? itemById(ex.id) : null;
   const solution = ex.type === 'gen' ? (ex.data.full || ex.data.answers[0]) : item.target, F = fixInfo(lang, ex, c);
   const origin = item ? originOf(item) : '', originLine = origin ? `<p class="expl orig"><span class="lbl-o">Herkunft:</span> ${termify(origin)}</p>` : '';

@@ -1312,7 +1312,7 @@ function startRun(kind, opts){
       queue = items.slice(0, 8).map(data => ({ type:'gen', gen:'textgap_' + lang, data }));
     }
   }
-  else if (kind === 'dict') queue = freshFirst(BANK[lang].filter(i => stOf(i.id) && (canSpeak() || (i.tat && i.tat.audio && !i.tat.audio.blocked))), 'dict_' + lang, 10).map(i => ({ type:'dict', id:i.id }));
+  else if (kind === 'dict') queue = dictPick(lang).map(i => ({ type:'dict', id:i.id }));
   else if (kind === 'extraNew') queue = pickNew(lang, (opts && opts.n) || size().newPer).map(exFor);
   if (!queue.length) { note(empty, 'warn'); render(); return; }
   if (S.run && !S.run.finished && S.run.kind === 'daily' && kind !== 'daily') S.dailyRun = S.run;
@@ -1371,6 +1371,8 @@ function prepCur(){
   }
   if (ex.type === 'tiles') ex.picked = [];
   r.cur = { input:ex.type === 'gen' && ex.data && ex.data.start ? ex.data.start : '', state:'answer', result:null, intro:true };
+  // Hördiktat, zweiter Versuch: gleich als Lücken
+  if (ex.type === 'dict' && ex.gaps) r.cur.dk = { re:1, k:0, sp:ex.gaps.map(x => Object.assign({}, x)) };
   S.focus = true;
 }
 // Ein gezieltes Ablenkwort an der Stelle, um die es im Thema geht (falsche Partikel, le statt se)

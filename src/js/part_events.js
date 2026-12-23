@@ -205,7 +205,10 @@ const ACTIONS = {
     const ex = r.queue[r.idx]; const i = Number(b.dataset.i), from = b.getBoundingClientRect(); ex.picked = ex.picked.filter(x => x !== i); render(); flyFrom(from, `.tiles-pool [data-a=pickt][data-i="${i}"]`);
   },
   'resetTiles'(b, e, r, a){ r.queue[r.idx].picked = []; render(); },
-  'play'(b, e, r, a){ playItem(itemById(r.queue[r.idx].id), Number(b.dataset.rate)); },
+  'play'(b, e, r, a){ dictPlay({ slow:b.dataset.slow === '1' }); },
+  'dall'(b, e, r, a){ dictPlay({ all:true }); },
+  'dfrom'(b, e, r, a){ dictPlay({ from:Number(b.dataset.k) }); },
+  'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9); },
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
   'char'(b, e, r, a){
@@ -539,6 +542,7 @@ const ACTIONS = {
       if (DB.pace) delete DB.pace[lang];
       if (DB.first) delete DB.first[lang];
       if (DB.ff) delete DB.ff[lang];
+      if (DB.ear) delete DB.ear[lang];
       if (DB.stair) delete DB.stair[lang];
       if (DB.rj) delete DB.rj[lang];
       // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
@@ -585,7 +589,7 @@ document.addEventListener('focusin', e => {
 });
 document.addEventListener('input', e => {
   const r = S.run;
-  if (e.target.id === 'answer' && r && r.cur) { r.cur.input = e.target.value; sizeGap(e.target); }
+  if (e.target.id === 'answer' && r && r.cur) { r.cur.input = e.target.value; sizeGap(e.target); dictTick(); }
   if (e.target.id === 'wtext' && S.write) { S.write.text = e.target.value; saveDraftSoon(); }
   if (e.target.id === 'bonusText' && r && r.bonus) r.bonus.text = e.target.value;
   if (e.target.id === 'ownDe' && S.own) S.own.de = e.target.value;

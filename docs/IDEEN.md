@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 23. Dezember 2026 (nach 26.12.9)
+Stand: 23. Dezember 2026 (nach 26.12.10)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -122,7 +122,7 @@ Umgesetzt: Gruß jeden Tag anders, mit Wochentag und Anlass, Thema auf „Heute�
 ### Abwechslung in den Übungen (Befund vom 20.12., Zahlen in BEFUNDE.md „Bestand und Abwechslung“)
 
 - **Fehler finden, wo es fast fehlt (B):** Partikelverben (1 %), Zukunft & Modalverben (2 %), Konditional und Indefinido/Imperfecto (je 1 %), dazu Reflexivverben und Modalpartikeln, die gar keins haben: typische Fehler aus der Satzbank mit `falsch:` (wie bei den Festen Verbindungen), etwa „Jag tycker om inte“, „me olvidé las llaves“. Reflexivverben zuerst (23 % Fehler bei dir).
-- **Diktat im Tagwerk (B):** Hören kommt im Tagwerk nur als Preis vor (Spanisch 4 Höraufgaben in 35 Tagen). Ein Diktat eines geübten Satzes je Tagwerk statt einer der drei Übungsformen, im Wechsel. Vorher prüfen, ob die Stimme auf deinem Handy beide Sprachen sauber spricht.
+- **Diktat im Tagwerk (A−, vorher B):** Hören kommt im Tagwerk nur als Preis vor (Spanisch 4 Höraufgaben in 35 Tagen). Ein Diktat eines geübten Satzes je Tagwerk statt einer der drei Übungsformen, im Wechsel. Seit 26.12.10 ist die Übung dafür gut genug: Verhörtes belastet kein Grammatikthema, und die Lücken machen aus einem Fehler eine zweite Aufgabe. Offen: ob die Stimme auf deinem Handy beide Sprachen sauber spricht und wie „Ohne Ton“ im Tagwerk damit umgeht. Nach ein paar Runden entscheiden.
 - **Genus-Fallen ins Tagwerk (B−):** Nur Wörter, die du zuletzt falsch hattest, einmal am Tag als „Welches Wort passt?“. Bei 0 von 53 und 5 von 80 Fehlern lohnt mehr nicht; im Tagwerk steckt das Genus schon im Umbauen (24 % und 10 % der Aufgaben).
 - **Kleine Generatoren erweitern (C+, ab Frühjahr):** Konnektoren (42 verschiedene), Verbalperiphrasen (42), „werden“ (42), Verben mit Präposition (57 und 58), por/para (62). Bei rund 10 Aufgaben im Monat kommt jede nach etwa vier Monaten wieder; im zweiten Halbjahr spürbar.
 - **Umbauen für Reflexivverben (B):** Aus „Olvidé las llaves“ wird „Se me olvidaron las llaves“ (ungewollt, Zahl richtet sich nach dem Ding), dazu das unpersönliche se. Verwandt mit dem si-Satz, eine Familie in `TRANS_ES`.

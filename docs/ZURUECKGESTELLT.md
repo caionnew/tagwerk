@@ -192,6 +192,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Anki-Anbindung (D, entfernt in 24.39).** Du nutzt Anki nicht. „An Anki“ im Wörterbuch und der Import aus Anki-Exporten sind weg; die Wiederholung plant die App selbst mit FSRS.
 - **Abgleich zwischen Geräten (D).** Bräuchte Server und Konto. Das Backup leistet das von Hand.
 - **Prüfungsvorbereitung (Swedex, DELE) (D).** Andere Ziele, andere Inhalte.
+- **Aus dem Umbau des Hördiktats (23.12.):** Satz mit mehreren Lücken auf einmal (C: der Fokus springt, und es spielt nie genau die Stelle, an der man schreibt); dein falsches Wort in der Lücke vorausgefüllt (C: man verbessert Buchstaben, statt neu zu hören); die Zahl der Buchstaben je Lücke zeigen (D: verrät das Wort); Wellenbild des Satzes (C: die Stimme gibt keins her, ein erfundenes wäre falsch); höchstens dreimal abspielen (D: übt Merken, nicht Hören); Verhörtes in den Lernstand des Satzes rechnen (D: Der Abstand misst, ob du ihn sagen kannst).
 - **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
 - **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
 - **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.

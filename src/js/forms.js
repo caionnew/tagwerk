@@ -530,11 +530,19 @@ const svIdag = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x])
 const TRANS_SV = [[svBisats, 6], [svCause, 8], [svFront, 6], [svWhen, 13], [svTold, 17], [svAsked, 15], [svIt, 16], [svAgree, 15], [svIngen, 15]];
 const transPick = list => { let r = Math.random() * list.reduce((a, x) => a + x[1], 0); for (const [f, w] of list) { r -= w; if (r <= 0) return f(); } return list[0][0](); };
 const genTransSv = () => transPick(TRANS_SV);
-// Umbauen mit einer Anpassung aus dem Thema t (Schwerpunkt der Woche), sonst null
-function transFor(list, t){
-  for (let k = 0; k < 60; k++) { const d = transPick(list); if (d.trap === t || (d.parts || []).some(p => p.t === t)) return d; }
-  return null;
+// Aufgabe zum Thema t aus einem gemischten Generator, sonst null. Bis zum ersten Treffer 400 Züge (seit 26.12.10, vorher 60): Seltene
+// Themen kommen nur in 7 % der Züge vor, nach 60 blieb in rund 1 % der Fälle nichts, und es kam still eine Aufgabe zu einem anderen
+// Thema. Hat ein Thema dort gar keine Aufgaben, merkt sich none das und sucht nicht noch einmal.
+function seekFor(make, hit){
+  const none = new Set();
+  return t => {
+    if (none.has(t)) return null;
+    for (let k = 0; k < 400; k++) { const d = make(); if (hit(d, t)) return d; }
+    none.add(t); return null;
+  };
 }
+// Umbauen mit einer Anpassung aus dem Thema t (Schwerpunkt der Woche)
+const transFor = list => seekFor(() => transPick(list), (d, t) => d.trap === t || (d.parts || []).some(p => p.t === t));
 
 // Spanisch: Modus nach dem Auslöser. Neben den Auslösern mit Subjuntivo stehen solche mit Indikativ (creo que, sé que):
 // Der Satzanfang sieht gleich aus, die Entscheidung muss man treffen.
@@ -1209,14 +1217,14 @@ const STRAHL_SHEET = {
     perfecto:[[{ t:'today', verb:'perder', now:'ahora', box:'hoy', f:'ha perdido' }, 'heute, der Tag läuft noch: Perfecto (in Spanien)'], [{ t:'point', side:-1, verb:'perder', now:'ahora', f:'perdió' }, 'früher, abgeschlossen: Indefinido']]
   }
 };
-const tlFor = make => t => { for (let k = 0; k < 60; k++) { const d = make(); if (d.trap === t) return d; } return null; };
+const tlFor = make => seekFor(make, (d, t) => d.trap === t);
 
 /* ---------- Registrierung: als Generatoren mit Kennzeichen „form“ ---------- */
 Object.assign(GENS, {
   spot_sv:{ lang:'sv', form:true, daily:true, label:'Fehler finden', make:genSpotSv, makeFor:t => spotFor('sv', t), seen:d => spotSeen('sv', d) },
   spot_es:{ lang:'es', form:true, daily:true, label:'Fehler finden', make:genSpotEs, makeFor:t => spotFor('es', t), seen:d => spotSeen('es', d) },
-  trans_sv:{ lang:'sv', form:true, daily:true, label:'Umbauen', make:genTransSv, makeFor:t => transFor(TRANS_SV, t) },
-  trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs, makeFor:t => transFor(TRANS_ES, t) },
+  trans_sv:{ lang:'sv', form:true, daily:true, label:'Umbauen', make:genTransSv, makeFor:transFor(TRANS_SV) },
+  trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs, makeFor:transFor(TRANS_ES) },
   time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('sv') },
   time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('es') },
   strahl_sv:{ lang:'sv', trap:'tid', short:'Zeitstrahl', label:'Zeitstrahl', make:strahlSv, makeFor:tlFor(strahlSv) },

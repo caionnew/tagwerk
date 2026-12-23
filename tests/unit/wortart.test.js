@@ -14,8 +14,8 @@ test('Wortart eines Wortes: Präposition, Artikel/Pronomen, Verb (auch Hilfs- un
   // Zahlwörter zählen nicht; in Verb-Themen ist ein unbekanntes Wort ein Verb
   assert.deepEqual(wc('sv', 'två tolv'), ['', '']);
   assert.deepEqual(wc('es', 'dos veinte'), ['', '']);
-  assert.deepEqual(wc('es', 'imprimían', true), ['verb']);
-  assert.deepEqual(wc('es', 'imprimían'), ['form']);
+  assert.deepEqual(wc('es', 'zurcían', true), ['verb']);
+  assert.deepEqual(wc('es', 'zurcían'), ['form']);
 });
 
 const rec = (lang, ex, c, good) => run(`(() => { DB = freshDB(); DB.tlog = {}; recordAnswer('${lang}', ${JSON.stringify(ex)}, ${JSON.stringify(c)}, ${good}); return DB.tlog[today()]['${lang}']; })()`);

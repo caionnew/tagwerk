@@ -30,7 +30,7 @@ function kbFreeze(h){
 // Vor dem Neuzeichnen nach dem Prüfen: den Abstand merken, nur mit offener Tastatur (sonst darf er wie bisher Platz machen)
 function kbHold(){
   const sp = document.querySelector('.ex-sp');
-  if (sp && kbOpen()) { KB.h = window.innerHeight; kbFreeze(sp.getBoundingClientRect().height); }
+  if (sp && kbOpen()) { KB.h = window.innerHeight; kbKeep(); kbFreeze(sp.getBoundingClientRect().height); }
 }
 const kbSpacer = ex => `<div class="ex-sp${S.hold && S.hold.ex === ex ? `" style="--hold:${S.hold.h}px" data-hold="1` : ''}" aria-hidden="true"></div>`;
 // Erst wenn die Tastatur zu ist (oder nach einer halben Sekunde, falls sie offen bleibt)
@@ -62,8 +62,11 @@ function kbResize(){
   // Erst wenn die Tastatur steht: Höhe merken. Ist sie höher als gedacht und verdeckt etwas, rückt die Antwort genau so weit hoch
   KB.still = setTimeout(() => {
     if (!kbOpen()) return;
-    KB.h = window.innerHeight; kbKeep(); kbDone();
-    const c = S.run && S.run.cur, sp = document.querySelector('.ex-sp[data-hold]'), over = document.documentElement.scrollHeight - window.innerHeight;
+    const c = S.run && S.run.cur;
+    // Nach dem Prüfen geht sie gerade zu: Stockt das (volles Gerät), wäre die halbe Höhe gemerkt und der nächste Satz rückte nach
+    if (!c || c.state === 'answer') { KB.h = window.innerHeight; kbKeep(); }
+    kbDone();
+    const sp = document.querySelector('.ex-sp[data-hold]'), over = document.documentElement.scrollHeight - window.innerHeight;
     if (sp && c && c.state === 'answer' && over > 0) kbFreeze(Math.max(18, sp.getBoundingClientRect().height - over));
   }, 180);
 }

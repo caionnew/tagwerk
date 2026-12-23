@@ -5237,7 +5237,7 @@ nuestra|nuestro|unsere
 nuestros|nuestro|unsere (männlich, Mehrzahl)
 nuestras|nuestro|unsere (weiblich, Mehrzahl)
 estos|este|diese (männlich, Mehrzahl)
-ese||dieser (da)
+ese||dieser (da); la ese = der Buchstabe S
 esos|ese|diese (da, männlich, Mehrzahl)
 esas|ese|diese (da, weiblich, Mehrzahl)
 vecina|vecino|Nachbarin
@@ -5979,7 +5979,7 @@ llovido|llover|geregnet (Partizip)
 cuántas|cuánto|wie viele (weiblich)
 mudado|mudarse|umgezogen (Partizip)
 casamos|casarse|wir heirateten
-encuentro|encontrarse|ich finde; me encuentro mal = mir geht es schlecht
+encuentro|encontrarse|ich finde; me encuentro mal = mir geht es schlecht; als Nomen: Begegnung, Treffen (el encuentro)
 mal|mal|schlecht
 vida|vida|Leben
 reído|reírse|gelacht (Partizip)
@@ -7490,7 +7490,7 @@ kilos|kilo|Kilo (Plural)
 kilo||Kilo
 frente||Front; Stirn; frente a = gegenüber, im Vergleich zu; frente al = gegenüber (dem)
 tereré||Tereré: kalt aufgegossener Mate (Paraguay)
-quedar||bleiben; übrig bleiben; sich verabreden
+quedar||bleiben; übrig bleiben; sich verabreden; quedar bien con alguien = bei jemandem einen guten Eindruck machen
 dejar||lassen; verlassen; dejar de = aufhören zu; dejar un hábito = eine Gewohnheit ablegen
 depender||abhängen; depender de = abhängen von
 creer||glauben
@@ -7527,7 +7527,7 @@ euro||Euro
 domingo||Sonntag
 caer||fallen
 caerse||hinfallen; ausfallen (Zahn)
-echar||werfen; gießen (Wasser)
+echar||werfen; gießen (Wasser); hinauswerfen, vertreiben; echar de menos = vermissen
 subir||hochgehen, steigen, hinaufbringen; erhöhen; subir el volumen = lauter stellen
 llamar||anrufen, rufen, nennen; se llama = heißt
 llamarse||heißen
@@ -7885,7 +7885,7 @@ presentación||Präsentation, Vortrag
 regalar||schenken
 regalaste|regalar|schenktest (Indefinido)
 sonado|sonar|geklingelt
-sonar||klingeln, läuten
+sonar||klingeln, läuten; klingen; sonar a plural = nach Mehrzahl klingen
 sucursal||Filiale, Zweigstelle
 sucursales|sucursal|Filialen (Plural)
 sueldo||Gehalt, Lohn
@@ -8924,7 +8924,7 @@ sabe|saber|weiß (Präsens, él, ella, usted); nunca se sabe = man weiß nie
 otra|otro|andere (weiblich); otra vez = wieder, noch einmal; una y otra vez = immer wieder
 calle||die Straße (la calle)
 calles|calle|die Straßen
-caras|caro|teuer (weiblich, Plural); als Nomen: Gesichter
+caras|caro|teuer (weiblich, Plural); als Nomen: Gesichter, Seiten
 vivienda||Wohnung, Wohnraum
 viviendas|vivienda|Wohnungen
 españoles|español|die Spanier; spanisch (Plural)
@@ -9451,7 +9451,7 @@ tabaco||Tabak
 vencedor||Sieger
 venganza||Rache
 violento||gewaltsam, gewalttätig
-voz||Stimme
+voz||Stimme; en voz baja = leise
 aguantar||aushalten, standhalten
 albacete||Albacete (Stadt in der Mancha)
 alcázar||Burg, Festung; el Alcázar de Toledo = die Festung von Toledo
@@ -9695,7 +9695,7 @@ the||The Times = Londoner Tageszeitung
 times||The Times = Londoner Tageszeitung
 trescientas|trescientos|dreihundert
 tripulación||Besatzung
-vagón||Waggon
+vagón||Waggon, Eisenbahnwagen; vagón de ganado = Viehwaggon
 verso||Vers, Zeile
 vinaròs||Vinaròs (Küstenstadt bei Castellón)
 vizcaya||Biscaya (baskische Provinz)
@@ -9985,6 +9985,165 @@ váyase|irse|gehen Sie (Imperativ, usted)
 merienda||Zwischenmahlzeit am Nachmittag
 guiri||ausländischer Tourist (umgangssprachlich, Spanien)
 guiris|guiri|ausländische Touristen (umgangssprachlich, Spanien)
+abraham||Abraham (Vorname)
+abravanel||Abravanel (Familienname)
+adar||Adar (Monat im jüdischen Kalender, Februar oder März)
+agora||alte Form von ahora: jetzt
+alarcón||Alarcón (Familienname)
+aliados||die Alliierten; Verbündete
+amarga|amargo|bitter (weiblich)
+amargo||bitter
+antepasado||Vorfahr
+antepasados|antepasado|Vorfahren
+aparte||getrennt, extra; una zona aparte = ein eigener Bereich
+atenas||Athen
+atias||Atias (Familienname)
+auschwitz||Auschwitz (deutsches Konzentrations- und Vernichtungslager)
+av||Aw (Monat im jüdischen Kalender, Juli oder August)
+banquero||Bankier
+banqueros|banquero|Bankiers
+barba||Bart
+bastar||genügen, reichen
+bautizar||taufen
+bautizarse||sich taufen lassen
+bejarano||Bejarano (Familienname)
+belgrado||Belgrad
+bergen-belsen||Bergen-Belsen (deutsches Konzentrationslager)
+biblia||Bibel
+bienvenido||willkommen
+bienvenidos|bienvenido|willkommen (Plural)
+bou||Bou; Port Bou = Grenzort in Katalonien
+bucarest||Bukarest
+cantar||singen
+castilla||Kastilien (Landschaft und altes Königreich)
+clérigo||Geistlicher
+consolar||trösten
+consolarla|consolar|sie trösten (Infinitiv mit la)
+constantinopla||Konstantinopel (heute Istanbul)
+converso||getaufter Jude oder Nachkomme (im Spanien des 15. und 16. Jahrhunderts)
+conversos|converso|getaufte Juden und ihre Nachkommen
+conversa|converso|getaufte Jüdin oder Nachkommin
+crio|criar|zog auf; in alten Texten: schuf
+cristiano||christlich; Christ
+cristianos|cristiano|Christen; christlich (Plural)
+cristiana|cristiano|christlich (weiblich); Christin
+cronista||Chronist
+cuatrocientas||vierhundert (weiblich)
+descender||abstammen; hinuntergehen
+descendiente||Nachkomme
+descendientes|descendiente|Nachkommen
+desprecio||Verachtung
+dios||Gott
+distinguir||unterscheiden
+distraer||ablenken
+duarte||Duarte (Vorname)
+duque||Herzog
+edicto||Erlass, Edikt
+enrique||Enrique (Vorname)
+especialista||Fachmann, Fachfrau
+especialistas|especialista|Fachleute
+estambul||Istanbul
+examinar||prüfen
+examinarse||geprüft werden, eine Prüfung ablegen
+expulsar||vertreiben, ausweisen
+expulsado||Vertriebener; vertrieben
+expulsados|expulsado|Vertriebene
+expulsión||Vertreibung, Ausweisung
+fe||Glaube
+ferrand||Ferrand (alter Vorname)
+ferrara||Ferrara (Stadt in Norditalien)
+generaciones|generación|Generationen
+gracia||Gracia (Vorname); Anmut
+grecia||Griechenland
+griego||griechisch; Grieche
+griegas|griego|griechisch (weiblich, Plural)
+gustar||gefallen
+haketía||Haketía (Judenspanisch in Nordmarokko)
+hebreo||Hebräisch; hebräisch
+hebrea|hebreo|hebräisch (weiblich)
+imperio||Reich, Imperium
+imprenta||Druckerei
+imprimir||drucken
+inquisición||Inquisition (kirchliches Gericht unter der Krone)
+inquisidor||Inquisitor
+isaac||Isaac (Vorname)
+isabel||Isabel (Vorname); Isabella
+israel||Israel
+jerusalén||Jerusalem
+jerónimo||Jerónimo (Vorname)
+judas||Judas
+judaísmo||Judentum
+judeoespañol||Judenspanisch
+judío||jüdisch; Jude
+judía|judío|jüdisch (weiblich); Jüdin
+judíos|judío|Juden; jüdisch (Plural)
+ladino||Ladino (Judenspanisch, vor allem die wörtliche Bibelsprache)
+leyenda||Legende, Sage
+leyendas|leyenda|Legenden, Sagen
+macedonia||Makedonien
+magnífico||großartig, prächtig
+magnífica|magnífico|großartig, prächtig (weiblich)
+marido||Ehemann
+musulmán||muslimisch; Muslim
+nacionalidad||Staatsangehörigkeit
+nasi||Nasi (Familienname)
+negocio||Geschäft
+negocios|negocio|Geschäfte; mujer de negocios = Geschäftsfrau
+neutral||neutral
+neutrales|neutral|neutral (Plural)
+orsova||Orșova (Stadt an der Donau in Rumänien)
+otomano||osmanisch
+pegar||kleben; schlagen; pegarse = hängen bleiben, sich übertragen
+pinel||Pinel (Familienname)
+plata||Silber; Geld (Lateinamerika)
+plural||Mehrzahl, Plural
+port||Port; Port Bou = Grenzort in Katalonien
+portada||Titelseite, Titelblatt
+portuguesa|portugués|portugiesisch (weiblich); Portugiesin
+prejuicio||Vorurteil
+prejuicios|prejuicio|Vorurteile
+presión||Druck
+principios|principio|Anfang (Plural); Grundsätze; a principios de = Anfang …
+pulido||Pulido (Familienname)
+purim||Purim (jüdisches Fest im Februar oder März)
+rabino||Rabbiner
+rabinos|rabino|Rabbiner (Plural)
+radigales||Radigales (Familienname)
+redondear||runden, abrunden
+refrán||Sprichwort
+refranes|refrán|Sprichwörter
+religión||Religion
+revah||Revah (Familienname)
+revuelta||Aufstand, Aufruhr
+romero||Romero (Familienname); Rosmarin
+salónica||Saloniki (Thessaloniki, Hafenstadt in Griechenland)
+saquear||plündern
+senador||Senator
+sincero||aufrichtig
+sinceros|sincero|aufrichtig (Plural)
+sospechar||vermuten, ahnen
+tatuar||tätowieren
+tela||Stoff, Tuch
+templo||Tempel
+título||Titel
+tob||Tob; Yom Tob = hebräischer Vorname
+torquemada||Torquemada (Familienname)
+turco||türkisch; Türke
+turcas|turco|türkisch (weiblich, Plural)
+unanimidad||Einstimmigkeit; por unanimidad = einstimmig
+usque||Usque (Familienname)
+vagones|vagón|Waggons
+valer||wert sein, gelten
+vargas||Vargas (Familienname)
+viña||Weinberg
+yom||Yom; Yom Tob = hebräischer Vorname
+árabe||arabisch; Arabisch; Araber
+adelante||vorwärts; herein; más adelante = später
+extraño||seltsam, fremd
+delgado||dünn, schlank
+delgadas|delgado|dünn, schlank (weiblich, Plural)
+vano||vergeblich; en vano = vergeblich, umsonst
+vi|ver|ich sah; in Königsnamen VI: der Sechste
 `
 };
 

@@ -1877,6 +1877,171 @@ El último parte decía que la guerra había terminado. Para las familias que to
         'Ministerio de la Presidencia, Begründung zum Entwurf des Gesetzes über das demokratische Gedächtnis (Lücken des Gesetzes 52/2007 bei der Suche); Tribunal Supremo, Urteil 101/2012, nach Público und dem Consejo General del Poder Judicial (Freispruch, Amnestie und Verjährung)',
         'La Moncloa, 21.10.2019, und El Independiente (Exhumierung am 24.10.2019 nach dem Urteil vom 30.9., Hubschrauber nach Mingorrubio); Gesetz 20/2022, BOE vom 20.10.2022, nach La Moncloa und Orain (Suche als Aufgabe des Staates, 114 000 Verschwundene, Karte und DNA-Bank); Deia, 2023 (Umbenennung in Valle de Cuelgamuros)',
         'Público, 2023 (Beginn der Arbeiten in den Krypten am 12.6.2023); La Moncloa, 12.3.2025, und Ministerio de Política Territorial, 30.1.2026 (erste Tote an die Familien übergeben); Público, 2021 (Tod von Manuel Lapeña mit 97 Jahren); Equipo Nizkor, 2009, Público, 2016, und Crónica, 2026 (Grabungen in Alfacar ohne Ergebnis, die Familie unterstützt die Suche nicht)'] }
+  ] },
+// Paket 7 (26.12.8): „Ein Tag, der alles änderte“, sieben Tage zwischen 1492 und heute, ein Faden. Nichts erfunden; Fakten geprüft am
+// 23.12.2026 an den Quellen je Teil, Legenden als solche benannt.
+{ id:'sefarad', title:'La lengua que se fue', topic:'Sprache', level:'B2', form:'tage',
+  teaser:'Un idioma que salió de España en 1492 y siguió hablándose a miles de kilómetros.',
+  intro:['En 1492, los judíos de España tuvieron que marcharse y se llevaron su lengua. Esta es la historia de lo que pasó con ella durante más de quinientos años.',
+    '1492 mussten die Juden Spanien verlassen und nahmen ihre Sprache mit. Das ist die Geschichte dessen, was in mehr als fünfhundert Jahren aus ihr wurde.'],
+  real:'Alles belegt: Personen, Orte, Daten und Zahlen. Nichts ist erfunden. Wo etwas nur Legende ist, sagt es der Text.',
+  cast:[['Ángel Pulido', 'Arzt und Senator aus Madrid', 1], ['Enrique Bejarano', 'leitet eine jüdische Schule in Bukarest', 1],
+    ['Isabel und Fernando', 'die Katholischen Könige', 2], ['Ferrand Martínez', 'Geistlicher in Sevilla', 2], ['Isaac Abravanel', 'verwaltet Geld der Könige, jüdisch', 2], ['Tomás de Torquemada', 'Großinquisitor', 2],
+    ['Yom Tob Atias', 'Drucker in Ferrara, auch Jerónimo de Vargas', 4], ['Abraham Usque', 'Drucker in Ferrara, auch Duarte Pinel', 4], ['Gracia Nasi', 'Geschäftsfrau aus Portugal', 4],
+    ['Pedro Antonio de Alarcón', 'Schriftsteller, mit dem Heer in Marokko', 5], ['Isaac Revah', 'Kind aus Saloniki', 6], ['Sebastián de Romero Radigales', 'spanischer Konsul in Athen', 6], ['Felipe VI', 'König von Spanien seit 2014', 7]],
+  words:[['antepasado', 1], ['barco', 1], ['edicto', 2], ['judío', 2], ['converso', 2], ['bautizar', 2], ['frontera', 3], ['llave', 3], ['imprenta', 4], ['hebreo', 4], ['prejuicio', 5], ['decreto', 5], ['nacionalidad', 6], ['campamento', 6], ['academia', 7]],
+  parts:[
+    { title:'¿Es usted español?', when:'1903', date:'En el Danubio, lunes 24 de agosto de 1903',
+      body:`Son las cinco de la mañana cuando el barco sale de Belgrado. A bordo va el médico y senador Ángel Pulido, de Madrid, con su familia. Quieren llegar a Constantinopla, pero en Macedonia hay una revuelta, así que han elegido el camino del río.
+
+Cerca de ellos, una mujer de pelo gris mira el agua sin decir nada. Su marido, un hombre pequeño y muy delgado, intenta consolarla. Habla en voz baja, y los Pulido entienden cada palabra. Es español. Un español extraño, antiguo, que no se parece al de Madrid.
+
+A Pulido no le sorprende del todo. Veinte años antes, en otro barco de este mismo río, un anciano de barba gris se le acercó con el sombrero en la mano y le preguntó: «¿Es usted español?». Pulido dijo que sí. El anciano contestó que él también lo era, pero de Oriente.
+
+Aquella vez, Pulido contó el encuentro en un periódico. Esta vez quiere saber más.
+
+El hombre del barco se llama Enrique Bejarano y dirige una escuela judía en Bucarest. Viaja para distraer a su mujer: se les ha muerto una hija. Conoce más de diez lenguas, pero en su escuela la religión se enseña en esta. Durante diez horas le cuenta a Pulido leyendas, canciones y refranes que sus antepasados se llevaron de España.
+
+A las cuatro de la tarde, el barco llega a Orsova y las dos familias se despiden. Pulido baja a tierra con una pregunta que ya no lo dejará en paz. Hay gente que lleva más de cuatro siglos lejos de España y sigue hablando español. ¿Cómo es posible que en España casi nadie lo sepa?
+
+Para entender por qué se fueron, hay que volver al día en que alguien firmó un papel.`,
+      q:[['Warum überrascht Pulido das Spanisch auf dem Schiff nicht völlig?', ['Er ist solchen Leuten schon einmal begegnet', 'Er hat in Madrid ein Buch über sie gelesen und sucht sie', 'Er weiß, dass viele Spanier am Fluss leben'], 'Veinte años antes, en otro barco de este mismo río, un anciano de barba gris se le acercó con el sombrero en la mano y le preguntó: «¿Es usted español?».', '¿Por qué no se sorprende del todo Pulido al oír español en el barco?', ['Ya se había encontrado una vez con gente así', 'Había leído en Madrid un libro sobre ellos y los busca', 'Sabe que muchos españoles viven junto al río']],
+         ['Was meint der alte Mann, als er sich „Spanier aus dem Orient“ nennt?', ['Seine Vorfahren kamen aus Spanien, er selbst nicht', 'Er ist in Spanien geboren und später ausgewandert', 'Er hat im Orient Spanisch gelernt'], 'El anciano contestó que él también lo era, pero de Oriente.', '¿Qué quiere decir el anciano con que es español «de Oriente»?', ['Sus antepasados vinieron de España, él no', 'Nació en España y emigró más tarde, ya de mayor', 'Aprendió español en Oriente']],
+         ['Welche Frage nimmt Pulido mit an Land?', ['Warum man in Spanien nichts von diesen Leuten weiß', 'Ob er doch noch nach Konstantinopel weiterreisen soll', 'Wie Bejarano so viele Sprachen gelernt hat'], '¿Cómo es posible que en España casi nadie lo sepa?', '¿Con qué pregunta baja Pulido a tierra?', ['Por qué en España no se sabe nada de esta gente', 'Si debe seguir de todos modos hasta Constantinopla', 'Cómo aprendió Bejarano tantas lenguas']]],
+      keep:[['Esta vez quiere saber más.', 'Diesmal will er mehr wissen.'], ['Habla en voz baja, y los Pulido entienden cada palabra.', 'Er spricht leise, und die Pulidos verstehen jedes Wort.']],
+      src:['Ángel Pulido, „Españoles sin patria y la raza sefardí“ (Madrid 1905, Internet Archive): Abfahrt in Belgrad am 24.8.1903, das Ehepaar Bejarano, Orsova', 'Global Literature in Libraries Initiative, Auszug aus „Sephardic Jews and the Spanish Language“ (Begegnung vom 31.8.1883, Gespräch von sechs bis vier Uhr, Bejaranos Sprachen, seine Schule)'] },
+    { title:'Un papel en Granada', when:'1492', date:'Granada, 31 de marzo de 1492',
+      hook:'Un edicto se firma en marzo, pero nadie habla de él hasta un mes después.',
+      recap:['En 1903, el senador Ángel Pulido oye en un barco del Danubio un español muy antiguo. Lo habla Enrique Bejarano, un judío de Bucarest, y Pulido se pregunta cómo llegó esa lengua hasta allí.',
+        '1903 hört der Senator Ángel Pulido auf einem Donauschiff ein sehr altes Spanisch. Enrique Bejarano spricht es, ein Jude aus Bukarest, und Pulido fragt sich, wie diese Sprache dorthin kam.'],
+      body:`Hace tres meses que Isabel y Fernando entraron en Granada, el último reino musulmán de la Península. Hoy firman un edicto: todos los judíos de sus reinos tienen que marcharse antes de que termine julio. Al que se quede, o vuelva, lo espera la muerte.
+
+No es una decisión de un día. En junio de 1391, un clérigo de Sevilla, Ferrand Martínez, lanzó a la gente contra el barrio judío. La violencia pasó de ciudad en ciudad, hasta Valencia y Barcelona, y miles de judíos se bautizaron para salvar la vida. A ellos y a sus hijos los llamaron conversos.
+
+Muchos fueron desde entonces cristianos sinceros. Otros siguieron rezando como siempre, a escondidas. Como desde fuera no se podía distinguir a unos de otros, la sospecha cayó sobre todos. Para ellos se creó la Inquisición, que no perseguía a los judíos, sino a los conversos.
+
+De ahí sale la razón que da el edicto. Mientras haya judíos en el país, dice, los conversos nunca olvidarán su antigua religión. Queda una salida, aunque sea amarga: quien se bautice puede quedarse.
+
+Una leyenda muy conocida cuenta que Isaac Abravanel, que llevaba asuntos de dinero de los reyes, les ofreció una fortuna si rompían el papel. Entonces habría entrado el inquisidor Torquemada con una cruz en la mano para recordarles que Judas vendió a Cristo por treinta monedas. La escena es magnífica. Pruebas no hay.
+
+Lo que sí se sabe es más frío. Los reyes firman y callan. Durante casi un mes, el edicto no se hace público. A finales de abril lo leen por fin en las plazas, y a los judíos les quedan tres meses para deshacer una vida entera.`,
+      q:[['Wen verfolgte die Inquisition?', ['Getaufte Juden, die man der Heimlichkeit verdächtigte', 'Alle Juden, die sich nicht taufen lassen wollten', 'Die Muslime von Granada nach der Eroberung'], 'Para ellos se creó la Inquisición, que no perseguía a los judíos, sino a los conversos.', '¿A quién perseguía la Inquisición?', ['A los bautizados sospechosos de seguir siendo judíos', 'A todos los judíos que no querían bautizarse nunca', 'A los musulmanes de Granada tras la conquista']],
+         ['Wie begründet das Edikt die Ausweisung?', ['Der Kontakt halte die Getauften bei ihrem alten Glauben', 'Die Juden hätten im Krieg um Granada dem Feind geholfen', 'Die Könige bräuchten das Vermögen der Juden'], 'Mientras haya judíos en el país, dice, los conversos nunca olvidarán su antigua religión.', '¿Cómo justifica el edicto la expulsión?', ['El contacto mantiene a los conversos en su antigua fe', 'Los judíos ayudaron al enemigo en la guerra de Granada', 'Los reyes necesitan el dinero de los judíos']],
+         ['Was hält der Text von der Szene mit Torquemada?', ['Sie ist gut erzählt, aber nicht belegt', 'Sie erklärt, warum die Könige zögerten', 'Sie steht so in einem Bericht der Könige'], 'Pruebas no hay.', '¿Cómo valora el texto la escena con Torquemada?', ['Está bien contada, pero sin pruebas', 'Explica por qué dudaron los reyes', 'Aparece así en un informe de los reyes']]],
+      keep:[['No es una decisión de un día.', 'Diese Entscheidung ist nicht an einem Tag gefallen.'], ['Durante casi un mes, el edicto no se hace público.', 'Fast einen Monat lang wird das Edikt nicht bekannt gemacht.']],
+      src:['Wikipedia (englisch), „Expulsion of Jews from Spain“ (Begründung des Edikts, Pogrome ab Juni 1391 unter Ferrand Martínez, Abravanel und Torquemada als bekannte Legende)', 'Sefarad (CSIC), Aufsatz zur Vertreibung (Edikt vom 31. März, erst Ende April bekannt gemacht, Frist bis 31. Juli, Einfluss auf die Conversos)'] },
+    { title:'El último día', when:'jul 1492', date:'En los caminos de Castilla, 31 de julio de 1492',
+      hook:'Una casa por un burro, una viña por un trozo de tela.',
+      recap:['En marzo de 1492, Isabel y Fernando ordenan que todos los judíos dejen sus reinos o se bauticen. El edicto se hace público a finales de abril y da tiempo hasta el final de julio.',
+        'Im März 1492 befehlen Isabella und Ferdinand, dass alle Juden ihre Reiche verlassen oder sich taufen lassen. Das Edikt wird Ende April bekannt und lässt ihnen Zeit bis Ende Juli.'],
+      body:`Van a pie, en burro o en carro, hacia Portugal y hacia los puertos. Un cronista que los ve pasar escribe que unos caen y otros se levantan, que unos mueren y otros nacen por el camino. Los rabinos hacen cantar a las mujeres para dar ánimo a los demás.
+
+Han tenido tres meses para vender lo que tenían, y todo el mundo lo sabía. Para comprar barato bastaba con esperar. Hubo quien dio una casa por un burro y una viña por un trozo de tela. Además, está prohibido sacar del país oro, plata y monedas. Algunos consiguen papeles para cobrar su dinero en el extranjero, pero los banqueros se los hacen pagar muy caros.
+
+¿Cuántos se van? Durante siglos se habló de cientos de miles. Hoy los historiadores calculan entre cuarenta mil y doscientos mil, y siguen sin ponerse de acuerdo. Muchos otros se bautizan para quedarse. Y en los años siguientes algunos vuelven: si aceptan el bautismo, pueden recuperar lo que vendieron por el mismo precio.
+
+Portugal los deja entrar, y cinco años más tarde los obliga a bautizarse. A Italia y al norte de África llegan muchos. Donde mejor los reciben es en el Imperio otomano, en ciudades como Constantinopla o Salónica.
+
+La tradición judía cuenta que el último día cayó en el nueve del mes de av, la fecha en que se llora la destrucción del Templo de Jerusalén. Si se hace la cuenta, no sale: faltan dos días. También la memoria redondea.
+
+Se dice que muchos se llevan la llave de su casa, por si algún día vuelven. Más adelante habrá que hablar de esa llave.
+
+Hay algo, en cambio, que ningún guardia puede quitarles en la frontera, porque no saben que lo llevan. Cuando se pierden, preguntan el camino. Cuando tienen miedo, cantan. Y lo hacen en la lengua del país que los echa.`,
+      q:[['Warum bekamen die Juden für ihren Besitz so wenig?', ['Die Käufer wussten, dass die Zeit für sie arbeitete', 'Die Könige hatten für alle Verkäufe Höchstpreise festgelegt', 'Die Häuser waren nach dem Krieg nichts mehr wert'], 'Para comprar barato bastaba con esperar.', '¿Por qué recibieron tan poco los judíos por sus bienes?', ['Los compradores sabían que el tiempo jugaba a su favor', 'Los reyes habían fijado un precio máximo para todas las ventas', 'Las casas ya no valían nada después de la guerra']],
+         ['Was zeigt die Rechnung zum neunten Av?', ['Die Überlieferung hat das Datum passend gemacht', 'Die Frist wurde in letzter Minute um zwei Tage verkürzt', 'Die Könige wählten den Tag mit Absicht'], 'También la memoria redondea.', '¿Qué muestra la cuenta sobre el nueve de av?', ['La tradición ha ajustado un poco la fecha', 'El plazo se acortó dos días en el último momento', 'Los reyes eligieron ese día a propósito']],
+         ['Erinnerst du dich: Welchen Ausweg ließ das Edikt den Juden?', ['Sich taufen zu lassen', 'Eine hohe Summe zu zahlen', 'In ein eigenes Viertel zu ziehen'], 'Queda una salida, aunque sea amarga: quien se bautice puede quedarse.', '¿Recuerdas qué salida les dejaba el edicto a los judíos?', ['Recibir el bautismo', 'Pagar una gran cantidad', 'Irse a un barrio aparte']]],
+      keep:[['Para comprar barato bastaba con esperar.', 'Um billig zu kaufen, brauchte man nur zu warten.'], ['También la memoria redondea.', 'Auch die Erinnerung rundet.']],
+      src:['Wikipedia (englisch), „Expulsion of Jews from Spain“ (Bedingungen, Schätzungen von 40 000 bis 200 000, Rückkehrer, Portugal 1497, Aufnahme im Osmanischen Reich, der Zug nach Bernáldez)', 'Revista Atenea, „A 500 años de la expulsión“ (Haus gegen Esel, Weinberg gegen Tuch)', 'Der 31. Juli 1492 war nach dem jüdischen Kalender der 7. Av 5252 (nachgerechnet)'] },
+    { title:'Palabra por palabra', when:'1553', date:'Ferrara, 28 de febrero de 1553',
+      hook:'Dos hombres con dos nombres cada uno imprimen un libro con dos caras.',
+      recap:['En el verano de 1492, los judíos de Castilla y Aragón venden sus casas por casi nada y se marchan a Portugal, a Italia, al norte de África y al Imperio otomano. Se llevan su lengua.',
+        'Im Sommer 1492 verkaufen die Juden Kastiliens und Aragoniens ihre Häuser fast umsonst und gehen nach Portugal, nach Italien, nach Nordafrika und ins Osmanische Reich. Ihre Sprache nehmen sie mit.'],
+      body:`En una imprenta de Ferrara, en el norte de Italia, está casi listo un libro de cuatrocientas hojas. Es la Biblia hebrea entera, y está en español.
+
+Los hombres que la imprimen tienen dos nombres cada uno. Para los cristianos son Jerónimo de Vargas y Duarte Pinel. Para los judíos, Yom Tob Atias y Abraham Usque. Son conversos que en Italia han vuelto a la religión de sus abuelos.
+
+También el libro tiene dos caras. Unos ejemplares van dedicados al duque de Ferrara. Otros están dedicados a Gracia Nasi, una mujer de negocios portuguesa, muy rica y conversa como ellos. En estos, la última página lleva la fecha judía: 14 de adar de 5313, la fiesta de Purim. En el calendario cristiano es el 28 de febrero de 1553.
+
+¿Quién necesita una Biblia judía en español? Los que han sido cristianos durante dos o tres generaciones y ya no entienden el hebreo. Quieren volver a su fe, y para hacerlo solo tienen la lengua del país que los echó.
+
+Pero es un español raro, y la portada lo avisa: «traducida palabra por palabra». Las palabras son españolas; el orden es el del hebreo. Así empieza: «En principio crio el Dio a los cielos y a la tierra». Dice «el Dio», sin la ese final. La explicación más conocida es que «Dios» les sonaba a plural, y Dios solo hay uno.
+
+A esta lengua para leer y rezar, los expertos la llaman ladino. La que se habla en casa es otra cosa. En Salónica o en Constantinopla se le van pegando palabras turcas y griegas, mientras que las viejas se conservan como en una caja cerrada. En España la gente deja de decir «agora» y empieza a decir «ahora». Aquí no se entera nadie.
+
+Pasarán tres siglos hasta que las dos lenguas vuelvan a oírse. Y será en medio de una guerra.`,
+      q:[['Für wen ist diese Bibel gedacht?', ['Für Rückkehrer zum Judentum ohne Hebräisch', 'Für Rabbiner, die das Hebräische prüfen wollten', 'Für Christen in Ferrara, die Spanisch lernten'], 'Los que han sido cristianos durante dos o tres generaciones y ya no entienden el hebreo.', '¿Para quién es esta Biblia?', ['Para los que vuelven al judaísmo sin saber hebreo', 'Para rabinos que querían comprobar el texto hebreo', 'Para cristianos de Ferrara que aprendían español']],
+         ['Warum klingt der Text seltsam?', ['Er folgt Wort für Wort dem Satzbau einer anderen Sprache', 'Die Drucker aus Portugal konnten nur wenig Spanisch und machten viele Fehler', 'Er mischt türkische und griechische Wörter hinein'], 'Las palabras son españolas; el orden es el del hebreo.', '¿Por qué suena raro el texto?', ['Sigue palabra por palabra el orden de otra lengua', 'Los impresores portugueses sabían poco español y se equivocaban', 'Mezcla palabras turcas y griegas']],
+         ['Erinnerst du dich: Welches Land zwang die Vertriebenen später zur Taufe?', ['Portugal', 'Italien', 'Das Osmanische Reich'], 'Portugal los deja entrar, y cinco años más tarde los obliga a bautizarse.', '¿Recuerdas qué país obligó más tarde a los expulsados a bautizarse?', ['Portugal', 'Italia', 'El Imperio otomano']]],
+      keep:[['La que se habla en casa es otra cosa.', 'Die, die man zu Hause spricht, ist etwas anderes.'], ['Aquí no se entera nadie.', 'Hier bekommt das niemand mit.']],
+      src:['National Library of Israel, Katalog (Ferrara, 400 Blatt, Schlussvermerk „14 de Adar de 5313“, Widmung an Gracia Nasi) und „The Bible of the Conversos“ (zwei Fassungen, für wen, wörtlich übersetzt; ein Forscher bezweifelt eine eigene christliche Ausgabe)', 'Biblia de Ferrara (1553), Internet Archive (Titel, erster Vers)', 'University of Glasgow, Special Collections (Usque ist Pinel, Atias ist Vargas)', '14. Adar 5313 = 28. Februar 1553 nach dem julianischen Kalender (nachgerechnet)'] },
+    { title:'Bienvenidos', when:'1860', date:'Tetuán, 6 de febrero de 1860',
+      hook:'Los soldados esperan disparos y oyen vivas a la reina.',
+      recap:['En 1553 se imprime en Ferrara una Biblia en español para conversos que han vuelto al judaísmo. En el Imperio otomano, la lengua de los expulsados sigue su propio camino.',
+        '1553 wird in Ferrara eine Bibel auf Spanisch gedruckt, für getaufte Juden, die zu ihrem Glauben zurückgekehrt sind. Im Osmanischen Reich geht die Sprache der Vertriebenen ihren eigenen Weg.'],
+      body:`España está en guerra con Marruecos. Dos días después de ganar una batalla, sus soldados entran en Tetuán. Esperan silencio, o disparos. Desde el barrio judío les llegan gritos: «¡Bienvenidos! ¡Viva la reina! ¡Vivan los señores!».
+
+Los que gritan tienen motivos para alegrarse. Las tropas marroquíes, al retirarse, han saqueado sus casas. Hay entre veinte y setenta muertos, según quién lo cuente. En la ciudad viven unos seis mil judíos, y muchos descienden de los que salieron de España en 1492.
+
+Con el ejército viaja un escritor de veintiséis años, Pedro Antonio de Alarcón. Al principio cree que esas palabras las han aprendido el día anterior para quedar bien con los vencedores. Luego comprende que es su lengua de siempre. En el norte de Marruecos la llaman haketía, y lleva dentro mucho árabe.
+
+Parece el principio de una bonita historia: dos hermanos que se encuentran después de casi cuatro siglos. No lo es. Alarcón escribe sobre los judíos de Tetuán con un desprecio que hoy cuesta leer. También los prejuicios habían sobrevivido.
+
+La ocupación dura algo más de dos años. Por primera vez, los judíos participan en el gobierno de la ciudad con los mismos derechos que los demás. Después los soldados se marchan, y en España casi nadie vuelve a pensar en aquella lengua.
+
+Hasta que un senador toma un barco en el Danubio. En 1905, Pulido publica un libro con un título que llama la atención: «Españoles sin patria». Calcula que son más de medio millón, y pide a su país que no los olvide.
+
+En 1924 llega un decreto. Quien tenga un viejo documento de protección española puede pedir la nacionalidad, pero solo hasta 1930. Apenas tres mil personas lo hacen. A muchos les parece un papel sin importancia. En Salónica, trece años después, valdrá una vida.`,
+      q:[['Was glaubt Alarcón zuerst?', ['Die Leute hätten die Rufe eben erst gelernt', 'Die Leute seien spanische Soldaten in Verkleidung', 'Die Leute wollten sich über die Sieger lustig machen'], 'Al principio cree que esas palabras las han aprendido el día anterior para quedar bien con los vencedores.', '¿Qué cree Alarcón al principio?', ['Que acaban de aprenderse los gritos', 'Que son soldados españoles disfrazados', 'Que se están riendo de los vencedores']],
+         ['Warum ist es für den Text keine schöne Geschichte?', ['Der gemeinsamen Sprache folgt keine Achtung', 'Der Krieg geht für Spanien am Ende verloren', 'Die Juden von Tetuán lehnen die Soldaten ab'], 'También los prejuicios habían sobrevivido.', '¿Por qué no es una historia bonita, según el texto?', ['Comparten la lengua, pero no hay respeto', 'España acaba perdiendo la guerra', 'Los judíos de Tetuán rechazan a los soldados']],
+         ['Erinnerst du dich: Wen traf Pulido 1903 auf dem Schiff?', ['Den Leiter einer jüdischen Schule', 'Einen Drucker, der alte Bibeln sammelte', 'Einen spanischen Konsul auf Reisen'], 'El hombre del barco se llama Enrique Bejarano y dirige una escuela judía en Bucarest.', '¿Recuerdas a quién encontró Pulido en el barco en 1903?', ['Al director de una escuela judía', 'A un impresor que coleccionaba biblias', 'A un cónsul español de viaje']]],
+      keep:[['También los prejuicios habían sobrevivido.', 'Auch die Vorurteile hatten überlebt.'], ['Esperan silencio, o disparos.', 'Sie rechnen mit Stille oder mit Schüssen.']],
+      src:['Juan Bautista Vilar, in Miscelánea de Estudios Árabes y Hebraicos, Universidad de Granada (Plünderung, 20 oder 70 Tote, die Rufe, rund 6 000 Juden, Besatzung gut zwei Jahre, gleiche Rechte)', 'Rilce, Universidad de Navarra (Alarcóns Satz über das Spanisch der Juden, Haketía)', 'Anales de Historia Contemporánea, Universidad de Murcia (Empfang am 6.2.1860, Alarcóns Judenfeindschaft)', 'BOE, Ley 12/2015, Präambel (Dekret von 1924, Frist bis 1930, knapp 3 000 Einbürgerungen)'] },
+    { title:'Port Bou', when:'1944', date:'Port Bou, domingo 13 de febrero de 1944',
+      hook:'Un tren llega a la frontera con pasajeros que España no quería.',
+      recap:['En 1860, los soldados españoles descubren en Tetuán a judíos que hablan su lengua. En 1924, un decreto permite a algunos de ellos hacerse españoles, pero apenas tres mil lo aprovechan.',
+        '1860 entdecken spanische Soldaten in Tetuán Juden, die ihre Sprache sprechen. 1924 erlaubt ein Dekret einigen von ihnen, Spanier zu werden, aber nur knapp dreitausend nutzen es.'],
+      body:`Un tren se para en Port Bou, el primer pueblo de España. Bajan familias enteras, enfermas y muy delgadas. Uno de los niños se llama Isaac Revah. Viene de un campo de concentración alemán, y sus padres tienen pasaporte español.
+
+Hasta el verano pasado vivía en Salónica, en el norte de Grecia. Cuando llegaron los alemanes, en 1941, había allí unos cincuenta mil judíos. La lengua que salió de España en 1492 se oía en el puerto, en el mercado y en las cocinas. Tenía sus propios periódicos.
+
+En marzo de 1943 empezaron a llegar a Auschwitz los trenes de Salónica. Fueron unos veinte en cinco meses, con casi cuarenta y cuatro mil personas. A la mayoría la mataron nada más llegar.
+
+Quedaba un grupo pequeño: 367 personas con nacionalidad española. Los alemanes preferían que España se las llevara. Madrid lo sabía, dudó y dejó pasar los meses. El cónsul en Atenas, Sebastián de Romero Radigales, insistió una y otra vez, casi siempre en vano.
+
+El 2 de agosto los metieron en vagones de ganado, sin agua ni comida. Doce días después estaban en Bergen-Belsen, en una zona aparte para ciudadanos de países neutrales. No les tatuaron un número, pero pasaron hambre, y muchos enfermaron. Allí estuvieron medio año, hasta que Madrid, bajo la presión de los Aliados, los aceptó.
+
+Hoy entran en el país del que echaron a sus antepasados. Pero España no los deja quedarse. En junio, un barco los llevará de Cádiz a un campamento en Marruecos.
+
+En 1945 quedan en Salónica menos de dos mil judíos. Tampoco queda el cementerio, que tenía casi quinientos años: sus piedras sirvieron para construir otras cosas.
+
+Una lengua puede sobrevivir a una expulsión. Lo que no puede es seguir viva cuando ya no hay nadie con quien hablarla.`,
+      q:[['Wie verhielt sich Madrid 1943 zu den 367?', ['Man zögerte, obwohl man Bescheid wusste', 'Man holte sie so schnell heim, wie es im Krieg ging', 'Man erfuhr erst nach dem Transport davon'], 'Madrid lo sabía, dudó y dejó pasar los meses.', '¿Cómo actuó Madrid en 1943 con los 367?', ['Dudó, aunque estaba al corriente', 'Los trajo a casa tan rápido como lo permitía la guerra', 'Se enteró después del transporte']],
+         ['Was meint der letzte Satz?', ['Mit den Menschen starb auch die Sprache der Stadt', 'Die Überlebenden sprachen aus Angst nur noch Griechisch', 'Die Vertreibung von 1492 schadete der Sprache mehr'], 'Lo que no puede es seguir viva cuando ya no hay nadie con quien hablarla.', '¿Qué quiere decir la última frase?', ['Con la gente murió también la lengua de la ciudad', 'Los supervivientes solo hablaban griego por miedo', 'La expulsión de 1492 le hizo más daño a la lengua']],
+         ['Erinnerst du dich: Bis wann konnte man nach dem Dekret von 1924 Spanier werden?', ['Bis 1930', 'Bis 1936', 'Bis 1943'], 'Quien tenga un viejo documento de protección española puede pedir la nacionalidad, pero solo hasta 1930.', '¿Recuerdas hasta cuándo se podía pedir la nacionalidad con el decreto de 1924?', ['Hasta 1930', 'Hasta 1936', 'Hasta 1943']]],
+      keep:[['Pero España no los deja quedarse.', 'Aber Spanien lässt sie nicht bleiben.'], ['Una lengua puede sobrevivir a una expulsión.', 'Eine Sprache kann eine Vertreibung überleben.']],
+      src:['Isaac Revah, Aussage für Yad Vashem, eSefarad (2.8.1943 in Viehwaggons, zwölf Tage, „neutrale“ Zone, Port Bou am 13.2.1944, vier Monate in Barcelona, von Cádiz nach Casablanca)', 'Yad Vashem, „Salónica“ (rund 50 000 Juden 1941, 43 850 Deportierte in etwa 20 Transporten vom 20. März bis 18. August 1943, 1 950 im Jahr 1945, der Friedhof)', 'Emilio Sáenz-Francés, Universidad Pontificia Comillas (Haltung der spanischen Diplomatie, Druck der Alliierten)', 'Wikipedia (englisch), „Sebastián de Romero Radigales“ (Deutsche für die Heimholung, seine Bitten)'] },
+    { title:'Examen de español', when:'2019', date:'Madrid, jueves 3 de octubre de 2019',
+      hook:'En la misma semana se cierra una puerta y se abre otra.',
+      recap:['En 1943, casi todos los judíos de Salónica mueren en Auschwitz. 367 con nacionalidad española pasan medio año en Bergen-Belsen y cruzan España en 1944, sin permiso para quedarse.',
+        '1943 sterben fast alle Juden Salonikis in Auschwitz. 367 mit spanischer Staatsangehörigkeit verbringen ein halbes Jahr in Bergen-Belsen und durchqueren 1944 Spanien, ohne bleiben zu dürfen.'],
+      body:`A principios de esta semana ha terminado el plazo de una ley. Hoy, jueves, se reúne la Real Academia Española. Las dos cosas no tienen nada que ver, o quizá sí.
+
+La ley es de 2015. Ofrecía la nacionalidad a los descendientes de los expulsados. Aquel otoño, el rey Felipe VI los recibió en el Palacio Real y les dijo: «¡Cuánto os hemos echado de menos!».
+
+No bastaba con el cariño. Había que demostrar el origen y aprobar dos exámenes: uno de cultura y otro de lengua. Así, una familia de Estambul que llevaba quinientos años guardando el español tenía que probar que sabía español. El de ahora, claro. Portugal hizo una ley parecida sin examen de idioma, y hubo quien prefirió esa puerta.
+
+En cuatro años llegaron más de ciento treinta mil solicitudes, más de la mitad en el último mes. La mayoría venía de América Latina, donde casi nadie tenía que examinarse de español. En 2024, unas setenta y dos mil personas habrán recibido un sí.
+
+Y hoy, pocos días después de cerrarse esa puerta, la Academia vota por unanimidad que el judeoespañol tenga su propia academia, con sede en Israel. Para Pulido habría sido una fiesta. Llega tarde: la UNESCO cuenta esta lengua entre las que están en peligro. La hablan sobre todo personas mayores.
+
+Queda la llave. Se dice que muchas familias guardan todavía la de su casa de Toledo. Los especialistas lo dudan, y sospechan que el número de llaves ha crecido con los años. Es una historia bonita, y por eso se cuenta tanto.
+
+Pero algo sí pasó de padres a hijos durante cinco siglos, de barco en barco, sin que nadie tuviera que guardarlo en una caja. Una mañana de agosto, en el Danubio, un señor de Madrid lo oyó y entendió cada palabra.`,
+      q:[['Was findet der Text an der Sprachprüfung absurd?', ['Sie prüft gerade die Hüter der Sprache', 'Sie war für Leute aus Lateinamerika viel zu schwer', 'Sie fragte nur nach altem Spanisch'], 'Así, una familia de Estambul que llevaba quinientos años guardando el español tenía que probar que sabía español.', 'Según el texto, ¿qué tiene de absurdo el examen de lengua?', ['Examina justo a quienes guardaron la lengua', 'Era demasiado difícil para la gente de América Latina', 'Solo preguntaba por el español antiguo']],
+         ['Was ist mit dem gemeint, was „von den Eltern zu den Kindern“ ging?', ['Die Sprache selbst', 'Der Schlüssel zum alten Haus', 'Der Wunsch, eines Tages zurückzukehren'], 'Una mañana de agosto, en el Danubio, un señor de Madrid lo oyó y entendió cada palabra.', '¿Qué es lo que «pasó de padres a hijos»?', ['La propia lengua', 'La llave de la antigua casa', 'El deseo de volver algún día a Toledo']],
+         ['Erinnerst du dich: Wozu sollen die Vertriebenen ihre Schlüssel mitgenommen haben?', ['Für den Fall einer Rückkehr', 'Um das Haus später zu verkaufen', 'Als Beweis an der Grenze'], 'Se dice que muchos se llevan la llave de su casa, por si algún día vuelven.', '¿Recuerdas para qué se habrían llevado las llaves?', ['Por si un día volvían', 'Para vender la casa más tarde', 'Como prueba en la frontera']]],
+      keep:[['No bastaba con el cariño.', 'Zuneigung allein genügte nicht.'], ['Es una historia bonita, y por eso se cuenta tanto.', 'Es ist eine schöne Geschichte, und darum erzählt man sie so oft.']],
+      src:['El Derecho, Oktober 2019 (132 226 Anträge bis 1.10.2019, fast 72 000 im September, meist aus Lateinamerika), und Centro Virtual Cervantes, Anuario 2022 (Prüfungen, wer von der Sprachprüfung befreit war)', 'La Prensa (Panama), 2019 (Portugal ohne Sprachprüfung, Sefarden aus der Türkei)', 'The Objective, 10.11.2024 (72 033 Anträge bis 31.10.2024 bewilligt, 7 106 abgelehnt); Diari de Tarragona, 9.12.2015 (der Satz des Königs)', 'Universität Bern, Aufsatz von 2023 (Plenum der RAE am 3.10.2019, einstimmig), und Pilar Romeu Ferré, „En «clavemanía»“, Sefarad 80, 2020 (die Schlüssel)'] }
   ] }
 ]
 };

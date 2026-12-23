@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.8
+**Neue Reihe auf Spanisch: „La lengua que se fue“, B2, sieben Teile.** Dein Ja vom 23.12. zum nächsten Reihen-Paket. Die Form hatte noch keine Reihe; Inhalt hier bewusst nicht beschrieben.
+- Nichts erfunden, jeder Teil mit Quellen. Was nur Legende ist, sagt der Text.
+- Je Teil drei Fragen in beiden Sprachen, ab Teil 3 eine zu einem früheren Teil.
+- **Wörterbuch:** rund 150 neue Einträge. Dabei berichtigt: „leyenda“ zeigte „lesend“, „plata“ zeigte „Teller“, „Castilla“ zeigte „Burg“.
+- **Tastatur:** Stockt das Zugehen, merkte sich die App die halb geschlossene Tastatur als ihre Höhe, und der nächste Satz rückte wieder nach. Jetzt gilt nur noch die Höhe beim Tippen.
+
 ## 26.12.7
 **Mond und Sternenhimmel wie die Sonne, zwei neue Übungen beim Umbauen, 26 Karten „Ohne deutsches Wort“, der Satz rückt beim Öffnen der Tastatur nicht mehr nach.** Deine Punkte vom 23.12.
 - **Mond:** Er klemmte klein zwischen den Zahlen und dem Rand der Karte. Jetzt zieht er groß und hinter der Schrift über die Karte wie tagsüber die Sonne, Osten links, Westen rechts, an seinem echten Platz über Madrid, in echter Phase und Neigung (die Sichel liegt dort am Abend fast auf dem Rücken). Tief am Horizont ist er orange. Hinter der Schrift wird er schwächer, statt Löcher zu bekommen.

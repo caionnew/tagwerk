@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 23. Dezember 2026 (nach 26.12.7)
+Stand: 23. Dezember 2026 (nach 26.12.8)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -36,7 +36,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
     1. Fehler im Absatz (B).
     2. Zeitstrahl, weitere Bilder (B).
     3. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
-   Dazwischen auf Wunsch das nächste Reihen-Paket (Spanisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
+   Dazwischen auf Wunsch das nächste Reihen-Paket (zuletzt Spanisch in 26.12.8, Schwedisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
 10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
 11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
 12. **Sprachwechsel als kleine Reise (B−, aus den Ideen vom 19.12.):** Beim Tippen auf SV/ES blenden Karte und Liste kurz über (wie beim Wischen), statt hart zu springen; der Himmel gleitet schon. Nur, wenn es das Tippen nicht träge macht.
@@ -58,7 +58,7 @@ So entsteht ein Paket:
 
 1. **Neue Sätze beim ersten Mal richtig, je Thema und Monat (B+, Anzeige ab Januar, Ort: „Deine Zahlen“):** „Konditional, neue B2-Sätze: November 14 von 20, Januar 26 von 30.“ Misst, ob die Grammatik bei Sätzen sitzt, die du noch nie gesehen hast; „gefestigt“ zählt dagegen das Gedächtnis für bekannte Sätze und wächst vor allem mit der Zeit. Gezählt wird seit 24.61.0 (`DB.first`, unsichtbar), immer in derselben Übungsform und getrennt nach Stufe. Anzeige gestalten, wenn zwei Monate Daten da sind, mit echtem Backup: nur gleiche Stufe im Vergleich (bei „Fortgeschritten“ B2), Anzahlen statt Prozent bei kleinen Mengen. Ersetzt die Wochenbilanz zum Schwerpunkt, die an wechselnden Übungsarten und Niveaus gescheitert wäre.
 
-2. **Reihen, Inhaltspakete (A):** Rahmen steht seit 24.97.0; Natten på Sveavägen seit 24.98.0, Los 33 seit 24.99.0, La noche de los transistores und Två mammor seit 24.101.0, Beredskap und El crimen de Cuenca seit 24.102.0, Från hvad till hen und La guerra en casa seit 24.103.0, La guerra larga (Sachbuch, 29 Teile, abgeschlossen in 24.159.0) seit 24.147.0, Mot Amerika (Reisetagebuch) seit 24.164.0. Weitere Pakete auf Wunsch, je Paket eine Reihe aus [REIHEN.md](REIHEN.md#konzept-formen-und-themen).
+2. **Reihen, Inhaltspakete (A):** Rahmen steht seit 24.97.0; Natten på Sveavägen seit 24.98.0, Los 33 seit 24.99.0, La noche de los transistores und Två mammor seit 24.101.0, Beredskap und El crimen de Cuenca seit 24.102.0, Från hvad till hen und La guerra en casa seit 24.103.0, La guerra larga (Sachbuch, 29 Teile, abgeschlossen in 24.159.0) seit 24.147.0, Mot Amerika (Reisetagebuch) seit 24.164.0, La lengua que se fue (sieben Tage, sieben Teile) seit 26.12.8. Weitere Pakete auf Wunsch, je Paket eine Reihe aus [REIHEN.md](REIHEN.md#konzept-formen-und-themen).
    Leitlinien zu Tiefe und Fragen in docs/REIHEN.md (seit 24.119.0, als Leitlinien statt Regeln seit 24.120.0); alle 123 Fragen der
    acht Reihen (24.119.0) und alle 144 der Lesetexte (24.120.0) sind danach neu geschrieben, der Längentest gilt für beide.
 

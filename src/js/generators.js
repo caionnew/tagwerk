@@ -663,7 +663,7 @@ function gapA2(lang){
 // (finnisch in „Två mammor“, acres in „Mot Amerika“) und Namen für genau eine Sache (der Spottname stavningsukasen, ein Ministeramt,
 // das es seit 1967 nicht mehr gibt, Umzugszeugnis und Landamt der Auswanderer, Zusammensetzungen mit dakota). Nachschlagen geht
 // weiter. Neue Kandidaten: Wortschatz einer Reihe durchsehen, der nur dort vorkommt (docs/REIHEN.md).
-const GAP_NEVER = { sv:new Set(['stavningsukasen', 'ecklesiastikministern', 'äiti', 'hyvää', 'yötä', 'acres', 'flyttningsbetyg', 'landkontoret', 'dakotafolket', 'dakotafolkets', 'dakotakrigare', 'dakotamän']), es:new Set(['dictablanda']) };
+const GAP_NEVER = { sv:new Set(['stavningsukasen', 'ecklesiastikministern', 'äiti', 'hyvää', 'yötä', 'acres', 'flyttningsbetyg', 'landkontoret', 'dakotafolket', 'dakotafolkets', 'dakotakrigare', 'dakotamän']), es:new Set(['dictablanda', 'adar', 'purim', 'haketía', 'agora', 'crio']) };
 const gapNever = (lang, w) => GAP_NEVER[lang].has(w) || /^alte Schreibung/.test((lookupWord(lang, w) || {}).de || '');
 const gapToken = t => punctKey(t);
 const gapWordOk = (w, i) => w.length >= 4 && /^[a-zà-ÿ]+$/i.test(w) && (i === 0 || w[0] === w[0].toLowerCase());

@@ -161,7 +161,8 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
   // oder niedriger (Vorschlagsleiste): Der Satz rückt beim Öffnen nicht mehr nach
   await page.fill('#answer', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.');
   await page.click('[data-a=check]');
-  for (const h of [600, 700, 860]) await page.setViewportSize({ width:412, height:h });
+  // Seit 26.12.8 auch dann, wenn das Zugehen stockt: Eine halb geschlossene Tastatur zählt nach dem Prüfen nie als ihre Höhe
+  for (const h of [600, 700, 860]) { await page.setViewportSize({ width:412, height:h }); await page.waitForTimeout(250); }
   await page.waitForTimeout(400);
   // Auch die erste Aufgabe nach dem Neustart der App liegt gleich richtig
   await page.reload(); await page.click('.today [data-a=daily]');

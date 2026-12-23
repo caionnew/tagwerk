@@ -122,8 +122,8 @@ du entscheidest, erst „Was würdest du tun?“, dann was geschah (B); Reisetag
 unterscheiden: möglichst jede in einer Form, die noch keine hat, nie zweimal dieselbe hintereinander. Mit Figur, ohne Figur, viele
 Stimmen, Briefe, ein Gegenstand, je nachdem, was der Stoff trägt; bei jedem Thema unten steht die gewählte Form mit Grund. Vergeben:
 Wie es geschah (Palme), erfundene Figur (Los 33), du entscheidest (23-F), Briefe (Två mammor), viele Stimmen (Beredskap), ein Gegenstand erzählt (Cuenca),
-Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch (La guerra larga), Reisetagebuch (Mot Amerika). Frei: ein Tag, der
-alles änderte.
+Familienchronik (Från hvad till hen), Ermittlung (La guerra en casa), Sachbuch (La guerra larga), Reisetagebuch (Mot Amerika), ein Tag, der
+alles änderte (La lengua que se fue). Damit ist jede Form einmal vergeben: Ab jetzt eine wiederholen, die lange her ist, oder eine neue erfinden.
 
 **Abwägung Paket 3 (28.11.):**
 - 23-F: du entscheidest (A, gewählt: Die Nacht hing an Entscheidungen weniger Menschen, die Frage am Ende jedes Teils macht die
@@ -154,6 +154,22 @@ alles änderte.
   vergeben an Två mammor, die Amerikabriefe kommen als Stoff vor); ein Tag, der alles änderte (B: Stationen ohne Figur, die Reise
   würde zur Chronik). Sechs statt fünf Teile, weil der Krieg von 1862 nicht in einen halben Teil passt; Fakten geprüft am 19.12. an
   den Quellen je Teil.
+
+**Abwägung Paket 7, Spanisch (23.12., umgesetzt in 26.12.8):**
+- Auf der Liste stand „España en diez días“ (A−), zehn Tage von 711 bis heute. Beim Gliedern wurde daraus ein Lexikon: zehn Tage ohne
+  gemeinsamen Faden, drei davon schon in La guerra larga und La noche de los transistores. Gewählt: dieselbe Form mit einem einzigen Faden,
+  der vertriebenen Sprache (A). Er reicht von 1492 bis 2019, ist noch in keinem Text der App und handelt von der Zielsprache selbst.
+- El Oviedo de todos (B+): die Alternative mit leichterem Ton, bleibt für später.
+- **La lengua que se fue**, 7 Teile: 1 Donau 1903 (Pulido trifft Bejarano; schon 1883 auf einem anderen Schiff), 2 Granada 31.3.1492,
+  3 der 31. Juli 1492, 4 Ferrara 28.2.1553 (Bibel, ladino und Alltagssprache), 5 Tetuán 6.2.1860 (Alarcón, dann Pulidos Kampagne und das Dekret
+  von 1924), 6 Port Bou 13.2.1944 (Saloniki, Bergen-Belsen), 7 Madrid 3.10.2019 (Ende der Antragsfrist und Gründung der Akademie in derselben
+  Woche). Klammer: der Anfang von Teil 1 kehrt im letzten Satz wieder; der Schlüssel (Teil 3) wird in Teil 7 aufgelöst.
+- *Geprüfte Erzählungen:* Abravanel und Torquemada mit dem Kreuz gelten als Legende, der Text sagt es. Der 9. Av als letzter Tag stimmt nicht
+  (31. Juli 1492 = 7. Av 5252, nachgerechnet). Die Schlüssel von Toledo: Romeu Ferré (Sefarad 80, 2020) erklärt ihre Zahl mit einer Mode.
+  Nicht aufgenommen: der Satz von Bajazet über den König, der sein Land arm macht (kein Beleg gefunden, der ihn prüft). Der Schlussvermerk der
+  jüdischen Exemplare aus Ferrara nennt den 14. Adar 5313; das ist der 28. Februar 1553, nicht der 1. März, der oft genannt wird. Einzug in
+  Tetuán: Vilar nennt an einer Stelle den 5., an einer anderen den 6. Februar; genommen ist der 6. wie in den übrigen Quellen.
+- *Pflege:* Zahl der bewilligten Anträge mit Stand Oktober 2024.
 
 **Lernfunktionen:** dasselbe Thema über viele Texte, Schlüsselwörter kehren wieder (A, der eigentliche Gewinn); „Bisher“ (A);
 Cliffhanger und Vorschau (A−); Personen und Wörter der Reihe, ohne Vorgriff (A−); „Erinnerst du dich?“, eine Frage zu einem früheren
@@ -196,7 +212,7 @@ statsminister Olof Palme ihjäl på väg hem från bion. Det här är berättels
 - **Los 33 (A, umgesetzt in 24.99.0):** Chile 2010, erfundene Reporterin im Campamento Esperanza, 5 Teile, B1, geht gut aus.
 - **El crimen de Cuenca (A, umgesetzt in 24.102.0, die Akte erzählt):** 5 Teile, B2: 1910 verschwindet ein Schäfer, 1918 werden zwei Männer zu 18 Jahren
   verurteilt, 1926 taucht er lebend auf.
-- **España en diez días (A−):** zehn Tage von 711 bis heute.
+- **España en diez días (A−):** umgesetzt mit einem Faden statt zehn Stationen als „La lengua que se fue“ (26.12.8, siehe Abwägung Paket 7).
 - **El Oviedo de todos (B+):** 2012 kaufen Fans aus aller Welt Aktien, am letzten Tag steigt Carlos Slim ein.
 - **B+:** Gaudís Straßenbahnunfall 1926 mit Rückblenden, „Relato de un náufrago“ neu erzählt, der Streit um das ñ und die
   RAE-Reform 2010, Fortsetzungen zu Campoamor und zum Camino (Reisetagebuch).

@@ -1,6 +1,6 @@
 // Fortschrittsleiste der Runde (Ergebnis je Aufgabe, zweite Versuche) und Prüfung der Stellungs-Übung („inte“, „alltid“ & Co.).
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows, ruleOf } = require('../helpers/load.js');
 const app = loadApp();
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 const mistake = app.get('mistake'), errKind = (input, answers, lang, tested) => { const m = mistake(input, answers, lang, tested); return m && m.kind; };
@@ -59,12 +59,13 @@ test('Weiter merkt sich das Ergebnis an der Aufgabe, auch beim zweiten Versuch',
 // Stellungs-Übung: Stimmt die geprüfte Stellung, bleibt ein anderer Fehler falsch, aber die Erklärung ist nicht die Regel, die man richtig angewandt hat
 const answer = (ex, input) => run(`(() => { const ex = ${JSON.stringify(ex)}; S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], missed:[], combo:0, best:0 }; S.view = 'run'; S.run.cur = { input:${JSON.stringify(input)}, state:'answer', result:null }; check(); const c = S.run.cur; return { result:c.result, kind:c.kind || null, posOk:!!c.posOk, fb:feedbackHtml(S.run, ex, c) }; })()`);
 const inte = (de, sv, pos, adv) => ({ type:'gen', gen:'inte', data:{ prompt:de, answers:[sv], label:'Übersetze ins Schwedische', note:'REGEL', pos, posLabel:`Die Stellung von „${adv}“ stimmt` } });
-const POS_OK = /Die Stellung von „alltid“ stimmt\. Der Unterschied liegt woanders\./;
-test('Hauptsatz: Adverb richtig, anderer Fehler → falsch, Erklärung sagt, dass die Stellung stimmt', () => {
+// Seit 26.12.6 „Thema“ statt „Regel“ am Fuß der Karte: Die Stellung stimmte, die Regel dazu fehlt darum in der Erklärung
+const posOkFb = fb => { assert.deepEqual(ruleOf(fb), ['Thema', 'bisats']); assert.doesNotMatch(fb, /REGEL|woanders|Grammatik/); };
+test('Hauptsatz: Adverb richtig, anderer Fehler → falsch, ohne die Regel zur Stellung', () => {
   const ex = inte('Wir trainieren immer im Fitnessstudio.', 'Vi tränar alltid på gymmet.', ['vi', '*', 'alltid'], 'alltid');
   const a = answer(ex, 'vi tränar alltid till gymmet');
   assert.equal(a.result, 'bad'); assert.ok(a.posOk);
-  assert.match(a.fb, POS_OK); assert.doesNotMatch(a.fb, /REGEL/);
+  posOkFb(a.fb);
   // Andere Bedeutung („bin im Urlaub“ statt „mache Urlaub“): falsch
   assert.equal(answer(inte('Ich mache immer im Juli Urlaub.', 'Jag tar alltid semester i juli.', ['jag', '*', 'alltid'], 'alltid'), 'jag är alltid på semester i juli').result, 'bad');
   // Adverb falsch: falsch, mit der Regel
@@ -76,7 +77,7 @@ test('Nebensatz: Infinitiv statt Präsens ist falsch, nicht „anderes Wort, Gra
   const ex = inte('Sie sagt, dass wir immer Pilze sammeln.', 'Hon säger att vi alltid plockar svamp.', ['att', 'vi', 'alltid'], 'alltid');
   const a = answer(ex, 'hon säger att vi alltid samla svamp');
   assert.equal(a.result, 'bad'); assert.equal(a.kind, 'word');
-  assert.match(a.fb, POS_OK); assert.doesNotMatch(a.fb, /Die Grammatik passt/);
+  posOkFb(a.fb); assert.deepEqual(cmpRows(a.fb), ['− samla: sammeln · Grundform', '+ plockar: pflückt, sammelt · Präsens']);
   assert.equal(answer(ex, 'hon säger att vi samlar alltid svamp').result, 'bad');
 });
 test('Inversion vorn: Verb, Subjekt, Adverb', () => {

@@ -1,11 +1,11 @@
 // Fehler je Thema am Rundenende (24.68): deine Antwort neben der Lösung, Lösung in deinen Wörtern, Formfehler beim Namen,
 // Fehler neben richtig gesetztem Thema als Ring, Themen zum Aufklappen statt „Noch nicht sicher“.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows, ruleOf } = require('../helpers/load.js');
 const app = loadApp();
 app.run('buildBank()');
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
+const text = html => html.replace(/<span class="tlw"[^>]*>(.*?)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
 const bank = app.get('BANK').sv, byTrap = t => bank.filter(i => i.trap === t);
 const inte = (de, sv) => ({ type:'gen', gen:'inte', data:{ prompt:de, answers:[sv], label:'Übersetze ins Schwedische', note:'REGEL', pos:['att', 'vi', 'inte'], posLabel:'Die Stellung von „inte“ stimmt' } });
 const FREITAG = inte('Ich weiß, dass wir am Freitag nicht arbeiten.', 'Jag vet att vi inte jobbar på fredag.');
@@ -14,12 +14,12 @@ const answer = (ex, input) => run(`(() => { const ex = ${JSON.stringify(ex)}; S.
   S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); const c = S.run.cur;
   const out = { result:c.result, best:c.best || null, fb:feedbackHtml(S.run, ex, c), task:viewRun() }; next(); out.res = S.run.res[0]; return out; })()`);
 
-test('Fall aus dem Screenshot: „arbeta“ statt „arbetar“ — Lösung in deinem Wort, die Form beim Namen, Antwort nur einmal', () => {
+test('Fall aus dem Screenshot: „arbeta“ statt „arbetar“ : Lösung in deinem Wort, die Form beim Namen, Antwort nur einmal', () => {
   const a = answer(FREITAG, 'jag vet att vi inte arbeta på fredag');
   assert.equal(a.result, 'bad');
   // „arbeta“ und „jobba“ gelten gleich: Die Lösung nimmt dein Wort, falsch ist nur die Endung
   assert.equal(a.best, 'Jag vet att vi inte arbetar på fredag.');
-  assert.match(text(a.fb), /^Falsch Jag vet att vi inte arbetar på fredag\. Die Stellung von „inte“ stimmt\. Aber „arbeta“ ist die Grundform \(arbeiten\), hier braucht es „arbetar“ \(arbeitet\)\./);
+  assert.deepEqual(cmpRows(a.fb), ['− arbeta: Grundform', '+ arbetar: Präsens']);
   assert.doesNotMatch(a.fb, /woanders|jobbar|REGEL/);
   // Deine Antwort steht einmal, im Feld, mit gestrichenem Wort; keine „Du:“-Zeile mehr in der Rückmeldung
   assert.doesNotMatch(a.fb, /Du:/);
@@ -27,7 +27,7 @@ test('Fall aus dem Screenshot: „arbeta“ statt „arbetar“ — Lösung in d
   assert.doesNotMatch(a.task, /id="answer"/);
   // Fürs Rundenende: Aufgabe, Antwort, Lösung, Grund; das Thema selbst stimmte
   assert.deepEqual([a.res.q, a.res.ans, a.res.best, a.res.off], ['Ich weiß, dass wir am Freitag nicht arbeiten.', 'jag vet att vi inte arbeta på fredag', 'Jag vet att vi inte arbetar på fredag.', 1]);
-  assert.match(a.res.why, /^Die Stellung von „inte“ stimmt\. Aber „arbeta“ ist die Grundform/);
+  assert.deepEqual([a.res.why, a.res.cmp], [undefined, [[['m', 'arbeta', 'Grundform'], ['w', 'arbetar', 'Präsens']]]]);
 });
 
 test('Fall aus dem Screenshot vom 25.11.: „Kleider“ heißt auch Kleidung; kläderna gilt, bei „kläder“ fehlt die Endung', () => {
@@ -45,7 +45,7 @@ test('Fall aus dem Screenshot vom 25.11.: „Kleider“ heißt auch Kleidung; kl
   const a = answer(ex, 'de billiga kläder');
   assert.equal(a.result, 'bad');
   assert.equal(a.best, 'de billiga kläderna');
-  assert.match(text(a.fb), /^Falsch de billiga kläderna „kläder“ ist die Grundform \(Kleider, Kleidung\), hier braucht es „kläderna“/);
+  assert.deepEqual(cmpRows(a.fb), ['− kläder: Kleider, Kleidung', '+ kläderna: die Kleider, die Kleidung']);
   assert.equal(a.res.best, 'de billiga kläderna');
   // Die anderen Pluralfälle ebenso; im Singular gibt es nichts Zweites: das Kleid ist klänningen
   assert.deepEqual(kleid(3).answers, ['billiga klänningar', 'billiga kläder']);
@@ -65,15 +65,16 @@ test('Lösung in deinen Wörtern: nur gleichwertige Wörter, die du benutzt hast
   assert.equal(run(`ownWords('sv', 'de rena klänningar', 'de rena klänningarna')`), 'de rena klänningarna');
 });
 
-test('Formfehler beim Namen: nur zwei Formen desselben Wortes, mit Bedeutung aus dem Wörterbuch', () => {
-  assert.equal(run(`formWhy('sv', [['stor', 'stort']])`), '„stor“ ist die Grundform (groß), hier braucht es „stort“ (groß, bei ett-Wörtern)');
-  assert.equal(run(`formWhy('sv', [['röd', 'röda']])`), '„röd“ ist die Grundform (rot), hier braucht es „röda“ (rot, Plural und bestimmte Form)');
-  assert.equal(run(`formWhy('sv', [['träffat', 'träffade']])`), '„träffade“ (traf) statt „träffat“');
-  // Verschiedene Wörter: „Grundform“ sagte nichts (normalmente ist kein Verb), ebenso Kauderwelsch
-  assert.equal(run(`formWhy('es', [['normalmente', 'suelo']])`), '');
-  assert.equal(run(`formWhy('sv', [['zzz', 'stort']])`), '');
-  // Ohne Formfehler bleibt es bei „woanders“
-  assert.match(text(answer(FREITAG, 'jag vet att vi inte jobbar till fredag').fb), /Die Stellung von „inte“ stimmt\. Der Unterschied liegt woanders\./);
+test('Vergleich: nur, was das Wörterbuch sicher weiß; Kauderwelsch und Präpositionen bekommen keine Zeile', () => {
+  const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
+  assert.deepEqual(labels('sv', 'röd', 'röda'), ['rot', 'rot (Plural und bestimmte Form)']);
+  assert.deepEqual(labels('sv', 'träffat', 'träffade'), ['Supinum', 'Präteritum']);
+  // suelo kennt das Wörterbuch nur als Nomen (der Boden), hier ist es soler: lieber nichts als etwas Falsches
+  assert.equal(labels('es', 'normalmente', 'suelo'), null);
+  assert.equal(labels('sv', 'zzz', 'stort'), null);
+  assert.equal(labels('sv', 'till', 'på'), null);
+  const a = answer(FREITAG, 'jag vet att vi inte jobbar till fredag');
+  assert.deepEqual(cmpRows(a.fb), []); assert.doesNotMatch(text(a.fb), /woanders|stimmt|REGEL/); assert.deepEqual(ruleOf(a.fb), ['Thema', 'bisats']);
 });
 
 test('Themen: Fehler neben richtig gesetztem Thema als Ring, zählt nicht als Fehler des Themas', () => {
@@ -85,7 +86,8 @@ test('Themen: Fehler neben richtig gesetztem Thema als Ring, zählt nicht als Fe
   const tps = run('roundTopics(S.run)'), bis = tps.find(t => t.key === 'bisats');
   assert.deepEqual([bis.dots, bis.bad, bis.off], [['off', 'ok'], 0, 1]);
   const h = run('(S.topicOpen = null, topicsHtml(S.run))');
-  assert.match(h, /Beide Fehler: <b>Präteritum oder Perfekt<\/b>/, 'der Ring zählt nicht mit');
+  assert.match(h, /Die meisten Fehler: <b>Präteritum oder Perfekt<\/b>/, 'der Ring zählt nicht mit');
+  assert.match(h, /<i class="dk d-bad"><\/i>Fehler im Thema<i class="dk d-off"><\/i>anderer Fehler im Satz/, 'Punkt und Ring erklärt, wo Ringe stehen');
   assert.match(h, /aria-label="1 richtig, 1 mit Fehler außerhalb des Themas"><i class="d-off"><\/i><i class="d-ok"><\/i>/);
 });
 
@@ -108,12 +110,12 @@ test('Thema aufklappen: falsche zuerst mit deiner Antwort und Lösung, richtige 
   const t = text(det);
   // Falsch zuerst: Aufgabe, deine Antwort mit gestrichenem Wort, Lösung, Grund und zweiter Versuch
   assert.ok(t.indexOf(a2.de) < t.indexOf(a1.de), 'falsche vor richtigen');
-  assert.match(det, /<span class="lbl-s">Du:<\/span> <span class="w-extra">zzz<\/span>/);
-  assert.match(t, /Richtige Wörter, falsche Reihenfolge\. Beim zweiten Mal richtig\./);
+  assert.match(det, /<s class="w-extra">zzz<\/s> <span data-a="lookup"/, 'ein Satz: deins gestrichen, dahinter das Richtige');
+  assert.match(t, /Richtige Wörter, falsche Reihenfolge\. Im zweiten Versuch richtig/);
   // Aus einer älteren Fassung (ohne Antwort): nur der Satz
-  assert.match(det, new RegExp(`<li class="rk bad"><span class="rk-row"><span class="rk-s" lang="sv">${a3.target.replace(/[.?]/g, '\\$&')}`));
+  assert.match(det, new RegExp(`<div class="rk-b">(<button[^>]*>.*?</button>)?<span class="rk-s" lang="sv">${a3.target.replace(/[.?]/g, '\\$&')}`));
   // Richtig: kurz mit Haken-Klasse
-  assert.match(det, /<li class="rk ok"><span class="rk-q">/);
+  assert.match(det, /<li class="rk ok" style="--i:\d"><span class="rk-m v-ok" role="img" aria-label="Richtig"><\/span><div class="rk-b"><span class="rk-q">/);
   assert.match(det, /data-a="topic" data-t="tempus">Regel und Beispiele<\/button><button type="button" class="link" data-a="trapgo" data-t="tempus">Thema üben/);
   assert.doesNotMatch(h, /kommen morgen wieder/);
   // Rundenende: keine eigene Fehlerliste mehr, alles steht bei den Themen
@@ -136,7 +138,7 @@ test('Zweiter Versuch und Aufgeben landen beim ersten Versuch', () => {
   const gu = run(`(() => { const ex = { type:'cloze', id:${JSON.stringify(it.id)} }; S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
     S.run.cur = { input:'', state:'answer' }; giveUp(); next(); return S.run.res[0]; })()`);
   assert.deepEqual([gu.gu, gu.ans, gu.good], [1, undefined, false]);
-  assert.match(run(`roundTaskHtml(${JSON.stringify(gu)}, 'sv')`), /<span class="rk-you">Weiß ich nicht<\/span>/);
+  assert.match(run(`roundTaskHtml(${JSON.stringify(gu)}, 'sv')`), /<b class="w-fix">.*<span class="rk-miss">Weiß ich nicht<\/span>/);
 });
 
 // Runde mit einem Thema (25.11.): „Thema üben“ Adjektivendungen, 9 von 10 richtig. Bis 24.75 stand dort eine Zeile mit zehn Punkten,
@@ -165,7 +167,7 @@ test('Runde mit einem Thema: Schätzung mit Stand vor der Runde, falsche Aufgabe
   assert.match(h, /class="mpct cl"/, 'klar über Schnitt rot hinterlegt wie überall');
   // Die falsche Aufgabe offen, die richtigen nicht; Regel, aber kein „Thema üben“ (das ist „Noch eine Runde“)
   assert.equal((h.match(/<li class="rk /g) || []).length, 1);
-  assert.match(text(h), /die guten Hunde Du: zzz qqq de bra hundarna Doppelte Bestimmtheit im Plural\. Regel und Beispiele$/);
+  assert.match(text(h), /die guten Hunde zzz qqq de bra hundarna Doppelte Bestimmtheit im Plural\. Regel und Beispiele$/);
   assert.doesNotMatch(h, /trapgo/);
   // Dieselbe Runde aus „Schnell üben“: dort führt „Thema üben“ weiter
   set('quick', res, est0);
@@ -182,7 +184,7 @@ test('Runde mit einem Thema: Schätzung mit Stand vor der Runde, falsche Aufgabe
   app.run(`DB.tlog = {}`);
   set('trap', res, null);
   h = run('topicsHtml(S.run)');
-  assert.doesNotMatch(h, /mstrip/); assert.match(h, /<span class="rt">Adjektivendungen &amp; bestimmte Form<\/span>/); assert.match(h, /Du:/);
+  assert.doesNotMatch(h, /mstrip/); assert.match(h, /<span class="rt">Adjektivendungen &amp; bestimmte Form<\/span>/); assert.match(h, /class="w-extra">zzz qqq</);
   set('trap', res.map(() => ok), null);
   assert.equal(run('topicsHtml(S.run)'), '');
 });
@@ -270,9 +272,9 @@ test('Rundenende: aufgeklapptes Thema mit Schätzung und Stand vor dem Tagwerk, 
   let h = run(`(S.topicOpen = 'species', topicsHtml(S.run))`);
   assert.doesNotMatch(h, /klar über Schnitt/i, 'kein Wechsel');
   const det = h.slice(h.lastIndexOf('<', h.indexOf('class="tdet')));
-  assert.match(text(det), /^Geschätzte Fehlerquote [\d\s]+% vor dem Tagwerk [\d\s]+% Schätzung Bereich Schnitt [\d\s]+% die guten Hunde/);
+  assert.match(text(det), /^die guten Hunde.*Geschätzte Fehlerquote [\d\s]+% vor dem Tagwerk [\d\s]+% Regel und Beispiele/);
   assert.equal((det.match(/class="mring"/g) || []).length, 1);
-  assert.ok(det.indexOf('class="tdest"') < det.indexOf('class="rks"'), 'Schätzung vor den Aufgaben');
+  assert.ok(det.indexOf('class="tdest"') > det.indexOf('class="rks"'), 'erst die Antworten, dann die Schätzung (seit 26.12.6)');
   // Gebaut wie eine Zeile: Tipp öffnet „Deine Zahlen“ (vorher ein eigener Link darunter)
   assert.match(det, /<button type="button" data-a="topic" data-t="species" data-z="1" class="tdest" aria-label="Geschätzte Fehlerquote: geschätzt [\d\s]+% falsch, wahrscheinlich [\d\s]+% bis [\d\s]+%, vor dem Tagwerk [\d\s]+%">/);
   assert.match(det, /data-t="species">Regel und Beispiele<\/button><button type="button" class="link" data-a="trapgo" data-t="species">Thema üben/);
@@ -293,5 +295,5 @@ test('Fehler finden am Rundenende: „Übersehen“ mit Korrektur im Satz, anget
   assert.match(missed, /<span class="w-extra">sin<\/span> <b class="w-fix">hans<\/b>/);
   assert.doesNotMatch(missed, /Kein Fehler/);
   assert.match(html({ shown:'Han tror att sin bil är röd.', tap:1, ans:'bil' }), /Angetippt: „<span lang="sv">bil<\/span>“/);
-  assert.match(html({}), /„Kein Fehler“/);
+  assert.match(html({}), /class="rk-s" lang="sv">Han tror att hans bil är röd\.<\/span><span class="rk-miss">Übersehen</);
 });

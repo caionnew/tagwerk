@@ -2,18 +2,18 @@
 // Je Sprache 49 Sätze, gut ein Drittel B1. Die Erklärung beginnt mit der Verbindung; „falsch:“ in den Alternativen ist der typische
 // Fehler (göra statt fatta) und gibt Aufgaben „Finde den Fehler“. Ein anderes Verb in der Lücke wird beim Namen genannt.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows } = require('../helpers/load.js');
 const app = loadApp();
 app.run('buildBank()');
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const BANK = app.get('BANK'), judgeX = app.get('judgeX'), answersFor = app.get('answersFor'), kollokWhy = app.get('kollokWhy');
+const BANK = app.get('BANK'), judgeX = app.get('judgeX'), answersFor = app.get('answersFor'), kollokVerb = app.get('kollokVerb');
 const items = lang => BANK[lang].filter(i => i.trap === 'kollok');
 const item = (lang, t) => { const it = items(lang).find(i => i.target === t); assert.ok(it, t); return it; };
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const answer = (it, type, input) => run(`(() => { DB = freshDB(); const ex = { type:${JSON.stringify(type)}, id:${JSON.stringify(it.id)} };
   S.run = { kind:'quick', lang:${JSON.stringify(it.lang)}, queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
   S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); const c = S.run.cur;
-  return { result:c.result, refl:c.refl || null, vocab:c.vocab || null, kind:c.kind || null, topic:!!c.vocabTopic, fb:feedbackHtml(S.run, ex, c) }; })()`);
+  return { result:c.result, kollok:!!c.kollok, kind:c.kind || null, topic:!!c.vocabTopic, fb:feedbackHtml(S.run, ex, c) }; })()`);
 
 test('je Sprache 49 Sätze, 18 davon B1; Wortschatz-Thema mit Suchmustern für den Nachschub', () => {
   for (const lang of ['sv', 'es']) {
@@ -64,43 +64,42 @@ test('„falsch:“ weicht nur im Lückenwort ab, gilt beim Übersetzen nicht un
   }
 });
 
-test('anderes Verb: „„ett beslut“ geht nicht mit göra.“; dasselbe Verb in falscher Form oder ein Nicht-Verb nicht', () => {
+test('anderes Verb erkannt (göra statt fatta); dasselbe Verb in falscher Form oder ein Nicht-Verb nicht', () => {
   const fatta = item('sv', 'Styrelsen måste fatta ett beslut om sammanslagningen till fredag.');
-  assert.equal(kollokWhy('sv', fatta, [['göra', 'fatta']]), '„ett beslut“ geht nicht mit göra.');
-  assert.equal(kollokWhy('sv', fatta, [['träffa', 'fatta']]), '„ett beslut“ geht nicht mit träffa.');
-  assert.equal(kollokWhy('sv', fatta, [['fattar', 'fatta']]), '');
+  assert.equal(kollokVerb('sv', fatta, [['göra', 'fatta']]), 'göra');
+  assert.equal(kollokVerb('sv', fatta, [['träffa', 'fatta']]), 'träffa');
+  assert.equal(kollokVerb('sv', fatta, [['fattar', 'fatta']]), '');
   // ta ett beslut geht auch: tar ist dann nur die falsche Form
-  assert.equal(kollokWhy('sv', fatta, [['tar', 'fatta']]), '');
-  assert.equal(kollokWhy('sv', fatta, [['xyz', 'fatta']]), '');
+  assert.equal(kollokVerb('sv', fatta, [['tar', 'fatta']]), '');
+  assert.equal(kollokVerb('sv', fatta, [['xyz', 'fatta']]), '');
   const vistazo = item('es', '¿Le puedes echar un vistazo a mi currículum antes de que lo envíe a la consultora?');
-  assert.equal(kollokWhy('es', vistazo, [['tirar', 'echar']]), '„un vistazo“ geht nicht mit tirar.');
+  assert.equal(kollokVerb('es', vistazo, [['tirar', 'echar']]), 'tirar');
   const cuenta = item('es', 'Leí la novela de un tirón y no me di cuenta de que ya era medianoche.');
-  assert.equal(kollokWhy('es', cuenta, [['hice', 'di']]), '„cuenta de“ geht nicht mit hacer.');
+  assert.equal(kollokVerb('es', cuenta, [['hice', 'di']]), 'hacer');
   // Für jeden Satz: ein anderes häufiges Verb wird erkannt
   for (const [lang, a, b] of [['sv', 'gjorde', 'tog'], ['es', 'hice', 'di']])
-    for (const it of items(lang)) assert.ok(kollokWhy(lang, it, [[a, it.gap.split(' ')[0]]]) || kollokWhy(lang, it, [[b, it.gap.split(' ')[0]]]), it.target);
+    for (const it of items(lang)) assert.ok(kollokVerb(lang, it, [[a, it.gap.split(' ')[0]]]) || kollokVerb(lang, it, [[b, it.gap.split(' ')[0]]]), it.target);
   // Andere Themen: nichts
-  assert.equal(kollokWhy('sv', BANK.sv.find(i => i.trap !== 'kollok'), [['göra', 'fatta']]), '');
+  assert.equal(kollokVerb('sv', BANK.sv.find(i => i.trap !== 'kollok'), [['göra', 'fatta']]), '');
 });
 
-test('Prüfen: Lücke und Übersetzen nennen das falsche Verb zuerst, ohne „Die Grammatik passt …“; zählt beim Thema', () => {
+test('Prüfen: Lücke und Übersetzen zeigen, was beide Verben heißen, und die Verbindung; zählt beim Thema', () => {
   const fatta = item('sv', 'Styrelsen måste fatta ett beslut om sammanslagningen till fredag.');
   const c = answer(fatta, 'cloze', 'göra');
   assert.equal(c.result, 'bad');
-  assert.equal(c.refl, '„ett beslut“ geht nicht mit göra.');
-  assert.match(text(c.fb), /„ett beslut“ geht nicht mit göra\..*fatta ett beslut = eine Entscheidung treffen/);
+  assert.ok(c.kollok);
+  assert.match(cmpRows(c.fb)[0], /^− göra: machen/); assert.match(text(c.fb), /fatta ett beslut\s*= eine Entscheidung treffen/);
   // Zwei Wörter in der Lücke: Wort für Wort
   const rum = answer(item('sv', 'Konferensen äger rum i Göteborg i början av mars.'), 'cloze', 'tar plats');
-  assert.equal(rum.refl, '„rum“ geht nicht mit ta.');
+  assert.ok(rum.kollok);
   const f = answer(fatta, 'free', 'Styrelsen måste göra ett beslut om sammanslagningen till fredag');
   assert.equal(f.result, 'bad');
-  assert.equal(f.refl, '„ett beslut“ geht nicht mit göra.');
+  assert.ok(f.kollok);
   assert.equal(f.kind, 'vocab');
   assert.ok(f.topic);
-  assert.equal(f.vocab, null);
   assert.doesNotMatch(text(f.fb), /Die Grammatik passt/);
   const es = answer(item('es', 'El árbitro cometió un error grave en el último minuto.'), 'free', 'El árbitro hizo un error grave en el último minuto');
-  assert.equal(es.refl, '„un error“ geht nicht mit hacer.');
+  assert.ok(es.kollok); assert.match(cmpRows(es.fb)[0], /^− hizo:/);
   // Richtige Verbindung, andere Wörter drumherum: wie bisher
   assert.equal(answer(fatta, 'free', 'Styrelsen måste ta ett beslut om sammanslagningen till fredag').result, 'ok');
 });

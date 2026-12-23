@@ -1,7 +1,7 @@
 // Fehlerart bei getippten Antworten: Wortstellung, Grammatik (Form oder Funktionswort), Wortschatz, fehlendes Wort, Tippfehler.
 // Regel: Funktionswörter und andere Formen desselben Wortes sind Grammatik, ein anderes Inhaltswort ist Wortschatz.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows } = require('../helpers/load.js');
 const app = loadApp();
 const mistake = app.get('mistake'), errKind = (input, answers, lang, tested) => { const m = mistake(input, answers, lang, tested); return m && m.kind; };
 const cases = [
@@ -36,11 +36,11 @@ test('Wort aus dem geprüften Teil ist immer Grammatik, auch als Inhaltswort', (
 
 // Zählweise in der Statistik und im Ergebnis
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const answer = (ex, input) => run(`(() => { const ex = ${JSON.stringify(ex)}; S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], missed:[], combo:0, best:0 }; S.view = 'run'; S.run.cur = { input:${JSON.stringify(input)}, state:'answer', result:null }; check(); return { result:S.run.cur.result, kind:S.run.cur.kind || null, vocab:S.run.cur.vocab || null }; })()`);
+const answer = (ex, input) => run(`(() => { const ex = ${JSON.stringify(ex)}; S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], missed:[], combo:0, best:0 }; S.view = 'run'; S.run.cur = { input:${JSON.stringify(input)}, state:'answer', result:null }; check(); return { result:S.run.cur.result, kind:S.run.cur.kind || null, rows:feedbackHtml(S.run, ex, S.run.cur) }; })()`);
 test('Grammatik-Übung: anderes Inhaltswort bei richtiger Endung ist „fast richtig“, falsche Endung bleibt falsch', () => {
   const ex = { type:'gen', gen:'np', data:{ prompt:'die schönen Gläser', answers:['de fina glasen', 'de vackra glasen'], label:'Übersetze ins Schwedische' } };
   const a = answer(ex, 'de sköna glasen');
-  assert.equal(a.result, 'near'); assert.equal(a.kind, 'vocab'); assert.deepEqual(a.vocab, [['sköna', 'fina']]);
+  assert.equal(a.result, 'near'); assert.equal(a.kind, 'vocab'); assert.match(cmpRows(a.rows).join(), /− sköna: .+,\+ fina: schön/); assert.match(a.rows, /Grammatik richtig, nur ein anderes Wort\./);
   assert.equal(answer(ex, 'de fin glasen').result, 'bad');
   assert.equal(answer(ex, 'de fina glas').result, 'bad');
 });
@@ -70,7 +70,6 @@ test('Lesetext-Lücke: anderes Wort ist Wortschatz und zählt gegen das Thema, f
   run(`DB.tlog = {}`);
   let L = record('sv', ex, 'sålde');
   assert.equal(L['e:vocab'], 1); assert.equal(L['e:word'], undefined); assert.deepEqual(L['p:lesen'], [1, 1]);
-  assert.equal(run(`S.run.cur.vocab || null`), null, 'kein „Die Grammatik passt“ bei einem einzelnen Lückenwort');
   L = record('sv', ex, 'köper');
   assert.equal(L['e:word'], 1); assert.deepEqual(L['p:lesen'], [2, 2]);
 });
@@ -87,7 +86,7 @@ test('Falscher Freund frei übersetzt: falsches Wort im geprüften Teil belastet
   run(`DB.tlog = {}; DB.st = {};`);
   let L = record('sv', { type:'free', id:item.id }, 'Jag blir hemma idag.');
   assert.equal(L['e:vocab'], 1); assert.deepEqual(L['p:falska'], [1, 1]);
-  assert.deepEqual(run(`S.run.cur.vocab`), [['blir', 'stannar']]);
+  assert.deepEqual(cmpRows(run(`feedbackHtml(S.run, S.run.queue[0], S.run.cur)`)), ['− blir: wird', '+ stannar: bleibt']);
   L = record('sv', { type:'free', id:item.id }, 'Jag stannar hemma ikväll.');
   assert.equal(L['e:vocab'], 2); assert.deepEqual(L['p:falska'], [2, 1]);
 });

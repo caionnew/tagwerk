@@ -1,5 +1,6 @@
 /* ---------- Nachschlagen: Themenblatt, Listen, Beispiele im Wörterbuch ---------- */
-// Ein typischer Fehler zum Thema, aus denselben Bausteinen wie „Fehler finden“
+// Ein typischer Fehler zum Thema, aus denselben Bausteinen wie „Fehler finden“, seit 26.12.6 mit seiner Erklärung: Ohne sie stand
+// „Lena och ~~sin~~ bror“ neben der Regel „sin, wenn der Besitzer das Subjekt ist“ und schien ihr zu widersprechen
 function typicalError(lang, trap){
   const c = bankSpots(lang).filter(f => f.trap === trap);
   if (c.length) return pick(c)();
@@ -83,7 +84,7 @@ function topicSheetHtml(P){
     ${rulePointsHtml(tr, lang)}
     ${strahlSheetHtml(lang, P.trap)}
     ${P.examples.length ? `<p class="pop-sub">Beispiele</p><ul class="exl">${P.examples.map(x => `<li><span class="wordrow" lang="${lang}">${linkWords(x.target, lang)}</span>${x.de ? `<span class="exg">${esc(x.de)}</span>` : ''}</li>`).join('')}</ul>` : ''}
-    ${err ? `<p class="pop-sub">Typischer Fehler</p><p class="errx" lang="${lang}">${err.words.map((w, i) => err.wrong.includes(i) ? `<span class="w-bad">${esc(w)}</span>` : esc(w)).join(' ')}</p><p class="okx" lang="${lang}">${esc(err.full)}</p>` : ''}`;
+    ${err ? `<p class="pop-sub">Typischer Fehler</p><p class="errx" lang="${lang}">${err.words.map((w, i) => err.wrong.includes(i) ? `<span class="w-bad">${esc(w)}</span>` : esc(w)).join(' ')}</p><p class="okx" lang="${lang}">${esc(err.full)}</p>${err.note ? `<p class="pop-t errwhy">${noteHtml(lang, err.note, `${err.full} ${err.words.join(' ')}`)}</p>` : ''}` : ''}`;
   // Einblenden nur beim ersten Zeichnen nach dem Öffnen des Reiters, nicht bei jedem weiteren (Nachschlagen, Begriff)
   const body = num ? topicNumbersHtml(lang, P.trap, P.enter) : rule; P.enter = false;
   return `<div class="popov" data-a="popclose"></div><div class="pop tall" role="dialog" aria-label="${esc(tr.label)}">

@@ -65,8 +65,7 @@ test('Satz „Wenn es morgen regnet“: ohne nos falsch und erklärt, beide Stel
   for (const a of ['Si mañana llueve, nos quedamos en casa', 'Si mañana llueve, nos quedaremos en casa']) assert.equal(judgeX(a, answers, 'es').res, 'ok', a);
   const r = show({ type:'free', id:it.id }, { input:'Si llueve mañana quedamos en casa', check:true });
   assert.equal(r.result, 'bad');
-  assert.match(r.fb, /Der knifflige Teil stimmt: „llueve“\. Aber „nos“ fehlt: quedarse = bleiben/);
-  assert.doesNotMatch(r.fb, /Unterschied liegt woanders/);
+  assert.match(r.fb, /nos fehlt: quedarse = bleiben/); assert.match(r.fb, /Regel Reflexivverben/);
 });
 test('Lücke „Se convirtió“: se volvió ist falsch, die Erklärung sagt warum', () => {
   const it = BANK.es.find(i => i.target === 'Se convirtió en una de las voces más importantes del movimiento.');
@@ -78,7 +77,7 @@ test('Lücke „Suelo“: normalmente ist falsch, die Erklärung widerspricht de
   const it = BANK.es.find(i => i.target === 'Suelo ir andando al trabajo.');
   const r = show({ type:'cloze', id:it.id }, { input:'normalmente', check:true });
   assert.equal(r.result, 'bad');
-  assert.match(r.fb, /normalmente voy, nicht normalmente ir/);
+  assert.match(r.fb, /normalmente voy\s*, nicht normalmente ir/); assert.doesNotMatch(r.fb, /der Boden/, 'suelo von soler, nicht das Nomen');
   for (const a of ['Suelo ir al trabajo a pie', 'Normalmente voy al trabajo andando']) assert.equal(judgeX(a, [it.target].concat(it.alts), 'es').res, 'ok', a);
 });
 
@@ -112,9 +111,8 @@ test('Satz „Wenn es nicht regnen würde“: dar un paseo und ir a pasear gelte
     assert.equal(judgeX(a, answers, 'es').res, 'ok', a);
   const r = show({ type:'free', id:it.id }, { input:'Si no lloviera diéramos un paseo', check:true });
   assert.equal(r.result, 'bad');
-  assert.match(r.fb, /„diéramos“ ist Subjuntivo\s*, hier steht der Konditional\s*: daríamos\./);
-  // Kein Wortschatzfehler: „Die Grammatik passt“ stimmte hier nicht, und das Thema zählt den Fehler
-  assert.doesNotMatch(r.fb, /Die Grammatik passt/);
+  assert.match(r.fb, /diéramos ist Subjuntivo\s*, hier steht der Konditional\s*: daríamos\s*\./);
+  // Kein Wortschatzfehler: Das Thema zählt den Fehler
   assert.equal(app.run('S.run.cur.kind'), 'word');
   // Die gezeigte Lösung ist die nächste Fassung (dar un paseo), nicht salir a pasear
   assert.match(r.fb, /Si no lloviera, daríamos un paseo\./);
@@ -122,7 +120,7 @@ test('Satz „Wenn es nicht regnen würde“: dar un paseo und ir a pasear gelte
   assert.equal(show({ type:'cloze', id:it.id }, { input:'iríamos', check:true }).result, 'ok');
   const g = show({ type:'cloze', id:it.id }, { input:'saliéramos', check:true });
   assert.equal(g.result, 'bad');
-  assert.match(g.fb, /„saliéramos“ ist Subjuntivo\s*, hier steht der Konditional\s*: saldríamos\./);
+  assert.match(g.fb, /saliéramos ist Subjuntivo\s*, hier steht der Konditional\s*: saldríamos\s*\./);
 });
 test('„se me hace difícil“: Regel und Erklärung passen zusammen, me resulta gilt auch', () => {
   const it = BANK.es.find(i => i.target === 'Cada vez se me hace más difícil madrugar.');

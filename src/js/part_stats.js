@@ -180,7 +180,7 @@ function recordAnswer(lang, ex, c, good){
   // Ein Wortschatz- oder Tippfehler belastet nicht das Grammatikthema des Satzes, ebenso ein Fehler neben der richtig gesetzten Stellung.
   // In Wortschatz-Themen ist das andere Wort im geprüften Teil dagegen genau der Fehler.
   // Die Form der anderen Norm (perdí bei „wie in Spanien“) ist fast richtig, aber genau der Fehler, den das Thema prüft
-  // Stimmt der geprüfte Teil (Rückmeldung „Der knifflige Teil stimmt“, „Die Zeitform stimmt“), lag der Fehler außerhalb des Themas:
+  // Stimmt der geprüfte Teil (keyOk), lag der Fehler außerhalb des Themas:
   // „cajas“ richtig, „quedan“ statt „están“ falsch belastet „Falsche Freunde“ nicht (bis 24.113.0 schon, wenn der Fehler ein Funktionswort war)
   const otherNormForm = !!(c.why && c.why.kind === 'norm');
   const trap = c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);

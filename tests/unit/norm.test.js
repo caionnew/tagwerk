@@ -66,7 +66,7 @@ test('„wie in Spanien“: perdí ist „Andere Norm“, beide Formen mit Grund
   assert.doesNotMatch(r.fb, /Fast richtig/);
   // Formenpaar: gefragte Form, dann deine
   assert.match(r.fb, /Spanien he perdido gefragt Lateinamerika perdí deine/);
-  assert.match(r.fb, /„Esta mañana“ gehört zu heute, darum in Spanien Perfecto\s*\./);
+  assert.match(r.fb, /Esta mañana gehört zu heute, darum in Spanien Perfecto\s*\./);
   assert.match(r.fb, /Esta mañana he perdido el autobús\./);
   assert.deepEqual(r.topic, [1, 1]);
   // Nichts durchgestrichen oder rot markiert: Die Lösung steht ohne Markierung, deine Antwort ohne Streichung
@@ -86,7 +86,7 @@ test('„wie in Lateinamerika“: Lücke im Satz dieser Norm, he discutido ist f
   const near = show({ type:'cloze', id:it.id, norm:'la' }, { input:'he discutido', check:true });
   assert.equal(near.result, 'near');
   assert.match(near.fb, /Lateinamerika discutí gefragt Spanien he discutido deine/);
-  assert.match(near.fb, /In Lateinamerika steht für Abgeschlossenes meist Indefinido\s*, auch mit „Hoy“\./);
+  assert.match(near.fb, /In Lateinamerika steht für Abgeschlossenes meist Indefinido\s*, auch mit Hoy\s*\./);
   // „wie in Spanien“: der Zielsatz, discutí fast richtig
   assert.equal(show({ type:'cloze', id:it.id, norm:'es' }).cloze, 'Hoy ___ con mi socio y he cancelado dos reuniones.');
   assert.equal(show({ type:'cloze', id:it.id, norm:'es' }, { input:'discutí', check:true }).result, 'near');
@@ -99,22 +99,22 @@ test('Erfahrung: immer „wie in Spanien“ (in Lateinamerika ginge beides, die 
   assert.equal(r.norm, 'es');
   assert.equal(r.result, 'near');
   assert.match(r.fb, /Spanien he estado gefragt Lateinamerika estuve deine/);
-  assert.match(r.fb, /„Nunca“ reicht bis jetzt, darum in Spanien Perfecto\s*\./);
+  assert.match(r.fb, /Nunca reicht bis jetzt, darum in Spanien Perfecto\s*\./);
   assert.equal(show({ type:'cloze', id:it.id }, { input:'he estado', check:true }).result, 'ok');
 });
 test('Rückmeldung nennt das Signalwort am Satz, das der Lücke am nächsten steht', () => {
   const morning = show({ type:'cloze', id:item('Esta mañana he perdido el autobús.').id, norm:'es' }, { input:'perdí', check:true });
-  assert.match(morning.fb, /„Esta mañana“ gehört zu heute, darum in Spanien Perfecto\s*\./);
+  assert.match(morning.fb, /Esta mañana gehört zu heute, darum in Spanien Perfecto\s*\./);
   const year = show({ type:'cloze', id:item('Este verano apenas ha llovido.').id }, { input:'llovió', check:true });
-  assert.match(year.fb, /„Este verano“ läuft noch, darum in Spanien Perfecto/);
+  assert.match(year.fb, /Este verano läuft noch, darum in Spanien Perfecto/);
   // „ya“ steht näher an der Lücke als „hoy“
   const ya = show({ type:'free', id:item('Ayer no me llamó nadie, pero hoy el teléfono ya ha sonado cinco veces.').id, norm:'es' }, { input:'Ayer no me llamó nadie, pero hoy el teléfono ya sonó cinco veces', check:true });
-  assert.match(ya.fb, /„ya“ reicht bis jetzt, darum in Spanien Perfecto\s*\./);
+  assert.match(ya.fb, /ya reicht bis jetzt, darum in Spanien Perfecto\s*\./);
   // hoy allein: „läuft noch“, nicht „gehört zu heute“
   const hoy = show({ type:'cloze', id:item('Hoy he trabajado mucho.').id, norm:'es' }, { input:'trabajé', check:true });
-  assert.match(hoy.fb, /„Hoy“ läuft noch, darum in Spanien Perfecto/);
+  assert.match(hoy.fb, /Hoy läuft noch, darum in Spanien Perfecto/);
   const la = show({ type:'cloze', id:item('Hace un mes se conocieron y hoy se han comprometido.').id, norm:'la' }, { input:'se han comprometido', check:true });
-  assert.match(la.fb, /In Lateinamerika steht für Abgeschlossenes meist Indefinido\s*, auch mit „hoy“\./);
+  assert.match(la.fb, /In Lateinamerika steht für Abgeschlossenes meist Indefinido\s*, auch mit hoy\s*\./);
 });
 test('Form der anderen Norm: gleich noch einmal als Lücke mit derselben Norm', () => {
   const it = item('El lunes empezó el curso y hoy ya hemos hecho el primer examen.');
@@ -151,7 +151,7 @@ test('Regelblatt: Übersicht nach Signalwort, beide Normen je Zeile, die Abfrage
   assert.match(rule, /„Andere Norm“, kommt gleich noch einmal/);
 });
 test('Rundenende: Grund bei der anderen Norm', () => {
-  assert.equal(app.get('roundWhy')({ result:'near', why:{ kind:'norm', norm:'la' } }, null, 'es'), 'Andere Norm, gefragt war Lateinamerika');
+  assert.deepEqual(run(`roundWhy('es', {}, { result:'near', why:{ kind:'norm', norm:'la' } })`), { why:'Andere Norm, gefragt war Lateinamerika' });
 });
 test('Rundenende: Antwort in der anderen Norm ist kein „Fehlerfrei“', () => {
   const it = item('Esta mañana he perdido el autobús.'), ok = item('Ayer no dormí bien.');

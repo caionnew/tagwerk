@@ -1,0 +1,100 @@
+// Rückmeldung neu (26.12.6): Vergleich der Stellen statt Sätzen darüber, Regel zum Fehler statt zum Satz, zielsprachige Wörter in
+// Erklärungen ausgezeichnet. Fälle aus den Screenshots vom 22. und 23.12.; dazu alle typischen Fehler der Satzbank.
+const test = require('node:test'), assert = require('node:assert/strict');
+const { loadApp, cmpRows, ruleOf } = require('../helpers/load.js');
+const app = loadApp({ voices:true });
+const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
+const text = html => html.replace(/<span class="tlw"[^>]*>(.*?)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:])/g, '$1').trim();
+const answer = (lang, type, target, input) => run(`(() => { DB = freshDB(); const it = BANK.${lang}.find(i => i.target === ${JSON.stringify(target)}), ex = { type:'${type}', id:it.id };
+  S.run = { kind:'daily', lang:'${lang}', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run'; S.run.cur = { input:${JSON.stringify(input)}, state:'answer', hesitDone:true }; check(); const c = S.run.cur;
+  const out = { result:c.result, best:c.best, fb:feedbackHtml(S.run, ex, c), next:'' }; next(); out.res = S.run.res[0]; out.end = roundTaskHtml(out.res, '${lang}'); out.topic = (DB.tlog[today()].${lang})['p:' + it.trap]; return out; })()`);
+const DEBATT = 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.', GEIGE = 'Det tar tid att lära sig att spela fiol ordentligt.', BAD = 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.';
+const FREUND = 'Hon är ledsen eftersom hennes pojkvän inte har ringt henne.', MOTE = 'Alla är här, så nu sätter vi igång med årsmötet.', SKULD = 'Skulderna var ett ämne som man aldrig pratade om i familjen.', FEHLER = 'Alla gör misstag ibland, det är inget att skämmas för.';
+
+test('Screenshots vom 22. und 23.12.: idiomatische Fassungen gelten, was so niemand sagt, bleibt falsch', () => {
+  for (const [t, v] of [[FREUND, 'Hon är ledsen eftersom hennes pojkvän inte ringde henne'], [FREUND, 'Hon är ledsen för att hennes pojkvän inte ringde henne'], [FEHLER, 'Alla gör misstag ibland, det behöver man inte skämmas för'],
+    [SKULD, 'Skulderna var ett ämne som det aldrig talades om i familjen'], [MOTE, 'Alla är här, så nu startar vi årsmötet'], ['Min svärfar gick i pension förra året och seglar nu i skärgården.', 'Min svärfar gick i pension förra året och seglar numera i skärgården']])
+    assert.equal(answer('sv', 'free', t, v).result, 'ok', v);
+  for (const [t, v] of [[BAD, 'Kommunen stängde simhallen vilket upprör många familjer'], [GEIGE, 'Det tar tid att lära sig spela fiol rätt'], [MOTE, 'Alla är här alltså börjar vi med årsmötet'], [SKULD, 'Skulderna var ett tema som det aldrig talades om i familjen'],
+    [FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för'], [DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet'], ['Min svärfar gick i pension förra året och seglar nu i skärgården.', 'Min svärfar gick i pension förra året och seglar nu igenom skärgården'],
+    ['Vi letar efter en lägenhet där det också finns plats för ett piano.', 'Vi söker en lägenhet där det finns till och med plats för ett piano']]) assert.equal(answer('sv', 'free', t, v).result, 'bad', v);
+});
+
+test('Vergleich und Regel: was dasteht, was es heißt oder welche Form es ist, und die Regel zum Fehler', () => {
+  const cases = [
+    [BAD, 'Kommunen stängde simhallen vilket upprör många familjer', ['− stängde: Präteritum', '+ har stängt: Perfekt'], ['Regel', 'tempus']],
+    [DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet', ['− Sin: sein, ihr (eigener, en-Wort)', '+ Hennes: ihr, ihre (von ihr)'], ['Regel', 'sin']],
+    [GEIGE, 'Det tar tid att lära sig spelar fiol rätt', ['− spelar: Präsens', '+ spela: Grundform', '− rätt: richtig', '+ ordentligt: ordentlich, gründlich'], ['Thema', 'kollok']],
+    [MOTE, 'Alla är här alltså börjar vi med årsmötet', ['− alltså: also', '+ så: also', '+ nu: fehlt (jetzt)', '− med: zu viel'], ['Regel', 'kollok']],
+    [SKULD, 'Skulderna var ett tema som det aldrig talades om i familjen', ['− tema: Motto, Leitmotiv', '+ ämne: Thema'], ['Thema', 'relativ']],
+    [FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för', ['− behövs: Passiv', '+ behöver: Präsens', '+ man: fehlt'], ['Regel', 'passiv']],
+    ['Vi letar efter en lägenhet där det också finns plats för ett piano.', 'Vi söker en lägenhet där det finns till och med plats för ett piano', ['− till och med: sogar', '+ också: auch'], ['Thema', 'relativ']]];
+  for (const [t, v, rows, rule] of cases) {
+    const a = answer('sv', 'free', t, v);
+    assert.deepEqual(cmpRows(a.fb), rows, v); assert.deepEqual(ruleOf(a.fb), rule, v);
+    assert.doesNotMatch(text(a.fb), /kniffl|woanders|ist anders|sind anders|statt „|Die Grammatik/, 'keine Sätze über das, was man schon sieht');
+    // Rot ist nur, was von dir falsch war: In der Lösung ist das Richtige markiert, nicht als Fehler unterstrichen
+    assert.match(a.fb, /class="w-miss"/);
+  }
+});
+
+test('Erklärung nur, wo sie die Stelle trifft: vom Satz die Sätze mit deinem Wort, sonst nichts', () => {
+  const t = text(answer('sv', 'free', DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet').fb);
+  assert.match(t, /Der Beitrag ist das Subjekt, darum hennes und nicht sin\./); assert.doesNotMatch(t, /Aufmerksamkeit erregen/, 'väcka uppmärksamhet stimmte');
+  assert.match(text(answer('sv', 'free', GEIGE, 'Det tar tid att lära sig spela fiol rätt').fb), /rätt heißt „ohne Fehler“/);
+  // „…“ ist kein Satzende, „Auch …“ nimmt den Satz davor mit
+  assert.match(text(answer('sv', 'free', FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för').fb), /man fehlt dafür muss man sich nicht … = det behöver man inte …; behövs heißt „wird gebraucht“\./);
+  // Mit der geübten Form darunter gehört ihre Erklärung dazu
+  assert.match(text(answer('sv', 'free', 'Kan du ta reda på när affären öppnar?', 'Kan du hitta ut när affären öppnar').fb), /Mit der geübten Form: Kan du ta reda på när affären öppnar\? Feste Verbindung: ta reda på = herausfinden/);
+  assert.deepEqual(run(`[pairLabels('es', { m:'sueldo', w:'sueldos' }), pairLabels('es', { m:'los', w:'las' })]`), [['Einzahl', 'Mehrzahl'], ['männlich, Mehrzahl', 'weiblich, Mehrzahl']]);
+  // Geprüfter Teil falsch: die ganze Erklärung
+  assert.match(text(answer('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?', 'täcka').fb), /^Falsch täcka bedecken, zudecken duka decken \(den Tisch\) duka bordet = den Tisch decken\. täcka heißt zudecken; abräumen heißt duka av\. Regel Feste Verbindungen$/);
+});
+
+test('Rundenende: ein Satz mit gestrichen und grün, Grund, zweiter Versuch, Regel nur bei anderem Thema', () => {
+  const a = answer('sv', 'free', DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet');
+  assert.match(a.end, /<s class="w-extra">Sin<\/s> <span class="w-fix"[^>]*>Hennes<\/span> <span data-a="lookup"[^>]*>debattartikel/);
+  assert.equal((text(a.end).match(/debattartikel/g) || []).length, 1, 'der Satz steht einmal da');
+  assert.match(a.end, /Regel: <button type="button" class="link inl" data-a="topic" data-t="sin">/);
+  assert.equal(a.res.off, 1); assert.deepEqual(a.topic, [1, 0], 'zählt weiter nicht gegen „Feste Verbindungen“');
+  const b = answer('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?', 'täcka');
+  assert.match(b.end, /Kan du <s class="w-extra">täcka<\/s> <b class="w-fix">duka<\/b> bordet medan jag gör klart såsen\?/);
+  assert.doesNotMatch(b.end, /Regel:/, 'das Thema steht schon darüber');
+  // Bleibt vom Satz kaum etwas stehen, stehen beide untereinander
+  assert.match(run(`mergedHtml('Hon vill inte', ${JSON.stringify(DEBATT)}, 'sv')`), /^<s class="w-extra">Hon vill inte<\/s><br>/);
+  // Nur ein Akzent anders: nichts gestrichen, das Wort gelb
+  assert.match(run(`mergedHtml('pa flera år', 'på flera år', 'sv')`), /^<span class="w-near"[^>]*>på<\/span> <span data-a/);
+});
+
+test('Jeder typische Fehler der Satzbank bekommt einen Vergleich oder eine Erklärung und den Weg zu einer Regel', () => {
+  for (const lang of ['sv', 'es']) {
+    const r = run(`(() => { const out = []; BANK['${lang}'].forEach(it => (it.wrong || []).forEach(w => { DB = freshDB(); const ex = { type:'free', id:it.id }; S.run = { kind:'daily', lang:'${lang}', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 };
+      S.run.cur = { input:w, state:'answer', hesitDone:true }; check(); const F = fixInfo('${lang}', ex, S.run.cur); out.push([it.trap, w, F.rows.length, F.why, F.topic, F.rows.flat().map(x => x[2]).join('|')]); })); return out; })()`);
+    assert.ok(r.length > 100);
+    const none = r.filter(x => !x[2] && !x[3]);
+    assert.ok(none.length <= 2, none.map(x => x[1]).join('\n'));
+    assert.deepEqual(r.filter(x => !x[4]).map(x => x[1]), []);
+    // Beschriftungen kurz genug für eine Zeile, ohne Wendungen aus dem Wörterbuch
+    assert.deepEqual(r.filter(x => x[5].split('|').some(d => d.length > 48)).map(x => x[5]), []);
+    // Zielsprachige Auszeichnung immer geschlossen
+    assert.deepEqual(r.filter(x => (x[3].match(/‹/g) || []).length !== (x[3].match(/›/g) || []).length).map(x => x[3]), []);
+  }
+});
+
+test('Wörter der Zielsprache in Erklärungen: erkannt ohne eigene Auszeichnung, Deutsch und Begriffe bleiben', () => {
+  const mark = (lang, t, own = '') => run(`noteMark('${lang}', ${JSON.stringify(t)}, ${JSON.stringify(own)})`);
+  assert.equal(mark('sv', 'Nach „efter jobbet“ vorn: går jag. „ofta“ steht nach dem Subjekt.', 'Efter jobbet går jag ofta till gymmet.'), 'Nach ‹efter jobbet› vorn: ‹går jag›. ‹ofta› steht nach dem Subjekt.');
+  assert.equal(mark('sv', 'duka bordet = den Tisch decken. täcka heißt zudecken; abräumen heißt duka av.', 'Kan du duka bordet?'), '‹duka bordet› = den Tisch decken. ‹täcka› heißt zudecken; abräumen heißt ‹duka av›.');
+  assert.equal(mark('es', 'Zweck (um … zu): para + Infinitiv.', 'Estudio para aprender.'), 'Zweck (um … zu): ‹para› + Infinitiv.');
+  assert.equal(mark('es', 'Kollege = compañero. Bei „was“ steht qué.', 'Mi compañero.'), 'Kollege = ‹compañero›. Bei „was“ steht ‹qué›.');
+  assert.equal(mark('sv', 'schon ‹markiert› bleibt', ''), 'schon ‹markiert› bleibt');
+  // In der Satzbank nie ein Fachbegriff als Fremdwort
+  for (const lang of ['sv', 'es']) assert.deepEqual(run(`BANK['${lang}'].filter(i => i.note).flatMap(i => [...noteMark('${lang}', noteOf(i), itemText(i)).matchAll(/‹([^‹›]+)›/g)].map(m => m[1])).filter(x => /Subjekt|Präteritum|Subjuntivo|Indefinido|Imperfecto|Verb|heißt/.test(x))`), []);
+});
+
+test('Tastatur: Abstand nur mit offener Tastatur gemerkt, Vorgriff erst, wenn sie zuletzt von selbst kam', () => {
+  const out = run(`(() => { window.innerWidth = 412; window.innerHeight = 860; kbMeasure(); const a = kbOpen(); window.innerHeight = 805; kbMeasure(); const b = kbOpen(); window.innerHeight = 540; kbMeasure(); const c = kbOpen();
+    window.innerWidth = 860; window.innerHeight = 412; kbMeasure(); const d = kbOpen(); return [a, b, c, KB.h, d]; })()`);
+  assert.deepEqual(out, [false, false, true, 0, false], 'Adressleiste zählt nicht, Drehen beginnt neu');
+  assert.match(run(`(() => { const ex = {}; S.hold = { ex, h:42 }; const s = kbSpacer(ex) + kbSpacer({}); S.hold = null; return s; })()`), /^<div class="ex-sp" style="--hold:42px" data-hold="1" aria-hidden="true"><\/div><div class="ex-sp" aria-hidden="true"><\/div>$/);
+});

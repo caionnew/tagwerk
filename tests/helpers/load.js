@@ -26,4 +26,9 @@ function loadApp({ voices = false, exclude = ['js/part_events.js'] } = {}){
     store
   };
 }
-module.exports = { loadApp, SRC };
+// Vergleich der Stellen in Rückmeldung oder Rundenende: „− getippt: …“, „+ richtig: …“
+const plain = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+const cmpRows = html => [...html.matchAll(/<dt class="(w-extra|w-fix)[^>]*>(.*?)<\/dt><dd[^>]*>(.*?)<\/dd>/g)].map(m => `${m[1] === 'w-extra' ? '−' : '+'} ${plain(m[2])}: ${plain(m[3])}`);
+// Regel oder Thema am Fuß der Karte: ['Regel', id] nach einem Fehler, ['Thema', id] klein nach einer richtigen Antwort
+const ruleOf = html => { const m = html.match(/<button[^>]*class="fbrule"[^>]*data-t="([^"]+)"><span class="fbr-k">([^<]+)</); if (m) return [m[2], m[1]]; const n = html.match(/<p class="src">Thema: <button[^>]*data-t="([^"]+)"/); return n ? ['klein', n[1]] : null; };
+module.exports = { loadApp, SRC, cmpRows, ruleOf };

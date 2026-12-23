@@ -2,6 +2,19 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.6
+**Rückmeldung bei Fehlern neu, Regel nach jeder Antwort, Rundenende aufgeräumt, kein Flackern mehr.** Deine Screenshots und Punkte vom 23.12.
+- **Rückmeldung:** Kein Satz beschreibt mehr, was gestrichen und markiert schon dasteht („Der knifflige Teil stimmt …“, „Nur eine Stelle ist anders …“, „Der Unterschied liegt woanders“ sind weg). Stattdessen je Stelle dein Wort und das richtige, daneben was sie heißen oder welche Form sie sind: „täcka – bedecken, zudecken / duka – decken (den Tisch)“, „stängde – Präteritum / har stängt – Perfekt“. Das kommt aus Wörterbuch und Verbformen und gilt darum für jede Fehlerart. Eine Erklärung folgt nur, wenn sie genau diese Stelle trifft.
+- **Farben:** In der Lösung ist das Richtige grün, bisher war es rot gewellt und sah aus wie ein Fehler. Rot ist nur noch, was von dir falsch war.
+- **Regel:** Nach jedem Fehler steht am Fuß der Karte die Regel zum Antippen, und zwar die zum Fehler: bei „Sin debattartikel väckte …“ sin/hennes, nicht „Feste Verbindungen“. Lag der Fehler neben dem Thema des Satzes und ist keiner Regel zuzuordnen, steht dort „Thema“. Nach einer richtigen Antwort steht das Thema klein darunter.
+- **Erklärungen lesbarer:** Schwedische und spanische Wörter stehen in allen Erklärungen in der Schrift der Beispiele, wie schon in den Regeln.
+- **sin/hennes:** Die Regel sagt jetzt zuerst, worauf es ankommt: sin zeigt auf das Subjekt zurück und steht nie selbst darin. Dazu eine Übersicht mit drei Sätzen. Der typische Fehler hat eine Erklärung, hier und in allen anderen Themen.
+- **Rundenende:** Je Aufgabe ein Satz mit beidem, deins gestrichen und das Richtige grün an seiner Stelle, statt „Du: …“ und darunter fast derselbe Satz. Links das Zeichen des Ergebnisses, darunter Erklärung oder Vergleich, der zweite Versuch und die Regel, wenn der Fehler zu einem anderen Thema gehört. Die Schätzung steht unter den Antworten, ohne Legende. Punkt und Ring sind erklärt. „2 von 3 Fehlern“ passte nicht zu den vier roten Zeichen daneben, jetzt „Die meisten Fehler: …“. Beim Aufklappen kommen die Aufgaben nacheinander, dann färbt sich das Falsche.
+- **Flackern:** Beim Prüfen und bei der nächsten Aufgabe bleiben Aufgabe und Antwort an ihrer Stelle, während die Tastatur zu- und aufgeht. Vorher sprang die Antwort beim Prüfen zweimal.
+- **Jetzt richtig:** „eftersom hennes pojkvän inte ringde henne“, „det behöver man inte skämmas för“, „ett ämne som det aldrig talades om“, „så nu startar vi årsmötet“, „seglar numera i skärgården“.
+- **Erklärung, warum es falsch bleibt:** rätt und ordentligt, alltså und så, börja med, tema und ämne, behövs, stängde ohne Zeitpunkt.
+- **Zählung:** In den Themen zur Wortstellung zählt eine falsche Zeitform an richtiger Stelle nicht mehr als Fehler des Themas (ringde statt har ringt).
+
 ## 26.12.5
 **Neues Urteil in der Rückmeldung.** Du hast am 23.12. die Variante „sanfter Verlauf“ gewählt.
 - **Zeichen und Wort statt Pille:** ✕, ✓ oder ≈ vor „Falsch“, „Richtig“ oder „Fast richtig“, bündig mit dem Text darunter.

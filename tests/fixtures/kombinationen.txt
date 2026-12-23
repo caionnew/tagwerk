@@ -11,7 +11,11 @@ Eftersom jag inte mår så bra stannar jag hemma.
 Vi går en promenad ifall det inte regnar.
 # sv bisats | Hon är ledsen eftersom hennes pojkvän inte har ringt henne.
 Hon är ledsen för att hennes pojkvän inte har ringt till henne.
+Hon är ledsen för att hennes pojkvän inte ringde henne.
+Hon är ledsen för att hennes pojkvän inte ringde till henne.
 Hon är ledsen därför att hennes pojkvän inte har ringt till henne.
+Hon är ledsen därför att hennes pojkvän inte ringde henne.
+Hon är ledsen därför att hennes pojkvän inte ringde till henne.
 # sv bisats | Fast han jobbar mycket har han aldrig stress.
 Trots att han arbetar mycket har han aldrig stress.
 Han har aldrig stress fast han arbetar mycket.
@@ -2157,7 +2161,10 @@ Styrelsen måste fatta beslut om fusionen senast på fredag.
 Journalisten ställde ministern en besvärlig fråga om vapenexporten.
 # sv kollok | Alla gör misstag ibland, det är inget att skämmas för.
 Alla gör fel ibland, det är inget att skämmas över.
+Alla gör fel ibland, det behöver man inte skämmas över.
 Alla gör fel ibland, man behöver inte skämmas för det.
+Alla gör fel ibland, det behöver man inte skämmas för.
+Alla gör misstag ibland, det behöver man inte skämmas över.
 # sv kollok | På kvällarna tar vi hänsyn till grannarna och spelar inte hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar ingen hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar inte musik högt.
@@ -2267,12 +2274,15 @@ Plötsligt upptäckte vi en älg i skogskanten.
 Plötsligt upptäckte vi en älg vid kanten av skogen.
 # sv kollok | Min svärfar gick i pension förra året och seglar nu i skärgården.
 Min svärfar gick i pension i fjol och seglar i skärgården nu.
+Min svärfar gick i pension i fjol och seglar numera i skärgården.
 Min svärfar blev pensionär förra året och seglar i skärgården nu.
+Min svärfar blev pensionär förra året och seglar numera i skärgården.
 # sv kollok | Efter fem år tillsammans gjorde de slut i somras.
 Efter fem år ihop gjorde de slut förra sommaren.
 # sv kollok | Alla är här, så nu sätter vi igång med årsmötet.
 Alla är på plats, så nu kör vi igång med årsmötet.
 Alla är på plats, så nu börjar vi årsmötet.
+Alla är på plats, så nu startar vi årsmötet.
 # sv kollok | Kommunen måste vidta åtgärder mot den ökande trafiken.
 Kommunen måste sätta in åtgärder mot den växande trafiken.
 Kommunen måste sätta in åtgärder mot den ökade trafiken.

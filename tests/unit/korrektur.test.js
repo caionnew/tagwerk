@@ -1,13 +1,13 @@
 // Falsche Korrekturen aus den Screenshots vom 5.12. (24.129.0): fehlende Alternativen (borde, talar, completamente, con gusto),
 // Lücke mit der nächsten richtigen Füllung und benanntem en/ett, Fehlerart gegen die gezeigte Lösung, andere Wendung als Wortschatz,
-// die eine andere Stelle beim Namen statt „Der Unterschied liegt woanders“. Dazu die Screenshots vom 7.12. (24.131.0): weitere
+// die eine andere Stelle im Vergleich (seit 26.12.6 Wort und Bedeutung statt eines Satzes). Dazu die Screenshots vom 7.12. (24.131.0): weitere
 // Alternativen, „ya no“ statt „todavía no“, nur etwas zu viel, die Lösung mit dem richtigen geprüften Teil.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows, ruleOf } = require('../helpers/load.js');
 const app = loadApp({ voices:true });
 app.run('buildBank()');
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:])/g, '$1').trim();
+const text = html => html.replace(/<span class="tlw"[^>]*>(.*?)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:])/g, '$1').trim();
 const item = (lang, de) => app.get('BANK')[lang].find(i => i.de === de);
 // Im Tagwerk beantworten; dazu, was die Statistik beim Thema bucht ([Aufgaben, Fehler]) und der Grund am Rundenende
 const answer = (it, type, input, gaveUp = false) => run(`(() => { DB = freshDB(); const ex = { type:${JSON.stringify(type)}, id:${JSON.stringify(it.id)} };
@@ -15,7 +15,7 @@ const answer = (it, type, input, gaveUp = false) => run(`(() => { DB = freshDB()
   S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; if (${gaveUp}) giveUp(); else check(); const c = S.run.cur;
   const out = { result:c.result, best:c.best || null, kind:c.kind || null, refl:c.refl || null, sol:solShown(S.run.lang, ex, c), fb:feedbackHtml(S.run, ex, c), task:viewRun() };
   next(); const L = (DB.tlog[today()] || {})[${JSON.stringify(it.lang)}] || {}; out.topic = L['p:' + ${JSON.stringify(it.trap)}] || null;
-  out.why = (S.run.res[0] || {}).why || null; return out; })()`);
+  out.why = (S.run.res[0] || {}).why || null; out.cmp = (S.run.res[0] || {}).cmp || null; return out; })()`);
 const KAMM = item('sv', 'Man sollte nicht alle über einen Kamm scheren.');
 const SCHWEDEN = item('sv', 'Obwohl sie schon lange in Schweden wohnt, spricht sie kaum Schwedisch.');
 const TAGE = item('sv', 'Ich melde mich in ein paar Tagen, sobald ich mehr weiß.');
@@ -42,8 +42,8 @@ test('Lücke: „om en par dagar“ zeigt „om ett par dagar“, nennt en/ett u
   assert.match(text(a.task), /Jag hör av mig om en par dagar om ett par dagar, så fort jag vet mer\./);
   assert.equal(a.sol, 'Jag hör av mig om ett par dagar, så fort jag vet mer.', 'vorgelesen wird, was dasteht');
   assert.match(text(a.fb), /Auch richtig: om några dagar/);
-  assert.match(text(a.fb), /„par“ ist ein ett-Wort: ett par\. in \+ Zeitraum/);
-  assert.equal(a.why, '„par“ ist ein ett-Wort: ett par.');
+  assert.match(text(a.fb), /par ist ein ett-Wort: ett par\. Regel en oder ett$/);
+  assert.equal(a.why, '‹par› ist ein ‹ett›-Wort: ‹ett par›.');
   // Weiß ich nicht: die erste Füllung, ohne „Auch richtig“
   const g = answer(TAGE, 'cloze', '', true);
   assert.equal(g.sol, 'Jag hör av mig om några dagar, så fort jag vet mer.');
@@ -57,7 +57,7 @@ test('Lücke: „om en par dagar“ zeigt „om ett par dagar“, nennt en/ett u
 test('en oder ett beim Namen: beim Übersetzen, mit Adjektiv dazwischen, nur mit Beleg für das Genus', () => {
   const a = answer(TAGE, 'free', 'Jag hör av mig om en par dagar, så fort jag vet mer');
   assert.equal(a.refl, '„par“ ist ein ett-Wort: ett par.');
-  assert.match(text(a.fb), /så fort jag vet mer\. „par“ ist ein ett-Wort: ett par\./);
+  assert.match(text(a.fb), /så fort jag vet mer\. par ist ein ett-Wort: ett par\./);
   const why = (x, y) => run(`svArtWhy(${JSON.stringify(x)}, ${JSON.stringify(y)})`);
   assert.equal(why('Vi köpte en stort hus', 'Vi köpte ett stort hus.'), '„hus“ ist ein ett-Wort: ett stort hus.');
   assert.equal(why('Det var ett bra idé', 'Det var en bra idé.'), '„idé“ ist ein en-Wort: en bra idé.');
@@ -67,30 +67,31 @@ test('en oder ett beim Namen: beim Übersetzen, mit Adjektiv dazwischen, nur mit
   assert.deepEqual(run(`['par', 'bil', 'annat', 'något', 'det', 'stort'].map(svGenus)`), ['ett', 'en', null, null, null, null]);
 });
 
-test('Stimmt der geprüfte Teil, nennt die Rückmeldung die eine andere Stelle statt „Der Unterschied liegt woanders“', () => {
+test('Stimmt der geprüfte Teil, zeigt der Vergleich die andere Stelle, ohne die Erklärung zum richtigen Teil', () => {
   const a = answer(KAMM, 'free', 'Man måste inte dra alla över en kam');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „kam“\. Nur ein Wort ist anders: „måste“ statt „ska“\./);
-  assert.equal(a.why, 'Der knifflige Teil stimmt: „kam“. Nur ein Wort ist anders: „måste“ statt „ska“.');
+  assert.deepEqual(cmpRows(a.fb), ['− måste: muss, müssen', '+ ska: soll']); assert.deepEqual(ruleOf(a.fb), ['Regel', 'framtid']);
+  assert.doesNotMatch(text(a.fb), /kniffl|ist anders|Kamm/);
+  assert.equal(a.why, null); assert.deepEqual(a.cmp, [[['m', 'måste', 'muss, müssen'], ['w', 'ska', 'soll']]]);
   // Zwei Stellen: seit 24.138.0 beide beim Namen (vorher „woanders“); ab drei weiter „woanders“
-  assert.match(text(answer(KAMM, 'free', 'Man måste inte dra alla över en enda kam').fb), /Der knifflige Teil stimmt: „kam“\. Zwei Stellen sind anders: „måste“ statt „ska“ und „enda“ ist zu viel\./);
-  assert.match(text(answer(KAMM, 'free', 'Man måste inte dra allihop över en enda kam').fb), /Der Unterschied liegt woanders\./);
+  assert.deepEqual(cmpRows(answer(KAMM, 'free', 'Man måste inte dra alla över en enda kam').fb), ['− måste: muss, müssen', '+ ska: soll', '− enda: zu viel (einzig)']);
+  assert.doesNotMatch(text(answer(KAMM, 'free', 'Man måste inte dra allihop över en enda kam').fb), /woanders/);
   // Fehlt nur etwas oder ist nur etwas zu viel, ist das seit 24.131.0 auch eine Stelle (vorher null und „woanders“)
   assert.deepEqual(run(`[oneSpot('Man dra alla över en kam', 'Man ska inte dra alla över en kam.'), oneSpot('Vi ses i morgon bitti', 'Vi ses i morgon.')]`), [['', 'ska inte'], ['bitti', '']]);
-  assert.deepEqual(run(`[spotSay(['', 'ska inte']), spotSay(['bitti', '']), spotSay(['måste', 'ska'])]`), ['Aber „ska inte“ fehlt.', 'Nur „bitti“ ist zu viel.', 'Nur ein Wort ist anders: „måste“ statt „ska“.']);
+  assert.deepEqual(run(`['Man dra alla över en kam', 'Man ska inte dra alla över en kam. Bitti'].map(x => diffRows('sv', diffSpots('sv', x, 'Man ska inte dra alla över en kam.')))`), [[[['w', 'ska inte', 'fehlt']]], [[['m', 'Bitti', 'zu viel (früh)']]]]);
 });
 
-test('Andere Wendung ist Wortschatz: kein Fehler beim Thema, „eine Stelle ist anders“', () => {
+test('Andere Wendung ist Wortschatz: kein Fehler beim Thema, darum „Thema“ statt „Regel“', () => {
   // „por las buenas“ statt „sin problema“: vorher Grammatik (wegen „por“) und ein Fehler bei den Objektpronomen
   const a = answer(AUTO, 'free', 'Si necesitas el coche, te lo dejo por las buenas');
   assert.equal(a.result, 'bad'); assert.equal(a.kind, 'vocab');
-  assert.match(text(a.fb), /Die Grammatik passt, nur eine Stelle ist anders: „por las buenas“ statt „sin problema“\./);
+  assert.doesNotMatch(text(a.fb), /Grammatik/);
   assert.deepEqual(a.topic, [1, 0]);
-  assert.doesNotMatch(text(a.fb), /Thema:/, 'zählt nicht beim Thema, also keine Zeile dazu');
-  assert.equal(a.why, 'Andere Wörter: „por las buenas“ statt „sin problema“');
+  assert.deepEqual(ruleOf(a.fb), ['Thema', 'pronombres']);
+  assert.equal(a.why, null);
   // Mit geprüftem Teil: in einem Satz
   const b = answer(GEBURTSTAG, 'free', 'Se nos olvidó a fondo su cumpleaños');
-  assert.match(text(b.fb), /Der knifflige Teil stimmt: „Se nos olvidó“\. Nur eine Stelle ist anders: „a fondo“ statt „por completo“\./);
+  assert.equal(b.why, null);
   // Nur ein Funktionswort anders: bleibt Grammatik
   const c = answer(AUTO, 'free', 'Si necesitas el coche, te lo dejo a gusto');
   assert.equal(c.kind, 'word'); assert.deepEqual(c.topic, [1, 1]);
@@ -103,7 +104,7 @@ test('Fehlerart gegen die gezeigte Lösung: fehlendes Wort statt Wortstellung', 
   assert.equal(a.result, 'bad');
   assert.equal(a.best, 'Jag var i Spanien i två veckor.');
   assert.equal(a.kind, 'missing');
-  assert.equal(a.why, 'Der knifflige Teil stimmt: „i två veckor“. Aber „i“ fehlt.');
+  assert.equal(a.why, null); assert.deepEqual(a.cmp, [[['w', 'i', 'fehlt']]]);
 });
 
 test('Grenzen: Kauderwelsch ist keine andere Wendung, „gusto“ bleibt eine Form von gustar, „kommun“ keine von komma', () => {
@@ -164,15 +165,15 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   // „ya no“ heißt „nicht mehr“: zu Recht falsch, jetzt mit dem Grund
   const a = answer(NACHRICHT, 'free', 'Ya no he tenido tiempo de leer tu mensaje');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „he tenido“\. Aber „ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no\./);
-  assert.equal(a.why, 'Der knifflige Teil stimmt: „he tenido“. Aber „ya no“ heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no.');
+  assert.match(text(a.fb), /leer tu mensaje\. ya no heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no\./);
+  assert.equal(a.why, '‹ya no› heißt „nicht mehr“; „noch nicht“ ist ‹todavía no› oder ‹aún no›.');
   assert.deepEqual(run(`[esYaNoWhy('Todavía no me llama', 'Ya no me llama.'), esYaNoWhy('No ha llegado todavía', 'Todavía no ha llegado.'), esYaNoWhy('Ya lo sé', 'Todavía no lo sé.')]`),
     ['„todavía no“ heißt „noch nicht“; „nicht mehr“ ist ya no.', '', '']);
   // „en ny“ statt „min nya“: eine Stelle, nicht nur die Form von ny (vorher „Der Unterschied liegt woanders“)
   const b = answer(STELLE, 'free', 'Om två veckor börjar jag en ny anställning');
   assert.equal(b.result, 'bad');
   assert.equal(b.best, 'Om två veckor börjar jag min nya anställning.');
-  assert.match(text(b.fb), /Der knifflige Teil stimmt: „Om två veckor“\. Nur eine Stelle ist anders: „en ny“ statt „min nya“\./);
+  assert.deepEqual(cmpRows(b.fb), ['− en: ein, eine (en-Wort)', '+ min: mein, meine (en-Wort)', '− ny: neu', '+ nya: neu (Plural und bestimmte Form)']);
   // Imperfecto statt llevar + Gerundium bleibt falsch, mit der Regel
   const c = answer(WARTEN, 'free', 'Ya esperábamos una hora cuando venía el tren');
   assert.equal(c.result, 'bad'); assert.match(text(c.fb), /llevaba \+ Zeitraum \+ Gerundium/);
@@ -180,8 +181,7 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   assert.equal(answer(HAARE, 'free', 'Har du märkt att hon hade klippt sig').result, 'bad');
   // Nur etwas zu viel: beim Namen genannt (vorher „Der Unterschied liegt woanders“), seit 24.138.0 mit seiner Bedeutung
   const d = answer(KRANK, 'free', 'Si sigues trabajando así al final vas a ponerte enfermo muy');
-  assert.match(text(d.fb), /Der knifflige Teil stimmt: „ponerte“\. Nur „muy“ \(sehr\) ist zu viel\./);
-  assert.equal(d.why, 'Der knifflige Teil stimmt: „ponerte“. Nur „muy“ (sehr) ist zu viel.');
+  assert.deepEqual(cmpRows(d.fb), ['− muy: zu viel (sehr)']); assert.equal(d.why, null);
 });
 
 test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimmt: „habría cogido““ und zugleich „„cogido“ statt „tomado““', () => {
@@ -194,8 +194,7 @@ test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimm
   try { a = answer(ZUG, 'free', 'Si me hubiera levantado más temprano habría cogido el tren'); } finally { alts.splice(0, alts.length, ...saved); }
   assert.equal(a.result, 'bad');
   assert.equal(a.best, 'Si me hubiera levantado antes, habría cogido el tren.', 'Lösung mit „habría cogido“ wie in der Antwort');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „habría cogido“\. Nur eine Stelle ist anders: „más temprano“ statt „antes“\./);
-  assert.doesNotMatch(text(a.fb), /„cogido“ statt „tomado“/);
+  assert.doesNotMatch(text(a.fb), /tomado/);
 });
 
 // Screenshots vom 9.12. (24.132.0): vier richtige Antworten galten als falsch oder wurden an einer richtigen Stelle angestrichen
@@ -232,8 +231,7 @@ test('Screenshots vom 9.12.: was falsch bleibt, streicht nur den Fehler an und s
   const b = answer(ERKLAERT, 'free', 'Ya se lo había explicado tres veces y todavía no lo entiende');
   assert.equal(b.result, 'bad');
   assert.equal(b.best, 'Ya se lo he explicado tres veces y todavía no lo entiende.');
-  assert.match(text(b.fb), /„he“ \([^)]*\) statt „había“/);
-  assert.doesNotMatch(text(b.fb), /statt „entiende“/);
+  assert.deepEqual(cmpRows(b.fb), ['− había: Pluscuamperfecto', '+ he: Perfecto']);
   // Präteritum statt Plusquamperfekt: Die Erklärung nennt die Zeitform, nicht nur „lägga märke till“
   const c = answer(HAARE, 'free', 'Märkte du att hon klippte sig');
   assert.equal(c.result, 'bad');
@@ -318,45 +316,33 @@ test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
   // området … känd: Lösung mit området (vorher Trakten), der Fehler beim Namen
   const a = answer(GEGEND, 'free', 'Området dit de flyttade är känd för sina Bergsjöar');
   assert.equal(a.best, 'Området dit de flyttade är känt för sina bergsjöar.');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „dit“\. Aber „området“ ist ein ett-Wort: området … är känt\./);
+  assert.match(text(a.fb), /bergsjöar\. området ist ein ett-Wort: området … är känt\./);
   const b = answer(GEGEND, 'free', 'Trakten dit de flyttade är känt för sina Fjällsjöar');
-  assert.match(text(b.fb), /Aber „trakten“ ist ein en-Wort: trakten … är känd\./);
+  assert.match(text(b.fb), /trakten ist ein en-Wort: trakten … är känd\./);
   // Eine Stelle, und „har“ ist nicht gelb (bis 24.137 stand „har“ der Lösung bei „här“)
   const c = answer(WINTER, 'free', 'Sedan jag bor här har jag inte upplevt en sådan kall vinter');
-  assert.match(text(c.fb), /Der knifflige Teil stimmt: „har jag inte upplevt“\. Nur eine Stelle ist anders: „bor här“ statt „flyttade hit“\./);
+  assert.doesNotMatch(text(c.fb), /Bis heute/, 'die Regel zum richtigen Teil steht nicht da');
   assert.doesNotMatch(c.fb, /class="w-near"/);
   assert.equal(run(`diffHtml('Sedan jag flyttade hit har jag', 'Sedan jag bor här har jag', 'sv').html.match(/w-near/g)`), null);
   assert.match(run(`diffHtml('Jag är här', 'Jag ar har', 'sv').html`), /w-near[^>]*>är<.*w-near[^>]*>här</);
   // Zwei Stellen: beide beim Namen
-  assert.deepEqual(run(`twoSpots('Sedan jag bor här har jag inte upplevt en sådan kall vinter', 'Sedan jag flyttade hit har jag inte upplevt en så kall vinter.')`), [['bor här', 'flyttade hit'], ['sådan', 'så']]);
-  assert.equal(run(`spotSay([['bor här', 'flyttade hit'], ['', 'inte']])`), 'Zwei Stellen sind anders: „bor här“ statt „flyttade hit“ und „inte“ fehlt.');
-  // Dasselbe Wort an anderer Stelle (seit 24.172.2; dein Foto vom 19.12.: „„saltó“ fehlt und „saltó“ ist zu viel“): kurzer Bereich als
-  // eine Stelle, langer als „steht an anderer Stelle“, zwei Wörter in anderer Reihenfolge ebenso als Wortstellung
-  const alarm = run(`twoSpots('Cuando la alarma saltó serían aproximadamente las cuatro', 'Cuando saltó la alarma, serían aproximadamente las cuatro.')`);
-  assert.deepEqual(alarm, ['la alarma saltó', 'saltó la alarma']);
-  assert.equal(run(`spotSay(${JSON.stringify(alarm)})`), 'Nur die Wortstellung ist anders: „la alarma saltó“ statt „saltó la alarma“.');
-  const far = run(`twoSpots('Ayer saltó por fin en la casa de mis padres la alarma', 'Ayer por fin en la casa de mis padres saltó la alarma.')`);
-  assert.deepEqual(far, [['saltó', ''], ['', 'saltó']]);
-  assert.equal(run(`spotSay(${JSON.stringify(far)})`), 'Nur die Wortstellung ist anders: „saltó“ steht an anderer Stelle.');
-  assert.equal(run(`spotSay([['', 'ya no'], ['ya no', '']])`), 'Nur die Wortstellung ist anders: „ya no“ steht an anderer Stelle.');
-  assert.equal(run(`spotSay(['har äntligen', 'äntligen har'])`), 'Nur die Wortstellung ist anders: „har äntligen“ statt „äntligen har“.');
-  // Andere Wörter bleiben „statt“, auch wenn ein Wort gleich ist
-  assert.equal(run(`spotSay(['en ny', 'min nya'])`), 'Nur eine Stelle ist anders: „en ny“ statt „min nya“.');
-  assert.equal(run(`spotSay([['saltó', ''], ['', 'sonó']])`), 'Zwei Stellen sind anders: „saltó“ ist zu viel und „sonó“ fehlt.');
+  const spots = (lang, a, b) => run(`diffRows('${lang}', diffSpots('${lang}', ${JSON.stringify(a)}, ${JSON.stringify(b)}))`);
+  // Dasselbe Wort an anderer Stelle: kurz als Reihenfolge, weit weg als „andere Stelle“
+  assert.deepEqual(spots('es', 'Cuando la alarma saltó serían aproximadamente las cuatro', 'Cuando saltó la alarma, serían aproximadamente las cuatro.'), [[['m', 'la alarma saltó', ''], ['w', 'saltó la alarma', 'Reihenfolge']]]);
+  assert.deepEqual(spots('es', 'Ayer saltó por fin en la casa de mis padres la alarma', 'Ayer por fin en la casa de mis padres saltó la alarma.'), [[['w', 'saltó', 'andere Stelle']]]);
+  assert.deepEqual(spots('sv', 'Hon har äntligen kommit hem', 'Hon äntligen har kommit hem'), [[['m', 'har äntligen', ''], ['w', 'äntligen har', 'Reihenfolge']]]);
   // talats: die Form beim Namen; die Stellung stimmte, das Thema (Wortstellung im Nebensatz) bekommt keinen Fehler
   const d = answer(AUSSPRECHEN, 'free', 'Jag är glad att vi äntligen har talats ut');
   assert.equal(d.best, 'Jag är glad att vi äntligen har talat ut.');
-  assert.match(text(d.fb), /„talat“ \(gesprochen\) statt „talats“\./);
-  assert.doesNotMatch(text(d.fb), /Thema:/);
+  assert.deepEqual(cmpRows(d.fb), ['− talats: Passiv, Supinum', '+ talat: Supinum']);
   assert.deepEqual(d.topic, [1, 0]);
   // … mit falscher Stellung schon
   assert.deepEqual(answer(AUSSPRECHEN, 'free', 'Jag är glad att vi har äntligen talats ut').topic, [1, 1]);
   // Ein Wort zu viel mit seiner Bedeutung
   const e = answer(PFLANZEN, 'free', 'Sådana växter har blivit emellertid mycket sällsynta');
-  assert.match(text(e.fb), /Nur „emellertid“ \(jedoch, allerdings\) ist zu viel\./);
-  assert.equal(e.why, 'Der knifflige Teil stimmt: „sällsynta“. Nur „emellertid“ (jedoch, allerdings) ist zu viel.');
+  assert.deepEqual(cmpRows(e.fb), ['− emellertid: zu viel (jedoch, allerdings)']);
   // Zwei andere Wörter: „zwei Wörter sind anders“ (bis 24.137 „nur Wörter sind anders“)
-  assert.match(text(answer(AUSSPRECHEN, 'free', 'Jag är lycklig att vi äntligen har snackat ut').fb), /Die Grammatik passt, nur zwei Wörter sind anders: „lycklig“ statt „glad“, „snackat“ statt „pratat“\./);
+  assert.deepEqual(cmpRows(answer(AUSSPRECHEN, 'free', 'Jag är lycklig att vi äntligen har snackat ut').fb).slice(0, 2), ['− lycklig: glücklich', '+ glad: froh']);
   // Die Erklärung nennt utnyttja, das die Lösung zeigt
   const f = answer(VERHANDLUNG, 'free', 'Vi kan profetera från hennes långa förhandlingserfarenhet');
   assert.equal(f.best, 'Vi kan utnyttja hennes långa förhandlingserfarenhet.');
@@ -384,11 +370,10 @@ const TAG = item('sv', 'Kein Wunder, dass die Leute nicht mehr Zug fahren, wenn 
 test('Screenshots vom 13.12.: Erklärung zur anderen Stelle, die Stelle vor der Regel, „inte åker tåg längre“', () => {
   const w = answer(WINTER, 'free', 'Sedan jag har bott här har jag aldrig upplevt en så kall vinter.');
   assert.equal(w.result, 'bad');
-  assert.match(text(w.fb), /Der knifflige Teil stimmt.*sedan nennt den Zeitpunkt, an dem es anfing/);
+  assert.match(text(w.fb), /sedan nennt den Zeitpunkt, an dem es anfing/);
   const v = answer(WELT, 'free', 'Det är väl inte världens slut.');
   assert.equal(v.result, 'bad');
-  assert.match(text(v.fb), /nur ein Wort ist anders: „slut“ statt „undergång“\..*det är inte hela världen = das ist nicht so schlimm/);
-  assert.equal(text(v.fb).split('„slut“ statt').length, 2, 'die Stelle steht einmal da, nicht noch einmal als „Nur …“');
+  assert.match(text(v.fb), /det är inte hela världen = das ist nicht so schlimm/);
   assert.equal(answer(TAG, 'free', 'Inte konstigt att folk inte åker tåg längre när tågen hela tiden är försenade.').result, 'ok');
 });
 
@@ -406,7 +391,7 @@ test('Screenshots vom 15.12.: oroa dig inte, se echó a ladrar, rompió a ladrar
   // morder (beißen) bleibt falsch; jetzt mit der einen Stelle statt „echó a morder“ statt „puso a ladrar“
   const h = answer(HUND, 'free', 'De repente el perro se puso agresivo y se echó a morder');
   assert.equal(h.result, 'bad');
-  assert.match(text(h.fb), /Der knifflige Teil stimmt: „se puso“\. Nur ein Wort ist anders: „morder“ statt „ladrar“\./);
+  assert.deepEqual([...h.fb.matchAll(/class="w-miss"[^>]*>([^<]+)</g)].map(m => m[1]), ['ladrar.']);
 });
 test('Geübte Form unter der Lösung: nur, wenn die nächste Fassung sie umgeht und die Erklärung von ihr spricht', () => {
   const l = answer(LADEN, 'free', 'Kan du hitta ut när affären öppnar');
@@ -424,13 +409,12 @@ test('Geübte Form unter der Lösung: nur, wenn die nächste Fassung sie umgeht 
 });
 
 // Backup vom 18.12. (24.161.0): „Som tur var hade ingen märkt något“ dreimal für „hat … gemerkt“; die Rückmeldung nannte nur „har“
-test('hade statt har und umgekehrt: Zeitform beim Namen, mit dem Supinum der Lösung', () => {
+test('hade statt har und umgekehrt: Zeitform im Vergleich, die Regel ist Präteritum oder Perfekt', () => {
   const a = answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var hade ingen märkt något');
   assert.equal(a.result, 'bad');
-  assert.equal(a.refl, '„hade“ ist Plusquamperfekt (hatte …), hier passt Perfekt: „har ingen märkt“.');
-  assert.doesNotMatch(text(a.fb), /\(hat, habe\) statt „hade“/, 'statt der Bedeutung von har allein');
+  assert.deepEqual(cmpRows(a.fb), ['− hade: Plusquamperfekt', '+ har: Perfekt']); assert.deepEqual(ruleOf(a.fb), ['Regel', 'tempus']);
   const b = answer(item('sv', 'Sie war enttäuscht, als sie merkte, dass sich niemand auch nur an ihren Geburtstag erinnert hatte.'), 'free', 'Hon blev besviken när hon märkte att ingen ens har kommit ihåg hennes födelsedag');
-  assert.equal(b.refl, '„har“ ist Perfekt (hat …), hier passt Plusquamperfekt: „hade kommit“.');
+  assert.deepEqual(cmpRows(b.fb), ['− har: Perfekt', '+ hade: Plusquamperfekt']);
   // Anderes Wort anders: kein Satz zur Zeitform
   assert.equal(answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var har ingen sett något').refl, null);
 });

@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Rückmeldung bei Fehlern und Flackern (Screenshots vom 22. und 23.12.), erledigt in 26.12.6
+
+- **Rückmeldung, warum sie schwer zu verstehen war:** (1) Sie beschrieb in Sätzen, was gestrichen und markiert schon dastand („Der knifflige Teil stimmt: „om“. Nur zwei Wörter sind anders: …“). „Kniffliger Teil“ ist ein Begriff der App, nicht des Lernenden. (2) Was die Wörter heißen, fehlte meist. (3) In der Lösung stand das richtige Wort rot gewellt, als wäre es der Fehler. (4) Für jede Fehlerart gab es einen eigenen Satz (sieben Funktionen), und wo keiner passte, „Der Unterschied liegt woanders“. (5) Die Regel gab es nur, wenn der Fehler zum Thema des Satzes gehörte; gerade bei sin statt hennes in einem Satz zu „väcka uppmärksamhet“ fehlte sie.
+- **Probe mit allen typischen Fehlern der Satzbank** (`falsch:`, 160 schwedische, 153 spanische) durch die neue Rückmeldung: Vergleich mit Bedeutung oder Form bei 147 und 87, sonst die Erklärung des Satzes; ohne beides 3. Eine Regel bei allen, in 11 Fällen eine andere als die des Satzes (etwa „har redan“ statt „redan har“).
+- **Zielsprachige Wörter in Erklärungen** ohne Handarbeit erkannt: in 695 von 699 schwedischen und allen spanischen Erklärungen mindestens eines; kein Fachbegriff fälschlich (Test).
+- **Flackern, gemessen Bild für Bild** (Chromium, Tastatur durch die Fenstergröße nachgestellt, 412×860 und 412×540): Beim Prüfen sprang die Antwort von 294 auf 203 px (Rückmeldung schiebt sich ins kleine Fenster) und 160 ms später auf 443 px (Tastatur zu, der Abstand wächst); bei „Weiter“ von 443 zurück auf 294. Jetzt bleibt sie bei 294, in beiden Richtungen.
+- **Deine zehn Antworten:** eine war richtig („inte ringde henne“: Das deutsche Perfekt lässt offen, ob sie noch wartet oder er damals nicht anrief), neun falsch. „det aldrig talades om“ war richtig und nur neben „tema“ gestrichen. Nicht aufgenommen, weil es so niemand sagt: „spela fiol rätt“, „alltså börjar vi med årsmötet“, „Kommunen stängde …, vilket upprör“ (ohne Zeitpunkt, das Ergebnis gilt noch: har stängt).
+
 ## Bestand und Abwechslung (Frage vom 20.12., Backup vom 20.12.), Genus erledigt in 26.12.1, „werden“ in 26.12.2
 
 Gezählt mit `node tools/bestand.js <backup>` (neu: Bestand je Thema und Stufe, Vielfalt der Generatoren unter je 400 gezogenen Aufgaben, Übungsarten je Tag aus dem Protokoll vom 15.11. bis 19.12., 35 Tage).

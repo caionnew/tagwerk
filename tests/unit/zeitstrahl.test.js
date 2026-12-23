@@ -114,7 +114,7 @@ test('Rundenende: Zeitstrahl-Aufgaben zeigen das Bild klein als Frage', () => {
   const h = run(`(() => { DB = freshDB(); S.run = { kind:'form', lang:'sv', queue:[{ type:'gen', gen:'strahl_sv', data:${JSON.stringify(d)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'xyz', state:'answer', result:null } };
     check(); next(); const x = S.run.res[0]; return { x, html:roundTaskHtml(x, 'sv') }; })()`);
   assert.deepEqual(h.x.tl, d.tl);
-  assert.match(h.html, /<li class="rk bad"><div class="tl mini" data-t="/);
+  assert.match(h.html, /<div class="rk-b"><div class="tl mini" data-t="/);
   assert.match(h.html, /viewBox="0 22 320 80"/);
 });
 

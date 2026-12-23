@@ -166,7 +166,7 @@ function viewRun(){
     const canKnow = c.result === 'bad' && !c.gaveUp;
     actions = `${canKnow ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
-  body = body.replace('<div class="ex-a">', '<div class="ex-sp" aria-hidden="true"></div><div class="ex-a">');
+  body = body.replace('<div class="ex-a">', `${kbSpacer(ex)}<div class="ex-a">`);
   return runBar(r) + `<section class="ex${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
 }
 // Die Lösung, die im Rückmeldefeld steht. Genau sie wird vorgelesen, automatisch und über den Knopf daneben.
@@ -220,7 +220,7 @@ const normChip = (ex, lang, c) => { const n = exNorm(ex); return n ? `<span clas
 function normPairHtml(ex, c, lang){
   const f = normForms(ex, c), n = c.why.norm, o = n === 'es' ? 'la' : 'es';
   const row = (k, form, tag, cls) => form ? `<span class="np-l ${cls}">${NORM_NAME[k]}</span><span class="np-f ${cls}" lang="${lang}">${esc(form)}</span><span class="np-t ${cls}">${tag}</span>` : '';
-  return `<div class="np">${row(n, f.want, 'gefragt', 'want')}${row(o, f.mine, 'deine', 'mine')}</div><p class="expl">${termify(normReason(ex, c))}</p>`;
+  return `<div class="np">${row(n, f.want, 'gefragt', 'want')}${row(o, f.mine, 'deine', 'mine')}</div><p class="expl">${noteHtml(lang, normReason(ex, c), itemText(itemById(ex.id)))}</p>`;
 }
 // Satz mit den Wörtern fett, die im Vergleichssatz fehlen (über die längste gemeinsame Folge), antippbar wie die Lösung
 function aimHtml(text, other, lang){
@@ -268,29 +268,33 @@ function feedbackHtml(r, ex, c){
   // Wann der Satz wiederkommt, steht nicht da (bis 24.106: „übermorgen wieder“): Planung, die beim Lernen nicht hilft.
   const vrow = extra => `<div class="vrow"><div class="vrow-l">${pill}${combo}</div>${extra}</div>`;
   let out = vrow('');
+  // Weg zur Regel (seit 26.12.6 nach jeder Antwort, vorher nur manchmal und an zwei Stellen): nach einem Fehler als Zeile am Fuß der
+  // Karte, sonst klein. Übst du ein Thema, steht sein Name schon oben; nach einer richtigen Antwort dort nichts.
+  const chosen = ['trap', 'gen', 'form'].includes(r.kind);
+  const foot = (id, hit) => (c.result === 'bad' ? ruleRow(lang, id, hit) : chosen && c.result === 'ok' ? '' : topicLine(lang, id));
   if (ex.type === 'gen' && ex.data.kind === 'spot') {
     const d = ex.data, fixed = d.full.split(' '), clean = d.wrong.length === 0;
     // Geänderte Wörter über die längste gemeinsame Folge: auch wenn die Verbesserung kürzer ist („he ido“ → „fui“)
     const changed = spotChanged(d.words, fixed);
     const fixWord = d.fix ? d.fix[0] : '';
+    // Oben im Satz ist die Stelle schon markiert; hier nur, was man dort nicht sieht
     const line = clean ? (c.result === 'ok' ? 'Der Satz stimmt.' : 'Der Satz war richtig.')
-      : c.none ? `Hier steckt ein Fehler: <span lang="${lang}">„${esc(d.wrong.map(i => wordCore(d.words[i])).join(' '))}“</span>.`
-      : c.fixBad ? `Fehler gefunden, aber richtig heißt es <span lang="${lang}">„${esc(fixWord)}“</span>.`
+      : c.none ? `Übersehen: <span lang="${lang}">„${esc(d.wrong.map(i => wordCore(d.words[i])).join(' '))}“</span>.`
+      : c.fixBad ? `Stelle gefunden, aber es heißt <span lang="${lang}">„${esc(fixWord)}“</span>.`
       : c.result === 'near' ? (lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.') : '';
     if (line) out += `<p class="expl spotline">${line}</p>`;
     out += `<div class="solrow"><p class="sol" lang="${lang}">${fixed.map((w, i) => `<span data-a="lookup" data-w="${esc(wordCore(w))}"${changed.has(i) ? ' class="w-fix"' : ''}>${esc(w)}</span>`).join(' ')}</p>${speakBtn(d.full, lang)}</div>`;
-    out += `<p class="expl">${termify(d.note)}</p>`;
-    const tr = trapMeta(lang, d.trap); if (tr) out += `<p class="src">Thema: ${esc(keepHyph(tr.label))}</p>`;
-    return out;
+    out += `<p class="expl">${noteHtml(lang, d.note, d.full + ' ' + d.words.join(' '))}</p>`;
+    return out + foot(d.trap);
   }
   if (ex.type === 'gen' && ex.data.kind === 'genus') {
     const d = ex.data;
     out += `<div class="solrow"><p class="sol" lang="${lang}">${d.frame ? boldIn(d.full, d.answer) : `<b>${esc(d.answer)}</b> ${esc(d.word)}`}</p>${speakBtn(d.full, lang)}</div>`;
-    if (d.note) out += `<p class="expl">${termify(d.note)}</p>`;
+    if (d.note) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
     // Seit 24.142.0: das Wort in einem deiner Sätze, die Form dort fett (bilen, huset zeigen das Genus noch einmal)
     if (d.ex) { const i = d.ex.target.indexOf(d.ex.tok), t = i < 0 ? esc(d.ex.target) : `${esc(d.ex.target.slice(0, i))}<b>${esc(d.ex.tok)}</b>${esc(d.ex.target.slice(i + d.ex.tok.length))}`;
       out += `<div class="genus-ex"><p class="dc-h">Aus deinen Sätzen</p><div class="solrow"><p class="gx-t" lang="${lang}">${t}</p>${speakBtn(d.ex.target, lang)}</div><p class="gx-de">${esc(d.ex.de)}</p></div>`; }
-    return out;
+    return out + foot('genus');
   }
   if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
@@ -298,16 +302,15 @@ function feedbackHtml(r, ex, c){
     out += `<div class="solrow"><p class="sol" lang="${lang}">${d.mode === 'write' ? `${esc(d.clock || `${d.num} ${lang === 'sv' ? 'kr' : '€'}`)} = ${boldIn(d.full, d.answers[0])}` : esc(`${d.full.replace(/\.$/, '')} = ${d.clock || d.num}`)}</p>${speakBtn(d.full, lang)}</div>`;
     const also = d.mode === 'write' && d.clock ? d.answers.slice(1).filter(a => !/^(son|es) /.test(a) && a !== d.answers[0]) : [];
     if (also.length) out += `<p class="legend">Auch richtig: ${esc(also.join(', '))}</p>`;
-    if (d.note) out += `<p class="expl">${termify(d.note)}</p>`;
-    return out + acceptLink(ex, c);
+    if (d.note) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
+    return out + acceptLink(ex, c) + foot(d.trap || (GENS[ex.gen] || {}).trap);
   }
   if (ex.type === 'dict') {
     const item = itemById(ex.id);
     return out + `<p class="diff" lang="${lang}">${c.diff.html}</p><p class="gloss">${esc(item.de)}</p>${c.result !== 'ok' ? '<p class="legend"><span class="w-near">Gelb</span>: Schreibung falsch. <span class="w-miss">Rot</span>: Wort fehlt oder ist falsch.</p>' : ''}`;
   }
   const item = ex.id ? itemById(ex.id) : null;
-  const tr = item ? trapMeta(lang, item.trap) : null;
-  const solution = ex.type === 'gen' ? (ex.data.full || ex.data.answers[0]) : item.target;
+  const solution = ex.type === 'gen' ? (ex.data.full || ex.data.answers[0]) : item.target, F = fixInfo(lang, ex, c);
   const origin = item ? originOf(item) : '', originLine = origin ? `<p class="expl orig"><span class="lbl-o">Herkunft:</span> ${termify(origin)}</p>` : '';
   let originShown = !(c.result === 'bad' || c.wasSeen === false);
   const showDiff = c.result !== 'ok' && c.diff && c.input && !c.gaveUp && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap) && !(c.why && c.why.kind === 'norm');
@@ -327,46 +330,19 @@ function feedbackHtml(r, ex, c){
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
   // Die geübte Form (aimFor, seit 24.160.0): Was ihr gegenüber der Lösung darüber anders ist, steht fett
   if (c.aim && c.result === 'bad' && !c.gaveUp && !gapTask) out += `<p class="legend also aim">Mit der geübten Form: <span lang="${lang}">${aimHtml(c.aim.text, sol, lang)}</span></p>`;
-  // Eine andere Wendung („con gusto“ statt „sin problema“) ist ein Paar aus mehreren Wörtern: „eine Stelle ist anders“
-  // Mehrere Paare: „zwei Wörter sind anders“ (bis 24.137 „nur Wörter sind anders“), ab drei „einige …, etwa“ mit den ersten zwei
-  const vocabWhat = v => (v.length === 1 ? spotWhat(v[0]) : `${v.length === 2 ? 'zwei' : 'einige'} ${v.some(p => /\s/.test(p[0]) || /\s/.test(p[1])) ? 'Stellen' : 'Wörter'} sind`);
-  const vocabPairs = c.vocab && c.vocab.length ? `${vocabWhat(c.vocab)} anders${c.vocab.length > 2 ? ', etwa' : ''}: ${c.vocab.slice(0, 2).map(([x, w]) => `<span lang="${lang}">„${esc(x)}“</span> statt <span lang="${lang}">„${esc(w)}“</span>`).join(', ')}.` : '';
-  const vocabLine = vocabPairs ? `<p class="expl">Die Grammatik passt, nur ${vocabPairs}</p>` : '';
-  // Stimmt der geprüfte Teil und ist nur ein Wort anders, sagt das ein Satz: kein „Die Grammatik passt“ und „Der Unterschied liegt woanders“ dazu
-  const keyVocab = c.result === 'bad' && c.keyOk && !c.refl && !c.form && vocabPairs;
-  if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += vocabLine;
+  if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += `<p class="expl">Grammatik richtig, nur ein anderes Wort.</p>${diffRowsHtml(F.rows, lang)}`;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
   // Nach dem Zögern richtig (seit 24.156.0): Ob der Hinweis geholfen hat, sagst du selbst
   else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p>`;
-  else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? `Zählt als richtig, nur ein Tippfehler: <span lang="${lang}">„${esc(c.why.typed)}“</span> statt <span lang="${lang}">„${esc(c.why.want)}“</span>.` : near}</p>`;
-  if (c.result === 'bad' && vocabLine && !keyVocab) out += vocabLine;
+  else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
   if (c.result === 'bad') {
-    // Fehlt ein Reflexivpronomen (quedamos statt nos quedamos), steht das zuerst: Es ist der konkrete Fehler, die Erklärung des Satzes kommt danach.
-    if (c.refl && !c.keyOk) out += `<p class="expl">${termify(c.refl)}</p>`;
-    // Falsche Form desselben Wortes: zuerst beim Namen genannt („arbeta“ ist die Grundform …), die Regel des Satzes folgt
-    if (c.form && !c.keyOk && !c.refl) out += `<p class="expl">${esc(c.form[0].toUpperCase() + c.form.slice(1))}.</p>`;
-    // Stimmt der geprüfte Teil, sagt die Erklärung, was stattdessen falsch ist, sonst nur „woanders“
-    // Ist nur eine Stelle anders, ohne benannten Fehler (borde statt ska, beides Modalverben), steht sie da (seit 24.129.0)
-    // Seit 24.131.0 auch, wenn nur etwas zu viel ist oder fehlt: „Nur „al final“ ist zu viel.“
-    const spotTxt = c.spot ? spotSay(c.spot, x => `<span lang="${lang}">„${esc(x)}“</span>`, esc) : '';
-    // Nennt die Erklärung des Satzes ein Wort der anderen Stelle (sedan bei „Sedan“ statt „Så länge“), steht sie auch bei
-    // „Der knifflige Teil stimmt“ da: Sie sagt dann, warum die Stelle anders ist (seit 24.154.0)
-    const spotWords = c.spot ? (Array.isArray(c.spot[0]) ? c.spot.flatMap(x => [x[0], x[1]]) : [c.spot[0], c.spot[1]]).filter(Boolean).map(w => w.toLowerCase()) : [];
-    // Nicht neben einem benannten Fehler (tenso statt tensa, ya no): Der erklärt die Stelle schon, die Regel des Satzes wäre doppelt
-    const noteHit = !c.refl && !c.form && !!(item && noteOf(item) && spotWords.some(w => (' ' + noteOf(item).toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' ').includes(' ' + w + ' ')));
-    if (c.keyOk) out += `<p class="expl">${termify(c.keyOk)}. ${c.refl ? `Aber ${termify(c.refl)}` : c.form ? `Aber ${esc(c.form)}.` : keyVocab ? `Nur ${vocabPairs}` : c.miss ? `Aber <span lang="${lang}">„${esc(c.miss)}“</span> fehlt.` : spotTxt || 'Der Unterschied liegt woanders.'}</p>${noteHit ? `<p class="expl">${termify(noteOf(item))}</p>` : ''}`;
-    // Eigene Erklärung (Satzbank oder erzeugte Aufgabe) passt genau zum Satz und geht vor der allgemeinen Diagnose.
-    // Die Diagnose sieht nur, ob „har …“ fehlt; bei einem Satz zur Wortstellung führte sie in die Irre.
-    else if (!(ex.type === 'gen' && (ex.data.kind || ex.data.note)) && !(item && item.note) && diag(lang, c.input, solution)) out += `<p class="expl">${termify(diag(lang, c.input, solution))}</p>`;
-    // Umbauen mit mehreren Anpassungen: was schon stimmt, was noch nicht (bei nur einer Anpassung genügt die Erklärung)
-    else if (ex.type === 'gen' && c.parts && (c.parts.ok.length + c.parts.miss.length > 1 || !c.parts.miss.length)) {
-      const list = a => esc(a.map(keepHyph).join(', '));
-      out += `<p class="expl">${c.parts.ok.length ? `Stimmt schon: ${list(c.parts.ok)}. ` : ''}${c.parts.miss.length ? `Noch nicht: ${list(c.parts.miss)}.` : spotTxt || 'Der Unterschied liegt woanders.'}</p><p class="expl">${termify(ex.data.note)}</p>`;
-    }
-    else if (ex.type === 'gen') out += `<p class="expl">${termify(ex.data.note)}</p>`;
-    // Nur eine Stelle anders, ohne geprüften Teil (der Satz hat keine Lücke): zuerst diese Stelle, dann die Regel des Satzes (seit 24.154.0)
-    else if (tr && (item.note || tr.short)) { out += `${spotTxt && !vocabLine && !c.refl && !c.form ? `<p class="expl">${spotTxt.replace(/^Aber /, 'Nur ')}</p>` : ''}<p class="expl">${ruleHtml(noteOf(item) || tr.short, lang)}</p>${originLine}${tr.id !== 'eigene' ? `<button type="button" class="link more-l" data-a="topic" data-t="${tr.id}">Regel und Beispiele</button>` : ''}`; originShown = true; }
+    // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken
+    if (ex.type === 'gen' && c.parts && c.parts.ok.length + c.parts.miss.length > 1) out += `<p class="pchk">${c.parts.ok.map(t => `<span class="pc-ok">${esc(keepHyph(t))}</span>`).join('')}${c.parts.miss.map(t => `<span class="pc-miss">${esc(keepHyph(t))}</span>`).join('')}</p>`;
+    out += diffRowsHtml(F.rows, lang);
+    // Eine Erklärung, wenn sie die Stelle trifft: die Diagnose der App nur, wo der Satz keine eigene hat (gesammelte Sätze)
+    const why = ex.type === 'gen' && c.parts ? noteMark(lang, ex.data.note, [ex.data.full, ...ex.data.answers].join(' ')) : (item && !item.note && !c.gaveUp ? diag(lang, c.input, solution) : '') || F.why;
+    if (why) out += `<p class="expl">${ruleHtml(why, lang)}</p>`;
     if (!originShown) { out += originLine; originShown = true; }
     out += acceptLink(ex, c);
     if (ex.type === 'free' && !c.gaveUp && c.input) {
@@ -380,12 +356,8 @@ function feedbackHtml(r, ex, c){
   }
   // Beim ersten Kontakt auch bei richtiger Antwort: Die Geschichte hinter dem Bild hilft beim Merken
   if (!originShown) out += originLine;
-  // Thema öffnet das Themenblatt (seit 24.111.0), außer „Regel und Beispiele“ steht schon da. Stimmt der geprüfte Teil, fehlt die Zeile:
-  // Der Fehler gehört dann nicht zum Thema und zählt dort auch nicht. Ebenso bei einem anderen Wort oder einer anderen Wendung außerhalb
-  // des geprüften Teils (seit 24.129.0; gezählt wurde es dort schon vorher nicht)
-  if (!(r.kind === 'trap' || r.kind === 'gen' || r.kind === 'form') && !c.keyOk && !c.posOk && !(c.kind === 'vocab' && !c.vocabTopic)) { const own = ex.type === 'gen' && ex.data.trap ? trapMeta(lang, ex.data.trap) : null; const tl = own ? own.label : ex.type === 'gen' ? GENS[ex.gen].label : (tr && tr.id !== 'eigene' ? tr.label : ''); if (tl && c.result !== 'ok') { const tid = own ? own.id : ex.type === 'gen' ? (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id : tr && tr.id; out += `<p class="src">Thema: ${tid && trapMeta(lang, tid) && !out.includes(`data-a="topic" data-t="${tid}"`) ? `<button type="button" class="link inl" data-a="topic" data-t="${tid}">${esc(tl)}</button>` : esc(tl)}</p>`; } }
   if (item && item.tat) out += `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>`;
-  return out;
+  return out + foot(F.topic, F.hit);
 }
 // Wortstellung: richtig stehende, verschobene und überzählige Wörter unterscheiden
 function orderMarks(order, target){

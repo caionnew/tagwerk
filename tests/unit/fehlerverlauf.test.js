@@ -1,7 +1,7 @@
 // Fehlerquote über Monate (seit 24.107.0): dein Schnitt an jeder Stützstelle mit 50-%-Bereich, Wochensummen hinter dem
 // Fehlerprotokoll. Dazu die Rückmeldung ohne Planung und ohne Thema bei richtigen Antworten, die Lösung in der gefragten Norm.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, ruleOf } = require('../helpers/load.js');
 const app = loadApp();
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 const text = html => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[ \t\n]+/g, ' ').trim();
@@ -86,20 +86,19 @@ test('Bereich des Schnitts: feine Ränder, Quantile passen zur Posterior', () =>
   assert.ok(lo2 > lo && lo2 - lo < 0.005, `etwas mehr Fehler, Rand etwas höher: ${lo} → ${lo2}`);
   assert.ok(hi2 > hi && hi2 - hi < 0.005);
 });
-test('Rückmeldung: kein „wann wieder“, Thema nur bei falscher Antwort; Lösung in der gefragten Norm; „tiene lugar“ und „gran sala“ gelten', () => {
+test('Rückmeldung: kein „wann wieder“; Thema klein nach einer richtigen Antwort, als Zeile „Regel“ nach einer falschen; Lösung in der gefragten Norm; „tiene lugar“ und „gran sala“ gelten', () => {
   const answer = (target, input, extra = '') => run(`(() => { DB = freshDB(); const it = BANK.es.find(i => i.target === ${JSON.stringify(target)}); const ex = Object.assign({ type:'free', id:it.id }, ${extra || '{}'});
     S.run = { kind:'daily', lang:'es', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check();
     return { result:S.run.cur.result, fb:feedbackHtml(S.run, ex, S.run.cur), sol:solShown('es', ex, S.run.cur) }; })()`);
   const ok = answer('Hoy he trabajado mucho.', 'Hoy he trabajado mucho', `{ norm:'es' }`);
   assert.equal(ok.result, 'ok');
-  assert.doesNotMatch(ok.fb, /wieder|Thema:/);
+  assert.doesNotMatch(ok.fb, /wieder/); assert.deepEqual(ruleOf(ok.fb), ['klein', 'perfecto']);
   const la = answer('Hoy he trabajado mucho.', 'Hoy trabajé mucho', `{ norm:'la' }`);
   assert.equal(la.result, 'ok');
   assert.equal(la.sol, 'Hoy trabajé mucho.', 'wie in Lateinamerika: die Lösung im Indefinido');
   const bad = answer('Hoy he trabajado mucho.', 'Hoy he comido mucho', `{ norm:'es' }`);
   assert.equal(bad.result, 'bad');
-  // „Regel und Beispiele“ führt schon zum Themenblatt: Thema als Text, nicht zweimal derselbe Weg
-  assert.match(bad.fb, /<p class="src">Thema: Perfecto vs. Indefinido<\/p>/);
+  assert.deepEqual(ruleOf(bad.fb), ['Regel', 'perfecto']); assert.equal((bad.fb.match(/data-a="topic"/g) || []).length, 1, 'ein Weg zur Regel');
   assert.doesNotMatch(bad.fb, /wieder/);
   const R = 'La reunión será en la sala grande, que ya está reservada.';
   for (const inp of ['La reunión tiene lugar en la gran sala que ya está reservada', 'La reunión se celebra en la sala grande, que ya está reservada.', 'La reunión es en la gran sala que ya está reservada'])

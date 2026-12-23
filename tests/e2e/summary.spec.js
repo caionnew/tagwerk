@@ -80,7 +80,6 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
   await expect(first).toHaveAttribute('aria-expanded', 'true');
   const det = page.locator('.tdet');
   await expect(det).toHaveCount(1);
-  await expect(det.locator('.rk-you').first()).not.toBeEmpty();
   await expect(det.locator('.rk-s').first()).not.toBeEmpty();
   // Ganz im Bild über den Knöpfen, oder (wenn länger als der Platz) der Kopf oben am Bildrand (intoView: 70 px). Geprüft am Kopf,
   // nicht an der Liste: Ein langer Themenname bricht um („Adjektivendungen & bestimmte Form“, Kopf 68 statt 46 px), dann beginnt
@@ -101,12 +100,12 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
     // Dieselbe Regel für jedes Thema der Runde. Dabei klappt jedes Mal das Thema darüber zu; bis 24.128.1 rutschte die angetippte
     // Zeile dann um dessen Höhe über den Bildrand (in 12 von 12 Läufen)
     await inView();
-    for (const el of await page.locator('.tdet .rk-you').all()) {
-      const t = await el.textContent();
-      if (!t.includes('zzz')) { expect(t).toMatch(/^(Weiß ich nicht|Du: „[^„“]+“|Du: [^„“]+)$/); continue; }
-      typed++;
-      expect(t).toMatch(/^Du: (zzz qqq|„zzz qqq“)$/);
-      if (!t.includes('„')) await expect(el.locator('.w-extra').first()).toHaveText('zzz');
+    // Je Aufgabe ein Zeichen und ein Satz; was von dir falsch war, steht gestrichen darin
+    for (const el of await page.locator('.tdet .rk').all()) {
+      await expect(el.locator('.rk-m')).toHaveCount(1); await expect(el.locator('.rk-s')).not.toBeEmpty();
+      const x = await el.locator('.rk-s .w-extra').allTextContents();
+      if (!x.some(t => t.includes('zzz'))) continue;
+      typed++; expect(x.join(' ')).toBe('zzz qqq');
     }
   }
   expect(typed).toBeGreaterThan(0);
@@ -127,7 +126,7 @@ test('Runde mit einem Thema: Schätzung vor und nach der Runde, falsche Aufgaben
   await expect(page.locator('.donebox h2.grp', { hasText:'Thema dieser Runde' })).toHaveCount(1);
   // Keine Punkte (die Leiste zeigt dasselbe), nichts aufzuklappen; alle zehn Aufgaben offen, weil alle falsch
   await expect(page.locator('.trow')).toHaveCount(0);
-  await expect(page.locator('.tdet .rk-you')).toHaveCount(await page.locator('.rstrip .rs').count());
+  await expect(page.locator('.tdet .rk .w-extra')).toHaveCount(await page.locator('.rstrip .rs').count());
   const row = page.locator('.donebox .mrowh[data-z]');
   await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote, vor der Runde \d+\s%$/);
   // Adjektivendungen lagen vorher bei 77 % über dem Schnitt; zehn falsche machen sie „klar über Schnitt“: unter der Überschrift
@@ -165,7 +164,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   for (const r of [on, off]) await expect(r.locator('.msub')).toHaveText('geschätzte Fehlerquote');
   await expect(page.locator('.donebox .mring')).toHaveCount(0);
   // In jedem Abschnitt dieselbe kurze Legende (24.78.2): „klar über Schnitt“ steht nur in den Überschriften
-  const keys = page.locator('.donebox .legend.inrows');
+  const keys = page.locator('.donebox .legend.inrows:not(.dkey)');
   await expect(keys).toHaveCount(2);
   expect(await keys.nth(0).textContent()).toBe(await keys.nth(1).textContent());
   await expect(keys.nth(0)).toHaveText(/^Schätzung\s*Bereich\s*Schnitt \d+\s%$/);
@@ -173,7 +172,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await off.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
   await page.click('.pop [data-a=popclose]');
-  // Aufgeklappt: Schätzung über den Aufgaben, gebaut wie eine Zeile; die Pfeilspitze unter der des Themas
+  // Aufgeklappt: Schätzung unter den Aufgaben (seit 26.12.6), gebaut wie eine Zeile; die Pfeilspitze unter der des Themas
   await page.click('.trow[data-k=inversion]');
   const est = page.locator('.tdet .tdest');
   await expect(est).toHaveCount(1);
@@ -181,7 +180,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await expect(est.locator('.msub')).toHaveCount(0);
   const [c1, c2] = await page.$$eval('.trow.open, .tdest', els => els.map(e => { const s = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return r.right - parseFloat(getComputedStyle(e).paddingRight) - parseFloat(s.marginRight || 0); }));
   expect(Math.abs(c1 - c2)).toBeLessThan(1);
-  expect(await page.evaluate(() => document.querySelector('.tdest').getBoundingClientRect().bottom <= document.querySelector('.tdet .rk').getBoundingClientRect().top)).toBe(true);
+  expect(await page.evaluate(() => document.querySelector('.tdest').getBoundingClientRect().top >= document.querySelector('.tdet .rks').getBoundingClientRect().bottom)).toBe(true);
   await expect(page.locator('.tdet .rk-links .link')).toHaveText(['Regel und Beispiele', 'Thema üben']);
   await est.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');

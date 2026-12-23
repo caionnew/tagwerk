@@ -21,10 +21,10 @@ test('Fehler bündeln: nur wenn ein Thema mit mindestens zwei Fehlern klar vorn 
   const [a1, a2] = byTrap(ta), [b1, b2] = byTrap(tb);
   run([{ id:a1.id, good:false }, { id:a2.id, good:false }, { id:b1.id, good:false }, { id:b2.id, good:true }]);
   let h = app.run('topicsHtml(S.run)');
-  assert.match(h, /2 von 3 Fehlern: <b>/);
+  assert.match(h, /Die meisten Fehler: <b>/);
   assert.match(h, new RegExp(`data-a="trapgo" data-t="${ta}"`));
   run([{ id:a1.id, good:false }, { id:a2.id, good:false }, { id:b1.id, good:true }]);
-  assert.match(app.run('topicsHtml(S.run)'), /Beide Fehler: <b>/);
+  assert.match(app.run('topicsHtml(S.run)'), /Die meisten Fehler: <b>/);
   run([{ id:a1.id, good:false }, { id:a2.id, good:false }, { id:b1.id, good:false }, { id:b2.id, good:false }]);
   h = app.run('topicsHtml(S.run)');
   assert.doesNotMatch(h, /class="hint bundle"/, 'Gleichstand: kein Hinweis');

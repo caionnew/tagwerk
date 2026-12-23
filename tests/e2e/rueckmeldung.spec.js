@@ -83,7 +83,13 @@ test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, der zweit
   await expect(page.locator('#fb .verdict')).toHaveText('Falsch');
   await expect(page.locator('.tw-done .w-extra')).toHaveText(['tenso']);
   await expect(page.locator('#fb .sol .w-near, #fb .sol .w-miss')).toHaveText(['tensa']);
-  await expect(page.locator('#fb')).toContainText('„tenso“ ist die männliche Form (angespannt), hier braucht es die weibliche Form: „tensa“.');
+  // Vergleich statt Sätzen: Wort und Form, das Richtige zum Nachschlagen; am Fuß der Karte die Regel, die zum Fehler gehört
+  await expect(page.locator('#fb .cmp dt')).toHaveText(['tenso', 'tensa']);
+  await expect(page.locator('#fb .cmp dd')).toHaveText(['männlich', 'weiblich']);
+  await expect(page.locator('#fb .fbrule')).toHaveText('RegelÜbereinstimmung im Satz');
+  await page.click('#fb .fbrule');
+  await expect(page.locator('.pop .pop-h')).toHaveText('Übereinstimmung im Satz');
+  await page.click('.pop [data-a=popclose]');
   // LanguageTool findet nichts: kein grünes „Keine Fehler gefunden“ neben „Falsch“
   await page.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
   await page.click('[data-a=ltfree]');
@@ -118,4 +124,41 @@ test('Lücke richtig mit Alternative: „Auch richtig“ mit der Hauptlösung, v
   const gap = await page.evaluate(() => { const fb = document.getElementById('fb'); [...fb.children].filter(e => !e.classList.contains('vrow')).forEach(e => e.remove());
     const f = fb.getBoundingClientRect(), v = fb.querySelector('.vrow').getBoundingClientRect(); return [v.top - f.top, f.bottom - v.bottom]; });
   expect(Math.abs(gap[0] - gap[1])).toBeLessThan(1);
+});
+
+// 23.12.: „der Bildschirm flickert kurz nach jeder Aufgabe, wenn die Tastatur schließt“. Die Tastatur verkleinert das Fenster; hier
+// nachgestellt durch die Fenstergröße. Vorher sprang die Antwort beim Prüfen von 294 auf 203 und dann auf 443 px, bei „Weiter“ zurück.
+test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten Aufgabe stehen, während sie zu- und aufgeht', async ({ page }) => {
+  const KB = { width:412, height:540 }, FULL = { width:412, height:860 };
+  await page.setViewportSize(FULL);
+  const id = t => 'sv:' + hash(t);
+  await seed(page, withRun('sv', ['Hennes debattartikel väckte stor uppmärksamhet i hela landet.', 'Det tar tid att lära sig att spela fiol ordentligt.', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.'].map(t => ({ type:'free', id:id(t) }))));
+  await page.goto(APP);
+  await page.click('.today [data-a=daily]');
+  // Lage auf der Seite; gerollt wird nur, wenn die Karte sonst nicht ganz zu sehen wäre, und erst, wenn die Tastatur zu ist
+  const top = sel => page.evaluate(s => Math.round(document.querySelector(s).getBoundingClientRect().top + scrollY), sel);
+  await page.setViewportSize(KB);
+  for (const text of ['Sin debattartikel väckte stor uppmärksamhet i hela landet', 'Det tar tid att lära sig spelar fiol rätt']) {
+    await expect(page.locator('#answer')).toBeVisible();
+    await page.fill('#answer', text);
+    const q = await top('.ex .de'), a = await top('#answer');
+    await page.click('[data-a=check]');
+    // Tastatur noch offen, dann zu: nichts verschiebt sich
+    expect([await top('.ex .de'), await top('.tw-done')]).toEqual([q, a]); expect(await page.evaluate(() => scrollY)).toBe(0);
+    await page.setViewportSize(FULL);
+    await page.waitForTimeout(900);
+    expect([await top('.ex .de'), await top('.tw-done')]).toEqual([q, a]);
+    // Die Karte ist ganz zu sehen
+    expect(await page.evaluate(() => document.querySelector('#fb').getBoundingClientRect().bottom <= document.querySelector('.actionbar').getBoundingClientRect().top)).toBe(true);
+    // Nächste Aufgabe: schon so hoch wie mit Tastatur, die gerade aufgeht
+    await page.click('[data-a=next]');
+    const a2 = await top('#answer');
+    await page.setViewportSize(KB);
+    await page.waitForTimeout(100);
+    expect(await top('#answer')).toBe(a2);
+  }
+  // Bleibt die Tastatur zu, steht nach kurzer Zeit alles in voller Höhe
+  await page.fill('#answer', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.');
+  await page.click('[data-a=check]'); await page.setViewportSize(FULL);
+  await expect(page.locator('body')).not.toHaveClass(/kb-ahead/);
 });

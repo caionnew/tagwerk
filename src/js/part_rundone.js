@@ -39,26 +39,35 @@ function shownFixHtml(shown, want){
   });
   return out.join(' ');
 }
-// Eine Aufgabe der Runde: was gefragt war, deine Antwort (überzählige Wörter gestrichen), die richtige Fassung, die ihr am nächsten
-// ist (abweichende Stellen markiert), und der Grund. Runden aus älteren Fassungen ohne Antwort zeigen Aufgabe und Lösung.
-function roundTaskHtml(x, lang){
-  const want = x.best || x.target, q = x.tl ? strahlSvg(x.tl, x.alt, lang, { mini:true }) : x.q ? `<span class="rk-q">${esc(x.q)}</span>` : '';
-  if (x.good && !x.near) return `<li class="rk ok">${q}<span class="rk-s" lang="${lang}">${esc(x.target)}</span></li>`;
-  const typed = ['free', 'tiles', 'dict', 'trans'].includes(x.ty), gap = x.ty === 'cloze';
-  // „Kein Fehler“ ist ein Knopf, keine eigene Antwort: Dann steht da, dass der Fehler übersehen wurde
-  const missed = x.shown && !x.tap && x.ans === 'Kein Fehler';
-  const you = x.gu ? '<span class="rk-you">Weiß ich nicht</span>'
-    : missed ? '<span class="rk-miss">Übersehen</span>'
-    : x.tap ? `<span class="rk-miss">Angetippt: „<span lang="${lang}">${esc(x.ans)}</span>“</span>`
-    : x.ans ? `<span class="rk-you" lang="${lang}"><span class="lbl-s">Du:</span> ${typed ? (mineHtml(x.ans, want, lang) || esc(x.ans)) : `„${esc(x.ans)}“`}</span>` : '';
-  const sol = x.shown ? shownFixHtml(x.shown, want) : typed && x.ans ? diffHtml(want, x.ans, lang).html : gap && x.best ? boldIn(x.target, x.best) : esc(want);
-  const why = [x.why ? esc(x.why) + (endsSentence(x.why) ? '' : '.') : '', x.again == null ? '' : x.again ? 'Beim zweiten Mal richtig.' : 'Auch beim zweiten Mal falsch.'].filter(Boolean).join(' ');
-  return `<li class="rk ${x.near ? 'near' : x.off ? 'off' : 'bad'}">${q}${you}<span class="rk-row"><span class="rk-s" lang="${lang}">${sol}</span>${speakBtn(want, lang)}</span>${why ? `<span class="rk-why">${why}</span>` : ''}</li>`;
+// Eine Aufgabe der Runde (seit 26.12.6): links das Zeichen des Ergebnisses wie in der Rückmeldung, daneben die Frage und ein Satz mit
+// beidem, deine falschen Wörter gestrichen und die richtigen grün an ihrer Stelle (vorher „Du: …“ und darunter die Lösung, zweimal
+// fast derselbe Satz). Darunter eine Erklärung oder der Vergleich der Wörter, dann der zweite Versuch und die Regel, wenn der Fehler
+// zu einem anderen Thema gehört. Runden aus älteren Fassungen ohne diese Felder zeigen, was sie haben.
+function roundTaskHtml(x, lang, i = 0){
+  const want = x.best || x.target, kind = !x.good ? (x.off ? 'off' : 'bad') : x.near ? 'near' : 'ok';
+  const q = x.tl ? strahlSvg(x.tl, x.alt, lang, { mini:true }) : x.q ? `<span class="rk-q">${esc(x.q)}</span>` : '';
+  const mark = `<span class="rk-m ${kind === 'ok' ? 'v-ok' : kind === 'near' ? 'v-mid' : 'v-bad'}" role="img" aria-label="${kind === 'ok' ? 'Richtig' : kind === 'near' ? 'Fast richtig' : 'Falsch'}"></span>`;
+  const li = (body, say) => `<li class="rk ${kind}" style="--i:${Math.min(i, 8)}">${mark}<div class="rk-b">${say ? speakBtn(say, lang) : ''}${body}</div></li>`;
+  if (kind === 'ok') return li(`${q}<span class="rk-s" lang="${lang}">${esc(x.target)}</span>`);
+  const typed = ['free', 'tiles', 'dict', 'trans'].includes(x.ty), missed = x.shown && !x.tap && x.ans === 'Kein Fehler';
+  const gap = x.ty === 'cloze', full = gap && x.full ? x.full : x.target;
+  let sol;
+  // „Kein Fehler“ ist ein Knopf, keine eigene Antwort: Dann steht da, dass der Fehler übersehen wurde (Runden vor 26.12.4 ohne den Satz)
+  const none = !x.shown && x.ans === 'Kein Fehler';
+  if (x.shown) sol = shownFixHtml(x.shown, want);
+  else if (x.gu || !x.ans || none) sol = gap && x.at != null ? `${esc(full.slice(0, x.at))}<b class="w-fix">${esc(x.fix)}</b>${esc(full.slice(x.at + x.fix.length))}` : esc(gap ? full : want);
+  else if (gap) sol = x.at != null ? `${esc(full.slice(0, x.at))}<s class="w-extra">${esc(x.ans)}</s> <b class="w-fix">${esc(x.fix)}</b>${esc(full.slice(x.at + x.fix.length))}` : `<s class="w-extra">${esc(x.ans)}</s> ${x.best ? boldIn(x.target, x.best) : esc(x.target)}`;
+  else sol = typed ? mergedHtml(x.ans, want, lang) : `<s class="w-extra">${esc(x.ans)}</s> <b class="w-fix">${esc(want)}</b>`;
+  const tag = x.gu ? 'Weiß ich nicht' : missed || none ? 'Übersehen' : x.tap ? `Angetippt: „<span lang="${lang}">${esc(x.ans)}</span>“` : '';
+  const why = x.why ? `<span class="rk-why">${ruleHtml(x.why, lang)}${endsSentence(x.why) || /…$/.test(x.why) ? '' : '.'}</span>` : diffRowsHtml(x.cmp || [], lang);
+  const again = x.again == null ? '' : `<span class="rk-2 ${x.again ? 'ok' : 'bad'}">${x.again ? 'Im zweiten Versuch richtig' : 'Auch im zweiten Versuch falsch'}</span>`;
+  const tr = x.tp && trapMeta(lang, x.tp), rule = tr && tr.short ? `<span class="rk-r">Regel: <button type="button" class="link inl" data-a="topic" data-t="${x.tp}">${esc(keepHyph(tr.label))}</button></span>` : '';
+  return li(`${q}<span class="rk-s" lang="${lang}">${sol}</span>${tag ? `<span class="rk-miss">${tag}</span>` : ''}${why}${again || rule ? `<span class="rk-x">${again}${rule}</span>` : ''}`, gap ? full : want);
 }
 // Falsche und fast richtige zuerst, darunter die richtigen kurz
 function roundTasksHtml(list, lang){
   const rank = x => (!x.good ? 0 : x.near ? 1 : 2);
-  return `<ul class="rks">${list.slice().sort((a, b) => rank(a) - rank(b)).map(x => roundTaskHtml(x, lang)).join('')}</ul>`;
+  return `<ul class="rks">${list.slice().sort((a, b) => rank(a) - rank(b)).map((x, i) => roundTaskHtml(x, lang, i)).join('')}</ul>`;
 }
 const topicGo = t => (t.trap && t.trap !== 'eigene' ? `data-a="trapgo" data-t="${t.trap}"` : t.gen ? `data-a="form" data-g="${t.gen}"` : '');
 // Thema im Fehlermodell zu einem Thema der Runde: das eigene, bei Uhrzeiten und Genus das der Aufgaben (zeit, zahl, genus), wenn es nur eins ist
@@ -128,7 +137,7 @@ function estInnerHtml(r, t){
   const lang = r.lang, id = modelIdOf(t), M = topicModel(lang), x = modelX(M, id);
   if (!x) return '';
   const e = estParts(r, id, x, M), at = numsAttr(lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${mLine('<span class="mlab">Geschätzte Fehlerquote</span>', e.right, e.before)}${e.strip}</span></${tag}><p class="legend tdkey">${e.key}</p>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${mLine('<span class="mlab">Geschätzte Fehlerquote</span>', e.right, e.before)}${e.strip}</span></${tag}>`;
 }
 function topicsHtml(r){
   const tps = roundTopics(r), lang = r.lang;
@@ -136,9 +145,11 @@ function topicsHtml(r){
   if (tps.length === 1) return oneTopicHtml(r, tps[0]);
   // Fehler bündeln: Hakt es mindestens zweimal im selben Thema, ist das der nächste Schritt (andere Sätze, gleiche Regel)
   // Nur wenn ein Thema klar vorn liegt: mindestens zwei Fehler und mehr als jedes andere Thema
-  const nBad = tps.reduce((a, t) => a + t.bad, 0), worst = tps[0].bad >= 2 && tps[0].bad > tps[1].bad ? tps[0] : null;
+  // Ohne „2 von 3 Fehlern“ (bis 26.12.5): Gezählt waren nur Fehler im Thema, daneben standen aber auch Ringe, und die Zahlen passten
+  // nicht zu dem, was man sah. Wie viele es sind, zeigen die Punkte.
+  const worst = tps[0].bad >= 2 && tps[0].bad > tps[1].bad ? tps[0] : null;
   const go = topicGo;
-  const bundle = worst && go(worst) ? `<p class="hint bundle">${worst.bad === nBad ? (nBad === 2 ? 'Beide Fehler' : `Alle ${nBad} Fehler`) : `${worst.bad} von ${nBad} Fehlern`}: <b>${esc(worst.label)}</b>. <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
+  const bundle = worst && go(worst) ? `<p class="hint bundle">Die meisten Fehler: <b>${esc(worst.label)}</b>. <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
   const dot = d => `<i class="d-${d}"></i>`;
   // Jedes Thema mit Fehler steht da, aufgefüllt bis fünf Zeilen; der Rest ist fehlerfrei und klappt auf
   // Der Schwerpunkt der Woche steht immer da (seit 24.163.0), als zusätzliche Zeile, wenn er sonst zugeklappt wäre
@@ -152,11 +163,11 @@ function topicsHtml(r){
     const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}${ft ? focusTag(lang, t.trap) : ''}</span></span><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 12).map(dot).join('')}${t.dots.length > 12 ? `<b>+${t.dots.length - 12}</b>` : ''}</span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
-    return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${estInnerHtml(r, t)}${roundTasksHtml(t.list, lang)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;
+    return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${roundTasksHtml(t.list, lang)}${estInnerHtml(r, t)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;
   }).join('');
   S.topicEnter = false;
   const more = rest > 0 ? `<p class="t-more"><button type="button" class="link" data-a="topicsall" aria-expanded="${S.topicsAll ? 'true' : 'false'}">${S.topicsAll ? 'Weniger zeigen' : `und ${plural(rest, 'weiteres Thema', 'weitere Themen')} ohne Fehler`}</button></p>` : '';
-  return `${clearChangeHtml(r, tps)}<h2 class="grp">Themen dieser Runde</h2>${bundle}<div class="rows">${rows}</div>${more}`;
+  return `${clearChangeHtml(r, tps)}<h2 class="grp">Themen dieser Runde</h2>${bundle}<div class="rows">${rows}${tps.some(t => t.off) ? '<p class="legend inrows dkey"><i class="dk d-bad"></i>Fehler im Thema<i class="dk d-off"></i>anderer Fehler im Satz</p>' : ''}</div>${more}`;
 }
 // Bonus „Eigener Satz“: ein Ausdruck aus der Runde in einem selbst formulierten Satz. Bei Sätzen mit Lücke ist es die Lücke
 // (der Grammatikpunkt), sonst das Inhaltswort, das in der ganzen Satzbank am seltensten vorkommt (Alltagswörter fallen so weg).

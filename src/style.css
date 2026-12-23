@@ -209,6 +209,27 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .w-ok{ color:var(--ok); }
 .w-near{ color:var(--warn); text-decoration:underline dotted; text-underline-offset:3px; }
 .w-miss{ color:var(--bad); text-decoration:underline wavy; text-underline-offset:3px; }
+/* Lösungssatz nach einer falschen Antwort (seit 26.12.6): Was richtig gewesen wäre, ist grün wie in der Lücke, der Rest neutral. Vorher
+   stand das Richtige rot und gewellt da und sah aus wie ein Fehler. Rot ist nur noch, was von dir falsch war. */
+.sol .w-ok{ color:inherit; }
+.sol .w-miss{ color:var(--ok); text-decoration:none; font-weight:var(--fw-semibold); background:linear-gradient(var(--ok), var(--ok)) 0 100% / 100% 2px no-repeat; padding-bottom:1px; }
+/* Vergleich der Stellen: deins gestrichen, darunter das Richtige, daneben was es heißt oder welche Form es ist */
+.cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; column-gap:14px; align-items:baseline; margin:12px 0 0; }
+.cmp dt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
+.cmp dd{ margin:0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
+.cmp .g:not(:first-child, :nth-child(2)){ margin-top:8px; }
+/* Anpassungen beim Umbauen: erfüllt oder nicht */
+.pchk{ display:flex; flex-wrap:wrap; gap:2px 16px; margin:12px 0 0; font-size:var(--fs-5); }
+.pchk span::before{ font-weight:var(--fw-bold); margin-right:6px; }
+.pc-ok{ color:var(--muted); }
+.pc-ok::before{ content:'✓'; color:var(--ok); }
+.pc-miss::before{ content:'✕'; color:var(--bad); }
+/* Weg zur Regel am Fuß der Karte, über ihre ganze Breite */
+.fbrule{ display:flex; align-items:center; gap:10px; width:calc(100% + 32px); min-height:50px; margin:16px -16px -16px; padding:12px 16px; text-align:left; background:none; border:0; border-top:1px solid var(--line); border-radius:0 0 var(--r-l) var(--r-l); color:var(--ink); font-size:var(--fs-5); transition:background-color var(--dur-1) var(--ease); }
+.fbrule:active{ background:var(--bg); }
+.fbrule::after{ content:''; flex:none; width:8px; height:8px; margin-right:3px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
+.fbr-k{ flex:none; color:var(--muted); }
+.fbr-t{ flex:1; min-width:0; font-weight:var(--fw-semibold); }
 .legend{ font-size:var(--fs-3); color:var(--muted); margin:10px 0 0; line-height:1.8; }
 .speak{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); display:grid; place-items:center; padding:0; }
 .speak.native{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
@@ -367,7 +388,7 @@ button.row.toggle::after{ display:none; }
 
 /* Feinschliff */
 #fb:empty{ display:none; }
-#fb{ margin-top:18px; padding:16px; border-radius:var(--r-l); background:var(--surface); border:1px solid var(--line); }
+#fb{ margin:18px 0 12px; padding:16px; border-radius:var(--r-l); background:var(--surface); border:1px solid var(--line); }
 #fb:has(.verdict){ background-image:linear-gradient(color-mix(in srgb, var(--tone) var(--tint,17%), transparent), transparent); background-size:100% 92px; background-repeat:no-repeat; }
 #fb:has(.v-ok){ --tone:var(--ok); --tint:14%; }
 #fb:has(.v-mid){ --tone:var(--warn); }
@@ -544,10 +565,16 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
    die Unterstreichung der Lösung von links nach rechts. Der Strich selbst bleibt text-decoration: gezeichnet hinge seine Höhe an der Schrift. */
 @media (prefers-reduced-motion: no-preference){
   .ink .w-extra, .ink .gapdone.bad{ animation:inkSoak var(--dur-2) var(--ease) both; }
-  .ink .gapdone.ok, .ink .gapdone.fix, .ink .gapdone.near{ animation:inkLine var(--dur-2) var(--ease) var(--dur-1) both; }
+  .ink .gapdone.ok, .ink .gapdone.fix, .ink .gapdone.near, .ink .sol .w-miss{ animation:inkLine var(--dur-2) var(--ease) var(--dur-1) both; }
+  /* Rundenende: Die Aufgaben eines Themas kommen nacheinander, dann färbt sich das Falsche wie beim Prüfen */
+  .tdet.enter .rk{ animation:rkIn var(--dur-2) var(--ease) both; animation-delay:calc(var(--i) * 45ms); }
+  .tdet.enter .rk-s .w-extra{ animation:inkSoak .3s var(--ease) both; animation-delay:calc(var(--i) * 45ms + .16s); }
+  .tdet.enter .rk-s .w-fix{ animation:rkFix .3s var(--ease) both; animation-delay:calc(var(--i) * 45ms + .3s); }
 }
 @keyframes inkSoak{ from{ color:var(--ink); text-decoration-color:transparent; } }
 @keyframes inkLine{ from{ background-size:0 2px; } }
+@keyframes rkIn{ from{ opacity:0; transform:translateY(6px); } }
+@keyframes rkFix{ from{ opacity:0; } }
 #fb.enter{ animation:fbIn var(--dur-2) var(--ease); }
 .pop{ animation:popIn var(--dur-2) var(--ease); }
 .popov{ animation:fadeIn var(--dur-2) var(--ease); }
@@ -751,7 +778,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .fixlbl span{ color:var(--ink); }
 .expl.spotline{ margin-top:0; }
 .expl.orig{ font-size:var(--fs-5); color:var(--muted); } .expl.orig .lbl-o{ color:var(--ink); font-weight:var(--fw-semibold); }
-.sol .w-fix, .rk-s .w-fix{ color:var(--ok); font-weight:var(--fw-bold); }
+.sol .w-fix, .rk-s .w-fix, .cmp .w-fix{ color:var(--ok); font-weight:var(--fw-semibold); }
 /* Genus */
 .genus{ text-align:center; margin:18px 0 6px; }
 .genus-w{ font-family:var(--serif); font-size:var(--fs-13); line-height:1.1; margin:0; color:var(--ink); }
@@ -873,7 +900,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .errx{ margin:0; font-family:var(--serif); font-size:var(--fs-7); color:var(--muted); }
 .errx .w-bad{ color:var(--bad); text-decoration:line-through; }
 .okx{ margin:2px 0 0; font-family:var(--serif); font-size:var(--fs-7); color:var(--ok); }
-.more-l{ margin-top:6px; }
 .find-more{ display:inline-block; margin-top:8px; font-size:var(--fs-4); }
 .ffrow .rt .wordrow{ font-family:var(--serif); color:var(--accent-ink); }
 .feast .rd{ margin-top:2px; }
@@ -1244,6 +1270,10 @@ button.mrow:active{ background:var(--accent-soft); }
    Knopfleiste, die Rückmeldung erscheint darunter. So bleiben Antippen, Prüfen und Weiter im Daumenbereich, bei allen Übungen gleich. */
 section.ex{ flex:1 0 auto; display:flex; flex-direction:column; }
 .ex-sp{ flex:1 1 auto; min-height:18px; max-height:30vh; }
+/* Tastatur (part_keys.js): Abstand vom Tippen behalten; neue Aufgabe gleich so hoch wie mit Tastatur */
+.ex-sp[data-hold]{ flex:0 0 var(--hold); min-height:0; max-height:none; }
+body.kb-ahead.has-actions .wrap{ min-height:calc(var(--kbh) - env(safe-area-inset-top,0px)); }
+body.kb-ahead .ex-sp{ max-height:calc(var(--kbh) * .3); }
 .ex-a{ padding-bottom:4px; }
 section.ex #fb:empty{ display:none; }
 
@@ -1540,33 +1570,45 @@ button.row:not([disabled]):active, label.row:active, .langsum:active, .tq-b:not(
 .trow.open::after{ transform:translateY(-2px) rotate(135deg); }
 .tdet{ padding:2px 16px 12px; border-top:1px solid var(--line); background:color-mix(in srgb, var(--bg) 55%, var(--surface)); }
 .tdet.enter{ animation:fadeIn var(--dur-2) var(--ease); }
-/* Aufgeklapptes Thema: Schätzung über den Aufgaben (seit 24.78), gebaut wie eine Zeile der Themenliste ohne Namen; die Pfeilspitze
-   steht unter der des Themas, Tipp öffnet „Deine Zahlen“. Legende darunter, dann eine Linie zu den Aufgaben. */
-.tdest{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; color:var(--ink); padding:14px 0 0; }
+/* Aufgeklapptes Thema: Schätzung unter den Aufgaben (bis 26.12.5 darüber, mit Legende), gebaut wie eine Zeile der Themenliste ohne
+   Namen; die Pfeilspitze steht unter der des Themas, Tipp öffnet „Deine Zahlen“ mit der Erklärung. */
+.tdest{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); color:var(--ink); padding:14px 0 10px; }
 .tdest .txt{ flex:1; min-width:0; }
 button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .tdest .mname{ font-weight:var(--fw-regular); }
 .tdest .mstrip{ margin-top:8px; }
 /* Ring am Zeilenanfang bündig mit dem Text darüber */
 .tdest .msub .mk-ring:first-child{ margin-left:0; }
-.legend.tdkey{ margin:8px 0 0; padding-bottom:12px; border-bottom:1px solid var(--line); }
 .rks{ list-style:none; margin:0; padding:0; }
-.rk{ display:flex; flex-direction:column; gap:2px; padding:10px 0; border-bottom:1px solid var(--line); }
+.rk{ display:flex; align-items:flex-start; gap:10px; padding:14px 0; border-bottom:1px solid var(--line); }
 .rks .rk:last-child{ border-bottom:0; }
-.rk-q{ font-size:var(--fs-4); color:var(--muted); }
-.rk-you{ font-family:var(--serif); font-size:var(--fs-6); color:var(--muted); overflow-wrap:anywhere; }
-.rk-you .lbl-s{ font-size:var(--fs-3); }
+.rk-b{ flex:1; min-width:0; }
+.rk-b > span{ display:block; }
+.rk-b > * + span{ margin-top:4px; }
+.rk-b > .speak + .rk-q{ margin-top:0; }
+/* Zeichen wie im Urteil (.verdict), kleiner, auf der Mitte der ersten Zeile */
+.rk-m{ flex:none; width:16px; height:16px; margin-top:2px; background:currentColor; -webkit-mask:var(--vi) center/contain no-repeat; mask:var(--vi) center/contain no-repeat; }
+.rk-q{ font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
 .rk-miss{ font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--bad); }
-.rk-row{ display:flex; align-items:center; gap:10px; }
-.rk-row .rk-s{ flex:1; min-width:0; }
-.rk-s{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.4; overflow-wrap:anywhere; }
+.rk-s{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
 .rk.ok .rk-s{ font-size:var(--fs-6); }
-.rk.ok .rk-s::before{ content:'✓ '; color:var(--ok); font-family:var(--sans); font-weight:var(--fw-bold); }
-.rk-why{ font-size:var(--fs-4); color:var(--muted); }
+.rk-s .w-near{ text-decoration-thickness:2px; }
+/* Knopf oben rechts, der Text fließt darunter weiter */
+.rk .speak{ float:right; margin:-9px -11px 0 4px; border:0; background:none; }
+.rk-why{ font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
+.rk .cmp{ margin:4px 0 0; }
+.rk .cmp dt{ font-size:var(--fs-5); }
+.rk-b > .rk-x{ display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; font-size:var(--fs-3); }
+.rk-r{ color:var(--muted); }
+.rk-2{ font-weight:var(--fw-semibold); }
+.rk-2.ok{ color:var(--ok); }
+.rk-2.bad{ color:var(--bad); }
 .rk-links{ display:flex; flex-wrap:wrap; gap:4px 18px; margin:6px 0 0; font-size:var(--fs-4); }
 .rk-links .link{ padding:6px 0; }
 .rkbox{ padding:2px 16px; }
 .tdots .d-off{ background:transparent; box-shadow:inset 0 0 0 2px var(--bad); }
+.dkey .dk{ display:inline-block; width:9px; height:9px; margin-right:6px; border-radius:50%; background:var(--bad); }
+.dkey .dk.d-off{ margin-left:16px; background:transparent; box-shadow:inset 0 0 0 2px var(--bad); }
 /* Postkarten (seit 24.114.0): Papier bleibt auch dunkel hell, die Karte ist ein Gegenstand. Rückseite zuerst (Text, Marke, Stempel),
    umgedreht das Bild. Beide Seiten im selben Rasterfeld: Die Karte ist so hoch wie die längere Seite. */
 .ppost{ margin:4px 0 10px; }

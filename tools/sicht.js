@@ -118,6 +118,15 @@ const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = a
 const swapOpen = [click('[data-a=tab][data-v=extra]'), click('[data-a=forms]'), click('[data-a=gengo][data-g=det_es]')];
 // Ein offenes Tagwerk mit einem bestimmten Satz der Satzbank, gefunden über den Zielsatz: die Fälle aus den Screenshots vom 25.11.
 const runDB = (lang, type, target) => () => { const db = richDB(lang), id = `${lang}:${hash(target)}`; db.run = { date:TODAY, lang, queue:[{ type, id }, { type:'cloze', id }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Deine Antworten vom 22. und 23.12. (26.12.6) als Tagwerk: verschiedene Fehlerarten, dazu richtige; zweite Versuche mal richtig, mal
+// falsch. Am Rundenende stehen so gestrichen und grün in einem Satz, Vergleich, Erklärung und Verweis auf die Regel nebeneinander.
+const FEHLER = [['cloze', 'Kan du duka bordet medan jag gör klart såsen?', 'täcka', 'duka'], ['free', 'Alla gör misstag ibland, det är inget att skämmas för.', 'Alla gör misstag ibland det behövs inte skämmas för', 0],
+  ['free', 'Alla är här, så nu sätter vi igång med årsmötet.', 'Alla är här alltså börjar vi med årsmötet', 'sätter'], ['free', 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.', 'Sin debattartikel väckte stor uppmärksamhet i hela landet', 0],
+  ['cloze', 'Min svärfar gick i pension förra året och seglar nu i skärgården.', 'gick', null], ['free', 'Skulderna var ett ämne som man aldrig pratade om i familjen.', 'Skulderna var ett tema som det aldrig talades om i familjen', 0],
+  ['free', 'Det tar tid att lära sig att spela fiol ordentligt.', 'Det tar tid att lära sig spelar fiol rätt', 0], ['free', 'Hon är ledsen eftersom hennes pojkvän inte har ringt henne.', 'Hon är ledsen eftersom hennes pojkvän inte ringde henne', null],
+  ['free', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.', 'Kommunen stängde simhallen vilket upprör många familjer', 0], ['free', 'Jag har inte sett dig på flera år!', 'Jag har inte sett dig på flera ar', null]];
+const fehlerDB = () => { const db = rich(); db.settings.niveau = 'fort'; db.run = { date:TODAY, lang:'sv', queue:FEHLER.map(([type, t]) => ({ type, id:`sv:${hash(t)}` })), idx:0, ok:0, bad:0, res:[], secs:412, combo:0, best:0 }; return db; };
+const answerFehler = async p => { for (let k = 0; k < 24 && await p.$('.runbar'); k++) { const [, , a, b] = k < FEHLER.length ? FEHLER[k] : FEHLER.filter(x => x[3] !== null)[k - FEHLER.length]; await p.fill('#answer', String(k < FEHLER.length ? a : b || a)); await p.click('[data-a=check]'); if (await p.$('.hesit')) await p.click('[data-a=check]'); await p.click('[data-a=next]'); } };
 // Preis hören im Tagwerk (mit „Ohne Ton“), danach die Lesevariante
 const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kronor.'; db.run = { date:TODAY, lang:'sv', queue:[{ type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say, num:47, answers:['47'], full:say, note:'', label:'Hör zu und schreib den Preis als Zahl', trap:'zahl' } }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 // LanguageTool ohne Netz: findet nichts
@@ -279,6 +288,13 @@ const SCENES = [
   // 24.138.0: Adjektiv nach är mit en/ett (området … känt) und zwei Stellen beim Namen
   ['uebersetzung-ett-wort', runDB('sv', 'free', 'Trakten dit de flyttade är känd för sina fjällsjöar.'), [click('[data-a=daily]'), answer('Området dit de flyttade är känd för sina Bergsjöar')]],
   ['uebersetzung-zwei-stellen', runDB('sv', 'free', 'Man ska inte dra alla över en kam.'), [click('[data-a=daily]'), answer('Man måste inte dra alla över en enda kam')]],
+  // Rückmeldung nach deinen Antworten vom 22. und 23.12.: eine andere Form, ein anderes Wort, sin statt hennes, mehrere Stellen
+  ['fehler-form', runDB('sv', 'free', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.'), [click('[data-a=daily]'), answer('Kommunen stängde simhallen vilket upprör många familjer')]],
+  ['fehler-woerter', runDB('sv', 'free', 'Det tar tid att lära sig att spela fiol ordentligt.'), [click('[data-a=daily]'), answer('Det tar tid att lära sig spelar fiol rätt')]],
+  ['fehler-sin', runDB('sv', 'free', 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.'), [click('[data-a=daily]'), answer('Sin debattartikel väckte stor uppmärksamhet i hela landet')]],
+  ['fehler-stellen', runDB('sv', 'free', 'Alla är här, så nu sätter vi igång med årsmötet.'), [click('[data-a=daily]'), answer('Alla är här alltså börjar vi med årsmötet')]],
+  ['fehler-luecke', runDB('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?'), [click('[data-a=daily]'), answer('täcka')]],
+  ['tagwerk-fehler', fehlerDB, [click('[data-a=daily]'), answerFehler, click('.trow >> nth=0'), p => p.waitForTimeout(900)]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],
@@ -331,6 +347,7 @@ const SCENES = [
   // Regeltexte (seit 24.174.0): Satzbau bei Wortstellung, Punkte mit Beispielzeile, Übersicht mit „Gut zu wissen“
   ['thema-satzbau', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=bisats]')]],
   ['thema-punkte', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=sin]')]],
+  ['thema-sin-fehler', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=sin]'), popTo('Typischer Fehler')]],
   ['thema-punkte-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=pronombres]')]],
   ['thema-tabelle-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=subjuntivo]')]],
   ['thema-tabelle-es-unten', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=subjuntivo]'), popTo('Gut zu wissen')]],

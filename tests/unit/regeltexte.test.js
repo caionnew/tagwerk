@@ -42,9 +42,9 @@ test('Themenblatt: Zielsprache kursiv mit lang, Satzbau als Tabelle, „Gut zu w
   assert.match(h, /<p class="pop-sub">Gut zu wissen<\/p><ul class="rpts m0"><li>/);
   assert.match(h, /<span class="rpx"><span lang="sv">Han kommer inte\. · …att han inte kommer\.<\/span><\/span>/);
   // Ohne Übersicht und Satzbau: Punkte direkt unter dem Kernsatz
-  const s = sheet('sv', 'sin');
+  const s = sheet('sv', 'passiv');
   assert.doesNotMatch(s, /Gut zu wissen|class="schema"|class="ttab"/);
-  assert.match(s, /<\/b><\/p>\s*<ul class="rpts"><li>Gehört die Mutter Anna selbst/);
+  assert.match(s, /<\/b><\/p>\s*<ul class="rpts"><li>Im /);
   // Reihenfolge: Übersicht vor den Punkten; Übersetzung in Anführungszeichen hinter dem Beispiel
   const c = sheet('es', 'cambio');
   assert.ok(c.indexOf('class="ttab"') < c.indexOf('Gut zu wissen'));
@@ -53,6 +53,17 @@ test('Themenblatt: Zielsprache kursiv mit lang, Satzbau als Tabelle, „Gut zu w
   assert.match(sheet('es', 'kollok'), /Gut zu wissen<\/p><p class="pop-t">Am besten als Ganzes lernen\.<\/p>/);
   // Markierung auch in der Übersicht
   assert.match(sheet('es', 'falsos'), /Firma \(<span class="tlw" lang="es">firma<\/span> heißt Unterschrift\)/);
+});
+// 23.12.: „Lena och ~~sin~~ bror“ stand ohne Erklärung neben „sin, wenn der Besitzer das Subjekt ist“ und schien ihr zu widersprechen
+test('Typischer Fehler: immer mit Erklärung, in jedem Thema; sin/hennes sagt, dass sin nie im Subjekt steht', () => {
+  for (const lang of ['sv', 'es']) for (const trap of run(`Object.keys(SPOT_CATS.${lang})`)) {
+    const h = run(`(openTopic('${lang}', '${trap}'), topicSheetHtml(S.pop))`);
+    assert.match(h, /Typischer Fehler<\/p><p class="errx"[^>]*>.*?<\/p><p class="okx"[^>]*>.*?<\/p><p class="pop-t errwhy">.{10,}/s, `${lang} ${trap}`);
+  }
+  const s = sheet('sv', 'sin').replace(/<[^>]+>/g, '');
+  assert.match(s, /Im Subjekt selbst stehen sie nie: dort hans, hennes, deras\./);
+  assert.match(s, /im Subjekt: immer, auch beim eigenen BruderAnna och hennes bror bor i Lund\./);
+  assert.match(run(`noteOf(BANK.sv.find(i => /^Lena och hennes bror har ärvt/.test(i.target)))`), /Das Subjekt ist „Lena och hennes bror“\. Darin steht nie sin/);
 });
 test('Liste „Grammatik kurz erklärt“ zeigt den Kernsatz ohne Markierung', () => {
   const h = run(`(() => { S.lang = 'sv'; S.ref = 'topics'; return viewRef(); })()`);

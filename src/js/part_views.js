@@ -546,7 +546,7 @@ function render(){
   if (S.view === 'runDone') armPost();
   if (S.view === 'runDone' && S.run) S.run.stamped = true;
   if (S.view === 'home' && S.justDone) S.justDone = null;
-  if (S.focus) { S.focus = false; const el = $('#answer'); if (el && !el.readOnly) { try { el.focus({ preventScroll:true }); } catch (e) {} caretToEnd(el); } }
+  if (S.focus) { S.focus = false; const el = $('#answer'); if (el && !el.readOnly) { kbAhead(); try { el.focus({ preventScroll:true }); } catch (e) {} caretToEnd(el); } }
   armBack();
 }
 // Vorgegebener Satzanfang („Tyvärr …“): Schreibmarke ans Ende, nicht davor
@@ -574,4 +574,5 @@ function sizeGap(el){
   if (w > 0) el.style.width = `${Math.round(Math.min(max || Infinity, w * 1.2 + 30))}px`;
   else el.style.width = `calc(${val.length + 2}ch + 12px)`;
 }
-function scrollFb(){ const f = $('#fb'); if (f && f.innerHTML) { try { f.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch (e) {} } }
+// Karte ganz über die Knopfleiste holen (seit 26.12.6 mit ihr gerechnet: „Regel“ am Fuß der Karte lag sonst darunter)
+function scrollFb(){ kbSettled(() => { const f = $('#fb'); if (f && f.innerHTML) intoView(f, f); }); }

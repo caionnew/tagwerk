@@ -4132,6 +4132,7 @@ skuld||Schuld (en-Wort)
 skulder|skuld|Schulden (Plural)
 skulderna|skuld|die Schulden (Plural)
 ämne||Thema; Fach; Stoff (ett-Wort)
+tema||Motto, Leitmotiv; auch Thema einer Reihe oder Ausstellung (ett-Wort)
 separera||sich trennen; trennen
 stabilitet||Stabilität (en-Wort)
 trygghet||Geborgenheit, Sicherheit (en-Wort)

@@ -60,7 +60,7 @@ test('Rückmeldung je Anpassung: was schon stimmt, was noch nicht; der Fehler z�
   assert.equal(order.result, 'bad');
   assert.deepEqual(order.parts, { ok:['Pronomen'], miss:['Wortstellung'] });
   assert.equal(order.partTrap, 'bisats');
-  assert.match(order.html, /Stimmt schon: Pronomen\. Noch nicht: Wortstellung\./);
+  assert.match(order.html, /<span class="pc-ok">Pronomen<\/span><span class="pc-miss">Wortstellung<\/span>/);
   // Nur das Pronomen fehlt: kein Grammatikthema, die Stellung im Nebensatz zählt als getroffen
   const pron = play('sv', TOLD, 'Johan berättade för mig att du ofta glömde nycklarna.');
   assert.deepEqual(pron.parts, { ok:['Wortstellung'], miss:['Pronomen'] });
@@ -68,7 +68,7 @@ test('Rückmeldung je Anpassung: was schon stimmt, was noch nicht; der Fehler z�
   // Alles Geprüfte stimmt, der Fehler liegt woanders: die eine andere Stelle steht da
   const other = play('sv', TOLD, 'Johan berättade för mig att jag ofta glömde nyckeln.');
   assert.deepEqual(other.parts, { ok:['Pronomen', 'Wortstellung'], miss:[] });
-  assert.match(other.html, /Stimmt schon: Pronomen, Wortstellung\./);
+  assert.match(other.html, /<span class="pc-ok">Pronomen<\/span><span class="pc-ok">Wortstellung<\/span><\/p>/);
   assert.match(other.html, /nyckeln/);
 });
 
@@ -213,7 +213,7 @@ test('Spanisch, si-Satz: unwirklich verlangt Subjuntivo und Konditional; „si t
   for (const a of ['Si tuviera tiempo, iría al cine.', 'Si tuviese tiempo, iría al cine.', 'Si yo tuviera tiempo, iría al cine.']) assert.equal(play('es', now, a).result, 'ok', a);
   const wrong = play('es', now, 'Si tendría tiempo, iría al cine.');
   assert.equal(wrong.result, 'bad');
-  assert.match(wrong.html, /Stimmt schon: Hauptsatz\. Noch nicht: si\u2011Satz\./);
+  assert.match(wrong.html, /<span class="pc-ok">Hauptsatz<\/span><span class="pc-miss">si\u2011Satz<\/span>/);
   assert.doesNotMatch(wrong.html, /Nach si nie Konditional/, 'die Diagnose sagt es schon');
   assert.equal(wrong.partTrap, 'condicional');
   // Vergangenheit: hubiera auch im Hauptsatz

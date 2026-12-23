@@ -2,12 +2,12 @@
 // doppelte Bedeutung, zweiter Versuch prüft den Fehler, LanguageTool ohne Fund neutral, Lücken ohne wiederholten Satz,
 // beantwortete Aufgabe im offenen Tagwerk gespeichert.
 const test = require('node:test'), assert = require('node:assert/strict');
-const { loadApp } = require('../helpers/load.js');
+const { loadApp, cmpRows, ruleOf } = require('../helpers/load.js');
 // Mit Stimme: Der Knopf zum Vorlesen gehört zur Rückmeldung
 const app = loadApp({ voices:true });
 app.run('buildBank()');
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
-const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:])/g, '$1').trim();
+const text = html => html.replace(/<span class="tlw"[^>]*>(.*?)<\/span>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/ ([.,:])/g, '$1').trim();
 const item = (lang, target) => app.get('BANK')[lang].find(i => i.target === target);
 const SITZUNG = item('es', 'La reunión se puso tensa cuando salió el tema de los sueldos.');
 const JAHRE = item('sv', 'Jag har inte sett dig på flera år!');
@@ -15,7 +15,7 @@ const JAHRE = item('sv', 'Jag har inte sett dig på flera år!');
 const answer = (it, type, input, kind = 'quick') => run(`(() => { DB = freshDB(); const ex = { type:${JSON.stringify(type)}, id:${JSON.stringify(it.id)} };
   S.run = { kind:${JSON.stringify(kind)}, lang:${JSON.stringify(it.lang)}, queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
   S.run.cur = { input:${JSON.stringify(input)}, state:'answer' }; check(); const c = S.run.cur;
-  const out = { result:c.result, best:c.best || null, keyOk:c.keyOk || null, form:c.form || null, fb:feedbackHtml(S.run, ex, c), task:viewRun() };
+  const out = { result:c.result, best:c.best || null, keyOk:c.keyOk || null, fb:feedbackHtml(S.run, ex, c), task:viewRun() };
   next(); const again = S.run.queue[S.run.idx]; out.again = again ? again.type : null; return out; })()`);
 
 test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, nur „tenso“ ist falsch', () => {
@@ -28,15 +28,13 @@ test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, nur „te
     assert.equal(answer(SITZUNG, 'free', v).result, 'ok', v);
 });
 
-test('Formfehler mit gleicher Bedeutung: Bedeutung einmal, dazu Geschlecht und Zahl (vorher zweimal „angespannt“)', () => {
+test('Formfehler: der Vergleich nennt die Form, die anders ist (Geschlecht, Zahl, Zeit), nicht zweimal dieselbe Bedeutung', () => {
   const a = answer(SITZUNG, 'free', 'La sesión se puso tenso cuando surgió el tema de los sueldos');
-  assert.equal(a.form, '„tenso“ ist die männliche Form (angespannt), hier braucht es die weibliche Form: „tensa“');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „se puso“\. Aber „tenso“ ist die männliche Form \(angespannt\), hier braucht es die weibliche Form: „tensa“\./);
-  assert.doesNotMatch(text(a.fb), /angespannt.*angespannt/);
-  assert.equal(run(`formWhy('es', [['pálido', 'pálida']])`), '„pálido“ ist die männliche Form (blass), hier braucht es die weibliche Form: „pálida“');
-  // Verschiedene Bedeutungen bleiben, wie sie waren
-  assert.equal(run(`formWhy('sv', [['stor', 'stort']])`), '„stor“ ist die Grundform (groß), hier braucht es „stort“ (groß, bei ett-Wörtern)');
-  assert.equal(run(`formWhy('sv', [['arbeta', 'arbetar']])`), '„arbeta“ ist die Grundform (arbeiten), hier braucht es „arbetar“ (arbeitet)');
+  assert.deepEqual(cmpRows(a.fb), ['− tenso: männlich', '+ tensa: weiblich']); assert.deepEqual(ruleOf(a.fb), ['Regel', 'concord']);
+  assert.doesNotMatch(text(a.fb), /angespannt|kniffl/);
+  const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
+  assert.deepEqual([labels('es', 'pálido', 'pálidas'), labels('es', 'hablo', 'habla'), labels('es', 'tiene', 'tenga')], [['männlich', 'weiblich, Mehrzahl'], ['yo', 'él, ella, usted'], ['Indikativ', 'Subjuntivo']]);
+  assert.deepEqual([labels('sv', 'stor', 'stort'), labels('sv', 'arbeta', 'arbetar'), labels('sv', 'ringde', 'har ringt')], [['groß', 'groß (bei ett-Wörtern)'], ['Grundform', 'Präsens'], ['Präteritum', 'Perfekt']]);
   assert.deepEqual(run(`[esGenderNum('tenso', 'tensas'), esGenderNum('casa', 'caso') && 1, esGenderNum('este', 'esta')]`), [['männliche Form', 'weibliche Mehrzahl'], 1, null]);
 });
 
@@ -169,15 +167,14 @@ const scored = (it, input) => run(`(() => { DB = freshDB(); const ex = { type:'f
 test('Geprüfter Teil richtig, Fehler daneben: Rückmeldung und Statistik sagen dasselbe', () => {
   const a = scored(UMZUG, 'Después de la mudanza los libros todavía quedan en las cajas');
   assert.equal(a.result, 'bad'); assert.equal(a.kind, 'word');
-  // Seit 24.129.0 nennt die Rückmeldung die eine andere Stelle statt „Der Unterschied liegt woanders“
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „cajas“\. Nur ein Wort ist anders: „quedan“ statt „están“\./);
-  assert.doesNotMatch(text(a.fb), /Thema:/);
+  assert.deepEqual(cmpRows(a.fb), ['− quedan: bleiben übrig', '+ están: sein (Zustand, Ort)']);
+  assert.deepEqual(ruleOf(a.fb), ['Thema', 'falsos'], '„Thema“, nicht „Regel“: Der Fehler gehört nicht dazu');
   assert.deepEqual(a.topic, [1, 0], 'Falsche Freunde ohne Fehler');
   assert.ok(a.off, 'im Rundenende: Fehler außerhalb des Themas');
   // Das falsche Wort selbst ist der Fehler des Themas
   const b = scored(UMZUG, 'Después de la mudanza los libros todavía están en los cartones');
   assert.equal(b.keyOk, null); assert.deepEqual(b.topic, [1, 1]); assert.ok(!b.off);
-  assert.match(text(b.fb), /Thema: Falsche Freunde/);
+  assert.deepEqual(ruleOf(b.fb), ['Regel', 'falsos']);
 });
 test('Geprüfter Teil zählt erst, wenn er so oft dasteht wie in der Lösung', () => {
   // „en“ steht in der Lösung zweimal; das „en“ aus „en Sevilla“ trifft die Lücke nicht
@@ -185,7 +182,7 @@ test('Geprüfter Teil zählt erst, wenn er so oft dasteht wie in der Lösung', (
   assert.equal(a.result, 'bad'); assert.equal(a.keyOk, null);
   assert.deepEqual(a.topic, [1, 1]);
   const b = scored(POCO, 'Pienso a menudo en mi casa en Sevilla');
-  assert.equal(b.keyOk, 'Der knifflige Teil stimmt: „en“');
+  assert.equal(b.keyOk, 'en');
   assert.equal(run(`seqCount(['a', 'en', 'b', 'en'], ['en'])`), 2);
   assert.equal(run(`seqCount(['se', 'puso', 'se', 'puso'], ['se', 'puso'])`), 2);
 });
@@ -208,18 +205,18 @@ test('Auch richtig: guay, salir oder irse für „gehen“, por favor an jeder S
   assert.equal(a.result, 'near'); assert.equal(a.best, '¿Me diría, por favor, qué hora es?');
 });
 
-test('Geprüfter Teil richtig, nur ein Wort anders: ein Satz, ohne „Die Grammatik passt“ und „Der Unterschied liegt woanders“', () => {
+test('Geprüfter Teil richtig, nur ein Wort anders: die beiden Bedeutungen, ohne Sätze darum herum', () => {
   const a = answer(item('es', 'Sería mejor ir mañana.'), 'free', 'Sería mejor volver mañana');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „Sería“\. Nur ein Wort ist anders: „volver“ statt „ir“\./);
-  assert.doesNotMatch(text(a.fb), /Die Grammatik passt|Der Unterschied liegt woanders/);
+  assert.deepEqual(cmpRows(a.fb), ['− volver: zurückkommen', '+ ir: gehen, fahren']);
+  assert.doesNotMatch(text(a.fb), /Grammatik|woanders|kniffl|anders/);
 });
 
 test('„Ayer he visitado“: Thema Perfecto vs. Indefinido, die Erklärung nennt he visitado', () => {
   const it = item('es', 'Ayer visité a mi abuela.');
   assert.equal(it.trap, 'perfecto');
   const t = text(answer(it, 'free', 'Ayer he visitado a mi abuela').fb);
-  assert.match(t, /nicht he visitado/); assert.match(t, /Thema: Perfecto vs\. Indefinido/);
+  assert.match(t, /he visitado Perfecto visité Indefinido .*nicht he visitado.* Regel Perfecto vs\. Indefinido$/);
 });
 
 // 24.126.0: Tinte beim Prüfen, nur in der ersten Ansicht nach dem Prüfen (wie das Einblenden der Rückmeldung)
@@ -248,8 +245,8 @@ test('„Zum Glück hat niemand etwas gemerkt“: har märkt gilt wie märkte; b
   // „hade märkt“ ist Plusquamperfekt (hatte gemerkt): falsch, aber wegen hade. Bis 24.124 hieß es „„märkte“ statt „märkt““.
   const a = answer(it, 'free', 'Som tur var hade ingen märkt någonting');
   assert.equal(a.result, 'bad'); assert.equal(a.best, 'Som tur var har ingen märkt någonting.');
-  // Seit 24.161.0 mit der Zeitform beim Namen statt „„har“ (hat, habe) statt „hade““ (Backup vom 18.12.: dreimal dieselbe Antwort)
-  assert.match(text(a.fb), /„hade“ ist Plusquamperfekt \(hatte …\), hier passt Perfekt: „har ingen märkt“/); assert.doesNotMatch(text(a.fb), /statt „märkt“/);
+  // Seit 24.161.0 mit der Zeitform beim Namen (Backup vom 18.12.: dreimal dieselbe Antwort)
+  assert.deepEqual(cmpRows(a.fb), ['− hade: Plusquamperfekt', '+ har: Perfekt']);
 });
 
 test('Lücke „Im Laufe des Abends“: under kvällens lopp gilt wie under kvällens gång', () => {
@@ -265,7 +262,7 @@ test('Wortkästchen „Obwohl sie schon lange …“: länge vor har oder nach b
     'trots att hon har bott i Sverige länge pratar hon knappt svenska']) assert.equal(tiles(it, w).result, 'ok', w);
   const a = tiles(it, 'trots att hon har länge bott i Sverige pratar hon knappt svenska');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /„länge“ vor har \(länge har bott\) oder nach bott/);
+  assert.match(text(a.fb), /länge vor har \(länge har bott\) oder nach bott/);
 });
 
 test('Deutsches Perfekt ohne feste Zeitangabe: auch das schwedische Perfekt; mit Zeitangabe nur das Präteritum', () => {
@@ -290,9 +287,7 @@ test('Spanisch: „Tengo sueño“ für „Ich bin müde“, „¿Te molestaría
   // Queísmo: „darse cuenta que“ ohne de gilt nicht; die nächste Lösung ist die mit „estaba“, nicht mehr „me había equivocado de tren“
   const a = answer(tren, 'free', 'Me di cuenta demasiado tarde que estaba en el tren equivocado');
   assert.equal(a.result, 'bad'); assert.equal(a.best, 'Me di cuenta demasiado tarde de que estaba en el tren equivocado.');
-  // Der geprüfte Teil stimmt; statt „Der Unterschied liegt woanders“ nennt die Rückmeldung das fehlende Wort
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „Me di cuenta“\. Aber „de“ fehlt\./);
-  assert.doesNotMatch(text(a.fb), /liegt woanders/);
+  assert.deepEqual(cmpRows(a.fb), ['+ de: fehlt']);
 });
 
 // Screenshot vom 4.12. (24.128.1): „Es aparente que el proyecto no está bien planeado“. Falsch war nur „aparente“ (im Sinn von
@@ -303,7 +298,7 @@ test('ser/estar: „planeado“ und „Está claro que“ gelten, bei „Es apar
     assert.equal(answer(p, 'free', v).result, 'ok', v);
   const a = answer(p, 'free', 'Es aparente que el proyecto no está bien planeado.');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „está“\. Nur ein Wort ist anders: „aparente“ statt „evidente“\./);
+  assert.deepEqual([...a.fb.matchAll(/class="w-miss"[^>]*>([^<]+)</g)].map(m => m[1]), ['evidente']);
   assert.doesNotMatch(text(a.fb), /planificado/);
 });
 
@@ -319,7 +314,7 @@ test('Redewendung „aus dem Ruder laufen“: Fassungen beider Sprachen; fehlt �
     assert.equal(answer(sv, 'free', v).result, 'ok', v);
   const a = answer(es, 'free', 'Hacia medianoche la fiesta se nos fue de las manos y los vecinos llamaron a la policía');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /Der knifflige Teil stimmt: „manos“\. Aber „completamente“ fehlt\./);
+  assert.deepEqual(cmpRows(a.fb), ['+ completamente: fehlt (völlig, vollständig)']);
   assert.deepEqual(run(`mistake('Hacia medianoche la fiesta se nos fue de las manos', ['Hacia medianoche, la fiesta se nos fue completamente de las manos.', 'A eso de la medianoche, la fiesta se nos fue de las manos por completo.'], 'es')`), { kind:'missing', words:['completamente'] });
 });
 

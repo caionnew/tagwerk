@@ -138,6 +138,7 @@ sv förvänta (Gruppe 1): förväntar, förväntade, förväntat; förväntad, f
 sv förvärvsarbeta (Gruppe 1): förvärvsarbetar, förvärvsarbetade, förvärvsarbetat
 sv ge (unregelmäßig): ger, gav, gett/givit; given, givet, givna; ges, gavs
 sv genomföra (Gruppe 2): genomför, genomförde, genomfört; genomförd, genomfört, genomförda; genomförs, genomfördes
+sv gissa (Gruppe 1): gissar, gissade, gissat; gissad, gissat, gissade; gissas, gissades
 sv glömma (unregelmäßig): glömmer, glömde, glömt; glömd, glömt, glömda; glöms, glömdes
 sv gnälla (Gruppe 2): gnäller, gnällde, gnällt; gnälld, gnällt, gnällda; gnälls, gnälldes
 sv godkänna (unregelmäßig): godkänner, godkände, godkänt; godkänd, godkänt, godkända; godkänns, godkändes
@@ -212,6 +213,7 @@ sv krama (Gruppe 1): kramar, kramade, kramat; kramad, kramat, kramade; kramas, k
 sv kritisera (Gruppe 1): kritiserar, kritiserade, kritiserat; kritiserad, kritiserat, kritiserade; kritiseras, kritiserades
 sv krypa (unregelmäßig): kryper, kröp, krupit
 sv kunna (unregelmäßig): kan, kunde, kunnat
+sv kura (Gruppe 1): kurar, kurade, kurat
 sv källsortera (Gruppe 1): källsorterar, källsorterade, källsorterat; källsorterad, källsorterat, källsorterade; källsorteras, källsorterades
 sv kämpa (Gruppe 1): kämpar, kämpade, kämpat; kämpad, kämpat, kämpade; kämpas, kämpades
 sv känna (unregelmäßig): känner, kände, känt; känd, känt, kända; känns, kändes
@@ -257,6 +259,7 @@ sv misstro (Gruppe 3): misstror, misstrodde, misstrott; misstrodd, misstrott, mi
 sv misstänka (Gruppe 2): misstänker, misstänkte, misstänkt; misstänkt, misstänkt, misstänkta; misstänks, misstänktes
 sv motivera (Gruppe 1): motiverar, motiverade, motiverat; motiverad, motiverat, motiverade; motiveras, motiverades
 sv motverka (Gruppe 1): motverkar, motverkade, motverkat; motverkad, motverkat, motverkade; motverkas, motverkades
+sv mysa (Gruppe 2): myser, myste, myst
 sv märka (Gruppe 2): märker, märkte, märkt; märkt, märkt, märkta; märks, märktes
 sv mäta (Gruppe 2): mäter, mätte, mätt; mätt, mätt, mätta; mäts, mättes
 sv mörkna (Gruppe 1): mörknar, mörknade, mörknat; mörknad, mörknat, mörknade; mörknas, mörknades
@@ -438,6 +441,7 @@ sv utsätta (unregelmäßig): utsätter, utsatte, utsatt; utsatt, utsatt, utsatt
 sv uttrycka (Gruppe 2): uttrycker, uttryckte, uttryckt; uttryckt, uttryckt, uttryckta; uttrycks, uttrycktes
 sv utvandra (Gruppe 1): utvandrar, utvandrade, utvandrat; utvandrad, utvandrat, utvandrade; utvandras, utvandrades
 sv utveckla (Gruppe 1): utvecklar, utvecklade, utvecklat; utvecklad, utvecklat, utvecklade; utvecklas, utvecklades
+sv vabba (Gruppe 1): vabbar, vabbade, vabbat
 sv vakna (Gruppe 1): vaknar, vaknade, vaknat
 sv vandra (Gruppe 1): vandrar, vandrade, vandrat
 sv vara (unregelmäßig): är, var, varit
@@ -708,6 +712,7 @@ es despertarse: despierto despierta despertamos, desperté despertó despertaron
 es desterrar: destierro destierra desterramos, desterré desterró desterraron, destierre desterremos, desterraré, desterrara, desterrado, desterrando, destierra desterrad
 es destituir: destituyo destituye destituimos, destituí destituyó destituyeron, destituya destituyamos, destituiré, destituyera, destituido, destituyendo, destituye destituid
 es destruir: destruyo destruye destruimos, destruí destruyó destruyeron, destruya destruyamos, destruiré, destruyera, destruido, destruyendo, destruye destruid
+es desvelar: desvelo desvela desvelamos, desvelé desveló desvelaron, desvele desvelemos, desvelaré, desvelara, desvelado, desvelando, desvela desvelad
 es desviar: desvío desvía desviamos, desvié desvió desviaron, desvíe desviemos, desviaré, desviara, desviado, desviando, desvía desviad
 es detener: detengo detiene detenemos, detuve detuvo detuvieron, detenga detengamos, detendré, detuviera, detenido, deteniendo, detened
 es deteriorar: deterioro deteriora deterioramos, deterioré deterioró deterioraron, deteriore deterioremos, deterioraré, deteriorara, deteriorado, deteriorando, deteriora deteriorad
@@ -734,6 +739,7 @@ es embarazarse: embarazo embaraza embarazamos, embaracé embarazó embarazaron, 
 es emigrar: emigro emigra emigramos, emigré emigró emigraron, emigre emigremos, emigraré, emigrara, emigrado, emigrando, emigra emigrad
 es emitir: emito emite emitimos, emití emitió emitieron, emita emitamos, emitiré, emitiera, emitido, emitiendo, emite emitid
 es empacar: empaco empaca empacamos, empaqué empacó empacaron, empaque empaquemos, empacaré, empacara, empacado, empacando, empaca empacad
+es empalagar: empalago empalaga empalagamos, empalagué empalagó empalagaron, empalague empalaguemos, empalagaré, empalagara, empalagado, empalagando, empalaga empalagad
 es empatar: empato empata empatamos, empaté empató empataron, empate empatemos, empataré, empatara, empatado, empatando, empata empatad
 es empeorar: empeoro empeora empeoramos, empeoré empeoró empeoraron, empeore empeoremos, empeoraré, empeorara, empeorado, empeorando, empeora empeorad
 es empezar: empiezo empieza empezamos, empecé empezó empezaron, empiece empecemos, empezaré, empezara, empezado, empezando, empieza empezad
@@ -741,6 +747,7 @@ es emplear: empleo emplea empleamos, empleé empleó emplearon, emplee empleemos
 es emprender: emprendo emprende emprendemos, emprendí emprendió emprendieron, emprenda emprendamos, emprenderé, emprendiera, emprendido, emprendiendo, emprende emprended
 es encarcelar: encarcelo encarcela encarcelamos, encarcelé encarceló encarcelaron, encarcele encarcelemos, encarcelaré, encarcelara, encarcelado, encarcelando, encarcela encarcelad
 es encargar: encargo encarga encargamos, encargué encargó encargaron, encargue encarguemos, encargaré, encargara, encargado, encargando, encarga encargad
+es encariñarse: encariño encariña encariñamos, encariñé encariñó encariñaron, encariñe encariñemos, encariñaré, encariñara, encariñado, encariñando, encariña encariñad
 es encender: enciendo enciende encendemos, encendí encendió encendieron, encienda encendamos, encenderé, encendiera, encendido, encendiendo, enciende encended
 es encontrar: encuentro encuentra encontramos, encontré encontró encontraron, encuentre encontremos, encontraré, encontrara, encontrado, encontrando, encuentra encontrad
 es enfermar: enfermo enferma enfermamos, enfermé enfermó enfermaron, enferme enfermemos, enfermaré, enfermara, enfermado, enfermando, enferma enfermad
@@ -883,6 +890,7 @@ es medir: mido mide medimos, medí midió midieron, mida midamos, mediré, midie
 es mencionar: menciono menciona mencionamos, mencioné mencionó mencionaron, mencione mencionemos, mencionaré, mencionara, mencionado, mencionando, menciona mencionad
 es mentir: miento miente mentimos, mentí mintió mintieron, mienta mintamos, mentiré, mintiera, mentido, mintiendo, miente mentid
 es merecer: merezco merece merecemos, merecí mereció merecieron, merezca merezcamos, mereceré, mereciera, merecido, mereciendo, merece mereced
+es merendar: meriendo merienda merendamos, merendé merendó merendaron, meriende merendemos, merendaré, merendara, merendado, merendando, merienda merendad
 es meter: meto mete metemos, metí metió metieron, meta metamos, meteré, metiera, metido, metiendo, mete meted
 es mirar: miro mira miramos, miré miró miraron, mire miremos, miraré, mirara, mirado, mirando, mira mirad
 es molestar: molesto molesta molestamos, molesté molestó molestaron, moleste molestemos, molestaré, molestara, molestado, molestando, molesta molestad
@@ -1087,6 +1095,7 @@ es traer: traigo trae traemos, traje trajo trajeron, traiga traigamos, traeré, 
 es transformar: transformo transforma transformamos, transformé transformó transformaron, transforme transformemos, transformaré, transformara, transformado, transformando, transforma transformad
 es transmitir: transmito transmite transmitimos, transmití transmitió transmitieron, transmita transmitamos, transmitiré, transmitiera, transmitido, transmitiendo, transmite transmitid
 es trasladar: traslado traslada trasladamos, trasladé trasladó trasladaron, traslade traslademos, trasladaré, trasladara, trasladado, trasladando, traslada trasladad
+es trasnochar: trasnocho trasnocha trasnochamos, trasnoché trasnochó trasnocharon, trasnoche trasnochemos, trasnocharé, trasnochara, trasnochado, trasnochando, trasnocha trasnochad
 es tratar: trato trata tratamos, traté trató trataron, trate tratemos, trataré, tratara, tratado, tratando, trata tratad
 es triunfar: triunfo triunfa triunfamos, triunfé triunfó triunfaron, triunfe triunfemos, triunfaré, triunfara, triunfado, triunfando, triunfa triunfad
 es tutear: tuteo tutea tuteamos, tuteé tuteó tutearon, tutee tuteemos, tutearé, tuteara, tuteado, tuteando, tutea tutead

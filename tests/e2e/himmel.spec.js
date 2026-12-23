@@ -66,6 +66,27 @@ test('Spanisch: Sonne als Halbtonraster auf der Tageskarte, Text bleibt frei', a
   expect(r.under).toBe(0);
 });
 
+test('Spanisch: Der Mond zieht wie die Sonne über die Karte, ohne Mond stehen dort Sterne', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:'reduce', colorScheme:'dark' });
+  await page.clock.setFixedTime(at('2026-12-23T21:00:00+01:00'));
+  await seed(page, richDB('es', new Date(at('2026-12-23T21:00:00+01:00'))));
+  await page.goto(APP);
+  // Anteil der gezeichneten Punkte und ihr Schwerpunkt (0 links, 1 rechts)
+  const read = () => page.evaluate(() => {
+    const cv = document.querySelector('.today.hero .sky-art'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0, x = 0;
+    for (let i = 3, k = 0; i < d.length; i += 4, k++) if (d[i]) { n += d[i]; x += d[i] * (k % cv.width); }
+    return { n:n / (d.length / 4) / 255, x:x / n / cv.width };
+  });
+  const eve = await read();
+  await page.clock.setFixedTime(at('2026-12-24T05:00:00+01:00')); await wake(page);
+  const late = await read();
+  expect(eve.x).toBeLessThan(0.35); expect(late.x).toBeGreaterThan(0.6);
+  // Eine Woche später ist er um 21 Uhr nicht aufgegangen: Milchstraße und Sterne, viel weniger Fläche, aber nicht leer
+  await page.clock.setFixedTime(at('2026-12-30T21:00:00+01:00')); await wake(page);
+  const none = await read();
+  expect(none.n).toBeGreaterThan(0.001); expect(none.n).toBeLessThan(eve.n / 2);
+});
+
 test('Glut: aus vor dem Tagwerk, nach dem Tagwerk voll, mit Funken', async ({ page }) => {
   // Feste Uhr an einem Tag ohne Fest (am vierten Advent hätte Schwedisch Kerzen und damit Glut)
   const t = at('2026-12-17T12:00:00+01:00'), db = richDB('es', new Date(t)), d = new Date(t), ds = dayStr(0, d);
@@ -127,6 +148,8 @@ async function contrastBad(page){
 // spätem Sonnenuntergang, heller Nacht. Dazu die Karte mit Glut (Tagwerk geschafft) und mit Valborgsfeuer.
 const MOMENTS = ['2026-12-19T08:30:00+01:00', '2026-12-19T12:00:00+01:00', '2026-12-19T15:30:00+01:00', '2026-12-19T21:00:00+01:00',
   '2027-07-15T05:00:00+02:00', '2027-07-15T15:00:00+02:00', '2027-07-15T21:45:00+02:00', '2027-07-15T23:30:00+02:00'];
+// Vollmond über Madrid (seit 26.12.7 groß hinter der Schrift): tief und orange, links über den Zahlen, hoch in der Mitte; Milchstraße
+const MOONS = ['2026-12-23T18:30:00+01:00', '2026-12-23T21:00:00+01:00', '2026-12-24T02:00:00+01:00', '2027-02-08T21:30:00+01:00'];
 for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dunkel' : 'hell'}: Kopf, Tageskarte, Üben und Fortschritt zu jeder Tageszeit lesbar, auch mit Glut und Feuer`, async ({ browser }) => {
   const ctx = await browser.newContext({ viewport:{ width:390, height:844 }, deviceScaleFactor:1, colorScheme:scheme, reducedMotion:'reduce' });
   const bad = [];
@@ -135,7 +158,7 @@ for (const scheme of ['dark', 'light']) test(`Himmel, ${scheme === 'dark' ? 'dun
     await page.clock.setFixedTime(at(MOMENTS[0]));
     await seed(page, richDB(lang, new Date(at(MOMENTS[0]))));
     await page.goto(APP);
-    for (const m of MOMENTS) {
+    for (const m of MOMENTS.concat(lang === 'es' ? MOONS : [])) {
       await page.clock.setFixedTime(at(m));
       await wake(page);
       (await contrastBad(page)).forEach(b => bad.push(`${lang} ${m}: ${b}`));

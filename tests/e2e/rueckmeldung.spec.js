@@ -157,6 +157,20 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
     await page.waitForTimeout(100);
     expect(await top('#answer')).toBe(a2);
   }
+  // Seit 26.12.7: Die Tastatur geht in Schritten zu und auf (Zwischenstände zählen nicht als ihre Höhe) und ist einmal etwas höher
+  // oder niedriger (Vorschlagsleiste): Der Satz rückt beim Öffnen nicht mehr nach
+  await page.fill('#answer', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.');
+  await page.click('[data-a=check]');
+  for (const h of [600, 700, 860]) await page.setViewportSize({ width:412, height:h });
+  await page.waitForTimeout(400);
+  // Auch die erste Aufgabe nach dem Neustart der App liegt gleich richtig
+  await page.reload(); await page.click('.today [data-a=daily]');
+  if (await page.locator('[data-a=next]').count()) await page.click('[data-a=next]');
+  const a3 = await top('#answer');
+  for (const h of [700, 590, 560]) { await page.setViewportSize({ width:412, height:h }); expect(await top('#answer')).toBe(a3); }
+  await page.waitForTimeout(400);
+  expect(await top('#answer')).toBe(a3);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
   // Bleibt die Tastatur zu, steht nach kurzer Zeit alles in voller Höhe
   await page.fill('#answer', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.');
   await page.click('[data-a=check]'); await page.setViewportSize(FULL);

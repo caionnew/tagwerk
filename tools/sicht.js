@@ -132,6 +132,11 @@ const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kron
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
+// Eine bestimmte Aufgabe „Umbauen“: so lange ziehen, bis Satz und Anfang passen
+const transDB = (lang, make, src, start) => () => {
+  const db = richDB(lang), data = APPV(`(() => { for (let k = 0; k < 50000; k++) { const d = ${make}(); if (d.src === ${JSON.stringify(src)} && d.start === ${JSON.stringify(start)}) return d; } })()`);
+  db.run = { date:TODAY, lang, queue:[{ type:'gen', gen:`trans_${lang}`, data }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db;
+};
 // Leiter, Ruhen und Vorschlag zum Niveau (24.135.0): Themen und B2-Sätze aus der Satzbank wie in der App
 const APPV = (() => { let a = null; return code => { a = a || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(a.run(code))); }; })();
 const leechSt = ids => Object.fromEntries(ids.map((id, k) => [id, { s:2, d:7, ivl:3, last:'2026-11-15', due:TODAY, ok:2, bad:3 + k, lapses:2 + k, reps:2, alts:[] }]));
@@ -218,6 +223,9 @@ const SCENES = [
     for (let k = 0; k < 20 && !(await p.$('.genus-o.long')); k++) { await p.click('.genus-o >> nth=0'); await p.click('[data-a=next]'); }
     await p.click('.genus-o >> nth=1');
   }]],
+  // 26.12.7: „har hittat ingen“ und „No dímelo“, je mit Rückmeldung und Regel (die Aufgabe aus dem Generator der App)
+  ['umbauen-ingen', transDB('sv', 'svIngen', 'Vi hittade ingen ledig parkeringsplats.', 'Vi har '), [click('[data-a=daily]'), answer('Vi har hittat ingen ledig parkeringsplats.')]],
+  ['umbauen-imperativ', transDB('es', 'esOrder', 'Dímelo.', 'No '), [click('[data-a=daily]'), answer('No dímelo.')]],
   ['umbauen-hoy-norm', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=trans_es]'), async p => {
     for (let k = 0; k < 40 && !(await p.$('.hintw.norm')); k++) { await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); }
     // Die Form der anderen Norm: „Ayer“ durch „Hoy“ ersetzt, das Verb abgeschrieben
@@ -254,6 +262,11 @@ const SCENES = [
   ['himmel-stockholm-mittag', rich, [], '2026-12-19T10:45:00'],
   ['himmel-madrid-mittag', () => richDB('es'), [], '2026-12-19T13:00:00'],
   ['himmel-madrid-nacht-glut', () => skyDoneDB('es'), [], '2026-12-19T21:00:00'],
+  // Seit 26.12.7: Vollmond an seinem Platz, Mondsichel, mondlose Nacht mit Milchstraße (Orion links), Augustnacht
+  ['himmel-madrid-vollmond', () => richDB('es'), [], '2026-12-23T20:00:00'],
+  ['himmel-madrid-sichel', () => skyDoneDB('es'), [], '2027-01-12T18:30:00'],
+  ['himmel-madrid-milchstrasse', () => skyDoneDB('es'), [], '2026-12-29T20:00:00'],
+  ['himmel-madrid-august', () => skyDoneDB('es'), [], '2027-08-03T21:30:00'],
   ['himmel-see-sommer', rich, [], '2027-07-15T11:00:00'],
   ['himmel-lucia', rich, [], '2026-12-13T16:00:00'],
   ['himmel-valborg', rich, [], '2027-04-30T19:30:00'],

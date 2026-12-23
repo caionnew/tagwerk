@@ -457,10 +457,77 @@ function svAgree(){
   const from = pick(ns);
   return svAgreeTask(i, from, pick(ns.filter(w => w !== from)));
 }
+// Verneinung (seit 26.12.7): ingen, inget, inga geht als Objekt nur bei einem einfachen Verb im Hauptsatz (Vi hittade inget hotell).
+// Steht ein zweites Verb davor (har hittat, kan hitta) oder ist es ein Nebensatz, heißt es inte … någon. Als Subjekt bleibt ingen
+// überall. Dieselben Satzanfänge verlangen also Verschiedenes, und rückwärts (I går …) wird aus inte någon wieder ingen; dort gilt
+// „inte någon“ auch. bare: auch ganz ohne någon üblich (inte fått svar), art: auch mit en oder ett.
+// [Präteritum, Supinum, Infinitiv, Genus, Rest, Subjekt, Hilfsverb für den Infinitiv oder '', art, bare]
+const SV_NO = [['hittade', 'hittat', 'hitta', 'en', 'ledig parkeringsplats', 'vi', 'kan', 1, 0], ['hittade', 'hittat', 'hitta', 'ett', 'bra hotell', 'vi', 'kan', 1, 0],
+  ['såg', 'sett', 'se', 'en', 'skillnad', 'jag', 'kan', 0, 0], ['fick', 'fått', 'få', 'en', 'hjälp', 'vi', 'kan', 0, 1], ['fick', 'fått', 'få', 'ett', 'svar', 'jag', '', 0, 1],
+  ['köpte', 'köpt', 'köpa', 'pl', 'biljetter', 'vi', 'ska', 0, 1], ['hörde', 'hört', 'höra', 'ett', 'konstigt', 'jag', 'kan', 0, 0], ['gjorde', 'gjort', 'göra', 'pl', 'ändringar', 'vi', 'ska', 0, 1],
+  ['ställde', 'ställt', 'ställa', 'pl', 'frågor', 'jag', 'ska', 0, 1], ['såg', 'sett', 'se', 'pl', 'älgar', 'vi', '', 0, 0], ['läste', 'läst', 'läsa', 'pl', 'tidningar', 'jag', 'brukar', 0, 1],
+  ['tog', 'tagit', 'ta', 'pl', 'bilder', 'jag', 'ska', 0, 1], ['beställde', 'beställt', 'beställa', 'en', 'efterrätt', 'vi', 'ska', 0, 1]];
+// Präsens: [Subjekt, Verb, Genus, Rest, bare, Satzanfang]
+const SV_NO_NOW = [['jag', 'har', 'en', 'aning', 0, 'Tyvärr'], ['jag', 'har', 'pl', 'syskon', 1, 'Tyvärr'], ['jag', 'har', 'en', 'bil', 1, 'Tyvärr'], ['jag', 'har', 'ett', 'körkort', 1, 'Tyvärr'],
+  ['jag', 'känner', 'en', 'här', 0, 'Tyvärr'], ['det', 'finns', 'en', 'hiss i huset', 1, 'Tyvärr'], ['det', 'finns', 'pl', 'biljetter kvar', 1, 'Tyvärr'], ['jag', 'har', 'pl', 'planer för helgen', 1, 'Än så länge'],
+  ['jag', 'äter', 'ett', 'kött', 1, 'Numera']];
+// Begründung: [Satz, Anfang, Subjekt, Verb, Genus, Rest, bare]
+const SV_NO_WHY = [['Vi hade ingen mat hemma.', 'Vi åt ute eftersom', 'vi', 'hade', 'en', 'mat hemma', 1], ['Det fanns inga platser kvar.', 'Vi fick stå eftersom', 'det', 'fanns', 'pl', 'platser kvar', 1],
+  ['Jag hade inget paraply.', 'Jag blev blöt eftersom', 'jag', 'hade', 'ett', 'paraply', 1], ['Det gick inga bussar.', 'Han kom för sent eftersom', 'det', 'gick', 'pl', 'bussar', 1],
+  ['Vi fick ingen hjälp.', 'Det tog lång tid eftersom', 'vi', 'fick', 'en', 'hjälp', 1], ['Jag hittade inga skor i min storlek.', 'Jag gick hem igen eftersom', 'jag', 'hittade', 'pl', 'skor i min storlek', 0]];
+// ingen als Subjekt: bleibt im Nebensatz. [Satz ohne Punkt, Anfang für die Begründung oder '']
+const SV_NO_SUBJ = [['ingen har ringt', ''], ['ingen vet svaret', 'Vi får gissa eftersom'], ['inga butiker är öppna', 'Vi får vänta eftersom'], ['ingen i familjen dricker kaffe', ''],
+  ['ingen öppnade', 'Vi gick hem igen eftersom'], ['ingen förstod frågan', 'Hon frågade igen eftersom'], ['inget är klart än', '']];
+const SV_NEG = { en:['ingen', 'någon'], ett:['inget', 'något'], pl:['inga', 'några'] };
+// Was nach „inte“ und dem Verb v stehen darf: någon hjälp, auch en hjälp (art) oder hjälp (bare); mit v davor als Wortfolge für parts
+function svSome(g, rest, art, bare){
+  return [`${SV_NEG[g][1]} ${rest}`].concat(rest === 'konstigt' ? ['någonting konstigt'] : [], art && g !== 'pl' ? [`${g} ${rest}`] : [], bare ? [rest] : []);
+}
+// Zwei Anpassungen: inte an seiner Stelle und danach kein „ingen“ (jede Form von någon zählt, damit ein falsches Genus nicht auch die
+// Verneinung falsch macht), dann någon, något oder några
+const svNoParts = (t, before, v, g, some) => [tPart('Verneinung', t, ['någon', 'något', 'några', 'någonting'].concat(some).map(x => `${before} ${v} ${x}`)),
+  tPart(`„${SV_NEG[g][1]}“`, g === 'pl' ? '' : 'genus', some.map(x => `${v} ${x}`))];
+function svIngen(){
+  const r = Math.random() * 100;
+  if (r < 37 || r >= 90) {
+    const [past, sup, inf, g, rest, s, aux, art, bare] = pick(SV_NO.filter(x => r < 25 || r >= 90 || x[6])), [no, some1] = SV_NEG[g], some = svSome(g, rest, art, bare);
+    if (r >= 90) {
+      const lead = ['beställde', 'hörde'].includes(past) ? 'I går' : pick(['I går', 'Förra veckan']), leads = [lead].concat(lead === 'I går' ? ['Igår'] : []), objs = [`${no} ${rest}`].concat(rest === 'konstigt' ? ['ingenting konstigt'] : [], some.map(x => `inte ${x}`));
+      return transData(`${capFirst(s)} har inte ${sup} ${some[0]}.`, lead + ' ', leads.flatMap(l => objs.map(o => `${l} ${past} ${s} ${o}.`)),
+        `Ein einfaches Verb: ${no} geht wieder, inte ${some1} auch. Dazu Präteritum und Inversion, weil „${lead}“ vorn steht: ${past} ${s}.`, 'tempus', '',
+        [tPart('Zeitform', 'tempus', past), tPart('Wortstellung', 'inversion', `${past} ${s}`), tPart('Verneinung', '', objs)]);
+    }
+    const verb = r < 25 ? sup : inf, hv = r < 25 ? 'har' : aux, lead = `${capFirst(s)} ${hv}`;
+    return transData(`${capFirst(s)} ${past} ${no} ${rest}.`, lead + ' ', some.map(x => `${lead} inte ${verb} ${x}.`),
+      `${no} geht nur bei einem einfachen Verb. Mit ${hv} steht ${verb} dazwischen: inte ${verb} ${some1}.`, 'inversion', r < 25 ? 'Dieselbe Aussage im Perfekt.' : '',
+      svNoParts('inversion', `${hv} inte`, verb, g, some));
+  }
+  if (r < 57) {
+    // Wiedergegeben: nur Sätze mit jag oder det (aus „vi“ könnte „de“ oder „vi“ werden)
+    const [s, v, g, rest, art, bare] = pick(SV_NO_NOW.map(x => [x[0], x[1], x[2], x[3], 0, x[4]]).concat(SV_NO.filter(x => x[5] === 'jag').map(x => [x[5], x[0], x[3], x[4], x[7], x[8]])));
+    const [name, pron] = pick(SV_WHO), subj = s === 'jag' ? pron : s, some = svSome(g, rest, art, bare), lead = `${name} säger att`, [no, some1] = SV_NEG[g];
+    return transData(`${name}: ”${capFirst(s)} ${v} ${no} ${rest}.”`, lead + ' ', some.map(x => `${lead} ${subj} inte ${v} ${x}.`),
+      `Im Nebensatz steht die Verneinung vor dem Verb, das Objekt dahinter. Darum nicht ${no}, sondern inte ${v} ${some1}.${s === 'jag' ? ` Aus „jag“ wird „${pron}“.` : ''}`, 'bisats', '',
+      (s === 'jag' ? [tPart('Pronomen', '', `att ${subj}`)] : []).concat(svNoParts('bisats', 'inte', v, g, some)));
+  }
+  if (r < 68) {
+    const [src, lead, s, v, g, rest, bare] = pick(SV_NO_WHY), some = svSome(g, rest, 0, bare), [no, some1] = SV_NEG[g];
+    return transData(src, lead + ' ', some.map(x => `${lead} ${s} inte ${v} ${x}.`), `„eftersom“ leitet einen Nebensatz ein: Verneinung vor dem Verb, Objekt dahinter. Darum nicht ${no}, sondern inte ${v} ${some1}.`, 'bisats', '',
+      svNoParts('bisats', 'inte', v, g, some));
+  }
+  if (r < 79) {
+    const [s, v, g, rest, bare, lead] = pick(SV_NO_NOW), [no, some1] = SV_NEG[g], objs = [`${no} ${rest}`].concat(svSome(g, rest, 0, bare).map(x => `inte ${x}`));
+    return transData(`${capFirst(s)} ${v} ${no} ${rest}.`, lead + ' ', objs.map(o => `${lead} ${v} ${s} ${o}.`), `Ein einfaches Verb im Hauptsatz: ${no} bleibt (inte ${some1} geht auch). Nur das Verb rückt vor das Subjekt: ${v} ${s}.`, 'inversion', '',
+      [tPart('Wortstellung', 'inversion', `${v} ${s}`), tPart('Verneinung', '', objs)]);
+  }
+  const [txt, why] = pick(SV_NO_SUBJ), [name] = pick(SV_WHO), lead = why && Math.random() < 0.6 ? why : `${name} säger att`, no = txt.split(' ')[0];
+  return transData(lead === why ? `${capFirst(txt)}.` : `${name}: ”${capFirst(txt)}.”`, lead + ' ', [`${lead} ${txt}.`], `${no} gehört hier zum Subjekt und bleibt auch im Nebensatz. Nur als Objekt wird es dort zu inte … ${SV_NEG[no === 'ingen' ? 'en' : no === 'inget' ? 'ett' : 'pl'][1]}.`,
+    'bisats', '', [tPart('Verneinung', 'bisats', txt.split(' ').slice(0, 2).join(' '))]);
+}
 const svIdag = x => (/\bidag\b/.test(x) ? [x, x.replace('idag', 'i dag')] : [x]);
 // Anteile: Satzanfänge (Nebensatz, Begründung, vorangestellt, Zeitangabe) zusammen gut ein Drittel, die übrigen je etwa ein Sechstel;
 // nur die Wortstellung ändert sich in gut einem Viertel der Aufgaben (Test: unter 30 %)
-const TRANS_SV = [[svBisats, 6], [svCause, 8], [svFront, 6], [svWhen, 13], [svTold, 17], [svAsked, 15], [svIt, 16], [svAgree, 15]];
+const TRANS_SV = [[svBisats, 6], [svCause, 8], [svFront, 6], [svWhen, 13], [svTold, 17], [svAsked, 15], [svIt, 16], [svAgree, 15], [svIngen, 15]];
 const transPick = list => { let r = Math.random() * list.reduce((a, x) => a + x[1], 0); for (const [f, w] of list) { r -= w; if (r <= 0) return f(); } return list[0][0](); };
 const genTransSv = () => transPick(TRANS_SV);
 // Umbauen mit einer Anpassung aus dem Thema t (Schwerpunkt der Woche), sonst null
@@ -671,7 +738,34 @@ function esIf(){
   return transData(src, 'Si ', pron(ss.map(s => sent(s, cm))), `Unwirklich: si mit Imperfecto de subjuntivo (${ss[0]}), im Hauptsatz Konditional (${cm}).`,
     'condicional', ES_IF_AIM.now, [tPart('si-Satz', 'condicional', ss), tPart('Hauptsatz', 'condicional', cm)]);
 }
-const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16], [esIf, 14]];
+// Imperativ mit Pronomen (seit 26.12.7): bejaht hängen sie am Verb (dímelo), verneint stehen sie davor, und statt des Imperativs steht
+// der Subjuntivo (no me lo digas). Mit usted auch bejaht die Form des Subjuntivo (dígamelo), aus te wird se. Alle Richtungen gemischt.
+// [Infinitiv, Pronomen (tú), Pronomen (usted), tú mit Pronomen, usted mit Pronomen, Rest]
+const ES_ORDER = [['decir', 'me lo', 'me lo', 'dímelo', 'dígamelo', ''], ['decir', 'se lo', 'se lo', 'díselo', 'dígaselo', 'a Marta'], ['dar', 'me lo', 'me lo', 'dámelo', 'démelo', ''],
+  ['poner', 'te lo', 'se lo', 'póntelo', 'póngaselo', ''], ['poner', 'lo', 'lo', 'ponlo', 'póngalo', 'en la mesa'], ['hacer', 'lo', 'lo', 'hazlo', 'hágalo', 'ahora'],
+  ['traer', 'me la', 'me la', 'tráemela', 'tráigamela', 'mañana'], ['llevar', 'te lo', 'se lo', 'llévatelo', 'lléveselo', ''], ['quedar', 'te', 'se', 'quédate', 'quédese', 'aquí'],
+  ['ir', 'te', 'se', 'vete', 'váyase', ''], ['sentar', 'te', 'se', 'siéntate', 'siéntese', 'ahí'], ['levantar', 'te', 'se', 'levántate', 'levántese', ''],
+  ['esperar', 'me', 'me', 'espérame', 'espéreme', 'en la puerta'], ['llamar', 'me', 'me', 'llámame', 'llámeme', 'esta noche'], ['contar', 'me lo', 'me lo', 'cuéntamelo', 'cuéntemelo', ''],
+  ['enviar', 'se lo', 'se lo', 'envíaselo', 'envíeselo', 'al jefe'], ['comer', 'te lo', 'se lo', 'cómetelo', 'cómaselo', ''], ['tirar', 'lo', 'lo', 'tíralo', 'tírelo', 'a la basura'],
+  ['abrir', 'la', 'la', 'ábrela', 'ábrala', ''], ['cerrar', 'la', 'la', 'ciérrala', 'ciérrela', 'con llave'], ['enseñar', 'me las', 'me las', 'enséñamelas', 'enséñemelas', ''],
+  ['comprar', 'lo', 'lo', 'cómpralo', 'cómprelo', 'en el mercado'], ['despertar', 'me', 'me', 'despiértame', 'despiérteme', 'a las siete'], ['explicar', 'se lo', 'se lo', 'explícaselo', 'explíqueselo', 'a los niños'],
+  ['prestar', 'le', 'le', 'préstale', 'préstele', 'el coche a Luis'], ['olvidar', 'lo', 'lo', 'olvídalo', 'olvídelo', '']];
+function esOrder(){
+  const [inf, cl, clU, pos, posU, rest0] = pick(ES_ORDER), r = Math.random(), f = conjugate(inf, 'subj', 1), fU = conjugate(inf, 'subj', 2), rest = restOf(rest0), one = !cl.includes(' ');
+  const pron = one ? 'das Pronomen steht' : 'die Pronomen stehen', hang = one ? 'hängt das Pronomen' : 'hängen die Pronomen';
+  if (r < 0.34) return transData(`${capFirst(pos)}${rest}.`, 'No ', [`No ${cl} ${f}${rest}.`], `Verneint: Subjuntivo statt Imperativ (${f}), und ${pron} davor: no ${cl} ${f}.`, 'pronombres', '',
+    [tPart('Stellung', 'pronombres', `no ${cl}`), tPart('Form', 'subjuntivo', f)]);
+  if (r < 0.58) return transData(`No ${cl} ${f}${rest}.`, 'Al contrario: ', [`Al contrario: ${pos}${rest}.`], `Bejaht ${hang} am Imperativ: ${pos}.${/[áéíóú]/.test(pos) ? ' Der Akzent hält die Betonung an ihrer Stelle.' : ''}`, 'pronombres', '',
+    [tPart('Imperativ mit Pronomen', 'pronombres', pos)]);
+  const se = cl !== clU ? ' Aus „te“ wird „se“.' : '';
+  if (r < 0.72) return transData(`${capFirst(pos)}${rest}.`, 'Señora, ', [`Señora, ${posU}${rest}.`], `Mit usted nimmt der Imperativ die Form des Subjuntivo (${fU}), und bejaht ${hang} daran: ${posU}.${se}`, 'pronombres', 'Höflich, mit usted.',
+    [tPart('Imperativ mit Pronomen', 'pronombres', posU)]);
+  if (r < 0.84) return transData(`No ${cl} ${f}${rest}.`, 'Señora, ', [`Señora, no ${clU} ${fU}${rest}.`], `Mit usted: ${fU}. Verneint ${pron.replace(/(das|die) Pronomen (steht|stehen)/, '$2 $1 Pronomen')} davor: no ${clU} ${fU}.${se}`, 'pronombres', 'Höflich, mit usted.',
+    [tPart('Stellung', 'pronombres', `no ${clU}`), tPart('Form', 'subjuntivo', fU)]);
+  return transData(`${capFirst(pos)}${rest}.`, 'Quiero que ', withPron([`Quiero que ${cl} ${f}${rest}.`], 'Quiero que', 1), `Nach „quiero que“ steht der Subjuntivo (${f}), und ${pron} vor dem Verb: ${cl} ${f}.`, 'pronombres', '',
+    [tPart('Stellung', 'pronombres', [`que ${cl}`, `tú ${cl}`]), tPart('Modus', 'subjuntivo', f)]);
+}
+const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16], [esIf, 14], [esOrder, 15]];
 const genTransEs = () => transPick(TRANS_ES);
 
 /* ---------- 3) Uhrzeiten & Zahlen ---------- */

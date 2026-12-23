@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.7
+**Mond und Sternenhimmel wie die Sonne, zwei neue Übungen beim Umbauen, 26 Karten „Ohne deutsches Wort“, der Satz rückt beim Öffnen der Tastatur nicht mehr nach.** Deine Punkte vom 23.12.
+- **Mond:** Er klemmte klein zwischen den Zahlen und dem Rand der Karte. Jetzt zieht er groß und hinter der Schrift über die Karte wie tagsüber die Sonne, Osten links, Westen rechts, an seinem echten Platz über Madrid, in echter Phase und Neigung (die Sichel liegt dort am Abend fast auf dem Rücken). Tief am Horizont ist er orange. Hinter der Schrift wird er schwächer, statt Löcher zu bekommen.
+- **Nächte ohne Mond:** Gut die Hälfte aller Abende ist er nicht aufgegangen. Dann stehen dort Milchstraße und die 78 hellsten Sterne, wie sie gerade über Madrid stehen: im Winter Orion, im Sommer das Zentrum der Milchstraße im Süden.
+- **Dämmerung:** Zwischen Sonnenuntergang und Nacht war die Karte leer. Jetzt kommt der Mond schon, während die Sonne noch nachglüht.
+- **Satz und Tastatur:** Die neue Aufgabe legte sich gleich so hin wie mit Tastatur, rechnete den Abstand beim Öffnen aber noch einmal. Jetzt bleibt er, wie er zuerst war. Die App merkt sich die Höhe der Tastatur auf dem Gerät, darum stimmt es auch bei der ersten Aufgabe nach dem Öffnen (ab dem zweiten Mal).
+- **Umbauen, Schwedisch: ingen oder inte … någon.** „Vi hittade ingen ledig parkeringsplats.“ wird mit „Vi har …“ zu „Vi har inte hittat någon ledig parkeringsplats.“, ebenso im Nebensatz. Als Subjekt bleibt ingen (Lisa säger att ingen har ringt), und rückwärts wird aus inte någon wieder ingen. 155 verschiedene Aufgaben.
+- **Umbauen, Spanisch: Imperativ mit Pronomen.** Dímelo → No me lo digas, zurück, mit usted (Señora, dígamelo) und nach „quiero que“. 26 Verben, 130 verschiedene Aufgaben.
+- **Regeln:** Beides steht jetzt auch in den Regeln (Inversion, Nebensatz, Subjuntivo). Fehlt beim Umbauen eine Anpassung, führt „Regel“ zu ihrem Thema: „något hjälp“ zum Genus, „inte fått ingen“ zur Verneinung.
+- **Land & Leute, neue Gruppe „Ohne deutsches Wort“:** 13 Karten je Sprache, etwa gökotta, mångata, solkatt, hinna, dygn und madrugar, friolero, consuegros, me da pereza, estar de rodríguez. Sie kommen auf „Heute“ dran, der Beispielsatz geht mit „Ins Tagwerk“ zum Üben.
+- **Karten auf „Heute“:** Bei Listen mit gerader Länge erschien die Hälfte der Karten nie (spanische falsche Freunde, Land & Leute, sobald es alte Sätze zum Erinnern gab). Jetzt kommt jede dran, bevor sich eine wiederholt.
+
 ## 26.12.6
 **Rückmeldung bei Fehlern neu, Regel nach jeder Antwort, Rundenende aufgeräumt, kein Flackern mehr.** Deine Screenshots und Punkte vom 23.12.
 - **Rückmeldung:** Kein Satz beschreibt mehr, was gestrichen und markiert schon dasteht („Der knifflige Teil stimmt …“, „Nur eine Stelle ist anders …“, „Der Unterschied liegt woanders“ sind weg). Stattdessen je Stelle dein Wort und das richtige, daneben was sie heißen oder welche Form sie sind: „täcka – bedecken, zudecken / duka – decken (den Tisch)“, „stängde – Präteritum / har stängt – Perfekt“. Das kommt aus Wörterbuch und Verbformen und gilt darum für jede Fehlerart. Eine Erklärung folgt nur, wenn sie genau diese Stelle trifft.

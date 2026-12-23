@@ -265,13 +265,15 @@ function fixInfo(lang, ex, c){
   const want = ex.type === 'cloze' ? clozeFix(ex, c) || clozeOf(ex).gap : c.best || (d && d.answers && d.answers[0]) || '';
   const norm0 = !!(c.why && c.why.kind === 'norm');
   const spots = typed && !c.gaveUp && !norm0 && c.input && (bad || (c.why && c.why.kind === 'vocab')) ? diffSpots(lang, c.input, want) : [];
-  const own = d ? (d.trap && trapMeta(lang, d.trap) ? d.trap : (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id || '') : item && !['eigene', 'lesen'].includes(item.trap) ? item.trap : '';
+  // Umbauen: Fehlt eine geprüfte Anpassung, liegt der Fehler dort, und ihr Thema geht dem der Aufgabe vor (seit 26.12.7)
+  const part = c.partTrap && trapMeta(lang, c.partTrap) ? c.partTrap : '';
+  const own = part || (d ? (d.trap && trapMeta(lang, d.trap) ? d.trap : (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id || '') : item && !['eigene', 'lesen'].includes(item.trap) ? item.trap : '');
   const found = bad ? spots.length <= 3 && spots.map(s => spotTopic(lang, s, want)).find(Boolean) : '';
   const named = c.refl && !c.kollok ? c.refl : '';
   const byName = !named ? '' : lang === 'sv' ? (/^„[^“]+“ ist ein (en|ett)-Wort: (en|ett) /.test(named) ? 'genus' : 'species') : c.cond ? 'condicional' : /fehlt: /.test(named) ? 'reflexivo' : '';
   // Lag der Fehler im geprüften Teil? Sonst gehört die Erklärung des Satzes nicht dazu, außer sie nennt dein Wort (täcka heißt zudecken)
   // Steht darunter die geübte Form (aimFor), gehört die Erklärung dazu: Sie sagt, was sie heißt
-  const outside = !c.aim && !!(!!c.keyOk || !!c.posOk || (c.kind === 'vocab' && !c.vocabTopic) || c.kind === 'spell');
+  const outside = !c.aim && !part && !!(!!c.keyOk || !!c.posOk || (c.kind === 'vocab' && !c.vocabTopic) || c.kind === 'spell');
   const note = d ? d.note || '' : noteOf(item) || (item && trapMeta(lang, item.trap) ? trapMeta(lang, item.trap).short : '') || '';
   // Aus der Erklärung nur die Sätze, die eines der Wörter nennen (täcka heißt zudecken), nicht die zur richtigen Stelle
   const words = spots.flatMap(s => [s.m, s.w]).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase());

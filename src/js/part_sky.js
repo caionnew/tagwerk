@@ -17,9 +17,23 @@ function sunAt(ms, lat, lon){
   const az = (Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat * rad) - Math.tan(dec) * Math.cos(lat * rad)) / rad + 540) % 360;
   return { h, az };
 }
-// Mondalter in Tagen seit Neumond (0 bis 29,53), Bezug: Neumond am 6.1.2000 um 18:14 UTC
-const SKY_MONTH = 29.530588853;
-const moonAge = ms => (((ms - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % SKY_MONTH + SKY_MONTH) % SKY_MONTH;
+// Mondstand (Näherungsformel des Astronomical Almanac, geprüft gegen eine Ephemeride): Höhe und Richtung wie bei sunAt, dazu, woher
+// das Licht kommt, gesehen vom Betrachter: L = [nach rechts, nach oben, zum Betrachter]. Daraus folgen Phase und Neigung zugleich
+// (über Madrid liegt die Sichel am Abend fast auf dem Rücken). n = Richtung der Nordseite des Mondes, lit = beleuchteter Anteil.
+function moonAt(ms, lat, lon, sun = sunAt(ms, lat, lon)){
+  const rad = Math.PI / 180, d = ms / 864e5 - 10957.5, T = d / 36525, S = (a, b) => Math.sin((a + b * T) * rad);
+  const L = (218.32 + 481267.881 * T + 6.29 * S(135, 477198.87) - 1.27 * S(259.3, -413335.36) + 0.66 * S(235.7, 890534.22) + 0.21 * S(269.9, 954397.74) - 0.19 * S(357.5, 35999.05) - 0.11 * S(186.5, 966404.03)) * rad;
+  const B = (5.13 * S(93.3, 483202.02) + 0.28 * S(228.2, 960400.89) - 0.28 * S(318.3, 6003.15) - 0.17 * S(217.6, -407332.21)) * rad, e = (23.439 - 0.00000036 * d) * rad;
+  const ra = Math.atan2(Math.sin(L) * Math.cos(e) - Math.tan(B) * Math.sin(e), Math.cos(L)), dec = Math.asin(Math.sin(B) * Math.cos(e) + Math.cos(B) * Math.sin(e) * Math.sin(L));
+  const ha = skySid(ms, lon) * rad - ra, la = lat * rad;
+  // Der Mond ist nah: vom Boden aus steht er bis zu 1° tiefer als vom Erdmittelpunkt aus
+  let h = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha)); h -= 0.95 * rad * Math.cos(h);
+  const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) + Math.PI;
+  const vec = (hh, a) => [Math.cos(hh) * Math.sin(a), Math.cos(hh) * Math.cos(a), Math.sin(hh)], dp = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const m = vec(h, az), s = vec(sun.h * rad, sun.az * rad), r = [Math.cos(az), -Math.sin(az), 0], u = [-Math.sin(h) * Math.sin(az), -Math.sin(h) * Math.cos(az), Math.cos(h)];
+  const pole = [0, Math.cos(la), Math.sin(la)], nx = dp(pole, r), ny = dp(pole, u), nn = Math.hypot(nx, ny) || 1, lz = -dp(s, m);
+  return { h:h / rad, az:(az / rad + 360) % 360, L:[dp(s, r), dp(s, u), lz], n:[nx / nn, ny / nn], lit:(1 + lz) / 2 };
+}
 
 // Farben der drei Wolken nach der Sonnenhöhe, morgens und abends verschieden, dazwischen gleitend. Tag je Sprache: Stockholm kühl,
 // Madrid warm. Eigene Wahl, angelehnt an Fotos von Dämmerung und Blauer Stunde.
@@ -84,7 +98,7 @@ function skyTint(hex, bg){
 // Zustand zu einem Zeitpunkt: Sonne, Farben, was dazukommt. ds = Tag (JJJJ-MM-TT) für die Feste.
 function skyState(ms, lang, ds){
   const [lat, lon] = SKY_CITY[lang] || SKY_CITY.sv, s = sunAt(ms, lat, lon), rising = sunAt(ms + 6e5, lat, lon).h > s.h;
-  const m = Number(ds.slice(5, 7)), st = { lang, h:s.h, az:s.az, rising, m, moon:moonAge(ms), c:skyColors(s.h, rising, lang) };
+  const m = Number(ds.slice(5, 7)), st = { lang, ms, h:s.h, az:s.az, rising, m, moon:moonAt(ms, lat, lon, s), c:skyColors(s.h, rising, lang) };
   // Polarlicht: September bis März, sobald die Sonne tiefer als 7° steht, volle Stärke ab 13°
   st.aurora = lang === 'sv' && (m >= 9 || m <= 3) ? Math.max(0, Math.min(1, (-s.h - 7) / 6)) : 0;
   // Morgennebel im Herbst, solange die Sonne tief im Osten steht
@@ -253,6 +267,111 @@ function skyTextMask(cv, r){
 }
 // Wie frei die Stelle ist: 1 fern der Schrift, 0 auf ihr, dazwischen weich
 const skyFree = (mk, x, y) => { if (x < 0 || y < 0 || x >= mk.W || y >= mk.H) return 1; const v = 1 - mk.a[Math.floor(y) * mk.W + Math.floor(x)] / 255; return v * v * (3 - 2 * v); };
+// Ein Punkt des Rasters: weicht der Schrift aus und wächst beim ersten Zeigen von der Mitte (dist) her. ghost: So stark bleibt er
+// hinter der Schrift stehen (0 = ausgespart), damit eine Scheibe dort nicht in Stücke fällt.
+const skyDot = (x, mk, grow, ghost = 0) => (cx, cy, rd, tone, col, alpha, dist) => {
+  const fr = skyFree(mk, cx, cy), e = grow >= 1e9 ? 1 : 1 - Math.pow(1 - clamp01((grow - dist * 1.4) / 700), 3);
+  rd *= e * (ghost ? 0.65 + 0.35 * fr : fr);
+  if (rd < 0.3) return;
+  x.fillStyle = `rgba(${col},${(alpha * (ghost + (1 - ghost) * (ghost ? fr : 1)) * Math.min(1, 0.3 + tone)).toFixed(3)})`; x.beginPath(); x.arc(cx, cy, rd, 0, 7); x.fill();
+};
+const clamp01 = v => Math.max(0, Math.min(1, v)), smooth01 = v => { v = clamp01(v); return v * v * (3 - 2 * v); };
+
+// Nacht über Madrid (Mond bis 26.12.6 klein neben den Zahlen, das wirkte gequetscht): Er zieht jetzt wie die Sonne über die Karte,
+// Osten links, Westen rechts, groß und hinter der Schrift, an seinem echten Platz und in echter Phase und Neigung. Tief am Horizont
+// ist er orange. Ist er nicht aufgegangen (gut die Hälfte aller Abende), stehen dort Milchstraße und Sterne, wie sie gerade über
+// Madrid stehen: dieselbe Abbildung für alles, die Karte ist ein Fenster nach Süden.
+const skyX = (az, W) => W * (0.1 + 0.8 * (az - 60) / 240), skyAz = (x, W) => 60 + (x / W - 0.1) * 300;
+const skyY = (h, W, H) => H * 0.72 - h * W / 240, skyAlt = (y, W, H) => (H * 0.72 - y) * 240 / W;
+// Meere des Mondes, grob nach der Mondkarte: Mitte (rechts, unten) und Größe in Mondradien, Norden oben
+const SKY_MARIA = [[-0.32, -0.38, 0.30], [0.18, -0.30, 0.20], [0.30, -0.02, 0.22], [0.62, -0.18, 0.12], [-0.55, 0.05, 0.32], [-0.18, 0.38, 0.18], [0.30, 0.30, 0.16]];
+// Die hellsten Sterne, die man in Madrid sieht: Rektaszension (Stunden), Deklination (Grad), Helligkeit (Hipparcos, für 2027)
+const SKY_STARS = [
+  [6.77,-16.8,-1.4], [14.28,19.0,-0.1], [18.63,38.8,0.0], [5.31,46.0,0.1], [5.26,-8.2,0.2], [7.68,5.2,0.4], [5.94,7.4,0.5], [19.87,8.9,0.8],
+  [4.62,16.6,0.9], [13.44,-11.3,1.0], [16.52,-26.5,1.1], [7.78,28.0,1.2], [22.99,-29.5,1.2], [20.71,45.4,1.2], [10.16,11.8,1.4], [6.99,-29.0,1.5],
+  [7.61,31.8,1.6], [17.59,-37.1,1.6], [5.44,6.4,1.6], [5.47,28.6,1.6], [5.63,-1.2,1.7], [5.70,-1.9,1.7], [12.92,55.8,1.8], [18.43,-34.4,1.8],
+  [3.44,50.0,1.8], [11.09,61.6,1.8], [7.16,-26.4,1.8], [13.81,49.2,1.9], [6.03,44.9,1.9], [6.65,16.4,1.9], [6.40,-18.0,2.0], [9.48,-8.8,2.0],
+  [10.36,19.7,2.0], [2.15,23.6,2.0], [0.75,-17.8,2.0], [18.95,-26.3,2.0], [14.14,-36.5,2.1], [0.16,29.2,2.1], [14.84,74.0,2.1], [1.19,35.8,2.1],
+  [5.82,-9.7,2.1], [17.60,12.5,2.1], [3.17,41.1,2.1], [2.09,42.5,2.1], [11.84,14.4,2.1], [15.60,26.6,2.2], [13.42,54.8,2.2], [20.39,40.3,2.2],
+  [17.95,51.5,2.2], [0.70,56.7,2.2], [5.56,-0.3,2.2], [0.18,59.3,2.3], [11.06,56.2,2.3], [14.77,27.0,2.4], [21.76,10.0,2.4], [11.92,53.5,2.4],
+  [17.20,-15.8,2.4], [23.08,28.2,2.4], [21.32,62.7,2.5], [23.10,15.4,2.5], [3.06,4.2,2.5], [5.57,-17.8,2.6], [12.29,-17.7,2.6], [15.76,6.3,2.6],
+  [19.79,10.7,2.7], [14.87,-16.2,2.8], [17.75,4.6,2.8], [17.26,14.4,2.8], [5.49,-20.7,2.8], [0.24,15.3,2.8], [3.82,24.2,2.9], [13.06,10.8,2.9],
+  [22.12,-0.2,3.0], [0.95,60.7,2.2], [1.43,60.2,2.7], [12.26,57.0,3.3], [16.01,-22.6,2.3], [16.09,-19.8,2.6]];
+// Sternzeit in Grad und Lage eines Punktes (Rektaszension und Deklination in Grad) am Himmel
+const skySid = (ms, lon) => (((18.697374558 + 24.06570982441908 * (ms / 864e5 - 10957.5)) % 24 + 24) % 24) * 15 + lon;
+function skyAltAz(ra, dec, sid, lat){
+  const r = Math.PI / 180, ha = (sid - ra) * r, la = lat * r, d = dec * r;
+  return { h:Math.asin(Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(ha)) / r, az:(Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(d) * Math.cos(la)) / r + 540) % 360 };
+}
+// Helligkeit der Milchstraße an einer Stelle des Himmels (0 bis 1): Band um den galaktischen Äquator, am hellsten und breitesten zum
+// Zentrum (Schütze, im Sommer im Süden), dort mit dunklem Staubband, dazu Wolken
+function milkyWay(h, az, sid, lat){
+  const r = Math.PI / 180, la = lat * r, a = az * r, hh = h * r, sd = Math.sin(la) * Math.sin(hh) + Math.cos(la) * Math.cos(hh) * Math.cos(a), d = Math.asin(sd);
+  const ha = Math.atan2(-Math.sin(a) * Math.cos(hh), Math.sin(hh) * Math.cos(la) - Math.cos(hh) * Math.cos(a) * Math.sin(la)), ra = sid * r - ha - 192.859 * r, dg = 27.128 * r;
+  const b = Math.asin(sd * Math.sin(dg) + Math.cos(d) * Math.cos(dg) * Math.cos(ra)) / r, l = 122.932 * r - Math.atan2(Math.cos(d) * Math.sin(ra), sd * Math.cos(dg) - Math.cos(d) * Math.sin(dg) * Math.cos(ra));
+  const c = (1 + Math.cos(l)) / 2, w = 8 + 5 * c * c, cloud = 0.72 + 0.28 * Math.sin(l * 9 + b * 0.35) * Math.cos(l * 23 - b * 0.5);
+  return Math.exp(-(b * b) / (w * w)) * (0.42 + 0.58 * c * c) * cloud * (1 - 0.6 * c * c * Math.exp(-Math.pow((b - 1.5) / 2.6, 2)));
+}
+function skyNightDraw(x, st, mk, o){
+  const { W, H, dark, dpr, t, grow } = o, fade = smooth01((-1.5 - st.h) / 6), M = st.moon, [lat, lon] = SKY_CITY[st.lang];
+  const mr = Math.min(110, W * 0.235), mx = skyX(M.az, W), my = skyY(M.h, W, H), up = smooth01((M.h + 1) / 4), sid = skySid(st.ms, lon);
+  // Mondlicht überstrahlt die Milchstraße und die schwachen Sterne; ganz dunkel ist es erst, wenn die Sonne 15° tief steht
+  const glare = 1 - up * Math.min(1, M.lit * 1.6), deep = smooth01((-7 - st.h) / 8) * glare;
+  const between = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * clamp01(f))), pale = dark ? '222,228,242' : '104,116,162';
+  // Bläuliches Mondlicht, am Horizont orange, dazwischen elfenbein (gerade gemischt ergäben Blau und Orange Grau)
+  const [hi, mid, lo] = dark ? [[206, 218, 250], [240, 226, 200], [245, 150, 70]] : [[104, 116, 162], [150, 130, 120], [210, 120, 60]];
+  const moonCol = (M.h > 9 ? between(mid, hi, (M.h - 9) / 13) : between(lo, mid, M.h / 9)).join(',');
+  const layer = (c, gr) => {
+    const g = 6, dy = g * 0.866;
+    if (deep > 0.02) {
+      const dot = skyDot(c, mk, gr);
+      for (let j = 0, y = dy / 2; y < H; j++, y += dy) for (let xx = j & 1 ? g : g / 2; xx < W; xx += g) {
+        const h = skyAlt(y, W, H); if (h < 0 || h > 100) continue;
+        const v = milkyWay(h, skyAz(xx, W), sid, lat) * smooth01(h / 14);
+        dot(xx, y, g * 0.42 * Math.sqrt(v), v, pale, (dark ? 0.42 : 0.4) * deep, Math.abs(xx - W / 2) * 1.5);
+      }
+    }
+    if (up > 0) {
+      const dot = skyDot(c, mk, gr, 0.28), [Lx, Ly, Lz] = M.L, [nx, ny] = M.n, maria = SKY_MARIA.map(([a, b, w]) => [a * ny - b * nx, a * nx + b * ny, w]);
+      const al = 0.36 * up * fade, R = mr * 1.9, rows = Math.ceil(R / dy);
+      for (let j = -rows; j <= rows; j++) {
+        const y = my + j * dy; if (y < -g || y > H + g) continue;
+        for (let k = -Math.ceil(R / g); k <= R / g; k++) {
+          const xx = mx + k * g + (j & 1 ? g / 2 : 0), u = (xx - mx) / mr, v = (y - my) / mr, rr = u * u + v * v, dd = Math.sqrt(rr); let tone;
+          if (xx < -g || xx > W + g || dd > 1.9) continue;
+          // Hof: schwächer mit dem Abstand, auf der hellen Seite stärker. Scheibe: weiche Grenze zwischen Licht und Schatten, Meere,
+          // schwacher Erdschein auf dem dunklen Teil
+          if (rr > 1) tone = 0.24 * M.lit * (0.55 + 0.45 * (u * Lx - v * Ly) / dd) * Math.exp(-(dd - 1) / 0.3);
+          else {
+            let lit = clamp01((u * Lx - v * Ly + Math.sqrt(1 - rr) * Lz) * 3 + 0.12);
+            maria.forEach(([a, b, w]) => { lit *= 1 - 0.6 * Math.exp(-((u - a) * (u - a) + (v - b) * (v - b)) / (w * w)); });
+            tone = Math.max(0.06, lit * (1 - 0.15 * rr * rr));
+          }
+          dot(xx, y, g * 0.5 * Math.sqrt(Math.max(0, tone)), tone, moonCol, al, dd * mr * 1.5);
+        }
+      }
+    }
+  };
+  // Mond und Milchstraße ändern sich nur jede Minute: Sind sie gewachsen, kommt das Bild aus dem Zwischenspeicher, gezeichnet werden
+  // je Bild nur die Sterne
+  if (grow < 1300) layer(x, grow);
+  else {
+    const N = SKY.night;
+    if (!N || N.st !== st || N.mk !== mk || N.cv.width !== x.canvas.width || N.dark !== dark) {
+      const cv = document.createElement('canvas'); cv.width = x.canvas.width; cv.height = x.canvas.height;
+      const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); layer(c, 1e9); SKY.night = { st, mk, cv, dark };
+    }
+    x.drawImage(SKY.night.cv, 0, 0, W, H);
+  }
+  if (!dark) return;
+  const dot = skyDot(x, mk, grow), moving = grow >= 1e9 && t;
+  SKY_STARS.forEach(([ra, dec, m], i) => {
+    const { h, az } = skyAltAz(ra * 15, dec, sid, lat), sx = skyX(az, W), sy = skyY(h, W, H);
+    if (h < 2 || sx < 3 || sx > W - 3 || sy < 3 || (up > 0 && Math.hypot(sx - mx, sy - my) < mr * 1.08)) return;
+    const tw = moving ? 0.8 + 0.2 * Math.sin(t / 1300 + i * 2.4) : 0.9, faint = m > 1.3 ? 0.45 + 0.55 * glare : 1;
+    dot(sx, sy, Math.max(0.6, 1.75 - 0.36 * m) * tw, tw, pale, 0.9 * fade * faint * smooth01(h / 12), Math.abs(sx - W / 2) * 2);
+  });
+}
 function skyArtDraw(cv, t, grow){
   const st = SKY.st, r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, W = r.width, H = r.height;
   if (!W || !H) return;
@@ -260,7 +379,7 @@ function skyArtDraw(cv, t, grow){
   if (!SKY.mask || t - (SKY.boxAt || 0) > 1500) { skyTextMask(cv, r); SKY.boxAt = t; }
   const mk = SKY.mask;
   const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  const dark = document.documentElement.dataset.sky === 'dark', night = st.h < -7;
+  const dark = document.documentElement.dataset.sky === 'dark';
   if (st.lake) {
     // Zwei Wellenkreise in Akzentfarbe und Türkis; Mitten kreisen in 9 und 13 s, Ringe alle 7 px, blasser mit dem Abstand
     const a1 = 2 * Math.PI * t / 9000, a2 = 2 * Math.PI * t / 13000, R = 230;
@@ -275,65 +394,11 @@ function skyArtDraw(cv, t, grow){
     x.globalAlpha = 1; x.globalCompositeOperation = 'destination-out'; x.drawImage(mk.cv, 0, 0, mk.W, mk.H); x.globalCompositeOperation = 'source-over';
     return;
   }
-  const ease = v => 1 - Math.pow(1 - Math.max(0, Math.min(1, v)), 3);
-  const dot = (cx, cy, rd, tone, col, alpha, dist) => {
-    rd *= (grow >= 1e9 ? 1 : ease((grow - dist * 1.4) / 700)) * skyFree(mk, cx, cy);
-    if (rd < 0.35) return;
-    x.fillStyle = `rgba(${col},${(alpha * Math.min(1, 0.3 + tone)).toFixed(3)})`; x.beginPath(); x.arc(cx, cy, rd, 0, 7); x.fill();
-  };
-  if (night) {
-    // Mond (seit 24.171.0 als Kugel): sechseckiges Raster, Punktgröße nach Helligkeit wie bei der Sonne, weiche Grenze zwischen Licht
-    // und Schatten, schwacher Erdschein auf dem dunklen Teil, Meere grob nach der Mondkarte, Hof nur auf der hellen Seite. Bis 24.170
-    // ein grobes quadratisches Raster mit gleich großen Punkten und eckigem Hof, das wie eine Raute aussah (Hinweis vom 19.12.).
-    // Er steht rechts auf der Höhe der Zahlen (oben rechts ist die Woche), so groß, wie dort neben der Schrift Platz ist (Radius 14
-    // bis 24 px, gemessen wie die Maske höchstens alle 1,5 s); im Dunkeln dazu Sterne, die leise funkeln.
-    if (!SKY.moonPos || t - (SKY.moonAt || 0) > 1500 || SKY.moonPos.W !== W) {
-      const hero = cv.closest('.today'), row = hero && (hero.querySelector('.today-kpis') || hero.querySelector('.num'));
-      let right = W * 0.7, cy = 70;
-      if (row) {
-        const rb = row.getBoundingClientRect(), rg = document.createRange(); right = 0;
-        for (const el of row.querySelectorAll('b, span').length ? row.querySelectorAll('b, span') : [row]) { rg.selectNodeContents(el); right = Math.max(right, rg.getBoundingClientRect().right - r.left); }
-        cy = rb.top - r.top + rb.height / 2;
-      }
-      const rad = Math.max(14, Math.min(24, (W - right - 8) / 2));
-      SKY.moonPos = { W, mr:rad, mx:W - 4 - rad, my:Math.max(rad + 6, Math.min(H - rad - 6, cy)) }; SKY.moonAt = t;
-    }
-    const { mr, mx, my } = SKY.moonPos, g = Math.max(2.2, 2.9 * mr / 26);
-    const ph = st.moon / SKY_MONTH * 2 * Math.PI, Lx = Math.sin(ph), Lz = -Math.cos(ph), lit0 = (1 - Math.cos(ph)) / 2;
-    const col = dark ? '226,232,245' : '110,122,165', alpha = dark ? 0.62 : 0.52, moving = grow >= 1e9 && t;
-    if (dark) {
-      // Sterne: je Tag dieselben Stellen (Zufall aus dem Datum), nicht beim Mond; Schrift bleibt frei (skyFree in dot)
-      let seed = [...today()].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 7;
-      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-      for (let i = 0; i < 14; i++) {
-        const sx = 8 + rnd() * (W - 16), sy = 8 + rnd() * (H - 16), big = rnd() > 0.72, ph2 = rnd() * 6.3;
-        if (Math.hypot(sx - mx, sy - my) < mr * 1.9) continue;
-        const tw = moving ? 0.65 + 0.35 * Math.sin(t / 1300 + ph2) : 0.85;
-        dot(sx, sy, (big ? 1.15 : 0.75) * tw, tw, col, big ? 0.75 : 0.5, Math.hypot(sx - mx, sy - my) * 2);
-      }
-    }
-    const MARIA = [[-0.32, -0.38, 0.30], [0.18, -0.30, 0.20], [0.30, -0.02, 0.22], [0.62, -0.18, 0.12], [-0.55, 0.05, 0.32], [-0.18, 0.38, 0.18], [0.30, 0.30, 0.16]];
-    const rows = Math.ceil(mr * 1.7 / (g * 0.866));
-    for (let j = -rows; j <= rows; j++) {
-      const y = my + j * g * 0.866, off = j & 1 ? g / 2 : 0;
-      for (let xx = mx - mr * 1.7 + off; xx < mx + mr * 1.7; xx += g) {
-        const u = (xx - mx) / mr, v = (y - my) / mr, rr = u * u + v * v, dd = Math.sqrt(rr);
-        let tone;
-        if (rr > 1) tone = 0.18 * (0.6 * lit0 + 0.5 * Math.max(0, (u / dd) * Lx)) * Math.exp(-Math.pow((dd - 1) / 0.26, 2));
-        else {
-          const z = Math.sqrt(1 - rr);
-          let lit = Math.max(0, Math.min(1, (u * Lx + z * Lz) * 4 + 0.15));
-          MARIA.forEach(([a, b, w]) => { lit *= 1 - 0.38 * Math.exp(-(Math.pow(u - a, 2) + Math.pow(v - b, 2)) / (w * w)); });
-          tone = Math.max(0.08, lit * (1 - 0.18 * Math.pow(dd, 4)));
-        }
-        if (moving) tone *= 0.94 + 0.06 * Math.sin(t / 900 + xx * 0.7 + y * 1.1);
-        dot(xx, y, g * 0.5 * Math.sqrt(tone), tone, col, alpha, Math.hypot(xx - mx, y - my) * 3);
-      }
-    }
-    return;
-  }
+  if (st.h < -1.5) skyNightDraw(x, st, mk, { W, H, dark, dpr, t, grow });
+  if (st.h < -7) return;
+  const dot = skyDot(x, mk, grow);
   // Sonne: waagrecht nach der Richtung (Osten links, Westen rechts), senkrecht nach der Höhe; unter dem Horizont sinkt sie
-  const g = 8.5, f = Math.max(0, Math.min(1, (st.az - 60) / 240)), sx = W * (0.1 + 0.8 * f);
+  const g = 8.5, sx = skyX(Math.max(60, Math.min(300, st.az)), W);
   const sy = st.h >= 0 ? H * (0.4 - Math.min(st.h, 72) / 72 * 0.42) : H * (0.4 + Math.min(-st.h, 7) / 7 * 0.25);
   const R = W * (st.h > 0 ? 0.34 : 0.42), amp = st.heat ? 0.34 : 0.16, lam = 34, per = st.heat ? 2600 : 5200;
   const dim = Math.max(0.25, Math.min(1, (st.h + 7) / 9));

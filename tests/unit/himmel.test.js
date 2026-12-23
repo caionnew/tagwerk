@@ -1,9 +1,9 @@
-// Himmel über Stockholm und Madrid (24.169.0, part_sky.js): Sonnenstand, Mondalter, Farben ohne Oliv, lesbare Mischung, was zu
+// Himmel über Stockholm und Madrid (24.169.0, part_sky.js): Sonnenstand, Mondstand mit Phase, Sterne und Milchstraße, Farben ohne Oliv, lesbare Mischung, was zu
 // welcher Zeit dazukommt, Feste aus den Grüßen, Stärke der Glut.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load');
 const app = loadApp();
-const sunAt = app.get('sunAt'), moonAge = app.get('moonAge'), skyColors = app.get('skyColors'), skyTint = app.get('skyTint'), skyState = app.get('skyState');
+const sunAt = app.get('sunAt'), moonAt = app.get('moonAt'), skyColors = app.get('skyColors'), skyTint = app.get('skyTint'), skyState = app.get('skyState');
 const glutLevel = app.get('glutLevel'), hexRgb = app.get('hexRgb'), lum = app.get('lum'), CITY = app.get('SKY_CITY');
 const at = s => Date.parse(s);
 // Erste Minute des Tages, in der die Sonne aufgeht bzw. untergeht (Oberrand, mit Brechung: −0,833°), als „HH:MM“ Ortszeit
@@ -32,11 +32,36 @@ test('Sonnenstand: Auf- und Untergang in Stockholm und Madrid wie in den Sonnent
   assert.ok(low > -8 && low < -6, String(low));
 });
 
-test('Mondalter: Neumond und Vollmond aus den Tabellen (±1 Tag)', () => {
-  const age = s => moonAge(at(s));
-  assert.ok(age('2024-01-11T11:57:00Z') < 1 || age('2024-01-11T11:57:00Z') > 28.5);
-  assert.ok(Math.abs(age('2024-01-25T17:54:00Z') - 14.77) < 1);
-  assert.ok(Math.abs(age('2026-12-24T01:28:00Z') - 14.77) < 1, 'Vollmond am 24.12.2026');
+// Vergleichswerte aus einer Ephemeride (PyEphem 4.2.1, ohne Brechung): Zeitpunkt, Ort, Höhe, Richtung, beleuchteter Anteil. Über
+// 800 zufällige Zeitpunkte bis 2036 lag die Näherung höchstens 0,32° daneben, der Anteil höchstens 0,01.
+test('Mondstand: Höhe, Richtung und Phase wie in der Ephemeride (±0,5°)', () => {
+  const REF = [[1932178897058, 59.33, 18.07, -3.665, 57.29, 0.047], [1798659325283, 59.33, 18.07, -29.016, 51.497, 0.499], [1952841026911, 59.33, 18.07, -21.631, 86.719, 0.249],
+    [1845684767538, 40.42, -3.7, -36.353, 323.482, 0.235], [1995013913774, 40.42, -3.7, -15.422, 259.964, 0.758], [1997236483208, 40.42, -3.7, 23.743, 223.316, 0.983],
+    [2002401804974, 40.42, -3.7, 15.794, 131.248, 0.953], [1883847555585, 40.42, -3.7, 8.745, 237.02, 0.158], [at('2026-12-23T21:00:00+01:00'), 40.42, -3.7, 38.85, 85.27, 0.998]];
+  for (const [ms, lat, lon, h, az, lit] of REF) {
+    const m = moonAt(ms, lat, lon), d = Math.abs(m.az - az);
+    assert.ok(Math.abs(m.h - h) < 0.5, `${ms}: Höhe ${m.h} statt ${h}`);
+    assert.ok(Math.min(d, 360 - d) * Math.cos(h * Math.PI / 180) < 0.5, `${ms}: Richtung ${m.az} statt ${az}`);
+    assert.ok(Math.abs(m.lit - lit) < 0.02, `${ms}: beleuchtet ${m.lit} statt ${lit}`);
+  }
+  // Zunehmend am Abend: Licht von rechts unten (die Sonne ist im Westen untergegangen); abnehmend am Morgen von links unten
+  const eve = moonAt(at('2027-01-12T19:30:00+01:00'), ...CITY.es).L, mor = moonAt(at('2027-01-04T07:00:00+01:00'), ...CITY.es).L;
+  assert.ok(eve[0] > 0.3 && eve[1] < -0.3, String(eve));
+  assert.ok(mor[0] < -0.3 && mor[1] < 0, String(mor));
+});
+test('Sterne und Milchstraße stehen, wo sie über Madrid stehen', () => {
+  const sid = app.get('skySid'), altAz = app.get('skyAltAz'), milky = app.get('milkyWay'), [lat, lon] = CITY.es, t = at('2026-12-29T21:00:00+01:00');
+  // Sirius, Beteigeuze, Aldebaran (Ephemeride)
+  for (const [ra, dec, h, az] of [[6.77, -16.8, 5.62, 117.66], [5.94, 7.4, 31.41, 108.76], [4.62, 16.6, 51.64, 118.21]]) {
+    assert.ok(app.get('SKY_STARS').some(s => s[0] === ra && s[1] === dec));
+    const p = altAz(ra * 15, dec, sid(t, lon), lat);
+    assert.ok(Math.abs(p.h - h) < 0.3 && Math.abs(p.az - az) < 0.3, `${p.h} ${p.az} statt ${h} ${az}`);
+  }
+  // Augustnacht: das Zentrum im Süden hell (neben dem Staubband), 30° daneben dunkel, die Milchstraße steigt nach Osten an
+  const s = sid(at('2027-08-03T23:30:00+02:00'), lon), at2 = (h, az) => milky(h, az, s, lat);
+  assert.ok(Math.max(...[-6, -4, 4, 6].map(d => at2(20.5, 183.9 + d))) > 0.35);
+  assert.ok(at2(31.48, 215.14) < 0.05, String(at2(31.48, 215.14)));
+  assert.ok(at2(45.87, 164.33) > 0.12, String(at2(45.87, 164.33)));
 });
 
 const hue = rgb => { const [r, g, b] = rgb.map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;

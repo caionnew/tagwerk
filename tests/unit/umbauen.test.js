@@ -231,3 +231,45 @@ test('Spanisch, si-Satz: unwirklich verlangt Subjuntivo und Konditional; „si t
   assert.equal(run(`UI_TL.es['Unwirklich: Es ist nicht so.']`), 'Irreal: no es así.');
   assert.equal(run(`UI_TL.es['Unwirklich, in der Vergangenheit: Es war nicht so.']`), 'Irreal, en el pasado: no fue así.');
 });
+
+// Seit 26.12.7: ingen gegen inte … någon und Imperativ mit Pronomen
+test('ingen oder inte … någon: jede Musterlösung folgt der Regel, das Subjekt bleibt ingen', () => {
+  const all = withSeed(11, () => Array.from({ length:600 }, () => run('svIngen()')));
+  for (const d of all) for (const a of d.answers) {
+    const sub = / att | eftersom /.test(a) ? a.replace(/^.*? (att|eftersom) /, '') : '';
+    // Nebensatz: ingen, inget, inga nur ganz vorn (Subjekt), sonst inte vor dem Verb
+    if (sub) assert.ok(/^(ingen|inget|inga)\b/.test(sub) || (/^\S+ inte /.test(sub) && !/\b(ingen|inget|inga)\b/.test(sub)), a);
+    // Zweites Verb dabei: nie ingen als Objekt
+    else if (/^(Vi|Jag) (har|kan|ska|brukar) /.test(a)) assert.ok(/ inte /.test(a) && !/\b(ingen|inget|inga)\b/.test(a), a);
+    // Vorangestelltes: Verb vor dem Subjekt
+    else assert.match(a, /^(I går|Igår|Förra veckan|Tyvärr|Än så länge|Numera) \S+ (vi|jag|det) (inte |ingen |inget |inga |ingenting )/);
+  }
+  // Der Satzanfang verrät die Form nicht: Nach „… säger att“ stehen beide
+  const told = all.filter(d => / säger att $/.test(d.start));
+  assert.ok(told.some(d => /att (ingen|inget|inga)/.test(d.full)) && told.some(d => / inte /.test(d.full)));
+});
+test('ingen oder inte … någon: die Rückmeldung nennt die Verneinung, nicht nur „falsch“', () => {
+  const d = withSeed(3, () => { for (;;) { const x = run('svIngen()'); if (x.full === 'Vi har inte fått någon hjälp.') return x; } });
+  assert.equal(play('sv', d, 'Vi har inte fått någon hjälp.').result, 'ok');
+  assert.equal(play('sv', d, 'Vi har inte fått hjälp.').result, 'ok', 'ohne någon üblich');
+  const c = play('sv', d, 'Vi har fått ingen hjälp.');
+  assert.equal(c.result, 'bad'); assert.equal(c.partTrap, 'inversion', 'die Regel dazu steht bei „Inversion & inte“');
+  // „inte fått ingen“: Fehler der Verneinung, nicht des Genus; „något hjälp“ umgekehrt
+  assert.equal(play('sv', d, 'Vi har inte fått ingen hjälp.').partTrap, 'inversion');
+  const g = play('sv', d, 'Vi har inte fått något hjälp.');
+  assert.equal(g.result, 'bad'); assert.equal(g.partTrap, 'genus'); assert.match(g.html, /data-t="genus"><span class="fbr-k">Regel</);
+});
+test('Imperativ mit Pronomen: Formen von Hand gegen die Konjugation, Stellung je nach Verneinung', () => {
+  const plain = s => s.normalize('NFD').replace(/[\u0300\u0301]/g, '').normalize('NFC');
+  for (const [inf, cl, clU, pos, posU] of run('ES_ORDER')) {
+    // Ohne Akzente ist die angehängte Form Imperativ + Pronomen (tú aus der Tabelle der Verbformen, usted = Subjuntivo)
+    const imp = run(`ES_IMPV_IRR[${JSON.stringify(inf)}] || esConj(${JSON.stringify(inf)}).impv[0]`), usted = run(`conjugate(${JSON.stringify(inf)}, 'subj', 2)`);
+    assert.equal(plain(pos), plain(imp + cl.replace(' ', '')), pos); assert.equal(plain(posU), plain(usted + clU.replace(' ', '')), posU);
+    // Betonung ab der drittletzten Silbe trägt einen Akzent
+    if (cl.includes(' ')) for (const f of [pos, posU]) assert.match(f, /[áéíóú]/, f);
+  }
+  const all = withSeed(5, () => Array.from({ length:500 }, () => run('esOrder()')));
+  for (const d of all) for (const a of d.answers) assert.match(a, /^(No (me|te|se|le|lo|la)|Al contrario: [a-záéíóúñ]+(lo|la|las|me|te|le)\b|Señora, (no (me|se|le|lo|la) |[a-záéíóúñ]+(lo|la|las|me|se|le)\b)|Quiero que (tú )?(me|te|se|le|lo|la) )/, a);
+  const d = all.find(x => x.full === 'No me lo digas.');
+  assert.equal(play('es', d, 'No me lo digas.').result, 'ok'); assert.equal(play('es', d, 'No dímelo.').result, 'bad'); assert.equal(play('es', d, 'No me lo di.').result, 'bad');
+});

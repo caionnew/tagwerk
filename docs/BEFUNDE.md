@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Mond, Tastatur und Karten auf „Heute“ (Rückmeldung vom 23.12.), erledigt in 26.12.7
+
+- **Mond über Madrid:** Um 21 Uhr steht er übers Jahr an 48 % der Abende über dem Horizont, zu jeder vollen Stunde von 19 bis 23 Uhr fast gleich. Immer zeigen hieße, ihn an gut der Hälfte der Abende dorthin zu setzen, wo er nicht ist (ein abnehmender Halbmond am Abend). Darum Sterne und Milchstraße als zweites Bild. `moonAt` gegen PyEphem an 800 zufälligen Zeitpunkten bis 2036: höchstens 0,32° daneben, beleuchteter Anteil höchstens 0,009.
+- **Größe, vier Fassungen verglichen:** Die Scheibe mit ausgesparter Schrift zerfiel in Stücke (bei der weichen Sonne fällt das nicht auf). Mit einem Rest von 28 % hinter der Schrift bleibt die Form stehen, und der Kontrast hält (Vollmond an vier Zeitpunkten im Browser-Test). Elfenbein auf dem grünen Grund wirkte wie Beton, bläulich wie Mondlicht.
+- **Zeichenzeit** (Chromium, 411 px, dreifache Dichte): Mond und Sterne 1,5 ms je Bild, Milchstraße 1,8 ms, Sonne 4,4 ms.
+- **Tastatur in Schritten nachgestellt** (860 → 700 → 560 → 540 px): Beim Zugehen galt der letzte Zwischenstand über 120 px als Höhe der Tastatur; die nächste Aufgabe lag dann 102 px zu tief und sprang beim Öffnen. Auf deinem Handy war es weniger. Mit festem Abstand bleibt die Antwort in allen Schritten auf 294 px. Dass sich auch die Größe des Satzes ändert, ließ sich in Chromium nicht nachstellen; vorsorglich verbietet die Seite das Verkleinern unter 100 % (`minimum-scale=1`).
+- **Karten auf „Heute“:** Falsche Freunde kommen an jedem vierten Tag, Land & Leute an zweien von vieren, gewählt wurde nach der Tageszahl. Bei gerader Länge der Liste erreichte das nur die Hälfte: 11 von 22 spanischen falschen Freunden, 10 von 20 und 11 von 22 Karten aus Land & Leute. Mit 35 Karten und dem alten Sprung von 7 wären es sogar nur 5 gewesen.
+
 ## Rückmeldung bei Fehlern und Flackern (Screenshots vom 22. und 23.12.), erledigt in 26.12.6
 
 - **Rückmeldung, warum sie schwer zu verstehen war:** (1) Sie beschrieb in Sätzen, was gestrichen und markiert schon dastand („Der knifflige Teil stimmt: „om“. Nur zwei Wörter sind anders: …“). „Kniffliger Teil“ ist ein Begriff der App, nicht des Lernenden. (2) Was die Wörter heißen, fehlte meist. (3) In der Lösung stand das richtige Wort rot gewellt, als wäre es der Fehler. (4) Für jede Fehlerart gab es einen eigenen Satz (sieben Funktionen), und wo keiner passte, „Der Unterschied liegt woanders“. (5) Die Regel gab es nur, wenn der Fehler zum Thema des Satzes gehörte; gerade bei sin statt hennes in einem Satz zu „väcka uppmärksamhet“ fehlte sie.

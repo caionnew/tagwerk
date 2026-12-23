@@ -111,6 +111,14 @@ function nextEvent(lang, todayStr, within){
   return best;
 }
 const dayIndex = s => Math.floor(dateOf(s).getTime() / 86400000);
+// Eintrag Nummer k einer Liste mit n Einträgen, in festen Sprüngen statt der Reihe nach. Der Sprung hat keinen gemeinsamen Teiler mit n,
+// darum kommt jeder Eintrag dran, bevor sich einer wiederholt. Bis 26.12.6 hing die Karte am Tag selbst, und weil Land & Leute und
+// falsche Freunde nur an bestimmten Tagen von vieren kommen, erschien bei gerader Länge die Hälfte der Karten nie.
+function roundPick(k, n){
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  let s = 7; while (gcd(s, n) > 1) s++;
+  return (k * s) % n;
+}
 // Wählt die Karte des Tages: ein Fest in den nächsten zwei Wochen, ein eigener Satz zum Erinnern oder ein falscher Freund
 function fundstueck(lang, t = today()){
   const di = dayIndex(t);
@@ -124,7 +132,9 @@ function fundstueck(lang, t = today()){
     const item = old[(di * 7919) % old.length];
     return { kind:'recall', item, ago:dayDiff(t, stOf(item.id).last) };
   }
-  if (slot !== 0) { const k = KULTUR[lang]; return { kind:'kultur', e:k[(di * 7 + (lang === 'es' ? 3 : 0)) % k.length] }; }
+  // q zählt die Viererblöcke: zwei Tage Land & Leute je Block (der dritte, solange es noch keine alten Sätze gibt, läuft versetzt mit)
+  const q = Math.floor(di / 4);
+  if (slot !== 0) { const k = KULTUR[lang]; return { kind:'kultur', e:k[roundPick(slot === 2 ? 2 * q + Math.floor(k.length / 2) : 2 * q + (slot === 3 ? 1 : 0), k.length)] }; }
   const list = FALSE_FRIENDS[lang];
-  return { kind:'friend', ff:list[(di * 31 + (lang === 'es' ? 7 : 0)) % list.length] };
+  return { kind:'friend', ff:list[roundPick(q, list.length)] };
 }

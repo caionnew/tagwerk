@@ -173,7 +173,7 @@ följa|följa|folgen; följa med = mitkommen
 lust|lust|Lust; ha lust = Lust haben
 tur|tur|Glück; som tur var = zum Glück
 märkte|märka|merkte, bemerkte (märka)
-ingen|ingen|niemand; kein, keine
+ingen|ingen|kein, keine; niemand
 bitti|bitti|früh; i morgon bitti = morgen früh
 jobba|jobba|arbeiten
 förrgår|förrgår|i förrgår = vorgestern
@@ -753,7 +753,7 @@ lucia||Luciafest (13. Dezember)
 god|god|gut; lecker; God jul = Frohe Weihnachten
 jul||Weihnachten
 gott|god|gut (ett-Form); Gott nytt år = Frohes neues Jahr
-någon||jemand; irgendein (en-Wort); någon gång = schon einmal
+någon||irgendein (en-Wort); jemand; någon gång = schon einmal
 bett|be|gebeten (Supinum); be om ursäkt = sich entschuldigen
 förvånande|förvånande|erstaunlich, überraschend
 ens|ens|einmal; inte ens = nicht einmal
@@ -4901,6 +4901,30 @@ tisdags|tisdag|i tisdags = letzten Dienstag
 torsdagar|torsdag|Donnerstage; på torsdagar = donnerstags
 torsdagarna|torsdag|die Donnerstage; på torsdagarna = donnerstags
 bank||Bank (Geldinstitut, en-Wort)
+hiss||Aufzug, Fahrstuhl (en-Wort)
+hissen|hiss|der Aufzug
+ändring||Änderung (en-Wort)
+ändringar|ändring|Änderungen
+efterrätt||Nachtisch (en-Wort)
+efterrätten|efterrätt|der Nachtisch
+platser|plats|Plätze
+gissa||raten; gissa rätt = richtig raten
+storlek||Größe (en-Wort)
+gökotta||Ausflug im Morgengrauen zum Kuckuck (en-Wort)
+gökottan|gökotta|die Gökotta (Ausflug im Morgengrauen zum Kuckuck)
+smultronställe||Lieblingsort; wörtlich: Stelle mit Walderdbeeren (ett-Wort)
+mångata||Lichtstreifen des Mondes auf dem Wasser (en-Wort)
+mångatan|mångata|der Lichtstreifen des Mondes auf dem Wasser
+påtår||zweite Tasse Kaffee (en-Wort)
+tretår||dritte Tasse Kaffee (en-Wort)
+vabba||zu Hause bleiben, weil das Kind krank ist
+solkatt||Lichtfleck, etwa von einem Spiegel (en-Wort)
+solkatten|solkatt|der Lichtfleck
+golvet|golv|der Boden, der Fußboden
+lagom||genau richtig, nicht zu viel und nicht zu wenig
+mysa||es sich gemütlich machen
+kura||kauern; kura skymning = in der Dämmerung sitzen, ohne Licht zu machen
+skymning||Abenddämmerung (en-Wort)
 `,
 es: `tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig
@@ -5916,7 +5940,7 @@ conferencia|conferencia|Konferenz, Vortrag
 ayuntamiento|ayuntamiento|Rathaus, Stadtverwaltung
 increíble|increíble|unglaublich
 cambiado|cambiar|verändert (Partizip)
-llena|lleno|voll (weiblich)
+llena|lleno|voll (weiblich); se llena de = füllt sich mit
 pescador|pescador|Fischer
 vestido|vestido|Kleid; als Partizip: gekleidet, angezogen
 vestida|vestido|gekleidet, angezogen (weiblich: vestida de negro = schwarz gekleidet)
@@ -9550,7 +9574,7 @@ marino||Seemann; Marine-, See-
 retaguardia||Hinterland (hinter der Front)
 retener||zurückhalten, festhalten
 rieber||Rieber (Torkild Rieber, Chef von Texaco)
-rodríguez||Rodríguez (Nachname)
+rodríguez||Rodríguez (Nachname); estar de rodríguez = allein zu Hause sein und arbeiten, während die Familie im Urlaub ist
 romerales||Romerales (Manuel Romerales, General)
 salazar||Salazar (António de Oliveira Salazar, Diktator Portugals)
 sangriento||blutig
@@ -9924,6 +9948,43 @@ inquietar||beunruhigen; inquietarse = unruhig werden
 envejecer||altern, alt werden
 incomunicado||abgeschnitten, ohne Verbindung
 exterior||äußerer; el exterior = Außenwelt, Ausland
+trasnochar||sehr spät ins Bett gehen, die Nacht durchmachen
+merendar||am Nachmittag eine Kleinigkeit essen
+friolero||jemand, dem schnell kalt wird; kälteempfindlich
+friolera|friolero|jemand, der schnell kalt wird; kälteempfindlich (weiblich)
+consuegros||die Eltern des Schwiegerkinds
+empalagar||zu süß sein
+desvelar||enthüllen; desvelarse = nachts wach liegen
+desvelarse||nachts wach liegen
+ensimismado||in Gedanken versunken
+ensimismada|ensimismado|in Gedanken versunken (weiblich)
+encariñarse||lieb gewinnen; encariñarse con alguien = jemanden lieb gewinnen
+encariñado|encariñarse|lieb gewonnen
+pereza||Faulheit; me da pereza = ich habe keine Lust (weil es Mühe macht)
+quédate|quedarse|bleib (Imperativ mit te)
+cuéntamelo|contar|erzähl es mir (Imperativ mit me und lo)
+levántate|levantarse|steh auf (Imperativ mit te)
+levántese|levantarse|stehen Sie auf (Imperativ, usted)
+siéntate|sentarse|setz dich (Imperativ mit te)
+siéntese|sentarse|setzen Sie sich (Imperativ, usted)
+vete|irse|geh weg (Imperativ mit te)
+llévatelo|llevarse|nimm es mit (Imperativ mit te und lo)
+díselo|decir|sag es ihm, ihr (Imperativ mit se und lo)
+enséñamelas|enseñar|zeig sie mir (Imperativ mit me und las)
+enséñemelas|enseñar|zeigen Sie sie mir (Imperativ, usted)
+despiértame|despertar|weck mich (Imperativ mit me)
+ciérrela|cerrar|schließen Sie sie (Imperativ, usted)
+olvídelo|olvidar|vergessen Sie es (Imperativ, usted)
+explíqueselo|explicar|erklären Sie es ihm, ihr (Imperativ, usted)
+cómetelo|comerse|iss es auf (Imperativ mit te und lo)
+cuéntemelo|contar|erzählen Sie es mir (Imperativ, usted)
+llámeme|llamar|rufen Sie mich an (Imperativ, usted)
+despiérteme|despertar|wecken Sie mich (Imperativ, usted)
+lléveselo|llevarse|nehmen Sie es mit (Imperativ, usted)
+váyase|irse|gehen Sie (Imperativ, usted)
+merienda||Zwischenmahlzeit am Nachmittag
+guiri||ausländischer Tourist (umgangssprachlich, Spanien)
+guiris|guiri|ausländische Touristen (umgangssprachlich, Spanien)
 `
 };
 

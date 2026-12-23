@@ -13,3 +13,13 @@ test('jedes Fest hat in jedem Jahr einen gültigen Termin', () => {
     const dt = ev[1](y); assert.ok(dt instanceof Date && !isNaN(dt) && dt.getFullYear() === y, `${ev[0]} ${y}`);
   }
 });
+// Bis 26.12.6 hing die Karte am Tag selbst: Bei gerader Länge der Liste erschien die Hälfte nie (Land & Leute mit 20 und 22 Karten,
+// sobald es alte Sätze zum Erinnern gab, spanische falsche Freunde immer)
+test('Fundstück: jede Karte aus Land & Leute und jeder falsche Freund kommt dran, auch mit alten Sätzen zum Erinnern', () => {
+  for (const lang of ['sv', 'es']) {
+    const seen = app.run(`(() => { DB = freshDB(); buildBank(); const it = BANK.${lang}[0]; DB.st[it.id] = { ivl:200, last:'2026-01-01', due:'2027-01-01', n:9 };
+      const k = new Set(), f = new Set(); let old = 0; for (let i = 0; i < 400; i++) { const x = fundstueck('${lang}', addDays('2027-01-07', i)); if (x.kind === 'kultur') k.add(x.e.id); else if (x.kind === 'friend') f.add(x.ff[0]); else if (x.kind === 'recall') old++; }
+      return { k:k.size, f:f.size, old, K:KULTUR.${lang}.length, F:FALSE_FRIENDS.${lang}.length }; })()`);
+    assert.equal(seen.k, seen.K, lang); assert.equal(seen.f, seen.F, lang); assert.ok(seen.old > 50, `${lang}: ${seen.old} Erinnerungen`);
+  }
+});

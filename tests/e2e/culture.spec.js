@@ -36,7 +36,7 @@ test('Filter: nur eine Kategorie, „Alle“ zeigt wieder alles mit Überschrift
   await expect(page.locator('h2.grp')).toHaveCount(0);
   await page.click('[data-a=kultcat][data-c=alle]');
   await expect(page.locator('.kcard')).toHaveCount(all);
-  await expect(page.locator('h2.grp').first()).toHaveText('Sprache');
+  await expect(page.locator('h2.grp').first()).toHaveText('Ohne deutsches Wort');
 });
 test('Lesetext aus einer Karte: zurück führt nach Land & Leute, der Filter bleibt', async ({ page }) => {
   await seed(page, freshDB('sv'));

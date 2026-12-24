@@ -194,3 +194,15 @@ test('Echte Antworten vom 13.12.: Fehler bleiben Fehler, richtige Nachbarn gelte
   ];
   for (const [lang, t, v] of ok) assert.equal(judge(lang, t, v), 'ok', v);
 });
+// Bildschirmfoto vom 24.12.: „Me di cuenta que tenía sueño“ galt an zwei Stellen als falsch. Falsch ist nur das fehlende de; müde heißt
+// auch tener sueño, bei „Estoy cansado“ galt es schon. Gefunden mit tools/quer.js: was in einem Satz gilt und in einem anderen fehlt
+test('müde: tener sueño gilt in jedem Satz, das de vor que bleibt nötig', () => {
+  const judge = (lang, target, input) => { const it = BANK[lang].find(i => i.target === target); assert.ok(it, target); return res(input, [it.target].concat(it.alts), lang, judgeOpts({ type:'free', id:it.id })); };
+  for (const [lang, t, v, want] of [
+    ['es', 'Me di cuenta de que estaba cansado.', 'Me di cuenta de que tenía sueño', 'ok'], ['es', 'Me di cuenta de que estaba cansado.', 'Me di cuenta que tenía sueño', 'bad'],
+    ['es', 'Estaba cansado, así que se acostó temprano.', 'Tenía sueño, así que se acostó pronto', 'ok'], ['es', 'Sé que estás cansado.', 'Sé que tienes sueño', 'ok'],
+    ['es', 'Me da igual.', 'Me da lo mismo', 'ok'], ['es', 'Esta mañana me he levantado temprano.', 'Esta mañana me he levantado pronto', 'ok'],
+    ['es', 'La película es aburrida.', 'La peli es aburrida', 'ok'], ['es', 'No te pongas furioso, solo era una broma.', 'No te pongas furioso, solamente era una broma', 'ok'],
+    ['sv', 'Affären öppnas klockan nio.', 'Affären öppnar klockan nio', 'ok'], ['sv', 'Företaget måste informera sina kunder om dataläckan.', 'Firman måste informera sina kunder om dataläckan', 'ok'],
+    ['sv', 'Räkningen måste betalas senast på fredag.', 'Fakturan måste betalas senast på fredag', 'ok']]) assert.equal(judge(lang, t, v), want, v);
+});

@@ -340,6 +340,8 @@ const SCENES = [
   // Rückmeldung nach deinen Antworten vom 22. und 23.12.: eine andere Form, ein anderes Wort, sin statt hennes, mehrere Stellen
   ['fehler-form', runDB('sv', 'free', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.'), [click('[data-a=daily]'), answer('Kommunen stängde simhallen vilket upprör många familjer')]],
   // Zusammengesetzte Zeit gegen ein anderes Verb (26.12.22): är → har … gått
+  // 26.12.25: tenía sueño gilt für müde, falsch ist nur das fehlende de
+  ['fehler-de-que', runDB('es', 'free', 'Me di cuenta de que estaba cansado.'), [click('[data-a=daily]'), answer('Me di cuenta que tenía sueño')]],
   ['fehler-zeitform', runDB('sv', 'free', 'Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.'), [click('[data-a=daily]'), answer('Kirurgen som patienten har att tacka för sitt liv är nu i pension')]],
   ['fehler-woerter', runDB('sv', 'free', 'Det tar tid att lära sig att spela fiol ordentligt.'), [click('[data-a=daily]'), answer('Det tar tid att lära sig spelar fiol rätt')]],
   ['fehler-sin', runDB('sv', 'free', 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.'), [click('[data-a=daily]'), answer('Sin debattartikel väckte stor uppmärksamhet i hela landet')]],

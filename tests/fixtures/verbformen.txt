@@ -169,6 +169,7 @@ sv handla (Gruppe 1): handlar, handlade, handlat; handlad, handlat, handlade; ha
 sv hantera (Gruppe 1): hanterar, hanterade, hanterat; hanterad, hanterat, hanterade; hanteras, hanterades
 sv harkla (Gruppe 1): harklar, harklade, harklat; harklad, harklat, harklade; harklas, harklades
 sv hata (Gruppe 1): hatar, hatade, hatat; hatad, hatat, hatade; hatas, hatades
+sv haverera (Gruppe 1): havererar, havererade, havererat; havererad, havererat, havererade; havereras, havererades
 sv heta (unregelmäßig): heter, hette, hetat
 sv hindra (Gruppe 1): hindrar, hindrade, hindrat; hindrad, hindrat, hindrade; hindras, hindrades
 sv hinna (unregelmäßig): hinner, hann, hunnit
@@ -860,6 +861,7 @@ es felicitar: felicito felicita felicitamos, felicité felicitó felicitaron, fe
 es fiarse: fío fía fiamos, fie fio fiaron, fíe fiemos, fiaré, fiara, fiado, fiando, fía fiad
 es fijar: fijo fija fijamos, fijé fijó fijaron, fije fijemos, fijaré, fijara, fijado, fijando, fija fijad
 es filmar: filmo filma filmamos, filmé filmó filmaron, filme filmemos, filmaré, filmara, filmado, filmando, filma filmad
+es finalizar: finalizo finaliza finalizamos, finalicé finalizó finalizaron, finalice finalicemos, finalizaré, finalizara, finalizado, finalizando, finaliza finalizad
 es financiar: financio financia financiamos, financié financió financiaron, financie financiemos, financiaré, financiara, financiado, financiando, financia financiad
 es fingir: finjo finge fingimos, fingí fingió fingieron, finja finjamos, fingiré, fingiera, fingido, fingiendo, finge fingid
 es firmar: firmo firma firmamos, firmé firmó firmaron, firme firmemos, firmaré, firmara, firmado, firmando, firma firmad
@@ -1031,6 +1033,7 @@ es prescindir: prescindo prescinde prescindimos, prescindí prescindió prescind
 es presentar: presento presenta presentamos, presenté presentó presentaron, presente presentemos, presentaré, presentara, presentado, presentando, presenta presentad
 es presidir: presido preside presidimos, presidí presidió presidieron, presida presidamos, presidiré, presidiera, presidido, presidiendo, preside presidid
 es prestar: presto presta prestamos, presté prestó prestaron, preste prestemos, prestaré, prestara, prestado, prestando, presta prestad
+es presupuestar: presupuesto presupuesta presupuestamos, presupuesté presupuestó presupuestaron, presupueste presupuestemos, presupuestaré, presupuestara, presupuestado, presupuestando, presupuesta presupuestad
 es pretender: pretendo pretende pretendemos, pretendí pretendió pretendieron, pretenda pretendamos, pretenderé, pretendiera, pretendido, pretendiendo, pretende pretended
 es probar: pruebo prueba probamos, probé probó probaron, pruebe probemos, probaré, probara, probado, probando, prueba probad
 es proceder: procedo procede procedemos, procedí procedió procedieron, proceda procedamos, procederé, procediera, procedido, procediendo, procede proceded
@@ -1086,6 +1089,7 @@ es rendirse: rindo rinde rendimos, rendí rindió rindieron, rinda rindamos, ren
 es renovar: renuevo renueva renovamos, renové renovó renovaron, renueve renovemos, renovaré, renovara, renovado, renovando, renueva renovad
 es rentar: rento renta rentamos, renté rentó rentaron, rente rentemos, rentaré, rentara, rentado, rentando, renta rentad
 es renunciar: renuncio renuncia renunciamos, renuncié renunció renunciaron, renuncie renunciemos, renunciaré, renunciara, renunciado, renunciando, renuncia renunciad
+es reparar: reparo repara reparamos, reparé reparó repararon, repare reparemos, repararé, reparara, reparado, reparando, repara reparad
 es repartir: reparto reparte repartimos, repartí repartió repartieron, reparta repartamos, repartiré, repartiera, repartido, repartiendo, reparte repartid
 es repetir: repito repite repetimos, repetí repitió repitieron, repita repitamos, repetiré, repitiera, repetido, repitiendo, repite repetid
 es repoblar: repueblo repuebla repoblamos, repoblé repobló repoblaron, repueble repoblemos, repoblaré, repoblara, repoblado, repoblando, repuebla repoblad

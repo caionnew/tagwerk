@@ -47,8 +47,8 @@ function equiv(t, lang){
       .replace(/\bsen dess\b/g, 'sedan dess').replace(/\b(för \S+ \S+) sen\b/g, '$1 sedan').replace(/^sen /, 'sedan ')
       .replace(/\b(tar|går|tog|gick|tagit|gått|ta|gå)((?: \S+){0,2}?) (?:en|på) promenad\b(?! (?:inte|aldrig|alltid|ofta|sällan|redan|också|bara|nog|gärna|kanske|ju|väl)\b)/g, (m, v, mid) => PROMENERA[v] + mid);
   }
-  // „wohl“, „wahrscheinlich“: seguramente gilt wie probablemente
-  if (lang === 'es') x = x.replace(/\bseguramente\b/g, 'probablemente');
+  // „wohl“, „wahrscheinlich“: seguramente gilt wie probablemente; „nur“: solamente wie solo; Film: peli wie película (seit 26.12.25)
+  if (lang === 'es') x = x.replace(/\bseguramente\b/g, 'probablemente').replace(/\bsolamente\b/g, 'solo').replace(/\bpeli(s?)\b/g, 'película$1');
   return x;
 }
 // Gleichwertige Wörter in der Lösung so, wie du sie geschrieben hast: Mit „arbeta“ steht „arbetar“ da, nicht „jobbar“. Die Korrektur
@@ -63,7 +63,8 @@ const OWN_WORDS = { sv:[
   ['\\bmamma(?=s?\\b)', '\\bmors?\\b', 'mor'], ['\\bmor(?=s?\\b)', '\\bmammas?\\b', 'mamma'],
   ['\\bpappa(?=s?\\b)', '\\bfars?\\b', 'far'], ['\\bfar(?=s?\\b)', '\\bpappas?\\b', 'pappa']
 ], es:[
-  ['\\bprobablemente\\b', '\\bseguramente\\b', 'seguramente'],
+  ['\\bprobablemente\\b', '\\bseguramente\\b', 'seguramente'], ['\\bsolo\\b', '\\bsolamente\\b', 'solamente'],
+  ['(?<![a-záéíóúñü])película(?=s?\\b)', '\\bpelis?\\b', 'peli'],
   // ohne u-Flag: Wortgrenzen um á von Hand
   ['(?<![a-záéíóúñü])mamá(?![a-záéíóúñü])', '(?<![a-záéíóúñü])madre(?![a-záéíóúñü])', 'madre'], ['(?<![a-záéíóúñü])madre(?![a-záéíóúñü])', '(?<![a-záéíóúñü])mamá(?![a-záéíóúñü])', 'mamá'],
   ['(?<![a-záéíóúñü])papá(?![a-záéíóúñü])', '(?<![a-záéíóúñü])padre(?![a-záéíóúñü])', 'padre'], ['(?<![a-záéíóúñü])padre(?![a-záéíóúñü])', '(?<![a-záéíóúñü])papá(?![a-záéíóúñü])', 'papá']

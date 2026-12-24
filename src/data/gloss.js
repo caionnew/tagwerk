@@ -4083,6 +4083,25 @@ handstil||Handschrift (en-Wort)
 ritat|rita|gezeichnet (Supinum)
 h:et|h|das h (der Buchstabe)
 berg||Berg (ett-Wort); auch Nachname (Fridtjuv Berg)
+fackförening||Gewerkschaft (en-Wort)
+fackföreningen|fackförening|die Gewerkschaft
+renoveringsarbete||Renovierungsarbeit (ett-Wort)
+renoveringsarbeten|renoveringsarbete|Renovierungsarbeiten
+oväsen||Lärm, Krach (ett-Wort)
+oväsendet|oväsen|der Lärm, der Krach
+haverera||eine Panne haben; verunglücken
+havererade|haverera|hatte eine Panne; verunglückte (haverera)
+varsitt|varsin|je ein, jeder ein eigenes (vor ett-Wörtern)
+varsin||je ein, jeder ein eigener (vor en-Wörtern)
+stationsbyggnad||Bahnhofsgebäude (en-Wort)
+stationsbyggnaden|stationsbyggnad|das Bahnhofsgebäude
+bergen|berg|die Berge (Plural); auch die Stadt Bergen in Norwegen
+leg||Ausweis (ett-Wort), umgangssprachlich, kurz für legitimation
+betald|betald|bezahlt
+arbetskamraten|arbetskamrat|der Arbeitskollege, die Arbeitskollegin
+såna|sån|solche (umgangssprachlich)
+minusgrader|minusgrad|Minusgrade, Grad unter null
+minusgrad||Minusgrad (en-Wort)
 låter|låta|klingt; lässt (det låter bra = das klingt gut)
 stava||buchstabieren, schreiben (Rechtschreibung)
 reform||Reform (en-Wort)
@@ -5666,6 +5685,13 @@ sorprendió|sorprender|überraschte
 hubieran|haber|hätten (Subjuntivo Plusquamperfekt)
 invitado|invitar|eingeladen
 momento||Moment
+reparar||reparieren
+reparado|reparar|repariert (Partizip)
+presupuestado|presupuestar|veranschlagt (Partizip)
+presupuestar||veranschlagen, im Budget vorsehen
+instante||Augenblick, Moment
+finalizar||enden; abschließen
+finaliza|finalizar|endet (finalizar)
 intente|intentar|versuche (Subjuntivo); por mucho que lo intente = so sehr ich es auch versuche
 consigo|conseguir|ich schaffe es; auch: mit sich
 entenderlo|entender|es verstehen

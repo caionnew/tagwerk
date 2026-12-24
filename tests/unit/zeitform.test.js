@@ -21,6 +21,7 @@ const OK = {
   'Llevábamos dos horas esperando cuando nos dijeron que el vuelo estaba cancelado.':'geübt ist llevábamos; estaba cancelado oder se había cancelado',
   'Esperamos el autobús durante tres horas.':'geübt ist Indefinido gegen Imperfecto; heute auch Perfecto',
   'Todavía no he encontrado mis gafas.':'sigo sin encontrar umgeht die Zeitform',
+  'Todavía no han arreglado la calefacción y ya estamos en noviembre.':'siguen sin arreglar umgeht die Zeitform',
   'Últimamente he dormido muy mal por el ruido de las obras.':'últimamente auch mit Präsens',
   'Esta mañana Lucía ha dado la presentación que preparó la semana pasada.':'geübt ist ha dado; preparó oder había preparado'
 };

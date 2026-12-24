@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.25
+**„Tenía sueño“ gilt für „müde“ jetzt in jedem Satz, und mit ihm gut 350 weitere richtige Fassungen.** Dein Bildschirmfoto vom 24.12.: In „Me di cuenta que tenía sueño“ war nur das fehlende „de“ falsch.
+- **Prüfung:** Bei „Estoy cansado“ galt „Tengo sueño“ schon, in vier anderen Sätzen mit „müde“ nicht. Ein neues Werkzeug sucht solche Lücken: Es lernt aus der Satzbank, was gleichwertig ist, und nennt jeden Satz, dem es fehlt. Von 919 Fassungen, die ich danach geschrieben habe, galten 363 als falsch oder als Tippfehler; die guten sind eingetragen. Beispiele: „me da lo mismo“, „se acostó pronto“, „me hace falta“, „Affären öppnar klockan nio“, „firman“ und „bolaget“ für „die Firma“, „räntorna har stigit“.
+- **Überall gleich:** „solamente“ gilt wie „solo“, „peli“ wie „película“.
+- **Unsinn entfernt:** Die App bildet zu jedem Subjuntivo auf -ra auch den auf -se und hielt „fuera“ (draußen) für ein Verb („fuese hace frío“). Das war bisher Satz für Satz von Hand ausgeschlossen, jetzt erkennt sie es.
+- **Erklärung zu „darse cuenta de que“:** Ohne „de“ hört man es oft, es gilt aber als Fehler.
+- Dazu 26 Wörter im Wörterbuch.
+
 ## 26.12.24
 **„Auch richtig“ zeigt dir nicht mehr deine eigenen Wörter, und die Leisten des Handys folgen Hell und Dunkel.**
 - **Auch richtig:** Du schreibst „se alegraron mucho cuando vieron la nieve“, richtig, und darunter steht als andere Fassung „se alegraron mucho al ver“. Verglichen wurde nur mit dem Lösungssatz, nicht mit deinem. Was nur Wörter bringt, die du selbst schon geschrieben hast, kommt nach einer richtigen Antwort nicht mehr; hier steht jetzt „muy felices“. Durchgezählt an allen Sätzen: Nach einer anderen richtigen Fassung traf es vorher gut jedes vierte Mal zu. Bleibt nichts Neues übrig, fehlt die Zeile. Nach einem Fehler ändert sich nichts.

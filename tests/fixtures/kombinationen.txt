@@ -112,16 +112,36 @@ Det förvånar mig att hon inte ens har frågat.
 Jag undrar om han verkligen förstod vad det gäller.
 Jag undrar om han faktiskt har förstått vad det gäller.
 Jag undrar om han faktiskt har fattat vad det gäller.
+Jag undrar om han faktiskt har begripit vad det gäller.
 Jag undrar om han verkligen har fattat vad det gäller.
+Jag undrar om han verkligen har begripit vad det gäller.
+Jag undrar om han verkligen förstod vad det går ut på.
+Jag undrar om han verkligen förstod vad saken gäller.
 Jag undrar om han faktiskt har fattat vad det handlar om.
+Jag undrar om han faktiskt har fattat vad det går ut på.
+Jag undrar om han faktiskt har fattat vad saken gäller.
+Jag undrar om han faktiskt har begripit vad det handlar om.
+Jag undrar om han faktiskt har begripit vad det går ut på.
+Jag undrar om han faktiskt har begripit vad saken gäller.
+Jag undrar om han faktiskt har förstått vad det går ut på.
+Jag undrar om han faktiskt har förstått vad saken gäller.
+Jag undrar om han verkligen har fattat vad det går ut på.
+Jag undrar om han verkligen har fattat vad saken gäller.
+Jag undrar om han verkligen har begripit vad det går ut på.
+Jag undrar om han verkligen har begripit vad saken gäller.
 # sv bisats | Vi flyttade eftersom vi inte längre kunde betala hyran.
 Vi har flyttat eftersom vi inte kunde betala hyran längre.
 Vi har flyttat för att vi inte kunde betala hyran längre.
 Vi flyttade därför att vi inte kunde betala hyran längre.
 Vi flyttade för att vi inte hade råd med hyran längre.
+Vi flyttade för att vi inte längre hade råd med hyran.
 Vi har flyttat eftersom vi inte hade råd med hyran längre.
+Vi har flyttat eftersom vi inte längre hade råd med hyran.
 Vi har flyttat för att vi inte hade råd med hyran längre.
+Vi har flyttat för att vi inte längre hade råd med hyran.
 Vi flyttade därför att vi inte hade råd med hyran längre.
+Vi flyttade därför att vi inte längre hade råd med hyran.
+Eftersom vi inte längre hade råd med hyran flyttade vi.
 # sv bisats | Det är ett problem som man sällan pratar om.
 Det är ett problem man sällan talar om.
 # sv bisats | Han säger att han egentligen inte har lust, men att han följer med ändå.
@@ -129,11 +149,27 @@ Han säger att han egentligen inte har någon lust, men att han ändå följer m
 Han säger att han egentligen inte vill, men att han ändå följer med.
 Han säger att han egentligen inte har någon lust, men att han följer med i alla fall.
 Han säger att han egentligen inte har någon lust, men han följer med i alla fall.
+Han säger att han egentligen inte har någon lust, men han kommer med i alla fall.
+Han säger att han egentligen inte har någon lust, men följer med i alla fall.
+Han säger att han egentligen inte har någon lust, men att han kommer med i alla fall.
 Han säger att han egentligen inte har någon lust, men han följer med ändå.
+Han säger att han egentligen inte har någon lust, men han kommer med ändå.
+Han säger att han egentligen inte har någon lust, men följer med ändå.
+Han säger att han egentligen inte har någon lust, men att han kommer med ändå.
 Han säger att han egentligen inte vill, men att han följer med i alla fall.
 Han säger att han egentligen inte vill, men han följer med i alla fall.
+Han säger att han egentligen inte vill, men han kommer med i alla fall.
+Han säger att han egentligen inte vill, men följer med i alla fall.
+Han säger att han egentligen inte vill, men att han kommer med i alla fall.
 Han säger att han egentligen inte har lust, men han följer med i alla fall.
+Han säger att han egentligen inte har lust, men han kommer med i alla fall.
+Han säger att han egentligen inte har lust, men följer med i alla fall.
+Han säger att han egentligen inte har lust, men att han kommer med i alla fall.
 Han säger att han egentligen inte vill, men han följer med ändå.
+Han säger att han egentligen inte vill, men han kommer med ändå.
+Han säger att han egentligen inte vill, men följer med ändå.
+Han säger att han egentligen inte vill, men att han kommer med ändå.
+Han säger att han egentligen inte har lust, men han kommer med ändå.
 # sv bisats | Jag är glad att vi äntligen har pratat ut.
 Jag är glad över att vi äntligen har pratat ut med varandra.
 Jag är glad över att vi till slut har pratat ut med varandra.
@@ -236,17 +272,36 @@ Hon var besviken när hon insåg att ingen ens hade kommit ihåg hennes födelse
 # sv bisats | Vi tog bilen eftersom bussen ändå inte går på söndagar.
 Vi tog bilen för att bussen inte går på söndagar ändå.
 Vi har tagit bilen för att bussen inte går på söndagar ändå.
+Vi har tagit bilen för att bussen inte kör på söndagar ändå.
+Vi tog bilen för att bussen inte kör på söndagar ändå.
 Vi har tagit bilen för att bussen ändå inte går på söndagar.
 Vi har tagit bilen för att bussen i alla fall inte går på söndagar.
+Vi har tagit bilen för att bussen i alla fall inte kör på söndagar.
+Vi har tagit bilen för att bussen ändå inte kör på söndagar.
 Vi tog bilen för att bussen i alla fall inte går på söndagar.
+Vi tog bilen för att bussen i alla fall inte kör på söndagar.
+Vi tog bilen för att bussen ändå inte kör på söndagar.
 Vi har tagit bilen eftersom bussen inte går på söndagar ändå.
 Vi har tagit bilen därför att bussen inte går på söndagar ändå.
+Vi har tagit bilen därför att bussen inte kör på söndagar ändå.
+Vi har tagit bilen eftersom bussen inte kör på söndagar ändå.
 Vi tog bilen därför att bussen inte går på söndagar ändå.
+Vi tog bilen därför att bussen inte kör på söndagar ändå.
+Vi tog bilen eftersom bussen inte kör på söndagar ändå.
 Vi har tagit bilen eftersom bussen i alla fall inte går på söndagar.
 Vi har tagit bilen därför att bussen i alla fall inte går på söndagar.
+Vi har tagit bilen därför att bussen i alla fall inte kör på söndagar.
+Vi har tagit bilen eftersom bussen i alla fall inte kör på söndagar.
 Vi har tagit bilen därför att bussen ändå inte går på söndagar.
+Vi har tagit bilen därför att bussen ändå inte kör på söndagar.
+Vi har tagit bilen eftersom bussen ändå inte kör på söndagar.
 Vi tog bilen därför att bussen i alla fall inte går på söndagar.
+Vi tog bilen därför att bussen i alla fall inte kör på söndagar.
 Vi körde bil eftersom bussen i alla fall inte går på söndagarna.
+Vi körde bil eftersom bussen i alla fall inte kör på söndagarna.
+Vi tog bilen eftersom bussen i alla fall inte kör på söndagar.
+Vi tog bilen därför att bussen ändå inte kör på söndagar.
+Vi körde bil eftersom bussen ändå inte kör på söndagarna.
 # sv bisats | Läkaren undrade om jag verkligen aldrig hade haft problem med hjärtat förut.
 Doktorn undrade om jag verkligen aldrig hade haft problem med hjärtat tidigare.
 Doktorn frågade om jag verkligen aldrig hade haft problem med hjärtat tidigare.
@@ -278,19 +333,40 @@ Fast hon alltid har bott i staden kan hon namnen på alla fåglar.
 Fast hon alltid har bott i stan kan hon namnen på alla fåglar.
 Fast hon alltid har bott i stan vet hon namnen på alla fåglar.
 Fast hon alltid har bott i stan vet hon namnet på varenda fågel.
+Fast hon alltid har bott i stan vet hon namnet på varje fågel.
 Fast hon alltid har bott i staden kan hon varje fågels namn.
+Fast hon alltid har bott i stan kan hon namnet på varje fågel.
 Trots att hon alltid har bott i staden kan hon namnen på alla fåglar.
 Även om hon alltid har bott i staden kan hon namnen på alla fåglar.
 Även om hon alltid har bott i staden kan hon namnet på varenda fågel.
+Även om hon alltid har bott i staden kan hon namnet på varje fågel.
+Trots att hon alltid har bott i staden kan hon namnet på varje fågel.
 Trots att hon alltid har bott i stan vet hon namnen på alla fåglar.
 Även om hon alltid har bott i stan vet hon namnen på alla fåglar.
 Även om hon alltid har bott i stan kan hon namnen på alla fåglar.
 Även om hon alltid har bott i stan vet hon namnet på varenda fågel.
+Även om hon alltid har bott i stan vet hon namnet på varje fågel.
+Trots att hon alltid har bott i stan vet hon namnet på varje fågel.
 Även om hon alltid har bott i staden kan hon varje fågels namn.
+Även om hon alltid har bott i stan kan hon namnet på varje fågel.
 # sv bisats | Det sägs att företaget redan har hittat en ny vd men inte vill avslöja vem.
 Det påstås att företaget redan har hittat en ny chef men inte vill säga vem det är.
+Det påstås att firman redan har hittat en ny chef men inte vill säga vem det är.
+Det påstås att bolaget redan har hittat en ny chef men inte vill säga vem det är.
+Det sägs att firman redan har hittat en ny chef men inte vill säga vem.
+Det sägs att bolaget redan har hittat en ny chef men inte vill säga vem.
 Det påstås att företaget redan har hittat en ny chef men inte vill avslöja vem det är.
+Det påstås att firman redan har hittat en ny chef men inte vill avslöja vem det är.
+Det påstås att bolaget redan har hittat en ny chef men inte vill avslöja vem det är.
+Det sägs att firman redan har hittat en ny chef men inte vill avslöja vem.
+Det sägs att bolaget redan har hittat en ny chef men inte vill avslöja vem.
 Det påstås att företaget redan har hittat en ny vd men inte vill säga vem det är.
+Det påstås att firman redan har hittat en ny vd men inte vill säga vem det är.
+Det påstås att bolaget redan har hittat en ny vd men inte vill säga vem det är.
+Det sägs att firman redan har hittat en ny vd men inte vill säga vem.
+Det sägs att bolaget redan har hittat en ny vd men inte vill säga vem.
+Det påstås att firman redan har hittat en ny vd men inte vill avslöja vem det är.
+Det påstås att bolaget redan har hittat en ny vd men inte vill avslöja vem det är.
 # sv bisats | Om vi inte gör något åt utsläppen nu blir det mycket dyrare senare.
 Om vi inte gör någonting åt utsläppen nu kommer det att bli mycket dyrare senare.
 Om vi inte gör någonting åt utsläppen nu kommer det att bli mycket dyrare längre fram.
@@ -323,6 +399,9 @@ Barnen får vara utomhus så länge det inte är mörkt ute.
 Barnen får vara utomhus så länge som det inte är mörkt ute.
 Barnen får vara ute så länge som det inte är mörkt ute.
 Barnen får vara utomhus så länge som det inte är mörkt.
+Barnen får vara utomhus så länge som det är ljust.
+Barnen får vara utomhus så länge det är ljust.
+Barnen får vara ute så länge som det är ljust.
 # sv bisats | Vi kan inte boka resan förrän vi vet om du verkligen får ledigt.
 Vi kan inte boka resan innan vi vet om du verkligen kan ta ledigt.
 Vi kan inte boka resan innan vi vet om du faktiskt får ledigt.
@@ -332,33 +411,46 @@ Vi kan boka resan först när vi vet om du faktiskt får ledigt.
 Det var skönt att få höra att operationen ändå hade gått bra.
 Det var roligt att få höra att operationen ändå hade gått bra.
 Det var härligt att få höra att operationen ändå hade gått bra.
+Det var fint att få höra att operationen ändå hade gått bra.
 Det var roligt att höra att operationen ändå hade gått bra.
 Det var härligt att höra att operationen ändå hade gått bra.
+Det var fint att höra att operationen ändå hade gått bra.
 Det var skönt att få höra att operationen trots allt gick bra.
 Det var roligt att få höra att operationen trots allt gick bra.
 Det var härligt att få höra att operationen trots allt gick bra.
+Det var fint att få höra att operationen trots allt gick bra.
 Det var roligt att höra att operationen trots allt gick bra.
 Det var härligt att höra att operationen trots allt gick bra.
+Det var fint att höra att operationen trots allt gick bra.
 Det var skönt att få höra att operationen hade gått bra trots allt.
 Det var roligt att få höra att operationen hade gått bra trots allt.
 Det var härligt att få höra att operationen hade gått bra trots allt.
+Det var fint att få höra att operationen hade gått bra trots allt.
 Det var skönt att få höra att operationen i alla fall hade gått bra.
 Det var roligt att få höra att operationen i alla fall hade gått bra.
 Det var härligt att få höra att operationen i alla fall hade gått bra.
+Det var fint att få höra att operationen i alla fall hade gått bra.
 Det var roligt att få höra att operationen trots allt hade gått bra.
 Det var härligt att få höra att operationen trots allt hade gått bra.
+Det var fint att få höra att operationen trots allt hade gått bra.
 Det var roligt att höra att operationen hade gått bra trots allt.
 Det var härligt att höra att operationen hade gått bra trots allt.
+Det var fint att höra att operationen hade gått bra trots allt.
 Det var roligt att höra att operationen i alla fall hade gått bra.
 Det var härligt att höra att operationen i alla fall hade gått bra.
+Det var fint att höra att operationen i alla fall hade gått bra.
 # sv bisats | Han medgav till slut att han inte hade läst avtalet ordentligt.
 Till slut medgav han att han inte hade läst avtalet noggrant.
 Till slut medgav han att han inte hade läst kontraktet ordentligt.
+Till slut medgav han att han inte hade läst avtalet noga.
 Han erkände till slut att han inte hade läst avtalet noggrant.
 Han erkände till slut att han inte hade läst kontraktet ordentligt.
+Han erkände till slut att han inte hade läst avtalet noga.
 Till slut erkände han att han inte hade läst avtalet noggrant.
 Till slut erkände han att han inte hade läst kontraktet ordentligt.
+Till slut erkände han att han inte hade läst avtalet noga.
 Han erkände till slut att han inte hade läst igenom avtalet noggrant.
+Han erkände till slut att han inte hade läst igenom avtalet noga.
 # sv bisats | Försvaret hävdar att den misstänkte aldrig var på brottsplatsen.
 Att den misstänkta aldrig var på brottsplatsen hävdar försvaret.
 Att den misstänkta aldrig har varit på brottsplatsen hävdar försvaret.
@@ -379,6 +471,7 @@ Doktorn menade att jag antagligen inte behöver opereras.
 Doktorn sa att jag antagligen inte behöver opereras.
 Doktorn tyckte att jag antagligen inte behöver opereras.
 Läkaren tyckte att jag antagligen inte behöver bli opererad.
+Läkaren ansåg att jag antagligen inte behöver opereras.
 Läkaren sa att jag troligen inte behöver opereras.
 Läkaren sa att jag troligtvis inte behöver opereras.
 Läkaren tyckte att jag troligen inte behöver opereras.
@@ -387,12 +480,20 @@ Doktorn menade att jag troligen inte behöver opereras.
 Doktorn sa att jag troligen inte behöver opereras.
 Doktorn tyckte att jag troligen inte behöver opereras.
 Läkaren tyckte att jag troligen inte behöver bli opererad.
+Läkaren ansåg att jag troligen inte behöver opereras.
 Doktorn menade att jag troligtvis inte behöver opereras.
 Doktorn sa att jag troligtvis inte behöver opereras.
 Doktorn tyckte att jag troligtvis inte behöver opereras.
 Läkaren tyckte att jag troligtvis inte behöver bli opererad.
+Läkaren ansåg att jag troligtvis inte behöver opereras.
 # sv bisats | Facket hotar med strejk om arbetsgivarna inte förbättrar sitt bud.
 Facket hotar med strejk ifall arbetsgivarna inte förbättrar sitt erbjudande.
+Fackföreningen hotar med strejk ifall arbetsgivarna inte förbättrar sitt erbjudande.
+Fackförbundet hotar med strejk ifall arbetsgivarna inte förbättrar sitt erbjudande.
+Fackföreningen hotar med strejk ifall arbetsgivarna inte förbättrar sitt bud.
+Fackförbundet hotar med strejk ifall arbetsgivarna inte förbättrar sitt bud.
+Fackföreningen hotar med strejk om arbetsgivarna inte förbättrar sitt erbjudande.
+Fackförbundet hotar med strejk om arbetsgivarna inte förbättrar sitt erbjudande.
 # sv bisats | Det stör mig att man nästan aldrig hittar en parkeringsplats vid sjukhuset.
 Att man nästan aldrig hittar någon parkeringsplats vid sjukhuset stör mig.
 Att man nästan aldrig hittar en parkering vid sjukhuset stör mig.
@@ -400,12 +501,16 @@ Det irriterar mig att man nästan aldrig hittar någon parkeringsplats vid sjukh
 Det irriterar mig att man nästan aldrig hittar en parkering vid sjukhuset.
 # sv bisats | Trots att företaget faktiskt går med vinst vill ledningen skära ner på personalen.
 Ledningen vill skära ner på personalen trots att företaget verkligen går med vinst.
+Ledningen vill skära ner på personalen trots att bolaget faktiskt går med vinst.
+Ledningen vill skära ner på personalen trots att firman faktiskt går med vinst.
 Fast företaget faktiskt går med vinst vill ledningen dra ner på personalen.
 Fast företaget verkligen går med vinst vill ledningen dra ner på personalen.
 Fast företaget verkligen går med vinst vill ledningen skära ner på personalen.
 Även om företaget faktiskt går med vinst vill ledningen dra ner på personalen.
 Även om företaget verkligen går med vinst vill ledningen dra ner på personalen.
 Trots att företaget verkligen går med vinst vill ledningen dra ner på personalen.
+Trots att bolaget faktiskt går med vinst vill ledningen dra ner på personalen.
+Trots att firman faktiskt går med vinst vill ledningen dra ner på personalen.
 Även om företaget verkligen går med vinst vill ledningen skära ner på personalen.
 Ledningen vill skära ner på personalen fast företaget verkligen går med vinst.
 # sv bisats | Hon bytte bransch eftersom hon inte längre stod ut med jäktet på reklambyrån.
@@ -432,6 +537,9 @@ Vet du varför fastighetsskötaren aldrig har fixat ventilationen?
 Det är mycket möjligt att löneförhandlingarna spricker igen i höst.
 Det är mycket möjligt att löneförhandlingarna återigen misslyckas i höst.
 Det är mycket möjligt att löneförhandlingarna spricker återigen i höst.
+Det är mycket möjligt att löneförhandlingarna bryter samman igen i höst.
+Det är mycket möjligt att löneförhandlingarna misslyckas igen i höst.
+Det är mycket möjligt att löneförhandlingarna strandar igen i höst.
 # sv bisats | Chefen låtsades som om han inte alls hade hört kritiken.
 Chefen låtsades som att han inte hade hört kritiken alls.
 Chefen låtsades att han inte hade hört kritiken alls.
@@ -480,11 +588,15 @@ Om jag hade vetat om det tidigare skulle jag ha gjort annorlunda.
 Om jag hade vetat det tidigare hade jag handlat annorlunda.
 Om jag hade vetat om det tidigare hade jag handlat annorlunda.
 Om jag hade vetat om det förut hade jag handlat annorlunda.
+Om jag hade vetat om det innan hade jag handlat annorlunda.
 Om jag hade vetat det förut hade jag handlat annorlunda.
+Om jag hade vetat det innan hade jag handlat annorlunda.
 Om jag hade vetat det tidigare hade jag agerat annorlunda.
 Om jag hade vetat om det tidigare hade jag agerat annorlunda.
 Om jag hade vetat om det förut hade jag agerat annorlunda.
+Om jag hade vetat om det innan hade jag agerat annorlunda.
 Om jag hade vetat det förut hade jag agerat annorlunda.
+Om jag hade vetat det innan hade jag agerat annorlunda.
 Om jag hade vetat det tidigare skulle jag ha agerat annorlunda.
 Om jag hade vetat om det tidigare skulle jag ha agerat annorlunda.
 Om jag hade vetat det tidigare skulle jag ha handlat annorlunda.
@@ -492,19 +604,26 @@ Om jag hade vetat om det tidigare skulle jag ha handlat annorlunda.
 Om jag hade vetat om det tidigare hade jag gjort annorlunda.
 Om jag hade vetat om det förut hade jag gjort annorlunda.
 Om jag hade vetat om det tidigare skulle jag ha agerat på ett annat sätt.
+Om jag hade vetat om det innan hade jag gjort annorlunda.
 Om jag hade vetat det förut hade jag gjort annorlunda.
 Om jag hade vetat det tidigare skulle jag ha agerat på ett annat sätt.
+Om jag hade vetat det innan hade jag gjort annorlunda.
 Hade jag vetat om det tidigare skulle jag ha gjort annorlunda.
 Hade jag vetat om det tidigare hade jag handlat annorlunda.
 Hade jag vetat om det förut hade jag handlat annorlunda.
+Hade jag vetat om det innan hade jag handlat annorlunda.
 Hade jag vetat det förut hade jag handlat annorlunda.
+Hade jag vetat det innan hade jag handlat annorlunda.
 Hade jag vetat om det tidigare hade jag agerat annorlunda.
 Hade jag vetat om det förut hade jag agerat annorlunda.
+Hade jag vetat om det innan hade jag agerat annorlunda.
 Hade jag vetat det förut hade jag agerat annorlunda.
+Hade jag vetat det innan hade jag agerat annorlunda.
 Hade jag vetat om det tidigare skulle jag ha agerat annorlunda.
 Hade jag vetat om det tidigare skulle jag ha handlat annorlunda.
 Hade jag vetat om det förut hade jag gjort annorlunda.
 Hade jag vetat om det tidigare skulle jag ha agerat på ett annat sätt.
+Hade jag vetat om det innan hade jag gjort annorlunda.
 # sv inversion | Först när det blev mörkt märkte vi hur sent det var.
 Inte förrän det blev mörkt insåg vi hur sent det var.
 Inte förrän det mörknade märkte vi hur sent det var.
@@ -534,6 +653,10 @@ Ju mer jag funderar på det, ju osäkrare blir jag.
 Ju mer jag tänker på det, ju osäkrare blir jag.
 Ju längre jag funderar på det, desto mer osäker blir jag.
 Ju längre jag funderar på det, ju osäkrare blir jag.
+# sv inversion | För första gången på flera år var alla syskon samlade.
+För första gången på många år var alla syskon tillsammans.
+Alla syskon var samlade för första gången på många år.
+För första gången på många år var alla syskonen tillsammans.
 # sv inversion | Där jag växte upp finns det inga affärer längre.
 Där jag växte upp finns det inte några affärer kvar.
 Där jag har vuxit upp finns det inte några affärer kvar.
@@ -563,11 +686,14 @@ Många insåg under pandemin hur viktigt det är med en säker bostad.
 Under pandemin förstod många hur viktigt det är med en trygg bostad.
 Under pandemin förstod många hur viktig en trygg bostad är.
 Under pandemin förstod många hur viktigt det är med en säker bostad.
+Under pandemin blev det tydligt för många hur viktig en trygg bostad är.
+Under pandemin blev det tydligt för många hur viktigt det är med en säker bostad.
 # sv inversion | Enligt forskarna beror ökningen främst på det varmare klimatet.
 Ökningen beror enligt forskarna främst på att klimatet blivit varmare.
 Enligt forskarna beror ökningen framför allt på att klimatet blivit varmare.
 Enligt forskarna beror ökningen i första hand på att klimatet blivit varmare.
 Enligt forskarna beror ökningen huvudsakligen på att klimatet blivit varmare.
+Enligt forskarna beror ökningen mest på att klimatet blivit varmare.
 # sv inversion | Därför har regeringen inte lyckats minska arbetslösheten.
 Regeringen har därför inte lyckats få ner arbetslösheten.
 Regeringen har därför inte lyckats sänka arbetslösheten.
@@ -580,9 +706,11 @@ Om tio år är de flesta bilarna i Sverige elbilar.
 Jag förstår ärligt talat inte varför vi behövde mötet.
 Ärligt sagt förstår jag inte varför vi behövde mötet.
 Uppriktigt sagt förstår jag inte varför vi behövde mötet.
+Ärligt talat fattar jag inte varför vi behövde mötet.
 Jag förstår ärligt talat inte varför mötet var nödvändigt.
 Ärligt sagt förstår jag inte varför mötet var nödvändigt.
 Uppriktigt sagt förstår jag inte varför mötet var nödvändigt.
+Ärligt talat fattar jag inte varför mötet var nödvändigt.
 # sv inversion | När avtalet väl var underskrivet ångrade sig flera medlemmar.
 Flera medlemmar ångrade sig när kontraktet väl var underskrivet.
 När kontraktet väl var undertecknat ångrade sig flera medlemmar.
@@ -659,6 +787,7 @@ Trots dåligt väder kom fler än tusen människor till demonstrationen.
 Trots dåligt väder kom fler än tusen personer till demonstrationen.
 Trots dåligt väder kom över tusen människor till demonstrationen.
 Trots dåligt väder kom mer än tusen människor till demonstrationen.
+Trots dåligt väder kom mer än tusen personer till demonstrationen.
 # sv inversion | Sedan i vintras pendlar hon med elcykel till kontoret.
 Sedan förra vintern pendlar hon till kontoret med elcykel.
 # sv inversion | Utan stödet från sin familj skulle hon aldrig ha klarat studierna.
@@ -671,17 +800,32 @@ Jag inser i efterhand att jag skulle ha förhandlat om min lön.
 Jag inser i efterhand att jag borde ha förhandlat om min lön.
 I efterhand förstår jag att jag skulle ha förhandlat om lönen.
 I efterhand förstår jag att jag skulle ha förhandlat om min lön.
+Så här i efterhand förstår jag att jag skulle ha förhandlat om min lön.
+Så här i efterhand förstår jag att jag skulle ha förhandlat om lönen.
 I efterhand förstår jag att jag borde ha förhandlat om min lön.
+Så här i efterhand förstår jag att jag borde ha förhandlat om min lön.
+Så här i efterhand förstår jag att jag borde ha förhandlat om lönen.
 I efterhand inser jag att jag skulle ha förhandlat om min lön.
 I efterhand är det klart för mig att jag skulle ha förhandlat om min lön.
+Så här i efterhand är det klart för mig att jag skulle ha förhandlat om min lön.
 Efteråt inser jag att jag skulle ha förhandlat om min lön.
 I efterhand står det klart för mig att jag skulle ha förhandlat om min lön.
+Så här i efterhand står det klart för mig att jag skulle ha förhandlat om min lön.
+Så här i efterhand inser jag att jag skulle ha förhandlat om min lön.
 I efterhand är det klart för mig att jag skulle ha förhandlat om lönen.
+Så här i efterhand är det klart för mig att jag skulle ha förhandlat om lönen.
 Efteråt inser jag att jag skulle ha förhandlat om lönen.
 I efterhand står det klart för mig att jag skulle ha förhandlat om lönen.
+Så här i efterhand står det klart för mig att jag skulle ha förhandlat om lönen.
+Så här i efterhand inser jag att jag skulle ha förhandlat om lönen.
 I efterhand är det klart för mig att jag borde ha förhandlat om min lön.
+Så här i efterhand är det klart för mig att jag borde ha förhandlat om min lön.
 Efteråt inser jag att jag borde ha förhandlat om min lön.
 I efterhand står det klart för mig att jag borde ha förhandlat om min lön.
+Så här i efterhand står det klart för mig att jag borde ha förhandlat om min lön.
+Så här i efterhand inser jag att jag borde ha förhandlat om min lön.
+Så här i efterhand är det klart för mig att jag borde ha förhandlat om lönen.
+Så här i efterhand står det klart för mig att jag borde ha förhandlat om lönen.
 # sv inversion | I år har elpriserna i södra Sverige stigit kraftigare än väntat.
 Elpriserna i södra Sverige har i år stigit mer än väntat.
 # sv inversion | Först efter tre timmar vid vägkanten kom bärgningsbilen äntligen.
@@ -694,21 +838,26 @@ Kommunfullmäktige har efter mycket om och men till slut godkänt detaljplanen.
 Efter mycket fram och tillbaka har kommunfullmäktige till slut godkänt detaljplanen.
 Efter mycket om och men godkände kommunfullmäktige slutligen ändå detaljplanen.
 Efter mycket fram och tillbaka har kommunfullmäktige slutligen ändå godkänt detaljplanen.
+Efter mycket fram och tillbaka har kommunfullmäktige slutligen godkänt detaljplanen.
 # sv inversion | Utomlands saknar jag framför allt allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag särskilt allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag särskilt allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag framför allt allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag speciellt allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag främst allemansrätten och lugnet i skogen.
+När jag är utomlands saknar jag mest allemansrätten och lugnet i skogen.
 När jag är utomlands saknar jag speciellt allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag främst allemansrätten och tystnaden i skogen.
 När jag är utomlands saknar jag mest av allt allemansrätten och skogens tystnad.
+När jag är utomlands saknar jag mest allemansrätten och tystnaden i skogen.
 Utomlands saknar jag särskilt allemansrätten och lugnet i skogen.
 I utlandet saknar jag särskilt allemansrätten och stillheten i skogen.
 Utomlands saknar jag speciellt allemansrätten och lugnet i skogen.
 Utomlands saknar jag främst allemansrätten och lugnet i skogen.
+Utomlands saknar jag mest allemansrätten och lugnet i skogen.
 I utlandet saknar jag speciellt allemansrätten och stillheten i skogen.
 I utlandet saknar jag främst allemansrätten och stillheten i skogen.
+I utlandet saknar jag mest allemansrätten och stillheten i skogen.
 # sv inversion | Knappt hade konserten tagit slut förrän det började ösa ner.
 Konserten hade knappt tagit slut förrän det började ösregna.
 Konserten hade knappt tagit slut innan det började ösregna.
@@ -756,7 +905,9 @@ Jag har ännu inte fått något svar av honom.
 Jag har ännu inte fått svar från honom.
 # sv tempus | När jag kom fram hade tåget redan gått.
 När jag kom dit hade tåget redan åkt.
+När jag kom dit hade tåget redan avgått.
 När jag kom hade tåget redan åkt.
+När jag kom hade tåget redan avgått.
 # sv tempus | Sedan jag flyttade hit har jag aldrig upplevt en så kall vinter.
 Sen jag flyttade hit har jag aldrig varit med om en så kall vinter.
 Sen jag flyttade hit har jag aldrig varit med om en sådan kall vinter.
@@ -786,6 +937,7 @@ Vi hade nyss ätit klart när det ringde på dörren.
 # sv tempus | Förr läste jag mycket mer än nu.
 Tidigare läste jag mycket mer än idag.
 Förut läste jag mycket mer än idag.
+Förr brukade jag läsa mycket mer än idag.
 # sv tempus | Jag har inte sett honom sedan vi gick i skolan.
 Jag har inte träffat honom sen vi gick i skolan.
 Jag har inte träffat honom sedan skoltiden.
@@ -819,6 +971,10 @@ Vi hade endast bott här i ett halvt år när barnet kom.
 Vi hade endast bott här i ett halvår när barnet föddes.
 # sv tempus | Jag läste ut boken förra veckan, men jag har fortfarande inte förstått slutet.
 Jag läste klart boken förra veckan, men har fortfarande inte förstått slutet.
+Jag läste klart boken förra veckan, men har ännu inte förstått slutet.
+Jag läste klart boken förra veckan, men jag har ännu inte förstått slutet.
+Jag läste klart boken förra veckan, men jag förstår fortfarande inte slutet.
+Jag läste ut boken förra veckan, men har ännu inte förstått slutet.
 # sv tempus | Huset har stått tomt i tio år.
 Huset har varit tomt sedan tio år tillbaka.
 Huset har varit tomt i tio år nu.
@@ -830,9 +986,14 @@ Jag pluggade i Göteborg i tre år och flyttade sedan till Stockholm.
 Jag pluggade i tre år i Göteborg, sedan flyttade jag till Stockholm.
 Jag pluggade i Göteborg i tre år, sen flyttade jag till Stockholm.
 Jag pluggade i Göteborg under tre år, därefter flyttade jag till Stockholm.
+Jag läste i Göteborg i tre år och flyttade sedan till Stockholm.
+Jag läste i tre år i Göteborg, sedan flyttade jag till Stockholm.
+Jag läste i Göteborg i tre år, sen flyttade jag till Stockholm.
+Jag läste i Göteborg under tre år, därefter flyttade jag till Stockholm.
 # sv tempus | Vi hade redan sagt hej då när han ställde en fråga till.
 Vi hade redan sagt adjö när han hade en fråga till.
 Vi hade redan sagt adjö när han frågade en sak till.
+Vi hade redan sagt adjö när han ställde ytterligare en fråga.
 Vi hade redan tagit farväl när han hade en fråga till.
 Vi hade redan tagit farväl när han frågade en sak till.
 # sv tempus | Forskarna har länge misstänkt att sömnbrist påverkar minnet.
@@ -901,6 +1062,7 @@ Hur länge hade ni känt varann innan ni flyttade tillsammans?
 Boken var så spännande att jag läste den på en kväll.
 # sv tempus | Det var första gången som jag åkte skidor, och jag ramlade hela tiden.
 Det var första gången jag åkte skidor, och jag föll hela tiden.
+Det var första gången jag åkte skidor, och jag ramlade ständigt.
 # sv tempus | Vi har inte fått något svar från kommunen än, trots att vi skickade ansökan i mars.
 Vi har inte fått något svar från kommunen ännu, trots att vi skickade in ansökan i mars.
 Vi har fortfarande inte fått något svar från kommunen, trots att vi skickade in ansökan i mars.
@@ -909,7 +1071,11 @@ Vi har inte fått något svar från kommunen än, även om vi skickade in ansök
 # sv tempus | De senaste månaderna har vi knappt träffats, eftersom vi båda har jobbat så mycket.
 De senaste månaderna har vi nästan inte träffats, därför att vi båda har jobbat så mycket.
 # sv tempus | Jag hade aldrig sett norrsken innan vi åkte till Abisko.
+Jag hade aldrig sett norrskenet innan vi reste till Abisko.
 Jag hade aldrig sett något norrsken förrän vi åkte till Abisko.
+Jag hade aldrig sett något norrsken förrän vi reste till Abisko.
+Jag hade aldrig sett norrsken förrän vi reste till Abisko.
+Jag hade aldrig sett något norrsken innan vi reste till Abisko.
 # sv tempus | Sedan vi skaffade en lådcykel har vi knappt använt bilen.
 Vi har knappt använt bilen sedan vi köpte en lådcykel.
 Vi har knappt använt bilen sedan vi skaffade lådcykel.
@@ -949,11 +1115,17 @@ Aldrig har hon varit så nervös som när hon presenterade för styrelsen först
 Aldrig har hon varit så nervös som vid sin första presentation för styrelsen.
 # sv tempus | Sedan gruvan hade lagts ner flyttade många unga från orten.
 Efter att gruvan hade stängts flyttade många unga från orten.
+Efter att gruvan hade stängts flyttade många ungdomar från orten.
+Efter att gruvan hade lagts ner flyttade många ungdomar från orten.
 När gruvan hade stängts flyttade många unga från orten.
+När gruvan hade stängts flyttade många ungdomar från orten.
+När gruvan hade lagts ner flyttade många ungdomar från orten.
+Sedan gruvan hade stängts flyttade många ungdomar från orten.
 # sv tempus | Matpriserna har stigit så mycket i år att allt fler handlar på lågpriskedjor.
 Matpriserna har ökat så kraftigt i år att allt fler handlar på lågpriskedjor.
 Matpriserna har ökat så kraftigt i år att allt fler handlar på lågprisbutiker.
 Matpriserna har gått upp så kraftigt i år att allt fler handlar på lågprisbutiker.
+Matpriserna har gått upp så kraftigt i år att allt fler handlar på lågpriskedjor.
 # sv tempus | Som barn tillbringade han varje sommar hos sina morföräldrar i Dalarna.
 När han var barn tillbringade han varje sommar hos sina farföräldrar i Dalarna.
 När han var barn var han varje sommar hos sina farföräldrar i Dalarna.
@@ -966,10 +1138,17 @@ Har du hört att fritidsgården i kvarteret har stängt?
 Vi hade just ätit klart när strömmen plötsligt gick.
 Vi hade just ätit klart när det plötsligt blev strömavbrott.
 Vi hade just ätit klart när strömmen helt plötsligt gick.
+Vi hade just ätit klart när strömmen helt plötsligt försvann.
+Vi hade just ätit klart när strömmen plötsligt försvann.
 Vi hade just ätit när det plötsligt blev strömavbrott.
 Vi hade just ätit när strömmen helt plötsligt gick.
+Vi hade just ätit när strömmen helt plötsligt försvann.
+Vi hade just ätit när strömmen plötsligt försvann.
 Vi hade precis ätit klart när det plötsligt blev strömavbrott.
 Vi hade precis ätit klart när strömmen helt plötsligt gick.
+Vi hade precis ätit klart när strömmen helt plötsligt försvann.
+Vi hade precis ätit klart när strömmen plötsligt försvann.
+Vi hade precis ätit när strömmen helt plötsligt försvann.
 # sv prep | Jag letar efter mina glasögon.
 Jag söker efter glasögonen.
 Jag söker efter mina brillor.
@@ -1742,10 +1921,13 @@ Den ena brodern blev fiskare, medan den andra flyttade till Göteborg för att l
 Badhuset håller stängt tills vidare på grund av renoveringen.
 Badhuset håller stängt tills vidare för renovering.
 Badhuset håller stängt på grund av renovering tills vidare.
+Badhuset håller stängt tills vidare på grund av renoveringsarbeten.
 Badhuset förblir stängt tills vidare på grund av renoveringen.
 Badhuset förblir stängt tills vidare för renovering.
 Badhuset förblir stängt på grund av renovering tills vidare.
+Badhuset förblir stängt tills vidare på grund av renoveringsarbeten.
 Badhuset är tills vidare stängt på grund av renoveringen.
+Badhuset är tills vidare stängt på grund av renoveringsarbeten.
 Simhallen är stängd tills vidare på grund av renoveringen.
 Simhallen förblir stängd tills vidare på grund av renoveringen.
 Simhallen håller stängt tills vidare på grund av renoveringen.
@@ -1753,6 +1935,9 @@ Simhallen är stängd tills vidare för renovering.
 Simhallen förblir stängd tills vidare för renovering.
 Simhallen håller stängt tills vidare för renovering.
 Simhallen håller stängt på grund av renovering tills vidare.
+Simhallen är stängd tills vidare på grund av renoveringsarbeten.
+Simhallen förblir stängd tills vidare på grund av renoveringsarbeten.
+Simhallen håller stängt tills vidare på grund av renoveringsarbeten.
 # sv species | Ett sådant oväder har vi inte upplevt här på årtionden.
 Ett sånt oväder har vi inte upplevt här på decennier.
 Ett sånt oväder har vi inte varit med om här på decennier.
@@ -2220,6 +2405,7 @@ Eleverna byggde upp hela scenen själva, från kulisser till belysning.
 Jag kan inte komma ihåg vad han heter.
 # sv partikel | Vi hälsar på min mormor i morgon.
 Vi ska hälsa på min farmor i morgon.
+Vi besöker min farmor i morgon.
 # sv partikel | Där håller jag inte riktigt med dig.
 Där håller jag inte helt med.
 # sv partikel | Kan du ta reda på när affären öppnar?
@@ -2229,6 +2415,8 @@ Jag orkar inte med oljudet längre.
 Jag står inte längre ut med oljudet.
 Jag orkar inte med det här bullret längre.
 Jag klarar inte av det här bullret längre.
+Jag orkar inte med det här oväsendet längre.
+Jag klarar inte av det här oväsendet längre.
 # sv partikel | Konserten ställdes in på grund av stormen.
 Konserten blev inställd på grund av ovädret.
 Konserten har ställts in på grund av ovädret.
@@ -2243,6 +2431,7 @@ Kan du se till så att alla får veta?
 Kan du se till så att alla känner till det?
 Kan du se till så att alla får veta det?
 Kan du se till så att alla är informerade?
+Kan du se till så att alla får besked?
 # sv partikel | Fabriken ska läggas ner nästa år.
 Fabriken kommer att läggas ned nästa år.
 # sv partikel | Han lade inte märke till att jag hade gått ut ur rummet.
@@ -2251,9 +2440,11 @@ Han märkte inte att jag hade lämnat rummet.
 # sv partikel | Han tog över företaget efter sin pappa.
 Han har tagit över företaget från sin pappa.
 Han har tagit över sin pappas företag.
+Han har tagit över firman efter sin pappa.
 Han övertog företaget från sin pappa.
 # sv partikel | Bilen gick sönder mitt på motorvägen.
 Bilen pajade mitt ute på motorvägen.
+Bilen havererade mitt ute på motorvägen.
 # sv partikel | Föreläsningen drog ut på tiden, så vi missade tåget.
 Föreläsningen drog över tiden, så att vi missade tåget.
 Föreläsningen drog över tiden, så att vi missade vårt tåg.
@@ -2290,6 +2481,9 @@ Polisen slog i går till mot ett nätverk med bedragare.
 Han brukar sätta på radion direkt när han vaknar.
 Han brukar sätta på radion genast när han vaknar.
 Han brukar sätta på radion med en gång när han vaknar.
+Han brukar sätta på radion så snart han vaknar.
+Så snart han vaknar sätter han oftast på radion.
+Så snart han vaknar sätter han för det mesta på radion.
 # sv partikel | Vi har bestämt oss för att sätta igång med renoveringen i vår.
 Vi har beslutat att börja med renoveringen i vår.
 Vi har bestämt att börja med renoveringen i vår.
@@ -2321,6 +2515,14 @@ Företaget sade upp nästan halva personalen i fjol.
 Företaget sade upp nästan hälften av de anställda förra året.
 Företaget sade upp nästan hälften av personalen i fjol.
 Företaget sa upp nästan halva personalen i fjol.
+Bolaget sa upp nästan halva personalen i fjol.
+Firman sa upp nästan halva personalen i fjol.
+Bolaget sa upp nästan halva personalen förra året.
+Firman sa upp nästan halva personalen förra året.
+Bolaget sa upp nästan hälften av de anställda förra året.
+Firman sa upp nästan hälften av de anställda förra året.
+Bolaget sa upp nästan hälften av personalen i fjol.
+Firman sa upp nästan hälften av personalen i fjol.
 # sv partikel | Hon kommer inte alls överens med sin nya kollega.
 Hon drar inte alls jämnt med sin nya arbetskamrat.
 # sv partikel | Kom ihåg att stänga av spisen innan du går.
@@ -2354,6 +2556,14 @@ Vi var tvungna att skjuta upp resan därför att min dotter fick feber.
 Vi var tvungna att skjuta upp resan eftersom dottern hade fått feber.
 Vi var tvungna att skjuta upp resan därför att min dotter hade fått feber.
 Vi fick skjuta upp resan därför att min dotter fick feber.
+Vi fick flytta resan därför att min dotter fick feber.
+Vi blev tvungna att skjuta upp resan därför att min dotter fick feber.
+Vi fick flytta resan eftersom min dotter fick feber.
+Vi blev tvungna att skjuta upp resan eftersom min dotter fick feber.
+Vi fick flytta resan eftersom dottern hade fått feber.
+Vi blev tvungna att skjuta upp resan eftersom dottern hade fått feber.
+Vi fick flytta resan därför att min dotter hade fått feber.
+Vi blev tvungna att skjuta upp resan därför att min dotter hade fått feber.
 # sv partikel | Innan du skickar in ansökan måste du fylla i alla fält.
 Innan du skickar iväg ansökan behöver du fylla i alla fält.
 # sv modal | Jo, det stämmer!
@@ -2376,6 +2586,10 @@ Eftersom du ju ändå ska åka till stan kan du skjutsa mig.
 # sv modal | Det kunde du väl ha sagt!
 Det kunde du ju ha berättat!
 Det kunde du ju ha sagt till mig!
+# sv modal | Jo, jag har visst betalat räkningen!
+Jo, jag har betalat fakturan!
+Jo, visst har jag betalat fakturan!
+Jo, jag har faktiskt betalat fakturan!
 # sv modal | Kom nu, vi är sena!
 Kom igen, vi är försenade!
 Kom då, vi är försenade!
@@ -2419,6 +2633,13 @@ Det är egentligen inte mitt jobb, men jag hjälper gärna till.
 # sv modal | Ring mig bara om du vill ha skjuts till stationen i morgon bitti.
 Ring bara om jag ska köra dig till stationen i morgon bitti.
 Ring bara om jag ska skjutsa dig till tågstationen i morgon bitti.
+Ring bara om du vill att jag ska köra dig till stationen i morgon bitti.
+Ring bara om du vill att jag kör dig till stationen i morgon bitti.
+# sv modal | Eftersom flytten nu en gång är bestämd får vi göra det bästa av situationen.
+Eftersom flytten nu en gång är beslutad får vi göra det bästa av läget.
+Eftersom flytten nu en gång är beslutad får vi göra det bästa av det.
+Eftersom flytten nu en gång är bestämd måste vi göra det bästa av läget.
+Eftersom flytten nu en gång är bestämd måste vi göra det bästa av det.
 # sv sin | Hon har tappat sin mobil.
 Hon har tappat bort sin mobiltelefon.
 Hon tappade sin telefon.
@@ -2448,10 +2669,27 @@ Varje medarbetare får ett eget skrivbord.
 Varje medarbetare får eget skrivbord.
 Alla anställda får ett eget skrivbord.
 Alla anställda får eget skrivbord.
+# sv sin | Barnen städade sitt rum själva.
+Barnen har städat sitt rum på egen hand.
+Barnen städade sina rum på egen hand.
 # sv sin | Företaget och dess kunder har kommit överens.
 Företaget och deras kunder kom överens.
+Firman och deras kunder kom överens.
+Bolaget och deras kunder kom överens.
+Firman och dess kunder kom överens.
+Bolaget och dess kunder kom överens.
 Företaget och deras kunder har enats.
+Firman och deras kunder har enats.
+Bolaget och deras kunder har enats.
 Företaget och deras kunder har nått en överenskommelse.
+Firman och deras kunder har nått en överenskommelse.
+Bolaget och deras kunder har nått en överenskommelse.
+Firman och deras kunder har kommit överens.
+Bolaget och deras kunder har kommit överens.
+Firman och dess kunder har enats.
+Bolaget och dess kunder har enats.
+Firman och dess kunder har nått en överenskommelse.
+Bolaget och dess kunder har nått en överenskommelse.
 # sv sin | Hon frågade honom om hans pappa fortfarande lever.
 Hon frågade om hans pappa fortfarande levde.
 Hon frågade om hans far fortfarande levde.
@@ -2470,6 +2708,10 @@ Alla borde få uttrycka sin åsikt.
 # sv sin | Hunden vek inte från sin ägares sida.
 Hunden lämnade inte sin husses sida.
 Hunden gick inte från sin husses sida.
+# sv sin | Jag pratade med Erik och hans fru om deras planer.
+Jag har pratat med Erik och hans hustru om deras planer.
+Jag talade med Erik och hans hustru om deras planer.
+Jag har talat med Erik och hans hustru om deras planer.
 # sv sin | Grannarna och deras hund har rest bort.
 Grannarna har åkt bort med sin hund.
 # sv sin | Jonas tror att hans kollegor inte gillar honom.
@@ -2501,8 +2743,11 @@ Hyresgästerna klagade på att hyrorna hade höjts mycket.
 Hyresgästerna klagade på att hyrorna hade höjts rejält.
 # sv sin | Företaget lovade sina anställda högre löner nästa år.
 Firman lovade sina anställda högre lön nästa år.
+Bolaget lovade sina anställda högre lön nästa år.
 Firman lovade sina anställda högre löner till nästa år.
+Bolaget lovade sina anställda högre löner till nästa år.
 Firman lovade sina anställda högre löner för nästa år.
+Bolaget lovade sina anställda högre löner för nästa år.
 # sv sin | Han lånade ut sin bil till en vän vars körkort hade dragits in.
 Han lånade ut sin bil till en kompis vars körkort hade blivit indraget.
 Han lånade ut sin bil till en kompis vars körkort hade återkallats.
@@ -2518,12 +2763,14 @@ Hon frågade sin handledare om hans forskargrupp även skulle vara med på konfe
 # sv sin | Företaget måste informera sina kunder om dataläckan.
 Bolaget måste informera sina kunder om dataintrånget.
 Företaget är skyldigt att informera sina kunder om dataintrånget.
+Firman måste informera sina kunder om dataintrånget.
 # sv sin | Föräldrarna är oroliga eftersom deras son inte kom hem i natt.
 Föräldrarna oroar sig eftersom deras son inte har kommit hem i natt.
 Föräldrarna är oroliga för att deras son inte har kommit hem i natt.
 Föräldrarna är oroliga därför att deras son inte har kommit hem i natt.
 # sv sin | Konstnären har inte ställt ut sina tavlor på flera år.
 Konstnären har inte ställt ut sina målningar på många år.
+Konstnären har inte ställt ut sina målningar på åratal.
 # sv sin | Många studenter finansierar sina studier med ett extrajobb.
 Många studenter betalar sina studier genom att extraknäcka.
 Många studenter betalar sina studier med ett deltidsjobb.
@@ -2553,6 +2800,8 @@ Spelarna firade vinsten med sina supportrar på torget.
 Spelarna firade segern ihop med sina supportrar på torget.
 # sv sin | Läraren och hennes kollegor har protesterat mot nedskärningarna.
 Läraren och hennes kollegor protesterade mot besparingarna.
+Läraren och hennes arbetskamrater har protesterat mot besparingarna.
+Läraren och hennes kolleger har protesterat mot besparingarna.
 # sv tid | Vi träffades för tre år sedan.
 Vi lärde känna varandra för tre år sen.
 Vi träffade varandra för tre år sen.
@@ -2672,6 +2921,7 @@ För över hundra år sen fanns här bara skog.
 För drygt hundra år sedan var det endast skog här.
 # sv tid | Vi ses på torsdag nästa vecka.
 Vi ses torsdag i nästa vecka.
+Vi träffas på torsdag i nästa vecka.
 # sv tid | Vi bodde på Gotland i tre år innan vi flyttade till Skåne.
 Vi bodde tre år på Gotland innan vi flyttade ner till Skåne.
 Vi bodde i tre år på Gotland innan vi flyttade ner till Skåne.
@@ -2698,6 +2948,7 @@ Från nästa år höjs priserna i kollektivtrafiken med tio procent.
 # sv tid | Biblioteket håller stängt över jul och nyår.
 Biblioteket är stängt under jul och nyår.
 Biblioteket förblir stängt under jul och nyår.
+Biblioteket har stängt under jul och nyår.
 # sv tid | Vi bor på landet, men min man jobbar i stan.
 Vi bor på landsbygden, men min man arbetar i staden.
 # sv tid | Min farmor lärde sig att hantera surfplattan på bara tre veckor.
@@ -2716,6 +2967,15 @@ Min mormor lärde sig att använda surfplattan på endast tre veckor.
 Mormor lärde sig hantera surfplattan på endast tre veckor.
 Mormor lärde sig använda surfplattan på endast tre veckor.
 Min mormor har på endast tre veckor lärt sig att använda surfplattan.
+# sv tid | Renoveringen av den gamla järnvägsstationen har pågått i över två år.
+Renoveringen av den gamla järnvägsstationen har hållit på i mer än två år.
+Renoveringen av den gamla stationsbyggnaden har hållit på i mer än två år.
+Renoveringen av den gamla stationsbyggnaden har hållit på i över två år.
+Renoveringen av den gamla stationsbyggnaden har pågått i mer än två år.
+# sv tid | Vi åker till fjällen varje år vid påsk.
+Vi reser till fjällen varje påsk.
+# sv framtid | Jag skulle vilja beställa en kaffe.
+Jag skulle gärna vilja ha en kaffe.
 # sv framtid | Jag tänker ta ett sabbatsår nästa år.
 Jag planerar att ta ett friår nästa år.
 Jag ska ta ett friår nästa år.
@@ -2752,6 +3012,9 @@ Jag hade för avsikt att ringa dig, men så kom något emellan.
 # sv framtid | Till dess kommer allt att vara klart.
 Då kommer allt vara klart.
 Då kommer allt vara färdigt.
+Till dess kommer allt vara färdigt.
+Till dess ska allt vara färdigt.
+Tills dess kommer allt vara färdigt.
 # sv framtid | Du får inte glömma att skriva under blanketten.
 Glöm inte att underteckna blanketten.
 Glöm inte att skriva på blanketten.
@@ -2783,10 +3046,14 @@ Vi missade tåget och fick därför ta taxi.
 Vi hann inte till tåget och fick därför ta en taxi.
 # sv framtid | Jag tänker inte betala för ett abonnemang som jag aldrig har beställt.
 Jag har inga planer på att betala för ett abonnemang jag aldrig har beställt.
+Jag har inte tänkt betala för ett abonnemang jag aldrig har beställt.
 Jag har inga planer på att betala för en prenumeration som jag aldrig har beställt.
+Jag har inte tänkt betala för en prenumeration som jag aldrig har beställt.
 Jag har inga planer på att betala för en prenumeration jag aldrig har beställt.
+Jag har inte tänkt betala för en prenumeration jag aldrig har beställt.
 # sv framtid | Om allt går enligt planerna ska bron vara färdig om två år.
 Om allt går som planerat ska bron vara klar om två år.
+Om allt går som planerat ska bron stå klar om två år.
 # sv framtid | Det kan dröja innan vi får besked från försäkringsbolaget.
 Det kan ta tid innan vi får besked från försäkringen.
 Det kan ta tid innan vi får svar från försäkringen.
@@ -2801,21 +3068,37 @@ Man borde alltid läsa det finstilta innan man undertecknar.
 Vi skulle just gå när det började regna i strömmar.
 Vi skulle just gå när det började spöregna.
 Vi skulle just gå när det började hälla ner.
+Vi var på väg att gå när det började regna i strömmar.
+Vi var på väg att gå när det började spöregna.
+Vi var på väg att gå när det började hälla ner.
 # sv framtid | På fredagar får barnen stanna uppe och titta på film i soffan.
 På fredagarna får barnen vara uppe och titta på en film i soffan.
 # sv framtid | Ni ska inte behöva vänta längre än tio minuter när det nya bokningssystemet är på plats.
 Ni borde inte behöva vänta mer än tio minuter när det nya bokningssystemet är på plats.
 Ni bör inte behöva vänta mer än tio minuter när det nya bokningssystemet är på plats.
+# sv framtid | Det skulle vara skönt att slippa pendla varje dag.
+Det vore skönt att inte behöva pendla varje dag.
+Det skulle vara härligt att inte behöva pendla varje dag.
 # sv framtid | Enligt väderprognosen kommer det att snöa kraftigt i fjällen i morgon.
 Enligt prognosen kommer det snöa kraftigt i fjällen i morgon.
 Enligt prognosen kommer det snöa mycket i fjällen i morgon.
+Enligt prognosen kommer det snöa mycket i bergen i morgon.
+Enligt prognosen kommer det snöa kraftigt i bergen i morgon.
 Enligt väderprognosen kommer det snöa mycket i fjällen i morgon.
+Enligt väderprognosen kommer det snöa mycket i bergen i morgon.
+Enligt väderprognosen kommer det snöa kraftigt i bergen i morgon.
 Enligt prognosen kommer det att snöa mycket i fjällen i morgon.
+Enligt prognosen kommer det att snöa mycket i bergen i morgon.
+Enligt prognosen kommer det att snöa kraftigt i bergen i morgon.
 Enligt väderprognosen ska det snöa mycket i fjällen i morgon.
+Enligt väderprognosen ska det snöa mycket i bergen i morgon.
+Enligt väderprognosen kommer det att snöa mycket i bergen i morgon.
+Enligt väderprognosen ska det snöa kraftigt i bergen i morgon.
 # sv framtid | Du behöver inte svara direkt, tänk på saken i lugn och ro.
 Du behöver inte svara med en gång, tänk igenom det i lugn och ro.
 Du behöver inte svara genast, tänk igenom det i lugn och ro.
 Du behöver inte svara omedelbart, tänk igenom det i lugn och ro.
+Du behöver inte svara på en gång, tänk igenom det i lugn och ro.
 # sv framtid | I sommar ska vi hyra en husbil och köra längs norrlandskusten.
 I sommar ska vi hyra husbil och åka längs norrlandskusten.
 # sv framtid | Byggarbetet vid den nya stationen ska börja först nästa vår.
@@ -2827,14 +3110,50 @@ Du kunde ju ha varnat mig om att bron var avstängd.
 # sv framtid | Om räntorna fortsätter att stiga kommer många bostadsrättsföreningar att behöva höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar att tvingas höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar att tvingas höja avgifterna.
 Om räntorna fortsätter att stiga kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntorna fortsätter att öka kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntan fortsätter att stiga kommer många bostadsrättsföreningar att tvingas höja månadsavgifterna.
+Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar att tvingas höja avgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att tvingas höja avgifterna.
+Om räntorna fortsätter att öka kommer många bostadsrättsföreningar att tvingas höja avgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar att tvingas höja avgifterna.
+Om räntan fortsätter att stiga kommer många bostadsrättsföreningar att tvingas höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar behöva höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar behöva höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter stiga kommer många bostadsrättsföreningar att behöva höja avgifterna.
 Om räntorna fortsätter att stiga kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntorna fortsätter att öka kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntan fortsätter att stiga kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
+Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja avgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja avgifterna.
+Om räntorna fortsätter att öka kommer många bostadsrättsföreningar behöva höja avgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar behöva höja avgifterna.
+Om räntan fortsätter att stiga kommer många bostadsrättsföreningar behöva höja avgifterna.
+Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntorna fortsätter att öka kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter att stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att behöva höja avgifterna.
+Om räntan fortsätter att öka kommer många bostadsrättsföreningar att behöva höja avgifterna.
 # sv framtid | Från och med nästa vecka måste alla besökare visa legitimation.
 Alla besökare måste visa legitimation från nästa vecka.
 Från nästa vecka ska alla besökare visa legitimation.
+Från nästa vecka ska alla besökare visa leg.
+Från nästa vecka måste alla besökare visa leg.
+Från och med nästa vecka ska alla besökare visa leg.
 # sv framtid | Hon hade aldrig trott att hon skulle vänja sig så snabbt vid klimatet.
 Hon skulle aldrig ha trott att hon skulle vänja sig vid klimatet så snabbt.
 Hon skulle aldrig ha trott att hon skulle vänja sig så fort vid klimatet.
@@ -2851,11 +3170,25 @@ Butiken öppnas vid nio.
 # sv passiv | Maten serveras klockan sex.
 Middagen serveras vid sex.
 Middagen serveras kl. sex.
+# sv passiv | Räkningen måste betalas senast på fredag.
+Fakturan måste betalas före fredag.
+Fakturan måste betalas senast fredag.
+Fakturan måste vara betald senast fredag.
+Räkningen måste vara betald senast fredag.
+Fakturan måste vara betald senast på fredag.
+Fakturan måste betalas till fredag.
 # sv passiv | Lagen antogs efter en lång debatt.
 Lagen blev antagen efter lång debatt.
+Lagen blev antagen efter lång diskussion.
+Lagen blev antagen efter en lång diskussion.
 Lagen klubbades igenom efter lång debatt.
+Lagen klubbades igenom efter lång diskussion.
 Efter lång debatt antogs lagen.
 Lagen godkändes efter lång debatt.
+Lagen godkändes efter lång diskussion.
+Lagen antogs efter lång diskussion.
+Lagen klubbades igenom efter en lång diskussion.
+Lagen godkändes efter en lång diskussion.
 # sv passiv | Det sägs att bron ska rivas.
 Det påstås att man ska riva bron.
 Det påstås att bron kommer att rivas.
@@ -2867,7 +3200,21 @@ Lägenheten hade renoverats innan vi flyttade dit.
 Man renoverade lägenheten innan vi flyttade dit.
 # sv passiv | Det förväntas att priserna fortsätter att stiga.
 Man förväntar sig att priserna fortsätter stiga.
+Man räknar med att priserna fortsätter stiga.
+Priserna förväntas fortsätta att öka.
+Priserna förväntas fortsätta att gå upp.
 Man förväntar sig att priserna ska fortsätta att stiga.
+Man förväntar sig att priserna ska fortsätta att öka.
+Man förväntar sig att priserna ska fortsätta att gå upp.
+Man förväntar sig att priserna fortsätter att öka.
+Man förväntar sig att priserna fortsätter att gå upp.
+Det förväntas att priserna ska fortsätta att öka.
+Man räknar med att priserna ska fortsätta att öka.
+Det förväntas att priserna ska fortsätta att gå upp.
+Man räknar med att priserna ska fortsätta att gå upp.
+Man räknar med att priserna ska fortsätta att stiga.
+Man räknar med att priserna fortsätter att öka.
+Man räknar med att priserna fortsätter att gå upp.
 # sv passiv | Beslutet måste fattas senast i morgon.
 Ett beslut måste fattas till i morgon.
 Ett beslut måste tas senast i morgon.
@@ -2887,6 +3234,7 @@ Val hålls varje fjärde år.
 Felet blev upptäckt först efteråt.
 Misstaget upptäcktes inte förrän senare.
 Misstaget upptäcktes först efteråt.
+Man upptäckte felet först efteråt.
 # sv passiv | Det sägs att han är väldigt sträng.
 Man säger att han är mycket sträng.
 Man säger att han är jättesträng.
@@ -2923,13 +3271,25 @@ Det finns inga lätta lösningar på bostadskrisen.
 Kyrkan förstördes vid en brand och återuppbyggdes på femtiotalet.
 Kyrkan förstördes vid en brand och återuppbyggdes på 1950-talet.
 Kyrkan förstördes vid en brand och byggdes upp igen på 1950-talet.
+Kyrkan förstördes vid en brand och byggdes upp på nytt på 1950-talet.
+Kyrkan förstördes vid en brand och byggdes upp på nytt på femtiotalet.
 Kyrkan förstördes i en brand och återuppbyggdes på 1950-talet.
 Kyrkan blev förstörd i en brand och återuppbyggdes på 1950-talet.
 Kyrkan brann ner och återuppbyggdes på 1950-talet.
+Kyrkan förstördes av en brand och återuppbyggdes på 1950-talet.
 Kyrkan blev förstörd i en brand och återuppbyggdes på femtiotalet.
 Kyrkan brann ner och återuppbyggdes på femtiotalet.
+Kyrkan förstördes av en brand och återuppbyggdes på femtiotalet.
 Kyrkan blev förstörd i en brand och byggdes upp igen på 1950-talet.
+Kyrkan blev förstörd i en brand och byggdes upp på nytt på 1950-talet.
 Kyrkan brann ner och byggdes upp igen på 1950-talet.
+Kyrkan brann ner och byggdes upp på nytt på 1950-talet.
+Kyrkan förstördes i en brand och byggdes upp på nytt på 1950-talet.
+Kyrkan förstördes av en brand och byggdes upp på nytt på 1950-talet.
+Kyrkan förstördes av en brand och byggdes upp igen på 1950-talet.
+Kyrkan blev förstörd i en brand och byggdes upp på nytt på femtiotalet.
+Kyrkan brann ner och byggdes upp på nytt på femtiotalet.
+Kyrkan förstördes av en brand och byggdes upp på nytt på femtiotalet.
 # sv passiv | Ansökan måste skickas in senast den första mars.
 Ansökan måste lämnas in senast den 1 mars.
 Ansökan måste lämnas in senast första mars.
@@ -2954,8 +3314,11 @@ Frågan debatterades länge utan att man kom till något resultat.
 Frågan debatterades länge utan att man nådde något resultat.
 Frågan debatterades länge utan att man kom fram till ett resultat.
 # sv passiv | Flera gamla träd måste tyvärr fällas på grund av stormen.
+Flera gamla träd måste tyvärr huggas ner på grund av ovädret.
 Flera gamla träd måste dessvärre fällas efter stormen.
 Tyvärr måste flera gamla träd fällas efter stormen.
+Flera gamla träd måste dessvärre fällas på grund av ovädret.
+Tyvärr måste flera gamla träd fällas på grund av ovädret.
 # sv passiv | Det har gjorts många försök att förbättra skolresultaten.
 Många försök har gjorts att förbättra resultaten i skolan.
 Det gjordes många försök att förbättra resultaten i skolan.
@@ -2963,8 +3326,11 @@ Det gjordes många försök att förbättra resultaten i skolan.
 Inget får ändras utan styrelsens godkännande.
 # sv passiv | Boken trycktes i bara femhundra exemplar och är i dag mycket eftertraktad.
 Boken trycktes i endast femhundra exemplar och är i dag väldigt eftertraktad.
+Boken trycktes i endast femhundra exemplar och är numera mycket eftertraktad.
 Boken trycktes i bara 500 exemplar och är i dag väldigt eftertraktad.
+Boken trycktes i bara 500 exemplar och är numera mycket eftertraktad.
 Boken trycktes i endast 500 exemplar och är i dag väldigt eftertraktad.
+Boken trycktes i endast 500 exemplar och är numera mycket eftertraktad.
 # sv passiv | Det finns fortfarande mycket som kan förenklas.
 Det finns ännu mycket som skulle kunna förenklas.
 Det finns ännu mycket som kunde förenklas.
@@ -2981,19 +3347,29 @@ Allt han berättade om sin uppväxt i Norrland var sant.
 Allt vad han berättade om sin uppväxt i Norrland var sant.
 # sv relativ | Det som du säger om fastighetsägaren stämmer inte riktigt.
 Det du säger om fastighetsägaren stämmer inte helt.
+Det du säger om fastighetsägaren är inte riktigt sant.
 Vad du säger om fastighetsägaren stämmer inte helt.
+Vad du säger om fastighetsägaren är inte riktigt sant.
+Det du säger om hyresvärden stämmer inte helt.
 # sv relativ | Ingen vet vad som hände med den stulna målningen.
 Ingen vet vad som har hänt med den stulna tavlan.
 # sv relativ | Var är koftan som mormor stickade åt dig?
 Var är koftan mormor har stickat åt dig?
 # sv relativ | Kollegan som jag delar arbetsrum med kommer från Chile.
 Kollegan jag delar rum med kommer från Chile.
+Kollegan jag delar kontor med kommer från Chile.
+Arbetskamraten som jag delar rum med kommer från Chile.
+Arbetskamraten som jag delar kontor med kommer från Chile.
 # sv relativ | Kaféet där vi träffades är numera en frisersalong.
 Kaféet som vi träffades på är nu en frisersalong.
+Kaféet som vi träffades på är i dag en frisersalong.
 Caféet där vi träffades är nu en frisersalong.
 Caféet där vi lärde känna varandra är nu en frisersalong.
 Caféet där vi lärde känna varandra är numera en frisersalong.
+Caféet där vi lärde känna varandra är i dag en frisersalong.
+Caféet där vi träffades är i dag en frisersalong.
 Kaféet där vi lärde känna varandra är nu en frisersalong.
+Kaféet där vi lärde känna varandra är i dag en frisersalong.
 # sv relativ | Den som läser mycket har oftast ett större ordförråd.
 Den som läser mycket har ofta ett rikare ordförråd.
 Den som läser mycket brukar ha ett rikare ordförråd.
@@ -3012,8 +3388,10 @@ Forskaren vars studie publicerades i förra veckan utsätts nu för näthat.
 # sv relativ | Kommunen har stängt simhallen, vilket upprör många barnfamiljer.
 Kommunen har stängt simhallen, något som upprör många familjer.
 Kommunen har lagt ner simhallen, något som upprör många familjer.
+Kommunen har lagt ner simhallen, något som upprör många barnfamiljer.
 Kommunen har stängt badhuset, vilket upprör många familjer.
 Kommunen har stängt badhuset, vilket gör många familjer upprörda.
+Kommunen har lagt ner simhallen, vilket gör många familjer upprörda.
 # sv relativ | Skulderna var ett ämne som man aldrig pratade om i familjen.
 Skulderna var ett ämne man aldrig talade om i familjen.
 Skulderna var ett ämne man i familjen aldrig talade om.
@@ -3023,12 +3401,18 @@ Skulderna var ett ämne som man i familjen aldrig talade om.
 Barn vars föräldrar har skilt sig behöver framför allt trygghet.
 Barn vars föräldrar har skilt sig behöver först och främst stabilitet.
 Barn vars föräldrar har skilt sig behöver framförallt stabilitet.
+Barn vars föräldrar har skilt sig behöver främst stabilitet.
+Barn vars föräldrar har skilt sig behöver i första hand stabilitet.
 Barn vars föräldrar har gått isär behöver framför allt trygghet.
 Barn vars föräldrar har gått isär behöver först och främst stabilitet.
 Barn vars föräldrar har gått isär behöver framförallt stabilitet.
+Barn vars föräldrar har gått isär behöver främst stabilitet.
+Barn vars föräldrar har gått isär behöver i första hand stabilitet.
 Barn vars föräldrar separerat behöver framför allt trygghet.
 Barn vars föräldrar separerat behöver först och främst stabilitet.
 Barn vars föräldrar separerat behöver framförallt stabilitet.
+Barn vars föräldrar separerat behöver främst stabilitet.
+Barn vars föräldrar separerat behöver i första hand stabilitet.
 # sv relativ | Trakten dit de flyttade är känd för sina fjällsjöar.
 Trakten som de flyttade till är känd för sina bergsjöar.
 Trakten de flyttade till är känd för sina bergsjöar.
@@ -3109,37 +3493,57 @@ Vad som förvånade mig mest efter jordbävningen var hur lugna människor var.
 Bokförlaget där hon hade arbetat i tjugo år sade upp henne via mejl.
 Bokförlaget där hon hade arbetat i tjugo år sade upp henne per mejl.
 Bokförlaget där hon hade arbetat i tjugo år sade upp henne på mejl.
+Bokförlaget där hon hade arbetat i tjugo år sade upp henne via e-post.
 Bokförlaget där hon hade arbetat i tjugo år sa upp henne per mejl.
 Bokförlaget där hon hade arbetat i tjugo år sa upp henne på mejl.
+Bokförlaget där hon hade arbetat i tjugo år sa upp henne via e-post.
 Bokförlaget hon hade jobbat för i tjugo år sa upp henne via mejl.
 Bokförlaget hon hade jobbat för i tjugo år sade upp henne via mejl.
 Bokförlaget hon hade jobbat för i tjugo år sade upp henne per mejl.
 Bokförlaget hon hade jobbat för i tjugo år sade upp henne på mejl.
+Bokförlaget hon hade jobbat för i tjugo år sade upp henne via e-post.
 Bokförlaget hon hade jobbat för i tjugo år sa upp henne per mejl.
 Bokförlaget hon hade jobbat för i tjugo år sa upp henne på mejl.
+Bokförlaget hon hade jobbat för i tjugo år sa upp henne via e-post.
 Bokförlaget hon hade jobbat på i tjugo år sade upp henne via mejl.
 Bokförlaget hon hade jobbat på i tjugo år sade upp henne per mejl.
 Bokförlaget hon hade jobbat på i tjugo år sade upp henne på mejl.
+Bokförlaget hon hade jobbat på i tjugo år sade upp henne via e-post.
 Bokförlaget hon hade jobbat på i tjugo år sa upp henne per mejl.
 Bokförlaget hon hade jobbat på i tjugo år sa upp henne på mejl.
+Bokförlaget hon hade jobbat på i tjugo år sa upp henne via e-post.
 Bokförlaget som hon hade jobbat för i tjugo år sade upp henne via mejl.
 Bokförlaget som hon hade jobbat för i tjugo år sade upp henne per mejl.
 Förlaget som hon hade jobbat för i tjugo år sade upp henne per mejl.
 Förlaget som hon hade jobbat för i tjugo år sade upp henne via mejl.
 Förlaget som hon hade jobbat för i tjugo år sade upp henne på mejl.
+Förlaget som hon hade jobbat för i tjugo år sade upp henne via e-post.
 Bokförlaget som hon hade jobbat för i tjugo år sade upp henne på mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sade upp henne via e-post.
 Bokförlaget som hon hade jobbat för i tjugo år sa upp henne per mejl.
 Förlaget som hon hade jobbat för i tjugo år sa upp henne per mejl.
 Förlaget som hon hade jobbat för i tjugo år sa upp henne via mejl.
 Förlaget som hon hade jobbat för i tjugo år sa upp henne på mejl.
+Förlaget som hon hade jobbat för i tjugo år sa upp henne via e-post.
 Bokförlaget som hon hade jobbat för i tjugo år sa upp henne på mejl.
+Bokförlaget som hon hade jobbat för i tjugo år sa upp henne via e-post.
 Bokförlaget som hon hade jobbat på i tjugo år sade upp henne per mejl.
 Förlaget som hon hade jobbat på i tjugo år sade upp henne per mejl.
+Förlaget där hon hade jobbat i tjugo år sade upp henne per mejl.
 Förlaget som hon hade jobbat på i tjugo år sade upp henne via mejl.
 Förlaget som hon hade jobbat på i tjugo år sade upp henne på mejl.
+Förlaget som hon hade jobbat på i tjugo år sade upp henne via e-post.
 Bokförlaget som hon hade jobbat på i tjugo år sade upp henne på mejl.
+Förlaget där hon hade jobbat i tjugo år sade upp henne på mejl.
+Förlaget där hon hade jobbat i tjugo år sade upp henne via mejl.
+Förlaget där hon hade jobbat i tjugo år sade upp henne via e-post.
+Bokförlaget som hon hade jobbat på i tjugo år sade upp henne via e-post.
 Förlaget som hon hade jobbat på i tjugo år sa upp henne per mejl.
+Förlaget där hon hade jobbat i tjugo år sa upp henne per mejl.
 Förlaget som hon hade jobbat på i tjugo år sa upp henne på mejl.
+Förlaget som hon hade jobbat på i tjugo år sa upp henne via e-post.
+Förlaget där hon hade jobbat i tjugo år sa upp henne på mejl.
+Förlaget där hon hade jobbat i tjugo år sa upp henne via e-post.
 # sv relativ | Tolv personer sökte tjänsten, varav tre kom från Norge.
 Tolv personer har sökt tjänsten, av vilka tre kom från Norge.
 Tolv personer har sökt tjänsten, och tre av dem kom från Norge.
@@ -3448,6 +3852,9 @@ Alla gör fel ibland, det behöver man inte skämmas över.
 Alla gör fel ibland, man behöver inte skämmas för det.
 Alla gör fel ibland, det behöver man inte skämmas för.
 Alla gör misstag ibland, det behöver man inte skämmas över.
+Alla kan göra misstag, det behöver man inte skämmas över.
+Alla kan göra misstag, det är inget att skämmas över.
+Alla kan göra misstag, det behöver man inte skämmas för.
 # sv kollok | På kvällarna tar vi hänsyn till grannarna och spelar inte hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar ingen hög musik.
 På kvällen tar vi hänsyn till grannarna och spelar inte musik högt.
@@ -3584,6 +3991,7 @@ Forskarna varnar för att dra för snabba slutsatser från studien.
 # sv kollok | Experterna menar att viruset inte utgör något hot mot människor.
 Experterna anser att viruset inte utgör något hot för människor.
 Experterna anser att viruset inte utgör någon fara för människor.
+Experterna anser att viruset inte är farligt för människor.
 # sv kollok | Ingen vill ta ansvar för förseningarna i tunnelbanebygget.
 Ingen vill ta ansvaret för förseningarna i bygget av tunnelbanan.
 Ingen vill ta ansvaret för förseningarna med tunnelbanebygget.
@@ -3636,8 +4044,11 @@ Kan du duka fram medan jag gör färdigt såsen?
 Kan du duka medan jag gör färdigt såsen?
 Kan du duka bordet under tiden jag gör färdigt såsen?
 Kan du duka fram medan jag fixar såsen?
+Kan du duka fram medan jag gör klar såsen?
 Kan du duka medan jag fixar såsen?
+Kan du duka medan jag gör klar såsen?
 Kan du duka bordet under tiden jag fixar såsen?
+Kan du duka bordet under tiden jag gör klar såsen?
 # sv kollok | Jag måste bara ringa ett samtal till rörmokaren, sedan kommer jag.
 Jag måste bara ringa ett kort samtal till rörmokaren, sen kommer jag.
 # sv kollok | Facket sätter press på arbetsgivarna inför avtalsrörelsen.
@@ -3672,8 +4083,13 @@ Hon passade på och bad chefen om löneförhöjning.
 # sv kollok | Till slut fick hon rätt mot Skatteverket i domstolen.
 Hon fick till slut rätt mot Skatteverket i domstol.
 Hon fick till slut rätt i domstol mot Skatteverket.
+Hon fick till slut rätt mot Skatteverket i rätten.
 I slutändan fick hon rätt mot Skatteverket i domstol.
 I slutändan fick hon rätt i domstol mot Skatteverket.
+I slutändan fick hon rätt mot Skatteverket i rätten.
+Till sist fick hon rätt mot Skatteverket i domstol.
+Till sist fick hon rätt i domstol mot Skatteverket.
+Till sist fick hon rätt mot Skatteverket i rätten.
 # sv kollok | Vem för protokoll på dagens styrelsemöte?
 Vem skriver protokoll vid dagens styrelsemöte?
 # sv kollok | Mormor fyller nittio år på lördag och vi har hyrt en festlokal.
@@ -3733,11 +4149,14 @@ Ingen fara, vi har tid än.
 Ingen fara, vi har fortfarande tid.
 Ingen fara, vi har tid kvar.
 Ingen fara, vi har ännu tid.
+Ingen fara, vi har gott om tid.
 Ingen ko på isen, vi har tid kvar.
 Ingen ko på isen, vi har ännu tid.
+Ingen ko på isen, vi har gott om tid.
 Det är ingen fara, vi har tid än.
 Det är ingen fara, vi har tid kvar.
 Det är ingen fara, vi har ännu tid.
+Det är ingen fara, vi har gott om tid.
 # sv idiom | Sluta gå som katten kring het gröt!
 Sluta att gå som katten runt het gröt!
 # sv idiom | Det var droppen som fick bägaren att rinna över.
@@ -3770,9 +4189,15 @@ Eftersom han inte svarade på flera dagar började jag ana oråd.
 Eftersom han inte svarade på flera dagar började jag bli misstänksam.
 Eftersom han inte hade svarat på flera dagar började jag ana oråd.
 Eftersom han inte svarade i flera dagar började jag misstänka något.
+# sv idiom | I sådana lägen gäller det att ha is i magen.
+I såna lägen måste man hålla huvudet kallt.
+I sådana situationer gäller det att hålla huvudet kallt.
+I såna lägen gäller det att hålla huvudet kallt.
 # sv idiom | Att driva ett eget företag är ingen dans på rosor.
 Att driva eget företag är inte någon dans på rosor.
 Att ha ett eget företag är inte någon dans på rosor.
+Att driva en egen firma är inte någon dans på rosor.
+Att driva eget är inte någon dans på rosor.
 # sv idiom | Runt midnatt spårade festen ur helt och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde polisen.
 Framåt midnatt spårade festen helt ur och grannarna ringde efter polisen.
@@ -3887,6 +4312,9 @@ Många familjer i området var då mycket fattiga.
 Barnen lekte kurragömma i trädgården under hela eftermiddan.
 # sv falska | Byn ligger i en djup dal mellan två höga berg.
 Byn ligger i en djup dalgång mellan två höga fjäll.
+# sv falska | Flyget till Luleå blev tre timmar försenat på grund av dimma.
+Flyget till Luleå hade tre timmars försening på grund av dimman.
+Flyget till Luleå blev försenat tre timmar på grund av dimman.
 # sv falska | Inför flytten packade vi alla böcker i stora lådor.
 Före flytten packade vi ner alla böckerna i stora lådor.
 Före flytten packade vi ner alla böckerna i stora flyttkartonger.
@@ -3895,12 +4323,23 @@ Inför flytten packade vi ner alla böcker i stora flyttkartonger.
 Före flytten packade vi alla böckerna i stora flyttkartonger.
 # sv falska | Ta på dig rocken, det är minus tio grader ute.
 Sätt på dig kappan, det är minus tio grader ute.
+Sätt på dig kappan, det är tio minusgrader ute.
+Sätt på dig kappan, det är tio grader kallt ute.
+Ta på dig kappan, det är tio minusgrader ute.
+Ta på dig kappan, det är tio grader kallt ute.
 Sätt på rocken, det är minus tio grader ute.
+Sätt på rocken, det är tio minusgrader ute.
+Sätt på rocken, det är tio grader kallt ute.
+Sätt på dig rocken, det är tio minusgrader ute.
+Sätt på dig rocken, det är tio grader kallt ute.
+Ta på rocken, det är tio minusgrader ute.
+Ta på rocken, det är tio grader kallt ute.
 # sv falska | Varje lördag säljer bönderna grönsaker och ägg på torget framför kyrkan.
 På lördagarna säljer bönderna grönsaker och ägg på torget utanför kyrkan.
 # sv falska | Affären på hörnet har öppet dygnet runt och säljer även frimärken.
 Butiken på hörnet har öppet dygnet runt och säljer också frimärken.
 Butiken på hörnet är öppen dygnet runt och säljer också frimärken.
+Affären på hörnet är öppen dygnet runt och säljer också frimärken.
 # sv falska | Har du en penna som jag kan låna för att fylla i blanketten?
 Har du en penna jag kan låna för att fylla i formuläret?
 Har du en penna jag kan låna så att jag kan fylla i formuläret?
@@ -4265,6 +4704,7 @@ La conferencia tiene lugar en el ayuntamiento, que se está renovando.
 # es serestar | La sala estaba llena cuando llegamos.
 Cuando llegamos, la sala estaba llena.
 Cuando llegamos, el salón estaba lleno.
+Cuando llegamos, la sala estaba repleta.
 # es serestar | Mi abuelo era pescador, como su padre.
 Mi abuelo fue pescador, igual que su padre.
 # es serestar | El vestido que llevaba era de seda pura.
@@ -4295,21 +4735,51 @@ Aunque la etiqueta no prometa gran cosa, este vino está excelente.
 Aunque la etiqueta no prometa mucho, este vino está de muerte.
 # es serestar | La nueva becaria es muy lista, pero el informe todavía no está listo.
 La nueva becaria es muy lista, pero el informe aún no está terminado.
+La nueva becaria es muy inteligente, pero el informe aún no está terminado.
+La nueva becaria es muy inteligente, pero el informe aún no está listo.
+La nueva becaria es muy inteligente, pero el informe todavía no está terminado.
+La nueva becaria es muy inteligente, pero el informe no está listo todavía.
 # es serestar | Mi hermano está de camarero en un hotel mientras busca trabajo de ingeniero.
 Mi hermano trabaja de mesero en un hotel mientras busca trabajo de ingeniero.
+Mi hermano trabaja de mesero en un hotel mientras busca empleo de ingeniero.
+Mi hermano trabaja de mesero en un hotel mientras busca un puesto de ingeniero.
+Mi hermano trabaja de camarero en un hotel mientras busca empleo de ingeniero.
+Mi hermano trabaja de camarero en un hotel mientras busca un puesto de ingeniero.
+Mi hermano está de mesero en un hotel mientras busca empleo de ingeniero.
+Mi hermano está de mesero en un hotel mientras busca un puesto de ingeniero.
 Mientras busca trabajo de ingeniero, mi hermano está de camarero en un hotel.
 Mientras busca trabajo de ingeniero, mi hermano trabaja de camarero en un hotel.
 Mientras busca trabajo de ingeniero, mi hermano está de mesero en un hotel.
+Mientras busca empleo de ingeniero, mi hermano está de camarero en un hotel.
+Mientras busca un puesto de ingeniero, mi hermano está de camarero en un hotel.
 Mientras busca trabajo de ingeniero, mi hermano trabaja de mesero en un hotel.
+Mientras busca empleo de ingeniero, mi hermano trabaja de mesero en un hotel.
+Mientras busca un puesto de ingeniero, mi hermano trabaja de mesero en un hotel.
+Mientras busca empleo de ingeniero, mi hermano trabaja de camarero en un hotel.
+Mientras busca un puesto de ingeniero, mi hermano trabaja de camarero en un hotel.
+Mientras busca empleo de ingeniero, mi hermano está de mesero en un hotel.
+Mientras busca un puesto de ingeniero, mi hermano está de mesero en un hotel.
 # es serestar | El documental era tan aburrido que la mitad del público se quedó dormida.
 El documental fue tan aburrido que la mitad del público se durmió.
 # es serestar | Todas las entradas están vendidas desde hace semanas.
 Desde hace semanas, todas las entradas están vendidas.
 Desde hace semanas, todas las entradas están agotadas.
+Desde hace semanas, las entradas están agotadas.
 # es serestar | La gerente está de baja hasta el lunes, así que no se puede firmar nada.
 La gerente está de licencia hasta el lunes, así que no podemos firmar nada.
+La directora está de licencia hasta el lunes, así que no podemos firmar nada.
+La directora está de licencia hasta el lunes, por eso no podemos firmar nada.
+La gerente está de licencia hasta el lunes, por eso no podemos firmar nada.
+La directora está de baja hasta el lunes, así que no podemos firmar nada.
+La directora está de baja hasta el lunes, por eso no podemos firmar nada.
+La gerente está de baja hasta el lunes, por eso no podemos firmar nada.
+La directora está de licencia hasta el lunes, así que no se puede firmar nada.
+La directora está de licencia hasta el lunes, por eso no se puede firmar nada.
+La gerente está de licencia hasta el lunes, por eso no se puede firmar nada.
+La directora está de baja hasta el lunes, por eso no se puede firmar nada.
 # es serestar | Estamos a martes y todavía no ha llegado el pedido.
 Ya es martes y aún no ha llegado el pedido.
+Ya es martes y el pedido sigue sin llegar.
 # es pasado | Cuando era pequeño, vivía en Colonia.
 Vivía en Colonia cuando era pequeño.
 Vivía en Colonia cuando era pequeña.
@@ -4330,6 +4800,19 @@ Se apagó la luz de repente.
 Se apagó la luz de pronto.
 Se fue la luz de repente.
 Se fue la luz de pronto.
+# es pasado | Estaba cansado, así que se acostó temprano.
+Estaba cansado, por eso se acostó pronto.
+Estaba cansado, por eso se fue temprano a la cama.
+Estaba cansado, por eso se fue pronto a la cama.
+Estaba cansado, por ello se acostó pronto.
+Estaba cansado, por ello se fue temprano a la cama.
+Estaba cansado, por ello se fue pronto a la cama.
+Estaba cansado, por lo tanto se acostó pronto.
+Estaba cansado, por lo tanto se fue temprano a la cama.
+Estaba cansado, por lo tanto se fue pronto a la cama.
+Tenía sueño, así que se acostó pronto.
+Tenía sueño, así que se fue temprano a la cama.
+Tenía sueño, así que se fue pronto a la cama.
 # es pasado | Ayer llovió todo el día.
 Estuvo lloviendo todo el día ayer.
 # es pasado | En aquella época no teníamos coche e íbamos a pie a todas partes.
@@ -4527,10 +5010,12 @@ En el momento en que salí de casa, comenzó a llover.
 Justo en el momento en que salí de casa, comenzó a llover.
 Justo cuando salía de casa, comenzó a llover.
 En el momento exacto en que salí de casa, comenzó a llover.
+Justo en el momento en que salía de casa, comenzó a llover.
 En el momento en que salí de casa, se puso a llover.
 Justo en el momento en que salí de casa, se puso a llover.
 Justo cuando salía de casa, se puso a llover.
 En el momento exacto en que salí de casa, se puso a llover.
+Justo en el momento en que salía de casa, se puso a llover.
 # es pasado | Vivimos diez años en Chile y luego volvimos.
 Vivimos en Chile diez años y después regresamos.
 Vivimos en Chile diez años y luego regresamos.
@@ -4575,15 +5060,47 @@ Pasaba los veranos en el pueblo de mis abuelos de pequeña.
 Pasaba los veranos en el pueblo de mis abuelos de pequeño.
 Pasaba los veranos en el pueblo de mis abuelos cuando era niña.
 Pasaba los veranos en el pueblo de mis abuelos de niño.
+Pasaba los veranos en el pueblo de mis abuelos de niña.
 # es pasado | Mientras el profesor explicaba la tarea, alguien entró sin llamar.
 Mientras el profesor explicaba los deberes, alguien entró sin tocar.
+Mientras el maestro explicaba los deberes, alguien entró sin tocar.
+Mientras el maestro explicaba los deberes, alguien entró sin llamar.
+Mientras el maestro explicaba la tarea, alguien entró sin tocar.
+Mientras el maestro explicaba el ejercicio, alguien entró sin tocar.
+Mientras el maestro explicaba la tarea, entró alguien sin tocar.
+Mientras el profesor explicaba el ejercicio, alguien entró sin tocar.
+Mientras el profesor explicaba la tarea, entró alguien sin tocar.
+Mientras el maestro explicaba el ejercicio, alguien entró sin llamar a la puerta.
+Mientras el profesor estaba explicando la tarea, entró alguien sin tocar a la puerta.
+Mientras el maestro explicaba el ejercicio, alguien entró sin llamar.
+Mientras el maestro explicaba la tarea, entró alguien sin llamar.
 Alguien entró sin llamar mientras el profesor explicaba la tarea.
 Alguien entró sin llamar mientras el profesor explicaba los deberes.
 Alguien entró sin tocar mientras el profesor explicaba la tarea.
 Alguien entró sin llamar a la puerta mientras el profesor explicaba el ejercicio.
 Entró alguien sin llamar cuando el profesor explicaba la tarea.
 Alguien entró sin tocar a la puerta mientras el profesor estaba explicando la tarea.
+Alguien entró sin llamar mientras el maestro explicaba la tarea.
+Alguien entró sin llamar mientras el profesor explicaba el ejercicio.
+Entró alguien sin llamar mientras el profesor explicaba la tarea.
 Alguien entró sin tocar mientras el profesor explicaba los deberes.
+Alguien entró sin tocar mientras el maestro explicaba los deberes.
+Alguien entró sin llamar mientras el maestro explicaba los deberes.
+Alguien entró sin tocar mientras el maestro explicaba la tarea.
+Alguien entró sin tocar mientras el maestro explicaba el ejercicio.
+Entró alguien sin tocar mientras el maestro explicaba la tarea.
+Alguien entró sin tocar mientras el profesor explicaba el ejercicio.
+Entró alguien sin tocar mientras el profesor explicaba la tarea.
+Alguien entró sin llamar a la puerta mientras el maestro explicaba el ejercicio.
+Entró alguien sin tocar a la puerta mientras el profesor estaba explicando la tarea.
+Alguien entró sin llamar mientras el maestro explicaba el ejercicio.
+Entró alguien sin llamar mientras el maestro explicaba la tarea.
+# es pasado | Antes los periódicos se imprimían cada noche; hoy muchos solo existen en internet.
+Antes los diarios se imprimían todas las noches; hoy muchos solo existen en internet.
+# es pasado | Estuvimos dos horas en la cola y al final no quedaban entradas.
+Estuvimos dos horas haciendo cola y al final ya no quedaban entradas.
+Estuvimos dos horas haciendo cola y al final ya no había entradas.
+Estuvimos dos horas en la fila y al final ya no quedaban boletos.
 # es pasado | Conocí a mi pareja en un curso de baile hace diez años.
 Hace diez años, conocí a mi pareja en un curso de baile.
 # es pasado | Pretendía terminar la tesis en junio, pero no lo logré.
@@ -4593,13 +5110,35 @@ Pretendía acabar la tesis en junio, pero no lo conseguí.
 El edificio, que llevaba años abandonado, se cayó durante la tormenta.
 # es pasado | Siempre que viajábamos en coche, mi padre se negaba a parar en las gasolineras caras.
 Siempre que viajábamos en carro, mi padre no quería parar en las gasolineras caras.
+Cada vez que viajábamos en carro, mi padre no quería parar en las gasolineras caras.
+Cada vez que íbamos en carro, mi padre no quería parar en las gasolineras caras.
 Siempre que viajábamos en auto, mi padre no quería parar en las gasolineras caras.
+Cada vez que viajábamos en auto, mi padre no quería parar en las gasolineras caras.
+Cada vez que íbamos en auto, mi padre no quería parar en las gasolineras caras.
+Cada vez que viajábamos en coche, mi padre no quería parar en las gasolineras caras.
+Cada vez que íbamos en coche, mi padre no quería parar en las gasolineras caras.
+Cada vez que viajábamos en carro, mi padre se negaba a parar en las gasolineras caras.
+Cada vez que íbamos en carro, mi padre se negaba a parar en las gasolineras caras.
+Cada vez que viajábamos en auto, mi padre se negaba a parar en las gasolineras caras.
+Cada vez que íbamos en auto, mi padre se negaba a parar en las gasolineras caras.
 Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en coche.
 Mi padre no quería parar en las gasolineras caras siempre que viajábamos en coche.
 Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en carro.
 Mi padre se negaba a parar en las gasolineras caras siempre que viajábamos en auto.
+Mi padre se negaba a parar en las gasolineras caras cada vez que viajábamos en coche.
+Mi padre se negaba a parar en las gasolineras caras cada vez que íbamos en coche.
 Mi padre no quería parar en las gasolineras caras siempre que viajábamos en carro.
+Mi padre no quería parar en las gasolineras caras cada vez que viajábamos en carro.
+Mi padre no quería parar en las gasolineras caras cada vez que íbamos en carro.
 Mi padre no quería parar en las gasolineras caras siempre que viajábamos en auto.
+Mi padre no quería parar en las gasolineras caras cada vez que viajábamos en auto.
+Mi padre no quería parar en las gasolineras caras cada vez que íbamos en auto.
+Mi padre no quería parar en las gasolineras caras cada vez que viajábamos en coche.
+Mi padre no quería parar en las gasolineras caras cada vez que íbamos en coche.
+Mi padre se negaba a parar en las gasolineras caras cada vez que viajábamos en carro.
+Mi padre se negaba a parar en las gasolineras caras cada vez que íbamos en carro.
+Mi padre se negaba a parar en las gasolineras caras cada vez que viajábamos en auto.
+Mi padre se negaba a parar en las gasolineras caras cada vez que íbamos en auto.
 # es pasado | De repente se fue la luz y todo el barrio se quedó a oscuras.
 De pronto se cortó la luz y todo el barrio se quedó a oscuras.
 # es pasado | La abuela nos contaba historias de la guerra mientras cocinaba.
@@ -4611,6 +5150,11 @@ Mientras cocinaba, la abuela solía contarnos historias de la guerra.
 Mientras cocinaba, la abuela nos solía contar historias de la guerra.
 Mientras cocinaba, la abuela solía contarnos historias sobre la guerra.
 Mientras cocinaba, la abuela nos solía contar historias sobre la guerra.
+# es pasado | El juicio duró casi un año y terminó con una multa para la empresa.
+El juicio duró casi un año y acabó con una multa para la compañía.
+El proceso duró casi un año y acabó con una multa para la compañía.
+El proceso duró casi un año y acabó con una multa para la empresa.
+El proceso duró casi un año y terminó con una multa para la compañía.
 # es pasado | Eran las tres de la madrugada cuando sonó el teléfono.
 Cuando sonó el teléfono, eran las tres de la madrugada.
 Cuando sonó el teléfono, eran las tres de la mañana.
@@ -4624,6 +5168,8 @@ Ya se me han perdido las llaves dos veces este mes.
 Ya perdí mis llaves dos veces este mes.
 Ya se me perdieron las llaves dos veces este mes.
 He perdido mis llaves ya dos veces este mes.
+# es perfecto | Esta mañana me he levantado temprano.
+Me he levantado pronto esta mañana.
 # es perfecto | Hoy ya te lo he dicho tres veces.
 Hoy eso ya te lo he dicho tres veces.
 Hoy eso te lo he dicho ya tres veces.
@@ -4736,6 +5282,7 @@ Cuando era pequeña, una vez me caí en un río.
 De pequeño, una vez me caí en un río.
 De pequeño, me caí una vez a un río.
 Cuando era chico, una vez me caí en un río.
+De niño, una vez me caí en un río.
 Una vez me caí a un río cuando era pequeño.
 Una vez me caí a un río cuando era pequeña.
 Una vez me caí a un río de pequeño.
@@ -4743,10 +5290,13 @@ Una vez me caí en un río cuando era pequeño.
 Me caí una vez a un río cuando era pequeño.
 Una vez me caí en un río cuando era niño.
 Una vez me caí a un río cuando era chico.
+Una vez me caí a un río de niño.
+Una vez me caí a un río cuando era niño.
 Una vez me caí en un río cuando era pequeña.
 Una vez me caí en un río de pequeño.
 Me caí una vez a un río de pequeño.
 Una vez me caí en un río cuando era chico.
+Una vez me caí en un río de niño.
 # es perfecto | Este año los precios han subido mucho.
 Los precios han subido muchísimo este año.
 Los precios se han disparado este año.
@@ -4834,12 +5384,27 @@ La compañía perdió a casi la mitad de su clientela el año pasado.
 La empresa perdió a casi la mitad de su clientela el año pasado.
 # es perfecto | Nunca he estado en Sudamérica, aunque me encantaría ir.
 Nunca estuve en América del Sur, aunque me encantaría ir.
+Nunca estuve en América del Sur, aunque me gustaría mucho ir.
 Nunca estuve en Sudamérica, a pesar de que me encantaría ir.
+Nunca estuve en Sudamérica, a pesar de que me gustaría mucho ir.
+Nunca estuve en Sudamérica, aunque me gustaría mucho ir.
+Nunca he estado en América del Sur, aunque me gustaría mucho ir.
+Nunca he estado en Sudamérica, a pesar de que me gustaría mucho ir.
 Aunque me encantaría ir, nunca he estado en Sudamérica.
 Aunque me encantaría ir, nunca estuve en Sudamérica.
 Aunque me encantaría ir, nunca he estado en América del Sur.
+Aunque me gustaría mucho ir, nunca he estado en Sudamérica.
 Aunque me encantaría ir, nunca estuve en América del Sur.
+Aunque me gustaría mucho ir, nunca estuve en América del Sur.
+Aunque me gustaría mucho ir, nunca estuve en Sudamérica.
+Aunque me gustaría mucho ir, nunca he estado en América del Sur.
 # es perfecto | Hace un momento ha dimitido el alcalde, según la radio.
+Según la radio, hace un momento dimitió el alcalde.
+Según la radio, hace un momento renunció el alcalde.
+Hace un rato ha renunciado el alcalde, según la radio.
+Según la radio, hace un rato ha renunciado el alcalde.
+Según la radio, hace un momento ha renunciado el alcalde.
+Según la radio, hace un rato ha dimitido el alcalde.
 El alcalde ha dimitido hace un momento según la radio.
 El alcalde dimitió hace un momento según la radio.
 El alcalde renunció hace un momento según la radio.
@@ -4852,12 +5417,32 @@ He dormido muy mal por el ruido de la obra últimamente.
 Duermo muy mal por el ruido de la obra últimamente.
 # es perfecto | Este trimestre hemos recibido más reclamaciones que en todo el año anterior.
 Este trimestre recibimos más quejas que en todo el año anterior.
+Este trimestre hemos tenido más quejas que en todo el año pasado.
+# es perfecto | La semana pasada se jubiló el director después de cuarenta años en la empresa.
+El director se jubiló la semana pasada después de cuarenta años en la compañía.
+La semana pasada el director se jubiló después de cuarenta años en la compañía.
+La semana pasada se jubiló el director luego de cuarenta años en la compañía.
+La semana pasada se jubiló el director tras cuarenta años en la compañía.
+El director se jubiló la semana pasada luego de cuarenta años en la compañía.
+# es perfecto | Todavía no han arreglado la calefacción y ya estamos en noviembre.
+Aún no arreglaron la calefacción y ya es noviembre.
+Todavía no arreglaron la calefacción y ya es noviembre.
+Aún no han reparado la calefacción y ya estamos en noviembre.
+Aún no han reparado la calefacción y ya es noviembre.
+Aún no han arreglado la calefacción y ya es noviembre.
+Siguen sin arreglar la calefacción y ya es noviembre.
+Todavía no han reparado la calefacción y ya es noviembre.
 # es perfecto | Anoche asistimos a un debate sobre la sequía en el centro cultural del barrio.
 Fuimos a un debate sobre la sequía en el centro cultural del barrio anoche.
 # es perfecto | Desde que la empresa cambió de dueño, han despedido a la mitad de la plantilla.
+Desde que la compañía cambió de dueño, despidieron a la mitad de la plantilla.
+Desde que la compañía cambió de propietario, han despedido a la mitad de la plantilla.
 Han despedido a la mitad de la plantilla desde que la empresa cambió de dueño.
 Despidieron a la mitad de la plantilla desde que la empresa cambió de dueño.
 Han despedido a la mitad de la plantilla desde que la empresa cambió de propietario.
+Han despedido a la mitad de la plantilla desde que la compañía cambió de dueño.
+Despidieron a la mitad de la plantilla desde que la compañía cambió de dueño.
+Han despedido a la mitad de la plantilla desde que la compañía cambió de propietario.
 # es perfecto | Ayer llovió todo el día, pero hoy por fin ha salido el sol.
 Ayer llovió todo el día, pero hoy al fin salió el sol.
 # es perfecto | Ayer no me llamó nadie, pero hoy el teléfono ya ha sonado cinco veces.
@@ -4871,6 +5456,7 @@ El curso empezó el lunes y hoy ya tuvimos el primer examen.
 El lunes comenzó el curso y hoy ya tuvimos el primer examen.
 # es perfecto | El año pasado no terminó ni un libro, pero este año ya ha leído doce.
 El año pasado no acabó ni un libro, pero este año ya leyó doce.
+El año pasado no terminó de leer ni un solo libro, pero este año ya leyó doce.
 # es perfecto | Anoche nos acostamos a las tres, por eso hoy nos hemos levantado a las once.
 Anoche nos fuimos a la cama a las tres, por ello hoy nos levantamos a las once.
 Anoche nos fuimos a la cama a las tres, por lo tanto hoy nos levantamos a las once.
@@ -4892,12 +5478,19 @@ El último verano visitamos Ecuador, pero este año aún no hemos tenido vacacio
 # es perfecto | En 2015 se mudó a Lima, pero nunca ha estado en Bogotá.
 En 2015 se fue a vivir a Lima, pero no ha estado nunca en Bogotá.
 En 2015 se fue a vivir a Lima, pero no estuvo nunca en Bogotá.
+# es perfecto | El mes pasado la empresa despidió a veinte personas y esta mañana ha anunciado dos sucursales nuevas.
+El mes pasado la compañía despidió a veinte personas y esta mañana anunció dos nuevas sucursales.
+El mes pasado la compañía despidió a veinte personas y esta mañana anunció dos sucursales nuevas.
+El mes pasado la compañía despidió a veinte personas y esta mañana ha anunciado dos nuevas sucursales.
 # es perfecto | Esta mañana Lucía ha dado la presentación que preparó la semana pasada.
 Esta mañana Lucía ha hecho la presentación que había preparado la semana pasada.
 Esta mañana Lucía hizo la presentación que había preparado la semana pasada.
 # es perfecto | Mi hermano se mudó a Chile en 2015 y hoy ha abierto su propio restaurante.
 En 2015 mi hermano se fue a vivir a Chile y hoy abrió su propio restaurante.
 En 2015 mi hermano se fue a vivir a Chile y hoy ha abierto su propio restaurante.
+En 2015 mi hermano se fue a vivir a Chile y hoy ha abierto un restaurante propio.
+Mi hermano se fue a vivir a Chile en 2015 y hoy ha abierto un restaurante propio.
+En 2015 mi hermano se mudó a Chile y hoy ha abierto un restaurante propio.
 # es perfecto | El año pasado Pablo dejó de fumar y hoy ha corrido su primer maratón.
 Pablo dejó de fumar el año pasado y hoy corrió su primera maratón.
 Pablo dejó de fumar el año pasado y hoy ha corrido su primera maratón.
@@ -4913,9 +5506,16 @@ Anoche comenzó a nevar y esta mañana las escuelas cerraron.
 El último invierno fuimos a esquiar dos veces, pero este año aún no nevó.
 El último invierno fuimos a esquiar dos veces, pero este año todavía no nevó.
 El último invierno fuimos a esquiar dos veces, pero este año aún no ha nevado.
+# es perfecto | Ayer pasó todo el día en la cama, pero hace un rato me ha escrito que ya se encuentra mejor.
+Ayer se pasó todo el día en la cama, pero hace un rato me escribió que ya se siente mejor.
+Ayer se pasó todo el día en la cama, pero hace un rato me escribió que ya está mejor.
+Ayer se pasó todo el día en la cama, pero hace un rato me escribió que ya se encuentra mejor.
+Ayer se pasó todo el día en la cama, pero hace un rato me ha escrito que ya se siente mejor.
+Ayer se pasó todo el día en la cama, pero hace un rato me ha escrito que ya está mejor.
 # es subjuntivo | Antes de que te vayas, apaga la luz.
 Apaga la luz antes de que te vayas.
 Apaga la luz antes de que salgas.
+Apaga la luz antes de que te marches.
 # es subjuntivo | Es posible que venga más tarde.
 Puede que llegue más tarde.
 Puede que venga después.
@@ -4964,6 +5564,7 @@ A pesar de que llueve, salimos a pasear.
 A pesar de que llueve, vamos a pasear.
 A pesar de que llueve, vamos de paseo.
 A pesar de que llueve, damos un paseo.
+A pesar de que llueve, salimos a dar un paseo.
 Vamos a dar un paseo aunque llueve.
 Vamos a dar un paseo aunque está lloviendo.
 Salimos a pasear aunque llueve.
@@ -4971,6 +5572,7 @@ Vamos a pasear aunque llueve.
 Salimos a pasear aunque está lloviendo.
 Vamos de paseo aunque llueve.
 Damos un paseo aunque llueve.
+Salimos a dar un paseo aunque llueve.
 Vamos a pasear aunque está lloviendo.
 Vamos de paseo aunque está lloviendo.
 # es subjuntivo | Dudo que diga la verdad.
@@ -5029,14 +5631,18 @@ Puedes venir conmigo si tienes ganas.
 Puedes acompañarnos si tienes ganas.
 # es subjuntivo | Espero a que termines.
 Espero hasta que acabes.
+Espero hasta que estés listo.
 Esperaré hasta que acabes.
+Esperaré hasta que estés listo.
 Hasta que termines, te espero.
 Hasta que termines, espero.
 Hasta que acabes, te espero.
 Hasta que estés listo, te espero.
 Hasta que termines, esperaré.
 Hasta que acabes, espero.
+Hasta que estés listo, espero.
 Hasta que acabes, esperaré.
+Hasta que estés listo, esperaré.
 # es subjuntivo | Aunque no me creas, es verdad.
 Aunque no me lo creas, es cierto.
 A pesar de que no me lo creas, es cierto.
@@ -5074,6 +5680,7 @@ Habla como si supiese todo.
 Quería que vinieses.
 # es subjuntivo | Me pidió que la ayudara.
 Me pidió que le ayudase.
+Me pidió que le echase una mano.
 # es subjuntivo | Se fue sin que nadie se diera cuenta.
 Se marchó sin que nadie se diese cuenta.
 Se marchó sin que nadie lo notara.
@@ -5092,6 +5699,7 @@ Es probable que el próximo año el Gobierno aumente los impuestos.
 En cuanto recibas los resultados del análisis, avísame.
 En cuanto tengas los resultados del análisis, avísame.
 Cuando recibas los resultados del análisis, avísame.
+En cuanto te den los resultados del análisis, avísame.
 # es subjuntivo | Los vecinos piden que el ayuntamiento limite el tráfico en el barrio.
 Los vecinos exigen que el ayuntamiento reduzca el tráfico en el barrio.
 # es subjuntivo | No conozco a ningún fontanero que trabaje los fines de semana.
@@ -5101,15 +5709,24 @@ Aunque el examen era difícil, casi todos aprobaron.
 A pesar de que el examen era difícil, casi todos aprobaron.
 A pesar de que el examen fue difícil, casi todos aprobaron.
 A pesar de que el examen era difícil, aprobaron casi todos.
+A pesar de que el examen era difícil, casi todos han aprobado.
+Aunque el examen era difícil, casi todos han aprobado.
 A pesar de que el examen fue complicado, aprobaron casi todos.
+A pesar de que el examen fue duro, aprobaron casi todos.
+A pesar de que el examen fue difícil, casi todos han aprobado.
 Aprobaron casi todos aunque el examen fue difícil.
 Casi todos aprobaron aunque el examen fue difícil.
 Aprobaron casi todos aunque el examen era difícil.
 Aprobaron casi todos a pesar de que el examen fue difícil.
 Aprobaron casi todos aunque el examen fue complicado.
+Aprobaron casi todos aunque el examen fue duro.
+Casi todos han aprobado aunque el examen fue difícil.
 Casi todos aprobaron aunque el examen era difícil.
 Casi todos aprobaron a pesar de que el examen fue difícil.
+Casi todos han aprobado aunque el examen era difícil.
 Aprobaron casi todos a pesar de que el examen fue complicado.
+Aprobaron casi todos a pesar de que el examen fue duro.
+Casi todos han aprobado a pesar de que el examen fue difícil.
 # es subjuntivo | Ojalá el incendio no llegue a las casas del pueblo.
 Ojalá que el fuego no llegue a las casas del pueblo.
 # es subjuntivo | Es una pena que la biblioteca cierre los domingos.
@@ -5130,8 +5747,16 @@ Que no conteste no quiere decir que esté enfadado.
 Que no conteste no quiere decir que esté enojado.
 Que no conteste no significa que esté enojado.
 El hecho de que no conteste no quiere decir que esté enojado.
+# es subjuntivo | Antes de que se me olvide, el lunes la oficina estará cerrada.
+Antes de que me olvide, la oficina está cerrada el lunes.
+Antes de que me olvide, el lunes la oficina está cerrada.
+Antes de que me olvide, la oficina estará cerrada el lunes.
+Antes de que me olvide, el lunes está cerrada la oficina.
 # es subjuntivo | Está claro que la empresa necesita más ingenieros.
 Es evidente que la compañía necesita más ingenieros.
+Es evidente que a la empresa le hacen falta más ingenieros.
+Es obvio que la compañía necesita más ingenieros.
+Es obvio que a la empresa le hacen falta más ingenieros.
 # es perifrasis | Llevo tres años estudiando español.
 Desde hace tres años, estudio español.
 Desde hace tres años, aprendo español.
@@ -5255,6 +5880,7 @@ Cuando sonó el teléfono, justo iba a salir.
 Cuando sonó el teléfono, estaba a punto de marcharme.
 Cuando sonó el teléfono, estaba por salir.
 Cuando sonó el teléfono, me estaba yendo.
+Cuando sonó el teléfono, iba a irme.
 # es perifrasis | Lleva varios días lloviendo sin parar.
 Lleva días lloviendo sin cesar.
 Hace días que llueve sin cesar.
@@ -5280,16 +5906,21 @@ Ya no se hablaron más tras la pelea.
 No volvieron a hablarse tras la pelea.
 No han vuelto a hablarse tras la discusión.
 # es perifrasis | Al final acabó cediendo.
+Finalmente acabó por ceder.
 Acabó cediendo al final.
 Terminó cediendo al final.
 Acabó por ceder al final.
 Terminó por ceder al final.
 Ha cedido al final.
+Acabó por ceder finalmente.
 # es perifrasis | La situación va empeorando día a día.
 La situación está empeorando día tras día.
 La situación empeora día tras día.
 La situación está empeorando de día en día.
 Cada día, la situación se pone peor.
+# es perifrasis | Vengo diciendo desde hace meses que necesitamos más personal.
+Hace meses que digo que nos hace falta más personal.
+Desde hace meses digo que nos hace falta más personal.
 # es perifrasis | Al oír la noticia, se echó a llorar.
 Cuando oyó la noticia, se puso a llorar.
 Cuando oyó la noticia, rompió a llorar.
@@ -5331,8 +5962,21 @@ Mi padre ya lleva tres semanas sin fumar y respira muchísimo mejor.
 # es perifrasis | No acabo de entender por qué rechazó un empleo tan bien pagado en la embajada.
 No termino de comprender por qué rechazó un empleo tan bien pagado en la embajada.
 No termino de comprender por qué rechazó un puesto tan bien pagado en la embajada.
+No termino de comprender por qué rechazó un trabajo tan bien pagado en la embajada.
 No termino de entender por qué rechazó un puesto tan bien pagado en la embajada.
+No termino de entender por qué rechazó un trabajo tan bien pagado en la embajada.
 No acabo de comprender por qué rechazó un puesto tan bien pagado en la embajada.
+No acabo de comprender por qué rechazó un trabajo tan bien pagado en la embajada.
+# es perifrasis | Anda diciendo por ahí que se quiere ir a vivir a Canadá.
+Va diciendo por ahí que quiere mudarse a Canadá.
+Va contando a todo el mundo que se quiere mudar a Canadá.
+Va contando a todo el mundo que quiere mudarse a Canadá.
+Anda contando por ahí que se quiere mudar a Canadá.
+Anda contando por ahí que quiere mudarse a Canadá.
+# es perifrasis | Ya tiene escritos tres capítulos de su novela y quiere terminarla antes del verano.
+Ya ha escrito tres capítulos de su novela y quiere acabarla antes del verano.
+Ya tiene tres capítulos de su novela terminados y quiere acabarla antes del verano.
+Ya tiene listos tres capítulos de su novela y quiere acabarla antes del verano.
 # es perifrasis | Después de dudarlo mucho, la escritora terminó por aceptar la oferta de la editorial.
 Luego de dudarlo mucho, la escritora acabó aceptando la oferta de la editorial.
 Tras dudarlo mucho, la escritora acabó aceptando la oferta de la editorial.
@@ -5348,12 +5992,20 @@ La escritora terminó por aceptar la oferta de la editorial tras dudarlo mucho.
 La escritora acabó aceptando la oferta de la editorial tras dudarlo mucho.
 La escritora acabó por aceptar la oferta de la editorial tras dudarlo mucho.
 La escritora terminó aceptando la oferta de la editorial tras dudarlo mucho.
+# es perifrasis | En plena discusión llegó a acusarme de haber falsificado las cuentas.
+En plena pelea llegó incluso a acusarme de haber falsificado las cuentas.
+En medio de la discusión llegó incluso a acusarme de haber falsificado las cuentas.
 # es perifrasis | Sigue sin recibir respuesta del ayuntamiento, aunque reclamó hace dos meses.
 Todavía no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
 Aún no ha recibido respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
+Todavía no ha recibido ninguna respuesta del ayuntamiento, a pesar de que reclamó hace dos meses.
 Aunque reclamó hace dos meses, sigue sin recibir respuesta del ayuntamiento.
 Aunque reclamó hace dos meses, todavía no ha recibido respuesta del ayuntamiento.
 Aunque reclamó hace dos meses, aún no ha recibido respuesta del ayuntamiento.
+Aunque reclamó hace dos meses, todavía no ha recibido ninguna respuesta del ayuntamiento.
+Aunque se quejó hace dos meses, todavía no ha recibido respuesta del ayuntamiento.
+# es perifrasis | Hay que rellenar el formulario en mayúsculas y firmar cada página.
+Se debe rellenar el formulario en mayúsculas y firmar todas las páginas.
 # es perifrasis | Cuando llegó la policía, los ladrones estaban vaciando la caja fuerte.
 Los ladrones estaban vaciando la caja fuerte cuando llegó la policía.
 Los ladrones estaban vaciando la caja fuerte cuando la policía llegó.
@@ -5385,15 +6037,22 @@ Habla muy bien para su edad.
 # es porpara | Por mucho que lo intente, no consigo entenderlo.
 Por más que lo intento, no consigo entenderlo.
 Por más que lo intento, no lo entiendo.
+Por más que lo intento, no consigo comprenderlo.
 Por más que lo intente, no lo entiendo.
 No consigo entenderlo por más que lo intente.
+Por más que lo intente, no consigo comprenderlo.
+Por mucho que lo intento, no consigo comprenderlo.
 No consigo entenderlo por mucho que lo intento.
 No lo entiendo por mucho que lo intente.
 No lo entiendo por mucho que lo intento.
 No lo consigo entender por más que lo intento.
+No consigo comprenderlo por mucho que lo intente.
 No consigo entenderlo por más que lo intento.
 No lo entiendo por más que lo intento.
+No consigo comprenderlo por más que lo intento.
 No lo entiendo por más que lo intente.
+No consigo comprenderlo por más que lo intente.
+No consigo comprenderlo por mucho que lo intento.
 # es porpara | Para ser su primera novela, está muy bien escrita.
 Para tratarse de su primer libro, está muy bien escrito.
 Para tratarse de su primera novela, está escrita muy bien.
@@ -5449,6 +6108,12 @@ Coge mi paraguas, por si acaso llueve.
 Aceptó el traslado por sus hijos y no para cobrar más dinero.
 # es porpara | La reforma de la cocina tiene que estar terminada para Navidad.
 La renovación de la cocina tiene que estar acabada para Navidad.
+La renovación de la cocina debe estar acabada para Navidad.
+La reforma de la cocina debe estar acabada para Navidad.
+La renovación de la cocina tiene que estar lista para Navidad.
+La renovación de la cocina debe estar lista para Navidad.
+La renovación de la cocina debe estar terminada para Navidad.
+La reforma de la cocina debe estar lista para Navidad.
 # es porpara | Para mí, lo más importante de un trabajo es el ambiente.
 Lo más importante de un trabajo es el ambiente para mí.
 # es porpara | Todavía quedan muchos detalles por resolver.
@@ -5456,6 +6121,9 @@ Aún quedan muchos detalles por aclarar.
 # es porpara | Estudia por las noches porque de día trabaja en un taller.
 Ya que de día trabaja en un taller, estudia por las noches.
 Puesto que de día trabaja en un taller, estudia por las noches.
+# es porpara | Para colmo, al llegar a casa me di cuenta de que había perdido las llaves.
+Para colmo, en casa me di cuenta de que había perdido mis llaves.
+Para colmo, cuando llegué a casa me di cuenta de que había perdido mis llaves.
 # es porpara | Por lo visto, el concierto se ha aplazado hasta la primavera.
 Al parecer, el concierto se aplazó hasta la primavera.
 El concierto se ha aplazado hasta la primavera al parecer.
@@ -5464,7 +6132,12 @@ El concierto se aplazó hasta la primavera al parecer.
 Mandaron los documentos por mensajero para que llegasen a tiempo.
 Enviaron los documentos por mensajero para que llegasen a tiempo.
 # es porpara | Al final la obra nos salió por el doble del presupuesto.
+Al final la reforma nos costó el doble del presupuesto.
 La obra nos salió por el doble del presupuesto al final.
+La obra nos costó el doble del presupuesto al final.
+La reforma nos costó el doble de lo presupuestado al final.
+La reforma nos salió por el doble del presupuesto al final.
+La reforma nos costó el doble del presupuesto al final.
 # es pronombres | Te lo doy mañana.
 Mañana te lo daré.
 # es pronombres | Si necesitas el coche, te lo dejo sin problema.
@@ -5509,21 +6182,26 @@ Se lo expliqué tres veces ya, y no lo entiende todavía.
 Ya se lo expliqué tres veces y no lo entiende aún.
 Se lo expliqué tres veces ya, y no lo entiende aún.
 Se lo expliqué tres veces ya, y sigue sin entenderlo.
+Se lo expliqué tres veces ya, y sigue sin comprenderlo.
 Ya se lo expliqué tres veces, pero todavía no lo entiende.
+Ya se lo expliqué tres veces y sigue sin comprenderlo.
 Se lo he explicado ya tres veces y todavía no lo entiende.
 Se lo he explicado ya tres veces y aún no lo entiende.
 Se lo he explicado ya tres veces y no lo entiende todavía.
 Se lo he explicado ya tres veces y no lo entiende aún.
 Se lo he explicado ya tres veces, pero todavía no lo entiende.
+Se lo he explicado ya tres veces y sigue sin comprenderlo.
 Se lo expliqué ya tres veces y todavía no lo entiende.
 Se lo expliqué ya tres veces y aún no lo entiende.
 Se lo expliqué ya tres veces y no lo entiende todavía.
 Se lo expliqué ya tres veces y no lo entiende aún.
 Se lo expliqué ya tres veces, pero todavía no lo entiende.
+Se lo expliqué ya tres veces y sigue sin comprenderlo.
 Se lo he explicado tres veces ya, y todavía no lo entiende.
 Se lo he explicado tres veces ya, y aún no lo entiende.
 Se lo he explicado tres veces ya, y no lo entiende todavía.
 Se lo he explicado tres veces ya, y no lo entiende aún.
+Se lo he explicado tres veces ya, y sigue sin comprenderlo.
 # es pronombres | ¿Las llaves? Me las dejé en casa.
 ¿Las llaves? Las he dejado en casa.
 ¿Las llaves? Las olvidé en casa.
@@ -5541,12 +6219,27 @@ Cuando los hayas leído, devuélveme los libros.
 # es pronombres | Tenemos que decírselo antes de que se entere por otros.
 Se lo tenemos que decir antes de que lo sepa por otros.
 Se lo tenemos que decir antes de que lo sepa por otras personas.
+Se lo tenemos que decir antes de que lo sepa por otra persona.
 Se lo tenemos que decir antes de que se entere por otras personas.
+Se lo tenemos que decir antes de que se entere por otra persona.
 Tenemos que decírselo antes de que lo sepa por otras personas.
+Debemos decírselo antes de que lo sepa por otras personas.
+Debemos decírselo antes de que lo sepa por otros.
+Debemos decírselo antes de que lo sepa por otra persona.
+Tenemos que decírselo antes de que lo sepa por otra persona.
+Debemos decírselo antes de que se entere por otras personas.
+Debemos decírselo antes de que se entere por otra persona.
+Antes de que se entere por otros, debemos decírselo.
+Antes de que lo sepa por otras personas, debemos decírselo.
+Antes de que lo sepa por otros, debemos decírselo.
+Antes de que lo sepa por otra persona, debemos decírselo.
+Antes de que se entere por otras personas, debemos decírselo.
+Antes de que se entere por otra persona, debemos decírselo.
 # es pronombres | Te lo llevo en cuanto pueda.
 En cuanto pueda, te lo traigo.
 En cuanto pueda, te lo llevaré.
 Cuando pueda, te lo llevo.
+En cuanto pueda, te lo traeré.
 # es pronombres | Si necesitas las llaves, te las dejo aquí.
 Si te hacen falta las llaves, te las dejo acá.
 Si te hacen falta las llaves, te las dejaré aquí.
@@ -5567,6 +6260,11 @@ Para de quejarte y échame una mano.
 Para de quejarte y ayúdame un poco.
 # es pronombres | Mi vecino me pidió el taladro y se lo presté ayer.
 Mi vecino me pidió la taladradora y ayer se la presté.
+# es pronombres | ¿Las bebidas? El camarero nos las está trayendo ahora mismo.
+¿Las bebidas? Ahora mismo el mesero nos las está trayendo.
+¿Las bebidas? El mesero nos las está trayendo.
+¿Las bebidas? El mesero nos las trae ahora.
+¿Las bebidas? El mesero nos las trae ahora mismo.
 # es pronombres | Cuando termines el informe trimestral, dáselo a la gerente, por favor.
 Por favor, cuando acabes el informe trimestral, dáselo a la gerente.
 Cuando acabes el informe trimestral, dáselo por favor a la gerente.
@@ -5574,13 +6272,20 @@ Cuando acabes el informe trimestral, por favor, dáselo a la gerente.
 Cuando acabes el informe trimestral, dáselo a la directora, por favor.
 Por favor, cuando hayas terminado el informe trimestral, dáselo a la gerente.
 Por favor, cuando termines con el informe trimestral, entrégaselo a la gerente.
+Por favor, cuando termines con el informe trimestral, dáselo a la gerente.
 Cuando hayas terminado el informe trimestral, dáselo por favor a la gerente.
+Cuando termines con el informe trimestral, dáselo por favor a la gerente.
 Cuando hayas terminado el informe trimestral, por favor, dáselo a la gerente.
+Cuando termines con el informe trimestral, por favor, dáselo a la gerente.
 Cuando hayas terminado el informe trimestral, dáselo a la directora, por favor.
 Cuando termines con el informe trimestral, entrégaselo a la directora, por favor.
+Cuando termines con el informe trimestral, dáselo a la directora, por favor.
 Dáselo por favor a la gerente cuando termines el informe trimestral.
 Dáselo por favor a la gerente cuando acabes el informe trimestral.
 Dáselo por favor a la gerente cuando hayas terminado el informe trimestral.
+Dáselo por favor a la gerente cuando termines con el informe trimestral.
+# es pronombres | No le cuentes nada de la sorpresa, que no se entere antes de tiempo.
+No le digas nada de la sorpresa, que no se entere demasiado pronto.
 # es pronombres | Le hicimos un bizcocho a la vecina porque nos ayudó con la mudanza.
 A la vecina le hemos hecho un bizcocho porque nos ayudó con la mudanza.
 Le hemos hecho un bizcocho a la vecina ya que nos ayudó con la mudanza.
@@ -5589,6 +6294,9 @@ Ya que nos ayudó con la mudanza, le hicimos un bizcocho a la vecina.
 Puesto que nos ayudó con la mudanza, le hicimos un bizcocho a la vecina.
 Ya que nos ayudó con la mudanza, le hemos hecho un bizcocho a la vecina.
 Puesto que nos ayudó con la mudanza, le hemos hecho un bizcocho a la vecina.
+# es pronombres | Si detecta algún error en el recibo, avísenos y le enviamos uno corregido.
+Si encuentra algún error en el recibo, avísenos y le mandamos uno corregido.
+Si encuentra algún error en el recibo, avísenos y le enviaremos uno corregido.
 # es pronombres | ¿Lo de agosto? Se lo comenté a la jefa esta mañana y no puso pegas.
 ¿Lo de agosto? Esta mañana se lo dije a la jefa y no puso pegas.
 # es pronombres | Déjame que te lo explique antes de que te enfades.
@@ -5596,6 +6304,8 @@ Déjame explicártelo antes de que te enojes.
 Deja que te lo explique antes de que te enojes.
 Antes de que te enfades, déjame explicártelo.
 Antes de que te enojes, déjame explicártelo.
+# es gustar | La chaqueta te queda bien.
+Te sienta bien la chaqueta.
 # es gustar | Me molesta que la gente hable por teléfono en el cine.
 Me molesta cuando la gente habla por el móvil en el cine.
 Me molesta cuando las personas hablan por el móvil en el cine.
@@ -5609,9 +6319,18 @@ Cuando la gente habla por el celular en el cine, me molesta.
 Cuando las personas hablan por el celular en el cine, me molesta.
 # es gustar | Me da pena que te vayas tan pronto.
 Me da lástima que te vayas tan temprano.
+Me da lástima que te marches tan temprano.
+Me da lástima que te marches tan pronto.
 Siento que te vayas tan temprano.
+Siento que te marches tan temprano.
+Siento que te marches tan pronto.
 Qué pena que te vayas tan temprano.
+Qué pena que te marches tan temprano.
 Lamento que te vayas tan temprano.
+Lamento que te marches tan temprano.
+Me da pena que te marches tan temprano.
+Qué pena que te marches tan pronto.
+Lamento que te marches tan pronto.
 # es gustar | Me cuesta levantarme temprano.
 Me resulta difícil levantarme pronto.
 Se me hace difícil levantarme pronto.
@@ -5652,6 +6371,7 @@ Me encantaría que vinieses.
 Me alegraría mucho que vinieses.
 Me gustaría que vinieses.
 Me haría ilusión que vinieses.
+Me alegraría de que vinieses.
 Me alegraría si vinieses.
 Si vinieras, me alegraría.
 Si vinieses, me alegraría.
@@ -5672,22 +6392,49 @@ A los turistas les encantan en especial las calles estrechas del casco históric
 A los turistas les encantan sobre todo las calles estrechas del casco histórico.
 A los turistas les encantan especialmente las calles estrechas del casco antiguo.
 A los turistas les encantan en especial las calles estrechas del casco antiguo.
+# es gustar | Para dormir en el refugio os harán falta sacos de dormir.
+Para pasar la noche en el refugio os hacen falta sacos de dormir.
+Para pasar la noche en el refugio vais a necesitar sacos de dormir.
+Para pasar la noche en el refugio les harán falta sacos de dormir.
+Para pasar la noche en el refugio van a necesitar sacos de dormir.
+Para pasar la noche en el refugio os van a hacer falta sacos de dormir.
+Para pasar la noche en el refugio les van a hacer falta sacos de dormir.
+# es gustar | Tu prima me cayó genial desde el primer momento.
+Tu prima me cayó muy bien desde el primer instante.
+# es gustar | Nos sorprende que nunca hayas estado en Granada, con lo cerca que vives.
+Nos extraña que no hayas estado nunca en Granada, con lo cerca que vives.
 # es gustar | A los sindicatos les preocupa sobre todo la escasez de enfermeras en verano.
 A los sindicatos les preocupa especialmente la falta de enfermeras en verano.
 A los sindicatos les preocupa en especial la falta de enfermeras en verano.
 # es gustar | Os conviene reservar con antelación, porque en agosto se llena todo.
 Les conviene reservar pronto, porque en agosto se llena todo.
+Les conviene reservar pronto, porque en agosto está todo lleno.
 Deberían reservar pronto, porque en agosto se llena todo.
+Deberían reservar pronto, porque en agosto está todo lleno.
 Les conviene reservar con antelación, ya que en agosto se llena todo.
+Les conviene reservar con antelación, ya que en agosto está todo lleno.
 Deberían reservar con antelación, ya que en agosto se llena todo.
+Deberían reservar con antelación, ya que en agosto está todo lleno.
+Os conviene reservar con antelación, ya que en agosto está todo lleno.
 Les conviene reservar con antelación, puesto que en agosto se llena todo.
+Les conviene reservar con antelación, puesto que en agosto está todo lleno.
 Deberían reservar con antelación, puesto que en agosto se llena todo.
+Deberían reservar con antelación, puesto que en agosto está todo lleno.
+Os conviene reservar con antelación, puesto que en agosto está todo lleno.
+Les conviene reservar con antelación, porque en agosto está todo lleno.
+Deberían reservar con antelación, porque en agosto está todo lleno.
 Ya que en agosto se llena todo, os conviene reservar con antelación.
 Puesto que en agosto se llena todo, os conviene reservar con antelación.
 Ya que en agosto se llena todo, les conviene reservar con antelación.
+Ya que en agosto está todo lleno, les conviene reservar con antelación.
 Ya que en agosto se llena todo, deberían reservar con antelación.
+Ya que en agosto está todo lleno, deberían reservar con antelación.
+Ya que en agosto está todo lleno, os conviene reservar con antelación.
 Puesto que en agosto se llena todo, les conviene reservar con antelación.
+Puesto que en agosto está todo lleno, les conviene reservar con antelación.
 Puesto que en agosto se llena todo, deberían reservar con antelación.
+Puesto que en agosto está todo lleno, deberían reservar con antelación.
+Puesto que en agosto está todo lleno, os conviene reservar con antelación.
 # es condicional | Si tuviera tiempo, viajaría más.
 Viajaría más si tuviese tiempo.
 Si tuviese tiempo, haría más viajes.
@@ -5852,7 +6599,10 @@ Aceptaría la propuesta si yo fuese tú.
 Aceptaría la propuesta si estuviese en tu lugar.
 # es condicional | Si no lloviera, saldríamos a pasear.
 Si no lloviera, iríamos a caminar.
+Si no lloviera, iríamos a dar una vuelta.
 Si no lloviese, iríamos a caminar.
+Si no lloviese, saldríamos a dar una vuelta.
+Si no lloviese, iríamos a dar una vuelta.
 Si no estuviese lloviendo, saldríamos a dar un paseo.
 Saldríamos a pasear si no lloviese.
 Daríamos un paseo si no lloviera.
@@ -5866,8 +6616,12 @@ Saldríamos a dar un paseo si no lloviese.
 Iríamos a dar un paseo si no lloviese.
 Saldríamos a caminar si no lloviese.
 Saldríamos a dar un paseo si no estuviera lloviendo.
+Saldríamos a dar una vuelta si no lloviera.
 Iríamos a caminar si no lloviera.
+Iríamos a dar una vuelta si no lloviera.
 Iríamos a caminar si no lloviese.
+Saldríamos a dar una vuelta si no lloviese.
+Iríamos a dar una vuelta si no lloviese.
 Saldríamos a dar un paseo si no estuviese lloviendo.
 # es condicional | ¿Qué dirías tú en mi lugar?
 ¿Qué dirías tú si estuvieses en mi lugar?
@@ -6101,8 +6855,11 @@ Hubiese agarrado el tren si me hubiera levantado más pronto.
 Hubiese agarrado el tren si me hubiese levantado más pronto.
 Hubiese alcanzado el tren si me hubiera levantado más pronto.
 Hubiese alcanzado el tren si me hubiese levantado más pronto.
+# es condicional | ¿Me diría qué hora es, por favor?
+¿Por favor, me puede decir qué hora es?
 # es condicional | Dijo que nos ayudaría.
 Nos dijo que nos iba a ayudar.
+Nos dijo que nos echaría una mano.
 # es condicional | Nunca me lo habría imaginado.
 Jamás me lo hubiera imaginado.
 Nunca lo hubiera imaginado.
@@ -6246,31 +7003,83 @@ Emigrarían menos jóvenes al extranjero si la vivienda no fuera tan cara.
 Emigrarían menos jóvenes al extranjero si la vivienda no fuese tan cara.
 # es condicional | ¿Le importaría esperar un momento mientras reviso su solicitud?
 ¿Le importaría esperar un momento mientras compruebo su petición?
+¿Le molestaría esperar un momento mientras compruebo su petición?
+¿Le molestaría esperar un momento mientras reviso su petición?
+¿Le molestaría esperar un momento mientras compruebo su solicitud?
 # es condicional | Si hubiéramos salido antes, no nos habría pillado la tormenta.
 Si hubiésemos salido antes, no nos hubiera pillado la tormenta.
 Si hubiésemos salido antes, la tormenta no nos hubiera pillado.
+Si hubiésemos salido más temprano, no nos hubiera pillado la tormenta.
+Si hubiésemos salido más pronto, no nos hubiera pillado la tormenta.
 Si hubiéramos salido antes, la tormenta no nos hubiera pillado.
+Si hubiéramos salido más temprano, no nos hubiera pillado la tormenta.
+Si hubiéramos salido más pronto, no nos hubiera pillado la tormenta.
 Si hubiésemos salido antes, la tormenta no nos habría pillado.
+Si hubiésemos salido más temprano, no nos habría pillado la tormenta.
+Si hubiésemos salido más temprano, no nos habría cogido la tormenta.
+Si hubiésemos salido más temprano, no nos habría sorprendido la tormenta.
+Si hubiésemos salido más pronto, no nos habría pillado la tormenta.
+Si hubiésemos salido más pronto, no nos habría cogido la tormenta.
+Si hubiésemos salido más pronto, no nos habría sorprendido la tormenta.
+Si hubiésemos salido antes, no nos habría cogido la tormenta.
+Si hubiésemos salido antes, no nos habría sorprendido la tormenta.
+Si hubiéramos salido más temprano, no nos habría cogido la tormenta.
+Si hubiéramos salido más temprano, no nos habría sorprendido la tormenta.
+Si hubiéramos salido más pronto, no nos habría cogido la tormenta.
+Si hubiéramos salido más pronto, no nos habría sorprendido la tormenta.
 Si hubiéramos salido antes, no nos hubiese pillado la tormenta.
 Si hubiésemos salido antes, no nos hubiese pillado la tormenta.
 Si hubiésemos salido antes, la tormenta no nos hubiese pillado.
+Si hubiésemos salido más temprano, no nos hubiese pillado la tormenta.
+Si hubiésemos salido más pronto, no nos hubiese pillado la tormenta.
 Si hubiéramos salido antes, la tormenta no nos hubiese pillado.
+Si hubiéramos salido más temprano, no nos hubiese pillado la tormenta.
+Si hubiéramos salido más pronto, no nos hubiese pillado la tormenta.
 No nos habría pillado la tormenta si hubiéramos salido antes.
 No nos hubiera pillado la tormenta si hubiéramos salido antes.
 No nos habría pillado la tormenta si hubiésemos salido antes.
 La tormenta no nos habría pillado si hubiéramos salido antes.
+No nos habría pillado la tormenta si hubiéramos salido más temprano.
+No nos habría pillado la tormenta si hubiéramos salido más pronto.
+No nos habría cogido la tormenta si hubiéramos salido antes.
+No nos habría sorprendido la tormenta si hubiéramos salido antes.
 No nos hubiera pillado la tormenta si hubiésemos salido antes.
 La tormenta no nos hubiera pillado si hubiésemos salido antes.
+No nos hubiera pillado la tormenta si hubiésemos salido más temprano.
+No nos hubiera pillado la tormenta si hubiésemos salido más pronto.
 La tormenta no nos hubiera pillado si hubiéramos salido antes.
+No nos hubiera pillado la tormenta si hubiéramos salido más temprano.
+No nos hubiera pillado la tormenta si hubiéramos salido más pronto.
 La tormenta no nos habría pillado si hubiésemos salido antes.
+No nos habría pillado la tormenta si hubiésemos salido más temprano.
+No nos habría cogido la tormenta si hubiésemos salido más temprano.
+No nos habría sorprendido la tormenta si hubiésemos salido más temprano.
+No nos habría pillado la tormenta si hubiésemos salido más pronto.
+No nos habría cogido la tormenta si hubiésemos salido más pronto.
+No nos habría sorprendido la tormenta si hubiésemos salido más pronto.
+No nos habría cogido la tormenta si hubiésemos salido antes.
+No nos habría sorprendido la tormenta si hubiésemos salido antes.
+No nos habría cogido la tormenta si hubiéramos salido más temprano.
+No nos habría sorprendido la tormenta si hubiéramos salido más temprano.
+No nos habría cogido la tormenta si hubiéramos salido más pronto.
+No nos habría sorprendido la tormenta si hubiéramos salido más pronto.
 No nos hubiese pillado la tormenta si hubiéramos salido antes.
 No nos hubiese pillado la tormenta si hubiésemos salido antes.
 La tormenta no nos hubiese pillado si hubiésemos salido antes.
+No nos hubiese pillado la tormenta si hubiésemos salido más temprano.
+No nos hubiese pillado la tormenta si hubiésemos salido más pronto.
 La tormenta no nos hubiese pillado si hubiéramos salido antes.
+No nos hubiese pillado la tormenta si hubiéramos salido más temprano.
+No nos hubiese pillado la tormenta si hubiéramos salido más pronto.
 # es condicional | Con un poco más de apoyo, muchos alumnos aprobarían sin problemas.
 Con algo más de ayuda, muchos alumnos aprobarían sin problemas.
+Con algo más de ayuda, muchos estudiantes aprobarían sin problemas.
+Con algo más de apoyo, muchos estudiantes aprobarían sin problemas.
+Con un poco más de ayuda, muchos estudiantes aprobarían sin problemas.
 Muchos alumnos aprobarían sin problemas con un poco más de apoyo.
 Muchos alumnos aprobarían sin problemas con algo más de apoyo.
+Muchos estudiantes aprobarían sin problemas con un poco más de apoyo.
+Muchos estudiantes aprobarían sin problemas con algo más de apoyo.
 # es condicional | Yo que tú pediría una segunda opinión a otro médico.
 Yo en tu lugar pediría una segunda opinión a otro doctor.
 Yo que tú le pediría una segunda opinión a otro doctor.
@@ -6304,21 +7113,35 @@ Habría reservado una mesa con antelación si lo hubiese sabido.
 El virus habría llegado a Europa a finales de enero según los investigadores.
 El virus podría haber llegado a Europa a finales de enero según los investigadores.
 # es condicional | Si los políticos escucharan más a los vecinos, habría menos conflictos en el barrio.
+Si los políticos hiciesen más caso a los vecinos, habría menos conflictos en el barrio.
 Habría menos conflictos en el barrio si los políticos escucharan más a los vecinos.
 Habría menos conflictos en el barrio si los políticos escuchasen más a los vecinos.
+Habría menos conflictos en el barrio si los políticos hicieran más caso a los vecinos.
+Habría menos conflictos en el barrio si los políticos hiciesen más caso a los vecinos.
 # es condicional | ¿Qué harías tú si te ofrecieran un trabajo en el extranjero?
 ¿Qué harías si te ofreciesen un trabajo en el extranjero?
+¿Qué harías si te ofreciesen un puesto en el extranjero?
+¿Qué harías si te ofrecieran un puesto en el extranjero?
 ¿Qué harías si te ofreciesen un empleo en el extranjero?
+¿Qué harías tú si te ofreciesen un puesto en el extranjero?
 # es condicional | Habría sido mejor consultar a un abogado antes de reclamar.
 Hubiera sido mejor consultar con un abogado antes de reclamar.
+Hubiera sido mejor preguntarle a un abogado antes de reclamar.
+Lo mejor habría sido consultar con un abogado antes de reclamar.
 Hubiese sido mejor consultar a un abogado antes de reclamar.
 Hubiese sido mejor consultar con un abogado antes de reclamar.
+Hubiese sido mejor preguntarle a un abogado antes de reclamar.
 Antes de reclamar, habría sido mejor consultar a un abogado.
 Antes de reclamar, hubiera sido mejor consultar a un abogado.
 Antes de reclamar, habría sido mejor consultar con un abogado.
+Antes de reclamar, lo mejor habría sido consultar a un abogado.
+Antes de reclamar, habría sido mejor preguntarle a un abogado.
 Antes de reclamar, hubiera sido mejor consultar con un abogado.
+Antes de reclamar, hubiera sido mejor preguntarle a un abogado.
+Antes de reclamar, lo mejor habría sido consultar con un abogado.
 Antes de reclamar, hubiese sido mejor consultar a un abogado.
 Antes de reclamar, hubiese sido mejor consultar con un abogado.
+Antes de reclamar, hubiese sido mejor preguntarle a un abogado.
 # es condicional | Si el tren no hubiera tenido retraso, ahora estaríamos ya en casa.
 Si el tren no hubiese tenido retraso, ahora estaríamos ya en casa.
 Si el tren no hubiese tenido retraso, ya estaríamos en casa.
@@ -6743,9 +7566,11 @@ En aquella época no tendría plata para pagar la matrícula, así que dejó los
 En aquella época no debía de tener dinero para pagar la matrícula, por eso dejó la carrera.
 En aquella época no debía de tener dinero para pagar la matrícula, por ello dejó la carrera.
 En aquella época no debía de tener dinero para pagar la matrícula, por lo tanto dejó la carrera.
+En aquella época no debía de tener dinero para pagar la matrícula, por eso abandonó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por ello dejó la carrera.
 En aquella época no tendría dinero para pagar la matrícula, por lo tanto dejó la carrera.
 En aquella época no tendría plata para pagar la matrícula, así que dejó la carrera.
+En aquella época no tendría dinero para pagar la matrícula, por eso abandonó la carrera.
 En aquella época no tendría dinero para la matrícula, por eso abandonó los estudios.
 En aquella época no debía de tener dinero para la matrícula, por eso abandonó los estudios.
 En aquella época no tendría dinero para la matrícula, por eso dejó los estudios.
@@ -6758,9 +7583,11 @@ En aquella época no tendría plata para la matrícula, así que dejó los estud
 En aquella época no debía de tener dinero para la matrícula, por eso dejó la carrera.
 En aquella época no debía de tener dinero para la matrícula, por ello dejó la carrera.
 En aquella época no debía de tener dinero para la matrícula, por lo tanto dejó la carrera.
+En aquella época no debía de tener dinero para la matrícula, por eso abandonó la carrera.
 En aquella época no tendría dinero para la matrícula, por ello dejó la carrera.
 En aquella época no tendría dinero para la matrícula, por lo tanto dejó la carrera.
 En aquella época no tendría plata para la matrícula, así que dejó la carrera.
+En aquella época no tendría dinero para la matrícula, por eso abandonó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por eso abandonó los estudios.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por eso abandonó los estudios.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por eso abandonó los estudios.
@@ -6778,14 +7605,17 @@ Por aquel entonces no debía de tener dinero para pagar la matrícula, por eso d
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces no debía de tener dinero para pagar la matrícula, por lo tanto dejó la carrera.
 En ese entonces no debía de tener dinero para pagar la matrícula, por eso abandonó la carrera.
+Por aquel entonces no debía de tener dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por eso dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por lo tanto dejó la carrera.
 En ese entonces probablemente no tenía dinero para pagar la matrícula, por eso abandonó la carrera.
+Por aquel entonces probablemente no tenía dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por ello dejó la carrera.
 Por aquel entonces no tendría dinero para pagar la matrícula, por lo tanto dejó la carrera.
 En ese entonces no tendría dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces no tendría plata para pagar la matrícula, así que dejó la carrera.
+Por aquel entonces no tendría dinero para pagar la matrícula, por eso abandonó la carrera.
 Por aquel entonces no debía de tener dinero para la matrícula, por eso abandonó los estudios.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por eso abandonó los estudios.
 Por aquel entonces no debía de tener dinero para la matrícula, por eso dejó los estudios.
@@ -6800,9 +7630,11 @@ Por aquel entonces no tendría plata para la matrícula, así que dejó los estu
 Por aquel entonces no debía de tener dinero para la matrícula, por ello dejó la carrera.
 Por aquel entonces no debía de tener dinero para la matrícula, por lo tanto dejó la carrera.
 En ese entonces no debía de tener dinero para la matrícula, por eso abandonó la carrera.
+Por aquel entonces no debía de tener dinero para la matrícula, por eso abandonó la carrera.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por ello dejó la carrera.
 Por aquel entonces probablemente no tenía dinero para la matrícula, por lo tanto dejó la carrera.
 En ese entonces probablemente no tenía dinero para la matrícula, por eso abandonó la carrera.
+Por aquel entonces probablemente no tenía dinero para la matrícula, por eso abandonó la carrera.
 # es conjetura | En la concentración frente al Parlamento habría unas doscientas personas.
 En la concentración ante el Parlamento habría alrededor de doscientas personas.
 En la concentración ante el Parlamento habría unas 200 personas.
@@ -7427,6 +8259,11 @@ Ahora nos marchamos.
 # es reflexivo | Me di cuenta de que estaba cansado.
 Me he dado cuenta de que estaba cansada.
 Noté que estaba cansada.
+He notado que estaba cansada.
+He notado que tenía sueño.
+# es reflexivo | Nos vemos a las ocho delante del cine.
+Quedamos a las ocho enfrente del cine.
+Nos encontramos a las ocho enfrente del cine.
 # es reflexivo | Se lesionó jugando al fútbol.
 Se hizo daño jugando fútbol.
 Se ha lesionado jugando fútbol.
@@ -7484,6 +8321,13 @@ Apúrate, que vamos a llegar tarde.
 Se ha hecho pasar por doctor.
 # es reflexivo | No me arrepiento de haber cambiado de trabajo, aunque ahora gano menos.
 No me arrepiento de haber cambiado de empleo, aunque gano menos ahora.
+No me arrepiento de haber cambiado de empleo, aunque ahora cobro menos.
+No me arrepiento de haber cambiado de puesto, aunque gano menos ahora.
+No me arrepiento de haber cambiado de trabajo, a pesar de que ahora cobro menos.
+No me arrepiento de haber cambiado de puesto, aunque ahora cobro menos.
+Aunque ahora gano menos, no me arrepiento de haber cambiado de puesto.
+Aunque gano menos ahora, no me arrepiento de haber cambiado de puesto.
+Aunque ahora cobro menos, no me arrepiento de haber cambiado de puesto.
 # es reflexivo | Mis abuelos se mudaron a un pueblo pesquero de la costa cuando se jubilaron.
 Cuando se jubilaron, mis abuelos se mudaron a un pueblo pesquero de la costa.
 Cuando se jubilaron, mis abuelos se fueron a vivir a un pueblo pesquero de la costa.
@@ -7497,8 +8341,14 @@ Nos llevamos muy bien con la familia del tercero, a pesar de que al principio hu
 Aunque al principio hubo algún roce, nos llevamos muy bien con la familia del tercero.
 Aunque al principio hubo roces, nos llevamos muy bien con la familia del tercero.
 # es reflexivo | En el colegio sus compañeros se burlaban de él por su acento.
+En la escuela sus compañeros se reían de su acento.
+En el colegio sus compañeros se reían de su acento.
 Sus compañeros se burlaban de él por su acento en el colegio.
 Sus compañeros se reían de él por su acento en el colegio.
+Sus compañeros se burlaban de su acento en la escuela.
+Sus compañeros se burlaban de su acento en el colegio.
+Sus compañeros se reían de su acento en la escuela.
+Sus compañeros se reían de su acento en el colegio.
 # es cambio | Se puso rojo cuando ella lo miró.
 Se puso colorado cuando ella le miró.
 Se puso colorado cuando lo miró.
@@ -7651,15 +8501,23 @@ Con el cierre de la fábrica, cientos se quedaron en paro.
 Con el cierre de la fábrica, centenares de personas se quedaron en paro.
 Con el cierre de la fábrica, cientos se quedaron sin empleo.
 Con el cierre de la fábrica, centenares de personas se quedaron sin empleo.
+Con el cierre de la fábrica, cientos se quedaron en el paro.
+Con el cierre de la fábrica, centenares de personas se quedaron en el paro.
+Con el cierre de la fábrica, centenares de personas se quedaron desempleadas.
 Cientos de personas se quedaron sin trabajo con el cierre de la fábrica.
 Cientos de personas se quedaron en paro con el cierre de la fábrica.
 Cientos de personas se quedaron sin empleo con el cierre de la fábrica.
 Cientos se quedaron sin trabajo con el cierre de la fábrica.
 Centenares de personas se quedaron sin trabajo con el cierre de la fábrica.
+Cientos de personas se quedaron en el paro con el cierre de la fábrica.
+Cientos de personas se quedaron desempleadas con el cierre de la fábrica.
 Cientos se quedaron en paro con el cierre de la fábrica.
 Centenares de personas se quedaron en paro con el cierre de la fábrica.
 Cientos se quedaron sin empleo con el cierre de la fábrica.
 Centenares de personas se quedaron sin empleo con el cierre de la fábrica.
+Cientos se quedaron en el paro con el cierre de la fábrica.
+Centenares de personas se quedaron en el paro con el cierre de la fábrica.
+Centenares de personas se quedaron desempleadas con el cierre de la fábrica.
 # es cambio | Se quedó embarazada poco después de la boda.
 Se embarazó poco tiempo después de la boda.
 Quedó embarazada poco tiempo después de la boda.
@@ -8875,8 +9733,11 @@ No se preocupen por mí, sé cuidarme solo perfectamente.
 El equipo se enfrentará al campeón del año pasado en la final.
 El equipo se enfrentará con el campeón del año pasado en la final.
 # es preposiciones | Llama al fontanero antes de que la fuga inunde todo el sótano.
+Llama al plomero antes de que la fuga inunde el sótano entero.
 Antes de que la fuga inunde todo el sótano, llama al fontanero.
 Antes de que la fuga inunde el sótano entero, llama al fontanero.
+Antes de que la fuga inunde todo el sótano, llama al plomero.
+Antes de que la fuga inunde el sótano entero, llama al plomero.
 # es relativ | La mujer que vive al lado es comadrona.
 La señora que vive al lado es matrona.
 La señora que vive al lado es partera.
@@ -8991,14 +9852,23 @@ La ciudad a la que vamos es conocida por su catedral.
 La ciudad a donde vamos es conocida por su catedral.
 # es relativ | La razón por la que dimitió el entrenador sigue siendo un misterio.
 La razón por la cual dimitió el entrenador sigue siendo un enigma.
+La razón por la cual dimitió el entrenador todavía es un enigma.
+La razón por la cual dimitió el entrenador todavía es un misterio.
 El motivo por el que el entrenador dimitió sigue siendo un misterio.
 El motivo por el que el entrenador dimitió sigue siendo un enigma.
 El motivo por el que renunció el entrenador sigue siendo un misterio.
 El motivo por el que renunció el entrenador sigue siendo un enigma.
+El motivo por el que renunció el entrenador todavía es un enigma.
+El motivo por el que renunció el entrenador todavía es un misterio.
 El motivo por el que dimitió el entrenador sigue siendo un enigma.
+El motivo por el que dimitió el entrenador todavía es un enigma.
+El motivo por el que dimitió el entrenador todavía es un misterio.
 La razón por la que el entrenador dimitió sigue siendo un enigma.
 La razón por la que renunció el entrenador sigue siendo un enigma.
+La razón por la que renunció el entrenador todavía es un enigma.
+La razón por la que renunció el entrenador todavía es un misterio.
 La razón por la cual el entrenador ha dimitido todavía es un enigma.
+La razón por la que dimitió el entrenador todavía es un enigma.
 # es relativ | Este es el mirador del que te hablé.
 Este es el mirador del cual te he hablado.
 Ese es el mirador del cual te he hablado.
@@ -9074,8 +9944,11 @@ El barrio en donde me crie está hoy lleno de apartamentos turísticos.
 El barrio en donde me crie está hoy en día lleno de apartamentos turísticos.
 El barrio en el que crecí está ahora lleno de apartamentos turísticos.
 El barrio en el que me crie está hoy en día lleno de apartamentos turísticos.
+El barrio donde crecí está hoy en día lleno de apartamentos turísticos.
+El barrio donde crecí está hoy lleno de apartamentos turísticos.
 El barrio en el cual me crie está hoy en día lleno de pisos turísticos.
 El barrio en donde me crie está hoy en día lleno de pisos turísticos.
+El barrio donde crecí está hoy en día lleno de pisos turísticos.
 # es relativ | Los médicos en los que confían sus pacientes recetan menos antibióticos.
 Los médicos en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
 Los doctores en quienes confían sus pacientes recetan antibióticos con menos frecuencia.
@@ -9259,43 +10132,68 @@ La empresa ha eliminado trescientos puestos, lo cual los sindicatos califican de
 La empresa ha eliminado trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
 La empresa ha eliminado trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
 La empresa ha eliminado trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa ha eliminado trescientos empleos, lo cual los sindicatos califican como traición.
+La empresa ha eliminado trescientos empleos, lo cual los sindicatos califican de traición.
 La empresa ha eliminado trescientos puestos de trabajo, lo que los sindicatos califican de traición.
 La empresa ha eliminado trescientos puestos de trabajo, lo que los sindicatos califican como traición.
 La empresa ha eliminado trescientos puestos, lo que los sindicatos califican como traición.
+La empresa ha eliminado trescientos empleos, lo que los sindicatos califican como traición.
+La empresa ha eliminado trescientos empleos, lo que los sindicatos califican de traición.
 La empresa suprimió trescientos puestos, lo cual los sindicatos califican de traición.
 La empresa suprimió trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
 La empresa suprimió trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
 La empresa suprimió trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa suprimió trescientos empleos, lo cual los sindicatos califican como traición.
+La empresa suprimió trescientos empleos, lo cual los sindicatos califican de traición.
 La empresa suprimió trescientos puestos de trabajo, lo que los sindicatos califican de traición.
 La empresa suprimió trescientos puestos de trabajo, lo que los sindicatos califican como traición.
 La empresa suprimió trescientos puestos, lo que los sindicatos califican como traición.
+La empresa suprimió trescientos empleos, lo que los sindicatos califican como traición.
+La empresa suprimió trescientos empleos, lo que los sindicatos califican de traición.
 La empresa ha suprimido trescientos puestos de trabajo, lo cual los sindicatos califican de traición.
 La empresa ha suprimido trescientos puestos de trabajo, lo cual los sindicatos califican como traición.
 La empresa ha suprimido trescientos puestos, lo cual los sindicatos califican como traición.
+La empresa ha suprimido trescientos empleos, lo cual los sindicatos califican como traición.
+La empresa ha suprimido trescientos empleos, lo cual los sindicatos califican de traición.
 La empresa ha suprimido trescientos puestos de trabajo, lo que los sindicatos califican como traición.
+La empresa ha suprimido trescientos empleos, lo que los sindicatos califican como traición.
 # es relativ | La isla en la que se rodó la película solo es accesible en barco.
 La isla donde se grabó la película solo es accesible en barco.
 La isla donde se grabó la película solo es accesible por barco.
+A la isla donde se grabó la película solo se puede llegar en barco.
 La isla donde se filmó la película solo es accesible en barco.
 La isla donde se filmó la película solo es accesible por barco.
+A la isla donde se filmó la película solo se puede llegar en barco.
 La isla donde se rodó la película solo es accesible por barco.
+A la isla donde se rodó la película solo se puede llegar en barco.
 La isla en que se grabó la película solo es accesible en barco.
 La isla en que se grabó la película solo es accesible por barco.
+A la isla en que se grabó la película solo se puede llegar en barco.
 La isla en que se filmó la película solo es accesible en barco.
 La isla en que se filmó la película solo es accesible por barco.
+A la isla en que se filmó la película solo se puede llegar en barco.
 La isla en que se rodó la película solo es accesible por barco.
+A la isla en que se rodó la película solo se puede llegar en barco.
 La isla en la que se grabó la película solo es accesible por barco.
 La isla en la cual se grabó la película solo es accesible por barco.
 La isla en donde se grabó la película solo es accesible por barco.
 La isla en la cual se grabó la película solo es accesible en barco.
+A la isla en la cual se grabó la película solo se puede llegar en barco.
 La isla en donde se grabó la película solo es accesible en barco.
+A la isla en donde se grabó la película solo se puede llegar en barco.
+A la isla en la que se grabó la película solo se puede llegar en barco.
 La isla en la que se filmó la película solo es accesible por barco.
 La isla en la cual se filmó la película solo es accesible por barco.
 La isla en donde se filmó la película solo es accesible por barco.
 La isla en la cual se filmó la película solo es accesible en barco.
+A la isla en la cual se filmó la película solo se puede llegar en barco.
 La isla en donde se filmó la película solo es accesible en barco.
+A la isla en donde se filmó la película solo se puede llegar en barco.
+A la isla en la que se filmó la película solo se puede llegar en barco.
 La isla en la cual se rodó la película solo es accesible por barco.
 La isla en donde se rodó la película solo es accesible por barco.
+A la isla en la cual se rodó la película solo se puede llegar en barco.
+A la isla en donde se rodó la película solo se puede llegar en barco.
 # es relativ | El vecino al que le di las llaves del buzón está de vacaciones en Menorca.
 El vecino a quien le he dado las llaves del buzón está de vacaciones en Menorca.
 El vecino al cual le he dado las llaves del buzón está de vacaciones en Menorca.
@@ -9307,6 +10205,7 @@ Fue una época en la cual nadie hablaba de la depresión posparto.
 Fue una época en la cual nadie hablaba de depresión posparto.
 Era una época en la cual nadie hablaba de depresión posparto.
 Fue una época en la que nadie hablaba de depresión posparto.
+Era un tiempo en el que nadie hablaba de depresión posparto.
 # es relativ | El bosque por el que corremos cada mañana tendrá que dejar paso a una urbanización.
 El bosque por el cual corremos todas las mañanas tendrá que dejar paso a una urbanización.
 El bosque por el cual corremos cada mañana va a dejar paso a una urbanización.
@@ -9380,6 +10279,9 @@ Tras la siesta solemos pasear por el malecón.
 Tras la siesta solemos pasear por el paseo marítimo.
 Luego de la siesta solemos pasear por el paseo marítimo.
 Luego de la siesta solemos dar una vuelta por el paseo marítimo.
+Luego de la siesta solemos salir a pasear por el malecón.
+Tras la siesta solemos salir a pasear por el malecón.
+Tras la siesta solemos salir a pasear por el paseo marítimo.
 Solemos dar un paseo por el malecón después de la siesta.
 Solemos dar una vuelta por el malecón después de la siesta.
 Solemos pasear por el malecón después de la siesta.
@@ -9387,24 +10289,32 @@ Solemos dar un paseo por el malecón tras la siesta.
 Solemos pasear por el paseo marítimo después de la siesta.
 Solemos dar una vuelta por el paseo marítimo después de la siesta.
 Solemos dar un paseo por el paseo marítimo tras la siesta.
+Solemos salir a pasear por el malecón después de la siesta.
 Solemos dar una vuelta por el malecón tras la siesta.
 Solemos dar una vuelta por el paseo marítimo tras la siesta.
 Solemos pasear por el malecón tras la siesta.
 Solemos pasear por el paseo marítimo tras la siesta.
+Solemos salir a pasear por el malecón tras la siesta.
+Solemos salir a pasear por el paseo marítimo tras la siesta.
 # es kollok | Al final tenías razón: la pastelería estaba cerrada por inventario.
 Al final tuviste razón: la confitería estaba cerrada por inventario.
 Al final tuviste razón: la pastelería había cerrado por inventario.
 # es kollok | Mi bisabuelo, que todavía cultiva su huerto, cumple noventa años el mes que viene.
 Mi bisabuelo, que todavía cultiva su huerto, cumplirá noventa años el próximo mes.
 Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerto, cumplirá noventa años el próximo mes.
 El mes que viene mi bisabuelo, que todavía cultiva su huerto, cumplirá noventa años.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años.
+El mes que viene mi bisabuelo, que sigue cultivando su huerto, cumplirá noventa años.
 Mi bisabuelo, que aún cultiva su huerto, cumplirá noventa años el mes que viene.
 Mi bisabuelo, quien todavía cultiva su huerto, cumplirá noventa años el mes próximo.
+Mi bisabuelo, que sigue cultivando su huerto, cumplirá noventa años el mes que viene.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el próximo mes.
 Mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerto, cumple noventa años el próximo mes.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumple noventa años.
 El mes que viene mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años.
+El mes que viene mi bisabuelo, que sigue cultivando su huerto, cumple noventa años.
 # es kollok | Me hace mucha ilusión volver a ver a mis primos lejanos.
 Me hace muchísima ilusión ver de nuevo a mis primos lejanos.
 Me hace muchísima ilusión reencontrarme con mis primos lejanos.
@@ -9513,6 +10423,8 @@ Hay que tener presente que el plazo de inscripción previa termina el lunes.
 Tenemos que tener presente que el plazo de inscripción previa termina el lunes.
 Se debe tener presente que el plazo de preinscripción vence el lunes.
 Tenemos que tener presente que el plazo de preinscripción termina el lunes.
+Tenemos que tener presente que el plazo de preinscripción finaliza el lunes.
+Hay que tener presente que el plazo de preinscripción finaliza el lunes.
 Hay que tomar en cuenta que el plazo de preinscripción acaba el lunes.
 Tenemos que tomar en cuenta que el plazo de preinscripción acaba el lunes.
 Hay que tomar en cuenta que el plazo para la preinscripción acaba el lunes.
@@ -9520,6 +10432,8 @@ Tenemos que tomar en cuenta que el plazo para la preinscripción acaba el lunes.
 Hay que tomar en cuenta que el plazo de inscripción previa termina el lunes.
 Tenemos que tomar en cuenta que el plazo de inscripción previa termina el lunes.
 Tenemos que tomar en cuenta que el plazo de preinscripción termina el lunes.
+Tenemos que tomar en cuenta que el plazo de preinscripción finaliza el lunes.
+Hay que tomar en cuenta que el plazo de preinscripción finaliza el lunes.
 Hay que considerar que el plazo de preinscripción acaba el lunes.
 Tenemos que considerar que el plazo de preinscripción acaba el lunes.
 Tenemos que tener en cuenta que el plazo de preinscripción acaba el lunes.
@@ -9530,6 +10444,9 @@ Hay que considerar que el plazo de inscripción previa termina el lunes.
 Tenemos que considerar que el plazo de inscripción previa termina el lunes.
 Tenemos que tener en cuenta que el plazo de inscripción previa termina el lunes.
 Tenemos que considerar que el plazo de preinscripción termina el lunes.
+Tenemos que considerar que el plazo de preinscripción finaliza el lunes.
+Hay que considerar que el plazo de preinscripción finaliza el lunes.
+Tenemos que tener en cuenta que el plazo de preinscripción finaliza el lunes.
 # es kollok | La aseguradora llevó a cabo una reestructuración profunda.
 La aseguradora realizó una profunda reestructuración.
 La compañía de seguros llevó a cabo una profunda reestructuración.
@@ -9584,11 +10501,20 @@ Lo siento, no puedo quedarme de sobremesa, hoy tengo mucho apuro.
 Lo siento, no puedo quedarme en la sobremesa, hoy tengo mucho apuro.
 # es kollok | Después de la disputa por la herencia, los dos hermanos hicieron las paces.
 Tras la disputa por la herencia, los dos hermanos se reconciliaron.
+Tras la disputa por la herencia, ambos hermanos se reconciliaron.
+Tras la disputa por la herencia, ambos hermanos hicieron las paces.
 Luego de la disputa por la herencia, los dos hermanos se reconciliaron.
+Luego de la disputa por la herencia, ambos hermanos se reconciliaron.
+Después de la disputa por la herencia, ambos hermanos se reconciliaron.
+Luego de la disputa por la herencia, ambos hermanos hicieron las paces.
 Los dos hermanos hicieron las paces después de la disputa por la herencia.
 Los dos hermanos hicieron las paces tras la disputa por la herencia.
 Los dos hermanos se reconciliaron después de la disputa por la herencia.
+Ambos hermanos hicieron las paces después de la disputa por la herencia.
 Los dos hermanos se reconciliaron tras la disputa por la herencia.
+Ambos hermanos se reconciliaron tras la disputa por la herencia.
+Ambos hermanos hicieron las paces tras la disputa por la herencia.
+Ambos hermanos se reconciliaron después de la disputa por la herencia.
 # es kollok | El zumbido de los taladros me está volviendo loco.
 El zumbido del taladro me está volviendo loca.
 El zumbido del taladro me vuelve loco.
@@ -9640,6 +10566,7 @@ El gobierno autonómico adoptará medidas contra el aumento desorbitado de los a
 # es kollok | Es demasiado pronto para sacar conclusiones del ensayo clínico.
 Todavía es pronto para extraer conclusiones del ensayo clínico.
 Aún es pronto para extraer conclusiones del ensayo clínico.
+Es demasiado temprano para extraer conclusiones del ensayo clínico.
 # es kollok | Los alumnos no prestaban atención a la explicación del teorema.
 Los estudiantes no ponían atención a la explicación del teorema.
 Los estudiantes no atendían a la explicación del teorema.
@@ -9690,6 +10617,7 @@ El acuerdo busca poner punto final a un conflicto fronterizo de décadas.
 # es kollok | ¿Le puedes echar un vistazo a mi currículum antes de que lo envíe a la consultora?
 ¿Puedes echarle un vistazo a mi currículum antes de enviarlo a la consultora?
 ¿Le puedes echar una ojeada a mi currículum antes de enviarlo a la consultora?
+¿Le puedes echar una ojeada a mi currículum antes de que lo mande a la consultora?
 # es kollok | Tras el robo, fuimos a la comisaría a poner una denuncia.
 Después del robo, fuimos a la comisaría para poner una denuncia.
 Luego del robo, fuimos a la comisaría para poner una denuncia.
@@ -9729,6 +10657,9 @@ La semana pasada mi prima tuvo gemelos por cesárea.
 Tienes que esforzarte si quieres aprobar el examen de estadística.
 Tienes que ponerte las pilas si quieres aprobar el examen de estadística.
 Te tienes que esforzar si quieres aprobar el examen de estadística.
+Debes esforzarte si quieres aprobar el examen de estadística.
+Si quieres aprobar estadística, debes esforzarte.
+Si quieres aprobar el examen de estadística, debes esforzarte.
 # es idiom | No te preocupes, no pasa nada.
 Tranquilo, no importa.
 Tranquila, no importa.
@@ -9818,6 +10749,7 @@ El árbitro hizo la vista gorda ante una falta muy clara en el área.
 Estoy harto de las obras del vecino, empiezan a las siete cada día.
 Estoy harto de las obras del vecino, cada día empiezan a las siete.
 Estoy harto de las obras del vecino, comienzan cada día a las siete.
+Estoy harto de las obras del vecino, empiezan todos los días a las siete.
 # es idiom | Hacia medianoche, la fiesta se nos fue completamente de las manos y los vecinos llamaron a la policía.
 A eso de la medianoche, la fiesta se nos fue totalmente de las manos y los vecinos llamaron a la policía.
 Hacia la medianoche, la fiesta se nos fue totalmente de las manos y los vecinos llamaron a la policía.
@@ -9844,6 +10776,9 @@ Llévate el abrigo porque hace frío.
 Coge un abrigo porque hace frío.
 # es falsos | Mis padres cobran una buena pensión.
 Mis padres reciben una buena jubilación.
+Mis padres tienen una buena jubilación.
+# es falsos | Hay una cola larga delante del cine.
+Delante del cine hay una fila larga.
 # es falsos | Después de la mudanza, los libros siguen en las cajas.
 Tras la mudanza, los libros todavía están en las cajas.
 Tras la mudanza, los libros todavía están en las cajas de cartón.
@@ -9881,15 +10816,22 @@ Los libros siguen estando en las cajas de cartón después de la mudanza.
 Hoy mi jefe me dejó salir más temprano.
 Hoy el jefe me dejó salir más temprano.
 Hoy el jefe me dejó salir antes.
+Hoy el jefe me dejó salir más pronto.
+Hoy mi jefe me dejó salir más pronto.
 Mi jefe me ha dejado irme antes hoy.
 Mi jefe me ha dejado marcharme antes hoy.
 Hoy el jefe me ha dejado salir más temprano.
 Hoy el jefe me ha dejado irme antes.
 Hoy el jefe me ha dejado marcharme antes.
+Hoy el jefe me ha dejado salir más pronto.
 Mi jefe me ha dejado salir más temprano hoy.
+Mi jefe me ha dejado salir más pronto hoy.
 Mi jefe me dejó salir más temprano hoy.
 El jefe me dejó salir más temprano hoy.
+El jefe me dejó salir más pronto hoy.
+Mi jefe me dejó salir más pronto hoy.
 El jefe me ha dejado salir más temprano hoy.
+El jefe me ha dejado salir más pronto hoy.
 # es falsos | Quizás llegue más tarde porque todavía tengo que trabajar.
 Quizá llegue más tarde porque aún tengo que trabajar.
 Quizá llegue después porque aún tengo que trabajar.
@@ -9930,8 +10872,14 @@ Ya que todavía tengo que trabajar, igual llego más tarde.
 Puesto que todavía tengo que trabajar, igual llego más tarde.
 # es falsos | Llévate una bufanda, fuera hace un frío helador.
 Llévate una bufanda, que fuera hace un frío que pela.
+Ponte una bufanda, que fuera hace un frío que pela.
+Ponte una bufanda, que fuera hace un frío helador.
 Llévate una bufanda, afuera hace un frío que pela.
+Ponte una bufanda, afuera hace un frío que pela.
+Ponte una bufanda, afuera hace un frío helador.
 Coge una bufanda, afuera hace un frío que pela.
+Ponte una bufanda, fuera hace un frío que pela.
+Ponte una bufanda, que fuera hace un frío glacial.
 # es falsos | ¿Puedes poner las flores en un florero antes de que se marchiten?
 ¿Puedes poner las flores en un jarrón antes de que se mueran?
 ¿Puedes meter las flores en un jarrón antes de que se mueran?
@@ -9941,6 +10889,11 @@ Mis colegas me han regalado una bicicleta de despedida.
 Mis colegas de trabajo me han regalado una bicicleta de despedida.
 Mis colegas me han regalado una bicicleta como despedida.
 Mis compañeros me han regalado una bici por mi despedida.
+# es falsos | He tomado una nota para no olvidarlo.
+Tomé una nota para que no se me olvide.
+Lo apunté para que no se me olvide.
+Tomé nota para que no se me olvide.
+He tomado nota para que no se me olvide.
 # es falsos | He conseguido dos entradas para el festival de jazz, y una es para ti.
 Conseguí dos entradas para el festival de jazz, y una de ellas es para ti.
 He recibido dos entradas para el festival de jazz, una de ellas es para ti.
@@ -9996,11 +10949,20 @@ Cuando le fallaron los frenos, el camión bajaba la cuesta a demasiada velocidad
 Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado rápido.
 Cuando le fallaron los frenos, el camión bajaba la cuesta demasiado deprisa.
 # es falsos | Mi tía siempre me daba buenos consejos, aunque yo no quería escucharlos.
+Mi tía me daba siempre buenos consejos, aunque no quería oírlos.
+Mi tía siempre me daba buenos consejos, aunque no quería oírlos.
 Mi tía me daba siempre buenos consejos, a pesar de que yo no quería escucharlos.
+Mi tía me daba siempre buenos consejos, a pesar de que yo no quería oírlos.
+Mi tía me daba siempre buenos consejos, aunque yo no quería oírlos.
+Mi tía siempre me daba buenos consejos, a pesar de que yo no quería oírlos.
 Aunque yo no quería escucharlos, mi tía siempre me daba buenos consejos.
 Aunque no quería escucharlos, mi tía siempre me daba buenos consejos.
 Aunque yo no quería escucharlos, mi tía me daba siempre buenos consejos.
 Aunque no quería escucharlos, mi tía me daba siempre buenos consejos.
+Aunque yo no quería oírlos, mi tía siempre me daba buenos consejos.
+Aunque no quería oírlos, mi tía me daba siempre buenos consejos.
+Aunque no quería oírlos, mi tía siempre me daba buenos consejos.
+Aunque yo no quería oírlos, mi tía me daba siempre buenos consejos.
 # es falsos | Tras tres años de pérdidas, la fábrica tuvo que declararse en quiebra.
 Después de tres años de pérdidas, la fábrica tuvo que declararse en bancarrota.
 Luego de tres años de pérdidas, la fábrica tuvo que declararse en bancarrota.

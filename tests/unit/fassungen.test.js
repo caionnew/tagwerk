@@ -48,7 +48,7 @@ test('Vertreter statt Permutationen: keine Umstellungen, Endungen und Zusammenz�
   for (const [l, t, want] of [['sv', 'Bröllopet hölls på en liten ö.', ['Bröllopet ägde rum på en liten']], ['sv', 'Hunden är väldigt snäll.', ['väldigt lydig = gehorsam']],
     ['es', 'Estoy cansado.', ['Tengo sueño = schläfrig']], ['es', 'Se puso rojo cuando ella lo miró.', ['Se sonrojó cuando', 'Se ruborizó cuando', 'puso colorado cuando']]]) assert.deepEqual(short(all(l, t)), want, t);
   // Männlich und weiblich, -ra und -se sind keine andere Fassung
-  assert.deepEqual(all('es', 'Estoy enfermo desde el lunes.'), []);
+  assert.deepEqual(all('es', 'Estoy seguro de que tiene razón.'), []);
   for (const l of ['sv', 'es']) for (const it of app.get('BANK')[l]) {
     const L = all(l, it.target), words = L.flatMap(x => x.fresh);
     assert.equal(new Set(words).size, words.length, `${it.target}: ein neues Wort nur in einer Fassung`);

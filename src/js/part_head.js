@@ -405,8 +405,11 @@ function esSeForm(w){
   if (!m || !esRaForms().has(deacc((m[2] + 'ra' + (m[3] || '')).toLowerCase()))) return '';
   return m[1] + m[2] + 'se' + (m[3] || '') + m[4];
 }
+// „fuera“ heißt auch draußen (fuera hace frío, cenar fuera, fuera de la nevera). Verb ist es nur in einem Nebensatz mit si, que, aunque …
+// und nicht vor einem Verb (que fuera hace un frío helador). Bis 26.12.24 entstand „fuese hace frío“, je Satz von Hand ausgeschlossen
+const esOutside = (ws, k) => wordCore(ws[k]).toLowerCase() === 'fuera' && (!/(?:^|\s)(?:si|que|aunque|ojalá|cuando|como|quizás?)\s(?:[^,;.:]*\s)?$/i.test(ws.slice(0, k).join(' ') + ' ') || /^(?:hac|est|llue|llov|hay|había)/i.test(ws[k + 1] || ''));
 function esSeVariants(s){
-  const ws = s.split(/\s+/), at = ws.map((w, k) => (esSeForm(w) ? k : -1)).filter(k => k >= 0), out = [];
+  const ws = s.split(/\s+/), at = ws.map((w, k) => (esSeForm(w) && !esOutside(ws, k) ? k : -1)).filter(k => k >= 0), out = [];
   for (let mask = 1; mask < 1 << Math.min(at.length, 3); mask++) out.push(ws.map((w, k) => (at.indexOf(k) >= 0 && mask & (1 << at.indexOf(k)) ? esSeForm(w) : w)).join(' '));
   return out;
 }

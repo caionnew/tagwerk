@@ -2,6 +2,13 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Bildschirmfoto „Me di cuenta que tenía sueño“ (24.12.), erledigt in 26.12.25
+
+- **Falsch gewertet:** „tenía sueño“ für „ich war müde“. Echt falsch: das fehlende „de“ (queísmo; verbreitet, im Geschriebenen ein Fehler).
+- **Wie verbreitet:** `tools/quer.js` nannte 1043 Stellen im Spanischen und 775 im Schwedischen, in 439 und 421 Sätzen; gelesen bis auf zehn schwedische Allerweltspaare (fråga: undra, be, höra); brauchbar etwa ein Viertel. Zu 381 Sätzen selbst Fassungen geschrieben, je eine bis sechs: 471 spanische, 201 davon galten nicht glatt (199 falsch, 2 als Tippfehler); 448 schwedische, 162 falsch. Eingetragen nach dem Aussortieren 353 in 242 Sätzen.
+- **Folge:** gut 900 neue Kombinationen, alle gelesen. Dabei fielen auf: „fuese hace frío“ (fuera = draußen), „cientos se quedaron desempleadas“ (ohne „personas“ muss es -os heißen), „El lunes la oficina estará cerrada antes de que me olvide“.
+- **Einordnung:** Die Vorab-Prüfungen lasen neue Sätze einzeln und sahen deshalb nicht, dass derselbe Austausch anderswo schon galt.
+
 ## Bildschirmfoto „Los niños se alegraron mucho“ (24.12.), erledigt in 26.12.24
 
 Ohne Text geschickt, abends; dazu später: Du nutzt nicht nur Dunkel, sondern je nach Tageszeit.

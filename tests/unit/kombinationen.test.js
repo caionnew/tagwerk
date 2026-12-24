@@ -28,6 +28,14 @@ test('Kombination: zwei Alternativen an verschiedenen Stellen gelten auch zusamm
   assert.equal(judge(es, 'Cuando lo conocí, aún trabajaba como mesero'), 'ok');
 });
 
+test('-se wie -ra: „fuera“ als draußen bleibt, als Form von ser und ir nicht', () => {
+  const se = s => [...app.get('esSeVariants')(s)];
+  for (const s of ['Ponte una bufanda, que fuera hace un frío helador.', 'Fuera llueve a cántaros.', 'Alguien la dejó fuera de la nevera.', 'Deberíamos cenar fuera más a menudo.']) assert.deepEqual(se(s), [], s);
+  assert.deepEqual(se('Si fuera rico, compraría una casa.'), ['Si fuese rico, compraría una casa.']);
+  assert.deepEqual(se('Haría lo que fuera por ti.'), ['Haría lo que fuese por ti.']);
+  assert.deepEqual(se('Lo tratan como si fuera un cero.'), ['Lo tratan como si fuese un cero.']);
+});
+
 test('Kombination: Was eine Alternative zusammen ändert, bleibt zusammen; berührende Stellen nicht', () => {
   // Zwei Stellen in einer Alternative (encuentro … tenso): nie „El encuentro … tensa“
   assert.deepEqual(combos('La reunión de ayer se puso tensa.', ['El encuentro de ayer se puso tenso.', 'La reunión de anoche se puso tensa.']), ['El encuentro de anoche se puso tenso.']);

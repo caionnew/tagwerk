@@ -1437,7 +1437,13 @@ function openDaily(){
 function restoreRun(){
   const d = DB.run;
   if (!d || d.date !== today() || !Array.isArray(d.queue) || d.idx >= d.queue.length) { DB.run = null; return; }
-  if (d.queue.some(ex => ex.id && !itemById(ex.id))) { DB.run = null; return; }
+  // Sätze, die ein Update ersetzt hat: offene fallen weg, das Tagwerk geht weiter (seit 26.12.21; vorher war es ganz verloren)
+  const gone = ex => ex.id && !itemById(ex.id);
+  if (d.queue.some(gone)) {
+    const seen = d.idx + (d.cur && d.cur.state === 'done' ? 1 : 0);
+    d.queue = d.queue.filter((ex, i) => i < seen || !gone(ex));
+    if (d.idx >= d.queue.length || d.queue.some(gone)) { DB.run = null; return; }
+  }
   // Eine beantwortete Aufgabe (seit 24.77) nur, wenn sie vollständig ist; ältere Stände haben keine
   const c = d.cur, cur = c && typeof c === 'object' && c.state === 'done' && ['ok', 'near', 'bad'].includes(c.result) ? c : null;
   S.dailyRun = { kind:'daily', lang:d.lang, queue:d.queue, idx:d.idx, ok:d.ok || 0, bad:d.bad || 0, cur, wayBefore:d.wayV === WAY_V ? d.wayBefore : null, est0:d.est0 && typeof d.est0 === 'object' ? d.est0 : undefined, clear0:d.clear0, res:d.res || [], secs:d.secs || 0, combo:d.combo || 0, best:d.best || 0, quiet:!!d.quiet };

@@ -177,3 +177,17 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
   await page.click('[data-a=check]'); await page.setViewportSize(FULL);
   await expect(page.locator('body')).not.toHaveClass(/kb-ahead/);
 });
+
+// 26.12.21, Bildschirmfoto: är/har standen eng zusammen, gått mit Abstand darunter. Paare und Einzelne haben jetzt denselben Abstand
+test('Wort für Wort: alle Zeilen im selben Abstand, ob Paar oder fehlendes Wort', async ({ page }) => {
+  const id = 'sv:' + hash('Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.');
+  await seed(page, withRun('sv', [{ type:'free', id }, { type:'free', id:JAHRE }]));
+  await page.goto(APP);
+  await page.click('.today [data-a=daily]');
+  await page.fill('#answer', 'Kirurgen som patienten har att tacka för sitt liv är nu i pension');
+  await page.click('[data-a=check]');
+  await expect(page.locator('#fb .cmp dt')).toHaveText(['är', 'har', 'gått']);
+  // In einem Zug gemessen, relativ zueinander: Die Karte darf sich dabei noch bewegen
+  const gaps = await page.$$eval('#fb .cmp dt', L => { const t = L.map(e => e.getBoundingClientRect().top); return t.slice(1).map((y, i) => y - t[i]); });
+  expect(Math.abs(gaps[0] - gaps[1])).toBeLessThan(1);
+});

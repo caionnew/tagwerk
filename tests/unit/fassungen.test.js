@@ -6,7 +6,7 @@ const app = loadApp({ voices:true });
 app.run('buildBank()');
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 const item = (l, target) => { const it = app.get('BANK')[l].find(i => i.target === target); assert.ok(it, target); return it; };
-const all = (l, target, type = 'free', shown = target, typed = '') => run(`alsoAll({ type:'${type}', id:${JSON.stringify(item(l, target).id)} }, ${JSON.stringify(shown)}, ${JSON.stringify(typed)})`);
+const all = (l, target, type = 'free', shown = target, typed = '') => run(`alsoAll({ type:'${type}', norm:'es', id:${JSON.stringify(item(l, target).id)} }, ${JSON.stringify(shown)}, ${JSON.stringify(typed)})`);
 const short = L => L.slice(0, 3).map(x => [x.pre, x.frag, x.post].filter(Boolean).join(' ') + (x.de ? ' = ' + x.de : ''));
 const JUL = 'Före jul är det alltid fullt upp här.';
 const fb = (l, target, type, input, st = {}, up = false) => run(`(() => { DB = freshDB(); const id = ${JSON.stringify(item(l, target).id)}, ex = { type:'${type}', id }; if (${JSON.stringify(st)}.ok) DB.st[id] = Object.assign({ ok:0, bad:0, alts:[], due:today() }, ${JSON.stringify(st)});

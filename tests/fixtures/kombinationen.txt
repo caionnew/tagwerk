@@ -747,6 +747,13 @@ Igår stötte jag på en gammal kompis.
 Jag har aldrig någonsin sett den filmen.
 # sv tempus | När jag var barn bodde jag i Uppsala.
 Som barn så bodde jag i Uppsala.
+# sv tempus | Jag har redan tränat tre gånger den här veckan.
+Jag har redan varit och tränat tre gånger denna vecka.
+# sv tempus | Han har fortfarande inte svarat mig.
+Han har ännu inte svarat.
+Han har ännu inte gett mig något svar.
+Jag har ännu inte fått något svar av honom.
+Jag har ännu inte fått svar från honom.
 # sv tempus | När jag kom fram hade tåget redan gått.
 När jag kom dit hade tåget redan åkt.
 När jag kom hade tåget redan åkt.
@@ -844,6 +851,10 @@ Under sjuttiotalet kom många finnar till Sverige för att arbeta.
 Under sjuttiotalet flyttade många finnar till Sverige för att arbeta.
 På 1970-talet flyttade många finnar till Sverige för att arbeta.
 På sjuttiotalet kom många finnar till Sverige för att arbeta.
+# sv tempus | Har du någonsin ångrat att du sa upp dig?
+Har du någon gång ångrat att du har sagt upp dig?
+Har du någon gång ångrat att du slutade?
+Har du någon gång ångrat att du sagt upp dig?
 # sv tempus | Igår ringde chefen och berättade att projektet hade lagts ner.
 Chefen ringde igår och sa att projektet hade lagts ned.
 Chefen ringde igår och sa att projektet hade avbrutits.
@@ -4321,11 +4332,88 @@ Se fue la luz de repente.
 Se fue la luz de pronto.
 # es pasado | Ayer llovió todo el día.
 Estuvo lloviendo todo el día ayer.
-# es pasado | De niño tenía un perro.
-Tenía un perro de niño.
-Tenía un perro de niña.
-Tenía un perro de pequeño.
-Tenía un perro de pequeña.
+# es pasado | En aquella época no teníamos coche e íbamos a pie a todas partes.
+En esa época no teníamos coche e íbamos andando a todas partes.
+En esa época no teníamos carro e íbamos andando a todas partes.
+En esa época no teníamos carro e íbamos andando a todos lados.
+En esa época no teníamos auto e íbamos andando a todas partes.
+En esa época no teníamos auto e íbamos andando a todos lados.
+En esa época no teníamos coche e íbamos andando a todos lados.
+En esa época no teníamos coche e íbamos caminando a todas partes.
+En esa época no teníamos carro e íbamos caminando a todas partes.
+En esa época no teníamos carro e íbamos caminando a todos lados.
+En esa época no teníamos auto e íbamos caminando a todas partes.
+En esa época no teníamos auto e íbamos caminando a todos lados.
+En esa época no teníamos coche e íbamos caminando a todos lados.
+En esa época no teníamos coche y caminábamos a todas partes.
+En esa época no teníamos coche y caminábamos a todos lados.
+En esa época no teníamos carro e íbamos a pie a todas partes.
+En esa época no teníamos carro e íbamos a pie a todos lados.
+En esa época no teníamos carro e íbamos a todas partes a pie.
+En esa época no teníamos auto e íbamos a pie a todas partes.
+En esa época no teníamos auto e íbamos a pie a todos lados.
+En esa época no teníamos auto e íbamos a todas partes a pie.
+En esa época no teníamos coche e íbamos a pie a todos lados.
+En esa época no teníamos coche e íbamos a todas partes a pie.
+Entonces no teníamos coche e íbamos andando a todas partes.
+Entonces no teníamos carro e íbamos andando a todas partes.
+Entonces no teníamos carro e íbamos andando a todos lados.
+Entonces no teníamos auto e íbamos andando a todas partes.
+Entonces no teníamos auto e íbamos andando a todos lados.
+Entonces no teníamos coche e íbamos andando a todos lados.
+Entonces no teníamos coche e íbamos caminando a todas partes.
+Entonces no teníamos carro e íbamos caminando a todas partes.
+Entonces no teníamos carro e íbamos caminando a todos lados.
+Entonces no teníamos auto e íbamos caminando a todas partes.
+Entonces no teníamos auto e íbamos caminando a todos lados.
+Entonces no teníamos coche e íbamos caminando a todos lados.
+Entonces no teníamos coche y caminábamos a todas partes.
+Entonces no teníamos coche y caminábamos a todos lados.
+Entonces no teníamos carro e íbamos a pie a todas partes.
+Entonces no teníamos carro e íbamos a pie a todos lados.
+Entonces no teníamos carro e íbamos a todas partes a pie.
+Entonces no teníamos auto e íbamos a pie a todas partes.
+Entonces no teníamos auto e íbamos a pie a todos lados.
+Entonces no teníamos auto e íbamos a todas partes a pie.
+Entonces no teníamos coche e íbamos a pie a todos lados.
+Entonces no teníamos coche e íbamos a todas partes a pie.
+En aquel entonces no teníamos coche e íbamos andando a todas partes.
+En aquel entonces no teníamos carro e íbamos andando a todas partes.
+En aquel entonces no teníamos carro e íbamos andando a todos lados.
+En aquel entonces no teníamos auto e íbamos andando a todas partes.
+En aquel entonces no teníamos auto e íbamos andando a todos lados.
+En aquel entonces no teníamos coche e íbamos andando a todos lados.
+En aquel entonces no teníamos coche e íbamos caminando a todas partes.
+En aquel entonces no teníamos carro e íbamos caminando a todas partes.
+En aquel entonces no teníamos carro e íbamos caminando a todos lados.
+En aquel entonces no teníamos auto e íbamos caminando a todas partes.
+En aquel entonces no teníamos auto e íbamos caminando a todos lados.
+En aquel entonces no teníamos coche e íbamos caminando a todos lados.
+En aquel entonces no teníamos coche y caminábamos a todas partes.
+En aquel entonces no teníamos coche y caminábamos a todos lados.
+En aquel entonces no teníamos carro e íbamos a pie a todas partes.
+En aquel entonces no teníamos carro e íbamos a pie a todos lados.
+En aquel entonces no teníamos carro e íbamos a todas partes a pie.
+En aquel entonces no teníamos auto e íbamos a pie a todas partes.
+En aquel entonces no teníamos auto e íbamos a pie a todos lados.
+En aquel entonces no teníamos auto e íbamos a todas partes a pie.
+En aquel entonces no teníamos coche e íbamos a pie a todos lados.
+En aquel entonces no teníamos coche e íbamos a todas partes a pie.
+En aquella época no teníamos carro e íbamos andando a todas partes.
+En aquella época no teníamos carro e íbamos andando a todos lados.
+En aquella época no teníamos auto e íbamos andando a todas partes.
+En aquella época no teníamos auto e íbamos andando a todos lados.
+En aquella época no teníamos coche e íbamos andando a todos lados.
+En aquella época no teníamos carro e íbamos caminando a todas partes.
+En aquella época no teníamos carro e íbamos caminando a todos lados.
+En aquella época no teníamos auto e íbamos caminando a todas partes.
+En aquella época no teníamos auto e íbamos caminando a todos lados.
+En aquella época no teníamos coche e íbamos caminando a todos lados.
+En aquella época no teníamos coche y caminábamos a todos lados.
+En aquella época no teníamos carro e íbamos a pie a todos lados.
+En aquella época no teníamos carro e íbamos a todas partes a pie.
+En aquella época no teníamos auto e íbamos a pie a todos lados.
+En aquella época no teníamos auto e íbamos a todas partes a pie.
 # es pasado | Ya era tarde cuando llegamos.
 Cuando llegamos, ya era tarde.
 Cuando llegamos, era ya tarde.
@@ -4515,19 +4603,46 @@ Mi padre no quería parar en las gasolineras caras siempre que viajábamos en au
 # es pasado | De repente se fue la luz y todo el barrio se quedó a oscuras.
 De pronto se cortó la luz y todo el barrio se quedó a oscuras.
 # es pasado | La abuela nos contaba historias de la guerra mientras cocinaba.
+La abuela solía contarnos historias sobre la guerra mientras cocinaba.
+La abuela nos solía contar historias sobre la guerra mientras cocinaba.
 Mientras cocinaba, la abuela nos contaba historias de la guerra.
 Mientras cocinaba, la abuela nos contaba historias sobre la guerra.
+Mientras cocinaba, la abuela solía contarnos historias de la guerra.
+Mientras cocinaba, la abuela nos solía contar historias de la guerra.
+Mientras cocinaba, la abuela solía contarnos historias sobre la guerra.
+Mientras cocinaba, la abuela nos solía contar historias sobre la guerra.
 # es pasado | Eran las tres de la madrugada cuando sonó el teléfono.
 Cuando sonó el teléfono, eran las tres de la madrugada.
 Cuando sonó el teléfono, eran las tres de la mañana.
 # es perfecto | Hoy he trabajado mucho.
 He currado mucho hoy.
 He trabajado un montón hoy.
+# es perfecto | Este mes ya he perdido las llaves dos veces.
+Este mes he perdido mis llaves ya dos veces.
+Ya he perdido mis llaves dos veces este mes.
+Ya se me han perdido las llaves dos veces este mes.
+Ya perdí mis llaves dos veces este mes.
+Ya se me perdieron las llaves dos veces este mes.
+He perdido mis llaves ya dos veces este mes.
+# es perfecto | Hoy ya te lo he dicho tres veces.
+Hoy eso ya te lo he dicho tres veces.
+Hoy eso te lo he dicho ya tres veces.
+Hoy eso ya te lo dije tres veces.
 # es perfecto | Este año todavía no hemos viajado.
 Aún no viajamos este año.
 # es perfecto | Esta mañana he perdido el autobús.
 Esta mañana perdí el bus.
 Perdí el bus esta mañana.
+# es perfecto | Todavía no he encontrado mis gafas.
+Aún no he encontrado las gafas.
+Aún no he encontrado mis lentes.
+Aún no encontré mis lentes.
+Aún no he encontrado mis anteojos.
+Aún no encontré mis anteojos.
+No he encontrado las gafas todavía.
+No encontré mis gafas todavía.
+Sigo sin encontrar mis lentes.
+Sigo sin encontrar mis anteojos.
 # es perfecto | Este año hemos viajado menos que nunca.
 Este año viajamos menos que nunca antes.
 Hemos hecho menos viajes que nunca este año.
@@ -4602,6 +4717,15 @@ Ha llovido muy poco este verano.
 Me ha llamado mi hermana esta tarde.
 Me llamó mi hermana esta tarde.
 Me ha telefoneado mi hermana esta tarde.
+# es perfecto | Hoy he comido tanto que me encuentro mal.
+He comido tanto hoy que me siento mal.
+He comido tanto hoy que estoy mal del estómago.
+He comido tanto hoy que tengo náuseas.
+He comido tanto hoy que estoy mareado.
+He comido tanto hoy que estoy mareada.
+Hoy comí tanto que estoy mal del estómago.
+Hoy comí tanto que estoy mareado.
+Hoy comí tanto que estoy mareada.
 # es perfecto | En toda mi vida nunca me he reído tanto.
 Nunca me reí tanto en toda mi vida.
 En mi vida me reí tanto.

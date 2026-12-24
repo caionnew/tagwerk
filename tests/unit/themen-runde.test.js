@@ -327,3 +327,13 @@ test('Der Stand vor dem Tagwerk übersteht eine Pause: mit gespeichert, klein, a
   assert.equal(run('S.dailyRun.est0 === undefined && S.dailyRun.clear0 === undefined'), true, 'ältere Fassung: clearChanges vergleicht mit gestern');
   app.run('DB.tlog = {}; DB.clear = {}; DB.run = null; S.dailyRun = null; S.run = null;');
 });
+
+test('Angefangenes Tagwerk nach einem Update, das Sätze ersetzt: offene fallen weg, der Rest bleibt', () => {
+  const ids = run(`BANK.sv.slice(0, 4).map(i => i.id)`), t = run('today()');
+  const go = (list, idx, cur) => { app.run(`DB.run = ${JSON.stringify({ date:t, lang:'sv', queue:list.map(id => ({ type:'free', id })), idx, cur, res:[] })}; S.run = null; S.dailyRun = null; restoreRun();`); return run('S.dailyRun && [S.dailyRun.queue.map(x => x.id), S.dailyRun.idx]'); };
+  assert.deepEqual(go([ids[0], ids[1], 'sv:weg', ids[2]], 1), [[ids[0], ids[1], ids[2]], 1]);
+  assert.deepEqual(go([ids[0], 'sv:weg', ids[2]], 1), [[ids[0], ids[2]], 1], 'die aktuelle, noch offene');
+  // Schon beantwortet und nicht mehr da: Die Auswertung bräuchte den Satz, also neu anfangen wie bisher
+  assert.equal(go(['sv:weg', ids[1]], 1), null);
+  app.run('DB.run = null; S.dailyRun = null; S.run = null;');
+});

@@ -2,6 +2,15 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Eindeutige Zeitformen und die Themenliste (24.12.), erledigt in 26.12.21
+
+„Sehr viel Zeilenumbruch jetzt, geht noch kompakter?“ und „schauen, ob sie in einer Übung sind, wo beides gelten zu lassen die Übung kaputt macht“.
+- **Zeitformen:** 206 Sätze gelesen (`tempus` 63, `pasado` 49, `perfecto` 94) und jede geltende Fassung nach Zeitform sortiert. In 12 Sätzen galt auch die andere: 1 durch 26.12.20, 11 schon vorher, darunter die 5 spanischen ohne Zeitangabe, die absichtlich ohne Norm waren („auch in Spanien geht dort beides“). Das stimmt, macht die Aufgabe aber wertlos. Dazu beim Lesen 5, in denen die andere Zeitform nicht galt, aber gestimmt hätte (De niño tuve un perro; Hizo frío y llovió; La abuela nos contó …; Läste du ut boken?; Hon har bott i Malmö …).
+- **Zur Wahl standen:** Zeitangabe ergänzen, sonst Satz ersetzen A (gebaut); beides gelten lassen und danach die geübte Form zeigen B− (wer immer dieselbe Zeitform schreibt, liegt richtig und lernt nichts); die andere als falsch werten D (sie ist richtig).
+- **Die 16 anderen Sätze aus 26.12.20** (partikel, sin, passiv, kollok, falska, modal, relativ) bleiben: Ihre Lücke berührt die Zeitform nicht.
+- **Themenliste:** 3 von 11 Namen brachen bei 390 px um, weil rechts rund 100 px für Zahlen weggingen. Name allein in der Zeile, Zahlen neben den Punkten A (gebaut, 53 px); alles in einer Zeile C+ (die längsten Namen passen nur ohne Punkte); Einzeiler nur für kurze Namen C (ungleiche Höhen); Zahlen oben und Schrift kleiner B− (zwei Namen brechen weiter um).
+- **Wort für Wort:** Gleicher Abstand A (gebaut); Paare enger B− (bei Paar und Einzelnem unruhig, so war es); Paar in einer Zeile B (är → har; bei langen Wörtern bricht es um, die Bedeutung hat keinen Platz mehr).
+
 ## Ende des Tagwerks und drei Antworten (24.12.), erledigt in 26.12.20
 
 „Themen der Runde wirklich verstecken oder alle anzeigen“, „ich muss mich jedes Mal erinnern, welcher Punkt jetzt vorher war und welcher nachher“.

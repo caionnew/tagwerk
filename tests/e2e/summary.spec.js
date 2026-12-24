@@ -77,6 +77,10 @@ test('Tagwerk-Ende: alle Themen mit Punkten, Quote und Veränderung, auch nach e
   expect(await page.locator('.tdots i.d-bad, .tdots i.d-off').count()).toBe(await page.locator('.rstrip .rs-bad').count());
   // Quoten und Veränderungen je in einer Spalte; alles falsch: nach oben
   for (const s of ['.trow .mdelta', '.trow .mval']) await expect.poll(() => page.$$eval(s, els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size), s).toBe(1);
+  // Der Name hat die ganze Breite für sich, Veränderung und Quote stehen auf Höhe der Punkte (26.12.21; vorher brachen die Namen um).
+  // Geprüft an der Breite, nicht am Umbruch: Der hängt von den Schriften des Rechners ab
+  expect(await page.$$eval('.trow:has(.mval)', L => L.filter(r => { const box = e => r.querySelector(e).getBoundingClientRect(), n = box('.rt'), v = box('.mval'), d = box('.tdots i');
+    return Math.abs(n.width - box('.txt').width) > 1 || v.top < n.bottom - 1 || Math.abs((v.top + v.bottom) / 2 - (d.top + d.bottom) / 2) > 6; }).length)).toBe(0);
   await expect(page.locator('.trow .mdelta').first()).toHaveText(/^\+\d+,\d$/);
   await expect(page.locator('.donebox .rows .legend', { hasText:'Prozentpunkten' })).toHaveText('Geschätzte Fehlerquote, davor die Veränderung durch dieses Tagwerk in Prozentpunkten');
   // Antippen klappt auf: deine Antwort, die Lösung, ins Bild geholt über den Knöpfen; nochmal tippen klappt zu

@@ -2,6 +2,18 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.21
+**Zeitform-Übungen lassen nur noch eine Zeitform zu, die Themenliste am Tagwerk-Ende bricht nicht mehr um.**
+- **Präteritum oder Perfekt, Perfecto oder Indefinido:** Alle 206 Sätze der drei Zeitform-Themen gelesen. Von den Sätzen, die mit 26.12.20 das Präteritum dazubekamen, lag nur einer in einer Zeitform-Übung (Jag har precis ätit); die anderen üben Partikeln, sin, Relativwörter oder Wortschatz, dort stört es nicht. Dafür waren andere Sätze schon länger offen: „Hast du deine Schlüssel gefunden?“ ließ im Spanischen immer beide Zeitformen gelten.
+- **Acht Sätze ersetzt,** mit einer Zeitangabe, die entscheidet: „Ich habe diese Woche schon dreimal trainiert“ statt „Ich habe gerade gegessen“, „Das habe ich dir heute schon dreimal gesagt“ statt „Ich habe es dir schon gesagt“. Sie beginnen als neue Sätze; geübt hattest du von den alten laut deinem Backup nur einen („Ich habe meine Schlüssel verloren“, dreimal).
+- **Vier Sätze im Deutschen geschärft,** dein Lernstand bleibt: „Hast du das Buch schon zu Ende gelesen?“, „pflegte zu erzählen“ statt „erzählte“.
+- **Drei Lücken bei der Norm:** „wie in Lateinamerika“ nahm auch he currado, ha telefoneado und has tomado una decisión. Jetzt zählen sie dort als „Andere Norm“.
+- **Ein Test wacht darüber:** Gelten in einer Zeitform-Aufgabe beide Zeitformen, schlägt er an. Zehn Ausnahmen stehen mit Grund darin.
+- **Themen am Tagwerk-Ende:** Der Name hat die Zeile für sich, Veränderung und Quote stehen darunter neben den Punkten. Kein Name bricht mehr um; eine Zeile ist 53 px hoch, vorher 60 bis 94.
+- **Wort für Wort unter der Lösung:** alle Zeilen im selben Abstand. Vorher stand ein Paar (är, har) enger zusammen als ein einzelnes Wort (gått), was nach einem Versehen aussah.
+- **Angefangenes Tagwerk nach einem Update:** Ersetzt das Update einen Satz darin, fällt nur dieser weg. Vorher war das ganze Tagwerk verloren.
+- Kleinigkeiten: kein doppelter Punkt mehr nach „gustar & Co.“; die Erklärung zu „i pension“ sagt „gehört zu gå“ statt „steht nur nach gå“.
+
 ## 26.12.20
 **Ende des Tagwerks: alle Themen, und bei jedem steht, wie sich die Schätzung verändert hat.**
 - **Alle Themen der Runde stehen da,** die mit Fehlern zuerst. „und 6 weitere Themen ohne Fehler“ entfällt: Das war weder gezeigt noch versteckt.

@@ -218,11 +218,10 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .w-near b, .gapdone.near b{ font-weight:var(--fw-bold); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--muted); }
 .w-extra, .gapdone.bad, .errx .w-bad{ color:var(--muted); font-weight:var(--fw-regular); text-decoration:line-through; text-decoration-thickness:1.5px; }
 /* Vergleich der Stellen: deins gestrichen, darunter das Richtige, daneben was es heißt oder welche Form es ist */
-.cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; column-gap:14px; align-items:baseline; margin:12px 0 0; }
+.cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; gap:3px 14px; align-items:baseline; margin:12px 0 0; }
 .cmp-w{ grid-template-columns:fit-content(80%) 1fr; }
 .cmp dt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
 .cmp dd{ margin:0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
-.cmp .g:not(:first-child, :nth-child(2)){ margin-top:8px; }
 /* Anpassungen beim Umbauen: erfüllt oder nicht */
 .pchk{ display:flex; flex-wrap:wrap; gap:2px 16px; margin:12px 0 0; font-size:var(--fs-5); }
 .pchk span::before{ font-weight:var(--fw-bold); margin-right:6px; }
@@ -1460,11 +1459,12 @@ section.ex #fb:empty{ display:none; }
 .store .link{ display:block; margin-top:6px; }
 .store.warn .mbar span{ background:var(--warn); }
 /* Rundenende: Themen der Runde und Bonus „Eigener Satz“ */
-.trow{ min-height:46px; padding-top:10px; padding-bottom:10px; }
-.trow .rt{ overflow-wrap:break-word; hyphens:auto; }
+.trow{ min-height:46px; padding-top:7px; padding-bottom:7px; }
+.trow .rt{ font-size:var(--fs-5); line-height:1.25; overflow-wrap:break-word; hyphens:auto; }
 .row.static.trow::after{ display:block; content:''; flex:none; width:8px; height:8px; margin-left:4px; visibility:hidden; }
-.tline{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+.tline{ display:flex; align-items:center; gap:10px; margin-top:2px; line-height:1.25; }
 .tline .mfocus{ margin-left:0; }
+.tline .mright{ margin-left:auto; }
 .tdots{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
 .tdots i{ width:9px; height:9px; border-radius:50%; background:var(--line); }
 .tdots .d-ok{ background:var(--ok-dim); }

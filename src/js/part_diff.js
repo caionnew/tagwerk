@@ -210,10 +210,12 @@ function diffRows(lang, spots){
     return !l ? [] : [['m', s.m, l[0]], ['w', s.w, l[1]]];
   }).filter(g => g.length);
 }
+// Alle Zeilen im selben Abstand (seit 26.12.21): Vorher standen Paare enger, und neben einem Einzelnen (är, har, dann gått) sah das
+// nach einem Versehen aus. Was zusammengehört, zeigen gestrichen und kräftig.
 // wide: lange Wörter mit kurzer Beschriftung (Zahl in Worten, daneben die Ziffern)
 function diffRowsHtml(groups, lang, wide){
   if (!groups.length) return '';
-  return `<dl class="cmp${wide ? ' cmp-w' : ''}">${groups.map(g => g.map(([k, t, d], i) => `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}${i ? '' : ' g'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt><dd${i ? '' : ' class="g"'}>${esc(d)}</dd>`).join('')).join('')}</dl>`;
+  return `<dl class="cmp${wide ? ' cmp-w' : ''}">${groups.map(g => g.map(([k, t, d]) => `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt><dd>${esc(d)}</dd>`).join('')).join('')}</dl>`;
 }
 
 // Zu welchem Thema gehört der Fehler? Nur, was an den Wörtern sicher zu sehen ist (sin gegen hennes, dasselbe Verb in anderer Zeit,

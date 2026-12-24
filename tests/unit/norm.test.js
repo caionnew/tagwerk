@@ -24,11 +24,11 @@ function show(ex, { input = '', check = false, next = false } = {}){
       queue:S.run.queue.map(q => ({ type:q.type, norm:q.norm || null, requeue:!!q.requeue })) }; })()`);
 }
 
-test('55 Sätze haben Normformen (24 mit zwei Zeitrahmen), 30 davon mit spanischer Form als Zielsatz; jede Form steht in der Lücke', () => {
+test('60 Sätze haben Normformen (24 mit zwei Zeitrahmen), 32 davon mit spanischer Form als Zielsatz; jede Form steht in der Lücke', () => {
   const items = BANK.es.filter(i => i.norms);
-  assert.equal(items.length, 55);
+  assert.equal(items.length, 60);
   assert.ok(items.every(i => i.trap === 'perfecto'));
-  assert.equal(items.filter(i => normOf(i, i.target) === 'es').length, 30);
+  assert.equal(items.filter(i => normOf(i, i.target) === 'es').length, 32);
   // Jede Fassung hat höchstens eine Norm: Eine markierte Form steht nicht noch einmal in der anderen Satzhälfte (sonst „beide“)
   for (const it of items) for (const v of [it.target].concat(it.alts)) {
     const t = ' ' + norm(v, 'es') + ' ', hits = Object.keys(it.norms).filter(k => t.includes(' ' + k + ' '));

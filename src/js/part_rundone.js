@@ -163,20 +163,21 @@ function topicsHtml(r){
   // nicht zu dem, was man sah. Wie viele es sind, zeigen die Punkte.
   const worst = tps[0].bad >= 2 && tps[0].bad > tps[1].bad ? tps[0] : null;
   const go = topicGo;
-  const bundle = worst && go(worst) ? `<p class="hint bundle">Die meisten Fehler: <b>${esc(worst.label)}</b>. <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
+  const bundle = worst && go(worst) ? `<p class="hint bundle">Die meisten Fehler: <b>${esc(worst.label)}</b>${worst.label.endsWith('.') ? '' : '.'} <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
   const dot = d => `<i class="d-${d}"></i>`;
   // Alle Themen, die mit Fehlern zuerst (seit 26.12.20). Vorher standen fünf da und „und 6 weitere Themen ohne Fehler“ als Link:
   // weder gezeigt noch weg. Ein Tagwerk hat 9 bis 16 Themen.
   const ft = r.kind === 'trap' ? null : focusTrap(lang), M = topicModel(lang), cl = clearSet(lang);
   // Antippen klappt die Aufgaben des Themas auf (eins auf einmal); darin Regel und Üben
-  // Rechts wie in der Themenliste die geschätzte Fehlerquote, davor statt des Pfeils ihre Veränderung durch diese Runde
+  // Rechts wie in der Themenliste die geschätzte Fehlerquote, davor statt des Pfeils ihre Veränderung durch diese Runde. Beides steht
+  // seit 26.12.21 in der Zeile der Punkte: Neben dem Namen nahm es ihm die Breite, und lange Namen brachen um.
   let moved = false;
   const rows = tps.map((t, i) => {
     const ok = t.dots.length - t.bad - t.off, aria = `${ok} richtig${t.bad ? `, ${t.bad} falsch` : ''}${t.off ? `, ${t.off} mit Fehler außerhalb des Themas` : ''}`;
     const open = S.topicOpen === t.key, sheet = t.trap && t.trap !== 'eigene', id = modelIdOf(t), x = modelX(M, id), sh = x && estShift(estBefore(r, id), x.mean);
     if (sh) moved = true;
     const est = !x ? '' : (sh ? `<span class="mdelta">${sh.num}</span>` : '') + modelRight({ mean:x.mean, clear:cl.has(id) });
-    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, est)}<span class="tline"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}</span></span></button>`;
+    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span><span class="tline"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}${est ? `<span class="mright">${est}</span>` : ''}</span></span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
     return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${roundTasksHtml(t.list, lang)}${estInnerHtml(r, t)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;

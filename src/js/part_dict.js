@@ -8,6 +8,7 @@
 /* ----- Wörter und Klang (rein rechnerisch) ----- */
 // Wörter mit Satzzeichen; ein Gedankenstrich hängt am Wort davor. ch: Nummer des Worts je Stück zwischen Leerzeichen (für das Mitlesen)
 function dictWords(text){
+  /** @type {any} */
   const W = [], ch = [];
   shChunks(text).forEach(c => {
     if (c.core) W.push({ raw:c.pre + c.core + c.post, pre:c.pre, core:c.core, post:c.post });
@@ -35,6 +36,7 @@ const dictSay = (lang, w, nx) => (lang !== 'sv' ? '' : w === 'att' ? (svInf(nx) 
 const SV_KLANG = { hann:'han', än:'en', män:'men' };
 const svLaut = w => SV_KLANG[w] || w.replace(/^(hj|gj|dj|lj)/, 'j').replace(/^(skj|stj|sj|sch|ch)/, 'ʃ').replace(/^sk(?=[eiyäö])/, 'ʃ').replace(/(ss|s|t)ion/, 'ʃon').replace(/^(tj|kj)/, 'ç').replace(/^k(?=[eiyäö])/, 'ç').replace(/^g(?=[eiyäö])/, 'j')
   .replace(/igt$/, 'it').replace(/rld/, 'rd').replace(/ck/g, 'kk').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/z/g, 's').replace(/w/g, 'v').replace(/x/g, 'ks').replace(/ä(?=([a-zåäö])\1)/g, 'e');
+/** @type {any[][]} */
 const ES_LAUT = [['h', w => w.replace(/(?<!c)h/g, '')], ['bv', w => w.replace(/v/g, 'b')], ['lly', w => w.replace(/ll/g, 'y')], ['gj', w => w.replace(/g(?=[eiéí])/g, 'j')],
   ['cz', w => w.replace(/c(?=[eiéí])/g, 'z')], ['kqu', w => w.replace(/qu(?=[eiéí])/g, 'k').replace(/c(?![heiéí])/g, 'k')], ['gu', w => w.replace(/gu(?=[eiéí])/g, 'g')], ['ps', w => w.replace(/^ps/, 's')], ['mn', w => w.replace(/n(?=[bvp])/g, 'm')], ['zs', w => w.replace(/c(?=[eiéí])|z/g, 's')]];
 const esBare = w => w.replace(/ñ/g, 'ɲ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -90,7 +92,9 @@ function dictAlign(text, typed, lang){
   pairs.concat([[T.length, Y.length]]).forEach(([i, j]) => {
     const m = Y.slice(j0, j).join(' ');
     if (i > i0) {
-      const x = { a:T[i0].a, b:T[i - 1].b, m }, run = T.slice(i0, i).map(z => z.t), L = i0 ? T[i0 - 1].t : '', R = i < T.length ? T[i].t : '';
+      /** @type {any} */
+      const x = { a:T[i0].a, b:T[i - 1].b, m };
+      const run = T.slice(i0, i).map(z => z.t), L = i0 ? T[i0 - 1].t : '', R = i < T.length ? T[i].t : '';
       if (m && dictRunKey(lang, run) === dictRunKey(lang, m.split(' '))) { near.push(x); set(x, 1); }
       else { if (!m && lang === 'es' && (L || R) && dictRunKey(lang, [L, ...run, R]) === dictRunKey(lang, [L, R])) x.soft = 1; sp.push(x); }
     } else if (m) extra.push({ at:i < T.length ? T[i].a : W.length, m });
@@ -206,13 +210,13 @@ const DICT_SLOW = 0.65;
 const dictCan = i => canSpeak() || !!(i.tat && i.tat.audio && !i.tat.audio.blocked);
 // Zehn geübte Sätze der Stufe, zuletzt gehörte nicht; die Hälfte davon enthält besonders viel von dem, was du überhörst.
 // not: diese Sätze nicht (dictFill)
-function dictPick(lang, n = 10, not = () => false){
+function dictPick(lang, n = 10, not = x => false){
   const mem = DB.used.recentPick = DB.used.recentPick || {}, slot = 'dict_' + lang, recent = new Set(mem[slot] || []), len = new Map();
   const all = BANK[lang].filter(i => stOf(i.id) && dictCan(i) && !not(i)); all.forEach(i => len.set(i.id, dictWords(i.target).length));
   let [lo, hi] = DICT_LV[dictLevel(lang)], pool = [];
   const inBand = () => all.filter(i => len.get(i.id) >= lo && len.get(i.id) <= hi && !recent.has(i.id));
   for (pool = inBand(); pool.length < n + 4 && (lo > 3 || hi < 20); pool = inBand()) { lo = Math.max(3, lo - 1); hi++; }
-  if (pool.length < n) pool = pool.concat(shuffle(all.filter(i => !pool.includes(i))).sort((a, b) => recent.has(a.id) - recent.has(b.id)).slice(0, n - pool.length));
+  if (pool.length < n) pool = pool.concat(shuffle(all.filter(i => !pool.includes(i))).sort((a, b) => +recent.has(a.id) - +recent.has(b.id)).slice(0, n - pool.length));
   const rate = Object.fromEntries(EAR[lang].map(([g]) => { const v = earLog(lang).w[g] || [0, 0]; return [g, (v[1] + 0.5) / (v[0] + 10)]; }));
   const hard = i => { const W = dictWords(i.target); return W.reduce((a, _, k) => a + rate[earGroup(lang, W, k)], 0) / W.length; };
   const some = shuffle(pool), first = some.slice(0, Math.max(6, n * 2)).sort((a, b) => hard(b) - hard(a)).slice(0, Math.ceil(n / 2));
@@ -337,7 +341,7 @@ function dictHead(a, b, ms, t0){
 }
 const dictHere = () => { const r = S.run, ex = r && r.queue[r.idx]; return S.view === 'run' && ex && ex.type === 'dict' ? { r, ex, c:r.cur, item:itemById(ex.id) } : null; };
 // Der Satz, in der Lücke die Stelle mit den Wörtern links und rechts. from: ab diesem Wort; all: immer der ganze Satz
-function dictPlay(o = {}){
+function dictPlay(/** @type {any} */ o = {}){
   const h = dictHere(); if (!h || !h.item) return;
   const n = dictWords(h.item.target).length, sp = h.c.dk && h.c.state === 'answer' && !o.all && o.from == null ? h.c.dk.sp[h.c.dk.k] : null;
   dictSpeak(h.item, sp ? Math.max(0, sp.a - 1) : o.from || 0, sp ? Math.min(n - 1, sp.b + 1) : n - 1, o.slow ? DICT_SLOW : DICT_LV[dictLevel(h.r.lang)][2], o.auto, o.slow ? 'slow' : 'play');

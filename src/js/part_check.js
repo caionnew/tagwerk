@@ -241,6 +241,7 @@ function svNeed(ans, de){
 const ES_PRO_P = { yo:0, tú:1, él:2, ella:2, usted:2, nosotros:3, nosotras:3, vosotros:4, vosotras:4, ellos:5, ellas:5, ustedes:5 };
 // Deutsche Wörter je Pronomen: zuerst das Subjekt, danach Objekt und Possessiv (* = auch mit Endung: meine, Ihrem).
 // f: Höflichkeitsform, groß geschrieben; s: sie, ihr klein. Am Satzanfang ist beides möglich (Sie kommen = sie oder Sie).
+/** @type {Record<string, string[]>} */
 const ES_PRO_DE = { yo:['ich', 'mich', 'mir', 'mein*'], tú:['du', 'dich', 'dir', 'dein*'], él:['er', 'ihn', 'ihm'], ella:['s:sie', 's:ihr*'],
   nosotros:['wir', 'uns', 'unser*'], vosotros:['s:ihr', 'euch', 'euer', 'eure*'], ellos:['s:sie', 's:ihnen', 's:ihr*'], usted:['f:sie', 'f:ihnen', 'f:ihr*'],
   ustedes:['f:sie', 's:ihr', 'f:ihnen', 'f:ihr*', 'euch', 'euer', 'eure*'] };
@@ -455,7 +456,9 @@ function diffHtml(target, typed, lang){
   norm(typed, lang).split(' ').filter(Boolean).forEach(y => { const k = tb.findIndex((w, i) => w && tb[i + 1] && w + tb[i + 1] === deacc(y)); if (k >= 0) Y.push(te[k], te[k + 1]); else Y.push(y); });
   const yb = Y.map(deacc);
   const idx = tb.map((w, i) => (w ? i : -1)).filter(i => i >= 0);
-  const m = idx.length, st = T.map((_, k) => (tb[k] ? 'miss' : 'ok'));
+  const m = idx.length;
+  /** @type {string[]} */
+  const st = T.map((_, k) => (tb[k] ? 'miss' : 'ok'));
   let hit = 0; const mine = {};
   // Gleich viele Paare: lieber das genau gleiche Wort als eines, das nur ohne Akzente gleich ist (seit 24.138.0). In „Sedan jag bor
   // här har jag …“ stand „har“ der Lösung sonst bei „här“ und war gelb, als fehlte ein Akzent.
@@ -573,6 +576,7 @@ function otherAnswers(ex){
 }
 // Rückmeldung, wenn die Form der anderen Norm kam
 // Signalwort aus dem Satz, das der Lücke am nächsten steht, davor bevorzugt: Gelernt wird, was man am Satz bemerkt, nicht die allgemeine Regel.
+/** @type {any[][]} */
 const NORM_CUES = [
   ['gehört zu heute', ['esta mañana', 'esta tarde', 'esta noche', 'este mediodía', 'hace un rato', 'hace un momento', 'hace una hora', 'hace media hora', 'hace unos minutos']],
   // hoy hier, nicht bei „gehört zu heute“ (das wäre ein Zirkel)
@@ -702,6 +706,7 @@ function check(){
     const box = $('#answer'); c.input = box ? box.value : c.input;
     // Schwedische Zahl in Worten (seit 26.12.13): Leerzeichen zählen nicht (tvåtusenfemhundra, tvåtusen femhundra)
     const numW = r.lang === 'sv' && ex.type === 'gen' && ex.data.kind === 'time' && ex.data.fr != null && ex.data.mode === 'write', sq = t => String(t).replace(/[\s-]+/g, '');
+    /** @type {any} */
     let j = numW ? judgeX(sq(c.input), answersFor(ex).map(sq), r.lang, judgeOpts(ex)) : judgeX(c.input, answersFor(ex), r.lang, judgeOpts(ex));
     if (!j) return;
     // Verbformen: Ohne Akzent eine andere Form desselben Verbs (hablo statt habló) ist die falsche Form, kein fehlender Akzent
@@ -906,6 +911,7 @@ function relogHist(st, lang, h0, before, after){
   const run = (h, sign) => replayHist(Object.assign({}, st, { h0 }), h, (e, z, card) => {
     const L = DB.log[e.d] && DB.log[e.d][lang]; if (!L || !L.lg || !L.rev || e.u || card.s == null) return;
     const free = e.t === 'f', good = e.g > 1, R = Math.round(FSRS.retrievability(card, e.d) * 1000), ok = good ? 1 : 0;
+    /** @type {any} */
     const f = { revOk:ok, revR:R, revFOk:free ? ok : 0, revFR:free ? R : 0, lg:lageLog(lageOf(Object.assign({ c:st.c }, z), free), good, R) };
     if ((z.ivl || 0) >= MATURE && L.revM) f.revMOk = ok;
     Object.keys(f).forEach(k => { L[k] = logSum(L[k], Array.isArray(f[k]) ? f[k].map(v => v * sign) : f[k] * sign); });
@@ -926,6 +932,7 @@ function noteHist(st, pre, e){
 }
 // Gilt eine gespeicherte Eingabe heute? Dieselbe Prüfung wie beim Üben (check), ohne Rückmeldung
 function rejudgeEntry(item, e){
+  /** @type {any} */
   const ex = { type:{ c:'cloze', f:'free', t:'tiles' }[e.t], id:item.id };
   if (!ex.type) return 'bad';
   if (e.n) ex.norm = e.n;
@@ -1132,7 +1139,8 @@ function next(){
     const counts = !ex.requeue;
     if (counts) { if (good) r.ok++; else r.bad++; }
     // Nach einem Neustart fehlt shownAt: dann die Zeit bis zur Antwort (took)
-    const f = { n:1, a:1, ok:good ? 1 : 0, secs:r.shownAt ? Math.min(120, Math.max(0, Math.round((Date.now() - r.shownAt) / 1000))) : (c.took || 0) };
+    /** @type {any} */
+  const f = { n:1, a:1, ok:good ? 1 : 0, secs:r.shownAt ? Math.min(120, Math.max(0, Math.round((Date.now() - r.shownAt) / 1000))) : (c.took || 0) };
     r.secs = (r.secs || 0) + f.secs;
     // Eigenes Tempo je Übungsart für die Zeitschätzung (nur erste Versuche, wie sie im Plan stehen)
     if (counts) notePace(r.lang, ex.type, f.secs);
@@ -1262,6 +1270,7 @@ function monthCard(){
   const tw = Object.keys(DB.done || {}).filter(d => DB.done[d] && d.slice(0, 7) === pm).length;
   // Neu gefestigt: Bestand am Monatsende minus Bestand davor, je Sprache, mindestens 0
   const gain = l => { const by = matureByDay(all, l), inM = all.filter(d => d.slice(0, 7) === pm), before = all.filter(d => d.slice(0, 7) < pm); return Math.max(0, (inM.length ? by[inM[inM.length - 1]] : 0) - (before.length ? by[before[before.length - 1]] : 0)); };
+  /** @type {any} */
   const out = { ym:pm, tw, days:days.length, gain:{ sv:gain('sv'), es:gain('es') }, et:wayEvents().done.filter(e => e.d.slice(0, 7) === pm).length };
   if (M === 1) {
     const yd = all.filter(d => d.slice(0, 4) === String(Y - 1) && ['sv', 'es'].some(l => dayPracticed(d, l)));

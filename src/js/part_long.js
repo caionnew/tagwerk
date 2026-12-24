@@ -74,7 +74,7 @@ function wayLabel(e){
 // einmal erreichte Etappen stehen außerdem in DB.way und behalten dort ihr Datum, auch wenn Protokoll oder Tagesstände
 // später ausgedünnt werden oder eine Zahl wieder sinkt.
 function wayEvents(){
-  const T = lifeTotals(), days = T.days, ev = [], add = (d, k, l, v) => { const e = { d, k }; if (l) e.l = l; if (v != null) e.v = v; ev.push(e); };
+  const T = lifeTotals(), days = T.days, ev = [], add = (d, k, l, v) => { const e = /** @type {any} */ ({ d, k }); if (l) e.l = l; if (v != null) e.v = v; ev.push(e); };
   const stored = Array.isArray(DB.way) ? DB.way : [];
   if (!T.first && !stored.length && !(DB.etap || []).length) return { done:[], next:[] };
   let n = archSum('n'), secs = archSum('secs');
@@ -135,6 +135,7 @@ function wayEvents(){
   });
   done.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
   // Nächste Etappen: nach dem höchsten erreichten Stand, damit ein wieder herausgefallener Satz keine Etappe zweimal bringt
+  /** @type {any[]} */
   const next = [];
   ['sv', 'es'].forEach(l => { if (!hiM[l] && !BANK[l].some(i => stOf(i.id))) return; const nx = MAT.find(x => x > hiM[l]), m = matureCount(l); if (nx) next.push({ ico:'mature', k:'mature', l, v:nx, t:wayLabel({ k:'mature', v:nx }).t, rest:`noch ${fmtN(Math.max(1, nx - m))}`, need:Math.max(1, nx - m), per:'mature' }); });
   // Serie und Aufgaben wie am Rundenende: die nächste Schwelle über dem bisher erreichten Stand
@@ -153,7 +154,7 @@ function wayEvents(){
 // Neu erreichte Etappen in DB.way festhalten (am Rundenende, beim Start und bevor Protokolltage herausfallen)
 function persistWay(){
   const keep = new Set((DB.way || []).map(wayKey));
-  const add = wayEvents().done.filter(e => e.k !== 'topic' && !keep.has(wayKey(e))).map(e => { const o = { d:e.d, k:e.k }; if (e.l) o.l = e.l; if (e.v != null) o.v = e.v; return o; });
+  const add = wayEvents().done.filter(e => e.k !== 'topic' && !keep.has(wayKey(e))).map(e => { const o = /** @type {any} */ ({ d:e.d, k:e.k }); if (e.l) o.l = e.l; if (e.v != null) o.v = e.v; return o; });
   if (add.length) DB.way = (DB.way || []).concat(add);
 }
 // Kennung einer Etappe: Art, Sprache, Wert (bei Themen dazu Thema und Datum). Das Rundenende vergleicht die Kennungen vor und
@@ -285,7 +286,7 @@ function wayHtml(){
   };
   const gap = (newer, older, cls) => {
     const n = dayDiff(newer, older); if (n <= 0) return '';
-    const runs = {}; lanes.forEach(k => { runs[k] = wayRuns(older, newer, wayAct[k], logFrom); });
+    /** @type {any} */ const runs = {}; lanes.forEach(k => { runs[k] = wayRuns(older, newer, wayAct[k], logFrom); });
     const pause = (runs.x || wayRuns(older, newer, wayAct.x, logFrom)).reduce((a, r) => a + r.n, 0);
     const txt = wayGapText(n, pause), jan = Number(newer.slice(0, 4)) > Number(older.slice(0, 4)) ? newer.slice(0, 4) + '-01-01' : null;
     let h = wayGapPx(n); if (txt) h = Math.max(h, 22); if (jan) h = Math.max(h, 46);

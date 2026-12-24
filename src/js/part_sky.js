@@ -38,6 +38,7 @@ function moonAt(ms, lat, lon, sun = sunAt(ms, lat, lon)){
 // Farben der drei Wolken nach der Sonnenhöhe, morgens und abends verschieden, dazwischen gleitend. Tag je Sprache: Stockholm kühl,
 // Madrid warm. Eigene Wahl, angelehnt an Fotos von Dämmerung und Blauer Stunde.
 const SKY_NIGHT = ['#1B2466', '#2E2569', '#0D3F5C'];
+/** @type {Record<string, any[][]>} */
 const SKY_KEYS = {
   eve:[[-18, SKY_NIGHT], [-6, ['#3253B8', '#6A4FBF', '#2777A8']], [-1.5, ['#E06A5A', '#B8508C', '#5A4FBF']], [4, ['#F59A55', '#F2B077', '#E57A8A']]],
   mor:[[-18, SKY_NIGHT], [-6, ['#3B5CC0', '#6E62C9', '#3A8CC0']], [-1.5, ['#F08F86', '#F2B48A', '#A88AD6']], [4, ['#F7B26A', '#F4BE8E', '#9CC6EA']]]
@@ -48,7 +49,9 @@ const SKY_PALE = { sv:['#F5CDB4', '#EBD3E3', '#C9DDF3'], es:['#F4D3C2', '#F6D59C
 const SKY_DAY = { sv:['#7DB8EC', '#86D0C4', '#B9D7F2'], es:['#7EC3F2', '#F6C86A', '#F4A26E'] };
 const hexRgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
 const rgbHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
-function rgbHsl([r, g, b]){
+/** @param {number[]} rgb */
+function rgbHsl(rgb){
+  let [r, g, b] = rgb;
   r /= 255; g /= 255; b /= 255;
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   if (!d) return [0, 0, l];
@@ -98,7 +101,9 @@ function skyTint(hex, bg){
 // Zustand zu einem Zeitpunkt: Sonne, Farben, was dazukommt. ds = Tag (JJJJ-MM-TT) für die Feste.
 function skyState(ms, lang, ds){
   const [lat, lon] = SKY_CITY[lang] || SKY_CITY.sv, s = sunAt(ms, lat, lon), rising = sunAt(ms + 6e5, lat, lon).h > s.h;
-  const m = Number(ds.slice(5, 7)), st = { lang, ms, h:s.h, az:s.az, rising, m, moon:moonAt(ms, lat, lon, s), c:skyColors(s.h, rising, lang) };
+  const m = Number(ds.slice(5, 7));
+  /** @type {any} */
+  const st = { lang, ms, h:s.h, az:s.az, rising, m, moon:moonAt(ms, lat, lon, s), c:skyColors(s.h, rising, lang) };
   // Polarlicht: September bis März, sobald die Sonne tiefer als 7° steht, volle Stärke ab 13°
   st.aurora = lang === 'sv' && (m >= 9 || m <= 3) ? Math.max(0, Math.min(1, (-s.h - 7) / 6)) : 0;
   // Morgennebel im Herbst, solange die Sonne tief im Osten steht

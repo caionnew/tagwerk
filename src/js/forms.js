@@ -82,6 +82,7 @@ function spotSwapEs(gen, swap, trap){
 // Spanisch: Subjuntivo und Indefinido aus der Satzbank
 const HABER = ['he', 'has', 'ha', 'hemos', 'han'];
 // Warum hier Subjuntivo: nach dem Auslöser im Satz, sonst die Erklärung des Satzes oder die allgemeine Regel
+/** @type {any[][]} */
 const SUBJ_WHY = [
   [/\bojalá\b/i, 'Nach ojalá (hoffentlich) steht immer der Subjuntivo'],
   [/\bno creo que\b/i, 'Nach verneintem creer que (Zweifel) steht der Subjuntivo'],
@@ -965,6 +966,7 @@ function numTask(lang, fi, n, year, dir){
   const hundAt = lang === 'sv' && !year && sym && n >= 1100 ? forms.findIndex(hundW) : -1;
   const si = hundAt > 0 && Math.random() < 0.5 ? hundAt : lang === 'sv' && year && n > 2000 && Math.random() < 0.5 ? 1 : 0;
   const w = forms[si], say = tpl.replace('#', w), o = { year, fem, noun, hund:si > 0 && si === hundAt, write:dir === 'write' };
+  /** @type {any} */
   const base = { kind:'time', fr:fi, num:n, dig:numDigits(lang, n, year), sym, tpl, full:say, trap:'zahl', rep:`${fi}:${n}`, note:numNote(lang, n, o) };
   if (year) base.yr = 1;
   if (dir === 'write') {

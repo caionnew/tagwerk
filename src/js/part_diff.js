@@ -21,7 +21,9 @@ function diffSpots(lang, input, best){
   const pickW = (ws, a, b, no) => cores(ws.slice(a, b).filter((_, k) => !no.has(a + k)));
   const mine = r => pickW(I, r.b0, r.b1, split.i), want = r => pickW(B, r.a0, r.a1, split.b);
   const same = (x, y) => { const f = t => deacc(equiv(norm(t, lang), lang)); return !!x && !!y && f(x) === f(y); };
-  const out = split.spot ? [split.spot] : [], used = new Set();
+  /** @type {{ m?:string, w?:string, at?:number, in?:number, order?:string[], move?:string, aux?:boolean, I?:string[], B?:string[] }[]} */
+  const out = split.spot ? [split.spot] : [];
+  const used = new Set();
   e.forEach((r, i) => {
     if (used.has(i)) return;
     const m = mine(r), w = want(r);
@@ -32,7 +34,7 @@ function diffSpots(lang, input, best){
       used.add(j);
       const q = e[j], near = j === i + 1 && q.a1 - r.a0 <= 4 && q.b1 - r.b0 <= 4;
       if (near) { out.push({ order:[cores(I.slice(r.b0, q.b1)), cores(B.slice(r.a0, q.a1))] }); return; }
-      const [x, y] = m ? [[r.b0, r.b1], [q.a0, q.a1]] : [[q.b0, q.b1], [r.a0, r.a1]], by = (W, [a, b]) => { const t = cores(W.slice(Math.max(0, a - 1), b + 1)); return t.length > 22 && a ? cores(W.slice(a - 1, b)) : t; };
+      const [x, y] = m ? [[r.b0, r.b1], [q.a0, q.a1]] : [[q.b0, q.b1], [r.a0, r.a1]], by = (W, r) => { const a = r[0], b = r[1], t = cores(W.slice(Math.max(0, a - 1), b + 1)); return t.length > 22 && a ? cores(W.slice(a - 1, b)) : t; };
       out.push({ move:want(r) || want(q), order:[by(I, x), by(B, y)] });
       return;
     }

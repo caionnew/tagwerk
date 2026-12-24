@@ -15,6 +15,7 @@
 // ohne Änderung aber 3 bis 10 % Fehlalarme (am meisten beim Schwerpunkt). Fortschritt zeigt die Schätzung selbst, gesicherte
 // Verbesserungen die Themen-Etappen (part_stats.js). Rechnung in docs/RESEARCH.md.
 // Schwerpunkt der Woche: Thompson-Sampling, je Thema ein θ aus der Posterior gezogen, mit der Woche als festem Startwert.
+/** @type {any} */
 const MODEL = { H:14, M_MIN:2, M_MAX:200, M0:10, MIN_N:3, CLEAR_IN:0.9, CLEAR_OUT:0.6 };
 // Anzeigen und Handeln getrennt (seit 24.74): Angezeigt werden immer die höchsten Schätzungen (Heute und „Thema üben“ die drei
 // höchsten und seit 24.139.0 dazu jedes Thema klar über Schnitt, Sprach-Tab alle), auch wenn alle Themen gleich liegen. Gehandelt wird nur bei „klar über Schnitt“: „Als Nächstes“ und der Start der Leiter je Thema

@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.23
+**Die App startet rund ein Viertel schneller, und eine Typprüfung läuft bei jedem Test mit.**
+- **Start:** Vor dem ersten Bild zählte die App deinen Wortschatz und erzeugte dafür rund 32.000 Verbformen des Wörterbuchs. Das war seit 24.106.0 so, ohne dass es auffiel; gedacht war es andersherum. Jetzt passiert es zwei Sekunden danach. Mit deinem Backup in Chromium gemessen: erstes Bild nach 0,33 statt 0,46 Sekunden, auf ein Viertel gedrosselt nach 1,3 statt 1,75. Ein Test hält das fest.
+- **Typprüfung:** TypeScript liest den vorhandenen Code mit, ohne dass er umgeschrieben wird, und meldet vertippte Felder, zu viele Argumente und unmögliche Vergleiche. Von neun absichtlich eingebauten Fehlern findet sie alle, ESLint allein einen. Dauer: eine halbe Sekunde. In der App ändert sich dadurch nichts.
+- **Aufgeräumt:** Dabei fielen drei Reste auf, die nichts mehr taten (zwei Felder, die nur geschrieben wurden, eine Aktion ohne Knopf). Einen echten Fehler fand sie nicht.
+
 ## 26.12.22
 **Nach einem Fehler: dein Wort → das richtige, und unter jedem, was es ist.** Deine Wahl (B) unter drei Entwürfen.
 - **Beide Wörter nebeneinander,** die Erklärung direkt darunter. Mehrere Stellen fluchten wie in einer Tabelle, nur ohne Linien. Fehlt ein Wort oder ist eins zu viel, steht an seiner Stelle ein leeres Feld. Lange Wörter und Zahlen stehen untereinander, statt mitten im Wort umzubrechen.

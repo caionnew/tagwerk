@@ -667,6 +667,7 @@ const APP_VERSION = '@VERSION@';
 /* ---------- Speicher ---------- */
 const KEY = 'tagwerk-offline-v1';
 const freshDB = () => ({ v:3, settings:{ size:'normal', lang:'sv', refill:true }, used:{}, tatFetch:{}, st:{}, own:{ sv:[], es:[] }, tat:{ sv:[], es:[] }, log:{}, done:{}, gen:{}, run:null, stairBase:{ sv:1, es:1 } });
+/** @type {Daten} */
 let DB = freshDB();
 function load(){
   try {
@@ -828,7 +829,7 @@ function archSum(f, l, year){
   return Object.keys(m).filter(k => !year || k.startsWith(year)).reduce((a, k) => a + (f === 'days' ? m[k].days || 0 : (l ? [l] : ['sv', 'es']).reduce((b, x) => b + ((m[k][x] && m[k][x][f]) || 0), 0)), 0);
 }
 const logAct = (lang, n) => logDay(lang, { n:n || 1 });
-const dayDiff = (a, b) => Math.round((new Date(a.slice(0, 4), a.slice(5, 7) - 1, a.slice(8, 10)) - new Date(b.slice(0, 4), b.slice(5, 7) - 1, b.slice(8, 10))) / 86400000);
+const dayDiff = (a, b) => Math.round((+new Date(a.slice(0, 4), a.slice(5, 7) - 1, a.slice(8, 10)) - +new Date(b.slice(0, 4), b.slice(5, 7) - 1, b.slice(8, 10))) / 86400000);
 // Serie: Ein Tag zählt, wenn ein Tagwerk erledigt wurde. Ein ausgelassener Tag pro 7 Tage unterbricht sie nicht.
 // Ein ausgelassener Tag ist ein Pausetag, wenn die Serie läuft, am Tag danach ein Tagwerk folgt (oder er gestern war) und der
 // letzte Pausetag mindestens 7 Tage zurückliegt; sonst endet die Serie. Dieselbe Regel für Anzeige, „Dein Weg“ und Jahresbilanz.
@@ -881,6 +882,7 @@ function anchoredList(upTo){
 const knownEstimate = lang => BANK[lang].reduce((a, i) => a + FSRS.retrievability(stOf(i.id), today()), 0);
 
 /* ---------- Zustand ---------- */
+/** @type {Zustand} */
 const S = { lang:'sv', view:'home', run:null, dailyRun:null, notice:null, armed:null, shadow:null, write:null, own:null, tat:null };
 function note(text, kind){ S.notice = text ? { text, kind:kind || 'ok' } : null; }
 const size = () => SIZES[DB.settings.size] || SIZES.normal;
@@ -1114,7 +1116,7 @@ function pickNew(lang, n, onlyTrap){
     if (!rest.length) break;
     const near = rest.filter(i => dist(i) <= 1), pool = near.length ? near : rest;
     // Das Thema mit den wenigsten geübten Sätzen, aber höchstens zwei neue Sätze je Thema, solange andere da sind
-    const tps = [...new Set(pool.map(i => i.trap))].sort((a, b) => ((now[a] || 0) >= 2) - ((now[b] || 0) >= 2) || (count[a] || 0) - (count[b] || 0) || Math.random() - 0.5);
+    const tps = [...new Set(pool.map(i => i.trap))].sort((a, b) => +((now[a] || 0) >= 2) - +((now[b] || 0) >= 2) || (count[a] || 0) - (count[b] || 0) || Math.random() - 0.5);
     const tr = tps[0], item = pool.find(i => i.trap === tr);
     out.push(item); count[tr] = (count[tr] || 0) + 1; now[tr] = (now[tr] || 0) + 1;
   }
@@ -1248,6 +1250,7 @@ function dailyPlan(lang){
   // (vorher nur bei „Fortgeschritten“)
   const rec = g0 && DB.gen[g0] && DB.gen[g0].recent || [];
   const sure = rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
+  /** @type {any[]} */
   const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
   for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
@@ -1294,7 +1297,9 @@ const minutes = (queue, lang) => { const f = paceFn(lang || S.lang); return Math
 
 function startRun(kind, opts){
   const lang = S.lang;
-  let queue = [], empty = 'Dafür gibt es gerade nichts zu üben.';
+  /** @type {any[]} */
+  let queue = [];
+  let empty = 'Dafür gibt es gerade nichts zu üben.';
   if (kind === 'daily') { queue = dailyPlan(lang).queue; dictFill(lang, queue); }
   else if (kind === 'quick') {
     // Seit 24.160.0 gemischt wie das Tagwerk: höchstens zwei Sätze je Thema. Nach dem Tagwerk sind die fälligen Sätze genau die
@@ -1327,7 +1332,7 @@ function startRun(kind, opts){
       const due = items.filter(i => stOf(i.id) && stOf(i.id).due <= t);
       // Heute schon Geübtes nach hinten, sonst brächte ein zweites „Thema üben“ dieselben Sätze
       const mem = DB.used.recentPick = DB.used.recentPick || {}, recent = mem['trap_' + tr.id] || [];
-      const seen = items.filter(i => stOf(i.id) && !due.includes(i)).sort((a, b) => (recent.includes(a.id) - recent.includes(b.id)) || ((stOf(a.id).last === t) - (stOf(b.id).last === t)) || (FSRS.retrievability(stOf(a.id), t) - FSRS.retrievability(stOf(b.id), t)));
+      const seen = items.filter(i => stOf(i.id) && !due.includes(i)).sort((a, b) => (+recent.includes(a.id) - +recent.includes(b.id)) || (+(stOf(a.id).last === t) - +(stOf(b.id).last === t)) || (FSRS.retrievability(stOf(a.id), t) - FSRS.retrievability(stOf(b.id), t)));
       const fresh = pickNew(lang, 10, tr.id);
       const nGen = tr.gen ? 3 : 0;
       queue = due.concat(fresh, seen).slice(0, 10 - nGen).map(exFor);
@@ -1404,7 +1409,7 @@ function prepCur(){
     // ist „Jag jobbar inte idag.“). Das Ablenkwort zählt dabei nicht mit, man ließe es einfach liegen.
     const keys = new Set([item.target].concat(item.alts).map(tileKey).concat((stOf(item.id) && stOf(item.id).tileAlts) || []));
     const solved = pool => keys.has(pool.filter(x => !x.extra).map(x => x.t.toLowerCase()).join(' '));
-    ex.pool = shuffle(toks.map((t, i) => ({ t, i })).concat(extra ? [{ t:extra, i:toks.length, extra:true }] : []));
+    ex.pool = shuffle([...toks.map((t, i) => ({ t, i })), ...(extra ? [{ t:extra, i:toks.length, extra:true }] : [])]);
     // Liegt es gelöst da, um eine Stelle weiterdrehen, bis es nicht mehr passt (ohne neuen Zufall, darum immer endlich)
     for (let k = 1; k < ex.pool.length && solved(ex.pool); k++) ex.pool.push(ex.pool.shift());
     ex.picked = [];

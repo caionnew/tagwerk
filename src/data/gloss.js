@@ -10620,7 +10620,7 @@ function buildGloss(){
     if (p.length === 3 && p[0].trim()) put(lang, p[0], p[1].trim(), p[2].trim());
   }));
   const art = { m:'der', f:'die', n:'das' };
-  NOUNS.forEach(([de, g, dePl, sv, en, def, pl, defPl]) => {
+  NOUNS.forEach((/** @type {any[]} */ [de, g, dePl, sv, en, def, pl, defPl]) => {
     put('sv', sv, '', `${de} (${en}-Wort)`, true);
     put('sv', def, sv, `${art[g]} ${de}`, true);
     put('sv', pl, sv, `${dePl} (Plural)`, true);
@@ -10783,7 +10783,9 @@ function phraseAt(lang, toks, i){
     [e.de, base && base.de].forEach(de => phrasesIn(de).forEach(p => cands.push(p)));
   }
   // Die längste Wendung gewinnt, bei gleicher Länge die mit mehr genau gleichen Wörtern (i morse vor i morgon: morse hat die Grundform morgon)
-  let best = null, bestScore = 0;
+  /** @type {any} */
+  let best = null;
+  let bestScore = 0;
   cands.forEach(p => {
     const n = p.words.length;
     for (let s = Math.max(0, i - n + 1); s <= i && s + n <= core.length; s++) {
@@ -10810,8 +10812,9 @@ function lookupWord(lang, w){
 }
 // Zusammengesetzte schwedische Zahlwörter (tvåhundrafemtiosex, nittonhundraåttiosju, fyrtiofemtusen, ettusen) stehen nicht im
 // Wörterbuch, lassen sich aber rechnen. Nur Wörter mit hundra oder tusen; alles bis 99 ist eingetragen.
+let SV_NUMS = null;
 function svNumParse(w){
-  const U = svNumParse.map || (svNumParse.map = new Map(Array.from({ length:99 }, (x, i) => [sv99(i + 1), i + 1])));
+  const U = SV_NUMS || (SV_NUMS = new Map(Array.from({ length:99 }, (x, i) => [sv99(i + 1), i + 1])));
   const part = t => { if (t === '') return 0; const m = t.match(/^(.*?)hundra(.*)$/); if (!m) return U.has(t) ? U.get(t) : null;
     const h = m[1] === '' ? 1 : U.get(m[1]), r = m[2] === '' ? 0 : U.get(m[2]); return h == null || r == null ? null : h * 100 + r; };
   const s = String(w), m = s.match(/^(.*?)tusen(.*)$/);

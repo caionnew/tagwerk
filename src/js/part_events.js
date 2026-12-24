@@ -461,7 +461,7 @@ const ACTIONS = {
   'pcrange'(b, e, r, a){ S.pcAll = b.dataset.v === '1'; render(); },
   'pctab'(b, e, r, a){ S.pcTab = b.dataset.t; S.pcEnter = true; render(); },
   'focusnext'(b, e, r, a){
-    const c = focusCandidates(S.lang), cur = focusTrap(S.lang), nx = c[(c.indexOf(cur) + 1) % c.length]; DB.focus[S.lang] = { trap:nx, week:mondayOf(today()) }; S.dailyPlanCache = null; save(); render();
+    const c = focusCandidates(S.lang), cur = focusTrap(S.lang), nx = c[(c.indexOf(cur) + 1) % c.length]; DB.focus[S.lang] = { trap:nx, week:mondayOf(today()) }; save(); render();
   },
   'errtab'(b, e, r, a){ S.errTab = b.dataset.t; render(); },
   'wcopen'(b, e, r, a){ S.wcOpen = S.wcOpen === b.dataset.t ? null : b.dataset.t; render(); },
@@ -494,7 +494,6 @@ const ACTIONS = {
   },
   'voiceoff'(b, e, r, a){ DB.used = DB.used || {}; DB.used.voiceWarn = today(); save(); render(); },
   'introok'(b, e, r, a){ DB.used = DB.used || {}; DB.used.intro = true; save(); render(); },
-  'calrange'(b, e, r, a){ S.calRange = b.dataset.r; S.calDay = null; render(); },
   'refill'(b, e, r, a){ DB.settings.refill = !DB.settings.refill; save(); render(); if (DB.settings.refill) { refill('sv'); refill('es'); } },
   'moreNew'(b, e, r, a){ startRun('extraNew', { n:Number(b.dataset.n) || 0 }); },
   'lookup'(b, e, r, a){
@@ -716,7 +715,6 @@ S.lang = dayLang(); DB.settings.lang = S.lang; save();
 persistWay();
 pruneTlog();
 compactSnaps();
-snapshot();
 // Den Browser bitten, die Daten dauerhaft zu behalten und nicht bei Speicherknappheit zu löschen
 measureStore();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).then(p => { STORE.persisted = !!p; if (S.view === 'settings') render(); }).catch(() => {}); } catch (e) {}
@@ -732,6 +730,9 @@ setTimeout(() => {
   if (n) { syncRestAll(); save(); note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
 }, 800);
 setTimeout(() => { refill('sv'); refill('es'); }, 1500);
+// Tagesstand erst jetzt (seit 26.12.23): Er zählt deinen Wortschatz und braucht dafür die Verbformen, die sonst doch vor dem ersten Bild
+// entstünden (so von 24.106.0 bis 26.12.22, ein Viertel der Startzeit). Am Ende jeder Runde wird er ohnehin geschrieben.
+setTimeout(snapshot, 2200);
 if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra') render(); }; }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   // Nach einem Update: Hinweis, sobald die neue Version bereitsteht (nicht beim allerersten Installieren)

@@ -246,6 +246,11 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Aus dem Umbau des Hördiktats (23.12.):** Satz mit mehreren Lücken auf einmal (C: der Fokus springt, und es spielt nie genau die Stelle, an der man schreibt); dein falsches Wort in der Lücke vorausgefüllt (C: man verbessert Buchstaben, statt neu zu hören); die Zahl der Buchstaben je Lücke zeigen (D: verrät das Wort); Wellenbild des Satzes (C: die Stimme gibt keins her, ein erfundenes wäre falsch); höchstens dreimal abspielen (D: übt Merken, nicht Hören); Verhörtes in den Lernstand des Satzes rechnen (D: Der Abstand misst, ob du ihn sagen kannst).
 - **Farben bei richtig und falsch (24.12.):** nur blasser, sonst wie bisher (C: weiter drei Farben für eine Stelle); das richtige Wort grün, das falsche grau (B−: in der roten Karte steht dann doch wieder Grün); das richtige Wort in der Farbe des Urteils (D: das Richtige wäre rot); auch die Karte ohne Farbe (C: Das Ergebnis muss man auf einen Blick sehen).
 - **Diktat zusätzlich statt anstelle einer Übung (C, 24.12.):** Das Tagwerk würde jeden Tag eine halbe Minute länger.
+- **Technik, Durchsicht vom 24.12. (Zahlen in BEFUNDE.md):**
+  - *Claude mit GitHub verbinden, Änderungen als Pull Request* (A, geht bei dir nicht): nicht wieder vorschlagen, der Weg über Patch und Termux bleibt.
+  - *Erst veröffentlichen, wenn auch die Browser-Tests grün sind* (B−): 11 statt 2 Minuten bis zur neuen Version; die roten Läufe waren bisher meist zu strenge Tests, nicht Fehler der App.
+  - *Quelltext nach TypeScript umschreiben, echte Module* (D): Die Typprüfung liest das JavaScript auch so; 348 Verbindungen zwischen den Dateien aufzutrennen brächte Risiko und nichts Sichtbares.
+  - *Daten je Sprache aufteilen und nachladen* (D): Die App lädt gepackt 1,1 MB, einmal je Version; nach dem Umbau des Starts ist das Profil flach.
 - **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
 - **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
 - **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.

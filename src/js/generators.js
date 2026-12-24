@@ -118,6 +118,7 @@ function genNP(){
 
 /* Schwedisch: Präteritum vs. Perfekt (deutsches Perfekt als Falle) */
 // [inf, prät, supinum, de Objekt, sv Objekt, de Partizip, Hilfsverb h/s, langer Zeitraum ok, Erfahrung ok, Frage ok, de Erfahrungsobjekt, sv Erfahrungsobjekt]
+/** @type {any[][]} */
 const VERBS_SV = [
   ['äta','åt','ätit','Pizza','pizza','gegessen','h',0,1,1],
   ['dricka','drack','druckit','Kaffee','kaffe','getrunken','h',0,0,0],
@@ -318,6 +319,7 @@ function genPorPara(){
 const ADV_DE = { inte:'nicht', aldrig:'nie', alltid:'immer', ofta:'oft' };
 const SUBJ_INTE = [['jag', 'Ich', 'ich', 0], ['du', 'Du', 'du', 1], ['han', 'Er', 'er', 2], ['hon', 'Sie', 'sie', 2], ['vi', 'Wir', 'wir', 3], ['de', 'Sie', 'sie', 4]];
 // v, Rest, Adverbien, deutsche Verbformen, Hauptsatz, Nebensatz, vorn (sv), vorn (de), weitere richtige Fassungen [v, Rest] (optional)
+/** @type {any[][]} */
 const VP_SV = [
   ['kommer', 'idag', ['inte'], ['komme', 'kommst', 'kommt', 'kommen', 'kommen'], '{S} {V} heute {A}', '{s} heute {A} {V}', 'Tyvärr', 'Leider'],
   ['förstår', 'frågan', ['inte'], ['verstehe', 'verstehst', 'versteht', 'verstehen', 'verstehen'], '{S} {V} die Frage {A}', '{s} die Frage {A} {V}', 'Tyvärr', 'Leider'],
@@ -352,6 +354,7 @@ const VP_SV = [
   ['hinner', 'med allt', ['inte', 'aldrig', 'alltid'], ['schaffe', 'schaffst', 'schafft', 'schaffen', 'schaffen'], '{S} {V} {A} alles', '{s} {A} alles {V}', 'Före jul', 'Vor Weihnachten']
 ];
 // Einleitung sv, de, passende Adverbien, Person der Einleitung (0 = ich)
+/** @type {any[][]} */
 const INTRO_SV = [['Jag vet att', 'Ich weiß, dass', 'inte aldrig alltid ofta', 0], ['Hon säger att', 'Sie sagt, dass', 'inte aldrig alltid ofta', 2], ['Jag tror att', 'Ich glaube, dass', 'inte aldrig alltid ofta', 0], ['Han berättar att', 'Er erzählt, dass', 'inte aldrig alltid ofta', 2], ['Det är synd att', 'Es ist schade, dass', 'inte aldrig', -1], ['Jag undrar om', 'Ich frage mich, ob', 'aldrig alltid ofta', 0]];
 const SV_SENT_ADV = ['Tyvärr', 'Ärligt talat', 'Faktiskt', 'Numera'];
 function genInte(){
@@ -698,7 +701,7 @@ function gapInfo(lang, w, i, own, toks, here){
 }
 // opts.prefer: nachgeschlagene Wörter (klein geschrieben), die zuerst drankommen; opts.looked: Eintrag zum Abhaken;
 // opts.lenient: direkt nach dem Lesen auch ohne Wörterbucheintrag (dann wie früher mit Grundform oder Anfangsbuchstaben)
-function textGapData(lang, sentence, title, opts = {}){
+function textGapData(lang, sentence, title, /** @type {any} */ opts = {}){
   const toks = sentence.split(' '), prefer = opts.prefer || new Set();
   const cand = toks.map((t, i) => ({ w:gapToken(t), i })).filter(x => gapWordOk(x.w, x.i));
   let pool = cand.map(x => gapInfo(lang, x.w, x.i, prefer.has(x.w.toLowerCase()), toks, opts.here)).filter(Boolean);
@@ -710,6 +713,7 @@ function textGapData(lang, sentence, title, opts = {}){
   const prompt = toks.map((t, i) => (i === x.i ? t.replace(x.w, '___') : t)).join(' ');
   // Anfangsbuchstabe als Platzhalter in der Lücke: Mit der Bedeutung zusammen ist das Wort eindeutig (Sprache, l… = lengua, nicht idioma).
   // Ohne Bedeutung zwei Buchstaben, wie bisher.
+  /** @type {any} */
   const d = { prompt, answers:[x.w.toLowerCase()], label:title ? `${x.own ? 'Nachgeschlagen in' : 'Aus'} „${title}“` : 'Ergänze aus dem Text', deLine:x.mean, mean:x.mean,
     hint:x.lemma ? `Grundform: ${x.lemma}` : '', ph:x.w.slice(0, x.mean ? 1 : 2).toLowerCase() + '…', gap:true, full:sentence, note:'' };
   if (x.own && opts.looked) d.looked = opts.looked;

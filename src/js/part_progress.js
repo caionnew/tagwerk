@@ -312,6 +312,7 @@ function forecast(lang){
 // und der Versuch nach einem Fehler sind schwer, aber kein Vergessen; sie stehen als eigene Zeilen in der Tabelle. Wo die Tage
 // keine Lagen haben (ältere Stände), bleibt die Ansicht wie vorher.
 function retSum(lang, days){
+  /** @type {any} */
   const z = { n:0, ok:0, m:0, mOk:0, R:0, f:0, fOk:0, fR:0, mR:0, full:true, lg:[0, 0, 0, 0, 0, 0], lage:true };
   days.forEach(d => {
     const x = dayLog(d, lang); if (!x.rev) return;

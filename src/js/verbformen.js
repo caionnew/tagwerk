@@ -56,6 +56,7 @@ const ES_CONJ = new Map();
 function esConj(inf){
   inf = String(inf || '').toLowerCase();
   if (ES_CONJ.has(inf)) return ES_CONJ.get(inf);
+  /** @type {any} */
   let out;
   const cp = esCompound(inf);
   if (cp) {
@@ -111,6 +112,7 @@ function esConjSimple(inf){
   // Starkes Präteritum auf -ducir: conduje, condujo, condujeron
   const duc = /duc$/.test(stem) && ir ? 'e iste o imos isteis eron'.split(' ').map(e => stem.slice(0, -1) + 'j' + e) : null;
   const from5 = (t, s) => { const a = s.split(' '); return [a[0], a[1], a[2], a[3], esVos(t, a, inf, cls), a[4]]; };
+  /** @type {any} */
   const out = {};
   ['pres', 'indef', 'imp', 'subj'].forEach(t => {
     out[t] = more[t] ? more[t].split(' ') : irr && irr[1][t] ? from5(t, irr[1][t]) : t === 'indef' && duc ? duc : reg(t);
@@ -204,6 +206,7 @@ function svStrong(inf){
 }
 // Formen je Gruppe (1, 2, 3; starke Verben ohne Gruppe): pres, past (Liste), sup, part (en, ett, Plural), pass (Präsens und Infinitiv),
 // passPast, passSup, impv. Deponens (lyckas, minns) ohne Passiv und Imperativ.
+/** @returns {any} */
 function svConj(inf, g){
   const st = svStrong(inf);
   if (st) {

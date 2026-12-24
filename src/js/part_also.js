@@ -13,6 +13,7 @@ const ALSO_ART = { sv:new Set(['en', 'ett', 'den', 'de']), es:new Set(['el', 'la
 // Austausch, den jeder kennt und der überall vorkommt (även für också, aún für todavía): hinter allem anderen, nach „Richtig“ gar nicht
 const ALSO_PALE = { sv:new Set('ännu annu även aven därför darfor endast arbeta arbete ifall tala sen'.split(' ')), es:new Set('aun aún lueg tras comenzar acabar terminar ell especial especialmente puest pesar cual'.split(' ')) };
 // Angaben zu Gebrauch und Gegend stehen im Wörterbuch in Klammern (currar: arbeiten, umgangssprachlich; farmor: Oma, Mutter des Vaters)
+/** @type {any[][]} */
 const ALSO_USE = [[/umgangssprachlich/, () => 'umgangssprachlich'], [/gehoben|förmlich/, () => 'gehoben'], [/\((Mexiko)\)/, m => m[1]], [/Lateinamerika|\((Argentinien|Mexiko|Kolumbien)/, () => 'Lateinamerika'], [/\(Spanien/, () => 'Spanien'], [/\(((?:Mutter|Vater|Eltern) (?:des Vaters|der Mutter))\)/, m => m[1]]];
 // Wörter, deren Angabe zu einer anderen Bedeutung gehört (piso: Stockwerk gibt es überall) oder zu streng ist (regresar), und Wendungen ohne Eintrag
 const ALSO_PLAIN = new Set('extranar piso regresar'.split(' ')), ALSO_LA = /(^| )(luego del?|departamento|recién(?! (casad|llegad|nacid)))( |$)/;

@@ -123,6 +123,7 @@ function shChunks(text){
 // Hinweise je Wort und Bindungen zwischen Wörtern
 function shHints(text, lang){
   const ch = shChunks(text);
+  /** @type {any[]} */
   const words = ch.map(c => {
     if (!c.core || /\d/.test(c.core)) return {};
     if (lang === 'sv') return svMarks(c.core);
@@ -203,6 +204,7 @@ function shHits(target, alts, lang){
 const shTempo = (speech, orig) => { if (!(orig > 0.3) || !(speech > 0)) return null; const ratio = speech / orig; return { ratio, tempo:ratio > 1.6 ? 'vslow' : ratio > 1.25 ? 'slow' : ratio < 0.8 ? 'fast' : 'same' }; };
 
 // ----- Geräte: Mikrofon, Audio, Abspielen -----
+/** @type {any} */
 const SH = { stream:null, rec:null, src:null, an:null, buf:null, raf:0, timer:0, frames:[], chunks:[], t0:0, live:null, drawn:0, discard:false, ctx:null, play:null, ptoken:0, nat:{} };
 const AC = window.AudioContext || window.webkitAudioContext;
 const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -315,6 +317,7 @@ function shHead(track, ta, tb, secs, delay){
   band.className = 'shpb'; head.className = 'shph';
   band.style.left = x0.toFixed(1) + 'px'; band.style.width = Math.max(0, x1 - x0).toFixed(1) + 'px';
   track.append(band, head);
+  /** @type {any} */
   const o = { duration:secs * 1000, delay:Math.max(0, delay || 0) * 1000, easing:'linear', fill:'both' };
   head.animate([{ transform:`translateX(${x0.toFixed(1)}px)` }, { transform:`translateX(${x1.toFixed(1)}px)` }], o);
   band.animate([{ transform:'scaleX(0)' }, { transform:'scaleX(1)' }], o);
@@ -413,7 +416,7 @@ async function shRecStart(){
     SH.t0 = performance.now(); sh.phase = 'rec'; buzz('ok'); render();
     const o = sh.orig ? sh.orig.dur : 3;
     SH.cap = Math.min(20, Math.max(8, o * 3 + 2));
-    SH.timer = setTimeout(() => shRecStop('cap'), SH.cap * 1000 + 400);
+    SH.timer = setTimeout(shRecStop, SH.cap * 1000 + 400);
     shLoop();
   };
   rec.onstop = () => shRecDone(sh, rec);
@@ -439,10 +442,10 @@ function shLoop(){
     if (sm > thr) { L.run += dt; if (L.onset == null && L.run >= 0.12) L.onset = Math.max(0, t - L.run); L.last = t; L.voiced += dt; }
     else if (L.onset == null) L.run = 0;
     L.thr = thr;
-    if (L.onset != null && t - L.last > 1.2 && L.voiced > 0.3) return shRecStop('auto');
-    if (L.onset == null && t > 7) return shRecStop('none');
+    if (L.onset != null && t - L.last > 1.2 && L.voiced > 0.3) return shRecStop();
+    if (L.onset == null && t > 7) return shRecStop();
   }
-  if (t > SH.cap) return shRecStop('cap');
+  if (t > SH.cap) return shRecStop();
   if (t - SH.drawn >= 0.05) { SH.drawn = t; shDrawLive(t); }
   SH.raf = requestAnimationFrame(shLoop);
 }
@@ -467,6 +470,7 @@ async function shRecDone(sh, rec){
   const blob = new Blob(chunks, { type:rec.mimeType || 'audio/webm' });
   // n: Versuch für diesen Satz; nTake: alle Versuche der Runde (für die Übersicht)
   sh.nTake++;
+  /** @type {any} */
   const take = { url:URL.createObjectURL(blob), buf:null, bins:null, an:null, n:++sh.tn };
   try { take.buf = await shDecode(await blob.arrayBuffer()); take.bins = shBinsFromPCM(take.buf.getChannelData(0), take.buf.sampleRate); } catch (e) { take.buf = null; }
   if (!take.bins && frames.length) take.bins = shBinsFromFrames(frames);
@@ -535,7 +539,7 @@ function shDrawLive(t){
 // Nur die Teile neu zeichnen, die sich beim Abspielen ändern (gedrückte Knöpfe), damit nichts springt
 function shPatch(){
   const sh = S.shadow; if (!sh) return;
-  document.querySelectorAll('[data-sh]').forEach(el => { const on = sh.playing === el.dataset.sh; el.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('[data-sh]').forEach(el => { el.setAttribute('aria-pressed', String(sh.playing === el.dataset.sh)); });
   document.querySelectorAll('.shstep[data-m]').forEach(el => el.classList.toggle('on', sh.playing === el.dataset.m));
   const tip = document.getElementById('shtip'); if (tip) tip.innerHTML = shTip(sh);
 }
@@ -550,7 +554,8 @@ function shTip(sh){
 }
 function shStepsHtml(sh){
   const third = canRecord() ? { a:'shrec', t:'Allein', d:'aufnehmen' } : canListen() ? { a:'pron', t:'Allein', d:'Erkennung testen' } : null;
-  const steps = [{ a:'shhear', m:'hear', t:'Hören', d:'zuerst nur zuhören', done:sh.heard }, { a:'shalong', m:'along', t:'Mitsprechen', d:'gleichzeitig', done:sh.along }].concat(third ? [third] : []);
+  /** @type {any[]} */
+  const steps = [{ a:'shhear', m:'hear', t:'Hören', d:'zuerst nur zuhören', done:sh.heard }, { a:'shalong', m:'along', t:'Mitsprechen', d:'gleichzeitig', done:sh.along }, ...(third ? [third] : [])];
   const cur = steps.findIndex(s => !s.done);
   return `<ol class="shsteps">${steps.map((s, i) => `<li class="${s.done ? 'done' : ''}"><button type="button" class="shstep${s.done ? ' done' : ''}${i === cur ? ' cur' : ''}${s.m && sh.playing === s.m ? ' on' : ''}" data-a="${s.a}"${s.m ? ` data-m="${s.m}"` : ''} aria-label="${i + 1}. ${s.t}: ${s.d}"><i>${s.done ? SHI.check : i + 1}</i><b>${s.t}</b></button></li>`).join('')}</ol>
     <p class="shtip"><span id="shtip">${shTip(sh)}</span> <button type="button" class="link dim" data-a="shnext">Überspringen</button></p>`;

@@ -92,7 +92,9 @@ function mistake(input, answers, lang, tested, lexical, phrase){
   // Gemeinsame Wörter ebenso als Mehrfachmenge (seit 24.128.1): Vorher zählte jedes „de“, „la“, „a“ der Lösung, auch wenn die Antwort
   // es nur einmal hatte. Lange Fassungen mit vielen kleinen Wörtern gewannen („A eso de la medianoche … por completo“ statt der Fassung,
   // in der nur „completamente“ fehlt), und die Rückmeldung verglich mit einer anderen Lösung als der gezeigten.
-  let best = null, score = -1;
+  /** @type {string[]} */
+  let best = null;
+  let score = -1;
   answers.forEach(x => { const B = words(x); const c = B.length - minus(B, A).length - Math.abs(B.length - A.length) * 0.1; if (c > score) { score = c; best = B; } });
   if (!best || !best.length) return null;
   const key = x => x.slice().sort().join(' ');
@@ -506,7 +508,7 @@ function estFigHtml(){
     <path class="ef-g" d="M${lo} 56V84M${hi} 56V84"/><path class="ef-l" d="M${lo} 84V88H${hi}V84"/><text class="ef-t" x="${(lo + hi) / 2}" y="102" text-anchor="middle">zu 95 % hier</text>
   </svg>`;
 }
-const modelKeyHtml = (mu, o = {}) => `<span class="mkey"><span><i class="mk-dot"></i><button type="button" class="term" data-a="term" data-k="schaetzung">Schätzung</button></span><span><i class="mk-band"></i>Bereich</span><span><i class="mk-mu"></i>${o.mu || 'Schnitt'} ${pct(mu)}</span>${o.clear ? '<span><span class="mpct cl kpill">%</span>klar über Schnitt</span>' : ''}</span>`;
+const modelKeyHtml = (mu, /** @type {any} */ o = {}) => `<span class="mkey"><span><i class="mk-dot"></i><button type="button" class="term" data-a="term" data-k="schaetzung">Schätzung</button></span><span><i class="mk-band"></i>Bereich</span><span><i class="mk-mu"></i>${o.mu || 'Schnitt'} ${pct(mu)}</span>${o.clear ? '<span><span class="mpct cl kpill">%</span>klar über Schnitt</span>' : ''}</span>`;
 const changeKeyHtml = () => `<p class="legend akey"><span class="nobr">${arrowSvg(true, 3)}${arrowSvg(true, 1)} besser,</span> <span class="nobr">${arrowSvg(false, 3)} schlechter</span> als die vier Wochen davor; kräftiger = sicherer</p>`;
 // Fehlerquoten teilen eine Skala: bis 50, 75 oder 100 %
 const rateScale = top => (top <= 0.5 ? 0.5 : top <= 0.75 ? 0.75 : 1);

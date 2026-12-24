@@ -183,7 +183,7 @@ const doneAnswer = (c, lang) => (String(c.input || '').trim() ? `<p class="tw-do
 // Seit 24.167.0: o.done zeigt die Lösung im Bild (ans unter dem Gefragten, f und f2 statt der Infinitive), o.enter baut das Bild
 // beim ersten Zeichnen auf (Strecke wächst bis jetzt, Punkte nacheinander, das Ereignis zuletzt; --i ist die Reihenfolge),
 // o.solved blendet die Lösung ein, o.mini schneidet den leeren Rand oben ab (Rundenende, Themenblatt).
-function strahlSvg(tl, alt, lang, o = {}){
+function strahlSvg(tl, alt, lang, /** @type {any} */ o = {}){
   const done = !!o.done;
   const T = (x, y, t, cls, i) => `<text x="${x}" y="${y}" class="${cls || 'tl-lab'}"${i != null ? ` style="--i:${i}"` : ''}>${esc(t)}</text>`;
   const V = (x, y, inf, form, extra) => T(x, y, done && form ? form : inf, `tl-lab${done && form ? ' tl-sol' : ''}${extra || ''}`);

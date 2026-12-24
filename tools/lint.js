@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Prüft das ganze Skript so, wie es im Browser läuft: alle Quelldateien in Bau-Reihenfolge hintereinander.
 // Einzelne Dateien allein ergäben Fehlalarme, weil sie Namen aus anderen Dateien benutzen.
-// Findet undefinierte und doppelt vergebene Namen, doppelte Schlüssel, unbenutzte Variablen, toten Code.
+// npm run lint prüft danach auch die Typen (tools/typen.js). Findet hier: undefinierte und doppelt vergebene Namen, doppelte Schlüssel, unbenutzte Variablen, toten Code.
 // Aufruf: node tools/lint.js   (läuft auch als Einheitstest in tests/unit/lint.test.js)
 const fs = require('fs'), path = require('path');
 const { ESLint } = require('eslint');
 const globals = require('globals');
 const { ORDER } = require('./build.js');
+const { typen } = require('./typen.js');
 const SRC = path.join(__dirname, '..', 'src');
 
 const RULES = {
@@ -41,7 +42,7 @@ async function lintTests(){
 }
 module.exports = { lint, lintTests };
 
-if (require.main === module) Promise.all([lint(), lintTests()]).then(([a, b]) => a.concat(b)).then(found => {
+if (require.main === module) Promise.all([lint(), lintTests(), typen()]).then(x => x.flat()).then(found => {
   found.forEach(m => console.log(`${m.file}:${m.line}  ${m.message}  (${m.rule})`));
   console.log(found.length ? `${found.length} Funde` : 'Keine Funde');
   process.exitCode = found.length ? 1 : 0;

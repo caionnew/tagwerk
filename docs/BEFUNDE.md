@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Technik: Start und Typprüfung (24.12.), erledigt in 26.12.23
+
+„Was wäre technisch gesehen der beste nächste Schritt?“ Gemessen am Stand 26.12.22:
+- **Größe:** 3,3 MB, gepackt 1,1 MB; 2,6 MB davon sind Inhalte und Wörterbuch. Lernstand 171 KB von rund 5 MB.
+- **Start** (Chromium, 375 px, Backup vom 23.12., Median aus fünf, erstes Bild): 456 ms, vierfach gedrosselt 1752, sechsfach 2580. Allein `snapshotExtra` → `vocabCount` → `lookupWord` → `glossForms` brauchte rund 90 von 200 ms Skriptzeit. Danach 328, 1324 und 1872 ms (24 bis 28 % weniger). Danach kein einzelner Posten über 20 ms. In Firefox nicht gemessen, der fehlt in Claudes Umgebung.
+- **Aufbau:** 1710 Namen in einem gemeinsamen Raum, 594 davon von anderen Dateien benutzt, 348 Verbindungen von Datei zu Datei.
+- **Typprüfung:** ohne Einstellung 163 Meldungen, 115 davon über Seitenelemente. Mit `noImplicitAny` und ohne TS7… 339, davon rund 230 zum Zustand `S`, dessen Felder nirgends an einer Stelle standen. Alle durchgesehen: kein Fehler, drei tote Reste. Neun Fehler von Hand eingebaut: ESLint 1, Typprüfung in der ersten Fassung 5, mit den Listen für `S` und `DB` 9.
+
 ## Vergleich nach einem Fehler (24.12.), erledigt in 26.12.22
 
 „Noch nicht ganz zufrieden mit der Präsentation, bitte polieren, Tabelle? Was anderes? Es soll nett sein und gut erklären, was erklärt wird.“

@@ -66,6 +66,7 @@ const VF_TL = { es:{ pres:'presente', indef:'indefinido', imp:'imperfecto', subj
 // [Grundform, Deutsch, Ergänzung, Reihe oder Gruppe, weitere Formen]. Gefragt sind Präteritum und Supinum, mit r auch das Präsens
 // (kör, bär, kan); stehen p oder s da, nur diese. Jede Ergänzung passt zu „Igår … hon …“, „Hon har …“ und „Hon …“, das Subjekt ist
 // immer eine einzelne dritte Person (sig, sin, sjuk).
+/** @type {any[][]} */
 const VF_SV = [
   ['dricka', 'trinken', 'kaffe', 'iau'], ['springa', 'laufen', 'fem kilometer', 'iau'], ['vinna', 'gewinnen', 'matchen', 'iau'], ['hinna', 'es schaffen', 'med tåget', 'iau'],
   ['sitta', 'sitzen', 'i soffan hela kvällen', 'iau'], ['slippa', 'nicht müssen', 'städa', 'iau'],
@@ -134,7 +135,7 @@ const vfKeys = lang => [...new Set(vfCells(lang).map(c => c.k))];
 function vfGroups(lang){
   if (lang === 'sv') return VF_GROUPS.sv;
   const K = vfKeys('es');
-  return TENSES_ES.map(T => [ES_TENSE_NAME[T.id], K.filter(k => k.split(':')[0] === T.id).sort((a, b) => /reg$/.test(b) - /reg$/.test(a))]);
+  return TENSES_ES.map(T => [ES_TENSE_NAME[T.id], K.filter(k => k.split(':')[0] === T.id).sort((a, b) => +/reg$/.test(b) - +/reg$/.test(a))]);
 }
 // Die yo-Formen auf -go sind eine Familie (tengo, pongo, salgo); conozco, sé, doy und veo stehen für sich
 const esGo = c => /go$/.test(esConj(c.inf).pres[0]);

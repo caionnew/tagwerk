@@ -155,9 +155,8 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
   - **Schwellen in der Legende („ab 90 % Wahrscheinlichkeit darüber, heraus erst unter 60 %“) (C+, 24.78.1):** zwei Zeilen je Abschnitt für ein Umsetzungsdetail, das einen Tipp weiter unter „Schätzung“ steht; mit beiden Richtungen stand „klar über Schnitt“ viermal da.
   - **Legendeneintrag „% klar über Schnitt“ nur bei „Jetzt klar“ (B):** erklärt die rote Quote, die die Überschrift direkt darüber schon erklärt; die Legenden wären wieder verschieden.
   - **„klar über Schnitt“ in der Überschrift antippbar (B−):** gepunktet unterstrichene Überschriften gibt es sonst nicht, und die Erklärung steht schon unter „Schätzung“.
-  - **Stand beim Start auch im gespeicherten Tagwerk (B, offen):** `est0` und `clear0` leben nur in der Sitzung; beendet Android die App mitten im Tagwerk, fehlen danach Ring und „vor dem Tagwerk“, verglichen wird mit gestern. Zwei kleine Felder in `run`, abwärtskompatibel; lohnt, wenn es dir auffällt.
   - **„Deine Zahlen“ als eigener Link unter den Aufgaben (B−, 24.78.0):** drei Links brachen bei 390 px um; der Tipp auf die Schätzung öffnet es jetzt wie in jeder Zeile.
-- **Schätzung im aufgeklappten Thema, Darstellungen (geprüft am 26.11.; gewählt: Streifen wie überall, Stand vor der Runde als Ring, mit Legende).**
+- **Schätzung im aufgeklappten Thema, Darstellungen (geprüft am 26.11.; gewählt: Streifen wie überall, Stand vor der Runde als Ring, mit Legende; der Ring ging mit 26.12.20, siehe BEFUNDE).**
   - **Wahrscheinlichkeit über dem Schnitt mit den Schwellen 60 und 90 % (B):** zeigt genau die Größe hinter „klar über Schnitt“ und wie nah ein Wechsel ist; aber eine zweite Prozentzahl neben der Fehlerquote, und sie bewegt sich stark mit dem Schnitt. Steht als Satz in „Deine Zahlen“.
   - **Verlauf über 12 Wochen, klein (B−):** Zusammenhang statt Momentaufnahme, aber 120 px mehr zwischen den Aufgaben und derselbe Verlauf einen Tipp weiter in „Deine Zahlen“.
   - **Nur Zahlen in einem Satz (B−):** knapp und genau, aber ohne Bild ist der Abstand zum Schnitt schwerer zu sehen.

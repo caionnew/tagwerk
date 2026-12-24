@@ -38,35 +38,17 @@ test('Fehler bündeln: nur wenn ein Thema mit mindestens zwei Fehlern klar vorn 
   run([{ id:a1.id, good:true }, { id:a2.id, good:true }]);
   assert.equal(app.run('topicsHtml(S.run)'), '', 'ein Thema, alles richtig: keine Liste');
 });
-test('Themenliste: jedes Thema mit Fehler sichtbar, bis fünf Zeilen aufgefüllt, der fehlerfreie Rest klappt auf', () => {
+test('Themenliste (seit 26.12.20): alle Themen der Runde, die mit Fehlern zuerst, kein Link zu weiteren', () => {
   const all = [...new Set(bank.map(i => i.trap))].filter(t => byTrap(t).length >= 2 && app.run(`!!trapMeta('sv', ${JSON.stringify(t)})`)).slice(0, 8);
   assert.equal(all.length, 8);
-  const nRows = h => (h.match(/\btrow\b/g) || []).length;
-  const shows = (h, t) => h.includes(`data-k="${t}"`);
-  app.run('S.topicsAll = false');
-  // Sechs Themen mit je einem Fehler, zwei ohne: alle sechs stehen da, nicht nur fünf
-  run([...all.slice(0, 6).map(t => ({ id:byTrap(t)[0].id, good:false })), { id:byTrap(all[6])[0].id, good:true }, { id:byTrap(all[6])[1].id, good:true }, { id:byTrap(all[7])[0].id, good:true }]);
-  let h = app.run('topicsHtml(S.run)');
-  assert.equal(nRows(h), 6);
-  all.slice(0, 6).forEach(t => assert.ok(shows(h, t), `Thema mit Fehler fehlt: ${t}`));
-  assert.ok(!shows(h, all[6]) && !shows(h, all[7]));
-  assert.match(h, /data-a="topicsall" aria-expanded="false">und 2 weitere Themen ohne Fehler</);
-  app.run('S.topicsAll = true');
-  h = app.run('topicsHtml(S.run)');
-  assert.equal(nRows(h), 8);
-  assert.match(h, /aria-expanded="true">Weniger zeigen</);
-  app.run('S.topicsAll = false');
-  // Zwei Themen mit Fehler, vier ohne: fünf Zeilen, das größte fehlerfreie Thema zuerst
-  run([{ id:byTrap(all[0])[0].id, good:false }, { id:byTrap(all[1])[0].id, good:false }, { id:byTrap(all[2])[0].id, good:true }, { id:byTrap(all[3])[0].id, good:true }, { id:byTrap(all[3])[1].id, good:true }, { id:byTrap(all[4])[0].id, good:true }, { id:byTrap(all[5])[0].id, good:true }]);
-  h = app.run('topicsHtml(S.run)');
-  assert.equal(nRows(h), 5);
-  assert.ok(h.indexOf(`data-k="${all[3]}"`) < h.indexOf(`data-k="${all[2]}"`), 'mehr Aufgaben zuerst');
-  assert.match(h, />und 1 weiteres Thema ohne Fehler</);
-  // Genau fünf Themen: nichts aufzuklappen
-  run(all.slice(0, 5).map(t => ({ id:byTrap(t)[0].id, good:true })));
-  h = app.run('topicsHtml(S.run)');
-  assert.equal(nRows(h), 5);
-  assert.doesNotMatch(h, /topicsall/);
+  const keys = h => [...h.matchAll(/data-a="topicopen" data-k="([^"]+)"/g)].map(m => m[1]);
+  // Zwei Themen mit Fehler, sechs ohne: Fehler zuerst, dann nach Zahl der Aufgaben
+  run([...all.slice(2).map(t => ({ id:byTrap(t)[0].id, good:true })), { id:byTrap(all[5])[1].id, good:true }, { id:byTrap(all[0])[0].id, good:false }, { id:byTrap(all[1])[0].id, good:false }]);
+  const h = app.run('topicsHtml(S.run)');
+  assert.deepEqual(keys(h), [all[0], all[1], all[5], ...all.slice(2).filter(t => t !== all[5])]);
+  assert.doesNotMatch(h, /topicsall|weitere Themen|Weniger zeigen/);
+  // Ohne Schätzung (hier kein Protokoll) stehen rechts keine Zahlen und darunter keine Legende dazu
+  assert.doesNotMatch(h, /mpct|mdelta|Prozentpunkten/);
 });
 test('Bonus: Lücke als Ausdruck, sonst seltenes Inhaltswort; Gewusstes zuerst; keine Funktionswörter', () => {
   const gapItem = bank.find(i => i.gap && i.gap.split(' ').length >= 2);

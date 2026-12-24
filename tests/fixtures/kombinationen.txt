@@ -2282,6 +2282,7 @@ Han brukar sätta på radion med en gång när han vaknar.
 # sv partikel | Vi har bestämt oss för att sätta igång med renoveringen i vår.
 Vi har beslutat att börja med renoveringen i vår.
 Vi har bestämt att börja med renoveringen i vår.
+Vi bestämde oss för att börja med renoveringen i vår.
 # sv partikel | Mötet ställdes in eftersom ordföranden hade blivit sjuk.
 Eftersom ordföranden blev sjuk ställdes mötet in.
 Mötet blev inställt eftersom ordföranden blev sjuk.
@@ -2396,6 +2397,8 @@ Hon lär ångra sig när hon ser hur dyr reparationen kommer att bli.
 # sv modal | Leveransen blir försenad, vår leverantör har nämligen gått i konkurs.
 Leveransen är försenad, eftersom vår leverantör har gått i konkurs.
 Leveransen är försenad, därför att vår leverantör har gått i konkurs.
+Leveransen är försenad, vår leverantör gick nämligen i konkurs.
+Leveransen försenas, vår leverantör gick nämligen i konkurs.
 # sv modal | Vi förlorade finalen, men det var ändå roligt att få spela på en riktig arena.
 Vi förlorade finalen, men det var ändå kul att spela på en riktig arena.
 Vi förlorade finalen, men det var i alla fall roligt att spela på en riktig arena.
@@ -2476,6 +2479,7 @@ Mamma ringde verkstaden och frågade om bilen var färdig.
 Mamma ringde upp verkstaden och frågade om bilen var färdig.
 # sv sin | Johan och hans fru har sålt sitt hus på landet.
 Johan och hans hustru har sålt sitt hus på landsbygden.
+Johan och hans fru sålde sitt hus på landsbygden.
 # sv sin | Hyresgästerna klagade på att deras hyror hade höjts kraftigt.
 Hyresgästerna klagade över att deras hyror hade höjts mycket.
 Hyresgästerna klagade över att hyrorna hade höjts mycket.
@@ -2516,6 +2520,7 @@ Många studenter betalar sina studier med ett deltidsjobb.
 Kommunen har lagt om sitt bussnät helt.
 Kommunen har gjort om sitt bussnät helt.
 Staden har gjort om sitt bussnät helt.
+Staden lade om sitt bussnät helt.
 Kommunen har gjort om hela sitt bussnät.
 Kommunen har gjort om sitt bussnät fullständigt.
 Kommunen har gjort om sitt bussnät totalt.
@@ -2523,9 +2528,14 @@ Kommunen har lagt om sitt bussnät fullständigt.
 Kommunen har lagt om sitt bussnät totalt.
 Staden har gjort om sitt bussnät fullständigt.
 Staden har gjort om sitt bussnät totalt.
+Staden lade om sitt bussnät fullständigt.
+Staden lade om sitt bussnät totalt.
 # sv sin | Anna berättade att hennes sambo har blivit befordrad till avdelningschef.
 Anna har berättat att hennes sambo har befordrats till avdelningschef.
+Anna har berättat att hennes sambo blev befordrad till avdelningschef.
 Anna berättade för mig att hennes sambo har befordrats till avdelningschef.
+Anna berättade för mig att hennes sambo blev befordrad till avdelningschef.
+Anna berättade för mig att hennes sambo hade blivit befordrad till avdelningschef.
 # sv sin | Spelarna firade segern med sina fans på torget.
 Spelarna firade segern tillsammans med sina supportrar på torget.
 Spelarna firade vinsten med sina supportrar på torget.
@@ -2937,6 +2947,7 @@ Flera gamla träd måste dessvärre fällas efter stormen.
 Tyvärr måste flera gamla träd fällas efter stormen.
 # sv passiv | Det har gjorts många försök att förbättra skolresultaten.
 Många försök har gjorts att förbättra resultaten i skolan.
+Det gjordes många försök att förbättra resultaten i skolan.
 # sv passiv | Ingenting får ändras utan att styrelsen har godkänt det.
 Inget får ändras utan styrelsens godkännande.
 # sv passiv | Boken trycktes i bara femhundra exemplar och är i dag mycket eftertraktad.
@@ -3053,13 +3064,28 @@ Vi letar efter en lägenhet i vilken det även får plats ett piano.
 Många ungdomar vi har talat med misstror de politiska partierna.
 Många ungdomar vi har talat med litar inte på de politiska partierna.
 Många ungdomar vi har pratat med litar inte på de politiska partierna.
+Många ungdomar vi pratade med litar inte på de politiska partierna.
+Många ungdomar vi talade med litar inte på de politiska partierna.
 Många ungdomar vi har talat med har inget förtroende för de politiska partierna.
 Många unga som vi har talat med misstror de politiska partierna.
 Många unga som vi har talat med litar inte på de politiska partierna.
 Många unga som vi har pratat med litar inte på de politiska partierna.
+Många unga som vi pratade med litar inte på de politiska partierna.
+Många unga som vi talade med litar inte på de politiska partierna.
 Många unga som vi har talat med har inget förtroende för de politiska partierna.
+Många unga som vi pratade med misstror de politiska partierna.
+Många unga som vi talade med misstror de politiska partierna.
 Många ungdomar som vi har talat med litar inte på de politiska partierna.
+Många av ungdomarna som vi har talat med litar inte på de politiska partierna.
+Många av ungdomarna som vi har talat med misstror de politiska partierna.
 Många av ungdomarna vi pratade med litar inte på de politiska partierna.
+Många ungdomar som vi pratade med litar inte på de politiska partierna.
+Många av ungdomarna som vi pratade med litar inte på de politiska partierna.
+Många ungdomar som vi talade med litar inte på de politiska partierna.
+Många av ungdomarna som vi talade med litar inte på de politiska partierna.
+Många av ungdomarna som vi har pratat med litar inte på de politiska partierna.
+Många av ungdomarna som vi har talat med har inget förtroende för de politiska partierna.
+Många av ungdomarna som vi talade med misstror de politiska partierna.
 # sv relativ | Det som förvånade mig mest efter jordbävningen var hur lugna människorna var.
 Vad som överraskade mig mest efter jordbävningen var hur lugna människorna var.
 Vad som överraskade mig mest efter jordbävningen var hur lugna folk var.
@@ -3424,6 +3450,8 @@ Han gav ett löfte till sin mamma att sluta med snuset.
 Det gör ingenting om du kommer lite sent till kräftskivan.
 # sv kollok | Glöm inte att borsta tänderna innan du går och lägger dig.
 Kom ihåg att borsta tänderna innan du lägger dig.
+# sv kollok | Min syster tog examen från universitetet i juni.
+Min syster tog sin examen vid universitetet i juni.
 # sv kollok | Det tar tid att lära sig att spela fiol ordentligt.
 Det tar tid att lära sig spela fiol riktigt bra.
 # sv kollok | Lade du märke till att hon hade klippt håret?
@@ -3620,6 +3648,9 @@ Den nya lagen har väckt en livlig diskussion.
 Den nya lagen har utlöst en livlig diskussion.
 Den nya lagen har satt igång en livlig diskussion.
 Den nya lagen har orsakat en livlig diskussion.
+Den nya lagen gav upphov till en livlig diskussion.
+Den nya lagen väckte en livlig diskussion.
+Den nya lagen utlöste en livlig diskussion.
 # sv kollok | Hon tog tillfället i akt och frågade chefen om löneförhöjning.
 Hon tog tillfället i akt och bad chefen om en löneförhöjning.
 Hon passade på och bad chefen om en löneförhöjning.

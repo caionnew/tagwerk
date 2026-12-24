@@ -72,17 +72,16 @@ test('Heute nach dem Tagwerk: Schwerpunkt mit den Aufgaben seit Montag, antippen
   run(`DB.done = {}; DB.doneLang = {};`);
   assert.doesNotMatch(run('viewHome()'), /data-a="trapgo" data-l="sv"/);
 });
-test('Rundenende und Themenliste: Kennzeichen am Schwerpunkt, am Rundenende auch, wenn das Thema sonst zugeklappt wäre', () => {
+test('Rundenende und Themenliste: Kennzeichen am Schwerpunkt, am Rundenende neben den Punkten', () => {
   const tops = run(`TRAPS.sv.filter(t => t.kind !== 'gen' && BANK.sv.some(i => i.trap === t.id)).slice(0, 8).map(t => t.id)`);
   const ft = tops[7];
-  const html = run(`(() => { DB = freshDB(); S.lang = 'sv'; DB.focus = { sv:{ trap:'${ft}', week:mondayOf(today()) } }; S.topicsAll = false; S.topicOpen = null;
+  const html = run(`(() => { DB = freshDB(); S.lang = 'sv'; DB.focus = { sv:{ trap:'${ft}', week:mondayOf(today()) } }; S.topicOpen = null;
     const res = ${JSON.stringify(tops)}.map(tr => ({ id:BANK.sv.find(i => i.trap === tr).id, good:true }));
     S.run = { kind:'daily', lang:'sv', queue:[], idx:0, ok:8, bad:0, res, combo:0, best:0, stamped:true }; S.view = 'runDone'; return topicsHtml(S.run); })()`);
   const row = html.split('<button type="button" class="row trow').find(x => x.includes(`data-k="${ft}"`)) || '';
-  assert.match(row, /<span class="rt">[^<]+ <span class="mfocus">Schwerpunkt<\/span><\/span>/);
+  assert.match(row, /<\/i><\/span> <span class="mfocus">Schwerpunkt<\/span>/);
   assert.equal((html.match(/class="mfocus"/g) || []).length, 1);
-  assert.equal((html.match(/class="row trow/g) || []).length, 6, 'fünf Zeilen und der Schwerpunkt');
-  assert.match(html, /und 2 weitere Themen ohne Fehler/);
+  assert.equal((html.match(/class="row trow/g) || []).length, 8, 'alle Themen (seit 26.12.20)');
   // Themenliste in Fortschritt: am Thema, im Vorlesetext genannt
   run(`(() => { DB.tlog = { [today()]: { sv: Object.fromEntries(${JSON.stringify(tops)}.map(t => ['p:' + t, [20, 3]])) } }; })()`);
   const list = run(`topicListHtml('sv')`);

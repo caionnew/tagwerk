@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Ende des Tagwerks und drei Antworten (24.12.), erledigt in 26.12.20
+
+„Themen der Runde wirklich verstecken oder alle anzeigen“, „ich muss mich jedes Mal erinnern, welcher Punkt jetzt vorher war und welcher nachher“.
+- **Themen:** 9 bis 16 je Tagwerk (14 Tage, beide Sprachen, im Backup), 0 bis 6 davon mit Fehler. Alle zeigen A (gebaut, zwei Zeilen je Thema, rund 60 px); nur die mit Fehlern B− (dann fehlt, was heute sicher war, und an guten Tagen steht nichts da).
+- **Veränderung:** Zahl mit Vorzeichen vor der Quote A (gebaut); „13 → 15 %“ B (in der Hälfte der Fälle zweimal dieselbe Zahl, mit Zehnteln zu breit für 320 px); kleiner Pfeil ↑↓ B− (zweite Bedeutung neben den Pfeilen der Themenliste); Farbe C (Rot und Grün behaupteten ein Urteil, das ein Tag nicht hergibt); zwei beschriftete Punkte C+ (liegen aufeinander).
+- **Antworten:** „tog universitetsexamen“ und „som vi pratade med“ waren richtig und fehlten. „är i pension“ hört man, die Wörterbücher führen aber nur gå i pension und pensionerad, pensionär; bleibt falsch, mit Erklärung.
+- **Präteritum oder Perfekt:** Ohne Zeitangabe lässt das deutsche Perfekt beides zu. 118 Sätze mit har + Supinum gelesen: 15 bekamen das Präteritum dazu (Ereignis: glömde, sålde, gav upphov till). Nicht dort, wo das Ergebnis zählt oder schon, noch nie, seit im Satz steht (Priserna har gått upp, har stängts); die Gegenrichtung (38 Sätze) stimmte.
+
 ## Andere richtige Fassungen (Screenshot vom 24.12.), erledigt in 26.12.19
 
 Frage: nach einem Fehler auch sehen, was sonst richtig wäre, „Repräsentanten von unterschiedlichen Versionen“, am Beispiel „viel los“ im Sinn von „es passiert viel“.

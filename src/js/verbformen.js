@@ -168,7 +168,7 @@ const SV_STRONG = {
   vara:'är var varit -', ha:'har hade haft -', bli:'blir blev blivit -', göra:'gör gjorde gjort gjord', gå:'går gick gått -', stå:'står stod stått -',
   förstå:'förstår förstod förstått förstådd', påstå:'påstår påstod påstått påstådd',
   se:'ser såg sett sedd', ta:'tar tog tagit tagen', komma:'kommer kom kommit -', få:'får fick fått -', säga:'säger sa/sade sagt sagd',
-  lägga:'lägger la/lade lagt lagd', sätta:'sätter satte satt satt', ge:'ger gav gett/givit given', veta:'vet visste vetat -', kunna:'kan kunde kunnat -',
+  lägga:'lägger la/lade lagt lagd', avlägga:'avlägger avlade avlagt avlagd', sätta:'sätter satte satt satt', ge:'ger gav gett/givit given', veta:'vet visste vetat -', kunna:'kan kunde kunnat -',
   vilja:'vill ville velat -', böra:'bör borde bort -', dö:'dör dog dött -', äta:'äter åt ätit äten', dricka:'dricker drack druckit drucken',
   skriva:'skriver skrev skrivit skriven', springa:'springer sprang sprungit -', flyga:'flyger flög flugit -', vinna:'vinner vann vunnit vunnen',
   finna:'finner fann funnit funnen', binda:'binder band bundit bunden', hinna:'hinner hann hunnit -', sjunga:'sjunger sjöng sjungit sjungen',

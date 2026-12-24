@@ -78,27 +78,38 @@ function modelIdOf(t){
   return t.trap || (own.length === 1 ? own[0] : null) || (t.gen && GENS[t.gen] && GENS[t.gen].trap) || null;
 }
 const modelX = (M, id) => (id && M.fitted ? M.topics.find(y => y.id === id && y.n >= MODEL.MIN_N) : null);
-// Schätzung eines Themas am Rundenende (Runde mit einem Thema, Wechsel bei „klar über Schnitt“, aufgeklapptes Thema): Quote,
-// Streifen und der Stand vor der Runde als Ring (nur in der Sitzung, siehe est0). Was die Zahl zählt, steht darunter.
+// Veränderung der Schätzung durch die Runde (seit 26.12.20): „von 13,4 auf 14,7 %“ und als Zahl „+1,3“. Bis 26.12.19 ein Ring für vorher
+// neben dem Punkt für jetzt: Man musste sich merken, welcher welcher ist, und meist lagen sie aufeinander (im Median 0,4 Punkte je
+// Thema und Tagwerk). Mit einer Nachkommastelle, sonst stünde in der Hälfte der Fälle zweimal dieselbe Zahl. Die Differenz ist die
+// der gezeigten Zahlen. Kein Pfeil: Der heißt in der Themenliste „vier Wochen gegen die vier davor“.
+const pt1 = n => n.toLocaleString('de-DE', { minimumFractionDigits:1, maximumFractionDigits:1 });
+// Zehntel so gerundet, dass sie zur ganzen Zahl passen: 34,49 % steht in der Zeile als 34 %, also hier 34,4 und nicht 34,5
+const tenths = v => { const n = Math.round(v * 1000), w = Math.round(v * 100); return Math.round(n / 10) > w ? n - 1 : n; };
+function estShift(prev, now){
+  if (prev == null) return null;
+  const a = tenths(prev), b = tenths(now), d = b - a;
+  return { d, text:d ? `von ${pt1(a / 10)} auf\u00a0${pt1(b / 10)}\u00a0%` : `unverändert ${pt1(b / 10)}\u00a0%`, num:d ? `${d > 0 ? '+' : '\u2212'}${pt1(Math.abs(d) / 10)}` : '±0' };
+}
+const estBefore = (r, id) => (r.est0 && r.est0[id] != null ? r.est0[id] : null);
+// Schätzung eines Themas am Rundenende (Runde mit einem Thema, Wechsel bei „klar über Schnitt“, aufgeklapptes Thema): Quote, von wo
+// nach wo, Streifen mit einem Schweif von vorher zu jetzt
 function estParts(r, id, x, M){
-  const lang = r.lang, prev = r.est0 && r.est0[id] != null ? r.est0[id] : null, clear = clearSet(lang).has(id);
-  // Ring, Wort und Zahl brechen zusammen um, sonst stand bei 390 px „32 %“ allein in der zweiten Zeile
-  const before = prev != null ? nobr(`<i class="mk-ring"></i>${r.kind === 'daily' ? 'vor dem Tagwerk' : 'vor der Runde'} ${pct(prev)}`) : '';
-  const aria = `${modelAria('', x).replace(/^: /, '')}${clear ? ', klar über Schnitt' : ''}${prev != null ? `, ${r.kind === 'daily' ? 'vor dem Tagwerk' : 'vor der Runde'} ${pct(prev)}` : ''}`;
-  return { before, aria, clear, right:modelRight({ mean:x.mean, clear }), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev), key:modelKeyHtml(M.mu, { clear }) };
+  const lang = r.lang, prev = estBefore(r, id), sh = estShift(prev, x.mean), clear = clearSet(lang).has(id);
+  const aria = `${modelAria('', x).replace(/^: /, '')}${clear ? ', klar über Schnitt' : ''}${sh ? `, durch ${r.kind === 'daily' ? 'dieses Tagwerk' : 'diese Runde'} ${sh.text}` : ''}`;
+  return { shift:sh ? sh.text : '', aria, clear, right:modelRight({ mean:x.mean, clear }), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev), key:modelKeyHtml(M.mu, { clear }) };
 }
 // Tipp öffnet „Deine Zahlen“, wo es ein Themenblatt gibt (Genus und Uhrzeiten haben keins)
 const numsAttr = (lang, id) => (id && trapMeta(lang, id) ? `data-a="topic" data-t="${id}" data-z="1"` : '');
-// Zeile mit Namen, Quote, „geschätzte Fehlerquote, ○ vor …“ und Streifen, wie in der Themenliste
+// Zeile mit Namen, Quote, „geschätzte Fehlerquote, von … auf …“ und Streifen, wie in der Themenliste
 function estRowHtml(r, t, id, x, M){
   const e = estParts(r, id, x, M), at = numsAttr(r.lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, e.right, `geschätzte Fehlerquote${e.before ? `, ${e.before}` : ''}`)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, e.right, `geschätzte Fehlerquote${e.shift ? `, ${e.shift}` : ''}`)}${e.strip}</span></${tag}>`;
 }
 // Wechsel bei „klar über Schnitt“ als Überschrift. Was „klar“ heißt (90 % hinein, unter 60 % heraus), erklärt der Begriff
 // „Schätzung“ in der Legende; in der Legende selbst stand es in 24.78.1 doppelt.
 const clearHead = on => (on ? 'Jetzt klar über Schnitt' : 'Nicht mehr klar über Schnitt');
 // Runde mit einem Thema („Thema üben“, Grammatik-Training): Die Punkte je Aufgabe wiederholten die Leiste darüber, das Neue
-// stand erst nach einem Tipp da. Stattdessen die Schätzung des Themas aus dem Fehlermodell mit dem Stand vor der Runde (Ring)
+// stand erst nach einem Tipp da. Stattdessen die Schätzung des Themas aus dem Fehlermodell mit ihrer Veränderung
 // und die falschen und fast richtigen Aufgaben gleich offen. Ohne Schätzung (Modell rechnet noch nicht, Thema ohne Daten) nur
 // die Aufgaben; fehlerfrei und ohne Schätzung nichts, die Leiste sagt dann alles. Hat die Runde das Thema über die Schwelle
 // gebracht oder darunter, steht das unter der Überschrift (seit 24.78.1; in 24.78.0 in der Zeile).
@@ -134,12 +145,13 @@ function clearChangeHtml(r, tps){
   return groups.map(g => `<h2 class="grp">${clearHead(g[0].on)}</h2><div class="rows">${g.map(c => estRowHtml(r, tps.find(t => modelIdOf(t) === c.id), c.id, modelX(M, c.id), M)).join('')}<p class="legend inrows">${modelKeyHtml(M.mu)}</p></div>`).join('');
 }
 // Aufgeklapptes Thema (seit 24.78): über den Aufgaben die Schätzung, gebaut wie eine Zeile der Themenliste ohne Namen (der steht
-// darüber): „Geschätzte Fehlerquote“ und Quote, darunter der Stand vor der Runde, der Streifen; Tipp öffnet „Deine Zahlen“.
+// darüber): „Geschätzte Fehlerquote“, rechts von wo nach wo, darunter der Streifen; Tipp öffnet „Deine Zahlen“. Die Quote selbst und
+// die Differenz stehen schon in der Zeile des Themas.
 function estInnerHtml(r, t){
   const lang = r.lang, id = modelIdOf(t), M = topicModel(lang), x = modelX(M, id);
   if (!x) return '';
   const e = estParts(r, id, x, M), at = numsAttr(lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${mLine('<span class="mlab">Geschätzte Fehlerquote</span>', e.right, e.before)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${mLine(`<span class="mlab">${e.shift ? 'Fehlerquote' : 'Geschätzte Fehlerquote'}</span>`, e.shift ? `<span class="mshift">${e.shift}</span>` : e.right)}${e.strip}</span></${tag}>`;
 }
 function topicsHtml(r){
   const tps = roundTopics(r), lang = r.lang;
@@ -153,23 +165,26 @@ function topicsHtml(r){
   const go = topicGo;
   const bundle = worst && go(worst) ? `<p class="hint bundle">Die meisten Fehler: <b>${esc(worst.label)}</b>. <button type="button" class="link inl" ${go(worst)}>Thema üben</button></p>` : '';
   const dot = d => `<i class="d-${d}"></i>`;
-  // Jedes Thema mit Fehler steht da, aufgefüllt bis fünf Zeilen; der Rest ist fehlerfrei und klappt auf
-  // Der Schwerpunkt der Woche steht immer da (seit 24.163.0), als zusätzliche Zeile, wenn er sonst zugeklappt wäre
-  const n0 = Math.max(5, tps.filter(t => t.bad || t.off).length), ft = r.kind === 'trap' ? null : focusTrap(lang), fi = tps.findIndex(t => t.trap && t.trap === ft);
-  if (fi >= n0) tps.splice(n0, 0, tps.splice(fi, 1)[0]);
-  const nShow = n0 + (fi >= n0 ? 1 : 0), rest = tps.length - nShow;
+  // Alle Themen, die mit Fehlern zuerst (seit 26.12.20). Vorher standen fünf da und „und 6 weitere Themen ohne Fehler“ als Link:
+  // weder gezeigt noch weg. Ein Tagwerk hat 9 bis 16 Themen.
+  const ft = r.kind === 'trap' ? null : focusTrap(lang), M = topicModel(lang), cl = clearSet(lang);
   // Antippen klappt die Aufgaben des Themas auf (eins auf einmal); darin Regel und Üben
-  const rows = (S.topicsAll ? tps : tps.slice(0, nShow)).map((t, i) => {
+  // Rechts wie in der Themenliste die geschätzte Fehlerquote, davor statt des Pfeils ihre Veränderung durch diese Runde
+  let moved = false;
+  const rows = tps.map((t, i) => {
     const ok = t.dots.length - t.bad - t.off, aria = `${ok} richtig${t.bad ? `, ${t.bad} falsch` : ''}${t.off ? `, ${t.off} mit Fehler außerhalb des Themas` : ''}`;
-    const open = S.topicOpen === t.key, sheet = t.trap && t.trap !== 'eigene';
-    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}${ft ? focusTag(lang, t.trap) : ''}</span></span><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 12).map(dot).join('')}${t.dots.length > 12 ? `<b>+${t.dots.length - 12}</b>` : ''}</span></button>`;
+    const open = S.topicOpen === t.key, sheet = t.trap && t.trap !== 'eigene', id = modelIdOf(t), x = modelX(M, id), sh = x && estShift(estBefore(r, id), x.mean);
+    if (sh) moved = true;
+    const est = !x ? '' : (sh ? `<span class="mdelta">${sh.num}</span>` : '') + modelRight({ mean:x.mean, clear:cl.has(id) });
+    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, est)}<span class="tline"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}</span></span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
     return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${roundTasksHtml(t.list, lang)}${estInnerHtml(r, t)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;
   }).join('');
   S.topicEnter = false;
-  const more = rest > 0 ? `<p class="t-more"><button type="button" class="link" data-a="topicsall" aria-expanded="${S.topicsAll ? 'true' : 'false'}">${S.topicsAll ? 'Weniger zeigen' : `und ${plural(rest, 'weiteres Thema', 'weitere Themen')} ohne Fehler`}</button></p>` : '';
-  return `${clearChangeHtml(r, tps)}<h2 class="grp">Themen dieser Runde</h2>${bundle}<div class="rows">${rows}${tps.some(t => t.off) ? '<p class="legend inrows dkey"><i class="dk d-bad"></i>Fehler im Thema<i class="dk d-off"></i>anderer Fehler im Satz</p>' : ''}</div>${more}`;
+  const off = tps.some(t => t.off) ? '<p class="legend inrows dkey"><i class="dk d-bad"></i>Fehler im Thema<i class="dk d-off"></i>anderer Fehler im Satz</p>' : '';
+  const key = moved ? `<p class="legend inrows">${termBtn('schaetzung', 'Geschätzte Fehlerquote')}, davor die Veränderung durch ${r.kind === 'daily' ? 'dieses Tagwerk' : 'diese Runde'} in Prozentpunkten</p>` : '';
+  return `${clearChangeHtml(r, tps)}<h2 class="grp">Themen dieser Runde</h2>${bundle}<div class="rows">${rows}${off}${key}</div>`;
 }
 // Bonus „Eigener Satz“: ein Ausdruck aus der Runde in einem selbst formulierten Satz. Bei Sätzen mit Lücke ist es die Lücke
 // (der Grammatikpunkt), sonst das Inhaltswort, das in der ganzen Satzbank am seltensten vorkommt (Alltagswörter fallen so weg).

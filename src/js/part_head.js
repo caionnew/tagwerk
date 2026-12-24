@@ -784,7 +784,7 @@ function persistRun(){
     const c = r.cur, done = c && c.state === 'done' ? Object.assign({}, c, { enter:false, intro:false }) : undefined;
     // Eine laufende Prüfung mit LanguageTool nicht: Nach einem Neustart käme die Antwort nie an
     if (done && done.lt === 'loading') delete done.lt;
-    DB.run = r.finished ? null : { date:today(), lang:r.lang, queue:r.queue, idx:r.idx, ok:r.ok, bad:r.bad, wayBefore:r.wayBefore, wayV:WAY_V, res:r.res, secs:r.secs, combo:r.combo, best:r.best, quiet:!!r.quiet, cur:done };
+    DB.run = r.finished ? null : { date:today(), lang:r.lang, queue:r.queue, idx:r.idx, ok:r.ok, bad:r.bad, wayBefore:r.wayBefore, wayV:WAY_V, est0:r.est0, clear0:r.clear0, res:r.res, secs:r.secs, combo:r.combo, best:r.best, quiet:!!r.quiet, cur:done };
   }
   save();
 }
@@ -1440,7 +1440,7 @@ function restoreRun(){
   if (d.queue.some(ex => ex.id && !itemById(ex.id))) { DB.run = null; return; }
   // Eine beantwortete Aufgabe (seit 24.77) nur, wenn sie vollständig ist; ältere Stände haben keine
   const c = d.cur, cur = c && typeof c === 'object' && c.state === 'done' && ['ok', 'near', 'bad'].includes(c.result) ? c : null;
-  S.dailyRun = { kind:'daily', lang:d.lang, queue:d.queue, idx:d.idx, ok:d.ok || 0, bad:d.bad || 0, cur, wayBefore:d.wayV === WAY_V ? d.wayBefore : null, res:d.res || [], secs:d.secs || 0, combo:d.combo || 0, best:d.best || 0, quiet:!!d.quiet };
+  S.dailyRun = { kind:'daily', lang:d.lang, queue:d.queue, idx:d.idx, ok:d.ok || 0, bad:d.bad || 0, cur, wayBefore:d.wayV === WAY_V ? d.wayBefore : null, est0:d.est0 && typeof d.est0 === 'object' ? d.est0 : undefined, clear0:d.clear0, res:d.res || [], secs:d.secs || 0, combo:d.combo || 0, best:d.best || 0, quiet:!!d.quiet };
 }
 function resumeDaily(){
   const d = openDaily(); if (!d) return false;

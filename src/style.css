@@ -1074,11 +1074,13 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .mstrip .mmu{ top:-2px; bottom:-2px; margin-left:-1px; }
 .mstrip .mdot, .mkey .mk-dot{ width:10px; height:10px; border-radius:50%; background:var(--bad); }
 .mstrip .mdot{ top:1px; margin-left:-5px; box-shadow:0 0 0 2px var(--surface); }
-/* Rundenende: Schätzung vor der Runde als Ring unter dem Punkt, im Text davor dasselbe Zeichen */
 .mstrip .mpt{ top:3px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--bad); opacity:.55; }
-.mstrip .mring, .mk-ring{ width:10px; height:10px; border-radius:50%; background:var(--surface); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 55%, transparent); }
-.mstrip .mring{ top:1px; margin-left:-5px; }
-.msub .mk-ring{ display:inline-block; margin:0 5px -1px 2px; }
+/* Rundenende: Schweif von der Schätzung vor der Runde zum Punkt, bei vorher spitz, beim Punkt so hoch wie er */
+.mstrip .mfrom{ top:1px; height:10px; background:linear-gradient(to right, transparent, color-mix(in srgb, var(--ink) 60%, transparent)); clip-path:polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
+.mstrip .mfrom.down{ transform:scaleX(-1); }
+/* Veränderung durch die Runde, an der Stelle des Pfeils der Themenliste; die Quoten daneben fluchten */
+.mdelta, .mshift{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
+.mdelta + .mval{ min-width:2.7em; }
 .maxis{ position:relative; height:16px; margin:2px 0 0; font-size:var(--fs-1); color:var(--muted); font-variant-numeric:tabular-nums; }
 .maxis span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
 .maxis span:first-child{ transform:none; }
@@ -1461,9 +1463,9 @@ section.ex #fb:empty{ display:none; }
 .trow{ min-height:46px; padding-top:10px; padding-bottom:10px; }
 .trow .rt{ overflow-wrap:break-word; hyphens:auto; }
 .row.static.trow::after{ display:block; content:''; flex:none; width:8px; height:8px; margin-left:4px; visibility:hidden; }
-.t-more{ font-size:var(--fs-4); margin:2px 0 0; }
-.t-more .link{ padding:8px 0; }
-.tdots{ flex:none; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px; max-width:45%; align-items:center; }
+.tline{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+.tline .mfocus{ margin-left:0; }
+.tdots{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
 .tdots i{ width:9px; height:9px; border-radius:50%; background:var(--line); }
 .tdots .d-ok{ background:var(--ok-dim); }
 .tdots .d-near{ background:var(--warn); }
@@ -1607,8 +1609,6 @@ section.ex #fb:empty{ display:none; }
 button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .tdest .mname{ font-weight:var(--fw-regular); }
 .tdest .mstrip{ margin-top:8px; }
-/* Ring am Zeilenanfang bündig mit dem Text darüber */
-.tdest .msub .mk-ring:first-child{ margin-left:0; }
 .rks{ list-style:none; margin:0; padding:0; }
 .rk{ display:flex; align-items:flex-start; gap:10px; padding:14px 0; border-bottom:1px solid var(--line); }
 .rks .rk:last-child{ border-bottom:0; }

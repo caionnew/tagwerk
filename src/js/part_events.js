@@ -429,7 +429,6 @@ const ACTIONS = {
     const y = b.dataset.y; S.wayOpen = Object.assign({}, S.wayOpen, { [y]:!(S.wayOpen && S.wayOpen[y]) }); S.wayAnim = S.wayOpen[y] ? y : null; render(); const el = document.querySelector(`[data-a=wayfold][data-y="${y}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
   },
   'mileall'(b, e, r, a){ S.mileAll = !S.mileAll; render(); },
-  'topicsall'(b, e, r, a){ S.topicsAll = !S.topicsAll; render(); },
   'topicopen'(b, e, r, a){
     const k = b.dataset.k, y0 = b.getBoundingClientRect().top;
     S.topicOpen = S.topicOpen === k ? null : k; S.topicEnter = !!S.topicOpen; render();

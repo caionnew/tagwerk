@@ -17,6 +17,7 @@ sv avbryta (unregelmäßig): avbryter, avbröt, avbrutit; avbruten, avbrutet, av
 sv avböja (Gruppe 2): avböjer, avböjde, avböjt; avböjd, avböjt, avböjda; avböjs, avböjdes
 sv avgå (unregelmäßig): avgår, avgick, avgått
 sv avgöra (unregelmäßig): avgör, avgjorde, avgjort; avgjord, avgjort, avgjorda; avgörs, avgjordes
+sv avlägga (unregelmäßig): avlägger, avlade, avlagt; avlagd, avlagt, avlagda; avläggs, avlades
 sv avråda (Gruppe 2): avråder, avrådde, avrått; avrådd, avrått, avrådda; avråds, avråddes
 sv avskaffa (Gruppe 1): avskaffar, avskaffade, avskaffat; avskaffad, avskaffat, avskaffade; avskaffas, avskaffades
 sv avsluta (Gruppe 1): avslutar, avslutade, avslutat; avslutad, avslutat, avslutade; avslutas, avslutades

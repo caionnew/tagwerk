@@ -39,16 +39,16 @@ function clearSet(lang){
   if (!s || s.day !== t || (s.cur || []).join() !== cur.join()) DB.clear[lang] = { day:t, prev:known ? [...known] : null, cur };
   return new Set(cur);
 }
-// Stand vor einer Runde (startRun): Schätzung je Thema ab 3 gewichteten Aufgaben, fürs Rundenende „vor der Runde“. Nur in der
-// laufenden Sitzung; ein fortgesetztes Tagwerk hat ihn nicht, dann fehlt „vor der Runde“.
+// Stand vor einer Runde (startRun): Schätzung je Thema ab 3 gewichteten Aufgaben, fürs Rundenende. Beim Tagwerk mit
+// gespeichert (persistRun, seit 26.12.20), damit die Veränderung auch nach einer Pause dasteht; auf vier Stellen, rund 400 Zeichen.
 function estSnap(lang){
   const M = topicModel(lang); if (!M.fitted) return null;
-  const by = {}; M.topics.forEach(x => { if (x.n >= MODEL.MIN_N) by[x.id] = x.mean; });
+  const by = {}; M.topics.forEach(x => { if (x.n >= MODEL.MIN_N) by[x.id] = Math.round(x.mean * 1e4) / 1e4; });
   return by;
 }
-// Dazu „klar über Schnitt“ beim Start (seit 24.78), für den Wechsel am Rundenende; ebenso nur in der Sitzung
+// Dazu „klar über Schnitt“ beim Start (seit 24.78), für den Wechsel am Rundenende; ebenso gespeichert
 function clearSnap(lang){ return topicModel(lang).fitted ? [...clearSet(lang)] : null; }
-// Wechsel bei „klar über Schnitt“ unter den Themen ids: vorher der Stand beim Start der Runde, ohne ihn (fortgesetztes Tagwerk)
+// Wechsel bei „klar über Schnitt“ unter den Themen ids: vorher der Stand beim Start der Runde, ohne ihn (Tagwerk aus einer Fassung vor 26.12.20)
 // der vom letzten früheren Tag (before undefined). before null: Beim Start rechnete das Modell noch nicht, also war keins klar.
 // Ergebnis [{ id, on }] in der Reihenfolge von ids; on: jetzt klar über Schnitt.
 function clearChanges(lang, ids, before){

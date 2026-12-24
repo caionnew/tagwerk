@@ -4611,6 +4611,11 @@ bibliotek||Bibliothek (ett-Wort)
 pressar|pressa|setzt unter Druck (Präsens)
 fackförbundet|fackförbund|die Gewerkschaft
 utlöst|utlösa|ausgelöst (Supinum)
+utlöste|utlösa|löste aus (Präteritum)
+avlägga||ablegen (förmlich, etwa eine Prüfung)
+avlade|avlägga|legte ab (Präteritum, förmlich)
+universitetsexamen||Hochschulabschluss (en-Wort)
+universitetsstudier||Hochschulstudium (Plural)
 orsakat|orsaka|verursacht (Supinum)
 chansen|chans|die Chance; ta chansen = die Gelegenheit nutzen
 knipa||Klemme, Patsche (en-Wort); vara i knipa = in der Klemme sitzen

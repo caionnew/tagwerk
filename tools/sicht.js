@@ -361,6 +361,9 @@ const SCENES = [
   ['rundenende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll]],
   ['tagwerk-ende', rich, [click('[data-a=daily]'), answerAll, p => p.evaluate(() => { const g = document.querySelector('.grprow') || document.querySelector('.donebox h2'); if (g) g.scrollIntoView(); })]],
   // Tagwerk-Ende mit aufgeklapptem Thema: deine Antworten und die Lösungen
+  // 26.12.20: alle Themen mit Schätzung und Veränderung; eine Runde mit einem Thema, da ist der Schweif am Punkt lang genug zu sehen
+  ['tagwerk-themen', () => { const db = klarTagwerk(); Object.assign(db.run, { est0:{ inversion:0.262, bisats:0.281 }, clear0:['bisats'] }); return db; }, [click('[data-a=daily]'), answerKlar, toHead('Themen dieser Runde')]],
+  ['runde-thema', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=inversion]'), click('.pop [data-a=trapgo]'), answerAll, toHead('Thema dieser Runde')]],
   ['tagwerk-klar', klarTagwerk, [click('[data-a=daily]'), answerKlar, toHead('Jetzt klar über Schnitt')]],
   ['tagwerk-klar-auf', klarTagwerk, [click('[data-a=daily]'), answerKlar, click('.trow[data-k=inversion]'), p => p.waitForTimeout(400), toHead('Themen dieser Runde')]],
   ['tagwerk-thema', rich, [click('[data-a=daily]'), answerAll, click('.trow >> nth=0'), p => p.waitForTimeout(400)]],

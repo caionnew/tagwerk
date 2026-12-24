@@ -1,5 +1,5 @@
 // Rundenende: Ergebnisleiste, Fehler je Thema ohne sofortige Übungsrunde, passende Knöpfe. Tagesbilanz auf „Heute“.
-const { test, expect, APP, seed, richDB, klarRunDB, topicItems, answerOnly, answerWrong, dayStr } = require('./helpers');
+const { test, expect, APP, seed, richDB, klarRunDB, topicItems, answerOnly, answerWrong, dayStr, stored } = require('./helpers');
 test('Kurze Runde: Leiste je Aufgabe, Fehler beim Thema, keine sofortige Übungsrunde', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -60,20 +60,25 @@ test('Heute: wenig geübt zeigt die Zahl der Aufgaben, ohne Übung keine Bilanz'
   await expect(page.locator('.today .num')).toHaveText('Tagwerk erledigt');
   await expect(page.locator('.today-kpis')).toHaveCount(0);
 });
-test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten auf, darin Regel mit „10 Aufgaben üben“', async ({ page }) => {
+test('Tagwerk-Ende: alle Themen mit Punkten, Quote und Veränderung, auch nach einem Neustart mittendrin; Tippen klappt deine Antworten auf, darin Regel mit „10 Aufgaben üben“', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
   await page.click('[data-a=daily]');
-  for (let k = 0; k < 80 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
+  for (let k = 0; k < 80 && await page.$('.runbar'); k++) {
+    await answerWrong(page); await page.click('[data-a=next]');
+    // App nach der dritten Aufgabe neu geöffnet: Der Stand vor dem Tagwerk ist mit gespeichert
+    if (k === 2) { await expect.poll(() => stored(page).then(d => d.run && d.run.idx)).toBe(3); await page.reload(); await page.click('.today [data-a=daily]'); await expect(page.locator('.runbar')).toBeVisible(); }
+  }
   await expect(page.locator('.donebox')).toContainText('Themen dieser Runde');
   const rows = page.locator('.trow');
   expect(await rows.count()).toBeGreaterThanOrEqual(2);
   expect(await page.locator('.tdots i.d-bad').count()).toBeGreaterThanOrEqual(2);
-  // Alles falsch: Jedes Thema hat einen Fehler und steht deshalb da, auch mehr als fünf; nichts ist eingeklappt
-  await expect(page.locator('[data-a=topicsall]')).toHaveCount(0);
+  // Jede Aufgabe hat ihren Punkt: Kein Thema fehlt
   expect(await page.locator('.tdots i.d-bad, .tdots i.d-off').count()).toBe(await page.locator('.rstrip .rs-bad').count());
-  // Punkte bündig rechts, auch in Zeilen ohne Regel (ohne Pfeil)
-  await expect.poll(() => page.$$eval('.trow .tdots', els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size)).toBe(1);
+  // Quoten und Veränderungen je in einer Spalte; alles falsch: nach oben
+  for (const s of ['.trow .mdelta', '.trow .mval']) await expect.poll(() => page.$$eval(s, els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size), s).toBe(1);
+  await expect(page.locator('.trow .mdelta').first()).toHaveText(/^\+\d+,\d$/);
+  await expect(page.locator('.donebox .rows .legend', { hasText:'Prozentpunkten' })).toHaveText('Geschätzte Fehlerquote, davor die Veränderung durch dieses Tagwerk in Prozentpunkten');
   // Antippen klappt auf: deine Antwort, die Lösung, ins Bild geholt über den Knöpfen; nochmal tippen klappt zu
   const first = page.locator('button.trow').first();
   await first.click();
@@ -115,7 +120,7 @@ test('Tagwerk-Ende: Themen der Runde mit Punkten, Tippen klappt deine Antworten 
   await expect(page.locator('.pop')).toContainText('Thema');
   await expect(page.locator('.pop [data-a=trapgo]')).toHaveText('10 Aufgaben üben');
 });
-test('Runde mit einem Thema: Schätzung vor und nach der Runde, falsche Aufgaben gleich offen, Tipp öffnet „Deine Zahlen“', async ({ page }) => {
+test('Runde mit einem Thema: Schätzung, von wo nach wo, falsche Aufgaben gleich offen, Tipp öffnet „Deine Zahlen“', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
@@ -128,23 +133,23 @@ test('Runde mit einem Thema: Schätzung vor und nach der Runde, falsche Aufgaben
   await expect(page.locator('.trow')).toHaveCount(0);
   await expect(page.locator('.tdet .rk .w-extra')).toHaveCount(await page.locator('.rstrip .rs').count());
   const row = page.locator('.donebox .mrowh[data-z]');
-  await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote, vor der Runde \d+\s%$/);
+  await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote, von \d+,\d auf\s\d+,\d\s%$/);
   // Adjektivendungen lagen vorher bei 77 % über dem Schnitt; zehn falsche machen sie „klar über Schnitt“: unter der Überschrift
   // genannt (24.78.1); die Legende wiederholt es nicht (24.78.2)
   await expect(page.locator('.donebox h2.grp:text-is("Thema dieser Runde") + .grp-lead')).toHaveText('Jetzt klar über deinem Schnitt.');
   await expect(page.locator('.donebox .rows .legend.inrows')).not.toContainText('klar über Schnitt');
-  // Ring (vor der Runde) und Punkt (jetzt) auf einer Höhe im Streifen; alles falsch: der Punkt rechts vom Ring
-  const [ring, dot] = await page.$$eval('.donebox .mstrip .mring, .donebox .mstrip .mdot', els => els.map(e => e.getBoundingClientRect()));
-  expect(Math.abs(ring.top - dot.top)).toBeLessThanOrEqual(1);
-  expect(dot.left).toBeGreaterThan(ring.left);
+  // Schweif von vorher zum Punkt (jetzt); alles falsch: Er kommt von links und endet in der Mitte des Punkts
+  const [tail, dot] = await page.$$eval('.donebox .mstrip .mfrom, .donebox .mstrip .mdot', els => els.map(e => { const b = e.getBoundingClientRect(); return { l:b.left, r:b.right, m:b.left + b.width / 2, t:b.top }; }));
+  expect(Math.abs(tail.t - dot.t)).toBeLessThanOrEqual(1);
+  expect(Math.abs(tail.r - dot.m)).toBeLessThan(2); expect(tail.l).toBeLessThan(dot.l);
   await row.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
 });
 // 24.78: Wechsel bei „klar über Schnitt“ oben, die Schätzung im aufgeklappten Thema. Gestern Nebensätze klar über dem Schnitt,
 // Inversion knapp darunter; ein offenes Tagwerk aus je fünf Sätzen beider Themen, die Nebensätze richtig, Inversion falsch.
 // Bis 24.78.1 begann der Test ein neues Tagwerk: Was es an neuen Sätzen und erzeugten Aufgaben dazu bringt, verschiebt den Schnitt,
-// und in Firefox kam so kein Thema über die Schwelle (CI am 26.11.). Fortgesetzt fehlt der Stand beim Start: kein Ring, verglichen
-// wird mit gestern; Ring und „vor dem Tagwerk“ prüfen die Einheitstests und „Runde mit einem Thema“.
+// und in Firefox kam so kein Thema über die Schwelle (CI am 26.11.). Das offene Tagwerk hier hat keinen Stand beim Start (wie aus einer Fassung
+// vor 26.12.20): keine Veränderung, verglichen wird mit gestern; die Veränderung prüfen die Einheitstests und „Runde mit einem Thema“.
 test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetztes Tagwerk), aufgeklapptes Thema als Zeile', async ({ page }) => {
   await seed(page, klarRunDB('sv', 'bisats', 'inversion'));
   await page.goto(APP);
@@ -162,7 +167,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await expect(off.locator('.rt')).toHaveText('Wortstellung im Nebensatz');
   await expect(off.locator('.mpct.cl')).toHaveCount(0);
   for (const r of [on, off]) await expect(r.locator('.msub')).toHaveText('geschätzte Fehlerquote');
-  await expect(page.locator('.donebox .mring')).toHaveCount(0);
+  await expect(page.locator('.donebox .mfrom, .donebox .mdelta')).toHaveCount(0);
   // In jedem Abschnitt dieselbe kurze Legende (24.78.2): „klar über Schnitt“ steht nur in den Überschriften
   const keys = page.locator('.donebox .legend.inrows:not(.dkey)');
   await expect(keys).toHaveCount(2);

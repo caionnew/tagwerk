@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.20
+**Ende des Tagwerks: alle Themen, und bei jedem steht, wie sich die Schätzung verändert hat.**
+- **Alle Themen der Runde stehen da,** die mit Fehlern zuerst. „und 6 weitere Themen ohne Fehler“ entfällt: Das war weder gezeigt noch versteckt.
+- **Je Thema die geschätzte Fehlerquote und davor ihre Veränderung,** etwa „+1,3  15 %“. Aufgeklappt „von 13,4 auf 14,7 %“. Den Ring für vorher gibt es nicht mehr: Er sah dem Punkt für jetzt zu ähnlich, und meist lagen beide aufeinander (in deinem Backup verschiebt ein Tagwerk ein Thema im Median um 0,4 Punkte).
+- **Im Streifen läuft ein Schweif von vorher zum Punkt.** Man sieht die Richtung, ohne sich etwas zu merken. Zu sehen ist er vor allem nach „Thema üben“, da bewegt sich mehr.
+- **Kein Pfeil an dieser Stelle.** Pfeile stehen in der Themenliste und heißen dort „letzte vier Wochen gegen die vier davor“. Die Erklärung zu „Schätzung“ sagt jetzt beides.
+- **Nach einer Pause fehlt nichts mehr:** Der Stand vor dem Tagwerk wird mit gespeichert (rund 400 Zeichen, nur bis zum Ende des Tagwerks).
+- **Deine Antworten:** „tog universitetsexamen“ und „som vi pratade med“ gelten jetzt. „är nu i pension“ bleibt falsch, die Erklärung sagt, warum: är pensionerad, aber har gått i pension.
+- **Derselbe Fehler woanders:** Das deutsche Perfekt lässt oft offen, ob Schwedisch Präteritum oder Perfekt steht. 118 schwedische Sätze mit Perfekt gelesen; bei 15 weiteren gilt nun auch das Präteritum (Han glömde sina nycklar). Wo es um das Ergebnis jetzt geht, bleibt es beim Perfekt.
+
 ## 26.12.19
 **„Auch richtig“: Nach dem Prüfen siehst du, wie man es noch sagen kann.** Dein Vorschlag mit dem Satz „Vor Weihnachten ist hier immer viel los“: Mit „viele Leute“ übersetzt, zeigt die App jetzt auch „fullt upp“ (viel zu tun) und „mycket på gång“ (es passiert viel). Gegolten haben diese Fassungen schon lange, zu sehen waren sie nie.
 - **Vertreter statt Permutationen.** Höchstens drei, und nur, was sich in der Sache unterscheidet: ein anderes Wort, eine andere Wendung, ein anderer Bau. Andere Endungen, männlich oder weiblich, -ra oder -se und zwei Änderungen auf einmal fallen weg. Verglichen wird mit dem Satz, der dasteht, also möglichst nah an deinem.

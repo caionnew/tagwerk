@@ -1233,7 +1233,7 @@ function finishRun(){
   checkTopics(r.lang);
   r.miles = r.wayBefore ? (() => { const before = new Set(r.wayBefore); return wayEvents().done.filter(e => !before.has(wayKey(e))); })() : [];
   r.crossed = { mature:crossedIn(r, MATURE), anchored:crossedIn(r, ANCHORED) };
-  persistWay(); S.mileAll = false; S.topicsAll = false; S.topicOpen = null;
+  persistWay(); S.mileAll = false; S.topicOpen = null;
   if (r.kind === 'daily') r.month = monthCard();
   dictAfter(r);
   if (r.miles.length) buzz('mile');

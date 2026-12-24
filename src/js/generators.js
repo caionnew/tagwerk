@@ -192,7 +192,6 @@ function genTempus(){
 
 /* Spanisch: Konjugation mit Kontext-Signal */
 // Personen: yo, tú, él/ella/usted, nosotros, ellos/ellas. Die Formen bildet conjugate (verbformen.js)
-const PERS = [['yo',0], ['tú',1], ['él',2], ['ella',2], ['usted',2], ['nosotros',3], ['ellos',4], ['ellas',4]];
 const REG_ES = [['hablar','sprechen'],['llegar','ankommen'],['trabajar','arbeiten'],['comprar','kaufen'],['escuchar','hören'],['viajar','reisen'],['cocinar','kochen'],['bailar','tanzen'],['estudiar','lernen'],['llamar','anrufen'],['tomar','nehmen'],['cenar','zu Abend essen'],['ayudar','helfen'],['comer','essen'],['beber','trinken'],['aprender','lernen'],['vender','verkaufen'],['correr','rennen'],['comprender','verstehen'],['vivir','wohnen'],['escribir','schreiben'],['abrir','öffnen'],['recibir','bekommen'],['subir','hochgehen'],['decidir','entscheiden']];
 const IRR_ES = {
   ser:['sein', { pres:'soy eres es somos son', indef:'fui fuiste fue fuimos fueron', imp:'era eras era éramos eran', subj:'sea seas sea seamos sean' }],
@@ -219,14 +218,18 @@ const IRR_ES = {
   leer:['lesen', { pres:'leo lees lee leemos leen', indef:'leí leíste leyó leímos leyeron', subj:'lea leas lea leamos lean' }],
   jugar:['spielen', { pres:'juego juegas juega jugamos juegan', indef:'jugué jugaste jugó jugamos jugaron', subj:'juegue juegues juegue juguemos jueguen' }]
 };
+// Sieben Zeitformen (bis 26.12.11 die ersten vier), jede mit einem Signalwort. w: Gewicht bei der Auswahl
 const TENSES_ES = [
   { id:'pres', w:2, de:'Präsens', frame:p => `Normalmente ${p} ___` },
   { id:'indef', w:3, de:'Indefinido', frame:p => `Ayer ${p} ___` },
   { id:'imp', w:2, de:'Imperfecto', frame:p => `Antes ${p} siempre ___` },
-  { id:'subj', w:3, de:'Subjuntivo', frame:p => `Es importante que ${p} ___` }
+  { id:'subj', w:3, de:'Subjuntivo', frame:p => `Es importante que ${p} ___` },
+  { id:'fut', w:2, de:'Futur', frame:p => `Mañana ${p} ___` },
+  { id:'cond', w:2, de:'Konditional', frame:p => `En ese caso, ${p} ___` },
+  { id:'ra', w:3, de:'Imperfecto de subjuntivo', frame:p => `Ojalá ${p} ___` }
 ];
 // Ergänzung je Verb, damit ein ganzer Satz entsteht (vorher „ayer ellas estuvieron“). Jede passt zu allen vier Zeitformen
-// (normalmente, ayer, antes siempre, es importante que) und allen Personen: ohne mi/su und ohne Reflexivpronomen.
+// (normalmente, ayer, antes siempre, es importante que, mañana, en ese caso, ojalá) und allen Personen: ohne mi/su und ohne Reflexivpronomen.
 // Eine Funktion bekommt Personenindex und Zeitform (ser: Einzahl/Mehrzahl, bailar: einmalig/gewohnheitsmäßig).
 const CONJ_COMP = {
   ser:p => (p >= 3 ? 'puntuales' : 'puntual'), estar:'en casa', ir:'a clase', tener:'paciencia', hacer:'la compra', poder:'venir', querer:'ayudar',
@@ -234,23 +237,12 @@ const CONJ_COMP = {
   volver:'a casa', dormir:'ocho horas', pedir:'ayuda', conocer:'a mucha gente', traer:'el pan', empezar:'a las ocho', leer:'el periódico', jugar:'al fútbol',
   hablar:'por teléfono', llegar:'a tiempo', trabajar:'desde casa', comprar:'fruta', escuchar:'la radio', viajar:'en tren', cocinar:'para todos',
   bailar:(p, t) => (t === 'pres' || t === 'imp' ? 'en las fiestas' : 'en la fiesta'), estudiar:'mucho', llamar:'a los abuelos', tomar:'el autobús', cenar:'en casa',
-  ayudar:'en casa', comer:'verdura', beber:'agua', aprender:'algo nuevo', vender:'en el mercado', correr:'diez kilómetros', comprender:'todo', vivir:'cerca del centro',
-  escribir:'a la abuela', abrir:'la ventana', recibir:'a los clientes', subir:'las escaleras', decidir:'rápido'
+  ayudar:'en casa', comer:'verdura', beber:'agua', aprender:'algo nuevo', vender:'en el mercado', correr:'diez kilómetros', comprender:'las instrucciones', vivir:'cerca del centro',
+  escribir:'a la abuela', abrir:'la ventana', recibir:'a los clientes', subir:'las escaleras', decidir:'rápido',
+  tocar:'la guitarra', pagar:'la cuenta', buscar:'trabajo', repetir:'la pregunta', servir:'la cena'
 };
 const conjComp = (inf, p, t) => { const c = CONJ_COMP[inf]; return typeof c === 'function' ? c(p, t) : c; };
-function genConj(){
-  const useIrr = Math.random() < 0.7;
-  let inf, gloss;
-  if (useIrr) { inf = pick(Object.keys(IRR_ES)); gloss = IRR_ES[inf][0]; }
-  else { const r = pick(REG_ES); inf = r[0]; gloss = r[1]; }
-  // „Ayer vivieron cerca del centro“ ergibt keinen Sinn: vivir ohne Indefinido
-  const bag = []; TENSES_ES.filter(t => !(inf === 'vivir' && t.id === 'indef')).forEach(t => { for (let i = 0; i < t.w; i++) bag.push(t); });
-  const t = pick(bag);
-  const p = pick(PERS);
-  const form = conjugate(inf, t.id, p[1]);
-  const fr = `${t.frame(p[0])} ${conjComp(inf, p[1], t.id)}.`;
-  return { prompt:fr, hint:`${inf} (${gloss}), ${t.de}`, answers:[form, `${p[0]} ${form}`], label:'Setz die passende Verbform ein', note:`${inf}, ${t.de}, ${p[0]}: ${form}`, gap:true, full:fr.replace('___', form) };
-}
+// Die Aufgabe selbst entsteht in part_verb.js (genVerb)
 
 
 /* ---------- ser oder estar ---------- */
@@ -1127,7 +1119,8 @@ const GENS = {
   np:{ lang:'sv', trap:'species', short:'Adjektivendungen', label:'Adjektivendungen & bestimmte Form', make:() => (Math.random() < 0.4 ? genDetSv() : genNP()) },
   tempus:{ lang:'sv', trap:'tempus', short:'Zeitformen', label:'Präteritum oder Perfekt', make:genTempus },
   inte:{ lang:'sv', trap:'bisats', short:'Wortstellung', label:'Stellung von „inte“, „aldrig“ & Co.', make:genInte },
-  conj:{ lang:'es', trap:'konjugation', short:'Verbformen', label:'Verbformen', make:genConj },
+  conj:{ lang:'es', trap:'konjugation', short:'Verbformen', label:'Verbformen', vf:true, make:() => genVerb('es'), makeFor:k => verbFor('es', k) },
+  verb_sv:{ lang:'sv', trap:'verbform', short:'Verbformen', label:'Verbformen', vf:true, make:() => genVerb('sv'), makeFor:k => verbFor('sv', k) },
   serestar:{ lang:'es', trap:'serestar', short:'ser/estar', label:'ser oder estar', make:genSerEstar },
   perifrasis:{ lang:'es', trap:'perifrasis', short:'Periphrasen', label:'Verbalperiphrasen', make:genPerifrasis },
   porpara:{ lang:'es', trap:'porpara', short:'por/para', label:'por oder para', make:genPorPara },

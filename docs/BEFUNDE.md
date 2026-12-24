@@ -2,6 +2,17 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Verbformen (Wunsch vom 24.12., Backup vom 23.12.), erledigt in 26.12.12
+
+Auftrag: noch eine Übungsform so durcharbeiten wie das Hördiktat. Zahlen aus dem Backup, erzeugte Übungen mit mindestens zwölf Antworten:
+- **Höchste Fehlerquoten:** Präteritum oder Perfekt 8 von 20 falsch (40 %), Stellung von „inte“ 7 von 18 (39 %), spanische Verbformen 5 von 15 (33 %), Adjektivendungen 8 von 31 (26 %). Bei Präteritum oder Perfekt steckt beides in einer Antwort, die Wahl der Zeit und die Form (åt, skrivit); getrennt gemessen wurde die Form bisher nicht.
+- **Was die Übung bot:** ein zufälliges von 48 Verben in einer von vier Zeiten, ohne ‹vosotros›, danach eine Zeile „Verb, Zeitform, Person: Form“. Ob ein Fehler am Stamm, an der Endung oder an der Person lag, stand nirgends, und gezählt wurde nur die Übung als Ganzes. Für Schwedisch gab es nichts Vergleichbares.
+- **Zur Wahl standen** (Noten für den Gewinn durch eine Überarbeitung): Verbformen A (hohe Quote, dünnste Rückmeldung, Formentabellen für beide Sprachen schon da, alles lässt sich rechnen und vollständig lesen), Stellung von „inte“ B+ (hohe Quote, aber die Rückmeldung prüft die Stellung schon gezielt), Zeitstrahl B (gut gebaut, erst 6 Antworten), Lücken aus Lesetexten B (hängt an den Texten, nicht an der Form), Wortkästchen B− (wenige Fehler).
+- **Umfang jetzt:** Spanisch 53 Verben, 7 Zeitformen, 6 Personen: 2214 Formen in 25 Mustern, davon 609 unregelmäßig. Schwedisch 84 Verben, 176 Formen in 13 Mustern. Jede Form, jeder Satz und jede Erklärung steht in tests/fixtures/verbuebung.txt und ist gelesen (`node tools/verbuebung.js`).
+- **Auswahl mit deinem Stand** (20.000 Ziehungen, noch ohne Antworten je Muster): Spanisch 18 % regelmäßige Formen, am häufigsten Imperfecto de subjuntivo mit starkem Stamm (8 %) und Indefinido mit starkem Stamm (7 %); Schwedisch 11 % schwache Verben, am häufigsten die eigenen Reihen (16 %). Deine Einstellung ist „Fortgeschritten“, gemessen ist Spanisch „Mittel“: Es gilt die höhere Stufe, also alle sieben Zeitformen.
+- **Fund nebenbei (A):** Die Zeichenleiste schrieb bei Lücken nichts. Sie suchte das Feld über die Klasse `tw`, Lückenfelder heißen `gapin`; so steht es schon im ersten Stand des Repos (24.4.0). Betroffen waren alle Lücken, auch die aus der Satzbank. Behoben, mit Browser-Test.
+- **Versionswechsel geprüft:** In 26.12.11 begonnenes Tagwerk mit vier Verbformen-Aufgaben, die gestellte Aufgabe im alten Format (ohne Muster) läuft in 26.12.12 wie bisher, die folgenden kommen im neuen; Tagwerk zu Ende, Stand wieder eingespielt, `vf` bleibt. 26.12.11 liest den neuen Stand. Nur rückwärts mit offenem Tagwerk geht es nicht: Enthält es die neue schwedische Übung, kann 26.12.11 es nicht fortsetzen (Fehler beim Öffnen, der Stand bleibt unberührt, am nächsten Tag beginnt ein neues).
+
 ## Backup vom 23.12.: Behalten, Können und Satzlänge, erledigt in 26.12.9
 
 Deine Frage vom 23.12.: Was fällt auf, was sagt die Statistik, und sollten die Anzeigen anders sein? 39 Tage, 340 Sätze, 2 825 Aufgaben.

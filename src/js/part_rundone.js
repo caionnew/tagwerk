@@ -61,7 +61,8 @@ function roundTaskHtml(x, lang, i = 0){
   else sol = typed ? mergedHtml(x.ans, want, lang) : `<s class="w-extra">${esc(x.ans)}</s> <b class="w-fix">${esc(want)}</b>`;
   const tag = x.gu ? 'Weiß ich nicht' : missed || none ? 'Übersehen' : x.tap ? `Angetippt: „<span lang="${lang}">${esc(x.ans)}</span>“` : '';
   const why = x.why ? `<span class="rk-why">${ruleHtml(x.why, lang)}${endsSentence(x.why) || /…$/.test(x.why) ? '' : '.'}</span>` : diffRowsHtml(x.cmp || [], lang);
-  const again = x.again == null ? '' : `<span class="rk-2 ${x.again ? 'ok' : 'bad'}">${x.again ? 'Im zweiten Versuch richtig' : 'Auch im zweiten Versuch falsch'}</span>`;
+  // Verbformen: Die zweite Aufgabe kam mit einem anderen Verb desselben Musters
+  const again = x.again == null ? '' : `<span class="rk-2 ${x.again ? 'ok' : 'bad'}">${x.sib ? `Danach mit <span lang="${lang}">${esc(x.sib)}</span> ${x.again ? 'richtig' : 'auch falsch'}` : x.again ? 'Im zweiten Versuch richtig' : 'Auch im zweiten Versuch falsch'}</span>`;
   const tr = x.tp && trapMeta(lang, x.tp), rule = tr && tr.short ? `<span class="rk-r">Regel: <button type="button" class="link inl" data-a="topic" data-t="${x.tp}">${esc(keepHyph(tr.label))}</button></span>` : '';
   return li(`${q}<span class="rk-s" lang="${lang}">${sol}</span>${tag ? `<span class="rk-miss">${tag}</span>` : ''}${why}${again || rule ? `<span class="rk-x">${again}${rule}</span>` : ''}`, gap ? full : want);
 }
@@ -386,6 +387,7 @@ function viewRunDone(){
     ${monthHtml(r.month)}
     ${dictRoundHtml(r)}
     ${topicsHtml(r)}
+    ${verbRoundHtml(r)}
     ${nextTopicHtml(r)}
     ${missedHtml}
     ${bonusHtml(r)}

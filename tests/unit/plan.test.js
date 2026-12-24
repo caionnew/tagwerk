@@ -224,28 +224,9 @@ test('Satzbank: Steht deine nächstliegende Fassung da, wird sie vorgelesen; son
   assert.equal(lastSaid(), item.target);
 });
 
-/* ---------- Verbformen als ganze Sätze ---------- */
-test('Verbformen: jede Verbform steht in einem ganzen Satz mit Ergänzung, groß geschrieben, mit Punkt, jedes Wort nachschlagbar', () => {
-  const sents = run(`(() => { const out = []; Object.keys(IRR_ES).concat(REG_ES.map(r => r[0])).forEach(inf => TENSES_ES.forEach(t => PERS.forEach(p => {
-    const c = conjComp(inf, p[1], t.id); out.push({ inf, t:t.id, c:c || '', s:(t.frame(p[0]) + ' ' + c + '.').replace('___', conjugate(inf, t.id, p[1])) }); }))); return out; })()`);
-  assert.equal(sents.length, (Object.keys(app.get('IRR_ES')).length + app.get('REG_ES').length) * 4 * 8);
-  for (const x of sents) {
-    assert.ok(x.c, `${x.inf}: keine Ergänzung`);
-    assert.match(x.s, /^[A-Z][^_]+ \S+\.$/, x.s);
-  }
-  const lookupWord = app.get('lookupWord'), tokens = app.get('tokens');
-  const miss = new Set(); sents.forEach(x => tokens(x.s).forEach(w => { if (/[a-zá-ú]/i.test(w) && !lookupWord('es', w)) miss.add(w); }));
-  assert.deepEqual([...miss], []);
-  assert.equal(sents.find(x => x.inf === 'ser' && x.t === 'indef' && x.s.startsWith('Ayer ellas')).s, 'Ayer ellas fueron puntuales.');
-  assert.equal(sents.find(x => x.inf === 'estar' && x.t === 'indef' && x.s.startsWith('Ayer ellas')).s, 'Ayer ellas estuvieron en casa.');
-  assert.equal(sents.find(x => x.inf === 'pedir' && x.t === 'subj' && x.s.includes(' él ')).s, 'Es importante que él pida ayuda.');
-});
-test('Verbformen: Der Generator baut ganze Sätze, vivir nie mit „ayer“; ser oder estar am Satzanfang groß', () => {
+/* ---------- ser oder estar: ganze Sätze (Verbformen: tests/unit/verben.test.js) ---------- */
+test('ser oder estar: am Satzanfang groß, ganze Sätze', () => {
   for (let k = 0; k < 400; k++) {
-    const d = run('GENS.conj.make()');
-    assert.match(d.full, /^[A-Z].+\.$/, d.full);
-    assert.equal(d.full, d.prompt.replace('___', d.answers[0]));
-    assert.ok(!/^Ayer \S+ viv/.test(d.full), d.full);
     const s = run('GENS.serestar.make()');
     assert.match(s.full, /^[A-ZÁÉÍÓÚ¿¡]/, s.full);
   }

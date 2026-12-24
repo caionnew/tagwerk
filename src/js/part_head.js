@@ -24,6 +24,12 @@ const TRAPS = {
       table:[['igår, förra året', 'Zeitpunkt genannt: Präteritum', 'Vi träffades förra året.'], ['aldrig, någon gång', 'Erfahrung, Ergebnis: Perfekt', 'Jag har aldrig varit i Kiruna.'], ['i två år', 'reicht bis jetzt: Perfekt, im Deutschen oft Präsens', 'Jag har bott här i två år.']],
       rule:[['Mit Zeitpunkt Präteritum, auch wo man im Deutschen „habe gegessen“ sagt.', 'Igår åt jag pizza.'],
         ['Perfekt bildet man mit ‹har› und dem Supinum.', 'har ätit, har varit, har skrivit']] },
+    { id:'verbform', label:'Verbformen', kind:'gen', gen:'verb_sv', short:'Schwache Verben folgen ihrer Gruppe, starke wechseln den Vokal in wenigen Reihen.',
+      table:[['-ar', 'Gruppe 1: Präteritum ‹-ade›, Supinum ‹-at›', 'pratar · pratade · pratat'], ['-er', 'Gruppe 2: ‹-de› und ‹-t›; nach ‹k›, ‹p›, ‹s›, ‹t› steht ‹-te›', 'ringer · ringde · ringt, köper · köpte · köpt'],
+        ['-r', 'Gruppe 3, einsilbig auf Vokal: ‹-dde› und ‹-tt›', 'bor · bodde · bott'], ['stark', 'Vokalwechsel, Präteritum ohne Endung, Supinum auf ‹-it›', 'dricker · drack · druckit']],
+      rule:[['Die häufigsten Reihen starker Verben.', 'i – a – u: dricka, drack, druckit · i – e – i: skriva, skrev, skrivit · y – ö – u: flyga, flög, flugit'],
+        ['Nach ‹har› steht das Supinum. Das Partizip richtet sich wie ein Adjektiv nach dem Nomen.', 'Hon har skrivit brevet. · Brevet är skrivet.'],
+        ['Endet der Stamm auf ‹r›, hat das Präsens kein ‹-er›.', 'kör, hör, bär, gör']] },
     { id:'prep', label:'Verben mit Präposition', kind:'gen', gen:'prep_sv', short:'Viele Verben und Adjektive haben eine feste Präposition, oft eine andere als im Deutschen.',
       table:[['tänka på', 'denken an', 'Jag tänker på dig.'], ['vänta på', 'warten auf', 'Vi väntar på bussen.'], ['rädd för', 'Angst vor', 'Hon är rädd för hundar.'], ['intresserad av', 'interessiert an', 'Han är intresserad av musik.'], ['stolt över', 'stolz auf', 'Jag är stolt över dig.'], ['vänja sig vid', 'sich gewöhnen an', 'Jag har vant mig vid kylan.']],
       rule:[['In Fragen und Relativsätzen bleibt die Präposition hinten, beim Verb.', 'Vad tänker du på? · bussen som vi väntar på']] },
@@ -110,10 +116,13 @@ const TRAPS = {
         ['‹cuando›, ‹en cuanto›, ‹hasta que› mit Bezug auf die Zukunft: Subjuntivo.', 'En cuanto llegue, te llamo.'],
         ['‹aunque› mit Indikativ für eine Tatsache, mit Subjuntivo für eine Annahme.', 'aunque llueve · aunque llueva', 'obwohl es regnet · selbst wenn es regnet'],
         ['Nach Verneinung heißt „sondern“ ‹sino›, vor einem Verb ‹sino que›.', 'No es rojo, sino azul.']] },
-    { id:'konjugation', label:'Verbformen', kind:'gen', gen:'conj', short:'Konjugieren in vier Zeitformen. Signalwörter im Satz zeigen, welche passt.',
-      table:[['normalmente', 'Präsens: was gewöhnlich gilt', 'Normalmente comemos en casa.'], ['ayer', 'Indefinido: einmal, abgeschlossen', 'Ayer comimos en casa.'], ['antes … siempre', 'Imperfecto: früher, gewohnheitsmäßig', 'Antes siempre comíamos en casa.'], ['es importante que', 'Subjuntivo', 'Es importante que comamos bien.']],
-      rule:[['Unregelmäßige Formen lohnen sich auswendig.', 'tuve, hice, fui, puse, dije · sea, vaya, haga, tenga'],
-        ['Im Subjuntivo tauschen die Endungen: Verben auf ‹-ar› nehmen ‹-e›, Verben auf ‹-er› und ‹-ir› nehmen ‹-a›.', 'hable, coma, viva']] },
+    { id:'konjugation', label:'Verbformen', kind:'gen', gen:'conj', short:'Wenige Muster tragen fast alle Formen: der Stammwechsel, die ‹yo›-Form, die starken Stämme.',
+      table:[['normalmente', 'Präsens: was gewöhnlich gilt', 'Normalmente comemos en casa.'], ['ayer', 'Indefinido: einmal, abgeschlossen', 'Ayer comimos en casa.'], ['antes … siempre', 'Imperfecto: früher, gewohnheitsmäßig', 'Antes siempre comíamos en casa.'], ['es importante que', 'Subjuntivo', 'Es importante que comamos bien.'],
+        ['mañana', 'Futur: Grundform und Endung', 'Mañana comeremos en casa.'], ['en ese caso', 'Konditional: was dann wäre', 'En ese caso, comeríamos en casa.'], ['ojalá', 'Imperfecto de subjuntivo: ein Wunsch, der kaum wahr wird', 'Ojalá comiéramos en casa.']],
+      rule:[['Präsens: Im betonten Stamm wird ‹e› zu ‹ie› oder ‹i›, ‹o› zu ‹ue›. ‹nosotros› und ‹vosotros› bleiben.', 'pienso, piensas, piensa, pensamos, pensáis, piensan'],
+        ['Indefinido mit starkem Stamm: eigene Endungen ohne Akzent.', 'tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron'],
+        ['Subjuntivo: von der ‹yo›-Form des Präsens, mit getauschtem Vokal. Das Imperfecto de subjuntivo kommt aus der Form für ‹ellos› im Indefinido.', 'tengo → tenga · tuvieron → tuviera, tuviese'],
+        ['Futur und Konditional: zwölf Verben mit eigenem Stamm.', 'tendré, pondré, vendré, saldré, valdré, podré, sabré, cabré, querré, habré, haré, diré']] },
     { id:'serestar', label:'ser oder estar', kind:'form', gen:'serestar', short:'‹ser› für Identität und Eigenschaften, ‹estar› für Zustand und Ort.',
       rule:[['Auch ‹ser›: Uhrzeit, Datum und wo ein Ereignis stattfindet.', 'Son las tres. · La fiesta es en casa de Ana.'],
         ['Auch ‹estar›: ein Ergebnis und ‹estar› mit Gerundium.', 'La puerta está cerrada. · Está lloviendo.'],
@@ -1293,7 +1302,9 @@ function startRun(kind, opts){
     queue = spreadTopics(queue);
   } else if (kind === 'trap') {
     const tr = trapMeta(lang, opts.trap);
-    if (tr.kind === 'gen') { if (genOk(tr.gen)) for (let i = 0; i < 10; i++) queue.push({ type:'gen', gen:tr.gen }); else empty = GENS[tr.gen].unavail; }
+    // Verbformen mit opts.k: nur dieses Muster, höchstens so viele Aufgaben, wie es Formen hat
+    const nK = opts.k ? Math.min(10, vfCells(lang).filter(c => c.k === opts.k).length) : 10;
+    if (tr.kind === 'gen') { if (genOk(tr.gen)) for (let i = 0; i < nK; i++) queue.push(Object.assign({ type:'gen', gen:tr.gen }, opts.k ? { focus:opts.k } : {})); else empty = GENS[tr.gen].unavail; }
     else {
       const items = BANK[lang].filter(i => i.trap === tr.id && !(stOf(i.id) && stOf(i.id).rest));
       const t = today();
@@ -1330,7 +1341,7 @@ function startRun(kind, opts){
   if (S.run && !S.run.finished && S.run.kind === 'daily' && kind !== 'daily') S.dailyRun = S.run;
   if (kind === 'daily') S.dailyRun = null;
   S.notice = null;
-  S.run = { kind, lang, queue, idx:0, ok:0, bad:0, endless:kind === 'gen', gen:opts && opts.gen, trap:opts && opts.trap, text:opts && opts.text, wiki:opts && opts.body ? { body:opts.body, title:opts.title } : null, cur:null, wayBefore:wayKeys(), est0:estSnap(lang), clear0:clearSnap(lang), res:[], secs:0, combo:0, best:0 };
+  S.run = { kind, lang, queue, idx:0, ok:0, bad:0, endless:kind === 'gen', gen:opts && opts.gen, trap:opts && opts.trap, vfk:(opts && opts.k) || undefined, text:opts && opts.text, wiki:opts && opts.body ? { body:opts.body, title:opts.title } : null, cur:null, wayBefore:wayKeys(), est0:estSnap(lang), clear0:clearSnap(lang), res:[], secs:0, combo:0, best:0 };
   S.view = 'run'; prepCur(); persistRun(); render(); window.scrollTo(0, 0);
 }
 // Zufallsauswahl ohne Wiederholung der letzten Runden: zuletzt Gewähltes kommt nach hinten, solange es genug anderes gibt

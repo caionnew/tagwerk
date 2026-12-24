@@ -702,6 +702,8 @@ function check(){
     const box = $('#answer'); c.input = box ? box.value : c.input;
     let j = judgeX(c.input, answersFor(ex), r.lang, judgeOpts(ex));
     if (!j) return;
+    // Verbformen: Ohne Akzent eine andere Form desselben Verbs (hablo statt habló) ist die falsche Form, kein fehlender Akzent
+    if (j.res === 'near' && ex.type === 'gen' && ex.data.vf && verbOther(ex.data.vf, c.input)) j = { res:'bad' };
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:exNorm(ex) } }; }
     // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
@@ -1068,6 +1070,8 @@ function resDetail(x, ex, c, ra, lang){
   if (q) x.q = String(q).slice(0, 240);
   // Zeitstrahl (seit 24.167.0): das Bild als Frage, am Rundenende klein gezeichnet
   if (d && d.tl) { x.tl = d.tl; x.alt = d.alt; }
+  // Verbformen: Kennung der Form, damit die zweite Aufgabe zum Muster hierher findet (verbLink)
+  if (d && d.vf) x.vk = d.rep;
   if (c.gaveUp) x.gu = 1; else if (c.input) x.ans = String(c.input).slice(0, 240);
   // Diktat: je Wort gehört oder nicht (tr) und die Stellen, für das Hörbild am Rundenende
   if (x.ty === 'dict') { if (c.al) Object.assign(x, { tr:dictTr(c) }, x.good && !x.near ? {} : { sp:c.al.sp, nr:c.al.near }); return x; }
@@ -1148,7 +1152,8 @@ function next(){
       const ra = recordAnswer(r.lang, ex, c, good);
       const item = ex.id ? itemById(ex.id) : null;
       (r.res = r.res || []).push(resDetail({ good, near:c.result === 'near', fresh:!!f.fresh, id:ex.id || null, gen:ex.type === 'gen' ? ex.gen : undefined, trap:ex.type === 'gen' && ex.data ? c.partTrap || ex.data.trap : undefined, target:item ? taskTarget(ex) : (ex.data && (ex.data.full || ex.data.answers[0])) || '' }, ex, c, ra, r.lang));
-    } else if (ex.id) {
+    } else if (ex.vk) verbLink(r, ex, good);
+    else if (ex.id) {
       // Zweiter Versuch eines falschen Satzes: am Rundenende „beim zweiten Mal richtig“
       const first = (r.res || []).slice().reverse().find(x => x.id === ex.id && !x.good && x.again == null);
       if (first) first.again = good ? 1 : 0;
@@ -1189,6 +1194,11 @@ function next(){
     }
     if (ex.type === 'dict' && counts && !good) r.queue.push(dictAgain(ex, c));
     if (ex.type === 'gen' && good && ex.data.looked) lookedDone(ex.data.looked);
+    // Verbformen: je Muster mitschreiben, und nach einem Fehler das Muster noch einmal. In der Endlosrunde mit zwei Aufgaben Abstand.
+    if (ex.type === 'gen' && counts && ex.data.vf) {
+      verbNote(ex.data.vf, good);
+      if (!good) { if (r.endless) r.queue.push({ type:'gen', gen:r.gen }, { type:'gen', gen:r.gen }); r.queue.push(verbAgain(ex)); }
+    }
     if (ex.type === 'gen'  && counts) {
       const g = DB.gen[ex.gen] || (DB.gen[ex.gen] = { ok:0, bad:0 });
       if (good) g.ok++; else g.bad++;

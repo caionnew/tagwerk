@@ -190,7 +190,7 @@ const SV_STRONG = {
   hämnas:'hämnas hämnades hämnats -', kännas:'känns kändes känts -', skämmas:'skäms skämdes skämts -', födas:'föds föddes fötts -', ses:'ses sågs setts -', umgås:'umgås umgicks umgåtts -'
 };
 const SV_G2 = new Set('mysa gnälla hälla råda vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra avböja uttrycka'.split(' '));
-const SV_INTRANS = new Set(('vakna mysa kura vabba regna ösregna spöregna ramla trilla pendla emigrera invandra härstamma hamna skratta funka köa tälta forsa rusa protestera ' +
+const SV_INTRANS = new Set(('må vakna mysa kura vabba regna ösregna spöregna ramla trilla pendla emigrera invandra härstamma hamna skratta funka köa tälta forsa rusa protestera ' +
   'improvisera samarbeta förvärvsarbeta jobba vandra dröja gälla lysa betyda bo ske bry snöa rasa stranda').split(' '));
 const SV_G3 = new Set('bo tro misstro nå ske fly må gro sy klä spå bry bete'.split(' '));
 const SV_NO_COMPOUND = new Set('vara ha kunna vilja böra veta heta be le dö fara'.split(' '));

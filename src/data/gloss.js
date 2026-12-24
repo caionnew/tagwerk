@@ -4925,6 +4925,14 @@ lagom||genau richtig, nicht zu viel und nicht zu wenig
 mysa||es sich gemütlich machen
 kura||kauern; kura skymning = in der Dämmerung sitzen, ohne Licht zu machen
 skymning||Abenddämmerung (en-Wort)
+sitta||sitzen
+skrika||schreien
+njuta||genießen; njuta av = etwas genießen
+ljuga||lügen
+träna||trainieren
+må||sich fühlen; må bra = sich gut fühlen
+sy||nähen
+klä||kleiden; klä på = anziehen; klä av = ausziehen
 `,
 es: `tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig
@@ -5973,6 +5981,7 @@ luego|luego|dann, später
 oscuridad|oscuridad|Dunkelheit
 practicando|practicar|übend (Gerundium)
 piano|piano|Klavier
+guitarra||Gitarre
 nieve|nieve|Schnee
 apenas|apenas|kaum
 llovido|llover|geregnet (Partizip)
@@ -6010,6 +6019,7 @@ cosa|cosa|Sache, Ding
 mitad|mitad|Hälfte
 intérprete|intérprete|Dolmetscher, Dolmetscherin
 naciones|nación|Nationen
+instrucciones|instrucción|Anweisungen
 unidas|unido|vereint (weiblich, Plural); Naciones Unidas = Vereinte Nationen
 factura|factura|Rechnung
 pasa|pasar|passiert; geht vorbei, fährt durch; pasa la noche = verbringt die Nacht; ¿qué pasa? = was ist los?

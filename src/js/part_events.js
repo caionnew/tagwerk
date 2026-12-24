@@ -173,7 +173,9 @@ const ACTIONS = {
   'forms'(b, e, r, a){ const g = genIds(S.lang); if (g.length === 1) startRun('gen', { gen:g[0] }); else goView('pickGen'); },
   'gengo'(b, e, r, a){ startRun('gen', { gen:b.dataset.g }); },
   'dict'(b, e, r, a){ startRun('dict'); },
-  'again'(b, e, r, a){ if (r) { S.lang = r.lang; startRun(r.kind, { trap:r.trap, gen:r.gen, text:r.text, body:r.wiki && r.wiki.body, title:r.wiki && r.wiki.title }); } },
+  'again'(b, e, r, a){ if (r) { S.lang = r.lang; startRun(r.kind, { trap:r.trap, gen:r.gen, k:r.vfk, text:r.text, body:r.wiki && r.wiki.body, title:r.wiki && r.wiki.title }); } },
+  // Verbformen: ein Muster üben (Rundenende, Themenblatt)
+  'vfgo'(b, e, r, a){ const g = GENS[b.dataset.g]; if (!g) return; S.lang = g.lang; startRun('trap', { trap:g.trap, k:b.dataset.k }); },
   'check'(b, e, r, a){ check(); },
   'giveup'(b, e, r, a){ giveUp(); setTimeout(() => { DB.used = DB.used || {}; DB.used.gaveup = true; save(); }, 0); },
   'accept'(b, e, r, a){ selfAccept(); },
@@ -212,7 +214,8 @@ const ACTIONS = {
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
   'char'(b, e, r, a){
-    const box = document.querySelector('#app .tw:not([readonly])'); if (!box) return;
+    // Auch das Feld einer Lücke (.gapin): Bis 26.12.11 suchte die Leiste nur .tw, bei Lücken schrieb sie nichts
+    const box = document.querySelector('#app .tw:not([readonly]), #app .gapin:not([readonly])'); if (!box) return;
     // Ohne Fokus im Feld (oder Schreibmarke nie gesetzt) ans Ende schreiben, nicht an Position 0
     const focused = document.activeElement === box || box.dataset.touched === '1';
     const s0 = !focused || box.selectionStart == null ? box.value.length : box.selectionStart;
@@ -536,6 +539,7 @@ const ACTIONS = {
       Object.keys(DB.st).forEach(id => { if (id.startsWith(lang + ':')) delete DB.st[id]; });
       DB.own[lang] = []; DB.tat[lang] = [];
       Object.keys(DB.gen).forEach(g => { if (GENS[g] && GENS[g].lang === lang) delete DB.gen[g]; });
+      if (DB.vf) delete DB.vf[lang];
       Object.values(DB.log).forEach(d => { delete d[lang]; });
       if (DB.snap) Object.values(DB.snap).forEach(d => { delete d[lang]; });
       if (DB.genus) delete DB.genus[lang];
@@ -580,7 +584,7 @@ document.addEventListener('click', e => {
 // zusammen, und das Getippte kam hinter den Satzanfang („Jag tror att zzz qqq“, CI zu 24.128.0).
 document.addEventListener('focusin', e => {
   const el = e.target;
-  if (el.classList && el.classList.contains('tw')) el.dataset.touched = '1';
+  if (el.classList && (el.classList.contains('tw') || el.classList.contains('gapin'))) el.dataset.touched = '1';
   if (el.id !== 'answer' || el.readOnly || !S.run || !S.run.cur) return;
   const ex = S.run.queue && S.run.queue[S.run.idx], start = ex && ex.data && ex.data.start;
   if (!start) return;

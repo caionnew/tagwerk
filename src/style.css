@@ -1739,3 +1739,28 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 }
 @keyframes hbIn{ from{ clip-path:inset(0 100% 0 0); opacity:.4; } to{ clip-path:inset(0 0 0 0); opacity:1; } }
 @keyframes dpCur{ 50%{ transform:scaleY(1.25); } }
+/* Verbformen (part_verb.js): Zeile mit Grundform und Zeitform über dem Satz, Formenreihe nach einem Fehler, Muster mit ihren letzten Antworten */
+.vline{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0 0 16px; }
+.vline b{ font-family:var(--serif); font-size:var(--fs-11); font-weight:var(--fw-semibold); line-height:1.38; cursor:pointer; }
+.vl-de{ font-size:var(--fs-6); color:var(--muted); }
+.vl-t{ font-size:var(--fs-5); color:var(--accent-ink); background:var(--accent-soft); border-radius:var(--r-xs); padding:1px 8px; }
+.vtab{ display:grid; gap:0 10px; margin:14px 0 0; padding:10px 0 2px; border-top:1px solid var(--line); }
+/* Zwei gleich breite Spalten; braucht eine lange Form mehr (comprendiéramos auf schmalem Bildschirm), gibt die andere Spalte nach */
+.vtab.v6{ grid-template-columns:repeat(2, minmax(min-content, 1fr)); grid-template-rows:repeat(3, auto); grid-auto-flow:column; }
+.vtab.v4{ grid-template-columns:repeat(2, minmax(min-content, 1fr)); }
+.vtab > div{ padding:0 0 8px; min-width:0; }
+.vtab dt{ font-size:var(--fs-3); color:var(--muted); line-height:1.3; }
+.vtab dd{ margin:0; font-family:var(--serif); font-size:var(--fs-6); line-height:1.45; color:var(--muted); }
+.vtab dd span{ cursor:pointer; }
+.vtab .on dd{ color:var(--ink); font-weight:var(--fw-bold); }
+.vfmap{ display:grid; }
+.vf-h{ margin:0 0 4px; font-size:var(--fs-3); color:var(--muted); }
+.vf-g{ margin:12px 0 2px; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
+.vfr{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:44px; padding:6px 0; background:none; border:0; border-top:1px solid var(--line); color:var(--ink); text-align:left; font-size:var(--fs-5); line-height:1.3; }
+.vf-h + .vfr, .vf-g + .vfr{ border-top:0; }
+.vfr::after{ content:''; flex:none; width:7px; height:7px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
+.vfr-l{ flex:1; min-width:0; }
+.vfr-t{ flex:none; display:flex; gap:2px; }
+.vfr-t i{ width:5px; height:14px; border-radius:var(--r-mark); background:var(--line); }
+.vfr-t i.ok{ background:var(--ok-dim); }
+.vfr-t i.bad{ background:var(--bad); }

@@ -2,6 +2,22 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.12
+**Verbformen, neu gebaut, und jetzt auch auf Schwedisch.** Dein Wunsch vom 24.12.: noch eine Übungsform mit derselben Sorgfalt wie das Hördiktat. Gewählt nach deinen Zahlen: Bei den spanischen Verbformen war jede dritte Antwort falsch, und die Rückmeldung bestand aus einer Zeile („tener, Indefinido, ellos: tuvieron“). Schwedisch hatte keine solche Übung, obwohl dort „Präteritum oder Perfekt“ mit 40 % die höchste Fehlerquote hat.
+- **Muster statt einzelner Formen:** Jede Form gehört zu einem Muster, etwa Indefinido mit starkem Stamm, Subjuntivo von der ‹yo›-Form oder die Reihe ‹i – a – u›. Spanisch hat 25 Muster, Schwedisch 13.
+- **Nach einem Fehler steht da, was deine Form ist:** die Form für ‹él›, das Präsens, regelmäßig gebildet (‹tenió›), Stammwechsel an der falschen Stelle (‹piensamos›), schwach gebildet (‹drickade›), wie eine andere Gruppe. Nur, was sicher ist.
+- **Darunter die Formenreihe,** die gefragte Form kräftig: spanisch die sechs Personen, schwedisch Grundform, Präsens, Präteritum, Supinum. Jede Form lässt sich antippen.
+- **Ein Satz, woher die Form kommt:** ‹tengo› → ‹tenga›, ‹tuvieron› → ‹tuviera›, „Nach ‹p› steht ‹-te› statt ‹-de›“, dazu Verben, die es genauso machen.
+- **Das Muster kommt noch einmal,** am Ende der Runde: mit einem anderen Verb, wo eine Regel dahintersteht (erst das zeigt, ob die Regel sitzt und nicht nur die eben gelesene Form); mit einer anderen Person, wo der Stamm zu lernen ist (‹tuv-›, ‹tendr-›); sonst dieselbe Form. Am Rundenende steht, wie es ausging.
+- **Was öfter falsch war, kommt öfter.** Je Muster zählen die letzten zwölf Antworten. Regelmäßiges kommt selten, etwa jede sechste Aufgabe.
+- **Spanisch:** sieben Zeitformen statt vier (neu: Futur, Konditional, Imperfecto de subjuntivo, dort gelten ‹-ra› und ‹-se›), jetzt auch ‹vosotros› und ‹ustedes›, 53 Verben statt 48.
+- **Schwedisch, neu:** 84 Verben, gefragt sind Präteritum und Supinum, bei ‹kör›, ‹bär›, ‹kan› auch das Präsens. Dazu das Thema „Verbformen“ mit Regelblatt.
+- **‹hablo› ist nicht ‹habló›:** Fehlt nur ein Akzent (‹comio›), bleibt es fast richtig. Ergibt die Antwort ohne Akzent eine andere Form desselben Verbs, ist sie falsch, und es steht da, welche.
+- **Ein Muster gezielt üben:** Im Themenblatt unter „Deine Zahlen“ steht jedes Muster mit seinen letzten Antworten; Antippen übt genau dieses. Nach einer Runde Verbformen zeigt „Wo es hakt“ die Muster mit den meisten Fehlern.
+- **Behoben, Zeichenleiste bei Lücken:** á, é, ñ, å, ä, ö schrieben bei Lücken nichts ins Feld, nur beim Übersetzen. Das galt für alle Lücken, seit es die Leiste gibt, und fiel erst hier auf.
+- Bei „Fortgeschritten“ heißt die Zeitform wie in der Sprache (indefinido, preteritum), die deutsche Bedeutung des Verbs kommt beim Antippen.
+- „comprender todo“ heißt jetzt „comprender las instrucciones“: Ohne ‹lo› klingt ‹todo› als Objekt unvollständig.
+
 ## 26.12.11
 **Richtig und falsch in Ruhe, und ein Diktatsatz im Tagwerk.** Dein Wunsch vom 24.12.
 - **Eine Farbe statt fünf:** Farbe sagt nur noch, wie es ausging, und steht am Urteil und seiner Karte. Im Satz zeigt die Form, was anders ist: dein Wort grau gestrichen, das richtige kräftig. Vorher standen für dieselbe Stelle rote Karte, roter Strich und grünes Wort nebeneinander, dazu die Sprachfarbe, im Spanischen fast dieselbe wie „fast richtig“.

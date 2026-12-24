@@ -266,7 +266,7 @@ function wcSets(lang){
 // Themen, deren Lücken Verbformen sind: Ein Wort, das das Wörterbuch nicht kennt (imprimían, träffades), ist dort ein Verb
 // Konnektoren und Modalpartikeln: Die ganze Lücke ist ein kleines Wort, auch wo sie wie eine Präposition aussieht (för att, i stället)
 const WC_FUNC_TOPICS = new Set(['verbind', 'modal']);
-const WC_VERB_TOPICS = new Set('tempus framtid passiv partikel konjugation serestar pasado perfecto subjuntivo perifrasis condicional conjetura cambio reflexivo gustar'.split(' '));
+const WC_VERB_TOPICS = new Set('tempus verbform framtid passiv partikel konjugation serestar pasado perfecto subjuntivo perifrasis condicional conjetura cambio reflexivo gustar'.split(' '));
 // Präposition vor Artikel/Pronomen vor Hilfsverb vor kleinem Wort vor Verb laut Wörterbuch (Hilfsverben stehen auch unter den
 // kleinen Wörtern, sind aber Verben); übrige Wörter in Verb-Themen Verben, sonst Nomen und Adjektive
 function wordClassOf(lang, w, verbTopic){
@@ -296,8 +296,8 @@ function wordClassAdd(lang, ex, c, topicOk, k, trap, add){
   const inp = wcTokens(c.input).map(deacc), has = t => inp.includes(deacc(t));
   const alt = alts.slice().sort((a, b) => b.filter(has).length / b.length - a.filter(has).length / a.length)[0];
   const vt = WC_VERB_TOPICS.has(trap), cls = alt.map(t => (WC_FUNC_TOPICS.has(trap) ? 'func' : wordClassOf(lang, t, vt)))
-    // „Verbformen“ fragt nur Verben: como (comer) ist dort kein Bindewort (seit 26.12.10)
-    .map(x => (trap === 'konjugation' && x === 'func' ? 'verb' : x));
+    // „Verbformen“ fragt nur Verben: como (comer) ist dort kein Bindewort (seit 26.12.10), schwedisch var und för auch nicht
+    .map(x => (['konjugation', 'verbform'].includes(trap) && x !== 'verb' && x ? 'verb' : x));
   const present = [...new Set(cls.filter(Boolean))];
   if (topicOk) { present.forEach(x => both(x, true)); return; }
   const wrong = new Set(c.gaveUp || !inp.length ? present : cls.filter((x, i) => x && !has(alt[i])));

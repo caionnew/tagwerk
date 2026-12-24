@@ -285,7 +285,9 @@ function fixInfo(lang, ex, c){
   const topic = [found, byName, own].find(t => t && trapMeta(lang, t)) || '';
   // Nennt die Erklärung die Stelle schon („nos“ fehlt: quedarse = bleiben), steht sie nicht noch einmal im Vergleich
   const says = t => { const n = named.toLowerCase(), x = `„${String(t).toLowerCase()}`; return n.includes(`${x}“`) || n.includes(`${x} `); };
-  const rows = diffRows(lang, spots).filter(g => !named || !(g.some(([, t]) => says(t)) || (lang === 'sv' && spots.length === 1)));
+  const rows0 = diffRows(lang, spots).filter(g => !named || !(g.some(([, t]) => says(t)) || (lang === 'sv' && spots.length === 1)));
+  // Verbformen: eine Form, die es nicht gibt, kennt das Wörterbuch nicht; dann sagt verbRows, was an ihr anders ist
+  const rows = !rows0.length && d && d.vf && bad && !c.gaveUp ? verbRows(d.vf, c.input) : rows0;
   // Zielsprachige Wörter darin ausgezeichnet (‹…›), für Rückmeldung und Rundenende gleich
   const words0 = d ? [d.full, ...(d.answers || []), ...(d.words || [])].join(' ') : itemText(item);
   return { spots, rows, why:noteMark(lang, why, `${words0} ${named ? c.input : ''}`), topic, own:topic === own, hit:!!found || !!byName || !outside };

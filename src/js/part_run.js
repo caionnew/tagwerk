@@ -3,7 +3,8 @@
 function runBar(r){
   const ex = r.queue[r.idx];
   let topic = '';
-  if (ex.type === 'gen') topic = GENS[ex.gen].label;
+  // Verbformen mit nur einem Muster: sein Name
+  if (ex.type === 'gen') topic = r.vfk && ex.data && ex.data.vf ? vfLabel(r.lang, r.vfk, true) : GENS[ex.gen].label;
   else if (ex.type === 'dict') topic = 'Hördiktat';
   else topic = trapMeta(r.lang, itemById(ex.id).trap).label;
   const c = r.cur, T = UI_TL[r.lang];
@@ -15,7 +16,9 @@ function runBar(r){
     : `<button type="button" class="x xt" data-a="${r.endless ? 'endrun' : 'quit'}" aria-label="Runde jetzt beenden, Antworten bleiben gespeichert">${ui('Beenden', r.lang, c)}</button>`;
   const chosen = r.kind === 'trap' || r.kind === 'gen';
   // Der Name des Themas bleibt deutsch (wie in Statistik und Erklärung)
-  const line = chosen ? esc(topic) + (ex.requeue ? ', ' + ui('zweiter Versuch', r.lang, c) : '') : (ex.requeue ? ui('Zweiter Versuch', r.lang, c) : '');
+  // Verbformen nach einem Fehler mit einem anderen Verb: kein zweiter Versuch, sondern dasselbe Muster
+  const re = ex.sib ? 'Gleiches Muster' : 'Zweiter Versuch';
+  const line = chosen ? esc(topic) + (ex.requeue ? ', ' + ui(re[0].toLowerCase() + re.slice(1), r.lang, c) : '') : (ex.requeue ? ui(re, r.lang, c) : '');
   return `<div class="runbar">${x}${prog}</div>${line ? `<p class="topic">${line}</p>` : '<div class="topic-sp"></div>'}`;
 }
 // Stand je Aufgabe der Runde: ok, near, bad (beantwortet), done (Ergebnis unbekannt), cur (offen), '' (kommt noch). Farben wie in der Auswertung am Ende.
@@ -133,7 +136,8 @@ function viewRun(){
     body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Umgebauter Satz">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
-  } else if (ex.type === 'gen') {
+  } else if (ex.type === 'gen' && ex.data.vf) body = verbBody(ex, c, lang, done);
+  else if (ex.type === 'gen') {
     const d = ex.data;
     if (d.gap) {
       const pos = d.prompt.indexOf('___');
@@ -331,6 +335,8 @@ function feedbackHtml(r, ex, c){
     // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken
     if (ex.type === 'gen' && c.parts && c.parts.ok.length + c.parts.miss.length > 1) out += `<p class="pchk">${c.parts.ok.map(t => `<span class="pc-ok">${esc(keepHyph(t))}</span>`).join('')}${c.parts.miss.map(t => `<span class="pc-miss">${esc(keepHyph(t))}</span>`).join('')}</p>`;
     out += diffRowsHtml(F.rows, lang);
+    // Verbformen: die Formenreihe, die gefragte Form kräftig
+    if (ex.type === 'gen' && ex.data.vf) out += verbTable(ex.data.vf);
     // Eine Erklärung, wenn sie die Stelle trifft: die Diagnose der App nur, wo der Satz keine eigene hat (gesammelte Sätze)
     const why = ex.type === 'gen' && c.parts ? noteMark(lang, ex.data.note, [ex.data.full, ...ex.data.answers].join(' ')) : (item && !item.note && !c.gaveUp ? diag(lang, c.input, solution) : '') || F.why;
     if (why) out += `<p class="expl">${ruleHtml(why, lang)}</p>`;

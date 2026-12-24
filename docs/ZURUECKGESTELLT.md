@@ -132,7 +132,12 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Vorlesen schneller als normal (C+).** Für Fortgeschrittene denkbar (1,1-fach), aber die Computerstimme klingt dann gepresst; echte Aufnahmen wären der bessere Weg.
 - **Code in kleinere Dateien teilen (C).** Kein Nutzen für dich; erst, wenn eine Datei beim Ändern stört.
 - **Schriftgrößen zusammenlegen (C).** Elf Größen zwischen 12 und 17 px; Zusammenlegen verschiebt überall halbe Pixel, ohne sichtbaren Gewinn. Erst bei einer größeren Gestaltungsrunde.
-- **Konjugation beim Nachschlagen (C+).** Tabellen gibt es intern, auf Fortgeschrittenen-Niveau selten gebraucht.
+- **Konjugation beim Nachschlagen (C+).** Tabellen gibt es intern, auf Fortgeschrittenen-Niveau selten gebraucht. Seit 26.12.12 steht die Formenreihe nach einem Fehler in „Verbformen“.
+- **Verbformen als ganze Tabelle zum Ausfüllen (C+).** Sechs Formen eines Verbs am Stück: geblockt, ohne Satz, und die fünfte Form verrät die sechste. Die Reihe steht jetzt nach einem Fehler da, wo sie etwas erklärt.
+- **Verbformen zum Antippen aus vier Formen (C).** Erkennen statt bilden. Im Gespräch muss die Form von selbst kommen.
+- **Verbformen ohne genannte Zeitform, nur mit Signalwort (B−).** Näher am Gebrauch, aber ‹ayer› lässt bei Zuständen auch das Imperfecto zu und ‹ojalá› den Subjuntivo im Präsens: Dann wäre mehr als eine Form richtig. Die Wahl der Zeit üben Zeitstrahl und die Themen dazu.
+- **Die zweite Aufgabe beim Muster mitzählen (C+).** Sie kommt kurz nach der Erklärung; gezählt würde, was noch im Kurzzeitgedächtnis liegt.
+- **Jeden fehlenden Akzent in Verbformen weiter als fast richtig werten (C).** ‹hablo› für ‹habló› ist eine andere Person in einer anderen Zeit, kein Tippfehler.
 - **Erinnerung über eine Kalenderdatei (C+).** Ohne Server keine verlässlichen Benachrichtigungen; ein täglicher Kalendertermin mit Link zur App ginge, ersetzt aber kaum einen selbst gestellten Wecker.
 - **Kurze Dialoge zum Mitspielen (C+).** Wertvoll, aber jeder Dialog muss von Hand geschrieben und geprüft werden; Lesetexte bringen pro Aufwand mehr.
 - **Wörter zum Einbauen passend zur Schreibaufgabe (C).** Die App weiß nicht, welches Wort zu welchem Thema passt; das wäre Raten. Stattdessen gibt es seit 24.29.0 fünf Grundformen und „Andere Wörter“.

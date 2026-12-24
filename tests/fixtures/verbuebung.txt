@@ -1,0 +1,2068 @@
+# es ser pres | Normalmente yo soy puntual.
+soy [eigen] · eres [eigen] · es [eigen] · somos [eigen] · sois [eigen] · son [eigen]
+# es ser indef | Ayer yo fui puntual.
+fui [eigen] · fuiste [eigen] · fue [eigen] · fuimos [eigen] · fuisteis [eigen] · fueron [eigen]
+  ‹ser› und ‹ir› haben dasselbe Indefinido: ‹fui›, ‹fue›.
+# es ser imp | Antes yo siempre era puntual.
+era [eigen] · eras [eigen] · era [eigen] · éramos [eigen] · erais [eigen] · eran [eigen]
+  Nur ‹ser›, ‹ir› und ‹ver› sind im Imperfecto unregelmäßig.
+# es ser subj | Es importante que yo sea puntual.
+sea [eigen] · seas [eigen] · sea [eigen] · seamos [eigen] · seáis [eigen] · sean [eigen]
+  Sechs Verben haben einen eigenen Subjuntivo: ‹sea›, ‹vaya›, ‹haya›, ‹sepa›, ‹dé›, ‹esté›.
+# es ser fut | Mañana yo seré puntual.
+seré [reg] · serás [reg] · será [reg] · seremos [reg] · seréis [reg] · serán [reg]
+  Grundform und Endung: ‹ser› + ‹-é›.
+  Grundform und Endung: ‹ser› + ‹-ás›.
+  Grundform und Endung: ‹ser› + ‹-á›.
+  Grundform und Endung: ‹ser› + ‹-emos›.
+  Grundform und Endung: ‹ser› + ‹-éis›.
+  Grundform und Endung: ‹ser› + ‹-án›.
+# es ser cond | En ese caso, yo sería puntual.
+sería [reg] · serías [reg] · sería [reg] · seríamos [reg] · seríais [reg] · serían [reg]
+  Grundform und Endung: ‹ser› + ‹-ía›.
+  Grundform und Endung: ‹ser› + ‹-ías›.
+  Grundform und Endung: ‹ser› + ‹-íamos›.
+  Grundform und Endung: ‹ser› + ‹-íais›.
+  Grundform und Endung: ‹ser› + ‹-ían›.
+# es ser ra | Ojalá yo fuera puntual.
+fuera/fuese [stark] · fueras/fueses [stark] · fuera/fuese [stark] · fuéramos/fuésemos [stark] · fuerais/fueseis [stark] · fueran/fuesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹fueron› → ‹fuera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹fueron› → ‹fuera›. Bei ‹nosotros› mit Akzent: ‹fuéramos›.
+# es estar pres | Normalmente yo estoy en casa.
+estoy [eigen] · estás [eigen] · está [eigen] · estamos [eigen] · estáis [eigen] · están [eigen]
+  Betont ist die Endung: ‹estás›, ‹está›, ‹están›.
+# es estar indef | Ayer yo estuve en casa.
+estuve [stark] · estuviste [stark] · estuvo [stark] · estuvimos [stark] · estuvisteis [stark] · estuvieron [stark]
+  Starker Stamm ‹estuv-›, Endungen ohne Akzent: ‹estuve›, ‹estuvo›. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es estar imp | Antes yo siempre estaba en casa.
+estaba [reg] · estabas [reg] · estaba [reg] · estábamos [reg] · estabais [reg] · estaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es estar subj | Es importante que yo esté en casa.
+esté [eigen] · estés [eigen] · esté [eigen] · estemos [eigen] · estéis [eigen] · estén [eigen]
+  Sechs Verben haben einen eigenen Subjuntivo: ‹sea›, ‹vaya›, ‹haya›, ‹sepa›, ‹dé›, ‹esté›.
+# es estar fut | Mañana yo estaré en casa.
+estaré [reg] · estarás [reg] · estará [reg] · estaremos [reg] · estaréis [reg] · estarán [reg]
+  Grundform und Endung: ‹estar› + ‹-é›.
+  Grundform und Endung: ‹estar› + ‹-ás›.
+  Grundform und Endung: ‹estar› + ‹-á›.
+  Grundform und Endung: ‹estar› + ‹-emos›.
+  Grundform und Endung: ‹estar› + ‹-éis›.
+  Grundform und Endung: ‹estar› + ‹-án›.
+# es estar cond | En ese caso, yo estaría en casa.
+estaría [reg] · estarías [reg] · estaría [reg] · estaríamos [reg] · estaríais [reg] · estarían [reg]
+  Grundform und Endung: ‹estar› + ‹-ía›.
+  Grundform und Endung: ‹estar› + ‹-ías›.
+  Grundform und Endung: ‹estar› + ‹-íamos›.
+  Grundform und Endung: ‹estar› + ‹-íais›.
+  Grundform und Endung: ‹estar› + ‹-ían›.
+# es estar ra | Ojalá yo estuviera en casa.
+estuviera/estuviese [stark] · estuvieras/estuvieses [stark] · estuviera/estuviese [stark] · estuviéramos/estuviésemos [stark] · estuvierais/estuvieseis [stark] · estuvieran/estuviesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹estuvieron› → ‹estuviera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹estuvieron› → ‹estuviera›. Bei ‹nosotros› mit Akzent: ‹estuviéramos›.
+# es ir pres | Normalmente yo voy a clase.
+voy [eigen] · vas [eigen] · va [eigen] · vamos [eigen] · vais [eigen] · van [eigen]
+# es ir indef | Ayer yo fui a clase.
+fui [eigen] · fuiste [eigen] · fue [eigen] · fuimos [eigen] · fuisteis [eigen] · fueron [eigen]
+  ‹ser› und ‹ir› haben dasselbe Indefinido: ‹fui›, ‹fue›.
+# es ir imp | Antes yo siempre iba a clase.
+iba [eigen] · ibas [eigen] · iba [eigen] · íbamos [eigen] · ibais [eigen] · iban [eigen]
+  Nur ‹ser›, ‹ir› und ‹ver› sind im Imperfecto unregelmäßig.
+# es ir subj | Es importante que yo vaya a clase.
+vaya [eigen] · vayas [eigen] · vaya [eigen] · vayamos [eigen] · vayáis [eigen] · vayan [eigen]
+  Sechs Verben haben einen eigenen Subjuntivo: ‹sea›, ‹vaya›, ‹haya›, ‹sepa›, ‹dé›, ‹esté›.
+# es ir fut | Mañana yo iré a clase.
+iré [reg] · irás [reg] · irá [reg] · iremos [reg] · iréis [reg] · irán [reg]
+  Grundform und Endung: ‹ir› + ‹-é›.
+  Grundform und Endung: ‹ir› + ‹-ás›.
+  Grundform und Endung: ‹ir› + ‹-á›.
+  Grundform und Endung: ‹ir› + ‹-emos›.
+  Grundform und Endung: ‹ir› + ‹-éis›.
+  Grundform und Endung: ‹ir› + ‹-án›.
+# es ir cond | En ese caso, yo iría a clase.
+iría [reg] · irías [reg] · iría [reg] · iríamos [reg] · iríais [reg] · irían [reg]
+  Grundform und Endung: ‹ir› + ‹-ía›.
+  Grundform und Endung: ‹ir› + ‹-ías›.
+  Grundform und Endung: ‹ir› + ‹-íamos›.
+  Grundform und Endung: ‹ir› + ‹-íais›.
+  Grundform und Endung: ‹ir› + ‹-ían›.
+# es ir ra | Ojalá yo fuera a clase.
+fuera/fuese [stark] · fueras/fueses [stark] · fuera/fuese [stark] · fuéramos/fuésemos [stark] · fuerais/fueseis [stark] · fueran/fuesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹fueron› → ‹fuera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹fueron› → ‹fuera›. Bei ‹nosotros› mit Akzent: ‹fuéramos›.
+# es tener pres | Normalmente yo tengo paciencia.
+tengo [yo] · tienes [dipht] · tiene [dipht] · tenemos [dipht] · tenéis [dipht] · tienen [dipht]
+  Die ‹yo›-Form endet auf ‹-go›: ‹tengo›. Genauso: ‹hacer›, ‹decir›, ‹venir›.
+  Betonter Stamm: ‹e› wird ‹ie›. ‹tenemos› und ‹tenéis› bleiben. Genauso: ‹querer›, ‹venir›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹tienes›, aber ‹tenemos›. Genauso: ‹querer›, ‹venir›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹tienes›, aber ‹tenéis›. Genauso: ‹querer›, ‹venir›, ‹pensar›.
+# es tener indef | Ayer yo tuve paciencia.
+tuve [stark] · tuviste [stark] · tuvo [stark] · tuvimos [stark] · tuvisteis [stark] · tuvieron [stark]
+  Starker Stamm ‹tuv-›, Endungen ohne Akzent: ‹tuve›, ‹tuvo›. Genauso: ‹estar›, ‹hacer›, ‹poder›.
+# es tener imp | Antes yo siempre tenía paciencia.
+tenía [reg] · tenías [reg] · tenía [reg] · teníamos [reg] · teníais [reg] · tenían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es tener subj | Es importante que yo tenga paciencia.
+tenga [yo] · tengas [yo] · tenga [yo] · tengamos [yo] · tengáis [yo] · tengan [yo]
+  Von der ‹yo›-Form des Präsens: ‹tengo› → ‹tenga›. Genauso: ‹hacer›, ‹decir›, ‹venir›.
+# es tener fut | Mañana yo tendré paciencia.
+tendré [stamm] · tendrás [stamm] · tendrá [stamm] · tendremos [stamm] · tendréis [stamm] · tendrán [stamm]
+  Stamm ‹tendr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹hacer›, ‹poder›, ‹querer›.
+# es tener cond | En ese caso, yo tendría paciencia.
+tendría [stamm] · tendrías [stamm] · tendría [stamm] · tendríamos [stamm] · tendríais [stamm] · tendrían [stamm]
+  Stamm ‹tendr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹hacer›, ‹poder›, ‹querer›.
+# es tener ra | Ojalá yo tuviera paciencia.
+tuviera/tuviese [stark] · tuvieras/tuvieses [stark] · tuviera/tuviese [stark] · tuviéramos/tuviésemos [stark] · tuvierais/tuvieseis [stark] · tuvieran/tuviesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tuvieron› → ‹tuviera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tuvieron› → ‹tuviera›. Bei ‹nosotros› mit Akzent: ‹tuviéramos›.
+# es hacer pres | Normalmente yo hago la compra.
+hago [yo] · haces [reg] · hace [reg] · hacemos [reg] · hacéis [reg] · hacen [reg]
+  Die ‹yo›-Form endet auf ‹-go›: ‹hago›. Genauso: ‹tener›, ‹decir›, ‹venir›.
+# es hacer indef | Ayer yo hice la compra.
+hice [stark] · hiciste [stark] · hizo [stark] · hicimos [stark] · hicisteis [stark] · hicieron [stark]
+  Starker Stamm ‹hic-›, Endungen ohne Akzent: ‹hice›, ‹hizo›. Genauso: ‹estar›, ‹tener›, ‹poder›.
+  Starker Stamm ‹hic-›, Endungen ohne Akzent: ‹hice›, ‹hizo›. In ‹hizo› steht ‹z›, damit der Laut bleibt. Genauso: ‹estar›, ‹tener›, ‹poder›.
+# es hacer imp | Antes yo siempre hacía la compra.
+hacía [reg] · hacías [reg] · hacía [reg] · hacíamos [reg] · hacíais [reg] · hacían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es hacer subj | Es importante que yo haga la compra.
+haga [yo] · hagas [yo] · haga [yo] · hagamos [yo] · hagáis [yo] · hagan [yo]
+  Von der ‹yo›-Form des Präsens: ‹hago› → ‹haga›. Genauso: ‹tener›, ‹decir›, ‹venir›.
+# es hacer fut | Mañana yo haré la compra.
+haré [stamm] · harás [stamm] · hará [stamm] · haremos [stamm] · haréis [stamm] · harán [stamm]
+  Stamm ‹har-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹poder›, ‹querer›.
+# es hacer cond | En ese caso, yo haría la compra.
+haría [stamm] · harías [stamm] · haría [stamm] · haríamos [stamm] · haríais [stamm] · harían [stamm]
+  Stamm ‹har-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹poder›, ‹querer›.
+# es hacer ra | Ojalá yo hiciera la compra.
+hiciera/hiciese [stark] · hicieras/hicieses [stark] · hiciera/hiciese [stark] · hiciéramos/hiciésemos [stark] · hicierais/hicieseis [stark] · hicieran/hiciesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹hicieron› → ‹hiciera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹hicieron› → ‹hiciera›. Bei ‹nosotros› mit Akzent: ‹hiciéramos›.
+# es poder pres | Normalmente yo puedo venir.
+puedo [dipht] · puedes [dipht] · puede [dipht] · podemos [dipht] · podéis [dipht] · pueden [dipht]
+  Betonter Stamm: ‹o› wird ‹ue›. ‹podemos› und ‹podéis› bleiben. Genauso: ‹volver›, ‹dormir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹puedes›, aber ‹podemos›. Genauso: ‹volver›, ‹dormir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹puedes›, aber ‹podéis›. Genauso: ‹volver›, ‹dormir›.
+# es poder indef | Ayer yo pude venir.
+pude [stark] · pudiste [stark] · pudo [stark] · pudimos [stark] · pudisteis [stark] · pudieron [stark]
+  Starker Stamm ‹pud-›, Endungen ohne Akzent: ‹pude›, ‹pudo›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es poder imp | Antes yo siempre podía venir.
+podía [reg] · podías [reg] · podía [reg] · podíamos [reg] · podíais [reg] · podían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es poder subj | Es importante que yo pueda venir.
+pueda [dipht] · puedas [dipht] · pueda [dipht] · podamos [dipht] · podáis [dipht] · puedan [dipht]
+  Stammwechsel wie im Präsens: ‹puedo› → ‹pueda›. Genauso: ‹volver›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹pueda›, aber ‹podamos›. Genauso: ‹volver›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹pueda›, aber ‹podáis›. Genauso: ‹volver›.
+# es poder fut | Mañana yo podré venir.
+podré [stamm] · podrás [stamm] · podrá [stamm] · podremos [stamm] · podréis [stamm] · podrán [stamm]
+  Stamm ‹podr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹querer›.
+# es poder cond | En ese caso, yo podría venir.
+podría [stamm] · podrías [stamm] · podría [stamm] · podríamos [stamm] · podríais [stamm] · podrían [stamm]
+  Stamm ‹podr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹querer›.
+# es poder ra | Ojalá yo pudiera venir.
+pudiera/pudiese [stark] · pudieras/pudieses [stark] · pudiera/pudiese [stark] · pudiéramos/pudiésemos [stark] · pudierais/pudieseis [stark] · pudieran/pudiesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pudieron› → ‹pudiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pudieron› → ‹pudiera›. Bei ‹nosotros› mit Akzent: ‹pudiéramos›.
+# es querer pres | Normalmente yo quiero ayudar.
+quiero [dipht] · quieres [dipht] · quiere [dipht] · queremos [dipht] · queréis [dipht] · quieren [dipht]
+  Betonter Stamm: ‹e› wird ‹ie›. ‹queremos› und ‹queréis› bleiben. Genauso: ‹tener›, ‹venir›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹quieres›, aber ‹queremos›. Genauso: ‹tener›, ‹venir›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹quieres›, aber ‹queréis›. Genauso: ‹tener›, ‹venir›, ‹pensar›.
+# es querer indef | Ayer yo quise ayudar.
+quise [stark] · quisiste [stark] · quiso [stark] · quisimos [stark] · quisisteis [stark] · quisieron [stark]
+  Starker Stamm ‹quis-›, Endungen ohne Akzent: ‹quise›, ‹quiso›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es querer imp | Antes yo siempre quería ayudar.
+quería [reg] · querías [reg] · quería [reg] · queríamos [reg] · queríais [reg] · querían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es querer subj | Es importante que yo quiera ayudar.
+quiera [dipht] · quieras [dipht] · quiera [dipht] · queramos [dipht] · queráis [dipht] · quieran [dipht]
+  Stammwechsel wie im Präsens: ‹quiero› → ‹quiera›. Genauso: ‹pensar›, ‹empezar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹quiera›, aber ‹queramos›. Genauso: ‹pensar›, ‹empezar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹quiera›, aber ‹queráis›. Genauso: ‹pensar›, ‹empezar›.
+# es querer fut | Mañana yo querré ayudar.
+querré [stamm] · querrás [stamm] · querrá [stamm] · querremos [stamm] · querréis [stamm] · querrán [stamm]
+  Stamm ‹querr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es querer cond | En ese caso, yo querría ayudar.
+querría [stamm] · querrías [stamm] · querría [stamm] · querríamos [stamm] · querríais [stamm] · querrían [stamm]
+  Stamm ‹querr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es querer ra | Ojalá yo quisiera ayudar.
+quisiera/quisiese [stark] · quisieras/quisieses [stark] · quisiera/quisiese [stark] · quisiéramos/quisiésemos [stark] · quisierais/quisieseis [stark] · quisieran/quisiesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹quisieron› → ‹quisiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹quisieron› → ‹quisiera›. Bei ‹nosotros› mit Akzent: ‹quisiéramos›.
+# es decir pres | Normalmente yo digo la verdad.
+digo [yo] · dices [ei] · dice [ei] · decimos [ei] · decís [ei] · dicen [ei]
+  Die ‹yo›-Form endet auf ‹-go›: ‹digo›. Genauso: ‹tener›, ‹hacer›, ‹venir›.
+  Betonter Stamm: ‹e› wird ‹i›. ‹decimos› und ‹decís› bleiben. Genauso: ‹pedir›, ‹repetir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹dices›, aber ‹decimos›. Genauso: ‹pedir›, ‹repetir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹dices›, aber ‹decís›. Genauso: ‹pedir›, ‹repetir›, ‹servir›.
+# es decir indef | Ayer yo dije la verdad.
+dije [stark] · dijiste [stark] · dijo [stark] · dijimos [stark] · dijisteis [stark] · dijeron [stark]
+  Starker Stamm ‹dij-›, Endungen ohne Akzent: ‹dije›, ‹dijo›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+  Starker Stamm ‹dij-›, Endungen ohne Akzent: ‹dije›, ‹dijo›. Nach ‹j› heißt es ‹-eron›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es decir imp | Antes yo siempre decía la verdad.
+decía [reg] · decías [reg] · decía [reg] · decíamos [reg] · decíais [reg] · decían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es decir subj | Es importante que yo diga la verdad.
+diga [yo] · digas [yo] · diga [yo] · digamos [yo] · digáis [yo] · digan [yo]
+  Von der ‹yo›-Form des Präsens: ‹digo› → ‹diga›. Genauso: ‹tener›, ‹hacer›, ‹venir›.
+# es decir fut | Mañana yo diré la verdad.
+diré [stamm] · dirás [stamm] · dirá [stamm] · diremos [stamm] · diréis [stamm] · dirán [stamm]
+  Stamm ‹dir-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es decir cond | En ese caso, yo diría la verdad.
+diría [stamm] · dirías [stamm] · diría [stamm] · diríamos [stamm] · diríais [stamm] · dirían [stamm]
+  Stamm ‹dir-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es decir ra | Ojalá yo dijera la verdad.
+dijera/dijese [stark] · dijeras/dijeses [stark] · dijera/dijese [stark] · dijéramos/dijésemos [stark] · dijerais/dijeseis [stark] · dijeran/dijesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹dijeron› → ‹dijera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹dijeron› → ‹dijera›. Bei ‹nosotros› mit Akzent: ‹dijéramos›.
+# es venir pres | Normalmente yo vengo en tren.
+vengo [yo] · vienes [dipht] · viene [dipht] · venimos [dipht] · venís [dipht] · vienen [dipht]
+  Die ‹yo›-Form endet auf ‹-go›: ‹vengo›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+  Betonter Stamm: ‹e› wird ‹ie›. ‹venimos› und ‹venís› bleiben. Genauso: ‹tener›, ‹querer›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vienes›, aber ‹venimos›. Genauso: ‹tener›, ‹querer›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vienes›, aber ‹venís›. Genauso: ‹tener›, ‹querer›, ‹pensar›.
+# es venir indef | Ayer yo vine en tren.
+vine [stark] · viniste [stark] · vino [stark] · vinimos [stark] · vinisteis [stark] · vinieron [stark]
+  Starker Stamm ‹vin-›, Endungen ohne Akzent: ‹vine›, ‹vino›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es venir imp | Antes yo siempre venía en tren.
+venía [reg] · venías [reg] · venía [reg] · veníamos [reg] · veníais [reg] · venían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es venir subj | Es importante que yo venga en tren.
+venga [yo] · vengas [yo] · venga [yo] · vengamos [yo] · vengáis [yo] · vengan [yo]
+  Von der ‹yo›-Form des Präsens: ‹vengo› → ‹venga›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es venir fut | Mañana yo vendré en tren.
+vendré [stamm] · vendrás [stamm] · vendrá [stamm] · vendremos [stamm] · vendréis [stamm] · vendrán [stamm]
+  Stamm ‹vendr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es venir cond | En ese caso, yo vendría en tren.
+vendría [stamm] · vendrías [stamm] · vendría [stamm] · vendríamos [stamm] · vendríais [stamm] · vendrían [stamm]
+  Stamm ‹vendr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es venir ra | Ojalá yo viniera en tren.
+viniera/viniese [stark] · vinieras/vinieses [stark] · viniera/viniese [stark] · viniéramos/viniésemos [stark] · vinierais/vinieseis [stark] · vinieran/viniesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vinieron› → ‹viniera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vinieron› → ‹viniera›. Bei ‹nosotros› mit Akzent: ‹viniéramos›.
+# es saber pres | Normalmente yo sé la respuesta.
+sé [yo] · sabes [reg] · sabe [reg] · sabemos [reg] · sabéis [reg] · saben [reg]
+  Die ‹yo›-Form ist unregelmäßig: ‹sé›.
+# es saber indef | Ayer yo supe la respuesta.
+supe [stark] · supiste [stark] · supo [stark] · supimos [stark] · supisteis [stark] · supieron [stark]
+  Starker Stamm ‹sup-›, Endungen ohne Akzent: ‹supe›, ‹supo›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es saber imp | Antes yo siempre sabía la respuesta.
+sabía [reg] · sabías [reg] · sabía [reg] · sabíamos [reg] · sabíais [reg] · sabían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es saber subj | Es importante que yo sepa la respuesta.
+sepa [eigen] · sepas [eigen] · sepa [eigen] · sepamos [eigen] · sepáis [eigen] · sepan [eigen]
+  Sechs Verben haben einen eigenen Subjuntivo: ‹sea›, ‹vaya›, ‹haya›, ‹sepa›, ‹dé›, ‹esté›.
+# es saber fut | Mañana yo sabré la respuesta.
+sabré [stamm] · sabrás [stamm] · sabrá [stamm] · sabremos [stamm] · sabréis [stamm] · sabrán [stamm]
+  Stamm ‹sabr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es saber cond | En ese caso, yo sabría la respuesta.
+sabría [stamm] · sabrías [stamm] · sabría [stamm] · sabríamos [stamm] · sabríais [stamm] · sabrían [stamm]
+  Stamm ‹sabr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es saber ra | Ojalá yo supiera la respuesta.
+supiera/supiese [stark] · supieras/supieses [stark] · supiera/supiese [stark] · supiéramos/supiésemos [stark] · supierais/supieseis [stark] · supieran/supiesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹supieron› → ‹supiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹supieron› → ‹supiera›. Bei ‹nosotros› mit Akzent: ‹supiéramos›.
+# es poner pres | Normalmente yo pongo la mesa.
+pongo [yo] · pones [reg] · pone [reg] · ponemos [reg] · ponéis [reg] · ponen [reg]
+  Die ‹yo›-Form endet auf ‹-go›: ‹pongo›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es poner indef | Ayer yo puse la mesa.
+puse [stark] · pusiste [stark] · puso [stark] · pusimos [stark] · pusisteis [stark] · pusieron [stark]
+  Starker Stamm ‹pus-›, Endungen ohne Akzent: ‹puse›, ‹puso›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es poner imp | Antes yo siempre ponía la mesa.
+ponía [reg] · ponías [reg] · ponía [reg] · poníamos [reg] · poníais [reg] · ponían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es poner subj | Es importante que yo ponga la mesa.
+ponga [yo] · pongas [yo] · ponga [yo] · pongamos [yo] · pongáis [yo] · pongan [yo]
+  Von der ‹yo›-Form des Präsens: ‹pongo› → ‹ponga›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es poner fut | Mañana yo pondré la mesa.
+pondré [stamm] · pondrás [stamm] · pondrá [stamm] · pondremos [stamm] · pondréis [stamm] · pondrán [stamm]
+  Stamm ‹pondr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es poner cond | En ese caso, yo pondría la mesa.
+pondría [stamm] · pondrías [stamm] · pondría [stamm] · pondríamos [stamm] · pondríais [stamm] · pondrían [stamm]
+  Stamm ‹pondr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es poner ra | Ojalá yo pusiera la mesa.
+pusiera/pusiese [stark] · pusieras/pusieses [stark] · pusiera/pusiese [stark] · pusiéramos/pusiésemos [stark] · pusierais/pusieseis [stark] · pusieran/pusiesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pusieron› → ‹pusiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pusieron› → ‹pusiera›. Bei ‹nosotros› mit Akzent: ‹pusiéramos›.
+# es salir pres | Normalmente yo salgo temprano.
+salgo [yo] · sales [reg] · sale [reg] · salimos [reg] · salís [reg] · salen [reg]
+  Die ‹yo›-Form endet auf ‹-go›: ‹salgo›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es salir indef | Ayer yo salí temprano.
+salí [reg] · saliste [reg] · salió [reg] · salimos [reg] · salisteis [reg] · salieron [reg]
+# es salir imp | Antes yo siempre salía temprano.
+salía [reg] · salías [reg] · salía [reg] · salíamos [reg] · salíais [reg] · salían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es salir subj | Es importante que yo salga temprano.
+salga [yo] · salgas [yo] · salga [yo] · salgamos [yo] · salgáis [yo] · salgan [yo]
+  Von der ‹yo›-Form des Präsens: ‹salgo› → ‹salga›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es salir fut | Mañana yo saldré temprano.
+saldré [stamm] · saldrás [stamm] · saldrá [stamm] · saldremos [stamm] · saldréis [stamm] · saldrán [stamm]
+  Stamm ‹saldr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es salir cond | En ese caso, yo saldría temprano.
+saldría [stamm] · saldrías [stamm] · saldría [stamm] · saldríamos [stamm] · saldríais [stamm] · saldrían [stamm]
+  Stamm ‹saldr-› statt der Grundform, im Futur und im Konditional. Genauso: ‹tener›, ‹hacer›, ‹poder›.
+# es salir ra | Ojalá yo saliera temprano.
+saliera/saliese [reg] · salieras/salieses [reg] · saliera/saliese [reg] · saliéramos/saliésemos [reg] · salierais/salieseis [reg] · salieran/saliesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹salieron› → ‹saliera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹salieron› → ‹saliera›. Bei ‹nosotros› mit Akzent: ‹saliéramos›.
+# es ver pres | Normalmente yo veo las noticias.
+veo [yo] · ves [reg] · ve [reg] · vemos [reg] · veis [reg] · ven [reg]
+  Die ‹yo›-Form ist unregelmäßig: ‹veo›.
+# es ver indef | Ayer yo vi las noticias.
+vi [eigen] · viste [eigen] · vio [eigen] · vimos [eigen] · visteis [eigen] · vieron [eigen]
+  Einsilbig, darum ohne Akzent: ‹vi›, ‹vio›.
+# es ver imp | Antes yo siempre veía las noticias.
+veía [eigen] · veías [eigen] · veía [eigen] · veíamos [eigen] · veíais [eigen] · veían [eigen]
+  Nur ‹ser›, ‹ir› und ‹ver› sind im Imperfecto unregelmäßig.
+# es ver subj | Es importante que yo vea las noticias.
+vea [yo] · veas [yo] · vea [yo] · veamos [yo] · veáis [yo] · vean [yo]
+  Von der ‹yo›-Form des Präsens: ‹veo› → ‹vea›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es ver fut | Mañana yo veré las noticias.
+veré [reg] · verás [reg] · verá [reg] · veremos [reg] · veréis [reg] · verán [reg]
+  Grundform und Endung: ‹ver› + ‹-é›.
+  Grundform und Endung: ‹ver› + ‹-ás›.
+  Grundform und Endung: ‹ver› + ‹-á›.
+  Grundform und Endung: ‹ver› + ‹-emos›.
+  Grundform und Endung: ‹ver› + ‹-éis›.
+  Grundform und Endung: ‹ver› + ‹-án›.
+# es ver cond | En ese caso, yo vería las noticias.
+vería [reg] · verías [reg] · vería [reg] · veríamos [reg] · veríais [reg] · verían [reg]
+  Grundform und Endung: ‹ver› + ‹-ía›.
+  Grundform und Endung: ‹ver› + ‹-ías›.
+  Grundform und Endung: ‹ver› + ‹-íamos›.
+  Grundform und Endung: ‹ver› + ‹-íais›.
+  Grundform und Endung: ‹ver› + ‹-ían›.
+# es ver ra | Ojalá yo viera las noticias.
+viera/viese [reg] · vieras/vieses [reg] · viera/viese [reg] · viéramos/viésemos [reg] · vierais/vieseis [reg] · vieran/viesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vieron› → ‹viera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vieron› → ‹viera›. Bei ‹nosotros› mit Akzent: ‹viéramos›.
+# es dar pres | Normalmente yo doy las gracias.
+doy [yo] · das [reg] · da [reg] · damos [reg] · dais [reg] · dan [reg]
+  Die ‹yo›-Form ist unregelmäßig: ‹doy›.
+# es dar indef | Ayer yo di las gracias.
+di [eigen] · diste [eigen] · dio [eigen] · dimos [eigen] · disteis [eigen] · dieron [eigen]
+  ‹dar› nimmt die Endungen von ‹-er›, ohne Akzent: ‹di›, ‹dio›.
+# es dar imp | Antes yo siempre daba las gracias.
+daba [reg] · dabas [reg] · daba [reg] · dábamos [reg] · dabais [reg] · daban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es dar subj | Es importante que yo dé las gracias.
+dé [eigen] · des [eigen] · dé [eigen] · demos [eigen] · deis [eigen] · den [eigen]
+  Sechs Verben haben einen eigenen Subjuntivo: ‹sea›, ‹vaya›, ‹haya›, ‹sepa›, ‹dé›, ‹esté›.
+# es dar fut | Mañana yo daré las gracias.
+daré [reg] · darás [reg] · dará [reg] · daremos [reg] · daréis [reg] · darán [reg]
+  Grundform und Endung: ‹dar› + ‹-é›.
+  Grundform und Endung: ‹dar› + ‹-ás›.
+  Grundform und Endung: ‹dar› + ‹-á›.
+  Grundform und Endung: ‹dar› + ‹-emos›.
+  Grundform und Endung: ‹dar› + ‹-éis›.
+  Grundform und Endung: ‹dar› + ‹-án›.
+# es dar cond | En ese caso, yo daría las gracias.
+daría [reg] · darías [reg] · daría [reg] · daríamos [reg] · daríais [reg] · darían [reg]
+  Grundform und Endung: ‹dar› + ‹-ía›.
+  Grundform und Endung: ‹dar› + ‹-ías›.
+  Grundform und Endung: ‹dar› + ‹-íamos›.
+  Grundform und Endung: ‹dar› + ‹-íais›.
+  Grundform und Endung: ‹dar› + ‹-ían›.
+# es dar ra | Ojalá yo diera las gracias.
+diera/diese [stark] · dieras/dieses [stark] · diera/diese [stark] · diéramos/diésemos [stark] · dierais/dieseis [stark] · dieran/diesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹dieron› → ‹diera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹dieron› → ‹diera›. Bei ‹nosotros› mit Akzent: ‹diéramos›.
+# es pensar pres | Normalmente yo pienso en el futuro.
+pienso [dipht] · piensas [dipht] · piensa [dipht] · pensamos [dipht] · pensáis [dipht] · piensan [dipht]
+  Betonter Stamm: ‹e› wird ‹ie›. ‹pensamos› und ‹pensáis› bleiben. Genauso: ‹tener›, ‹querer›, ‹venir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹piensas›, aber ‹pensamos›. Genauso: ‹tener›, ‹querer›, ‹venir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹piensas›, aber ‹pensáis›. Genauso: ‹tener›, ‹querer›, ‹venir›.
+# es pensar indef | Ayer yo pensé en el futuro.
+pensé [reg] · pensaste [reg] · pensó [reg] · pensamos [reg] · pensasteis [reg] · pensaron [reg]
+# es pensar imp | Antes yo siempre pensaba en el futuro.
+pensaba [reg] · pensabas [reg] · pensaba [reg] · pensábamos [reg] · pensabais [reg] · pensaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es pensar subj | Es importante que yo piense en el futuro.
+piense [dipht] · pienses [dipht] · piense [dipht] · pensemos [dipht] · penséis [dipht] · piensen [dipht]
+  Stammwechsel wie im Präsens: ‹pienso› → ‹piense›. Genauso: ‹querer›, ‹empezar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹piense›, aber ‹pensemos›. Genauso: ‹querer›, ‹empezar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹piense›, aber ‹penséis›. Genauso: ‹querer›, ‹empezar›.
+# es pensar fut | Mañana yo pensaré en el futuro.
+pensaré [reg] · pensarás [reg] · pensará [reg] · pensaremos [reg] · pensaréis [reg] · pensarán [reg]
+  Grundform und Endung: ‹pensar› + ‹-é›.
+  Grundform und Endung: ‹pensar› + ‹-ás›.
+  Grundform und Endung: ‹pensar› + ‹-á›.
+  Grundform und Endung: ‹pensar› + ‹-emos›.
+  Grundform und Endung: ‹pensar› + ‹-éis›.
+  Grundform und Endung: ‹pensar› + ‹-án›.
+# es pensar cond | En ese caso, yo pensaría en el futuro.
+pensaría [reg] · pensarías [reg] · pensaría [reg] · pensaríamos [reg] · pensaríais [reg] · pensarían [reg]
+  Grundform und Endung: ‹pensar› + ‹-ía›.
+  Grundform und Endung: ‹pensar› + ‹-ías›.
+  Grundform und Endung: ‹pensar› + ‹-íamos›.
+  Grundform und Endung: ‹pensar› + ‹-íais›.
+  Grundform und Endung: ‹pensar› + ‹-ían›.
+# es pensar ra | Ojalá yo pensara en el futuro.
+pensara/pensase [reg] · pensaras/pensases [reg] · pensara/pensase [reg] · pensáramos/pensásemos [reg] · pensarais/pensaseis [reg] · pensaran/pensasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pensaron› → ‹pensara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pensaron› → ‹pensara›. Bei ‹nosotros› mit Akzent: ‹pensáramos›.
+# es volver pres | Normalmente yo vuelvo a casa.
+vuelvo [dipht] · vuelves [dipht] · vuelve [dipht] · volvemos [dipht] · volvéis [dipht] · vuelven [dipht]
+  Betonter Stamm: ‹o› wird ‹ue›. ‹volvemos› und ‹volvéis› bleiben. Genauso: ‹poder›, ‹dormir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vuelves›, aber ‹volvemos›. Genauso: ‹poder›, ‹dormir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vuelves›, aber ‹volvéis›. Genauso: ‹poder›, ‹dormir›.
+# es volver indef | Ayer yo volví a casa.
+volví [reg] · volviste [reg] · volvió [reg] · volvimos [reg] · volvisteis [reg] · volvieron [reg]
+# es volver imp | Antes yo siempre volvía a casa.
+volvía [reg] · volvías [reg] · volvía [reg] · volvíamos [reg] · volvíais [reg] · volvían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es volver subj | Es importante que yo vuelva a casa.
+vuelva [dipht] · vuelvas [dipht] · vuelva [dipht] · volvamos [dipht] · volváis [dipht] · vuelvan [dipht]
+  Stammwechsel wie im Präsens: ‹vuelvo› → ‹vuelva›. Genauso: ‹poder›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vuelva›, aber ‹volvamos›. Genauso: ‹poder›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹vuelva›, aber ‹volváis›. Genauso: ‹poder›.
+# es volver fut | Mañana yo volveré a casa.
+volveré [reg] · volverás [reg] · volverá [reg] · volveremos [reg] · volveréis [reg] · volverán [reg]
+  Grundform und Endung: ‹volver› + ‹-é›.
+  Grundform und Endung: ‹volver› + ‹-ás›.
+  Grundform und Endung: ‹volver› + ‹-á›.
+  Grundform und Endung: ‹volver› + ‹-emos›.
+  Grundform und Endung: ‹volver› + ‹-éis›.
+  Grundform und Endung: ‹volver› + ‹-án›.
+# es volver cond | En ese caso, yo volvería a casa.
+volvería [reg] · volverías [reg] · volvería [reg] · volveríamos [reg] · volveríais [reg] · volverían [reg]
+  Grundform und Endung: ‹volver› + ‹-ía›.
+  Grundform und Endung: ‹volver› + ‹-ías›.
+  Grundform und Endung: ‹volver› + ‹-íamos›.
+  Grundform und Endung: ‹volver› + ‹-íais›.
+  Grundform und Endung: ‹volver› + ‹-ían›.
+# es volver ra | Ojalá yo volviera a casa.
+volviera/volviese [reg] · volvieras/volvieses [reg] · volviera/volviese [reg] · volviéramos/volviésemos [reg] · volvierais/volvieseis [reg] · volvieran/volviesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹volvieron› → ‹volviera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹volvieron› → ‹volviera›. Bei ‹nosotros› mit Akzent: ‹volviéramos›.
+# es dormir pres | Normalmente yo duermo ocho horas.
+duermo [dipht] · duermes [dipht] · duerme [dipht] · dormimos [dipht] · dormís [dipht] · duermen [dipht]
+  Betonter Stamm: ‹o› wird ‹ue›. ‹dormimos› und ‹dormís› bleiben. Genauso: ‹poder›, ‹volver›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹duermes›, aber ‹dormimos›. Genauso: ‹poder›, ‹volver›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹duermes›, aber ‹dormís›. Genauso: ‹poder›, ‹volver›.
+# es dormir indef | Ayer yo dormí ocho horas.
+dormí [reg] · dormiste [reg] · durmió [3] · dormimos [reg] · dormisteis [reg] · durmieron [3]
+  Nur in der 3. Person wird ‹o› zu ‹u›: ‹durmió›, ‹durmieron›.
+# es dormir imp | Antes yo siempre dormía ocho horas.
+dormía [reg] · dormías [reg] · dormía [reg] · dormíamos [reg] · dormíais [reg] · dormían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es dormir subj | Es importante que yo duerma ocho horas.
+duerma [dipht] · duermas [dipht] · duerma [dipht] · durmamos [dipht] · durmáis [dipht] · duerman [dipht]
+  Stammwechsel wie im Präsens: ‹duermo› → ‹duerma›.
+  In ‹nosotros› und ‹vosotros› wird ‹o› zu ‹u›: ‹durmamos›, ‹durmáis›.
+# es dormir fut | Mañana yo dormiré ocho horas.
+dormiré [reg] · dormirás [reg] · dormirá [reg] · dormiremos [reg] · dormiréis [reg] · dormirán [reg]
+  Grundform und Endung: ‹dormir› + ‹-é›.
+  Grundform und Endung: ‹dormir› + ‹-ás›.
+  Grundform und Endung: ‹dormir› + ‹-á›.
+  Grundform und Endung: ‹dormir› + ‹-emos›.
+  Grundform und Endung: ‹dormir› + ‹-éis›.
+  Grundform und Endung: ‹dormir› + ‹-án›.
+# es dormir cond | En ese caso, yo dormiría ocho horas.
+dormiría [reg] · dormirías [reg] · dormiría [reg] · dormiríamos [reg] · dormiríais [reg] · dormirían [reg]
+  Grundform und Endung: ‹dormir› + ‹-ía›.
+  Grundform und Endung: ‹dormir› + ‹-ías›.
+  Grundform und Endung: ‹dormir› + ‹-íamos›.
+  Grundform und Endung: ‹dormir› + ‹-íais›.
+  Grundform und Endung: ‹dormir› + ‹-ían›.
+# es dormir ra | Ojalá yo durmiera ocho horas.
+durmiera/durmiese [3] · durmieras/durmieses [3] · durmiera/durmiese [3] · durmiéramos/durmiésemos [3] · durmierais/durmieseis [3] · durmieran/durmiesen [3]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹durmieron› → ‹durmiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹durmieron› → ‹durmiera›. Bei ‹nosotros› mit Akzent: ‹durmiéramos›.
+# es pedir pres | Normalmente yo pido ayuda.
+pido [ei] · pides [ei] · pide [ei] · pedimos [ei] · pedís [ei] · piden [ei]
+  Betonter Stamm: ‹e› wird ‹i›. ‹pedimos› und ‹pedís› bleiben. Genauso: ‹decir›, ‹repetir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹pides›, aber ‹pedimos›. Genauso: ‹decir›, ‹repetir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹pides›, aber ‹pedís›. Genauso: ‹decir›, ‹repetir›, ‹servir›.
+# es pedir indef | Ayer yo pedí ayuda.
+pedí [reg] · pediste [reg] · pidió [3] · pedimos [reg] · pedisteis [reg] · pidieron [3]
+  Nur in der 3. Person wird ‹e› zu ‹i›: ‹pidió›, ‹pidieron›. Genauso: ‹repetir›, ‹servir›.
+# es pedir imp | Antes yo siempre pedía ayuda.
+pedía [reg] · pedías [reg] · pedía [reg] · pedíamos [reg] · pedíais [reg] · pedían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es pedir subj | Es importante que yo pida ayuda.
+pida [ei] · pidas [ei] · pida [ei] · pidamos [ei] · pidáis [ei] · pidan [ei]
+  ‹e› wird ‹i›, in allen Personen: ‹pida›, ‹pidamos›. Genauso: ‹repetir›, ‹servir›.
+# es pedir fut | Mañana yo pediré ayuda.
+pediré [reg] · pedirás [reg] · pedirá [reg] · pediremos [reg] · pediréis [reg] · pedirán [reg]
+  Grundform und Endung: ‹pedir› + ‹-é›.
+  Grundform und Endung: ‹pedir› + ‹-ás›.
+  Grundform und Endung: ‹pedir› + ‹-á›.
+  Grundform und Endung: ‹pedir› + ‹-emos›.
+  Grundform und Endung: ‹pedir› + ‹-éis›.
+  Grundform und Endung: ‹pedir› + ‹-án›.
+# es pedir cond | En ese caso, yo pediría ayuda.
+pediría [reg] · pedirías [reg] · pediría [reg] · pediríamos [reg] · pediríais [reg] · pedirían [reg]
+  Grundform und Endung: ‹pedir› + ‹-ía›.
+  Grundform und Endung: ‹pedir› + ‹-ías›.
+  Grundform und Endung: ‹pedir› + ‹-íamos›.
+  Grundform und Endung: ‹pedir› + ‹-íais›.
+  Grundform und Endung: ‹pedir› + ‹-ían›.
+# es pedir ra | Ojalá yo pidiera ayuda.
+pidiera/pidiese [3] · pidieras/pidieses [3] · pidiera/pidiese [3] · pidiéramos/pidiésemos [3] · pidierais/pidieseis [3] · pidieran/pidiesen [3]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pidieron› → ‹pidiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pidieron› → ‹pidiera›. Bei ‹nosotros› mit Akzent: ‹pidiéramos›.
+# es conocer pres | Normalmente yo conozco a mucha gente.
+conozco [yo] · conoces [reg] · conoce [reg] · conocemos [reg] · conocéis [reg] · conocen [reg]
+  Nach Vokal wird ‹-cer› in der ‹yo›-Form zu ‹-zco›: ‹conozco›, wie ‹parezco›.
+# es conocer indef | Ayer yo conocí a mucha gente.
+conocí [reg] · conociste [reg] · conoció [reg] · conocimos [reg] · conocisteis [reg] · conocieron [reg]
+# es conocer imp | Antes yo siempre conocía a mucha gente.
+conocía [reg] · conocías [reg] · conocía [reg] · conocíamos [reg] · conocíais [reg] · conocían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es conocer subj | Es importante que yo conozca a mucha gente.
+conozca [yo] · conozcas [yo] · conozca [yo] · conozcamos [yo] · conozcáis [yo] · conozcan [yo]
+  Von der ‹yo›-Form des Präsens: ‹conozco› → ‹conozca›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es conocer fut | Mañana yo conoceré a mucha gente.
+conoceré [reg] · conocerás [reg] · conocerá [reg] · conoceremos [reg] · conoceréis [reg] · conocerán [reg]
+  Grundform und Endung: ‹conocer› + ‹-é›.
+  Grundform und Endung: ‹conocer› + ‹-ás›.
+  Grundform und Endung: ‹conocer› + ‹-á›.
+  Grundform und Endung: ‹conocer› + ‹-emos›.
+  Grundform und Endung: ‹conocer› + ‹-éis›.
+  Grundform und Endung: ‹conocer› + ‹-án›.
+# es conocer cond | En ese caso, yo conocería a mucha gente.
+conocería [reg] · conocerías [reg] · conocería [reg] · conoceríamos [reg] · conoceríais [reg] · conocerían [reg]
+  Grundform und Endung: ‹conocer› + ‹-ía›.
+  Grundform und Endung: ‹conocer› + ‹-ías›.
+  Grundform und Endung: ‹conocer› + ‹-íamos›.
+  Grundform und Endung: ‹conocer› + ‹-íais›.
+  Grundform und Endung: ‹conocer› + ‹-ían›.
+# es conocer ra | Ojalá yo conociera a mucha gente.
+conociera/conociese [reg] · conocieras/conocieses [reg] · conociera/conociese [reg] · conociéramos/conociésemos [reg] · conocierais/conocieseis [reg] · conocieran/conociesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹conocieron› → ‹conociera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹conocieron› → ‹conociera›. Bei ‹nosotros› mit Akzent: ‹conociéramos›.
+# es traer pres | Normalmente yo traigo el pan.
+traigo [yo] · traes [reg] · trae [reg] · traemos [reg] · traéis [reg] · traen [reg]
+  Die ‹yo›-Form endet auf ‹-go›: ‹traigo›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es traer indef | Ayer yo traje el pan.
+traje [stark] · trajiste [stark] · trajo [stark] · trajimos [stark] · trajisteis [stark] · trajeron [stark]
+  Starker Stamm ‹traj-›, Endungen ohne Akzent: ‹traje›, ‹trajo›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+  Starker Stamm ‹traj-›, Endungen ohne Akzent: ‹traje›, ‹trajo›. Nach ‹j› heißt es ‹-eron›. Genauso: ‹estar›, ‹tener›, ‹hacer›.
+# es traer imp | Antes yo siempre traía el pan.
+traía [reg] · traías [reg] · traía [reg] · traíamos [reg] · traíais [reg] · traían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es traer subj | Es importante que yo traiga el pan.
+traiga [yo] · traigas [yo] · traiga [yo] · traigamos [yo] · traigáis [yo] · traigan [yo]
+  Von der ‹yo›-Form des Präsens: ‹traigo› → ‹traiga›. Genauso: ‹tener›, ‹hacer›, ‹decir›.
+# es traer fut | Mañana yo traeré el pan.
+traeré [reg] · traerás [reg] · traerá [reg] · traeremos [reg] · traeréis [reg] · traerán [reg]
+  Grundform und Endung: ‹traer› + ‹-é›.
+  Grundform und Endung: ‹traer› + ‹-ás›.
+  Grundform und Endung: ‹traer› + ‹-á›.
+  Grundform und Endung: ‹traer› + ‹-emos›.
+  Grundform und Endung: ‹traer› + ‹-éis›.
+  Grundform und Endung: ‹traer› + ‹-án›.
+# es traer cond | En ese caso, yo traería el pan.
+traería [reg] · traerías [reg] · traería [reg] · traeríamos [reg] · traeríais [reg] · traerían [reg]
+  Grundform und Endung: ‹traer› + ‹-ía›.
+  Grundform und Endung: ‹traer› + ‹-ías›.
+  Grundform und Endung: ‹traer› + ‹-íamos›.
+  Grundform und Endung: ‹traer› + ‹-íais›.
+  Grundform und Endung: ‹traer› + ‹-ían›.
+# es traer ra | Ojalá yo trajera el pan.
+trajera/trajese [stark] · trajeras/trajeses [stark] · trajera/trajese [stark] · trajéramos/trajésemos [stark] · trajerais/trajeseis [stark] · trajeran/trajesen [stark]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹trajeron› → ‹trajera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹trajeron› → ‹trajera›. Bei ‹nosotros› mit Akzent: ‹trajéramos›.
+# es empezar pres | Normalmente yo empiezo a las ocho.
+empiezo [dipht] · empiezas [dipht] · empieza [dipht] · empezamos [dipht] · empezáis [dipht] · empiezan [dipht]
+  Betonter Stamm: ‹e› wird ‹ie›. ‹empezamos› und ‹empezáis› bleiben. Genauso: ‹tener›, ‹querer›, ‹venir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹empiezas›, aber ‹empezamos›. Genauso: ‹tener›, ‹querer›, ‹venir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹empiezas›, aber ‹empezáis›. Genauso: ‹tener›, ‹querer›, ‹venir›.
+# es empezar indef | Ayer yo empecé a las ocho.
+empecé [schreib] · empezaste [reg] · empezó [reg] · empezamos [reg] · empezasteis [reg] · empezaron [reg]
+  Vor ‹e› schreibt man ‹c› statt ‹z›: ‹empecé›.
+# es empezar imp | Antes yo siempre empezaba a las ocho.
+empezaba [reg] · empezabas [reg] · empezaba [reg] · empezábamos [reg] · empezabais [reg] · empezaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es empezar subj | Es importante que yo empiece a las ocho.
+empiece [dipht] · empieces [dipht] · empiece [dipht] · empecemos [dipht] · empecéis [dipht] · empiecen [dipht]
+  Stammwechsel wie im Präsens: ‹empiezo› → ‹empiece›. Vor ‹e› schreibt man ‹c› statt ‹z›. Genauso: ‹querer›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹empiece›, aber ‹empecemos›. Genauso: ‹querer›, ‹pensar›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹empiece›, aber ‹empecéis›. Genauso: ‹querer›, ‹pensar›.
+# es empezar fut | Mañana yo empezaré a las ocho.
+empezaré [reg] · empezarás [reg] · empezará [reg] · empezaremos [reg] · empezaréis [reg] · empezarán [reg]
+  Grundform und Endung: ‹empezar› + ‹-é›.
+  Grundform und Endung: ‹empezar› + ‹-ás›.
+  Grundform und Endung: ‹empezar› + ‹-á›.
+  Grundform und Endung: ‹empezar› + ‹-emos›.
+  Grundform und Endung: ‹empezar› + ‹-éis›.
+  Grundform und Endung: ‹empezar› + ‹-án›.
+# es empezar cond | En ese caso, yo empezaría a las ocho.
+empezaría [reg] · empezarías [reg] · empezaría [reg] · empezaríamos [reg] · empezaríais [reg] · empezarían [reg]
+  Grundform und Endung: ‹empezar› + ‹-ía›.
+  Grundform und Endung: ‹empezar› + ‹-ías›.
+  Grundform und Endung: ‹empezar› + ‹-íamos›.
+  Grundform und Endung: ‹empezar› + ‹-íais›.
+  Grundform und Endung: ‹empezar› + ‹-ían›.
+# es empezar ra | Ojalá yo empezara a las ocho.
+empezara/empezase [reg] · empezaras/empezases [reg] · empezara/empezase [reg] · empezáramos/empezásemos [reg] · empezarais/empezaseis [reg] · empezaran/empezasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹empezaron› → ‹empezara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹empezaron› → ‹empezara›. Bei ‹nosotros› mit Akzent: ‹empezáramos›.
+# es leer pres | Normalmente yo leo el periódico.
+leo [reg] · lees [reg] · lee [reg] · leemos [reg] · leéis [reg] · leen [reg]
+# es leer indef | Ayer yo leí el periódico.
+leí [reg] · leíste [schreib] · leyó [schreib] · leímos [schreib] · leísteis [schreib] · leyeron [schreib]
+  Mit Akzent, damit ‹e› und ‹i› getrennt klingen: ‹leíste›.
+  Zwischen zwei Vokalen wird ‹i› zu ‹y›: ‹leyó›, ‹leyeron›.
+  Mit Akzent, damit ‹e› und ‹i› getrennt klingen: ‹leímos›.
+  Mit Akzent, damit ‹e› und ‹i› getrennt klingen: ‹leísteis›.
+# es leer imp | Antes yo siempre leía el periódico.
+leía [reg] · leías [reg] · leía [reg] · leíamos [reg] · leíais [reg] · leían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es leer subj | Es importante que yo lea el periódico.
+lea [reg] · leas [reg] · lea [reg] · leamos [reg] · leáis [reg] · lean [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es leer fut | Mañana yo leeré el periódico.
+leeré [reg] · leerás [reg] · leerá [reg] · leeremos [reg] · leeréis [reg] · leerán [reg]
+  Grundform und Endung: ‹leer› + ‹-é›.
+  Grundform und Endung: ‹leer› + ‹-ás›.
+  Grundform und Endung: ‹leer› + ‹-á›.
+  Grundform und Endung: ‹leer› + ‹-emos›.
+  Grundform und Endung: ‹leer› + ‹-éis›.
+  Grundform und Endung: ‹leer› + ‹-án›.
+# es leer cond | En ese caso, yo leería el periódico.
+leería [reg] · leerías [reg] · leería [reg] · leeríamos [reg] · leeríais [reg] · leerían [reg]
+  Grundform und Endung: ‹leer› + ‹-ía›.
+  Grundform und Endung: ‹leer› + ‹-ías›.
+  Grundform und Endung: ‹leer› + ‹-íamos›.
+  Grundform und Endung: ‹leer› + ‹-íais›.
+  Grundform und Endung: ‹leer› + ‹-ían›.
+# es leer ra | Ojalá yo leyera el periódico.
+leyera/leyese [3] · leyeras/leyeses [3] · leyera/leyese [3] · leyéramos/leyésemos [3] · leyerais/leyeseis [3] · leyeran/leyesen [3]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹leyeron› → ‹leyera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹leyeron› → ‹leyera›. Bei ‹nosotros› mit Akzent: ‹leyéramos›.
+# es jugar pres | Normalmente yo juego al fútbol.
+juego [dipht] · juegas [dipht] · juega [dipht] · jugamos [dipht] · jugáis [dipht] · juegan [dipht]
+  Betonter Stamm: ‹u› wird ‹ue›. ‹jugamos› und ‹jugáis› bleiben.
+  Unbetonter Stamm, darum ohne Wechsel: ‹juegas›, aber ‹jugamos›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹juegas›, aber ‹jugáis›.
+# es jugar indef | Ayer yo jugué al fútbol.
+jugué [schreib] · jugaste [reg] · jugó [reg] · jugamos [reg] · jugasteis [reg] · jugaron [reg]
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹jugué›.
+# es jugar imp | Antes yo siempre jugaba al fútbol.
+jugaba [reg] · jugabas [reg] · jugaba [reg] · jugábamos [reg] · jugabais [reg] · jugaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es jugar subj | Es importante que yo juegue al fútbol.
+juegue [dipht] · juegues [dipht] · juegue [dipht] · juguemos [dipht] · juguéis [dipht] · jueguen [dipht]
+  Stammwechsel wie im Präsens: ‹juego› → ‹juegue›. Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt.
+  Unbetonter Stamm, darum ohne Wechsel: ‹juegue›, aber ‹juguemos›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹juegue›, aber ‹juguéis›.
+# es jugar fut | Mañana yo jugaré al fútbol.
+jugaré [reg] · jugarás [reg] · jugará [reg] · jugaremos [reg] · jugaréis [reg] · jugarán [reg]
+  Grundform und Endung: ‹jugar› + ‹-é›.
+  Grundform und Endung: ‹jugar› + ‹-ás›.
+  Grundform und Endung: ‹jugar› + ‹-á›.
+  Grundform und Endung: ‹jugar› + ‹-emos›.
+  Grundform und Endung: ‹jugar› + ‹-éis›.
+  Grundform und Endung: ‹jugar› + ‹-án›.
+# es jugar cond | En ese caso, yo jugaría al fútbol.
+jugaría [reg] · jugarías [reg] · jugaría [reg] · jugaríamos [reg] · jugaríais [reg] · jugarían [reg]
+  Grundform und Endung: ‹jugar› + ‹-ía›.
+  Grundform und Endung: ‹jugar› + ‹-ías›.
+  Grundform und Endung: ‹jugar› + ‹-íamos›.
+  Grundform und Endung: ‹jugar› + ‹-íais›.
+  Grundform und Endung: ‹jugar› + ‹-ían›.
+# es jugar ra | Ojalá yo jugara al fútbol.
+jugara/jugase [reg] · jugaras/jugases [reg] · jugara/jugase [reg] · jugáramos/jugásemos [reg] · jugarais/jugaseis [reg] · jugaran/jugasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹jugaron› → ‹jugara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹jugaron› → ‹jugara›. Bei ‹nosotros› mit Akzent: ‹jugáramos›.
+# es hablar pres | Normalmente yo hablo por teléfono.
+hablo [reg] · hablas [reg] · habla [reg] · hablamos [reg] · habláis [reg] · hablan [reg]
+# es hablar indef | Ayer yo hablé por teléfono.
+hablé [reg] · hablaste [reg] · habló [reg] · hablamos [reg] · hablasteis [reg] · hablaron [reg]
+# es hablar imp | Antes yo siempre hablaba por teléfono.
+hablaba [reg] · hablabas [reg] · hablaba [reg] · hablábamos [reg] · hablabais [reg] · hablaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es hablar subj | Es importante que yo hable por teléfono.
+hable [reg] · hables [reg] · hable [reg] · hablemos [reg] · habléis [reg] · hablen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es hablar fut | Mañana yo hablaré por teléfono.
+hablaré [reg] · hablarás [reg] · hablará [reg] · hablaremos [reg] · hablaréis [reg] · hablarán [reg]
+  Grundform und Endung: ‹hablar› + ‹-é›.
+  Grundform und Endung: ‹hablar› + ‹-ás›.
+  Grundform und Endung: ‹hablar› + ‹-á›.
+  Grundform und Endung: ‹hablar› + ‹-emos›.
+  Grundform und Endung: ‹hablar› + ‹-éis›.
+  Grundform und Endung: ‹hablar› + ‹-án›.
+# es hablar cond | En ese caso, yo hablaría por teléfono.
+hablaría [reg] · hablarías [reg] · hablaría [reg] · hablaríamos [reg] · hablaríais [reg] · hablarían [reg]
+  Grundform und Endung: ‹hablar› + ‹-ía›.
+  Grundform und Endung: ‹hablar› + ‹-ías›.
+  Grundform und Endung: ‹hablar› + ‹-íamos›.
+  Grundform und Endung: ‹hablar› + ‹-íais›.
+  Grundform und Endung: ‹hablar› + ‹-ían›.
+# es hablar ra | Ojalá yo hablara por teléfono.
+hablara/hablase [reg] · hablaras/hablases [reg] · hablara/hablase [reg] · habláramos/hablásemos [reg] · hablarais/hablaseis [reg] · hablaran/hablasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹hablaron› → ‹hablara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹hablaron› → ‹hablara›. Bei ‹nosotros› mit Akzent: ‹habláramos›.
+# es llegar pres | Normalmente yo llego a tiempo.
+llego [reg] · llegas [reg] · llega [reg] · llegamos [reg] · llegáis [reg] · llegan [reg]
+# es llegar indef | Ayer yo llegué a tiempo.
+llegué [schreib] · llegaste [reg] · llegó [reg] · llegamos [reg] · llegasteis [reg] · llegaron [reg]
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹llegué›.
+# es llegar imp | Antes yo siempre llegaba a tiempo.
+llegaba [reg] · llegabas [reg] · llegaba [reg] · llegábamos [reg] · llegabais [reg] · llegaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es llegar subj | Es importante que yo llegue a tiempo.
+llegue [schreib] · llegues [schreib] · llegue [schreib] · lleguemos [schreib] · lleguéis [schreib] · lleguen [schreib]
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹llegue›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹llegues›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹lleguemos›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹lleguéis›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹lleguen›.
+# es llegar fut | Mañana yo llegaré a tiempo.
+llegaré [reg] · llegarás [reg] · llegará [reg] · llegaremos [reg] · llegaréis [reg] · llegarán [reg]
+  Grundform und Endung: ‹llegar› + ‹-é›.
+  Grundform und Endung: ‹llegar› + ‹-ás›.
+  Grundform und Endung: ‹llegar› + ‹-á›.
+  Grundform und Endung: ‹llegar› + ‹-emos›.
+  Grundform und Endung: ‹llegar› + ‹-éis›.
+  Grundform und Endung: ‹llegar› + ‹-án›.
+# es llegar cond | En ese caso, yo llegaría a tiempo.
+llegaría [reg] · llegarías [reg] · llegaría [reg] · llegaríamos [reg] · llegaríais [reg] · llegarían [reg]
+  Grundform und Endung: ‹llegar› + ‹-ía›.
+  Grundform und Endung: ‹llegar› + ‹-ías›.
+  Grundform und Endung: ‹llegar› + ‹-íamos›.
+  Grundform und Endung: ‹llegar› + ‹-íais›.
+  Grundform und Endung: ‹llegar› + ‹-ían›.
+# es llegar ra | Ojalá yo llegara a tiempo.
+llegara/llegase [reg] · llegaras/llegases [reg] · llegara/llegase [reg] · llegáramos/llegásemos [reg] · llegarais/llegaseis [reg] · llegaran/llegasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹llegaron› → ‹llegara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹llegaron› → ‹llegara›. Bei ‹nosotros› mit Akzent: ‹llegáramos›.
+# es trabajar pres | Normalmente yo trabajo desde casa.
+trabajo [reg] · trabajas [reg] · trabaja [reg] · trabajamos [reg] · trabajáis [reg] · trabajan [reg]
+# es trabajar indef | Ayer yo trabajé desde casa.
+trabajé [reg] · trabajaste [reg] · trabajó [reg] · trabajamos [reg] · trabajasteis [reg] · trabajaron [reg]
+# es trabajar imp | Antes yo siempre trabajaba desde casa.
+trabajaba [reg] · trabajabas [reg] · trabajaba [reg] · trabajábamos [reg] · trabajabais [reg] · trabajaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es trabajar subj | Es importante que yo trabaje desde casa.
+trabaje [reg] · trabajes [reg] · trabaje [reg] · trabajemos [reg] · trabajéis [reg] · trabajen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es trabajar fut | Mañana yo trabajaré desde casa.
+trabajaré [reg] · trabajarás [reg] · trabajará [reg] · trabajaremos [reg] · trabajaréis [reg] · trabajarán [reg]
+  Grundform und Endung: ‹trabajar› + ‹-é›.
+  Grundform und Endung: ‹trabajar› + ‹-ás›.
+  Grundform und Endung: ‹trabajar› + ‹-á›.
+  Grundform und Endung: ‹trabajar› + ‹-emos›.
+  Grundform und Endung: ‹trabajar› + ‹-éis›.
+  Grundform und Endung: ‹trabajar› + ‹-án›.
+# es trabajar cond | En ese caso, yo trabajaría desde casa.
+trabajaría [reg] · trabajarías [reg] · trabajaría [reg] · trabajaríamos [reg] · trabajaríais [reg] · trabajarían [reg]
+  Grundform und Endung: ‹trabajar› + ‹-ía›.
+  Grundform und Endung: ‹trabajar› + ‹-ías›.
+  Grundform und Endung: ‹trabajar› + ‹-íamos›.
+  Grundform und Endung: ‹trabajar› + ‹-íais›.
+  Grundform und Endung: ‹trabajar› + ‹-ían›.
+# es trabajar ra | Ojalá yo trabajara desde casa.
+trabajara/trabajase [reg] · trabajaras/trabajases [reg] · trabajara/trabajase [reg] · trabajáramos/trabajásemos [reg] · trabajarais/trabajaseis [reg] · trabajaran/trabajasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹trabajaron› → ‹trabajara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹trabajaron› → ‹trabajara›. Bei ‹nosotros› mit Akzent: ‹trabajáramos›.
+# es comprar pres | Normalmente yo compro fruta.
+compro [reg] · compras [reg] · compra [reg] · compramos [reg] · compráis [reg] · compran [reg]
+# es comprar indef | Ayer yo compré fruta.
+compré [reg] · compraste [reg] · compró [reg] · compramos [reg] · comprasteis [reg] · compraron [reg]
+# es comprar imp | Antes yo siempre compraba fruta.
+compraba [reg] · comprabas [reg] · compraba [reg] · comprábamos [reg] · comprabais [reg] · compraban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es comprar subj | Es importante que yo compre fruta.
+compre [reg] · compres [reg] · compre [reg] · compremos [reg] · compréis [reg] · compren [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es comprar fut | Mañana yo compraré fruta.
+compraré [reg] · comprarás [reg] · comprará [reg] · compraremos [reg] · compraréis [reg] · comprarán [reg]
+  Grundform und Endung: ‹comprar› + ‹-é›.
+  Grundform und Endung: ‹comprar› + ‹-ás›.
+  Grundform und Endung: ‹comprar› + ‹-á›.
+  Grundform und Endung: ‹comprar› + ‹-emos›.
+  Grundform und Endung: ‹comprar› + ‹-éis›.
+  Grundform und Endung: ‹comprar› + ‹-án›.
+# es comprar cond | En ese caso, yo compraría fruta.
+compraría [reg] · comprarías [reg] · compraría [reg] · compraríamos [reg] · compraríais [reg] · comprarían [reg]
+  Grundform und Endung: ‹comprar› + ‹-ía›.
+  Grundform und Endung: ‹comprar› + ‹-ías›.
+  Grundform und Endung: ‹comprar› + ‹-íamos›.
+  Grundform und Endung: ‹comprar› + ‹-íais›.
+  Grundform und Endung: ‹comprar› + ‹-ían›.
+# es comprar ra | Ojalá yo comprara fruta.
+comprara/comprase [reg] · compraras/comprases [reg] · comprara/comprase [reg] · compráramos/comprásemos [reg] · comprarais/compraseis [reg] · compraran/comprasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹compraron› → ‹comprara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹compraron› → ‹comprara›. Bei ‹nosotros› mit Akzent: ‹compráramos›.
+# es escuchar pres | Normalmente yo escucho la radio.
+escucho [reg] · escuchas [reg] · escucha [reg] · escuchamos [reg] · escucháis [reg] · escuchan [reg]
+# es escuchar indef | Ayer yo escuché la radio.
+escuché [reg] · escuchaste [reg] · escuchó [reg] · escuchamos [reg] · escuchasteis [reg] · escucharon [reg]
+# es escuchar imp | Antes yo siempre escuchaba la radio.
+escuchaba [reg] · escuchabas [reg] · escuchaba [reg] · escuchábamos [reg] · escuchabais [reg] · escuchaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es escuchar subj | Es importante que yo escuche la radio.
+escuche [reg] · escuches [reg] · escuche [reg] · escuchemos [reg] · escuchéis [reg] · escuchen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es escuchar fut | Mañana yo escucharé la radio.
+escucharé [reg] · escucharás [reg] · escuchará [reg] · escucharemos [reg] · escucharéis [reg] · escucharán [reg]
+  Grundform und Endung: ‹escuchar› + ‹-é›.
+  Grundform und Endung: ‹escuchar› + ‹-ás›.
+  Grundform und Endung: ‹escuchar› + ‹-á›.
+  Grundform und Endung: ‹escuchar› + ‹-emos›.
+  Grundform und Endung: ‹escuchar› + ‹-éis›.
+  Grundform und Endung: ‹escuchar› + ‹-án›.
+# es escuchar cond | En ese caso, yo escucharía la radio.
+escucharía [reg] · escucharías [reg] · escucharía [reg] · escucharíamos [reg] · escucharíais [reg] · escucharían [reg]
+  Grundform und Endung: ‹escuchar› + ‹-ía›.
+  Grundform und Endung: ‹escuchar› + ‹-ías›.
+  Grundform und Endung: ‹escuchar› + ‹-íamos›.
+  Grundform und Endung: ‹escuchar› + ‹-íais›.
+  Grundform und Endung: ‹escuchar› + ‹-ían›.
+# es escuchar ra | Ojalá yo escuchara la radio.
+escuchara/escuchase [reg] · escucharas/escuchases [reg] · escuchara/escuchase [reg] · escucháramos/escuchásemos [reg] · escucharais/escuchaseis [reg] · escucharan/escuchasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹escucharon› → ‹escuchara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹escucharon› → ‹escuchara›. Bei ‹nosotros› mit Akzent: ‹escucháramos›.
+# es viajar pres | Normalmente yo viajo en tren.
+viajo [reg] · viajas [reg] · viaja [reg] · viajamos [reg] · viajáis [reg] · viajan [reg]
+# es viajar indef | Ayer yo viajé en tren.
+viajé [reg] · viajaste [reg] · viajó [reg] · viajamos [reg] · viajasteis [reg] · viajaron [reg]
+# es viajar imp | Antes yo siempre viajaba en tren.
+viajaba [reg] · viajabas [reg] · viajaba [reg] · viajábamos [reg] · viajabais [reg] · viajaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es viajar subj | Es importante que yo viaje en tren.
+viaje [reg] · viajes [reg] · viaje [reg] · viajemos [reg] · viajéis [reg] · viajen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es viajar fut | Mañana yo viajaré en tren.
+viajaré [reg] · viajarás [reg] · viajará [reg] · viajaremos [reg] · viajaréis [reg] · viajarán [reg]
+  Grundform und Endung: ‹viajar› + ‹-é›.
+  Grundform und Endung: ‹viajar› + ‹-ás›.
+  Grundform und Endung: ‹viajar› + ‹-á›.
+  Grundform und Endung: ‹viajar› + ‹-emos›.
+  Grundform und Endung: ‹viajar› + ‹-éis›.
+  Grundform und Endung: ‹viajar› + ‹-án›.
+# es viajar cond | En ese caso, yo viajaría en tren.
+viajaría [reg] · viajarías [reg] · viajaría [reg] · viajaríamos [reg] · viajaríais [reg] · viajarían [reg]
+  Grundform und Endung: ‹viajar› + ‹-ía›.
+  Grundform und Endung: ‹viajar› + ‹-ías›.
+  Grundform und Endung: ‹viajar› + ‹-íamos›.
+  Grundform und Endung: ‹viajar› + ‹-íais›.
+  Grundform und Endung: ‹viajar› + ‹-ían›.
+# es viajar ra | Ojalá yo viajara en tren.
+viajara/viajase [reg] · viajaras/viajases [reg] · viajara/viajase [reg] · viajáramos/viajásemos [reg] · viajarais/viajaseis [reg] · viajaran/viajasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹viajaron› → ‹viajara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹viajaron› → ‹viajara›. Bei ‹nosotros› mit Akzent: ‹viajáramos›.
+# es cocinar pres | Normalmente yo cocino para todos.
+cocino [reg] · cocinas [reg] · cocina [reg] · cocinamos [reg] · cocináis [reg] · cocinan [reg]
+# es cocinar indef | Ayer yo cociné para todos.
+cociné [reg] · cocinaste [reg] · cocinó [reg] · cocinamos [reg] · cocinasteis [reg] · cocinaron [reg]
+# es cocinar imp | Antes yo siempre cocinaba para todos.
+cocinaba [reg] · cocinabas [reg] · cocinaba [reg] · cocinábamos [reg] · cocinabais [reg] · cocinaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es cocinar subj | Es importante que yo cocine para todos.
+cocine [reg] · cocines [reg] · cocine [reg] · cocinemos [reg] · cocinéis [reg] · cocinen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es cocinar fut | Mañana yo cocinaré para todos.
+cocinaré [reg] · cocinarás [reg] · cocinará [reg] · cocinaremos [reg] · cocinaréis [reg] · cocinarán [reg]
+  Grundform und Endung: ‹cocinar› + ‹-é›.
+  Grundform und Endung: ‹cocinar› + ‹-ás›.
+  Grundform und Endung: ‹cocinar› + ‹-á›.
+  Grundform und Endung: ‹cocinar› + ‹-emos›.
+  Grundform und Endung: ‹cocinar› + ‹-éis›.
+  Grundform und Endung: ‹cocinar› + ‹-án›.
+# es cocinar cond | En ese caso, yo cocinaría para todos.
+cocinaría [reg] · cocinarías [reg] · cocinaría [reg] · cocinaríamos [reg] · cocinaríais [reg] · cocinarían [reg]
+  Grundform und Endung: ‹cocinar› + ‹-ía›.
+  Grundform und Endung: ‹cocinar› + ‹-ías›.
+  Grundform und Endung: ‹cocinar› + ‹-íamos›.
+  Grundform und Endung: ‹cocinar› + ‹-íais›.
+  Grundform und Endung: ‹cocinar› + ‹-ían›.
+# es cocinar ra | Ojalá yo cocinara para todos.
+cocinara/cocinase [reg] · cocinaras/cocinases [reg] · cocinara/cocinase [reg] · cocináramos/cocinásemos [reg] · cocinarais/cocinaseis [reg] · cocinaran/cocinasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹cocinaron› → ‹cocinara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹cocinaron› → ‹cocinara›. Bei ‹nosotros› mit Akzent: ‹cocináramos›.
+# es bailar pres | Normalmente yo bailo en las fiestas.
+bailo [reg] · bailas [reg] · baila [reg] · bailamos [reg] · bailáis [reg] · bailan [reg]
+# es bailar indef | Ayer yo bailé en la fiesta.
+bailé [reg] · bailaste [reg] · bailó [reg] · bailamos [reg] · bailasteis [reg] · bailaron [reg]
+# es bailar imp | Antes yo siempre bailaba en las fiestas.
+bailaba [reg] · bailabas [reg] · bailaba [reg] · bailábamos [reg] · bailabais [reg] · bailaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es bailar subj | Es importante que yo baile en la fiesta.
+baile [reg] · bailes [reg] · baile [reg] · bailemos [reg] · bailéis [reg] · bailen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es bailar fut | Mañana yo bailaré en la fiesta.
+bailaré [reg] · bailarás [reg] · bailará [reg] · bailaremos [reg] · bailaréis [reg] · bailarán [reg]
+  Grundform und Endung: ‹bailar› + ‹-é›.
+  Grundform und Endung: ‹bailar› + ‹-ás›.
+  Grundform und Endung: ‹bailar› + ‹-á›.
+  Grundform und Endung: ‹bailar› + ‹-emos›.
+  Grundform und Endung: ‹bailar› + ‹-éis›.
+  Grundform und Endung: ‹bailar› + ‹-án›.
+# es bailar cond | En ese caso, yo bailaría en la fiesta.
+bailaría [reg] · bailarías [reg] · bailaría [reg] · bailaríamos [reg] · bailaríais [reg] · bailarían [reg]
+  Grundform und Endung: ‹bailar› + ‹-ía›.
+  Grundform und Endung: ‹bailar› + ‹-ías›.
+  Grundform und Endung: ‹bailar› + ‹-íamos›.
+  Grundform und Endung: ‹bailar› + ‹-íais›.
+  Grundform und Endung: ‹bailar› + ‹-ían›.
+# es bailar ra | Ojalá yo bailara en la fiesta.
+bailara/bailase [reg] · bailaras/bailases [reg] · bailara/bailase [reg] · bailáramos/bailásemos [reg] · bailarais/bailaseis [reg] · bailaran/bailasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹bailaron› → ‹bailara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹bailaron› → ‹bailara›. Bei ‹nosotros› mit Akzent: ‹bailáramos›.
+# es estudiar pres | Normalmente yo estudio mucho.
+estudio [reg] · estudias [reg] · estudia [reg] · estudiamos [reg] · estudiáis [reg] · estudian [reg]
+# es estudiar indef | Ayer yo estudié mucho.
+estudié [reg] · estudiaste [reg] · estudió [reg] · estudiamos [reg] · estudiasteis [reg] · estudiaron [reg]
+# es estudiar imp | Antes yo siempre estudiaba mucho.
+estudiaba [reg] · estudiabas [reg] · estudiaba [reg] · estudiábamos [reg] · estudiabais [reg] · estudiaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es estudiar subj | Es importante que yo estudie mucho.
+estudie [reg] · estudies [reg] · estudie [reg] · estudiemos [reg] · estudiéis [reg] · estudien [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es estudiar fut | Mañana yo estudiaré mucho.
+estudiaré [reg] · estudiarás [reg] · estudiará [reg] · estudiaremos [reg] · estudiaréis [reg] · estudiarán [reg]
+  Grundform und Endung: ‹estudiar› + ‹-é›.
+  Grundform und Endung: ‹estudiar› + ‹-ás›.
+  Grundform und Endung: ‹estudiar› + ‹-á›.
+  Grundform und Endung: ‹estudiar› + ‹-emos›.
+  Grundform und Endung: ‹estudiar› + ‹-éis›.
+  Grundform und Endung: ‹estudiar› + ‹-án›.
+# es estudiar cond | En ese caso, yo estudiaría mucho.
+estudiaría [reg] · estudiarías [reg] · estudiaría [reg] · estudiaríamos [reg] · estudiaríais [reg] · estudiarían [reg]
+  Grundform und Endung: ‹estudiar› + ‹-ía›.
+  Grundform und Endung: ‹estudiar› + ‹-ías›.
+  Grundform und Endung: ‹estudiar› + ‹-íamos›.
+  Grundform und Endung: ‹estudiar› + ‹-íais›.
+  Grundform und Endung: ‹estudiar› + ‹-ían›.
+# es estudiar ra | Ojalá yo estudiara mucho.
+estudiara/estudiase [reg] · estudiaras/estudiases [reg] · estudiara/estudiase [reg] · estudiáramos/estudiásemos [reg] · estudiarais/estudiaseis [reg] · estudiaran/estudiasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹estudiaron› → ‹estudiara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹estudiaron› → ‹estudiara›. Bei ‹nosotros› mit Akzent: ‹estudiáramos›.
+# es llamar pres | Normalmente yo llamo a los abuelos.
+llamo [reg] · llamas [reg] · llama [reg] · llamamos [reg] · llamáis [reg] · llaman [reg]
+# es llamar indef | Ayer yo llamé a los abuelos.
+llamé [reg] · llamaste [reg] · llamó [reg] · llamamos [reg] · llamasteis [reg] · llamaron [reg]
+# es llamar imp | Antes yo siempre llamaba a los abuelos.
+llamaba [reg] · llamabas [reg] · llamaba [reg] · llamábamos [reg] · llamabais [reg] · llamaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es llamar subj | Es importante que yo llame a los abuelos.
+llame [reg] · llames [reg] · llame [reg] · llamemos [reg] · llaméis [reg] · llamen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es llamar fut | Mañana yo llamaré a los abuelos.
+llamaré [reg] · llamarás [reg] · llamará [reg] · llamaremos [reg] · llamaréis [reg] · llamarán [reg]
+  Grundform und Endung: ‹llamar› + ‹-é›.
+  Grundform und Endung: ‹llamar› + ‹-ás›.
+  Grundform und Endung: ‹llamar› + ‹-á›.
+  Grundform und Endung: ‹llamar› + ‹-emos›.
+  Grundform und Endung: ‹llamar› + ‹-éis›.
+  Grundform und Endung: ‹llamar› + ‹-án›.
+# es llamar cond | En ese caso, yo llamaría a los abuelos.
+llamaría [reg] · llamarías [reg] · llamaría [reg] · llamaríamos [reg] · llamaríais [reg] · llamarían [reg]
+  Grundform und Endung: ‹llamar› + ‹-ía›.
+  Grundform und Endung: ‹llamar› + ‹-ías›.
+  Grundform und Endung: ‹llamar› + ‹-íamos›.
+  Grundform und Endung: ‹llamar› + ‹-íais›.
+  Grundform und Endung: ‹llamar› + ‹-ían›.
+# es llamar ra | Ojalá yo llamara a los abuelos.
+llamara/llamase [reg] · llamaras/llamases [reg] · llamara/llamase [reg] · llamáramos/llamásemos [reg] · llamarais/llamaseis [reg] · llamaran/llamasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹llamaron› → ‹llamara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹llamaron› → ‹llamara›. Bei ‹nosotros› mit Akzent: ‹llamáramos›.
+# es tomar pres | Normalmente yo tomo el autobús.
+tomo [reg] · tomas [reg] · toma [reg] · tomamos [reg] · tomáis [reg] · toman [reg]
+# es tomar indef | Ayer yo tomé el autobús.
+tomé [reg] · tomaste [reg] · tomó [reg] · tomamos [reg] · tomasteis [reg] · tomaron [reg]
+# es tomar imp | Antes yo siempre tomaba el autobús.
+tomaba [reg] · tomabas [reg] · tomaba [reg] · tomábamos [reg] · tomabais [reg] · tomaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es tomar subj | Es importante que yo tome el autobús.
+tome [reg] · tomes [reg] · tome [reg] · tomemos [reg] · toméis [reg] · tomen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es tomar fut | Mañana yo tomaré el autobús.
+tomaré [reg] · tomarás [reg] · tomará [reg] · tomaremos [reg] · tomaréis [reg] · tomarán [reg]
+  Grundform und Endung: ‹tomar› + ‹-é›.
+  Grundform und Endung: ‹tomar› + ‹-ás›.
+  Grundform und Endung: ‹tomar› + ‹-á›.
+  Grundform und Endung: ‹tomar› + ‹-emos›.
+  Grundform und Endung: ‹tomar› + ‹-éis›.
+  Grundform und Endung: ‹tomar› + ‹-án›.
+# es tomar cond | En ese caso, yo tomaría el autobús.
+tomaría [reg] · tomarías [reg] · tomaría [reg] · tomaríamos [reg] · tomaríais [reg] · tomarían [reg]
+  Grundform und Endung: ‹tomar› + ‹-ía›.
+  Grundform und Endung: ‹tomar› + ‹-ías›.
+  Grundform und Endung: ‹tomar› + ‹-íamos›.
+  Grundform und Endung: ‹tomar› + ‹-íais›.
+  Grundform und Endung: ‹tomar› + ‹-ían›.
+# es tomar ra | Ojalá yo tomara el autobús.
+tomara/tomase [reg] · tomaras/tomases [reg] · tomara/tomase [reg] · tomáramos/tomásemos [reg] · tomarais/tomaseis [reg] · tomaran/tomasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tomaron› → ‹tomara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tomaron› → ‹tomara›. Bei ‹nosotros› mit Akzent: ‹tomáramos›.
+# es cenar pres | Normalmente yo ceno en casa.
+ceno [reg] · cenas [reg] · cena [reg] · cenamos [reg] · cenáis [reg] · cenan [reg]
+# es cenar indef | Ayer yo cené en casa.
+cené [reg] · cenaste [reg] · cenó [reg] · cenamos [reg] · cenasteis [reg] · cenaron [reg]
+# es cenar imp | Antes yo siempre cenaba en casa.
+cenaba [reg] · cenabas [reg] · cenaba [reg] · cenábamos [reg] · cenabais [reg] · cenaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es cenar subj | Es importante que yo cene en casa.
+cene [reg] · cenes [reg] · cene [reg] · cenemos [reg] · cenéis [reg] · cenen [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es cenar fut | Mañana yo cenaré en casa.
+cenaré [reg] · cenarás [reg] · cenará [reg] · cenaremos [reg] · cenaréis [reg] · cenarán [reg]
+  Grundform und Endung: ‹cenar› + ‹-é›.
+  Grundform und Endung: ‹cenar› + ‹-ás›.
+  Grundform und Endung: ‹cenar› + ‹-á›.
+  Grundform und Endung: ‹cenar› + ‹-emos›.
+  Grundform und Endung: ‹cenar› + ‹-éis›.
+  Grundform und Endung: ‹cenar› + ‹-án›.
+# es cenar cond | En ese caso, yo cenaría en casa.
+cenaría [reg] · cenarías [reg] · cenaría [reg] · cenaríamos [reg] · cenaríais [reg] · cenarían [reg]
+  Grundform und Endung: ‹cenar› + ‹-ía›.
+  Grundform und Endung: ‹cenar› + ‹-ías›.
+  Grundform und Endung: ‹cenar› + ‹-íamos›.
+  Grundform und Endung: ‹cenar› + ‹-íais›.
+  Grundform und Endung: ‹cenar› + ‹-ían›.
+# es cenar ra | Ojalá yo cenara en casa.
+cenara/cenase [reg] · cenaras/cenases [reg] · cenara/cenase [reg] · cenáramos/cenásemos [reg] · cenarais/cenaseis [reg] · cenaran/cenasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹cenaron› → ‹cenara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹cenaron› → ‹cenara›. Bei ‹nosotros› mit Akzent: ‹cenáramos›.
+# es ayudar pres | Normalmente yo ayudo en casa.
+ayudo [reg] · ayudas [reg] · ayuda [reg] · ayudamos [reg] · ayudáis [reg] · ayudan [reg]
+# es ayudar indef | Ayer yo ayudé en casa.
+ayudé [reg] · ayudaste [reg] · ayudó [reg] · ayudamos [reg] · ayudasteis [reg] · ayudaron [reg]
+# es ayudar imp | Antes yo siempre ayudaba en casa.
+ayudaba [reg] · ayudabas [reg] · ayudaba [reg] · ayudábamos [reg] · ayudabais [reg] · ayudaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es ayudar subj | Es importante que yo ayude en casa.
+ayude [reg] · ayudes [reg] · ayude [reg] · ayudemos [reg] · ayudéis [reg] · ayuden [reg]
+  Verben auf ‹-ar› bekommen im Subjuntivo ‹e›.
+# es ayudar fut | Mañana yo ayudaré en casa.
+ayudaré [reg] · ayudarás [reg] · ayudará [reg] · ayudaremos [reg] · ayudaréis [reg] · ayudarán [reg]
+  Grundform und Endung: ‹ayudar› + ‹-é›.
+  Grundform und Endung: ‹ayudar› + ‹-ás›.
+  Grundform und Endung: ‹ayudar› + ‹-á›.
+  Grundform und Endung: ‹ayudar› + ‹-emos›.
+  Grundform und Endung: ‹ayudar› + ‹-éis›.
+  Grundform und Endung: ‹ayudar› + ‹-án›.
+# es ayudar cond | En ese caso, yo ayudaría en casa.
+ayudaría [reg] · ayudarías [reg] · ayudaría [reg] · ayudaríamos [reg] · ayudaríais [reg] · ayudarían [reg]
+  Grundform und Endung: ‹ayudar› + ‹-ía›.
+  Grundform und Endung: ‹ayudar› + ‹-ías›.
+  Grundform und Endung: ‹ayudar› + ‹-íamos›.
+  Grundform und Endung: ‹ayudar› + ‹-íais›.
+  Grundform und Endung: ‹ayudar› + ‹-ían›.
+# es ayudar ra | Ojalá yo ayudara en casa.
+ayudara/ayudase [reg] · ayudaras/ayudases [reg] · ayudara/ayudase [reg] · ayudáramos/ayudásemos [reg] · ayudarais/ayudaseis [reg] · ayudaran/ayudasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹ayudaron› → ‹ayudara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹ayudaron› → ‹ayudara›. Bei ‹nosotros› mit Akzent: ‹ayudáramos›.
+# es comer pres | Normalmente yo como verdura.
+como [reg] · comes [reg] · come [reg] · comemos [reg] · coméis [reg] · comen [reg]
+# es comer indef | Ayer yo comí verdura.
+comí [reg] · comiste [reg] · comió [reg] · comimos [reg] · comisteis [reg] · comieron [reg]
+# es comer imp | Antes yo siempre comía verdura.
+comía [reg] · comías [reg] · comía [reg] · comíamos [reg] · comíais [reg] · comían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es comer subj | Es importante que yo coma verdura.
+coma [reg] · comas [reg] · coma [reg] · comamos [reg] · comáis [reg] · coman [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es comer fut | Mañana yo comeré verdura.
+comeré [reg] · comerás [reg] · comerá [reg] · comeremos [reg] · comeréis [reg] · comerán [reg]
+  Grundform und Endung: ‹comer› + ‹-é›.
+  Grundform und Endung: ‹comer› + ‹-ás›.
+  Grundform und Endung: ‹comer› + ‹-á›.
+  Grundform und Endung: ‹comer› + ‹-emos›.
+  Grundform und Endung: ‹comer› + ‹-éis›.
+  Grundform und Endung: ‹comer› + ‹-án›.
+# es comer cond | En ese caso, yo comería verdura.
+comería [reg] · comerías [reg] · comería [reg] · comeríamos [reg] · comeríais [reg] · comerían [reg]
+  Grundform und Endung: ‹comer› + ‹-ía›.
+  Grundform und Endung: ‹comer› + ‹-ías›.
+  Grundform und Endung: ‹comer› + ‹-íamos›.
+  Grundform und Endung: ‹comer› + ‹-íais›.
+  Grundform und Endung: ‹comer› + ‹-ían›.
+# es comer ra | Ojalá yo comiera verdura.
+comiera/comiese [reg] · comieras/comieses [reg] · comiera/comiese [reg] · comiéramos/comiésemos [reg] · comierais/comieseis [reg] · comieran/comiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹comieron› → ‹comiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹comieron› → ‹comiera›. Bei ‹nosotros› mit Akzent: ‹comiéramos›.
+# es beber pres | Normalmente yo bebo agua.
+bebo [reg] · bebes [reg] · bebe [reg] · bebemos [reg] · bebéis [reg] · beben [reg]
+# es beber indef | Ayer yo bebí agua.
+bebí [reg] · bebiste [reg] · bebió [reg] · bebimos [reg] · bebisteis [reg] · bebieron [reg]
+# es beber imp | Antes yo siempre bebía agua.
+bebía [reg] · bebías [reg] · bebía [reg] · bebíamos [reg] · bebíais [reg] · bebían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es beber subj | Es importante que yo beba agua.
+beba [reg] · bebas [reg] · beba [reg] · bebamos [reg] · bebáis [reg] · beban [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es beber fut | Mañana yo beberé agua.
+beberé [reg] · beberás [reg] · beberá [reg] · beberemos [reg] · beberéis [reg] · beberán [reg]
+  Grundform und Endung: ‹beber› + ‹-é›.
+  Grundform und Endung: ‹beber› + ‹-ás›.
+  Grundform und Endung: ‹beber› + ‹-á›.
+  Grundform und Endung: ‹beber› + ‹-emos›.
+  Grundform und Endung: ‹beber› + ‹-éis›.
+  Grundform und Endung: ‹beber› + ‹-án›.
+# es beber cond | En ese caso, yo bebería agua.
+bebería [reg] · beberías [reg] · bebería [reg] · beberíamos [reg] · beberíais [reg] · beberían [reg]
+  Grundform und Endung: ‹beber› + ‹-ía›.
+  Grundform und Endung: ‹beber› + ‹-ías›.
+  Grundform und Endung: ‹beber› + ‹-íamos›.
+  Grundform und Endung: ‹beber› + ‹-íais›.
+  Grundform und Endung: ‹beber› + ‹-ían›.
+# es beber ra | Ojalá yo bebiera agua.
+bebiera/bebiese [reg] · bebieras/bebieses [reg] · bebiera/bebiese [reg] · bebiéramos/bebiésemos [reg] · bebierais/bebieseis [reg] · bebieran/bebiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹bebieron› → ‹bebiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹bebieron› → ‹bebiera›. Bei ‹nosotros› mit Akzent: ‹bebiéramos›.
+# es aprender pres | Normalmente yo aprendo algo nuevo.
+aprendo [reg] · aprendes [reg] · aprende [reg] · aprendemos [reg] · aprendéis [reg] · aprenden [reg]
+# es aprender indef | Ayer yo aprendí algo nuevo.
+aprendí [reg] · aprendiste [reg] · aprendió [reg] · aprendimos [reg] · aprendisteis [reg] · aprendieron [reg]
+# es aprender imp | Antes yo siempre aprendía algo nuevo.
+aprendía [reg] · aprendías [reg] · aprendía [reg] · aprendíamos [reg] · aprendíais [reg] · aprendían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es aprender subj | Es importante que yo aprenda algo nuevo.
+aprenda [reg] · aprendas [reg] · aprenda [reg] · aprendamos [reg] · aprendáis [reg] · aprendan [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es aprender fut | Mañana yo aprenderé algo nuevo.
+aprenderé [reg] · aprenderás [reg] · aprenderá [reg] · aprenderemos [reg] · aprenderéis [reg] · aprenderán [reg]
+  Grundform und Endung: ‹aprender› + ‹-é›.
+  Grundform und Endung: ‹aprender› + ‹-ás›.
+  Grundform und Endung: ‹aprender› + ‹-á›.
+  Grundform und Endung: ‹aprender› + ‹-emos›.
+  Grundform und Endung: ‹aprender› + ‹-éis›.
+  Grundform und Endung: ‹aprender› + ‹-án›.
+# es aprender cond | En ese caso, yo aprendería algo nuevo.
+aprendería [reg] · aprenderías [reg] · aprendería [reg] · aprenderíamos [reg] · aprenderíais [reg] · aprenderían [reg]
+  Grundform und Endung: ‹aprender› + ‹-ía›.
+  Grundform und Endung: ‹aprender› + ‹-ías›.
+  Grundform und Endung: ‹aprender› + ‹-íamos›.
+  Grundform und Endung: ‹aprender› + ‹-íais›.
+  Grundform und Endung: ‹aprender› + ‹-ían›.
+# es aprender ra | Ojalá yo aprendiera algo nuevo.
+aprendiera/aprendiese [reg] · aprendieras/aprendieses [reg] · aprendiera/aprendiese [reg] · aprendiéramos/aprendiésemos [reg] · aprendierais/aprendieseis [reg] · aprendieran/aprendiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹aprendieron› → ‹aprendiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹aprendieron› → ‹aprendiera›. Bei ‹nosotros› mit Akzent: ‹aprendiéramos›.
+# es vender pres | Normalmente yo vendo en el mercado.
+vendo [reg] · vendes [reg] · vende [reg] · vendemos [reg] · vendéis [reg] · venden [reg]
+# es vender indef | Ayer yo vendí en el mercado.
+vendí [reg] · vendiste [reg] · vendió [reg] · vendimos [reg] · vendisteis [reg] · vendieron [reg]
+# es vender imp | Antes yo siempre vendía en el mercado.
+vendía [reg] · vendías [reg] · vendía [reg] · vendíamos [reg] · vendíais [reg] · vendían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es vender subj | Es importante que yo venda en el mercado.
+venda [reg] · vendas [reg] · venda [reg] · vendamos [reg] · vendáis [reg] · vendan [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es vender fut | Mañana yo venderé en el mercado.
+venderé [reg] · venderás [reg] · venderá [reg] · venderemos [reg] · venderéis [reg] · venderán [reg]
+  Grundform und Endung: ‹vender› + ‹-é›.
+  Grundform und Endung: ‹vender› + ‹-ás›.
+  Grundform und Endung: ‹vender› + ‹-á›.
+  Grundform und Endung: ‹vender› + ‹-emos›.
+  Grundform und Endung: ‹vender› + ‹-éis›.
+  Grundform und Endung: ‹vender› + ‹-án›.
+# es vender cond | En ese caso, yo vendería en el mercado.
+vendería [reg] · venderías [reg] · vendería [reg] · venderíamos [reg] · venderíais [reg] · venderían [reg]
+  Grundform und Endung: ‹vender› + ‹-ía›.
+  Grundform und Endung: ‹vender› + ‹-ías›.
+  Grundform und Endung: ‹vender› + ‹-íamos›.
+  Grundform und Endung: ‹vender› + ‹-íais›.
+  Grundform und Endung: ‹vender› + ‹-ían›.
+# es vender ra | Ojalá yo vendiera en el mercado.
+vendiera/vendiese [reg] · vendieras/vendieses [reg] · vendiera/vendiese [reg] · vendiéramos/vendiésemos [reg] · vendierais/vendieseis [reg] · vendieran/vendiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vendieron› → ‹vendiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vendieron› → ‹vendiera›. Bei ‹nosotros› mit Akzent: ‹vendiéramos›.
+# es correr pres | Normalmente yo corro diez kilómetros.
+corro [reg] · corres [reg] · corre [reg] · corremos [reg] · corréis [reg] · corren [reg]
+# es correr indef | Ayer yo corrí diez kilómetros.
+corrí [reg] · corriste [reg] · corrió [reg] · corrimos [reg] · corristeis [reg] · corrieron [reg]
+# es correr imp | Antes yo siempre corría diez kilómetros.
+corría [reg] · corrías [reg] · corría [reg] · corríamos [reg] · corríais [reg] · corrían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es correr subj | Es importante que yo corra diez kilómetros.
+corra [reg] · corras [reg] · corra [reg] · corramos [reg] · corráis [reg] · corran [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es correr fut | Mañana yo correré diez kilómetros.
+correré [reg] · correrás [reg] · correrá [reg] · correremos [reg] · correréis [reg] · correrán [reg]
+  Grundform und Endung: ‹correr› + ‹-é›.
+  Grundform und Endung: ‹correr› + ‹-ás›.
+  Grundform und Endung: ‹correr› + ‹-á›.
+  Grundform und Endung: ‹correr› + ‹-emos›.
+  Grundform und Endung: ‹correr› + ‹-éis›.
+  Grundform und Endung: ‹correr› + ‹-án›.
+# es correr cond | En ese caso, yo correría diez kilómetros.
+correría [reg] · correrías [reg] · correría [reg] · correríamos [reg] · correríais [reg] · correrían [reg]
+  Grundform und Endung: ‹correr› + ‹-ía›.
+  Grundform und Endung: ‹correr› + ‹-ías›.
+  Grundform und Endung: ‹correr› + ‹-íamos›.
+  Grundform und Endung: ‹correr› + ‹-íais›.
+  Grundform und Endung: ‹correr› + ‹-ían›.
+# es correr ra | Ojalá yo corriera diez kilómetros.
+corriera/corriese [reg] · corrieras/corrieses [reg] · corriera/corriese [reg] · corriéramos/corriésemos [reg] · corrierais/corrieseis [reg] · corrieran/corriesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹corrieron› → ‹corriera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹corrieron› → ‹corriera›. Bei ‹nosotros› mit Akzent: ‹corriéramos›.
+# es comprender pres | Normalmente yo comprendo las instrucciones.
+comprendo [reg] · comprendes [reg] · comprende [reg] · comprendemos [reg] · comprendéis [reg] · comprenden [reg]
+# es comprender indef | Ayer yo comprendí las instrucciones.
+comprendí [reg] · comprendiste [reg] · comprendió [reg] · comprendimos [reg] · comprendisteis [reg] · comprendieron [reg]
+# es comprender imp | Antes yo siempre comprendía las instrucciones.
+comprendía [reg] · comprendías [reg] · comprendía [reg] · comprendíamos [reg] · comprendíais [reg] · comprendían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es comprender subj | Es importante que yo comprenda las instrucciones.
+comprenda [reg] · comprendas [reg] · comprenda [reg] · comprendamos [reg] · comprendáis [reg] · comprendan [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es comprender fut | Mañana yo comprenderé las instrucciones.
+comprenderé [reg] · comprenderás [reg] · comprenderá [reg] · comprenderemos [reg] · comprenderéis [reg] · comprenderán [reg]
+  Grundform und Endung: ‹comprender› + ‹-é›.
+  Grundform und Endung: ‹comprender› + ‹-ás›.
+  Grundform und Endung: ‹comprender› + ‹-á›.
+  Grundform und Endung: ‹comprender› + ‹-emos›.
+  Grundform und Endung: ‹comprender› + ‹-éis›.
+  Grundform und Endung: ‹comprender› + ‹-án›.
+# es comprender cond | En ese caso, yo comprendería las instrucciones.
+comprendería [reg] · comprenderías [reg] · comprendería [reg] · comprenderíamos [reg] · comprenderíais [reg] · comprenderían [reg]
+  Grundform und Endung: ‹comprender› + ‹-ía›.
+  Grundform und Endung: ‹comprender› + ‹-ías›.
+  Grundform und Endung: ‹comprender› + ‹-íamos›.
+  Grundform und Endung: ‹comprender› + ‹-íais›.
+  Grundform und Endung: ‹comprender› + ‹-ían›.
+# es comprender ra | Ojalá yo comprendiera las instrucciones.
+comprendiera/comprendiese [reg] · comprendieras/comprendieses [reg] · comprendiera/comprendiese [reg] · comprendiéramos/comprendiésemos [reg] · comprendierais/comprendieseis [reg] · comprendieran/comprendiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹comprendieron› → ‹comprendiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹comprendieron› → ‹comprendiera›. Bei ‹nosotros› mit Akzent: ‹comprendiéramos›.
+# es vivir pres | Normalmente yo vivo cerca del centro.
+vivo [reg] · vives [reg] · vive [reg] · vivimos [reg] · vivís [reg] · viven [reg]
+# es vivir imp | Antes yo siempre vivía cerca del centro.
+vivía [reg] · vivías [reg] · vivía [reg] · vivíamos [reg] · vivíais [reg] · vivían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es vivir subj | Es importante que yo viva cerca del centro.
+viva [reg] · vivas [reg] · viva [reg] · vivamos [reg] · viváis [reg] · vivan [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es vivir cond | En ese caso, yo viviría cerca del centro.
+viviría [reg] · vivirías [reg] · viviría [reg] · viviríamos [reg] · viviríais [reg] · vivirían [reg]
+  Grundform und Endung: ‹vivir› + ‹-ía›.
+  Grundform und Endung: ‹vivir› + ‹-ías›.
+  Grundform und Endung: ‹vivir› + ‹-íamos›.
+  Grundform und Endung: ‹vivir› + ‹-íais›.
+  Grundform und Endung: ‹vivir› + ‹-ían›.
+# es vivir ra | Ojalá yo viviera cerca del centro.
+viviera/viviese [reg] · vivieras/vivieses [reg] · viviera/viviese [reg] · viviéramos/viviésemos [reg] · vivierais/vivieseis [reg] · vivieran/viviesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vivieron› → ‹viviera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹vivieron› → ‹viviera›. Bei ‹nosotros› mit Akzent: ‹viviéramos›.
+# es escribir pres | Normalmente yo escribo a la abuela.
+escribo [reg] · escribes [reg] · escribe [reg] · escribimos [reg] · escribís [reg] · escriben [reg]
+# es escribir indef | Ayer yo escribí a la abuela.
+escribí [reg] · escribiste [reg] · escribió [reg] · escribimos [reg] · escribisteis [reg] · escribieron [reg]
+# es escribir imp | Antes yo siempre escribía a la abuela.
+escribía [reg] · escribías [reg] · escribía [reg] · escribíamos [reg] · escribíais [reg] · escribían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es escribir subj | Es importante que yo escriba a la abuela.
+escriba [reg] · escribas [reg] · escriba [reg] · escribamos [reg] · escribáis [reg] · escriban [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es escribir fut | Mañana yo escribiré a la abuela.
+escribiré [reg] · escribirás [reg] · escribirá [reg] · escribiremos [reg] · escribiréis [reg] · escribirán [reg]
+  Grundform und Endung: ‹escribir› + ‹-é›.
+  Grundform und Endung: ‹escribir› + ‹-ás›.
+  Grundform und Endung: ‹escribir› + ‹-á›.
+  Grundform und Endung: ‹escribir› + ‹-emos›.
+  Grundform und Endung: ‹escribir› + ‹-éis›.
+  Grundform und Endung: ‹escribir› + ‹-án›.
+# es escribir cond | En ese caso, yo escribiría a la abuela.
+escribiría [reg] · escribirías [reg] · escribiría [reg] · escribiríamos [reg] · escribiríais [reg] · escribirían [reg]
+  Grundform und Endung: ‹escribir› + ‹-ía›.
+  Grundform und Endung: ‹escribir› + ‹-ías›.
+  Grundform und Endung: ‹escribir› + ‹-íamos›.
+  Grundform und Endung: ‹escribir› + ‹-íais›.
+  Grundform und Endung: ‹escribir› + ‹-ían›.
+# es escribir ra | Ojalá yo escribiera a la abuela.
+escribiera/escribiese [reg] · escribieras/escribieses [reg] · escribiera/escribiese [reg] · escribiéramos/escribiésemos [reg] · escribierais/escribieseis [reg] · escribieran/escribiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹escribieron› → ‹escribiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹escribieron› → ‹escribiera›. Bei ‹nosotros› mit Akzent: ‹escribiéramos›.
+# es abrir pres | Normalmente yo abro la ventana.
+abro [reg] · abres [reg] · abre [reg] · abrimos [reg] · abrís [reg] · abren [reg]
+# es abrir indef | Ayer yo abrí la ventana.
+abrí [reg] · abriste [reg] · abrió [reg] · abrimos [reg] · abristeis [reg] · abrieron [reg]
+# es abrir imp | Antes yo siempre abría la ventana.
+abría [reg] · abrías [reg] · abría [reg] · abríamos [reg] · abríais [reg] · abrían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es abrir subj | Es importante que yo abra la ventana.
+abra [reg] · abras [reg] · abra [reg] · abramos [reg] · abráis [reg] · abran [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es abrir fut | Mañana yo abriré la ventana.
+abriré [reg] · abrirás [reg] · abrirá [reg] · abriremos [reg] · abriréis [reg] · abrirán [reg]
+  Grundform und Endung: ‹abrir› + ‹-é›.
+  Grundform und Endung: ‹abrir› + ‹-ás›.
+  Grundform und Endung: ‹abrir› + ‹-á›.
+  Grundform und Endung: ‹abrir› + ‹-emos›.
+  Grundform und Endung: ‹abrir› + ‹-éis›.
+  Grundform und Endung: ‹abrir› + ‹-án›.
+# es abrir cond | En ese caso, yo abriría la ventana.
+abriría [reg] · abrirías [reg] · abriría [reg] · abriríamos [reg] · abriríais [reg] · abrirían [reg]
+  Grundform und Endung: ‹abrir› + ‹-ía›.
+  Grundform und Endung: ‹abrir› + ‹-ías›.
+  Grundform und Endung: ‹abrir› + ‹-íamos›.
+  Grundform und Endung: ‹abrir› + ‹-íais›.
+  Grundform und Endung: ‹abrir› + ‹-ían›.
+# es abrir ra | Ojalá yo abriera la ventana.
+abriera/abriese [reg] · abrieras/abrieses [reg] · abriera/abriese [reg] · abriéramos/abriésemos [reg] · abrierais/abrieseis [reg] · abrieran/abriesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹abrieron› → ‹abriera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹abrieron› → ‹abriera›. Bei ‹nosotros› mit Akzent: ‹abriéramos›.
+# es recibir pres | Normalmente yo recibo a los clientes.
+recibo [reg] · recibes [reg] · recibe [reg] · recibimos [reg] · recibís [reg] · reciben [reg]
+# es recibir indef | Ayer yo recibí a los clientes.
+recibí [reg] · recibiste [reg] · recibió [reg] · recibimos [reg] · recibisteis [reg] · recibieron [reg]
+# es recibir imp | Antes yo siempre recibía a los clientes.
+recibía [reg] · recibías [reg] · recibía [reg] · recibíamos [reg] · recibíais [reg] · recibían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es recibir subj | Es importante que yo reciba a los clientes.
+reciba [reg] · recibas [reg] · reciba [reg] · recibamos [reg] · recibáis [reg] · reciban [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es recibir fut | Mañana yo recibiré a los clientes.
+recibiré [reg] · recibirás [reg] · recibirá [reg] · recibiremos [reg] · recibiréis [reg] · recibirán [reg]
+  Grundform und Endung: ‹recibir› + ‹-é›.
+  Grundform und Endung: ‹recibir› + ‹-ás›.
+  Grundform und Endung: ‹recibir› + ‹-á›.
+  Grundform und Endung: ‹recibir› + ‹-emos›.
+  Grundform und Endung: ‹recibir› + ‹-éis›.
+  Grundform und Endung: ‹recibir› + ‹-án›.
+# es recibir cond | En ese caso, yo recibiría a los clientes.
+recibiría [reg] · recibirías [reg] · recibiría [reg] · recibiríamos [reg] · recibiríais [reg] · recibirían [reg]
+  Grundform und Endung: ‹recibir› + ‹-ía›.
+  Grundform und Endung: ‹recibir› + ‹-ías›.
+  Grundform und Endung: ‹recibir› + ‹-íamos›.
+  Grundform und Endung: ‹recibir› + ‹-íais›.
+  Grundform und Endung: ‹recibir› + ‹-ían›.
+# es recibir ra | Ojalá yo recibiera a los clientes.
+recibiera/recibiese [reg] · recibieras/recibieses [reg] · recibiera/recibiese [reg] · recibiéramos/recibiésemos [reg] · recibierais/recibieseis [reg] · recibieran/recibiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹recibieron› → ‹recibiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹recibieron› → ‹recibiera›. Bei ‹nosotros› mit Akzent: ‹recibiéramos›.
+# es subir pres | Normalmente yo subo las escaleras.
+subo [reg] · subes [reg] · sube [reg] · subimos [reg] · subís [reg] · suben [reg]
+# es subir indef | Ayer yo subí las escaleras.
+subí [reg] · subiste [reg] · subió [reg] · subimos [reg] · subisteis [reg] · subieron [reg]
+# es subir imp | Antes yo siempre subía las escaleras.
+subía [reg] · subías [reg] · subía [reg] · subíamos [reg] · subíais [reg] · subían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es subir subj | Es importante que yo suba las escaleras.
+suba [reg] · subas [reg] · suba [reg] · subamos [reg] · subáis [reg] · suban [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es subir fut | Mañana yo subiré las escaleras.
+subiré [reg] · subirás [reg] · subirá [reg] · subiremos [reg] · subiréis [reg] · subirán [reg]
+  Grundform und Endung: ‹subir› + ‹-é›.
+  Grundform und Endung: ‹subir› + ‹-ás›.
+  Grundform und Endung: ‹subir› + ‹-á›.
+  Grundform und Endung: ‹subir› + ‹-emos›.
+  Grundform und Endung: ‹subir› + ‹-éis›.
+  Grundform und Endung: ‹subir› + ‹-án›.
+# es subir cond | En ese caso, yo subiría las escaleras.
+subiría [reg] · subirías [reg] · subiría [reg] · subiríamos [reg] · subiríais [reg] · subirían [reg]
+  Grundform und Endung: ‹subir› + ‹-ía›.
+  Grundform und Endung: ‹subir› + ‹-ías›.
+  Grundform und Endung: ‹subir› + ‹-íamos›.
+  Grundform und Endung: ‹subir› + ‹-íais›.
+  Grundform und Endung: ‹subir› + ‹-ían›.
+# es subir ra | Ojalá yo subiera las escaleras.
+subiera/subiese [reg] · subieras/subieses [reg] · subiera/subiese [reg] · subiéramos/subiésemos [reg] · subierais/subieseis [reg] · subieran/subiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹subieron› → ‹subiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹subieron› → ‹subiera›. Bei ‹nosotros› mit Akzent: ‹subiéramos›.
+# es decidir pres | Normalmente yo decido rápido.
+decido [reg] · decides [reg] · decide [reg] · decidimos [reg] · decidís [reg] · deciden [reg]
+# es decidir indef | Ayer yo decidí rápido.
+decidí [reg] · decidiste [reg] · decidió [reg] · decidimos [reg] · decidisteis [reg] · decidieron [reg]
+# es decidir imp | Antes yo siempre decidía rápido.
+decidía [reg] · decidías [reg] · decidía [reg] · decidíamos [reg] · decidíais [reg] · decidían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es decidir subj | Es importante que yo decida rápido.
+decida [reg] · decidas [reg] · decida [reg] · decidamos [reg] · decidáis [reg] · decidan [reg]
+  Verben auf ‹-er› und ‹-ir› bekommen im Subjuntivo ‹a›.
+# es decidir fut | Mañana yo decidiré rápido.
+decidiré [reg] · decidirás [reg] · decidirá [reg] · decidiremos [reg] · decidiréis [reg] · decidirán [reg]
+  Grundform und Endung: ‹decidir› + ‹-é›.
+  Grundform und Endung: ‹decidir› + ‹-ás›.
+  Grundform und Endung: ‹decidir› + ‹-á›.
+  Grundform und Endung: ‹decidir› + ‹-emos›.
+  Grundform und Endung: ‹decidir› + ‹-éis›.
+  Grundform und Endung: ‹decidir› + ‹-án›.
+# es decidir cond | En ese caso, yo decidiría rápido.
+decidiría [reg] · decidirías [reg] · decidiría [reg] · decidiríamos [reg] · decidiríais [reg] · decidirían [reg]
+  Grundform und Endung: ‹decidir› + ‹-ía›.
+  Grundform und Endung: ‹decidir› + ‹-ías›.
+  Grundform und Endung: ‹decidir› + ‹-íamos›.
+  Grundform und Endung: ‹decidir› + ‹-íais›.
+  Grundform und Endung: ‹decidir› + ‹-ían›.
+# es decidir ra | Ojalá yo decidiera rápido.
+decidiera/decidiese [reg] · decidieras/decidieses [reg] · decidiera/decidiese [reg] · decidiéramos/decidiésemos [reg] · decidierais/decidieseis [reg] · decidieran/decidiesen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹decidieron› → ‹decidiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹decidieron› → ‹decidiera›. Bei ‹nosotros› mit Akzent: ‹decidiéramos›.
+# es tocar pres | Normalmente yo toco la guitarra.
+toco [reg] · tocas [reg] · toca [reg] · tocamos [reg] · tocáis [reg] · tocan [reg]
+# es tocar indef | Ayer yo toqué la guitarra.
+toqué [schreib] · tocaste [reg] · tocó [reg] · tocamos [reg] · tocasteis [reg] · tocaron [reg]
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toqué›.
+# es tocar imp | Antes yo siempre tocaba la guitarra.
+tocaba [reg] · tocabas [reg] · tocaba [reg] · tocábamos [reg] · tocabais [reg] · tocaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es tocar subj | Es importante que yo toque la guitarra.
+toque [schreib] · toques [schreib] · toque [schreib] · toquemos [schreib] · toquéis [schreib] · toquen [schreib]
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toque›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toques›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toquemos›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toquéis›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹toquen›.
+# es tocar fut | Mañana yo tocaré la guitarra.
+tocaré [reg] · tocarás [reg] · tocará [reg] · tocaremos [reg] · tocaréis [reg] · tocarán [reg]
+  Grundform und Endung: ‹tocar› + ‹-é›.
+  Grundform und Endung: ‹tocar› + ‹-ás›.
+  Grundform und Endung: ‹tocar› + ‹-á›.
+  Grundform und Endung: ‹tocar› + ‹-emos›.
+  Grundform und Endung: ‹tocar› + ‹-éis›.
+  Grundform und Endung: ‹tocar› + ‹-án›.
+# es tocar cond | En ese caso, yo tocaría la guitarra.
+tocaría [reg] · tocarías [reg] · tocaría [reg] · tocaríamos [reg] · tocaríais [reg] · tocarían [reg]
+  Grundform und Endung: ‹tocar› + ‹-ía›.
+  Grundform und Endung: ‹tocar› + ‹-ías›.
+  Grundform und Endung: ‹tocar› + ‹-íamos›.
+  Grundform und Endung: ‹tocar› + ‹-íais›.
+  Grundform und Endung: ‹tocar› + ‹-ían›.
+# es tocar ra | Ojalá yo tocara la guitarra.
+tocara/tocase [reg] · tocaras/tocases [reg] · tocara/tocase [reg] · tocáramos/tocásemos [reg] · tocarais/tocaseis [reg] · tocaran/tocasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tocaron› → ‹tocara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹tocaron› → ‹tocara›. Bei ‹nosotros› mit Akzent: ‹tocáramos›.
+# es pagar pres | Normalmente yo pago la cuenta.
+pago [reg] · pagas [reg] · paga [reg] · pagamos [reg] · pagáis [reg] · pagan [reg]
+# es pagar indef | Ayer yo pagué la cuenta.
+pagué [schreib] · pagaste [reg] · pagó [reg] · pagamos [reg] · pagasteis [reg] · pagaron [reg]
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹pagué›.
+# es pagar imp | Antes yo siempre pagaba la cuenta.
+pagaba [reg] · pagabas [reg] · pagaba [reg] · pagábamos [reg] · pagabais [reg] · pagaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es pagar subj | Es importante que yo pague la cuenta.
+pague [schreib] · pagues [schreib] · pague [schreib] · paguemos [schreib] · paguéis [schreib] · paguen [schreib]
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹pague›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹pagues›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹paguemos›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹paguéis›.
+  Vor ‹e› wird ‹g› zu ‹gu›, damit der Laut bleibt: ‹paguen›.
+# es pagar fut | Mañana yo pagaré la cuenta.
+pagaré [reg] · pagarás [reg] · pagará [reg] · pagaremos [reg] · pagaréis [reg] · pagarán [reg]
+  Grundform und Endung: ‹pagar› + ‹-é›.
+  Grundform und Endung: ‹pagar› + ‹-ás›.
+  Grundform und Endung: ‹pagar› + ‹-á›.
+  Grundform und Endung: ‹pagar› + ‹-emos›.
+  Grundform und Endung: ‹pagar› + ‹-éis›.
+  Grundform und Endung: ‹pagar› + ‹-án›.
+# es pagar cond | En ese caso, yo pagaría la cuenta.
+pagaría [reg] · pagarías [reg] · pagaría [reg] · pagaríamos [reg] · pagaríais [reg] · pagarían [reg]
+  Grundform und Endung: ‹pagar› + ‹-ía›.
+  Grundform und Endung: ‹pagar› + ‹-ías›.
+  Grundform und Endung: ‹pagar› + ‹-íamos›.
+  Grundform und Endung: ‹pagar› + ‹-íais›.
+  Grundform und Endung: ‹pagar› + ‹-ían›.
+# es pagar ra | Ojalá yo pagara la cuenta.
+pagara/pagase [reg] · pagaras/pagases [reg] · pagara/pagase [reg] · pagáramos/pagásemos [reg] · pagarais/pagaseis [reg] · pagaran/pagasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pagaron› → ‹pagara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹pagaron› → ‹pagara›. Bei ‹nosotros› mit Akzent: ‹pagáramos›.
+# es buscar pres | Normalmente yo busco trabajo.
+busco [reg] · buscas [reg] · busca [reg] · buscamos [reg] · buscáis [reg] · buscan [reg]
+# es buscar indef | Ayer yo busqué trabajo.
+busqué [schreib] · buscaste [reg] · buscó [reg] · buscamos [reg] · buscasteis [reg] · buscaron [reg]
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busqué›.
+# es buscar imp | Antes yo siempre buscaba trabajo.
+buscaba [reg] · buscabas [reg] · buscaba [reg] · buscábamos [reg] · buscabais [reg] · buscaban [reg]
+  Verben auf ‹-ar› bilden das Imperfecto mit ‹-aba›.
+# es buscar subj | Es importante que yo busque trabajo.
+busque [schreib] · busques [schreib] · busque [schreib] · busquemos [schreib] · busquéis [schreib] · busquen [schreib]
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busque›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busques›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busquemos›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busquéis›.
+  Vor ‹e› wird ‹c› zu ‹qu›, damit der Laut bleibt: ‹busquen›.
+# es buscar fut | Mañana yo buscaré trabajo.
+buscaré [reg] · buscarás [reg] · buscará [reg] · buscaremos [reg] · buscaréis [reg] · buscarán [reg]
+  Grundform und Endung: ‹buscar› + ‹-é›.
+  Grundform und Endung: ‹buscar› + ‹-ás›.
+  Grundform und Endung: ‹buscar› + ‹-á›.
+  Grundform und Endung: ‹buscar› + ‹-emos›.
+  Grundform und Endung: ‹buscar› + ‹-éis›.
+  Grundform und Endung: ‹buscar› + ‹-án›.
+# es buscar cond | En ese caso, yo buscaría trabajo.
+buscaría [reg] · buscarías [reg] · buscaría [reg] · buscaríamos [reg] · buscaríais [reg] · buscarían [reg]
+  Grundform und Endung: ‹buscar› + ‹-ía›.
+  Grundform und Endung: ‹buscar› + ‹-ías›.
+  Grundform und Endung: ‹buscar› + ‹-íamos›.
+  Grundform und Endung: ‹buscar› + ‹-íais›.
+  Grundform und Endung: ‹buscar› + ‹-ían›.
+# es buscar ra | Ojalá yo buscara trabajo.
+buscara/buscase [reg] · buscaras/buscases [reg] · buscara/buscase [reg] · buscáramos/buscásemos [reg] · buscarais/buscaseis [reg] · buscaran/buscasen [reg]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹buscaron› → ‹buscara›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹buscaron› → ‹buscara›. Bei ‹nosotros› mit Akzent: ‹buscáramos›.
+# es repetir pres | Normalmente yo repito la pregunta.
+repito [ei] · repites [ei] · repite [ei] · repetimos [ei] · repetís [ei] · repiten [ei]
+  Betonter Stamm: ‹e› wird ‹i›. ‹repetimos› und ‹repetís› bleiben. Genauso: ‹decir›, ‹pedir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹repites›, aber ‹repetimos›. Genauso: ‹decir›, ‹pedir›, ‹servir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹repites›, aber ‹repetís›. Genauso: ‹decir›, ‹pedir›, ‹servir›.
+# es repetir indef | Ayer yo repetí la pregunta.
+repetí [reg] · repetiste [reg] · repitió [3] · repetimos [reg] · repetisteis [reg] · repitieron [3]
+  Nur in der 3. Person wird ‹e› zu ‹i›: ‹repitió›, ‹repitieron›. Genauso: ‹pedir›, ‹servir›.
+# es repetir imp | Antes yo siempre repetía la pregunta.
+repetía [reg] · repetías [reg] · repetía [reg] · repetíamos [reg] · repetíais [reg] · repetían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es repetir subj | Es importante que yo repita la pregunta.
+repita [ei] · repitas [ei] · repita [ei] · repitamos [ei] · repitáis [ei] · repitan [ei]
+  ‹e› wird ‹i›, in allen Personen: ‹repita›, ‹repitamos›. Genauso: ‹pedir›, ‹servir›.
+# es repetir fut | Mañana yo repetiré la pregunta.
+repetiré [reg] · repetirás [reg] · repetirá [reg] · repetiremos [reg] · repetiréis [reg] · repetirán [reg]
+  Grundform und Endung: ‹repetir› + ‹-é›.
+  Grundform und Endung: ‹repetir› + ‹-ás›.
+  Grundform und Endung: ‹repetir› + ‹-á›.
+  Grundform und Endung: ‹repetir› + ‹-emos›.
+  Grundform und Endung: ‹repetir› + ‹-éis›.
+  Grundform und Endung: ‹repetir› + ‹-án›.
+# es repetir cond | En ese caso, yo repetiría la pregunta.
+repetiría [reg] · repetirías [reg] · repetiría [reg] · repetiríamos [reg] · repetiríais [reg] · repetirían [reg]
+  Grundform und Endung: ‹repetir› + ‹-ía›.
+  Grundform und Endung: ‹repetir› + ‹-ías›.
+  Grundform und Endung: ‹repetir› + ‹-íamos›.
+  Grundform und Endung: ‹repetir› + ‹-íais›.
+  Grundform und Endung: ‹repetir› + ‹-ían›.
+# es repetir ra | Ojalá yo repitiera la pregunta.
+repitiera/repitiese [3] · repitieras/repitieses [3] · repitiera/repitiese [3] · repitiéramos/repitiésemos [3] · repitierais/repitieseis [3] · repitieran/repitiesen [3]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹repitieron› → ‹repitiera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹repitieron› → ‹repitiera›. Bei ‹nosotros› mit Akzent: ‹repitiéramos›.
+# es servir pres | Normalmente yo sirvo la cena.
+sirvo [ei] · sirves [ei] · sirve [ei] · servimos [ei] · servís [ei] · sirven [ei]
+  Betonter Stamm: ‹e› wird ‹i›. ‹servimos› und ‹servís› bleiben. Genauso: ‹decir›, ‹pedir›, ‹repetir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹sirves›, aber ‹servimos›. Genauso: ‹decir›, ‹pedir›, ‹repetir›.
+  Unbetonter Stamm, darum ohne Wechsel: ‹sirves›, aber ‹servís›. Genauso: ‹decir›, ‹pedir›, ‹repetir›.
+# es servir indef | Ayer yo serví la cena.
+serví [reg] · serviste [reg] · sirvió [3] · servimos [reg] · servisteis [reg] · sirvieron [3]
+  Nur in der 3. Person wird ‹e› zu ‹i›: ‹sirvió›, ‹sirvieron›. Genauso: ‹pedir›, ‹repetir›.
+# es servir imp | Antes yo siempre servía la cena.
+servía [reg] · servías [reg] · servía [reg] · servíamos [reg] · servíais [reg] · servían [reg]
+  Verben auf ‹-er› und ‹-ir› bilden das Imperfecto mit ‹-ía›.
+# es servir subj | Es importante que yo sirva la cena.
+sirva [ei] · sirvas [ei] · sirva [ei] · sirvamos [ei] · sirváis [ei] · sirvan [ei]
+  ‹e› wird ‹i›, in allen Personen: ‹sirva›, ‹sirvamos›. Genauso: ‹pedir›, ‹repetir›.
+# es servir fut | Mañana yo serviré la cena.
+serviré [reg] · servirás [reg] · servirá [reg] · serviremos [reg] · serviréis [reg] · servirán [reg]
+  Grundform und Endung: ‹servir› + ‹-é›.
+  Grundform und Endung: ‹servir› + ‹-ás›.
+  Grundform und Endung: ‹servir› + ‹-á›.
+  Grundform und Endung: ‹servir› + ‹-emos›.
+  Grundform und Endung: ‹servir› + ‹-éis›.
+  Grundform und Endung: ‹servir› + ‹-án›.
+# es servir cond | En ese caso, yo serviría la cena.
+serviría [reg] · servirías [reg] · serviría [reg] · serviríamos [reg] · serviríais [reg] · servirían [reg]
+  Grundform und Endung: ‹servir› + ‹-ía›.
+  Grundform und Endung: ‹servir› + ‹-ías›.
+  Grundform und Endung: ‹servir› + ‹-íamos›.
+  Grundform und Endung: ‹servir› + ‹-íais›.
+  Grundform und Endung: ‹servir› + ‹-ían›.
+# es servir ra | Ojalá yo sirviera la cena.
+sirviera/sirviese [3] · sirvieras/sirvieses [3] · sirviera/sirviese [3] · sirviéramos/sirviésemos [3] · sirvierais/sirvieseis [3] · sirvieran/sirviesen [3]
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹sirvieron› → ‹sirviera›.
+  Aus der Form für ‹ellos› im Indefinido, ‹-ron› wird ‹-ra›: ‹sirvieron› → ‹sirviera›. Bei ‹nosotros› mit Akzent: ‹sirviéramos›.
+# sv dricka past | Igår drack hon kaffe.
+drack [iau]
+  Reihe ‹i – a – u›. Genauso: ‹springa›, ‹vinna›, ‹hinna›.
+# sv dricka sup | Hon har druckit kaffe.
+druckit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹springa›, ‹vinna›, ‹hinna›.
+# sv springa past | Igår sprang hon fem kilometer.
+sprang [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹vinna›, ‹hinna›.
+# sv springa sup | Hon har sprungit fem kilometer.
+sprungit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹vinna›, ‹hinna›.
+# sv vinna past | Igår vann hon matchen.
+vann [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹hinna›.
+# sv vinna sup | Hon har vunnit matchen.
+vunnit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹hinna›.
+# sv hinna past | Igår hann hon med tåget.
+hann [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv hinna sup | Hon har hunnit med tåget.
+hunnit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv sitta past | Igår satt hon i soffan hela kvällen.
+satt [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv sitta sup | Hon har suttit i soffan hela kvällen.
+suttit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv slippa past | Igår slapp hon städa.
+slapp [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv slippa sup | Hon har sluppit städa.
+sluppit [iau]
+  Reihe ‹i – a – u›. Genauso: ‹dricka›, ‹springa›, ‹vinna›.
+# sv skriva past | Igår skrev hon ett brev.
+skrev [iei]
+  Reihe ‹i – e – i›. Genauso: ‹stiga›, ‹skrika›, ‹bli›.
+# sv skriva sup | Hon har skrivit ett brev.
+skrivit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹stiga›, ‹skrika›, ‹bli›.
+# sv stiga past | Igår steg hon upp tidigt.
+steg [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹skrika›, ‹bli›.
+# sv stiga sup | Hon har stigit upp tidigt.
+stigit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹skrika›, ‹bli›.
+# sv skrika past | Igår skrek hon högt.
+skrek [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹bli›.
+# sv skrika sup | Hon har skrikit högt.
+skrikit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹bli›.
+# sv bli past | Igår blev hon sjuk.
+blev [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv bli sup | Hon har blivit sjuk.
+blivit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv kliva past | Igår klev hon på bussen.
+klev [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv kliva sup | Hon har klivit på bussen.
+klivit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv tiga past | Igår teg hon hela kvällen.
+teg [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv tiga sup | Hon har tigit hela kvällen.
+tigit [iei]
+  Reihe ‹i – e – i›. Genauso: ‹skriva›, ‹stiga›, ‹skrika›.
+# sv flyga past | Igår flög hon till Umeå.
+flög [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹frysa›, ‹bryta›.
+# sv flyga sup | Hon har flugit till Umeå.
+flugit [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹frysa›, ‹bryta›.
+# sv frysa past | Igår frös hon hela dagen.
+frös [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹flyga›, ‹bryta›.
+# sv frysa sup | Hon har frusit hela dagen.
+frusit [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹flyga›, ‹bryta›.
+# sv bryta past | Igår bröt hon armen.
+bröt [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹flyga›, ‹frysa›.
+# sv bryta sup | Hon har brutit armen.
+brutit [yöu]
+  Reihe ‹y – ö – u›. Genauso: ‹flyga›, ‹frysa›.
+# sv bjuda past | Igår bjöd hon grannarna på middag.
+bjöd [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹njuta›, ‹ljuga›, ‹sjunga›.
+# sv bjuda sup | Hon har bjudit grannarna på middag.
+bjudit [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹njuta›, ‹ljuga›, ‹sjunga›.
+# sv njuta past | Igår njöt hon av solen.
+njöt [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹ljuga›, ‹sjunga›.
+# sv njuta sup | Hon har njutit av solen.
+njutit [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹ljuga›, ‹sjunga›.
+# sv ljuga past | Igår ljög hon om sin ålder.
+ljög [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹njuta›, ‹sjunga›.
+# sv ljuga sup | Hon har ljugit om sin ålder.
+ljugit [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹njuta›, ‹sjunga›.
+# sv sjunga past | Igår sjöng hon i kören.
+sjöng [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹njuta›, ‹ljuga›.
+# sv sjunga sup | Hon har sjungit i kören.
+sjungit [yöu]
+  Reihe ‹u – ö – u›. Genauso: ‹bjuda›, ‹njuta›, ‹ljuga›.
+# sv bära past | Igår bar hon väskan.
+bar [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹skära›, ‹stjäla›.
+# sv bära sup | Hon har burit väskan.
+burit [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹skära›, ‹stjäla›.
+# sv bära pres | Hon bär väskan.
+bär [pres]
+  Der Stamm endet auf ‹r›: Präsens ohne ‹-er›.
+# sv skära past | Igår skar hon bröd.
+skar [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹bära›, ‹stjäla›.
+# sv skära sup | Hon har skurit bröd.
+skurit [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹bära›, ‹stjäla›.
+# sv skära pres | Hon skär bröd.
+skär [pres]
+  Der Stamm endet auf ‹r›: Präsens ohne ‹-er›.
+# sv stjäla past | Igår stal hon en cykel.
+stal [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹bära›, ‹skära›.
+# sv stjäla sup | Hon har stulit en cykel.
+stulit [äau]
+  Reihe ‹ä – a – u›. Genauso: ‹bära›, ‹skära›.
+# sv stjäla pres | Hon stjäl en cykel.
+stjäl [pres]
+  Präsens ohne ‹-er›, wie ‹tål› und ‹mal›.
+# sv ta past | Igår tog hon bussen.
+tog [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹dra›, ‹slå›.
+# sv ta sup | Hon har tagit bussen.
+tagit [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹dra›, ‹slå›.
+# sv dra past | Igår drog hon för gardinerna.
+drog [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹ta›, ‹slå›.
+# sv dra sup | Hon har dragit för gardinerna.
+dragit [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹ta›, ‹slå›.
+# sv slå past | Igår slog hon rekord.
+slog [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹ta›, ‹dra›.
+# sv slå sup | Hon har slagit rekord.
+slagit [aoa]
+  Präteritum auf ‹-og›, Supinum auf ‹-agit›. Genauso: ‹ta›, ‹dra›.
+# sv äta past | Igår åt hon frukost.
+åt [egen]
+# sv äta sup | Hon har ätit frukost.
+ätit [egen]
+# sv se past | Igår såg hon en bra film.
+såg [egen]
+# sv se sup | Hon har sett en bra film.
+sett [egen]
+  Kurze Verben auf ‹-e›: Supinum auf ‹-ett›. Genauso: ‹be›, ‹le›, ‹ge›.
+# sv ge past | Igår gav hon barnen en present.
+gav [egen]
+# sv ge sup | Hon har gett barnen en present.
+gett/givit [egen]
+  Kurze Verben auf ‹-e›: Supinum auf ‹-ett›. Genauso: ‹be›, ‹le›, ‹se›.
+# sv ligga past | Igår låg hon i sängen hela dagen.
+låg [egen]
+# sv ligga sup | Hon har legat i sängen hela dagen.
+legat [egen]
+# sv be past | Igår bad hon om hjälp.
+bad [egen]
+# sv be sup | Hon har bett om hjälp.
+bett [egen]
+  Kurze Verben auf ‹-e›: Supinum auf ‹-ett›. Genauso: ‹le›, ‹se›, ‹ge›.
+# sv le past | Igår log hon mot barnen.
+log [egen]
+# sv le sup | Hon har lett mot barnen.
+lett [egen]
+  Kurze Verben auf ‹-e›: Supinum auf ‹-ett›. Genauso: ‹be›, ‹se›, ‹ge›.
+# sv gråta past | Igår grät hon av glädje.
+grät [egen]
+  Wie ‹låta›: ‹lät›, ‹låtit›.
+# sv gråta sup | Hon har gråtit av glädje.
+gråtit [egen]
+  Wie ‹låta›: ‹lät›, ‹låtit›.
+# sv låta past | Igår lät hon trött.
+lät [egen]
+  Wie ‹gråta›: ‹grät›, ‹gråtit›.
+# sv låta sup | Hon har låtit trött.
+låtit [egen]
+  Wie ‹gråta›: ‹grät›, ‹gråtit›.
+# sv hålla past | Igår höll hon ett tal.
+höll [egen]
+  Wie ‹falla›: ‹föll›, ‹fallit›.
+# sv hålla sup | Hon har hållit ett tal.
+hållit [egen]
+  Wie ‹falla›: ‹föll›, ‹fallit›.
+# sv falla past | Igår föll hon på isen.
+föll [egen]
+  Wie ‹hålla›: ‹höll›, ‹hållit›.
+# sv falla sup | Hon har fallit på isen.
+fallit [egen]
+  Wie ‹hålla›: ‹höll›, ‹hållit›.
+# sv komma past | Igår kom hon för sent.
+kom [egen]
+  Wie ‹sova›: ‹sov›, ‹sovit›.
+# sv komma sup | Hon har kommit för sent.
+kommit [egen]
+  Wie ‹sova›: ‹sov›, ‹sovit›.
+# sv sova past | Igår sov hon länge.
+sov [egen]
+  Wie ‹komma›: ‹kom›, ‹kommit›.
+# sv sova sup | Hon har sovit länge.
+sovit [egen]
+  Wie ‹komma›: ‹kom›, ‹kommit›.
+# sv gå past | Igår gick hon hem tidigt.
+gick [egen]
+  Wie ‹få›: ‹fick›, ‹fått›.
+# sv gå sup | Hon har gått hem tidigt.
+gått [egen]
+  Wie ‹få›: ‹fick›, ‹fått›.
+# sv få past | Igår fick hon ett brev.
+fick [egen]
+  Wie ‹gå›: ‹gick›, ‹gått›.
+# sv få sup | Hon har fått ett brev.
+fått [egen]
+  Wie ‹gå›: ‹gick›, ‹gått›.
+# sv stå past | Igår stod hon i kö.
+stod [egen]
+  Wie ‹förstå›: ‹förstod›, ‹förstått›.
+# sv stå sup | Hon har stått i kö.
+stått [egen]
+  Wie ‹förstå›: ‹förstod›, ‹förstått›.
+# sv förstå past | Igår förstod hon allt.
+förstod [egen]
+  Wie ‹stå›: ‹stod›, ‹stått›.
+# sv förstå sup | Hon har förstått allt.
+förstått [egen]
+  Wie ‹stå›: ‹stod›, ‹stått›.
+# sv vara past | Igår var hon hemma.
+var [hilf]
+# sv vara sup | Hon har varit hemma.
+varit [hilf]
+# sv ha past | Igår hade hon mycket att göra.
+hade [hilf]
+# sv ha sup | Hon har haft mycket att göra.
+haft [hilf]
+# sv kunna past | Igår kunde hon komma.
+kunde [hilf]
+# sv kunna sup | Hon har kunnat komma.
+kunnat [hilf]
+# sv kunna pres | Hon kan komma.
+kan [pres]
+  Modalverben haben im Präsens keine Endung: ‹kan›, ‹vill›, ‹ska›, ‹måste›.
+# sv vilja past | Igår ville hon hjälpa till.
+ville [hilf]
+# sv vilja sup | Hon har velat hjälpa till.
+velat [hilf]
+# sv vilja pres | Hon vill hjälpa till.
+vill [pres]
+  Modalverben haben im Präsens keine Endung: ‹kan›, ‹vill›, ‹ska›, ‹måste›.
+# sv veta pres | Hon vet svaret.
+vet [pres]
+  Präsens ohne Endung.
+# sv veta past | Igår visste hon svaret.
+visste [hilf]
+# sv göra past | Igår gjorde hon läxorna.
+gjorde [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv göra sup | Hon har gjort läxorna.
+gjort [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv göra pres | Hon gör läxorna.
+gör [pres]
+  Der Stamm endet auf ‹r›: Präsens ohne ‹-er›.
+# sv säga past | Igår sa hon sanningen.
+sa/sade [misch]
+  Wie ‹lägga›: ‹la›, ‹lagt›.
+# sv säga sup | Hon har sagt sanningen.
+sagt [misch]
+  Wie ‹lägga›: ‹la›, ‹lagt›.
+# sv lägga past | Igår la hon nycklarna på bordet.
+la/lade [misch]
+  Wie ‹säga›: ‹sa›, ‹sagt›.
+# sv lägga sup | Hon har lagt nycklarna på bordet.
+lagt [misch]
+  Wie ‹säga›: ‹sa›, ‹sagt›.
+# sv sätta past | Igår satte hon blommorna i vatten.
+satte [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv sätta sup | Hon har satt blommorna i vatten.
+satt [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv sälja past | Igår sålde hon bilen.
+sålde [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv sälja sup | Hon har sålt bilen.
+sålt [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv välja past | Igår valde hon den röda.
+valde [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv välja sup | Hon har valt den röda.
+valt [misch]
+  Schwache Endung, aber der Vokal wechselt.
+# sv prata past | Igår pratade hon med grannen.
+pratade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv prata sup | Hon har pratat med grannen.
+pratat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv jobba past | Igår jobbade hon hemifrån.
+jobbade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv jobba sup | Hon har jobbat hemifrån.
+jobbat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv städa past | Igår städade hon köket.
+städade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv städa sup | Hon har städat köket.
+städat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv laga past | Igår lagade hon mat.
+lagade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv laga sup | Hon har lagat mat.
+lagat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv titta past | Igår tittade hon på tv.
+tittade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv titta sup | Hon har tittat på tv.
+tittat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv vänta past | Igår väntade hon på bussen.
+väntade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv vänta sup | Hon har väntat på bussen.
+väntat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv träna past | Igår tränade hon på gymmet.
+tränade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv träna sup | Hon har tränat på gymmet.
+tränat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv handla past | Igår handlade hon mat.
+handlade [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv handla sup | Hon har handlat mat.
+handlat [1]
+  Präsens auf ‹-ar›: Präteritum auf ‹-ade›, Supinum auf ‹-at›.
+# sv ringa past | Igår ringde hon mormor.
+ringde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv ringa sup | Hon har ringt mormor.
+ringt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv stänga past | Igår stängde hon fönstret.
+stängde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv stänga sup | Hon har stängt fönstret.
+stängt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv bygga past | Igår byggde hon en altan.
+byggde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv bygga sup | Hon har byggt en altan.
+byggt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv ställa past | Igår ställde hon en fråga.
+ställde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv ställa sup | Hon har ställt en fråga.
+ställt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv följa past | Igår följde hon barnen till skolan.
+följde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv följa sup | Hon har följt barnen till skolan.
+följt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›.
+# sv använda past | Igår använde hon bilen.
+använde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Der Stamm endet schon auf ‹d›.
+# sv använda sup | Hon har använt bilen.
+använt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Der Stamm endet schon auf ‹d›.
+# sv glömma past | Igår glömde hon nycklarna.
+glömde [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Vor ‹d› und ‹t› nur ein ‹m›.
+# sv glömma sup | Hon har glömt nycklarna.
+glömt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Vor ‹d› und ‹t› nur ein ‹m›.
+# sv känna past | Igår kände hon sig trött.
+kände [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Vor ‹d› und ‹t› nur ein ‹n›.
+# sv känna sup | Hon har känt sig trött.
+känt [2a]
+  Präsens auf ‹-er›: Präteritum auf ‹-de›, Supinum auf ‹-t›. Vor ‹d› und ‹t› nur ein ‹n›.
+# sv köra past | Igår körde hon till jobbet.
+körde [2a]
+  Der Stamm endet auf ‹r›: Präsens ohne Endung, dann ‹-de› und ‹-t›.
+# sv köra sup | Hon har kört till jobbet.
+kört [2a]
+  Der Stamm endet auf ‹r›: Präsens ohne Endung, dann ‹-de› und ‹-t›.
+# sv köra pres | Hon kör till jobbet.
+kör [pres]
+  Der Stamm endet auf ‹r›: Präsens ohne ‹-er›.
+# sv höra past | Igår hörde hon nyheten.
+hörde [2a]
+  Der Stamm endet auf ‹r›: Präsens ohne Endung, dann ‹-de› und ‹-t›.
+# sv höra sup | Hon har hört nyheten.
+hört [2a]
+  Der Stamm endet auf ‹r›: Präsens ohne Endung, dann ‹-de› und ‹-t›.
+# sv höra pres | Hon hör nyheten.
+hör [pres]
+  Der Stamm endet auf ‹r›: Präsens ohne ‹-er›.
+# sv köpa past | Igår köpte hon en ny cykel.
+köpte [2b]
+  Nach ‹p› steht ‹-te› statt ‹-de›.
+# sv köpa sup | Hon har köpt en ny cykel.
+köpt [2b]
+  Nach ‹p› steht ‹-te› statt ‹-de›.
+# sv läsa past | Igår läste hon tidningen.
+läste [2b]
+  Nach ‹s› steht ‹-te› statt ‹-de›.
+# sv läsa sup | Hon har läst tidningen.
+läst [2b]
+  Nach ‹s› steht ‹-te› statt ‹-de›.
+# sv åka past | Igår åkte hon till landet.
+åkte [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv åka sup | Hon har åkt till landet.
+åkt [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv tänka past | Igår tänkte hon på semestern.
+tänkte [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv tänka sup | Hon har tänkt på semestern.
+tänkt [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv hjälpa past | Igår hjälpte hon grannen.
+hjälpte [2b]
+  Nach ‹p› steht ‹-te› statt ‹-de›.
+# sv hjälpa sup | Hon har hjälpt grannen.
+hjälpt [2b]
+  Nach ‹p› steht ‹-te› statt ‹-de›.
+# sv möta past | Igår mötte hon en gammal vän.
+mötte [2b]
+  Der Stamm endet auf ‹t›: ‹mötte›, ‹mött›.
+# sv möta sup | Hon har mött en gammal vän.
+mött [2b]
+  Der Stamm endet auf ‹t›: ‹mötte›, ‹mött›.
+# sv resa past | Igår reste hon till Norge.
+reste [2b]
+  Nach ‹s› steht ‹-te› statt ‹-de›.
+# sv resa sup | Hon har rest till Norge.
+rest [2b]
+  Nach ‹s› steht ‹-te› statt ‹-de›.
+# sv söka past | Igår sökte hon jobb.
+sökte [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv söka sup | Hon har sökt jobb.
+sökt [2b]
+  Nach ‹k› steht ‹-te› statt ‹-de›.
+# sv bo past | Igår bodde hon hos en vän.
+bodde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv bo sup | Hon har bott hos en vän.
+bott [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv må past | Igår mådde hon bra.
+mådde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv må sup | Hon har mått bra.
+mått [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv sy past | Igår sydde hon en klänning.
+sydde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv sy sup | Hon har sytt en klänning.
+sytt [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv tro past | Igår trodde hon på honom.
+trodde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv tro sup | Hon har trott på honom.
+trott [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv nå past | Igår nådde hon fram i tid.
+nådde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv nå sup | Hon har nått fram i tid.
+nått [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv klä past | Igår klädde hon på barnen.
+klädde [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.
+# sv klä sup | Hon har klätt på barnen.
+klätt [3]
+  Einsilbig auf Vokal: Präteritum auf ‹-dde›, Supinum auf ‹-tt›.

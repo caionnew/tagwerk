@@ -117,6 +117,9 @@ function topicNumbersHtml(lang, trap, enter){
   // Seit Beginn nur, wenn es mehr ist als die letzten 30 Tage
   if (T.n && T.n > (x ? x.n30 : 0)) kv.push(kvRow(`Seit ${sinceText(T.first)}`, ofWrong(T.k, T.n)));
   if (kv.length) h += `<div class="dkvs">${kv.join('')}</div>`;
+  // Verbformen: die Muster mit ihren letzten Antworten, zum Antippen (nicht in einer Runde)
+  const vg = (trapMeta(lang, trap) || {}).gen;
+  if (vg && GENS[vg] && GENS[vg].vf && S.view !== 'run') h += verbMapHtml(lang, vg);
   // Veränderung: dieselben Zahlen wie der Pfeil, montags neu, erst ab acht Wochen Protokoll. Keine Ankündigung, ab wann.
   const C = topicChange(lang), c = C.topics[trap];
   if (C.ready) {

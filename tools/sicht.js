@@ -132,6 +132,13 @@ const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kron
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
+// Verbformen (seit 26.12.12): feste Aufgaben, so wie die App sie baut (immer das erste Subjekt), als Tagwerk; dazu Antworten je Muster
+let VAPP = null;
+const verbTask = (lang, inf, t, i = 0) => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(VAPP.run(`(() => { const o = Math.random; Math.random = () => 0; try { return vfTask(vfCells('${lang}').find(c => c.inf === '${inf}' && c.t === '${t}' && c.i === ${i})); } finally { Math.random = o; } })()`))); };
+const VF_DEMO = { es:{ 'indef:stark':'0101101', 'subj:yo':'11011', 'pres:dipht':'111101111', 'ra:stark':'0010', 'pres:reg':'1111111', 'fut:stamm':'110' }, sv:{ iau:'0110', '2b':'1111', egen:'01001011', hilf:'11' } };
+const verbDB = (lang, cells) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false; db.vf = VF_DEMO;
+  db.run = { date:TODAY, lang, queue:cells.map(c => ({ type:'gen', gen:lang === 'es' ? 'conj' : 'verb_sv', data:verbTask(lang, ...c) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+const verbSheet = lang => [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click(`[data-a=topic][data-t=${lang === 'es' ? 'konjugation' : 'verbform'}]`), click('.pop [data-a=toptab][data-t=num]')];
 // Eine bestimmte Aufgabe „Umbauen“: so lange ziehen, bis Satz und Anfang passen
 const transDB = (lang, make, src, start) => () => {
   const db = richDB(lang), data = APPV(`(() => { for (let k = 0; k < 50000; k++) { const d = ${make}(); if (d.src === ${JSON.stringify(src)} && d.start === ${JSON.stringify(start)}) return d; } })()`);
@@ -348,6 +355,13 @@ const SCENES = [
   ['schreiben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=write]')]],
   ['hoerrunde', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=radio]')]],
   ['diktat', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=dict]')]],
+  // Verbformen (seit 26.12.12): Aufgabe, Fehler mit Vergleich, Formenreihe und Erklärung, Schwedisch, Muster im Themenblatt, Rundenende
+  ['verben', verbDB('es', [['tener', 'indef', 5], ['hablar', 'pres', 0]]), [click('[data-a=daily]')]],
+  ['verben-falsch', verbDB('es', [['tener', 'indef', 5], ['hablar', 'pres', 0]]), [click('[data-a=daily]'), answer('tuvo')]],
+  ['verben-falsch-sv', verbDB('sv', [['dricka', 'past', 0], ['prata', 'past', 0]]), [click('[data-a=daily]'), answer('drickade')]],
+  ['verben-muster', verbDB('es', [['hablar', 'pres', 0]]), verbSheet('es')],
+  ['verben-muster-sv', verbDB('sv', [['prata', 'past', 0]]), verbSheet('sv')],
+  ['verben-rundenende', verbDB('es', [['hablar', 'pres', 0]]), [...verbSheet('es'), click('.pop .vfr[data-k="indef:stark"]'), answer('zzz'), click('[data-a=next]'), answer('zzz'), click('[data-a=next]'), click('[data-a=quit]'), bottom]],
   ['thema-ueben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=pickTopic]')]],
   ['grammatik', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]')]],
   ['land-und-leute', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=kultur]')]],

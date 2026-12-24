@@ -2,6 +2,13 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Bildschirmfoto „Los niños se alegraron mucho“ (24.12.), erledigt in 26.12.24
+
+Ohne Text geschickt, abends; dazu später: Du nutzt nicht nur Dunkel, sondern je nach Tageszeit.
+- **„Auch richtig“ wiederholt deine Antwort:** 15.926 geltende Fassungen aller 1693 Sätze als Antwort durchgespielt, 13.840 davon mit Zeile. In 7585 Fällen war mindestens einer der Vertreter nur aus deinen Wörtern, über die Reihe gerechnet 29 % der gezeigten Zeilen. Danach keine; in 1340 Fällen fällt die Zeile weg.
+- **Helle Leisten abends:** auf dem Bild oben `#F3F5F4` (genau `theme_color`), unten `#FFFFFF`. Beides erklärt der Quelltext von Firefox (ARCHITECTURE, „Leisten des Handys“). Die Vermutung aus 24.172.1 stimmte; dass zwei Farben nötig sind, damit er überhaupt färbt, war neu. Ob es auf dem Handy wirkt, ist offen.
+- **Der Satz übt ponerse, „se alegraron“ kommt ohne aus:** In 321 von 1693 Sätzen gilt eine von Hand eingetragene Fassung, die das Geübte umgeht und deren Erklärung davon spricht (`aimFor`), am häufigsten Partikelverben (32). Als Antwort bleibt das richtig, das Thema zählt es aber als gekonnt. Vorschlag in IDEEN.md.
+
 ## Technik: Start und Typprüfung (24.12.), erledigt in 26.12.23
 
 „Was wäre technisch gesehen der beste nächste Schritt?“ Gemessen am Stand 26.12.22:

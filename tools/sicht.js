@@ -302,6 +302,8 @@ const SCENES = [
   ['fassungen', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Inför jul är alltid mycket folk här')]],
   ['fassungen-offen', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Inför jul är alltid mycket folk här'), click('.al-r >> nth=1')]],
   ['fassungen-richtig', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Före jul är det alltid fullt upp här')]],
+  // 26.12.24: eine andere richtige Fassung geschrieben, die Zeile bringt nichts daraus
+  ['fassungen-eigene', runDB('es', 'free', 'Los niños se pusieron muy contentos al ver la nieve.'), [click('[data-a=daily]'), answer('Los niños se alegraron mucho cuando vieron la nieve')]],
   ['fassungen-lang', runDB('es', 'free', 'Por aquel entonces no tendría dinero para la matrícula, por eso dejó la carrera.'), [click('[data-a=daily]'), answer('Entonces no tendría dinero para la matrícula, por eso deja la carrera'), click('.al-r >> nth=0')]],
   ['fassungen-luecke', runDB('sv', 'cloze', 'Han kommer nog snart.'), [click('[data-a=daily]'), answer('väl')]],
   ['fassungen-gegend', runDB('es', 'free', 'Me da vergüenza hablar delante de un auditorio abarrotado.'), [click('[data-a=daily]'), answer('Me da vergüenza hablar delante de un auditorio abarrotada')]],

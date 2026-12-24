@@ -204,9 +204,17 @@ Nach dem Prüfen zeigt `alsoHtml` andere richtige Fassungen des Satzes (seit 26.
 - **Gruppen:** je neuem Wort die beste Fassung; was zwei einzeln vorhandene Änderungen zusammenzählt, entfällt. Für den Vergleich sind niño und niña, andar und andarte, perdido und perder ein Wort.
 - **Stück:** die geänderten Wörter, davor eins, danach eins (nach Präposition oder Artikel bis zu drei), nicht über ein Satzzeichen hinweg. Zeigt die Zeile schon den ganzen Satz, klappt nichts auf.
 - **Wie viele:** nach „Falsch“ drei; sonst eine, reihum nach der Zahl der bisherigen Versuche (`c.alsoAt`). Bei Lücken eine Zeile Text (`alsoGaps`), ohne das, was die Erklärung darunter nennt. Nicht bei Diktat, erzeugten und gesammelten Sätzen.
+- **Deine eigenen Wörter** (seit 26.12.24): Bringt ein Vertreter gegenüber dem Lösungssatz nur, was du selbst geschrieben hast (`own`), entfällt er nach „Richtig“. Nach einem Fehler bleibt er: Er zeigt, wie es mit deinem Wort geht.
 - **Aufklappen** (`alsoopen`) ändert nur das DOM, damit die Höhe weich wächst (`grid-template-rows`); `c.alsoOpen` hält den Stand, falls neu gezeichnet wird.
 - Nachsehen, was erscheint: Alle Vertreter eines Satzes gibt `alsoAll({ type:'free', id }, target, '')`; im Dezember 2026 hatten 643 schwedische und 650 spanische Sätze mindestens einen.
 - Tests: `tests/unit/fassungen.test.js`, `tests/e2e/fassungen.spec.js`; Ansichten `fassungen*`.
+
+## Leisten des Handys
+
+Statusleiste oben und Gestenleiste unten gehören dem Browser. Zwei Wege, je nach Browser (seit 26.12.24):
+- **Chrome:** folgt `<meta name="theme-color">`, das `syncThemeColor` auf die Farbe am oberen Rand des Himmels stellt.
+- **Firefox für Android, installierte App:** übergeht das Meta-Element (Bugzilla 1538943) und liest nur das Manifest. Stehen dort `theme_color` **und** `background_color`, färbt er oben mit der ersten und unten schwarz oder weiß nach der zweiten, unabhängig von Hell und Dunkel (`toCustomTabConfig` in `WebAppManifest.kt`). Fehlt eine, bleibt sein eigenes Fenster sichtbar: hell `#F7F6FB`, dunkel `#1D1B1F`, umgeschaltet mit dem Handy. Darum steht `theme_color` nicht im Manifest; ein Test wacht darüber. `background_color` bleibt für den Startbildschirm in Chrome.
+- Ein geändertes Manifest übernimmt Firefox beim Öffnen (`ManifestUpdateFeature`), sichtbar wird es beim nächsten Start der App. Gelesen am 24.12.2026 im Quelltext von Firefox 162.0.3, nicht auf einem Gerät geprüft.
 
 ## Kopf der Runden
 

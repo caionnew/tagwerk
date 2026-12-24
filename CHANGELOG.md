@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.24
+**„Auch richtig“ zeigt dir nicht mehr deine eigenen Wörter, und die Leisten des Handys folgen Hell und Dunkel.**
+- **Auch richtig:** Du schreibst „se alegraron mucho cuando vieron la nieve“, richtig, und darunter steht als andere Fassung „se alegraron mucho al ver“. Verglichen wurde nur mit dem Lösungssatz, nicht mit deinem. Was nur Wörter bringt, die du selbst schon geschrieben hast, kommt nach einer richtigen Antwort nicht mehr; hier steht jetzt „muy felices“. Durchgezählt an allen Sätzen: Nach einer anderen richtigen Fassung traf es vorher gut jedes vierte Mal zu. Bleibt nichts Neues übrig, fehlt die Zeile. Nach einem Fehler ändert sich nichts.
+- **Leisten oben und unten:** Firefox färbt sie bei einer installierten App nur dann fest ein, wenn die App ihm zwei Farben nennt. Tagwerk nannte zwei helle, darum blieben die Leisten auch abends hell. Eine davon fehlt jetzt, damit gelten die Farben von Firefox: tags hell, abends dunkel, wie dein Handy. Nachgelesen im Quelltext von Firefox 162, auf einem Handy nicht ausprobiert. Firefox merkt sich die Änderung beim ersten Start und zeigt sie beim nächsten.
+
 ## 26.12.23
 **Die App startet rund ein Viertel schneller, und eine Typprüfung läuft bei jedem Test mit.**
 - **Start:** Vor dem ersten Bild zählte die App deinen Wortschatz und erzeugte dafür rund 32.000 Verbformen des Wörterbuchs. Das war seit 24.106.0 so, ohne dass es auffiel; gedacht war es andersherum. Jetzt passiert es zwei Sekunden danach. Mit deinem Backup in Chromium gemessen: erstes Bild nach 0,33 statt 0,46 Sekunden, auf ein Viertel gedrosselt nach 1,3 statt 1,75. Ein Test hält das fest.

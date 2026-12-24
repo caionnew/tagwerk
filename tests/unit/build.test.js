@@ -12,6 +12,9 @@ test('Build: Version eingesetzt, Symbole gehasht und verlinkt, keine alten Namen
   const man = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.webmanifest'), 'utf8'));
   assert.ok(html.includes(`APP_VERSION = '${pkg.version}'`));
   assert.ok(!html.includes("'@VERSION@'"));
+  // Leisten des Handys (26.12.24): Stehen beide Farben im Manifest, färbt Firefox für Android sie fest, auch abends hell. Eine allein übergeht es
+  assert.ok(!(man.theme_color && man.background_color), 'theme_color und background_color zusammen: Leisten bleiben in Firefox immer gleich');
+  assert.match(html, /<meta name="theme-color"[^>]*light[^>]*>\s*<meta name="theme-color"[^>]*dark/, 'Chrome nimmt die Farbe von hier');
   const names = Object.values(r.icons);
   assert.ok(names.length >= 3);
   for (const n of names) {

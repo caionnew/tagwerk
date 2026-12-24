@@ -31,6 +31,19 @@ test('Nach „Richtig“ eine Zeile, mit jeder Wiederholung eine andere; deine e
   assert.ok(rows(fb('sv', JUL, 'free', '', {}, true).h).length <= 1);
 });
 
+// Bildschirmfoto vom 24.12.: „se alegraron mucho cuando vieron“ geschrieben, „se alegraron mucho al ver“ als andere Fassung gezeigt
+test('Nach „Richtig“ nichts, was nur deine eigenen Wörter wiederholt; nach einem Fehler schon', () => {
+  const NIEVE = 'Los niños se pusieron muy contentos al ver la nieve.', TAXI = 'Vi hann inte med tåget, så vi fick ta taxi.';
+  for (const [l, t, input, none, want] of [['es', NIEVE, 'Los niños se alegraron mucho cuando vieron la nieve', /alegr/, /muy felices al ver/], ['es', 'Se puso rojo cuando ella lo miró.', 'Se sonrojó cuando ella lo miró', /sonroj/, /ruborizó|colorado/], ['sv', TAXI, 'Vi hann inte till tåget, så vi var tvungna att ta en taxi', /tvungna/, /missade/]]) {
+    for (const n of [0, 1, 2, 3]) { const a = fb(l, t, 'free', input, { ok:n }), r = rows(a.h).join(); assert.equal(a.result, 'ok', input); assert.doesNotMatch(r, none, input); assert.match(r, want, input); }
+  }
+  // Wer den Lösungssatz schreibt, sieht die andere Fassung weiterhin
+  assert.ok([0, 1].some(n => /se alegraron mucho/.test(rows(fb('es', NIEVE, 'free', NIEVE, { ok:n }).h).join())));
+  // Auch ein kleines Wort an der geübten Stelle zählt als deins (Innan jul)
+  assert.ok(all('sv', JUL, 'free', JUL, 'Innan jul är det alltid mycket folk här').some(x => x.own && x.frag === 'Innan'));
+  assert.ok(all('es', NIEVE, 'free', NIEVE, 'Los niños se alegraron mucho cuando vieron la nieve').some(x => x.own), 'nach einem Fehler bleibt die Zeile');
+});
+
 test('Vertreter statt Permutationen: keine Umstellungen, Endungen und Zusammenzählungen', () => {
   for (const [l, t, want] of [['sv', 'Bröllopet hölls på en liten ö.', ['Bröllopet ägde rum på en liten']], ['sv', 'Hunden är väldigt snäll.', ['väldigt lydig = gehorsam']],
     ['es', 'Estoy cansado.', ['Tengo sueño = schläfrig']], ['es', 'Se puso rojo cuando ella lo miró.', ['Se sonrojó cuando', 'Se ruborizó cuando', 'puso colorado cuando']]]) assert.deepEqual(short(all(l, t)), want, t);

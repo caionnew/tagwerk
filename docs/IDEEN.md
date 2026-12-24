@@ -81,6 +81,7 @@ Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen f�
 
 ## Bewertet: lohnend
 
+- **Umgangenes beim nächsten Mal als Lücke (B+, 24.12.):** Wer „se alegraron mucho“ schreibt, wo der Satz „se pusieron contentos“ übt, bekommt „Richtig“, hat ponerse aber nie gebildet. Beim nächsten Mal käme der Satz als Lücke („Los niños ___ muy contentos“), danach wieder frei. Möglich bei 321 von 1693 Sätzen (`aimFor`). Noch nicht beauftragt.
 - **„Diesmal anders“ (B, 24.12.):** Sitzt ein Satz, fragt die App beim Wiederkommen nach einer anderen Fassung als der letzten („ohne ‹fullt upp›“). Folgt aus „Auch richtig“ (26.12.19): Sehen ist der erste Schritt, selbst bilden der zweite. Offen: wie oft, was als Fehler zählt, und ob es bei Sätzen mit nur einer echten Alternative zum Ratespiel wird. Erst ansehen, ob „Auch richtig“ allein schon mehr Abwechslung in die Antworten bringt (Backup Ende Januar).
 
 ### Oberfläche (Durchsicht vom 24.12., Zahlen in BEFUNDE.md „Durchsicht der Oberfläche“)

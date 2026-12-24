@@ -46,7 +46,8 @@ function alsoAll(ex, shown, typed){
   };
   // Formen auf -se (hubiese, fuese) sind nur die andere Endung zu -ra
   const real = w => low(w) && !/\d/.test(w) && !(lang === 'es' && ALSO_SE.test(low(w))) && !isFunc(lang, low(w)) && !PREPS[lang].has(low(w)) && !ALSO_SMALL[lang].has(deacc(low(w))) && !ALSO_SMALL[lang].has(low(w));
-  const has = new Set(A.map(lem)), made = new Set(item.made || []), has1 = (t, g) => ` ${key(t)} `.includes(` ${key(g)} `), gaps = (item.gapAlts || []).filter(Boolean).slice().sort((a, b) => b.length - a.length);
+  // his: deine Wörter; own an einem Vertreter heißt, dass er nur bringt, was du selbst schon geschrieben hast
+  const has = new Set(A.map(lem)), his = new Set(diffWords(typed || '').map(lem)), made = new Set(item.made || []), has1 = (t, g) => ` ${key(t)} `.includes(` ${key(g)} `), gaps = (item.gapAlts || []).filter(Boolean).slice().sort((a, b) => b.length - a.length);
   const gapA = gaps.find(g => has1(shown, g)), sense0 = alsoSense(item, shown), cz = ex.type === 'cloze' ? clozeOf(ex) : null;
   // Kästchen: nur andere Reihenfolgen derselben Wörter
   const inGap = new Map(cz ? cz.ok.map(g => [cz.target.slice(0, cz.pos) + g + cz.target.slice(cz.pos + cz.gap.length), g]) : []);
@@ -80,7 +81,7 @@ function alsoAll(ex, shown, typed){
     // Was nur in einer Gegend gilt, steht hinter dem, was überall gilt
     if (/^(Lateinamerika|Mexiko|Spanien)/.test(use)) s -= .55;
     const k = sense && sense !== sense0 ? 'sense ' + sense : fresh.length ? fresh.join(' ') : small ? 'small ' + small : order ? 'order ' + (ex.type === 'tiles' ? key(B.slice(0, 2).join(' ')) : '') : key(cores(B.slice(b0, b1))), cur = best.get(k);
-    if (!cur || s > cur.s) best.set(k, { text, s, fresh, gap:inGap.get(text) || '', i0:b0, i1:b1, frag:(order ? B.slice(from, to).join(' ').replace(/[.,;:]+$/, '') : cores(B.slice(from, to))) + (long && to < B.length ? ' …' : ''), pre:from === 0 || ends(B[from - 1]) ? '' : wordCore(B[from - 1]), post:long || order ? '' : after(B, to), de:sense && sense !== sense0 ? sense : use });
+    if (!cur || s > cur.s) best.set(k, { text, s, fresh, own:fresh.length ? fresh.every(l => his.has(l)) : small !== '' && small.split(' ').every(l => his.has(l)), gap:inGap.get(text) || '', i0:b0, i1:b1, frag:(order ? B.slice(from, to).join(' ').replace(/[.,;:]+$/, '') : cores(B.slice(from, to))) + (long && to < B.length ? ' …' : ''), pre:from === 0 || ends(B[from - 1]) ? '' : wordCore(B[from - 1]), post:long || order ? '' : after(B, to), de:sense && sense !== sense0 ? sense : use });
   });
   // Der Reihe nach, ohne Zusammengezähltes: Was nur Wörter bringt, die schon dastehen oder einzeln vorkommen, fällt weg
   const all = [...best.values()].filter(x => x.s >= ALSO_MIN).sort((x, y) => y.s - x.s || x.text.length - y.text.length), out = [], seen = new Set(), senses = new Set();
@@ -95,13 +96,14 @@ function alsoAll(ex, shown, typed){
 }
 // Der Abschnitt in der Rückmeldung. Nach einem Fehler bis zu drei Zeilen, sonst eine, und die jedes Mal eine andere: Wer eine
 // richtige Fassung kennt, schreibt sonst immer dieselbe. Eine Zeile zeigt nur das andere Stück mit je einem Wort daneben; angetippt
-// steht darunter der ganze Satz, die Wörter nachschlagbar, mit Vorlesen. c.alsoAt merkt die gewählte Zeile, c.alsoOpen die offene.
+// steht darunter der ganze Satz, die Wörter nachschlagbar, mit Vorlesen. Was nur deine eigenen Wörter wiederholt (own), kommt nach
+// „Richtig“ nicht: Wer „se alegraron mucho cuando vieron“ schreibt, lernt aus „se alegraron mucho al ver“ nichts. c.alsoAt merkt die gewählte Zeile, c.alsoOpen die offene.
 function alsoPick(ex, c, shown){
   const hit = alsoCache.get(c);
   if (hit && hit.shown === shown) return hit.list;
   const all = alsoAll(ex, shown, c.gaveUp ? '' : c.input), st = stOf(ex.id) || {};
   let list = all.slice(0, ALSO_MAX);
-  if (c.result !== 'bad' || c.gaveUp) { if (c.alsoAt == null) c.alsoAt = (st.ok || 0) + (st.bad || 0); const good = all.filter(x => x.s > 2.7).slice(0, 6); list = good.length ? [good[c.alsoAt % good.length]] : []; }
+  if (c.result !== 'bad' || c.gaveUp) { if (c.alsoAt == null) c.alsoAt = (st.ok || 0) + (st.bad || 0); const good = all.filter(x => x.s > 2.7 && !x.own).slice(0, 6); list = good.length ? [good[c.alsoAt % good.length]] : []; }
   alsoCache.set(c, { shown, list });
   return list;
 }

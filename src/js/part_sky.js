@@ -174,8 +174,8 @@ function skyZone(){
 }
 // Farbe am oberen Rand des Himmels für die Statusleiste (seit 24.172.0; in 24.172.1 kurz abgeschaltet): der Grund mit der Mischung der beiden oberen Wolken zu 47 %,
 // abgelesen an Bildschirmfotos zu sechs Tageszeiten (Polarlicht macht den Rand in Wirklichkeit etwas heller). Ohne Himmel leer.
-// Firefox für Android färbt die Leiste einer installierten App nur nach dem Manifest (`#F3F5F4` auf allen deinen Fotos seit dem 18.12.,
-// vor und nach 24.172.0; Bugzilla 1538943 offen am 20.12.2026), Chrome folgt `theme-color` auch unterwegs.
+// Firefox für Android übergeht `theme-color` in einer installierten App (Bugzilla 1538943 offen am 20.12.2026); dort gilt seit 26.12.24
+// sein eigenes Hell/Dunkel, weil im Manifest `theme_color` fehlt (ARCHITECTURE, „Leisten des Handys“). Chrome folgt `theme-color`.
 function skyTopMix(a, b, bg){
   if (!a || !b || !/^#[0-9a-f]{6}$/i.test(bg)) return '';
   const p = v => (v.match(/[\d.]+/g) || []).slice(0, 3).map(Number), x = p(a), y = p(b), g = hexRgb(bg);

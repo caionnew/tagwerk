@@ -5068,6 +5068,30 @@ träna||trainieren
 må||sich fühlen; må bra = sich gut fühlen
 sy||nähen
 klä||kleiden; klä på = anziehen; klä av = ausziehen
+glass||Eis zum Essen (en-Wort); nicht „is“ (gefrorenes Wasser) und nicht „glas“ (Glas)
+dagligen||täglich
+puss||Küsschen, Kuss (en-Wort)
+kind||Wange (en-Wort); nicht das deutsche „Kind“ (barn)
+kinden|kind|die Wange
+kyss||Kuss (en-Wort)
+pussa||küssen (leicht), ein Küsschen geben
+kyssa||küssen
+blöta|blöt|nass (Plural und bestimmte Form)
+våt||nass
+våta|våt|nass (Plural und bestimmte Form)
+genomblöt||durchnässt
+genomblöta|genomblöt|durchnässt (Plural und bestimmte Form)
+genomvåt||durchnässt
+genomvåta|genomvåt|durchnässt (Plural und bestimmte Form)
+jätteblöt||klatschnass (umgangssprachlich)
+jätteblöta|jätteblöt|klatschnass (Plural und bestimmte Form)
+lat||faul; nicht „ful“ (hässlich)
+ful||hässlich; nicht das deutsche „faul“ (lat)
+varar|vara|dauert; vara = dauern (varar, varade, varat), nicht nur „sein“
+stunder|stund|Weilen, Momente (Plural)
+jättegod||sehr lecker (umgangssprachlich)
+jättebra||super, sehr gut (umgangssprachlich)
+koka||in Wasser kochen, sieden; Essen kochen = laga mat
 `,
 es: `tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig

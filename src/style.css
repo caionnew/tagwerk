@@ -134,7 +134,6 @@ label.row{ cursor:pointer; }
 .ghost.icon{ display:inline-flex; align-items:center; gap:8px; }
 .btnrow{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center; }
 .btnrow .primary{ flex:1 1 160px; width:auto; }
-.btnrow.tight{ margin-top:4px; }
 .link{ background:none; border:0; padding:4px 0; color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; font-size:inherit; }
 .link.armed{ color:var(--bad); font-weight:var(--fw-semibold); }
 .actionbar{ position:sticky; bottom:0; z-index:10; margin:auto -18px 0; background:var(--bg); border-top:1px solid var(--line); padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px)); }
@@ -147,10 +146,14 @@ label.row{ cursor:pointer; }
 
 /* Übung */
 .runbar{ display:flex; align-items:center; gap:12px; margin:6px 0 2px; }
+/* Kopf der Runde: unter der Leiste beginnt die Aufgabe, in jeder Runde mit demselben Abstand (Nachsprechen hat darunter seine eigene Zeile) */
+.runbar + .ex{ margin-top:14px; }
 /* Fortschritt: ein Feld je Aufgabe. Farben wie in der Auswertung (richtig, fast, falsch), offen grau, noch nicht dran dunkel.
    Zweite Versuche stehen als eigene Gruppe am Ende, solange offen mit einem Hauch Rot. */
 .progress{ flex:1; min-width:0; display:flex; align-items:center; gap:3px; }
 .progress.d1{ gap:2px; }
+/* Endlose Runde: Felder fester Breite, links beginnend; werden es viele, geben sie nach wie in einem langen Tagwerk */
+.progress.open .seg{ flex:0 1 20px; }
 .progress.d2{ gap:1px; }
 .seg{ flex:1 1 0; min-width:2px; height:6px; border-radius:var(--r-pill); background:var(--line); transition:background-color var(--dur-2) var(--ease); }
 .seg.re{ background:color-mix(in srgb, var(--bad) 32%, var(--line)); }
@@ -162,8 +165,6 @@ label.row{ cursor:pointer; }
 .seg.s-near{ background:var(--warn); }
 .seg.s-bad{ background:var(--bad); }
 .count{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
-.count.grow{ flex:1; }
-.topic{ font-size:var(--fs-4); color:var(--muted); margin:6px 0 20px; }
 .kicker{ font-size:var(--fs-5); color:var(--muted); margin:0 0 6px; }
 /* Mit Hinweis-Chip: Bricht ein langer Hinweis (wörtliches Bild) um, beginnt er bündig links statt um den Abstand eingerückt */
 .kicker:has(> .hintw){ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; row-gap:4px; }
@@ -234,8 +235,21 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .fbr-k{ flex:none; color:var(--muted); }
 .fbr-t{ flex:1; min-width:0; font-weight:var(--fw-semibold); }
 .legend{ font-size:var(--fs-3); color:var(--muted); margin:10px 0 0; line-height:1.8; }
-.speak{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); display:grid; place-items:center; padding:0; }
+/* Ton (seit 26.12.16): drei Tasten, überall dieselben. Vorlesen am Satz (.speak, Lautsprecher, 40 px), Abspielen der Aufgabe
+   (.pbtn.play, gefüllt, 52 px: Hördiktat, Zahlen, Lesen, Hörverstehen, Hörrunde), daneben runde Nebentasten (.pbtn, 44 px:
+   Langsam, noch einmal, vor, zurück). Vorher gab es Abspielen als runde Taste, als Pille mit Wort und als eckige Taste mit
+   Lautsprecher, und nichts zeigte, dass gerade gesprochen wird.
+   Zwei Zustände: .on = es klingt gerade (Hof in der Sprachfarbe, am Lautsprecher bewegen sich die Wellen; part_speech.js
+   paintSound, im Hördiktat dictPaint), aria-pressed = eingeschaltet (gefüllt, etwa Langsam beim Lesen). */
+.speak{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); display:grid; place-items:center; padding:0; transition:transform var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease); }
 .speak.native{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.speak.on, .pbtn.on{ box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 26%, transparent); }
+.speak.on:not(.native){ background:var(--accent-soft); border-color:transparent; }
+@media (prefers-reduced-motion: no-preference){
+  .on .sw1{ animation:sndWave 1.2s ease-in-out infinite; }
+  .on .sw2{ animation:sndWave 1.2s ease-in-out .25s infinite; }
+}
+@keyframes sndWave{ 50%{ opacity:.2; } }
 .ltlist{ list-style:none; padding:0; margin:12px 0 0; }
 .ltlist li{ padding:8px 0; border-top:1px solid var(--line); font-size:var(--fs-5); }
 .ltlist mark{ background:none; color:var(--muted); text-decoration:line-through; text-decoration-thickness:1.5px; padding:0; font-family:var(--serif); font-size:var(--fs-7); }
@@ -418,7 +432,6 @@ button.row.toggle::after{ display:none; }
 .intro p{ margin:0 0 6px; }
 .intro .intro-h{ font-weight:var(--fw-bold); }
 .lead-s{ color:var(--muted); font-size:var(--fs-5); margin:-6px 4px 16px; }
-.topic-sp{ height:14px; }
 
 /* Lücke: feste Mindestbreite für alle Lücken, wächst mit dem Text, bricht notfalls um */
 #app input.gapin{ display:inline-block; box-sizing:border-box; vertical-align:baseline; width:150px; min-width:150px; max-width:100%; font-family:var(--serif); font-size:var(--fs-9); line-height:1.3; color:var(--ink); background:var(--surface); border:0; border-bottom:2px solid var(--accent); border-radius:var(--r-xs) var(--r-xs) 0 0; padding:3px 10px; margin:2px 3px; }
@@ -1212,14 +1225,14 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .rs-s.veil{ filter:blur(5.5px); opacity:.75; cursor:pointer; user-select:none; -webkit-user-select:none; }
 .rs-s.veil.on{ opacity:1; }
 .reader-bar .in{ align-items:center; gap:6px; }
-.pbtn{ flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.pbtn{ flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; padding:0; transition:transform var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .pbtn.play{ width:52px; height:52px; border:0; background:var(--accent); color:var(--on-accent); }
 .pspace{ flex:1; }
 .nobr{ white-space:nowrap; }
 .nobr .term, .nobr .link{ white-space:normal; }
 .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 .pchip{ flex:none; display:inline-flex; align-items:center; gap:6px; height:38px; padding:0 12px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--surface); color:var(--ink); font-size:var(--fs-4); font-weight:var(--fw-semibold); font-variant-numeric:tabular-nums; }
-.pchip[aria-pressed="true"]{ background:var(--accent-soft); border-color:transparent; color:var(--accent-ink); }
+.pchip[aria-pressed="true"], .pbtn[aria-pressed="true"]{ background:var(--accent-soft); border-color:transparent; color:var(--accent-ink); }
 @media (max-width:370px){ .pchip span{ display:none; } }
 .tq{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:16px; }
 .tq.enter, .tdone.enter{ animation:fadeIn var(--dur-2) var(--ease); }
@@ -1254,7 +1267,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tq-src{ margin:12px 0 0; font-family:var(--serif); font-size:var(--fs-6); line-height:1.5; }
 .tq-src .lbl-s{ display:block; margin-bottom:2px; }
 .popsay{ margin:12px 0 0; }
-.pbtn.play.wide{ width:auto; min-width:128px; border-radius:var(--r-pill); padding:0 18px 0 14px; gap:6px; font-weight:var(--fw-bold); font-size:var(--fs-5); }
 
 /* Übungen: Aufgabe oben, Antwort unten. Die Antwortzone (Kästchen, Wörter, Auswahl, Eingabefeld) sitzt direkt über der
    Knopfleiste, die Rückmeldung erscheint darunter. So bleiben Antippen, Prüfen und Weiter im Daumenbereich, bei allen Übungen gleich. */
@@ -1530,7 +1542,7 @@ section.ex #fb:empty{ display:none; }
 /* Feinschliff */
 /* Antippen spürbar: Listenzeilen hellen kurz auf, kleine Knöpfe geben nach (nur als Antwort aufs Tippen) */
 .row{ transition:background-color var(--dur-1) var(--ease); }
-.pchip, .pbtn, .wchip, .shhint, .shstep i{ transition:transform var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.pchip, .wchip, .shhint, .shstep i{ transition:transform var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
 /* Farbschlüssel als eigene Zeile */
 .keyrow{ display:flex; flex-wrap:wrap; gap:4px 14px; }
 .keyrow span{ display:inline-flex; align-items:center; gap:6px; }
@@ -1548,7 +1560,6 @@ section.ex #fb:empty{ display:none; }
 .mt-8{ margin-top:8px; }
 .mt-12{ margin-top:12px; }
 .mt-16{ margin-top:16px; }
-.mb-16{ margin-bottom:16px; }
 /* Rundenende: Aufgaben eines Themas, aufgeklappt unter seiner Zeile */
 .trow[aria-expanded]::after{ transition:transform var(--dur-2) var(--ease); }
 .trow.open::after{ transform:translateY(-2px) rotate(135deg); }
@@ -1675,10 +1686,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 /* Hördiktat (part_dict.js, neu seit 26.12.10): Abspieler mit Klangspur. Ein Balken je Wort, so breit wie seine Silben; die Tippfläche ist
    höher als der Balken */
 .dplayer{ display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:10px 12px; margin:0 0 14px; }
-.dplay, .dslow{ flex:none; border-radius:50%; display:grid; place-items:center; padding:0; transition:transform var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease); }
-.dplay{ width:52px; height:52px; border:0; background:var(--accent); color:var(--on-accent); }
-.dplay.on{ box-shadow:0 0 0 5px var(--accent-soft); }
-.dslow{ width:44px; height:44px; border:1px solid var(--line); background:none; color:var(--ink); }
 .dmid{ flex:1; min-width:0; }
 .dtrack{ position:relative; display:flex; gap:3px; }
 .dhead{ position:absolute; left:-1px; top:5px; bottom:5px; width:3px; border-radius:var(--r-pill); background:var(--accent); pointer-events:none; }
@@ -1769,14 +1776,14 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
    Postkarte (sie dreht sich). Doppeltippen vergrößert nicht mehr (touch-action), auch nicht bei schnellem „Weiter“.
    .pressed: In den festen Leisten setzt part_events.js den Druck schon beim Aufsetzen des Fingers, :active käme dort zu spät. */
 :where(button, a, label, summary, [data-a]){ touch-action:manipulation; }
-.tile, .primary, .ghost, .speak, .x, .ch, .chip, button.kadd, .micbtn, button.rep, .pop .go, .tipbtn, .wf-b, .tcard, .langsum{ transition:transform var(--dur-1) var(--ease); }
-button:is(.speak, .ch, .chip, .micbtn, .pflip, .dplay, .dslow, .pbtn:not(.wide), .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
-button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .pbtn.wide, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
+.tile, .primary, .ghost, .x, .ch, .chip, button.kadd, .micbtn, button.rep, .pop .go, .tipbtn, .wf-b, .tcard, .langsum{ transition:transform var(--dur-1) var(--ease); }
+button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
+button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
 .mrow, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
 button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
 .link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
 /* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */
-button.dp:active::before{ transform:scaleY(1.9); }
+button.dp:active::before{ transform:scaleY(1.9); background-color:var(--accent-ink); }
 [data-a="calday"]:active{ opacity:.5; }

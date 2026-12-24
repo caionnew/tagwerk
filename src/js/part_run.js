@@ -1,25 +1,23 @@
 // Laufende Runde: Kopf und Fortschritt, Aufgabe (viewRun), Rückmeldung nach dem Prüfen (feedbackHtml), Zeitstrahl-Bild, Lesetipps.
 // Aus part_views.js ausgelagert in 24.170.0; der Build hängt alle Dateien aneinander, die Namen sind überall sichtbar.
+/* Kopf jeder Runde (seit 26.12.16 überall derselbe): eine Leiste mit Beenden oder Pause, Fortschritt und Zähler, darunter sofort
+   die Aufgabe. Vorher hatten gewählte Runden darunter noch den Namen des Themas als eigene Zeile, und endlose Runden statt der
+   Leiste einen Text („0 richtig, 0 falsch“): drei graue Zeilen in zwei Größen untereinander, mit anderen Abständen als im Tagwerk.
+   Den Namen hat man gerade selbst gewählt, und die Anweisung sagt dasselbe; „Zweiter Versuch“ steht als Marke an der Anweisung
+   (retryChip). */
 function runBar(r){
-  const ex = r.queue[r.idx];
-  let topic = '';
-  // Verbformen mit nur einem Muster: sein Name
-  if (ex.type === 'gen') topic = r.vfk && ex.data && ex.data.vf ? vfLabel(r.lang, r.vfk, true) : GENS[ex.gen].label;
-  else if (ex.type === 'dict') topic = 'Hördiktat';
-  else topic = trapMeta(r.lang, itemById(ex.id).trap).label;
-  const c = r.cur, T = UI_TL[r.lang];
-  const prog = r.endless
-    ? `<span class="count grow">${tlTask(c, r.lang) && T ? `<span lang="${r.lang}">${T.count(r.ok, r.bad)}</span>` : `${r.ok} richtig, ${r.bad} falsch`}</span>`
-    : progressBar(r);
+  const c = r.cur;
   const x = r.kind === 'daily'
     ? `<button type="button" class="x xt" data-a="quit" aria-label="Pausieren, später an derselben Stelle weitermachen">${ui('Pause', r.lang, c)}</button>`
     : `<button type="button" class="x xt" data-a="${r.endless ? 'endrun' : 'quit'}" aria-label="Runde jetzt beenden, Antworten bleiben gespeichert">${ui('Beenden', r.lang, c)}</button>`;
-  const chosen = r.kind === 'trap' || r.kind === 'gen';
-  // Der Name des Themas bleibt deutsch (wie in Statistik und Erklärung)
-  // Verbformen nach einem Fehler mit einem anderen Verb: kein zweiter Versuch, sondern dasselbe Muster
-  const re = ex.sib ? 'Gleiches Muster' : 'Zweiter Versuch';
-  const line = chosen ? esc(topic) + (ex.requeue ? ', ' + ui(re[0].toLowerCase() + re.slice(1), r.lang, c) : '') : (ex.requeue ? ui(re, r.lang, c) : '');
-  return `<div class="runbar">${x}${prog}</div>${line ? `<p class="topic">${line}</p>` : '<div class="topic-sp"></div>'}`;
+  return `<div class="runbar">${x}${progressBar(r)}</div>`;
+}
+// Zweiter Versuch, bei Verbformen nach einem Fehler dasselbe Muster mit einem anderen Verb: eine Marke an der Anweisung, wie
+// „Grundform“ oder „wie in Spanien“. Sie kommt hinter die erste Anweisungszeile der Aufgabe
+function retryChip(r, ex, body){
+  if (!ex.requeue) return body;
+  const chip = `<span class="hintw">${ui(ex.sib ? 'Gleiches Muster' : 'Zweiter Versuch', r.lang, r.cur)}</span>`;
+  return body.replace(/^(\s*<p class="kicker">[\s\S]*?)<\/p>/, (m, head) => `${head}${chip}</p>`);
 }
 // Stand je Aufgabe der Runde: ok, near, bad (beantwortet), done (Ergebnis unbekannt), cur (offen), '' (kommt noch). Farben wie in der Auswertung am Ende.
 // Erste Versuche ohne gespeichertes Ergebnis (Runde aus einer älteren Version) nehmen es aus r.res, das sie in Reihenfolge enthält.
@@ -33,15 +31,18 @@ function runMarks(r){
 }
 // Fortschritt als Leiste: ein Feld je Aufgabe, beantwortete in der Farbe ihres Ergebnisses (schon beim Prüfen),
 // zweite Versuche als eigene Gruppe am Ende. Bei vielen Aufgaben rücken die Felder enger zusammen.
+// Endlose Runden (Grammatik-Training) haben dieselbe Leiste ohne Ende: Felder fester Breite kommen von links dazu, der Zähler nennt
+// nur die Nummer der Aufgabe. Ab 80 Aufgaben stehen die letzten 80 da.
 function progressBar(r){
-  const marks = runMarks(r), n = r.queue.length, c = r.cur;
-  const re1 = r.queue.findIndex(ex => ex.requeue);
+  // Was in einer endlosen Runde schon vorgemerkt ist (nach einem Fehler die Form noch einmal), steht nicht da: Es sähe nach einem Ende aus
+  const all = r.endless ? runMarks(r).slice(0, r.idx + 1) : runMarks(r), from = r.endless ? Math.max(0, all.length - 80) : 0, marks = all.slice(from), n = marks.length, c = r.cur;
+  const re1 = r.endless ? -1 : r.queue.findIndex(ex => ex.requeue);
   const cnt = { ok:0, near:0, bad:0 }; let open = 0;
-  marks.forEach((m, i) => { if (r.queue[i].requeue) { if (!m || m === 'cur') open++; } else if (cnt[m] != null) cnt[m]++; });
+  all.forEach((m, i) => { if (r.queue[i].requeue && !r.endless) { if (!m || m === 'cur') open++; } else if (cnt[m] != null) cnt[m]++; });
   const parts = [cnt.ok && `${cnt.ok} richtig`, cnt.near && `${cnt.near} fast richtig`, cnt.bad && `${cnt.bad} falsch`, open && plural(open, 'zweiter Versuch folgt', 'zweite Versuche folgen')].filter(Boolean);
-  const aria = `Aufgabe ${r.idx + 1} von ${n}${parts.length ? ': ' + parts.join(', ') : ''}`;
-  const segs = marks.map((m, i) => `<i class="seg${m ? ` s-${m}` : ''}${r.queue[i].requeue ? ' re' : ''}${i === re1 ? ' re1' : ''}${i === r.idx && c && c.enter && m !== 'cur' ? ' just' : ''}"></i>`).join('');
-  return `<div class="progress${n > 44 ? ' d2' : n > 30 ? ' d1' : ''}" role="img" aria-label="${aria}">${segs}</div><span class="count" aria-hidden="true">${r.idx + 1}/${n}</span>`;
+  const aria = `Aufgabe ${r.idx + 1}${r.endless ? '' : ` von ${n}`}${parts.length ? ': ' + parts.join(', ') : ''}`;
+  const segs = marks.map((m, k) => { const i = from + k; return `<i class="seg${m ? ` s-${m}` : ''}${r.queue[i].requeue && !r.endless ? ' re' : ''}${i === re1 ? ' re1' : ''}${i === r.idx && c && c.enter && m !== 'cur' ? ' just' : ''}"></i>`; }).join('');
+  return `<div class="progress${r.endless ? ' open' : ''}${n > 44 ? ' d2' : n > 30 ? ' d1' : ''}" role="img" aria-label="${aria}">${segs}</div><span class="count" aria-hidden="true">${r.endless ? r.idx + 1 : `${r.idx + 1}/${n}`}</span>`;
 }
 // Hinweis als Chip. Bei „Fortgeschritten“ bleiben Grundform, wörtliches Bild und das Muster einer Periphrase (acabar de + Infinitiv)
 // verdeckt, bis man sie antippt: Sie verraten, welches Wort gesucht ist. Auswahl-Hinweise (ser oder estar, Optionen) bleiben sichtbar.
@@ -124,12 +125,11 @@ function viewRun(){
     // das Zeichen neben dem Feld (kr, €) nur bei Preisen. Aufgaben älterer Fassungen (ohne fr) sind immer Preise.
     const sym = d.clock ? '' : d.fr != null ? d.sym : lang === 'sv' ? 'kr' : '€';
     const shown = d.mode === 'write' ? (d.fr != null ? `<p class="de numq" lang="${lang}">${esc(d.tpl).replace('#', `<b>${esc(d.dig)}</b>`)}</p>` : `<p class="clockbig">${d.clock ? esc(d.clock) : `${d.num} ${sym}`}</p>`)
-      : d.mode === 'hear' ? `<div class="btnrow tight mb-16"><button type="button" class="ghost icon" data-a="tplay" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="tplay" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
+      : d.mode === 'hear' ? `<div class="dplayer"><button type="button" class="pbtn play" data-a="tplay" data-rate="0.9" data-text="${esc(d.say)}" aria-label="${esc(ui('Abspielen', lang, c))}">${PICO.play}</button><div class="dmid"><div class="dtrack"><i class="dp" style="--n:12"></i></div>${done ? '' : `<p class="dsub"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>`}</div><button type="button" class="pbtn" data-a="tplay" data-rate="0.65" data-text="${esc(d.say)}" aria-label="${esc(ui('Langsam', lang, c))}">${PICO.slow}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
       : `<p class="de" lang="${lang}">${esc(d.say)}</p>`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
       <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && sym ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && sym ? `<span class="unit" aria-hidden="true">${esc(sym)}</span></div>` : ''}
       ${d.mode !== 'write' && d.clock && !done ? `<p class="vocab mt-12">${ui('Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.', lang, c)}</p>` : ''}
-      ${d.mode === 'hear' && !done ? `<p class="mt-12"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>` : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'trans') {
     const d = ex.data;
@@ -167,7 +167,7 @@ function viewRun(){
     const canKnow = c.result === 'bad' && !c.gaveUp;
     actions = `${canKnow ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
-  body = body.replace('<div class="ex-a">', `${kbSpacer(ex)}<div class="ex-a">`);
+  body = retryChip(r, ex, body).replace('<div class="ex-a">', `${kbSpacer(ex)}<div class="ex-a">`);
   return runBar(r) + `<section class="ex${done ? ' done' : ''}${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
 }
 // Die Lösung, die im Rückmeldefeld steht. Genau sie wird vorgelesen, automatisch und über den Knopf daneben.

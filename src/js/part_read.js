@@ -144,11 +144,10 @@ function viewText(){
   const nextBtn = answered ? `<button type="button" class="primary pnext" data-a="tqnext">${T.qi + 1 < t.q.length ? 'Nächste Frage' : 'Ergebnis'}</button>` : '';
   const bar = `<div class="actionbar reader-bar"><div class="in">
       <button type="button" class="pbtn" data-a="treplay" aria-label="Satz noch einmal">${PICO.replay}</button>
-      ${T.hidden || answered ? `<button type="button" class="pbtn play" data-a="tplayall" aria-label="${T.playing ? 'Pause' : T.listened ? 'Von vorn hören' : 'Weiter hören'}">${T.playing ? PICO.pause : PICO.play}</button>`
-        : `<button type="button" class="pbtn play wide" data-a="tplayall">${T.playing ? PICO.pause + '<span>Pause</span>' : PICO.play + '<span>Vorlesen</span>'}</button>`}
+      <button type="button" class="pbtn play${T.playing ? ' on' : ''}" data-a="tplayall" aria-label="${T.playing ? 'Pause' : !(T.hidden || answered) ? 'Vorlesen' : T.listened ? 'Von vorn hören' : 'Weiter hören'}">${T.playing ? PICO.pause : PICO.play}</button>
+      ${answered ? '' : `<button type="button" class="pbtn" data-a="tslow" aria-pressed="${!!T.slow}" aria-label="Langsam">${PICO.slow}</button>`}
       <span class="pspace"></span><span class="sr-only" aria-live="polite">Satz ${Math.min(T.si + 1, list.length)} von ${list.length}</span>
-      ${answered ? nextBtn : `<button type="button" class="pchip" data-a="tslow" aria-pressed="${!!T.slow}">${PICO.slow}<span>Langsam</span></button>
-      ${T.hidden && (veil || T.unveiled) && !done ? `<button type="button" class="pchip" data-a="tshowall" aria-pressed="${!veil}">${PICO.eye}<span>${veil ? 'Text zeigen' : 'Verbergen'}</span></button>` : ''}`}
+      ${answered ? nextBtn : T.hidden && (veil || T.unveiled) && !done ? `<button type="button" class="pchip" data-a="tshowall" aria-pressed="${!veil}">${PICO.eye}<span>${veil ? 'Text zeigen' : 'Verbergen'}</span></button>` : ''}
     </div></div>`;
   const looked = T.looked.length ? `<h2 class="grp">Nachgeschlagen</h2><div class="wtray">${T.looked.map(w => { const e = lookupWord(lang, w); return `<button type="button" class="wchip" data-a="lookup" data-w="${esc(w)}"><b lang="${lang}">${esc(w)}</b>${e ? `<span>${esc(e.de.split(/[;(]/)[0].trim())}</span>` : ''}</button>`; }).join('')}</div>` : '';
   if (W) {

@@ -172,7 +172,7 @@ test('Gruß im Kopf immer in der Zielsprache, auch bei „Grundlagen“', () => 
 test('jedes zielsprachige Wort der Aufgabe und des Rundenendes ist nachschlagbar', () => {
   const U = app.get('UI_TL'), D = app.get('DONE_TL'), miss = [];
   for (const lang of ['sv', 'es']) {
-    const all = Object.values(U[lang]).filter(v => typeof v === 'string').concat([U[lang].count(1, 2)], Object.values(D[lang]).map(v => (typeof v === 'string' ? v : v(3, 5, 1))));
+    const all = Object.values(U[lang]).filter(v => typeof v === 'string').concat(Object.values(D[lang]).map(v => (typeof v === 'string' ? v : v(3, 5, 1))));
     for (const t of all) for (const w of t.toLowerCase().split(/[\s.,:!?¡¿«»”]+/).filter(x => x && !/^\d+$/.test(x))) if (!run(`lookupWord('${lang}', ${JSON.stringify(w)})`)) miss.push(`${lang}: ${w}`);
   }
   assert.deepEqual(miss, []);

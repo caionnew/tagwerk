@@ -239,9 +239,11 @@ test('Runde: der Fehler zählt beim Muster, die zweite Aufgabe kommt ans Ende un
   assert.equal(J('DB.vf.es["subj:yo"]'), '0');
   type('hablo'); J('next()');
   assert.equal(J('DB.vf.es["pres:reg"]'), '1');
-  assert.match(text(app.run('runBar(S.run)')), /Verbformen, el mismo patrón/, 'bei „Fortgeschritten“ in der Sprache');
+  // Seit 26.12.16 als Marke an der Anweisung, nicht mehr als eigene Zeile unter der Leiste; der Kopf ist nur noch die Leiste
+  assert.match(app.run('viewRun()'), /<p class="kicker">[^]*?<span class="hintw"><span lang="es">El mismo patrón<\/span><\/span><\/p>/, 'bei „Fortgeschritten“ in der Sprache');
+  assert.equal(text(app.run('runBar(S.run)')), 'Terminar 3/3', 'der Kopf ist die Leiste, kein Name des Themas darunter');
   J('S.run.cur.kickDe = true');
-  assert.match(text(app.run('runBar(S.run)')), /Verbformen, gleiches Muster/);
+  assert.match(app.run('viewRun()'), /<span class="hintw">Gleiches Muster<\/span><\/p>/);
   type(J('S.run.queue[2].data.answers[0]')); J('next()');
   assert.equal(J('DB.vf.es["subj:yo"]'), '0', 'die zweite Aufgabe zählt nicht beim Muster');
   assert.deepEqual(J('[S.run.ok, S.run.bad, DB.gen.conj.ok, DB.gen.conj.bad]'), [1, 1, 1, 1], 'und nicht in der Runde');
@@ -251,7 +253,7 @@ test('Runde: der Fehler zählt beim Muster, die zweite Aufgabe kommt ans Ende un
   // Dieselbe Form noch einmal heißt weiter „zweiter Versuch“
   round('es', [['saber', 'pres', 0]]); type('sabo'); J('next()');
   assert.ok(J('S.run.queue[1].requeue') && !J('S.run.queue[1].sib'));
-  assert.match(text(app.run('runBar(S.run)')), /Verbformen, segundo intento/);
+  assert.match(text(app.run('viewRun()')), /Escribe la forma verbal correcta Segundo intento/);
   type('sabo'); J('next()');
   assert.match(text(app.run(`roundTaskHtml(S.run.res[0], 'es')`)), /Auch im zweiten Versuch falsch/);
   // Endlosrunde: zwei andere Aufgaben dazwischen

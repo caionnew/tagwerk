@@ -3419,6 +3419,59 @@ Runt midnatt urartade festen helt och grannarna ringde efter polisen.
 Runt midnatt spårade festen totalt ur och grannarna ringde efter polisen.
 # sv falska | Räntan har gått upp.
 Räntorna har stigit.
+# sv falska | På sommaren äter barnen glass nästan varje dag.
+På somrarna äter barnen nästan varje dag glass.
+Om sommaren äter barnen nästan varje dag glass.
+Om somrarna äter barnen nästan varje dag glass.
+På somrarna äter barnen glass nästan dagligen.
+Om sommaren äter barnen glass nästan dagligen.
+Om somrarna äter barnen glass nästan dagligen.
+# sv falska | Mina skor blev alldeles blöta i regnet.
+Mina skor blev helt blöta av regnet.
+Mina skor har blivit alldeles blöta av regnet.
+Mina skor har blivit alldeles våta av regnet.
+Mina skor har blivit helt blöta av regnet.
+# sv falska | De bor i ett vackert gammalt hus vid sjön.
+De bor i ett fint gammalt hus nere vid en sjö.
+De bor i ett fint gammalt hus nere vid sjön.
+De bor i ett vackert gammalt hus nere vid en sjö.
+# sv falska | Är du ledig i morgon kväll?
+Har du ledigt i morgon på kvällen?
+# sv falska | Min bror är för lat för att städa sitt rum.
+Min brorsa är för lat för att städa rummet.
+Min brorsa är alltför lat för att städa rummet.
+Min bror är alltför lat för att städa rummet.
+Min brorsa är för lat för att städa på sitt rum.
+Min brorsa är alltför lat för att städa på sitt rum.
+Min bror är alltför lat för att städa på sitt rum.
+Min brorsa är alltför lat för att städa sitt rum.
+Min brorsa är alltför lat för att städa upp på sitt rum.
+Min brorsa är alltför lat för att städa i sitt rum.
+Min brorsa är för lat för att städa upp på sitt rum.
+Min brorsa är för lat för att städa i sitt rum.
+Min bror är alltför lat för att städa upp på sitt rum.
+Min bror är alltför lat för att städa i sitt rum.
+# sv falska | Filmen är nästan tre timmar lång.
+Filmen varar i nästan 3 timmar.
+Filmen varar nästan 3 timmar.
+Filmen tar nästan 3 timmar.
+Filmen är nästan 3 timmar.
+Filmen håller på i nästan 3 timmar.
+Filmen är på nästan 3 timmar.
+# sv falska | Min pappa lagar mycket god mat.
+Min far lagar väldigt god mat.
+Pappa lagar väldigt god mat.
+Min far lagar jättegod mat.
+Pappa lagar jättegod mat.
+Pappa är mycket bra på att laga mat.
+Pappa är väldigt bra på att laga mat.
+Pappa är jättebra på att laga mat.
+Min far lagar mat väldigt bra.
+Min far lagar mat mycket bra.
+Pappa lagar mat väldigt bra.
+Pappa lagar mat mycket bra.
+Pappa är mycket duktig på att laga mat.
+Pappa är väldigt duktig på att laga mat.
 # sv falska | Jag kommer kanske lite senare, ifall tåget är försenat.
 Jag kanske kommer lite senare om tåget är försenat.
 Jag kommer möjligen lite senare om tåget är försenat.

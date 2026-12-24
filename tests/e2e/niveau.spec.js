@@ -26,7 +26,7 @@ test('Zielsprache „Alles“ wählen (je Sprache): gespeichert; Lesetexte nach 
   await expect(page.locator('.tcard:not(.scard) .tag >> nth=1')).toHaveText('C1');
   await expect(page.locator('[data-a=tdefmode][data-v=read]')).toHaveText('Lesen und hören');
   await page.click('.tcard:not(.scard) >> nth=0');
-  await expect(page.locator('.pbtn.play.wide')).toContainText('Vorlesen');
+  await expect(page.locator('.reader-bar .pbtn.play')).toHaveAttribute('aria-label', 'Vorlesen');
 });
 
 test('Schwerpunkt der Woche auf „Heute“, wechselbar', async ({ page }) => {

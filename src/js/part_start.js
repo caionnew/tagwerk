@@ -221,7 +221,7 @@ const UI_TL = {
     'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
-    q:t => `”${t}”`, count:(ok, bad) => `${ok} rätt, ${bad} fel`,
+    q:t => `”${t}”`,
     words:(k, n) => `${k} av ${n} ord`, heard:(k, n) => `Du hörde ${k} av ${n} ord`, missing:n => (n === 1 ? 'Ett ord saknas' : `${n} ord saknas`) },
   es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'So prüfen':'Comprobar así', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
     'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido', 'Auflösen':'Ver la solución', 'Ganzer Satz':'Frase entera', 'Du hattest':'Has escrito',
@@ -232,7 +232,7 @@ const UI_TL = {
     'Mit Pronomen statt Nomen':'Con pronombre en lugar de sustantivo',
     'Unwirklich: Es ist nicht so.':'Irreal: no es así.', 'Unwirklich, in der Vergangenheit: Es war nicht so.':'Irreal, en el pasado: no fue así.',
     'wie in Spanien':'como en España', 'wie in Lateinamerika':'como en Latinoamérica',
-    q:t => `«${t}»`, count:(ok, bad) => `${ok} bien, ${bad} mal`,
+    q:t => `«${t}»`,
     words:(k, n) => `${k} de ${n} palabras`, heard:(k, n) => `Has oído ${k} de ${n} palabras`, missing:n => (n === 1 ? 'Falta una palabra' : `Faltan ${n} palabras`) }
 };
 // „z. B.“ im Platzhalter der Zahlenfelder (seit 24.126.0). Nicht in UI_TL: Platzhalter lassen sich nicht nachschlagen, dort aber muss jedes Wort es.

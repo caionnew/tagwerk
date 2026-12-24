@@ -84,7 +84,7 @@ function viewRadio(){
     <div class="rows mt-16">${sw('rde', R.de, 'Deutsch dazwischen', 'Erst der Satz, dann die Bedeutung')}${sw('rshow', R.show, 'Text zeigen', 'Aus: reines Hörverstehen')}${sw('rslow', R.slow, 'Erstes Mal langsamer')}</div>
     <div class="actionbar reader-bar"><div class="in">
       <button type="button" class="pbtn" data-a="rprev" aria-label="Vorheriger Satz">${PICO.prev}</button>
-      <button type="button" class="pbtn play wide" data-a="rplay">${R.playing ? PICO.pause + '<span>Pause</span>' : PICO.play + '<span>Weiter</span>'}</button>
+      <button type="button" class="pbtn play${R.playing ? ' on' : ''}" data-a="rplay" aria-label="${R.playing ? 'Pause' : 'Weiter'}">${R.playing ? PICO.pause : PICO.play}</button>
       <button type="button" class="pbtn" data-a="rnext" aria-label="Nächster Satz">${PICO.next}</button>
     </div></div>`;
 }

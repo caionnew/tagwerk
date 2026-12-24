@@ -4,6 +4,13 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Abspielen, was nicht gebaut wurde (26.12.16):**
+  - **Überall die Pille mit Wort („Vorlesen“, „Abspielen“) (C+):** im Abspieler des Hördiktats ist dafür kein Platz neben der Spur, und in der Hörrunde sagt das Wort nichts, was das Zeichen nicht sagt.
+  - **„Langsam“ überall als Umschalter (C+):** bei einem einzelnen Satz zwei Tipps statt einem, und im Hördiktat hinge am Umschalter, ob eine Hörhilfe gebraucht wurde.
+  - **Abspiel-Taste wird beim einzelnen Satz zu „Stopp“ (C):** ein Satz dauert drei Sekunden; noch einmal von vorn ist dort nützlicher als anhalten.
+  - **Hof, der pulsiert (C+):** an fast jedem Satz steht eine Vorlese-Taste, ein pulsierender Ring wäre bei der vorgelesenen Lösung jedes Mal Unruhe neben dem Urteil. Bewegt werden nur die Wellen im Lautsprecher.
+  - **Nachsprechen auf die runde Taste umbauen (C):** die große Taste ist dort der nächste Schritt und braucht ihr Wort (Anhören, Mitsprechen, Aufnehmen).
+  - **Leiste der Hörrunde mittig (C+):** sähe mehr nach Abspieler aus, aber die Abspiel-Taste stünde dann woanders als beim Lesen.
 - **Rückmeldung beim Antippen, was nicht gebaut wurde (26.12.15):**
   - **Wellen vom Finger aus wie bei Android (C):** fremd im Bild der App (Papier, Tinte, Stempel) und braucht je Taste ein eigenes Element.
   - **Überall sofort beim Aufsetzen drücken (C+):** im scrollenden Inhalt blitzt dann bei jedem Scrollen die Zeile unter dem Finger auf. Sofort nur in den festen Leisten, sonst wartet der Browser.

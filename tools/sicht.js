@@ -327,8 +327,20 @@ const SCENES = [
   ['fehler-luecke', runDB('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?'), [click('[data-a=daily]'), answer('täcka')]],
   ['tagwerk-fehler', fehlerDB, [click('[data-a=daily]'), answerFehler, click('.trow >> nth=0'), p => p.waitForTimeout(900)]],
   ['preis-hoeren', hearDB, [click('[data-a=daily]')]],
+  // 26.12.16: Ton. Die Taste, die gerade klingt, trägt einen Hof: Abspielen und Langsam im Abspieler der Zahl, Vorlesen am Satz,
+  // Abspielen im Hördiktat; beim Lesen ist Langsam eingeschaltet (gefüllt). Die Test-Stimme spricht gut eine Sekunde, das Foto kommt gleich
+  ['ton-zahl-klingt', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn.play'), p => p.waitForTimeout(120)]],
+  ['ton-zahl-langsam', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn[data-rate="0.65"]'), p => p.waitForTimeout(120)]],
+  ['ton-satz-klingt', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år'), click('#fb .speak'), p => p.waitForTimeout(120)]],
+  ['ton-diktat-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=dict]'), click('.dplayer .pbtn[data-slow]'), p => p.waitForTimeout(120)]],
+  ['ton-lesen-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tslow]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],
+  // 26.12.16: derselbe Kopf in jeder Runde. Endlos nach fünf Aufgaben (Leiste ohne Ende, Zähler nur die Nummer) und ein zweiter
+  // Versuch im Tagwerk (Marke an der Anweisung statt eigener Zeile)
+  ['kopf-endlos', () => { const db = richDB('es'); db.settings.niveau = 'fort'; db.settings.autoplay = false; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=forms]'), click('[data-a=gengo][data-g=conj]'),
+    async p => { for (let k = 0; k < 5; k++) { await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); } }]],
+  ['kopf-zweiter-versuch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år'), click('[data-a=next]'), click('[data-a=giveup]'), click('[data-a=next]')]],
   ['nomen-tauschen-falsch', () => richDB('es'), [...swapOpen, swapNaive]],
   ['rundenende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll]],
   ['tagwerk-ende', rich, [click('[data-a=daily]'), answerAll, p => p.evaluate(() => { const g = document.querySelector('.grprow') || document.querySelector('.donebox h2'); if (g) g.scrollIntoView(); })]],

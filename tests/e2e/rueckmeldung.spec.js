@@ -97,7 +97,7 @@ test('Fall aus dem Screenshot: „sesión“ und „surgió“ gelten, der zweit
   await expect(page.locator('#fb .lt-ok')).toHaveCount(0);
   await page.click('[data-a=next]');
   // Die Lücke („se puso“) stimmte schon: noch einmal der ganze Satz statt „La reunión ___ tensa …“
-  await expect(page.locator('.kicker')).toHaveText('Übersetze ins Spanische');
+  await expect(page.locator('.kicker')).toContainText('Übersetze ins Spanische'); await expect(page.locator('.kicker .hintw')).toHaveText('Zweiter Versuch');
   await page.fill('#answer', 'La reunión se puso tensa cuando surgió el tema de los salarios');
   await page.click('[data-a=check]');
   await expect(page.locator('#fb .verdict')).toHaveText('Richtig');

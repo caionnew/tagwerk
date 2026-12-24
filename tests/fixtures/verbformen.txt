@@ -207,6 +207,7 @@ sv klara (Gruppe 1): klarar, klarade, klarat; klarad, klarat, klarade; klaras, k
 sv klippa (Gruppe 2): klipper, klippte, klippt; klippt, klippt, klippta; klipps, klipptes
 sv kliva (unregelmäßig): kliver, klev, klivit
 sv klä (Gruppe 3): klär, klädde, klätt; klädd, klätt, klädda; kläs, kläddes
+sv koka (Gruppe 1): kokar, kokade, kokat; kokad, kokat, kokade; kokas, kokades
 sv kolla (Gruppe 1): kollar, kollade, kollat; kollad, kollat, kollade; kollas, kollades
 sv komma (unregelmäßig): kommer, kom, kommit
 sv kontakta (Gruppe 1): kontaktar, kontaktade, kontaktat; kontaktad, kontaktat, kontaktade; kontaktas, kontaktades
@@ -218,6 +219,7 @@ sv kritisera (Gruppe 1): kritiserar, kritiserade, kritiserat; kritiserad, kritis
 sv krypa (unregelmäßig): kryper, kröp, krupit
 sv kunna (unregelmäßig): kan, kunde, kunnat
 sv kura (Gruppe 1): kurar, kurade, kurat
+sv kyssa (Gruppe 2): kysser, kysste, kysst; kysst, kysst, kyssta; kysses, kysstes
 sv källsortera (Gruppe 1): källsorterar, källsorterade, källsorterat; källsorterad, källsorterat, källsorterade; källsorteras, källsorterades
 sv kämpa (Gruppe 1): kämpar, kämpade, kämpat; kämpad, kämpat, kämpade; kämpas, kämpades
 sv känna (unregelmäßig): känner, kände, känt; känd, känt, kända; känns, kändes
@@ -295,6 +297,7 @@ sv presentera (Gruppe 1): presenterar, presenterade, presenterat; presenterad, p
 sv protestera (Gruppe 1): protesterar, protesterade, protesterat
 sv prova (Gruppe 1): provar, provade, provat; provad, provat, provade; provas, provades
 sv publicera (Gruppe 1): publicerar, publicerade, publicerat; publicerad, publicerat, publicerade; publiceras, publicerades
+sv pussa (Gruppe 1): pussar, pussade, pussat; pussad, pussat, pussade; pussas, pussades
 sv putsa (Gruppe 1): putsar, putsade, putsat; putsad, putsat, putsade; putsas, putsades
 sv pynta (Gruppe 1): pyntar, pyntade, pyntat; pyntad, pyntat, pyntade; pyntas, pyntades
 sv pågå (unregelmäßig): pågår, pågick, pågått

@@ -139,7 +139,8 @@ const stored = page => page.evaluate(k => JSON.parse(localStorage.getItem(k)), K
 function fakeVoice(){
   const voices = [{ lang:'sv-SE', name:'Test sv', default:true }, { lang:'es-ES', name:'Test es' }];
   window.SpeechSynthesisUtterance = class { constructor(t){ this.text = t; } };
-  const ss = { cur:null, timers:[], getVoices:() => voices, addEventListener(){}, removeEventListener(){},
+  // speaking wie im Browser: wahr, solange ein Satz läuft (die App sieht danach, ob eine Vorlese-Taste noch leuchten soll)
+  const ss = { cur:null, timers:[], get speaking(){ return !!this.cur; }, pending:false, getVoices:() => voices, addEventListener(){}, removeEventListener(){},
     cancel(){ this.timers.forEach(clearTimeout); this.timers = []; const u = this.cur; this.cur = null; if (u && u.onend) u.onend({}); },
     speak(u){
       this.cancel(); this.cur = u;

@@ -47,7 +47,11 @@ function flyFrom(from, sel){
   el.animate([{ transform:`translate(${dx}px, ${dy}px)` }, { transform:'none' }], { duration:MOTION.base, easing:MOTION.ease });
 }
 function goView(v){ S.view = v; render(); window.scrollTo(0, 0); }
-document.addEventListener('pointerdown', e => { if (e.target.closest('[data-c]')) e.preventDefault(); });
+// Sonderzeichen nehmen dem Feld den Fokus nicht. Seit 26.12.16 auch der Abspieler (Hördiktat, Zahlen) nicht, solange man schreibt:
+// Wer mitten im Satz noch einmal hören will, behält die Tastatur; vorher ging sie bei jedem Abspielen zu
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('[data-c]') || (e.target.closest('.dplayer button') && document.activeElement && document.activeElement.matches('input, textarea'))) e.preventDefault();
+});
 /* Berührung (seit 26.12.15): Der Browser zeigt :active unter einem Finger erst nach rund 100 ms, damit beim Scrollen nichts
    aufblitzt; bei einem kurzen Tipp ist die Ansicht dann schon neu gezeichnet und die Taste hat sich nie bewegt. In den festen
    Leisten (Knopfleiste, Leiste unten, Fuß eines Blatts) beginnt kein Scrollen, dort antwortet die Taste deshalb schon beim
@@ -223,7 +227,7 @@ const ACTIONS = {
   'play'(b, e, r, a){ dictPlay({ slow:b.dataset.slow === '1' }); },
   'dall'(b, e, r, a){ dictPlay({ all:true }); },
   'dfrom'(b, e, r, a){ dictPlay({ from:Number(b.dataset.k) }); },
-  'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9); },
+  'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9, false, ''); },
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
   'char'(b, e, r, a){
@@ -319,7 +323,8 @@ const ACTIONS = {
   },
   'tatpick'(b, e, r, a){ const i = Number(b.dataset.i); S.tat.picked[i] = !S.tat.picked[i]; render(); },
   'tatplay'(b, e, r, a){
-    const x = S.tat.results[Number(b.dataset.i)]; if (x && x.audio) { if (audioEl) audioEl.pause(); audioEl = new Audio(x.audio.url); audioEl.play().catch(() => speak(x.target, S.tat.lang)); }
+    const x = S.tat.results[Number(b.dataset.i)];
+    if (x && x.audio) { stopSound(); const el = audioEl = new Audio(x.audio.url), off = soundOn(x.target); el.onended = el.onpause = el.onerror = off; el.play().catch(() => { off(); speak(x.target, S.tat.lang); }); }
   },
   'tatadd'(b, e, r, a){
     const t = S.tat; const trap = t.mode === 'word' ? 'eigene' : t.trap;
@@ -407,7 +412,7 @@ const ACTIONS = {
   'spotpick'(b, e, r, a){ choose(b.dataset.i); },
   'spotnone'(b, e, r, a){ choose('none'); },
   'genuspick'(b, e, r, a){ choose(b.dataset.v); },
-  'tplay'(b, e, r, a){ const ex = r && r.queue[r.idx]; if (ex && ex.data) speak(ex.data.say, r.lang, Number(b.dataset.rate)); },
+  'tplay'(b, e, r, a){ const ex = r && r.queue[r.idx]; if (ex && ex.data) numSpeak(ex.data.say, r.lang, Number(b.dataset.rate)); },
   'tquiet'(b, e, r, a){ if (r) { goQuiet(r); S.focus = true; render(); } },
   'ptab'(b, e, r, a){ setPtab(b.dataset.t); window.scrollTo(0, 0); },
   'term'(b, e, r, a){ S.pop = { type:'term', k:b.dataset.k, lang:(S.view === 'run' && S.run && S.run.lang) || S.lang }; renderPopup(); },

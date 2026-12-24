@@ -5,8 +5,27 @@ function voiceFor(lang){
   const vs = speechSynthesis.getVoices();
   return vs.find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang)) || null;
 }
+/* Was gerade klingt (seit 26.12.16): der Text und ob langsam. Jede Taste, die genau diesen Text vorliest (data-text), trägt
+   solange .on: einen Hof in der Sprachfarbe, am Lautsprecher bewegen sich die Wellen (style.css, „Ton“). Vorher zeigte keine
+   Vorlese-Taste, dass gesprochen wird, auch nicht bei der vorgelesenen Lösung. Gemalt wird nach jedem Zeichnen neu (renderPopup),
+   weil die Tasten dabei neu entstehen. soundOn gibt die Funktion zurück, die genau diesen Ton wieder abmeldet; ein späterer
+   Ton lässt sich von einem früheren nicht abmelden. Manche Stimmen melden kein Ende: Darum sieht ein Wächter alle 300 ms nach,
+   ob die Sprachausgabe noch spricht (setTimeout statt setInterval: Die Testumgebung kennt nur das eine). */
+const SND = { text:'', slow:false, n:0, watch:0 };
+function paintSound(){
+  document.querySelectorAll('button[data-text]').forEach(b => {
+    b.classList.toggle('on', !!SND.text && b.dataset.text === SND.text && (b.dataset.rate == null || (Number(b.dataset.rate) < 0.8) === SND.slow));
+  });
+}
+function soundOn(text, slow){
+  const n = ++SND.n; SND.text = text || ''; SND.slow = !!slow; clearTimeout(SND.watch); paintSound();
+  const off = () => { if (SND.n !== n) return; SND.n++; SND.text = ''; clearTimeout(SND.watch); paintSound(); };
+  off.live = () => SND.n === n;
+  return off;
+}
+function soundOff(){ SND.n++; SND.text = ''; clearTimeout(SND.watch); paintSound(); }
 // Jeden laufenden Ton beenden, Aufnahme wie Sprachausgabe
-function stopSound(){ pauseClip(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
+function stopSound(){ pauseClip(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} soundOff(); }
 // ev (optional): start(), end(fehler), word(Zeichenposition) für Messung und Mitlesen
 function speak(text, lang, rate, ev){
   if (!canSpeak()) { if (ev) ev.end(true); return; }
@@ -15,17 +34,21 @@ function speak(text, lang, rate, ev){
     const u = new SpeechSynthesisUtterance(text);
     u.lang = LANG[lang].tts; u.rate = rate || 0.9;
     const v = voiceFor(lang); if (v) u.voice = v;
-    if (ev) {
-      u.onstart = () => ev.start('tts');
-      u.onend = () => ev.end(false);
-      u.onerror = () => ev.end(true);
-      u.onboundary = e => { if (!e.name || e.name === 'word') ev.word(e.charIndex); };
-    }
+    const off = soundOn(text, u.rate < 0.8);
+    // Wächter: Hat die Stimme begonnen, heißt dreimal Stille hintereinander (900 ms) fertig. Bis dahin darf sie gut vier Sekunden
+    // brauchen (Stimmen laden beim ersten Mal), danach gilt der Versuch als gescheitert
+    let started = false, idle = 0;
+    const look = () => { if (!off.live()) return; idle = speechSynthesis.speaking || speechSynthesis.pending ? 0 : idle + 1; if (idle >= (started ? 3 : 14)) off(); else SND.watch = setTimeout(look, 300); };
+    SND.watch = setTimeout(look, 300);
+    u.onstart = () => { started = true; idle = 0; if (ev) ev.start('tts'); };
+    u.onend = () => { off(); if (ev) ev.end(false); };
+    u.onerror = () => { off(); if (ev) ev.end(true); };
+    if (ev) u.onboundary = e => { if (!e.name || e.name === 'word') ev.word(e.charIndex); };
     speechSynthesis.speak(u);
-  } catch (e) { if (ev) ev.end(true); }
+  } catch (e) { soundOff(); if (ev) ev.end(true); }
 }
-const ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.3 8.6a4.8 4.8 0 0 1 0 6.8M18.9 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-const speakItemBtn = item => (item.tat && item.tat.audio ? `<button type="button" class="speak native" data-a="speakItem" data-id="${esc(item.id)}" aria-label="Aufnahme abspielen">${ICON}</button>` : speakBtn(item.target, item.lang));
+const ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="sw1" d="M16.3 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="sw2" d="M18.9 6a8.4 8.4 0 0 1 0 12"/></g></svg>';
+const speakItemBtn = item => (item.tat && item.tat.audio ? `<button type="button" class="speak native" data-a="speakItem" data-id="${esc(item.id)}" data-text="${esc(item.target)}" aria-label="Aufnahme abspielen">${ICON}</button>` : speakBtn(item.target, item.lang));
 const speakBtn = (text, lang) => (canSpeak() ? `<button type="button" class="speak" data-a="speak" data-lang="${lang}" data-text="${esc(text)}" aria-label="Vorlesen">${ICON}</button>` : '');
 const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 /* ---------- Spracherkennung (Chrome, online): beim Nachsprechen und zum Sprechen von Antworten ---------- */

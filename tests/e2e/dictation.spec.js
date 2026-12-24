@@ -64,7 +64,7 @@ test('Runde: falsch Gehörtes kommt am Ende als Lücke wieder, dann Hörbild; ni
     } else { await page.fill('#answer', w.join(' ')); await page.click('[data-a=check]'); await expect(page.locator('#fb .verdict')).toHaveText('Richtig'); }
     await page.click('[data-a=next]'); await expect.poll(() => count(page)).toBeGreaterThan(n);
   }
-  await expect(page.locator('.topic')).toHaveText('Zweiter Versuch');
+  await expect(page.locator('.kicker .hintw').filter({ hasText:'Zweiter Versuch' })).toHaveCount(1);
   const w = bare(await said(page)); await page.fill('.cloze input#answer', w[0]); await page.click('[data-a=check]');
   await expect(page.locator('#fb .verdict')).toHaveText('Richtig'); await page.click('[data-a=next]');
   await expect(page.locator('.hb-r')).toHaveCount(10); await expect(page.locator('.hb .dp.miss')).toHaveCount(1);

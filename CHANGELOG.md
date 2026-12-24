@@ -2,6 +2,27 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.16
+**Abspielen sieht überall gleich aus, und man sieht, wenn gesprochen wird.** Dein Auftrag: „Mach Abspielen“, der dritte Kandidat aus der Durchsicht. Vorher gab es Abspielen als runde Taste, als Pille mit Wort und als eckige Taste mit Lautsprecher, „Langsam“ ebenso in drei Gestalten, und keine Vorlese-Taste zeigte, dass gerade gesprochen wird.
+- **Eine Abspiel-Taste:** rund, gefüllt, Dreieck oder Pause. Im Hördiktat war sie schon so; jetzt auch bei Zahlen und Uhrzeiten, beim Lesen und in der Hörrunde. Die Wörter „Vorlesen“ und „Pause“ auf der Taste entfallen.
+- **Zahlen und Uhrzeiten hören haben den Abspieler des Hördiktats:** Abspielen links, Schildkröte rechts, dazwischen eine Spur, über die beim Sprechen ein Strich läuft. „Ohne Ton“ steht jetzt darin statt lose unter dem Feld. Die Spur ist ein einziger Balken, sie verrät also nicht, wie lang die Zahl ist.
+- **Beim Lesen steht „Langsam“ als runde Schildkröte neben der Abspiel-Taste** und ist gefüllt, solange es eingeschaltet ist.
+- **Wer klingt, trägt einen Hof.** Jede Vorlese-Taste an einem Satz leuchtet, solange ihr Satz gesprochen wird, und die Wellen im Lautsprecher bewegen sich; das gilt auch, wenn die Lösung nach dem Prüfen von selbst vorgelesen wird. Im Abspieler leuchtet die Taste, die du angetippt hast: Abspielen oder die Schildkröte (vorher immer Abspielen).
+- **Die Tastatur bleibt offen, wenn du beim Schreiben noch einmal hörst.** Im Hördiktat und bei Zahlen nahm jeder Tipp auf Abspielen, Langsam oder ein Wort der Spur dem Feld den Fokus; das fiel erst beim Nachmessen auf.
+- **Tasten im Nachsprechen nicht geändert.** Die große Taste ist dort der nächste Schritt und braucht ihr Wort; die vier Pillen zeigen schon, welche Aufnahme läuft.
+- **Anders als vorgeschlagen:** „Langsam“ ist nicht überall ein Umschalter. Bei einem einzelnen Satz spielt die Schildkröte sofort einmal langsam (ein Tipp statt zwei), beim Lesen schaltet sie um. Die Taste ist dieselbe.
+- Fünf neue Browser-Tests, fünf neue Ansichten in der Sichtprüfung.
+
+**Derselbe Kopf in jeder Runde.** Dein Screenshot aus den Verbformen: oben links „Terminar“, daneben „0 bien, 0 mal“, darunter „Verbformen“, darunter die Anweisung, alles grau, in zwei Größen und mit drei verschiedenen Abständen. Das war nicht neu (endlose Runden sahen seit November so aus), aber es passte nicht zum Rest.
+- **Überall die Leiste:** Beenden oder Pause, Fortschritt, Zähler, darunter sofort die Anweisung und die Aufgabe, mit demselben Abstand wie im Tagwerk.
+- **Endlose Runden** (Grammatik-Training) haben dieselbe Leiste ohne Ende: Je Aufgabe kommt links ein Feld dazu, in der Farbe des Ergebnisses; rechts steht die Nummer der Aufgabe. Der Text „0 richtig, 0 falsch“ entfällt, die Felder zeigen es.
+- **Der Name des Themas steht nicht mehr als eigene Zeile da.** Du hast es gerade gewählt, und die Anweisung sagt dasselbe.
+- **„Zweiter Versuch“ und „Gleiches Muster“** stehen als Marke neben der Anweisung. Die Aufgabe beginnt dadurch auf derselben Höhe wie beim ersten Mal, vorher rutschte sie nach unten.
+- **Nachsprechen:** Die Zeile mit „Computerstimme“ und „Aussprachehilfen“ saß 14 px dichter an der Leiste als die Anweisung überall sonst. Jetzt gilt derselbe Abstand, der Satz steht entsprechend tiefer.
+- Zwei neue Browser-Tests, zwei neue Ansichten in der Sichtprüfung.
+
+**Schwedisch: acht Sätze zu falschen Freunden auf B1.** Dein Vorschlag, beim Warten auf Tests etwas Inhalt zu ergänzen. Das Thema steht bei dir auf B1, und dort gab es genau einen Satz. Neu: Eis (‹glass›, nicht ‹is›), Wange (‹kind›), nass (‹blöt›), schön fürs Auge (‹vacker›, nicht ‹skön›), frei haben (‹ledig›), faul (‹lat›, nicht ‹ful›), Stunde (‹timme›, nicht ‹stund›), kochen (‹laga mat›, nicht ‹koka›). Fünf davon kommen mit ihrem typischen Fehler auch unter „Fehler finden“.
+
 ## 26.12.15
 **Alles Antippbare antwortet jetzt auf den Finger.** Du wolltest einen Aspekt der Oberfläche, der bisher nachlässig war, auf 10 von 10. Gewählt nach einer Durchsicht aller 173 Ansichten: Drei von vier antippbaren Flächen zeigten beim Drücken nichts (7383 von 9585), darunter die Leiste unten, Vorlesen, Zurück, „Pause“, alle Reiter und alle Links. Was antwortete, schrumpfte in fünf verschiedenen Größen.
 - **Drei Antworten, je nachdem, was es ist.** Tasten geben nach (kleine runde etwas mehr, Karten etwas weniger, damit der Rand überall um ein bis drei Pixel rückt). Zeilen, Reiter und Säulen färben sich mit einem Hauch Tinte. Links, Wörter im Satz und Fachbegriffe bekommen einen Marker in der Farbe der Sprache.

@@ -296,11 +296,16 @@ function dictAgain(ex, c){
 
 /* ----- Ton ----- */
 // ms: gemessene Dauer je Silbe bei Tempo 1, für Stimmen, die beim Sprechen keine Wortgrenzen melden (und Aufnahmen)
-const DP = { tok:0, ms:{ sv:200, es:180 }, head:null };
+// who: welche Taste des Abspielers gerade klingt ('play', 'slow', '' bei einer Stelle aus der Rückmeldung, die hat ihre eigene Taste)
+const DP = { tok:0, ms:{ sv:200, es:180 }, head:null, who:'' };
+// Was dictSpeak für die Wörter a bis b spricht: den Satz selbst oder die Wörter ohne Satzzeichen am Ende. Die Taste einer Stelle
+// trägt denselben Text (data-text), daran erkennt paintSound, dass sie klingt
+const dictSaid = (target, W, a, b) => (a <= 0 && b >= W.length - 1 ? target : W.slice(a, b + 1).map(w => w.raw).join(' ').replace(/[,;:–]+$/, ''));
 // Wörter von a bis b sprechen. Eine Aufnahme von Tatoeba spielt nur im Ganzen, einzelne Stellen spricht die Stimme
-function dictSpeak(item, a, b, rate, auto){
+function dictSpeak(item, a, b, rate, auto, who){
   const W = dictWords(item.target), whole = a <= 0 && b >= W.length - 1, tok = ++DP.tok;
-  const text = whole ? item.target : W.slice(a, b + 1).map(w => w.raw).join(' ').replace(/[,;:–]+$/, '');
+  const text = dictSaid(item.target, W, a, b);
+  DP.who = who || '';
   const part = whole ? W.ch : dictWords(text).ch, mine = () => tok === DP.tok, lang = item.lang, from = whole ? 0 : a, to = whole ? W.length - 1 : b;
   const syl = W.slice(from, to + 1).reduce((n, w) => n + sylOf(lang, w.core), 0); let t0 = 0, words = 0, kind = '';
   const ev = {
@@ -310,6 +315,17 @@ function dictSpeak(item, a, b, rate, auto){
   };
   if (whole || !canSpeak()) playItemEv(item, rate, ev, auto); else speak(text, lang, rate, ev);
   dictPaint(-1, true);
+}
+// Zahl oder Uhrzeit hören (seit 26.12.16 im selben Abspieler): Die Taste trägt den Hof über data-text, über die Spur aus einem
+// Balken läuft der Strich, so lange die Stimme nach ihrem gemessenen Tempo etwa braucht. Wie viele Wörter die Zahl hat, verrät die Spur nicht
+function numSpeak(text, lang, rate){
+  const tok = ++DP.tok, syl = tokens(text).reduce((n, w) => n + sylOf(lang, w), 0); let t0 = 0;
+  DP.who = ''; dictPaint(-1, false);
+  speak(text, lang, rate, {
+    start(){ if (tok !== DP.tok) return; t0 = performance.now(); dictHead(0, 0, syl * DP.ms[lang] / rate, t0); },
+    // Wie im Hördiktat: Aus der gemessenen Dauer lernt die Spur das Tempo der Stimme
+    end(err){ if (tok !== DP.tok) return; const ms = performance.now() - t0; if (!err && t0 && syl > 3 && ms > 400) DP.ms[lang] = Math.max(110, Math.min(420, ms * rate / syl)); dictPaint(-1, false); },
+    word(){} });
 }
 // Ohne Wortgrenzen keine Balken, die aufleuchten (sie lägen oft daneben), sondern ein Strich, der über die Spur läuft
 function dictHead(a, b, ms, t0){
@@ -324,12 +340,12 @@ const dictHere = () => { const r = S.run, ex = r && r.queue[r.idx]; return S.vie
 function dictPlay(o = {}){
   const h = dictHere(); if (!h || !h.item) return;
   const n = dictWords(h.item.target).length, sp = h.c.dk && h.c.state === 'answer' && !o.all && o.from == null ? h.c.dk.sp[h.c.dk.k] : null;
-  dictSpeak(h.item, sp ? Math.max(0, sp.a - 1) : o.from || 0, sp ? Math.min(n - 1, sp.b + 1) : n - 1, o.slow ? DICT_SLOW : DICT_LV[dictLevel(h.r.lang)][2], o.auto);
+  dictSpeak(h.item, sp ? Math.max(0, sp.a - 1) : o.from || 0, sp ? Math.min(n - 1, sp.b + 1) : n - 1, o.slow ? DICT_SLOW : DICT_LV[dictLevel(h.r.lang)][2], o.auto, o.slow ? 'slow' : 'play');
 }
-// Was gerade klingt: Knopf und Balken (Wort k), nach der Lösung auch das Wort im Satz
+// Was gerade klingt: die Taste, die es ausgelöst hat (Abspielen oder Langsam), der Balken (Wort k), nach der Lösung auch das Wort im Satz
 function dictPaint(k, on){
   if (DP.head) { DP.head.remove(); DP.head = null; }
-  document.querySelectorAll('.dplay').forEach(e => e.classList.toggle('on', on));
+  document.querySelectorAll('.dplayer .pbtn:not([data-text])').forEach(e => e.classList.toggle('on', on && DP.who === (e.dataset.slow ? 'slow' : 'play')));
   document.querySelectorAll('.ex .dp').forEach((e, i) => e.classList.toggle('on', on && i === k));
   document.querySelectorAll('.dsent [data-k]').forEach(e => e.classList.toggle('kar', on && Number(e.dataset.k) === k));
 }
@@ -396,7 +412,7 @@ function dictBody(ex, c, lang){
   const field = done ? dictDoneHtml(W, ex, c, lang) : gap ? dictGapHtml(W, dk, c, lang)
     : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`;
   return `<p class="kicker">${kick(kicker, lang, c)}${nat}${gap && dk.sp.length > 1 ? `<span class="hintw">${dk.k + 1}/${dk.sp.length}</span>` : ''}</p>
-    <div class="ex-a"><div class="dplayer"><button type="button" class="dplay" data-a="play" aria-label="${gap ? 'Stelle hören' : 'Abspielen'}">${PICO.play}</button><div class="dmid">${dictTrack(lang, W, cls, true)}${under ? `<p class="dsub"><span>${under}</span>${whole}</p>` : ''}</div><button type="button" class="dslow" data-a="play" data-slow="1" aria-label="Langsam">${PICO.slow}</button></div>
+    <div class="ex-a"><div class="dplayer"><button type="button" class="pbtn play" data-a="play" aria-label="${gap ? 'Stelle hören' : 'Abspielen'}">${PICO.play}</button><div class="dmid">${dictTrack(lang, W, cls, true)}${under ? `<p class="dsub"><span>${under}</span>${whole}</p>` : ''}</div><button type="button" class="pbtn" data-a="play" data-slow="1" aria-label="Langsam">${PICO.slow}</button></div>
     ${field}${done ? '' : dictChars(lang)}</div>`;
 }
 // Ohne ¿ und ¡: Satzzeichen zählen im Diktat nicht
@@ -414,7 +430,7 @@ function dictSpotHtml(lang, id, W, x, kind){
     return `<span class="${on ? 'dw' : 'dn'}">${t}</span>${gap}`; }).join('');
   const pair = x.m ? pairLabels(lang, { m:x.m, w:w.toLowerCase() }) : null, lab = pair && pair[0] !== pair[1] ? pair : null;
   const mine = x.m ? `<s class="w-extra" lang="${lang}">${esc(x.m)}</s>` : '', de = i => `<span class="dl" lang="de">${esc(lab[i])}</span>`;
-  return `<li class="dspot">${canSpeak() ? `<button type="button" class="speak" data-a="dspot" data-id="${esc(id)}" data-k="${lo}" data-z="${hi}" aria-label="Stelle hören">${ICON}</button>` : ''}<div><p class="ds-t" lang="${lang}">${words}${mine && !lab ? ` ${mine}` : ''}</p>${lab ? `<p class="ds-m"><span>${mine} ${de(0)}</span> <span><span class="dw" lang="${lang}">${esc(w)}</span> ${de(1)}</span></p>` : ''}${why ? `<p class="ds-w">${ruleHtml(why, lang)}</p>` : ''}</div></li>`;
+  return `<li class="dspot">${canSpeak() ? `<button type="button" class="speak" data-a="dspot" data-id="${esc(id)}" data-k="${lo}" data-z="${hi}" data-text="${esc(dictSaid((itemById(id) || {}).target || '', W, lo, hi))}" aria-label="Stelle hören">${ICON}</button>` : ''}<div><p class="ds-t" lang="${lang}">${words}${mine && !lab ? ` ${mine}` : ''}</p>${lab ? `<p class="ds-m"><span>${mine} ${de(0)}</span> <span><span class="dw" lang="${lang}">${esc(w)}</span> ${de(1)}</span></p>` : ''}${why ? `<p class="ds-w">${ruleHtml(why, lang)}</p>` : ''}</div></li>`;
 }
 // Stellen eines Satzes, höchstens drei, Verhörtes vor nur anders Geschriebenem; ab vier Stellen sagt der Satz mehr als eine Liste
 const dictListed = sp => sp.length <= 3 && sp.every(x => x.b - x.a < 3);

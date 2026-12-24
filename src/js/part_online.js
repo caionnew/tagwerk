@@ -154,8 +154,13 @@ function playItemEv(item, rate, ev, auto){
       stopSound();
       const el = audioEl = new Audio(item.tat.audio.url);
       el.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
-      if (ev) { el.onplaying = () => ev.start('native'); el.onended = () => ev.end(false); }
+      // Hof an der Taste (soundOn), bis die Aufnahme endet, angehalten wird oder nicht lädt
+      const off = soundOn(item.target, rate && rate < 0.8);
+      el.onpause = el.onerror = off;
+      el.onended = () => { off(); if (ev) ev.end(false); };
+      if (ev) el.onplaying = () => ev.start('native');
       el.play().catch(err => {
+        off();
         // NotAllowedError: Autoplay-Sperre des Browsers, kein Problem der Aufnahme
         if (err && err.name === 'NotAllowedError') { if (!auto) speak(item.target, item.lang, rate, ev); else if (ev) ev.end(true); return; }
         // Manche Aufnahmen dürfen außerhalb von Tatoeba nicht abgespielt werden: dann einmal merken und vorlesen

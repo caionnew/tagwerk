@@ -381,7 +381,7 @@ function viewTat(){
   else if (t.status === 'error') res = `<p class="notice warn">${esc(t.err)}</p>`;
   else if (t.status === 'done') {
     res = t.results.length
-      ? `<div class="rows picklist">${t.results.map((x, i) => `<div class="row pickrow${t.picked[i] ? ' on' : ''}"><button type="button" class="pickbtn" data-a="tatpick" data-i="${i}" aria-pressed="${!!t.picked[i]}"><span class="check" aria-hidden="true"></span><span class="txt"><span class="rt" lang="${lang}">${esc(x.target)}</span><span class="rd">${esc(x.de)}</span></span></button>${x.audio ? `<button type="button" class="speak native" data-a="tatplay" data-i="${i}" aria-label="Aufnahme abspielen">${ICON}</button>` : ''}</div>`).join('')}</div>
+      ? `<div class="rows picklist">${t.results.map((x, i) => `<div class="row pickrow${t.picked[i] ? ' on' : ''}"><button type="button" class="pickbtn" data-a="tatpick" data-i="${i}" aria-pressed="${!!t.picked[i]}"><span class="check" aria-hidden="true"></span><span class="txt"><span class="rt" lang="${lang}">${esc(x.target)}</span><span class="rd">${esc(x.de)}</span></span></button>${x.audio ? `<button type="button" class="speak native" data-a="tatplay" data-i="${i}" data-text="${esc(x.target)}" aria-label="Aufnahme abspielen">${ICON}</button>` : ''}</div>`).join('')}</div>
         <p class="src">Aus <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, nur Sätze von Muttersprachlern (CC BY 2.0 FR).</p>`
       : `<p class="hint">Nichts Neues gefunden.${t.mode === 'word' ? ' Gesucht wird genau diese Form.' : ''}</p>`;
   }
@@ -427,6 +427,7 @@ function renderPopup(){
   if (el) { el.innerHTML = popupHtml(); if (same) el.querySelectorAll('.pop, .popov').forEach(x => x.classList.add('stay')); }
   popKey = key;
   document.body.classList.toggle('has-pop', !!S.pop); armBack(); armVerlauf();
+  paintSound();
 }
 // Speicher: Balken bis zur Grenze von etwa 5 MB, Anteil anderer Seiten unter derselben Adresse, dauerhaft ja oder nein
 const fmtMB = n => (n >= 1024 * 1024 ? `${(n / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
@@ -530,7 +531,7 @@ function render(){
       stopSound();
       setTimeout(() => {
         if (S.run !== run || run.queue[run.idx] !== ex || run.cur.state !== 'answer' || selfPlays(run, ex) !== how) return;
-        if (how === 'item') dictPlay({ all:true, auto:true }); else speak(ex.data.say, run.lang, 0.9);
+        if (how === 'item') dictPlay({ all:true, auto:true }); else numSpeak(ex.data.say, run.lang, 0.9);
       }, 400);
     }
   }

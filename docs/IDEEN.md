@@ -81,9 +81,8 @@ Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen f�
 
 ### Oberfläche (Durchsicht vom 24.12., Zahlen in BEFUNDE.md „Durchsicht der Oberfläche“)
 
-Erledigt in 26.12.15: Rückmeldung beim Antippen. Offen, in dieser Reihenfolge:
+Erledigt: Rückmeldung beim Antippen (26.12.15), eine Abspiel-Taste und der Zustand „es klingt“ (26.12.16). Offen, in dieser Reihenfolge:
 - **Tippflächen auf 44 px (A−):** unsichtbar vergrößern, wo Reiter, Links und die Serie auf „Heute“ kleiner sind (46 Arten unter 40 px); `npm run sicht -- --druck` um Größe und Überlappung erweitern.
-- **Eine Abspiel-Taste (B+):** rund, mit Wiedergabe und Pause, in Hördiktat, Zahlen, Lesen, Hörrunde, Hörverstehen und Nachsprechen dieselbe; „Langsam“ überall derselbe Umschalter; die Vorlese-Taste zeigt, dass gesprochen wird.
 - **Blätter (B+):** schließen mit Bewegung, weicher Rand über dem Fuß, solange unten Inhalt folgt, nach unten wegwischen.
 - **Hörrunde: Schritte statt Pillen (B):** „Hören · Deutsch · Langsam“ sind nicht antippbar und sehen so aus.
 - **Zielsprache „Alles“ (B−):** feste Etiketten der Rückmeldung mitübersetzen („Regel“, „Thema“, „Auch richtig:“, „Grundform“).

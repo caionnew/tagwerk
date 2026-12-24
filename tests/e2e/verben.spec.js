@@ -27,7 +27,7 @@ test('Spanisch: Fehler mit Vergleich, Formenreihe und Erklärung; danach dasselb
   await type(page, 'hablo'); await expect(page.locator('#fb .vtab')).toHaveCount(0);
   await page.click('[data-a=next]');
   // Dritte Aufgabe: dasselbe Muster, anderes Verb, dieselbe Person
-  await expect(page.locator('.topic')).toHaveText('Gleiches Muster');
+  await expect(page.locator('.kicker .hintw')).toHaveText('Gleiches Muster');
   const again = (await page.locator('.vline b').textContent()).trim();
   expect(again).not.toBe('tener'); await expect(page.locator('.vl-t')).toHaveText('Subjuntivo'); await expect(page.locator('.cloze')).toContainText('Es importante que');
   const want = JSON.parse(JSON.stringify(app.run(`esConj('${again}').subj[2]`)));
@@ -82,7 +82,7 @@ test('Schwedisch: Stammformen, schwach gebildete Form, zwei richtige Formen; Tas
   await page.click('[data-a=check]'); await expect(page.locator('#fb .verdict')).toHaveText('Richtig');
   await page.click('[data-a=next]');
   // Vierte Aufgabe: die Reihe i – a – u mit einem anderen Verb im Präteritum
-  await expect(page.locator('.topic')).toHaveText('Gleiches Muster'); await expect(page.locator('.vl-t')).toHaveText('Präteritum');
+  await expect(page.locator('.kicker .hintw')).toHaveText('Gleiches Muster'); await expect(page.locator('.vl-t')).toHaveText('Präteritum');
   expect(['springa', 'vinna', 'hinna', 'sitta', 'slippa']).toContain((await page.locator('.vline b').textContent()).trim());
 });
 
@@ -99,12 +99,13 @@ test('Ein Muster üben: vom Themenblatt in eine Runde nur mit diesem Muster, der
   await expect(row.locator('.vfr-t i.bad')).toHaveCount(4); await expect(row.locator('.vfr-t i.ok')).toHaveCount(2); await expect(row.locator('.vfr-t i')).toHaveCount(12);
   await row.click();
   await expect(page.locator('.pop')).toHaveCount(0);
-  await expect(page.locator('.topic')).toHaveText('Indefinido: starker Stamm (tuve, dije)');
+  // Der Kopf ist überall nur die Leiste (seit 26.12.16), der Name des Musters steht nicht mehr als Zeile darunter
+  await expect(page.locator('.topic')).toHaveCount(0); await expect(page.locator('.runbar .count')).toHaveText('1/10');
   await expect(page.locator('.vl-t')).toHaveText('Indefinido');
   // Zehn Aufgaben, alle falsch: jede kommt noch einmal, dasselbe Verb in einer anderen Person
   const seen = [];
   for (let k = 0; k < 10; k++) { seen.push((await page.locator('.vline b').textContent()).trim()); await type(page, 'zzz'); await expect(page.locator('#fb .expl')).toContainText('Starker Stamm'); await page.click('[data-a=next]'); }
-  await expect(page.locator('.topic')).toHaveText('Indefinido: starker Stamm (tuve, dije), zweiter Versuch');
+  await expect(page.locator('.kicker .hintw')).toHaveText('Zweiter Versuch');
   await expect(page.locator('.vline b')).toHaveText(seen[0]);
   await page.click('[data-a=quit]');
   await expect(page.locator('.donebox')).toContainText('Wo es hakt');
@@ -113,7 +114,7 @@ test('Ein Muster üben: vom Themenblatt in eine Runde nur mit diesem Muster, der
   await expect(page.locator('.donebox .vfr .vfr-t i.bad')).toHaveCount(11); await expect(page.locator('.donebox .vfr .vfr-t i.ok')).toHaveCount(1);
   // „Noch eine Runde“ bleibt beim Muster
   await page.click('[data-a=again]');
-  await expect(page.locator('.topic')).toHaveText('Indefinido: starker Stamm (tuve, dije)');
+  await expect(page.locator('.vl-t')).toHaveText('Indefinido'); await expect(page.locator('.runbar .count')).toHaveText('1/10');
 });
 
 test('Schwedisch über „Thema üben“: zehn Aufgaben, jede mit Grundform, Zeitform und Lücke; das Thema steht in der Liste', async ({ page }) => {
@@ -128,5 +129,5 @@ test('Schwedisch über „Thema üben“: zehn Aufgaben, jede mit Grundform, Zei
     await page.click('[data-a=next]');
   }
   // Danach die zweiten Aufgaben
-  await expect(page.locator('.topic')).toContainText(/Verbformen, (zweiter Versuch|gleiches Muster)/);
+  await expect(page.locator('.kicker .hintw').last()).toHaveText(/^(Zweiter Versuch|Gleiches Muster)$/);
 });

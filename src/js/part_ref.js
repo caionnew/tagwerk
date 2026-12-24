@@ -87,11 +87,8 @@ function topicSheetHtml(P){
     ${err ? `<p class="pop-sub">Typischer Fehler</p><p class="errx" lang="${lang}">${err.words.map((w, i) => err.wrong.includes(i) ? `<span class="w-bad">${esc(w)}</span>` : esc(w)).join(' ')}</p><p class="okx" lang="${lang}">${esc(err.full)}</p>${err.note ? `<p class="pop-t errwhy">${noteHtml(lang, err.note, `${err.full} ${err.words.join(' ')}`)}</p>` : ''}` : ''}`;
   // Einblenden nur beim ersten Zeichnen nach dem Öffnen des Reiters, nicht bei jedem weiteren (Nachschlagen, Begriff)
   const body = num ? topicNumbersHtml(lang, P.trap, P.enter) : rule; P.enter = false;
-  return `<div class="popov" data-a="popclose"></div><div class="pop tall" role="dialog" aria-label="${esc(tr.label)}">
-    <p class="find-k">${P.trap === focusTrap(lang) ? 'Thema · Schwerpunkt der Woche' : 'Thema'}</p><p class="pop-h">${esc(keepHyph(tr.label))}</p>${seg}
-    ${body}
-    <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button>${S.view === 'run' ? '' : `<button type="button" class="primary" data-a="trapgo" data-l="${lang}" data-t="${P.trap}">10 Aufgaben üben</button>`}</div>
-  </div>`;
+  return sheetHtml('', tr.label, `<p class="find-k">${P.trap === focusTrap(lang) ? 'Thema · Schwerpunkt der Woche' : 'Thema'}</p><p class="pop-h">${esc(keepHyph(tr.label))}</p>${seg}
+    ${body}`, S.view === 'run' ? '' : `<button type="button" class="primary" data-a="trapgo" data-l="${lang}" data-t="${P.trap}">10 Aufgaben üben</button>`);
 }
 // „Deine Zahlen“ (neu gegliedert in 24.140.0): oben die Schätzung mit Streifen, darunter ihre Zahlen als kleine Tabelle (Bereich,
 // Schnitt, Wahrscheinlichkeit darüber, letzte 30 Tage, seit Beginn); die Veränderung als zwei Zeiträume untereinander (die Quelle

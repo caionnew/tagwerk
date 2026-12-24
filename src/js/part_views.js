@@ -394,8 +394,18 @@ function viewTat(){
   </section>${res}<div class="actionbar"><div class="in">${bar}</div></div>`;
 }
 
+// Jedes Blatt hat denselben Aufbau (seit 26.12.18): Griff, Inhalt (nur er scrollt), Fuß. cls: Klassen für eigene Maße
+const sheetHtml = (cls, label, body, foot = '') => `<div class="pop${cls ? ` ${cls}` : ''}" role="dialog" aria-label="${esc(label)}"><div class="popgrip" aria-hidden="true"></div>
+  <div class="popin">${body}</div>
+  <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button>${foot}</div></div>`;
+// Wort oder Begriff aus einem Blatt heraus: Das Blatt bleibt darunter liegen (.popunder, ohne Tasten), dazwischen ein zweiter Grund
 function popupHtml(){
   const P = S.pop; if (!P) return '';
+  const ov = two => `<div class="popov${two ? ' two' : ''}" data-a="popclose"></div>`;
+  const under = P.back ? sheetOf(P.back).replace('class="pop', 'class="popunder').replace('role="dialog"', 'inert aria-hidden="true"').replace(/ data-a="[^"]*"/g, '') : '';
+  return ov(false) + (under ? under + ov(true) : '') + sheetOf(P);
+}
+function sheetOf(P){
   if (P.type === 'topic') return topicSheetHtml(P);
   if (P.type === 'term') return termSheetHtml(P);
   if (P.type === 'post') return postSheetHtml(P);
@@ -411,23 +421,63 @@ function popupHtml(){
   else if (P.status === 'web') body = P.web.length ? `<ul class="popweb">${P.web.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="src">Aus dem englischen Wiktionary</p>` : '<p class="popl">Auch bei Wiktionary nichts gefunden.</p>';
   else if (P.status === 'error') body = `<p class="popl">${esc(P.err)}</p>`;
   else body = `<p class="popl">Nicht im eingebauten Wörterbuch.</p><button type="button" class="go" data-a="popweb">Online nachsehen</button>`;
-  return `<div class="popov" data-a="popclose"></div><div class="pop" role="dialog" aria-label="Wörterbuch">
-    <div class="pophead"><span class="popw" lang="${P.lang}">${esc(P.w)}</span>${speakBtn(P.w, P.lang)}</div>
+  return sheetHtml('', 'Wörterbuch', `<div class="pophead"><span class="popw" lang="${P.lang}">${esc(P.w)}</span>${speakBtn(P.w, P.lang)}</div>
     ${body}
-    ${P.si != null && S.view === 'text' ? `<button type="button" class="ghost icon popsay" data-a="tsay" data-i="${P.si}">${ICON} Ganzen Satz anhören</button>` : ''}
-    <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button><span class="poplinks"><button type="button" class="link" data-a="popext">Bei ${P.lang === 'es' ? 'LEO' : 'dict.cc'}</button></span></div>
-  </div>`;
+    ${P.si != null && S.view === 'text' ? `<button type="button" class="ghost icon popsay" data-a="tsay" data-i="${P.si}">${ICON} Ganzen Satz anhören</button>` : ''}`, `<span class="poplinks"><button type="button" class="link" data-a="popext">Bei ${P.lang === 'es' ? 'LEO' : 'dict.cc'}</button></span>`);
 }
 // Neu gezeichnet, ohne dass das Blatt wieder hereingleitet: Ein Reiterwechsel tauscht nur den Inhalt (bis 24.139 sprang das ganze
 // Blatt bei jedem Tipp auf „Regel“ oder „Deine Zahlen“ von unten herein). Diagramme darin lassen sich antippen.
-// Ein anderes Blatt (Begriff, Wort) gleitet weiter herein.
-let popKey = '';
-function renderPopup(){
-  const el = document.getElementById('pop'), key = S.pop ? `${S.pop.type}|${S.pop.trap || S.pop.k || S.pop.w || ''}` : '', same = !!(el && el.querySelector('.pop')) && key === popKey;
-  if (el) { el.innerHTML = popupHtml(); if (same) el.querySelectorAll('.pop, .popov').forEach(x => x.classList.add('stay')); }
-  popKey = key;
-  document.body.classList.toggle('has-pop', !!S.pop); armBack(); armVerlauf();
+// Seit 26.12.18 geht ein Blatt mit derselben Bewegung, mit der es kommt (popLeave). Ein zweites legt sich über das erste; schließt
+// es sich, liegt das erste noch da, an der Stelle, an der du warst (P.y).
+let popKey = '', popNow = null;
+function renderPopup(dy = 0){
+  const el = document.getElementById('pop'), P = S.pop, was = popNow, old = el && el.querySelector('.pop');
+  const key = P ? `${P.type}|${P.trap || P.k || P.w || ''}` : '', same = !!old && key === popKey;
+  const back = !!old && !!was && !!P && was.back === P, onTop = !!old && !!P && !!was && P.back === was, body = old && old.querySelector('.popin');
+  if (was && body) was.y = body.scrollTop;
+  if (el) {
+    if (old && !same && !onTop) popLeave(el, was, !P ? 'all' : back ? 'over' : 'swap', dy);
+    el.innerHTML = popupHtml();
+    if (old && P) el.querySelectorAll(same || back ? '.pop, .popov' : onTop ? '.popov:not(.two)' : '.popov').forEach(x => x.classList.add('stay'));
+    const at = (sel, y) => { const n = y ? el.querySelector(`${sel} .popin`) : null; if (n) n.scrollTop = y; };
+    if (P && (same || back)) at('.pop', P.y);
+    if (P && P.back) at('.popunder', P.back.y);
+  }
+  popKey = key; popNow = P;
+  document.body.classList.toggle('has-pop', !!P); armBack(); armVerlauf(); popEdge();
   paintSound();
+}
+// Höchstens zwei Blätter übereinander: Ein Begriff aus einem Begriff ersetzt ihn, sonst müsste man sich durch einen Stapel schließen
+const popOver = P => { const cur = S.pop; S.pop = Object.assign(P, { back:!cur ? null : cur.back || (cur.type === P.type ? null : cur) }); renderPopup(); };
+const popClose = (dy = 0) => { S.pop = (S.pop && S.pop.back) || null; renderPopup(dy); };
+// Was geht, liegt noch kurz in #popbye, ohne Tasten und für Vorlesehilfen unsichtbar; #pop zeigt sofort den neuen Stand. how: all
+// (alles zu), over (nur das obere Blatt mit seinem Grund), swap (ein anderes tritt an seine Stelle). dy: so weit war es schon nach
+// unten gezogen, von dort fällt es weiter.
+function popLeave(el, was, how, dy){
+  if (calmMotion() || !el.after) return;
+  let bye = document.getElementById('popbye');
+  if (!bye) { bye = document.createElement('div'); bye.id = 'popbye'; bye.setAttribute('aria-hidden', 'true'); bye.inert = true; el.after(bye); }
+  const go = [...el.querySelectorAll(how === 'all' ? '.popov, .popunder, .pop' : how === 'over' ? '.popov.two, .pop' : '.pop')];
+  bye.replaceChildren(...go);
+  go.forEach(x => {
+    x.classList.remove('stay');
+    if (x.classList.contains('popov')) { x.classList.add('gone'); x.removeAttribute('data-a'); x.style.cssText = `--o:${x.style.opacity || 1}`; return; }
+    const top = x.classList.contains('pop'), P = top ? was : was && was.back, inn = x.querySelector('.popin');
+    x.classList.replace(top ? 'pop' : 'popunder', 'popgone');
+    x.classList.add(how === 'swap' ? 'swap' : top && dy ? 'drop' : 'out');
+    x.style.cssText = top ? `--y:${Math.round(dy)}px` : '';
+    if (inn && P && P.y) inn.scrollTop = P.y;
+  });
+  const done = () => { if (go[0].parentNode === bye) bye.replaceChildren(); };
+  setTimeout(done, 260);
+}
+// Geht es im Blatt noch weiter, läuft der Inhalt am Rand weich aus: unten über dem Fuß (scr-b), oben unter dem Griff (scr-t)
+function popEdge(){
+  document.querySelectorAll('.pop, .popunder').forEach(p => {
+    const inn = p.querySelector('.popin'); if (!inn) return;
+    p.classList.toggle('scr-b', inn.scrollHeight - inn.scrollTop - inn.clientHeight > 4);
+    p.classList.toggle('scr-t', inn.scrollTop > 4);
+  });
 }
 // Speicher: Balken bis zur Grenze von etwa 5 MB, Anteil anderer Seiten unter derselben Adresse, dauerhaft ja oder nein
 const fmtMB = n => (n >= 1024 * 1024 ? `${(n / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);

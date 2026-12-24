@@ -204,8 +204,7 @@ function postDoneHtml(r){
 function postSheetHtml(P){
   const c = postCard(P.lang, P.id), g = postGotOf(P.lang, P.id);
   if (!c || !g) return '';
-  return `<div class="popov" data-a="popclose"></div><div class="pop postpop" role="dialog" aria-label="Postkarte, ${esc(c.place)}">${postcardHtml(P.lang, c, g, false)}${postCtlHtml(P.lang, c, g)}
-    <div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen</button></div></div>`;
+  return sheetHtml('postpop', `Postkarte, ${c.place}`, `${postcardHtml(P.lang, c, g, false)}${postCtlHtml(P.lang, c, g)}`);
 }
 
 // Reisekarte: Orte der Geschichte, verbunden in der Reihenfolge der Ankunft; der letzte Ort hervorgehoben (Festkarten ohne Ort)

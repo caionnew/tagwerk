@@ -85,7 +85,6 @@ Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen f�
 
 Erledigt: Rückmeldung beim Antippen (26.12.15), eine Abspiel-Taste und der Zustand „es klingt“ (26.12.16). Offen, in dieser Reihenfolge:
 - **Tippflächen auf 44 px (A−):** unsichtbar vergrößern, wo Reiter, Links und die Serie auf „Heute“ kleiner sind (46 Arten unter 40 px); `npm run sicht -- --druck` um Größe und Überlappung erweitern.
-- **Blätter (B+):** schließen mit Bewegung, weicher Rand über dem Fuß, solange unten Inhalt folgt, nach unten wegwischen.
 - **Hörrunde: Schritte statt Pillen (B):** „Hören · Deutsch · Langsam“ sind nicht antippbar und sehen so aus.
 - **Zielsprache „Alles“ (B−):** feste Etiketten der Rückmeldung mitübersetzen („Regel“, „Thema“, „Auch richtig:“, „Grundform“).
 - **Bewegung: dritte und vierte Stufe (C+)** für die 13 freien Dauern; **Kleinigkeiten (C+ bis B−):** Umbruch bei „Schwerpunkt:“, „Weiß ich nicht“ allein in der Leiste beim Genus, Platzhalter im Zahlenfeld.

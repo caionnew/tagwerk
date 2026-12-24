@@ -4,6 +4,12 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Blätter, was bei 26.12.18 nicht gebaut wurde (24.12.):**
+  - **Blatt nach oben ziehen, um es zu vergrößern (C+):** Die Höhe von 78 % reicht für jedes Blatt mit etwas Scrollen; eine zweite Höhe bringt eine Geste mehr, die man lernen muss.
+  - **Mit der Maus wegziehen (C):** Am Rechner sind Taste und Grund mit einem Klick erreichbar.
+- **Verben mit Präposition, was bei 26.12.17 nicht gebaut wurde (24.12.):**
+  - **Größere Auswahllisten im Generator (C):** Mit Sätzen im Thema ist die Auswahl aus drei Möglichkeiten nur noch die leichte Beigabe.
+  - **Die feste Verbindung auch bei richtiger Antwort zeigen (C+):** steht dann schon im Satz; nach einem Fehler hilft sie.
 - **Abspielen, was nicht gebaut wurde (26.12.16):**
   - **Überall die Pille mit Wort („Vorlesen“, „Abspielen“) (C+):** im Abspieler des Hördiktats ist dafür kein Platz neben der Spur, und in der Hörrunde sagt das Wort nichts, was das Zeichen nicht sagt.
   - **„Langsam“ überall als Umschalter (C+):** bei einem einzelnen Satz zwei Tipps statt einem, und im Hördiktat hinge am Umschalter, ob eine Hörhilfe gebraucht wurde.

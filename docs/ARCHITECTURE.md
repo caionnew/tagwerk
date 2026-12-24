@@ -184,6 +184,17 @@ Seit 26.12.15 antwortet alles Antippbare auf Druck; die Regeln stehen gesammelt 
 - **`touch-action:manipulation`** auf allem Antippbaren: kein Vergrößern durch Doppeltippen.
 - **Prüfen:** `npm run sicht -- --druck` öffnet jede Ansicht, erzwingt `:active` über das Entwicklerprotokoll an allem Antippbaren und meldet, was sich dabei nicht ändert (`pressDead` in tests/e2e/helpers.js; am 24.12. 9289 Flächen, alle antworten). `tests/e2e/beruehrung.spec.js` macht dasselbe in sieben Ansichten, prüft die drei Antworten und die Klasse `.pressed`.
 
+## Blätter
+
+Thema, Wort, Begriff und Postkarte liegen als Blatt über der Seite (`S.pop`, gezeichnet von `renderPopup` in `#pop`). Seit 26.12.18:
+- **Ein Aufbau** (`sheetHtml(cls, label, body, foot)`): `.popgrip` (Griff, nur bei `pointer:coarse` zu sehen), `.popin` (Inhalt, nur er scrollt), `.popfoot` („Schließen“ links, daneben der Hauptweg oder ein Verweis). Kein Blatt baut den Rahmen selbst (Test).
+- **Höchstens zwei übereinander** (`popOver`): Was aus einem Blatt heraus öffnet, merkt es sich in `back`. Das untere wird als `.popunder` mitgezeichnet (`inert`, ohne `data-a`), dazwischen liegt ein zweiter Grund (`.popov.two`). Ein Begriff aus einem Begriff ersetzt ihn. Die Stelle im Inhalt steht in `P.y`.
+- **Ein Schritt zurück** (`popClose`) für „Schließen“, Tippen auf den Grund, Wegwischen und die Zurück-Geste.
+- **Gehen** (`popLeave`): Die Knoten wandern nach `#popbye` (`inert`, 260 ms) und heißen dort `.popgone`, damit `.pop` immer das offene Blatt ist. `.out` geht, wie es kam; `.drop` fällt ab der Stelle, an der der Finger losließ (`--y`); `.swap` macht einem anderen Platz. Bei reduzierter Bewegung entfällt das.
+- **Weicher Rand** (`popEdge`): `.scr-b`, solange unten Inhalt folgt, `.scr-t`, sobald gescrollt ist; nach dem Zeichnen, beim Scrollen, bei neuer Größe und wenn ein Bild fertig lädt.
+- **Wegwischen** (`popDrag`, part_events.js): am Griff und am Fuß immer, im Inhalt nur ganz oben; zu ab 80 px oder schnell, nicht, wenn die letzte Bewegung nach oben ging; `touchcancel` federt zurück. Der Grund hat `touch-action:none`, sonst scrollte die Seite dahinter.
+- Tests: `tests/e2e/blatt.spec.js`, `popup.spec.js`; Ansichten `blatt-mitte`, `blatt-unten`, `blatt-zwei`.
+
 ## Kopf der Runden
 
 Seit 26.12.16 hat jede Runde denselben Kopf (`runBar` in `part_run.js`): eine Leiste mit Beenden oder Pause (`.x.xt`), Fortschritt (`.progress`, ein Feld je Aufgabe) und Zähler (`.count`), 16 px darunter die Anweisung (`.kicker`) und die Aufgabe. Vorher gab es drei Köpfe: im Tagwerk die Leiste; in gewählten Runden („Thema üben“, Verbformen nach Muster) darunter noch den Namen des Themas als eigene Zeile (`.topic`, 14 px, mit anderen Abständen); in endlosen Runden (Grammatik-Training) statt der Leiste den Text „0 richtig, 0 falsch“ direkt neben „Beenden“ und darunter den Namen: drei graue Zeilen in zwei Größen untereinander (Screenshot vom 24.12.).

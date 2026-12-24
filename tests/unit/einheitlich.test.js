@@ -61,9 +61,11 @@ test('Ein Name je Sache: „Höchste Fehlerquoten“ auf Heute, „Themen“ und
 test('Blätter: „Schließen“ steht links, vor dem Hauptweg oder dem Verweis', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'js', 'part_views.js'), 'utf8')
     + require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'js', 'part_ref.js'), 'utf8');
+  // Seit 26.12.18 baut eine Stelle jedes Blatt (sheetHtml): Griff, Inhalt, Fuß mit „Schließen“ links
   const feet = src.match(/<div class="popfoot">.{0,400}/g);
-  assert.ok(feet.length >= 2);
-  feet.forEach(f => assert.match(f, /^<div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen<\/button>/, f.slice(0, 120)));
+  assert.equal(feet.length, 1, 'jedes Blatt über sheetHtml');
+  assert.match(feet[0], /^<div class="popfoot"><button type="button" class="ghost" data-a="popclose">Schließen<\/button>/);
+  assert.equal((src.match(/class="popov/g) || []).length, 1);
 });
 
 test('Üben: jeder Eintrag hat ein eigenes Symbol', () => {

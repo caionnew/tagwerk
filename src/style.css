@@ -448,12 +448,23 @@ button.row[disabled]::after{ display:none; }
   #app .cloze input.gapin[readonly]{ min-width:2ch; }
 }
 /* Wörterbuch-Popup */
-.popov{ position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:60; }
+.popov{ position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:60; touch-action:none; }
 /* Offenes Fenster: Herunterziehen lädt die Seite nicht neu (Chrome), Scrollen läuft nicht auf die Seite darunter über. Wegziehen nach
    unten schließt es (part_events.js, touchmove). */
 body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
-.pop, .popov{ overscroll-behavior:contain; }
-.pop{ position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:61; max-width:536px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:16px 18px 12px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+/* Ein Blatt (seit 26.12.18): Griff, Inhalt, Fuß. Nur der Inhalt scrollt, der Fuß bleibt. .popunder: es liegt unter einem zweiten, .popgone: es geht gerade */
+.pop, .popunder, .popgone{ position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:62; max-width:536px; max-height:78vh; margin:0 auto; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.popin{ flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 18px 6px; }
+.popgrip{ position:relative; flex:none; height:16px; touch-action:none; }
+/* Weicher Rand, solange der Inhalt weitergeht: unten über dem Fuß, oben unter dem Griff (popEdge) */
+.popfoot::before, .popgrip::after{ content:''; position:absolute; left:0; right:0; height:36px; pointer-events:none; opacity:0; transition:opacity var(--dur-2) var(--ease); }
+.popfoot::before{ bottom:100%; background:linear-gradient(to top, var(--surface), color-mix(in srgb, var(--surface) 0%, transparent)); }
+.popgrip::after{ z-index:1; top:100%; height:20px; background:linear-gradient(to bottom, var(--surface), color-mix(in srgb, var(--surface) 0%, transparent)); }
+.scr-b .popfoot::before, .scr-t .popgrip::after{ opacity:1; }
+.popunder{ z-index:60; pointer-events:none; }
+.popov.two{ z-index:61; }
+/* Der Griff sagt, dass man das Blatt wegwischen kann; mit der Maus gibt es das nicht */
+@media (pointer:coarse){ .popgrip::before{ content:''; position:absolute; left:50%; top:7px; width:36px; height:4px; margin-left:-18px; border-radius:var(--r-pill); background:var(--line); } }
 .pophead{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .popw{ font-family:var(--serif); font-size:var(--fs-11); color:var(--accent-ink); }
 .popl{ margin:6px 0 0; color:var(--muted); font-size:var(--fs-5); }
@@ -461,8 +472,8 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .popde{ margin:6px 0 2px; font-size:var(--fs-7); line-height:1.45; }
 .popweb{ margin:8px 0 2px; padding-left:18px; font-size:var(--fs-5); }
 .popweb li{ margin:2px 0; }
-.pop .go{ margin-top:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:var(--r-m); padding:9px 14px; font-weight:var(--fw-semibold); }
-.popfoot{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px; }
+.popin .go{ margin-top:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:var(--r-m); padding:9px 14px; font-weight:var(--fw-semibold); }
+.popfoot{ position:relative; flex:none; display:flex; justify-content:space-between; align-items:center; padding:8px 18px 12px; gap:10px; }
 .popfoot .ghost{ min-height:44px; padding:0 16px; }
 .popfoot .primary{ flex:1; width:auto; min-height:44px; padding:0 16px; }
 .poplinks{ display:flex; gap:16px; white-space:nowrap; }
@@ -569,6 +580,9 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 /* Bewegung: kurz, nur wo sie Orientierung gibt */
 @keyframes fbIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
 @keyframes popIn{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
+@keyframes popOut{ to{ opacity:0; transform:translateY(18px); } }
+@keyframes popDrop{ from{ transform:translateY(var(--y)); } to{ transform:translateY(calc(100% + 24px)); } }
+@keyframes fadeOut{ from{ opacity:var(--o, 1); } to{ opacity:0; } }
 @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
 /* Tinte beim Prüfen (seit 24.126.0), einmal direkt nach dem Prüfen: Falsches färbt sich mit seinem Strich rot ein, dann zieht sich
    die Unterstreichung der Lösung von links nach rechts. Der Strich selbst bleibt text-decoration: gezeichnet hinge seine Höhe an der Schrift. */
@@ -588,6 +602,12 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 #fb.enter{ animation:fbIn var(--dur-2) var(--ease); }
 .pop{ animation:popIn var(--dur-2) var(--ease); }
 .popov{ animation:fadeIn var(--dur-2) var(--ease); }
+/* Schließen ist die Umkehr des Öffnens (popLeave): .out geht, wie es kam, .drop fällt von dort weiter, wo der Finger es losließ,
+   .swap macht einem anderen Platz */
+.popgone{ pointer-events:none; animation:popOut var(--dur-2) var(--ease) forwards; }
+.popgone.drop{ animation-name:popDrop; }
+.popgone.swap{ z-index:60; animation-name:fadeOut; }
+.popov.gone{ pointer-events:none; animation:fadeOut var(--dur-2) var(--ease) forwards; }
 .find-p.reveal{ animation:fadeIn var(--dur-2) var(--ease); }
 @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
 
@@ -870,10 +890,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .ls-s .up{ color:var(--accent-ink); font-weight:var(--fw-semibold); }
 .bar.mini{ height:6px; }
 .link.inl{ font-size:inherit; padding:0; }
-/* Themenblatt und Listen */
-.pop.tall{ max-height:78vh; overflow-y:auto; }
-/* Hauptknopf bleibt beim Scrollen sichtbar, auch bei langen Themenblättern */
-.pop.tall .popfoot{ position:sticky; bottom:-12px; margin:12px -18px -12px; padding:10px 18px 12px; background:var(--surface); border-top:1px solid var(--line); }
 /* Kleine Übersicht im Themenblatt: Verb links, wann und Beispiel rechts */
 .ttab{ margin:10px 0 2px; border-top:1px solid var(--line); }
 .tt-r{ display:grid; grid-template-columns:7.2em minmax(0, 1fr); gap:10px; padding:7px 0; border-bottom:1px solid var(--line); }
@@ -1658,7 +1674,7 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .pex-s{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .pex-s .wordrow{ font-family:var(--serif); font-size:var(--fs-7); color:var(--accent-ink); }
 .pex-g{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px; }
-.postpop{ max-height:calc(100vh - 24px); overflow:auto; }
+.postpop{ max-height:calc(100vh - 24px); }
 .postpop .pcard{ margin:4px 2px 10px; }
 .palbum{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px 16px; margin:16px 4px 8px; }
 .ptile{ border:0; background:none; padding:0; text-align:left; color:var(--ink); }
@@ -1776,7 +1792,7 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
    Postkarte (sie dreht sich). Doppeltippen vergrößert nicht mehr (touch-action), auch nicht bei schnellem „Weiter“.
    .pressed: In den festen Leisten setzt part_events.js den Druck schon beim Aufsetzen des Fingers, :active käme dort zu spät. */
 :where(button, a, label, summary, [data-a]){ touch-action:manipulation; }
-.tile, .primary, .ghost, .x, .ch, .chip, button.kadd, .micbtn, button.rep, .pop .go, .tipbtn, .wf-b, .tcard, .langsum{ transition:transform var(--dur-1) var(--ease); }
+.tile, .primary, .ghost, .x, .ch, .chip, button.kadd, .micbtn, button.rep, .popin .go, .tipbtn, .wf-b, .tcard, .langsum{ transition:transform var(--dur-1) var(--ease); }
 button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
 button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }

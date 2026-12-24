@@ -112,7 +112,7 @@ const answerOneWrong = bad => async p => {
 const klarTagwerk = () => klarRunDB('sv', 'bisats', 'inversion');
 const answerKlar = p => answerOnly(p, topicItems('sv', 'bisats'));
 // Im Themenblatt bis zu einer Zwischenüberschrift scrollen (Anfang des Texts, etwa „Verlauf seit …“)
-const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = document.querySelector('.pop'); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);
+const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = (document.querySelector('.popin') || document.querySelector('.pop')); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);
 const toHead = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === t); if (h) h.scrollIntoView({ block:'start' }); }, text);
 // Nomen tauschen: das typische Versehen, nur das Nomen ersetzt und den Rest stehen gelassen
 const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = await p.textContent('.ex .de b'), b = await p.textContent('.vocab .swapto'); await p.fill('#answer', src.trim().replace(a.trim(), b.trim())); await p.click('[data-a=check]'); };
@@ -165,7 +165,7 @@ const SCENES = [
   ['heute-nachtraeglich', fixDB, [p => p.waitForTimeout(1200)]],
   ['heute-ruht', restDB, []],
   ['einstellungen-zielsprache', rich, [click('[data-a=settings] >> nth=0'), toHead('Zielsprache in den Aufgaben')]],
-  ['thema-ruht', restDB, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  ['thema-ruht', restDB, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   ['fehler-ruht', restDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wie du Fehler machst'), click('[data-a=errtab][data-t=s]'), toHead('Wie du Fehler machst')]],
   ['behalten-darunter', ret81DB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['ueben', rich, [click('[data-a=tab][data-v=extra]')]],
@@ -204,7 +204,7 @@ const SCENES = [
   ['behalten-lang', retLongDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['fehlerquoten-schaetzung', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mkey [data-a=term][data-k=schaetzung]')]],
   ['thema-zahlen', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0')]],
-  ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  ['thema-zahlen-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   // 24.140.0: Verlauf im Themenblatt über die ganze Zeit, zum Antippen; kurz (sechs Wochen), lang (zehn Wochen) und über Jahre
   ['thema-zahlen-verlauf', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z] >> nth=0'), popTo('Verlauf')]],
   // Antippen ohne Scrollen (page.click rollt das Blatt sonst je nach Laufzeit anders)
@@ -212,11 +212,11 @@ const SCENES = [
   ['thema-zahlen-kurz', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z][data-t=inversion]'), popTo('Verlauf')]],
   ['thema-zahlen-jahre', () => yearsDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.mrow[data-z][data-t=inversion]'), popTo('Verlauf')]],
   // Satz-Thema: unten „Stand“ mit der Stufe neuer Sätze nach der Leiter (seit 24.133.0)
-  ['thema-zahlen-satz', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
+  ['thema-zahlen-satz', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   // 26.12.2: Thema für neue Sätze erledigt (oberste Sprosse, 9 von 10 richtig) und oben, aber noch nicht erledigt (4 von 5)
   ...[['thema-erledigt', '1101111111'], ['thema-oben', '11011']].map(([v, h]) => [v, () => { const db = rich(); db.stairBase = Object.assign({}, db.stairBase, { sv:1 });
     db.stair = Object.assign({}, db.stair, { sv:Object.assign({}, (db.stair || {}).sv, { relativ:{ o:2, k:0, h } }) }); return db; },
-  [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]]),
+  [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]]),
   // 24.142.0: Genus aus deinen Sätzen, nach der Antwort ein eigener Satz mit dem Wort (bis eine Aufgabe einen hat)
   ...['sv', 'es'].map(l => [`genus-satz-${l}`, () => richDB(l), [click('[data-a=tab][data-v=extra]'), click(`[data-a=form][data-g=genus_${l}]`), async p => {
     for (let k = 0; k < 10; k++) { await p.click('.genus-o >> nth=0'); if (await p.$('.genus-ex')) break; await p.click('[data-a=next]'); }
@@ -300,6 +300,10 @@ const SCENES = [
   ['prep-frei-falsch', runDB('es', 'free', 'El padrino brindó por los novios y se olvidó del discurso.'), [click('[data-a=daily]'), answer('El padrino brindó por los novios y se olvidó al discurso')]],
   ['prep-blatt-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   ['prep-blatt-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
+  // Blätter (seit 26.12.18): in der Mitte (Rand oben und unten), ganz unten, ein Wort über dem Themenblatt
+  ['blatt-mitte', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = 260; })]],
+  ['blatt-unten', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=species]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = 99999; })]],
+  ['blatt-zwei', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]'), click('.pop [data-a=term]')]],
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],

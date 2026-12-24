@@ -130,10 +130,8 @@ function termify(text){
 function termSheetHtml(P){
   const t = TERMS.find(x => x.k === P.k); if (!t) return '';
   const d = termText(t, P.lang), topic = !t.app && t[P.lang] ? t[P.lang][2] : '', tr = topic ? trapMeta(P.lang, topic) : null;
-  return `<div class="popov" data-a="popclose"></div><div class="pop" role="dialog" aria-label="${esc(t.t)}">
-    <p class="find-k">${t.app ? 'Begriff' : 'Grammatik-Begriff'}</p><p class="pop-h">${esc(t.t)}</p>
+  return sheetHtml('', t.t, `<p class="find-k">${t.app ? 'Begriff' : 'Grammatik-Begriff'}</p><p class="pop-h">${esc(t.t)}</p>
     ${t.k === 'schaetzung' ? estFigHtml() : ''}${d[0].split('\n\n').map(p => `<p class="pop-t">${esc(p)}</p>`).join('')}
-    <p class="pop-sub">${t.app ? 'So zählt Tagwerk' : 'Beispiel'}</p><p class="termex">${esc(d[1])}</p>
-    <div class="popfoot">${tr ? `<button type="button" class="link" data-a="topic" data-t="${tr.id}" aria-label="Zum Thema ${esc(tr.label)}">Zum Thema</button>` : '<button type="button" class="link" data-a="ref" data-r="terms">Alle Begriffe</button>'}<button type="button" class="ghost" data-a="popclose">Schließen</button></div>
-  </div>`;
+    <p class="pop-sub">${t.app ? 'So zählt Tagwerk' : 'Beispiel'}</p><p class="termex">${esc(d[1])}</p>`,
+    `${tr ? `<button type="button" class="link" data-a="topic" data-t="${tr.id}" aria-label="Zum Thema ${esc(tr.label)}">Zum Thema</button>` : '<button type="button" class="link" data-a="ref" data-r="terms">Alle Begriffe</button>'}`);
 }

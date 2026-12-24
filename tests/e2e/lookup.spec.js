@@ -22,7 +22,7 @@ test('Themenblatt öffnet sich über der laufenden Übung', async ({ page }) => 
   await page.click('[data-a=trapgo][data-t=tempus]');
   for (let k = 0; k < 8 && !(await page.$('#fb [data-a=topic]')); k++) { await answerWrong(page); if (await page.$('#fb [data-a=topic]')) break; await page.click('[data-a=next]'); }
   await page.click('#fb [data-a=topic]');
-  await expect(page.locator('.pop.tall')).toBeVisible();
+  await expect(page.locator('.pop[aria-label*="Perfekt"]')).toBeVisible();
   await expect(page.locator('.runbar')).toBeVisible();
   await expect(page.locator('.pop [data-a=trapgo]')).toHaveCount(0);
 });

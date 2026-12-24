@@ -136,41 +136,47 @@ function swipeEnd(ts, cancel){
     setTimeout(() => { if (!swipe) app.style.transition = ''; }, 260);
   }, 140);
 }
-// Fenster nach unten wegziehen (seit 24.91.0): Steht sein Inhalt ganz oben, folgt das Fenster dem Finger nach unten; ab 80 px oder
-// bei schnellem Wischen schließt es, sonst federt es zurück. Solange es folgt, verhindert preventDefault, dass der Browser die Seite
-// durch Herunterziehen neu lädt; overscroll-behavior (style.css) hält das Scrollen im Fenster.
+// Blatt nach unten wegwischen (seit 24.91.0, neu in 26.12.18): Es folgt dem Finger; ab 80 px oder bei schnellem Wischen schließt es
+// wie „Schließen“, also zurück zum Blatt darunter, sonst federt es zurück. Am Griff und am Fuß geht es immer, im Inhalt nur, wenn er
+// ganz oben steht (sonst wird gescrollt). Solange es folgt, verhindert preventDefault, dass der Browser die Seite durch Herunterziehen
+// neu lädt; overscroll-behavior (style.css) hält das Scrollen im Blatt. v: Tempo der letzten Bewegung, damit ein Zug, der am Ende
+// wieder nach oben geht, nicht schließt.
 let popDrag = null;
 document.addEventListener('touchstart', e => {
-  const p = e.target.closest && e.target.closest('.pop');
-  popDrag = p && e.touches.length === 1 ? { p, y0:e.touches[0].clientY, t0:e.timeStamp, dy:0, on:false } : null;
+  const p = e.target.closest && e.target.closest('.pop'), inn = p && e.target.closest('.popin'), t = e.touches[0];
+  popDrag = p && e.touches.length === 1 ? { p, inn, x0:t.clientX, y0:t.clientY, y:t.clientY, t:e.timeStamp, dy:0, v:0, on:false } : null;
 }, { passive:true });
 document.addEventListener('touchmove', e => {
   const d = popDrag;
   if (!d) return;
-  const dy = e.touches[0].clientY - d.y0;
+  const t = e.touches[0], dy = t.clientY - d.y0;
   if (!d.on) {
-    if (dy < 0 || d.p.scrollTop > 0) { popDrag = null; return; }
+    // Nach oben, im gescrollten Inhalt oder zur Seite (Verlauf zum Ziehen): nicht das Blatt
+    if (dy < 0 || (d.inn && d.inn.scrollTop > 0) || Math.abs(t.clientX - d.x0) > Math.max(6, dy)) { popDrag = null; return; }
     if (dy < 6) return;
-    d.on = true; d.y0 += dy; d.t0 = e.timeStamp; d.p.style.transition = 'none';
+    d.on = true; d.y0 += dy; d.p.style.transition = 'none';
   }
   e.preventDefault();
-  d.dy = Math.max(0, e.touches[0].clientY - d.y0);
+  d.dy = Math.max(0, t.clientY - d.y0);
+  const ms = e.timeStamp - d.t;
+  if (ms > 0) { d.v = (t.clientY - d.y) / ms; d.y = t.clientY; d.t = e.timeStamp; }
   d.p.style.transform = `translateY(${d.dy}px)`;
-  const ov = document.querySelector('.popov'); if (ov) ov.style.opacity = String(Math.max(0.2, 1 - d.dy / 400));
+  const ov = [...document.querySelectorAll('.popov')].pop(); if (ov) ov.style.opacity = String(Math.max(0.2, 1 - d.dy / 400));
 }, { passive:false });
-document.addEventListener('touchend', e => {
+const popDrop = cancel => {
   const d = popDrag; popDrag = null;
   if (!d || !d.on) return;
-  const fast = d.dy > 24 && d.dy / Math.max(1, e.timeStamp - d.t0) > 0.6;
-  if (d.dy > 80 || fast) {
-    if (calmMotion()) { S.pop = null; renderPopup(); return; }
-    d.p.style.transition = 'transform .18s ease-in'; d.p.style.transform = 'translateY(110%)';
-    setTimeout(() => { if (S.pop) { S.pop = null; renderPopup(); } }, 170);
-  } else {
-    d.p.style.transition = 'transform .2s var(--ease)'; d.p.style.transform = '';
-    const ov = document.querySelector('.popov'); if (ov) ov.style.opacity = '';
-  }
-});
+  const fast = d.dy > 24 && d.v > 0.6;
+  if (!cancel && d.v > -0.1 && (d.dy > 80 || fast)) { popClose(d.dy); return; }
+  d.p.style.transition = 'transform var(--dur-2) var(--ease)'; d.p.style.transform = '';
+  const ov = [...document.querySelectorAll('.popov')].pop(); if (ov) ov.style.opacity = '';
+};
+document.addEventListener('touchend', () => popDrop(false));
+document.addEventListener('touchcancel', () => popDrop(true));
+// Der weiche Rand folgt dem Scrollen, der Bildschirmgröße und Bildern, die später kommen (Postkarte)
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('popin')) popEdge(); }, { capture:true, passive:true });
+document.addEventListener('load', e => { if (S.pop && e.target.closest && e.target.closest('.pop')) popEdge(); }, true);
+window.addEventListener('resize', popEdge);
 // Handler je data-a (seit 24.170.0 eine Tabelle statt eines switch mit 124 Fällen in einer Funktion von 400 Zeilen): b ist das
 // angetippte Element, e das Ereignis, r die laufende Runde (S.run beim Antippen), a der Name. Mehrere Namen für einen Handler stehen
 // unten in ACTION_ALIAS.
@@ -415,9 +421,9 @@ const ACTIONS = {
   'tplay'(b, e, r, a){ const ex = r && r.queue[r.idx]; if (ex && ex.data) numSpeak(ex.data.say, r.lang, Number(b.dataset.rate)); },
   'tquiet'(b, e, r, a){ if (r) { goQuiet(r); S.focus = true; render(); } },
   'ptab'(b, e, r, a){ setPtab(b.dataset.t); window.scrollTo(0, 0); },
-  'term'(b, e, r, a){ S.pop = { type:'term', k:b.dataset.k, lang:(S.view === 'run' && S.run && S.run.lang) || S.lang }; renderPopup(); },
+  'term'(b, e, r, a){ popOver({ type:'term', k:b.dataset.k, lang:(S.pop && S.pop.lang) || (S.view === 'run' && S.run && S.run.lang) || S.lang }); },
   'topic'(b, e, r, a){ openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); },
-  'toptab'(b, e, r, a){ if (S.pop && S.pop.type === 'topic') { S.pop.enter = b.dataset.t === 'num' && S.pop.tab !== 'num'; S.pop.tab = b.dataset.t; renderPopup(); } },
+  'toptab'(b, e, r, a){ if (S.pop && S.pop.type === 'topic') { S.pop.enter = b.dataset.t === 'num' && S.pop.tab !== 'num'; S.pop.tab = b.dataset.t; const inn = document.querySelector('.popin'); if (inn) inn.scrollTop = 0; renderPopup(); } },
   'ref'(b, e, r, a){ S.ref = b.dataset.r; S.kultCat = null; S.refFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'extra'; goView('ref'); },
   'wayfold'(b, e, r, a){
     const y = b.dataset.y; S.wayOpen = Object.assign({}, S.wayOpen, { [y]:!(S.wayOpen && S.wayOpen[y]) }); S.wayAnim = S.wayOpen[y] ? y : null; render(); const el = document.querySelector(`[data-a=wayfold][data-y="${y}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
@@ -485,8 +491,8 @@ const ACTIONS = {
   'moreNew'(b, e, r, a){ startRun('extraNew', { n:Number(b.dataset.n) || 0 }); },
   'lookup'(b, e, r, a){
     const w = (b.dataset.w || '').trim(); if (!w || /^\d+$/.test(w)) return;
-    const card = S.pop && S.pop.type === 'post' ? S.pop : null;
-    const lang = (card && card.lang) || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
+    const under = S.pop;
+    const lang = (under && under.lang) || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
     const sent = S.view === 'text' && b.closest('.rs-s[data-i]');
     if (S.view === 'text' && S.text && S.text.looked && !S.text.looked.includes(w)) { S.text.looked.push(w); setTimeout(render, 0); }
     // Für Lesetext-Lücken merken (nur eingebaute Texte, Wikipedia-Fundstücke haben keine feste Kennung)
@@ -494,11 +500,10 @@ const ACTIONS = {
     save();
     // Zusammenhang (seit 24.136.0): die Wörter daneben für Wendungen, die Stelle (Postkarte, Lesetext) für die Bedeutung hier
     const row = b.parentElement ? [...b.parentElement.children].filter(x => x.dataset && x.dataset.a === 'lookup') : [b], zone = b.closest('[data-here]');
-    S.pop = { lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '', back:card,
-      here:zone ? hereAt(zone.dataset.here, w) : null, phrase:phraseAt(lang, row.map(x => x.textContent), Math.max(0, row.indexOf(b))) };
-    renderPopup();
+    popOver({ lang, w, entry:lookupWord(lang, w), status:'idle', web:[], si:sent ? Number(sent.dataset.i) : null, sent:sent ? sent.textContent.trim() : '',
+      here:zone ? hereAt(zone.dataset.here, w) : null, phrase:phraseAt(lang, row.map(x => x.textContent), Math.max(0, row.indexOf(b))) });
   },
-  'popclose'(b, e, r, a){ S.pop = (S.pop && S.pop.back) || null; renderPopup(); },
+  'popclose'(b, e, r, a){ popClose(); },
   'kickde'(b, e, r, a){
     if (S.view === 'write' && S.write) { const wt = $('#wtext'); if (wt) S.write.text = wt.value; S.write.kickDe = true; }
     else if (S.view === 'runDone' && S.run && S.run.bonus) { const bt = $('#bonusText'); if (bt) S.run.bonus.text = bt.value; S.run.bonus.kickDe = true; }
@@ -657,7 +662,7 @@ function armBack(){
   try { history.pushState({ tw:1 }, ''); navArmed = true; } catch (e) {}
 }
 function inAppBack(){
-  if (S.pop) { S.pop = null; renderPopup(); return true; }
+  if (S.pop) { popClose(); return true; }
   const q = sel => { const b = document.querySelector(sel); return b && !b.disabled ? b : null; };
   if (S.view === 'shadow' && S.shadow && shBusy(S.shadow)) { shadowCmd('shcancel'); return true; }
   const b = q('#app .backbar .x') || q('#app .runbar .x') || (S.view === 'runDone' ? q('#app .actionbar [data-a=tab][data-v=home]') || q('#app .actionbar [data-a=tab]') : null);

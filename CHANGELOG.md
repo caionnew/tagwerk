@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.18
+**Blätter schließen mit Bewegung, zeigen, dass es weitergeht, und lassen sich sichtbar wegwischen.** Dein Auftrag, der vierte Kandidat aus der Durchsicht. Gilt für alle vier Arten: Thema, Wort, Begriff, Postkarte.
+- **Schließen ist die Umkehr des Öffnens:** Das Blatt gleitet nach unten weg und verblasst, der dunkle Grund mit ihm. Die Seite darunter ist trotzdem sofort bedienbar. Wer im System Bewegung reduziert hat, sieht keine.
+- **Weicher Rand:** Solange unten Inhalt folgt, läuft er über dem Fuß weich aus; ist man gescrollt, auch oben. Am Ende verschwindet der Rand. Nur der Inhalt scrollt, „Schließen“ und „10 Aufgaben üben“ bleiben stehen; die feste Linie über dem Fuß entfällt.
+- **Wegwischen gab es schon, man sah es nur nicht.** Jetzt hat jedes Blatt auf dem Handy oben einen Griff. Daran geht es immer, auch wenn der Inhalt gescrollt ist (bisher nur ganz oben). Losgelassen fällt das Blatt von dort weiter, wo der Finger war; wer es sich anders überlegt und wieder nach oben zieht, behält es offen.
+- **Ein Wort aus dem Themenblatt legt sich darüber.** Bisher ersetzte es das Themenblatt, und nach „Schließen“ war beides weg. Jetzt liegt das Themenblatt noch da, an der Stelle, an der du warst. „Schließen“, Wegwischen, Tippen daneben und die Zurück-Geste gehen alle genau einen Schritt zurück (bisher schlossen Wischen und Zurück-Geste alles).
+- **Behoben:** Wer neben dem Blatt wischte, scrollte die Seite dahinter. Brach das System eine Wischgeste ab, blieb das Blatt verschoben stehen. Beim Begriffsblatt stand „Schließen“ rechts statt links.
+- Sechs neue Browser-Tests, drei neue Ansichten in der Sichtprüfung.
+
 ## 26.12.17
 **„Verben mit Präposition“: 50 Sätze je Sprache.** Dein Auftrag: dasselbe wie bei „Adjektivendungen & bestimmte Form“ (26.12.14), für beide Sprachen. Bisher gab es nur Auswahlaufgaben mit drei Möglichkeiten, 57 schwedische und 58 spanische. Deine Quote laut Backup vom 23.12.: 3 von 17 falsch auf Schwedisch, 7 von 33 auf Spanisch.
 - **Die Lücke ist die Präposition**, zum Eintippen statt zum Auswählen, danach übersetzt du den ganzen Satz frei. Schwedisch 12 Sätze A2, 14 B1, 24 B2; Spanisch 11, 14 und 25.

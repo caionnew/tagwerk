@@ -329,7 +329,7 @@ function feedbackHtml(r, ex, c){
   // Lücke: Der Satz steht oben schon ganz da, mit der Lösung an ihrem Platz. Hier nicht noch einmal, nur der Knopf zum Vorlesen.
   // Steht dort deine Fassung oder die nächste richtige (clozeFix), folgt die erste als „Auch richtig“.
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
-  if (gapTask) out = vrow(sBtn) + (altGap || clozeFix(ex, c) ? `<p class="legend also">Auch richtig: <span lang="${lang}">${linkWords(cz.gap, lang)}</span></p>` : '');
+  if (gapTask) out = vrow(sBtn) + (cz && cz.gap && !c.gaveUp ? alsoGaps(ex, c, spoken, altGap || clozeFix(ex, c) ? cz.gap : '', lang) : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
   // Die geübte Form (aimFor, seit 24.160.0): Was ihr gegenüber der Lösung darüber anders ist, steht fett
   if (c.aim && c.result === 'bad' && !c.gaveUp && !gapTask) out += `<p class="legend also aim">Mit der geübten Form: <span lang="${lang}">${aimHtml(c.aim.text, sol, lang)}</span></p>`;
@@ -362,6 +362,7 @@ function feedbackHtml(r, ex, c){
   // Beim ersten Kontakt auch bei richtiger Antwort: Die Geschichte hinter dem Bild hilft beim Merken
   if (!originShown) out += originLine;
   if (item && item.tat) out += `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>`;
+  if (item && !item.own && !item.tat) out += alsoHtml(ex, c, sol, lang);
   return out + foot(F.topic, F.hit);
 }
 // Wortstellung: richtig stehende, verschobene und überzählige Wörter unterscheiden

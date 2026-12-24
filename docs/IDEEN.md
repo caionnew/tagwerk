@@ -81,6 +81,8 @@ Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen f�
 
 ## Bewertet: lohnend
 
+- **„Diesmal anders“ (B, 24.12.):** Sitzt ein Satz, fragt die App beim Wiederkommen nach einer anderen Fassung als der letzten („ohne ‹fullt upp›“). Folgt aus „Auch richtig“ (26.12.19): Sehen ist der erste Schritt, selbst bilden der zweite. Offen: wie oft, was als Fehler zählt, und ob es bei Sätzen mit nur einer echten Alternative zum Ratespiel wird. Erst ansehen, ob „Auch richtig“ allein schon mehr Abwechslung in die Antworten bringt (Backup Ende Januar).
+
 ### Oberfläche (Durchsicht vom 24.12., Zahlen in BEFUNDE.md „Durchsicht der Oberfläche“)
 
 Erledigt: Rückmeldung beim Antippen (26.12.15), eine Abspiel-Taste und der Zustand „es klingt“ (26.12.16). Offen, in dieser Reihenfolge:

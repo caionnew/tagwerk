@@ -3017,6 +3017,7 @@ kl||Uhr (Abkürzung für klockan); kl. sex = um sechs Uhr
 kul||lustig; schön, toll
 lyckligtvis||glücklicherweise
 lydig||gehorsam
+uppmärksam||aufmerksam
 möjligen||möglicherweise
 mor||Mutter (en-Wort)
 närvarande||anwesend; för närvarande = zurzeit

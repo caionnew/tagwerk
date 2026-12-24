@@ -234,6 +234,25 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .fbrule::after{ content:''; flex:none; width:8px; height:8px; margin-right:3px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .fbr-k{ flex:none; color:var(--muted); }
 .fbr-t{ flex:1; min-width:0; font-weight:var(--fw-semibold); }
+/* „Auch richtig“ (part_also.js): andere Fassungen des Satzes, je eine Zeile; darunter klappt der ganze Satz auf */
+.alsob{ margin:16px -16px 0; padding:12px 0 4px; border-top:1px solid var(--line); }
+.alsob:last-child{ margin-bottom:-10px; }
+.alsob + .fbrule{ margin-top:0; }
+.alsob + .src{ margin-top:6px; }
+.al-h{ margin:0 16px 2px; font-size:var(--fs-4); color:var(--muted); }
+.al-r{ display:flex; align-items:baseline; flex-wrap:wrap; gap:0 12px; position:relative; width:100%; min-height:44px; padding:10px 40px 10px 16px; background:none; border:0; color:var(--ink); text-align:left; }
+div.al-r{ align-items:center; padding:2px 16px; }
+button.al-r::after{ content:''; position:absolute; top:18px; right:19px; width:7px; height:7px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); transition:transform var(--dur-2) var(--ease); }
+button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135deg); }
+.al-t{ flex:1 1 auto; font-family:var(--serif); font-size:var(--fs-7); line-height:1.4; }
+.al-t b{ font-weight:var(--fw-bold); }
+.al-n{ color:var(--muted); }
+.al-d{ font-size:var(--fs-4); line-height:1.4; color:var(--muted); }
+.al-x{ display:grid; grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows var(--dur-2) var(--ease), visibility var(--dur-2) var(--ease); }
+.al-r[aria-expanded="true"] + .al-x{ grid-template-rows:1fr; visibility:visible; }
+.al-i{ display:flex; align-items:flex-start; gap:10px; min-height:0; margin-top:-6px; overflow:hidden; padding:0 16px; }
+.al-s{ flex:1; margin:0; padding:calc((40px - var(--fs-7) * 1.45) / 2) 0 12px; font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; }
+.al-s b{ font-weight:var(--fw-bold); }
 .legend{ font-size:var(--fs-3); color:var(--muted); margin:10px 0 0; line-height:1.8; }
 /* Ton (seit 26.12.16): drei Tasten, überall dieselben. Vorlesen am Satz (.speak, Lautsprecher, 40 px), Abspielen der Aufgabe
    (.pbtn.play, gefüllt, 52 px: Hördiktat, Zahlen, Lesen, Hörverstehen, Hörrunde), daneben runde Nebentasten (.pbtn, 44 px:
@@ -1796,8 +1815,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
 button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
-.mrow, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
-button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
+.mrow, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
+button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
 .link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
 /* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */

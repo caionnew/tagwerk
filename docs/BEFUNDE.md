@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Andere richtige Fassungen (Screenshot vom 24.12.), erledigt in 26.12.19
+
+Frage: nach einem Fehler auch sehen, was sonst richtig wäre, „Repräsentanten von unterschiedlichen Versionen“, am Beispiel „viel los“ im Sinn von „es passiert viel“.
+- **Die gesuchte Fassung galt längst** (mycket på gång, mycket som händer), nur zeigte die App sie nie. 810 schwedische und 883 spanische Sätze haben zusammen rund 17 000 geltende Fassungen, gut ein Viertel der Sätze zehn oder mehr. Fast alle Unterschiede sind Kleinigkeiten (Före, Innan; jul, julen) oder Zusammenzählungen.
+- **Gelesen:** die Vertreter aller 1 300 Sätze, die welche haben. 17 Wörter und Wendungen gelten, taugen aber nicht als Muster (`still:`). In 55 Sätzen ist das Deutsche wirklich offen (`sinn:`).
+- **Beim Lesen gefunden:** „Es wird morgen regnen“ erklärte „ska passt nicht“, ließ „Det ska regna“ aber gelten.
+- **Zur Wahl stand:** Stück mit Umgebung, ganzer Satz auf Tipp A (gebaut); drei ganze Sätze untereinander B− (bei B2 bis zu zwölf Zeilen, das Andere muss man suchen); Austausch im Lösungssatz per Tipp B (schön, aber der Satz springt bei jeder Länge um, und der Vergleich verschwindet); nur nach Fehlern B (dann sieht man bei Sätzen, die sitzen, nie eine zweite).
+
 ## Blätter (24.12.), erledigt in 26.12.18
 
 Auftrag: „Blätter (Thema, Wort) erscheinen mit Bewegung und verschwinden ohne. Hohe Blätter scrollen innen ohne Hinweis. Vorschlag: Schließen mit Bewegung, weicher Rand über dem Fuß, nach unten wegwischen.“

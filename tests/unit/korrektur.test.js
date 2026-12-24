@@ -51,7 +51,9 @@ test('Lücke: „om en par dagar“ zeigt „om ett par dagar“, nennt en/ett u
   // Nichts davon richtig: die erste Füllung
   const b = answer(TAGE, 'cloze', 'efter tre veckor');
   assert.equal(b.sol, 'Jag hör av mig om några dagar, så fort jag vet mer.');
-  assert.doesNotMatch(text(b.fb), /Auch richtig|ett-Wort/);
+  assert.doesNotMatch(text(b.fb), /ett-Wort/);
+  // Seit 26.12.19 steht da, was sonst noch hineinpasst
+  assert.match(text(b.fb), /Auch richtig: om ett par dagar/);
 });
 
 test('en oder ett beim Namen: beim Übersetzen, mit Adjektiv dazwischen, nur mit Beleg für das Genus', () => {
@@ -194,7 +196,8 @@ test('Die Lösung behält den richtigen geprüften Teil: nicht „knifflig stimm
   try { a = answer(ZUG, 'free', 'Si me hubiera levantado más temprano habría cogido el tren'); } finally { alts.splice(0, alts.length, ...saved); }
   assert.equal(a.result, 'bad');
   assert.equal(a.best, 'Si me hubiera levantado antes, habría cogido el tren.', 'Lösung mit „habría cogido“ wie in der Antwort');
-  assert.doesNotMatch(text(a.fb), /tomado/);
+  // Weder in der Lösung noch im Vergleich; unter „Auch richtig“ darf es stehen (seit 26.12.19)
+  assert.doesNotMatch(text(a.fb).split('Auch richtig')[0], /tomado/);
 });
 
 // Screenshots vom 9.12. (24.132.0): vier richtige Antworten galten als falsch oder wurden an einer richtigen Stelle angestrichen

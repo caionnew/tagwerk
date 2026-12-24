@@ -136,22 +136,22 @@ test('Lücke richtig mit einer Alternative: „Auch richtig“ mit der Hauptlös
   const a = answer(COSTUMBRE, 'cloze', 'te acostumbras', 'trap');
   assert.equal(a.result, 'ok');
   assert.match(a.task, /<span class="gapdone ok" lang="es">.*acostumbras/);
-  assert.match(text(a.fb), /^Richtig Auch richtig: te acostumbrarás$/);
-  assert.match(a.fb, /<p class="legend also">Auch richtig: <span lang="es"><span data-a="lookup" data-w="te">te<\/span> <span data-a="lookup" data-w="acostumbrarás">acostumbrarás<\/span><\/span><\/p>/);
+  // Dahinter seit 26.12.19 eine weitere Füllung, die etwas Neues bringt
+  assert.match(text(a.fb), /^Richtig Auch richtig: te acostumbrarás, te habitúas$/);
+  assert.match(a.fb, /<p class="legend also">Auch richtig: <span lang="es"><span data-a="lookup" data-w="te">te<\/span> <span data-a="lookup" data-w="acostumbrarás">acostumbrarás<\/span><\/span>, /);
   assert.deepEqual(speakTexts(a.fb), ['Con el tiempo te acostumbras al ritmo de la ciudad.']);
-  // Mit der Hauptlösung (auch klein oder mit Satzzeichen) keine Zeile, vorgelesen wird der Satz der Satzbank
+  // Mit der Hauptlösung (auch klein oder mit Satzzeichen) steht sie nicht noch einmal da, vorgelesen wird der Satz der Satzbank
   for (const input of ['te acostumbrarás', 'Te acostumbrarás.']) {
     const b = answer(COSTUMBRE, 'cloze', input, 'trap');
     assert.equal(b.result, 'ok', input);
-    assert.doesNotMatch(b.fb, /Auch richtig/, input);
+    assert.match(text(b.fb), /^Richtig Auch richtig: te habitúas, te vas a acostumbrar$/, input);
     assert.deepEqual(speakTexts(b.fb), [COSTUMBRE.target], input);
   }
   // Falsch oder fast richtig: wie bisher, die Lösung steht oben in der Lücke
-  assert.doesNotMatch(answer(COSTUMBRE, 'cloze', 'te acostumbre', 'trap').fb, /Auch richtig/);
-  assert.doesNotMatch(answer(COSTUMBRE, 'cloze', 'te acostumbraras', 'trap').fb, /Auch richtig/);
+  for (const x of ['te acostumbre', 'te acostumbraras']) assert.doesNotMatch(text(answer(COSTUMBRE, 'cloze', x, 'trap').fb), /Auch richtig: te acostumbra/);
   // Übersetzen: Die Hauptlösung steht ohnehin als Lösungssatz da
   const f = answer(COSTUMBRE, 'free', 'Con el tiempo te acostumbras al ritmo de la ciudad.', 'trap');
-  assert.equal(f.result, 'ok'); assert.doesNotMatch(f.fb, /Auch richtig/); assert.match(f.fb, /class="sol"/);
+  assert.equal(f.result, 'ok'); assert.doesNotMatch(f.fb, /Auch richtig: /); assert.match(f.fb, /class="sol"/);
 });
 
 // 29.11., Screenshot „quedan en las cajas“: „cajas“ (Falsche Freunde) stimmte, falsch war „quedan“ statt „están“. Die Rückmeldung sagte
@@ -299,7 +299,7 @@ test('ser/estar: „planeado“ und „Está claro que“ gelten, bei „Es apar
   const a = answer(p, 'free', 'Es aparente que el proyecto no está bien planeado.');
   assert.equal(a.result, 'bad');
   assert.deepEqual([...a.fb.matchAll(/class="w-miss"[^>]*>([^<]+)</g)].map(m => m[1]), ['evidente']);
-  assert.doesNotMatch(text(a.fb), /planificado/);
+  assert.doesNotMatch(text(a.fb).split('Auch richtig')[0], /planificado/);
 });
 
 // Verglichen wird mit der Lösung, der die Antwort am nächsten ist, gezählt als Mehrfachmenge: Vorher gewann „A eso de la medianoche …
@@ -335,5 +335,5 @@ test('Schwedisch: „behöver“ für „müssen“ gilt wie „måste“, nicht
   const a = answer(m, 'free', 'Vi behöver flytta mötet till nästa veckan');
   assert.equal(a.result, 'bad');
   assert.equal(a.best, 'Vi behöver flytta mötet till nästa vecka.');
-  assert.doesNotMatch(text(a.fb), /måste/);
+  assert.doesNotMatch(text(a.fb).split('Auch richtig')[0], /måste/);
 });

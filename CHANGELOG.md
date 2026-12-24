@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.19
+**„Auch richtig“: Nach dem Prüfen siehst du, wie man es noch sagen kann.** Dein Vorschlag mit dem Satz „Vor Weihnachten ist hier immer viel los“: Mit „viele Leute“ übersetzt, zeigt die App jetzt auch „fullt upp“ (viel zu tun) und „mycket på gång“ (es passiert viel). Gegolten haben diese Fassungen schon lange, zu sehen waren sie nie.
+- **Vertreter statt Permutationen.** Höchstens drei, und nur, was sich in der Sache unterscheidet: ein anderes Wort, eine andere Wendung, ein anderer Bau. Andere Endungen, männlich oder weiblich, -ra oder -se und zwei Änderungen auf einmal fallen weg. Verglichen wird mit dem Satz, der dasteht, also möglichst nah an deinem.
+- **Nach „Falsch“ bis zu drei Zeilen,** je das andere Stück mit den Wörtern daneben. Antippen klappt den ganzen Satz auf: das Andere kräftig, jedes Wort nachschlagbar, mit Vorlesen.
+- **Nach „Richtig“ eine Zeile, jedes Mal eine andere.** Wer eine Fassung kann, schreibt sonst immer dieselbe. Nur, wenn es etwas Neues zu zeigen gibt; „även“ für „också“ zählt nicht.
+- **Lesarten beim Namen, wo der deutsche Satz offen ist:** „müde“ als erschöpft oder schläfrig (tengo sueño), „spielt gut“ mit Ball oder Instrument (juega, toca), „fahren“ allgemein oder mit dem Auto (åker, kör), „brav“ als lieb oder gehorsam (snäll, lydig). 55 Sätze. Dazu, wo es das Wörterbuch weiß, umgangssprachlich, gehoben oder die Gegend; was nur in einer Gegend gilt, steht hinten.
+- **Bei Lücken** steht in einer Zeile, was sonst noch hineinpasst (nog: auch säkert, troligen). **Bei Wortkästchen** die anderen Reihenfolgen.
+- Vier Sätze lassen eine Lesart mehr zu als bisher: „Du musst aufpassen“ auch „vara uppmärksam“, „Wir verstehen uns gut“ auch „förstår varandra“, „läuft fünf Kilometer“ auch „går“, „Wir fahren um sechs los“ auch „kör“. Die Erklärung zu „Es wird morgen regnen“ widersprach einer Fassung, die gilt (ska regna); sie sagt jetzt, wann ska passt.
+- Gespeichert wird nichts dazu. Acht neue Tests, sechs neue Ansichten in der Sichtprüfung.
+
 ## 26.12.18
 **Blätter schließen mit Bewegung, zeigen, dass es weitergeht, und lassen sich sichtbar wegwischen.** Dein Auftrag, der vierte Kandidat aus der Durchsicht. Gilt für alle vier Arten: Thema, Wort, Begriff, Postkarte.
 - **Schließen ist die Umkehr des Öffnens:** Das Blatt gleitet nach unten weg und verblasst, der dunkle Grund mit ihm. Die Seite darunter ist trotzdem sofort bedienbar. Wer im System Bewegung reduziert hat, sieht keine.

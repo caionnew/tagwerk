@@ -114,7 +114,7 @@ test('Lücke richtig mit Alternative: „Auch richtig“ mit der Hauptlösung, v
   await page.click('[data-a=check]');
   await expect(page.locator('#fb .verdict')).toHaveText('Richtig');
   await expect(page.locator('.cloze .gapdone.ok')).toHaveText('te acostumbras');
-  await expect(page.locator('#fb .also')).toHaveText('Auch richtig: te acostumbrarás');
+  await expect(page.locator('#fb .also')).toHaveText('Auch richtig: te acostumbrarás, te habitúas');
   await expect(page.locator('#fb .vrow > [data-a=speak]')).toHaveAttribute('data-text', 'Con el tiempo te acostumbras al ritmo de la ciudad.');
   // Nachschlagen auch dort
   await page.click('#fb .also [data-a=lookup][data-w=acostumbrarás]');

@@ -4,6 +4,10 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **„Auch richtig“, was bei 26.12.19 nicht gebaut wurde (24.12.):**
+  - *Bedeutung zu jedem anderen Wort aus dem Wörterbuch* (C): meist dieselbe wie im deutschen Satz, bei mehrdeutigen Wörtern oft die falsche (saltó la alarma). Nur Gebrauch und Gegend kommen von dort, Lesarten von Hand.
+  - *Alle Fassungen auf Wunsch* („alle 48 zeigen“) (D): lauter Kleinigkeiten, kein Lerneffekt.
+  - *Im Rundenende noch einmal* (C+): Dort zählt, was falsch war.
 - **Blätter, was bei 26.12.18 nicht gebaut wurde (24.12.):**
   - **Blatt nach oben ziehen, um es zu vergrößern (C+):** Die Höhe von 78 % reicht für jedes Blatt mit etwas Scrollen; eine zweite Höhe bringt eine Geste mehr, die man lernen muss.
   - **Mit der Maus wegziehen (C):** Am Rechner sind Taste und Grund mit einem Klick erreichbar.

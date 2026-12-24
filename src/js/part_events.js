@@ -437,6 +437,15 @@ const ACTIONS = {
     if (row) { const dy = row.getBoundingClientRect().top - y0; if (dy) window.scrollBy({ top:dy, behavior:'auto' }); }
     const head = S.topicOpen && document.querySelector('.trow.open'); if (head) intoView(head.nextElementSibling, head);
   },
+  // „Auch richtig“ (part_also.js): ohne neu zu zeichnen, damit die Höhe weich wächst; immer nur ein Satz offen
+  'alsoopen'(b, e, r, a){
+    const i = Number(b.dataset.i), c = r && r.cur, open = b.getAttribute('aria-expanded') !== 'true', x = b.nextElementSibling;
+    if (!c) return;
+    c.alsoOpen = open ? i : null;
+    b.parentElement.querySelectorAll('.al-r').forEach(y => y.setAttribute('aria-expanded', y === b && open ? 'true' : 'false'));
+    if (!open) return;
+    if (calmMotion()) intoView(x, b); else x.addEventListener('transitionend', () => { if (x.isConnected) intoView(x, b); }, { once:true });
+  },
   'toway'(b, e, r, a){
     if (r && r.finished) S.run = null; S.ptab = 'all'; S.calDay = null; S.minDay = null; goView('progress'); const el = document.getElementById('way'); if (el) el.scrollIntoView({ block:'start' });
   },

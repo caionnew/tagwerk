@@ -636,9 +636,13 @@ function buildBank(){
         // Alternativen; „nicht:“ davor heißt: Diese erzeugte Fassung ist falsch (siehe altsMade). „falsch:“ davor: ein typischer Fehler,
         // der nur in der Lücke abweicht (wörtlich übersetztes Verb: göra ett beslut); daraus wird „Fehler finden“ (bankSpotsWrong, Feste Verbindungen und Relativsätze)
         const altRaw = alts ? alts.split(';;').map(x => x.trim()).filter(Boolean) : [];
-        const own = altRaw.filter(x => !/^(nicht|falsch):/.test(x)), not = altRaw.filter(x => /^nicht:/.test(x)).map(x => x.replace(/^nicht:\s*/, ''));
+        const own = altRaw.filter(x => !/^(nicht|falsch|sinn|still):/.test(x)), not = altRaw.filter(x => /^nicht:/.test(x)).map(x => x.replace(/^nicht:\s*/, ''));
         const wrong = altRaw.filter(x => /^falsch:/.test(x)).map(x => x.replace(/^falsch:\s*/, ''));
-        const item = { id:lang + ':' + hash(target), lang, trap:tr.id, kind:tr.kind === 'order' ? 'order' : 'form', de, target, gap:gaps[0] || '', hint, not, wrong, lvlTag:{ A2:1, B1:2, B2:3 }[level] || 0, note, norms:Object.keys(marks).length ? marks : null };
+        // „sinn:“ davor: die Lesart eines Teils, wo der deutsche Satz mehrere zulässt (viel los: viele Leute, viel zu tun); steht unter „Auch richtig“. „still:“ davor: ein Teil, der gilt,
+        // dort aber nicht als Muster erscheint (selten, steif oder eine Spur daneben)
+        const mute = altRaw.filter(x => /^still:/.test(x)).map(x => x.replace(/^still:\s*/, ''));
+        const sense = altRaw.filter(x => /^sinn:/.test(x)).map(x => x.replace(/^sinn:\s*/, '').split(' = ').map(y => y.trim()));
+        const item = { id:lang + ':' + hash(target), lang, trap:tr.id, kind:tr.kind === 'order' ? 'order' : 'form', de, target, gap:gaps[0] || '', hint, not, wrong, sense, mute, lvlTag:{ A2:1, B1:2, B2:3 }[level] || 0, note, norms:Object.keys(marks).length ? marks : null };
         // Alternativen samt erzeugten Fassungen und Lückenfüllungen erst beim ersten Zugriff: Beim Start braucht sie kaum ein Satz
         let got = null;
         const fill = () => got || (got = altsFill(lang, target, gaps, own, not, marks));

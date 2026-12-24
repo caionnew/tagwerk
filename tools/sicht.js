@@ -298,6 +298,13 @@ const SCENES = [
   // Verben mit Präposition mit Sätzen (seit 26.12.17): falsche Präposition in der Lücke, daneben (feste Verbindung aus dem Wörterbuch), Themenblätter
   ['prep-luecke-falsch', runDB('sv', 'cloze', 'Fårbönderna på ön är beroende av bidrag från Bryssel.'), [click('[data-a=daily]'), answer('på')]],
   ['prep-frei-falsch', runDB('es', 'free', 'El padrino brindó por los novios y se olvidó del discurso.'), [click('[data-a=daily]'), answer('El padrino brindó por los novios y se olvidó al discurso')]],
+  // 26.12.19: „Auch richtig“. Drei Fassungen nach einem Fehler, eine davon offen; eine Zeile nach „Richtig“; ein langer Satz
+  ['fassungen', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Inför jul är alltid mycket folk här')]],
+  ['fassungen-offen', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Inför jul är alltid mycket folk här'), click('.al-r >> nth=1')]],
+  ['fassungen-richtig', runDB('sv', 'free', 'Före jul är det alltid fullt upp här.'), [click('[data-a=daily]'), answer('Före jul är det alltid fullt upp här')]],
+  ['fassungen-lang', runDB('es', 'free', 'Por aquel entonces no tendría dinero para la matrícula, por eso dejó la carrera.'), [click('[data-a=daily]'), answer('Entonces no tendría dinero para la matrícula, por eso deja la carrera'), click('.al-r >> nth=0')]],
+  ['fassungen-luecke', runDB('sv', 'cloze', 'Han kommer nog snart.'), [click('[data-a=daily]'), answer('väl')]],
+  ['fassungen-gegend', runDB('es', 'free', 'Me da vergüenza hablar delante de un auditorio abarrotado.'), [click('[data-a=daily]'), answer('Me da vergüenza hablar delante de un auditorio abarrotada')]],
   ['prep-blatt-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   ['prep-blatt-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   // Blätter (seit 26.12.18): in der Mitte (Rand oben und unten), ganz unten, ein Wort über dem Themenblatt

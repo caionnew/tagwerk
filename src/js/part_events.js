@@ -48,6 +48,19 @@ function flyFrom(from, sel){
 }
 function goView(v){ S.view = v; render(); window.scrollTo(0, 0); }
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-c]')) e.preventDefault(); });
+/* Berührung (seit 26.12.15): Der Browser zeigt :active unter einem Finger erst nach rund 100 ms, damit beim Scrollen nichts
+   aufblitzt; bei einem kurzen Tipp ist die Ansicht dann schon neu gezeichnet und die Taste hat sich nie bewegt. In den festen
+   Leisten (Knopfleiste, Leiste unten, Fuß eines Blatts) beginnt kein Scrollen, dort antwortet die Taste deshalb schon beim
+   Aufsetzen. .pressed sieht aus wie :active (style.css, „Berührung“). Mit der Maus ist :active ohnehin sofort da. */
+let pressedEl = null;
+function unpress(){ if (pressedEl) { pressedEl.classList.remove('pressed'); pressedEl = null; } }
+document.addEventListener('pointerdown', e => {
+  unpress();
+  if (e.pointerType === 'mouse' || !e.isPrimary) return;
+  const b = e.target.closest('.actionbar button, .bottomnav button, .popfoot button');
+  if (b && !b.disabled) { pressedEl = b; b.classList.add('pressed'); }
+}, { passive:true });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, unpress, { passive:true }));
 // Sprache wählen (Schalter oben, Wischen): gilt als Wahl für heute; Fortschritt: Ansicht Alle, SV oder ES, SV und ES setzen die Sprache
 function setLang(l){ S.lang = l; DB.settings.lang = S.lang; DB.dayLang = { d:today(), l:S.lang, manual:true }; S.notice = null; save(); render(); }
 function setPtab(t){ S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; S.fcDay = null; S.rtWeek = null; S.rtScroll = null; render(); }

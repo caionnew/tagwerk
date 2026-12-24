@@ -9,6 +9,7 @@
 //   node tools/sicht.js --nur heute,aufgabe     nur diese Ansichten
 //   node tools/sicht.js --ganz                  ganze Seite statt nur Bildschirmhöhe
 //   node tools/sicht.js --niveau fort           alle Ansichten mit dieser Zielsprache (grund, mittel, fort = Inhalte, Mehr, Alles)
+//   node tools/sicht.js --druck                 statt Fotos: jede antippbare Fläche drücken und melden, was dabei nichts zeigt
 // Eigenes Chromium: CHROMIUM_PATH=/pfad/zu/chrome. Zufall und Datum sind festgelegt (18.11.2026, 14 Uhr; Postkarten an ihrem
 // Tag), damit beide Stände dasselbe zeigen und die Bilder nicht vom heutigen Tag abhängen.
 // Zwischenspeicher (seit 24.119.0) in ~/.cache/tagwerk-sicht: je Bild ein Schlüssel aus dem gebauten Stand, der Ansicht (ihre
@@ -17,7 +18,7 @@
 // Testprofil kostet nur sich selbst. Fotografiert wird je Kern gleichzeitig (höchstens vier, SICHT_PAR=1 für einen nach dem anderen).
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash } = require('../tests/e2e/helpers.js');
+const { freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash, pressDead } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
@@ -238,7 +239,9 @@ const SCENES = [
   ['umbauen-ingen', transDB('sv', 'svIngen', 'Vi hittade ingen ledig parkeringsplats.', 'Vi har '), [click('[data-a=daily]'), answer('Vi har hittat ingen ledig parkeringsplats.')]],
   ['umbauen-imperativ', transDB('es', 'esOrder', 'Dímelo.', 'No '), [click('[data-a=daily]'), answer('No dímelo.')]],
   ['umbauen-hoy-norm', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=form][data-g=trans_es]'), async p => {
-    for (let k = 0; k < 40 && !(await p.$('.hintw.norm')); k++) { await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); }
+    // Kommt in den zehn Aufgaben keine mit der Norm, beginnt eine neue Runde (seit 26.12.15; vorher endete die Runde, und das Bild fehlte)
+    const go = () => p.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'form'; b.dataset.g = 'trans_es'; document.body.appendChild(b); b.click(); });
+    for (let k = 0; k < 120 && !(await p.$('.hintw.norm')); k++) { if (!(await p.$('#answer'))) { await go(); continue; } await p.click('[data-a=giveup]'); await p.click('[data-a=next]'); }
     // Die Form der anderen Norm: „Ayer“ durch „Hoy“ ersetzt, das Verb abgeschrieben
     const src = await p.textContent('.de'); await p.fill('#answer', src.replace(/^Ayer /, 'Hoy ')); await p.click('[data-a=check]');
   }]],
@@ -530,8 +533,37 @@ async function compare(browser, a, b, out, label){
   await page.close();
 }
 
+// --druck (seit 26.12.15): Berührung prüfen statt fotografieren. In jeder Ansicht bekommt alles Antippbare über das
+// Entwicklerprotokoll den Zustand :active, und verglichen wird, ob sich an der Fläche, ihren Kindern oder ihrem ::before und
+// ::after etwas Sichtbares ändert. Wer nichts zeigt, steht mit seinen Ansichten in der Ausgabe. Ausgenommen wie in style.css
+// („Berührung“): Gesperrtes, schon Gewähltes, der Grund hinter einem Blatt, die Postkarte. Das Drücken selbst steht in
+// tests/e2e/helpers.js (pressDead), tests/e2e/beruehrung.spec.js nutzt es für die wichtigsten Ansichten.
+async function druck(browser, html){
+  const dead = new Map(), t0 = Date.now(), jobs = SCENES.filter(([name]) => !ONLY || ONLY.split(',').includes(name));
+  let next = 0, n = 0;
+  await Promise.all(Array.from({ length:PAR }, async () => {
+    while (next < jobs.length) {
+      const [name, db, steps, start] = jobs[next++], t = start ? new Date(start).getTime() : FIXED_NOW;
+      const ctx = await browser.newContext({ viewport:{ width:SIZES[0][0], height:SIZES[0][1] }, reducedMotion:'reduce' });
+      await ctx.clock.setFixedTime(t); await ctx.addInitScript(SEED_RANDOM); await ctx.addInitScript(fakeVoice);
+      await ctx.addInitScript(v => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); localStorage.setItem('tagwerk-offline-v1', v); } }, JSON.stringify(fixedDate(db, t)));
+      const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+      try { await page.goto('file://' + html); for (const s of steps) await s(page); await settle(page); const r = await pressDead(page); n += r.n;
+        r.dead.forEach(d => { const e = dead.get(d.kind) || { text:d.text, in:new Set() }; e.in.add(name); dead.set(d.kind, e); }); }
+      catch (e) { console.log(`  ${name} nicht möglich (${e.message.split('\n')[0]})`); }
+      await ctx.close();
+    }
+  }));
+  console.log(`Berührung: ${n} antippbare Flächen in ${jobs.length} Ansichten gedrückt, ${fmtTime(Date.now() - t0)}.`);
+  if (!dead.size) console.log('Alle antworten.');
+  else { console.log(`Ohne Antwort (${dead.size} Arten); jede gehört in eine der drei Listen in style.css, „Berührung“:`);
+    [...dead].sort((a, b) => b[1].in.size - a[1].in.size).forEach(([kind, e]) => console.log(`  ${kind}  „${e.text}“  in ${[...e.in].slice(0, 3).join(', ')}${e.in.size > 3 ? ` und ${e.in.size - 3} weiteren` : ''}`)); }
+  return dead.size;
+}
+
 (async () => {
   execFileSync('node', ['tools/build.js'], { cwd:ROOT, stdio:'ignore' });
+  if (process.argv.includes('--druck')) { const browser = await chromium.launch(LAUNCH), n = await druck(browser, path.join(ROOT, 'dist', 'index.html')); await browser.close(); process.exit(n ? 1 : 0); }
   fs.rmSync(OUT, { recursive:true, force:true });
   const browser = await chromium.launch(LAUNCH);
   BASE = sha(depKey(shoot.toString() + settle.toString()), browser.version(), FULL, NIV || '', WAIT);

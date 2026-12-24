@@ -15,6 +15,8 @@
   --r-l:18px; --r-m:14px; --r-s:10px; --r-xs:6px; --r-mark:4px; --r-pill:999px;
   /* Bewegung nur als Antwort auf eine Handlung: kurz für Druck und Farbe, länger fürs Erscheinen; eine Kurve */
   --dur-1:.12s; --dur-2:.2s; --ease:cubic-bezier(.2,.7,.3,1); --ease-spring:cubic-bezier(.2,.8,.3,1.3);
+  /* Berührung: Tasten geben nach (kleine runde, breite, Karten), Zeilen und Reiter bekommen einen Hauch Tinte */
+  --press-s:.92; --press-m:.96; --press-l:.985; --press:color-mix(in srgb, var(--ink) 7%, transparent);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -228,7 +230,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .pc-miss::before{ content:'✕'; }
 /* Weg zur Regel am Fuß der Karte, über ihre ganze Breite */
 .fbrule{ display:flex; align-items:center; gap:10px; width:calc(100% + 32px); min-height:50px; margin:16px -16px -16px; padding:12px 16px; text-align:left; background:none; border:0; border-top:1px solid var(--line); border-radius:0 0 var(--r-l) var(--r-l); color:var(--ink); font-size:var(--fs-5); transition:background-color var(--dur-1) var(--ease); }
-.fbrule:active{ background:var(--bg); }
 .fbrule::after{ content:''; flex:none; width:8px; height:8px; margin-right:3px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .fbr-k{ flex:none; color:var(--muted); }
 .fbr-t{ flex:1; min-width:0; font-weight:var(--fw-semibold); }
@@ -373,7 +374,6 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 #app .cloze input.gapin:focus{ outline:none; background:var(--accent-soft); }
 #app .cloze input.gapin[readonly]{ min-width:0;  background:transparent; border-style:solid; }
 .sol [data-a="lookup"], .cloze [data-a="lookup"]{ cursor:pointer; border-radius:var(--r-mark); }
-.sol [data-a="lookup"]:active, .cloze [data-a="lookup"]:active{ background:var(--accent-soft); }
 .recap{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-m); padding:11px 14px; font-size:var(--fs-5); margin:0 0 14px; }
 .minseg{ display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); padding:2px; margin:0 0 8px; }
 .minseg button{ border:0; background:none; border-radius:var(--r-pill); padding:5px 11px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
@@ -537,7 +537,6 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 
 /* Kopfzeile mit Einstellungen */
 .iconbtn{ flex:none; width:42px; height:42px; display:grid; place-items:center; border-radius:50%; border:0; background:none; color:var(--muted); }
-.iconbtn:active{ background:var(--surface); }
 /* Optisch bündig: Das Symbol endet 4 px innerhalb der Karten, wie Gruß, Titel und Überschriften links */
 .topline .iconbtn, .hello .iconbtn{ margin-right:-6px; }
 /* Werkzeuge oben rechts: Sprache und Einstellungen (Heute, Üben) */
@@ -577,8 +576,6 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .pop{ animation:popIn var(--dur-2) var(--ease); }
 .popov{ animation:fadeIn var(--dur-2) var(--ease); }
 .find-p.reveal{ animation:fadeIn var(--dur-2) var(--ease); }
-.tile, .primary, .ghost{ transition:transform var(--dur-1) var(--ease); }
-.tile:not([disabled]):active, .primary:not([disabled]):active, .ghost:not([disabled]):active{ transform:scale(.96); }
 @media (prefers-reduced-motion: reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
 
 .years{ width:100%; border-collapse:collapse; margin:10px 0 2px; font-size:var(--fs-4); font-variant-numeric:tabular-nums; }
@@ -766,7 +763,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 /* Fehler finden */
 .spot{ font-family:var(--serif); font-size:var(--fs-10); line-height:1.9; margin:10px 0 0; }
 .sw-w{ font:inherit; color:var(--accent-ink); background:none; border:0; padding:1px 4px; margin:0 -2px; border-radius:var(--r-xs); border-bottom:1.5px dotted color-mix(in srgb, var(--accent) 45%, transparent); transition:background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease); }
-.sw-w:not([disabled]):active{ background:var(--accent-soft); }
 .sw-w[disabled]{ color:var(--ink); border-bottom-color:transparent; cursor:default; }
 .sw-w.hit{ background:color-mix(in srgb, var(--ok) 22%, transparent); }
 .sw-w.was{ outline:1.5px dashed var(--muted); outline-offset:1px; }
@@ -785,7 +781,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .genus-gap{ display:inline-block; min-width:2.2em; border-bottom:2px solid var(--accent); color:transparent; }
 .genus-opts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 0; }
 .genus-o{ font-family:var(--serif); font-size:var(--fs-12); padding:18px 0; border-radius:var(--r-m); border:1.5px solid var(--line); background:var(--surface); color:var(--ink); transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease); }
-.genus-o:not([disabled]):active{ transform:scale(.97); }
 .genus-o.long{ font-size:var(--fs-9); }
 .tl{ margin:0 0 6px; padding-left:4px; }
 .tl svg{ display:block; width:100%; max-width:440px; height:auto; margin:0 auto; overflow:visible; }
@@ -908,7 +903,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 
 /* Fachbegriffe */
 .term{ font:inherit; color:inherit; background:none; border:0; padding:0; text-decoration:underline dotted; text-decoration-thickness:1.5px; text-underline-offset:3px; text-decoration-color:color-mix(in srgb, var(--accent) 70%, transparent); cursor:pointer; }
-.term:active{ background:var(--accent-soft); border-radius:var(--r-mark); }
 .termex{ margin:0; font-family:var(--serif); font-size:var(--fs-7); line-height:1.5; }
 /* Kalender: feste Kästchen, nach rechts wischen für früher */
 .calwrap{ display:flex; gap:4px; align-items:flex-start; }
@@ -920,7 +914,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .row.chiprow::after{ display:none; }
 .chips{ display:flex; gap:6px; flex:none; }
 .chip{ min-width:44px; height:40px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); font-weight:var(--fw-bold); font-size:var(--fs-5); font-variant-numeric:tabular-nums; }
-.chip:active{ transform:scale(.95); background:var(--accent-soft); }
 
 /* Land & Leute */
 .kvars{ display:grid; gap:6px; margin:10px 0 2px; }
@@ -938,7 +931,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .khead{ display:flex; align-items:flex-start; gap:10px; }
 .khead .find-h{ flex:1; min-width:0; padding-top:4px; }
 .kadd{ flex:none; min-height:36px; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); border-radius:var(--r-pill); padding:6px 12px; font-size:var(--fs-4); font-weight:var(--fw-semibold); }
-.kadd:active{ transform:scale(.96); background:var(--accent-soft); }
 .kadd.on{ display:inline-flex; align-items:center; border-color:transparent; background:none; color:var(--ok); padding:6px 2px; }
 .kmore{ margin:8px 0 0; font-size:var(--fs-4); color:var(--muted); }
 .find .kmore .link{ margin:0; font-size:var(--fs-4); }
@@ -990,7 +982,6 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 /* Fehlerquoten (Heute, Themenliste, Karte „Wie du Fehler machst“): Name und Zahl oben, Grafik darunter über die volle Breite; im Reiter „Sätze“ Satz, Übersetzung, Thema */
 .mrow{ display:block; width:100%; padding:10px 0 11px; border:0; border-bottom:1px solid var(--line); background:none; color:var(--ink); text-align:left; font:inherit; }
 .mrow.mlast{ border-bottom:0; }
-button.mrow:active{ background:var(--accent-soft); }
 /* Wortart (seit 24.112.0): jede Zeile klappt auf, Pfeil wie am Rundenende (› zu, ˅ offen); aufgeklappt ohne Linie zwischen Zeile
    und Inhalt, darin Anzahl der letzten 30 Tage und Themen als Zeilen (Name links, Anzahl rechts, lange Namen umbrechen links) */
 .mrow[aria-expanded] .mright::after{ content:''; flex:none; width:7px; height:7px; margin:0 3px 0 10px; align-self:center; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); transition:transform var(--dur-2) var(--ease); }
@@ -1167,7 +1158,6 @@ button.mrow:active{ background:var(--accent-soft); }
 /* Lesen und Hören */
 .tgrid2{ display:grid; gap:10px; }
 .tcard{ display:flex; flex-direction:column; gap:6px; text-align:left; width:100%; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 16px 16px; color:var(--ink); }
-.tcard:active{ transform:scale(.985); }
 .tchips{ display:flex; flex-wrap:wrap; gap:2px 0; align-items:center; }
 /* Etiketten (seit 24.126.0) als eine Zeile Text: Pillen sind, was sich antippen lässt (Filter, Schalter wie die Aussprachehilfen) */
 .tag{ font-size:var(--fs-3); font-weight:var(--fw-semibold); line-height:1.5; color:var(--muted); }
@@ -1540,9 +1530,7 @@ section.ex #fb:empty{ display:none; }
 /* Feinschliff */
 /* Antippen spürbar: Listenzeilen hellen kurz auf, kleine Knöpfe geben nach (nur als Antwort aufs Tippen) */
 .row{ transition:background-color var(--dur-1) var(--ease); }
-button.row:not([disabled]):active, label.row:active, .langsum:active, .tq-b:not([disabled]):active{ background:var(--bg); }
 .pchip, .pbtn, .wchip, .shhint, .shstep i{ transition:transform var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
-.pchip:active, .pbtn:active, .wchip:active, .shhint:active, .shstep:active i{ transform:scale(.94); }
 /* Farbschlüssel als eigene Zeile */
 .keyrow{ display:flex; flex-wrap:wrap; gap:4px 14px; }
 .keyrow span{ display:inline-flex; align-items:center; gap:6px; }
@@ -1655,7 +1643,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .pcred{ clear:both; margin:10px 0 0; padding-top:6px; border-top:1px solid rgba(42,38,34,.14); font-size:var(--fs-1); color:rgba(42,38,34,.62); }
 .pctl{ display:flex; align-items:center; justify-content:flex-end; gap:10px; margin:6px 4px 0; }
 .pflip{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--accent-ink); display:grid; place-items:center; padding:0; transition:transform var(--dur-1) var(--ease); }
-.pflip:active{ transform:scale(.94); }
 .pex{ margin:14px 4px 0; }
 .pex-s{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .pex-s .wordrow{ font-family:var(--serif); font-size:var(--fs-7); color:var(--accent-ink); }
@@ -1665,7 +1652,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .palbum{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px 16px; margin:16px 4px 8px; }
 .ptile{ border:0; background:none; padding:0; text-align:left; color:var(--ink); }
 .ptimg{ --paper:#F8F4EA; position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:4 / 3; padding:7px; background:var(--paper); border-radius:var(--r-mark); transform:rotate(var(--tilt, 0deg)); box-shadow:0 1px 2px rgba(0,0,0,.14), 0 6px 16px rgba(0,0,0,.10); transition:transform var(--dur-1) var(--ease); }
-.ptile:active .ptimg{ transform:rotate(var(--tilt, 0deg)) scale(.97); }
+/* Antwort auf den Druck: die Karte gibt nach wie eine Taste (Berührung, unten), behält aber ihre Schräge */
+.ptile:active .ptimg{ transform:rotate(var(--tilt, 0deg)) scale(var(--press-m)); }
 .ptimg .pimg{ max-height:100%; object-fit:contain; }
 .ptimg::before, .ptimg::after{ content:''; position:absolute; width:16px; height:16px; }
 .ptimg::before{ left:-3px; top:-3px; background:linear-gradient(135deg, rgba(42,38,34,.78) 50%, transparent 50%); }
@@ -1691,7 +1679,6 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .dplay{ width:52px; height:52px; border:0; background:var(--accent); color:var(--on-accent); }
 .dplay.on{ box-shadow:0 0 0 5px var(--accent-soft); }
 .dslow{ width:44px; height:44px; border:1px solid var(--line); background:none; color:var(--ink); }
-.dplay:active, .dslow:active{ transform:scale(.94); }
 .dmid{ flex:1; min-width:0; }
 .dtrack{ position:relative; display:flex; gap:3px; }
 .dhead{ position:absolute; left:-1px; top:5px; bottom:5px; width:3px; border-radius:var(--r-pill); background:var(--accent); pointer-events:none; }
@@ -1767,3 +1754,29 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 .vfr-t i{ width:5px; height:14px; border-radius:var(--r-mark); background:var(--line); }
 .vfr-t i.ok{ background:var(--ok-dim); }
 .vfr-t i.bad{ background:var(--bad); }
+
+/* Berührung (seit 26.12.15). Alles Antippbare antwortet, sobald der Finger es trifft, und lässt weich los. Vorher zeigten drei von
+   vier antippbaren Flächen nichts (Leiste unten, Vorlesen, Zurück, Reiter, Links), der Rest schrumpfte in fünf Größen.
+   Drei Antworten, je nachdem, was die Fläche ist. Ein neues Bedienelement kommt in genau eine der Listen; was fehlt, findet
+   tests/e2e/beruehrung.spec.js (drückt alles in den wichtigsten Ansichten) und `npm run sicht -- --druck` (in allen).
+   1. Tasten haben eine eigene Gestalt und geben nach: kleine runde um 8 %, breite um 4 %, Karten um 1,5 %. So rückt der Rand
+      überall um ein bis drei Pixel, ob die Taste 40 oder 350 Pixel breit ist.
+   2. Zeilen, Reiter und Säulen liegen in einer Liste oder Leiste und färben sich mit einem Hauch Tinte (--press).
+   3. Text (Links, Wörter im Satz, Fachbegriffe) bekommt einen Marker in der Farbe der Sprache.
+   Tinte und Marker sind sofort da (kein Übergang hin) und verblassen beim Loslassen; Tasten geben doppelt so schnell nach,
+   wie sie zurückkommen.
+   Nichts zeigen: Gesperrtes, schon Gewähltes (Reiter, Umschalter), der Grund hinter einem Blatt (er schließt nur) und die
+   Postkarte (sie dreht sich). Doppeltippen vergrößert nicht mehr (touch-action), auch nicht bei schnellem „Weiter“.
+   .pressed: In den festen Leisten setzt part_events.js den Druck schon beim Aufsetzen des Fingers, :active käme dort zu spät. */
+:where(button, a, label, summary, [data-a]){ touch-action:manipulation; }
+.tile, .primary, .ghost, .speak, .x, .ch, .chip, button.kadd, .micbtn, button.rep, .pop .go, .tipbtn, .wf-b, .tcard, .langsum{ transition:transform var(--dur-1) var(--ease); }
+button:is(.speak, .ch, .chip, .micbtn, .pflip, .dplay, .dslow, .pbtn:not(.wide), .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
+button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .pbtn.wide, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
+button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
+.mrow, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
+button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
+.link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+.link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
+/* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */
+button.dp:active::before{ transform:scaleY(1.9); }
+[data-a="calday"]:active{ opacity:.5; }

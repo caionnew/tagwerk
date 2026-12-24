@@ -4,6 +4,20 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Rückmeldung beim Antippen, was nicht gebaut wurde (26.12.15):**
+  - **Wellen vom Finger aus wie bei Android (C):** fremd im Bild der App (Papier, Tinte, Stempel) und braucht je Taste ein eigenes Element.
+  - **Überall sofort beim Aufsetzen drücken (C+):** im scrollenden Inhalt blitzt dann bei jedem Scrollen die Zeile unter dem Finger auf. Sofort nur in den festen Leisten, sonst wartet der Browser.
+  - **Neu zeichnen um 100 ms verzögern, damit man die gedrückte Taste sieht (D):** macht jede Antwort der App langsamer; das neue Bild ist die beste Rückmeldung.
+  - **Eine Antwort für alles, etwa abdunkeln (C+):** auf einer leeren Zeile oder einem Wort im Satz ist nichts da, was dunkler würde; Schrumpfen kann Text in der Zeile nicht. Drei Antworten nach Gestalt sind genauso leicht zu merken.
+  - **Postkarte gibt nach (C):** ihre Seiten tragen schon die Drehung; sie dreht sich beim Loslassen, das ist ihre Antwort.
+  - **Tinte auch auf Tasten (C+):** eine gefüllte Taste wird davon nur trüb; sie gibt nach, das reicht und war bei den großen Tasten schon so.
+- **Regel zu neuen Wörtern, was statt des Maßstabs „Lesetexte“ zur Wahl stand (26.12.15, Zahlen in BEFUNDE.md):**
+  - **Fest 40 % beibehalten (C):** verlangt seit etwa 1000 Grundformen mehr neue Wörter als ein natürlicher Text und mit jedem Paket mehr Nacharbeit.
+  - **Ersatzlos streichen (D):** erste Entwürfe liegen bei 28 bis 30 %, und der Satzbank fehlt bei gut 40 % der 2000 häufigsten Wortformen die Grundform.
+  - **Fester niedrigerer Wert, etwa 30 % (C+):** stimmt heute und ist bei 2000 Grundformen wieder zu hoch (Lesetexte dann 26 % und 31 %).
+  - **„Frisch“ zählen, neu oder bisher in höchstens zwei Sätzen (B−):** belohnt den zweiten Zusammenhang für ein Wort, was fürs Lernen gut wäre, sinkt aber fast genauso (11 Punkte je Verdopplung) und braucht eine zweite Zahl. Wieder ansehen, wenn Wörter über Sätze hinweg wiederholt werden sollen.
+  - **Grenze für seltene Wörter nach Häufigkeitsliste (C):** Im Schwedischen sind die „seltenen“ fast alle durchsichtige Zusammensetzungen (‹matpris›, ‹vattenläcka›); die Liste würde die falschen aussortieren. In deinen Zahlen sind Sätze mit solchen Wörtern nicht schwerer.
+  - **Je Satz mindestens eine neue Grundform als Regel (B):** erfüllten alle gelieferten B2-Pakete zu 93 bis 100 %; als Regel zu schwach, als Hilfe gut. Das Werkzeug nennt jetzt die Sätze ohne.
 - **Inhalte, die bei der Wahl am 24.12. zurückstanden (26.12.14, Zahlen in BEFUNDE.md):**
   - **Neue schwedische Reihe (C+, vorerst):** laut Fahrplan dran, aber 23 von 27 schwedischen Teilen sind ungelesen. Wieder A, sobald du eine Reihe zu Ende liest und die nächste fehlt, oder auf Wunsch.
   - **Sätze für Pluralformen (B−):** Welche Endung ein Wort hat, ist Wortwissen; der Generator mit 180 Formen fragt genau das. Sätze brächten vor allem Länge.

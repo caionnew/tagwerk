@@ -236,4 +236,33 @@ function jahreDB(lang){
   db.gen = { genus_sv:{ ok:40, bad:9 }, genus_es:{ ok:36, bad:12 } };
   return db;
 }
-module.exports = { dayStr, verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+// Berührung (seit 26.12.15): alles Antippbare der Ansicht drücken und zurückgeben, was dabei nichts zeigt. Der Zustand :active wird
+// über das Entwicklerprotokoll erzwungen (nur Chromium); verglichen wird die Fläche selbst, ihr ::before und ::after und ihre
+// ersten Kinder. Ausgenommen wie in style.css („Berührung“): Gesperrtes, schon Gewähltes, der Grund hinter einem Blatt, die
+// Postkarte; dazu Knöpfe direkt in body, die nur die Sichtprüfung einfügt.
+const PRESS_TAG = () => {
+  const vis = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05; };
+  const skip = el => el.disabled || el.parentElement === document.body || el.matches('.popov, .pf, .pb, [aria-checked="true"], [aria-current], [aria-disabled="true"]');
+  document.querySelectorAll('[data-press]').forEach(el => el.removeAttribute('data-press'));
+  [...document.querySelectorAll('button, a[href], [data-a], label.row, summary')].filter(el => vis(el) && !skip(el)).forEach((el, i) => el.setAttribute('data-press', i));
+};
+const PRESS_SNAP = () => {
+  const P = ['transform', 'backgroundColor', 'opacity', 'boxShadow', 'color', 'filter', 'borderTopColor'];
+  const one = (el, ps) => { const cs = getComputedStyle(el, ps || null); return ps && (cs.content === 'none' || cs.content === 'normal') ? '' : P.map(p => cs[p]).join('|'); };
+  return [...document.querySelectorAll('[data-press]')].map(el => ({ look:[one(el), one(el, '::before'), one(el, '::after'), ...[...el.querySelectorAll('*')].slice(0, 14).map(k => one(k))].join('#'),
+    kind:el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).sort().join('.') : '') + (el.dataset.a ? `[${el.dataset.a}]` : ''),
+    text:(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30) }));
+};
+async function pressDead(page){
+  await page.evaluate(PRESS_TAG);
+  const before = await page.evaluate(PRESS_SNAP), cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument', { depth:0 }), { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId:root.nodeId, selector:'[data-press]' });
+  for (const nodeId of nodeIds) await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses:['active'] });
+  const after = await page.evaluate(PRESS_SNAP);
+  for (const nodeId of nodeIds) await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses:[] });
+  await cdp.detach();
+  return { n:before.length, dead:before.filter((b, i) => b.look === after[i].look) };
+}
+
+module.exports = { pressDead, dayStr, verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

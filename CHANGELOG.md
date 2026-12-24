@@ -2,6 +2,25 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.15
+**Alles Antippbare antwortet jetzt auf den Finger.** Du wolltest einen Aspekt der Oberfläche, der bisher nachlässig war, auf 10 von 10. Gewählt nach einer Durchsicht aller 173 Ansichten: Drei von vier antippbaren Flächen zeigten beim Drücken nichts (7383 von 9585), darunter die Leiste unten, Vorlesen, Zurück, „Pause“, alle Reiter und alle Links. Was antwortete, schrumpfte in fünf verschiedenen Größen.
+- **Drei Antworten, je nachdem, was es ist.** Tasten geben nach (kleine runde etwas mehr, Karten etwas weniger, damit der Rand überall um ein bis drei Pixel rückt). Zeilen, Reiter und Säulen färben sich mit einem Hauch Tinte. Links, Wörter im Satz und Fachbegriffe bekommen einen Marker in der Farbe der Sprache.
+- **Sofort hin, weich zurück.** Tinte und Marker sind ohne Übergang da und verblassen beim Loslassen; Tasten geben doppelt so schnell nach, wie sie zurückkommen.
+- **„Weiter“, „Prüfen“, die Leiste unten und der Fuß eines Blatts antworten schon beim Aufsetzen des Fingers.** Der Browser wartet sonst rund 100 ms, damit beim Scrollen nichts aufblitzt; bei einem kurzen Tipp war die Ansicht dann schon neu gezeichnet, und die Taste hatte sich nie bewegt.
+- **Was nichts zeigt, mit Absicht:** Gesperrtes, der schon gewählte Reiter oder Umschalter, der Grund hinter einem Blatt und die Postkarte (sie dreht sich).
+- **Behoben nebenbei:** Die Antworten im Hörverstehen färbten sich beim Drücken in ihre eigene Farbe, man sah also nichts. Doppeltes Tippen vergrößert die Seite nicht mehr.
+- **Im Ruhebild ändert sich nichts:** alle 348 Bilder der Sichtprüfung sind gleich geblieben.
+- **Damit es so bleibt:** `npm run sicht -- --druck` drückt alles in allen Ansichten (9289 Flächen, alle antworten), ein Browser-Test die wichtigsten bei jedem Lauf.
+
+**Regel zu neuen Wörtern ersetzt.** Du hast gefragt, ob es eine Regel zum Anteil neuer Wörter gibt und ob sie mit der App mitwächst. Es gab sie: je B2-Paket mindestens 40 % neue Inhaltswörter. Sie wächst nicht mit.
+- **Befund:** Gezählt wird gegen die ganze Satzbank, und die ist von rund 500 auf 1300 Grundformen je Sprache gewachsen. Die Lesetexte der App, genauso gezählt, brachten am Anfang 54 % (Schwedisch) und 58 % (Spanisch) neue Wörter, heute 34 % und 39 %: 14 Punkte weniger je Verdopplung. Seit November verlangten die 40 % mehr, als natürliche Sprache hergibt; erste Entwürfe lagen bei 28 bis 30 %, und ein Drittel bis zwei Drittel der Sätze jedes Pakets wurden nur für die Zahl umgeschrieben.
+- **In deinen Zahlen kein Schaden:** Sätze mit seltenen Wörtern beantwortest du so oft falsch wie die anderen (25 % gegen 25 %, Spanisch 34 % gegen 32 %).
+- **Neu:** B2-Sätze sollen so viele neue Wörter bringen wie die Lesetexte, gleich gezählt und gegen dieselbe Satzbank. `tools/vielfalt.js` rechnet den Wert bei jedem Lauf; er sinkt mit der Satzbank von selbst. Das Werkzeug zeigt jetzt jede Stufe einzeln, zählt Eigennamen nicht mehr mit und nennt die Sätze ohne neues Wort.
+- **Nicht gestrichen,** weil der Satzbank bei gut 40 % der 2000 häufigsten Wörter noch die Grundform fehlt.
+- An den Sätzen ändert sich nichts.
+
+**Weitere Kandidaten aus der Durchsicht** stehen mit Zahlen in docs/BEFUNDE.md und als Vorschläge in docs/IDEEN.md („Oberfläche“): Tippflächen, Abspielen, Blätter, Hörrunde, Zielsprache „Alles“, Stufen der Bewegung, Kleinigkeiten.
+
 ## 26.12.14
 **Schwedisch: 53 Sätze für „Adjektivendungen & bestimmte Form“.** Du hast mir die Wahl gelassen, welcher Inhalt als Nächstes entsteht. Entschieden nach deinem Backup vom 23.12.: Das Thema hat im Schwedischen deine höchste Fehlerquote (9 von 44 Aufgaben falsch, im Generator 8 von 31) und hatte als einziges Grammatikthema dieser Art keinen einzigen Satz. Geübt wurde es nur als Wortgruppe (‹den röda bilen›), nie in einem ganzen Satz, nie frei übersetzt, nie im Hördiktat.
 - **12 Sätze A2, 16 B1, 25 B2.** Die einfachen üben die Grundlagen im Satz (‹den röda cykeln›, ‹ett litet hus›, ‹de små barnen›, ‹min nya granne›). Die schweren gehen dahin, wo es auf B2 noch hakt:

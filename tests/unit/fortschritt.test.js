@@ -131,7 +131,7 @@ test('Themennamen brechen nicht am Bindestrich um: „si‑Sätze“, „s‑Pas
 
 test('Thema üben: Schätzung je Thema; oben dieselben drei höchsten Fehlerquoten wie auf Heute; Satz-Themen mit Balken, erzeugte ohne', () => {
   run(`(() => { DB = freshDB(); const t = today(); DB.st = {};
-    DB.gen = { prep_es: { ok: 2, bad: 1, recent: [1, 0, 1] }, det_es: { ok: 3, bad: 0, recent: [1, 1, 1] } };
+    DB.gen = { verbind_es: { ok: 2, bad: 1, recent: [1, 0, 1] }, det_es: { ok: 3, bad: 0, recent: [1, 1, 1] } };
     BANK.es.filter(i => i.trap === 'condicional').slice(0, 2).forEach(i => { DB.st[i.id] = { ok: 2, bad: 0, alts: [], s: 30, d: 5, ivl: 6, last: t, due: addDays(t, 6), reps: 2 }; });
     S.lang = 'es'; })()`);
   let html = run('viewPickTopic()');
@@ -144,7 +144,7 @@ test('Thema üben: Schätzung je Thema; oben dieselben drei höchsten Fehlerquot
   assert.doesNotMatch(text(html), /Der Balken zeigt|10 Aufgaben zu einem Thema/);
   assert.doesNotMatch(text(html), /richtig|grüne Balken|Höchste Fehlerquoten|klar über/, 'ohne Daten keine Liste oben, keine Generator-Quote');
   const row = (h, t) => text(h.split(`data-t="${t}"`)[1].split('</button>')[0].replace(/^[^>]*>/, ''));
-  assert.match(row(gens, 'prep'), /^Verben mit Präposition Noch zu wenige Aufgaben für eine Schätzung$/);
+  assert.match(row(gens, 'verbind'), /^Konnektoren Noch zu wenige Aufgaben für eine Schätzung$/);
   assert.match(row(sents, 'condicional'), /^Konditional &amp; si.Sätze 2 von \d+ Sätzen geübt$/);
   // Der Balken zeigt den geübten Anteil (2 von n), nicht den gefestigten (0)
   const nCond = run(`BANK.es.filter(i => i.trap === 'condicional').length`);
@@ -162,7 +162,8 @@ test('Thema üben: Schätzung je Thema; oben dieselben drei höchsten Fehlerquot
   assert.match(row(top, 'condicional'), new RegExp(`^Konditional &amp; si.Sätze geschätzt ${est('condicional')} falsch · 2 von \\d+ Sätzen geübt$`));
   assert.match(top.split('data-t="condicional"')[1], new RegExp(`^[^>]*>.*?geschätzt <span class="mpct cl">${est('condicional')}</span> falsch`));
   assert.match(text(top), /klar über Schnitt\./);
-  assert.match(row(top, 'prep'), new RegExp(`^Verben mit Präposition geschätzt ${est('prep')} falsch$`));
+  // Seit 26.12.17 hat das Thema Sätze
+  assert.match(row(top, 'prep'), new RegExp(`^Verben mit Präposition geschätzt ${est('prep')} falsch · \\d+ Sätze, noch nicht begonnen$`));
   assert.equal(/<span class="mpct cl">/.test(top.split('data-t="prep"')[1].split('</button>')[0]), clear.includes('prep'));
   for (const id of top3) assert.equal((html.match(new RegExp(`data-t="${id}"`, 'g')) || []).length, 1, 'nicht doppelt: ' + id);
   [sents, gens] = html.split('<h2 class="grp">Sätze</h2>')[1].split('Immer neu erzeugt');

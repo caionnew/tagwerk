@@ -488,12 +488,12 @@ const genVerbind = list => () => {
 /* ---------- Verben mit Präposition: tänka på, vänta på, soñar con, depender de ---------- */
 const PREP_SV = [
   ['Jag tänker ofta ___ dig.', 'på', ['på', 'om', 'över'], 'Ich denke oft an dich.', 'tänka på = denken an.'],
-  ['Vi väntar ___ bussen.', 'på', ['på', 'för', 'efter'], 'Wir warten auf den Bus.', 'vänta på = warten auf.'],
+  ['Vi väntar ___ bussen.', 'på', ['på', 'för', 'till'], 'Wir warten auf den Bus.', 'vänta på = warten auf.'],
   ['Hon är rädd ___ hundar.', 'för', ['för', 'av', 'över'], 'Sie hat Angst vor Hunden.', 'rädd för = Angst haben vor.'],
   ['Han är intresserad ___ historia.', 'av', ['av', 'för', 'i'], 'Er interessiert sich für Geschichte.', 'intresserad av = interessiert an.'],
-  ['Jag är trött ___ regnet.', 'på', ['på', 'av', 'över'], 'Ich habe den Regen satt.', 'trött på = etwas satthaben.'],
-  ['Det beror ___ vädret.', 'på', ['på', 'av', 'om'], 'Das hängt vom Wetter ab.', 'bero på = abhängen von.'],
-  ['Vi skrattade ___ skämtet.', 'åt', ['åt', 'på', 'över'], 'Wir lachten über den Witz.', 'skratta åt = lachen über.'],
+  ['Jag är trött ___ regnet.', 'på', ['på', 'med', 'över'], 'Ich habe den Regen satt.', 'trött på = etwas satthaben.'],
+  ['Det beror ___ vädret.', 'på', ['på', 'från', 'om'], 'Das hängt vom Wetter ab.', 'bero på = abhängen von.'],
+  ['Vi skrattade ___ skämtet.', 'åt', ['åt', 'på', 'om'], 'Wir lachten über den Witz.', 'skratta åt = lachen über.'],
   ['Hon är stolt ___ sina barn.', 'över', ['över', 'av', 'på'], 'Sie ist stolz auf ihre Kinder.', 'stolt över = stolz auf.'],
   ['Jag drömmer ___ en resa till Japan.', 'om', ['om', 'på', 'av'], 'Ich träume von einer Reise nach Japan.', 'drömma om = träumen von.'],
   ['Han är kär ___ henne.', 'i', ['i', 'på', 'med'], 'Er ist in sie verliebt.', 'kär i = verliebt in.'],
@@ -582,7 +582,7 @@ const PREP_ES = [
   ['Quedamos ___ las ocho.', 'a', ['a', 'con', 'de'], 'Wir haben uns für acht Uhr verabredet.', 'quedar a una hora = sich verabreden für.'],
   ['Me equivoqué ___ número.', 'de', ['de', 'en', 'con'], 'Ich habe mich verwählt.', 'equivocarse de = das Falsche nehmen (Nummer, Zug, Tür).'],
   ['Se convirtió ___ un problema.', 'en', ['en', 'a', 'de'], 'Es wurde zu einem Problem.', 'convertirse en = werden zu.'],
-  ['Volví ___ casa tarde.', 'a', ['a', 'en', 'de'], 'Ich kam spät nach Hause.', 'volver a casa = nach Hause zurückkommen.'],
+  ['Volví ___ casa tarde.', 'a', ['a', 'en', 'para'], 'Ich kam spät nach Hause.', 'volver a casa = nach Hause zurückkommen.'],
   ['Vuelve ___ intentarlo.', 'a', ['a', 'de', 'en'], 'Versuch es noch einmal.', 'volver a + Infinitiv = etwas noch einmal tun.'],
   ['Acabo ___ llegar.', 'de', ['de', 'a', 'en'], 'Ich bin gerade angekommen.', 'acabar de + Infinitiv = gerade etwas getan haben.'],
   ['Estoy de acuerdo ___ tu propuesta.', 'con', ['con', 'de', 'en'], 'Ich bin mit deinem Vorschlag einverstanden.', 'estar de acuerdo con = einverstanden sein mit.'],
@@ -603,7 +603,7 @@ const PREP_ES = [
   ['Se acercó ___ la ventana.', 'a', ['a', 'de', 'en'], 'Er ging ans Fenster.', 'acercarse a = sich nähern, hingehen zu.'],
   ['Me comprometo ___ ayudarte.', 'a', ['a', 'de', 'en'], 'Ich verpflichte mich, dir zu helfen.', 'comprometerse a = sich verpflichten zu.'],
   ['Se interesa ___ la política.', 'por', ['por', 'de', 'a'], 'Er interessiert sich für Politik.', 'interesarse por (oder en) = sich interessieren für.'],
-  ['Huyó ___ la policía.', 'de', ['de', 'a', 'por'], 'Er floh vor der Polizei.', 'huir de = fliehen vor.']
+  ['Huyó ___ la policía.', 'de', ['de', 'a', 'en'], 'Er floh vor der Polizei.', 'huir de = fliehen vor.']
 ];
 const genPrep = list => () => { const d = genVerbind(list)(); d.label = 'Welche Präposition?'; return d; };
 /* ---------- Lücken aus Lesetexten: ein Wort aus einem Satz eines gelesenen Textes, die deutsche Bedeutung als Hinweis ---------- */

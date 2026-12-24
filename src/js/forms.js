@@ -254,12 +254,12 @@ const mixSpot = (lang, trap, gen) => () => { const n = bankSpots(lang).filter(f 
 // dieselben vier Sätze häufen.
 const SPOT_CATS = {
   sv:{ bisats:mixSpot('sv', 'bisats', () => spotInteSv('bisats')), inversion:mixSpot('sv', 'inversion', () => spotInteSv('inv')), tempus:mixSpot('sv', 'tempus', spotTempusSv),
-    species:mixSpot('sv', 'species', spotNpSv), sin:fromBank('sv', 'sin'), prep:() => spotChoice(PREP_SV, 'prep'), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'),
+    species:mixSpot('sv', 'species', spotNpSv), sin:fromBank('sv', 'sin'), prep:mixSpot('sv', 'prep', () => spotChoice(PREP_SV, 'prep')), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'),
     relativ:fromBank('sv', 'relativ'), tid:fromBank('sv', 'tid'), falska:fromBank('sv', 'falska'), framtid:fromBank('sv', 'framtid'), idiom:fromBank('sv', 'idiom'),
     partikel:fromBank('sv', 'partikel') },
   es:{ serestar:mixSpot('es', 'serestar', () => spotSwapEs(genSerEstar, a => SE_SWAP[a] || a, 'serestar')),
     porpara:mixSpot('es', 'porpara', () => spotSwapEs(genPorPara, a => (a === 'por' ? 'para' : 'por'), 'porpara')), subjuntivo:fromBank('es', 'subjuntivo'),
-    perfecto:fromBank('es', 'perfecto'), gustar:fromBank('es', 'gustar'), prep:() => spotChoice(PREP_ES, 'prep'), verbind:() => spotChoice(VERB_ES, 'verbind'),
+    perfecto:fromBank('es', 'perfecto'), gustar:fromBank('es', 'gustar'), prep:mixSpot('es', 'prep', () => spotChoice(PREP_ES, 'prep')), verbind:() => spotChoice(VERB_ES, 'verbind'),
     kollok:fromBank('es', 'kollok'), relativ:fromBank('es', 'relativ'), pronombres:fromBank('es', 'pronombres'), preposiciones:fromBank('es', 'preposiciones'),
     falsos:fromBank('es', 'falsos'), pasado:fromBank('es', 'pasado'), condicional:fromBank('es', 'condicional'), idiom:fromBank('es', 'idiom') }
 };

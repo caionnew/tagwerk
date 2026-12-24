@@ -2,6 +2,23 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.17
+**„Verben mit Präposition“: 50 Sätze je Sprache.** Dein Auftrag: dasselbe wie bei „Adjektivendungen & bestimmte Form“ (26.12.14), für beide Sprachen. Bisher gab es nur Auswahlaufgaben mit drei Möglichkeiten, 57 schwedische und 58 spanische. Deine Quote laut Backup vom 23.12.: 3 von 17 falsch auf Schwedisch, 7 von 33 auf Spanisch.
+- **Die Lücke ist die Präposition**, zum Eintippen statt zum Auswählen, danach übersetzt du den ganzen Satz frei. Schwedisch 12 Sätze A2, 14 B1, 24 B2; Spanisch 11, 14 und 25.
+- **Gewählt ist, was vom Deutschen abweicht:** ‹skratta åt› (über), ‹förtjust i› (von), ‹känna igen på› (an), ‹ägna sig åt› (sich widmen, ohne Präposition), ‹enfadado con› (auf), ‹cambiar por› (gegen), ‹sospechar de› (verdächtigen, ohne Präposition).
+- **Was auf B2 schwer bleibt, steht in eigenen Sätzen:**
+  - vor einem Nebensatz: ‹räkna med att›, ‹hindra från att›; ‹darse cuenta de que›, ‹insistir en que›, ‹contribuir a que› mit Subjuntivo;
+  - am Ende oder vorn: ‹Skörden behöver ingen oroa sig för›, ‹Det pratar vi aldrig om›; ‹La comadrona en la que confiábamos›, ‹De la iluminación se encarga …›;
+  - durch ein Objekt getrennt: ‹anklaga fabriken för att›, ‹obligar al piloto a›;
+  - verwechselbar: ‹beroende av› und ‹beroende på›, ‹räkna med› und ‹räkna på›, ‹trött på› und ‹trött av›.
+- **Jeder Satz hat seine Erklärung und einen typischen Fehler**, der auch unter „Fehler finden“ kommt. Zwei Präpositionen gelten, wo beide üblich sind (‹besviken på› und ‹över›, ‹acusar de› und ‹por›).
+- **Falsche Präposition an anderer Stelle im Satz:** Die Rückmeldung nennt jetzt die feste Verbindung (‹vergessen = olvidarse de›), wenn das Wörterbuch sie kennt. Bisher stand da nur, was falsch war. Das gilt in allen Themen; dafür kennt das Wörterbuch rund 90 Verbindungen mehr, auch beim Antippen.
+- **Vorab geprüft:** 230 natürliche Übersetzungen nur aus dem Deutschen gelten, 177 typische Fehler gelten nicht (jetzt ein Test). Im ersten Durchgang galten 103 von 282 eigenen Fassungen als falsch; 51 davon waren richtig und stehen jetzt in den Alternativen.
+- **Themenblätter:** je drei Verbindungen mehr in der Übersicht und vier Punkte statt einem, auch, wo gar keine Präposition steht (‹Det luktar fisk›, ‹Espero el autobús›).
+- **Sechs Auswahlaufgaben berichtigt:** Eine der falschen Möglichkeiten war dort nicht sicher falsch (‹bero av›, ‹trött av›, ‹vänta efter›, ‹skratta över›, ‹volver de casa›, ‹huir por›).
+- **Was sich für dich ändert:** Das Thema kann jetzt Schwerpunkt der Woche werden, „Thema üben“ bringt sieben Sätze und drei Auswahlaufgaben. Dein Stand im Thema bleibt. Im Speicher kommen je geübtem Satz rund 260 Zeichen dazu, für alle 100 etwa 26 KB.
+- **Nicht zusammengelegt:** Im Spanischen gibt es daneben „Präpositionen & ‚a‘“ mit 44 Sätzen, viele davon auch Verben mit Präposition. Die neuen Sätze nehmen andere Verben oder andere Muster. Ob aus beiden ein Thema werden soll, steht in IDEEN.md.
+
 ## 26.12.16
 **Abspielen sieht überall gleich aus, und man sieht, wenn gesprochen wird.** Dein Auftrag: „Mach Abspielen“, der dritte Kandidat aus der Durchsicht. Vorher gab es Abspielen als runde Taste, als Pille mit Wort und als eckige Taste mit Lautsprecher, „Langsam“ ebenso in drei Gestalten, und keine Vorlese-Taste zeigte, dass gerade gesprochen wird.
 - **Eine Abspiel-Taste:** rund, gefüllt, Dreieck oder Pause. Im Hördiktat war sie schon so; jetzt auch bei Zahlen und Uhrzeiten, beim Lesen und in der Hörrunde. Die Wörter „Vorlesen“ und „Pause“ auf der Taste entfallen.

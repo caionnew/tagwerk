@@ -2,6 +2,20 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Verben mit Präposition (24.12., Backup vom 23.12.), erledigt in 26.12.17
+
+Auftrag: dasselbe wie bei der Bestimmtheit (26.12.14) für „Verben mit Präposition“, beide Sprachen.
+- **Deine Zahlen:** 3 von 17 Aufgaben falsch auf Schwedisch, 7 von 33 auf Spanisch; allein in den Auswahlaufgaben 1 von 12 und 5 von 25. Zum Vergleich nach Wortart: Präpositionen in allen Themen 11 von 105 (Schwedisch) und 10 von 50 (Spanisch) falsch. Kleine Zahlen; das Backup vom 23.12. ist das neueste.
+- **Bestand vorher:** Schwedisch kein Satz im Thema, in anderen Themen je Verb höchstens ein bis drei (‹stå ut med›, ‹räkna med›, ‹be om ursäkt›). Spanisch ebenfalls keiner im Thema, aber „Präpositionen & ‚a‘“ hat 44 Sätze, davon 33 mit Verb oder Adjektiv und Präposition; kein einziger auf B1 und keiner mit ‹de que›, ‹en que›, ‹a que›.
+- **Gebaut:** 50 schwedische Sätze (A2 12, B1 14, B2 24) und 50 spanische (11, 14, 25), daneben 475 geschriebene und 546 erzeugte Fassungen, 106 typische Fehler. Häufigste Lücke: ‹på› 12 von 50, ‹de› 18 von 50 (mit ‹del› 21).
+- **Vorab-Prüfung** (eigene Fassungen nur aus dem Deutschen): Von 282 galten 103 als falsch. 51 davon waren richtig und stehen jetzt in den Alternativen, 52 bleiben falsch (andere Bedeutung, umgangssprachliche Zusätze, etwas weggelassen). 177 typische Fehler gelten nicht, auch nicht als Tippfehler. Beides steht in tests/fixtures/praepositionen.json.
+- **Im Panhispánico de dudas nachgeschlagen, bevor etwas als Fehler gilt:** ‹acusar por›, ‹sustituir con› (bei Sachen) und ‹culpar por› sind richtig und gelten; ‹darse cuenta que›, ‹estar seguro que›, ‹insistir que› führt die RAE als Fehler (queísmo), auch wenn man sie oft hört. Die Erklärung sagt beides.
+- **Erzeugte Kombinationen gelesen:** alle 546. Vier Alternativen flogen heraus, weil ihre Kombinationen falsch wurden (‹Kan jag lov att bjuda›, ‹växer sig allt hårdare›, ‹hennes poesi … översatta›, ‹ville åt …, inte efter›), vier Fassungen stehen mit „nicht:“ da.
+- **Sechs Auswahlaufgaben waren nicht eindeutig:** ‹bero av› (in Fachtexten üblich), ‹trött av› (müde von), ‹vänta efter› (regional), ‹skratta över›, ‹volver de casa› (von zu Hause zurückkommen), ‹huir por›. Andere falsche Möglichkeit eingesetzt.
+- **Rückmeldung:** Eine falsche Präposition neben der Lücke bekam weder Vergleich noch Erklärung (Präpositionen haben im Vergleich mit Absicht keine Bedeutung, „in“ gegen „auf“ sagt nichts). Jetzt nennt die Rückmeldung die feste Verbindung aus dem Wörterbuch (`prepPhrase`). Von den 100 neuen Sätzen kennt es 60 Verbindungen, wo Verb und Präposition nebeneinanderstehen.
+- **Wortschatz der B2-Sätze:** 53 % neue Inhaltswörter in beiden Sprachen (Maßstab 34 und 39 %), im Schnitt 9,0 und 9,3 Wörter.
+- **Zur Wahl standen im Spanischen:** eigene Sätze im Thema mit anderen Verben und Mustern A− (gebaut); die 33 vorhandenen Sätze aus „Präpositionen & ‚a‘“ herüberziehen B (räumt auf, ändert aber die Zahlen beider Themen; steht in IDEEN.md); nur Schwedisch bauen C (der Auftrag nennt beide).
+
 ## Kopf der Runden (Screenshot vom 24.12.), erledigt in 26.12.16
 
 Deine Meldung zum Kopf der Verbformen-Runde: „alles links oben komisch untereinander und irgendwie unstrukturiert, verschiedene Textgrößen einfach nur und unregelmäßige Abstände. Überdenken und Cohesion innerhalb der App herstellen.“

@@ -959,6 +959,334 @@ Vi hade just ätit när det plötsligt blev strömavbrott.
 Vi hade just ätit när strömmen helt plötsligt gick.
 Vi hade precis ätit klart när det plötsligt blev strömavbrott.
 Vi hade precis ätit klart när strömmen helt plötsligt gick.
+# sv prep | Jag letar efter mina glasögon.
+Jag söker efter glasögonen.
+Jag söker efter mina brillor.
+# sv prep | Vad skrattar ni åt?
+Vad är det ni skrattar åt för något?
+Vad är det ni skrattar åt för nåt?
+# sv prep | Det beror på priset.
+Det hänger på vad det kostar.
+Det hänger på hur mycket det kostar.
+# sv prep | Kan du påminna mig om att köpa mjölk?
+Kan du påminna mig att jag ska köpa mjölk?
+Kan du påminna mig att jag måste köpa mjölk?
+# sv prep | Har du vant dig vid det nya jobbet än?
+Har du redan vant dig vid nya jobbet?
+Har du hunnit vänja dig vid ditt nya jobb än?
+Har du hunnit vänja dig vid det nya arbetet än?
+Har du hunnit vänja dig vid nya arbetet än?
+Har du vant dig vid nya arbetet än?
+Har du redan vant dig vid nya arbetet?
+Har du hunnit vänja dig vid ditt nya arbete än?
+Har du hunnit vänja dig vid det nya jobbet ännu?
+Har du hunnit vänja dig vid nya jobbet ännu?
+Har du hunnit vänja dig vid nya jobbet än?
+Har du hunnit vänja dig vid nya jobbet?
+Har du vant dig vid nya jobbet ännu?
+Har du vant dig vid nya jobbet?
+# sv prep | Får jag be dig om en tjänst?
+Kan jag be om en tjänst?
+Skulle jag kunna be om en tjänst?
+Skulle jag få be om en tjänst?
+# sv prep | Jag bryr mig inte om vad folk säger.
+Jag struntar i vad människor säger.
+Det spelar ingen roll vad människor säger.
+Det gör mig detsamma vad människor säger.
+Det spelar ingen roll för mig vad människor säger.
+# sv prep | Hon var besviken på filmen.
+Hon blev besviken över filmen.
+# sv prep | Hon skilde sig från sin man förra året.
+Hon tog ut skilsmässa från sin make förra året.
+Hon tog ut skilsmässa från sin man i fjol.
+# sv prep | Den nya chefen är vänlig mot alla.
+Den nye chefen är snäll mot alla.
+Den nye chefen är trevlig mot alla.
+Nya chefen är snäll mot alla.
+Nya chefen är trevlig mot alla.
+# sv prep | Han är bra på att förklara.
+Han är duktig på att förklara saker.
+# sv prep | Får jag bjuda er på en kaffe?
+Kan jag bjuda er på kaffe?
+Kan jag bjuda på kaffe?
+Kan jag bjuda er på en kopp kaffe?
+Kan jag bjuda på en kopp kaffe?
+Kan jag bjuda på en kaffe?
+Får jag bjuda på kaffe?
+Får jag bjuda på en kopp kaffe?
+# sv prep | Det pratar vi aldrig om.
+Om det talar vi aldrig.
+# sv prep | Jag tog fel på datumet.
+Jag har tagit fel på datum.
+# sv prep | Ett benbrott hindrade henne inte från att slutföra doktorsavhandlingen.
+Ett brutet ben hindrade henne inte från att avsluta doktorsavhandlingen.
+Ett brutet ben hindrade henne inte att avsluta doktorsavhandlingen.
+Ett benbrott hindrade henne inte att avsluta doktorsavhandlingen.
+Ett brutet ben hindrade henne inte från att slutföra sin doktorsavhandling.
+Ett brutet ben hindrade henne inte att slutföra sin doktorsavhandling.
+Ett benbrott hindrade henne inte att slutföra sin doktorsavhandling.
+Ett brutet ben hindrade henne inte från att slutföra avhandlingen.
+Ett brutet ben hindrade henne inte att slutföra avhandlingen.
+Ett benbrott hindrade henne inte att slutföra avhandlingen.
+Ett brutet ben hindrade henne inte från att bli klar med doktorsavhandlingen.
+Ett brutet ben hindrade henne inte att bli klar med doktorsavhandlingen.
+Ett benbrott hindrade henne inte att bli klar med doktorsavhandlingen.
+Ett brutet ben hindrade henne inte från att skriva klart doktorsavhandlingen.
+Ett brutet ben hindrade henne inte att skriva klart doktorsavhandlingen.
+Ett benbrott hindrade henne inte att skriva klart doktorsavhandlingen.
+Ett brutet ben hindrade henne inte att slutföra doktorsavhandlingen.
+Ett brutet ben hindrade henne inte att avsluta sin doktorsavhandling.
+Ett brutet ben hindrade henne inte att avsluta sin avhandling.
+Ett brutet ben hindrade henne inte att avsluta avhandlingen.
+Ett brutet ben hindrade henne inte att slutföra sin avhandling.
+Ett brutet ben hindrade henne inte att bli klar med sin doktorsavhandling.
+Ett brutet ben hindrade henne inte att bli klar med sin avhandling.
+Ett brutet ben hindrade henne inte att bli klar med avhandlingen.
+Ett brutet ben hindrade henne inte från att avsluta sin doktorsavhandling.
+Ett brutet ben hindrade henne inte från att avsluta sin avhandling.
+Ett brutet ben hindrade henne inte från att avsluta avhandlingen.
+Ett brutet ben hindrade henne inte från att slutföra sin avhandling.
+Ett brutet ben hindrade henne inte från att bli klar med sin doktorsavhandling.
+Ett brutet ben hindrade henne inte från att bli klar med sin avhandling.
+Ett brutet ben hindrade henne inte från att bli klar med avhandlingen.
+Ett benbrott hindrade henne inte att avsluta sin doktorsavhandling.
+Ett benbrott hindrade henne inte att avsluta sin avhandling.
+Ett benbrott hindrade henne inte att avsluta avhandlingen.
+Ett benbrott hindrade henne inte att slutföra sin avhandling.
+Ett benbrott hindrade henne inte att bli klar med sin doktorsavhandling.
+Ett benbrott hindrade henne inte att bli klar med sin avhandling.
+Ett benbrott hindrade henne inte att bli klar med avhandlingen.
+# sv prep | Miljöaktivister anklagar fabriken för att släppa ut giftigt avloppsvatten i sjön.
+Miljöaktivister beskyller fabriken för att leda ut giftigt avloppsvatten i sjön.
+Miljöaktivister beskyller fabriken för att leda giftigt avloppsvatten ut i sjön.
+Miljöaktivister beskyller fabriken för att dumpa giftigt avloppsvatten i sjön.
+Miljövänner anklagar fabriken för att leda ut giftigt avloppsvatten i sjön.
+Miljövänner anklagar fabriken för att leda giftigt avloppsvatten ut i sjön.
+Miljövänner anklagar fabriken för att dumpa giftigt avloppsvatten i sjön.
+Miljökämpar anklagar fabriken för att leda ut giftigt avloppsvatten i sjön.
+Miljökämpar anklagar fabriken för att leda giftigt avloppsvatten ut i sjön.
+Miljökämpar anklagar fabriken för att dumpa giftigt avloppsvatten i sjön.
+# sv prep | Försvararen lyckades inte övertyga domarna om sin klients oskuld.
+Försvararen kunde inte övertyga domarna om klientens oskuld.
+Försvararen kunde inte övertyga domarna om att klienten var oskyldig.
+Försvararen kunde inte övertyga domarna om att hans klient var oskyldig.
+Försvarsadvokaten lyckades inte övertyga domarna om klientens oskuld.
+Försvarsadvokaten lyckades inte övertyga domarna om att klienten var oskyldig.
+Försvarsadvokaten lyckades inte övertyga domarna om att hans klient var oskyldig.
+# sv prep | Allt tyder på att branden i skidstugan var anlagd.
+Allt pekar på att branden i skidstugan har anlagts.
+Allt talar för att branden i skidstugan har anlagts.
+Allt pekar på att branden i skidstugan anlades.
+Allt talar för att branden i skidstugan anlades.
+Allt pekar på att branden i skidstugan var en mordbrand.
+Allt pekar på att branden i skidstugan är anlagd.
+Allt talar för att branden i skidstugan var en mordbrand.
+Allt talar för att branden i skidstugan är anlagd.
+# sv prep | Många nattsköterskor lider av sömnstörningar även när de är lediga.
+Många nattsköterskor lider av sömnproblem även på lediga dagar.
+Många nattsköterskor lider av sömnsvårigheter även på lediga dagar.
+Många nattsköterskor lider av sömnbesvär även på lediga dagar.
+Många nattsköterskor har sömnproblem även på lediga dagar.
+Många nattsköterskor lider av sömnproblem även på sina lediga dagar.
+Många nattsköterskor lider av sömnsvårigheter även på sina lediga dagar.
+Många nattsköterskor lider av sömnbesvär även på sina lediga dagar.
+Många nattsköterskor har sömnproblem även på sina lediga dagar.
+# sv prep | Rävar har anpassat sig förvånansvärt bra till livet i storstaden.
+Rävarna har anpassat sig överraskande bra till livet i storstaden.
+Rävarna har anpassat sig överraskande bra till livet i storstan.
+Rävarna har anpassat sig överraskande bra efter livet i storstan.
+Rävarna har anpassat sig överraskande bra till ett liv i storstan.
+Rävarna har anpassat sig överraskande bra efter livet i storstaden.
+Rävarna har anpassat sig överraskande bra till storstadslivet.
+Rävarna har anpassat sig överraskande bra till ett liv i storstaden.
+Rävarna har anpassat sig häpnadsväckande bra till livet i storstaden.
+Rävarna har anpassat sig häpnadsväckande bra till livet i storstan.
+Rävarna har anpassat sig häpnadsväckande bra efter livet i storstan.
+Rävarna har anpassat sig häpnadsväckande bra till ett liv i storstan.
+Rävarna har anpassat sig häpnadsväckande bra efter livet i storstaden.
+Rävarna har anpassat sig häpnadsväckande bra till storstadslivet.
+Rävarna har anpassat sig häpnadsväckande bra till ett liv i storstaden.
+Rävarna har anpassat sig förvånansvärt bra till livet i storstan.
+Rävarna har anpassat sig förvånansvärt väl till livet i storstan.
+Rävarna har anpassat sig förvånansvärt väl till ett liv i storstan.
+Rävarna har anpassat sig förvånansvärt bra efter livet i storstan.
+Rävarna har anpassat sig förvånande bra efter livet i storstan.
+Rävarna har anpassat sig förvånande bra till livet i storstan.
+Rävarna har anpassat sig förvånande bra till ett liv i storstan.
+Rävarna har anpassat sig förvånansvärt bra till ett liv i storstan.
+Rävarna har anpassat sig förvånansvärt väl till livet i storstaden.
+Rävarna har anpassat sig förvånansvärt väl till storstadslivet.
+Rävarna har anpassat sig förvånansvärt väl till ett liv i storstaden.
+Rävarna har anpassat sig förvånansvärt bra efter livet i storstaden.
+Rävarna har anpassat sig förvånande bra efter livet i storstaden.
+Rävarna har anpassat sig förvånande bra till livet i storstaden.
+Rävarna har anpassat sig förvånande bra till storstadslivet.
+Rävarna har anpassat sig förvånande bra till ett liv i storstaden.
+Rävarna har anpassat sig förvånansvärt bra till storstadslivet.
+Rävarna har anpassat sig förvånansvärt bra till ett liv i storstaden.
+Rävar har anpassat sig överraskande bra till livet i storstan.
+Rävar har anpassat sig överraskande bra efter livet i storstan.
+Rävar har anpassat sig överraskande bra till ett liv i storstan.
+Rävar har anpassat sig överraskande bra efter livet i storstaden.
+Rävar har anpassat sig överraskande bra till storstadslivet.
+Rävar har anpassat sig överraskande bra till ett liv i storstaden.
+Rävar har anpassat sig häpnadsväckande bra till livet i storstan.
+Rävar har anpassat sig häpnadsväckande bra efter livet i storstan.
+Rävar har anpassat sig häpnadsväckande bra till ett liv i storstan.
+Rävar har anpassat sig häpnadsväckande bra efter livet i storstaden.
+Rävar har anpassat sig häpnadsväckande bra till storstadslivet.
+Rävar har anpassat sig häpnadsväckande bra till ett liv i storstaden.
+Rävar har anpassat sig förvånansvärt väl till livet i storstan.
+Rävar har anpassat sig förvånansvärt väl till ett liv i storstan.
+Rävar har anpassat sig förvånansvärt bra efter livet i storstan.
+Rävar har anpassat sig förvånande bra efter livet i storstan.
+Rävar har anpassat sig förvånande bra till livet i storstan.
+Rävar har anpassat sig förvånande bra till ett liv i storstan.
+Rävar har anpassat sig förvånansvärt bra till ett liv i storstan.
+Rävar har anpassat sig förvånansvärt väl till storstadslivet.
+Rävar har anpassat sig förvånansvärt väl till ett liv i storstaden.
+Rävar har anpassat sig förvånande bra efter livet i storstaden.
+Rävar har anpassat sig förvånande bra till storstadslivet.
+Rävar har anpassat sig förvånande bra till ett liv i storstaden.
+# sv prep | Den som inte kommer förrän efter pausen går miste om fiolsolot.
+Den som kommer först efter pausen missar fiolsolot.
+Den som kommer först efter pausen går miste om violinsolot.
+Den som kommer först efter pausen missar violinsolot.
+Om man inte kommer förrän efter pausen går man miste om violinsolot.
+# sv prep | Fårbönderna på ön är beroende av bidrag från Bryssel.
+Fåruppfödarna på ön är beroende av stöd från Bryssel.
+Fåruppfödarna på ön är beroende av bidragen från Bryssel.
+Fåruppfödarna på ön behöver bidrag från Bryssel.
+Fåruppfödarna på ön är hänvisade till bidrag från Bryssel.
+Fårfarmarna på ön är beroende av stöd från Bryssel.
+Fårfarmarna på ön är beroende av bidragen från Bryssel.
+Fårfarmarna på ön behöver bidrag från Bryssel.
+Fårfarmarna på ön är hänvisade till bidrag från Bryssel.
+# sv prep | Kardiologen avråder sina patienter från att jogga i värmen.
+Hjärtläkaren avråder sina patienter från att springa i värmen.
+Hjärtläkaren avråder sina patienter från att springa i hettan.
+Hjärtläkaren avråder sina patienter från att jogga i hettan.
+Hjärtläkaren avråder sina patienter från att jogga när det är varmt.
+Hjärtläkaren avråder sina patienter från att jogga när det är hett.
+Hjärtläkaren avråder sina patienter från att jogga vid stark värme.
+Hjärtspecialisten avråder sina patienter från att springa i värmen.
+Hjärtspecialisten avråder sina patienter från att springa i hettan.
+Hjärtspecialisten avråder sina patienter från att jogga i hettan.
+Hjärtspecialisten avråder sina patienter från att jogga när det är varmt.
+Hjärtspecialisten avråder sina patienter från att jogga när det är hett.
+Hjärtspecialisten avråder sina patienter från att jogga vid stark värme.
+Kardiologen avråder sina patienter från att springa i hettan.
+# sv prep | Bergsbestigarna var medvetna om hur stor lavinrisken var.
+Klättrarna var medvetna om hur stor lavinfaran var.
+Klättrarna var medvetna om hur stor risken för laviner var.
+Klättrarna var medvetna om hur stor risk det var för laviner.
+Klättrarna var medvetna om hur stor risken för en lavin var.
+Bergsklättrarna var medvetna om hur stor lavinfaran var.
+Bergsklättrarna var medvetna om hur stor risken för laviner var.
+Bergsklättrarna var medvetna om hur stor risk det var för laviner.
+Bergsklättrarna var medvetna om hur stor risken för en lavin var.
+Bergsbestigarna visste hur stor lavinfaran var.
+Bergsbestigarna visste hur stor risken för laviner var.
+Bergsbestigarna visste hur stor risk det var för laviner.
+Bergsbestigarna visste hur stor risken för en lavin var.
+# sv prep | Sedan han gick i pension ägnar han sig åt biodling.
+Sedan pensioneringen ägnar han sig åt biskötsel.
+Sedan han blev pensionär ägnar han sig åt biskötsel.
+Sedan han gick i pension har han ägnat sig åt biskötsel.
+# sv prep | Kritiken mot den planerade vindkraftsparken blir allt starkare.
+Kritiken av den planerade vindkraftsparken växer.
+Kritiken av den planerade vindkraftsparken ökar.
+Kritiken av den planerade vindkraftsparken blir allt högljuddare.
+Kritiken av den planerade vindparken blir allt högljuddare.
+Kritiken av den planerade vindkraftparken blir allt högljuddare.
+Kritiken av den planerade vindkraftsparken blir allt hårdare.
+Kritiken av den planerade vindparken blir allt hårdare.
+Kritiken av den planerade vindkraftparken blir allt hårdare.
+Kritiken av den planerade vindparken blir allt starkare.
+Kritiken av den planerade vindkraftparken blir allt starkare.
+Kritiken mot den planerade vindparken blir allt högljuddare.
+Kritiken mot vindkraftsparken som planeras blir allt högljuddare.
+Kritiken mot den planerade vindkraftparken blir allt högljuddare.
+Kritiken mot den planerade vindparken blir allt hårdare.
+Kritiken mot vindkraftsparken som planeras blir allt hårdare.
+Kritiken mot den planerade vindkraftparken blir allt hårdare.
+# sv prep | Skörden behöver ingen oroa sig för i år.
+I år behöver ingen vara orolig för skörden.
+Skörden behöver ingen vara orolig för det här året.
+# sv prep | Arkitekten vill ersätta det rostiga plåttaket med tegelpannor.
+Arkitekten skulle vilja ersätta det rostiga plåttaket med takpannor.
+Arkitekten skulle vilja ersätta det rostiga plåttaket med taktegel.
+Arkitekten skulle vilja ersätta det rostiga plåttaket med tegel.
+# sv prep | Hennes dikter har hittills bara översatts till isländska.
+Deras dikter är hittills bara översatta till isländska.
+Hennes dikter har än så länge bara blivit översatta till isländska.
+Deras dikter har än så länge bara blivit översatta till isländska.
+Deras dikter har än så länge bara översatts till isländska.
+Deras dikter har hittills endast översatts till isländska.
+Hittills har hennes dikter bara blivit översatta till isländska.
+Deras dikter har hittills bara blivit översatta till isländska.
+# sv prep | Trots masken kände alla igen honom på rösten.
+Trots att han hade mask kände alla igen hans röst.
+Trots att han bar mask kände alla igen hans röst.
+Trots att han hade mask på sig kände alla igen hans röst.
+# sv prep | Vår papegoja är inte särskilt förtjust i den nya veterinären.
+Vår papegoja är inte direkt förtjust i den nye veterinären.
+Vår papegoja är inte så förtjust i den nye veterinären.
+Vår papegoja är inte speciellt förtjust i den nye veterinären.
+Vår papegoja är inte precis förtjust i den nye veterinären.
+Vår papegoja gillar inte direkt den nye veterinären.
+Vår papegoja är inte direkt förtjust i nya veterinären.
+Vår papegoja är inte så förtjust i nya veterinären.
+Vår papegoja är inte speciellt förtjust i nya veterinären.
+Vår papegoja är inte precis förtjust i nya veterinären.
+# sv prep | Efter nedflyttningen står klubben inför konkurs.
+Efter degraderingen står föreningen inför konkurs.
+Efter degraderingen står klubben på konkursens brant.
+# sv prep | Trots röda siffror håller förlaget fast vid den tryckta utgåvan.
+Trots förluster håller förlaget fast vid pappersutgåvan.
+Trots förluster håller förlaget fast vid den tryckta upplagan.
+Trots röda siffror står förlaget fast vid pappersutgåvan.
+Trots röda siffror står förlaget fast vid den tryckta upplagan.
+Trots de röda siffrorna håller förlaget fast vid pappersutgåvan.
+Trots de röda siffrorna håller förlaget fast vid den tryckta upplagan.
+# sv prep | I augusti är det svårt att få tag på en rörmokare.
+I augusti är det svårt att få tag i en rörläggare.
+I augusti är det svårt att hitta en rörläggare.
+I augusti är det svårt att få en rörläggare.
+# sv prep | Spelet går ut på att bli av med alla kort.
+Spelet går ut på att göra sig av med alla sina kort.
+Spelet handlar om att göra sig av med alla sina kort.
+I spelet gäller det att göra sig av med alla sina kort.
+I spelet handlar det om att göra sig av med alla sina kort.
+Det gäller att göra sig av med alla sina kort i spelet.
+Spelet går ut på att göra sig av med alla korten.
+Spelet handlar om att göra sig av med alla korten.
+I spelet gäller det att göra sig av med alla korten.
+I spelet handlar det om att göra sig av med alla korten.
+Spelet handlar om att göra sig av med alla kort.
+I spelet gäller det att göra sig av med alla kort.
+I spelet handlar det om att göra sig av med alla kort.
+Det gäller att göra sig av med alla kort i spelet.
+Spelet handlar om att bli av med alla sina kort.
+I spelet gäller det att bli av med alla sina kort.
+I spelet handlar det om att bli av med alla sina kort.
+Det gäller att bli av med alla sina kort i spelet.
+Spelet handlar om att bli av med alla korten.
+I spelet gäller det att bli av med alla korten.
+I spelet handlar det om att bli av med alla korten.
+# sv prep | Inbrottstjuvarna var ute efter myntsamlingen, inte smyckena.
+Tjuvarna var på jakt efter myntsamlingen, inte smyckena.
+Tjuvarna var på jakt efter myntsamlingen, inte efter smyckena.
+Tjuvarna var på jakt efter myntsamlingen och inte efter smyckena.
+Tjuvarna var på jakt efter myntsamlingen och inte smyckena.
+Tjuvarna var ute efter myntsamlingen, inte efter smyckena.
+Tjuvarna var ute efter myntsamlingen och inte efter smyckena.
+Tjuvarna var ute efter myntsamlingen och inte smyckena.
+Inbrottstjuvarna hade siktat in sig på myntsamlingen och inte smyckena.
+Inbrottstjuvarna var på jakt efter myntsamlingen, inte efter smyckena.
+Inbrottstjuvarna var på jakt efter myntsamlingen och inte efter smyckena.
+Inbrottstjuvarna var på jakt efter myntsamlingen och inte smyckena.
+Inbrottstjuvarna var ute efter myntsamlingen och inte efter smyckena.
 # sv species | Min nya granne kommer från Finland.
 Min nye granne är från Finland.
 # sv species | Huset är fint men för dyrt.
@@ -3554,6 +3882,292 @@ Min mamma går i pension till våren och drömmer om att resa runt i världen.
 # sv falska | Gardinerna i sovrummet är sydda av tjockt tyg som stänger ute ljuset.
 Gardinerna i sovrummet är gjorda av tjockt tyg som håller ute ljuset.
 Gardinerna i sovrummet är av tjockt tyg som håller ute ljuset.
+# es prep | ¡Felicidades por el piso nuevo!
+¡Enhorabuena por el nuevo piso!
+¡Enhorabuena por el apartamento nuevo!
+¡Enhorabuena por el nuevo apartamento!
+¡Enhorabuena por el departamento nuevo!
+¡Enhorabuena por tu nuevo piso!
+¡Enhorabuena por tu piso nuevo!
+¡Enhorabuena por la casa nueva!
+¡Enhorabuena por la nueva casa!
+¡Felicitaciones por el nuevo piso!
+¡Felicitaciones por el apartamento nuevo!
+¡Felicitaciones por el nuevo apartamento!
+¡Felicitaciones por el departamento nuevo!
+¡Felicitaciones por tu nuevo piso!
+¡Felicitaciones por tu piso nuevo!
+¡Felicitaciones por la casa nueva!
+¡Felicitaciones por la nueva casa!
+# es prep | Por la noche jugamos a las cartas.
+Por las noches jugamos cartas.
+Jugamos cartas por la noche.
+Jugamos cartas por las noches.
+# es prep | ¿Me ayudas a llevar el sofá?
+¿Puedes ayudarme a mover el sofá?
+¿Me puedes ayudar a mover el sofá?
+¿Puedes ayudarme a cargar el sofá?
+¿Me puedes ayudar a cargar el sofá?
+# es prep | ¿Te has dado cuenta de que miente?
+¿Te diste cuenta de que está mintiendo?
+¿Has notado que está mintiendo?
+¿Te has fijado en que está mintiendo?
+# es prep | Estoy seguro de que vamos a ganar.
+Estoy segura de que ganaremos.
+Estoy segura de que ganamos.
+Seguro que ganaremos.
+Seguro que ganamos.
+# es prep | Me alegro de que estés mejor.
+Me alegra que te encuentres mejor.
+Me alegra que te sientas mejor.
+Me alegra que te vaya mejor.
+Me alegra que ya estés mejor.
+# es prep | Lo acusaron de robar el dinero.
+Le acusaron por robar el dinero.
+Le acusaron de haber robado el dinero.
+Lo han acusado de haber robado el dinero.
+# es prep | ¿Puedo cambiar este pantalón por uno más grande?
+¿Podría cambiar este pantalón por otro más grande?
+¿Podría cambiar este pantalón por una talla más grande?
+¿Me puede cambiar este pantalón por otro más grande?
+¿Me puede cambiar este pantalón por una talla más grande?
+# es prep | Los vecinos están hartos del ruido.
+Los vecinos ya están cansados del ruido.
+Los vecinos ya están hartos de tanto ruido.
+Los vecinos ya están hasta las narices del ruido.
+# es prep | ¿Estás dispuesto a trabajar el sábado?
+¿Estás dispuesta a trabajar este sábado?
+¿Estarías dispuesto a trabajar este sábado?
+¿Estarías dispuesta a trabajar este sábado?
+# es prep | Deberías disculparte con tu abuela.
+Tendrías que disculparte ante tu abuela.
+# es prep | Quedamos en llamarnos el domingo.
+Hemos quedado en que nos llamaríamos el domingo.
+# es prep | El carpintero sustituyó las tablas podridas por madera de roble.
+El carpintero reemplazó las tablas podridas con madera de roble.
+El carpintero ha sustituido las tablas podridas con madera de roble.
+# es prep | Nadie consiguió convencer a los viticultores de que renunciaran a los pesticidas.
+Nadie logró convencer a los viticultores para que renunciaran a los pesticidas.
+Nadie logró convencer a los viticultores para que prescindieran de los pesticidas.
+Nadie logró convencer a los viticultores para que dejaran de usar pesticidas.
+Nadie logró convencer a los viticultores para que dejaran de utilizar pesticidas.
+Nadie logró convencer a los viticultores para que renunciaran al uso de pesticidas.
+Nadie logró convencer a los viticultores de renunciar a los pesticidas.
+Nadie logró convencer a los viticultores de que prescindieran de los pesticidas.
+Nadie logró convencer a los viticultores de que dejaran de usar pesticidas.
+Nadie logró convencer a los viticultores de que dejaran de utilizar pesticidas.
+Nadie logró convencer a los viticultores de que renunciaran al uso de pesticidas.
+Nadie pudo convencer a los viticultores para que renunciaran a los pesticidas.
+Nadie pudo convencer a los viticultores para que prescindieran de los pesticidas.
+Nadie pudo convencer a los viticultores para que dejaran de usar pesticidas.
+Nadie pudo convencer a los viticultores para que dejaran de utilizar pesticidas.
+Nadie pudo convencer a los viticultores para que renunciaran al uso de pesticidas.
+Nadie pudo convencer a los viticultores de renunciar a los pesticidas.
+Nadie pudo convencer a los viticultores de que prescindieran de los pesticidas.
+Nadie pudo convencer a los viticultores de que dejaran de usar pesticidas.
+Nadie pudo convencer a los viticultores de que dejaran de utilizar pesticidas.
+Nadie pudo convencer a los viticultores de que renunciaran al uso de pesticidas.
+Nadie consiguió convencer a los viticultores para que prescindieran de los pesticidas.
+Nadie consiguió convencer a los viticultores para que dejaran de usar pesticidas.
+Nadie consiguió convencer a los viticultores para que dejaran de utilizar pesticidas.
+Nadie consiguió convencer a los viticultores para que renunciaran al uso de pesticidas.
+Nadie consiguió convencer a los viticultores de que renunciasen a los pesticidas.
+Nadie logró convencer a los viticultores de que renunciasen a los pesticidas.
+Nadie pudo convencer a los viticultores de que renunciasen a los pesticidas.
+Nadie consiguió convencer a los viticultores para que renunciasen a los pesticidas.
+Nadie consiguió convencer a los viticultores de que prescindiesen de los pesticidas.
+Nadie consiguió convencer a los viticultores de que dejasen de usar pesticidas.
+Nadie consiguió convencer a los viticultores de que dejasen de utilizar pesticidas.
+Nadie consiguió convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie logró convencer a los viticultores para que renunciasen a los pesticidas.
+Nadie logró convencer a los viticultores para que prescindiesen de los pesticidas.
+Nadie logró convencer a los viticultores para que dejasen de usar pesticidas.
+Nadie logró convencer a los viticultores para que dejasen de utilizar pesticidas.
+Nadie logró convencer a los viticultores para que renunciasen al uso de pesticidas.
+Nadie logró convencer a los viticultores de que prescindiesen de los pesticidas.
+Nadie logró convencer a los viticultores de que dejasen de usar pesticidas.
+Nadie logró convencer a los viticultores de que dejasen de utilizar pesticidas.
+Nadie logró convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie pudo convencer a los viticultores para que renunciasen a los pesticidas.
+Nadie pudo convencer a los viticultores para que prescindiesen de los pesticidas.
+Nadie pudo convencer a los viticultores para que dejasen de usar pesticidas.
+Nadie pudo convencer a los viticultores para que dejasen de utilizar pesticidas.
+Nadie pudo convencer a los viticultores para que renunciasen al uso de pesticidas.
+Nadie pudo convencer a los viticultores de que prescindiesen de los pesticidas.
+Nadie pudo convencer a los viticultores de que dejasen de usar pesticidas.
+Nadie pudo convencer a los viticultores de que dejasen de utilizar pesticidas.
+Nadie pudo convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie consiguió convencer a los viticultores para que prescindiesen de los pesticidas.
+Nadie consiguió convencer a los viticultores para que dejasen de usar pesticidas.
+Nadie consiguió convencer a los viticultores para que dejasen de utilizar pesticidas.
+Nadie consiguió convencer a los viticultores para que renunciasen al uso de pesticidas.
+# es prep | La serie se basa en un caso real de secuestro.
+La serie está basada en un secuestro real.
+La serie está basada en un caso verdadero de secuestro.
+La serie está basada en un caso de secuestro real.
+# es prep | Cuando falla el suministro de agua, el pueblo recurre a un pozo antiguo.
+Cuando hay un corte de agua, el pueblo recurre a un viejo pozo.
+Si falla el suministro de agua, el pueblo recurre a un viejo pozo.
+Cuando se corta el agua, el pueblo recurre a un viejo pozo.
+Cuando hay un corte de agua, el pueblo recurre a un pozo viejo.
+Si falla el suministro de agua, el pueblo recurre a un pozo viejo.
+Cuando se corta el agua, el pueblo recurre a un pozo viejo.
+Cuando hay un corte de agua, el pueblo recurre a un antiguo pozo.
+Si falla el suministro de agua, el pueblo recurre a un antiguo pozo.
+Cuando se corta el agua, el pueblo recurre a un antiguo pozo.
+El pueblo recurre a un pozo antiguo cuando falla el suministro de agua.
+El pueblo recurre a un viejo pozo cuando falla el suministro de agua.
+El pueblo recurre a un pozo viejo cuando falla el suministro de agua.
+El pueblo recurre a un antiguo pozo cuando falla el suministro de agua.
+El pueblo recurre a un pozo antiguo cuando hay un corte de agua.
+El pueblo recurre a un pozo antiguo si falla el suministro de agua.
+El pueblo recurre a un pozo antiguo cuando se corta el agua.
+El pueblo recurre a un viejo pozo cuando hay un corte de agua.
+El pueblo recurre a un viejo pozo si falla el suministro de agua.
+El pueblo recurre a un viejo pozo cuando se corta el agua.
+El pueblo recurre a un pozo viejo cuando hay un corte de agua.
+El pueblo recurre a un pozo viejo si falla el suministro de agua.
+El pueblo recurre a un pozo viejo cuando se corta el agua.
+El pueblo recurre a un antiguo pozo cuando hay un corte de agua.
+El pueblo recurre a un antiguo pozo si falla el suministro de agua.
+El pueblo recurre a un antiguo pozo cuando se corta el agua.
+# es prep | Durante la excavación, los arqueólogos se toparon con un mosaico intacto.
+En la excavación, los arqueólogos dieron con un mosaico intacto.
+En la excavación, los arqueólogos tropezaron con un mosaico intacto.
+En la excavación, los arqueólogos encontraron un mosaico intacto.
+En la excavación, los arqueólogos hallaron un mosaico intacto.
+En la excavación, los arqueólogos descubrieron un mosaico intacto.
+Durante las excavaciones, los arqueólogos dieron con un mosaico intacto.
+Durante las excavaciones, los arqueólogos tropezaron con un mosaico intacto.
+Durante las excavaciones, los arqueólogos encontraron un mosaico intacto.
+Durante las excavaciones, los arqueólogos hallaron un mosaico intacto.
+Durante las excavaciones, los arqueólogos descubrieron un mosaico intacto.
+Los arqueólogos se toparon con un mosaico intacto durante la excavación.
+Los arqueólogos se toparon con un mosaico intacto en la excavación.
+Los arqueólogos dieron con un mosaico intacto durante la excavación.
+Los arqueólogos tropezaron con un mosaico intacto durante la excavación.
+Los arqueólogos encontraron un mosaico intacto durante la excavación.
+Los arqueólogos hallaron un mosaico intacto durante la excavación.
+Los arqueólogos descubrieron un mosaico intacto durante la excavación.
+Los arqueólogos se toparon con un mosaico intacto durante las excavaciones.
+Los arqueólogos dieron con un mosaico intacto en la excavación.
+Los arqueólogos tropezaron con un mosaico intacto en la excavación.
+Los arqueólogos encontraron un mosaico intacto en la excavación.
+Los arqueólogos hallaron un mosaico intacto en la excavación.
+Los arqueólogos descubrieron un mosaico intacto en la excavación.
+Los arqueólogos dieron con un mosaico intacto durante las excavaciones.
+Los arqueólogos tropezaron con un mosaico intacto durante las excavaciones.
+Los arqueólogos encontraron un mosaico intacto durante las excavaciones.
+Los arqueólogos hallaron un mosaico intacto durante las excavaciones.
+Los arqueólogos descubrieron un mosaico intacto durante las excavaciones.
+# es prep | El padrino brindó por los novios y se olvidó del discurso.
+El padrino brindó por los recién casados y se olvidó de su discurso.
+El testigo brindó por los recién casados y se olvidó de su discurso.
+El testigo brindó por los novios y se olvidó de su discurso.
+El testigo brindó por la pareja y se olvidó de su discurso.
+El padrino brindó por la pareja y se olvidó de su discurso.
+El padrino brindó por los recién casados y olvidó el discurso.
+El testigo brindó por los recién casados y olvidó el discurso.
+El testigo brindó por los novios y olvidó el discurso.
+El testigo brindó por la pareja y olvidó el discurso.
+El padrino brindó por la pareja y olvidó el discurso.
+El padrino brindó por los recién casados y olvidó su discurso.
+El testigo brindó por los recién casados y olvidó su discurso.
+El testigo brindó por los novios y olvidó su discurso.
+El testigo brindó por la pareja y olvidó su discurso.
+El padrino brindó por la pareja y olvidó su discurso.
+El padrino brindó por los recién casados y se le olvidó el discurso.
+El testigo brindó por los recién casados y se le olvidó el discurso.
+El testigo brindó por los novios y se le olvidó el discurso.
+El testigo brindó por la pareja y se le olvidó el discurso.
+El padrino brindó por la pareja y se le olvidó el discurso.
+El testigo brindó por los recién casados y se olvidó del discurso.
+El testigo brindó por la pareja y se olvidó del discurso.
+# es prep | Los estibadores amenazan con paralizar el puerto.
+Los trabajadores portuarios amenazan con bloquear el puerto.
+Los trabajadores del puerto amenazan con bloquear el puerto.
+# es prep | El nuevo carril bici ha contribuido a que haya menos accidentes.
+El nuevo carril bici contribuyó a reducir los accidentes.
+El nuevo carril bici contribuyó a reducir el número de accidentes.
+El nuevo carril bici contribuyó a que se produzcan menos accidentes.
+El nuevo carril bici ha ayudado a reducir los accidentes.
+La nueva ciclovía ha ayudado a reducir los accidentes.
+El carril bici nuevo ha ayudado a reducir los accidentes.
+La nueva ciclovía ha contribuido a reducir los accidentes.
+El carril bici nuevo ha contribuido a reducir los accidentes.
+El nuevo carril bici ha ayudado a reducir el número de accidentes.
+La nueva ciclovía ha ayudado a reducir el número de accidentes.
+El carril bici nuevo ha ayudado a reducir el número de accidentes.
+La nueva ciclovía ha contribuido a reducir el número de accidentes.
+El carril bici nuevo ha contribuido a reducir el número de accidentes.
+El nuevo carril bici ha ayudado a que se produzcan menos accidentes.
+La nueva ciclovía ha ayudado a que se produzcan menos accidentes.
+El carril bici nuevo ha ayudado a que se produzcan menos accidentes.
+La nueva ciclovía ha contribuido a que se produzcan menos accidentes.
+El carril bici nuevo ha contribuido a que se produzcan menos accidentes.
+La nueva ciclovía ha ayudado a que haya menos accidentes.
+El carril bici nuevo ha ayudado a que haya menos accidentes.
+# es prep | El público no está acostumbrado a que el director cante.
+El público no está habituado a que cante el director.
+El público no está habituado a que el director de orquesta cante.
+# es prep | El capitán insistió en que todos se pusieran un chaleco salvavidas.
+El capitán insistió en que todos se pusiesen un chaleco salvavidas.
+El capitán insistió en que todos se pusiesen el chaleco salvavidas.
+El capitán insistió en que todo el mundo se pusiese un chaleco salvavidas.
+El capitán insistió en que se pusiesen todos un chaleco salvavidas.
+El capitán insistió en que todos se pusiesen chaleco salvavidas.
+# es prep | El ministro se avergonzó de sus errores ortográficos.
+El ministro se avergonzó por sus faltas de ortografía.
+El ministro se avergonzó por sus errores de ortografía.
+El ministro se avergonzaba de sus faltas de ortografía.
+El ministro se avergonzaba de sus errores de ortografía.
+Al ministro le daban vergüenza sus faltas de ortografía.
+Al ministro le daban vergüenza sus errores de ortografía.
+# es prep | Mis padres quieren deshacerse por fin de los trastos del desván.
+Mis padres quieren deshacerse de una vez de los trastos que hay en el desván.
+Mis padres quieren librarse por fin de los trastos que hay en el desván.
+Por fin mis padres quieren deshacerse de los trastos que hay en el desván.
+Mis padres quieren quitarse de encima por fin los trastos que hay en el desván.
+Mis padres por fin quieren deshacerse de los trastos que hay en el desván.
+Mis padres quieren deshacerse de los trastos del desván por fin.
+# es prep | El humorista se burló del alcalde en el escenario.
+El cómico se burló del alcalde sobre el escenario.
+El cómico se rio del alcalde sobre el escenario.
+El cómico se rió del alcalde sobre el escenario.
+El cómico se mofó del alcalde sobre el escenario.
+El cómico se rio del alcalde en el escenario.
+El cómico se rió del alcalde en el escenario.
+El cómico se mofó del alcalde en el escenario.
+El humorista se rio del alcalde sobre el escenario.
+El humorista se rió del alcalde sobre el escenario.
+El humorista se mofó del alcalde sobre el escenario.
+# es prep | El burro se resistía a cruzar el puente.
+El asno se resistió a cruzar el puente.
+El asno se negaba a cruzar el puente.
+El asno se negó a cruzar el puente.
+# es prep | Los niños se asomaron a la ventana para ver el desfile.
+Los niños se asomaron por la ventana para ver la cabalgata.
+Los niños se asomaban a la ventana para ver la cabalgata.
+Los niños miraron por la ventana para ver la cabalgata.
+Los niños miraban por la ventana para ver la cabalgata.
+# es prep | Los escaladores son conscientes de que la cuerda puede romperse.
+Los escaladores están conscientes de que la cuerda se puede romper.
+Los escaladores saben que la cuerda se puede romper.
+# es prep | La oposición culpa al gobierno del apagón.
+La oposición responsabiliza al gobierno por el apagón.
+# es prep | La niebla obligó al piloto a aterrizar en Vigo.
+La niebla forzó al piloto a tomar tierra en Vigo.
+La niebla ha obligado al piloto a tomar tierra en Vigo.
+# es prep | La comadrona en la que confiábamos se ha jubilado.
+La comadrona en quien confiábamos se jubiló.
+La matrona en quien confiábamos se jubiló.
+La partera en quien confiábamos se jubiló.
+La matrona en quien confiábamos se ha jubilado.
+La partera en quien confiábamos se ha jubilado.
+La matrona en la que confiábamos se jubiló.
+La partera en la que confiábamos se jubiló.
+# es prep | El monasterio está rodeado de almendros.
+El convento está rodeado por almendros.
 # es serestar | Es evidente que el proyecto no está bien planificado.
 Es obvio que el proyecto no está bien planeado.
 Es obvio que el proyecto no ha sido bien planeado.

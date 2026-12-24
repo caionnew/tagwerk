@@ -1,0 +1,821 @@
+{
+ "sv": {
+  "gilt": {
+   "Vem väntar du på?": [
+    "Vem är det du väntar på"
+   ],
+   "Jag letar efter mina glasögon.": [
+    "Jag söker efter mina glasögon",
+    "Jag letar efter glasögonen"
+   ],
+   "Han är rädd för mörkret.": [
+    "Han är mörkrädd",
+    "Han är rädd för mörker"
+   ],
+   "Är du intresserad av konst?": [
+    "Intresserar du dig för konst",
+    "Är du konstintresserad"
+   ],
+   "Vi är stolta över dig.": [
+    "Vi är så stolta över dig"
+   ],
+   "Vad skrattar ni åt?": [
+    "Vad är det ni skrattar åt",
+    "Vad skrattar ni åt för nåt"
+   ],
+   "Det beror på priset.": [
+    "Det beror på vad det kostar"
+   ],
+   "På nätterna drömmer han om havet.": [
+    "Han drömmer om havet på nätterna",
+    "På natten drömmer han om havet",
+    "Om natten drömmer han om havet"
+   ],
+   "Jag behöver hjälp med läxorna.": [
+    "Jag behöver hjälp med läxan",
+    "Jag behöver hjälp med mina läxor"
+   ],
+   "Tror du på spöken?": [
+    "Tror du att det finns spöken"
+   ],
+   "Jag ser fram emot helgen.": [
+    "Jag ser fram mot helgen",
+    "Jag längtar till helgen"
+   ],
+   "Hon är allergisk mot nötter.": [
+    "Hon har nötallergi",
+    "Hon är nötallergiker"
+   ],
+   "Kan du påminna mig om att köpa mjölk?": [
+    "Kan du påminna mig om att jag ska köpa mjölk",
+    "Kan du påminna mig om att köpa mjölk",
+    "Kan du påminna mig att köpa mjölk"
+   ],
+   "Han är trött på att pendla varje dag.": [
+    "Han har fått nog av att pendla varje dag",
+    "Han är less på att pendla varje dag"
+   ],
+   "Längtar du ibland efter din gamla lägenhet?": [
+    "Saknar du din gamla lägenhet ibland",
+    "Längtar du ibland tillbaka till din gamla lägenhet"
+   ],
+   "Har du vant dig vid det nya jobbet än?": [
+    "Har du redan vant dig vid nya jobbet",
+    "Har du hunnit vänja dig vid det nya jobbet",
+    "Har du vant dig vid det nya jobbet"
+   ],
+   "Får jag be dig om en tjänst?": [
+    "Kan jag be dig om en tjänst",
+    "Skulle jag kunna be dig om en tjänst"
+   ],
+   "Jag bryr mig inte om vad folk säger.": [
+    "Jag struntar i vad folk säger",
+    "Det spelar ingen roll för mig vad folk säger"
+   ],
+   "Hon var besviken på filmen.": [
+    "Hon blev besviken på filmen",
+    "Hon tyckte att filmen var en besvikelse",
+    "Filmen gjorde henne besviken"
+   ],
+   "Hon skilde sig från sin man förra året.": [
+    "Hon skilde sig från sin man i fjol",
+    "Förra året skilde hon sig från sin man",
+    "Hon skilde sig från sin make förra året"
+   ],
+   "Gruppen består framför allt av studenter.": [
+    "Gruppen består mest av studenter",
+    "Gruppen består främst av studenter",
+    "Gruppen består i huvudsak av studenter"
+   ],
+   "Den nya chefen är vänlig mot alla.": [
+    "Nya chefen är trevlig mot alla",
+    "Den nye chefen är snäll mot alla"
+   ],
+   "Han är bra på att förklara.": [
+    "Han är duktig på att förklara",
+    "Han förklarar bra",
+    "Han kan förklara bra"
+   ],
+   "Får jag bjuda er på en kaffe?": [
+    "Får jag bjuda er på en kopp kaffe",
+    "Kan jag bjuda er på kaffe",
+    "Får jag bjuda på en kopp kaffe"
+   ],
+   "Det pratar vi aldrig om.": [
+    "Vi pratar aldrig om det",
+    "Det talar vi aldrig om",
+    "Vi talar aldrig om det"
+   ],
+   "Jag tog fel på datumet.": [
+    "Jag har tagit fel på datumet",
+    "Jag tog fel på datum",
+    "Jag blandade ihop datumen"
+   ],
+   "Rederiet räknar med att färjan går igen efter påsk.": [
+    "Rederiet räknar med att färjan ska gå igen efter påsk",
+    "Rederiet räknar med att färjan är i drift igen efter påsk",
+    "Rederiet räknar med att färjan kommer att gå igen efter påsk"
+   ],
+   "Ett benbrott hindrade henne inte från att slutföra doktorsavhandlingen.": [
+    "Ett brutet ben hindrade henne inte från att bli klar med sin doktorsavhandling",
+    "Ett brutet ben hindrade henne inte från att avsluta sin avhandling",
+    "Ett benbrott hindrade henne inte från att avsluta sin doktorsavhandling"
+   ],
+   "Miljöaktivister anklagar fabriken för att släppa ut giftigt avloppsvatten i sjön.": [
+    "Miljöaktivister anklagar fabriken för att leda ut giftigt avloppsvatten i sjön",
+    "Miljöaktivister anklagar fabriken för att dumpa giftigt avloppsvatten i sjön"
+   ],
+   "Försvararen lyckades inte övertyga domarna om sin klients oskuld.": [
+    "Försvararen kunde inte övertyga domarna om klientens oskuld",
+    "Försvarsadvokaten lyckades inte övertyga domarna om att hans klient var oskyldig"
+   ],
+   "Allt tyder på att branden i skidstugan var anlagd.": [
+    "Allt tyder på att branden i skidstugan anlades",
+    "Allt pekar på att branden i skidstugan var anlagd"
+   ],
+   "Många nattsköterskor lider av sömnstörningar även när de är lediga.": [
+    "Många nattsköterskor lider av sömnproblem också när de är lediga",
+    "Många nattsköterskor har sömnproblem även när de är lediga",
+    "Många nattsköterskor lider av sömnproblem även på sina lediga dagar"
+   ],
+   "Rävar har anpassat sig förvånansvärt bra till livet i storstaden.": [
+    "Rävar har anpassat sig förvånande bra till livet i storstaden",
+    "Rävarna har anpassat sig förvånansvärt väl till storstadslivet",
+    "Rävar har anpassat sig förvånansvärt bra till ett liv i storstaden"
+   ],
+   "Den som inte kommer förrän efter pausen går miste om fiolsolot.": [
+    "Den som kommer först efter pausen missar fiolsolot",
+    "Den som inte kommer förrän efter pausen missar violinsolot",
+    "Kommer man först efter pausen missar man fiolsolot"
+   ],
+   "Fårbönderna på ön är beroende av bidrag från Bryssel.": [
+    "Fåruppfödarna på ön är beroende av bidrag från Bryssel",
+    "Fårbönderna på ön är beroende av stöd från Bryssel"
+   ],
+   "Kardiologen avråder sina patienter från att jogga i värmen.": [
+    "Kardiologen avråder sina patienter från att jogga när det är varmt",
+    "Hjärtläkaren avråder sina patienter från att springa i värmen"
+   ],
+   "Bergsbestigarna var medvetna om hur stor lavinrisken var.": [
+    "Klättrarna var medvetna om hur stor lavinfaran var",
+    "Bergsbestigarna var medvetna om hur stor risken för en lavin var",
+    "Bergsbestigarna visste hur stor lavinrisken var"
+   ],
+   "Sedan han gick i pension ägnar han sig åt biodling.": [
+    "Sedan han blev pensionär ägnar han sig åt biodling",
+    "Sen han gick i pension ägnar han sig åt biodling",
+    "Sedan han gick i pension har han ägnat sig åt biodling"
+   ],
+   "Konditorn delar ogärna med sig av sina hemliga recept.": [
+    "Konditorn delar inte gärna med sig av sina hemliga recept",
+    "Konditorn lämnar ogärna ut sina hemliga recept",
+    "Konditorn delar bara motvilligt med sig av sina hemliga recept"
+   ],
+   "Kritiken mot den planerade vindkraftsparken blir allt starkare.": [
+    "Kritiken mot den planerade vindkraftsparken blir allt högljuddare",
+    "Kritiken mot den planerade vindkraftsparken blir allt starkare"
+   ],
+   "Skörden behöver ingen oroa sig för i år.": [
+    "Ingen behöver oroa sig för skörden i år",
+    "I år behöver ingen vara orolig för skörden",
+    "Ingen behöver oroa sig för skörden det här året"
+   ],
+   "Arkitekten vill ersätta det rostiga plåttaket med tegelpannor.": [
+    "Arkitekten vill byta ut det rostiga plåttaket mot tegelpannor",
+    "Arkitekten vill ersätta det rostiga plåttaket med takpannor",
+    "Arkitekten vill byta det rostiga plåttaket mot tegelpannor"
+   ],
+   "Hennes dikter har hittills bara översatts till isländska.": [
+    "Hennes dikter har än så länge bara översatts till isländska",
+    "Hennes dikter är hittills bara översatta till isländska",
+    "Hittills har hennes dikter bara översatts till isländska"
+   ],
+   "Trots masken kände alla igen honom på rösten.": [
+    "Alla kände igen honom på rösten trots masken",
+    "Trots att han hade mask på sig kände alla igen honom på rösten",
+    "Trots masken kände alla igen hans röst"
+   ],
+   "Vår papegoja är inte särskilt förtjust i den nya veterinären.": [
+    "Vår papegoja är inte direkt förtjust i den nya veterinären",
+    "Vår papegoja är inte så förtjust i den nye veterinären",
+    "Vår papegoja gillar inte direkt den nya veterinären"
+   ],
+   "Efter nedflyttningen står klubben inför konkurs.": [
+    "Efter degraderingen står klubben inför konkurs",
+    "Efter nedflyttningen hotas klubben av konkurs"
+   ],
+   "Trots röda siffror håller förlaget fast vid den tryckta utgåvan.": [
+    "Förlaget håller fast vid den tryckta utgåvan trots röda siffror",
+    "Trots röda siffror håller förlaget fast vid pappersutgåvan"
+   ],
+   "I augusti är det svårt att få tag på en rörmokare.": [
+    "Det är svårt att få tag i en rörmokare i augusti",
+    "I augusti är det svårt att få tag på en rörläggare",
+    "I augusti är det svårt att hitta en rörmokare"
+   ],
+   "Spelet går ut på att bli av med alla kort.": [
+    "Spelet går ut på att bli av med alla sina kort",
+    "I spelet gäller det att bli av med alla kort",
+    "Det gäller att bli av med alla kort i spelet"
+   ],
+   "Inbrottstjuvarna var ute efter myntsamlingen, inte smyckena.": [
+    "Tjuvarna var ute efter myntsamlingen, inte smyckena",
+    "Inbrottstjuvarna var ute efter myntsamlingen, inte efter smyckena",
+    "Inbrottstjuvarna var ute efter myntsamlingen och inte smyckena"
+   ]
+  },
+  "falsch": {
+   "Vem väntar du på?": [
+    "Vem väntar du för?",
+    "Vem väntar du?",
+    "Vem väntar du efter?"
+   ],
+   "Jag letar efter mina glasögon.": [
+    "Jag letar för mina glasögon.",
+    "Jag letar mina glasögon."
+   ],
+   "Han är rädd för mörkret.": [
+    "Han är rädd av mörkret.",
+    "Han har rädsla för mörkret.",
+    "Han är rädd mörkret."
+   ],
+   "Är du intresserad av konst?": [
+    "Är du intresserad för konst?"
+   ],
+   "Vi är stolta över dig.": [
+    "Vi är stolta på dig.",
+    "Vi är stolta av dig."
+   ],
+   "Vad skrattar ni åt?": [
+    "Vad skrattar ni på?",
+    "Om vad skrattar ni?",
+    "Vad skrattar ni?"
+   ],
+   "Det beror på priset.": [
+    "Det beror från priset.",
+    "Det beror priset.",
+    "Det hänger av priset."
+   ],
+   "På nätterna drömmer han om havet.": [
+    "På nätterna drömmer han av havet.",
+    "På nätterna drömmer han från havet."
+   ],
+   "Jag behöver hjälp med läxorna.": [
+    "Jag behöver hjälp vid läxorna.",
+    "Jag behöver hjälp hos läxorna."
+   ],
+   "Tror du på spöken?": [
+    "Tror du i spöken?"
+   ],
+   "Jag ser fram emot helgen.": [
+    "Jag ser fram på helgen.",
+    "Jag gläder mig på helgen."
+   ],
+   "Hon är allergisk mot nötter.": [
+    "Hon är allergisk på nötter.",
+    "Hon är allergisk gegen nötter.",
+    "Hon är allergisk för nötter."
+   ],
+   "Kan du påminna mig om att köpa mjölk?": [
+    "Kan du påminna mig på att köpa mjölk?",
+    "Kan du påminna mig om köpa mjölk?",
+    "Kan du minnas mig om att köpa mjölk?"
+   ],
+   "Han är trött på att pendla varje dag.": [
+    "Han är trött med att pendla varje dag."
+   ],
+   "Längtar du ibland efter din gamla lägenhet?": [
+    "Längtar du ibland för din gamla lägenhet?"
+   ],
+   "Har du vant dig vid det nya jobbet än?": [
+    "Har du vant dig på det nya jobbet än?",
+    "Har du vant dig till det nya jobbet än?",
+    "Har du vant vid det nya jobbet än?"
+   ],
+   "Får jag be dig om en tjänst?": [
+    "Får jag be dig för en tjänst?"
+   ],
+   "Jag bryr mig inte om vad folk säger.": [
+    "Jag bryr mig inte för vad folk säger.",
+    "Jag bryr mig inte vad folk säger.",
+    "Jag bryr inte om vad folk säger."
+   ],
+   "Hon var besviken på filmen.": [
+    "Hon var besviken av filmen."
+   ],
+   "Hon skilde sig från sin man förra året.": [
+    "Hon skilde sig av sin man förra året.",
+    "Hon skilde från sin man förra året.",
+    "Hon skilde sig från hennes man förra året."
+   ],
+   "Gruppen består framför allt av studenter.": [
+    "Gruppen består framför allt från studenter."
+   ],
+   "Den nya chefen är vänlig mot alla.": [
+    "Den nya chefen är vänlig till alla.",
+    "Den nya chefen är vänlig för alla."
+   ],
+   "Han är bra på att förklara.": [
+    "Han är bra i att förklara."
+   ],
+   "Får jag bjuda er på en kaffe?": [
+    "Får jag bjuda er till en kaffe?",
+    "Får jag bjuda er en kaffe?"
+   ],
+   "Det pratar vi aldrig om.": [
+    "Det pratar vi aldrig över.",
+    "Det pratar vi aldrig.",
+    "Över det pratar vi aldrig."
+   ],
+   "Jag tog fel på datumet.": [
+    "Jag tog fel i datumet."
+   ],
+   "Rederiet räknar med att färjan går igen efter påsk.": [
+    "Rederiet räknar på att färjan går igen efter påsk.",
+    "Rederiet räknar med färjan går igen efter påsk.",
+    "Rederiet räknar det med att färjan går igen efter påsk."
+   ],
+   "Ett benbrott hindrade henne inte från att slutföra doktorsavhandlingen.": [
+    "Ett benbrott hindrade henne inte på att slutföra doktorsavhandlingen."
+   ],
+   "Miljöaktivister anklagar fabriken för att släppa ut giftigt avloppsvatten i sjön.": [
+    "Miljöaktivister anklagar fabriken om att släppa ut giftigt avloppsvatten i sjön."
+   ],
+   "Försvararen lyckades inte övertyga domarna om sin klients oskuld.": [
+    "Försvararen lyckades inte övertyga domarna av sin klients oskuld."
+   ],
+   "Allt tyder på att branden i skidstugan var anlagd.": [
+    "Allt tyder till att branden i skidstugan var anlagd.",
+    "Allt tyder på branden i skidstugan var anlagd."
+   ],
+   "Många nattsköterskor lider av sömnstörningar även när de är lediga.": [
+    "Många nattsköterskor lider under sömnstörningar även när de är lediga."
+   ],
+   "Rävar har anpassat sig förvånansvärt bra till livet i storstaden.": [
+    "Rävar har anpassat sig förvånansvärt bra på livet i storstaden."
+   ],
+   "Den som inte kommer förrän efter pausen går miste om fiolsolot.": [
+    "Den som inte kommer förrän efter pausen går miste av fiolsolot."
+   ],
+   "Fårbönderna på ön är beroende av bidrag från Bryssel.": [
+    "Fårbönderna på ön är beroende på bidrag från Bryssel."
+   ],
+   "Kardiologen avråder sina patienter från att jogga i värmen.": [
+    "Kardiologen avråder sina patienter av att jogga i värmen."
+   ],
+   "Bergsbestigarna var medvetna om hur stor lavinrisken var.": [
+    "Bergsbestigarna var medvetna av hur stor lavinrisken var."
+   ],
+   "Sedan han gick i pension ägnar han sig åt biodling.": [
+    "Sedan han gick i pension ägnar han sig till biodling."
+   ],
+   "Konditorn delar ogärna med sig av sina hemliga recept.": [
+    "Konditorn delar ogärna med sig från sina hemliga recept.",
+    "Konditorn delar ogärna sig av sina hemliga recept."
+   ],
+   "Kritiken mot den planerade vindkraftsparken blir allt starkare.": [
+    "Kritiken på den planerade vindkraftsparken blir allt starkare."
+   ],
+   "Skörden behöver ingen oroa sig för i år.": [
+    "Skörden behöver ingen oroa sig om i år."
+   ],
+   "Arkitekten vill ersätta det rostiga plåttaket med tegelpannor.": [
+    "Arkitekten vill ersätta det rostiga plåttaket genom tegelpannor."
+   ],
+   "Hennes dikter har hittills bara översatts till isländska.": [
+    "Hennes dikter har hittills bara översatts i isländska."
+   ],
+   "Trots masken kände alla igen honom på rösten.": [
+    "Trots masken kände alla igen honom vid rösten.",
+    "Trots masken kände alla honom igen på rösten."
+   ],
+   "Vår papegoja är inte särskilt förtjust i den nya veterinären.": [
+    "Vår papegoja är inte särskilt förtjust av den nya veterinären.",
+    "Vår papegoja är inte särskilt förtjust från den nya veterinären."
+   ],
+   "Efter nedflyttningen står klubben inför konkurs.": [
+    "Efter nedflyttningen står klubben framför konkurs.",
+    "Efter nedflyttningen står klubben före konkurs."
+   ],
+   "Trots röda siffror håller förlaget fast vid den tryckta utgåvan.": [
+    "Trots röda siffror håller förlaget fast på den tryckta utgåvan."
+   ],
+   "I augusti är det svårt att få tag på en rörmokare.": [
+    "I augusti är det svårt att få tag av en rörmokare."
+   ],
+   "Spelet går ut på att bli av med alla kort.": [
+    "Spelet går ut om att bli av med alla kort.",
+    "Spelet går ut på bli av med alla kort."
+   ],
+   "Inbrottstjuvarna var ute efter myntsamlingen, inte smyckena.": [
+    "Inbrottstjuvarna var ute på myntsamlingen, inte smyckena."
+   ]
+  }
+ },
+ "es": {
+  "gilt": {
+   "¿De qué te ríes?": [
+    "¿De qué te estás riendo?"
+   ],
+   "¿A qué te dedicas?": [
+    "¿En qué trabajas?",
+    "¿De qué trabajas?"
+   ],
+   "La cocina huele a ajo.": [
+    "En la cocina huele a ajo",
+    "Huele a ajo en la cocina"
+   ],
+   "Mi madre está enfadada con mi hermano.": [
+    "Mi madre está enojada con mi hermano"
+   ],
+   "Tu hermano se parece mucho a tu padre.": [
+    "Tu hermano se parece muchísimo a tu padre",
+    "Tu hermano es muy parecido a tu padre",
+    "Tu hermano se parece un montón a tu padre"
+   ],
+   "¡Felicidades por el piso nuevo!": [
+    "¡Enhorabuena por el nuevo piso!",
+    "¡Felicidades por la nueva casa!",
+    "¡Felicidades por el nuevo apartamento!"
+   ],
+   "Por la noche jugamos a las cartas.": [
+    "Por las noches jugamos a las cartas"
+   ],
+   "El tren está lleno de turistas.": [
+    "El tren va lleno de turistas"
+   ],
+   "¡No te olvides de apagar la luz!": [
+    "¡No olvides apagar la luz!",
+    "¡Que no se te olvide apagar la luz!"
+   ],
+   "¿Me ayudas a llevar el sofá?": [
+    "¿Me ayudas a mover el sofá?",
+    "¿Puedes ayudarme a cargar el sofá?",
+    "¿Me ayudas con el sofá?"
+   ],
+   "Hoy no tengo ganas de cocinar.": [
+    "No tengo ganas de cocinar hoy",
+    "Hoy no me apetece cocinar"
+   ],
+   "¿Te has dado cuenta de que miente?": [
+    "¿Te diste cuenta de que miente?",
+    "¿Te has dado cuenta de que está mintiendo?",
+    "¿Has notado que está mintiendo?"
+   ],
+   "Estoy seguro de que vamos a ganar.": [
+    "Estoy segura de que ganaremos",
+    "Seguro que ganamos"
+   ],
+   "Me alegro de que estés mejor.": [
+    "Me alegra que estés mejor",
+    "Me alegro de que te encuentres mejor",
+    "Me alegro de que ya estés mejor"
+   ],
+   "Lo acusaron de robar el dinero.": [
+    "Lo acusaron de haber robado el dinero",
+    "Le acusaron de haber robado el dinero"
+   ],
+   "¿Puedo cambiar este pantalón por uno más grande?": [
+    "¿Puedo cambiar estos pantalones por unos más grandes?",
+    "¿Podría cambiar este pantalón por otro más grande?"
+   ],
+   "Los vecinos están hartos del ruido.": [
+    "Los vecinos están cansados del ruido",
+    "Los vecinos están hartos de tanto ruido",
+    "Los vecinos no aguantan más el ruido"
+   ],
+   "¿Estás dispuesto a trabajar el sábado?": [
+    "¿Estás dispuesta a trabajar el sábado?",
+    "¿Estarías dispuesto a trabajar el sábado?"
+   ],
+   "Deberías disculparte con tu abuela.": [
+    "Deberías pedirle perdón a tu abuela",
+    "Tendrías que pedirle perdón a tu abuela"
+   ],
+   "¿Cuántos países participan en el festival?": [
+    "¿Cuántos países toman parte en el festival?"
+   ],
+   "Me he equivocado de tren.": [
+    "Me equivoqué de tren",
+    "Me he subido al tren equivocado",
+    "He cogido el tren equivocado"
+   ],
+   "Alguien ha preguntado por ti.": [
+    "Alguien preguntó por ti",
+    "Han preguntado por ti"
+   ],
+   "La sopa no sabe a nada.": [
+    "La sopa no tiene sabor"
+   ],
+   "Quedamos en llamarnos el domingo.": [
+    "Hemos quedado en llamarnos el domingo",
+    "Acordamos llamarnos el domingo"
+   ],
+   "Es capaz de todo.": [
+    "Es capaz de cualquier cosa",
+    "Ella es capaz de todo"
+   ],
+   "El carpintero sustituyó las tablas podridas por madera de roble.": [
+    "El carpintero reemplazó las tablas podridas por madera de roble",
+    "El carpintero cambió las tablas podridas por madera de roble"
+   ],
+   "Nadie consiguió convencer a los viticultores de que renunciaran a los pesticidas.": [
+    "Nadie pudo convencer a los viticultores de que renunciaran a los pesticidas",
+    "Nadie logró convencer a los viticultores de que dejaran de usar pesticidas",
+    "Nadie consiguió convencer a los viticultores de que renunciaran al uso de pesticidas"
+   ],
+   "La serie se basa en un caso real de secuestro.": [
+    "La serie está basada en un secuestro real",
+    "La serie se basa en un caso de secuestro real"
+   ],
+   "Cuando falla el suministro de agua, el pueblo recurre a un pozo antiguo.": [
+    "Cuando falla el suministro de agua, el pueblo recurre a un viejo pozo",
+    "Cuando se corta el agua, el pueblo recurre a un pozo antiguo",
+    "Si falla el suministro de agua, el pueblo recurre a un antiguo pozo"
+   ],
+   "Durante la excavación, los arqueólogos se toparon con un mosaico intacto.": [
+    "En la excavación, los arqueólogos dieron con un mosaico intacto",
+    "Durante la excavación, los arqueólogos encontraron un mosaico intacto",
+    "Durante las excavaciones, los arqueólogos se toparon con un mosaico intacto"
+   ],
+   "La aseguradora sospecha de su propio perito.": [
+    "La compañía de seguros sospecha de su propio perito",
+    "El seguro sospecha de su propio perito"
+   ],
+   "El padrino brindó por los novios y se olvidó del discurso.": [
+    "El padrino brindó por los novios y se le olvidó el discurso",
+    "El testigo brindó por los novios y olvidó su discurso",
+    "El padrino brindó por la pareja y se olvidó de su discurso"
+   ],
+   "Los estibadores amenazan con paralizar el puerto.": [
+    "Los trabajadores del puerto amenazan con paralizarlo",
+    "Los estibadores amenazan con bloquear el puerto",
+    "Los trabajadores portuarios amenazan con paralizar el puerto"
+   ],
+   "El nuevo carril bici ha contribuido a que haya menos accidentes.": [
+    "El carril bici nuevo ha contribuido a que haya menos accidentes",
+    "El nuevo carril bici ha contribuido a reducir los accidentes",
+    "El nuevo carril bici ha contribuido a que se produzcan menos accidentes"
+   ],
+   "El público no está acostumbrado a que el director cante.": [
+    "El público no está acostumbrado a que cante el director",
+    "El público no está habituado a que el director cante"
+   ],
+   "El capitán insistió en que todos se pusieran un chaleco salvavidas.": [
+    "El capitán insistió en que todos se pusieran el chaleco salvavidas",
+    "El capitán insistió en que todos se pusieran chaleco salvavidas"
+   ],
+   "El ministro se avergonzó de sus errores ortográficos.": [
+    "El ministro se avergonzaba de sus faltas de ortografía",
+    "El ministro se avergonzó de sus faltas de ortografía",
+    "Al ministro le daban vergüenza sus faltas de ortografía"
+   ],
+   "Mis padres quieren deshacerse por fin de los trastos del desván.": [
+    "Mis padres quieren deshacerse de una vez de los trastos del desván",
+    "Mis padres quieren librarse por fin de los trastos del desván",
+    "Mis padres por fin quieren deshacerse de los trastos del desván"
+   ],
+   "El humorista se burló del alcalde en el escenario.": [
+    "El cómico se burló del alcalde en el escenario",
+    "El humorista se burló del alcalde sobre el escenario"
+   ],
+   "El testigo se limitó a encogerse de hombros.": [
+    "El testigo solo se encogió de hombros"
+   ],
+   "El burro se resistía a cruzar el puente.": [
+    "El burro se resistió a cruzar el puente",
+    "El burro se negaba a cruzar el puente"
+   ],
+   "Los niños se asomaron a la ventana para ver el desfile.": [
+    "Los niños se asomaron por la ventana para ver el desfile",
+    "Los niños miraban por la ventana para ver el desfile"
+   ],
+   "Los escaladores son conscientes de que la cuerda puede romperse.": [
+    "Los escaladores son conscientes de que la cuerda se puede romper",
+    "Los escaladores saben que la cuerda puede romperse"
+   ],
+   "La oposición culpa al gobierno del apagón.": [
+    "La oposición le echa la culpa del apagón al gobierno",
+    "La oposición culpa al gobierno por el apagón",
+    "La oposición responsabiliza al gobierno del apagón"
+   ],
+   "La niebla obligó al piloto a aterrizar en Vigo.": [
+    "La niebla forzó al piloto a aterrizar en Vigo",
+    "La niebla obligó al piloto a tomar tierra en Vigo"
+   ],
+   "De la iluminación se encarga un electricista del barrio.": [
+    "Un electricista del barrio se encarga de la iluminación",
+    "De la iluminación se ocupa un electricista del barrio"
+   ],
+   "La comadrona en la que confiábamos se ha jubilado.": [
+    "La matrona en la que confiábamos se ha jubilado",
+    "La comadrona en quien confiábamos se jubiló"
+   ],
+   "Mi hijo se ha empeñado en tener una tarántula.": [
+    "A mi hijo se le ha metido en la cabeza tener una tarántula",
+    "Mi hijo se empeñó en tener una tarántula"
+   ],
+   "El monasterio está rodeado de almendros.": [
+    "El monasterio está rodeado por almendros",
+    "El convento está rodeado de almendros"
+   ],
+   "Su bisabuelo murió de tuberculosis.": [
+    "Su bisabuelo falleció de tuberculosis"
+   ]
+  },
+  "falsch": {
+   "¿De qué te ríes?": [
+    "¿Sobre qué te ríes?",
+    "¿Qué te ríes de?",
+    "¿Qué te ríes?"
+   ],
+   "¿A qué te dedicas?": [
+    "¿En qué te dedicas?",
+    "¿Qué te dedicas a?",
+    "¿Qué te dedicas?"
+   ],
+   "La cocina huele a ajo.": [
+    "La cocina huele de ajo.",
+    "La cocina huele ajo."
+   ],
+   "Mi madre está enfadada con mi hermano.": [
+    "Mi madre está enfadada a mi hermano.",
+    "Mi madre está enfadada sobre mi hermano.",
+    "Mi madre es enfadada con mi hermano."
+   ],
+   "Tu hermano se parece mucho a tu padre.": [
+    "Tu hermano se parece mucho con tu padre.",
+    "Tu hermano parece mucho a tu padre."
+   ],
+   "¡Felicidades por el piso nuevo!": [
+    "¡Felicidades para el piso nuevo!"
+   ],
+   "Por la noche jugamos a las cartas.": [
+    "Por la noche jugamos en las cartas."
+   ],
+   "El tren está lleno de turistas.": [
+    "El tren está lleno con turistas.",
+    "El tren es lleno de turistas."
+   ],
+   "¡No te olvides de apagar la luz!": [
+    "¡No te olvides a apagar la luz!",
+    "¡No te olvides apagar la luz!"
+   ],
+   "¿Me ayudas a llevar el sofá?": [
+    "¿Me ayudas de llevar el sofá?",
+    "¿Me ayudas llevar el sofá?"
+   ],
+   "Hoy no tengo ganas de cocinar.": [
+    "Hoy no tengo ganas a cocinar."
+   ],
+   "¿Te has dado cuenta de que miente?": [
+    "¿Te has dado cuenta que miente?",
+    "¿Te has dado cuenta en que miente?",
+    "¿Has dado cuenta de que miente?"
+   ],
+   "Estoy seguro de que vamos a ganar.": [
+    "Estoy seguro que vamos a ganar.",
+    "Estoy seguro en que vamos a ganar.",
+    "Soy seguro de que vamos a ganar."
+   ],
+   "Me alegro de que estés mejor.": [
+    "Me alegro que estés mejor.",
+    "Me alegro de que estás mejor.",
+    "Me alegra de que estés mejor."
+   ],
+   "Lo acusaron de robar el dinero.": [
+    "Lo acusaron a robar el dinero."
+   ],
+   "¿Puedo cambiar este pantalón por uno más grande?": [
+    "¿Puedo cambiar este pantalón contra uno más grande?",
+    "¿Puedo cambiar este pantalón para uno más grande?"
+   ],
+   "Los vecinos están hartos del ruido.": [
+    "Los vecinos están hartos con el ruido.",
+    "Los vecinos están hartos al ruido.",
+    "Los vecinos son hartos del ruido."
+   ],
+   "¿Estás dispuesto a trabajar el sábado?": [
+    "¿Estás dispuesto de trabajar el sábado?"
+   ],
+   "Deberías disculparte con tu abuela.": [
+    "Deberías disculparte a tu abuela.",
+    "Deberías disculparte en tu abuela."
+   ],
+   "¿Cuántos países participan en el festival?": [
+    "¿Cuántos países participan al festival?"
+   ],
+   "Me he equivocado de tren.": [
+    "Me he equivocado en tren.",
+    "Me he equivocado del tren.",
+    "Me he equivocado tren."
+   ],
+   "Alguien ha preguntado por ti.": [
+    "Alguien ha preguntado en ti.",
+    "Alguien ha preguntado para ti.",
+    "Alguien ha preguntado por tú."
+   ],
+   "La sopa no sabe a nada.": [
+    "La sopa no sabe de nada.",
+    "La sopa sabe a nada.",
+    "La sopa no sabe nada."
+   ],
+   "Quedamos en llamarnos el domingo.": [
+    "Quedamos a llamarnos el domingo."
+   ],
+   "Es capaz de todo.": [
+    "Es capaz a todo."
+   ],
+   "El carpintero sustituyó las tablas podridas por madera de roble.": [
+    "El carpintero sustituyó las tablas podridas para madera de roble."
+   ],
+   "Nadie consiguió convencer a los viticultores de que renunciaran a los pesticidas.": [
+    "Nadie consiguió convencer a los viticultores que renunciaran a los pesticidas.",
+    "Nadie consiguió convencer a los viticultores de que renunciaran de los pesticidas.",
+    "Nadie consiguió convencer los viticultores de que renunciaran a los pesticidas.",
+    "Nadie consiguió convencer a los viticultores de que renunciaron a los pesticidas."
+   ],
+   "La serie se basa en un caso real de secuestro.": [
+    "La serie se basa a un caso real de secuestro."
+   ],
+   "Cuando falla el suministro de agua, el pueblo recurre a un pozo antiguo.": [
+    "Cuando falla el suministro de agua, el pueblo recurre en un pozo antiguo."
+   ],
+   "Durante la excavación, los arqueólogos se toparon con un mosaico intacto.": [
+    "Durante la excavación, los arqueólogos se toparon en un mosaico intacto."
+   ],
+   "La aseguradora sospecha de su propio perito.": [
+    "La aseguradora sospecha a su propio perito."
+   ],
+   "El padrino brindó por los novios y se olvidó del discurso.": [
+    "El padrino brindó sobre los novios y se olvidó del discurso."
+   ],
+   "Los estibadores amenazan con paralizar el puerto.": [
+    "Los estibadores amenazan a paralizar el puerto.",
+    "Los estibadores amenazan paralizar el puerto."
+   ],
+   "El nuevo carril bici ha contribuido a que haya menos accidentes.": [
+    "El nuevo carril bici ha contribuido en que haya menos accidentes.",
+    "El nuevo carril bici ha contribuido a que hay menos accidentes.",
+    "El nuevo carril bici ha contribuido que haya menos accidentes."
+   ],
+   "El público no está acostumbrado a que el director cante.": [
+    "El público no está acostumbrado de que el director cante."
+   ],
+   "El capitán insistió en que todos se pusieran un chaleco salvavidas.": [
+    "El capitán insistió que todos se pusieran un chaleco salvavidas.",
+    "El capitán insistió a que todos se pusieran un chaleco salvavidas.",
+    "El capitán insistió en que todos se pusieron un chaleco salvavidas."
+   ],
+   "El ministro se avergonzó de sus errores ortográficos.": [
+    "El ministro se avergonzó para sus errores ortográficos."
+   ],
+   "Mis padres quieren deshacerse por fin de los trastos del desván.": [
+    "Mis padres quieren deshacerse por fin con los trastos del desván."
+   ],
+   "El humorista se burló del alcalde en el escenario.": [
+    "El humorista se burló sobre el alcalde en el escenario."
+   ],
+   "El testigo se limitó a encogerse de hombros.": [
+    "El testigo se limitó en encogerse de hombros.",
+    "El testigo limitó a encogerse de hombros."
+   ],
+   "El burro se resistía a cruzar el puente.": [
+    "El burro se resistía de cruzar el puente."
+   ],
+   "Los niños se asomaron a la ventana para ver el desfile.": [
+    "Los niños se asomaron de la ventana para ver el desfile."
+   ],
+   "Los escaladores son conscientes de que la cuerda puede romperse.": [
+    "Los escaladores son conscientes que la cuerda puede romperse.",
+    "Los escaladores son conscientes en que la cuerda puede romperse."
+   ],
+   "La oposición culpa al gobierno del apagón.": [
+    "La oposición culpa al gobierno en el apagón."
+   ],
+   "La niebla obligó al piloto a aterrizar en Vigo.": [
+    "La niebla obligó al piloto de aterrizar en Vigo.",
+    "La niebla obligó al piloto aterrizar en Vigo.",
+    "La niebla obligó el piloto a aterrizar en Vigo."
+   ],
+   "De la iluminación se encarga un electricista del barrio.": [
+    "Por la iluminación se encarga un electricista del barrio.",
+    "La iluminación se encarga un electricista del barrio."
+   ],
+   "La comadrona en la que confiábamos se ha jubilado.": [
+    "La comadrona a la que confiábamos se ha jubilado.",
+    "La comadrona que confiábamos se ha jubilado.",
+    "La comadrona en que confiábamos en se ha jubilado."
+   ],
+   "Mi hijo se ha empeñado en tener una tarántula.": [
+    "Mi hijo se ha empeñado a tener una tarántula."
+   ],
+   "El monasterio está rodeado de almendros.": [
+    "El monasterio está rodeado con almendros."
+   ],
+   "Su bisabuelo murió de tuberculosis.": [
+    "Su bisabuelo murió en tuberculosis."
+   ]
+  }
+ }
+}

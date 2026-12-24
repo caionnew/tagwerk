@@ -5,6 +5,7 @@ sv aktivera (Gruppe 1): aktiverar, aktiverade, aktiverat; aktiverad, aktiverat, 
 sv ana (Gruppe 1): anar, anade, anat; anad, anat, anade; anas, anades
 sv andas (unregelmäßig): andas, andades, andats
 sv ange (unregelmäßig): anger, angav, angett/angivit; angiven, angivet, angivna; anges, angavs
+sv anklaga (Gruppe 1): anklagar, anklagade, anklagat; anklagad, anklagat, anklagade; anklagas, anklagades
 sv anlägga (unregelmäßig): anlägger, anla/anlade, anlagt; anlagd, anlagt, anlagda; anläggs, anlades
 sv anpassa (Gruppe 1): anpassar, anpassade, anpassat; anpassad, anpassat, anpassade; anpassas, anpassades
 sv anse (unregelmäßig): anser, ansåg, ansett; ansedd, ansett, ansedda; anses, ansågs
@@ -16,6 +17,7 @@ sv avbryta (unregelmäßig): avbryter, avbröt, avbrutit; avbruten, avbrutet, av
 sv avböja (Gruppe 2): avböjer, avböjde, avböjt; avböjd, avböjt, avböjda; avböjs, avböjdes
 sv avgå (unregelmäßig): avgår, avgick, avgått
 sv avgöra (unregelmäßig): avgör, avgjorde, avgjort; avgjord, avgjort, avgjorda; avgörs, avgjordes
+sv avråda (Gruppe 2): avråder, avrådde, avrått; avrådd, avrått, avrådda; avråds, avråddes
 sv avskaffa (Gruppe 1): avskaffar, avskaffade, avskaffat; avskaffad, avskaffat, avskaffade; avskaffas, avskaffades
 sv avsluta (Gruppe 1): avslutar, avslutade, avslutat; avslutad, avslutat, avslutade; avslutas, avslutades
 sv avslöja (Gruppe 1): avslöjar, avslöjade, avslöjat; avslöjad, avslöjat, avslöjade; avslöjas, avslöjades
@@ -36,9 +38,11 @@ sv behålla (unregelmäßig): behåller, behöll, behållit; behållen, behålle
 sv behöva (Gruppe 2): behöver, behövde, behövt; behövd, behövt, behövda; behövs, behövdes
 sv beklaga (Gruppe 1): beklagar, beklagade, beklagat; beklagad, beklagat, beklagade; beklagas, beklagades
 sv belägga (unregelmäßig): belägger, bela/belade, belagt; belagd, belagt, belagda; beläggs, belades
+sv bero (Gruppe 3): beror, berodde, berott
 sv beräkna (Gruppe 1): beräknar, beräknade, beräknat; beräknad, beräknat, beräknade; beräknas, beräknades
 sv berätta (Gruppe 1): berättar, berättade, berättat; berättad, berättat, berättade; berättas, berättades
 sv beskriva (unregelmäßig): beskriver, beskrev, beskrivit; beskriven, beskrivet, beskrivna; beskrivs, beskrevs
+sv beskylla (Gruppe 2): beskyller, beskyllde, beskyllt; beskylld, beskyllt, beskyllda; beskylls, beskylldes
 sv beslagta (Gruppe 1): beslagtar, beslagtade, beslagtat; beslagtad, beslagtat, beslagtade; beslagtas, beslagtades
 sv besluta (Gruppe 1): beslutar, beslutade, beslutat; beslutad, beslutat, beslutade; beslutas, beslutades
 sv bestå (unregelmäßig): består, bestod, bestått
@@ -80,8 +84,10 @@ sv dra (unregelmäßig): drar, drog, dragit; dragen, draget, dragna; dras, drogs
 sv dricka (unregelmäßig): dricker, drack, druckit; drucken, drucket, druckna; dricks, dracks
 sv driva (unregelmäßig): driver, drev, drivit; driven, drivet, drivna; drivs, drevs
 sv dröja (Gruppe 2): dröjer, dröjde, dröjt
+sv drömma (Gruppe 2): drömmer, drömde, drömt; drömd, drömt, drömda; dröms, drömdes
 sv dua (Gruppe 1): duar, duade, duat; duad, duat, duade; duas, duades
 sv duka (Gruppe 1): dukar, dukade, dukat; dukad, dukat, dukade; dukas, dukades
+sv dumpa (Gruppe 1): dumpar, dumpade, dumpat; dumpad, dumpat, dumpade; dumpas, dumpades
 sv dyka (unregelmäßig): dyker, dök/dykte, dykt
 sv dö (unregelmäßig): dör, dog, dött
 sv döda (Gruppe 1): dödar, dödade, dödat; dödad, dödat, dödade; dödas, dödades
@@ -163,6 +169,7 @@ sv hantera (Gruppe 1): hanterar, hanterade, hanterat; hanterad, hanterat, hanter
 sv harkla (Gruppe 1): harklar, harklade, harklat; harklad, harklat, harklade; harklas, harklades
 sv hata (Gruppe 1): hatar, hatade, hatat; hatad, hatat, hatade; hatas, hatades
 sv heta (unregelmäßig): heter, hette, hetat
+sv hindra (Gruppe 1): hindrar, hindrade, hindrat; hindrad, hindrat, hindrade; hindras, hindrades
 sv hinna (unregelmäßig): hinner, hann, hunnit
 sv hitta (Gruppe 1): hittar, hittade, hittat; hittad, hittat, hittade; hittas, hittades
 sv hjälpa (Gruppe 2): hjälper, hjälpte, hjälpt; hjälpt, hjälpt, hjälpta; hjälps, hjälptes
@@ -176,6 +183,7 @@ sv hälsa (Gruppe 1): hälsar, hälsade, hälsat; hälsad, hälsat, hälsade; h�
 sv hämnas (unregelmäßig): hämnas, hämnades, hämnats
 sv hämta (Gruppe 1): hämtar, hämtade, hämtat; hämtad, hämtat, hämtade; hämtas, hämtades
 sv hända (unregelmäßig): händer, hände, hänt
+sv hänga (Gruppe 2): hänger, hängde, hängt; hängd, hängt, hängda; hängs, hängdes
 sv härstamma (Gruppe 1): härstammar, härstammade, härstammat
 sv häva (Gruppe 2): häver, hävde, hävt; hävd, hävt, hävda; hävs, hävdes
 sv hävda (Gruppe 1): hävdar, hävdade, hävdat; hävdad, hävdat, hävdade; hävdas, hävdades
@@ -197,6 +205,7 @@ sv inviga (Gruppe 2): inviger, invigde, invigt; invigd, invigt, invigda; invigs,
 sv irritera (Gruppe 1): irriterar, irriterade, irriterat; irriterad, irriterat, irriterade; irriteras, irriterades
 sv jaga (Gruppe 1): jagar, jagade, jagat; jagad, jagat, jagade; jagas, jagades
 sv jobba (Gruppe 1): jobbar, jobbade, jobbat
+sv jogga (Gruppe 1): joggar, joggade, joggat
 sv jubla (Gruppe 1): jublar, jublade, jublat; jublad, jublat, jublade; jublas, jublades
 sv jäsa (Gruppe 2): jäser, jäste, jäst; jäst, jäst, jästa; jäses, jästes
 sv kalla (Gruppe 1): kallar, kallade, kallat; kallad, kallat, kallade; kallas, kallades
@@ -233,6 +242,7 @@ sv leda (Gruppe 2): leder, ledde, lett; ledd, lett, ledda; leds, leddes
 sv leka (Gruppe 2): leker, lekte, lekt; lekt, lekt, lekta; leks, lektes
 sv leta (Gruppe 1): letar, letade, letat; letad, letat, letade; letas, letades
 sv leva (Gruppe 2): lever, levde, levt; levd, levt, levda; levs, levdes
+sv lida (unregelmäßig): lider, led, lidit
 sv ligga (unregelmäßig): ligger, låg, legat
 sv likna (Gruppe 1): liknar, liknade, liknat; liknad, liknat, liknade; liknas, liknades
 sv lita (Gruppe 1): litar, litade, litat; litad, litat, litade; litas, litades
@@ -251,6 +261,7 @@ sv låta (unregelmäßig): låter, lät, låtit
 sv låtsas (unregelmäßig): låtsas, låtsades, låtsats
 sv lägga (unregelmäßig): lägger, la/lade, lagt; lagd, lagt, lagda; läggs, lades
 sv lämna (Gruppe 1): lämnar, lämnade, lämnat; lämnad, lämnat, lämnade; lämnas, lämnades
+sv längta (Gruppe 1): längtar, längtade, längtat
 sv lära (Gruppe 2): lär, lärde, lärt; lärd, lärt, lärda; lärs, lärdes
 sv läsa (Gruppe 2): läser, läste, läst; läst, läst, lästa; läses, lästes
 sv lösa (Gruppe 2): löser, löste, löst; löst, löst, lösta; löses, löstes
@@ -262,6 +273,7 @@ sv minnas (unregelmäßig): minns, mindes, mints
 sv minska (Gruppe 1): minskar, minskade, minskat; minskad, minskat, minskade; minskas, minskades
 sv missa (Gruppe 1): missar, missade, missat; missad, missat, missade; missas, missades
 sv misslyckas (unregelmäßig): misslyckas, misslyckades, misslyckats
+sv missta (unregelmäßig): misstar, misstog, misstagit; misstagen, misstaget, misstagna; misstas, misstogs
 sv misstro (Gruppe 3): misstror, misstrodde, misstrott; misstrodd, misstrott, misstrodda; misstros, misstroddes
 sv misstänka (Gruppe 2): misstänker, misstänkte, misstänkt; misstänkt, misstänkt, misstänkta; misstänks, misstänktes
 sv motivera (Gruppe 1): motiverar, motiverade, motiverat; motiverad, motiverat, motiverade; motiveras, motiverades
@@ -301,6 +313,7 @@ sv pussa (Gruppe 1): pussar, pussade, pussat; pussad, pussat, pussade; pussas, p
 sv putsa (Gruppe 1): putsar, putsade, putsat; putsad, putsat, putsade; putsas, putsades
 sv pynta (Gruppe 1): pyntar, pyntade, pyntat; pyntad, pyntat, pyntade; pyntas, pyntades
 sv pågå (unregelmäßig): pågår, pågick, pågått
+sv påminna (Gruppe 2): påminner, påminde, påmint; påmind, påmint, påminda; påminns, påmindes
 sv påstå (unregelmäßig): påstår, påstod, påstått; påstådd, påstått, påstådda; påstås, påstods
 sv ramla (Gruppe 1): ramlar, ramlade, ramlat
 sv rasa (Gruppe 1): rasar, rasade, rasat
@@ -338,6 +351,7 @@ sv se (unregelmäßig): ser, såg, sett; sedd, sett, sedda; ses, sågs
 sv segla (Gruppe 1): seglar, seglade, seglat; seglad, seglat, seglade; seglas, seglades
 sv separera (Gruppe 1): separerar, separerade, separerat; separerad, separerat, separerade; separeras, separerades
 sv ses (unregelmäßig): ses, sågs, setts
+sv sikta (Gruppe 1): siktar, siktade, siktat
 sv simma (Gruppe 1): simmar, simmade, simmat; simmad, simmat, simmade; simmas, simmades
 sv sitta (unregelmäßig): sitter, satt, suttit
 sv sjunga (unregelmäßig): sjunger, sjöng, sjungit; sjungen, sjunget, sjungna; sjungs, sjöngs
@@ -362,6 +376,7 @@ sv skära (unregelmäßig): skär, skar, skurit; skuren, skuret, skurna; skärs,
 sv sköta (Gruppe 2): sköter, skötte, skött; skött, skött, skötta; sköts, sköttes
 sv slippa (unregelmäßig): slipper, slapp, sluppit
 sv sluta (Gruppe 1): slutar, slutade, slutat; slutad, slutat, slutade; slutas, slutades
+sv slutföra (Gruppe 2): slutför, slutförde, slutfört; slutförd, slutfört, slutförda; slutförs, slutfördes
 sv slå (unregelmäßig): slår, slog, slagit; slagen, slaget, slagna; slås, slogs
 sv släcka (Gruppe 2): släcker, släckte, släckt; släckt, släckt, släckta; släcks, släcktes
 sv slänga (Gruppe 2): slänger, slängde, slängt; slängd, slängt, slängda; slängs, slängdes
@@ -391,6 +406,7 @@ sv stoppa (Gruppe 1): stoppar, stoppade, stoppat; stoppad, stoppat, stoppade; st
 sv storma (Gruppe 1): stormar, stormade, stormat; stormad, stormat, stormade; stormas, stormades
 sv stranda (Gruppe 1): strandar, strandade, strandat
 sv strida (unregelmäßig): strider, stred, stridit
+sv strunta (Gruppe 1): struntar, struntade, struntat
 sv strypa (Gruppe 2): stryper, strypte, strypt; strypt, strypt, strypta; stryps, stryptes
 sv sträcka (Gruppe 2): sträcker, sträckte, sträckt; sträckt, sträckt, sträckta; sträcks, sträcktes
 sv studera (Gruppe 1): studerar, studerade, studerat; studerad, studerat, studerade; studeras, studerades
@@ -436,10 +452,12 @@ sv tro (Gruppe 3): tror, trodde, trott; trodd, trott, trodda; tros, troddes
 sv trycka (Gruppe 2): trycker, tryckte, tryckt; tryckt, tryckt, tryckta; trycks, trycktes
 sv träffa (Gruppe 1): träffar, träffade, träffat; träffad, träffat, träffade; träffas, träffades
 sv träna (Gruppe 1): tränar, tränade, tränat; tränad, tränat, tränade; tränas, tränades
+sv tröttna (Gruppe 1): tröttnar, tröttnade, tröttnat
 sv tvinga (Gruppe 1): tvingar, tvingade, tvingat; tvingad, tvingat, tvingade; tvingas, tvingades
 sv tvista (Gruppe 1): tvistar, tvistade, tvistat; tvistad, tvistat, tvistade; tvistas, tvistades
 sv tvätta (Gruppe 1): tvättar, tvättade, tvättat; tvättad, tvättat, tvättade; tvättas, tvättades
 sv tycka (Gruppe 2): tycker, tyckte, tyckt; tyckt, tyckt, tyckta; tycks, tycktes
+sv tyda (Gruppe 2): tyder, tydde, tytt; tydd, tytt, tydda; tyds, tyddes
 sv tystna (Gruppe 1): tystnar, tystnade, tystnat; tystnad, tystnat, tystnade; tystnas, tystnades
 sv tåla (unregelmäßig): tål, tålde, tålt
 sv täcka (Gruppe 2): täcker, täckte, täckt; täckt, täckt, täckta; täcks, täcktes
@@ -494,6 +512,7 @@ sv åtala (Gruppe 1): åtalar, åtalade, åtalat; åtalad, åtalat, åtalade; å
 sv återkomma (unregelmäßig): återkommer, återkom, återkommit
 sv återuppbygga (Gruppe 2): återuppbygger, återuppbyggde, återuppbyggt; återuppbyggd, återuppbyggt, återuppbyggda; återuppbyggs, återuppbyggdes
 sv äga (Gruppe 2): äger, ägde, ägt; ägd, ägt, ägda; ägs, ägdes
+sv ägna (Gruppe 1): ägnar, ägnade, ägnat; ägnad, ägnat, ägnade; ägnas, ägnades
 sv älska (Gruppe 1): älskar, älskade, älskat; älskad, älskat, älskade; älskas, älskades
 sv ändra (Gruppe 1): ändrar, ändrade, ändrat; ändrad, ändrat, ändrade; ändras, ändrades
 sv ärva (Gruppe 2): ärver, ärvde, ärvt; ärvd, ärvt, ärvda; ärvs, ärvdes
@@ -512,6 +531,7 @@ sv överraska (Gruppe 1): överraskar, överraskade, överraskat; överraskad, �
 sv översvämma (Gruppe 1): översvämmar, översvämmade, översvämmat; översvämmad, översvämmat, översvämmade; översvämmas, översvämmades
 sv översätta (unregelmäßig): översätter, översatte, översatt; översatt, översatt, översatta; översätts, översattes
 sv överta (unregelmäßig): övertar, övertog, övertagit; övertagen, övertaget, övertagna; övertas, övertogs
+sv övertyga (Gruppe 1): övertygar, övertygade, övertygat; övertygad, övertygat, övertygade; övertygas, övertygades
 es abandonar: abandono abandona abandonamos, abandoné abandonó abandonaron, abandone abandonemos, abandonaré, abandonara, abandonado, abandonando, abandona abandonad
 es abarcar: abarco abarca abarcamos, abarqué abarcó abarcaron, abarque abarquemos, abarcaré, abarcara, abarcado, abarcando, abarca abarcad
 es abdicar: abdico abdica abdicamos, abdiqué abdicó abdicaron, abdique abdiquemos, abdicaré, abdicara, abdicado, abdicando, abdica abdicad
@@ -581,6 +601,7 @@ es asaltar: asalto asalta asaltamos, asalté asaltó asaltaron, asalte asaltemos
 es ascender: asciendo asciende ascendemos, ascendí ascendió ascendieron, ascienda ascendamos, ascenderé, ascendiera, ascendido, ascendiendo, asciende ascended
 es asegurar: aseguro asegura aseguramos, aseguré aseguró aseguraron, asegure aseguremos, aseguraré, asegurara, asegurado, asegurando, asegura asegurad
 es asesinar: asesino asesina asesinamos, asesiné asesinó asesinaron, asesine asesinemos, asesinaré, asesinara, asesinado, asesinando, asesina asesinad
+es asomar: asomo asoma asomamos, asomé asomó asomaron, asome asomemos, asomaré, asomara, asomado, asomando, asoma asomad
 es asumir: asumo asume asumimos, asumí asumió asumieron, asuma asumamos, asumiré, asumiera, asumido, asumiendo, asume asumid
 es asustar: asusto asusta asustamos, asusté asustó asustaron, asuste asustemos, asustaré, asustara, asustado, asustando, asusta asustad
 es atacar: ataco ataca atacamos, ataqué atacó atacaron, ataque ataquemos, atacaré, atacara, atacado, atacando, ataca atacad
@@ -593,6 +614,7 @@ es aumentar: aumento aumenta aumentamos, aumenté aumentó aumentaron, aumente a
 es autorizar: autorizo autoriza autorizamos, autoricé autorizó autorizaron, autorice autoricemos, autorizaré, autorizara, autorizado, autorizando, autoriza autorizad
 es avalar: avalo avala avalamos, avalé avaló avalaron, avale avalemos, avalaré, avalara, avalado, avalando, avala avalad
 es avanzar: avanzo avanza avanzamos, avancé avanzó avanzaron, avance avancemos, avanzaré, avanzara, avanzado, avanzando, avanza avanzad
+es avergonzar: avergüenzo avergüenza avergonzamos, avergoncé avergonzó avergonzaron, avergüence avergoncemos, avergonzaré, avergonzara, avergonzado, avergonzando, avergüenza avergonzad
 es averiarse: averío avería averiamos, averié averió averiaron, averíe averiemos, averiaré, averiara, averiado, averiando, avería averiad
 es avisar: aviso avisa avisamos, avisé avisó avisaron, avise avisemos, avisaré, avisara, avisado, avisando, avisa avisad
 es ayudar: ayudo ayuda ayudamos, ayudé ayudó ayudaron, ayude ayudemos, ayudaré, ayudara, ayudado, ayudando, ayuda ayudad
@@ -604,8 +626,10 @@ es bastar: basto basta bastamos, basté bastó bastaron, baste bastemos, bastar�
 es bautizar: bautizo bautiza bautizamos, bauticé bautizó bautizaron, bautice bauticemos, bautizaré, bautizara, bautizado, bautizando, bautiza bautizad
 es beber: bebo bebe bebemos, bebí bebió bebieron, beba bebamos, beberé, bebiera, bebido, bebiendo, bebe bebed
 es beneficiar: beneficio beneficia beneficiamos, beneficié benefició beneficiaron, beneficie beneficiemos, beneficiaré, beneficiara, beneficiado, beneficiando, beneficia beneficiad
+es bloquear: bloqueo bloquea bloqueamos, bloqueé bloqueó bloquearon, bloquee bloqueemos, bloquearé, bloqueara, bloqueado, bloqueando, bloquea bloquead
 es bombardear: bombardeo bombardea bombardeamos, bombardeé bombardeó bombardearon, bombardee bombardeemos, bombardearé, bombardeara, bombardeado, bombardeando, bombardea bombardead
 es borrar: borro borra borramos, borré borró borraron, borre borremos, borraré, borrara, borrado, borrando, borra borrad
+es brindar: brindo brinda brindamos, brindé brindó brindaron, brinde brindemos, brindaré, brindara, brindado, brindando, brinda brindad
 es burlarse: burlo burla burlamos, burlé burló burlaron, burle burlemos, burlaré, burlara, burlado, burlando, burla burlad
 es buscar: busco busca buscamos, busqué buscó buscaron, busque busquemos, buscaré, buscara, buscado, buscando, busca buscad
 es caber: quepo cabe cabemos, cupe cupo cupieron, quepa quepamos, cabré, cupiera, cabido, cabiendo, cabe cabed
@@ -679,6 +703,7 @@ es contradecir: contradigo contradice contradecimos, contradije contradijo contr
 es contratar: contrato contrata contratamos, contraté contrató contrataron, contrate contratemos, contrataré, contratara, contratado, contratando, contrata contratad
 es contribuir: contribuyo contribuye contribuimos, contribuí contribuyó contribuyeron, contribuya contribuyamos, contribuiré, contribuyera, contribuido, contribuyendo, contribuye contribuid
 es controlar: controlo controla controlamos, controlé controló controlaron, controle controlemos, controlaré, controlara, controlado, controlando, controla controlad
+es convencer: convenzo convence convencemos, convencí convenció convencieron, convenza convenzamos, convenceré, convenciera, convencido, convenciendo, convence convenced
 es convenir: convengo conviene convenimos, convine convino convinieron, convenga convengamos, convendré, conviniera, convenido, conviniendo, convenid
 es convertir: convierto convierte convertimos, convertí convirtió convirtieron, convierta convirtamos, convertiré, convirtiera, convertido, convirtiendo, convierte convertid
 es convivir: convivo convive convivimos, conviví convivió convivieron, conviva convivamos, conviviré, conviviera, convivido, conviviendo, convive convivid
@@ -747,6 +772,7 @@ es diezmar: diezmo diezma diezmamos, diezmé diezmó diezmaron, diezme diezmemos
 es diluviar: diluvio diluvia diluviamos, diluvié diluvió diluviaron, diluvie diluviemos, diluviaré, diluviara, diluviado, diluviando, diluvia diluviad
 es dimitir: dimito dimite dimitimos, dimití dimitió dimitieron, dimita dimitamos, dimitiré, dimitiera, dimitido, dimitiendo, dimite dimitid
 es dirigir: dirijo dirige dirigimos, dirigí dirigió dirigieron, dirija dirijamos, dirigiré, dirigiera, dirigido, dirigiendo, dirige dirigid
+es disculpar: disculpo disculpa disculpamos, disculpé disculpó disculparon, disculpe disculpemos, disculparé, disculpara, disculpado, disculpando, disculpa disculpad
 es discutir: discuto discute discutimos, discutí discutió discutieron, discuta discutamos, discutiré, discutiera, discutido, discutiendo, discute discutid
 es diseñar: diseño diseña diseñamos, diseñé diseñó diseñaron, diseñe diseñemos, diseñaré, diseñara, diseñado, diseñando, diseña diseñad
 es disolver: disuelvo disuelve disolvemos, disolví disolvió disolvieron, disuelva disolvamos, disolveré, disolviera, disuelto, disolviendo, disuelve disolved
@@ -769,6 +795,7 @@ es emitir: emito emite emitimos, emití emitió emitieron, emita emitamos, emiti
 es empacar: empaco empaca empacamos, empaqué empacó empacaron, empaque empaquemos, empacaré, empacara, empacado, empacando, empaca empacad
 es empalagar: empalago empalaga empalagamos, empalagué empalagó empalagaron, empalague empalaguemos, empalagaré, empalagara, empalagado, empalagando, empalaga empalagad
 es empatar: empato empata empatamos, empaté empató empataron, empate empatemos, empataré, empatara, empatado, empatando, empata empatad
+es empeñar: empeño empeña empeñamos, empeñé empeñó empeñaron, empeñe empeñemos, empeñaré, empeñara, empeñado, empeñando, empeña empeñad
 es empeorar: empeoro empeora empeoramos, empeoré empeoró empeoraron, empeore empeoremos, empeoraré, empeorara, empeorado, empeorando, empeora empeorad
 es empezar: empiezo empieza empezamos, empecé empezó empezaron, empiece empecemos, empezaré, empezara, empezado, empezando, empieza empezad
 es emplear: empleo emplea empleamos, empleé empleó emplearon, emplee empleemos, emplearé, empleara, empleado, empleando, emplea emplead
@@ -777,6 +804,7 @@ es encarcelar: encarcelo encarcela encarcelamos, encarcelé encarceló encarcela
 es encargar: encargo encarga encargamos, encargué encargó encargaron, encargue encarguemos, encargaré, encargara, encargado, encargando, encarga encargad
 es encariñarse: encariño encariña encariñamos, encariñé encariñó encariñaron, encariñe encariñemos, encariñaré, encariñara, encariñado, encariñando, encariña encariñad
 es encender: enciendo enciende encendemos, encendí encendió encendieron, encienda encendamos, encenderé, encendiera, encendido, encendiendo, enciende encended
+es encoger: encojo encoge encogemos, encogí encogió encogieron, encoja encojamos, encogeré, encogiera, encogido, encogiendo, encoge encoged
 es encontrar: encuentro encuentra encontramos, encontré encontró encontraron, encuentre encontremos, encontraré, encontrara, encontrado, encontrando, encuentra encontrad
 es enfermar: enfermo enferma enfermamos, enfermé enfermó enfermaron, enferme enfermemos, enfermaré, enfermara, enfermado, enfermando, enferma enfermad
 es enfrentar: enfrento enfrenta enfrentamos, enfrenté enfrentó enfrentaron, enfrente enfrentemos, enfrentaré, enfrentara, enfrentado, enfrentando, enfrenta enfrentad
@@ -825,7 +853,9 @@ es extender: extiendo extiende extendemos, extendí extendió extendieron, extie
 es extinguir: extingo extingue extinguimos, extinguí extinguió extinguieron, extinga extingamos, extinguiré, extinguiera, extinguido, extinguiendo, extingue extinguid
 es extraer: extraigo extrae extraemos, extraje extrajo extrajeron, extraiga extraigamos, extraeré, extrajera, extraído, extrayendo, extrae extraed
 es extrañar: extraño extraña extrañamos, extrañé extrañó extrañaron, extrañe extrañemos, extrañaré, extrañara, extrañado, extrañando, extraña extrañad
+es fallecer: fallezco fallece fallecemos, fallecí falleció fallecieron, fallezca fallezcamos, falleceré, falleciera, fallecido, falleciendo, fallece falleced
 es favorecer: favorezco favorece favorecemos, favorecí favoreció favorecieron, favorezca favorezcamos, favoreceré, favoreciera, favorecido, favoreciendo, favorece favoreced
+es felicitar: felicito felicita felicitamos, felicité felicitó felicitaron, felicite felicitemos, felicitaré, felicitara, felicitado, felicitando, felicita felicitad
 es fiarse: fío fía fiamos, fie fio fiaron, fíe fiemos, fiaré, fiara, fiado, fiando, fía fiad
 es fijar: fijo fija fijamos, fijé fijó fijaron, fije fijemos, fijaré, fijara, fijado, fijando, fija fijad
 es filmar: filmo filma filmamos, filmé filmó filmaron, filme filmemos, filmaré, filmara, filmado, filmando, filma filmad
@@ -833,6 +863,7 @@ es financiar: financio financia financiamos, financié financió financiaron, fi
 es fingir: finjo finge fingimos, fingí fingió fingieron, finja finjamos, fingiré, fingiera, fingido, fingiendo, finge fingid
 es firmar: firmo firma firmamos, firmé firmó firmaron, firme firmemos, firmaré, firmara, firmado, firmando, firma firmad
 es formar: formo forma formamos, formé formó formaron, forme formemos, formaré, formara, formado, formando, forma formad
+es forzar: fuerzo fuerza forzamos, forcé forzó forzaron, fuerce forcemos, forzaré, forzara, forzado, forzando, fuerza forzad
 es fracasar: fracaso fracasa fracasamos, fracasé fracasó fracasaron, fracase fracasemos, fracasaré, fracasara, fracasado, fracasando, fracasa fracasad
 es fregar: friego friega fregamos, fregué fregó fregaron, friegue freguemos, fregaré, fregara, fregado, fregando, friega fregad
 es frenar: freno frena frenamos, frené frenó frenaron, frene frenemos, frenaré, frenara, frenado, frenando, frena frenad
@@ -899,6 +930,7 @@ es lesionarse: lesiono lesiona lesionamos, lesioné lesionó lesionaron, lesione
 es levantar: levanto levanta levantamos, levanté levantó levantaron, levante levantemos, levantaré, levantara, levantado, levantando, levanta levantad
 es liberar: libero libera liberamos, liberé liberó liberaron, libere liberemos, liberaré, liberara, liberado, liberando, libera liberad
 es librarse: libro libra libramos, libré libró libraron, libre libremos, libraré, librara, librado, librando, libra librad
+es limitar: limito limita limitamos, limité limitó limitaron, limite limitemos, limitaré, limitara, limitado, limitando, limita limitad
 es limpiar: limpio limpia limpiamos, limpié limpió limpiaron, limpie limpiemos, limpiaré, limpiara, limpiado, limpiando, limpia limpiad
 es llamar: llamo llama llamamos, llamé llamó llamaron, llame llamemos, llamaré, llamara, llamado, llamando, llama llamad
 es llegar: llego llega llegamos, llegué llegó llegaron, llegue lleguemos, llegaré, llegara, llegado, llegando, llega llegad
@@ -925,6 +957,7 @@ es merecer: merezco merece merecemos, merecí mereció merecieron, merezca merez
 es merendar: meriendo merienda merendamos, merendé merendó merendaron, meriende merendemos, merendaré, merendara, merendado, merendando, merienda merendad
 es meter: meto mete metemos, metí metió metieron, meta metamos, meteré, metiera, metido, metiendo, mete meted
 es mirar: miro mira miramos, miré miró miraron, mire miremos, miraré, mirara, mirado, mirando, mira mirad
+es mofar: mofo mofa mofamos, mofé mofó mofaron, mofe mofemos, mofaré, mofara, mofado, mofando, mofa mofad
 es molestar: molesto molesta molestamos, molesté molestó molestaron, moleste molestemos, molestaré, molestara, molestado, molestando, molesta molestad
 es montar: monto monta montamos, monté montó montaron, monte montemos, montaré, montara, montado, montando, monta montad
 es morir: muero muere morimos, morí murió murieron, muera muramos, moriré, muriera, muerto, muriendo, muere morid
@@ -949,6 +982,7 @@ es ocurrir: ocurro ocurre ocurrimos, ocurrí ocurrió ocurrieron, ocurra ocurram
 es ofender: ofendo ofende ofendemos, ofendí ofendió ofendieron, ofenda ofendamos, ofenderé, ofendiera, ofendido, ofendiendo, ofende ofended
 es ofrecer: ofrezco ofrece ofrecemos, ofrecí ofreció ofrecieron, ofrezca ofrezcamos, ofreceré, ofreciera, ofrecido, ofreciendo, ofrece ofreced
 es oír: oigo oye oímos, oí oyó oyeron, oiga oigamos, oiré, oyera, oído, oyendo, oye oíd
+es oler: huelo huele olemos, olí olió olieron, huela olamos, oleré, oliera, olido, oliendo, huele oled
 es olvidar: olvido olvida olvidamos, olvidé olvidó olvidaron, olvide olvidemos, olvidaré, olvidara, olvidado, olvidando, olvida olvidad
 es oponerse: opongo opone oponemos, opuse opuso opusieron, oponga opongamos, opondré, opusiera, opuesto, oponiendo, oponed
 es optar: opto opta optamos, opté optó optaron, opte optemos, optaré, optara, optado, optando, opta optad
@@ -957,6 +991,7 @@ es organizar: organizo organiza organizamos, organicé organizó organizaron, or
 es oscurecer: oscurezco oscurece oscurecemos, oscurecí oscureció oscurecieron, oscurezca oscurezcamos, oscureceré, oscureciera, oscurecido, oscureciendo, oscurece oscureced
 es pactar: pacto pacta pactamos, pacté pactó pactaron, pacte pactemos, pactaré, pactara, pactado, pactando, pacta pactad
 es pagar: pago paga pagamos, pagué pagó pagaron, pague paguemos, pagaré, pagara, pagado, pagando, paga pagad
+es paralizar: paralizo paraliza paralizamos, paralicé paralizó paralizaron, paralice paralicemos, paralizaré, paralizara, paralizado, paralizando, paraliza paralizad
 es parar: paro para paramos, paré paró pararon, pare paremos, pararé, parara, parado, parando, para parad
 es parecer: parezco parece parecemos, parecí pareció parecieron, parezca parezcamos, pareceré, pareciera, parecido, pareciendo, parece pareced
 es participar: participo participa participamos, participé participó participaron, participe participemos, participaré, participara, participado, participando, participa participad
@@ -991,6 +1026,7 @@ es preguntar: pregunto pregunta preguntamos, pregunté preguntó preguntaron, pr
 es premiar: premio premia premiamos, premié premió premiaron, premie premiemos, premiaré, premiara, premiado, premiando, premia premiad
 es prender: prendo prende prendemos, prendí prendió prendieron, prenda prendamos, prenderé, prendiera, prendido, prendiendo, prende prended
 es preparar: preparo prepara preparamos, preparé preparó prepararon, prepare preparemos, prepararé, preparara, preparado, preparando, prepara preparad
+es prescindir: prescindo prescinde prescindimos, prescindí prescindió prescindieron, prescinda prescindamos, prescindiré, prescindiera, prescindido, prescindiendo, prescinde prescindid
 es presentar: presento presenta presentamos, presenté presentó presentaron, presente presentemos, presentaré, presentara, presentado, presentando, presenta presentad
 es presidir: presido preside presidimos, presidí presidió presidieron, presida presidamos, presidiré, presidiera, presidido, presidiendo, preside presidid
 es prestar: presto presta prestamos, presté prestó prestaron, preste prestemos, prestaré, prestara, prestado, prestando, presta prestad
@@ -999,6 +1035,7 @@ es probar: pruebo prueba probamos, probé probó probaron, pruebe probemos, prob
 es proceder: procedo procede procedemos, procedí procedió procedieron, proceda procedamos, procederé, procediera, procedido, procediendo, procede proceded
 es procesar: proceso procesa procesamos, procesé procesó procesaron, procese procesemos, procesaré, procesara, procesado, procesando, procesa procesad
 es proclamar: proclamo proclama proclamamos, proclamé proclamó proclamaron, proclame proclamemos, proclamaré, proclamara, proclamado, proclamando, proclama proclamad
+es producir: produzco produce producimos, produje produjo produjeron, produzca produzcamos, produciré, produjera, producido, produciendo, produce producid
 es prohibir: prohíbo prohíbe prohibimos, prohibí prohibió prohibieron, prohíba prohibamos, prohibiré, prohibiera, prohibido, prohibiendo, prohíbe prohibid
 es prometer: prometo promete prometemos, prometí prometió prometieron, prometa prometamos, prometeré, prometiera, prometido, prometiendo, promete prometed
 es pronunciar: pronuncio pronuncia pronunciamos, pronuncié pronunció pronunciaron, pronuncie pronunciemos, pronunciaré, pronunciara, pronunciado, pronunciando, pronuncia pronunciad
@@ -1033,6 +1070,7 @@ es redactar: redacto redacta redactamos, redacté redactó redactaron, redacte r
 es redimir: redimo redime redimimos, redimí redimió redimieron, redima redimamos, redimiré, redimiera, redimido, redimiendo, redime redimid
 es redondear: redondeo redondea redondeamos, redondeé redondeó redondearon, redondee redondeemos, redondearé, redondeara, redondeado, redondeando, redondea redondead
 es reducir: reduzco reduce reducimos, reduje redujo redujeron, reduzca reduzcamos, reduciré, redujera, reducido, reduciendo, reduce reducid
+es reemplazar: reemplazo reemplaza reemplazamos, reemplacé reemplazó reemplazaron, reemplace reemplacemos, reemplazaré, reemplazara, reemplazado, reemplazando, reemplaza reemplazad
 es refugiarse: refugio refugia refugiamos, refugié refugió refugiaron, refugie refugiemos, refugiaré, refugiara, refugiado, refugiando, refugia refugiad
 es regalar: regalo regala regalamos, regalé regaló regalaron, regale regalemos, regalaré, regalara, regalado, regalando, regala regalad
 es regar: riego riega regamos, regué regó regaron, riegue reguemos, regaré, regara, regado, regando, riega regad
@@ -1059,6 +1097,7 @@ es resistir: resisto resiste resistimos, resistí resistió resistieron, resista
 es resolver: resuelvo resuelve resolvemos, resolví resolvió resolvieron, resuelva resolvamos, resolveré, resolviera, resuelto, resolviendo, resuelve resolved
 es respetar: respeto respeta respetamos, respeté respetó respetaron, respete respetemos, respetaré, respetara, respetado, respetando, respeta respetad
 es responder: respondo responde respondemos, respondí respondió respondieron, responda respondamos, responderé, respondiera, respondido, respondiendo, responde responded
+es responsabilizar: responsabilizo responsabiliza responsabilizamos, responsabilicé responsabilizó responsabilizaron, responsabilice responsabilicemos, responsabilizaré, responsabilizara, responsabilizado, responsabilizando, responsabiliza responsabilizad
 es restablecer: restablezco restablece restablecemos, restablecí restableció restablecieron, restablezca restablezcamos, restableceré, restableciera, restablecido, restableciendo, restablece restableced
 es restaurar: restauro restaura restauramos, restauré restauró restauraron, restaure restauremos, restauraré, restaurara, restaurado, restaurando, restaura restaurad
 es resultar: resulto resulta resultamos, resulté resultó resultaron, resulte resultemos, resultaré, resultara, resultado, resultando, resulta resultad
@@ -1069,6 +1108,7 @@ es retransmitir: retransmito retransmite retransmitimos, retransmití retransmit
 es reunir: reúno reúne reunimos, reuní reunió reunieron, reúna reunamos, reuniré, reuniera, reunido, reuniendo, reúne reunid
 es revisar: reviso revisa revisamos, revisé revisó revisaron, revise revisemos, revisaré, revisara, revisado, revisando, revisa revisad
 es rezar: rezo reza rezamos, recé rezó rezaron, rece recemos, rezaré, rezara, rezado, rezando, reza rezad
+es robar: robo roba robamos, robé robó robaron, robe robemos, robaré, robara, robado, robando, roba robad
 es rodar: ruedo rueda rodamos, rodé rodó rodaron, ruede rodemos, rodaré, rodara, rodado, rodando, rueda rodad
 es rodear: rodeo rodea rodeamos, rodeé rodeó rodearon, rodee rodeemos, rodearé, rodeara, rodeado, rodeando, rodea rodead
 es romper: rompo rompe rompemos, rompí rompió rompieron, rompa rompamos, romperé, rompiera, roto, rompiendo, rompe romped
@@ -1125,6 +1165,7 @@ es tirar: tiro tira tiramos, tiré tiró tiraron, tire tiremos, tiraré, tirara,
 es tocar: toco toca tocamos, toqué tocó tocaron, toque toquemos, tocaré, tocara, tocado, tocando, toca tocad
 es tolerar: tolero tolera toleramos, toleré toleró toleraron, tolere toleremos, toleraré, tolerara, tolerado, tolerando, tolera tolerad
 es tomar: tomo toma tomamos, tomé tomó tomaron, tome tomemos, tomaré, tomara, tomado, tomando, toma tomad
+es topar: topo topa topamos, topé topó toparon, tope topemos, toparé, topara, topado, topando, topa topad
 es torturar: torturo tortura torturamos, torturé torturó torturaron, torture torturemos, torturaré, torturara, torturado, torturando, tortura torturad
 es trabajar: trabajo trabaja trabajamos, trabajé trabajó trabajaron, trabaje trabajemos, trabajaré, trabajara, trabajado, trabajando, trabaja trabajad
 es traducir: traduzco traduce traducimos, traduje tradujo tradujeron, traduzca traduzcamos, traduciré, tradujera, traducido, traduciendo, traduce traducid
@@ -1135,9 +1176,11 @@ es trasladar: traslado traslada trasladamos, trasladé trasladó trasladaron, tr
 es trasnochar: trasnocho trasnocha trasnochamos, trasnoché trasnochó trasnocharon, trasnoche trasnochemos, trasnocharé, trasnochara, trasnochado, trasnochando, trasnocha trasnochad
 es tratar: trato trata tratamos, traté trató trataron, trate tratemos, trataré, tratara, tratado, tratando, trata tratad
 es triunfar: triunfo triunfa triunfamos, triunfé triunfó triunfaron, triunfe triunfemos, triunfaré, triunfara, triunfado, triunfando, triunfa triunfad
+es tropezar: tropiezo tropieza tropezamos, tropecé tropezó tropezaron, tropiece tropecemos, tropezaré, tropezara, tropezado, tropezando, tropieza tropezad
 es tutear: tuteo tutea tuteamos, tuteé tuteó tutearon, tutee tuteemos, tutearé, tuteara, tuteado, tuteando, tutea tutead
 es unir: uno une unimos, uní unió unieron, una unamos, uniré, uniera, unido, uniendo, une unid
 es usar: uso usa usamos, usé usó usaron, use usemos, usaré, usara, usado, usando, usa usad
+es utilizar: utilizo utiliza utilizamos, utilicé utilizó utilizaron, utilice utilicemos, utilizaré, utilizara, utilizado, utilizando, utiliza utilizad
 es vaciar: vacío vacía vaciamos, vacié vació vaciaron, vacíe vaciemos, vaciaré, vaciara, vaciado, vaciando, vacía vaciad
 es valer: valgo vale valemos, valí valió valieron, valga valgamos, valdré, valiera, valido, valiendo, vale valed
 es vencer: venzo vence vencemos, vencí venció vencieron, venza venzamos, venceré, venciera, vencido, venciendo, vence venced

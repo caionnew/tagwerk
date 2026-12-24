@@ -14,7 +14,7 @@ mindre|liten|weniger, kleiner
 pluggar|plugga|lernen, studieren (umgangssprachlich)
 samtidigt|samtidigt|gleichzeitig; samtidigt som = während
 heltid|heltid|Vollzeit
-ute|ute|draußen; tidigt ute = früh dran
+ute|ute|draußen; tidigt ute = früh dran; vara ute efter = es abgesehen haben auf
 å|å|ach; å ena sidan … å andra sidan = einerseits … andererseits
 sidan|sida|die Seite
 soligt|solig|sonnig
@@ -372,14 +372,14 @@ behöver|behöva|braucht; inte behöva = nicht müssen
 beställa||bestellen
 bil||Auto
 blev|bli|wurde (werden)
-bli||werden
+bli||werden; bli av med = loswerden
 blir|bli|wird (werden)
 bodde|bo|wohnte (wohnen)
 bor|bo|wohnt (wohnen)
 borde|böra|sollte
 bort||weg; tappa bort = verlieren
 bott|bo|gewohnt (Supinum)
-bra||gut
+bra||gut; bra på = gut in
 brev||Brief
 bror||Bruder; auch Vorname (Bror)
 bröd||Brot
@@ -413,7 +413,7 @@ finns|finnas|det finns = es gibt
 flera||mehrere
 flytta||umziehen
 flyttar|flytta|zieht um (umziehen)
-fram||vor, nach vorn; komma fram = ankommen; fram till = bis (zeitlich)
+fram||vor, nach vorn; komma fram = ankommen; fram till = bis (zeitlich); se fram emot = sich freuen auf
 fredag||Freitag
 frågar|fråga|fragt (fragen)
 får|få|darf; bekommt (dürfen, bekommen); als Nomen: Schaf, Schafe (ett får)
@@ -428,7 +428,7 @@ ge||geben; ge upp = aufgeben; ge ut = herausgeben
 gillar|gilla|mag (mögen)
 glad||froh
 glömt|glömma|vergessen (Supinum)
-gå||gehen; går att = lässt sich, ist möglich; gå med i = beitreten; gå med på = einwilligen
+gå||gehen; går att = lässt sich, ist möglich; gå med i = beitreten; gå med på = einwilligen; gå ut på = darum gehen
 går|gå|geht; fährt (Zug); i går = gestern; i går kväll = gestern Abend
 göteborg||Göteborg (Stadt)
 ha||haben
@@ -879,7 +879,7 @@ emellan|emellan|dazwischen
 klart|klar|fertig, klar
 blanketten|blankett|das Formular
 fungerar|fungera|funktioniert
-fel|fel|Fehler; falsch; minnas fel = sich falsch erinnern; det var inte ditt fel = es war nicht deine Schuld
+fel|fel|Fehler; falsch; minnas fel = sich falsch erinnern; det var inte ditt fel = es war nicht deine Schuld; ta fel på = sich irren in
 gärningsmannen|gärningsman|der Täter
 greps|gripa|wurde gefasst (Passiv, Präteritum)
 förväntas|förvänta|wird erwartet (Passiv)
@@ -1165,7 +1165,7 @@ ronja||Ronja (Vorname)
 rövardotter||Räubertochter; Ronja Rövardotter = Ronja Räubertochter
 lejonhjärta||Löwenherz; bröderna Lejonhjärta = die Brüder Löwenherz
 översatta|översätta|übersetzt (Plural)
-översätta||übersetzen
+översätta||übersetzen; översätta till = übersetzen in
 surströmming||Surströmming, gesäuerter Ostseehering (en-Wort)
 strömming||Ostseehering (en-Wort)
 jäsa||gären
@@ -1256,7 +1256,7 @@ rätt||richtig; Recht, Anspruch (en-Wort); ha rätt = recht haben; rätt till = 
 föräldrapenning||Elterngeld (en-Wort)
 per||pro, je
 delas|dela|geteilt werden (Präsens Passiv)
-dela||teilen
+dela||teilen; dela med sig av = etwas mit anderen teilen
 mellan||zwischen
 reserverade|reservera|reserviert (Plural)
 reservera||reservieren
@@ -1379,7 +1379,7 @@ hamnar|hamna|landen, geraten (Präsens)
 hamna||landen, geraten
 skatteverket||das Skatteverket (schwedische Steuerbehörde)
 räknas|räkna|gelten als, gezählt werden (Präsens Passiv)
-räkna||rechnen, zählen
+räkna||rechnen, zählen; räkna med = rechnen mit
 allmänna|allmän|öffentlich, allgemein (Plural und bestimmte Form); allmänna handlingar = öffentliche Akten
 allmän||allgemein, öffentlich
 kunnat|kunna|können (Supinum)
@@ -1485,7 +1485,7 @@ bostad||Wohnung (en-Wort)
 rivits|riva|abgerissen werden (Supinum Passiv)
 riva||abreißen
 ersatts|ersätta|ersetzt werden (Supinum Passiv)
-ersätta||ersetzen
+ersätta||ersetzen; ersätta med = ersetzen durch
 kostnaden|kostnad|die Kosten
 kostnad||Kosten (en-Wort)
 vissa|viss|gewisse, manche (Plural)
@@ -2015,7 +2015,7 @@ replikerna|replik|die Repliken, die Dialogzeilen
 replik||Replik, Dialogzeile (en-Wort)
 utantill||auswendig
 skrattar|skratta|lachen (Präsens)
-skratta||lachen
+skratta||lachen; skratta åt = lachen über
 ställen|ställe|Stellen (Plural)
 rot||Wurzel (en-Wort); slå rot = Wurzeln schlagen
 förklaring||Erklärung (en-Wort)
@@ -2184,7 +2184,7 @@ evenemang||Veranstaltung (ett-Wort)
 arrangörer|arrangör|Veranstalter (Plural)
 arrangör||Veranstalter (en-Wort)
 förtjusta|förtjust|begeistert (Plural)
-förtjust||begeistert, angetan
+förtjust||begeistert, angetan; förtjust i = angetan von, begeistert von
 mässa||Messe (en-Wort)
 lobbyister|lobbyist|Lobbyisten (Plural)
 lobbyist||Lobbyist (en-Wort)
@@ -2407,7 +2407,7 @@ olämpliga|olämplig|ungeeignet (Plural und bestimmte Form)
 olämplig||ungeeignet
 tanke||Gedanke (en-Wort)
 brett|bred|breit (t-Form)
-kritik||Kritik (en-Wort)
+kritik||Kritik (en-Wort); kritik mot = Kritik an
 världskriget|världskrig|der Weltkrieg
 världskrig||Weltkrieg (ett-Wort)
 avdelning||Abteilung (en-Wort)
@@ -2442,7 +2442,7 @@ robles||Robles (Familienname)
 meänkieli||Meänkieli: Sprache der Tornedalfinnen
 tornedalen||das Tornedal (an der Grenze zu Finnland)
 skiljer|skilja|trennen (Präsens)
-skilja||trennen, unterscheiden
+skilja||trennen, unterscheiden; skilja sig från = sich scheiden lassen von
 finskan|finska|das Finnische
 svenskan|svenska|das Schwedische
 kallades||genannt werden (Präteritum Passiv)
@@ -2530,14 +2530,14 @@ vilken||welcher
 tydlig||deutlich
 minut||Minute (en-Wort)
 försiktig||vorsichtig
-hålla||halten
+hålla||halten; hålla fast vid = festhalten an
 bestå||bestehen; bestå av = bestehen aus
 titta||schauen, gucken
 böra||sollen (bör = sollte)
 skida||Ski (en-Wort)
 förhandling||Verhandlung (en-Wort)
 heta||heißen
-känna||kennen; fühlen
+känna||kennen; fühlen; känna igen = wiedererkennen
 abisko||Abisko (Ort in Lappland, bekannt für Polarlichter)
 allas|alla|aller (Genitiv); till allas förvåning = zu aller Überraschung
 allvarligt|allvarlig|ernst (t-Form)
@@ -2553,7 +2553,7 @@ avtalet|avtal|der Vertrag, die Vereinbarung
 behövdes|behövas|war nötig, wurde gebraucht (Präteritum)
 berlin||Berlin
 bestämt|bestämma|entschieden, beschlossen (Supinum); bestämma sig = sich entscheiden
-besviken||enttäuscht
+besviken||enttäuscht; besviken på = enttäuscht von
 biljetterna|biljett|die Tickets, die Eintrittskarten
 boka||buchen
 brand||Brand, Feuer
@@ -4632,7 +4632,7 @@ gillade|gilla|mochte (Präteritum)
 promenerade|promenera|ging spazieren (Präteritum)
 substantiv||Substantiv, Nomen (ett-Wort)
 substantivet|substantiv|das Substantiv
-anpassa||anpassen
+anpassa||anpassen; anpassa sig till = sich anpassen an
 finne||Finne, Finnin (en-Wort); finländare = Bürger Finnlands
 finnar|finne|Finnen
 avbryta||abbrechen, unterbrechen
@@ -4701,7 +4701,7 @@ indraget|indragen|eingezogen (Führerschein); körkortet blev indraget = der Fü
 återkallats|återkalla|widerrufen, entzogen (Passiv, Supinum)
 förblir|förbli|bleiben (unverändert); förblir stängt = bleibt geschlossen
 nyåret|nyår|Neujahr
-tag|tag|der Griff; ett tag = eine Weile
+tag|tag|der Griff; ett tag = eine Weile; få tag på = auftreiben, erreichen; få tag i = auftreiben, erreichen
 strömmar|ström|die Ströme; regna i strömmar = in Strömen regnen
 hälla|hälla|gießen; det häller ner = es schüttet
 lantbruk||die Landwirtschaft, der Bauernhof
@@ -5092,6 +5092,187 @@ stunder|stund|Weilen, Momente (Plural)
 jättegod||sehr lecker (umgangssprachlich)
 jättebra||super, sehr gut (umgangssprachlich)
 koka||in Wasser kochen, sieden; Essen kochen = laga mat
+glasögon||Brille (Plural, ohne Endung)
+brillor|brilla|Brille (Plural, umgangssprachlich)
+mörker||Dunkelheit (ett-Wort)
+mörkret|mörker|die Dunkelheit
+mörkrädd||ängstlich im Dunkeln
+konstintresserad||kunstinteressiert
+stolta|stolt|stolz (Plural und bestimmte Form); stolt över = stolz auf
+hänga||hängen; det hänger på = es liegt an, es hängt ab von
+läxan|läxa|die Hausaufgabe
+läxor|läxa|Hausaufgaben (Plural)
+läxläsning||Hausaufgabenmachen (en-Wort)
+läxläsningen|läxläsning|das Hausaufgabenmachen
+spöke||Gespenst (ett-Wort)
+spöken|spöke|Gespenster (Plural)
+allergisk||allergisch; allergisk mot = allergisch gegen
+nöt||Nuss (en-Wort)
+nötter|nöt|Nüsse (Plural)
+nötallergi||Nussallergie (en-Wort)
+nötallergiker||Nussallergiker, Nussallergikerin (en-Wort)
+påminna||erinnern; påminna om = erinnern an
+less||überdrüssig (umgangssprachlich); less på = etwas satthaben
+tröttna||müde werden; tröttna på = etwas sattbekommen
+strunta||pfeifen auf, sich nicht kümmern; strunta i = pfeifen auf
+detsamma||dasselbe; det gör mig detsamma = es ist mir gleich
+skilsmässa||Scheidung (en-Wort); ta ut skilsmässa = sich scheiden lassen
+make||Ehemann (en-Wort)
+vänlig||freundlich; vänlig mot = freundlich zu
+lov||Erlaubnis; Ferien; få lov att = dürfen
+datum||Datum (ett-Wort)
+datumet|datum|das Datum
+missta||irren (mit sig: sich irren)
+misstog|missta|irrte (Präteritum); misstog mig = irrte mich
+rederi||Reederei (ett-Wort)
+rederiet|rederi|die Reederei
+benbrott||Beinbruch, Knochenbruch (ett-Wort)
+hindra||hindern; hindra från = hindern an
+slutföra||abschließen, zu Ende führen
+doktorsavhandlingen|doktorsavhandling|die Doktorarbeit
+avhandlingen|avhandling|die Abhandlung, die Doktorarbeit
+miljöaktivist||Umweltschützer, Umweltaktivist (en-Wort)
+miljöaktivister|miljöaktivist|Umweltschützer (Plural)
+miljövänner|miljövän|Umweltfreunde (Plural)
+miljökämpar|miljökämpe|Umweltkämpfer (Plural)
+anklaga||anklagen, beschuldigen; anklaga för = vorwerfen
+beskylla||beschuldigen; beskylla för = vorwerfen
+giftigt|giftig|giftig (ett-Form)
+avloppsvatten||Abwasser (ett-Wort)
+försvararen|försvarare|der Verteidiger
+försvarsadvokat||Strafverteidiger (en-Wort)
+försvarsadvokaten|försvarsadvokat|der Strafverteidiger
+övertyga||überzeugen; övertyga om = überzeugen von
+klient||Mandant, Klient (en-Wort)
+klienten|klient|der Mandant
+klients|klient|des Mandanten
+klientens|klient|des Mandanten (bestimmt)
+oskuld||Unschuld (en-Wort)
+tyda||deuten; tyda på = hindeuten auf
+mordbrand||Brandstiftung (en-Wort)
+nattsköterska||Nachtschwester (en-Wort)
+nattsköterskor|nattsköterska|Nachtschwestern (Plural)
+lida||leiden; lida av = leiden unter
+sömnstörning||Schlafstörung (en-Wort)
+sömnstörningar|sömnstörning|Schlafstörungen (Plural)
+sömnproblem||Schlafproblem, Schlafprobleme (ett-Wort)
+sömnsvårigheter|sömnsvårighet|Schlafprobleme (Plural)
+sömnbesvär||Schlafbeschwerden (ett-Wort)
+rävar|räv|Füchse (Plural)
+rävarna|räv|die Füchse (Plural)
+storstad||Großstadt (en-Wort)
+storstaden|storstad|die Großstadt
+storstan|storstad|die Großstadt (gesprochen)
+häpnadsväckande||verblüffend
+pausen|paus|die Pause
+miste||gå miste om = verpassen; ta miste på = sich irren in
+fiolsolo||Geigensolo (ett-Wort)
+fiolsolot|fiolsolo|das Geigensolo
+violinsolot|violinsolo|das Geigensolo
+fårbonde||Schafzüchter (en-Wort)
+fårbönderna|fårbonde|die Schafzüchter (Plural)
+fåruppfödarna|fåruppfödare|die Schafzüchter (Plural)
+fårfarmarna|fårfarmare|die Schafzüchter (Plural)
+bidrag||Zuschuss, Beitrag (ett-Wort)
+bidragen|bidrag|die Zuschüsse (Plural)
+bryssel||Brüssel
+hänvisad||angewiesen; hänvisad till = angewiesen auf
+hänvisade|hänvisad|angewiesen (Plural); hänvisad till = angewiesen auf
+kardiolog||Kardiologe (en-Wort)
+kardiologen|kardiolog|der Kardiologe
+hjärtläkaren|hjärtläkare|der Herzarzt
+hjärtspecialisten|hjärtspecialist|der Herzspezialist
+avråda||abraten; avråda från = abraten von
+jogga||joggen
+värme||Wärme, Hitze (en-Wort)
+värmen|värme|die Hitze, die Wärme
+hettan|hetta|die Hitze
+hett|het|heiß (ett-Form)
+bergsbestigare||Bergsteiger (en-Wort)
+bergsbestigarna|bergsbestigare|die Bergsteiger (Plural)
+bergsklättrarna|bergsklättrare|die Bergsteiger (Plural)
+klättrarna|klättrare|die Kletterer (Plural)
+medveten||bewusst; medveten om = sich bewusst
+medvetna|medveten|bewusst (Plural); medveten om = sich bewusst
+lavin||Lawine (en-Wort)
+laviner|lavin|Lawinen (Plural)
+lavinrisk||Lawinengefahr (en-Wort)
+lavinrisken|lavinrisk|die Lawinengefahr
+lavinfaran|lavinfara|die Lawinengefahr
+risk||Risiko, Gefahr (en-Wort)
+risken|risk|das Risiko, die Gefahr
+ägna||widmen; ägna sig åt = sich widmen
+biodling||Bienenzucht, Imkerei (en-Wort)
+biskötsel||Bienenpflege, Imkerei (en-Wort)
+pensionering||Pensionierung (en-Wort)
+pensioneringen|pensionering|die Pensionierung
+konditor||Konditor (en-Wort)
+konditorn|konditor|der Konditor
+ogärna||ungern
+skidstuga||Skihütte (en-Wort)
+skidstugan|skidstuga|die Skihütte
+nåt|något|etwas (gesprochen)
+besvikelse||Enttäuschung (en-Wort)
+huvudsak||Hauptsache (en-Wort); i huvudsak = im Wesentlichen
+datumen|datum|die Daten (Plural)
+drift||Betrieb (en-Wort); i drift = in Betrieb
+dumpa||abladen, illegal entsorgen
+storstadsliv||Großstadtleben (ett-Wort)
+storstadslivet|storstadsliv|das Großstadtleben
+motvilligt|motvillig|widerwillig
+vindkraftpark||Windpark (en-Wort)
+vindkraftparken|vindkraftpark|der Windpark
+bero||abhängen, liegen an; bero på = abhängen von
+drömma||träumen; drömma om = träumen von
+längta||sich sehnen; längta efter = sich sehnen nach
+elak||gemein, böse; elak mot = gemein zu
+rostiga|rostig|rostig (Plural und bestimmte Form)
+smyckena|smycke|der Schmuck, die Schmuckstücke (Plural)
+hemliga|hemlig|geheim (Plural und bestimmte Form)
+recept||Rezept (ett-Wort)
+vindkraftspark||Windpark (en-Wort)
+vindkraftsparken|vindkraftspark|der Windpark
+vindparken|vindpark|der Windpark
+högljuddare|högljudd|lauter (Komparativ)
+hårdare|hård|härter (Komparativ)
+arkitekt||Architekt (en-Wort)
+arkitekten|arkitekt|der Architekt
+plåttak||Blechdach (ett-Wort)
+plåttaket|plåttak|das Blechdach
+tegel||Ziegel (als Material, ett-Wort)
+tegelpanna||Dachziegel (en-Wort)
+tegelpannor|tegelpanna|Dachziegel (Plural)
+takpannor|takpanna|Dachziegel (Plural)
+taktegel||Dachziegel (als Material, ett-Wort)
+dikter|dikt|Gedichte (Plural)
+isländska||Isländisch (en-Wort)
+poesi||Lyrik, Dichtung (en-Wort)
+mask||Maske (en-Wort); Wurm
+masken|mask|die Maske; der Wurm
+röst||Stimme (en-Wort)
+rösten|röst|die Stimme
+papegoja||Papagei (en-Wort)
+veterinär||Tierarzt, Tierärztin (en-Wort)
+veterinären|veterinär|der Tierarzt, die Tierärztin
+nedflyttning||Abstieg (im Sport, en-Wort)
+nedflyttningen|nedflyttning|der Abstieg (im Sport)
+degraderingen|degradering|der Abstieg, die Herabstufung
+konkursens|konkurs|des Konkurses
+brant||steil; Abhang; på konkursens brant = kurz vor dem Konkurs
+taktik||Taktik (en-Wort)
+rörläggare||Klempner, Installateur (en-Wort)
+spelet|spel|das Spiel
+inbrottstjuv||Einbrecher (en-Wort)
+inbrottstjuvarna|inbrottstjuv|die Einbrecher (Plural)
+tjuvarna|tjuv|die Diebe (Plural)
+myntsamling||Münzsammlung (en-Wort)
+myntsamlingen|myntsamling|die Münzsammlung
+sikta||zielen; siktat in sig på = es abgesehen auf
+siffror|siffra|Zahlen, Ziffern (Plural); röda siffror = rote Zahlen
+utgåva||Ausgabe (en-Wort)
+utgåvan|utgåva|die Ausgabe
+pappersutgåvan|pappersutgåva|die gedruckte Ausgabe
+upplagan|upplaga|die Auflage, die Ausgabe
 `,
 es: `tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig
@@ -5225,7 +5406,7 @@ directora|director|Direktorin, Leiterin
 documentos|documento|Unterlagen, Dokumente
 durado|durar|gedauert (Partizip)
 enero||Januar
-enfadado||verärgert, wütend (Spanien, in Lateinamerika: enojado)
+enfadado||verärgert, wütend (Spanien, in Lateinamerika: enojado); enfadado con = sauer auf
 entró|entrar|kam herein, trat ein (Indefinido)
 escucharan|escuchar|(wenn) sie zuhören würden (Imperfecto de subjuntivo)
 esperábamos|esperar|wir erwarteten, warteten (Imperfecto)
@@ -5884,7 +6065,7 @@ sale|salir|fährt ab, geht hinaus
 se||sich; man; statt le vor lo, la
 seamos|ser|(dass) wir sind (Subjuntivo)
 segura|seguro|sicher
-seguro||sicher
+seguro||sicher; estar seguro de = sicher sein
 semana||Woche
 semanas|semana|Wochen
 sería|ser|wäre
@@ -6316,7 +6497,7 @@ noticia|noticia|Nachricht, Neuigkeit
 echó|echarse|warf; se echó a llorar = brach in Tränen aus
 echaron|echarse|warfen; se echaron a reír = fingen an zu lachen
 llorar|llorar|weinen
-reír|reír|lachen
+reír|reír|lachen; reír de = mit se: lachen über
 debe|deber|muss, soll; debe de = dürfte, wird wohl
 deben|deber|müssen, sollen; deben de = dürften, werden wohl
 terminar|terminar|beenden, fertig werden
@@ -6329,10 +6510,10 @@ dejamos|dejar|wir hörten auf (dejar de); wir lassen
 vernos|verse|uns sehen, uns treffen
 mudó|mudarse|zog um (Indefinido)
 escena|escena|Szene
-olvidar|olvidar|vergessen
+olvidar|olvidar|vergessen; olvidarse de = vergessen
 acabamos|acabar|wir beenden; acabamos de llegar = wir sind gerade angekommen
 acababa|acabar|beendete; acababa de salir = war gerade gegangen
-confiar|confiar|vertrauen
+confiar|confiar|vertrauen; confiar en = vertrauen
 perder|perder|verlieren, verpassen
 avión|avión|Flugzeug
 conté|contar|ich erzählte (Indefinido)
@@ -6399,7 +6580,7 @@ interesan|interesar|interessieren (Mehrzahl): me interesan los idiomas
 cuestan|costar|kosten, fallen schwer (Mehrzahl)
 alcanzan|alcanzar|reichen, erreichen (Mehrzahl)
 sienta|sentar|steht (Kleidung): te sienta bien = steht dir gut
-preguntar|preguntar|fragen
+preguntar|preguntar|fragen; preguntar por = fragen nach
 curso|curso|Kurs; Schuljahr
 visitamos|visitar|wir besuchten / wir besuchen
 lisboa|Lisboa|Lissabon
@@ -6698,7 +6879,7 @@ agosto||August
 buñol||Buñol (Ort bei Valencia)
 rojo||rot
 camiones|camión|Lastwagen (Plural)
-lleno||voll
+lleno||voll; lleno de = voller, voll mit
 tiran|tirar|werfen (Präsens)
 tirar||werfen; wegwerfen
 tirarse||sich stürzen, springen; tirarse a por alguien = hinterherspringen, um jemanden zu holen
@@ -6765,7 +6946,7 @@ jornada||Arbeitstag; jornada partida = geteilter Arbeitstag mit langer Mittagspa
 posguerra||Nachkriegszeit
 propuesto|proponer|vorschlagen (Partizip)
 proponer||vorschlagen
-cambiar||ändern, wechseln
+cambiar||ändern, wechseln; cambiar por = tauschen gegen
 costumbres|costumbre|Gewohnheiten, Bräuche
 costumbre||Gewohnheit, Brauch
 memoria||Erinnerung, Gedächtnis; memoria histórica = Erinnerungskultur
@@ -6940,7 +7121,7 @@ restricción||Einschränkung
 critican|criticar|kritisieren (Präsens)
 criticar||kritisieren
 culpe|culpar|beschuldigen (Subjuntivo)
-culpar||beschuldigen, die Schuld geben
+culpar||beschuldigen, die Schuld geben; culpar de = die Schuld geben an
 discute|discutir|bestreiten, diskutieren (Präsens)
 discutir||diskutieren, streiten; bestreiten
 necesitará|necesitar|brauchen (Futur)
@@ -7088,14 +7269,14 @@ principio||Anfang; Prinzip; al principio = am Anfang
 hubo|haber|es gab (Indefinido)
 inesperado||unerwartet
 amenazaron|amenazar|drohen (Indefinido)
-amenazar||drohen, bedrohen
+amenazar||drohen, bedrohen; amenazar con = drohen mit, drohen zu
 normas|norma|Vorschriften, Normen
 norma||Norm, Vorschrift
 unidos|unido|vereint (Plural); Estados Unidos = Vereinigte Staaten
 funciona|funcionar|funktionieren (Präsens)
 funcionar||funktionieren
 participan|participar|teilnehmen, mitmachen (Präsens)
-participar||teilnehmen
+participar||teilnehmen; participar en = teilnehmen an
 señalan|señalar|hinweisen, darauf hinweisen (Präsens)
 señalar||hinweisen, zeigen
 consumo||Konsum, Verbrauch
@@ -7195,7 +7376,7 @@ mojado||nass
 pp||PP: Partido Popular (spanische Partei)
 sector||Branche, Sektor
 recurrieron|recurrir|anfechten, Rechtsmittel einlegen (Indefinido)
-recurrir||anfechten; zurückgreifen auf
+recurrir||anfechten; zurückgreifen auf; recurrir a = zurückgreifen auf
 avaló|avalar|billigen, bestätigen (Indefinido)
 avalar||billigen, bestätigen
 ciento||hundert; por ciento = Prozent
@@ -7259,7 +7440,7 @@ burlas|burla|Spott
 burla||Spott
 cariño||Zuneigung
 murió|morir|sterben (Indefinido)
-morir||sterben
+morir||sterben; morir de = sterben an
 despidió|despedir|verabschieden (Indefinido)
 despedir||verabschieden; entlassen
 quererlo|querer|es wollen (Infinitiv mit Pronomen); sin quererlo = ungewollt
@@ -7487,7 +7668,7 @@ mamani||Mamani (Familienname)
 luchadores|luchador|Kämpfer, Ringer
 luchador||Kämpfer, Ringer
 burlaron|burlarse|sich lustig machen (Indefinido)
-burlarse||sich lustig machen
+burlarse||sich lustig machen; burlarse de = sich lustig machen über
 servía|servir|dienen, taugen (Imperfecto)
 servir||dienen, taugen; servieren
 cuadrilátero||Ring (Boxen, Wrestling)
@@ -7579,7 +7760,7 @@ regente||Regentin, Regent
 maría||María (Vorname)
 cristina||Cristina (Vorname)
 encargó|encargar|in Auftrag geben (Indefinido)
-encargar||in Auftrag geben, bestellen
+encargar||in Auftrag geben, bestellen; se encarga = kümmert sich
 luis||Luis (Vorname)
 coloma||Coloma (Luis Coloma, Schriftsteller, 1851–1915)
 jesuita||Jesuit
@@ -8217,7 +8398,7 @@ presentar||vorstellen; vorlegen
 quejarse||sich beschweren
 regresar||zurückkehren (Lateinamerika)
 rendirse||aufgeben; ¡no te rindas! = gib nicht auf!
-renunciar||zurücktreten; verzichten
+renunciar||zurücktreten; verzichten; renunciar a = verzichten auf
 repetir||wiederholen
 resfriarse||sich erkälten
 sentar||setzen; sentar bien = gut stehen, gut bekommen
@@ -8307,7 +8488,7 @@ alcaldía||Bürgermeisteramt, Stadtverwaltung
 lanzar||werfen; starten, auf den Markt bringen
 cometer||begehen; cometer un error = einen Fehler machen
 grave||schwer, ernst
-equivocarse||sich irren, sich vertun
+equivocarse||sich irren, sich vertun; equivocarse de = das Falsche erwischen
 gravemente||schwer, ernsthaft
 clave||Schlüssel (zu einem Rätsel); entscheidend
 charla||Vortrag; Gespräch, Plauderei
@@ -8678,7 +8859,7 @@ grimaldos||Grimaldos (Nachname)
 lópez||López (Nachname)
 bañarse||baden
 celadilla||La Celadilla (Lagune bei Tresjuncos)
-acusar||beschuldigen, anklagen
+acusar||beschuldigen, anklagen; acusar de = beschuldigen, etwas getan zu haben
 osa||Bärin; Osa de la Vega = Dorf in der Provinz Cuenca
 vega||fruchtbare Flussebene; Osa de la Vega = Dorf in der Provinz Cuenca
 león||Löwe; León (Vorname, Stadt in Spanien)
@@ -8691,11 +8872,11 @@ acumular||anhäufen, sammeln
 declaración||Erklärung; Aussage (vor Gericht)
 declaraciones|declaración|Erklärungen; Aussagen
 archivar||ablegen, archivieren; einen Fall einstellen
-sospecha||Verdacht (auch: vermutet, von sospechar)
+sospecha||Verdacht (auch: vermutet, von sospechar); sospechar de = verdächtigen
 fácilmente||leicht, einfach
 isasa||Isasa (Nachname)
 echenique||Echenique (Nachname)
-insistir||darauf bestehen, nicht lockerlassen
+insistir||darauf bestehen, nicht lockerlassen; insistir en = bestehen auf
 órdenes|orden|Befehle; órdenes de detención = Haftbefehle
 detención||Festnahme, Haft
 ocurrir||geschehen, passieren
@@ -9089,7 +9270,7 @@ velada||Abend (gesellig), Abendveranstaltung
 uno||eins, einer; man (uno se vuelve = man wird); uno por uno = einer nach dem anderen; auch: vereine (unir, Präsens, yo)
 sol||die Sonne (el sol); Puerta del Sol = Platz im Zentrum von Madrid; ponerse el sol = die Sonne geht unter
 puede|poder|kann (Präsens, él, ella, usted); puede ser = kann sein, vielleicht
-sabe|saber|weiß (Präsens, él, ella, usted); nunca se sabe = man weiß nie
+sabe|saber|weiß (Präsens, él, ella, usted); nunca se sabe = man weiß nie; saber a = schmecken nach
 otra|otro|andere (weiblich); otra vez = wieder, noch einmal; una y otra vez = immer wieder
 calle||die Straße (la calle)
 calles|calle|die Straßen
@@ -9373,7 +9554,7 @@ prieto||Prieto (Indalecio Prieto, sozialistischer Politiker); eng, dicht
 proclamar||ausrufen, verkünden
 refuerzo||Verstärkung
 represión||Unterdrückung, Verfolgung
-resistir||Widerstand leisten, standhalten
+resistir||Widerstand leisten, standhalten; resistir a = mit se: sich sträuben zu
 rif||Rif (Gebirgsregion im Norden Marokkos)
 rifeño||aus dem Rif; Rifkabyle
 rivera||Rivera (Teil des Namens Primo de Rivera); Flussufer
@@ -9381,7 +9562,7 @@ silvestre||wild (Pflanze, Tier); Silvestre (Manuel Fernández Silvestre, General
 soñar||träumen; soñar con = träumen von
 sublevación||Aufstand, Erhebung
 sultán||Sultan
-sustituir||ersetzen; nachfolgen
+sustituir||ersetzen; nachfolgen; sustituir por = ersetzen durch
 telegrama||Telegramm; El Telegrama del Rif = Zeitung in Melilla
 traductor||Übersetzer
 tribu||Stamm (Volksstamm)
@@ -9449,7 +9630,7 @@ marqués||Marquis (Adelstitel)
 membrío||Membrío (Dorf in der Provinz Cáceres)
 mixto||gemischt; jurado mixto = Schlichtungsausschuss aus Arbeitgebern und Arbeitern
 municipio||Gemeinde
-obligar||zwingen, verpflichten
+obligar||zwingen, verpflichten; obligar a = zwingen zu
 obrero||Arbeiter
 oro||Gold; Siglo de Oro = Goldenes Zeitalter der spanischen Literatur
 patrono||Arbeitgeber
@@ -9495,7 +9676,7 @@ companys||Companys (Lluís Companys, katalanischer Politiker)
 demostrar||beweisen, zeigen
 desconfiar||misstrauen
 desgastado||abgenutzt, zermürbt
-deshacer||rückgängig machen
+deshacer||rückgängig machen; deshacerse de = loswerden
 destruido||zerstört
 detalle||Detail, Einzelheit
 dialéctica||Dialektik
@@ -9534,7 +9715,7 @@ recluta||Rekrut
 relato||Erzählung, Darstellung
 revolucionario||revolutionär; Revolutionär
 reñido||umkämpft, knapp
-rodear||umzingeln, umgeben
+rodear||umzingeln, umgeben; rodeado de = umgeben von
 sacerdote||Priester
 terreno||Gelände, Boden; sobre el terreno = vor Ort
 tristemente||traurig; tristemente famoso = berüchtigt
@@ -9878,7 +10059,7 @@ ensayó|ensayar|probte, übte (Indefinido)
 acoger||aufnehmen (Flüchtlinge, Gäste)
 alistarse||sich (zum Militär) melden
 castigar||bestrafen
-contribuir||beitragen
+contribuir||beitragen; contribuir a = beitragen zu
 deportar||deportieren, verschleppen
 descontar||abziehen, anrechnen
 enterrar||begraben, beerdigen
@@ -10059,7 +10240,7 @@ taladradora||Bohrmaschine (weiblich, auch el taladro)
 fiscal||steuerlich; asesoría fiscal = Steuerbüro
 contabilidad||Buchhaltung
 súper||Supermarkt (umgangssprachlich, kurz für supermercado)
-cuidar||pflegen, sich kümmern um; cuidar a alguien
+cuidar||pflegen, sich kümmern um; cuidar a alguien = jemanden pflegen
 sobresaliente||sehr gut (beste Schulnote)
 mechero||Feuerzeug; donde Cristo perdió el mechero = am Ende der Welt
 colar||durchsieben; colársela a alguien = jemanden übers Ohr hauen
@@ -10290,7 +10471,7 @@ saquear||plündern
 senador||Senator
 sincero||aufrichtig
 sinceros|sincero|aufrichtig (Plural)
-sospechar||vermuten, ahnen
+sospechar||vermuten, ahnen; sospechar de = verdächtigen
 tatuar||tätowieren
 tela||Stoff, Tuch
 templo||Tempel
@@ -10313,6 +10494,91 @@ delgado||dünn, schlank
 delgadas|delgado|dünn, schlank (weiblich, Plural)
 vano||vergeblich; en vano = vergeblich, umsonst
 vi|ver|ich sah; in Königsnamen VI: der Sechste
+ajo||Knoblauch (el ajo)
+cabreado||sauer (umgangssprachlich); cabreado con = sauer auf
+cabreada|cabreado|sauer (umgangssprachlich, weiblich); cabreado con = sauer auf
+felicidades||herzlichen Glückwunsch; felicidades por = Glückwunsch zu
+enhorabuena||herzlichen Glückwunsch (Spanien); enhorabuena por = Glückwunsch zu
+felicitaciones||herzlichen Glückwunsch (vor allem Lateinamerika); felicitaciones por = Glückwunsch zu
+robar||stehlen, rauben
+talla||Größe (Kleidung, la talla)
+dispuesto||bereit, gewillt; dispuesto a = bereit zu
+dispuesta|dispuesto|bereit, gewillt (weiblich); dispuesto a = bereit zu
+disculpar||entschuldigen; disculparse con = sich entschuldigen bei
+disculparte|disculpar|dich entschuldigen (Infinitiv + te); disculparte con = dich entschuldigen bei
+disculpas|disculpa|Entschuldigung (Plural); pedir disculpas = um Entschuldigung bitten
+sabor||Geschmack (el sabor)
+tabla||Brett; Tabelle (la tabla)
+tablas|tabla|Bretter (Plural)
+roble||Eiche, Eichenholz (el roble)
+reemplazar||ersetzen; reemplazar por = ersetzen durch
+convencer||überzeugen; convencer de = überzeugen von
+viticultor||Winzer (el viticultor)
+viticultores|viticultor|Winzer (Plural)
+pesticida||Pestizid, Schädlingsbekämpfungsmittel (el pesticida)
+pesticidas|pesticida|Pestizide (Plural)
+prescindir||verzichten, auskommen ohne; prescindir de = verzichten auf
+verdadero||wahr, echt
+suministro||Versorgung (el suministro)
+excavación||Ausgrabung (la excavación)
+excavaciones|excavación|Ausgrabungen (Plural)
+topar||stoßen, zufällig treffen; topar con = stoßen auf
+mosaico||Mosaik (el mosaico)
+intacto||unversehrt, unberührt
+tropezar||stolpern; tropezar con = stoßen auf, stolpern über
+perito||Gutachter, Sachverständiger (el perito)
+padrino||Trauzeuge; Taufpate (el padrino)
+brindar||anstoßen (mit Gläsern); bieten; brindar por = anstoßen auf
+estibador||Hafenarbeiter (el estibador)
+estibadores|estibador|Hafenarbeiter (Plural)
+portuario||Hafen-, zum Hafen gehörend
+portuarios|portuario|Hafen- (Plural)
+paralizar||lahmlegen, lähmen
+paralizarlo|paralizar|ihn lahmlegen (Infinitiv + lo)
+bloquear||blockieren, sperren
+carril||Fahrspur, Gleis (el carril); carril bici = Radweg
+producir||herstellen, erzeugen; bewirken (mit se: sich ereignen)
+produzcan|producir|herstellen; mit se: sich ereignen (Subjuntivo, ellos, ellas)
+ciclovía||Radweg (Lateinamerika, la ciclovía)
+chaleco||Weste (el chaleco); chaleco salvavidas = Schwimmweste
+salvavidas||Rettungsring, Rettungs- (unveränderlich); chaleco salvavidas = Schwimmweste
+avergonzar||beschämen (mit se: sich schämen); avergonzar de = mit se: sich schämen für
+ortográfico||die Rechtschreibung betreffend
+ortográficos|ortográfico|die Rechtschreibung betreffend (Plural)
+ortografía||Rechtschreibung (la ortografía)
+trasto||altes Zeug, unnützes Ding (el trasto)
+trastos|trasto|Krempel, altes Zeug (Plural)
+desván||Dachboden, Speicher (el desván)
+humorista||Komiker, Komikerin (el oder la humorista)
+escenario||Bühne; Schauplatz (el escenario)
+cómico||Komiker; komisch
+rió|reír|lachte (alte Schreibung, heute rio)
+mofar||spotten (nur mit se); mofar de = mit se: spotten über
+limitar||begrenzen, beschränken; limitar a = mit se: sich beschränken auf
+encoger||schrumpfen, einlaufen; encogerse de hombros = mit den Schultern zucken
+encogerse|encoger|schrumpfen (Infinitiv + se); encogerse de hombros = mit den Schultern zucken
+encogió|encoger|schrumpfte (Indefinido); encoger de hombros = mit se: mit den Schultern zucken
+asno||Esel (el asno)
+asomar||hervorschauen, zum Vorschein kommen; asomar a = mit se: hinausschauen aus
+cabalgata||Festumzug, vor allem am Dreikönigstag (la cabalgata)
+escalador||Kletterer (el escalador)
+escaladores|escalador|Kletterer (Plural)
+consciente||bewusst; consciente de = sich bewusst
+conscientes|consciente|bewusst (Plural); consciente de = sich bewusst
+cuerda||Seil, Schnur; Saite (la cuerda)
+apagón||Stromausfall (el apagón)
+responsabilizar||verantwortlich machen; responsabilizar de = verantwortlich machen für
+vigo||Vigo (Hafenstadt in Galicien)
+forzar||zwingen; forzar a = zwingen zu
+iluminación||Beleuchtung (la iluminación)
+empeñar||verpfänden (mit se: sich etwas in den Kopf setzen); empeñar en = mit se: beharren auf
+empeñado|empeñar|fest entschlossen; empeñado en = darauf versessen
+tarántula||Vogelspinne, Tarantel (la tarántula)
+tuberculosis||Tuberkulose (la tuberculosis)
+felicitar||beglückwünschen, gratulieren; felicitar por = gratulieren zu
+oler||riechen; oler a = riechen nach
+fallecer||sterben (gehoben), versterben
+utilizar||benutzen, verwenden
 `
 };
 

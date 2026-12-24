@@ -11,7 +11,7 @@ const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar senta
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +
   'poblar apostar almorzar colgar rogar forzar esforzar tostar consolar rodar volver devolver envolver resolver disolver absolver mover remover promover llover doler ' +
-  'morder soler torcer cocer dormir morir colar descontar').split(' '));
+  'morder soler torcer cocer dormir morir colar descontar avergonzar').split(' '));
 const ES_EI = new Set('pedir despedir impedir medir repetir servir seguir conseguir perseguir vestir elegir corregir rendir competir gemir regir concebir'.split(' '));
 // -iar/-uar mit betontem i/u (envío, continúa); die übrigen ohne (cambio, estudio, averiguo)
 const ES_ACC_IAR = new Set('enviar confiar desconfiar desviar vaciar esquiar ampliar criar guiar fiar liar piar desafiar variar espiar enfriar resfriar averiar continuar actuar situar graduar evaluar efectuar acentuar insinuar habituar perpetuar tatuar'.split(' '));
@@ -78,7 +78,8 @@ function esConjSimple(inf){
   const vowelStem = /[aeo]$/.test(stem) && cls !== 'ar', uir = ir && /[^gq]u$/.test(stem);
   const swap = (s, from, to) => { const k = s.lastIndexOf(from); return k < 0 ? s : s.slice(0, k) + to + s.slice(k + from.length); };
   // Stamm mit Stammwechsel: strong = betont (piens-, duerm-, pid-), weak = i/u bei -ir-Verben (sint-, durm-, pid-)
-  const strong = ie ? swap(stem, 'e', 'ie') : ue ? swap(stem, 'o', 'ue') : ei ? swap(stem, 'e', 'i') : stem;
+  // Nach g mit Trema: avergonzar, avergüenza
+  const strong = ie ? swap(stem, 'e', 'ie') : ue ? swap(stem, 'o', /go[^o]*$/.test(stem) ? 'üe' : 'ue') : ei ? swap(stem, 'e', 'i') : stem;
   const weak = ir && (ie || ei) ? swap(stem, 'e', 'i') : ir && ue ? swap(stem, 'o', 'u') : stem;
   // Rechtschreibung vor der Endung
   const spell = (st, e) => {
@@ -171,7 +172,7 @@ const SV_STRONG = {
   vilja:'vill ville velat -', böra:'bör borde bort -', dö:'dör dog dött -', äta:'äter åt ätit äten', dricka:'dricker drack druckit drucken',
   skriva:'skriver skrev skrivit skriven', springa:'springer sprang sprungit -', flyga:'flyger flög flugit -', vinna:'vinner vann vunnit vunnen',
   finna:'finner fann funnit funnen', binda:'binder band bundit bunden', hinna:'hinner hann hunnit -', sjunga:'sjunger sjöng sjungit sjungen',
-  sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', rida:'rider red ridit riden', stiga:'stiger steg stigit -',
+  sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', rida:'rider red ridit riden', lida:'lider led lidit -', stiga:'stiger steg stigit -',
   driva:'driver drev drivit driven', riva:'river rev rivit riven', skina:'skiner sken skinit -', krypa:'kryper kröp krupit -', rinna:'rinner rann runnit -', brinna:'brinner brann brunnit -',
   sjunka:'sjunker sjönk sjunkit -', bjuda:'bjuder bjöd bjudit bjuden', skjuta:'skjuter sköt skjutit skjuten', frysa:'fryser frös frusit frusen',
   njuta:'njuter njöt njutit -', flyta:'flyter flöt flutit -', ljuga:'ljuger ljög ljugit -', stjäla:'stjäl stal stulit stulen', bära:'bär bar burit buren',
@@ -189,9 +190,9 @@ const SV_STRONG = {
   kallas:'kallas kallades kallats -', trivas:'trivs trivdes trivts -', minnas:'minns mindes mints -', finnas:'finns fanns funnits -', synas:'syns syntes synts -',
   hämnas:'hämnas hämnades hämnats -', kännas:'känns kändes känts -', skämmas:'skäms skämdes skämts -', födas:'föds föddes fötts -', ses:'ses sågs setts -', umgås:'umgås umgicks umgåtts -'
 };
-const SV_G2 = new Set('kyssa mysa gnälla hälla råda vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra avböja uttrycka tillhöra strypa'.split(' '));
+const SV_G2 = new Set('avråda beskylla hänga påminna slutföra tyda kyssa mysa gnälla hälla råda vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra avböja uttrycka tillhöra strypa'.split(' '));
 const SV_INTRANS = new Set(('må vakna mysa kura vabba regna ösregna spöregna ramla trilla pendla emigrera invandra härstamma hamna skratta funka köa tälta forsa rusa protestera ' +
-  'improvisera samarbeta förvärvsarbeta jobba vandra dröja gälla lysa betyda bo ske bry snöa rasa stranda').split(' '));
+  'improvisera samarbeta förvärvsarbeta jobba vandra dröja gälla lysa betyda bo ske bry snöa rasa stranda jogga strunta tröttna sikta bero längta').split(' '));
 const SV_G3 = new Set('bo tro misstro nå ske fly må gro sy klä spå bry bete'.split(' '));
 const SV_NO_COMPOUND = new Set('vara ha kunna vilja böra veta heta be le dö fara'.split(' '));
 const SV_PREFIX = 'an av be bi bort del efter er fort fram för före god ifråga in inne med miss ned ner om på samman till tillbaka under undan upp ut vid åter över'.split(' ');
@@ -257,7 +258,7 @@ function svGroup(inf, forms){
 // Ein schwedischer Eintrag ist ein Verb, wenn eine seiner Bedeutungen (durch ; getrennt) eines ist: klein geschrieben und auf -en, -ern,
 // -eln (gehen, sich freuen), eine Wendung darauf (Müll trennen) oder tun, sein. Nicht: Artikel davor (der Nutzen), Wendungen mit = (ta reda på = herausfinden), Adverbien
 // (gern, inzwischen). Gibt die Bedeutung als Verb zurück (fråga = Frage; fragen → fragen), sonst ''.
-const DE_NOT_VERB = new Set('gern sofern inzwischen einzeln gestern morgen oben unten innen außen neben zwischen eben selten seitdem trotzdem ebenfalls zusammen verschieden'.split(' '));
+const DE_NOT_VERB = new Set('ungern gern sofern inzwischen einzeln gestern morgen oben unten innen außen neben zwischen eben selten seitdem trotzdem ebenfalls zusammen verschieden'.split(' '));
 function svVerbMeaning(k, de){
   if (!/^[a-zåäö]+$/.test(k)) return '';
   const seg = String(de).split(';').map(x => x.split('(')[0].trim()).find(x => !x.includes('=') && !/^(der|die|das|ein|eine) /.test(x) &&

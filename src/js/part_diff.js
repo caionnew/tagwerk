@@ -148,7 +148,7 @@ function wordSense(lang, text, aux){
   return { de:'', forms:[] };
 }
 const ES_GN_SHORT = { 'männliche Form':'männlich', 'weibliche Form':'weiblich', 'männliche Mehrzahl':'männlich, Mehrzahl', 'weibliche Mehrzahl':'weiblich, Mehrzahl' };
-const PREPS = { sv:new Set('i på om till med av för från ur ut in hos vid efter före under över mellan utan mot åt'.split(' ')), es:new Set('a de del al con por para sin sobre entre desde hasta hacia en'.split(' ')) };
+const PREPS = { sv:new Set('i på om till med av för från ur ut in hos vid efter före under över mellan utan mot emot inför åt'.split(' ')), es:new Set('a de del al con por para sin sobre entre desde hasta hacia en'.split(' ')) };
 // Beschriftung eines Paars: [deins, richtig]. Dasselbe Verb: die Formen; dasselbe Adjektiv: Geschlecht und Zahl; sonst die
 // Bedeutungen. null, wenn sich nichts Unterscheidendes sagen lässt (dann reicht, was gestrichen und grün ist).
 function pairLabels(lang, s){
@@ -260,6 +260,22 @@ function spotTopic(lang, s, best){
 
 // Alles, was Rückmeldung und Rundenende über eine Antwort sagen: spots und rows (Vergleich), why (eine Erklärung oder ''), topic (Thema
 // der Regel oder ''), own (die Regel gehört zum Satz). Rechnet aus Aufgabe, Eingabe und Lösung, darum auch bei gespeicherten Ständen.
+// Falsche oder fehlende Präposition neben einem Wort, zu dem sie fest gehört (renunciaran de statt a): die Verbindung aus dem Wörterbuch,
+// in derselben Schreibweise wie in den Erklärungen (verzichten auf = renunciar a)
+function prepPhrase(lang, spots){
+  for (const s of spots) {
+    if (!s.w || !s.B || s.at == null || !PREPS[lang].has(s.w.toLowerCase()) || (s.m && !PREPS[lang].has(s.m.toLowerCase()))) continue;
+    const plain = w => (lang === 'es' ? w.replace(/^(a|de)l$/i, '$1') : w), prep = plain(s.w).toLowerCase(), ends = p => !!p && p.text.split(' ').pop().toLowerCase() === prep;
+    // Spanisch mit se davor (se olvidó del): die Wendung des Verbs mit se (olvidarse de), wo das Wörterbuch sie hat
+    const k = lang === 'es' ? [1, 2, 3].map(n => s.at - n).find(i => i > 0 && /^(me|te|se|nos|os)$/i.test(wordCore(s.B[i - 1]))) : 0, l = k ? lookupWord('es', wordCore(s.B[k])) : null, v = l && l.l ? l.l.replace(/se$/, '') : '';
+    const refl = v ? [v, `${v}se`].flatMap(x => (GLOSS.es[x] ? phrasesIn(GLOSS.es[x].de) : [])).find(p => p.text === `${v}se ${prep}`) : null;
+    const p = refl || phraseAt(lang, s.B.map(plain), s.at);
+    if (!ends(p)) continue;
+    // „resistir a = mit se: sich sträuben zu“ steht hier als resistirse a
+    return /^mit se: /.test(p.de) ? `${p.de.slice(8)} = ${p.text.replace(/^\S+/, x => `${x}se`)}.` : `${p.de} = ${p.text}.`;
+  }
+  return '';
+}
 function fixInfo(lang, ex, c){
   const d = ex.type === 'gen' ? ex.data : null, item = ex.id ? itemById(ex.id) : null, bad = c.result === 'bad';
   const gap = ex.type === 'cloze' || !!(d && d.gap), typed = gap || ex.type === 'free' || !!(d && (!d.kind || d.kind === 'trans'));
@@ -282,7 +298,7 @@ function fixInfo(lang, ex, c){
   const names = t => { const N = ' ' + t.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' '; return words.some(w => N.includes(' ' + w + ' ')); };
   // „Auch …“ und „Oder …“ schließen an den Satz davor an
   const hits = !outside || !words.length ? '' : S0.filter((t, k) => names(t) || (S0[k + 1] && names(S0[k + 1]) && /^(Auch|Oder|Aber|Sonst|Dann)\b/.test(S0[k + 1]))).join(' ');
-  const why = !bad ? '' : c.gaveUp ? note : named || (outside ? hits : note);
+  const why = !bad ? '' : c.gaveUp ? note : named || (outside ? hits || prepPhrase(lang, spots) : note);
   const topic = [found, byName, own].find(t => t && trapMeta(lang, t)) || '';
   // Nennt die Erklärung die Stelle schon („nos“ fehlt: quedarse = bleiben), steht sie nicht noch einmal im Vergleich
   const says = t => { const n = named.toLowerCase(), x = `„${String(t).toLowerCase()}`; return n.includes(`${x}“`) || n.includes(`${x} `); };

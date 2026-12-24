@@ -295,6 +295,11 @@ const SCENES = [
   ['bestimmt-luecke-falsch', runDB('sv', 'cloze', 'Vårt nyrenoverade kök stod under vatten i två veckor efter vattenläckan.'), [click('[data-a=daily]'), answer('nyrenoverat')]],
   ['bestimmt-frei-falsch', runDB('sv', 'free', 'De två äldsta broarna i staden är avstängda för lastbilar.'), [click('[data-a=daily]'), answer('De två äldsta broar i staden är avstängd för lastbilar')]],
   ['bestimmt-blatt', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=species]')]],
+  // Verben mit Präposition mit Sätzen (seit 26.12.17): falsche Präposition in der Lücke, daneben (feste Verbindung aus dem Wörterbuch), Themenblätter
+  ['prep-luecke-falsch', runDB('sv', 'cloze', 'Fårbönderna på ön är beroende av bidrag från Bryssel.'), [click('[data-a=daily]'), answer('på')]],
+  ['prep-frei-falsch', runDB('es', 'free', 'El padrino brindó por los novios y se olvidó del discurso.'), [click('[data-a=daily]'), answer('El padrino brindó por los novios y se olvidó al discurso')]],
+  ['prep-blatt-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
+  ['prep-blatt-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],

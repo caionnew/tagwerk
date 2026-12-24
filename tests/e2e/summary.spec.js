@@ -189,7 +189,9 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await expect(est.locator('.msub')).toHaveCount(0);
   const [c1, c2] = await page.$$eval('.trow.open, .tdest', els => els.map(e => { const s = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return r.right - parseFloat(getComputedStyle(e).paddingRight) - parseFloat(s.marginRight || 0); }));
   expect(Math.abs(c1 - c2)).toBeLessThan(1);
-  expect(await page.evaluate(() => document.querySelector('.tdest').getBoundingClientRect().top >= document.querySelector('.tdet .rks').getBoundingClientRect().bottom)).toBe(true);
+  // Kante an Kante, ohne Abstand: Firefox rechnet unten als oben + Höhe und landet dabei Bruchteile eines Pixels daneben (CI am 24.12.)
+  const gap = await page.evaluate(() => document.querySelector('.tdest').getBoundingClientRect().top - document.querySelector('.tdet .rks').getBoundingClientRect().bottom);
+  expect(gap).toBeGreaterThan(-1);
   await expect(page.locator('.tdet .rk-links .link')).toHaveText(['Regel und Beispiele', 'Thema üben']);
   await est.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');

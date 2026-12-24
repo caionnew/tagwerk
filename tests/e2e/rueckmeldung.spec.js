@@ -150,7 +150,7 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
     await page.waitForTimeout(900);
     expect([await top('.ex .de'), await top('.tw-done')]).toEqual([q, a]);
     // Die Karte ist ganz zu sehen
-    expect(await page.evaluate(() => document.querySelector('#fb').getBoundingClientRect().bottom <= document.querySelector('.actionbar').getBoundingClientRect().top)).toBe(true);
+    expect(await page.evaluate(() => document.querySelector('#fb').getBoundingClientRect().bottom <= document.querySelector('.actionbar').getBoundingClientRect().top + 1)).toBe(true);
     // Nächste Aufgabe: schon so hoch wie mit Tastatur, die gerade aufgeht
     await page.click('[data-a=next]');
     const a2 = await top('#answer');

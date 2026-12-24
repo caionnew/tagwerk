@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.26
+**Am Ende der Runde siehst du die alte Quote wieder in der Grafik.** Dein Wunsch vom 24.12.
+- **Ring für vorher, Punkt für jetzt:** So war es bis 26.12.19, nur lag der Ring meist unsichtbar unter dem Punkt, weil ein Tagwerk ein Thema im Median um 0,4 Punkte verschiebt. Er ist jetzt größer als der Punkt; schon bei kleinen Änderungen sitzt der Punkt sichtbar außermittig darin. Der Schweif aus 26.12.20 entfällt.
+- **„○ 13,8 → ● 13,0 %“ statt „von 13,8 auf 13,0 %“:** Die Zeichen vor den Zahlen sind die der Grafik, eine Legende braucht es nicht. Auch bei den Themen-Etappen steht jetzt „17 % → 5 %“.
+- **Tests:** Zwei hatten den 24.12. fest eingetragen; ab dem 25.12. wären sie rot gewesen und hätten jede neue Version aufgehalten. Drei weitere wären im Januar gekippt. Berichtigt; `tools/kalender.js` lässt alle Einheitstests an anderen Tagen laufen.
+
 ## 26.12.25
 **„Tenía sueño“ gilt für „müde“ jetzt in jedem Satz, und mit ihm gut 350 weitere richtige Fassungen.** Dein Bildschirmfoto vom 24.12.: In „Me di cuenta que tenía sueño“ war nur das fehlende „de“ falsch.
 - **Prüfung:** Bei „Estoy cansado“ galt „Tengo sueño“ schon, in vier anderen Sätzen mit „müde“ nicht. Ein neues Werkzeug sucht solche Lücken: Es lernt aus der Satzbank, was gleichwertig ist, und nennt jeden Satz, dem es fehlt. Von 919 Fassungen, die ich danach geschrieben habe, galten 363 als falsch oder als Tippfehler; die guten sind eingetragen. Beispiele: „me da lo mismo“, „se acostó pronto“, „me hace falta“, „Affären öppnar klockan nio“, „firman“ und „bolaget“ für „die Firma“, „räntorna har stigit“.

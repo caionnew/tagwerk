@@ -142,8 +142,8 @@ test('Themen: Halbierung kurz- und langfristig, wiederholt; die nächste braucht
   // Am Rundenende: die vorige Halbierung desselben Themas als vorige Etappe
   const last = J("wayEvents().done.filter(e => e.trap === 'bisats').pop()");
   const lh = app.run(`mileHtml({ lang:'sv', miles:[${JSON.stringify(last)}], crossed:{} })`);
-  assert.match(lh, /class="mr done"><i><\/i><span class="mr-t">Fehler halbiert<span class="mr-s">von 17\u00a0% auf 5\u00a0%<\/span>/);
-  assert.match(text(lh), /^Etappe Wortstellung im Nebensatz Schwedisch Fehler halbiert von 17 % auf 5 % \d+\. \S+ Fehler wieder halbiert von 5 % auf 0,8 % heute Je 480 Aufgaben: vorher 24 falsch, zuletzt 4\. Themenblatt Dein Weg$/);
+  assert.match(lh, /class="mr done"><i><\/i><span class="mr-t">Fehler halbiert<span class="mr-s">17\u00a0% → 5\u00a0%<\/span>/);
+  assert.match(text(lh), /^Etappe Wortstellung im Nebensatz Schwedisch Fehler halbiert 17 % → 5 % \d+\. \S+ Fehler wieder halbiert 5 % → 0,8 % heute Je 480 Aufgaben: vorher 24 falsch, zuletzt 4\. Themenblatt Dein Weg$/);
   // Als Nächstes: wieder halbiert, mit dem Ziel; unter 2 % Fehler keine nächste Halbierung mehr (bräuchte Tausende Aufgaben)
   const nx = J(`wayNext(wayEvents().done.filter(e => e.trap === 'bisats')[0])`);
   assert.match(nx.t, /wieder halbiert$/); assert.equal(nx.rest, 'auf unter 2,5\u00a0%');
@@ -158,7 +158,7 @@ test('Themen: „sitzt“ einmal, wenn es früher sicher über 15 % lag und jetz
   const m = J("wayEvents().done.find(e => e.k === 'topic' && e.v === 2)");
   assert.match(m.t, /^Thema „.+“ sitzt$/);
   const h = text(app.run(`mileHtml({ lang:'sv', miles:[${JSON.stringify(m)}], crossed:{ mature:[], anchored:[] } })`));
-  assert.match(h, /Thema sitzt von 33 % auf 4,2 % heute .*Je 120 Aufgaben: vorher 40 falsch, zuletzt 5\./);
+  assert.match(h, /Thema sitzt 33 % → 4,2 % heute .*Je 120 Aufgaben: vorher 40 falsch, zuletzt 5\./);
   assert.equal(feed(app, J, 'bisats', [1, 2, 2, 1]).filter(e => e.s === 2).length, 1);
   // Gleichbleibend um 12 % (7 von 60): nie „sitzt“
   assert.deepEqual(feed(app, J, 'tempus', Array(40).fill(7)), []);

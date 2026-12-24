@@ -367,7 +367,9 @@ const SCENES = [
   ['rundenende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=quick]'), answerAll]],
   ['tagwerk-ende', rich, [click('[data-a=daily]'), answerAll, p => p.evaluate(() => { const g = document.querySelector('.grprow') || document.querySelector('.donebox h2'); if (g) g.scrollIntoView(); })]],
   // Tagwerk-Ende mit aufgeklapptem Thema: deine Antworten und die Lösungen
-  // 26.12.20: alle Themen mit Schätzung und Veränderung; eine Runde mit einem Thema, da ist der Schweif am Punkt lang genug zu sehen
+  // 26.12.26: aufgeklapptes Thema, kleine Änderung: der Punkt sitzt außermittig im Ring; dahinter eine große
+  ...[['tagwerk-ring', 0.402], ['tagwerk-ring-weit', 0.262]].map(([n, e]) => [n, () => { const db = klarTagwerk(); Object.assign(db.run, { est0:{ inversion:e, bisats:0.281 }, clear0:['bisats'] }); return db; }, [click('[data-a=daily]'), answerKlar, click('.trow[data-k=inversion]'), p => p.waitForTimeout(400), p => p.evaluate(() => document.querySelector('.tdest').scrollIntoView({ block:'center' }))]]),
+  // 26.12.20: alle Themen mit Schätzung und Veränderung; eine Runde mit einem Thema, da sieht man Ring und Punkt getrennt
   ['tagwerk-themen', () => { const db = klarTagwerk(); Object.assign(db.run, { est0:{ inversion:0.262, bisats:0.281 }, clear0:['bisats'] }); return db; }, [click('[data-a=daily]'), answerKlar, toHead('Themen dieser Runde')]],
   ['runde-thema', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=inversion]'), click('.pop [data-a=trapgo]'), answerAll, toHead('Thema dieser Runde')]],
   ['tagwerk-klar', klarTagwerk, [click('[data-a=daily]'), answerKlar, toHead('Jetzt klar über Schnitt')]],

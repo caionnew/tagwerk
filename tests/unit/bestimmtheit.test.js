@@ -52,8 +52,8 @@ test('Vorab-Prüfung: natürliche Fassungen gelten, typische Fehler nicht (tests
 
 test('Ein Stand von vorher (Thema nur mit Generator geübt) lädt; neue Sätze kommen ins Tagwerk, das Thema zählt weiter', () => {
   const before = { v:3, settings:{ lang:'sv', niveau:'fort' }, st:{}, log:{}, done:{}, gen:{ np:{ ok:23, bad:8, recent:[1, 1, 0, 1, 1, 1, 0, 1] } },
-    tlog:{ '2026-12-20':{ sv:{ 'p:species':[6, 2], 't:gen':[6, 2], 'x:gen|species':[6, 2] } } }, tblk:{ sv:{ species:{ b:[], cn:31, cb:8 } } }, stairBase:{ sv:2, es:2 },
-    run:{ date:'2026-12-24', lang:'sv', queue:[{ type:'gen', gen:'np' }, { type:'gen', gen:'np', data:{ prompt:'das große Haus', answers:['det stora huset'], full:'det stora huset', note:'', label:'Übersetze' } }], idx:0, ok:0, bad:0, res:[], secs:0 } };
+    tlog:{ [run('addDays(today(), -4)')]:{ sv:{ 'p:species':[6, 2], 't:gen':[6, 2], 'x:gen|species':[6, 2] } } }, tblk:{ sv:{ species:{ b:[], cn:31, cb:8 } } }, stairBase:{ sv:2, es:2 },
+    run:{ date:run('today()'), lang:'sv', queue:[{ type:'gen', gen:'np' }, { type:'gen', gen:'np', data:{ prompt:'das große Haus', answers:['det stora huset'], full:'det stora huset', note:'', label:'Übersetze' } }], idx:0, ok:0, bad:0, res:[], secs:0 } };
   const out = run(`(() => { applyBackup(parseBackup(${JSON.stringify(JSON.stringify(before))})); S.lang = 'sv';
     const fresh = pickNew('sv', 400).filter(i => i.trap === 'species').length, row = topicRows('sv').find(r => r.id === 'species');
     return { fresh, gen:!!row.gen, np:DB.gen.np.ok, queue:DB.run.queue.length, tblk:DB.tblk.sv.species.cn }; })()`);

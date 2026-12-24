@@ -36,7 +36,7 @@ test('Lernzeit je Monat: Umschalter nach acht Wochen, Säulen in Stunden, Schnit
   run(`S.minMode = 'm'`);
   h = run('minutesHtml()');
   const mo = run('monthStats()'), total = (450 * 1800 + 250 * 900) / 3600;
-  assert.match(text(h), new RegExp(`^Lernzeit Letzte 14 Tage Je Monat ${Math.round(total)} Stunden seit \\S+ \\d{4} ${mo.length} von ${mo.length} Monaten geübt [\\d,]+ Stunden pro Monat`));
+  assert.match(text(h), new RegExp(`^Lernzeit Letzte 14 Tage Je Monat ${Math.round(total)} Stunden seit \\S+ \\d{4} ${mo.filter(o => o.days).length} von ${mo.length} Monaten geübt [\\d,]+ Stunden pro Monat`));
   // Mehr als zwölf Monate: zum Wischen, 9,5 Säulen im Bild; Januar mit der Jahreszahl und Strich davor
   assert.match(h, new RegExp(`<div class="rtscroll" id="moscroll"><div class="mchart moc" role="group" aria-label="Lernzeit je Monat" style="width:${(mo.length / 9.5 * 100).toFixed(2)}%">`));
   assert.match(h, /class="mc mon" data-a="mopick" data-k="\d{4}-01"[^>]*>.*?<span class="mcl">\d{4}<\/span>/);

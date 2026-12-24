@@ -4,6 +4,10 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Alte Quote am Rundenende, vier Darstellungen (24.12.; gebaut in 26.12.26: großer Ring um vorher, Punkt für jetzt):**
+  - *Ring so groß wie der Punkt, darunter* (C, bis 26.12.19): bis etwa einen Prozentpunkt unsichtbar.
+  - *Schweif von vorher zum Punkt* (C, 26.12.20 bis 26.12.25): dasselbe Problem, und wo vorher war, liest man nicht ab. Dein Urteil: die alte Quote soll zu sehen sein.
+  - *Ring so groß wie der Punkt, darüber* (B−): verdeckt bei kleinen Änderungen den Punkt.
 - **Vergleich mit Pfeil, was bei 26.12.22 nicht gebaut wurde (24.12.):**
   - *por und para je mit Bedeutung beschriften* (C): „Grund“ und „Ziel“ erklären decidirse por nicht; die Verbindung darunter schon.
   - *Präpositionen allgemein beschriften* (D): Je nach Verb heißt dasselbe Wort etwas anderes.

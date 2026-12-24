@@ -159,11 +159,13 @@ test('Runde mit einem Thema: Schätzung, von wo nach wo, falsche Aufgaben offen,
   assert.ok(now < est0.species, 'neun von zehn richtig senken die Schätzung');
   assert.match(h, /<h2 class="grp">Thema dieser Runde<\/h2>/);
   assert.doesNotMatch(h, /trow|tdots|topicopen/, 'keine Punkte, nichts aufzuklappen');
-  // Zeile wie in der Themenliste, Tipp öffnet „Deine Zahlen“; Zahl, was sie zählt, von wo nach wo (seit 26.12.20 statt eines Rings)
+  // Zeile wie in der Themenliste, Tipp öffnet „Deine Zahlen“; Zahl, was sie zählt, vorher und jetzt mit den Zeichen des Streifens (26.12.26)
   assert.match(h, /<button type="button" data-a="topic" data-t="species" data-z="1" class="row mrowh"/);
   const P = v => run(`pct(${v})`).replace(/\s/g, ' ');
-  assert.match(text(h), new RegExp(`^Thema dieser Runde Adjektivendungen & bestimmte Form ${P(now)} geschätzte Fehlerquote, von [\\d,]+ auf [\\d,]+ % Schätzung`));
-  assert.match(h, /class="mfrom down"/, 'Schweif von rechts: gesunken');
+  assert.match(text(h), new RegExp(`^Thema dieser Runde Adjektivendungen & bestimmte Form ${P(now)} geschätzte Fehlerquote [\\d,]+ → [\\d,]+ % Schätzung`));
+  // Ring für vorher, größer als der Punkt für jetzt: auch eine kleine Änderung ist zu sehen; „von … auf“ nur für den Screenreader
+  assert.equal((h.match(/<i class="mring"/g) || []).length, 1); assert.match(h, /class="mdot now"/);
+  assert.match(h, /<i class="mk-ring"><\/i>[\d,]+ → <i class="mk-dot"><\/i>[\d,]+\s%/); assert.doesNotMatch(text(h), / von [\d,]+ auf /);
   assert.match(h, /class="mpct cl"/, 'klar über Schnitt rot hinterlegt wie überall');
   // Die falsche Aufgabe offen, die richtigen nicht; Regel, aber kein „Thema üben“ (das ist „Noch eine Runde“)
   assert.equal((h.match(/<li class="rk /g) || []).length, 1);
@@ -175,11 +177,11 @@ test('Runde mit einem Thema: Schätzung, von wo nach wo, falsche Aufgaben offen,
   // Fehlerfrei: die Schätzung bleibt, Aufgaben und Links entfallen
   set('trap', res.map(() => ok), est0);
   h = run('topicsHtml(S.run)');
-  assert.match(h, /von [\d,]+ auf/); assert.doesNotMatch(h, /class="tdet|Regel und Beispiele/);
-  // Ohne Stand vorher (Tagwerk aus einer älteren Fassung): nur die Quote, kein Schweif
+  assert.match(text(h), /[\d,]+ → [\d,]+ %/); assert.doesNotMatch(h, /class="tdet|Regel und Beispiele/);
+  // Ohne Stand vorher (Tagwerk aus einer älteren Fassung): nur die Quote, kein Ring
   set('trap', res, null);
   h = run('topicsHtml(S.run)');
-  assert.match(text(h), /geschätzte Fehlerquote Schätzung/); assert.doesNotMatch(h, /mfrom| auf\s[\d,]+/);
+  assert.match(text(h), /geschätzte Fehlerquote Schätzung/); assert.doesNotMatch(h, /mring|→/);
   // Ohne Modell (zu wenig Themen mit Daten): nur die Aufgaben; fehlerfrei nichts, die Leiste sagt alles
   app.run(`DB.tlog = {}`);
   set('trap', res, null);
@@ -221,10 +223,10 @@ test('Rundenende: Wechsel bei „klar über Schnitt“ durch die Runde, rein und
   const now = run(`topicModel('sv').topics.find(x => x.id === 'species').mean`);
   // Überschrift nach Richtung (24.78.1), in der Zeile nur Quote und Stand vorher; die Legende kurz, ohne „klar über Schnitt“:
   // das sagt die Überschrift, die Schwellen erklärt „Schätzung“ (24.78.2)
-  assert.match(text(h), new RegExp(`^Jetzt klar über Schnitt Adjektivendungen & bestimmte Form ${P(now)} geschätzte Fehlerquote, von [\\d,]+ auf [\\d,]+ % Schätzung Bereich Schnitt [\\d\\s]+% Themen dieser Runde`));
+  assert.match(text(h), new RegExp(`^Jetzt klar über Schnitt Adjektivendungen & bestimmte Form ${P(now)} geschätzte Fehlerquote [\\d,]+ → [\\d,]+ % Schätzung Bereich Schnitt [\\d\\s]+% Themen dieser Runde`));
   assert.doesNotMatch(h, /Nicht mehr klar/);
   assert.match(h, /<button type="button" data-a="topic" data-t="species" data-z="1" class="row mrowh"/);
-  assert.equal((h.match(/class="mfrom"/g) || []).length, 1);
+  assert.equal((h.match(/class="mring"/g) || []).length, 1);
   assert.match(h, /class="mpct cl"/);
   // Raus: gestern klar (P 72 %, bleibt durch die Hysterese), zwölf richtige senken P auf 37 %
   app.run(`${LOG('k % 2')} DB.clear = { sv:{ day:addDays(today(), -1), prev:[], cur:['species'] } };`);
@@ -233,7 +235,7 @@ test('Rundenende: Wechsel bei „klar über Schnitt“ durch die Runde, rein und
   app.run(`DB.tlog[today()] = { sv:{ 'p:species':[12, 0], 'p:tempus':[2, 0] } }`);
   daily([tw('species', true), tw('species', true), tw('tempus', true), tw('tempus', false)], `, est0:${JSON.stringify(e1)}, clear0:${JSON.stringify(c1)}`);
   h = run('topicsHtml(S.run)');
-  assert.match(text(h), /^Nicht mehr klar über Schnitt Adjektivendungen & bestimmte Form [\d\s]+% geschätzte Fehlerquote, von [\d,]+ auf [\d,]+ % Schätzung Bereich Schnitt [\d\s]+% Themen dieser Runde/);
+  assert.match(text(h), /^Nicht mehr klar über Schnitt Adjektivendungen & bestimmte Form [\d\s]+% geschätzte Fehlerquote [\d,]+ → [\d,]+ % Schätzung Bereich Schnitt [\d\s]+% Themen dieser Runde/);
   assert.doesNotMatch(h.slice(0, h.indexOf('Themen dieser Runde')), /class="mpct cl"/, 'keine rot hinterlegte Quote');
   assert.doesNotMatch(h, /Jetzt klar/);
   // Beide Richtungen in einer Runde: zwei Abschnitte, „Jetzt“ zuerst, jeder mit derselben kurzen Legende (24.78.2; in 24.78.1 nur
@@ -248,11 +250,11 @@ test('Rundenende: Wechsel bei „klar über Schnitt“ durch die Runde, rein und
   assert.equal((text(v2).match(/klar über Schnitt/g) || []).length, 2, 'einmal je Abschnitt, in der Überschrift');
   const iOff = both.indexOf('Nicht mehr klar');
   assert.ok(both.indexOf('legend inrows') < iOff && both.indexOf('legend inrows', iOff) > iOff, 'je eine in jedem Abschnitt');
-  // Ohne Stand beim Start (Tagwerk aus einer älteren Fassung): Vergleich mit dem Stand vom letzten früheren Tag, ohne Schweif
+  // Ohne Stand beim Start (Tagwerk aus einer älteren Fassung): Vergleich mit dem Stand vom letzten früheren Tag, ohne Ring
   daily([tw('species', true), tw('tempus', true)]);
   h = run('topicsHtml(S.run)');
   assert.match(text(h), /^Nicht mehr klar über Schnitt Adjektivendungen & bestimmte Form [\d\s]+% geschätzte Fehlerquote Schätzung/);
-  assert.doesNotMatch(h, /mfrom|mdelta/);
+  assert.doesNotMatch(h, /mring|mdelta/);
   // Stand davor unbekannt (erster Tag mit Gedächtnis): kein Wechsel behauptet
   app.run(`DB.clear = {}; clearSet('sv');`);
   assert.equal(run(`clearBase('sv')`), null);
@@ -272,8 +274,8 @@ test('Rundenende: je Thema Schätzung und Veränderung, aufgeklappt von wo nach 
   let h = run(`(S.topicOpen = 'species', topicsHtml(S.run))`);
   assert.doesNotMatch(h, /klar über Schnitt/i, 'kein Wechsel');
   const det = h.slice(h.lastIndexOf('<', h.indexOf('class="tdet')));
-  assert.match(text(det), /^die guten Hunde.*Fehlerquote von [\d,]+ auf [\d,]+ % Regel und Beispiele/);
-  assert.equal((det.match(/class="mfrom( down)?"/g) || []).length, 1);
+  assert.match(text(det), /^die guten Hunde.*Fehlerquote [\d,]+ → [\d,]+ % Regel und Beispiele/);
+  assert.equal((det.match(/class="mring"/g) || []).length, 1);
   assert.ok(det.indexOf('class="tdest"') > det.indexOf('class="rks"'), 'erst die Antworten, dann die Schätzung (seit 26.12.6)');
   // Gebaut wie eine Zeile: Tipp öffnet „Deine Zahlen“ (vorher ein eigener Link darunter)
   assert.match(det, /<button type="button" data-a="topic" data-t="species" data-z="1" class="tdest" aria-label="Geschätzte Fehlerquote: geschätzt [\d\s]+% falsch, wahrscheinlich [\d\s]+% bis [\d\s]+%, durch dieses Tagwerk von [\d,]+ auf\s[\d,]+\s%">/);
@@ -281,7 +283,7 @@ test('Rundenende: je Thema Schätzung und Veränderung, aufgeklappt von wo nach 
   assert.doesNotMatch(det, />Deine Zahlen</);
   // Die Zeilen selbst: Name, Veränderung mit Vorzeichen, Quote; die Differenz passt zu den Zahlen im aufgeklappten Thema
   const row = k => text(h.split('data-a="topicopen"').find(x => x.startsWith(` data-k="${k}"`)).split('</button>')[0].replace(/^[^>]*>/, ''));
-  const [, a, b2] = /von ([\d,]+) auf ([\d,]+) %/.exec(text(det)), num = v => Number(v.replace(',', '.'));
+  const [, a, b2] = /([\d,]+) → ([\d,]+) %/.exec(text(det)), num = v => Number(v.replace(',', '.'));
   const d = (num(b2) - num(a)).toFixed(1).replace('.', ',');
   assert.match(row('species'), new RegExp(`^Adjektivendungen & bestimmte Form \\${d.startsWith('-') ? '\u2212' + d.slice(1) : '+' + d} \\d+ %$`));
   assert.match(row('tempus'), /^Präteritum oder Perfekt (\u2212|\+|±)[\d,]+ \d+ %$/);
@@ -289,7 +291,7 @@ test('Rundenende: je Thema Schätzung und Veränderung, aufgeklappt von wo nach 
   // Ohne Stand vorher: nur die Quoten; Thema ohne Schätzung: nur die Aufgaben, kein „Deine Zahlen“
   daily([tw('species', false), tw('tempus', true), tw('partikel', false)]);
   h = run(`(S.topicOpen = 'species', topicsHtml(S.run))`);
-  assert.match(h, /class="tdest"/); assert.match(h, /mpct/); assert.doesNotMatch(h, /mfrom|mdelta|Prozentpunkten/);
+  assert.match(h, /class="tdest"/); assert.match(h, /mpct/); assert.doesNotMatch(h, /mring|mdelta|Prozentpunkten/);
   h = run(`(S.topicOpen = 'partikel', topicsHtml(S.run))`);
   assert.doesNotMatch(h, /class="tdest"|data-z/);
   app.run('DB.tlog = {}; DB.clear = {}; S.topicOpen = null;');

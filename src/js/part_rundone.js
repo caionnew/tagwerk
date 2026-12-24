@@ -78,32 +78,33 @@ function modelIdOf(t){
   return t.trap || (own.length === 1 ? own[0] : null) || (t.gen && GENS[t.gen] && GENS[t.gen].trap) || null;
 }
 const modelX = (M, id) => (id && M.fitted ? M.topics.find(y => y.id === id && y.n >= MODEL.MIN_N) : null);
-// Veränderung der Schätzung durch die Runde (seit 26.12.20): „von 13,4 auf 14,7 %“ und als Zahl „+1,3“. Bis 26.12.19 ein Ring für vorher
-// neben dem Punkt für jetzt: Man musste sich merken, welcher welcher ist, und meist lagen sie aufeinander (im Median 0,4 Punkte je
-// Thema und Tagwerk). Mit einer Nachkommastelle, sonst stünde in der Hälfte der Fälle zweimal dieselbe Zahl. Die Differenz ist die
-// der gezeigten Zahlen. Kein Pfeil: Der heißt in der Themenliste „vier Wochen gegen die vier davor“.
+// Veränderung der Schätzung durch die Runde (seit 26.12.20): „13,4 → 14,7 %“ und als Zahl „+1,3“. Vor den Zahlen stehen die Zeichen des
+// Streifens, Ring für vorher und Punkt für jetzt (seit 26.12.26; dazwischen in Worten, „von 13,4 auf 14,7 %“, so liest es nur noch der
+// Screenreader). Mit einer Nachkommastelle, sonst stünde in der Hälfte der Fälle zweimal dieselbe Zahl. Die Differenz ist die der
+// gezeigten Zahlen, in der Zeile ohne Pfeil: Der heißt in der Themenliste „vier Wochen gegen die vier davor“.
 const pt1 = n => n.toLocaleString('de-DE', { minimumFractionDigits:1, maximumFractionDigits:1 });
 // Zehntel so gerundet, dass sie zur ganzen Zahl passen: 34,49 % steht in der Zeile als 34 %, also hier 34,4 und nicht 34,5
 const tenths = v => { const n = Math.round(v * 1000), w = Math.round(v * 100); return Math.round(n / 10) > w ? n - 1 : n; };
 function estShift(prev, now){
   if (prev == null) return null;
   const a = tenths(prev), b = tenths(now), d = b - a;
-  return { d, text:d ? `von ${pt1(a / 10)} auf\u00a0${pt1(b / 10)}\u00a0%` : `unverändert ${pt1(b / 10)}\u00a0%`, num:d ? `${d > 0 ? '+' : '\u2212'}${pt1(Math.abs(d) / 10)}` : '±0' };
+  return { d, text:d ? `von ${pt1(a / 10)} auf\u00a0${pt1(b / 10)}\u00a0%` : `unverändert ${pt1(b / 10)}\u00a0%`,
+    html:d ? `<span class="mfrto"><i class="mk-ring"></i>${pt1(a / 10)} → <i class="mk-dot"></i>${pt1(b / 10)}\u00a0%</span>` : `unverändert ${pt1(b / 10)}\u00a0%`, num:d ? `${d > 0 ? '+' : '\u2212'}${pt1(Math.abs(d) / 10)}` : '±0' };
 }
 const estBefore = (r, id) => (r.est0 && r.est0[id] != null ? r.est0[id] : null);
 // Schätzung eines Themas am Rundenende (Runde mit einem Thema, Wechsel bei „klar über Schnitt“, aufgeklapptes Thema): Quote, von wo
-// nach wo, Streifen mit einem Schweif von vorher zu jetzt
+// nach wo, Streifen mit einem Ring für vorher
 function estParts(r, id, x, M){
   const lang = r.lang, prev = estBefore(r, id), sh = estShift(prev, x.mean), clear = clearSet(lang).has(id);
   const aria = `${modelAria('', x).replace(/^: /, '')}${clear ? ', klar über Schnitt' : ''}${sh ? `, durch ${r.kind === 'daily' ? 'dieses Tagwerk' : 'diese Runde'} ${sh.text}` : ''}`;
-  return { shift:sh ? sh.text : '', aria, clear, right:modelRight({ mean:x.mean, clear }), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev), key:modelKeyHtml(M.mu, { clear }) };
+  return { shift:sh ? sh.html : '', sub:sh ? (sh.d ? ' ' : ', ') + sh.html : '', aria, clear, right:modelRight({ mean:x.mean, clear }), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev), key:modelKeyHtml(M.mu, { clear }) };
 }
 // Tipp öffnet „Deine Zahlen“, wo es ein Themenblatt gibt (Genus und Uhrzeiten haben keins)
 const numsAttr = (lang, id) => (id && trapMeta(lang, id) ? `data-a="topic" data-t="${id}" data-z="1"` : '');
-// Zeile mit Namen, Quote, „geschätzte Fehlerquote, von … auf …“ und Streifen, wie in der Themenliste
+// Zeile mit Namen, Quote, „geschätzte Fehlerquote 13,4 → 14,7 %“ und Streifen, wie in der Themenliste
 function estRowHtml(r, t, id, x, M){
   const e = estParts(r, id, x, M), at = numsAttr(r.lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, e.right, `geschätzte Fehlerquote${e.shift ? `, ${e.shift}` : ''}`)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, e.right, `geschätzte Fehlerquote${e.sub}`)}${e.strip}</span></${tag}>`;
 }
 // Wechsel bei „klar über Schnitt“ als Überschrift. Was „klar“ heißt (90 % hinein, unter 60 % heraus), erklärt der Begriff
 // „Schätzung“ in der Legende; in der Legende selbst stand es in 24.78.1 doppelt.
@@ -265,7 +266,7 @@ function mileHtml(r){
   const row = (cls, t, right) => `<li class="mr ${cls}"><i></i><span class="mr-t">${t}</span><span class="mr-d">${right}</span></li>`;
   // Themen-Etappen: das Thema einmal als Überschrift, in der Leiste nur die Stufe mit der Fehlerquote vorher und nachher
   const rate = x => pct(x[1] / x[0], true);
-  const step = e => `${esc(e.st)}${e.b && e.c ? `<span class="mr-s">von ${rate(e.b)} auf ${rate(e.c)}</span>` : ''}`;
+  const step = e => `${esc(e.st)}${e.b && e.c ? `<span class="mr-s">${rate(e.b)} → ${rate(e.c)}</span>` : ''}`;
   const head = topic ? `<p class="mr-h">${lab(trapLabel(m.l, m.trap), m.l)}</p>` : '';
   const rail = topic
     ? `<ol class="mrail rl-${lane}">${prev ? row('done', step(prev), fmtDM(prev.d)) : ''}${row('now', step(m), when(m))}${nx ? row('next', 'Nächste Halbierung', esc(nx.rest)) : ''}</ol>`

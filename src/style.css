@@ -1081,9 +1081,12 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .mstrip .mdot, .mkey .mk-dot{ width:10px; height:10px; border-radius:50%; background:var(--bad); }
 .mstrip .mdot{ top:1px; margin-left:-5px; box-shadow:0 0 0 2px var(--surface); }
 .mstrip .mpt{ top:3px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--bad); opacity:.55; }
-/* Rundenende: Schweif von der Schätzung vor der Runde zum Punkt, bei vorher spitz, beim Punkt so hoch wie er */
-.mstrip .mfrom{ top:1px; height:10px; background:linear-gradient(to right, transparent, color-mix(in srgb, var(--ink) 60%, transparent)); clip-path:polygon(0 40%, 100% 0, 100% 100%, 0 60%); }
-.mstrip .mfrom.down{ transform:scaleX(-1); }
+/* Rundenende: Ring um die Schätzung vor der Runde, größer als der Punkt für jetzt; dieselben Zeichen klein vor den Zahlen */
+.mstrip .mring{ top:-2px; width:16px; height:16px; margin-left:-8px; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--ink) 75%, transparent); }
+.mstrip .mdot.now{ box-shadow:none; }
+.mfrto{ white-space:nowrap; }
+.mfrto > i{ display:inline-block; width:8px; height:8px; margin:0 4px 0 3px; border-radius:50%; background:var(--bad); }
+.mfrto > .mk-ring{ width:10px; height:10px; margin-bottom:-1px; border:1.5px solid color-mix(in srgb, var(--ink) 75%, transparent); background:none; }
 /* Veränderung durch die Runde, an der Stelle des Pfeils der Themenliste; die Quoten daneben fluchten */
 .mdelta, .mshift{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
 .mdelta + .mval{ min-width:2.7em; }

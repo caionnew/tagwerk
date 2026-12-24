@@ -92,8 +92,8 @@ test('Falsche Präposition neben der Lücke: Die Rückmeldung nennt die feste Ve
 
 test('Ein Stand von vorher (Thema nur mit Generator geübt) lädt; neue Sätze sind wählbar, das Thema zählt weiter', () => {
   const before = { v:3, settings:{ lang:'es', niveau:'fort' }, st:{}, log:{}, done:{}, gen:{ prep_es:{ ok:20, bad:5, recent:[1, 0, 1, 1] } },
-    tlog:{ '2026-12-20':{ es:{ 'p:prep':[6, 2], 't:gen':[6, 2], 'x:gen|prep':[6, 2] } } }, tblk:{ es:{ prep:{ b:[], cn:33, cb:7 } } }, stairBase:{ sv:2, es:2 },
-    run:{ date:'2026-12-24', lang:'es', queue:[{ type:'gen', gen:'prep_es', data:{ prompt:'Volví ___ casa tarde.', answers:['a'], full:'Volví a casa tarde.', note:'', label:'Welche Präposition?', gap:true, hint:'a / en / de' } }], idx:0, ok:0, bad:0, res:[], secs:0 } };
+    tlog:{ [run('addDays(today(), -4)')]:{ es:{ 'p:prep':[6, 2], 't:gen':[6, 2], 'x:gen|prep':[6, 2] } } }, tblk:{ es:{ prep:{ b:[], cn:33, cb:7 } } }, stairBase:{ sv:2, es:2 },
+    run:{ date:run('today()'), lang:'es', queue:[{ type:'gen', gen:'prep_es', data:{ prompt:'Volví ___ casa tarde.', answers:['a'], full:'Volví a casa tarde.', note:'', label:'Welche Präposition?', gap:true, hint:'a / en / de' } }], idx:0, ok:0, bad:0, res:[], secs:0 } };
   const out = run(`(() => { applyBackup(parseBackup(${JSON.stringify(JSON.stringify(before))})); S.lang = 'es';
     return { fresh:pickNew('es', 900).filter(i => i.trap === 'prep').length, gen:!!topicRows('es').find(r => r.id === 'prep').gen, ok:DB.gen.prep_es.ok, queue:DB.run.queue.length, cn:DB.tblk.es.prep.cn }; })()`);
   assert.deepEqual(out, { fresh:50, gen:false, ok:20, queue:1, cn:33 });

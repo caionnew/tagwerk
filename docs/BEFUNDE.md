@@ -2,6 +2,10 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Tests mit festem Datum (25.12.), erledigt in 26.12.26
+
+Kurz nach Mitternacht scheiterten zwei Einheitstests, die mittags grün waren: angefangenes Tagwerk vom `2026-12-24`, am nächsten Tag zu Recht verworfen. Kein Fehler der App. Mit gestellter Uhr (25.12., 31.12., 1.1., 20.1., 28.2., 28.3., 21.6.) fielen drei weitere auf: ein Protokoll vom `2026-12-20`, das nach 30 Tagen nicht mehr zählt (ab 20.1.), „bis 27. Dez 2026“ mit Jahreszahl (ab 1.1.) und „18 von 18 Monaten geübt“ am ersten Tag eines Monats. Seitdem `tools/kalender.js`. Die Browser-Tests laufen mit der echten Uhr und sind damit nicht geprüft.
+
 ## Bildschirmfoto „Me di cuenta que tenía sueño“ (24.12.), erledigt in 26.12.25
 
 - **Falsch gewertet:** „tenía sueño“ für „ich war müde“. Echt falsch: das fehlende „de“ (queísmo; verbreitet, im Geschriebenen ein Fehler).

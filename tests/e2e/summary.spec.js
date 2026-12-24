@@ -137,15 +137,15 @@ test('Runde mit einem Thema: Schätzung, von wo nach wo, falsche Aufgaben gleich
   await expect(page.locator('.trow')).toHaveCount(0);
   await expect(page.locator('.tdet .rk .w-extra')).toHaveCount(await page.locator('.rstrip .rs').count());
   const row = page.locator('.donebox .mrowh[data-z]');
-  await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote, von \d+,\d auf\s\d+,\d\s%$/);
+  await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote \d+,\d → \d+,\d\s%$/);
   // Adjektivendungen lagen vorher bei 77 % über dem Schnitt; zehn falsche machen sie „klar über Schnitt“: unter der Überschrift
   // genannt (24.78.1); die Legende wiederholt es nicht (24.78.2)
   await expect(page.locator('.donebox h2.grp:text-is("Thema dieser Runde") + .grp-lead')).toHaveText('Jetzt klar über deinem Schnitt.');
   await expect(page.locator('.donebox .rows .legend.inrows')).not.toContainText('klar über Schnitt');
-  // Schweif von vorher zum Punkt (jetzt); alles falsch: Er kommt von links und endet in der Mitte des Punkts
-  const [tail, dot] = await page.$$eval('.donebox .mstrip .mfrom, .donebox .mstrip .mdot', els => els.map(e => { const b = e.getBoundingClientRect(); return { l:b.left, r:b.right, m:b.left + b.width / 2, t:b.top }; }));
-  expect(Math.abs(tail.t - dot.t)).toBeLessThanOrEqual(1);
-  expect(Math.abs(tail.r - dot.m)).toBeLessThan(2); expect(tail.l).toBeLessThan(dot.l);
+  // Ring für vorher, Punkt für jetzt, auf einer Linie; alles falsch: Der Ring steht links. Er ist größer, damit er nie ganz verdeckt ist
+  const [ring, dot] = await page.$$eval('.donebox .mstrip .mring, .donebox .mstrip .mdot', els => els.map(e => { const b = e.getBoundingClientRect(); return { w:b.width, m:b.left + b.width / 2, c:b.top + b.height / 2 }; }));
+  expect(Math.abs(ring.c - dot.c)).toBeLessThanOrEqual(1);
+  expect(ring.w - dot.w).toBeGreaterThanOrEqual(5); expect(ring.m).toBeLessThan(dot.m);
   await row.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
 });
@@ -171,7 +171,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await expect(off.locator('.rt')).toHaveText('Wortstellung im Nebensatz');
   await expect(off.locator('.mpct.cl')).toHaveCount(0);
   for (const r of [on, off]) await expect(r.locator('.msub')).toHaveText('geschätzte Fehlerquote');
-  await expect(page.locator('.donebox .mfrom, .donebox .mdelta')).toHaveCount(0);
+  await expect(page.locator('.donebox .mring, .donebox .mdelta')).toHaveCount(0);
   // In jedem Abschnitt dieselbe kurze Legende (24.78.2): „klar über Schnitt“ steht nur in den Überschriften
   const keys = page.locator('.donebox .legend.inrows:not(.dkey)');
   await expect(keys).toHaveCount(2);

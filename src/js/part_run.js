@@ -120,11 +120,14 @@ function viewRun(){
       <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
-    const shown = d.mode === 'write' ? `<p class="clockbig">${d.clock ? esc(d.clock) : `${d.num} ${lang === 'sv' ? 'kr' : '€'}`}</p>`
+    // Zahlen seit 26.12.13: beim Schreiben der Satz mit der Zahl in Ziffern (ob 1987 ein Jahr oder ein Preis ist, entscheidet die Form);
+    // das Zeichen neben dem Feld (kr, €) nur bei Preisen. Aufgaben älterer Fassungen (ohne fr) sind immer Preise.
+    const sym = d.clock ? '' : d.fr != null ? d.sym : lang === 'sv' ? 'kr' : '€';
+    const shown = d.mode === 'write' ? (d.fr != null ? `<p class="de numq" lang="${lang}">${esc(d.tpl).replace('#', `<b>${esc(d.dig)}</b>`)}</p>` : `<p class="clockbig">${d.clock ? esc(d.clock) : `${d.num} ${sym}`}</p>`)
       : d.mode === 'hear' ? `<div class="btnrow tight mb-16"><button type="button" class="ghost icon" data-a="tplay" data-rate="0.9">${ICON} ${ui('Abspielen', lang, c)}</button><button type="button" class="ghost icon" data-a="tplay" data-rate="0.65">${PICO.slow} ${ui('Langsam', lang, c)}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
       : `<p class="de" lang="${lang}">${esc(d.say)}</p>`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
-      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && !d.clock ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && !d.clock ? `<span class="unit" aria-hidden="true">${lang === 'sv' ? 'kr' : '€'}</span></div>` : ''}
+      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && sym ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && sym ? `<span class="unit" aria-hidden="true">${esc(sym)}</span></div>` : ''}
       ${d.mode !== 'write' && d.clock && !done ? `<p class="vocab mt-12">${ui('Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.', lang, c)}</p>` : ''}
       ${d.mode === 'hear' && !done ? `<p class="mt-12"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>` : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
@@ -297,10 +300,15 @@ function feedbackHtml(r, ex, c){
   if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
     // Schreiben: Zahl und ganzer Satz, das Gesuchte fett (vorher nur das Wort, der Knopf daneben las nichts vor)
-    out += `<div class="solrow"><p class="sol" lang="${lang}">${d.mode === 'write' ? `${esc(d.clock || `${d.num} ${lang === 'sv' ? 'kr' : '€'}`)} = ${boldIn(d.full, d.answers[0])}` : esc(`${d.full.replace(/\.$/, '')} = ${d.clock || d.num}`)}</p>${speakBtn(d.full, lang)}</div>`;
-    const also = d.mode === 'write' && d.clock ? d.answers.slice(1).filter(a => !/^(son|es) /.test(a) && a !== d.answers[0]) : [];
+    const digits = d.clock || (d.fr != null ? d.dig + (d.sym ? ` ${d.sym}` : '') : `${d.num} ${lang === 'sv' ? 'kr' : '€'}`);
+    out += `<div class="solrow"><p class="sol" lang="${lang}">${d.mode === 'write' ? `${esc(digits)} = ${boldIn(d.full, d.answers[0])}` : esc(`${d.full.replace(/\.$/, '')} = ${d.clock || d.dig || d.num}`)}</p>${speakBtn(d.full, lang)}</div>`;
+    const also = d.mode !== 'write' ? [] : d.clock ? d.answers.slice(1).filter(a => !/^(son|es) /.test(a) && a !== d.answers[0]) : d.also || [];
     if (also.length) out += `<p class="legend">Auch richtig: ${esc(also.join(', '))}</p>`;
-    if (d.note) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
+    // Zahlen seit 26.12.13: nach einer falschen Zahl in Ziffern steht da, wie die getippte Zahl hieße. Die Erklärung nur nach Fehlern
+    // (bei Uhrzeiten und in Aufgaben älterer Fassungen wie bisher immer).
+    const typedN = d.fr != null && d.mode !== 'write' && c.result === 'bad' && !c.gaveUp ? Number(String(c.input).replace(/\D/g, '')) : 0, typedW = typedN ? numSaid(lang, d, typedN) : '';
+    if (typedW) out += diffRowsHtml([[['m', typedW, numDigits(lang, typedN, d.yr)], ['w', numSaid(lang, d, d.num), d.dig]]], lang, true);
+    if (d.note && (d.fr == null || c.result !== 'ok')) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
     return out + acceptLink(ex, c) + foot(d.trap || (GENS[ex.gen] || {}).trap);
   }
   if (ex.type === 'dict') return dictFeedback(r, ex, c, out);

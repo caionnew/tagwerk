@@ -210,9 +210,10 @@ function diffRows(lang, spots){
     return !l ? [] : [['m', s.m, l[0]], ['w', s.w, l[1]]];
   }).filter(g => g.length);
 }
-function diffRowsHtml(groups, lang){
+// wide: lange Wörter mit kurzer Beschriftung (Zahl in Worten, daneben die Ziffern)
+function diffRowsHtml(groups, lang, wide){
   if (!groups.length) return '';
-  return `<dl class="cmp">${groups.map(g => g.map(([k, t, d], i) => `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}${i ? '' : ' g'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt><dd${i ? '' : ' class="g"'}>${esc(d)}</dd>`).join('')).join('')}</dl>`;
+  return `<dl class="cmp${wide ? ' cmp-w' : ''}">${groups.map(g => g.map(([k, t, d], i) => `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}${i ? '' : ' g'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt><dd${i ? '' : ' class="g"'}>${esc(d)}</dd>`).join('')).join('')}</dl>`;
 }
 
 // Zu welchem Thema gehört der Fehler? Nur, was an den Wörtern sicher zu sehen ist (sin gegen hennes, dasselbe Verb in anderer Zeit,

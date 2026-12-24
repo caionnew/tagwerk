@@ -1,0 +1,412 @@
+# sv Det kostar # kronor. (zehn hundert, 13 bis 990)
+13 kr | Det kostar tretton kronor.
+16 kr | Det kostar sexton kronor.
+100 kr | Det kostar hundra kronor.
+256 kr | Det kostar tvåhundrafemtiosex kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+700 kr | Det kostar sjuhundra kronor.
+990 kr | Det kostar niohundranittio kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Kaffet kostar # kronor. (zehn, 25 bis 65)
+25 kr | Kaffet kostar tjugofem kronor. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+47 kr | Kaffet kostar fyrtiosju kronor. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 kr | Kaffet kostar sextio kronor.
+65 kr | Kaffet kostar sextiofem kronor. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+# sv Biljetten kostar # kronor. (zehn hundert, 30 bis 950)
+30 kr | Biljetten kostar trettio kronor.
+47 kr | Biljetten kostar fyrtiosju kronor. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+115 kr | Biljetten kostar hundrafemton kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+453 kr | Biljetten kostar fyrahundrafemtiotre kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+950 kr | Biljetten kostar niohundrafemtio kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Jackan kostar # kronor. (hundert tausend, 300 bis 3900)
+300 kr | Jackan kostar trehundra kronor.
+453 kr | Jackan kostar fyrahundrafemtiotre kronor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+1 100 kr | Jackan kostar ettusenetthundra kronor. | auch: elvahundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 987 kr | Jackan kostar ettusenniohundraåttiosju kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 024 kr | Jackan kostar tvåtusentjugofyra kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+3 900 kr | Jackan kostar tretusenniohundra kronor. | auch: trettioniohundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+# sv Cykeln kostar # kronor. (tausend, 2000 bis 9900)
+2 000 kr | Cykeln kostar tvåtusen kronor.
+2 005 kr | Cykeln kostar tvåtusenfem kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 500 kr | Cykeln kostar tvåtusenfemhundra kronor. | auch: tjugofemhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+7 700 kr | Cykeln kostar sjutusensjuhundra kronor. | auch: sjuttiosjuhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+9 900 kr | Cykeln kostar niotusenniohundra kronor. | auch: nittioniohundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+# sv Hyran är # kronor i månaden. (tausend gross, 4000 bis 16000)
+4 000 kr | Hyran är fyratusen kronor i månaden.
+4 268 kr | Hyran är fyratusentvåhundrasextioåtta kronor i månaden. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+7 700 kr | Hyran är sjutusensjuhundra kronor i månaden. | auch: sjuttiosjuhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+9 977 kr | Hyran är niotusenniohundrasjuttiosju kronor i månaden. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+12 000 kr | Hyran är tolvtusen kronor i månaden.
+16 000 kr | Hyran är sextontusen kronor i månaden.
+# sv Bilen kostar # kronor. (gross, 20000 bis 950000)
+20 000 kr | Bilen kostar tjugotusen kronor.
+45 000 kr | Bilen kostar fyrtiofemtusen kronor.
+85 000 kr | Bilen kostar åttiofemtusen kronor.
+250 000 kr | Bilen kostar tvåhundrafemtiotusen kronor.
+700 000 kr | Bilen kostar sjuhundratusen kronor.
+950 000 kr | Bilen kostar niohundrafemtiotusen kronor.
+# sv Hon är # år. (zehn, 13 bis 99)
+13 | Hon är tretton år.
+16 | Hon är sexton år.
+47 | Hon är fyrtiosju år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 | Hon är sextio år.
+99 | Hon är nittionio år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+# sv Min mormor är # år. (zehn, 62 bis 99)
+62 | Min mormor är sextiotvå år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+99 | Min mormor är nittionio år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+# sv Han fyller # i år. (zehn, 13 bis 99)
+13 | Han fyller tretton i år.
+16 | Han fyller sexton i år.
+31 | Han fyller trettioett i år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 | Han fyller sextio i år.
+99 | Han fyller nittionio i år. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+# sv Huset byggdes #. (jahr, 1850 bis 2020)
+1850 | Huset byggdes artonhundrafemtio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | Huset byggdes nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | Huset byggdes tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | Huset byggdes tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2020 | Huset byggdes tjugohundratjugo. | auch: tvåtusentjugo, tjugotjugo | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# sv Hon är född #. (jahr, 1930 bis 2015)
+1930 | Hon är född nittonhundratrettio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | Hon är född nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | Hon är född tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | Hon är född tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2015 | Hon är född tjugohundrafemton. | auch: tvåtusenfemton, tjugofemton | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# sv Kyrkan är från #. (jahr, 1200 bis 1890)
+1200 | Kyrkan är från tolvhundra. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1500 | Kyrkan är från femtonhundra. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1658 | Kyrkan är från sextonhundrafemtioåtta. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1890 | Kyrkan är från artonhundranittio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+# sv Det hände #. (jahr, 1520 bis 2024)
+1520 | Det hände femtonhundratjugo. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1658 | Det hände sextonhundrafemtioåtta. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | Det hände nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | Det hände tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | Det hände tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2024 | Det hände tjugohundratjugofyra. | auch: tvåtusentjugofyra, tjugotjugofyra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# sv Det är # kilometer dit. (zehn hundert, 13 bis 900)
+13 | Det är tretton kilometer dit.
+16 | Det är sexton kilometer dit.
+100 | Det är hundra kilometer dit.
+256 | Det är tvåhundrafemtiosex kilometer dit. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+700 | Det är sjuhundra kilometer dit.
+900 | Det är niohundra kilometer dit.
+# sv Skolan har # elever. (hundert, 110 bis 990)
+110 | Skolan har hundratio elever. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+115 | Skolan har hundrafemton elever. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+256 | Skolan har tvåhundrafemtiosex elever. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+500 | Skolan har femhundra elever.
+990 | Skolan har niohundranittio elever. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Boken har # sidor. (hundert, 110 bis 890)
+110 | Boken har hundratio sidor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+115 | Boken har hundrafemton sidor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+256 | Boken har tvåhundrafemtiosex sidor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+500 | Boken har femhundra sidor.
+890 | Boken har åttahundranittio sidor. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Det bor # personer i byn. (hundert, 110 bis 990)
+110 | Det bor hundratio personer i byn. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+115 | Det bor hundrafemton personer i byn. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+256 | Det bor tvåhundrafemtiosex personer i byn. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+500 | Det bor femhundra personer i byn.
+990 | Det bor niohundranittio personer i byn. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Det bor # personer på ön. (tausend, 1100 bis 9900)
+1 100 | Det bor ettusenetthundra personer på ön. | auch: elvahundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 500 | Det bor ettusenfemhundra personer på ön. | auch: femtonhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 000 | Det bor tvåtusen personer på ön.
+2 500 | Det bor tvåtusenfemhundra personer på ön. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+9 900 | Det bor niotusenniohundra personer på ön. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+# sv Staden har # invånare. (gross, 12000 bis 950000)
+12 000 | Staden har tolvtusen invånare.
+16 000 | Staden har sextontusen invånare.
+85 000 | Staden har åttiofemtusen invånare.
+700 000 | Staden har sjuhundratusen invånare.
+950 000 | Staden har niohundrafemtiotusen invånare.
+# sv Vi bor på nummer #. (zehn hundert, 13 bis 199)
+13 | Vi bor på nummer tretton.
+16 | Vi bor på nummer sexton.
+31 | Vi bor på nummer trettioett. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 | Vi bor på nummer sextio.
+101 | Vi bor på nummer hundraett. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+199 | Vi bor på nummer hundranittionio. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Ta buss #. (zehn hundert, 13 bis 199)
+13 | Ta buss tretton.
+16 | Ta buss sexton.
+31 | Ta buss trettioett. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 | Ta buss sextio.
+101 | Ta buss hundraett. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+199 | Ta buss hundranittionio. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Slå upp sidan #. (zehn hundert, 13 bis 480)
+13 | Slå upp sidan tretton.
+16 | Slå upp sidan sexton.
+47 | Slå upp sidan fyrtiosju. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+101 | Slå upp sidan hundraett. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+256 | Slå upp sidan tvåhundrafemtiosex. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+480 | Slå upp sidan fyrahundraåttio. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Hon bor i rum #. (hundert, 101 bis 599)
+101 | Hon bor i rum hundraett. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+115 | Hon bor i rum hundrafemton. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+256 | Hon bor i rum tvåhundrafemtiosex. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+500 | Hon bor i rum femhundra.
+599 | Hon bor i rum femhundranittionio. | Zahlwörter schreibt man zusammen, ohne „und“: ‹trehundrafemtio›.
+# sv Priset har stigit med # procent. (zehn, 13 bis 60)
+13 | Priset har stigit med tretton procent.
+16 | Priset har stigit med sexton procent.
+47 | Priset har stigit med fyrtiosju procent. | Zusammengeschrieben, Zehner zuerst: fyrtiosju.
+60 | Priset har stigit med sextio procent.
+# sv Resan kostar # kronor. (tausend, 1500 bis 9900)
+1 500 kr | Resan kostar ettusenfemhundra kronor. | auch: femtonhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 658 kr | Resan kostar ettusensexhundrafemtioåtta kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 000 kr | Resan kostar tvåtusen kronor.
+2 024 kr | Resan kostar tvåtusentjugofyra kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+4 268 kr | Resan kostar fyratusentvåhundrasextioåtta kronor. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+9 900 kr | Resan kostar niotusenniohundra kronor. | auch: nittioniohundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+# sv Berget är # meter högt. (tausend, 1100 bis 8800)
+1 100 | Berget är ettusenetthundra meter högt. | auch: elvahundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 500 | Berget är ettusenfemhundra meter högt. | auch: femtonhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 000 | Berget är tvåtusen meter högt.
+2 500 | Berget är tvåtusenfemhundra meter högt. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+8 800 | Berget är åttatusenåttahundra meter högt. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+# sv Företaget har # anställda. (tausend gross, 1100 bis 45000)
+1 100 | Företaget har ettusenetthundra anställda. | auch: elvahundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 500 | Företaget har ettusenfemhundra anställda. | auch: femtonhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 000 | Företaget har tvåtusen anställda.
+2 500 | Företaget har tvåtusenfemhundra anställda. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+9 977 | Företaget har niotusenniohundrasjuttiosju anställda. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+45 000 | Företaget har fyrtiofemtusen anställda.
+# sv Det kom # personer till konserten. (tausend gross, 1200 bis 60000)
+1 200 | Det kom ettusentvåhundra personer till konserten. | auch: tolvhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+1 500 | Det kom ettusenfemhundra personer till konserten. | auch: femtonhundra | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+2 005 | Det kom tvåtusenfem personer till konserten. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+7 700 | Det kom sjutusensjuhundra personer till konserten. | Zahlwörter schreibt man in einem Wort, auch nach ‹tusen›, und ohne „und“: ‹tretusenfemhundra›.
+45 000 | Det kom fyrtiofemtusen personer till konserten.
+60 000 | Det kom sextiotusen personer till konserten.
+# sv Universitetet har # studenter. (gross, 12000 bis 45000)
+12 000 | Universitetet har tolvtusen studenter.
+16 000 | Universitetet har sextontusen studenter.
+45 000 | Universitetet har fyrtiofemtusen studenter.
+# sv Hon tjänar # kronor i månaden. (gross, 22000 bis 65000)
+22 000 kr | Hon tjänar tjugotvåtusen kronor i månaden.
+45 000 kr | Hon tjänar fyrtiofemtusen kronor i månaden.
+65 000 kr | Hon tjänar sextiofemtusen kronor i månaden.
+# sv De gifte sig #. (jahr, 1950 bis 2023)
+1950 | De gifte sig nittonhundrafemtio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | De gifte sig nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | De gifte sig tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | De gifte sig tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2023 | De gifte sig tjugohundratjugotre. | auch: tvåtusentjugotre, tjugotjugotre | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# sv Boken kom ut #. (jahr, 1850 bis 2024)
+1850 | Boken kom ut artonhundrafemtio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | Boken kom ut nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | Boken kom ut tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | Boken kom ut tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2024 | Boken kom ut tjugohundratjugofyra. | auch: tvåtusentjugofyra, tjugotjugofyra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# sv Jag har bott här sedan #. (jahr, 1980 bis 2024)
+1980 | Jag har bott här sedan nittonhundraåttio. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+1987 | Jag har bott här sedan nittonhundraåttiosju. | Jahreszahlen zählt man in Hunderten: ‹nittonhundra› ist 1900.
+2000 | Jag har bott här sedan tvåtusen. | auch: tjugohundra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2005 | Jag har bott här sedan tvåtusenfem. | auch: tjugohundrafem | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+2024 | Jag har bott här sedan tjugohundratjugofyra. | auch: tvåtusentjugofyra, tjugotjugofyra | Ab 2000 geht beides: ‹tjugohundra…› und ‹tvåtusen…›.
+# es Cuesta # euros. (zehn hundert, 13 bis 990)
+13 € | Cuesta trece euros.
+16 € | Cuesta dieciséis euros. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+60 € | Cuesta sesenta euros.
+199 € | Cuesta ciento noventa y nueve euros. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+700 € | Cuesta setecientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+990 € | Cuesta novecientos noventa euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es El menú cuesta # euros. (zehn, 13 bis 45)
+13 € | El menú cuesta trece euros.
+16 € | El menú cuesta dieciséis euros. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+21 € | El menú cuesta veintiún euros. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+31 € | El menú cuesta treinta y un euros. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+45 € | El menú cuesta cuarenta y cinco euros. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+# es El billete cuesta # euros. (zehn hundert, 13 bis 450)
+13 € | El billete cuesta trece euros.
+16 € | El billete cuesta dieciséis euros. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+47 € | El billete cuesta cuarenta y siete euros. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+101 € | El billete cuesta ciento un euros. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+256 € | El billete cuesta doscientos cincuenta y seis euros. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+450 € | El billete cuesta cuatrocientos cincuenta euros. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+# es La chaqueta cuesta # euros. (zehn hundert, 40 bis 390)
+40 € | La chaqueta cuesta cuarenta euros.
+47 € | La chaqueta cuesta cuarenta y siete euros. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+100 € | La chaqueta cuesta cien euros. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+115 € | La chaqueta cuesta ciento quince euros. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+256 € | La chaqueta cuesta doscientos cincuenta y seis euros. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+390 € | La chaqueta cuesta trescientos noventa euros. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+# es La bicicleta cuesta # euros. (hundert tausend, 200 bis 2900)
+200 € | La bicicleta cuesta doscientos euros.
+256 € | La bicicleta cuesta doscientos cincuenta y seis euros. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+921 € | La bicicleta cuesta novecientos veintiún euros. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+1658 € | La bicicleta cuesta mil seiscientos cincuenta y ocho euros. | ‹mil› steht ohne ‹un›: ‹mil doscientos›.
+2024 € | La bicicleta cuesta dos mil veinticuatro euros.
+2900 € | La bicicleta cuesta dos mil novecientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es El alquiler es de # euros al mes. (hundert tausend, 500 bis 1900)
+500 € | El alquiler es de quinientos euros al mes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+700 € | El alquiler es de setecientos euros al mes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1001 € | El alquiler es de mil un euros al mes. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+1500 € | El alquiler es de mil quinientos euros al mes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1900 € | El alquiler es de mil novecientos euros al mes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es El coche cuesta # euros. (gross, 12000 bis 95000)
+12 000 € | El coche cuesta doce mil euros.
+16 000 € | El coche cuesta dieciséis mil euros.
+45 000 € | El coche cuesta cuarenta y cinco mil euros.
+85 000 € | El coche cuesta ochenta y cinco mil euros.
+95 000 € | El coche cuesta noventa y cinco mil euros.
+# es Tiene # años. (zehn, 13 bis 99)
+13 | Tiene trece años.
+16 | Tiene dieciséis años. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+31 | Tiene treinta y un años. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+60 | Tiene sesenta años.
+99 | Tiene noventa y nueve años. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+# es Mi abuela tiene # años. (zehn, 62 bis 99)
+62 | Mi abuela tiene sesenta y dos años. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+99 | Mi abuela tiene noventa y nueve años. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+# es Nació en #. (jahr, 1930 bis 2015)
+1930 | Nació en mil novecientos treinta. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1987 | Nació en mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | Nació en dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | Nació en dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2015 | Nació en dos mil quince. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es La casa se construyó en #. (jahr, 1850 bis 2020)
+1850 | La casa se construyó en mil ochocientos cincuenta. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+1987 | La casa se construyó en mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | La casa se construyó en dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | La casa se construyó en dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2020 | La casa se construyó en dos mil veinte. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es La iglesia es de #. (jahr, 1200 bis 1890)
+1200 | La iglesia es de mil doscientos. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+1500 | La iglesia es de mil quinientos. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1658 | La iglesia es de mil seiscientos cincuenta y ocho. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+1890 | La iglesia es de mil ochocientos noventa. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es Ocurrió en #. (jahr, 1520 bis 2024)
+1520 | Ocurrió en mil quinientos veinte. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1658 | Ocurrió en mil seiscientos cincuenta y ocho. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+1987 | Ocurrió en mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | Ocurrió en dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | Ocurrió en dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2024 | Ocurrió en dos mil veinticuatro. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es Está a # kilómetros. (zehn hundert, 13 bis 900)
+13 | Está a trece kilómetros.
+16 | Está a dieciséis kilómetros. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+60 | Está a sesenta kilómetros.
+199 | Está a ciento noventa y nueve kilómetros. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+700 | Está a setecientos kilómetros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+900 | Está a novecientos kilómetros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es El colegio tiene # alumnos. (hundert, 110 bis 990)
+110 | El colegio tiene ciento diez alumnos. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+115 | El colegio tiene ciento quince alumnos. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+256 | El colegio tiene doscientos cincuenta y seis alumnos. | Nur zwischen Zehnern und Einern steht ‹y›: ‹doscientos treinta y dos›.
+500 | El colegio tiene quinientos alumnos. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+921 | El colegio tiene novecientos veintiún alumnos. | Vor einem männlichen Nomen ‹un›, vor einem weiblichen ‹una›: ‹veintiún años›, ‹treinta y una páginas›.
+990 | El colegio tiene novecientos noventa alumnos. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es El libro tiene # páginas. (hundert, 110 bis 890, f)
+110 | El libro tiene ciento diez páginas. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+115 | El libro tiene ciento quince páginas. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+256 | El libro tiene doscientas cincuenta y seis páginas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+500 | El libro tiene quinientas páginas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+890 | El libro tiene ochocientas noventa páginas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+# es En el pueblo viven # personas. (hundert tausend, 110 bis 4900, f)
+110 | En el pueblo viven ciento diez personas. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+115 | En el pueblo viven ciento quince personas. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+700 | En el pueblo viven setecientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+1658 | En el pueblo viven mil seiscientas cincuenta y ocho personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+2500 | En el pueblo viven dos mil quinientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+4900 | En el pueblo viven cuatro mil novecientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+# es La ciudad tiene # habitantes. (gross, 12000 bis 950000)
+12 000 | La ciudad tiene doce mil habitantes.
+16 000 | La ciudad tiene dieciséis mil habitantes.
+85 000 | La ciudad tiene ochenta y cinco mil habitantes.
+700 000 | La ciudad tiene setecientos mil habitantes.
+950 000 | La ciudad tiene novecientos cincuenta mil habitantes.
+# es Vivimos en el número #. (zehn hundert, 13 bis 199)
+13 | Vivimos en el número trece.
+16 | Vivimos en el número dieciséis. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+31 | Vivimos en el número treinta y uno. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+60 | Vivimos en el número sesenta.
+101 | Vivimos en el número ciento uno. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+199 | Vivimos en el número ciento noventa y nueve. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+# es Toma el autobús #. (zehn hundert, 13 bis 199)
+13 | Toma el autobús trece.
+16 | Toma el autobús dieciséis. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+31 | Toma el autobús treinta y uno. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+60 | Toma el autobús sesenta.
+101 | Toma el autobús ciento uno. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+199 | Toma el autobús ciento noventa y nueve. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+# es Abre el libro por la página #. (zehn hundert, 13 bis 199, x)
+13 | Abre el libro por la página trece.
+16 | Abre el libro por la página dieciséis. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+60 | Abre el libro por la página sesenta.
+115 | Abre el libro por la página ciento quince. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+199 | Abre el libro por la página ciento noventa y nueve. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+# es Está en la habitación #. (hundert, 101 bis 199, x)
+115 | Está en la habitación ciento quince. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+199 | Está en la habitación ciento noventa y nueve. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+# es El precio ha subido un # por ciento. (zehn, 13 bis 60, x)
+13 | El precio ha subido un trece por ciento.
+16 | El precio ha subido un dieciséis por ciento. | Bis 29 schreibt man die Zahlen in einem Wort: ‹dieciocho›, ‹veintitrés›.
+47 | El precio ha subido un cuarenta y siete por ciento. | Ab 31 schreibt man die Zahlen getrennt mit y: treinta y dos.
+60 | El precio ha subido un sesenta por ciento.
+# es El viaje cuesta # euros. (tausend, 1100 bis 9900)
+1100 € | El viaje cuesta mil cien euros. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+1500 € | El viaje cuesta mil quinientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 € | El viaje cuesta dos mil euros.
+2500 € | El viaje cuesta dos mil quinientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+9900 € | El viaje cuesta nueve mil novecientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es La moto cuesta # euros. (tausend, 2000 bis 9900)
+2000 € | La moto cuesta dos mil euros.
+2005 € | La moto cuesta dos mil cinco euros.
+2500 € | La moto cuesta dos mil quinientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+7700 € | La moto cuesta siete mil setecientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+9900 € | La moto cuesta nueve mil novecientos euros. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es La montaña tiene # metros de altura. (tausend, 1100 bis 8800)
+1100 | La montaña tiene mil cien metros de altura. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+1500 | La montaña tiene mil quinientos metros de altura. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | La montaña tiene dos mil metros de altura.
+2500 | La montaña tiene dos mil quinientos metros de altura. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+8800 | La montaña tiene ocho mil ochocientos metros de altura.
+# es El pueblo tiene # habitantes. (tausend, 1100 bis 9900)
+1100 | El pueblo tiene mil cien habitantes. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+1500 | El pueblo tiene mil quinientos habitantes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | El pueblo tiene dos mil habitantes.
+2500 | El pueblo tiene dos mil quinientos habitantes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+9900 | El pueblo tiene nueve mil novecientos habitantes. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+# es La empresa tiene # empleados. (tausend gross, 1100 bis 45000)
+1100 | La empresa tiene mil cien empleados. | ‹cien› für genau 100, sonst ‹ciento›: ‹ciento cinco›.
+1500 | La empresa tiene mil quinientos empleados. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | La empresa tiene dos mil empleados.
+2500 | La empresa tiene dos mil quinientos empleados. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+9977 | La empresa tiene nueve mil novecientos setenta y siete empleados. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+45 000 | La empresa tiene cuarenta y cinco mil empleados.
+# es Al concierto fueron # personas. (tausend gross, 1200 bis 60000, f)
+1200 | Al concierto fueron mil doscientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+1500 | Al concierto fueron mil quinientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+2005 | Al concierto fueron dos mil cinco personas.
+7700 | Al concierto fueron siete mil setecientas personas. | Vor einem weiblichen Nomen: ‹doscientas›, ‹quinientas›.
+45 000 | Al concierto fueron cuarenta y cinco mil personas.
+60 000 | Al concierto fueron sesenta mil personas.
+# es La universidad tiene # estudiantes. (gross, 12000 bis 85000)
+12 000 | La universidad tiene doce mil estudiantes.
+16 000 | La universidad tiene dieciséis mil estudiantes.
+45 000 | La universidad tiene cuarenta y cinco mil estudiantes.
+85 000 | La universidad tiene ochenta y cinco mil estudiantes.
+# es Gana # euros al año. (gross, 18000 bis 95000)
+18 000 € | Gana dieciocho mil euros al año.
+45 000 € | Gana cuarenta y cinco mil euros al año.
+85 000 € | Gana ochenta y cinco mil euros al año.
+95 000 € | Gana noventa y cinco mil euros al año.
+# es Se casaron en #. (jahr, 1950 bis 2023)
+1950 | Se casaron en mil novecientos cincuenta. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1987 | Se casaron en mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | Se casaron en dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | Se casaron en dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2023 | Se casaron en dos mil veintitrés. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es El libro se publicó en #. (jahr, 1850 bis 2024)
+1850 | El libro se publicó en mil ochocientos cincuenta. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+1987 | El libro se publicó en mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | El libro se publicó en dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | El libro se publicó en dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2024 | El libro se publicó en dos mil veinticuatro. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+# es Vivo aquí desde #. (jahr, 1980 bis 2024)
+1980 | Vivo aquí desde mil novecientos ochenta. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+1987 | Vivo aquí desde mil novecientos ochenta y siete. | Unregelmäßig: ‹quinientos›, ‹setecientos›, ‹novecientos›.
+2000 | Vivo aquí desde dos mil. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2005 | Vivo aquí desde dos mil cinco. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.
+2024 | Vivo aquí desde dos mil veinticuatro. | Jahreszahlen schreibt man wie jede andere Zahl: ‹mil novecientos ochenta y siete›.

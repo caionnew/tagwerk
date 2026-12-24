@@ -700,7 +700,9 @@ function check(){
     c.result = d.clock ? (timeMatches(c.input, d.h, d.m) ? 'ok' : 'bad') : (Number(c.input.replace(/\D/g, '')) === d.num ? 'ok' : 'bad');
   } else {
     const box = $('#answer'); c.input = box ? box.value : c.input;
-    let j = judgeX(c.input, answersFor(ex), r.lang, judgeOpts(ex));
+    // Schwedische Zahl in Worten (seit 26.12.13): Leerzeichen zählen nicht (tvåtusenfemhundra, tvåtusen femhundra)
+    const numW = r.lang === 'sv' && ex.type === 'gen' && ex.data.kind === 'time' && ex.data.fr != null && ex.data.mode === 'write', sq = t => String(t).replace(/[\s-]+/g, '');
+    let j = numW ? judgeX(sq(c.input), answersFor(ex).map(sq), r.lang, judgeOpts(ex)) : judgeX(c.input, answersFor(ex), r.lang, judgeOpts(ex));
     if (!j) return;
     // Verbformen: Ohne Akzent eine andere Form desselben Verbs (hablo statt habló) ist die falsche Form, kein fehlender Akzent
     if (j.res === 'near' && ex.type === 'gen' && ex.data.vf && verbOther(ex.data.vf, c.input)) j = { res:'bad' };

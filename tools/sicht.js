@@ -138,6 +138,10 @@ const verbTask = (lang, inf, t, i = 0) => { VAPP = VAPP || require('../tests/hel
 const VF_DEMO = { es:{ 'indef:stark':'0101101', 'subj:yo':'11011', 'pres:dipht':'111101111', 'ra:stark':'0010', 'pres:reg':'1111111', 'fut:stamm':'110' }, sv:{ iau:'0110', '2b':'1111', egen:'01001011', hilf:'11' } };
 const verbDB = (lang, cells) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false; db.vf = VF_DEMO;
   db.run = { date:TODAY, lang, queue:cells.map(c => ({ type:'gen', gen:lang === 'es' ? 'conj' : 'verb_sv', data:verbTask(lang, ...c) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Zahlen (seit 26.12.13): feste Aufgaben zu Satz, Zahl und Richtung, so wie die App sie baut
+const numTaskOf = (lang, start, n, mode, year = false) => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(VAPP.run(`(() => { const o = Math.random; Math.random = () => 0.9; try { return numTask('${lang}', NUM_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${n}, ${year}, '${mode}'); } finally { Math.random = o; } })()`))); };
+const numDB = (lang, tasks) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false;
+  db.run = { date:TODAY, lang, queue:tasks.map(t => ({ type:'gen', gen:`time_${lang}`, data:numTaskOf(lang, ...t) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 const verbSheet = lang => [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click(`[data-a=topic][data-t=${lang === 'es' ? 'konjugation' : 'verbform'}]`), click('.pop [data-a=toptab][data-t=num]')];
 // Eine bestimmte Aufgabe „Umbauen“: so lange ziehen, bis Satz und Anfang passen
 const transDB = (lang, make, src, start) => () => {
@@ -362,6 +366,13 @@ const SCENES = [
   ['verben-muster', verbDB('es', [['hablar', 'pres', 0]]), verbSheet('es')],
   ['verben-muster-sv', verbDB('sv', [['prata', 'past', 0]]), verbSheet('sv')],
   ['verben-rundenende', verbDB('es', [['hablar', 'pres', 0]]), [...verbSheet('es'), click('.pop .vfr[data-k="indef:stark"]'), answer('zzz'), click('[data-a=next]'), answer('zzz'), click('[data-a=next]'), click('[data-a=quit]'), bottom]],
+  // Zahlen (seit 26.12.13): Schreiben mit Satz und Ziffern, Lesen, Hören mit Vergleich der getippten Zahl, Spanisch weiblich
+  ['zahl-schreiben', numDB('sv', [['Hon är född', 1987, 'write', true], ['Det kostar', 47, 'read']]), [click('[data-a=daily]')]],
+  ['zahl-schreiben-falsch', numDB('sv', [['Jackan kostar', 1500, 'write'], ['Det kostar', 47, 'read']]), [click('[data-a=daily]'), answer('femhundra')]],
+  ['zahl-lesen', numDB('sv', [['Staden har', 45000, 'read'], ['Det kostar', 47, 'read']]), [click('[data-a=daily]')]],
+  ['zahl-hoeren-falsch', numDB('sv', [['Hon är född', 1987, 'hear', true], ['Det kostar', 47, 'read']]), [click('[data-a=daily]'), answer('1978')]],
+  ['zahl-hoeren-falsch-es', numDB('es', [['El libro tiene', 453, 'hear'], ['Cuesta', 47, 'read']]), [click('[data-a=daily]'), answer('353')]],
+  ['zahl-blatt', numDB('sv', [['Det kostar', 47, 'read']]), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=zahl]')]],
   ['thema-ueben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=pickTopic]')]],
   ['grammatik', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]')]],
   ['land-und-leute', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=kultur]')]],

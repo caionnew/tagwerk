@@ -11,7 +11,7 @@
 const VF_PERS = [['yo', 0], ['tú', 1], ['él', 2], ['ella', 2], ['usted', 2], ['nosotros', 3], ['vosotros', 4], ['ellos', 5], ['ellas', 5], ['ustedes', 5]];
 // Zeitformen je Stufe (die höhere aus Einstellung und gemessenem Stand); „Fortgeschritten“ alle sieben
 const VF_TENSES = { grund:['pres', 'indef', 'imp'], mittel:['pres', 'indef', 'imp', 'subj', 'fut'] };
-function vfTenses(lang){ const rank = { grund:0, mittel:1, fort:2 }, a = tlPref(lang), b = measuredNiv(lang); return VF_TENSES[rank[a] >= rank[b] ? a : b]; }
+const vfTenses = lang => VF_TENSES[topNiv(lang)];
 // Verben nur für diese Übung, damit auch kleine Muster mehrere Verben haben (c → qu, g → gu; e → i). Formen aus esConj.
 const VF_ES_MORE = { tocar:'spielen (Instrument)', pagar:'bezahlen', buscar:'suchen', repetir:'wiederholen', servir:'servieren' };
 const VF_REG = { ar:{ pres:'o as a amos áis an', indef:'é aste ó amos asteis aron', imp:'aba abas aba ábamos abais aban', subj:'e es e emos éis en', ra:'ara aras ara áramos arais aran' },

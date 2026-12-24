@@ -2,6 +2,19 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Zahlen (Meldung vom 24.12., Backup vom 23.12.), erledigt in 26.12.13
+
+Meldung: In einem Durchgang „Zahlen“ war jede Zahl zweistellig und jeder Satz „Det kostar … kronor“.
+- **So war es gebaut:** Zahlen von 13 bis 99, ein Satz je Sprache (‹Det kostar … kronor›, ‹Cuesta … euros›), 87 verschiedene Aufgaben. Die Regelblätter erklärten Hunderter, ‹cien› und ‹ciento›, weibliche Hunderter und ‹veintiún›; geübt wurde davon nichts.
+- **Deine Zahlen:** „Uhrzeiten & Zahlen“ 36 von 39 richtig auf Schwedisch, 45 von 49 auf Spanisch (zusammen 92 %); leichter waren nur Genus, ser/estar, por/para und die spanischen Konnektoren. Deine Einstellung ist „Fortgeschritten“.
+- **Jetzt** (20.000 Ziehungen bei „Fortgeschritten“, je Sprache): zweistellig 15 %, bis 999 25 %, Tausender 20 %, Jahreszahlen 22 %, große Zahlen 18 %; hören 45 %, schreiben 33 %, lesen 22 %. 34 Sätze je Sprache, über 6 000 verschiedene Aufgaben. Schwedisch wird ein runder Preis ab 1100 in der Hälfte der Fälle in Hunderten gesagt (knapp 3 % aller Aufgaben).
+- **Zur Wahl standen:** Größen nach Stufe mit vielen Sätzen A (behebt genau das Gemeldete, kein neuer Speicher); nur größere Zahlen im alten Satz C (der Satz bliebe derselbe); Statistik je Größe mit gewichteter Auswahl C+ (neuer Speicher für eine Übung, die zwei- bis dreimal in der Woche kommt); Datum und Ordnungszahlen B+ (lohnend, aber eine eigene Aufgabe mit eigener Prüfung, steht in IDEEN.md).
+- **Was die Aufgabe nicht erzeugt, und warum:** schwedisch keine Zahl auf 1 vor einem Nomen (‹tjugoen› und ‹tjugoett kronor› gehen beide); spanisch keine Zahl auf 1 hinter ‹página› und ‹habitación› und vor ‹por ciento› und keine Hunderter ab 200 dort (‹la página doscientos› und ‹doscientas› gehen beide); keine Tausender auf 1 (‹veintiún mil›, ‹veintiuna mil personas›). Gebildet werden diese Formen richtig, wenn jemand sie tippt (Vergleich nach falschen Ziffern).
+- **Schreibweise schwedischer Zahlwörter:** in einem Wort, auch nach ‹tusen› (‹tvåtusenfemhundra›). Erst stand nach ‹tusen› eine Lücke, der besseren Lesbarkeit wegen; Lehrmaterial schreibt durchgehend zusammen (Aalto-Universität, „Nummer och siffror“: ‹hundratusentrehundraåttionio›; Transparent Language, Swedish Language Blog: ganze Zahlen und Jahre ohne Lücke). Beim Prüfen zählen Lücken nicht. Das längste Wort (‹niotusenniohundrasjuttiosju›) passt bei 320 px in die Zeile (Browser-Test).
+- **In Hunderten:** gesagt nur bei Preisen; genannt unter „Auch richtig“ bei Preisen und bis 1900 (‹femtonhundra meter›); gelten tut es überall. Formen wie ‹tjugoetthundra› nennt und sagt die Übung nicht.
+- **Gelesen:** je Satz die kleinste und die größte Zahl und bis zu vier besondere dazwischen, mit „Auch richtig“ und Erklärung: 412 Zeilen in tests/fixtures/zahlen.txt (`node tools/zahlen.js`).
+- **Versionswechsel geprüft:** In 26.12.12 begonnenes Tagwerk mit acht Aufgaben „Uhrzeiten & Zahlen“ läuft in 26.12.13 zu Ende (die gestellte alte Aufgabe wie bisher, die folgenden neu). Umgekehrt zeigt 26.12.12 eine neue Aufgabe als Preis (mit „kr“ neben dem Feld) und wertet sie richtig.
+
 ## Verbformen (Wunsch vom 24.12., Backup vom 23.12.), erledigt in 26.12.12
 
 Auftrag: noch eine Übungsform so durcharbeiten wie das Hördiktat. Zahlen aus dem Backup, erzeugte Übungen mit mindestens zwölf Antworten:

@@ -2,6 +2,20 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.13
+**Zahlen: nicht mehr nur zweistellig, und nicht mehr immer „Det kostar … kronor“.** Deine Meldung vom 24.12.: In einem Durchgang war jede Zahl zweistellig und jeder Satz derselbe. So war die Übung gebaut: Zahlen von 13 bis 99, ein Satz je Sprache. Mit 92 % richtigen Antworten gehörte „Uhrzeiten & Zahlen“ auch zu deinen leichtesten Übungen.
+- **Fünf Größen:** bis 99, bis 999, Tausender, Jahreszahlen, große Zahlen bis 950 000. Bei „Fortgeschritten“ ist nur noch etwa jede siebte Zahl zweistellig, bei „Mittel“ jede dritte; bei „Grundlagen“ bleibt es bei Zahlen bis 999.
+- **34 Sätze je Sprache statt einem:** Preise (Kaffee, Fahrkarte, Jacke, Fahrrad, Reise, Miete, Auto, Gehalt), Alter, Jahre (geboren, gebaut, geheiratet, erschienen), Entfernungen, Höhen, Einwohner, Beschäftigte, Seiten, Hausnummer, Buslinie, Zimmer, Prozent. Ein Satz kommt erst wieder, wenn sechs andere dran waren.
+- **Bei „Fortgeschritten“ vor allem hören** (knapp die Hälfte der Zahlen, wenn das Gerät eine Stimme hat): Eine Zahl zu lesen ist leicht, sie im Sprechtempo zu verstehen nicht.
+- **Schwedisch, was die Übung bisher nicht kannte:** Jahreszahlen in Hunderten (‹nittonhundraåttiosju›), ab 2000 beides (‹tjugohundratjugofyra›, ‹tvåtusentjugofyra›); runde Preise so, wie man sie hört (‹femtonhundra kronor›, ‹tjugofemhundra›), in der Hälfte der Fälle.
+- **Spanisch:** ‹quinientos›, ‹setecientos›, ‹novecientos›; Hunderter vor weiblichen Nomen (‹doscientas páginas›, ‹tres mil trescientas personas›); ‹un› und ‹una› (‹veintiún euros›, ‹trescientos un euros›); ‹cien› und ‹ciento›; ‹mil› ohne ‹un›.
+- **Schreiben:** Die Aufgabe zeigt den Satz mit der Zahl in Ziffern (‹Hon är född **1987**.›) statt nur „75 kr“: Ob 1987 ein Jahr oder ein Preis ist, entscheidet über die Form. Es gilt jede übliche Form; schwedisch mit oder ohne Lücke (‹tvåtusenfemhundra›, ‹tvåtusen femhundra›). Die Lösung steht in einem Wort, so wie die schwedische Schreibregel es will.
+- **Nach falschen Ziffern steht da, wie deine Zahl hieße:** 1978 getippt, 1987 gesagt: ‹nittonhundrasjuttioåtta› über ‹nittonhundraåttiosju›. Spanisch in der Form des Satzes (‹trescientas cincuenta y tres› über ‹cuatrocientas cincuenta y tres›).
+- **Die Erklärung passt zur Zahl** und steht nur noch nach einem Fehler: Jahreszahlen in Hunderten, weibliche Hunderter, ‹cien› und ‹ciento›. Die Regelblätter „Zahlen“ haben dazu je eine Übersicht bekommen.
+- In „Uhrzeiten & Zahlen“ ist jetzt jede zweite Aufgabe eine Zahl (vorher jede dritte).
+- Ziffern: ‹2500›, ‹2 500› und ‹2.500› gelten gleich. Das Zeichen neben dem Feld (kr, €) steht nur noch bei Preisen.
+- Kein neuer Speicher. Aufgaben, die eine ältere Fassung gestellt hat, laufen weiter.
+
 ## 26.12.12
 **Verbformen, neu gebaut, und jetzt auch auf Schwedisch.** Dein Wunsch vom 24.12.: noch eine Übungsform mit derselben Sorgfalt wie das Hördiktat. Gewählt nach deinen Zahlen: Bei den spanischen Verbformen war jede dritte Antwort falsch, und die Rückmeldung bestand aus einer Zeile („tener, Indefinido, ellos: tuvieron“). Schwedisch hatte keine solche Übung, obwohl dort „Präteritum oder Perfekt“ mit 40 % die höchste Fehlerquote hat.
 - **Muster statt einzelner Formen:** Jede Form gehört zu einem Muster, etwa Indefinido mit starkem Stamm, Subjuntivo von der ‹yo›-Form oder die Reihe ‹i – a – u›. Spanisch hat 25 Muster, Schwedisch 13.

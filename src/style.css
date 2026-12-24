@@ -216,6 +216,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .w-extra, .gapdone.bad, .errx .w-bad{ color:var(--muted); font-weight:var(--fw-regular); text-decoration:line-through; text-decoration-thickness:1.5px; }
 /* Vergleich der Stellen: deins gestrichen, darunter das Richtige, daneben was es heißt oder welche Form es ist */
 .cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; column-gap:14px; align-items:baseline; margin:12px 0 0; }
+.cmp-w{ grid-template-columns:fit-content(80%) 1fr; }
 .cmp dt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
 .cmp dd{ margin:0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
 .cmp .g:not(:first-child, :nth-child(2)){ margin-top:8px; }
@@ -841,6 +842,8 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .gx-de{ margin:4px 0 0; font-size:var(--fs-4); color:var(--muted); }
 .genus-ex .solrow .speak{ margin-top:calc((var(--fs-8) * 1.4 - 40px) / 2); }
 /* Uhrzeiten & Zahlen */
+/* Zahl in Worten schreiben: der Satz mit der Zahl in Ziffern */
+.numq b{ font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .clockbig{ font-size:var(--fs-13); font-weight:var(--fw-bold); letter-spacing:.02em; margin:6px 0 14px; font-variant-numeric:tabular-nums; }
 .numin{ font-size:var(--fs-11); font-variant-numeric:tabular-nums; max-width:220px; }
 /* Neue Aufgabe erscheint ruhig */

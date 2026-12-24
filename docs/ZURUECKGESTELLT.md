@@ -4,6 +4,13 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Zahlen, was bei 26.12.13 nicht gebaut wurde (24.12.):**
+  - **Statistik je Zahlengröße und danach gewichten (C+):** neuer Speicher für eine Übung, die zwei- bis dreimal in der Woche kommt; bis die Zahlen etwas sagen, vergehen Monate. Die Stufe bestimmt die Mischung.
+  - **Millionen und Milliarden (C):** ‹en miljon›, ‹un millón de›: eine Regel, die sich in zwei Sätzen lernen lässt; große Zahlen bis 950 000 üben das Hören genauso.
+  - **Dezimalzahlen und Brüche (C+):** ‹tre komma fem›, ‹tres coma cinco›, ‹en halv›. Selten nötig; wenn, dann zusammen mit Datum und Ordnungszahlen (IDEEN.md).
+  - **Telefonnummern (C):** In beiden Sprachen in Paaren oder einzeln gesprochen, ohne feste Regel; die Aufgabe hätte viele richtige Lesarten.
+  - **Zahl sprechen statt tippen (C):** Die Spracherkennung liefert Zahlen meist als Ziffern zurück, geprüft würde also die Erkennung, nicht die Aussprache; in Firefox fehlt sie ganz.
+  - **Hunderter-Zählweise auch bei Einwohnern und Höhen sagen (C):** ‹sjuttiosjuhundra personer› hört man kaum; gesagt wird sie nur bei Preisen.
 - **Zweite Leiter für die Zahl der Lücken vor der ersten freien Übersetzung (20.12., C).** Simuliert (`tools/zweiteleiter.js`, RESEARCH.md): Mehr Lücken heben den ersten freien Versuch kaum (46 auf höchstens 59 % mit vier Lücken), kosten Aufgaben und schieben die freie Übersetzung um Wochen hinaus. Gebaut wurde stattdessen der erste freie Versuch als Messung der Leiter (24.173.0).
 - **Wortwahl-Regel: „fast richtig“, wenn ein Inhaltswort laut Wörterbuch zum deutschen Satz passt (20.12., C).** An der Satzbank vielversprechend, an deinen echten Fehlern wertlos: 8 der 9 Antworten, die sie gehoben hätte, waren Formfehler am richtigen Wort. Zahlen in BEFUNDE.md. Wer es wieder versucht: gleiche Grundform und Funktionswörter ausschließen; dann blieb im Backup vom 20.12. eine einzige Antwort.
 - **Leiste unten, Sprache und Wischen, verworfene Ideen (gezeigt am 19.12.; umgesetzt in 24.172.0: Wischen der ganzen Ansicht zwischen den Sprachen, Wahl „Alle · SV · ES“ im Fortschritt, Ring um „Heute“, gleitende Markierung, Statusleiste im Himmel):**

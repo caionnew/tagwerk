@@ -4925,6 +4925,11 @@ lagom||genau richtig, nicht zu viel und nicht zu wenig
 mysa||es sich gemütlich machen
 kura||kauern; kura skymning = in der Dämmerung sitzen, ohne Licht zu machen
 skymning||Abenddämmerung (en-Wort)
+sidor|sida|Seiten (Plural)
+månaden|månad|der Monat
+cykeln|cykel|das Fahrrad
+biljetten|biljett|die Fahrkarte
+berget|berg|der Berg
 sitta||sitzen
 skrika||schreien
 njuta||genießen; njuta av = etwas genießen
@@ -10224,6 +10229,10 @@ function buildGloss(){
   SV_UNITS.forEach((w, i) => { if (w) put('sv', w, '', String(i), true); }); SV_TENS.forEach((w, i) => { if (w) put('sv', w, '', String(i * 10), true); });
   Object.entries(ES_TEENS).forEach(([n, w]) => put('es', w, '', n, true)); ES_TENS.forEach((w, i) => { if (w) put('es', w, '', String(i * 10), true); }); ES_UNITS.forEach((w, i) => { if (w) put('es', w, '', String(i), true); });
   SV_H.forEach((w, i) => { if (i) put('sv', w, '', String(i), true); }); ES_H.forEach((w, i) => { if (i) put('es', w, '', String(i), true); });
+  // Zahlen seit 26.12.13: spanische Hunderter (auch weiblich) und 21 mit seinen Formen vor dem Nomen; zusammengesetzte schwedische
+  // Zahlwörter rechnet lookupWord (svNumParse)
+  ES_HUND.forEach((w, i) => { if (i > 1) { put('es', w, '', String(i * 100), true); put('es', w.replace(/os$/, 'as'), w, String(i * 100), true); } });
+  [['veintiuno', ''], ['veintiún', 'veintiuno'], ['veintiuna', 'veintiuno']].forEach(([w, l]) => put('es', w, l, '21', true));
   Object.entries(SV_PRES).forEach(([inf, pres]) => put('sv', pres, inf, `${SV_VERB_DE[inf] || ''} (Präsens)`, true));
 }
 // Verbformen beider Sprachen erst beim ersten Nachschlagen (lookupWord, formWhy, Statistik): rund 20 000 Einträge, die den Start
@@ -10364,7 +10373,7 @@ function lookupWord(lang, w){
   // Auch ein Doppelpunkt am Ende („pocas:“), damit Mehrzahl und weibliche Formen gefunden werden
   const k = wordCore(String(w || '').toLowerCase());
   const hit = GLOSS[lang][k] || GLOSS[lang][k.replace(/:/g, '')];
-  if (lang !== 'es') return hit || null;
+  if (lang !== 'es') { const n = hit ? null : svNumParse(k); return hit || (n ? { l:'', de:String(n) } : null); }
   const pl = esPluralBase(k);
   // Abgeleitete Verbform, die zugleich Mehrzahl oder weibliche Form eines Wortes von Hand ist (unas: una, unir; bajas: bajo, bajar;
   // cuentas: cuenta, contar): beide Lesarten, wie bei zwei Verben mit derselben Form. Nur Nomen und Adjektive, keine Verbform von Hand
@@ -10372,6 +10381,18 @@ function lookupWord(lang, w){
   const real = pl && !pl.gen && !/(ar|er|ir|ír)(se)?$/.test(pl.l) && (!pl.fem || /^[a-zäöüß]/.test(pl.de));
   if (hit && hit.gen && hit.v && real) return { l:'', de:`${pl.l}: ${pl.de}; ${hit.l || k}: ${hit.de}`, gen:true, multi:true };
   return hit || pl || esCliticWord(k);
+}
+// Zusammengesetzte schwedische Zahlwörter (tvåhundrafemtiosex, nittonhundraåttiosju, fyrtiofemtusen, ettusen) stehen nicht im
+// Wörterbuch, lassen sich aber rechnen. Nur Wörter mit hundra oder tusen; alles bis 99 ist eingetragen.
+function svNumParse(w){
+  const U = svNumParse.map || (svNumParse.map = new Map(Array.from({ length:99 }, (x, i) => [sv99(i + 1), i + 1])));
+  const part = t => { if (t === '') return 0; const m = t.match(/^(.*?)hundra(.*)$/); if (!m) return U.has(t) ? U.get(t) : null;
+    const h = m[1] === '' ? 1 : U.get(m[1]), r = m[2] === '' ? 0 : U.get(m[2]); return h == null || r == null ? null : h * 100 + r; };
+  const s = String(w), m = s.match(/^(.*?)tusen(.*)$/);
+  if (!m) return /hundra/.test(s) ? part(s) : null;
+  // ettusen, tjugoettusen: ein t von „ett“ fällt vor „tusen“ weg
+  const t = m[1] === '' ? 1 : part(/et$/.test(m[1]) ? m[1] + 't' : m[1]), r = part(m[2]);
+  return t == null || r == null ? null : t * 1000 + r;
 }
 // Spanisch: Mehrzahl und weibliche Formen auf die Grundform zurückführen (casas → casa, ciudades → ciudad, nuevas → nuevo).
 // Nicht über gebeugte Verbformen (comes ist nicht come), wohl über Partizipien (cerradas → cerrado). fem: weiblich auf männlich

@@ -240,10 +240,11 @@ function jahreDB(lang){
 // Berührung (seit 26.12.15): alles Antippbare der Ansicht drücken und zurückgeben, was dabei nichts zeigt. Der Zustand :active wird
 // über das Entwicklerprotokoll erzwungen (nur Chromium); verglichen wird die Fläche selbst, ihr ::before und ::after und ihre
 // ersten Kinder. Ausgenommen wie in style.css („Berührung“): Gesperrtes, schon Gewähltes, der Grund hinter einem Blatt, die
-// Postkarte; dazu Knöpfe direkt in body, die nur die Sichtprüfung einfügt.
+// Postkarte; dazu Knöpfe direkt in body, die nur die Sichtprüfung einfügt. Ebenso alles in [inert]: Ein geschlossenes Blatt gleitet
+// noch 260 ms weg (#popbye) und verschwindet dann, mitten im Drücken (CI-Lauf 250).
 const PRESS_TAG = () => {
   const vis = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05; };
-  const skip = el => el.disabled || el.parentElement === document.body || el.matches('.popov, .pf, .pb, [aria-checked="true"], [aria-current], [aria-disabled="true"]');
+  const skip = el => el.disabled || el.closest('[inert]') || el.parentElement === document.body || el.matches('.popov, .pf, .pb, [aria-checked="true"], [aria-current], [aria-disabled="true"]');
   document.querySelectorAll('[data-press]').forEach(el => el.removeAttribute('data-press'));
   [...document.querySelectorAll('button, a[href], [data-a], label.row, summary')].filter(el => vis(el) && !skip(el)).forEach((el, i) => el.setAttribute('data-press', i));
 };
@@ -266,4 +267,4 @@ async function pressDead(page){
   return { n:before.length, dead:before.filter((b, i) => b.look === after[i].look) };
 }
 
-module.exports = { pressDead, dayStr, verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };
+module.exports = { pressDead, PRESS_TAG, dayStr, verlaufDB, jahreDB, behaltenDB, test, expect:base.expect, APP, seed, freshDB, richDB, longDB, yearsDB, klarDB, klar4DB, klarRunDB, topicItems, answerOnly, answerWrong, stored, bankIds, bankItems, hash, fakeVoice, speechWav, fakeMicArgs };

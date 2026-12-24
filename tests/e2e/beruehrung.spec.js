@@ -1,6 +1,6 @@
 // Berührung (26.12.15): Alles Antippbare antwortet auf Druck (style.css, „Berührung“), in den festen Leisten schon beim
 // Aufsetzen des Fingers (part_events.js). Alle Ansichten prüft `npm run sicht -- --druck`, hier die wichtigsten.
-const { test, expect, APP, seed, richDB, dayStr, pressDead } = require('./helpers');
+const { test, expect, APP, seed, richDB, dayStr, pressDead, PRESS_TAG } = require('./helpers');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const idOf = target => app.run(`BANK.sv.find(i => i.target === ${JSON.stringify(target)}).id`);
@@ -59,6 +59,14 @@ test('Drei Antworten: Tasten geben nach, Zeilen färben sich, Text bekommt einen
   l = await look('#fb .speak'); expect(scale(l.after)).toBeCloseTo(0.92, 3);
   l = await look('#fb .fbrule'); expect(l.after.transform).toBe('none'); expect(l.after.bg).not.toBe(l.before.bg);
   l = await look('.ex [data-a=lookup]'); expect(l.after.transform).toBe('none'); expect(l.after.bg).not.toBe(l.before.bg);
+});
+
+test('Direkt nach dem Schließen: Die Tasten des weggleitenden Blatts zählen nicht mit, die der Seite schon', async ({ page }) => {
+  await open(page); await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=ref][data-r=topics]');
+  await page.locator('[data-a=topic]').first().click(); await expect(page.locator('.pop')).toBeVisible();
+  const [there, tagged, all] = await page.evaluate(`(() => { document.querySelector('.popfoot [data-a=popclose]').click(); (${PRESS_TAG})();
+    return ['#popbye button', '#popbye [data-press]', '[data-press]'].map(s => document.querySelectorAll(s).length); })()`);
+  expect(there).toBeGreaterThan(3); expect(tagged).toBe(0); expect(all).toBeGreaterThan(3);
 });
 
 test('Feste Leisten: Die Taste ist gedrückt, sobald der Finger aufsetzt, und lässt beim Abheben und beim Abbruch los', async ({ page }) => {

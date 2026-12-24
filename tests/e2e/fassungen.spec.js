@@ -19,12 +19,12 @@ test('Nach einem Fehler: drei Zeilen, angetippt der ganze Satz mit Vorlesen, imm
   // Zu: nicht zu sehen und nicht mit der Tabulatortaste erreichbar
   await expect(box.nth(1).locator('.al-s')).toBeHidden();
   expect((await box.nth(1).boundingBox()).height).toBeLessThan(1);
-  await row.nth(1).click();
-  const early = await box.nth(1).evaluate(el => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(el.getBoundingClientRect().height)))));
+  // Im selben Moment wie der Klick gefragt, nicht ein paar Bilder später: Unter Last war die Bewegung dann manchmal schon vorbei
+  const [first, moves] = await page.evaluate(() => { const x = document.getElementById('also-1'); x.previousElementSibling.click(); return [x.getBoundingClientRect().height, x.getAnimations().map(a => a.transitionProperty)]; });
+  expect(first).toBeLessThan(5); expect(moves).toContain('grid-template-rows');
   await expect(row.nth(1)).toHaveAttribute('aria-expanded', 'true');
   await expect(box.nth(1).locator('.al-s')).toHaveText('Inför jul är det alltid mycket på gång här.');
   await expect.poll(async () => (await box.nth(1).boundingBox()).height).toBeGreaterThan(50);
-  expect(early).toBeLessThan((await box.nth(1).boundingBox()).height - 5);
   // Die Knöpfe unten verdecken ihn nicht
   await expect.poll(() => page.evaluate(() => { const b = document.getElementById('also-1').getBoundingClientRect(), a = document.querySelector('.actionbar').getBoundingClientRect(); return b.bottom <= a.top + 1; })).toBe(true);
   // Wörter nachschlagbar

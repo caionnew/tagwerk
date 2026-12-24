@@ -373,3 +373,5 @@ Die Veröffentlichung von 26.12.9 brach mit einem roten Test von 821 ab; hier li
 - como (comer) ist auch Bindewort und zählte in „Verbformen“ falsch.
 
 Danach ohne Ausschlag: 2 689, 21 017 und 40 901 Runden. Der rote Test selbst stand nicht im Ausschnitt; dass es „makeFresh“ war, ist also der wahrscheinlichste Fall, nicht belegt.
+
+**24.12., CI-Lauf 250 (26.12.18): „Could not find node with given id“ in `beruehrung.spec.js`.** Kein Fehler der App. Seit 26.12.18 gleitet ein geschlossenes Blatt noch 260 ms weg; der Test markierte in dieser Zeit auch dessen Tasten, dann verschwanden sie. Nachgestellt: 22 von 36 Versuchen, wenn weniger als 260 ms dazwischen liegen, danach keiner. `PRESS_TAG` übergeht jetzt alles in `[inert]`. Dabei gefunden: Der neue Test zu „Auch richtig“ maß die Höhe zwei Bilder nach dem Klick und scheiterte unter Last in 4 von 12 Läufen; jetzt im selben Moment gefragt. Lehre: neue Browser-Tests vor dem Liefern mit `--repeat-each=6 --workers=6` laufen lassen, eine schnelle und eine überlastete Maschine finden verschiedene Fehler.

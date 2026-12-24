@@ -65,16 +65,16 @@ test('Lösung in deinen Wörtern: nur gleichwertige Wörter, die du benutzt hast
   assert.equal(run(`ownWords('sv', 'de rena klänningar', 'de rena klänningarna')`), 'de rena klänningarna');
 });
 
-test('Vergleich: nur, was das Wörterbuch sicher weiß; Kauderwelsch und Präpositionen bekommen keine Zeile', () => {
+test('Vergleich: nur, was das Wörterbuch sicher weiß; Kauderwelsch und Präpositionen stehen ohne Beschriftung da', () => {
   const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
-  assert.deepEqual(labels('sv', 'röd', 'röda'), ['rot', 'rot (Plural und bestimmte Form)']);
+  assert.deepEqual(labels('sv', 'röd', 'röda'), ['en-Wort', 'Mehrzahl, bestimmte Form']);
   assert.deepEqual(labels('sv', 'träffat', 'träffade'), ['Supinum', 'Präteritum']);
   // suelo kennt das Wörterbuch nur als Nomen (der Boden), hier ist es soler: lieber nichts als etwas Falsches
   assert.equal(labels('es', 'normalmente', 'suelo'), null);
   assert.equal(labels('sv', 'zzz', 'stort'), null);
   assert.equal(labels('sv', 'till', 'på'), null);
   const a = answer(FREITAG, 'jag vet att vi inte jobbar till fredag');
-  assert.deepEqual(cmpRows(a.fb), []); assert.doesNotMatch(text(a.fb), /woanders|stimmt|REGEL/); assert.deepEqual(ruleOf(a.fb), ['Thema', 'bisats']);
+  assert.deepEqual(cmpRows(a.fb), ['− till', '+ på']); assert.doesNotMatch(text(a.fb), /woanders|stimmt|REGEL/); assert.deepEqual(ruleOf(a.fb), ['Thema', 'bisats']);
 });
 
 test('Themen: Fehler neben richtig gesetztem Thema als Ring, zählt nicht als Fehler des Themas', () => {

@@ -25,7 +25,7 @@ test('Vergleich und Regel: was dasteht, was es heißt oder welche Form es ist, u
     [BAD, 'Kommunen stängde simhallen vilket upprör många familjer', ['− stängde: Präteritum', '+ har stängt: Perfekt'], ['Regel', 'tempus']],
     [DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet', ['− Sin: sein, ihr (eigener, en-Wort)', '+ Hennes: ihr, ihre (von ihr)'], ['Regel', 'sin']],
     [GEIGE, 'Det tar tid att lära sig spelar fiol rätt', ['− spelar: Präsens', '+ spela: Grundform', '− rätt: richtig', '+ ordentligt: ordentlich, gründlich'], ['Thema', 'kollok']],
-    [MOTE, 'Alla är här alltså börjar vi med årsmötet', ['− alltså: also', '+ så: also', '+ nu: fehlt (jetzt)', '− med: zu viel'], ['Regel', 'kollok']],
+    [MOTE, 'Alla är här alltså börjar vi med årsmötet', ['− alltså', '+ så: heißt beides „also“', '+ nu: fehlt (jetzt)', '− med: zu viel'], ['Regel', 'kollok']],
     [SKULD, 'Skulderna var ett tema som det aldrig talades om i familjen', ['− tema: Motto, Leitmotiv', '+ ämne: Thema'], ['Thema', 'relativ']],
     [FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för', ['− behövs: Passiv', '+ behöver: Präsens', '+ man: fehlt'], ['Regel', 'passiv']],
     ['Vi letar efter en lägenhet där det också finns plats för ett piano.', 'Vi söker en lägenhet där det finns till och med plats för ett piano', ['− till och med: sogar', '+ också: auch'], ['Thema', 'relativ']]];
@@ -43,7 +43,7 @@ test('Erklärung nur, wo sie die Stelle trifft: vom Satz die Sätze mit deinem W
   assert.match(t, /Der Beitrag ist das Subjekt, darum hennes und nicht sin\./); assert.doesNotMatch(t, /Aufmerksamkeit erregen/, 'väcka uppmärksamhet stimmte');
   assert.match(text(answer('sv', 'free', GEIGE, 'Det tar tid att lära sig spela fiol rätt').fb), /rätt heißt „ohne Fehler“/);
   // „…“ ist kein Satzende, „Auch …“ nimmt den Satz davor mit
-  assert.match(text(answer('sv', 'free', FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för').fb), /man fehlt dafür muss man sich nicht … = det behöver man inte …; behövs heißt „wird gebraucht“\./);
+  assert.match(text(answer('sv', 'free', FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för').fb), /fehlt man dafür muss man sich nicht … = det behöver man inte …; behövs heißt „wird gebraucht“\./);
   // Mit der geübten Form darunter gehört ihre Erklärung dazu
   assert.match(text(answer('sv', 'free', 'Kan du ta reda på när affären öppnar?', 'Kan du hitta ut när affären öppnar').fb), /Mit der geübten Form: Kan du ta reda på när affären öppnar\? Feste Verbindung: ta reda på = herausfinden/);
   assert.deepEqual(run(`[pairLabels('es', { m:'sueldo', w:'sueldos' }), pairLabels('es', { m:'los', w:'las' })]`), [['Einzahl', 'Mehrzahl'], ['männlich, Mehrzahl', 'weiblich, Mehrzahl']]);
@@ -97,4 +97,37 @@ test('Tastatur: Abstand nur mit offener Tastatur gemerkt, Vorgriff erst, wenn si
     window.innerWidth = 860; window.innerHeight = 412; kbMeasure(); const d = kbOpen(); return [a, b, c, KB.h, d]; })()`);
   assert.deepEqual(out, [false, false, true, 0, false], 'Adressleiste zählt nicht, Drehen beginnt neu');
   assert.match(run(`(() => { const ex = {}; S.hold = { ex, h:42 }; const s = kbSpacer(ex) + kbSpacer({}); S.hold = null; return s; })()`), /^<div class="ex-sp" style="--hold:42px" data-hold="1" aria-hidden="true"><\/div><div class="ex-sp" aria-hidden="true"><\/div>$/);
+});
+
+test('Vergleich mit Pfeil (26.12.22): was zusammengehört, steht zusammen; nur, was sich unterscheidet', () => {
+  const sp = (l, i, b) => run(`diffRows('${l}', diffSpots('${l}', ${JSON.stringify(i)}, ${JSON.stringify(b)}), true).map(g => g.map(r => r.slice(1)))`);
+  // Zusammengesetzte Zeit gegen ein anderes Verb, auch andersherum
+  assert.deepEqual(sp('sv', 'Hon är nu i pension', 'Hon har nu gått i pension'), [[['är', 'sein, Präsens'], ['har … gått', 'gehen, Perfekt']]]);
+  assert.deepEqual(sp('sv', 'Hon har nu gått i pension', 'Hon är nu i pension'), [[['har … gått', 'gehen, Perfekt'], ['är', 'sein, Präsens']]]);
+  // Ein verschobenes Wort mit seinen Nachbarn: wo es stand, wo es hingehört
+  assert.deepEqual(sp('sv', 'Hon säger att hon har varit här med sina barn ofta', 'Hon säger att hon ofta har varit här med sina barn'), [[['barn ofta', ''], ['hon ofta har', 'andere Stelle']]]);
+  const lab = (l, m, w, B, at) => run(`pairLabels('${l}', ${JSON.stringify({ m, w, B:B && B.split(' '), I:B && B.split(' '), at, in:at })})`);
+  // Adjektive: womit die Form steht; Adverb nur, wo es eins sein kann; nicht bei Nomen (lagen, laget) und nicht, wo die Bedeutung hilft
+  assert.deepEqual(lab('sv', 'hög', 'höga'), ['en-Wort', 'Mehrzahl, bestimmte Form']); assert.deepEqual(lab('sv', 'tidig', 'tidigt', 'Det blir mörkt tidigt', 3), ['en-Wort', 'ett-Wort oder Adverb']);
+  assert.deepEqual(lab('sv', 'känd', 'känt', 'Området är känt för sina bergsjöar', 2), ['en-Wort', 'ett-Wort']); assert.deepEqual(lab('sv', 'svart', 'svarta'), ['Einzahl', 'Mehrzahl, bestimmte Form']);
+  assert.deepEqual(lab('sv', 'lagen', 'laget'), ['das Gesetz', 'die Mannschaft']); assert.deepEqual(lab('sv', 'lång', 'långt'), ['lang', 'weit (Adverb)']);
+  assert.deepEqual(lab('sv', 'hotell', 'hotellet'), ['Hotel', 'das Hotel']); assert.deepEqual(lab('sv', 'sin', 'sitt'), ['eigener, en-Wort', 'eigenes, ett-Wort']); assert.deepEqual(lab('sv', 'min', 'mina'), ['en-Wort', 'Mehrzahl']);
+  assert.deepEqual(lab('sv', 'någon', 'något', 'Som tur var märkte ingen något', 5), ['jemand', 'etwas']); assert.deepEqual(lab('sv', 'någon', 'något', 'Har du något problem', 2), ['en-Wort', 'ett-Wort']);
+  // Zeitangaben, Fristen, „werden“
+  assert.deepEqual(lab('sv', 'I', 'Om', 'Om två veckor börjar jag', 0), ['Dauer', 'von jetzt an']); assert.equal(lab('sv', 'i', 'om', 'Hon talar om kriget', 2), null);
+  assert.deepEqual(lab('sv', 'I vinter', 'På vintern'), ['dieses Jahr', 'jedes Jahr']); assert.deepEqual(lab('es', 'hasta', 'para'), ['bis dahin durchgehend', 'spätestens bis']);
+  assert.deepEqual(lab('es', 'se puso', 'se hizo'), ['kurz: Gefühl, Aussehen', 'allmählich: Beruf, Zeit']); assert.deepEqual(lab('es', 'día', 'mañana'), ['Tag', 'Morgen']);
+  assert.deepEqual(lab('sv', 'även', 'också'), ['', 'heißt beides „auch“']);
+});
+
+test('Aufbau: leeres Feld für Fehlendes und Überzähliges, lange Wörter untereinander, ältere Zeilen aus einem laufenden Tagwerk lesbar', () => {
+  const html = g => run(`diffRowsHtml(${JSON.stringify(g)}, 'sv')`);
+  assert.match(html([[['w', 'ibland', 'fehlt (manchmal)']]]), /^<dl class="cmp"><div class="cm"><dt class="slot"><\/dt><dd>fehlt<\/dd><\/div><div class="cw"><dt class="w-fix" lang="sv">.*ibland.*<\/dt><dd>manchmal<\/dd><\/div><\/dl>$/);
+  assert.match(html([[['m', 'med', 'zu viel']]]), /<dt class="w-extra" lang="sv">med<\/dt><\/div><div class="cw"><dt class="slot"><\/dt><dd>zu viel<\/dd>/);
+  assert.match(html([[['m', 'Uniavslut', ''], ['w', 'universitetsexamen', '']]]), /<div class="cm long">.*<div class="cw long">/); assert.doesNotMatch(html([[['m', 'är', 'a'], ['w', 'har … gått', 'b']]]), /long/);
+  assert.match(html([[['w', 'llegues', 'fehlt ((wenn) du ankommst)']]]), /<dd>\(wenn\) du ankommst<\/dd>/);
+  // „andere Stelle“ aus einem Tagwerk, das 26.12.21 begonnen hat
+  assert.match(html([[['w', 'inte', 'andere Stelle']]]), /inte.*<dd>andere Stelle<\/dd>/);
+  // Etwas ganz anderes statt des Satzes: kein Paar, das die Lösung wiederholt
+  assert.deepEqual(run(`diffRows('sv', diffSpots('sv', 'zzz qqq', 'Hon har nu gått i pension'), true)`), []);
 });

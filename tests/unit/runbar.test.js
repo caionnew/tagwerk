@@ -77,7 +77,7 @@ test('Nebensatz: Infinitiv statt Präsens ist falsch, nicht „anderes Wort, Gra
   const ex = inte('Sie sagt, dass wir immer Pilze sammeln.', 'Hon säger att vi alltid plockar svamp.', ['att', 'vi', 'alltid'], 'alltid');
   const a = answer(ex, 'hon säger att vi alltid samla svamp');
   assert.equal(a.result, 'bad'); assert.equal(a.kind, 'word');
-  posOkFb(a.fb); assert.deepEqual(cmpRows(a.fb), ['− samla: sammeln · Grundform', '+ plockar: pflückt, sammelt · Präsens']);
+  posOkFb(a.fb); assert.deepEqual(cmpRows(a.fb), ['− samla: sammeln, Grundform', '+ plockar: pflücken, Präsens']);
   assert.equal(answer(ex, 'hon säger att vi samlar alltid svamp').result, 'bad');
 });
 test('Inversion vorn: Verb, Subjekt, Adverb', () => {

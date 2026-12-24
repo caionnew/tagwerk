@@ -34,7 +34,7 @@ test('Formfehler: der Vergleich nennt die Form, die anders ist (Geschlecht, Zahl
   assert.doesNotMatch(text(a.fb), /angespannt|kniffl/);
   const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
   assert.deepEqual([labels('es', 'pálido', 'pálidas'), labels('es', 'hablo', 'habla'), labels('es', 'tiene', 'tenga')], [['männlich', 'weiblich, Mehrzahl'], ['yo', 'él, ella, usted'], ['Indikativ', 'Subjuntivo']]);
-  assert.deepEqual([labels('sv', 'stor', 'stort'), labels('sv', 'arbeta', 'arbetar'), labels('sv', 'ringde', 'har ringt')], [['groß', 'groß (bei ett-Wörtern)'], ['Grundform', 'Präsens'], ['Präteritum', 'Perfekt']]);
+  assert.deepEqual([labels('sv', 'stor', 'stort'), labels('sv', 'arbeta', 'arbetar'), labels('sv', 'ringde', 'har ringt')], [['en-Wort', 'ett-Wort oder Adverb'], ['Grundform', 'Präsens'], ['Präteritum', 'Perfekt']]);
   assert.deepEqual(run(`[esGenderNum('tenso', 'tensas'), esGenderNum('casa', 'caso') && 1, esGenderNum('este', 'esta')]`), [['männliche Form', 'weibliche Mehrzahl'], 1, null]);
 });
 

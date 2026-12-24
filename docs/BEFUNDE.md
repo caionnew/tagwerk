@@ -2,6 +2,13 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Vergleich nach einem Fehler (24.12.), erledigt in 26.12.22
+
+„Noch nicht ganz zufrieden mit der Präsentation, bitte polieren, Tabelle? Was anderes? Es soll nett sein und gut erklären, was erklärt wird.“
+- **Gemessen an den 117 falschen Antworten im Backup:** 93 mit einer Stelle, 18 mit zwei, 6 mit drei; 72 Paare, 25 fehlende, 6 überzählige Wörter, 2 Umstellungen. 27 Antworten hatten gar keinen Vergleich, bei 6 Paaren stand auf beiden Seiten dieselbe Bedeutung.
+- **Drei Entwürfe, gezeichnet mit eigenen Fehlern:** Pfeil mit der Erklärung unter jedem Wort A (gebaut, gewählt); Tabelle mit Linien A− (bei drei Stellen am klarsten, für ein einzelnes Wort zu schwer); im Lösungssatz mit Beschriftung darunter B (am kürzesten, aber ungleiche Zeilenabstände, und was dein Wort heißt, fehlt). Vorher verworfen: „Mannschaft statt Gesetz“ als Satz C+ (mit Artikel und langen Bedeutungen schief).
+- **Beschriftungen gegengelesen:** alle 489 typischen Fehler der Satzbank, alt gegen neu: 53 geändert, 7 neu, kein Thema anders zugeordnet. Dabei gefunden und behoben: lagen → laget galt kurz als Adjektiv; hotell → hotellet hieß „beides das Hotel“; ån zeigte die Bedeutung einer Wendung.
+
 ## Eindeutige Zeitformen und die Themenliste (24.12.), erledigt in 26.12.21
 
 „Sehr viel Zeilenumbruch jetzt, geht noch kompakter?“ und „schauen, ob sie in einer Übung sind, wo beides gelten zu lassen die Übung kaputt macht“.

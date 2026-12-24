@@ -60,7 +60,7 @@ function roundTaskHtml(x, lang, i = 0){
   else if (gap) sol = x.at != null ? `${esc(full.slice(0, x.at))}<s class="w-extra">${esc(x.ans)}</s> <b class="w-fix">${esc(x.fix)}</b>${esc(full.slice(x.at + x.fix.length))}` : `<s class="w-extra">${esc(x.ans)}</s> ${x.best ? boldIn(x.target, x.best) : esc(x.target)}`;
   else sol = typed ? mergedHtml(x.ans, want, lang) : `<s class="w-extra">${esc(x.ans)}</s> <b class="w-fix">${esc(want)}</b>`;
   const tag = x.gu ? 'Weiß ich nicht' : missed || none ? 'Übersehen' : x.tap ? `Angetippt: „<span lang="${lang}">${esc(x.ans)}</span>“` : '';
-  const why = x.why ? `<span class="rk-why">${ruleHtml(x.why, lang)}${endsSentence(x.why) || /…$/.test(x.why) ? '' : '.'}</span>` : diffRowsHtml(x.cmp || [], lang);
+  const why = x.why ? `<span class="rk-why">${ruleHtml(x.why, lang)}${endsSentence(x.why) || /…$/.test(x.why) ? '' : '.'}</span>` : diffRowsHtml((x.cmp || []).filter(g => g.some(z => z[2])), lang);
   // Verbformen: Die zweite Aufgabe kam mit einem anderen Verb desselben Musters
   const again = x.again == null ? '' : `<span class="rk-2 ${x.again ? 'ok' : 'bad'}">${x.sib ? `Danach mit <span lang="${lang}">${esc(x.sib)}</span> ${x.again ? 'richtig' : 'auch falsch'}` : x.again ? 'Im zweiten Versuch richtig' : 'Auch im zweiten Versuch falsch'}</span>`;
   const tr = x.tp && trapMeta(lang, x.tp), rule = tr && tr.short ? `<span class="rk-r">Regel: <button type="button" class="link inl" data-a="topic" data-t="${x.tp}">${esc(keepHyph(tr.label))}</button></span>` : '';

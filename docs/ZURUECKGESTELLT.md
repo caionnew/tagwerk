@@ -4,6 +4,10 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Vergleich mit Pfeil, was bei 26.12.22 nicht gebaut wurde (24.12.):**
+  - *por und para je mit Bedeutung beschriften* (C): „Grund“ und „Ziel“ erklären decidirse por nicht; die Verbindung darunter schon.
+  - *Präpositionen allgemein beschriften* (D): Je nach Verb heißt dasselbe Wort etwas anderes.
+  - *Formen, die es nicht gibt, als solche benennen* (vesto) (C+): Das Wörterbuch kennt nicht jedes Wort; „gibt es nicht“ wäre manchmal falsch.
 - **„Auch richtig“, was bei 26.12.19 nicht gebaut wurde (24.12.):**
   - *Bedeutung zu jedem anderen Wort aus dem Wörterbuch* (C): meist dieselbe wie im deutschen Satz, bei mehrdeutigen Wörtern oft die falsche (saltó la alarma). Nur Gebrauch und Gegend kommen von dort, Lesarten von Hand.
   - *Alle Fassungen auf Wunsch* („alle 48 zeigen“) (D): lauter Kleinigkeiten, kein Lerneffekt.

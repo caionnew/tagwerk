@@ -239,8 +239,8 @@ test('Rückmeldung: nach falschen Ziffern steht, wie die getippte Zahl hieße; E
   assert.equal(answer(y, '1978'), 'bad');
   let h = run(`viewRun()`);
   assert.match(text(h), /Hon är född nittonhundraåttiosju = 1987/);
-  assert.match(h, /<dl class="cmp cmp-w">/);
-  assert.match(text(h.match(/<dl class="cmp cmp-w">.*?<\/dl>/s)[0]), /nittonhundrasjuttioåtta 1978 nittonhundraåttiosju 1987/);
+  assert.match(h, /<dl class="cmp">/);
+  assert.match(text(h.match(/<dl class="cmp">.*?<\/dl>/s)[0]), /nittonhundrasjuttioåtta 1978 nittonhundraåttiosju 1987/);
   assert.match(text(h), /Jahreszahlen zählt man in Hunderten/);
   assert.equal(answer(y, '1987'), 'ok');
   h = run(`viewRun()`);

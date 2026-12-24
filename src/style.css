@@ -217,11 +217,18 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .w-miss, .w-fix, .gapfix, .dw, .gapdone.ok, .gapdone.fix, .genus-fill{ color:var(--ink); font-weight:var(--fw-bold); }
 .w-near b, .gapdone.near b{ font-weight:var(--fw-bold); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--muted); }
 .w-extra, .gapdone.bad, .errx .w-bad{ color:var(--muted); font-weight:var(--fw-regular); text-decoration:line-through; text-decoration-thickness:1.5px; }
-/* Vergleich der Stellen: deins gestrichen, darunter das Richtige, daneben was es heißt oder welche Form es ist */
-.cmp{ display:grid; grid-template-columns:fit-content(52%) 1fr; gap:3px 14px; align-items:baseline; margin:12px 0 0; }
-.cmp-w{ grid-template-columns:fit-content(80%) 1fr; }
-.cmp dt{ font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; overflow-wrap:anywhere; }
-.cmp dd{ margin:0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
+/* Vergleich der Stellen: dein Wort (.cm), Pfeil, das richtige (.cw); unter jedem, was es heißt oder welche Form es ist. Mehrere
+   Stellen stehen in zwei Spalten untereinander. .slot: leeres Feld für ein Wort, das fehlt oder zu viel ist. .long: untereinander */
+.cmp{ display:grid; grid-template-columns:fit-content(44%) minmax(0, 1fr); gap:12px; margin:14px 0 0; font-size:var(--fs-8); }
+.cw{ position:relative; padding-left:29px; }
+.cw::before{ content:""; position:absolute; left:0; top:0; width:17px; height:1.35em; background:var(--muted); -webkit-mask:var(--arr) center/17px 9px no-repeat; mask:var(--arr) center/17px 9px no-repeat;
+  --arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 9'%3E%3Cpath d='M.7 4.5h15M12 1l3.6 3.5L12 8' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.cmp dt{ font-family:var(--serif); line-height:1.35; overflow-wrap:anywhere; hyphens:auto; -webkit-hyphenate-limit-before:5; -webkit-hyphenate-limit-after:4; hyphenate-limit-chars:11 5 4; }
+.cmp dd{ margin:0; font-size:var(--fs-4); line-height:1.4; overflow-wrap:anywhere; hyphens:auto; }
+.cm dd{ color:var(--muted); }
+.cmp .slot{ box-sizing:border-box; width:30px; height:1.05em; margin:.15em 0; border:1.5px dashed var(--faint); border-radius:var(--r-xs); }
+.cmp .long{ grid-column:1 / -1; }
+.cw.long{ margin-top:-8px; }
 /* Anpassungen beim Umbauen: erfüllt oder nicht */
 .pchk{ display:flex; flex-wrap:wrap; gap:2px 16px; margin:12px 0 0; font-size:var(--fs-5); }
 .pchk span::before{ font-weight:var(--fw-bold); margin-right:6px; }
@@ -570,7 +577,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .vrow{ display:flex; align-items:center; gap:10px; margin:0 0 10px; }
 /* Steht nichts darunter (Lücke richtig, im Thema-Üben), kein Abstand für eine Zeile, die nicht kommt (bis 24.77 unten 26 statt 16 px) */
 .vrow:last-child{ margin-bottom:0; }
-.legend.also{ margin-top:2px; }
+.legend.also{ margin-top:12px; }
 .vrow-l{ flex:1; display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; }
 .wordrow{ font-family:var(--serif); }
 .wordrow [data-a="lookup"]{ cursor:pointer; }
@@ -1626,8 +1633,8 @@ button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4
 /* Knopf oben rechts, der Text fließt darunter weiter */
 .rk .speak{ float:right; margin:-9px -11px 0 4px; border:0; background:none; }
 .rk-why{ font-size:var(--fs-4); line-height:1.45; color:var(--muted); }
-.rk .cmp{ margin:4px 0 0; }
-.rk .cmp dt{ font-size:var(--fs-5); }
+.rk .cmp{ gap:8px 12px; margin:6px 0 0; font-size:var(--fs-6); }
+.rk .cmp dd{ font-size:var(--fs-3); }
 .rk-b > .rk-x{ display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; font-size:var(--fs-3); }
 .rk-r{ color:var(--muted); }
 .rk-2{ font-weight:var(--fw-semibold); color:var(--muted); }

@@ -337,6 +337,8 @@ const SCENES = [
   ['uebersetzung-zwei-stellen', runDB('sv', 'free', 'Man ska inte dra alla över en kam.'), [click('[data-a=daily]'), answer('Man måste inte dra alla över en enda kam')]],
   // Rückmeldung nach deinen Antworten vom 22. und 23.12.: eine andere Form, ein anderes Wort, sin statt hennes, mehrere Stellen
   ['fehler-form', runDB('sv', 'free', 'Kommunen har stängt simhallen, vilket upprör många barnfamiljer.'), [click('[data-a=daily]'), answer('Kommunen stängde simhallen vilket upprör många familjer')]],
+  // Zusammengesetzte Zeit gegen ein anderes Verb (26.12.22): är → har … gått
+  ['fehler-zeitform', runDB('sv', 'free', 'Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.'), [click('[data-a=daily]'), answer('Kirurgen som patienten har att tacka för sitt liv är nu i pension')]],
   ['fehler-woerter', runDB('sv', 'free', 'Det tar tid att lära sig att spela fiol ordentligt.'), [click('[data-a=daily]'), answer('Det tar tid att lära sig spelar fiol rätt')]],
   ['fehler-sin', runDB('sv', 'free', 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.'), [click('[data-a=daily]'), answer('Sin debattartikel väckte stor uppmärksamhet i hela landet')]],
   ['fehler-stellen', runDB('sv', 'free', 'Alla är här, så nu sätter vi igång med årsmötet.'), [click('[data-a=daily]'), answer('Alla är här alltså börjar vi med årsmötet')]],

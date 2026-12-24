@@ -1,6 +1,7 @@
 // 24.77: Fälle aus den Screenshots vom 25.11. Pause nach der Antwort übersteht einen Neustart, Urteil und „wann wieder“ auf einer
 // Höhe, Lücken ohne wiederholten Satz, zweiter Versuch als ganzer Satz, wenn die Lücke schon stimmte.
 const { test, expect, APP, seed, richDB, stored, hash, fakeVoice, dayStr } = require('./helpers');
+const { loadApp } = require('../helpers/load.js');
 const today = () => { const t = new Date(); return dayStr(0, t); };
 const JAHRE = 'sv:' + hash('Jag har inte sett dig på flera år!'), SITZUNG = 'es:' + hash('La reunión se puso tensa cuando salió el tema de los sueldos.');
 // Offenes Tagwerk mit genau diesen Aufgaben
@@ -178,16 +179,29 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
   await expect(page.locator('body')).not.toHaveClass(/kb-ahead/);
 });
 
-// 26.12.21, Bildschirmfoto: är/har standen eng zusammen, gått mit Abstand darunter. Paare und Einzelne haben jetzt denselben Abstand
-test('Wort für Wort: alle Zeilen im selben Abstand, ob Paar oder fehlendes Wort', async ({ page }) => {
+// 26.12.22, „Tabelle? Was anderes?“: dein Wort, Pfeil, das richtige, unter jedem, was es ist; mehrere Stellen fluchten
+test('Vergleich mit Pfeil: beide Wörter auf einer Höhe, Erklärung darunter, mehrere Stellen in Spalten, nichts ragt hinaus', async ({ page }) => {
   const id = 'sv:' + hash('Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.');
+  await page.setViewportSize({ width:320, height:700 });
   await seed(page, withRun('sv', [{ type:'free', id }, { type:'free', id:JAHRE }]));
   await page.goto(APP);
   await page.click('.today [data-a=daily]');
   await page.fill('#answer', 'Kirurgen som patienten har att tacka för sitt liv är nu i pension');
   await page.click('[data-a=check]');
-  await expect(page.locator('#fb .cmp dt')).toHaveText(['är', 'har', 'gått']);
-  // In einem Zug gemessen, relativ zueinander: Die Karte darf sich dabei noch bewegen
-  const gaps = await page.$$eval('#fb .cmp dt', L => { const t = L.map(e => e.getBoundingClientRect().top); return t.slice(1).map((y, i) => y - t[i]); });
-  expect(Math.abs(gaps[0] - gaps[1])).toBeLessThan(1);
+  await expect(page.locator('#fb .cmp dt')).toHaveText(['är', 'har … gått']); await expect(page.locator('#fb .cmp dd')).toHaveText(['sein, Präsens', 'gehen, Perfekt']);
+  await expect(page.locator('#fb .expl')).toContainText('gehört zu');
+  // Maße in einem Zug: Die Karte darf sich dabei noch bewegen
+  const box = () => page.$$eval('#fb .cmp dt, #fb .cmp dd', L => L.map(e => { const b = e.getBoundingClientRect(); return { k:e.parentElement.className.slice(0, 2) + e.tagName, l:b.left, t:b.top, r:b.right, b:b.bottom, over:e.scrollWidth > e.clientWidth + 1 }; }));
+  const [a, ad, b, bd] = await box();
+  expect(Math.abs(a.t - b.t)).toBeLessThan(1); expect(Math.abs(ad.l - a.l)).toBeLessThan(1); expect(Math.abs(bd.l - b.l)).toBeLessThan(1); expect(ad.t).toBeGreaterThanOrEqual(a.b - 1); expect(b.l).toBeGreaterThan(a.r + 17);
+  // Drei Stellen (fehlt, anders, zu viel) in denselben Spalten; hier gesetzt, damit die Wörter feststehen
+  const rows = loadApp().get('diffRowsHtml')([[['w', 'nu', 'fehlt (jetzt)']], [['m', 'habría', 'Konditional Perfekt'], ['w', 'hubiera', 'Pluscuamperfecto de subjuntivo']], [['m', 'med', 'zu viel']], [['m', 'Uniavslut', ''], ['w', 'universitetsexamen', 'die Prüfung']]], 'sv');
+  await page.evaluate(h => { document.querySelector('#fb .cmp').outerHTML = h; }, rows);
+  const G = await box(), right = G.filter(x => x.k === 'cwDT'), left = G.filter(x => x.k === 'cmDT');
+  expect(new Set(right.slice(0, 3).map(x => Math.round(x.l))).size).toBe(1);
+  expect(G.filter(x => x.over || x.r > 320 - 14)).toEqual([]);
+  // Die Beschriftung links steht direkt unter ihrem Wort, auch wenn rechts zwei Zeilen stehen
+  expect(G[1].t - left[0].b).toBeLessThan(6);
+  // Lange Wörter untereinander
+  expect(right[3].t).toBeGreaterThanOrEqual(left[3].b - 1);
 });

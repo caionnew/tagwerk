@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.22
+**Nach einem Fehler: dein Wort → das richtige, und unter jedem, was es ist.** Deine Wahl (B) unter drei Entwürfen.
+- **Beide Wörter nebeneinander,** die Erklärung direkt darunter. Mehrere Stellen fluchten wie in einer Tabelle, nur ohne Linien. Fehlt ein Wort oder ist eins zu viel, steht an seiner Stelle ein leeres Feld. Lange Wörter und Zahlen stehen untereinander, statt mitten im Wort umzubrechen.
+- **Zusammengesetzte Formen bleiben zusammen:** „är → har … gått“ mit „sein, Präsens“ und „gehen, Perfekt“. Vorher drei Zeilen, und gått stand dort nur als „fehlt (gehen)“.
+- **Nur, was sich unterscheidet:** hög → höga heißt jetzt „en-Wort“ und „Mehrzahl, bestimmte Form“ statt zweimal „hoch“; någon → något „jemand“ und „etwas“; hotell → hotellet „Hotel“ und „das Hotel“. Heißen zwei Wörter wirklich dasselbe, steht genau das da: även → också, „heißt beides ‚auch‘“.
+- **Mehr Stellen erklärt:** tidig → tidigt; i, om und på bei Zeitangaben (Dauer, von jetzt an); I vinter → På vintern (dieses Jahr, jedes Jahr); hasta → para bei Fristen; puso → hizo und die anderen Verben für „werden“; habrías → hubieras.
+- **Beim Übersetzen steht der Vergleich immer da,** auch wenn es zu den Wörtern nichts zu sagen gibt (para → por); die Erklärung darunter nennt dann die Verbindung. Von deinen 117 Fehlern im Backup haben jetzt 114 einen Vergleich, vorher 90.
+- „Mit der geübten Form“ steht jetzt unter dem Vergleich, direkt über ihrer Erklärung.
+- Gilt überall gleich: Übersetzen, Lücken, Verbformen, Zahlen, Rundenende. Gespeichert wird nichts Neues.
+
 ## 26.12.21
 **Zeitform-Übungen lassen nur noch eine Zeitform zu, die Themenliste am Tagwerk-Ende bricht nicht mehr um.**
 - **Präteritum oder Perfekt, Perfecto oder Indefinido:** Alle 206 Sätze der drei Zeitform-Themen gelesen. Von den Sätzen, die mit 26.12.20 das Präteritum dazubekamen, lag nur einer in einer Zeitform-Übung (Jag har precis ätit); die anderen üben Partikeln, sin, Relativwörter oder Wortschatz, dort stört es nicht. Dafür waren andere Sätze schon länger offen: „Hast du deine Schlüssel gefunden?“ ließ im Spanischen immer beide Zeitformen gelten.

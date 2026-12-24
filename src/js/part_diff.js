@@ -10,7 +10,8 @@ const diffWords = x => String(x || '').split(/\s+/).filter(w => wordCore(w));
 const cores = ws => ws.map(wordCore).join(' ');
 // Stellen, an denen deine Antwort von der richtigen Fassung abweicht, von links nach rechts:
 //   { m, w } deins und richtig (m leer: fehlt, w leer: zu viel), { order:[m, w] } dieselben Wörter in anderer Folge,
-//   { move:x } ein Wort steht an anderer Stelle. aux: Danach folgt ein Supinum oder Partizip (hade … märkt).
+//   { move:x, order:… } ein Wort steht an anderer Stelle, order zeigt es mit seinen Nachbarn (barn ofta, hon ofta har).
+//   aux: Danach folgt ein Supinum oder Partizip (hade … märkt).
 function diffSpots(lang, input, best){
   const I = diffWords(input), B = diffWords(best);
   if (!I.length || !B.length) return [];
@@ -30,12 +31,16 @@ function diffSpots(lang, input, best){
     if (j > 0) {
       used.add(j);
       const q = e[j], near = j === i + 1 && q.a1 - r.a0 <= 4 && q.b1 - r.b0 <= 4;
-      out.push(near ? { order:[cores(I.slice(r.b0, q.b1)), cores(B.slice(r.a0, q.a1))] } : { move:want(r) || want(q) });
+      if (near) { out.push({ order:[cores(I.slice(r.b0, q.b1)), cores(B.slice(r.a0, q.a1))] }); return; }
+      const [x, y] = m ? [[r.b0, r.b1], [q.a0, q.a1]] : [[q.b0, q.b1], [r.a0, r.a1]], by = (W, [a, b]) => { const t = cores(W.slice(Math.max(0, a - 1), b + 1)); return t.length > 22 && a ? cores(W.slice(a - 1, b)) : t; };
+      out.push({ move:want(r) || want(q), order:[by(I, x), by(B, y)] });
       return;
     }
     if (m && w && m.includes(' ') && low(m).split(' ').sort().join(' ') === low(w).split(' ').sort().join(' ')) { out.push({ order:[m, w] }); return; }
     out.push(...splitSpot(lang, { m, w, at:r.a0, in:r.b0, I, B, aux:hasParticiple(lang, B, r.a1) }));
   });
+  // „är nu i pension“ statt „har nu gått i pension“: har gegen är, und gått fehlt. Beides zusammen ist eine Form (har … gått)
+  joinTense(lang, out);
   // Etwas zu viel und gleich daneben etwas, das fehlt (finns till och med, också finns): ein Paar, wenn beides Inhalt trägt oder
   // dasselbe Wort ist
   for (let i = 0; i < out.length - 1; i++) {
@@ -45,6 +50,15 @@ function diffSpots(lang, input, best){
     if ((real(a.m) && real(b.w)) || (!/\s/.test(a.m + b.w) && sameWord(lang, a.m, b.w))) out.splice(i, 2, Object.assign({}, b, { m:a.m, in:a.in }));
   }
   return out;
+}
+function joinTense(lang, out){
+  for (const [k, o, p] of [['w', 'm', 'at'], ['m', 'w', 'in']]) for (let i = 0; i < out.length; i++) {
+    const x = out[i], j = out.findIndex((y, n) => n !== i && y[k] && !y[o] && !y.order && y[p] > x[p] && y[p] - x[p] <= 3 && verbReadings(lang, y[k]).some(v => v.t === 'Supinum' || v.t === 'Partizip'));
+    if (j < 0 || !x[k] || !x[o] || !AUX_TENSE[lang][x[k].toLowerCase()] || !verbReadings(lang, x[o]).length) continue;
+    out[i] = Object.assign({}, x, { [k]:`${x[k]}${out[j][p] - x[p] > 1 ? ' …' : ''} ${out[j][k]}`, aux:false });
+    out.splice(j, 1);
+    return;
+  }
 }
 // Kleine Wörter ohne eigene Bedeutung im Vergleich: „de fehlt“ statt „de fehlt (von, aus)“
 const THIN = { sv:new Set('en ett den det de dem att som och man jag du han hon vi ni mig dig sig oss er'.split(' ')), es:new Set('el la los las lo le les un una unos unas me te se nos os que y e o u yo tú'.split(' ')) };
@@ -108,17 +122,25 @@ function verbReadings(lang, word){
   return out;
 }
 // Zusammengesetzte Zeit: Hilfsverb und Form dahinter (har ringt, hade inte sett, he visitado, se había ido)
-const AUX_TENSE = { sv:{ har:'Perfekt', hade:'Plusquamperfekt' }, es:{ he:'Perfecto', has:'Perfecto', ha:'Perfecto', hemos:'Perfecto', habéis:'Perfecto', han:'Perfecto', había:'Pluscuamperfecto', habías:'Pluscuamperfecto', habíamos:'Pluscuamperfecto', habíais:'Pluscuamperfecto', habían:'Pluscuamperfecto' } };
+const auxAll = (t, ws) => Object.fromEntries(ws.split(' ').map(w => [w, t]));
+const AUX_TENSE = { sv:{ har:'Perfekt', hade:'Plusquamperfekt' }, es:Object.assign(auxAll('Perfecto', 'he has ha hemos habéis han'), auxAll('Pluscuamperfecto', 'había habías habíamos habíais habían'),
+  auxAll('Konditional Perfekt', 'habría habrías habríamos habríais habrían'), auxAll('Futur Perfekt', 'habré habrás habrá habremos habréis habrán'), auxAll('Perfecto de subjuntivo', 'haya hayas hayamos hayáis hayan'),
+  auxAll('Pluscuamperfecto de subjuntivo', 'hubiera hubieras hubiéramos hubierais hubieran hubiese hubieses hubiésemos hubieseis hubiesen')) };
 // Bedeutung aus dem Wörterbuch für den Vergleich: die erste, ohne Wendungen und ohne Angaben zur Form (die stehen eigens da)
 const FORM_NOTE = /\s*\((?=[^()]*(?:Präsens|Präteritum|Supinum|Partizip|Passiv|Imperativ|Indefinido|Imperfecto|Subjuntivo|Futur|Konditional|Gerundium|Infinitiv|Perfekt|Plusquamperfekt|Hilfsverb|t-Form))[^()]*\)/g;
-function glossMean(lang, w){
+const isNoun = t => /^((der|die|das) )?\p{Lu}/u.test(t);
+function glossMean(lang, w, noun){
   let e = lookupWord(lang, w);
   // Schwedisches Adjektiv in einer Form, die nicht eigens dasteht (sköna, skönt): die Bedeutung der Grundform
   if (!e && lang === 'sv') { const b = lookupWord(lang, String(w).toLowerCase().replace(/[at]$/, '')); if (b && !b.multi && /^[a-zäöü]/.test(b.de || '') && !b.v) e = b; }
   if (!e || e.multi || !e.de) return '';
-  let seg = String(e.de).replace(FORM_NOTE, '').split(';').map(x => x.trim()).find(x => x && !x.includes('=')) || '';
+  // noun: lieber die Bedeutung als Nomen (mañana neben día: Morgen, nicht morgen)
+  const segs = String(e.de).replace(FORM_NOTE, '').split(';').map(x => x.trim()).filter(x => x && !x.includes('=')).map(x => (isNoun(x) ? x.replace(/\s*\((en|ett)-Wort\)/, '') : x));
+  let seg = (noun && segs.find(isNoun)) || segs[0] || '';
   // Kurz genug für eine Zeile: lange Zusätze in Klammern stehen beim Nachschlagen
   if (seg.length > 34) seg = seg.replace(/\s*\([^()]*\)/g, '');
+  // Höchstens zwei Bedeutungen: Unter einem Wort ist nur eine halbe Zeile Platz
+  if (seg.length > 22 && !/^(der|die|das),/.test(seg)) seg = seg.split(/,\s*(?![^()]*\))/).slice(0, 2).join(', ');
   const m = seg.match(/^(.*?) \(([^()]*)\)$/), le = m && e.l && lookupWord(lang, e.l);
   // „beginnt (beginnen)“: Die Grundform dahinter sagt nichts Neues
   return m && le && le.de && String(le.de).split(/[;,(]/)[0].trim() === m[2].split(',')[0].trim() ? m[1] : seg;
@@ -147,11 +169,62 @@ function wordSense(lang, text, aux){
   if (core.length === 1) { const r = lookupWord('es', esVerbBase(lemmaOf('es', last) || last) + 'se'); return { de:r && r.de ? r.de.replace(FORM_NOTE, '').split(';')[0].trim() : '', lemma:lemmaOf('es', last) || '', forms:verbReadings('es', last) }; }
   return { de:'', forms:[] };
 }
+// Infinitiv oder Mehrzahl, die gleich aussieht (bleiben übrig)
+const isInf = t => { const x = String(t).replace(/\s*\([^()]*\)/g, '').split(',')[0]; return /(en|ern|eln|sein|tun)$/.test(x) || /^\S+en /.test(x); };
+const infMean = (lang, l) => { const t = glossMean(lang, l); return isInf(t) ? t : ''; };
+// Paare, bei denen das Wörterbuch den Unterschied nicht sagt: Zeitangaben (i två veckor, om två veckor), hasta und para, die Verben für
+// „werden“. Nur, was unabhängig vom Satz stimmt.
+const SV_TPREP = { i:'Dauer', om:'von jetzt an', på:'nach inte oder första gången', efter:'nach', under:'während', sedan:'seit' };
+const SV_SPAN = /^(år|månad(er)?|veck(a|or)|dag(ar)?|timm(e|ar)|minut(er)?|sekund(er)?)$/, SV_JAHRZEIT = '(vinter|vintern|sommar|sommaren|höst|hösten|vår|våren)';
+const SV_DETS = ['en ett', 'min mitt mina', 'din ditt dina', 'vår vårt våra', 'er ert era', 'denna detta dessa', 'ingen inget inga', 'vilken vilket vilka', 'annan annat andra', 'sådan sådant sådana', 'egen eget egna'].map(x => x.split(' '));
+const ES_BECOME = { ponerse:'kurz: Gefühl, Aussehen', volverse:'bleibend: Charakter', hacerse:'allmählich: Beruf, Zeit', quedarse:'als Folge, oft ein Verlust', convertirse:'mit en vor einem Nomen' };
+function knownPair(lang, s){
+  const m = String(s.m).toLowerCase(), w = String(s.w).toLowerCase();
+  if (lang === 'sv') {
+    const det = SV_DETS.find(g => g.includes(m) && g.includes(w));
+    if (det && m !== w) return [m, w].map(x => ['en-Wort', 'ett-Wort', 'Mehrzahl'][det.indexOf(x)]);
+    const season = t => { const x = t.match(new RegExp(`^(i|på) ${SV_JAHRZEIT}$`)); return x && (x[1] === 'i' ? 'dieses Jahr' : 'jedes Jahr'); };
+    if (season(m) && season(w)) return [season(m), season(w)];
+    if (!s.B || s.at == null) return null;
+    const next = s.B.slice(s.at + 1, s.at + 4).map(x => wordCore(x).toLowerCase());
+    if ([m, w].sort().join() === 'i,på' && next[0] === 'helgen') return m === 'i' ? ['dieses Wochenende', 'an Wochenenden'] : ['an Wochenenden', 'dieses Wochenende'];
+    if (SV_TPREP[m] && SV_TPREP[w] && next.some(x => SV_SPAN.test(x))) return [SV_TPREP[m], SV_TPREP[w]];
+    if (/^(sedan|så länge)$/.test(m) && /^(sedan|så länge)$/.test(w)) return m === 'sedan' ? ['seit', 'solange'] : ['solange', 'seit'];
+    // någon und något: vor einem Nomen das Genus, allein jemand und etwas
+    if (/^(någon|något)$/.test(m) && /^(någon|något)$/.test(w)) { const n = lookupWord('sv', next[0] || ''), alone = !n || !/^((der|die|das) )?\p{L}/u.test(n.de || '') || !(isNoun(n.de) || svAdjBase(next[0])); const l = t => (alone ? (t === 'någon' ? 'jemand' : 'etwas') : t === 'någon' ? 'en-Wort' : 'ett-Wort'); return [l(m), l(w)]; }
+    return null;
+  }
+  if ([m, w].sort().join() === 'hasta,para') return m === 'hasta' ? ['bis dahin durchgehend', 'spätestens bis'] : ['spätestens bis', 'bis dahin durchgehend'];
+  // se puso, se hizo: „werden“ mit verschiedenen Verben
+  const refl = (t, ws, k) => { const p = t.split(' '), v = verbReadings('es', p[p.length - 1])[0]; return v && (/^(me|te|se|nos|os)$/.test(p[0]) || (ws && /^(me|te|se|nos|os)$/i.test(wordCore(ws[k - 1] || '')))) ? ES_BECOME[`${v.l}se`] : ''; };
+  const x = refl(m, s.I, s.in), y = refl(w, s.B, s.at);
+  return x && y && x !== y ? [x, y] : null;
+}
+// Schwedisches Adjektiv in zwei Formen (hög, höga; tidig, tidigt; hatat, hatad): womit es jeweils steht. Grundform, wenn beide Wörter
+// ihre Grundform, t-Form oder a-Form sind und das Wörterbuch eines davon als Adjektiv kennt
+const svAForms = b => [b + 'a', b.replace(/([^aeiouyåäö])\1?[ea]([lnr])$/, '$1$2a'), /ad$/.test(b) ? b + 'e' : '', /[aeiouyåäö][mn]$/.test(b) ? b + b.slice(-1) + 'a' : ''].filter(Boolean);
+const svAdjKnown = w => { const e = lookupWord('sv', w); return !!(e && !e.multi && /^(?!(?:der|die|das) )[a-zäöü]/.test(e.de || '') && !verbReadings('sv', w).some(x => x.t !== 'Partizip' && x.t !== 'Supinum') && !SV_ADV.test(w)); };
+const svAdjBase = w => (w && svAdjKnown(w) ? w : '');
+function svAdjPair(s){
+  const m = String(s.m).toLowerCase(), w = String(s.w).toLowerCase();
+  if (/\s/.test(m + w) || m === w || thin('sv', m) || thin('sv', w)) return null;
+  if (![m, w].every(x => !verbReadings('sv', x).some(v => v.t !== 'Partizip' && v.t !== 'Supinum')) || !(svAdjKnown(m) || svAdjKnown(w))) return null;
+  const form = (b, x) => (x === b ? 0 : x === svTForm(b) ? 1 : svAForms(b).includes(x) ? 2 : -1);
+  // Übersetzt das Wörterbuch sie verschieden (lång, långt: lang, weit), sagt das mehr
+  const de = x => (svAdjKnown(x) ? glossMean('sv', x).replace(/[,(].*$/, '').trim() : ''), dm = de(m), dw = de(w);
+  if (dm && dw && dm !== dw) return null;
+  const base = [m, w, m.slice(0, -1), w.slice(0, -1)].find(b => b.length > 1 && form(b, m) >= 0 && form(b, w) >= 0);
+  if (!base || form(base, m) === form(base, w)) return null;
+  const adv = ![s.B && s.B[s.at - 1], s.I && s.I[s.in - 1]].some(x => x && SV_COPULA.test(wordCore(x).toLowerCase())) && !/[dn]$/.test(base) && !isNoun((lookupWord('sv', s.B ? wordCore(s.B[s.at + 1] || '') : '') || {}).de || '');
+  return [m, w].map(x => [svTForm(base) === base ? 'Einzahl' : 'en-Wort', adv ? 'ett-Wort oder Adverb' : 'ett-Wort', 'Mehrzahl, bestimmte Form'][form(base, x)]);
+}
 const ES_GN_SHORT = { 'männliche Form':'männlich', 'weibliche Form':'weiblich', 'männliche Mehrzahl':'männlich, Mehrzahl', 'weibliche Mehrzahl':'weiblich, Mehrzahl' };
 const PREPS = { sv:new Set('i på om till med av för från ur ut in hos vid efter före under över mellan utan mot emot inför åt'.split(' ')), es:new Set('a de del al con por para sin sobre entre desde hasta hacia en'.split(' ')) };
 // Beschriftung eines Paars: [deins, richtig]. Dasselbe Verb: die Formen; dasselbe Adjektiv: Geschlecht und Zahl; sonst die
 // Bedeutungen. null, wenn sich nichts Unterscheidendes sagen lässt (dann reicht, was gestrichen und grün ist).
 function pairLabels(lang, s){
+  const own = knownPair(lang, s) || (lang === 'sv' ? svAdjPair(s) : null);
+  if (own) return own;
   const a = wordSense(lang, s.m, s.aux), b = wordSense(lang, s.w, s.aux);
   const verb = a.forms.length && b.forms.length && a.forms.some(x => b.forms.some(y => x.l === y.l));
   if (verb) {
@@ -185,37 +258,57 @@ function pairLabels(lang, s){
     if (!x.forms.length || !ws || !/^(me|te|se|nos|os)$/i.test(wordCore(ws[k - 1] || ''))) continue;
     const e = GLOSS.es[`${x.forms[0].l}se`]; x.de = e && e.de ? e.de.replace(FORM_NOTE, '').split(';')[0].trim() : '';
   }
+  // Dieselbe Bedeutung: Dann sagt nur das Übrige etwas (sin, sitt: eigener, en-Wort und eigenes, ett-Wort), sonst genau das
   const shared = !pa && !pb && !/\s/.test(s.m + s.w) && !form && sharedMean(lang, s.m, s.w);
-  if (shared) return [shared, shared];
-  const da = pa || a.de, db = pb || b.de;
+  if (shared) return ['', `heißt beides „${shared}“`];
+  let da = pa || a.de, db = pb || b.de;
   if (!da || (s.w && !db)) return null;
   // Ein Nomen gegen etwas anderes heißt meist: Das Wörterbuch kennt die Form nur als Nomen (suelo: der Boden, nicht von soler)
-  const noun = t => /^((der|die|das) )?\p{Lu}/u.test(t);
-  if (noun(da) !== noun(db)) return null;
+  if (isNoun(da) !== isNoun(db) && !((pa || pb).includes('(') && isNoun(a.de) === isNoun(b.de))) {
+    const x = isNoun(da) ? s.w : s.m, t = !/\s/.test(x) && glossMean(lang, x, true);
+    if (!t || !isNoun(t)) return null;
+    if (isNoun(da)) db = t; else da = t;
+  }
+  // Schwedisches Nomen mit und ohne Endung (hotell, hotellet), im Wörterbuch gleich übersetzt: Hotel und das Hotel
+  if (lang === 'sv' && form && da === db && isNoun(da)) { const bare = da.replace(/(^|, )(der|die|das) /g, '$1'); return s.m.length < s.w.length ? [bare, db] : [da, bare]; }
+  const rest = t => (t.match(/^(.*?) \((.*)\)$/) || [t, t, '']), [, ma, ra] = rest(da), [, mb, rb] = rest(db);
+  if (ma === mb && !pa && !pb) { if (!ra || !rb) return !ra && !rb ? ['', `heißt beides „${ma}“`] : [da, db]; return [ra, rb].map(t => t.replace('Plural', 'Mehrzahl')); }
   // Zwei Verben, dazu in verschiedener Form (samla, plockar): die Form dahinter, sonst liest man den Unterschied nur am Deutschen ab
   const fa = a.forms.map(x => x.t), fb = b.forms.map(x => x.t);
-  if (!pa && !pb && fa.length && fb.length && !fa.some(t => fb.includes(t))) return [`${da} · ${fa[0]}`, `${db} · ${fb[0]}`];
-  return [da, db];
+  // Beide im Infinitiv, wenn eins so dasteht oder die Form dahinter kommt (är, har … gått: sein, Präsens und gehen, Perfekt)
+  const diff = !pa && !pb && fa.length && fb.length && !fa.some(t => fb.includes(t));
+  if (!pa && !pb && a.forms.length && b.forms.length && (diff || isInf(da) !== isInf(db))) { const x = infMean(lang, a.forms[0].l), y = infMean(lang, b.forms[0].l); if (x && y) { da = x; db = y; } }
+  const first = t => t.replace(/,(?![^()]*\)).*$/, '');
+  return diff ? [`${first(da)}, ${fa[0]}`, `${first(db)}, ${fb[0]}`] : [da, db];
 }
 // Zeilen für den Vergleich, höchstens drei Stellen: [Art, Wort, Beschriftung]; m deins, w richtig. Ab vier Stellen ist der Satz ein
-// anderer, dann sagt die Lösung mehr als eine Liste.
-function diffRows(lang, spots){
+// anderer, dann sagt die Lösung mehr als eine Liste. bare: auch Paare, über die sich nichts sagen lässt (a → en); bei Lücken nicht, dort
+// stehen beide schon nebeneinander im Satz.
+function diffRows(lang, spots, bare){
   if (!spots.length || spots.length > 3) return [];
+  // Ohne Beschriftung nur kurze Stellen: Stand statt des Satzes etwas ganz anderes da, wiederholte das Paar die Lösung
+  const small = s => [s.m, s.w].every(t => t.split(' ').length < 5) && s.w.split(' ').length < (s.B || []).length * 0.6;
   return spots.map(s => {
-    if (s.move) return [['w', s.move, 'andere Stelle']];
-    if (s.order) return [['m', s.order[0], ''], ['w', s.order[1], 'Reihenfolge']];
+    if (s.order) return [['m', s.order[0], ''], ['w', s.order[1], s.move ? 'andere Stelle' : 'andere Reihenfolge']];
     if (!s.w) { const d = thin(lang, s.m) ? '' : wordSense(lang, s.m).de; return [['m', s.m, `zu viel${d ? ` (${d})` : ''}`]]; }
     if (!s.m) { const d = thin(lang, s.w) ? '' : wordSense(lang, s.w).de; return [['w', s.w, `fehlt${d ? ` (${d})` : ''}`]]; }
     const l = pairLabels(lang, s);
-    return !l ? [] : [['m', s.m, l[0]], ['w', s.w, l[1]]];
+    return !l && !(bare && small(s)) ? [] : [['m', s.m, l ? l[0] : ''], ['w', s.w, l ? l[1] : '']];
   }).filter(g => g.length);
 }
-// Alle Zeilen im selben Abstand (seit 26.12.21): Vorher standen Paare enger, und neben einem Einzelnen (är, har, dann gått) sah das
-// nach einem Versehen aus. Was zusammengehört, zeigen gestrichen und kräftig.
-// wide: lange Wörter mit kurzer Beschriftung (Zahl in Worten, daneben die Ziffern)
-function diffRowsHtml(groups, lang, wide){
+// Dein Wort, Pfeil, das richtige; unter jedem, was es heißt oder welche Form es ist (seit 26.12.22, deine Wahl unter drei Entwürfen;
+// vorher eine Liste mit zwei Zeilen je Paar). Mehrere Stellen stehen in einem Raster. Fehlt ein Wort oder ist eins zu viel, steht an
+// seiner Stelle ein leeres Feld. Lange Wörter (Zahlen, zwei halbe Sätze) untereinander: Nebeneinander brächen sie mitten im Wort um.
+const cmpLong = t => t.length > 22 || t.split(' ').some(w => w.length > 13);
+function diffRowsHtml(groups, lang){
   if (!groups.length) return '';
-  return `<dl class="cmp${wide ? ' cmp-w' : ''}">${groups.map(g => g.map(([k, t, d]) => `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt><dd>${esc(d)}</dd>`).join('')).join('')}</dl>`;
+  const dt = (k, t) => (t ? `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt>` : '<dt class="slot"></dt>'), dd = t => (t ? `<dd>${esc(t)}</dd>` : '');
+  return `<dl class="cmp">${groups.map(g => {
+    const [k, t, d] = g[0], one = g.length === 1 && String(d).match(/^(fehlt|zu viel)(?: \((.*)\))?$/), more = one ? one[2] || '' : d;
+    const [m, w] = g.length > 1 ? [g[0].slice(1), g[1].slice(1)] : k === 'm' ? [[t, more], ['', one ? one[1] : '']] : [['', one ? one[1] : ''], [t, more]];
+    const long = cmpLong(m[0]) || cmpLong(w[0]) ? ' long' : '';
+    return `<div class="cm${long}">${dt('m', m[0])}${dd(m[1])}</div><div class="cw${long}">${dt('w', w[0])}${dd(w[1])}</div>`;
+  }).join('')}</dl>`;
 }
 
 // Zu welchem Thema gehört der Fehler? Nur, was an den Wörtern sicher zu sehen ist (sin gegen hennes, dasselbe Verb in anderer Zeit,
@@ -235,7 +328,7 @@ const setTopic = (lang, x, y) => { const m = String(x).toLowerCase(), w = String
   return (of(m, 'ser') && of(w, 'estar')) || (of(m, 'estar') && of(w, 'ser')) ? 'serestar' : ''; };
 const TENSE_TOPIC = {
   sv:[['tempus', 'Präteritum', 'Perfekt'], ['tempus', 'Präteritum', 'Plusquamperfekt'], ['tempus', 'Perfekt', 'Plusquamperfekt'], ['tempus', 'Präsens', 'Perfekt'], ['passiv', 'Passiv', 'Präsens'], ['passiv', 'Passiv, Präteritum', 'Präteritum']],
-  es:[['perfecto', 'Indefinido', 'Perfecto'], ['pasado', 'Indefinido', 'Imperfecto'], ['subjuntivo', 'Subjuntivo', 'Indikativ'], ['subjuntivo', 'Subjuntivo', 'Futur'], ['condicional', 'Konditional', 'Imperfecto de subjuntivo'], ['condicional', 'Konditional', 'Imperfecto'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Subjuntivo'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Imperfecto'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Indefinido']]
+  es:[['perfecto', 'Indefinido', 'Perfecto'], ['pasado', 'Indefinido', 'Imperfecto'], ['subjuntivo', 'Subjuntivo', 'Indikativ'], ['subjuntivo', 'Subjuntivo', 'Futur'], ['condicional', 'Konditional', 'Imperfecto de subjuntivo'], ['condicional', 'Konditional', 'Imperfecto'], ['condicional', 'Konditional Perfekt', 'Pluscuamperfecto de subjuntivo'], ['subjuntivo', 'Perfecto de subjuntivo', 'Perfecto'], ['subjuntivo', 'Pluscuamperfecto de subjuntivo', 'Pluscuamperfecto'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Subjuntivo'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Imperfecto'], ['subjuntivo', 'Imperfecto de subjuntivo', 'Indefinido']]
 };
 const SV_ADV = /^(inte|aldrig|alltid|ofta|redan|kanske|verkligen|ännu|sällan)$/;
 function spotTopic(lang, s, best){
@@ -295,7 +388,7 @@ function fixInfo(lang, ex, c){
   const outside = !c.aim && !part && !!(!!c.keyOk || !!c.posOk || (c.kind === 'vocab' && !c.vocabTopic) || c.kind === 'spell');
   const note = d ? d.note || '' : noteOf(item) || (item && trapMeta(lang, item.trap) ? trapMeta(lang, item.trap).short : '') || '';
   // Aus der Erklärung nur die Sätze, die eines der Wörter nennen (täcka heißt zudecken), nicht die zur richtigen Stelle
-  const words = spots.flatMap(s => [s.m, s.w]).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase());
+  const words = spots.flatMap(s => [s.m, s.w]).flatMap(x => String(x || '').split(/\s*…\s*/)).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase());
   const S0 = note.split(' ').reduce((a, w) => { const l = a.length - 1; if (l >= 0 && (!endsSentence(a[l]) || a[l].endsWith('…') || /(^| )(ugs|bzw|etw|jmd|z|B)\.$/.test(a[l]))) a[l] += ` ${w}`; else a.push(w); return a; }, []);
   const names = t => { const N = ' ' + t.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' '; return words.some(w => N.includes(' ' + w + ' ')); };
   // „Auch …“ und „Oder …“ schließen an den Satz davor an
@@ -304,7 +397,7 @@ function fixInfo(lang, ex, c){
   const topic = [found, byName, own].find(t => t && trapMeta(lang, t)) || '';
   // Nennt die Erklärung die Stelle schon („nos“ fehlt: quedarse = bleiben), steht sie nicht noch einmal im Vergleich
   const says = t => { const n = named.toLowerCase(), x = `„${String(t).toLowerCase()}`; return n.includes(`${x}“`) || n.includes(`${x} `); };
-  const rows0 = diffRows(lang, spots).filter(g => !named || !(g.some(([, t]) => says(t)) || (lang === 'sv' && spots.length === 1)));
+  const rows0 = diffRows(lang, spots, !gap).filter(g => !named || g.length > 1 || !(g.some(([, t]) => says(t)) || (lang === 'sv' && spots.length === 1)));
   // Verbformen: eine Form, die es nicht gibt, kennt das Wörterbuch nicht; dann sagt verbRows, was an ihr anders ist
   const rows = !rows0.length && d && d.vf && bad && !c.gaveUp ? verbRows(d.vf, c.input) : rows0;
   // Zielsprachige Wörter darin ausgezeichnet (‹…›), für Rückmeldung und Rundenende gleich

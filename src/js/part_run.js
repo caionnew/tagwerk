@@ -307,7 +307,7 @@ function feedbackHtml(r, ex, c){
     // Zahlen seit 26.12.13: nach einer falschen Zahl in Ziffern steht da, wie die getippte Zahl hieße. Die Erklärung nur nach Fehlern
     // (bei Uhrzeiten und in Aufgaben älterer Fassungen wie bisher immer).
     const typedN = d.fr != null && d.mode !== 'write' && c.result === 'bad' && !c.gaveUp ? Number(String(c.input).replace(/\D/g, '')) : 0, typedW = typedN ? numSaid(lang, d, typedN) : '';
-    if (typedW) out += diffRowsHtml([[['m', typedW, numDigits(lang, typedN, d.yr)], ['w', numSaid(lang, d, d.num), d.dig]]], lang, true);
+    if (typedW) out += diffRowsHtml([[['m', typedW, numDigits(lang, typedN, d.yr)], ['w', numSaid(lang, d, d.num), d.dig]]], lang);
     if (d.note && (d.fr == null || c.result !== 'ok')) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
     return out + acceptLink(ex, c) + foot(d.trap || (GENS[ex.gen] || {}).trap);
   }
@@ -331,8 +331,6 @@ function feedbackHtml(r, ex, c){
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
   if (gapTask) out = vrow(sBtn) + (cz && cz.gap && !c.gaveUp ? alsoGaps(ex, c, spoken, altGap || clozeFix(ex, c) ? cz.gap : '', lang) : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
-  // Die geübte Form (aimFor, seit 24.160.0): Was ihr gegenüber der Lösung darüber anders ist, steht fett
-  if (c.aim && c.result === 'bad' && !c.gaveUp && !gapTask) out += `<p class="legend also aim">Mit der geübten Form: <span lang="${lang}">${aimHtml(c.aim.text, sol, lang)}</span></p>`;
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += `<p class="expl">Grammatik richtig, nur ein anderes Wort.</p>${diffRowsHtml(F.rows, lang)}`;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
   // Nach dem Zögern richtig (seit 24.156.0): Ob der Hinweis geholfen hat, sagst du selbst
@@ -343,6 +341,8 @@ function feedbackHtml(r, ex, c){
     // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken
     if (ex.type === 'gen' && c.parts && c.parts.ok.length + c.parts.miss.length > 1) out += `<p class="pchk">${c.parts.ok.map(t => `<span class="pc-ok">${esc(keepHyph(t))}</span>`).join('')}${c.parts.miss.map(t => `<span class="pc-miss">${esc(keepHyph(t))}</span>`).join('')}</p>`;
     out += diffRowsHtml(F.rows, lang);
+    // Die geübte Form (aimFor, seit 24.160.0), direkt über ihrer Erklärung: Was ihr gegenüber der Lösung anders ist, steht fett
+    if (c.aim && !c.gaveUp && !gapTask) out += `<p class="legend also aim">Mit der geübten Form: <span lang="${lang}">${aimHtml(c.aim.text, sol, lang)}</span></p>`;
     // Verbformen: die Formenreihe, die gefragte Form kräftig
     if (ex.type === 'gen' && ex.data.vf) out += verbTable(ex.data.vf);
     // Eine Erklärung, wenn sie die Stelle trifft: die Diagnose der App nur, wo der Satz keine eigene hat (gesammelte Sätze)

@@ -28,7 +28,12 @@ function loadApp({ voices = false, exclude = ['js/part_events.js'] } = {}){
 }
 // Vergleich der Stellen in Rückmeldung oder Rundenende: „− getippt: …“, „+ richtig: …“
 const plain = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
-const cmpRows = html => [...html.matchAll(/<dt class="(w-extra|w-fix)[^>]*>(.*?)<\/dt><dd[^>]*>(.*?)<\/dd>/g)].map(m => `${m[1] === 'w-extra' ? '−' : '+'} ${plain(m[2])}: ${plain(m[3])}`);
+// Vergleich als Text: „− deins: was es ist“, „+ richtig: was es ist“; leeres Feld als fehlt oder zu viel
+const cmpRows = html => [...html.matchAll(/<div class="cm[^"]*">(.*?)<\/div><div class="cw[^"]*">(.*?)<\/div>/g)].flatMap(g => {
+  const [a, b] = [...(g[1] + g[2]).matchAll(/<dt class="(w-extra|w-fix|slot)[^>]*>(.*?)<\/dt>(?:<dd>(.*?)<\/dd>)?/g)].map(m => ({ k:m[1], t:plain(m[2]), d:plain(m[3] || '') })), row = (s, x, d) => `${s} ${x.t}${d ? `: ${d}` : ''}`;
+  const with1 = (x, y) => y.d + (x.d ? ` (${x.d})` : '');
+  return a.k === 'slot' ? [row('+', b, with1(b, a))] : b.k === 'slot' ? [row('−', a, with1(a, b))] : [row('−', a, a.d), row('+', b, b.d)];
+});
 // Regel oder Thema am Fuß der Karte: ['Regel', id] nach einem Fehler, ['Thema', id] klein nach einer richtigen Antwort
 const ruleOf = html => { const m = html.match(/<button[^>]*class="fbrule"[^>]*data-t="([^"]+)"><span class="fbr-k">([^<]+)</); if (m) return [m[2], m[1]]; const n = html.match(/<p class="src">Thema: <button[^>]*data-t="([^"]+)"/); return n ? ['klein', n[1]] : null; };
 module.exports = { loadApp, SRC, cmpRows, ruleOf };

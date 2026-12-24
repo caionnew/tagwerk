@@ -59,7 +59,7 @@ test('Lücke: „om en par dagar“ zeigt „om ett par dagar“, nennt en/ett u
 test('en oder ett beim Namen: beim Übersetzen, mit Adjektiv dazwischen, nur mit Beleg für das Genus', () => {
   const a = answer(TAGE, 'free', 'Jag hör av mig om en par dagar, så fort jag vet mer');
   assert.equal(a.refl, '„par“ ist ein ett-Wort: ett par.');
-  assert.match(text(a.fb), /så fort jag vet mer\. par ist ein ett-Wort: ett par\./);
+  assert.match(text(a.fb), /så fort jag vet mer\. en en-Wort ett ett-Wort par ist ein ett-Wort: ett par\./);
   const why = (x, y) => run(`svArtWhy(${JSON.stringify(x)}, ${JSON.stringify(y)})`);
   assert.equal(why('Vi köpte en stort hus', 'Vi köpte ett stort hus.'), '„hus“ ist ein ett-Wort: ett stort hus.');
   assert.equal(why('Det var ett bra idé', 'Det var en bra idé.'), '„idé“ ist ein en-Wort: en bra idé.');
@@ -167,7 +167,7 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   // „ya no“ heißt „nicht mehr“: zu Recht falsch, jetzt mit dem Grund
   const a = answer(NACHRICHT, 'free', 'Ya no he tenido tiempo de leer tu mensaje');
   assert.equal(a.result, 'bad');
-  assert.match(text(a.fb), /leer tu mensaje\. ya no heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no\./);
+  assert.match(text(a.fb), /leer tu mensaje\. Ya schon Todavía noch ya no heißt „nicht mehr“; „noch nicht“ ist todavía no oder aún no\./);
   assert.equal(a.why, '‹ya no› heißt „nicht mehr“; „noch nicht“ ist ‹todavía no› oder ‹aún no›.');
   assert.deepEqual(run(`[esYaNoWhy('Todavía no me llama', 'Ya no me llama.'), esYaNoWhy('No ha llegado todavía', 'Todavía no ha llegado.'), esYaNoWhy('Ya lo sé', 'Todavía no lo sé.')]`),
     ['„todavía no“ heißt „noch nicht“; „nicht mehr“ ist ya no.', '', '']);
@@ -175,7 +175,7 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   const b = answer(STELLE, 'free', 'Om två veckor börjar jag en ny anställning');
   assert.equal(b.result, 'bad');
   assert.equal(b.best, 'Om två veckor börjar jag min nya anställning.');
-  assert.deepEqual(cmpRows(b.fb), ['− en: ein, eine (en-Wort)', '+ min: mein, meine (en-Wort)', '− ny: neu', '+ nya: neu (Plural und bestimmte Form)']);
+  assert.deepEqual(cmpRows(b.fb), ['− en: ein, eine (en-Wort)', '+ min: mein, meine (en-Wort)', '− ny: en-Wort', '+ nya: Mehrzahl, bestimmte Form']);
   // Imperfecto statt llevar + Gerundium bleibt falsch, mit der Regel
   const c = answer(WARTEN, 'free', 'Ya esperábamos una hora cuando venía el tren');
   assert.equal(c.result, 'bad'); assert.match(text(c.fb), /llevaba \+ Zeitraum \+ Gerundium/);
@@ -319,7 +319,7 @@ test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
   // området … känd: Lösung mit området (vorher Trakten), der Fehler beim Namen
   const a = answer(GEGEND, 'free', 'Området dit de flyttade är känd för sina Bergsjöar');
   assert.equal(a.best, 'Området dit de flyttade är känt för sina bergsjöar.');
-  assert.match(text(a.fb), /bergsjöar\. området ist ein ett-Wort: området … är känt\./);
+  assert.match(text(a.fb), /bergsjöar\. känd en-Wort känt ett-Wort området ist ein ett-Wort: området … är känt\./);
   const b = answer(GEGEND, 'free', 'Trakten dit de flyttade är känt för sina Fjällsjöar');
   assert.match(text(b.fb), /trakten ist ein en-Wort: trakten … är känd\./);
   // Eine Stelle, und „har“ ist nicht gelb (bis 24.137 stand „har“ der Lösung bei „här“)
@@ -331,9 +331,9 @@ test('Screenshots vom 12.12.: was falsch bleibt, sagt genau, warum', () => {
   // Zwei Stellen: beide beim Namen
   const spots = (lang, a, b) => run(`diffRows('${lang}', diffSpots('${lang}', ${JSON.stringify(a)}, ${JSON.stringify(b)}))`);
   // Dasselbe Wort an anderer Stelle: kurz als Reihenfolge, weit weg als „andere Stelle“
-  assert.deepEqual(spots('es', 'Cuando la alarma saltó serían aproximadamente las cuatro', 'Cuando saltó la alarma, serían aproximadamente las cuatro.'), [[['m', 'la alarma saltó', ''], ['w', 'saltó la alarma', 'Reihenfolge']]]);
-  assert.deepEqual(spots('es', 'Ayer saltó por fin en la casa de mis padres la alarma', 'Ayer por fin en la casa de mis padres saltó la alarma.'), [[['w', 'saltó', 'andere Stelle']]]);
-  assert.deepEqual(spots('sv', 'Hon har äntligen kommit hem', 'Hon äntligen har kommit hem'), [[['m', 'har äntligen', ''], ['w', 'äntligen har', 'Reihenfolge']]]);
+  assert.deepEqual(spots('es', 'Cuando la alarma saltó serían aproximadamente las cuatro', 'Cuando saltó la alarma, serían aproximadamente las cuatro.'), [[['m', 'la alarma saltó', ''], ['w', 'saltó la alarma', 'andere Reihenfolge']]]);
+  assert.deepEqual(spots('es', 'Ayer saltó por fin en la casa de mis padres la alarma', 'Ayer por fin en la casa de mis padres saltó la alarma.'), [[['m', 'Ayer saltó por', ''], ['w', 'padres saltó la', 'andere Stelle']]]);
+  assert.deepEqual(spots('sv', 'Hon har äntligen kommit hem', 'Hon äntligen har kommit hem'), [[['m', 'har äntligen', ''], ['w', 'äntligen har', 'andere Reihenfolge']]]);
   // talats: die Form beim Namen; die Stellung stimmte, das Thema (Wortstellung im Nebensatz) bekommt keinen Fehler
   const d = answer(AUSSPRECHEN, 'free', 'Jag är glad att vi äntligen har talats ut');
   assert.equal(d.best, 'Jag är glad att vi äntligen har talat ut.');

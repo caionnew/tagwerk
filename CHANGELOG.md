@@ -2,6 +2,21 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.14
+**Schwedisch: 53 Sätze für „Adjektivendungen & bestimmte Form“.** Du hast mir die Wahl gelassen, welcher Inhalt als Nächstes entsteht. Entschieden nach deinem Backup vom 23.12.: Das Thema hat im Schwedischen deine höchste Fehlerquote (9 von 44 Aufgaben falsch, im Generator 8 von 31) und hatte als einziges Grammatikthema dieser Art keinen einzigen Satz. Geübt wurde es nur als Wortgruppe (‹den röda bilen›), nie in einem ganzen Satz, nie frei übersetzt, nie im Hördiktat.
+- **12 Sätze A2, 16 B1, 25 B2.** Die einfachen üben die Grundlagen im Satz (‹den röda cykeln›, ‹ett litet hus›, ‹de små barnen›, ‹min nya granne›). Die schweren gehen dahin, wo es auf B2 noch hakt:
+  - bestimmt, aber ohne ‹den›: ‹hela dagen›, ‹halva kören›, ‹själva operationen›, ‹sista bussen›, ‹för första gången›, ‹båda barnen›;
+  - unbestimmt, wo man es nicht erwartet: ‹samma gamla invändningar›, ‹följande handlingar›, ‹nästa vecka›, ‹detta lagförslag›, ‹museets mest värdefulla handskrift›;
+  - ‹egen› bleibt, wie es ist (‹sitt eget snickeri›), Partizipien nach Possessiv nicht (‹vårt nyrenoverade kök›);
+  - t-Formen auf Abstand (‹Utlåtandet som … är förvånansvärt tydligt›) und mit Maßangabe (‹ett tre timmar långt förhör›);
+  - ‹de flesta›, ‹allt bagage›, ‹ett sådant oväder›, ‹vart fjärde år›, ‹den ena … den andra›, ‹det vackraste jag någonsin har sett›.
+- **Jeder Satz hat seine Erklärung am Satz selbst** und fast jeder einen typischen Fehler für „Fehler finden“ (65 Aufgaben, vorher nur erzeugte nach dem Muster ‹Där är …›).
+- **Vorab geprüft:** 146 natürliche Übersetzungen nur aus dem Deutschen gelten, 151 typische Fehler gelten nicht (jetzt ein Test). Von meinen ersten 132 Fassungen waren 31 richtig und galten als falsch; sie stehen in den Alternativen.
+- **Wortschatz:** Die B2-Sätze bringen 41 % neue Inhaltswörter (Forstwirtschaft, Gesellenprüfung, Generalprobe, Gutachten, Verhör, Kulissen), im Schnitt 10,7 Wörter. Der erste Entwurf lag bei 30 %; elf Sätze bekamen andere Sachgebiete.
+- **Themenblatt:** Die Übersicht zeigt jetzt auch ‹litet, lilla, små› und die t-Formen ‹rött, nytt, stängt›; ein vierter Punkt nennt, wo ‹den› fehlt und wo das Nomen unbestimmt bleibt.
+- **Was sich für dich ändert:** Das Thema kann jetzt Schwerpunkt der Woche werden. „Thema üben“ bringt sieben Sätze und drei Aufgaben aus dem Generator statt zehn erzeugter. Dein Stand im Thema bleibt. Im Speicher kommen je geübtem Satz rund 260 Zeichen dazu, für alle 53 etwa 14 KB.
+- **Test repariert (kam schon als eigene Datei):** Der Browser-Test zu den Verbformen würfelte drei Aufgaben und kannte nur vier der sieben Signalwörter; bei GitHub fiel „Mañana“. Jetzt sieben feste Aufgaben, eine je Zeitform.
+
 ## 26.12.13
 **Zahlen: nicht mehr nur zweistellig, und nicht mehr immer „Det kostar … kronor“.** Deine Meldung vom 24.12.: In einem Durchgang war jede Zahl zweistellig und jeder Satz derselbe. So war die Übung gebaut: Zahlen von 13 bis 99, ein Satz je Sprache. Mit 92 % richtigen Antworten gehörte „Uhrzeiten & Zahlen“ auch zu deinen leichtesten Übungen.
 - **Fünf Größen:** bis 99, bis 999, Tausender, Jahreszahlen, große Zahlen bis 950 000. Bei „Fortgeschritten“ ist nur noch etwa jede siebte Zahl zweistellig, bei „Mittel“ jede dritte; bei „Grundlagen“ bleibt es bei Zahlen bis 999.

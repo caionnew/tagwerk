@@ -171,7 +171,7 @@ const SV_STRONG = {
   vilja:'vill ville velat -', böra:'bör borde bort -', dö:'dör dog dött -', äta:'äter åt ätit äten', dricka:'dricker drack druckit drucken',
   skriva:'skriver skrev skrivit skriven', springa:'springer sprang sprungit -', flyga:'flyger flög flugit -', vinna:'vinner vann vunnit vunnen',
   finna:'finner fann funnit funnen', binda:'binder band bundit bunden', hinna:'hinner hann hunnit -', sjunga:'sjunger sjöng sjungit sjungen',
-  sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', stiga:'stiger steg stigit -',
+  sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', rida:'rider red ridit riden', stiga:'stiger steg stigit -',
   driva:'driver drev drivit driven', riva:'river rev rivit riven', skina:'skiner sken skinit -', krypa:'kryper kröp krupit -', rinna:'rinner rann runnit -', brinna:'brinner brann brunnit -',
   sjunka:'sjunker sjönk sjunkit -', bjuda:'bjuder bjöd bjudit bjuden', skjuta:'skjuter sköt skjutit skjuten', frysa:'fryser frös frusit frusen',
   njuta:'njuter njöt njutit -', flyta:'flyter flöt flutit -', ljuga:'ljuger ljög ljugit -', stjäla:'stjäl stal stulit stulen', bära:'bär bar burit buren',
@@ -189,7 +189,7 @@ const SV_STRONG = {
   kallas:'kallas kallades kallats -', trivas:'trivs trivdes trivts -', minnas:'minns mindes mints -', finnas:'finns fanns funnits -', synas:'syns syntes synts -',
   hämnas:'hämnas hämnades hämnats -', kännas:'känns kändes känts -', skämmas:'skäms skämdes skämts -', födas:'föds föddes fötts -', ses:'ses sågs setts -', umgås:'umgås umgicks umgåtts -'
 };
-const SV_G2 = new Set('mysa gnälla hälla råda vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra avböja uttrycka'.split(' '));
+const SV_G2 = new Set('mysa gnälla hälla råda vända hända störa sköta begära röka jäsa nämna fälla märka släcka slänga tänka upptäcka hyra möta ösa återuppbygga framföra extraknäcka ärva lösa inviga klippa täcka framställa begrava släppa misstänka döma räcka utlysa gömma överleva skälla söka uppröra avböja uttrycka tillhöra strypa'.split(' '));
 const SV_INTRANS = new Set(('må vakna mysa kura vabba regna ösregna spöregna ramla trilla pendla emigrera invandra härstamma hamna skratta funka köa tälta forsa rusa protestera ' +
   'improvisera samarbeta förvärvsarbeta jobba vandra dröja gälla lysa betyda bo ske bry snöa rasa stranda').split(' '));
 const SV_G3 = new Set('bo tro misstro nå ske fly må gro sy klä spå bry bete'.split(' '));

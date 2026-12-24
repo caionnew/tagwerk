@@ -288,6 +288,10 @@ const SCENES = [
   // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“
   ['aufgabe-gewusst', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
   ['aufgabe-gewusst-fort', () => { const db = runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.')(); db.settings.niveau = 'fort'; return db; }, [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
+  // Bestimmtheit mit Sätzen (seit 26.12.14): Lücke mit Grundform als Hinweis, frei übersetzt mit zwei Fehlern, Themenblatt mit vier Punkten
+  ['bestimmt-luecke-falsch', runDB('sv', 'cloze', 'Vårt nyrenoverade kök stod under vatten i två veckor efter vattenläckan.'), [click('[data-a=daily]'), answer('nyrenoverat')]],
+  ['bestimmt-frei-falsch', runDB('sv', 'free', 'De två äldsta broarna i staden är avstängda för lastbilar.'), [click('[data-a=daily]'), answer('De två äldsta broar i staden är avstängd för lastbilar')]],
+  ['bestimmt-blatt', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=species]')]],
   ['luecke-richtig', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('på flera år')]],
   ['luecke-falsch', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år')]],
   ['luecke-alternative', runDB('es', 'cloze', 'Con el tiempo te acostumbrarás al ritmo de la ciudad.'), [click('[data-a=daily]'), answer('te acostumbras')]],

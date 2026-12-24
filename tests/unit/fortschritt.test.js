@@ -303,7 +303,8 @@ test('Themenliste und Karte „Wie du Fehler machst“: Legende unter der Grafik
   assert.ok(clear.includes('species'));
   assert.equal((html.match(/class="mpct cl">/g) || []).length, clear.length, 'je markiertes Thema eine rote Quote');
   assert.match(html, /<span class="mpct cl kpill">%<\/span>klar über Schnitt/);
-  assert.match(html, /aria-label="Adjektivendungen[^"]*, klar über Schnitt"/);
+  // Seit 26.12.14 hat das Thema Sätze und kann Schwerpunkt der Woche sein; dann steht das dahinter
+  assert.match(html, /aria-label="Adjektivendungen[^"]*, klar über Schnitt(, Schwerpunkt der Woche)?"/);
   // Karte: Übungsart vorgewählt, sobald drei Übungsarten Daten haben, auch unter 8 Fehlern
   html = run(`errorWaysHtml('sv')`);
   assert.match(html, /^<h2 class="grp">Wie du Fehler machst<\/h2>/);

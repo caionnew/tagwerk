@@ -959,6 +959,924 @@ Vi hade just ätit när det plötsligt blev strömavbrott.
 Vi hade just ätit när strömmen helt plötsligt gick.
 Vi hade precis ätit klart när det plötsligt blev strömavbrott.
 Vi hade precis ätit klart när strömmen helt plötsligt gick.
+# sv species | Min nya granne kommer från Finland.
+Min nye granne är från Finland.
+# sv species | Huset är fint men för dyrt.
+Huset är vackert men alltför dyrt.
+Huset är vackert men det är för dyrt.
+Huset är snyggt men alltför dyrt.
+Huset är snyggt men det är för dyrt.
+# sv species | Vi var på stranden hela dagen.
+Vi var vid stranden dagen lång.
+# sv species | Han bröt benet när han åkte skidor.
+Han bröt benet då han var ute och åkte skidor.
+Han har brutit benet då han var ute och åkte skidor.
+Han har brutit benet då han åkte skidor.
+Han bröt ett ben när han var ute och åkte skidor.
+Han bröt benet medan han var ute och åkte skidor.
+Han har brutit benet medan han var ute och åkte skidor.
+Han har brutit benet när han var ute och åkte skidor.
+Han har brutit benet medan han åkte skidor.
+# sv species | På sommaren är nätterna väldigt ljusa här.
+På somrarna är nätterna mycket ljusa här.
+På somrarna är nätterna mycket ljusa hos oss.
+Om sommaren är nätterna mycket ljusa här.
+Om sommaren är nätterna mycket ljusa hos oss.
+Här är nätterna mycket ljusa på sommaren.
+På sommaren är nätterna mycket ljusa hos oss.
+På somrarna är nätterna här väldigt ljusa.
+Om sommaren är nätterna här väldigt ljusa.
+På somrarna är nätterna väldigt ljusa hos oss.
+På somrarna är nätterna här mycket ljusa.
+Om sommaren är nätterna väldigt ljusa hos oss.
+Om sommaren är nätterna här mycket ljusa.
+# sv species | Båda barnen går i samma skola.
+Bägge barnen går på samma skola.
+De båda barnen går på samma skola.
+# sv species | Det är det dyraste hotellet i stan.
+Det här är stans dyraste hotell.
+Det där är stans dyraste hotell.
+Det här är det dyraste hotellet i staden.
+Det här är dyraste hotellet i staden.
+Det där är det dyraste hotellet i staden.
+Det där är dyraste hotellet i staden.
+Det är dyraste hotellet i staden.
+Det här är stadens dyraste hotell.
+Det där är stadens dyraste hotell.
+Det här är dyraste hotellet i stan.
+Det där är dyraste hotellet i stan.
+# sv species | Kan du ge mig ett annat glas?
+Kan du räcka mig ett annat glas, tack?
+# sv species | Varje barn får ett eget rum.
+Alla barn får sitt eget rum.
+# sv species | Vår lilla dotter börjar skolan i höst.
+Vår lilla dotter börjar i skolan till hösten.
+Vår lilla flicka börjar i skolan till hösten.
+Vår lilla tjej börjar i skolan till hösten.
+Vår lilla flicka börjar i skolan i höst.
+Vår lilla flicka börjar i skolan nu i höst.
+Vår lilla flicka börjar i skolan den här hösten.
+Vår lilla tjej börjar i skolan i höst.
+Vår lilla tjej börjar i skolan nu i höst.
+Vår lilla tjej börjar i skolan den här hösten.
+Vår lilla dotter börjar i skolan nu i höst.
+Vår lilla dotter börjar i skolan den här hösten.
+Vår lilla dotter ska börja skolan till hösten.
+Vår lilla flicka börjar skolan till hösten.
+Vår lilla tjej börjar skolan till hösten.
+Vår lilla dotter ska börja skolan nu i höst.
+Vår lilla dotter ska börja skolan den här hösten.
+Vår lilla flicka börjar skolan nu i höst.
+Vår lilla flicka börjar skolan den här hösten.
+Vår lilla tjej börjar skolan nu i höst.
+Vår lilla tjej börjar skolan den här hösten.
+# sv species | De gamla husen vid hamnen ska rivas.
+De gamla husen i hamnen ska rivas ner.
+De gamla husen i hamnen kommer att rivas ner.
+De gamla husen nere vid hamnen ska rivas ner.
+De gamla husen nere vid hamnen kommer att rivas ner.
+De gamla husen vid hamnen kommer att rivas ner.
+De gamla husen i hamnen kommer att rivas.
+De gamla husen i hamnen kommer att rivas ned.
+De gamla husen i hamnen ska bli rivna.
+De gamla husen i hamnen ska rivas ned.
+De gamla husen nere vid hamnen kommer att rivas.
+De gamla husen nere vid hamnen kommer att rivas ned.
+De gamla husen nere vid hamnen ska bli rivna.
+De gamla husen nere vid hamnen ska rivas ned.
+De gamla husen vid hamnen kommer att rivas ned.
+# sv species | Vi har inga lediga rum kvar.
+Vi har inte några lediga rum längre.
+Vi har inte några lediga rum mer.
+# sv species | Jag vill dricka något varmt.
+Jag skulle vilja dricka någonting varmt.
+Jag vill gärna dricka någonting varmt.
+Jag skulle gärna dricka någonting varmt.
+# sv species | De har målat huset rött.
+De målade huset i rött.
+# sv species | Det är viktigt att alla får besked i tid.
+Det är viktigt att alla får veta i god tid.
+Det är viktigt att alla får veta i rätt tid.
+Det är viktigt att alla blir informerade i god tid.
+Det är viktigt att alla får reda på det i god tid.
+Det är viktigt att alla informeras i god tid.
+Det är viktigt att alla får information i god tid.
+Det är viktigt att alla blir informerade i rätt tid.
+Det är viktigt att alla får reda på det i rätt tid.
+Det är viktigt att alla informeras i rätt tid.
+Det är viktigt att alla får information i rätt tid.
+# sv species | Vilken skjorta ska jag ta, den blå eller den vita?
+Vilken skjorta ska jag välja, den blåa eller den vita?
+Vilken skjorta ska jag ta på mig, den blåa eller den vita?
+Vilken skjorta ska jag ha, den blåa eller den vita?
+# sv species | Detta lagförslag kommer att få långtgående följder för hela skogsbruket.
+Det här lagförslaget kommer att få långtgående konsekvenser för hela skogsbruket.
+Det här lagförslaget kommer att ha långtgående konsekvenser för hela skogsbruket.
+Det här lagförslaget kommer att ha långtgående konsekvenser för hela skogsnäringen.
+Det här lagförslaget kommer att ha långtgående konsekvenser för hela skogsindustrin.
+Det här lagförslaget kommer att få långtgående konsekvenser för hela skogsnäringen.
+Det här lagförslaget kommer att få långtgående konsekvenser för hela skogsindustrin.
+Det här lagförslaget kommer att få omfattande följder för hela skogsbruket.
+Det här lagförslaget kommer att få omfattande följder för hela skogsnäringen.
+Det här lagförslaget kommer att få omfattande följder för hela skogsindustrin.
+Det här lagförslaget kommer att få stora följder för hela skogsbruket.
+Det här lagförslaget kommer att få stora följder för hela skogsnäringen.
+Det här lagförslaget kommer att få stora följder för hela skogsindustrin.
+Det här lagförslaget kommer att få stora konsekvenser för hela skogsbruket.
+Det här lagförslaget kommer att få stora konsekvenser för hela skogsnäringen.
+Det här lagförslaget kommer att få stora konsekvenser för hela skogsindustrin.
+Det här lagförslaget kommer att få omfattande konsekvenser för hela skogsbruket.
+Det här lagförslaget kommer att få omfattande konsekvenser för hela skogsnäringen.
+Det här lagförslaget kommer att få omfattande konsekvenser för hela skogsindustrin.
+Det här lagförslaget kommer att ha långtgående följder för hela skogsbruket.
+Det här lagförslaget kommer att ha långtgående följder för hela skogsnäringen.
+Det här lagförslaget kommer att ha långtgående följder för hela skogsindustrin.
+Det här lagförslaget kommer att få långtgående följder för hela skogsnäringen.
+Det här lagförslaget kommer att få långtgående följder för hela skogsindustrin.
+Det lagförslaget kommer att få långtgående konsekvenser för hela skogsbruket.
+Det lagförslaget kommer att ha långtgående konsekvenser för hela skogsbruket.
+Det lagförslaget kommer att ha långtgående konsekvenser för hela skogsnäringen.
+Det lagförslaget kommer att ha långtgående konsekvenser för hela skogsindustrin.
+Det lagförslaget kommer att få långtgående konsekvenser för hela skogsnäringen.
+Det lagförslaget kommer att få långtgående konsekvenser för hela skogsindustrin.
+Det lagförslaget kommer att få omfattande följder för hela skogsbruket.
+Det lagförslaget kommer att få omfattande följder för hela skogsnäringen.
+Det lagförslaget kommer att få omfattande följder för hela skogsindustrin.
+Det lagförslaget kommer att få stora följder för hela skogsbruket.
+Det lagförslaget kommer att få stora följder för hela skogsnäringen.
+Det lagförslaget kommer att få stora följder för hela skogsindustrin.
+Det lagförslaget kommer att få stora konsekvenser för hela skogsbruket.
+Det lagförslaget kommer att få stora konsekvenser för hela skogsnäringen.
+Det lagförslaget kommer att få stora konsekvenser för hela skogsindustrin.
+Det lagförslaget kommer att få omfattande konsekvenser för hela skogsbruket.
+Det lagförslaget kommer att få omfattande konsekvenser för hela skogsnäringen.
+Det lagförslaget kommer att få omfattande konsekvenser för hela skogsindustrin.
+Det lagförslaget kommer att ha långtgående följder för hela skogsbruket.
+Det lagförslaget kommer att ha långtgående följder för hela skogsnäringen.
+Det lagförslaget kommer att ha långtgående följder för hela skogsindustrin.
+Det lagförslaget kommer att få långtgående följder för hela skogsnäringen.
+Det lagförslaget kommer att få långtgående följder för hela skogsindustrin.
+Detta lagförslag får långtgående konsekvenser för hela skogsbruket.
+Detta lagförslag får långtgående konsekvenser för hela skogsnäringen.
+Detta lagförslag får långtgående konsekvenser för hela skogsindustrin.
+Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsbruket.
+Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsnäringen.
+Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsindustrin.
+Detta lagförslag kommer att få långtgående konsekvenser för hela skogsnäringen.
+Detta lagförslag kommer att få långtgående konsekvenser för hela skogsindustrin.
+Detta lagförslag får långtgående följder för hela skogsnäringen.
+Detta lagförslag får långtgående följder för hela skogsindustrin.
+Detta lagförslag kommer att få omfattande följder för hela skogsnäringen.
+Detta lagförslag kommer att få omfattande följder för hela skogsindustrin.
+Detta lagförslag kommer att få stora följder för hela skogsnäringen.
+Detta lagförslag kommer att få stora följder för hela skogsindustrin.
+Detta lagförslag kommer att få stora konsekvenser för hela skogsnäringen.
+Detta lagförslag kommer att få stora konsekvenser för hela skogsindustrin.
+Detta lagförslag kommer att få omfattande konsekvenser för hela skogsnäringen.
+Detta lagförslag kommer att få omfattande konsekvenser för hela skogsindustrin.
+Detta lagförslag kommer att ha långtgående följder för hela skogsnäringen.
+Detta lagförslag kommer att ha långtgående följder för hela skogsindustrin.
+Det här lagförslaget kommer att ha stora konsekvenser för hela skogsnäringen.
+Det här lagförslaget kommer att ha stora konsekvenser för hela skogsindustrin.
+# sv species | De lärlingar som inte klarade gesällprovet får göra om det i augusti.
+De lärlingarna som inte har klarat gesällprovet får göra om det i augusti.
+De lärlingarna som inte har klarat gesällprovet får ta om det i augusti.
+De lärlingarna som inte har klarat gesällprovet får ta om provet i augusti.
+De lärlingarna som inte har klarat gesällprovet får göra det igen i augusti.
+De lärlingarna som inte har klarat gesällprovet får göra om provet i augusti.
+De lärlingarna som inte klarade gesällprovet får ta om det i augusti.
+De lärlingarna som inte blev godkända på gesällprovet får ta om det i augusti.
+De lärlingarna som inte blev godkända på gesällprovet får ta om provet i augusti.
+De lärlingarna som inte klarade gesällprovet får ta om provet i augusti.
+De lärlingarna som inte blev godkända på gesällprovet får göra om det i augusti.
+De lärlingarna som inte blev godkända på gesällprovet får göra det igen i augusti.
+De lärlingarna som inte blev godkända på gesällprovet får göra om provet i augusti.
+De lärlingarna som inte klarade gesällprovet får göra det igen i augusti.
+De lärlingarna som inte klarade gesällprovet får göra om provet i augusti.
+Lärlingarna som inte har klarat gesällprovet får göra om det i augusti.
+Lärlingarna som inte har klarat gesällprovet får ta om det i augusti.
+Lärlingarna som inte har klarat gesällprovet får ta om provet i augusti.
+Lärlingarna som inte har klarat gesällprovet får göra det igen i augusti.
+Lärlingarna som inte har klarat gesällprovet får göra om provet i augusti.
+Lärlingarna som inte klarade gesällprovet får ta om det i augusti.
+Lärlingarna som inte blev godkända på gesällprovet får ta om det i augusti.
+Lärlingarna som inte blev godkända på gesällprovet får ta om provet i augusti.
+Lärlingarna som inte klarade gesällprovet får ta om provet i augusti.
+Lärlingarna som inte blev godkända på gesällprovet får göra om det i augusti.
+Lärlingarna som inte blev godkända på gesällprovet får göra det igen i augusti.
+Lärlingarna som inte blev godkända på gesällprovet får göra om provet i augusti.
+Lärlingarna som inte klarade gesällprovet får göra det igen i augusti.
+Lärlingarna som inte klarade gesällprovet får göra om provet i augusti.
+De lärlingar som inte har klarat gesällprovet får ta om det i augusti.
+De lärlingar som inte har klarat gesällprovet får ta om provet i augusti.
+De lärlingar som inte har klarat gesällprovet får göra det igen i augusti.
+De lärlingar som inte har klarat gesällprovet får göra om provet i augusti.
+De lärlingar som inte blev godkända på gesällprovet får ta om det i augusti.
+De lärlingar som inte blev godkända på gesällprovet får ta om provet i augusti.
+De lärlingar som inte klarade gesällprovet får ta om provet i augusti.
+De lärlingar som inte blev godkända på gesällprovet får göra det igen i augusti.
+De lärlingar som inte blev godkända på gesällprovet får göra om provet i augusti.
+# sv species | Den här utsikten är det vackraste jag någonsin har sett.
+Den här utsikten är det vackraste som jag har sett.
+Den här utsikten är det vackraste som jag har sett i mitt liv.
+Den utsikten är det vackraste som jag har sett i mitt liv.
+Utsikten här är det vackraste som jag har sett i mitt liv.
+Denna utsikt är det vackraste som jag har sett i mitt liv.
+Den här vyn är det vackraste som jag har sett i mitt liv.
+Den utsikten är det vackraste som jag har sett.
+Utsikten här är det vackraste som jag har sett.
+Denna utsikt är det vackraste som jag har sett.
+Den här vyn är det vackraste som jag har sett.
+Den här utsikten är det vackraste som jag någonsin har sett i mitt liv.
+Den utsikten är det vackraste som jag någonsin har sett i mitt liv.
+Den utsikten är det vackraste som jag någonsin sett i mitt liv.
+Utsikten här är det vackraste som jag någonsin har sett i mitt liv.
+Utsikten här är det vackraste som jag någonsin sett i mitt liv.
+Denna utsikt är det vackraste som jag någonsin har sett i mitt liv.
+Denna utsikt är det vackraste som jag någonsin sett i mitt liv.
+Den här vyn är det vackraste som jag någonsin har sett i mitt liv.
+Den här vyn är det vackraste som jag någonsin sett i mitt liv.
+Den här utsikten är det vackraste som jag någonsin sett i mitt liv.
+Den utsikten är det vackraste som jag någonsin har sett.
+Den utsikten är det vackraste som jag någonsin sett.
+Utsikten här är det vackraste som jag någonsin har sett.
+Utsikten här är det vackraste som jag någonsin sett.
+Denna utsikt är det vackraste som jag någonsin har sett.
+Denna utsikt är det vackraste som jag någonsin sett.
+Den här vyn är det vackraste som jag någonsin har sett.
+Den här vyn är det vackraste som jag någonsin sett.
+Den här utsikten är det vackraste som jag någonsin sett.
+Den här utsikten är det finaste jag har sett.
+Den här utsikten är det finaste jag har sett i mitt liv.
+Den utsikten är det finaste jag har sett i mitt liv.
+Utsikten här är det finaste jag har sett i mitt liv.
+Denna utsikt är det finaste jag har sett i mitt liv.
+Den här vyn är det finaste jag har sett i mitt liv.
+Den utsikten är det finaste jag har sett.
+Utsikten här är det finaste jag har sett.
+Denna utsikt är det finaste jag har sett.
+Den här vyn är det finaste jag har sett.
+Den här utsikten är det finaste jag någonsin har sett i mitt liv.
+Den utsikten är det finaste jag någonsin har sett i mitt liv.
+Den utsikten är det finaste jag någonsin sett i mitt liv.
+Utsikten här är det finaste jag någonsin har sett i mitt liv.
+Utsikten här är det finaste jag någonsin sett i mitt liv.
+Denna utsikt är det finaste jag någonsin har sett i mitt liv.
+Denna utsikt är det finaste jag någonsin sett i mitt liv.
+Den här vyn är det finaste jag någonsin har sett i mitt liv.
+Den här vyn är det finaste jag någonsin sett i mitt liv.
+Den här utsikten är det finaste jag någonsin sett i mitt liv.
+Den utsikten är det finaste jag någonsin har sett.
+Den utsikten är det finaste jag någonsin sett.
+Utsikten här är det finaste jag någonsin har sett.
+Utsikten här är det finaste jag någonsin sett.
+Denna utsikt är det finaste jag någonsin har sett.
+Denna utsikt är det finaste jag någonsin sett.
+Den här vyn är det finaste jag någonsin har sett.
+Den här vyn är det finaste jag någonsin sett.
+Den här utsikten är det finaste jag någonsin sett.
+Den här utsikten är det vackraste jag har sett i mitt liv.
+Den utsikten är det vackraste jag har sett i mitt liv.
+Den utsikten är det finaste som jag har sett i mitt liv.
+Utsikten här är det vackraste jag har sett i mitt liv.
+Utsikten här är det finaste som jag har sett i mitt liv.
+Denna utsikt är det vackraste jag har sett i mitt liv.
+Denna utsikt är det finaste som jag har sett i mitt liv.
+Den här vyn är det vackraste jag har sett i mitt liv.
+Den här vyn är det finaste som jag har sett i mitt liv.
+Den här utsikten är det finaste som jag har sett i mitt liv.
+Den utsikten är det vackraste jag har sett.
+Den utsikten är det finaste som jag har sett.
+Utsikten här är det vackraste jag har sett.
+Utsikten här är det finaste som jag har sett.
+Denna utsikt är det vackraste jag har sett.
+Denna utsikt är det finaste som jag har sett.
+Den här vyn är det vackraste jag har sett.
+Den här vyn är det finaste som jag har sett.
+Den här utsikten är det finaste som jag har sett.
+Den utsikten är det vackraste jag någonsin har sett i mitt liv.
+Den utsikten är det vackraste jag någonsin sett i mitt liv.
+Den utsikten är det finaste som jag någonsin sett i mitt liv.
+Den utsikten är det finaste som jag någonsin har sett i mitt liv.
+Utsikten här är det vackraste jag någonsin har sett i mitt liv.
+Utsikten här är det vackraste jag någonsin sett i mitt liv.
+Utsikten här är det finaste som jag någonsin sett i mitt liv.
+Utsikten här är det finaste som jag någonsin har sett i mitt liv.
+Denna utsikt är det vackraste jag någonsin har sett i mitt liv.
+Denna utsikt är det vackraste jag någonsin sett i mitt liv.
+Denna utsikt är det finaste som jag någonsin sett i mitt liv.
+Denna utsikt är det finaste som jag någonsin har sett i mitt liv.
+Den här vyn är det vackraste jag någonsin har sett i mitt liv.
+Den här vyn är det vackraste jag någonsin sett i mitt liv.
+Den här vyn är det finaste som jag någonsin sett i mitt liv.
+Den här vyn är det finaste som jag någonsin har sett i mitt liv.
+Den här utsikten är det vackraste jag någonsin sett i mitt liv.
+Den här utsikten är det finaste som jag någonsin sett i mitt liv.
+Den här utsikten är det finaste som jag någonsin har sett i mitt liv.
+Den utsikten är det vackraste jag någonsin sett.
+Den utsikten är det finaste som jag någonsin sett.
+Den utsikten är det finaste som jag någonsin har sett.
+Utsikten här är det vackraste jag någonsin sett.
+Utsikten här är det finaste som jag någonsin sett.
+Utsikten här är det finaste som jag någonsin har sett.
+Denna utsikt är det vackraste jag någonsin sett.
+Denna utsikt är det finaste som jag någonsin sett.
+Denna utsikt är det finaste som jag någonsin har sett.
+Den här vyn är det vackraste jag någonsin sett.
+Den här vyn är det finaste som jag någonsin sett.
+Den här vyn är det finaste som jag någonsin har sett.
+Den här utsikten är det finaste som jag någonsin sett.
+# sv species | Halva kören saknades på genrepet på grund av influensan.
+Halva kören saknades vid genrepet på grund av influensa.
+Hälften av kören saknades vid genrepet på grund av influensa.
+Hälften av kören saknades vid genrepet på grund av influensan.
+Halva kören var borta på genrepet på grund av influensa.
+Hälften av kören var borta på genrepet på grund av influensa.
+Hälften av kören var borta på generalrepetitionen på grund av influensa.
+Halva kören var borta på generalrepetitionen på grund av influensa.
+Halva kören fattades på genrepet på grund av influensa.
+Hälften av kören fattades på genrepet på grund av influensa.
+Hälften av kören fattades på generalrepetitionen på grund av influensa.
+Halva kören fattades på generalrepetitionen på grund av influensa.
+Halva kören var frånvarande på genrepet på grund av influensa.
+Hälften av kören var frånvarande på genrepet på grund av influensa.
+Hälften av kören var frånvarande på generalrepetitionen på grund av influensa.
+Halva kören var frånvarande på generalrepetitionen på grund av influensa.
+Hälften av kören saknades på genrepet på grund av influensa.
+Hälften av kören saknades på generalrepetitionen på grund av influensa.
+Hälften av kören saknades under genrepet på grund av influensa.
+Halva kören saknades på generalrepetitionen på grund av influensa.
+Halva kören saknades under genrepet på grund av influensa.
+Hälften av kören var borta på genrepet på grund av influensan.
+Hälften av kören var borta på generalrepetitionen på grund av influensan.
+Halva kören var borta på generalrepetitionen på grund av influensan.
+Hälften av kören fattades på genrepet på grund av influensan.
+Hälften av kören fattades på generalrepetitionen på grund av influensan.
+Halva kören fattades på generalrepetitionen på grund av influensan.
+Hälften av kören var frånvarande på genrepet på grund av influensan.
+Hälften av kören var frånvarande på generalrepetitionen på grund av influensan.
+Halva kören var frånvarande på generalrepetitionen på grund av influensan.
+Hälften av kören saknades på generalrepetitionen på grund av influensan.
+Hälften av kören saknades under genrepet på grund av influensan.
+# sv species | Själva operationen tog bara tjugo minuter, men återhämtningen tog flera månader.
+Själva operationen varade bara tjugo minuter, men återhämtningen tog månader.
+Operationen i sig tog bara tjugo minuter, men återhämtningen tog månader.
+Operationen i sig tog endast tjugo minuter, men återhämtningen tog månader.
+Själva operationen tog endast tjugo minuter, men återhämtningen tog månader.
+Själva operationen varade endast tjugo minuter, men återhämtningen tog månader.
+Själva operationen varade bara tjugo minuter, men återhämtningen varade i flera månader.
+Själva operationen varade bara tjugo minuter, men återhämtningen varade i månader.
+Operationen i sig tog bara tjugo minuter, men återhämtningen varade i flera månader.
+Operationen i sig tog endast tjugo minuter, men återhämtningen varade i flera månader.
+Själva operationen tog endast tjugo minuter, men återhämtningen varade i flera månader.
+Själva operationen varade endast tjugo minuter, men återhämtningen varade i flera månader.
+Operationen i sig tog bara tjugo minuter, men återhämtningen varade i månader.
+Operationen i sig tog endast tjugo minuter, men återhämtningen varade i månader.
+Själva operationen tog endast tjugo minuter, men återhämtningen varade i månader.
+Själva operationen varade endast tjugo minuter, men återhämtningen varade i månader.
+Operationen i sig tog endast tjugo minuter, men återhämtningen tog flera månader.
+# sv species | Den ena brodern blev fiskare, den andra flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare, den andre flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare, den andre flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare och den andre flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare, medan den andre flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare, den andre flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare och den andre flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare, medan den andre flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare och den andre flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare och den andre flyttade till Göteborg för att läsa juridik.
+Den ene brodern blev fiskare, medan den andre flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare, medan den andre flyttade till Göteborg för att läsa juridik.
+Den ene brodern blev fiskare, den andre flyttade till Göteborg för att läsa juridik.
+Den ene brodern blev fiskare, den andra flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare och den andra flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare, medan den andra flyttade till Göteborg och studerade juridik.
+Den ene brodern blev fiskare, den andra flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare och den andra flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare, medan den andra flyttade till Göteborg och pluggade juridik.
+Den ene brodern blev fiskare och den andra flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare och den andra flyttade till Göteborg för att läsa juridik.
+Den ene brodern blev fiskare, medan den andra flyttade till Göteborg och läste juridik.
+Den ene brodern blev fiskare, medan den andra flyttade till Göteborg för att läsa juridik.
+Den ene brodern blev fiskare, den andra flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, den andre flyttade till Göteborg och läste juridik.
+Ena brodern blev fiskare, den andre flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare och den andre flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare, medan den andre flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare, den andre flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare och den andre flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare, medan den andre flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare och den andre flyttade till Göteborg och läste juridik.
+Ena brodern blev fiskare och den andre flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, medan den andre flyttade till Göteborg och läste juridik.
+Ena brodern blev fiskare, medan den andre flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, den andre flyttade till Göteborg för att läsa juridik.
+Den ena brodern blev fiskare, den andre flyttade till Göteborg och studerade juridik.
+Den ena brodern blev fiskare och den andre flyttade till Göteborg och studerade juridik.
+Den ena brodern blev fiskare, medan den andre flyttade till Göteborg och studerade juridik.
+Den ena brodern blev fiskare, den andre flyttade till Göteborg och pluggade juridik.
+Den ena brodern blev fiskare och den andre flyttade till Göteborg och pluggade juridik.
+Den ena brodern blev fiskare, medan den andre flyttade till Göteborg och pluggade juridik.
+Den ena brodern blev fiskare och den andre flyttade till Göteborg och läste juridik.
+Den ena brodern blev fiskare och den andre flyttade till Göteborg för att läsa juridik.
+Den ena brodern blev fiskare, medan den andre flyttade till Göteborg och läste juridik.
+Den ena brodern blev fiskare, medan den andre flyttade till Göteborg för att läsa juridik.
+Den ena brodern blev fiskare, den andre flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, den andra flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare och den andra flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare, medan den andra flyttade till Göteborg och studerade juridik.
+Ena brodern blev fiskare, den andra flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare och den andra flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare, medan den andra flyttade till Göteborg och pluggade juridik.
+Ena brodern blev fiskare och den andra flyttade till Göteborg och läste juridik.
+Ena brodern blev fiskare och den andra flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, medan den andra flyttade till Göteborg och läste juridik.
+Ena brodern blev fiskare, medan den andra flyttade till Göteborg för att läsa juridik.
+Ena brodern blev fiskare, den andra flyttade till Göteborg för att läsa juridik.
+Den ena brodern blev fiskare och den andra flyttade till Göteborg och studerade juridik.
+Den ena brodern blev fiskare, medan den andra flyttade till Göteborg och studerade juridik.
+Den ena brodern blev fiskare och den andra flyttade till Göteborg och pluggade juridik.
+Den ena brodern blev fiskare, medan den andra flyttade till Göteborg och pluggade juridik.
+Den ena brodern blev fiskare och den andra flyttade till Göteborg för att läsa juridik.
+Den ena brodern blev fiskare, medan den andra flyttade till Göteborg för att läsa juridik.
+# sv species | Badhuset är stängt tills vidare på grund av renovering.
+Badhuset håller stängt tills vidare på grund av renoveringen.
+Badhuset håller stängt tills vidare för renovering.
+Badhuset håller stängt på grund av renovering tills vidare.
+Badhuset förblir stängt tills vidare på grund av renoveringen.
+Badhuset förblir stängt tills vidare för renovering.
+Badhuset förblir stängt på grund av renovering tills vidare.
+Badhuset är tills vidare stängt på grund av renoveringen.
+Simhallen är stängd tills vidare på grund av renoveringen.
+Simhallen förblir stängd tills vidare på grund av renoveringen.
+Simhallen håller stängt tills vidare på grund av renoveringen.
+Simhallen är stängd tills vidare för renovering.
+Simhallen förblir stängd tills vidare för renovering.
+Simhallen håller stängt tills vidare för renovering.
+Simhallen håller stängt på grund av renovering tills vidare.
+# sv species | Ett sådant oväder har vi inte upplevt här på årtionden.
+Ett sånt oväder har vi inte upplevt här på decennier.
+Ett sånt oväder har vi inte varit med om här på decennier.
+Ett sånt oväder har vi inte haft här på decennier.
+Ett sånt oväder har vi inte sett här på decennier.
+Vi har inte upplevt ett sånt oväder här på decennier.
+Ett sånt oväder har vi inte varit med om här på årtionden.
+Ett sånt oväder har vi inte varit med om här på flera årtionden.
+Ett sånt oväder har vi inte haft här på årtionden.
+Ett sånt oväder har vi inte haft här på flera årtionden.
+Ett sånt oväder har vi inte sett här på årtionden.
+Ett sånt oväder har vi inte sett här på flera årtionden.
+Ett sånt oväder har vi inte upplevt här på flera årtionden.
+Ett sånt oväder har vi inte upplevt på flera årtionden här.
+Vi har inte upplevt ett sånt oväder här på flera årtionden.
+Ett sånt oväder har vi inte upplevt på årtionden här.
+Vi har inte upplevt ett sånt oväder här på årtionden.
+Ett sådant oväder har vi inte varit med om här på decennier.
+Sådant oväder har vi inte varit med om här på decennier.
+Ett sådant oväder har vi inte haft här på decennier.
+Sådant oväder har vi inte haft här på decennier.
+Ett sådant oväder har vi inte sett här på decennier.
+Sådant oväder har vi inte sett här på decennier.
+Vi har inte upplevt ett sådant oväder här på decennier.
+Sådant oväder har vi inte upplevt här på decennier.
+Ett sådant oväder har vi inte varit med om här på flera årtionden.
+Sådant oväder har vi inte varit med om här på flera årtionden.
+Sådant oväder har vi inte varit med om här på årtionden.
+Ett sådant oväder har vi inte haft här på flera årtionden.
+Sådant oväder har vi inte haft här på flera årtionden.
+Sådant oväder har vi inte haft här på årtionden.
+Ett sådant oväder har vi inte sett här på flera årtionden.
+Sådant oväder har vi inte sett här på flera årtionden.
+Sådant oväder har vi inte sett här på årtionden.
+Ett sådant oväder har vi inte upplevt på flera årtionden här.
+Sådant oväder har vi inte upplevt på flera årtionden här.
+Vi har inte upplevt ett sådant oväder här på flera årtionden.
+Sådant oväder har vi inte upplevt här på flera årtionden.
+Sådant oväder har vi inte upplevt på årtionden här.
+# sv species | Allt bagage måste röntgas före avgång, även handbagaget.
+Allt bagage ska röntgas före avgången, även handbagaget.
+Allt bagage måste skannas före avgången, även handbagaget.
+Allt bagaget måste skannas före avgången, även handbagaget.
+Allt bagaget måste röntgas före avgången, även handbagaget.
+Allt bagage ska röntgas innan avgång, även handbagaget.
+Allt bagage ska röntgas innan avgång, också handbagaget.
+Allt bagage ska röntgas innan avgång, handbagaget också.
+Allt bagage måste röntgas innan avgång, också handbagaget.
+Allt bagaget måste röntgas innan avgång, också handbagaget.
+Allt bagage måste röntgas innan avgång, handbagaget också.
+Allt bagaget måste röntgas innan avgång, handbagaget också.
+Allt bagaget måste röntgas innan avgång, även handbagaget.
+Allt bagage ska röntgas före avgång, också handbagaget.
+Allt bagage ska röntgas före avgång, handbagaget också.
+Allt bagage ska röntgas före avgången, också handbagaget.
+Allt bagage måste skannas före avgång, också handbagaget.
+Allt bagaget måste skannas före avgång, också handbagaget.
+Allt bagage måste skannas före avgång, handbagaget också.
+Allt bagaget måste skannas före avgång, handbagaget också.
+Allt bagaget måste skannas före avgång, även handbagaget.
+Allt bagaget måste skannas före avgången, också handbagaget.
+Allt bagage måste skannas före avgången, också handbagaget.
+Allt bagaget måste röntgas före avgång, också handbagaget.
+Allt bagaget måste röntgas före avgång, handbagaget också.
+Allt bagaget måste röntgas före avgången, också handbagaget.
+# sv species | Valet till riksdagen hålls vart fjärde år i september.
+Riksdagsvalet hålls i september vart fjärde år.
+Valen till riksdagen äger rum vart fjärde år i september.
+Val till riksdagen äger rum vart fjärde år i september.
+Valen till riksdagen hålls i september vart fjärde år.
+Valen till riksdagen sker vart fjärde år i september.
+Valen till riksdagen är vart fjärde år i september.
+Val till riksdagen hålls i september vart fjärde år.
+Val till riksdagen sker vart fjärde år i september.
+Val till riksdagen är vart fjärde år i september.
+# sv species | De flesta höghusen i den här förorten byggdes på sextiotalet.
+De flesta höghus i den här förorten är byggda på sextiotalet.
+De flesta höghus i den här förorten är byggda på 60-talet.
+De flesta höghus i den förorten är byggda på 60-talet.
+De flesta höghus i den här förorten är byggda på 1960-talet.
+De flesta höghus i den förorten är byggda på 1960-talet.
+De flesta höghus i den förorten är byggda på sextiotalet.
+De flesta höghus i denna förort byggdes på sextiotalet.
+De flesta höghus i denna förort byggdes under sextiotalet.
+De flesta höghus i denna förort byggdes på 60-talet.
+De flesta höghus i denna förort byggdes på 1960-talet.
+De flesta höghus i den här förorten byggdes under sextiotalet.
+De flesta höghus i den förorten byggdes under sextiotalet.
+De flesta höghus i den här förorten byggdes på 60-talet.
+De flesta höghus i den förorten byggdes på 60-talet.
+De flesta höghus i den här förorten byggdes på 1960-talet.
+De flesta höghus i den förorten byggdes på 1960-talet.
+De flesta höghus i den förorten byggdes på sextiotalet.
+De flesta av höghusen i den här förorten är byggda på sextiotalet.
+De flesta av höghusen i den här förorten är byggda på 60-talet.
+De flesta av höghusen i den förorten är byggda på 60-talet.
+De flesta av höghusen i den här förorten är byggda på 1960-talet.
+De flesta av höghusen i den förorten är byggda på 1960-talet.
+De flesta av höghusen i den förorten är byggda på sextiotalet.
+De flesta av höghusen i denna förort byggdes på sextiotalet.
+De flesta av höghusen i denna förort byggdes under sextiotalet.
+De flesta av höghusen i denna förort byggdes på 60-talet.
+De flesta av höghusen i denna förort byggdes på 1960-talet.
+De flesta av höghusen i den här förorten byggdes under sextiotalet.
+De flesta av höghusen i den förorten byggdes under sextiotalet.
+De flesta av höghusen i den här förorten byggdes på 60-talet.
+De flesta av höghusen i den förorten byggdes på 60-talet.
+De flesta av höghusen i den här förorten byggdes på 1960-talet.
+De flesta av höghusen i den förorten byggdes på 1960-talet.
+De flesta av höghusen i den förorten byggdes på sextiotalet.
+De flesta höghusen i den här förorten är byggda på 60-talet.
+De flesta höghusen i den förorten är byggda på 60-talet.
+De flesta höghusen i den här förorten är byggda på 1960-talet.
+De flesta höghusen i den förorten är byggda på 1960-talet.
+De flesta höghusen i den förorten är byggda på sextiotalet.
+De flesta höghusen i denna förort byggdes under sextiotalet.
+De flesta höghusen i denna förort byggdes på 60-talet.
+De flesta höghusen i denna förort byggdes på 1960-talet.
+De flesta höghusen i den förorten byggdes under sextiotalet.
+De flesta höghusen i den förorten byggdes på 60-talet.
+De flesta höghusen i den förorten byggdes på 1960-talet.
+# sv species | Följande handlingar ska bifogas ansökan: meritförteckning, betyg och ett personligt brev.
+Följande handlingar måste bifogas ansökningen: meritförteckning, betyg och ett personligt brev.
+Följande handlingar måste bifogas ansökningen: meritförteckning, intyg och ett personligt brev.
+Följande handlingar måste bifogas till ansökan: meritförteckning, betyg och ett personligt brev.
+Följande handlingar måste bifogas till ansökan: cv, betyg och ett personligt brev.
+Följande handlingar måste bifogas till ansökan: meritförteckning, intyg och ett personligt brev.
+Följande handlingar måste bifogas till ansökan: cv, intyg och ett personligt brev.
+Följande handlingar måste bifogas ansökan: cv, betyg och ett personligt brev.
+Följande handlingar måste bifogas ansökan: meritförteckning, intyg och ett personligt brev.
+Följande handlingar måste bifogas ansökan: cv, intyg och ett personligt brev.
+Följande dokument ska bifogas ansökningen: meritförteckning, betyg och ett personligt brev.
+Följande dokument ska bifogas ansökningen: meritförteckning, intyg och ett personligt brev.
+Följande dokument ska bifogas till ansökan: meritförteckning, betyg och ett personligt brev.
+Följande dokument ska bifogas till ansökan: cv, betyg och ett personligt brev.
+Följande dokument ska bifogas till ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument ska bifogas till ansökan: cv, intyg och ett personligt brev.
+Följande dokument ska skickas med ansökan: meritförteckning, betyg och ett personligt brev.
+Följande dokument ska skickas med ansökan: cv, betyg och ett personligt brev.
+Följande dokument ska skickas med ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument ska skickas med ansökan: cv, intyg och ett personligt brev.
+Följande dokument ska bifogas ansökan: cv, betyg och ett personligt brev.
+Följande dokument ska bifogas ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument ska bifogas ansökan: cv, intyg och ett personligt brev.
+Följande handlingar ska bifogas ansökningen: meritförteckning, intyg och ett personligt brev.
+Följande dokument måste bifogas ansökningen: meritförteckning, intyg och ett personligt brev.
+Följande dokument måste bifogas ansökningen: meritförteckning, betyg och ett personligt brev.
+Följande handlingar ska bifogas till ansökan: cv, betyg och ett personligt brev.
+Följande dokument måste bifogas till ansökan: cv, betyg och ett personligt brev.
+Följande handlingar ska bifogas till ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument måste bifogas till ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument måste bifogas till ansökan: meritförteckning, betyg och ett personligt brev.
+Följande dokument måste bifogas till ansökan: cv, intyg och ett personligt brev.
+Följande handlingar ska bifogas till ansökan: cv, intyg och ett personligt brev.
+Följande handlingar ska skickas med ansökan: cv, betyg och ett personligt brev.
+Följande handlingar ska skickas med ansökan: meritförteckning, intyg och ett personligt brev.
+Följande handlingar ska skickas med ansökan: cv, intyg och ett personligt brev.
+Följande dokument måste bifogas ansökan: cv, betyg och ett personligt brev.
+Följande dokument måste bifogas ansökan: meritförteckning, intyg och ett personligt brev.
+Följande dokument måste bifogas ansökan: cv, intyg och ett personligt brev.
+# sv species | De två äldsta broarna i staden är avstängda för lastbilar.
+Stadens två äldsta broar är stängda för lastbilar.
+Stadens två äldsta broar är stängda för lastbilstrafik.
+Stadens två äldsta broar är spärrade för lastbilar.
+Stadens två äldsta broar är spärrade för lastbilstrafik.
+Stadens två äldsta broar är avstängda för lastbilstrafik.
+Stans två äldsta broar är stängda för lastbilar.
+Stans två äldsta broar är stängda för lastbilstrafik.
+Stans två äldsta broar är spärrade för lastbilar.
+Stans två äldsta broar är spärrade för lastbilstrafik.
+Stans två äldsta broar är avstängda för lastbilstrafik.
+De båda äldsta broarna i stan är avstängda för lastbilar.
+De båda äldsta broarna i stan är stängda för lastbilar.
+De båda äldsta broarna i stan är stängda för lastbilstrafik.
+De båda äldsta broarna i stan är spärrade för lastbilar.
+De båda äldsta broarna i stan är spärrade för lastbilstrafik.
+De båda äldsta broarna i stan är avstängda för lastbilstrafik.
+De båda äldsta broarna i staden är stängda för lastbilar.
+De båda äldsta broarna i staden är stängda för lastbilstrafik.
+De båda äldsta broarna i staden är spärrade för lastbilar.
+De båda äldsta broarna i staden är spärrade för lastbilstrafik.
+De båda äldsta broarna i staden är avstängda för lastbilstrafik.
+De två äldsta broarna i stan är stängda för lastbilar.
+De två äldsta broarna i stan är stängda för lastbilstrafik.
+De två äldsta broarna i stan är spärrade för lastbilar.
+De två äldsta broarna i stan är spärrade för lastbilstrafik.
+De två äldsta broarna i stan är avstängda för lastbilstrafik.
+De två äldsta broarna i staden är stängda för lastbilstrafik.
+De två äldsta broarna i staden är spärrade för lastbilstrafik.
+# sv species | Hans största misstag var att lita blint på rådgivaren.
+Hans största fel var att han litade blint på rådgivaren.
+Hans största fel var att han litade blint på sin rådgivare.
+Hans största misstag var att han litade blint på sin rådgivare.
+Hans största fel var att blint lita på rådgivaren.
+Hans största fel var att blint lita på sin rådgivare.
+Hans största misstag var att blint lita på sin rådgivare.
+Hans största fel var att lita blint på sin rådgivare.
+# sv species | Museets mest värdefulla handskrift stals i vintras och är fortfarande försvunnen.
+Museets mest dyrbara handskrift stals förra vintern och är fortfarande försvunnen.
+Museets mest dyrbara handskrift stals förra vintern och är fortfarande borta.
+Museets mest dyrbara handskrift stals förra vintern och är än i dag försvunnen.
+Museets mest dyrbara handskrift stals förra vintern och är försvunnen än i dag.
+Museets mest dyrbara handskrift stals förra vintern och saknas fortfarande.
+Museets mest dyrbara handskrift stals förra vintern och är ännu försvunnen.
+Museets mest dyrbara handskrift blev stulen i vintras och är fortfarande försvunnen.
+Museets mest dyrbara handskrift blev stulen i vintras och är fortfarande borta.
+Museets mest dyrbara handskrift blev stulen i vintras och är än i dag försvunnen.
+Museets mest dyrbara handskrift blev stulen i vintras och är försvunnen än i dag.
+Museets mest dyrbara handskrift blev stulen i vintras och saknas fortfarande.
+Museets mest dyrbara handskrift blev stulen i vintras och är ännu försvunnen.
+Museets mest dyrbara handskrift blev stulen förra vintern och är fortfarande försvunnen.
+Museets mest dyrbara handskrift blev stulen förra vintern och är fortfarande borta.
+Museets mest dyrbara handskrift blev stulen förra vintern och är än i dag försvunnen.
+Museets mest dyrbara handskrift blev stulen förra vintern och är försvunnen än i dag.
+Museets mest dyrbara handskrift blev stulen förra vintern och saknas fortfarande.
+Museets mest dyrbara handskrift blev stulen förra vintern och är ännu försvunnen.
+Museets mest dyrbara handskrift stals i vintras och är fortfarande borta.
+Museets mest dyrbara handskrift stals i vintras och är än i dag försvunnen.
+Museets mest dyrbara handskrift stals i vintras och är försvunnen än i dag.
+Museets mest dyrbara handskrift stals i vintras och saknas fortfarande.
+Museets mest dyrbara handskrift stals i vintras och är ännu försvunnen.
+Museets värdefullaste handskrift stals förra vintern och är fortfarande försvunnen.
+Museets värdefullaste handskrift stals förra vintern och är fortfarande borta.
+Museets värdefullaste handskrift stals förra vintern och är än i dag försvunnen.
+Museets värdefullaste handskrift stals förra vintern och är försvunnen än i dag.
+Museets värdefullaste handskrift stals förra vintern och saknas fortfarande.
+Museets värdefullaste handskrift stals förra vintern och är ännu försvunnen.
+Museets värdefullaste handskrift blev stulen i vintras och är fortfarande försvunnen.
+Museets värdefullaste handskrift blev stulen i vintras och är fortfarande borta.
+Museets värdefullaste handskrift blev stulen i vintras och är än i dag försvunnen.
+Museets värdefullaste handskrift blev stulen i vintras och är försvunnen än i dag.
+Museets värdefullaste handskrift blev stulen i vintras och saknas fortfarande.
+Museets värdefullaste handskrift blev stulen i vintras och är ännu försvunnen.
+Museets värdefullaste handskrift blev stulen förra vintern och är fortfarande försvunnen.
+Museets värdefullaste handskrift blev stulen förra vintern och är fortfarande borta.
+Museets värdefullaste handskrift blev stulen förra vintern och är än i dag försvunnen.
+Museets värdefullaste handskrift blev stulen förra vintern och är försvunnen än i dag.
+Museets värdefullaste handskrift blev stulen förra vintern och saknas fortfarande.
+Museets värdefullaste handskrift blev stulen förra vintern och är ännu försvunnen.
+Museets värdefullaste handskrift stals i vintras och är fortfarande borta.
+Museets värdefullaste handskrift stals i vintras och är än i dag försvunnen.
+Museets värdefullaste handskrift stals i vintras och är försvunnen än i dag.
+Museets värdefullaste handskrift stals i vintras och saknas fortfarande.
+Museets värdefullaste handskrift stals i vintras och är ännu försvunnen.
+Museets mest värdefulla handskrift stals förra vintern och är fortfarande borta.
+Museets mest värdefulla handskrift stals förra vintern och är än i dag försvunnen.
+Museets mest värdefulla handskrift stals förra vintern och är försvunnen än i dag.
+Museets mest värdefulla handskrift stals förra vintern och saknas fortfarande.
+Museets mest värdefulla handskrift stals förra vintern och är ännu försvunnen.
+Museets mest värdefulla handskrift blev stulen i vintras och är fortfarande borta.
+Museets mest värdefulla handskrift blev stulen i vintras och är än i dag försvunnen.
+Museets mest värdefulla handskrift blev stulen i vintras och är försvunnen än i dag.
+Museets mest värdefulla handskrift blev stulen i vintras och saknas fortfarande.
+Museets mest värdefulla handskrift blev stulen i vintras och är ännu försvunnen.
+Museets mest värdefulla handskrift blev stulen förra vintern och är fortfarande borta.
+Museets mest värdefulla handskrift blev stulen förra vintern och är än i dag försvunnen.
+Museets mest värdefulla handskrift blev stulen förra vintern och är försvunnen än i dag.
+Museets mest värdefulla handskrift blev stulen förra vintern och saknas fortfarande.
+Museets mest värdefulla handskrift blev stulen förra vintern och är ännu försvunnen.
+# sv species | För första gången sedan ridolyckan vågade hon sätta sig i sadeln igen.
+För första gången efter ridolyckan vågade hon sig upp i sadeln igen.
+För första gången efter ridolyckan vågade hon sig upp i sadeln på nytt.
+För första gången efter ridolyckan vågade hon sitta upp igen.
+För första gången efter ridolyckan vågade hon rida igen.
+För första gången efter ridolyckan vågade hon åter sätta sig i sadeln.
+För första gången efter ridolyckan vågade hon sätta sig i sadeln på nytt.
+För första gången sedan ridolyckan vågade hon sig upp i sadeln på nytt.
+# sv species | Efter tjugo år som anställd har hon öppnat sitt eget snickeri.
+Efter tjugo års anställning har hon startat sitt eget snickeri.
+Efter tjugo års anställning har hon öppnat eget snickeri.
+Efter tjugo års anställning har hon öppnat ett eget snickeri.
+# sv species | Vi blev alla överraskade över hur snabbt ryktet hade spridit sig.
+Vi var alla förvånade över hur fort ryktet hade spridit sig.
+Vi var alla förvånade över hur fort ryktet hade spridits.
+Vi var alla förvånade över hur fort ryktet hade spritt sig.
+Vi var alla förvånade över hur snabbt ryktet hade spridits.
+Vi var alla förvånade över hur snabbt ryktet hade spritt sig.
+Vi var alla överraskade av hur snabbt ryktet hade spridit sig.
+Vi var alla överraskade av hur fort ryktet hade spridit sig.
+Vi var alla överraskade av hur fort ryktet hade spridits.
+Vi var alla överraskade av hur fort ryktet hade spritt sig.
+Vi var alla överraskade av hur snabbt ryktet hade spridits.
+Vi var alla överraskade av hur snabbt ryktet hade spritt sig.
+Vi var alla överraskade över hur fort ryktet hade spridit sig.
+Vi var alla överraskade över hur fort ryktet hade spridits.
+Vi var alla överraskade över hur fort ryktet hade spritt sig.
+Vi var alla överraskade över hur snabbt ryktet hade spridits.
+Vi var alla överraskade över hur snabbt ryktet hade spritt sig.
+Vi blev alla förvånade över hur fort ryktet hade spridit sig.
+Vi blev alla förvånade över hur fort ryktet hade spridits.
+Vi blev alla förvånade över hur fort ryktet hade spritt sig.
+Vi blev alla förvånade över hur snabbt ryktet hade spridits.
+Vi blev alla förvånade över hur snabbt ryktet hade spritt sig.
+Vi blev alla överraskade av hur fort ryktet hade spridit sig.
+Vi blev alla överraskade av hur fort ryktet hade spridits.
+Alla blev vi överraskade av hur fort ryktet hade spridits.
+Vi blev alla överraskade av hur fort ryktet hade spritt sig.
+Alla blev vi överraskade av hur fort ryktet hade spritt sig.
+Alla blev vi överraskade av hur fort ryktet hade spridit sig.
+Vi blev alla överraskade av hur snabbt ryktet hade spridits.
+Alla blev vi överraskade av hur snabbt ryktet hade spridits.
+Vi blev alla överraskade av hur snabbt ryktet hade spritt sig.
+Alla blev vi överraskade av hur snabbt ryktet hade spritt sig.
+Alla blev vi överraskade av hur snabbt ryktet hade spridit sig.
+Vi blev alla överraskade över hur fort ryktet hade spridits.
+Alla blev vi överraskade över hur fort ryktet hade spridits.
+Vi blev alla överraskade över hur fort ryktet hade spritt sig.
+Alla blev vi överraskade över hur fort ryktet hade spritt sig.
+Alla blev vi överraskade över hur fort ryktet hade spridit sig.
+Alla blev vi överraskade över hur snabbt ryktet hade spridits.
+Alla blev vi överraskade över hur snabbt ryktet hade spritt sig.
+# sv species | Efter vandringen fick var och en en tallrik varm soppa och en bit färskt bröd.
+Efter vandringen fick alla en tallrik het soppa och en bit färskt bröd.
+Efter vandringen fick alla en tallrik het soppa och en skiva färskt bröd.
+Efter vandringen fick alla en tallrik het soppa och en bit nybakat bröd.
+Efter vandringen fick alla en tallrik varm soppa och en skiva färskt bröd.
+Efter vandringen fick alla en tallrik med varm soppa och en skiva färskt bröd.
+Efter vandringen fick alla en tallrik varm soppa och en bit nybakat bröd.
+Efter vandringen fick alla en tallrik med varm soppa och en bit nybakat bröd.
+Efter vandringen fick alla en tallrik med varm soppa och en bit färskt bröd.
+Efter vandringen fick var och en en tallrik het soppa och en skiva färskt bröd.
+Efter vandringen fick varje person en tallrik het soppa och en skiva färskt bröd.
+Efter vandringen fick var och en en tallrik het soppa och en bit nybakat bröd.
+Efter vandringen fick varje person en tallrik het soppa och en bit nybakat bröd.
+Efter vandringen fick varje person en tallrik het soppa och en bit färskt bröd.
+Efter vandringen fick varje person en tallrik varm soppa och en skiva färskt bröd.
+Efter vandringen fick varje person en tallrik med varm soppa och en skiva färskt bröd.
+Efter vandringen fick var och en en tallrik med varm soppa och en skiva färskt bröd.
+Efter vandringen fick varje person en tallrik varm soppa och en bit nybakat bröd.
+Efter vandringen fick varje person en tallrik med varm soppa och en bit nybakat bröd.
+Efter vandringen fick var och en en tallrik med varm soppa och en bit nybakat bröd.
+Efter vandringen fick varje person en tallrik med varm soppa och en bit färskt bröd.
+# sv species | Utlåtandet som kommissionen lade fram förra veckan är förvånansvärt tydligt.
+Utlåtandet kommissionen presenterade förra veckan är förvånansvärt tydligt.
+Utlåtandet kommissionen presenterade förra veckan är förvånande tydligt.
+Utlåtandet kommissionen presenterade förra veckan är överraskande tydligt.
+Utlåtandet kommissionen presenterade förra veckan är förvånansvärt klart.
+Utlåtandet kommissionen lade fram i förra veckan är förvånansvärt tydligt.
+Utlåtandet kommissionen lade fram i förra veckan är förvånande tydligt.
+Utlåtandet kommissionen lade fram i förra veckan är överraskande tydligt.
+Utlåtandet kommissionen lade fram i förra veckan är förvånansvärt klart.
+Utlåtandet kommissionen lade fram förra veckan är förvånande tydligt.
+Utlåtandet kommissionen lade fram förra veckan är överraskande tydligt.
+Utlåtandet kommissionen lade fram förra veckan är förvånansvärt klart.
+Utlåtandet som kommissionen presenterade förra veckan är förvånande tydligt.
+Utlåtandet som kommissionen presenterade förra veckan är överraskande tydligt.
+Utlåtandet som kommissionen presenterade förra veckan är förvånansvärt klart.
+Utlåtandet som kommissionen lade fram i förra veckan är förvånande tydligt.
+Utlåtandet som kommissionen lade fram i förra veckan är överraskande tydligt.
+Utlåtandet som kommissionen lade fram i förra veckan är förvånansvärt klart.
+# sv species | De stigande elpriserna tvingar många småföretag att dra ner på produktionen.
+De stigande elpriserna tvingar många små företag att dra ned på produktionen.
+De ökande elpriserna tvingar många små företag att dra ned på produktionen.
+De ökande elpriserna tvingar många småföretag att dra ned på produktionen.
+De ökande elpriserna gör att många småföretag måste dra ned på produktionen.
+De stigande elpriserna gör att många småföretag måste dra ned på produktionen.
+De stigande elpriserna tvingar många små företag att minska produktionen.
+De ökande elpriserna tvingar många små företag att minska produktionen.
+De ökande elpriserna tvingar många småföretag att minska produktionen.
+De stigande elpriserna tvingar många små företag att skära ner på produktionen.
+De ökande elpriserna tvingar många små företag att skära ner på produktionen.
+De ökande elpriserna tvingar många småföretag att skära ner på produktionen.
+De stigande elpriserna tvingar många små företag att strypa produktionen.
+De ökande elpriserna tvingar många små företag att strypa produktionen.
+De ökande elpriserna tvingar många småföretag att strypa produktionen.
+De stigande elpriserna tvingar många små företag att trappa ner produktionen.
+De ökande elpriserna tvingar många små företag att trappa ner produktionen.
+De ökande elpriserna tvingar många småföretag att trappa ner produktionen.
+De ökande elpriserna tvingar många små företag att dra ner på produktionen.
+De ökande elpriserna gör att många småföretag måste dra ner på produktionen.
+# sv species | Vid varje förhandling kommer arbetsgivarna med samma gamla invändningar.
+I varje förhandling för arbetsgivarna fram samma gamla invändningar.
+Under varje förhandling för arbetsgivarna fram samma gamla invändningar.
+I varje förhandling framför arbetsgivarna samma gamla invändningar.
+Under varje förhandling framför arbetsgivarna samma gamla invändningar.
+I varje förhandling tar arbetsgivarna upp samma gamla invändningar.
+Under varje förhandling tar arbetsgivarna upp samma gamla invändningar.
+I varje förhandling har arbetsgivarna samma gamla invändningar.
+Under varje förhandling har arbetsgivarna samma gamla invändningar.
+# sv species | Vårt nyrenoverade kök stod under vatten i två veckor efter vattenläckan.
+Vårt nyrenoverade kök låg under vatten i två veckor efter vattenskadan.
+Vårt nyligen renoverade kök låg under vatten i två veckor efter vattenskadan.
+Vårt nyligen renoverade kök stod under vatten i två veckor efter vattenskadan.
+Vårt nyligen renoverade kök var översvämmat i två veckor efter vattenskadan.
+Vårt nyrenoverade kök var översvämmat i två veckor efter vattenskadan.
+Vårt nyligen renoverade kök låg under vatten i två veckor efter vattenläckan.
+Vårt nyligen renoverade kök var översvämmat i två veckor efter vattenläckan.
+# sv species | Efter ett tre timmar långt förhör var vittnet för utmattat för att svara på fler frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att svara på fler frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att besvara fler frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att kunna svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att orka svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att svara på flera frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att kunna svara på flera frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att orka svara på flera frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att kunna svara på fler frågor.
+Efter ett tre timmars förhör var vittnet alltför utmattat för att orka svara på fler frågor.
+Efter ett tre timmars förhör var vittnet för trött för att svara på fler frågor.
+Efter ett tre timmars förhör var vittnet för trött för att besvara fler frågor.
+Efter ett tre timmars förhör var vittnet för trött för att svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för trött för att kunna svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för trött för att orka svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för trött för att svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för trött för att kunna svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för trött för att orka svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för trött för att kunna svara på fler frågor.
+Efter ett tre timmars förhör var vittnet för trött för att orka svara på fler frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att besvara fler frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att kunna svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att orka svara på ytterligare frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att kunna svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att orka svara på flera frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att kunna svara på fler frågor.
+Efter ett tre timmars förhör var vittnet för utmattat för att orka svara på fler frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att besvara fler frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att kunna svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att orka svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att kunna svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att orka svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att kunna svara på fler frågor.
+Efter ett tre timmar långt förhör var vittnet alltför utmattat för att orka svara på fler frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att besvara fler frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att kunna svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att orka svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att kunna svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att orka svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att kunna svara på fler frågor.
+Efter ett tre timmar långt förhör var vittnet för trött för att orka svara på fler frågor.
+Efter ett tre timmar långt förhör var vittnet för utmattat för att kunna svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet för utmattat för att orka svara på ytterligare frågor.
+Efter ett tre timmar långt förhör var vittnet för utmattat för att kunna svara på flera frågor.
+Efter ett tre timmar långt förhör var vittnet för utmattat för att orka svara på flera frågor.
+# sv species | Eleverna byggde hela scenen själva, från kulisserna till belysningen.
+Eleverna har byggt hela scenen på egen hand, från kulisserna till belysningen.
+Eleverna har byggt hela scenen på egen hand, från kulisserna till ljussättningen.
+Eleverna har byggt hela scenen på egen hand, från kulisserna till ljuset.
+Eleverna har byggt hela scenen på egen hand, från kulisser till belysning.
+Eleverna har byggt hela scenen själva, från kulisserna till ljussättningen.
+Eleverna har byggt hela scenen själva, från kulisserna till ljuset.
+Eleverna har byggt hela scenen själva, från kulisser till belysning.
+Eleverna byggde själva hela scenen, från kulisserna till ljussättningen.
+Eleverna byggde själva hela scenen, från kulisserna till ljuset.
+Eleverna byggde själva hela scenen, från kulisser till belysning.
+Eleverna har själva byggt hela scenen, från kulisserna till ljussättningen.
+Eleverna har själva byggt hela scenen, från kulisserna till ljuset.
+Eleverna har själva byggt hela scenen, från kulisser till belysning.
+Eleverna byggde upp hela scenen på egen hand, från kulisserna till belysningen.
+Eleverna byggde upp hela scenen på egen hand, från kulisserna till ljussättningen.
+Eleverna byggde upp hela scenen på egen hand, från kulisserna till ljuset.
+Eleverna byggde upp hela scenen på egen hand, från kulisser till belysning.
+Eleverna byggde hela scenen på egen hand, från kulisserna till ljussättningen.
+Eleverna byggde hela scenen på egen hand, från kulisserna till ljuset.
+Eleverna byggde hela scenen på egen hand, från kulisser till belysning.
+Eleverna byggde upp hela scenen själva, från kulisserna till ljussättningen.
+Eleverna byggde upp hela scenen själva, från kulisserna till ljuset.
+Eleverna byggde upp hela scenen själva, från kulisser till belysning.
 # sv partikel | Jag kommer inte ihåg hans namn.
 Jag kan inte komma ihåg vad han heter.
 # sv partikel | Vi hälsar på min mormor i morgon.

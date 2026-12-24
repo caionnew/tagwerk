@@ -136,8 +136,10 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über de
   // Oben dieselben drei wie auf Heute, in derselben Reihenfolge, nicht doppelt; erzeugte Themen ohne Balken und ohne Generator-Quote
   await expect(page.locator('h2.grp >> nth=0')).toHaveText('Höchste Fehlerquoten');
   expect(await page.locator('.rows >> nth=0').locator('.rt').allTextContents()).toEqual(names);
+  // Adjektivendungen haben seit 26.12.14 Sätze und darum einen Balken, noch ist keiner geübt
   await expect(page.locator('.row.bars[data-t=species]')).toHaveCount(1);
-  await expect(page.locator('.row.bars[data-t=species] .bar')).toHaveCount(0);
+  await expect(page.locator('.row.bars[data-t=species] .bar')).toHaveCount(1);
+  await expect(page.locator('.row.bars[data-t=species] .rd')).toHaveText(/geschätzt \d+\u00a0% falsch · 53 Sätze, noch nicht begonnen/);
   await expect(page.locator('.row.bars[data-t=lesen] .bar')).toHaveCount(0);
   await expect(page.locator('.row.bars[data-t=lesen] .rd')).not.toContainText('richtig');
   await expect(page.locator('.row.bars[data-t=inversion] .bar')).toHaveCount(1);

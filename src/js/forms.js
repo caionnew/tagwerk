@@ -254,7 +254,7 @@ const mixSpot = (lang, trap, gen) => () => { const n = bankSpots(lang).filter(f 
 // dieselben vier Sätze häufen.
 const SPOT_CATS = {
   sv:{ bisats:mixSpot('sv', 'bisats', () => spotInteSv('bisats')), inversion:mixSpot('sv', 'inversion', () => spotInteSv('inv')), tempus:mixSpot('sv', 'tempus', spotTempusSv),
-    species:spotNpSv, sin:fromBank('sv', 'sin'), prep:() => spotChoice(PREP_SV, 'prep'), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'),
+    species:mixSpot('sv', 'species', spotNpSv), sin:fromBank('sv', 'sin'), prep:() => spotChoice(PREP_SV, 'prep'), verbind:() => spotChoice(VERB_SV, 'verbind'), kollok:fromBank('sv', 'kollok'),
     relativ:fromBank('sv', 'relativ'), tid:fromBank('sv', 'tid'), falska:fromBank('sv', 'falska'), framtid:fromBank('sv', 'framtid'), idiom:fromBank('sv', 'idiom'),
     partikel:fromBank('sv', 'partikel') },
   es:{ serestar:mixSpot('es', 'serestar', () => spotSwapEs(genSerEstar, a => SE_SWAP[a] || a, 'serestar')),

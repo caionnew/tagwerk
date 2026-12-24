@@ -2,6 +2,21 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Welcher Inhalt als Nächstes (24.12., Backup vom 23.12.), erledigt in 26.12.14
+
+Auftrag: „Entscheide selbst, welcher Content als nächstes erstellt werden sollte.“ Gerechnet mit `node tools/bestand.js <backup>` und den Themenzählern (`tlog`, `first`).
+- **Kein Thema ist nach der Paketregel fällig:** 520 schwedische und 672 spanische Sätze sind noch neu, jedes Thema hat auf seiner Stufe mindestens 15.
+- **Lesen ist nicht der Engpass:** In 39 Tagen 8 Texte gelesen (eine schwedische Reihe ganz mit vier Teilen, zwei Teile einer spanischen, zwei Lesetexte). Ungelesen: 23 von 27 schwedischen und 54 von 56 spanischen Reihenteilen, 46 von 48 Lesetexten.
+- **Fehlerquote je Thema, Schwedisch** (ab 10 Aufgaben): Adjektivendungen & bestimmte Form 20 % (9 von 44), Wortstellung im Nebensatz 18 %, Verben mit Präposition 18 % (3 von 17), Feste Verbindungen 17 %, Zeit & Ort 16 %, Plural 16 %. Im Generator dazu: Adjektivendungen 26 % (8 von 31). Spanisch: Feste Verbindungen 39 % (7 von 18), Verbformen 31 %, Falsche Freunde 25 %, Verben mit Präposition 21 % (7 von 33).
+- **Die Lücke:** Das schwedische Thema mit der höchsten Quote hatte keinen Satz in der Satzbank, nur Wortgruppen aus dem Generator (‹den röda bilen›, ‹min nya bil›, ‹det här huset›). Was auf B2 schwer bleibt, kam nirgends vor: In 699 Sätzen stand ‹denna›, ‹detta›, ‹dessa› keinmal, ‹båda› einmal, ‹samma› zweimal, ‹egen› siebenmal, doppelt bestimmt mit Adjektiv rund 20-mal, nie als das Geprüfte.
+- **Zur Wahl standen:** Sätze für dieses Thema A (höchste Quote, kein Satz, Schwedisch ist im Fahrplan zuerst dran); Sätze für Verben mit Präposition in beiden Sprachen B+ (ähnliche Lücke, kleinere Zahlen; steht jetzt in IDEEN.md); neue schwedische Reihe C+ (dran laut Fahrplan, aber 23 Teile ungelesen); Sätze für Plural B− (Wortwissen, der Generator mit 180 Formen ist das passende Mittel); mehr Sätze für spanische Feste Verbindungen und Falsche Freunde C (45 und 35 sind noch neu, es fehlt Übung, kein Stoff).
+- **Gebaut:** 53 Sätze (A2 12, B1 16, B2 25), daneben 1187 geltende Fassungen (310 geschrieben, 877 erzeugt), 65 typische Fehler. Das Thema steht bei dir ungemessen auf B2; die ersten neuen Sätze kommen als Lücke.
+- **Vorab-Prüfung** (eigene Fassungen nur aus dem Deutschen, gewertet wie beim Üben): Von 132 natürlichen Fassungen galten 31 als falsch (23 %), alle richtig; eingetragen. Danach 146 von 146. Von 151 typischen Fehlern (falsches Genus, fehlende oder überzählige Endung, ‹den hela›, ‹sitt egna›, ‹detta beslutet›, ‹sitt ben›) gilt keiner, auch nicht als Tippfehler. Beides steht in tests/fixtures/bestimmtheit.json.
+- **Was nicht als typischer Fehler markiert ist, weil es nicht eindeutig falsch ist,** aber auch nicht gilt: ‹bröt sitt ben› (möglich, aber unüblich), ‹sitt egna› (hört man, gilt als falsch), ‹denna boken› (regional), ‹båda barn› (bei festen Paaren möglich). Die Erklärung nennt die übliche Form.
+- **Erzeugte Kombinationen gelesen:** alle 877, dazu die der verworfenen Entwürfe. Zwei Alternativen flogen heraus, weil ihre Kombinationen falsch wurden: ‹det är bara den yngsta som bor fortfarande hemma› (im som-Satz stünde ‹fortfarande› vor dem Verb) und ‹i vinter› neben ‹varje år›.
+- **Wortschatz der B2-Sätze** (`tools/vielfalt.js`, je Stufe gerechnet): erster Entwurf 30 % neue Inhaltswörter bei 10,9 Wörtern; nach elf neu gefassten Sätzen 41 % bei 10,7. A2 und B1 bleiben beim Grundwortschatz (17 % und 10 %, 5,8 und 6,6 Wörter), wie bei jedem Thema, das unten beginnt.
+- **Wörterbuch:** 130 neue Einträge; ‹tillhöra› und ‹strypa› in die zweite Verbgruppe, ‹rida› als starkes Verb.
+
 ## Zahlen (Meldung vom 24.12., Backup vom 23.12.), erledigt in 26.12.13
 
 Meldung: In einem Durchgang „Zahlen“ war jede Zahl zweistellig und jeder Satz „Det kostar … kronor“.

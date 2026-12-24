@@ -1,0 +1,503 @@
+{
+ "gilt": {
+  "Den röda cykeln": [
+   "Den röda cykeln tillhör min syster.",
+   "den röda cykeln är min systers"
+  ],
+  "Vi bor i ett litet hus": [
+   "Vi bor i ett litet hus nära havet.",
+   "Vi bor i ett litet hus vid havet"
+  ],
+  "Den här boken": [
+   "Du måste läsa den här boken.",
+   "Den här boken måste du läsa!",
+   "Du måste läsa denna bok."
+  ],
+  "Huset är fint": [
+   "Huset är vackert, men för dyrt.",
+   "Huset är snyggt men alltför dyrt.",
+   "Huset är fint, men det är för dyrt."
+  ],
+  "Äpplena": [
+   "Äpplena är ännu inte mogna.",
+   "Äpplena är inte mogna ännu"
+  ],
+  "Vi var på stranden": [
+   "Vi var hela dagen på stranden.",
+   "Vi tillbringade hela dagen på stranden.",
+   "Hela dagen var vi på stranden."
+  ],
+  "Hon har fått ett nytt rum": [
+   "Hon fick ett nytt rum."
+  ],
+  "Nästa vecka": [
+   "Vi åker till Malmö nästa vecka.",
+   "Nästa vecka ska vi åka till Malmö.",
+   "Vi ska åka till Malmö nästa vecka.",
+   "Nästa vecka reser vi till Malmö."
+  ],
+  "Förra veckan": [
+   "Jag var sjuk förra veckan.",
+   "I förra veckan var jag sjuk."
+  ],
+  "Han bröt benet": [
+   "Han bröt benet medan han åkte skidor.",
+   "Han har brutit benet när han åkte skidor.",
+   "Han bröt benet när han åkte skidor"
+  ],
+  "På sommaren": [
+   "På sommaren är nätterna här mycket ljusa.",
+   "Nätterna är väldigt ljusa här på sommaren.",
+   "På sommaren är nätterna mycket ljusa här."
+  ],
+  "Båda barnen": [
+   "Båda barnen går på samma skola.",
+   "Bägge barnen går i samma skola."
+  ],
+  "Det är det dyraste": [
+   "Det är stans dyraste hotell.",
+   "Det är det dyraste hotellet i staden.",
+   "Det här är stadens dyraste hotell."
+  ],
+  "Vilket fint hus": [
+   "Vilket vackert hus ni har!",
+   "Vad fint hus ni har!",
+   "Vilket fint hus ni har"
+  ],
+  "Vår lilla dotter": [
+   "Vår lilla dotter börjar i skolan i höst.",
+   "Vår lilla dotter börjar skolan den här hösten.",
+   "Vår lilla dotter ska börja skolan i höst."
+  ],
+  "De gamla husen": [
+   "De gamla husen vid hamnen ska bli rivna.",
+   "De gamla husen vid hamnen ska rivas ned.",
+   "De gamla husen vid hamnen kommer att rivas."
+  ],
+  "Vi har inga lediga": [
+   "Vi har inte några lediga rum kvar.",
+   "Vi har inga lediga rum längre.",
+   "Vi har inte längre några lediga rum."
+  ],
+  "Jag vill dricka": [
+   "Jag skulle vilja dricka något varmt.",
+   "Jag vill ha något varmt att dricka.",
+   "Jag vill gärna dricka något varmt."
+  ],
+  "De har målat": [
+   "De målade huset rött.",
+   "De har målat huset i rött."
+  ],
+  "Det är viktigt": [
+   "Det är viktigt att alla informeras i tid.",
+   "Det är viktigt att alla får information i tid.",
+   "Det är viktigt att alla får besked i god tid.",
+   "Det är viktigt att alla blir informerade i tid."
+  ],
+  "Vilken skjorta": [
+   "Vilken skjorta ska jag ta: den blåa eller den vita?",
+   "Vilken skjorta ska jag välja, den blå eller den vita?"
+  ],
+  "Vi har missat": [
+   "Vi missade sista bussen.",
+   "Vi har missat den sista bussen.",
+   "Vi missade den sista bussen."
+  ],
+  "Den här utsikten": [
+   "Den här utsikten är det vackraste jag någonsin sett.",
+   "Den här utsikten är det finaste som jag någonsin har sett.",
+   "Denna utsikt är det vackraste jag någonsin har sett."
+  ],
+  "Själva operationen": [
+   "Själva operationen tog endast tjugo minuter, men återhämtningen tog flera månader.",
+   "Själva operationen tog bara 20 minuter, men återhämtningen tog månader.",
+   "Själva operationen varade bara tjugo minuter, men återhämtningen tog flera månader.",
+   "Operationen i sig tog bara tjugo minuter, men återhämtningen tog flera månader."
+  ],
+  "Den ena brodern": [
+   "Den ene brodern blev fiskare, den andre flyttade till Göteborg och studerade juridik.",
+   "Den ena brodern blev fiskare, den andra flyttade till Göteborg och pluggade juridik."
+  ],
+  "Badhuset": [
+   "Simhallen är stängd tills vidare på grund av renovering.",
+   "Simhallen förblir stängd tills vidare på grund av renovering.",
+   "Badhuset förblir stängt tills vidare på grund av renovering.",
+   "Simhallen håller stängt tills vidare på grund av renovering.",
+   "Badhuset är stängt tills vidare på grund av renoveringen."
+  ],
+  "Ett sådant oväder": [
+   "Ett sånt oväder har vi inte upplevt här på årtionden.",
+   "Vi har inte upplevt ett sådant oväder här på decennier.",
+   "Ett sådant oväder har vi inte haft här på flera årtionden."
+  ],
+  "Allt bagage": [
+   "Allt bagage måste röntgas före avgången, också handbagaget.",
+   "Allt bagage måste röntgas innan avgång, även handbagaget.",
+   "Allt bagage ska röntgas före avgång, även handbagaget."
+  ],
+  "Valet till riksdagen": [
+   "Riksdagsvalet äger rum vart fjärde år i september.",
+   "Valen till riksdagen hålls vart fjärde år i september.",
+   "Valet till riksdagen hålls i september vart fjärde år."
+  ],
+  "Följande handlingar": [
+   "Följande dokument måste bifogas ansökan: CV, betyg och ett personligt brev.",
+   "Följande handlingar måste bifogas ansökningen: meritförteckning, betyg och ett personligt brev.",
+   "Följande dokument ska bifogas ansökan: cv, intyg och ett personligt brev."
+  ],
+  "Hans största misstag": [
+   "Hans största misstag var att blint lita på rådgivaren.",
+   "Hans största fel var att han litade blint på sin rådgivare."
+  ],
+  "Efter tjugo år": [
+   "Efter tjugo år som anställd öppnade hon sitt eget snickeri.",
+   "Efter 20 år som anställd har hon startat sitt eget snickeri.",
+   "Efter tjugo år som anställd har hon öppnat ett eget snickeri."
+  ],
+  "Vi blev alla": [
+   "Vi var alla förvånade över hur snabbt ryktet hade spridit sig.",
+   "Vi var alla överraskade över hur fort ryktet hade spritt sig.",
+   "Vi blev alla överraskade över hur snabbt ryktet spridit sig."
+  ],
+  "Efter vandringen": [
+   "Efter vandringen fick alla en tallrik varm soppa och en bit färskt bröd.",
+   "Efter vandringen fick var och en en tallrik het soppa och en skiva färskt bröd."
+  ],
+  "Utlåtandet": [
+   "Utlåtandet som kommissionen presenterade förra veckan är överraskande tydligt.",
+   "Utlåtandet kommissionen lade fram förra veckan är förvånansvärt klart."
+  ],
+  "Vårt nyrenoverade": [
+   "Vårt nyligen renoverade kök stod under vatten i två veckor efter vattenskadan.",
+   "Efter vattenläckan stod vårt nyrenoverade kök under vatten i två veckor."
+  ],
+  "Detta lagförslag": [
+   "Det här lagförslaget kommer att få långtgående konsekvenser för hela skogsbruket.",
+   "Detta lagförslag kommer att få omfattande följder för hela skogsbruket.",
+   "Det här lagförslaget kommer att ha stora konsekvenser för hela skogsbruket.",
+   "Det här lagförslaget kommer att få omfattande konsekvenser för hela skogsbruket.",
+   "Detta lagförslag kommer att få långtgående följder för hela skogsindustrin."
+  ],
+  "De lärlingar som": [
+   "Lärlingarna som inte klarade gesällprovet får göra om det i augusti.",
+   "De lärlingar som inte har klarat gesällprovet får ta om det i augusti.",
+   "De lärlingar som inte klarat gesällprovet får göra om det i augusti.",
+   "De lärlingarna som inte klarade gesällprovet får göra det igen i augusti."
+  ],
+  "Halva kören": [
+   "Halva kören saknades vid genrepet på grund av influensa.",
+   "Hälften av kören saknades på genrepet på grund av influensan.",
+   "Halva kören var borta på genrepet på grund av influensan.",
+   "Halva kören saknades på generalrepetitionen på grund av influensan.",
+   "Halva kören fattades på genrepet på grund av influensan."
+  ],
+  "De flesta höghusen": [
+   "De flesta höghus i den här förorten byggdes på 60-talet.",
+   "De flesta av höghusen i den här förorten byggdes på sextiotalet.",
+   "De flesta höghusen i den här förorten byggdes på 1960-talet.",
+   "De flesta höghusen i denna förort byggdes under sextiotalet."
+  ],
+  "De två äldsta": [
+   "Stadens två äldsta broar är avstängda för lastbilar.",
+   "De båda äldsta broarna i stan är avstängda för lastbilar.",
+   "De två äldsta broarna i staden är stängda för lastbilar.",
+   "De två äldsta broarna i staden är spärrade för lastbilar.",
+   "Stadens två äldsta broar är stängda för lastbilar."
+  ],
+  "Museets mest värdefulla": [
+   "Museets värdefullaste handskrift stals förra vintern och är fortfarande försvunnen.",
+   "Museets mest värdefulla handskrift blev stulen förra vintern och är fortfarande borta.",
+   "Museets mest dyrbara handskrift stals i vintras och saknas fortfarande.",
+   "Museets mest värdefulla handskrift stals i vintras och är försvunnen än i dag."
+  ],
+  "För första gången": [
+   "För första gången sedan ridolyckan vågade hon rida igen.",
+   "För första gången efter ridolyckan vågade hon sätta sig i sadeln igen.",
+   "För första gången efter ridolyckan vågade hon sig upp i sadeln igen.",
+   "För första gången sedan ridolyckan vågade hon sig tillbaka i sadeln."
+  ],
+  "De stigande elpriserna": [
+   "De ökande elpriserna tvingar många småföretag att minska produktionen.",
+   "De stigande elpriserna tvingar många små företag att dra ned på produktionen.",
+   "De stigande elpriserna tvingar många småföretag att skära ner på produktionen.",
+   "De stigande elpriserna gör att många småföretag måste dra ner på produktionen."
+  ],
+  "Vid varje förhandling": [
+   "Vid varje förhandling för arbetsgivarna fram samma gamla invändningar.",
+   "Arbetsgivarna kommer med samma gamla invändningar vid varje förhandling.",
+   "I varje förhandling kommer arbetsgivarna med samma gamla invändningar.",
+   "Vid varje förhandling framför arbetsgivarna samma gamla invändningar."
+  ],
+  "Efter ett tre timmar": [
+   "Efter ett tre timmars förhör var vittnet för trött för att svara på fler frågor.",
+   "Efter ett tre timmar långt förhör var vittnet alltför utmattat för att besvara fler frågor.",
+   "Efter ett tre timmar långt förhör var vittnet för utmattat för att svara på ytterligare frågor.",
+   "Efter ett 3 timmar långt förhör var vittnet för utmattat för att svara på fler frågor."
+  ],
+  "Eleverna byggde": [
+   "Eleverna har byggt hela scenen själva, från kulisserna till belysningen.",
+   "Eleverna har själva byggt hela scenen, från kulisserna till belysningen.",
+   "Eleverna byggde hela scenen på egen hand, från kulisserna till belysningen.",
+   "Eleverna har byggt hela scenen själva, från kulisserna till ljuset."
+  ]
+ },
+ "falsch": {
+  "Den röda cykeln": [
+   "Den röd cykeln är min systers.",
+   "Den röda cykel är min systers.",
+   "Röda cykeln är min systers.",
+   "Det röda cykeln är min systers."
+  ],
+  "Vi bor i ett litet hus": [
+   "Vi bor i ett liten hus vid havet.",
+   "Vi bor i en liten hus vid havet.",
+   "Vi bor i ett lilla hus vid havet."
+  ],
+  "De små barnen": [
+   "De lilla barnen sover redan.",
+   "De små barn sover redan.",
+   "De småa barnen sover redan."
+  ],
+  "Min nya granne": [
+   "Min ny granne kommer från Finland.",
+   "Min nya grannen kommer från Finland."
+  ],
+  "Den här boken": [
+   "Den här bok måste du läsa.",
+   "Denna boken måste du läsa.",
+   "Det här boken måste du läsa."
+  ],
+  "Huset är fint": [
+   "Huset är fin men för dyrt.",
+   "Huset är fint men för dyr."
+  ],
+  "Äpplena": [
+   "Äpplena är inte mogen än.",
+   "Äpplena är inte moget än.",
+   "Äpplena är inte mogena än."
+  ],
+  "Vi var på stranden": [
+   "Vi var på stranden den hela dagen.",
+   "Vi var på stranden hela dag.",
+   "Vi var på stranden hela den dagen."
+  ],
+  "Hon har fått ett nytt rum": [
+   "Hon har fått ett ny rum.",
+   "Hon har fått en ny rum.",
+   "Hon har fått ett nya rum.",
+   "Hon har fått ett nyt rum."
+  ],
+  "Var är mina": [
+   "Var är mina svart skor?",
+   "Var är mina svarta skorna?",
+   "Var är min svarta skor?"
+  ],
+  "Nästa vecka": [
+   "Nästa veckan åker vi till Malmö.",
+   "Nästa vecka vi åker till Malmö."
+  ],
+  "Förra veckan": [
+   "Förra vecka var jag sjuk.",
+   "Den förra vecka var jag sjuk."
+  ],
+  "Han bröt benet": [
+   "Han bröt sitt ben när han åkte skidor.",
+   "Han bröt ben när han åkte skidor."
+  ],
+  "På sommaren": [
+   "På sommaren är nätterna väldigt ljus här.",
+   "På sommaren är nätterna väldigt ljust här.",
+   "På sommar är nätterna väldigt ljusa här."
+  ],
+  "Livet är": [
+   "Livet är för kort för dålig kaffe.",
+   "Liv är för kort för dåligt kaffe.",
+   "Livet är för kort för dåliga kaffe."
+  ],
+  "Båda barnen": [
+   "Båda barnen går i samma skolan.",
+   "Båda barn går i samma skola.",
+   "Båda barnen går i den samma skolan."
+  ],
+  "Det är det dyraste": [
+   "Det är det dyrast hotellet i stan.",
+   "Det är det dyraste hotell i stan.",
+   "Det är den dyraste hotellet i stan."
+  ],
+  "Vilket fint hus": [
+   "Vilket fin hus ni har!",
+   "Vilken fint hus ni har!",
+   "Vilket ett fint hus ni har!"
+  ],
+  "Kan du ge mig": [
+   "Kan du ge mig ett annan glas?",
+   "Kan du ge mig en annan glas?",
+   "Kan du ge mig ett andra glas?"
+  ],
+  "Varje barn": [
+   "Varje barn får ett egen rum.",
+   "Varje barnet får ett eget rum.",
+   "Varje barn får ett egna rum."
+  ],
+  "Vår lilla dotter": [
+   "Vår liten dotter börjar skolan i höst.",
+   "Vår lilla dottern börjar skolan i höst.",
+   "Vår små dotter börjar skolan i höst."
+  ],
+  "De gamla husen": [
+   "De gamla hus vid hamnen ska rivas.",
+   "De gammal husen vid hamnen ska rivas.",
+   "Dem gamla husen vid hamnen ska rivas."
+  ],
+  "Vi har inga lediga": [
+   "Vi har inget lediga rum kvar.",
+   "Vi har ingen lediga rum kvar.",
+   "Vi har inga ledig rum kvar."
+  ],
+  "Jag vill dricka": [
+   "Jag vill dricka något varm.",
+   "Jag vill dricka något varma."
+  ],
+  "De har målat": [
+   "De har målat huset röd.",
+   "De har målat huset röda."
+  ],
+  "Det är viktigt": [
+   "Det är viktig att alla får besked i tid."
+  ],
+  "Vilken skjorta": [
+   "Vilken skjorta ska jag ta, den blå eller den vit?",
+   "Vilken skjorta ska jag ta, det blå eller det vita?"
+  ],
+  "Vi har missat": [
+   "Vi har missat sista buss.",
+   "Vi har missat den sista buss."
+  ],
+  "Den här utsikten": [
+   "Den här utsikten är det vackrast jag någonsin har sett.",
+   "Den här utsikt är det vackraste jag någonsin har sett.",
+   "Den här utsikten är den vackraste jag någonsin har sett."
+  ],
+  "Själva operationen": [
+   "Själv operationen tog bara tjugo minuter, men återhämtningen tog flera månader.",
+   "Den själva operationen tog bara tjugo minuter, men återhämtningen tog flera månader.",
+   "Själva operation tog bara tjugo minuter, men återhämtningen tog flera månader."
+  ],
+  "Den ena brodern": [
+   "Den en brodern blev fiskare, den andra flyttade till Göteborg och läste juridik.",
+   "Den ena bror blev fiskare, den andra flyttade till Göteborg och läste juridik."
+  ],
+  "Badhuset": [
+   "Badhuset är stängd tills vidare på grund av renovering.",
+   "Simhallen är stängt tills vidare på grund av renovering."
+  ],
+  "Ett sådant oväder": [
+   "En sådan oväder har vi inte upplevt här på årtionden.",
+   "Ett sådan oväder har vi inte upplevt här på årtionden.",
+   "Ett sådant ovädret har vi inte upplevt här på årtionden."
+  ],
+  "Allt bagage": [
+   "All bagage måste röntgas före avgång, även handbagaget.",
+   "Alla bagage måste röntgas före avgång, även handbagaget."
+  ],
+  "Valet till riksdagen": [
+   "Valet till riksdagen hålls var fjärde år i september.",
+   "Valet till riksdagen hålls varje fjärde år i september.",
+   "Valet till riksdagen hålls vart fjärde året i september."
+  ],
+  "Följande handlingar": [
+   "Följande handlingarna ska bifogas ansökan: meritförteckning, betyg och ett personligt brev.",
+   "Följande handlingar ska bifogas ansökan: meritförteckning, betyg och ett personlig brev.",
+   "Följande handlingar ska bifogas ansökan: meritförteckning, betyg och en personlig brev."
+  ],
+  "Hans största misstag": [
+   "Hans störst misstag var att lita blint på rådgivaren.",
+   "Hans största misstaget var att lita blint på rådgivaren.",
+   "Hans största misstag var att lita blind på rådgivaren."
+  ],
+  "Efter tjugo år": [
+   "Efter tjugo år som anställd har hon öppnat sitt egen snickeri.",
+   "Efter tjugo år som anställd har hon öppnat sitt egna snickeri.",
+   "Efter tjugo år som anställd har hon öppnat sin egen snickeri."
+  ],
+  "Vi blev alla": [
+   "Vi blev alla överraskad över hur snabbt ryktet hade spridit sig.",
+   "Vi blev alla överraskat över hur snabbt ryktet hade spridit sig."
+  ],
+  "Efter vandringen": [
+   "Efter vandringen fick var och en en tallrik varm soppa och en bit färsk bröd.",
+   "Efter vandringen fick var och en en tallrik varmt soppa och en bit färskt bröd.",
+   "Efter vandringen fick var och en en tallrik av varm soppa och en bit av färskt bröd."
+  ],
+  "Utlåtandet": [
+   "Utlåtandet som kommissionen lade fram förra veckan är förvånansvärt tydlig.",
+   "Utlåtandet som kommissionen lade fram förra vecka är förvånansvärt tydligt."
+  ],
+  "Vårt nyrenoverade": [
+   "Vårt nyrenoverat kök stod under vatten i två veckor efter vattenläckan.",
+   "Vårt nyrenoverade köket stod under vatten i två veckor efter vattenläckan.",
+   "Vår nyrenoverade kök stod under vatten i två veckor efter vattenläckan."
+  ],
+  "Detta lagförslag": [
+   "Detta lagförslaget kommer att få långtgående följder för hela skogsbruket.",
+   "Det här lagförslag kommer att få långtgående följder för hela skogsbruket.",
+   "Denna lagförslag kommer att få långtgående följder för hela skogsbruket.",
+   "Detta lagförslag kommer att få långtgående följder för det hela skogsbruket.",
+   "Detta lagförslag kommer att få långtgående följder för hela skogsbruk."
+  ],
+  "De lärlingar som": [
+   "De lärling som inte klarade gesällprovet får göra om det i augusti.",
+   "De lärlingar som inte klarade gesällprovet får göra om den i augusti."
+  ],
+  "Halva kören": [
+   "Den halva kören saknades på genrepet på grund av influensan.",
+   "Halva kör saknades på genrepet på grund av influensan.",
+   "Halva kören saknades på genrep på grund av influensan."
+  ],
+  "De flesta höghusen": [
+   "De mesta höghusen i den här förorten byggdes på sextiotalet.",
+   "Flesta höghusen i den här förorten byggdes på sextiotalet.",
+   "De flesta höghusen i den här förort byggdes på sextiotalet.",
+   "De flesta höghusen i det här förorten byggdes på sextiotalet."
+  ],
+  "De två äldsta": [
+   "De två äldst broarna i staden är avstängda för lastbilar.",
+   "De två äldsta broar i staden är avstängda för lastbilar.",
+   "De två äldsta broarna i staden är avstängd för lastbilar.",
+   "Stadens två äldsta broarna är avstängda för lastbilar.",
+   "De två gamlaste broarna i staden är avstängda för lastbilar."
+  ],
+  "Museets mest värdefulla": [
+   "Museets mest värdefull handskrift stals i vintras och är fortfarande försvunnen.",
+   "Museets mest värdefulla handskriften stals i vintras och är fortfarande försvunnen.",
+   "Museets mest värdefulla handskrift stals i vintras och är fortfarande försvunnet."
+  ],
+  "För första gången": [
+   "För första gång sedan ridolyckan vågade hon sätta sig i sadeln igen.",
+   "För den första gång sedan ridolyckan vågade hon sätta sig i sadeln igen.",
+   "För första gången sedan ridolyckan vågade hon sätta sig i sadel igen."
+  ],
+  "De stigande elpriserna": [
+   "De stigande elpriser tvingar många småföretag att dra ner på produktionen.",
+   "De stigande elpriserna tvingar många småföretagen att dra ner på produktionen.",
+   "De stigande elpriserna tvingar många småföretag att dra ner på produktion."
+  ],
+  "Vid varje förhandling": [
+   "Vid varje förhandling kommer arbetsgivarna med samma gamla invändningarna.",
+   "Vid varje förhandling kommer arbetsgivarna med samma gammal invändningar.",
+   "Vid varje förhandlingen kommer arbetsgivarna med samma gamla invändningar.",
+   "Vid varje förhandling arbetsgivarna kommer med samma gamla invändningar."
+  ],
+  "Efter ett tre timmar": [
+   "Efter ett tre timmar lång förhör var vittnet för utmattat för att svara på fler frågor.",
+   "Efter en tre timmar lång förhör var vittnet för utmattat för att svara på fler frågor.",
+   "Efter ett tre timmar långt förhör var vittnet för utmattad för att svara på fler frågor.",
+   "Efter ett tre timmar långt förhör var vittnet för utmattade för att svara på fler frågor."
+  ],
+  "Eleverna byggde": [
+   "Eleverna byggde hela scenen själv, från kulisserna till belysningen.",
+   "Eleverna byggde den hela scenen själva, från kulisserna till belysningen.",
+   "Eleverna byggde hela scen själva, från kulisserna till belysningen."
+  ]
+ }
+}

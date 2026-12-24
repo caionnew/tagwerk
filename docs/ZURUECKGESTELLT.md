@@ -4,6 +4,11 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Inhalte, die bei der Wahl am 24.12. zurückstanden (26.12.14, Zahlen in BEFUNDE.md):**
+  - **Neue schwedische Reihe (C+, vorerst):** laut Fahrplan dran, aber 23 von 27 schwedischen Teilen sind ungelesen. Wieder A, sobald du eine Reihe zu Ende liest und die nächste fehlt, oder auf Wunsch.
+  - **Sätze für Pluralformen (B−):** Welche Endung ein Wort hat, ist Wortwissen; der Generator mit 180 Formen fragt genau das. Sätze brächten vor allem Länge.
+  - **Mehr Sätze für spanische Feste Verbindungen und Falsche Freunde (C):** höchste Quoten im Spanischen (39 % und 25 %), aber 45 und 35 Sätze sind noch neu. Es fehlt Übung, kein Stoff; die Leiter bringt sie von selbst.
+  - **Bestimmtheit nur als größeren Generator (C+):** mehr Muster (‹hela›, ‹samma›, ‹egen›) als Wortgruppen. Billiger, aber ohne freies Übersetzen, ohne Hördiktat und ohne Erklärung am Satz; die Fehler entstehen im Satz, nicht in der Wortgruppe.
 - **Zahlen, was bei 26.12.13 nicht gebaut wurde (24.12.):**
   - **Statistik je Zahlengröße und danach gewichten (C+):** neuer Speicher für eine Übung, die zwei- bis dreimal in der Woche kommt; bis die Zahlen etwas sagen, vergehen Monate. Die Stufe bestimmt die Mischung.
   - **Millionen und Milliarden (C):** ‹en miljon›, ‹un millón de›: eine Regel, die sich in zwei Sätzen lernen lässt; große Zahlen bis 950 000 üben das Hören genauso.

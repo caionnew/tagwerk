@@ -4930,6 +4930,136 @@ månaden|månad|der Monat
 cykeln|cykel|das Fahrrad
 biljetten|biljett|die Fahrkarte
 berget|berg|der Berg
+lagförslag||der Gesetzentwurf (ett-Wort)
+lagförslaget|lagförslag|der Gesetzentwurf
+skogsbruket|skogsbruk|die Forstwirtschaft
+skogsnäringen|skogsnäring|die Forstwirtschaft, die Holzwirtschaft
+skogsindustrin|skogsindustri|die Forstindustrie
+lärlingar|lärling|die Lehrlinge
+lärlingarna|lärling|die Lehrlinge
+gesällprovet|gesällprov|die Gesellenprüfung
+genrepet|genrep|die Generalprobe
+generalrepetitionen|generalrepetition|die Generalprobe
+frånvarande||abwesend
+höghus||das Hochhaus (ett-Wort)
+höghusen|höghus|die Hochhäuser
+avstängda|avstängd|gesperrt (Plural und bestimmt)
+spärrade|spärrad|gesperrt (Plural und bestimmt)
+lastbilstrafik||der Lastwagenverkehr
+handskrift||die Handschrift (en-Wort)
+handskriften|handskrift|die Handschrift
+dyrbara|dyrbar|kostbar, wertvoll
+värdefullaste|värdefull|wertvollste (Superlativ vor dem Nomen)
+ridolyckan|ridolycka|der Reitunfall
+sadeln|sadel|der Sattel
+rida||reiten
+småföretag||das Kleinunternehmen, der Kleinbetrieb (ett-Wort)
+produktionen|produktion|die Produktion
+strypa||drosseln; auch: würgen
+elpriser|elpris|die Strompreise
+invändningar|invändning|die Einwände
+invändningarna|invändning|die Einwände
+utmattad||erschöpft
+utmattat|utmattad|erschöpft (ett-Wort)
+scenen|scen|die Bühne; auch: die Szene
+kulisser|kuliss|die Kulissen
+kulisserna|kuliss|die Kulissen
+belysning||die Beleuchtung (en-Wort)
+belysningen|belysning|die Beleuchtung
+ljussättningen|ljussättning|die Beleuchtung, die Lichtgestaltung
+information||die Information, die Auskunft (en-Wort)
+omfattande||umfassend, weitreichend
+mogen||reif
+mogna|mogen|reif (Plural und bestimmt)
+ben||das Bein; der Knochen (ett-Wort)
+benet|ben|das Bein
+dyraste|dyr|teuerste (Superlativ vor dem Nomen)
+dyrast|dyr|am teuersten (Superlativ)
+lediga|ledig|frei
+måla||malen, streichen
+skjorta||das Hemd (en-Wort)
+detta||dieses, dies (Schriftsprache); gesprochen: det här
+denna||diese, dieser (Schriftsprache); gesprochen: den här
+långtgående||weitreichend
+branschen|bransch|die Branche
+tentan|tenta|die Prüfung an der Uni
+tentamen||die Prüfung an der Uni (förmlich)
+utsikten|utsikt|die Aussicht
+utsikt||die Aussicht (en-Wort)
+vyn|vy|die Aussicht, der Ausblick
+vackrast|vacker|am schönsten (Superlativ)
+influensa||die Grippe (en-Wort)
+influensan|influensa|die Grippe
+sjukskrivna|sjukskriven|krankgeschrieben (Plural)
+återhämtningen|återhämtning|die Erholung, die Genesung
+ena||der, die, das eine (von zweien); den ena … den andra = der eine … der andere
+ene|ena|der eine (bei einem Mann)
+andre|annan|der andere (bei einem Mann)
+brodern|bror|der Bruder
+juridik||Jura, die Rechtswissenschaft
+sånt|sådan|so ein, solches (gesprochen für sådant)
+decennier|decennium|die Jahrzehnte
+röntga||röntgen, durchleuchten
+skanna||scannen, durchleuchten
+avgång||die Abfahrt, der Abflug (en-Wort)
+avgången|avgång|die Abfahrt, der Abflug
+bagaget|bagage|das Gepäck
+handbagaget|handbagage|das Handgepäck
+riksdagsvalet|riksdagsval|die Reichstagswahl
+valen|val|die Wahlen
+sextiotalet|sextiotal|die Sechzigerjahre
+60-talet||die Sechzigerjahre
+bifoga||beifügen
+meritförteckning||der Lebenslauf (en-Wort)
+cv||der Lebenslauf (ett-Wort)
+intyg||die Bescheinigung, das Zeugnis (ett-Wort)
+ansökningen|ansökning|die Bewerbung
+personligt|personlig|persönlich
+äldst|gammal|am ältesten (Superlativ)
+störst|stor|am größten (Superlativ)
+blint|blind|blind; lita blint på = blind vertrauen
+rådgivare||der Berater (en-Wort)
+rådgivaren|rådgivare|der Berater
+museets|museum|des Museums (Genitiv)
+berömda|berömd|berühmt (Plural und bestimmt)
+kändaste|känd|bekannteste (Superlativ vor dem Nomen)
+försvunnen|försvinna|verschwunden
+cykla||Rad fahren
+snickeri||die Tischlerei (ett-Wort)
+ryktet|rykte|das Gerücht
+spridit|sprida|verbreiten (Supinum, auch spritt); sprida sig = sich verbreiten
+spridits|sprida|verbreitet worden (Supinum im Passiv)
+vandringen|vandring|die Wanderung
+tallrik||der Teller (en-Wort)
+skiva||die Scheibe; auch: die Schallplatte (en-Wort)
+färsk||frisch
+färskt|färsk|frisch
+nybakat|nybakad|frisch gebacken
+utlåtandet|utlåtande|das Gutachten
+förvånansvärt||erstaunlich
+överraskande||überraschend
+stigande|stiga|steigend
+undanflykter|undanflykt|die Ausflüchte, die Ausreden
+bortförklaringar|bortförklaring|die Ausreden
+ursäkterna|ursäkt|die Ausreden, die Entschuldigungen
+inställda|inställd|ausgefallen, abgesagt (Plural)
+nyrenoverade|nyrenoverad|frisch renoviert (Plural und bestimmt)
+nyrenoverat|nyrenoverad|frisch renoviert (ett-Wort, unbestimmt)
+nyligen||kürzlich, neulich
+vattenläckan|vattenläcka|der Wasserschaden, das Leck
+utmattade|utmattad|erschöpft (Plural und bestimmt)
+organisera||organisieren
+arrangera||veranstalten, organisieren
+inköpen|inköp|die Einkäufe
+musiken|musik|die Musik
+tillhöra||gehören
+nye|ny|neu (bei einem Mann, sonst nya)
+alltför||allzu, viel zu
+bägge||beide
+stans|stad|der Stadt (Genitiv, gesprochen)
+stadens|stad|der Stadt (Genitiv)
+blåa|blå|blau (Plural und bestimmt, auch blå)
+konsekvenser|konsekvens|die Folgen, die Konsequenzen
 sitta||sitzen
 skrika||schreien
 njuta||genießen; njuta av = etwas genießen

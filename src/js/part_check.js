@@ -1213,7 +1213,7 @@ function next(){
     if (ex.type === 'gen'  && counts) {
       const g = DB.gen[ex.gen] || (DB.gen[ex.gen] = { ok:0, bad:0 });
       if (good) g.ok++; else g.bad++;
-      g.recent = (g.recent || []).concat(good ? 1 : 0).slice(-50);
+      g.recent = (g.recent || []).concat(good ? 1 : 0).slice(-50); g.d = today();
       if (ex.data.kind === 'genus') {
         DB.genus = DB.genus || {}; const gl = DB.genus[r.lang] = DB.genus[r.lang] || {};
         const w = gl[ex.data.word] = gl[ex.data.word] || { ok:0, bad:0 };

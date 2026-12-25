@@ -2,11 +2,23 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Wie viel Inhalt braucht ein Thema, eine Übung? (25.12.), erledigt in 26.12.28
+
+Deine Frage: Ist dokumentiert, wie viel Inhalt je Thema, Regel oder Übung nötig ist? Für Sätze ja (seit 26.12.2), für erzeugte Übungen nur „mindestens 36“, und kein „sitzt“.
+
+- **Übung des Tages, vorher:** stur reihum nach dem Kalendertag, alle 9 (Schwedisch) oder 10 Tage (Spanisch) dieselbe, egal wie sie läuft. Wer die Sprachen täglich wechselt, sah bei zehn Übungen immer dieselben fünf.
+- **Jetzt nach Bedarf (B+).** Mit deinen Trefferquoten über 180 Tage gerechnet (40 Läufe): Zeitformen alle 4,7 statt 9 Tage, Wortstellung mit inte 5,0, Verbformen Spanisch 5,3; ser/estar und por/para alle 24 bis 25 Tage. Die Aufgaben sind dadurch im Schnitt schwerer: 26 statt 22 Fehler je 100 (Schwedisch), 22 statt 18 (Spanisch). Nach dem Backup vom 23.12. sitzen Plural (19 der letzten 20) und spanische Konnektoren (16 von 17); ser/estar und por/para fehlen je drei Antworten.
+- **Schwelle:** 85 % der letzten 20 hätte auch bei 70 % Können in 38 % der Fälle bis zur 42. Aufgabe „sitzt“ gemeldet, 90 % in 16 %.
+- **Größe der Listen:** Alle Übungen haben mindestens 42 verschiedene Aufgaben, das genügt. Bisher kamen davon unter den ersten 42 nur 31 verschiedene, weil sich die App nur 12 merkte; jetzt 41 bis 42. Keine Liste ist fällig.
+- **Berichtigt:** „Die Sätze reichen weit über ein Jahr“ (Runde davor) stimmt nur bei einem neuen Satz am Tag wie zuletzt. Die Vorschau der App rechnet bei einem Tagwerk an jedem Tag mit 8 Monaten (Schwedisch) und 9 (Spanisch). Fällig ist trotzdem kein Paket: Maßstab ist das Thema, nicht der Vorrat.
+- **Nichts fällig:** Kommt nach der Vorschau in den nächsten 400 Tagen nicht vor (im Mittel nie unter 7 Wiederholungen am Tag). Wenn doch: sechs neue Sätze und sechs Übungen, etwa ein Drittel eines vollen Tagwerks; ist alles eingeführt, nur die sechs Übungen. Aufgefüllt wird nicht: Zu früh abgefragte Sätze bringen wenig, und ein kurzer Tag schadet nicht. Festgehalten als Test und in zwei Ansichten.
+- **Weggelassen:** eine Zahl für Lesetexte (deine Entscheidung).
+
 ## Inhaltsrunde: Datum und Ordnungszahlen (25.12.), erledigt in 26.12.27
 
 Auftrag: selbst entscheiden, was gebraucht wird. Mit dem Backup vom 23.12. gerechnet:
 
-- **Mehr Sätze braucht es nicht (C):** Von 810 schwedischen Sätzen sind 631 noch neu, von 883 spanischen 723. Bei ein bis drei neuen am Tag reicht das weit über ein Jahr; kein Thema geht zur Neige (`tools/bestand.js`).
+- **Mehr Sätze braucht es nicht (C):** Von 810 schwedischen Sätzen sind 631 noch neu, von 883 spanischen 723. Kein Thema geht zur Neige (`tools/bestand.js`). (Hier stand, das reiche weit über ein Jahr; berichtigt in 26.12.28, siehe oben.)
 - **Mehr Lesetexte auch nicht (C):** 46 von 48 ungelesen, die Reihen sind auch erst angefangen.
 - **Datum und Ordnungszahlen (A−, vorher B+):** Fehlten als Übung ganz, in der Satzbank standen nur Einzelfälle, und das Wörterbuch kannte von den schwedischen Ordnungszahlen bis 31 sieben. Im Alltag täglich nötig, und die Sprachen sind spiegelverkehrt: schwedisch immer Ordnungszahl, spanisch beim Datum nie und sonst nur bis zehn.
 - **Weggelassen:** Dezimalzahlen und Brüche (C+), Regeln zur Zählung der Stockwerke (in Schweden uneinheitlich, darum kein Wort dazu).

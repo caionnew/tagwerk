@@ -58,6 +58,25 @@ Daraus die Paketregel:
 - **Obergrenze:** etwa 72 B2-Sätze je Thema; bei 80 % ist das Thema bis dahin fast immer erledigt. Gelingt der erste freie Versuch nur jedes zweite Mal, auch bei 80 % in der Lücke nur in einem Viertel der Fälle. Dann fehlt kein Stoff, sondern eine bessere Erklärung oder Übung: Regel, Rückmeldungen und Übungsform ansehen statt weiterer Sätze.
 - Ein Thema, das oft dran ist, aber genug neue Sätze hat, bekommt nichts (Konditional mit 19, Reflexivverben mit 20 neuen B2-Sätzen im Dezember 2026).
 
+Wie viele neue Sätze ein Thema braucht, bis es erledigt ist, hängt fast nur davon ab, wie oft der erste Versuch gelingt (`node tools/erledigt.js`, Start auf B2):
+
+| Lücke | erstmals frei | im Mittel | nach 72 Sätzen erledigt |
+|---|---|---|---|
+| 90 % | 90 % | 7 | immer |
+| 80 % | 80 % | 16 | 99 % |
+| 80 % | 70 % | 28 | 88 % |
+| 80 % | 59 % (Stand Dezember 2026) | 64 | 55 % |
+
+Wie lange die Satzbank insgesamt reicht, zeigt `node tools/bestand.js <backup>` in Monaten: Erledigte Themen kommen zwar zuletzt, am Ende werden aber alle Sätze eingeführt. Das ist kein Grund für Nachschub; danach besteht das Tagwerk aus Wiederholungen und Übungen (und Sätzen von Tatoeba, wenn der Nachschub an ist).
+
+### Wie viele Aufgaben eine Übung braucht (seit 26.12.28)
+
+Dieselbe Frage für erzeugte Übungen. Eine Übung **sitzt** (`genDone`), wenn von ihren letzten 20 Antworten, mindestens 15, 90 % richtig sind. 90 statt 80 % wie bei den Sätzen, weil viele Übungen drei Antworten zur Wahl geben: Wer 85 % weiß und sonst rät, liegt bei 90 %. Danach kommt sie nur noch alle vier Wochen zur Kontrolle.
+
+- **40 verschiedene Aufgaben genügen.** So viele merkt sich die App (`GEN_MEMORY`), vorher wiederholt sich keine. Bei 90 % richtig sitzt eine Übung nach 15 Aufgaben (in neun von zehn Fällen nach höchstens 36), bei 80 % nach 39, bei 70 % nach 144.
+- **Fällig** ist eine größere Liste nur, wenn die Übung nicht sitzt und schon mehr Aufgaben gelöst sind, als sie verschiedene hat (`node tools/bestand.js <backup>`, Spalte „Stand“: „Liste“). Dann aber zuerst Erklärung und Übungsform ansehen: Wer 42 verschiedene Aufgaben hatte und noch bei 70 % liegt, dem fehlt selten die dreiundvierzigste.
+- Gilt für die Übung des Tages. „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen täglich und brauchen darum mehrere hundert (haben sie); von ihnen macht die beste dem Diktat Platz.
+
 Aus Paket 12 („Verben mit Präposition“, `prep`, beide Sprachen, 26.12.17):
 - **Lücke** ist genau eine Präposition, einmal im Satz (Test), ohne Hinweis. Auch ‹del› und ‹al› zählen. Ein zweites ‹på› oder ‹de› im Satz vermeiden; im Spanischen kostet das Wendungen wie ‹faltas de ortografía› (stattdessen ‹errores ortográficos›).
 - **Auswahl:** Verben, deren Präposition nicht die wörtliche ist, dazu solche, die im Deutschen gar keine haben (‹sospechar de›, ‹gå miste om›). Je Satz ein Verb, das in der Sprache noch nicht geübt wird; nicht mehr als 40 % dieselbe Präposition (Test), sonst reicht Raten.

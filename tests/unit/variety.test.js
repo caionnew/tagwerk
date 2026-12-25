@@ -1,14 +1,15 @@
-// Abwechslung: Jeder Generator erzeugt mindestens dreimal so viele verschiedene Aufgaben, wie die Wiederholungssperre sich merkt.
+// Abwechslung: Jeder Generator erzeugt mindestens so viele verschiedene Aufgaben, wie die Wiederholungssperre sich merkt (seit 26.12.28
+// 40, vorher das Dreifache von 12). So viele braucht eine Übung bei 90 % richtig, bis sie sitzt (tools/erledigt.js).
 // Konnektoren-Listen: Lösung unter den Optionen, keine doppelten Sätze.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const GENS = app.get('GENS'), genKey = app.get('genKey'), MEM = app.get('GEN_MEMORY');
-test('jeder Generator: mindestens dreimal so viele verschiedene Aufgaben wie die Wiederholungssperre', () => {
+test('jeder Generator: mindestens so viele verschiedene Aufgaben, wie die Wiederholungssperre sich merkt', () => {
   for (const g of Object.keys(GENS)) {
     const seen = new Set();
-    for (let i = 0; i < 3000 && seen.size < 3 * MEM; i++) seen.add(genKey(GENS[g].make()));
-    assert.ok(seen.size >= 3 * MEM, `${g}: nur ${seen.size} verschiedene Aufgaben`);
+    for (let i = 0; i < 3000 && seen.size < MEM; i++) seen.add(genKey(GENS[g].make()));
+    assert.ok(seen.size >= MEM, `${g}: nur ${seen.size} verschiedene Aufgaben`);
   }
 });
 test('Konnektoren: genug Fälle, Lösung unter den Optionen, drei verschiedene Optionen, keine Dubletten', () => {

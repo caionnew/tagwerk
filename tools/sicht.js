@@ -18,7 +18,7 @@
 // Testprofil kostet nur sich selbst. Fotografiert wird je Kern gleichzeitig (höchstens vier, SICHT_PAR=1 für einen nach dem anderen).
 const path = require('path'), fs = require('fs'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('@playwright/test');
-const { freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash, pressDead } = require('../tests/e2e/helpers.js');
+const { dayStr, freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash, pressDead } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
 const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
@@ -143,6 +143,10 @@ const verbDB = (lang, cells) => () => { const db = richDB(lang); db.settings.niv
 const numTaskOf = (lang, start, n, mode, year = false) => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(VAPP.run(`(() => { const o = Math.random; Math.random = () => 0.9; try { return numTask('${lang}', NUM_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${n}, ${year}, '${mode}'); } finally { Math.random = o; } })()`))); };
 const numDB = (lang, tasks) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false;
   db.run = { date:TODAY, lang, queue:tasks.map(t => ({ type:'gen', gen:`time_${lang}`, data:numTaskOf(lang, ...t) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Ein Tag, an dem nichts fällig ist; all: jeder Satz ist schon eingeführt
+const freeDB = all => () => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); const db = richDB('sv'), later = dayStr(-9), last = dayStr(20);
+  if (all) JSON.parse(VAPP.run('JSON.stringify(BANK.sv.map(i => i.id))')).forEach(id => { db.st[id] = { s:60, d:4, ivl:30, last, due:later, reps:4, ok:4, bad:0, alts:[] }; });
+  Object.values(db.st).forEach(s => { s.due = later; }); return db; };
 // Datum und Ordnungszahlen (seit 26.12.27): Satzanfang, Angabe, Richtung
 const dateDB = (lang, tasks) => () => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false;
   const mk = ([start, o, dir]) => JSON.parse(JSON.stringify(VAPP.run(`(() => { const r = Math.random; Math.random = () => 0.9; try { return dateTask('${lang}', DATE_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${JSON.stringify(o)}, '${dir}'); } finally { Math.random = r; } })()`)));
@@ -168,6 +172,10 @@ const SCENES = [
   ['heute-erledigt', doneDB, []],
   ['heute-nachtraeglich', fixDB, [p => p.waitForTimeout(1200)]],
   ['heute-ruht', restDB, []],
+  // Nichts fällig (seit 26.12.28): neue Sätze und Übungen; ist alles eingeführt, nur Übungen
+  ['heute-nichts', freeDB(false), []],
+  ['heute-alles', freeDB(true), []],
+  ['training-sitzt', () => { const db = richDB('es'), d = dayStr; db.gen = { conj:{ ok:12, bad:8, recent:[0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1], d:d(2) }, serestar:{ ok:20, bad:0, recent:Array(20).fill(1), d:d(9) }, porpara:{ ok:19, bad:1, recent:[...Array(5).fill(1), 0, ...Array(14).fill(1)], d:d(20) }, prep_es:{ ok:4, bad:1, recent:[1, 0, 1, 1, 1], d:d(5) } }; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=forms]')]],
   ['einstellungen-zielsprache', rich, [click('[data-a=settings] >> nth=0'), toHead('Zielsprache in den Aufgaben')]],
   ['thema-ruht', restDB, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   ['fehler-ruht', restDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wie du Fehler machst'), click('[data-a=errtab][data-t=s]'), toHead('Wie du Fehler machst')]],

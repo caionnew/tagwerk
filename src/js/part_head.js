@@ -1098,10 +1098,10 @@ function focusCandidates(lang){
   const rest = ids.filter(id => !data.includes(id)).map(id => ({ id, open:open(id) })).sort((a, b) => b.open - a.open).map(x => x.id);
   return (data.length ? thompsonOrder(lang, data, focusSeed(lang, mondayOf(today()))) : []).concat(rest);
 }
-// Eigene Übung des Schwerpunkts (Satzthema mit Generator), wenn es sie gerade gibt
+// Eigene Übung des Schwerpunkts (Satzthema mit Generator), wenn es sie gerade gibt und sie nicht schon sitzt (genDone)
 function focusGen(lang){
   const ft = focusTrap(lang), tr = ft && trapMeta(lang, ft);
-  return tr && tr.gen && GENS[tr.gen] && GENS[tr.gen].lang === lang && !GENS[tr.gen].form && genOk(tr.gen) ? tr.gen : null;
+  return tr && tr.gen && GENS[tr.gen] && GENS[tr.gen].lang === lang && !GENS[tr.gen].form && genOk(tr.gen) && !genDone(tr.gen) ? tr.gen : null;
 }
 // Aufgaben im Schwerpunkt seit Montag ([Aufgaben, Fehler] aus tlog, wie „Deine Zahlen“) für Heute nach dem Tagwerk
 function focusWeek(lang){
@@ -1143,10 +1143,22 @@ function pickNew(lang, n, onlyTrap){
 const genOk = g => !GENS[g].avail || GENS[g].avail();
 const genIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && !GENS[g].form && genOk(g));
 const formIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && GENS[g].form);
+// Übung des Tages (seit 26.12.28 nach Bedarf, vorher stur reihum nach dem Kalendertag; wer die Sprache täglich wechselt, sah bei
+// gerader Zahl immer dieselbe Hälfte). Eine Übung sitzt, wenn von ihren letzten 20 Antworten, mindestens 15, 90 % richtig sind: Dann
+// kommt sie nur noch zur Kontrolle, 28 Tage nach dem letzten Mal. Die übrigen teilen sich die Tage: Wartezeit mal Bedarf, der Bedarf
+// ist die geglättete Fehlerquote (ohne Antworten ein Viertel), und keine kommt öfter als jeden dritten Tag. Rechnung: tools/erledigt.js
+const GEN_WIN = 20, GEN_MIN = 15, GEN_SURE = 0.9, GEN_KEEP = 28, GEN_GAP = 3;
+const genLast = g => (((DB.gen[g] || {}).recent) || []).slice(-GEN_WIN), genOkN = a => a.reduce((x, y) => x + y, 0);
+const genDone = g => { const a = genLast(g); return a.length >= GEN_MIN && genOkN(a) / a.length >= GEN_SURE; };
+// Tage seit dem letzten Mal (d, seit 26.12.28); ohne Tag so, als läge es eine Kontrolle zurück
+const genWait = g => { const d = (DB.gen[g] || {}).d; return d ? Math.max(0, dayDiff(today(), d)) : GEN_KEEP; };
+const genNeed = g => { const a = genLast(g); return (a.length - genOkN(a) + 1) / (a.length + 4); };
 function dayGen(lang){
-  const g = genIds(lang);
-  if (!g.length) return null;
-  return g[Math.floor(Date.now() / 86400000) % g.length];
+  const ids = genIds(lang), off = ids.length ? Math.floor(Date.now() / 86400000) % ids.length : 0;
+  // Gleichstand (am Anfang alle): reihum nach dem Tag
+  const g = ids.slice(off).concat(ids.slice(0, off)), top = (list, f) => list.reduce((b, x) => (b == null || f(x) > f(b) ? x : b), null);
+  return top(g.filter(x => genDone(x) && genWait(x) >= GEN_KEEP), genWait)
+    || top(g.filter(x => !genDone(x) && genWait(x) >= GEN_GAP), x => genWait(x) * genNeed(x)) || top(g, genWait);
 }
 const exFor = item => ({ type:stage(item), id:item.id });
 // Grammatikthema einer Aufgabe. Eigene und Tatoeba-Sätze haben keins und zählen je für sich.
@@ -1266,18 +1278,14 @@ function dailyPlan(lang){
   const due = pickDue(lang, sz.maxRev);
   const fresh = pickNew(lang, newToday(sz.newPer, dueItems(lang).length - due.length));
   // Schwerpunkt der Woche mit eigener Übung (bisats → inte, tempus, ser/estar, Perífrasis, por/para): Sie ist die Übung des Tages,
-  // in der Zahl des Generators, der sonst dran wäre (seit 24.163.0)
-  const g0 = dayGen(lang), ft = focusTrap(lang), fg = focusGen(lang), g = fg || g0;
+  // (seit 24.163.0)
+  const ft = focusTrap(lang), fg = focusGen(lang), g = fg || dayGen(lang);
   const base = due.map(exFor).concat(fresh.map(exFor));
   // Die Hälfte der Grammatik-Aufgaben aus dem Generator des Tages, der Rest aus den anderen Übungsformen, täglich wechselnd
   const fx = formIds(lang).filter(f => GENS[f].daily), day = Math.floor(Date.now() / 86400000);
   const nForm = fx.length ? Math.floor(sz.gen / 2) : 0;
-  // Sitzt der Generator des Tages (85 % der letzten 15+ richtig): nur noch zwei Aufgaben davon, seit 24.173.0 auf jeder Stufe
-  // (vorher nur bei „Fortgeschritten“)
-  const rec = g0 && DB.gen[g0] && DB.gen[g0].recent || [];
-  const sure = rec.length >= 15 && rec.reduce((x, y) => x + y, 0) / rec.length >= 0.85;
   /** @type {any[]} */
-  const drills = g ? Array.from({ length:sure ? Math.min(2, sz.gen - nForm) : sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
+  const drills = g ? Array.from({ length:sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
   for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
   // Ein Satz als Diktat statt der Übungsform, die am besten sitzt (seit 26.12.11, dictInPlan); alt: was „Ohne Ton“ daraus macht
@@ -1401,16 +1409,18 @@ function freshFirst(items, slot, n, prefer){
   return out;
 }
 // Erzeugte Aufgaben ohne Wiederholung: Jeder Generator merkt sich seine letzten Aufgaben, auch über Runden hinweg.
-const GEN_MEMORY = 12;
+// 40 statt 12 seit 26.12.28: So viele Aufgaben braucht eine Übung bei 90 % richtig, bis sie sitzt (genDone), und bis dahin soll keine
+// wiederkommen. Gemerkt wird eine Prüfsumme, der Platz bleibt damit bei rund 300 Byte je Übung.
+const GEN_MEMORY = 40, GEN_TRIES = 80;
 // rep: gleiche Vorlage mit anderen Wörtern zählt als Wiederholung (Nomen tauschen)
 const genKey = d => String(d.rep || d.word || d.full || (d.answers && d.answers[0]) || d.prompt || '').toLowerCase();
 // focus: Thema des Schwerpunkts (Tagwerk, seit 24.163.0); gibt es dazu keine Aufgabe, wie immer
 function makeFresh(g, focus){
   const mem = DB.used.genRecent = DB.used.genRecent || {};
   const list = mem[g] = mem[g] || [], G = GENS[g], make = () => (focus && G.makeFor && G.makeFor(focus)) || G.make();
-  let d = make(), k = genKey(d);
-  // Viele Versuche: Kleine Listen (15 Fälle bei 12 gemerkten) brauchen sonst Glück
-  for (let tries = 0; tries < 200 && list.includes(k); tries++) { d = make(); k = genKey(d); }
+  // Die erste, die nicht gemerkt ist; ist alles gemerkt (Teil einer Übung, ein einziger Lesetext), die am längsten vergangene
+  let d = null, k = '', at = Infinity;
+  for (let tries = 0; tries < GEN_TRIES && at >= 0; tries++) { const x = make(), h = hash(genKey(x)), i = list.lastIndexOf(h); if (i < at) { d = x; k = h; at = i; } }
   list.push(k); if (list.length > GEN_MEMORY) list.splice(0, list.length - GEN_MEMORY);
   if (GENS[g].seen) GENS[g].seen(d);
   return d;

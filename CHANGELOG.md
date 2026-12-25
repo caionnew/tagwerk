@@ -2,8 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.28
+**Was sitzt, kommt seltener; was hakt, öfter.** Die Grammatik-Übung des Tages lief bisher stur reihum. Jetzt richtet sie sich danach, was du brauchst.
+- **Sitzt** heißt: 90 % der letzten 20 Aufgaben richtig, frühestens nach 15. Dann kommt die Übung nur noch alle vier Wochen zur Kontrolle, und wenn dabei zu viel danebengeht, wieder öfter. Unter „Grammatik-Training“ steht es dabei.
+- **Die freien Tage** bekommen die Übungen mit den meisten Fehlern und solche, die du noch nicht kennst, höchstens jeden dritten Tag dieselbe.
+- **Weniger Wiederholtes:** Jede Übung merkt sich jetzt die letzten 40 Aufgaben statt 12, ohne mehr Speicher zu brauchen.
+
 ## 26.12.27
-**Neu: Datum und Ordnungszahlen in beiden Sprachen.** Sätze und Lesetexte reichen noch weit über ein Jahr, das hier fehlte ganz. Es kommt im Tagwerk mit den Uhrzeiten und Zahlen dran und hat ein eigenes Thema zum Üben.
+**Neu: Datum und Ordnungszahlen in beiden Sprachen.** Kein Thema braucht gerade neue Sätze, das hier fehlte ganz. Es kommt im Tagwerk mit den Uhrzeiten und Zahlen dran und hat ein eigenes Thema zum Üben.
 - **Schwedisch:** ‹den sjuttonde mars›, ‹på tredje våningen›, ‹på sjuttonhundratalet› (das 18. Jahrhundert), ‹Karl den tolfte›. Zu hören ist vor allem der Unterschied von ‹sjunde›, ‹sjuttonde› und ‹tjugonde› schwer.
 - **Spanisch:** ‹el diecisiete de marzo› mit Grundzahl, ‹el tercer piso›, aber ‹la tercera planta›, ‹siglo dieciocho›, ‹Felipe sexto›, aber ‹Alfonso trece›.
 - **98 Sätze,** bei „Fortgeschritten“ zur Hälfte zum Hören. Ziffern kannst du tippen, wie du magst: 17.3., 17/3, 17 3 oder 17 mars. Nach einem Fehler steht in Worten da, was du getippt hast; bei einem Datum mit Jahr nur der Teil, der nicht stimmt.

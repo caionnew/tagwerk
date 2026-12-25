@@ -730,7 +730,7 @@ function lookedDue(lang, texts, recent){
     const key = lang + ':' + t.id, m = all[key]; if (!m) return;
     Object.keys(m).filter(w => m[w] < t0 && !gapNever(lang, w)).forEach(w => {
       const s = gapSentences(t).find(x => x.split(' ').some((tok, i) => gapToken(tok).toLowerCase() === w && gapWordOk(gapToken(tok), i)));
-      if (s && !recent.includes(s.toLowerCase())) out.push({ t, s, w, key });
+      if (s && !recent.includes(hash(s.toLowerCase()))) out.push({ t, s, w, key });
     });
   });
   return out;
@@ -742,7 +742,7 @@ function genTextGap(lang){
     const recent = (DB.used && DB.used.genRecent && DB.used.genRecent['textgap_' + lang]) || [];
     const due = lookedDue(lang, ts, recent);
     if (due.length) { const o = pick(due), d = textGapData(lang, o.s, o.t.label || o.t.title, { prefer:new Set([o.w]), looked:{ k:o.key, w:o.w }, here:hereMap(textHereKey(lang, o.t)) }); if (d) return d; }
-    for (let k = 0; k < 30; k++) { const t = pick(list), d = textGapData(lang, pick(gapSentences(t)), t.label || t.title, { here:hereMap(textHereKey(lang, t)) }); if (d && (k > 20 || !recent.includes(d.full.toLowerCase()))) return d; }
+    for (let k = 0; k < 30; k++) { const t = pick(list), d = textGapData(lang, pick(gapSentences(t)), t.label || t.title, { here:hereMap(textHereKey(lang, t)) }); if (d && (k > 20 || !recent.includes(hash(d.full.toLowerCase())))) return d; }
     for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title, { here:hereMap(textHereKey(lang, t)) }); if (d) return d; }
     for (const t of list) for (const s of gapSentences(t)) { const d = textGapData(lang, s, t.label || t.title, { lenient:true, here:hereMap(textHereKey(lang, t)) }); if (d) return d; }
     return null;

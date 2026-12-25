@@ -67,7 +67,7 @@ test('Trauben an Silvester: jede verschwindet mit Monat und Wunsch, nach der zw�
   await page.click('.uva[data-i="4"]');
   await expect(page.locator('.uv-w')).toHaveText(/^enero: \S+/); await expect(page.locator('.uva.ate')).toHaveCount(1); await expect(page.locator('.pop')).toHaveCount(1);
   for (const i of [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]) await page.click(`.uva[data-i="${i}"]`);
-  await expect(page.locator('.uv-w')).toHaveText('¡Feliz Año Nuevo!'); await expect(page.locator('.uvl tr')).toHaveCount(6);
+  await expect(page.locator('.uv-w')).toHaveText('¡Feliz Año Nuevo!'); await expect(page.locator('.uvl > div')).toHaveCount(12);
   expect(await wide(page)).toBeLessThanOrEqual(0);
   await expect.poll(async () => (await stored(page)).used.uvas).toBe(2026);
   await page.click('.pop [data-a=popclose]'); await page.reload();

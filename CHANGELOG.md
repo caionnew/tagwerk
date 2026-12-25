@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.32
+**Die Wünsche nach den zwölf Trauben passen auch auf schmale Handys.** Der Test für 320 px war bei GitHub rot (Läufe zu 26.12.30 und 26.12.31): In breiteren Schriften ragte die Liste über den Rand.
+- **Jahresblatt statt Tabelle:** drei Monate je Zeile, der Wunsch steht unter dem Monat. Das passt in jeder Schrift.
+- **Tests:** `tools/ci-schriften.conf` stellt die Schriften der CI nach. Alle Browser-Tests laufen jetzt vor jeder Lieferung damit.
+
 ## 26.12.31
 **Die Bilder zu Land & Leute sind neu gezeichnet, und der Himmel antwortet auf dein Tagwerk.**
 - **Bilder wie aus einem Druck:** wenige Farben, klare Formen, alle Töne im selben Punktraster wie Sonne und Mond auf der Tageskarte. Sie stehen nicht mehr als bunter Kasten in der Karte, sondern lösen sich nach unten in Punkte auf. Hell und Dunkel haben eigene Farben.

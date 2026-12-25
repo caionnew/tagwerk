@@ -150,7 +150,8 @@ function uvasHtml(){
 }
 function uvasSheetHtml(P){
   const W = uvaWords(uvasYear()), M = DATE_MON.es, eaten = P.eat || [], n = eaten.length, all = n >= 12, cur = n ? W[n - 1] : null;
-  const list = `<table class="dt uvl">${[0, 1, 2, 3, 4, 5].map(i => `<tr>${[i, i + 6].map(k => `<th scope="row" lang="es">${M[k]}</th><td lang="es">${linkWords(W[k][0], 'es')}</td>`).join('')}</tr>`).join('')}</table>`;
+  // Wie ein Jahresblatt: drei Monate je Zeile, der Wunsch unter dem Monat; passt so auch in breiten Schriften auf schmale Geräte
+  const list = `<dl class="uvl" lang="es">${W.map((w, k) => `<div><dt>${M[k]}</dt><dd>${linkWords(w[0], 'es')}</dd></div>`).join('')}</dl>`;
   const body = all ? `<div class="uvfw${P.fresh ? ' fresh' : ''}" aria-hidden="true">${Array.from({ length:12 }, (_, i) => `<i style="--a:${i * 30}deg"></i>`).join('')}</div><p class="uv-w" lang="es">${hangLead(linkWords('¡Feliz Año Nuevo!', 'es'))}</p>${list}`
     : `<div class="uvb"><svg viewBox="0 0 300 160" aria-hidden="true"><path class="uv-l" d="M146 20c22-16 48-12 64 3-18 13-44 14-64-3z"/><path class="uv-s" d="M140 34c-3-12 1-20 9-27"/></svg>${UVA_POS.map(([x, y], i) => `<button type="button" class="uva${eaten.includes(i) ? ' ate' : ''}${P.now === i ? ' now' : ''}" data-a="uva" data-i="${i}" style="left:${x}%;top:${y}%" aria-label="Traube ${i + 1}"${eaten.includes(i) ? ' disabled' : ''}></button>`).join('')}</div>
       <p class="uv-w${P.now != null ? ' now' : ''}" lang="es" aria-live="polite">${cur ? `${M[n - 1]}: ${linkWords(cur[0], 'es')}` : '&nbsp;'}</p><p class="uv-d">${cur ? esc(cur[1]) : '&nbsp;'}</p>`;

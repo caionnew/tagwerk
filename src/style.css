@@ -602,27 +602,12 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .find-p .wordrow{ font-size:var(--fs-9); color:var(--accent-ink); }
 .find-g{ font-size:var(--fs-4); color:var(--muted); }
 .find .link{ margin-top:8px; }
-/* Bilder zu Land & Leute (bilder.js), randlos über dem Titel. Bewegt nur auf „Heute“ (.live), in der Sammlung stehen sie still. */
+/* Bilder zu Land & Leute (bilder.js, part_bild.js): Leinwand, randlos über dem Titel */
 .kpic{ margin:0 -16px 12px; line-height:0; }
 .kbild{ display:block; width:100%; height:auto; aspect-ratio:2; }
 .kcard .kpic{ margin-top:-14px; }
 .kcard .kbild{ border-radius:var(--r-l) var(--r-l) 0 0; }
 .find-k + .kpic{ margin-top:8px; }
-.kb-t{ font-family:var(--serif); font-size:var(--fs-4); font-style:italic; fill:#F3E7D4; }
-.kb-cat, .kb-lamp{ transform-box:fill-box; }
-.kb-cat{ transform-origin:30% 100%; }
-@media (prefers-reduced-motion: no-preference){
-  .live .kb-sh{ animation:kbShim 3.4s ease-in-out calc(var(--i) * -.55s) infinite; }
-  .live .kb-steam{ animation:kbSteam 4s ease-in-out infinite; }
-  .live .kb-mist{ animation:kbMist 26s ease-in-out infinite alternate; }
-  .live .kb-cat{ animation:kbCat 5s ease-in-out infinite; }
-  .live .kb-curt{ animation:kbCurt 9s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 0; }
-}
-@keyframes kbShim{ 50%{ opacity:.25; transform:translateX(3px); } }
-@keyframes kbSteam{ 0%{ opacity:0; transform:translateY(5px); } 40%{ opacity:.6; } 100%{ opacity:0; transform:translateY(-6px); } }
-@keyframes kbMist{ to{ transform:translateX(50px); } }
-@keyframes kbCat{ 0%, 62%, 100%{ transform:none; } 70%, 80%{ transform:rotate(3deg); } 75%{ transform:rotate(-1deg); } }
-@keyframes kbCurt{ to{ transform:skewX(-2deg); } }
 /* Himmel heute: Zeichen neben dem Gruß (Tippfläche 44 px, rechts 8 px in den Rand von .hello-g), Bild und Angaben im Blatt */
 .skyb{ position:relative; display:inline-block; margin:0; padding:0; border:0; background:none; font:inherit; line-height:inherit; color:inherit; }
 .skyb::after{ content:''; position:absolute; right:-8px; top:calc(50% - 22px); width:44px; height:44px; }
@@ -732,6 +717,8 @@ html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(
   -webkit-mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 calc(var(--sky-t2, 100%) - 45%), transparent var(--sky-t2, 100%)); -webkit-mask-composite:source-in;
   mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 calc(var(--sky-t2, 100%) - 45%), transparent var(--sky-t2, 100%)); mask-composite:intersect; }
 .sky[data-mode="strip"]{ height:170px; }
+/* Aufleuchten nach dem Tagwerk (skyFlare): eigene Leinwand hinter dem Rundenende, nach gut vier Sekunden wieder weg */
+.sky-flare{ position:absolute; left:0; top:0; width:100%; height:420px; z-index:-1; pointer-events:none; }
 .sky-clouds, .sky-aurora, .sky-fog{ position:absolute; inset:0; }
 .sky-clouds i{ position:absolute; border-radius:50%; }
 .sky-clouds i:nth-child(1){ width:84%; height:340px; left:-20%; top:-140px; background:radial-gradient(closest-side, var(--sk1), color-mix(in srgb, var(--sk1) 45%, transparent) 55%, transparent); }

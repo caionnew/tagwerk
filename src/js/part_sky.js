@@ -199,6 +199,7 @@ function skyRender(tick){
   // Lage von Gruß oder Überschrift jedes Mal neu (nach dem Laden der Schrift oder einem Hinweis kann sie sich verschoben haben)
   skyZone();
   if (!tick) SKY.mask = null;
+  bildPaint();
   const deco = $('#app .sky-deco');
   if (!deco) { cancelAnimationFrame(SKY.raf); return; }
   const p = skyProgress(lang), prev = SKY.lastP[lang] != null ? SKY.lastP[lang] : 0;
@@ -239,8 +240,8 @@ function skyArtLoop(cv, lang){
 // Maske der Schrift: jedes Wort der Karte mit seiner Schrift an seiner Stelle nachgezeichnet, dick nachgezogen und weich gemacht
 // (Schatten). Punkte und Ringe weichen dort aus, die Aussparung folgt den Buchstaben. Bis 24.169.2 waren es die Rechtecke der Zeilen,
 // auch mit weichem Rand als Kästen zu sehen (Hinweis vom 19.12.). Neu gerechnet, wenn sich Größe oder Text der Karte ändern.
-function skyTextMask(cv, r){
-  const hero = cv.closest('.today'), sig = `${Math.round(r.width)}x${Math.round(r.height)}:${hero.textContent.length}`;
+function skyTextMask(cv, r, hero = cv.closest('.today')){
+  const sig = `${Math.round(r.width)}x${Math.round(r.height)}:${hero.textContent.length}`;
   if (SKY.mask && SKY.mask.sig === sig) return SKY.mask;
   const W = Math.max(1, Math.ceil(r.width)), H = Math.max(1, Math.ceil(r.height)), m = document.createElement('canvas');
   m.width = W; m.height = H;
@@ -413,4 +414,77 @@ function skyArtDraw(cv, t, grow){
     const tone = toneAt(xx, y);
     dot(xx, y, Math.min(g * 0.47, g * 0.5 * Math.max(0, tone)), tone, col, alpha, Math.hypot(xx - sx, (y - sy) * 1.15));
   }
+}
+
+/* ---------- Aufleuchten: Der Himmel antwortet auf das Tagwerk (seit 26.12.31) ---------- */
+// Einmal, wenn das Tagwerk geschafft ist, kurz nach dem Stempel, gut vier Sekunden: Polarlicht, wenn über Stockholm gerade welches stehen
+// kann (Herbst bis Frühling, dunkel), sonst nachts Sterne und eine Sternschnuppe, am Tag und in der Dämmerung Sonnenwellen im
+// Punktraster, von dort, wo die Sonne steht. Jeden Tag etwas anders (seed). Nicht bei „Bewegung reduzieren“.
+const FLARE = { wait:0.75, end:4.6 };
+const flareKind = st => (st.h > -7 ? 'sol' : st.aurora > 0.2 ? 'aurora' : 'stern');
+// Stärke: rasch hell, kurz voll, langsam aus
+const flareGlow = t => { const u = t - FLARE.wait; return u <= 0 ? 0 : (1 - Math.pow(1 - clamp01(u / 0.55), 3)) * (1 - smooth01((u - 1) / 2.6)); };
+function flareAurora(x, W, t, e, dark, seed){
+  const s0 = seed % 97, wave = (v, k) => 0.5 + 0.5 * Math.sin(v * 0.021 * k + 1.7 * k + s0 + t * 0.5 * k) * Math.sin(v * 0.013 + t * 0.35 + k + s0);
+  const C = dark ? [[70, 235, 170], [40, 200, 190], [150, 110, 235]] : [[24, 170, 120], [20, 140, 160], [120, 90, 205]], top = dark ? [90, 90, 210] : [120, 100, 215];
+  x.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+  [[112, 32, 150, 1, 0], [160, 26, 185, 0.72, 2.1], [80, 22, 120, 0.6, 4.4]].forEach(([y0, amp, ht, str, ph], q) => {
+    for (let i = 0; i <= W; i += 3) {
+      const base = y0 * (0.55 + 0.45 * e) + amp * Math.sin(i * 0.012 + ph + s0 + t * 0.42) + 9 * Math.sin(i * 0.035 + ph * 2 - t * 0.6), h = ht * (0.55 + 0.45 * wave(i, 1 + q)) * (0.35 + 0.65 * e);
+      const al = (dark ? 0.46 : 0.3) * str * e * (0.35 + 0.65 * Math.pow(wave(i, 3 + q), 1.4) * (0.75 + 0.25 * Math.sin(i * 0.55 + ph + t * 1.3))), g = x.createLinearGradient(0, base + 16, 0, base - h);
+      g.addColorStop(0, `rgba(${C[q]},0)`); g.addColorStop(0.12, `rgba(${C[q]},${al.toFixed(3)})`); g.addColorStop(0.45, `rgba(${C[q].map((v, k) => Math.round(v * 0.6 + top[k] * 0.4))},${(al * 0.45).toFixed(3)})`); g.addColorStop(1, `rgba(${top},0)`);
+      x.fillStyle = g; x.fillRect(i - 1.6, base - h, 4.6, h + 16);
+    }
+  });
+  x.globalCompositeOperation = 'source-over';
+}
+function flareSol(x, W, H, t, e, dark, st){
+  const u = t - FLARE.wait; if (u <= 0) return;
+  const cx = Math.min(W * 0.9, Math.max(W * 0.1, skyX(st.az, W))), cy = -14, R = 40 + 460 * (1 - Math.pow(1 - clamp01(u / 1.7), 3)), low = clamp01((8 - st.h) / 10), g = 6, dy = g * 0.866;
+  const mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * low)).join(','), col = dark ? mix([246, 186, 78], [240, 132, 78]) : mix([222, 146, 24], [222, 104, 52]);
+  const hof = x.createRadialGradient(cx, cy, 0, cx, cy, 300); hof.addColorStop(0, `rgba(${mix([255, 196, 84], [255, 140, 90])},${(0.5 * e).toFixed(3)})`); hof.addColorStop(1, `rgba(${mix([255, 180, 70], [255, 120, 80])},0)`);
+  x.fillStyle = hof; x.fillRect(0, 0, W, H); x.fillStyle = `rgb(${col})`; x.globalAlpha = dark ? 0.62 : 0.7; x.beginPath();
+  for (let j = 0, y = 0; y < H; j++, y += dy) for (let xx = j & 1 ? g / 2 : 0; xx < W + g; xx += g) {
+    const d = Math.hypot(xx - cx, y - cy), ray = 0.6 + 0.4 * Math.cos(Math.atan2(y - cy, xx - cx) * 18 + 0.6), v = (Math.exp(-Math.pow((d - R) / 58, 2)) * ray + 0.8 * Math.max(0, 1 - d / 150)) * e * Math.max(0, 1 - d / 500) * (1 - smooth01((y - H * 0.6) / (H * 0.38)));
+    if (v < 0.02) continue;
+    const r = g * 0.5 * Math.sqrt(Math.min(1, v)); x.moveTo(xx + r, y); x.arc(xx, y, r, 0, 6.2832);
+  }
+  x.fill(); x.globalAlpha = 1;
+}
+function flareStern(x, W, t, e, dark, seed){
+  const r = bildRnd(seed * 7 + 11), col = dark ? '255,240,214' : '70,80,150', dir = seed % 2 ? 1 : -1;
+  for (let i = 0; i < 90; i++) {
+    const px = r() * W, py = r() * 210, b = r(), a = e * (0.25 + 0.75 * b * (0.5 + 0.5 * Math.sin(t * (2 + 4 * r()) + 7 * r()))) * (1 - py / 230);
+    if (a > 0.03) { x.fillStyle = `rgba(${col},${a.toFixed(3)})`; x.beginPath(); x.arc(px, py, 0.5 + 1.1 * b, 0, 7); x.fill(); }
+  }
+  // Die Sternschnuppe: Kopf, Schweif, kurzes Nachleuchten
+  const q = (t - FLARE.wait - 0.35) / 0.85; if (q <= 0 || q > 1.6) return;
+  const h = Math.min(1, q), X0 = dir > 0 ? W * (0.04 + 0.12 * r()) : W * (0.96 - 0.12 * r()), Y0 = 12 + 26 * r(), sx = dir * W * 0.78, sy = 92 + 40 * r(), n = Math.hypot(sx, sy), X = X0 + sx * h, Y = Y0 + sy * h, L = 160 * Math.min(1, q * 2.2), a = q > 1 ? 1 - (q - 1) / 0.6 : 1;
+  const g = x.createLinearGradient(X, Y, X - sx / n * L, Y - sy / n * L); g.addColorStop(0, `rgba(${dark ? '255,248,228' : '60,70,160'},${a})`); g.addColorStop(0.25, `rgba(${dark ? '255,214,140' : '90,100,190'},${0.55 * a})`); g.addColorStop(1, `rgba(${dark ? '255,190,90' : '120,130,210'},0)`);
+  x.strokeStyle = g; x.lineWidth = 2.2; x.lineCap = 'round'; x.beginPath(); x.moveTo(X, Y); x.lineTo(X - sx / n * L, Y - sy / n * L); x.stroke();
+  const gl = x.createRadialGradient(X, Y, 0, X, Y, 12); gl.addColorStop(0, `rgba(${dark ? '255,250,235' : '60,70,160'},${a})`); gl.addColorStop(1, `rgba(${col},0)`); x.fillStyle = gl; x.fillRect(X - 12, Y - 12, 24, 24);
+}
+// mask: Hinter der Schrift bleibt es deutlich schwächer, weich verlaufend (die Maske der Tageskarte, stark verkleinert)
+function flareDraw(x, kind, W, H, t, dark, st, seed, mask){
+  const e = flareGlow(t); x.clearRect(0, 0, W, H);
+  if (kind === 'aurora') flareAurora(x, W, t, e, dark, seed); else if (kind === 'sol') flareSol(x, W, H, t, e, dark, st); else flareStern(x, W, t, e, dark, seed);
+  if (mask) { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.72; x.drawImage(mask, 0, 0, W, H); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+}
+function skyFlare(lang){
+  if (calmMotion() || !window.requestAnimationFrame) return;
+  document.querySelectorAll('.sky-flare').forEach(e => e.remove());
+  const st = skyState(Date.now(), lang, today()), kind = flareKind(st), dark = document.documentElement.dataset.sky === 'dark', seed = dayIndex(today());
+  const cv = document.createElement('canvas'), W = document.documentElement.clientWidth, H = 420, z = kind === 'aurora' ? 1 : Math.min(2, window.devicePixelRatio || 1);
+  cv.className = 'sky-flare'; cv.dataset.kind = kind; cv.setAttribute('aria-hidden', 'true'); cv.width = W * z; cv.height = H * z; document.body.append(cv);
+  const x = cv.getContext('2d'); x.scale(z, z);
+  let t0 = 0, last = 0, mask = null;
+  const step = now => {
+    if (!t0) { t0 = now; const box = $('#app .donebox'); if (box) { SKY.mask = null; const m = skyTextMask(cv, cv.getBoundingClientRect(), box).cv; SKY.mask = null; mask = document.createElement('canvas'); mask.width = Math.ceil(W / 12); mask.height = Math.ceil(H / 12); const y = mask.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(m, 0, 0, mask.width, mask.height); } }
+    const t = (now - t0) / 1000;
+    // Wer weitergeht, nimmt es nicht mit
+    if (t > FLARE.end || S.view !== 'runDone') return cv.remove();
+    if (now - last >= 30) { last = now; flareDraw(x, kind, W, H, t, dark, st, seed, mask); }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }

@@ -18,6 +18,19 @@ test('Regeln und Bilder gehören zu Karten, die es gibt; jedes Bild hat eine Bes
   r.why.forEach(w => assert.ok(w.split('|')[0].length <= 34 && !/[.!]$/.test(w.split('|')[0]), w));
 });
 
+// Alles, was die Szenen auf der Leinwand tun, wird hier nur mitgezählt; so fallen Tippfehler in jeder Ebene auf, ohne Browser
+test('Bilder: jede Ebene zeichnet mit den Druckfarben beider Fassungen, ohne kaputte Zahlen, und lässt die Leinwand zurück, wie sie war', () => {
+  const r = run(`(() => { const log = { n:0, bad:[], leer:[] }; globalThis.Path2D = class { constructor(d){ if (/NaN|undefined|Infinity/.test(String(d))) log.bad.push(String(d).slice(0, 60)); } };
+    const ctx = () => { let tief = 0; const prop = {}; return new Proxy({}, { get:(t, k) => k === 'tief' ? tief : k in prop ? prop[k] : (...a) => { log.n++; if (k === 'save') tief++; if (k === 'restore') tief--; if (a.some(v => typeof v === 'number' && !Number.isFinite(v))) log.bad.push(String(k)); }, set:(t, k, v) => { prop[k] = v; if (v === undefined || /undefined|NaN/.test(String(v))) log.bad.push(String(k)); return true; } }); };
+    for (const id of Object.keys(BILDER)) for (const art of ['light', 'dark']) { const C = Object.assign({ art, serif:'serif' }, BILD_INK[art]), B = BILDER[id];
+      for (const [k, arg] of [['hinten', 0], ['hinten', 7.3], ['grund', undefined], ['grund', { lit:0.7, a:200 }], ['vorn', 0], ['vorn', 5.95]]) { if (!B[k]) continue; const x = ctx(), vor = log.n; B[k](bildStift(x), C, arg); if (x.tief) log.bad.push(id + ' ' + k + ' save ohne restore'); if (k === 'grund' && log.n - vor < 200) log.leer.push(id); } }
+    return { bad:log.bad, leer:log.leer, inks:[Object.keys(BILD_INK.light).sort().join(), Object.keys(BILD_INK.dark).sort().join()], grund:Object.keys(BILDER).every(id => BILDER[id].grund) }; })()`);
+  assert.deepEqual(r.bad, []); assert.deepEqual(r.leer, []); assert.equal(r.inks[0], r.inks[1]); assert.ok(r.grund);
+  // Papier ist die Karte: dieselben Farben wie --surface
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../src/style.css'), 'utf8'), surf = [...css.matchAll(/--surface:(#[0-9A-F]{6})/gi)].map(m => m[1].toUpperCase());
+  assert.equal(run('BILD_INK.light.papier').toUpperCase(), surf[0]); assert.equal(run('BILD_INK.dark.papier').toUpperCase(), surf[1]);
+});
+
 test('Passt zum Augenblick: Merienda am Nachmittag, Mond über Stockholm bei Vollmond, sonst nicht', () => {
   assert.deepEqual(moment('es', '2027, 3, 13, 17, 30'), { id:'merendar', why:'Zeit für die Merienda' });
   assert.equal(moment('es', '2027, 3, 13, 11, 0'), null);

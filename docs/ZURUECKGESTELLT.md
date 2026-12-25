@@ -4,6 +4,12 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Bilder zu Land & Leute, was es nicht wurde (25.12.; gebaut in 26.12.31: Halbton-Druck):**
+  - *Glatte Flächengrafik mit Verläufen* (D, 26.12.30): sieht aus wie aus dem Baukasten und passt nicht zum Punktraster des Himmels.
+  - *Fotos von Commons wie bei den Postkarten* (C+): Lizenz und Größe je Bild, und für mångata oder friolero gibt es selten das eine passende.
+  - *Alles nur aus Punkten, einfarbig wie der Mond* (B−): bei der Größe der Karte nicht mehr zu erkennen (Brot, Tassen).
+  - *Beim Aufleuchten Funken oder Konfetti* (D): deine Linie, kein Konfettiregen.
+
 - **Flair, vorgeschlagen am 25.12. und nicht gewählt (gebaut in 26.12.30: Land & Leute zum Moment, Himmelsblatt, Trauben):**
   - *Auf Postkarten antworten* (B): zwei, drei Sätze zurückschreiben. Dein Urteil: möchtest du nicht.
   - *Stempelbuch mit Orten* (C+): sammelt, was der Kalender und das Album schon zeigen.

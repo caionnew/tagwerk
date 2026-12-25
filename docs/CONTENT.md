@@ -158,7 +158,11 @@ Ruhig und sachlich, keine Ausrufezeichen, keine Füllwörter, Fakten nur, wenn s
 - **„Ohne deutsches Wort“ (Kategorie `wort`, seit 26.12.7):** ein Wort, für das Deutsch mehrere braucht. Gibt es doch eines, gehört es nicht hierher (klämdag = Brückentag, vergüenza ajena = Fremdscham). Der Text sagt die Bedeutung und eine Sache, die man sonst nicht wüsste (woraus es gebaut ist, was das Gegenstück ist). Der Beispielsatz muss sich aus dem Deutschen zurückübersetzen lassen, denn er geht mit „Ins Tagwerk“ in die Übung.
 - **Karte nur, wenn sie etwas zeigt:** regionale Verteilung, die man sich über das Bild merkt. Länder, für die die Quellen nicht übereinstimmen, bleiben grau statt geraten.
 - **Zum Moment (seit 26.12.30, `KULTUR_WANN` in `part_moment.js`):** Eine Karte kann eine Bedingung haben (Uhrzeit, Wochentag, Datum, Sonne, Mond) und nennt dann den Grund über sich. Der Grund ist eine Tatsache in höchstens 34 Zeichen, kein Satz und nichts über das Wetter. Neue Karten brauchen keine Bedingung; nur wenn es einen Augenblick gibt, zu dem das Wort wirklich gehört.
-- **Bild nur, wenn das Wort ein Bild ist** (mångata ja, senast nein). Gezeichnet wie die vorhandenen: Flächen und Verläufe, 320 × 160, ohne Text außer Wörtern der Zielsprache, bewegt nur `transform` und `opacity`.
+- **Bild nur, wenn das Wort ein Bild ist** (mångata ja, senast nein). Stil seit 26.12.31, dein Urteil über die erste Fassung (glatte bunte Flächen): sah nach Massenware aus. Jetzt wie ein Siebdruck in der Bildsprache der App:
+  - Farben nur aus `BILD_INK`, drei bis fünf je Bild. Töne nie als Verlauf oder Durchsichtigkeit, sondern als Punktraster (`dots`), Formen darauf mit klarer Kante.
+  - Kein Kasten: Der Grund ist die Karte, das Bild endet unten in Punkten (`weg`, `aus`). Dunkle Silhouetten brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe), sonst verschwinden sie.
+  - Ein Gedanke je Bild, der das Wort erklärt (die Schnecke wird weniger, 18 Grad und trotzdem Schal), und ein Detail aus dem Land (rotes Haus, Glockengiebel, Rollläden, Timotej-Halm). Gestalten als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
+  - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

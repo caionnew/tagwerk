@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.31
+**Die Bilder zu Land & Leute sind neu gezeichnet, und der Himmel antwortet auf dein Tagwerk.**
+- **Bilder wie aus einem Druck:** wenige Farben, klare Formen, alle Töne im selben Punktraster wie Sonne und Mond auf der Tageskarte. Sie stehen nicht mehr als bunter Kasten in der Karte, sondern lösen sich nach unten in Punkte auf. Hell und Dunkel haben eigene Farben.
+- **Alle zwölf sind neu,** auch im Motiv: bei ‹tretår› wird die Zimtschnecke von Tasse zu Tasse weniger, bei ‹friolero› zeigt das Thermometer 18 Grad.
+- **Leicht bewegt auf „Heute“:** Lichtstraße auf dem Wasser, Dampf, Strahlenkranz, der Lichtfleck wandert. In der Sammlung stehen sie still.
+- **Aufleuchten nach dem Tagwerk:** Kurz nach dem Stempel leuchtet der Himmel hinter dem Ergebnis auf, gut vier Sekunden lang: Polarlicht, wenn über Stockholm gerade welches stehen kann, sonst nachts Sterne mit einer Sternschnuppe, am Tag und in der Dämmerung Wellen von dort, wo die Sonne steht. Die Schrift bleibt frei.
+
 ## 26.12.30
 **„Heute“ passt öfter zum Augenblick.** Die drei Ideen, die du ausgesucht hast.
 - **Land & Leute zum Moment:** Steht der Mond über Stockholm, kommt ‹mångata›, am Nachmittag ‹merendar›, im Juli ‹smultronställe›. Warum gerade diese Karte, steht darüber. 17 schwedische und 15 spanische Karten haben so eine Regel; dieselbe kommt auf diesem Weg erst nach sechs Wochen wieder, sonst läuft die Reihe weiter wie bisher.

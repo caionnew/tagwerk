@@ -138,3 +138,12 @@ test('Statusleiste: Farbe vom oberen Rand des Himmels zwischen Grund und oberen 
   assert.equal(mix('', 'rgba(1,2,3,0.5)', '#111715'), '', 'ohne Himmel leer');
   assert.equal(mix('rgba(1,2,3,0.5)', 'rgba(1,2,3,0.5)', 'rgb(0,0,0)'), '', 'Grund nicht als #rrggbb');
 });
+
+test('Aufleuchten nach dem Tagwerk (seit 26.12.31): Polarlicht nur, wenn welches stehen kann, sonst Sterne, am Tag und in der Dämmerung die Sonne', () => {
+  const kind = (lang, when) => app.run(`flareKind(skyState(Date.parse('${when}'), '${lang}', '${when.slice(0, 10)}'))`);
+  assert.equal(kind('sv', '2026-12-26T19:30:00+01:00'), 'aurora'); assert.equal(kind('sv', '2026-12-26T12:00:00+01:00'), 'sol'); assert.equal(kind('sv', '2027-05-10T01:00:00+02:00'), 'stern');
+  assert.equal(kind('es', '2026-12-26T22:30:00+01:00'), 'stern'); assert.equal(kind('es', '2026-12-26T13:30:00+01:00'), 'sol'); assert.equal(kind('es', '2026-12-26T18:10:00+01:00'), 'sol');
+  // Vor dem Stempel nichts, dann rasch hell, am Ende wieder aus
+  const g = t => app.run(`flareGlow(${t})`);
+  assert.equal(g(0), 0); assert.equal(g(0.7), 0); assert.ok(g(1.4) > 0.95); assert.ok(g(3.2) < 0.6); assert.ok(g(4.6) < 0.001);
+});

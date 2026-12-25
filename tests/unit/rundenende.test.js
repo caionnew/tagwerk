@@ -75,3 +75,19 @@ test('Bonus prüfen: ganzer Satz, nicht der Übungssatz, Ausdruck auch in andere
   assert.equal(chk('Jag glömmer alltid min telefon.', 'glömt').ok, true, 'Inhaltswort: andere Form zählt');
   assert.match(chk('Vi åker till stan imorgon.', 'glömt').msg, /„glömt“ kommt noch nicht vor/);
 });
+
+// Seit 26.12.33: Das Rundenende des Tagwerks lässt sich am selben Tag noch einmal öffnen (Leiste auf „Heute“)
+test('Rundenende aufheben: nach dem Neustart dasselbe Ergebnis, nur heute, je Sprache; ohne die Aufgaben selbst', () => {
+  const r = JSON.parse(app.run(`(() => { DB = freshDB(); S.lang = 'sv'; const ex = BANK.sv.filter(i => !i.own && !i.tat).slice(0, 12);
+    const run = { kind:'daily', lang:'sv', queue:ex.map(i => ({ type:'free', id:i.id })), idx:12, ok:10, bad:2, secs:300, best:7, wayBefore:[], est0:{ [ex[0].trap]:0.3 },
+      res:ex.map((i, k) => ({ good:k > 1, id:i.id, trap:i.trap, ty:'free', q:i.de, target:i.target, ans:k > 1 ? undefined : i.target.slice(4), ivl:k > 1 ? 30 : 1, pivl:9 })) };
+    ex.forEach((i, k) => { DB.st[i.id] = { s:20, d:5, ivl:k > 1 ? 30 : 1, last:today(), due:addDays(today(), 9), reps:3, ok:3, bad:1, alts:[] }; });
+    DB.done[today()] = true; DB.log[today()] = { sv:{ n:12, ok:10, secs:300 } }; S.run = run; run.finished = true; run.stamped = true;
+    run.miles = wayEvents().done; run.crossed = { mature:crossedIn(run, MATURE), anchored:[] }; keepEnd(run); const a = viewRunDone();
+    DB = JSON.parse(JSON.stringify(DB)); S.end = null; S.run = null; const back = tagEnd('sv'); S.run = back; const b = viewRunDone(), size = JSON.stringify(DB.tagEnd).length;
+    DB.tagRes = { d:today(), sv:[10, 0, 2] }; const bar = tagResHtml('sv'), es = tagEnd('es'); DB.tagEnd.d = addDays(today(), -1); const old = tagEnd('sv'), plain = tagResHtml('sv'); S.run = null;
+    return JSON.stringify({ gleich:a === b, len:a.length, size, queue:'queue' in DB.tagEnd.sv, bar, es, old, plain }); })()`));
+  assert.ok(r.gleich, 'gleicher Inhalt'); assert.ok(r.len > 1000); assert.equal(r.queue, false); assert.ok(r.size < 12000, `${r.size} Zeichen`);
+  assert.match(r.bar, /^<button type="button" class="tagres" data-a="tagend"/); assert.equal(r.es, null);
+  assert.equal(r.old, null, 'gestern zählt nicht'); assert.doesNotMatch(r.plain, /<button/);
+});

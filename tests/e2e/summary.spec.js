@@ -34,6 +34,23 @@ test('Tagwerk: Stempel, Leiste, Lesetipps, Fertig und Weiter üben', async ({ pa
   await expect(page.locator('.today .num')).toHaveText('Tagwerk erledigt');
   await expect(page.locator('.today-kpis')).toContainText('Aufgaben');
 });
+// Seit 26.12.33: Die Leiste der Tageskarte führt zurück zum Rundenende, auch nach einem Neustart der App
+test('Ergebnis noch einmal ansehen: Leiste antippen, derselbe Inhalt, auch nach dem Neuladen; ohne Stempelzeichnen und Aufleuchten', async ({ page }) => {
+  const db = richDB('sv'), it = topicItems('sv', 'bisats').slice(0, 3); db.settings.autoplay = false;
+  db.run = { date:dayStr(0), lang:'sv', queue:it.map(x => ({ type:'free', id:x.id })), idx:0, ok:0, bad:0, res:[], secs:200, combo:0, best:0 };
+  await seed(page, db); await page.goto(APP); await page.click('.today [data-a=daily]'); await answerOnly(page, it.slice(0, 2));
+  const text = () => page.locator('.donebox').innerText();
+  await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt'); const first = await text(); expect(first).toContain('von 3 auf Anhieb richtig');
+  await page.click('.actionbar [data-a=tab][data-v=home]');
+  const bar = page.locator('.today .tagres'); await expect(bar).toHaveAttribute('aria-label', /^Tagwerk: 2 richtig, .*Ergebnis ansehen$/);
+  expect((await bar.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
+  await bar.click(); await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt'); expect(await text()).toBe(first);
+  await page.reload(); await bar.click(); expect(await text()).toBe(first);
+  await expect(page.locator('.sky-flare, .stamp.draw, .rstrip.anim')).toHaveCount(0);
+  await page.click('.actionbar [data-a=tab][data-v=home]'); await expect(page.locator('.today .num')).toHaveText('Tagwerk erledigt');
+  // Die andere Sprache hat ihr eigenes Ergebnis: keins
+  await page.click('.langseg [data-l=es]'); await expect(page.locator('.tagres')).toHaveCount(0);
+});
 test('Heute nach dem Tagwerk: Zeit, neue Sätze, Wiederholungen und Gefestigtes des Tages', async ({ page }) => {
   const db = richDB('sv'), t = new Date(), ds = dayStr(0, t);
   db.done[ds] = true; db.doneLang = { [ds]:{ sv:true } };

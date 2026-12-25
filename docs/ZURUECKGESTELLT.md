@@ -4,6 +4,10 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Ergebnis noch einmal ansehen, andere Wege (25.12.; gebaut in 26.12.33: Tipp auf die Leiste der Tageskarte):**
+  - *Eigene Zeile „Ergebnis ansehen“ unter der Karte* (C+): noch eine Zeile neben den Angeboten; die Leiste zeigt das Ergebnis schon.
+  - *Rundenenden mehrerer Tage aufheben* (C): rund 4,5 MB im Jahr, der Speicher fasst etwa 5; was älter ist, steht in Fortschritt.
+
 - **Zeichen neben dem Gruß, zwei Vorschläge vom 25.12. (dein Urteil: ist okay so):**
   - *An Festtagen Sonne oder Mond als Tippstelle, das Festzeichen nur daneben* (B−): Heute führt der Stern zum Himmelsblatt, das errät man nicht.
   - *Um Neumond eine dunkle Scheibe mit deutlichem Rand und Stern* (C+): Heute steht dort ein blasser Ring; Tippen und Blatt gehen wie sonst.

@@ -10,7 +10,7 @@ interface Zustand {
   // Überall
   lang: string; view: string; notice?: any; armed?: any; pop?: any; undoDB?: any;
   // Üben: laufende Runde, das angefangene Tagwerk, Rundenende
-  run?: any; dailyRun?: any; focus?: any; hold?: any; listening?: any; justDone?: any; mileAll?: any; topicOpen?: any; topicEnter?: any;
+  run?: any; dailyRun?: any; end?: any; focus?: any; hold?: any; listening?: any; justDone?: any; mileAll?: any; topicOpen?: any; topicEnter?: any;
   // Heute, Postkarten, Reihen, Lesen, Nachsprechen, Schreiben, Radio
   greetAnim?: any; postSide?: any; postTab?: any; series?: any; text?: any; wikiErr?: any; shadow?: any; write?: any; radio?: any;
   // Fortschritt: Reiter, aufgeklappte Teile, gewählte Tage und Wochen, Stelle beim Scrollen
@@ -28,7 +28,7 @@ interface Daten {
   // Lernstand, eigene und gesammelte Sätze
   st: any; own: any; tat: any; tatFetch: any;
   // Laufendes Tagwerk und Ergebnis von heute
-  run?: any; tagRes?: any; dayLang?: any; doneLang?: any; done: any; draft?: any; focus?: any;
+  run?: any; tagRes?: any; tagEnd?: any; dayLang?: any; doneLang?: any; done: any; draft?: any; focus?: any;
   // Protokoll, Tagesstände, Summen
   log: any; logArch?: any; snap?: any; tlog?: any; tweek?: any; tblk?: any; first?: any; ff?: any; pace?: any; texts?: any;
   // Leitern, Etappen, Themen

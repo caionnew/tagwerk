@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.33
+**Das Ergebnis des Tagwerks lässt sich noch einmal ansehen.** Dein Wunsch vom 25.12.
+- **Tipp auf die Leiste** der Tageskarte nach dem Tagwerk (die grünen und roten Felder, jetzt mit Pfeil): Das Rundenende ist wieder da, mit Themen, Fehlern und Bonus-Satz. Es bleibt bis zum Ende des Tages, auch nach einem Neustart der App, für jede Sprache eins.
+- Übst du danach weiter, zeigen die Themen den Stand von jetzt gegen den vor dem Tagwerk.
+
 ## 26.12.32
 **Die Wünsche nach den zwölf Trauben passen auch auf schmale Handys.** Der Test für 320 px war bei GitHub rot (Läufe zu 26.12.30 und 26.12.31): In breiteren Schriften ragte die Liste über den Rand.
 - **Jahresblatt statt Tabelle:** drei Monate je Zeile, der Wunsch steht unter dem Monat. Das passt in jeder Schrift.

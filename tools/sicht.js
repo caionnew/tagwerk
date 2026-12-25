@@ -45,6 +45,8 @@ const fixDB = () => { const db = rich(), it = topicItems('sv', 'bisats').find(x 
   db.rjv = '0'; db.st[it.id] = { ok:2, bad:1, alts:[], s:0.4, d:7.4, ivl:1, last:ds, due:TODAY, reps:2, lapses:1, h0:{ s:11, d:2.1, last:ds, reps:2, ok:2, bad:0 }, h:[{ d:ds, g:1, t:'f', i:it.target, l:1 }] }; return db; };
 const skyDoneDB = lang => { const db = richDB(lang), d = new Date(), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; db.settings.lang = lang; db.done[ds] = true; db.doneLang = { [ds]:{ [lang]:true } }; db.log[ds] = { [lang]:{ n:12, ok:11, secs:500 } }; return db; };
 const doneDB = () => { const db = rich(); db.done[TODAY] = true; db.doneLang = { [TODAY]:{ sv:true } }; db.log[TODAY] = { sv:{ n:31, ok:26, secs:742, fresh:5, rev:22, revOk:20, mat:2 } }; return db; };
+const endDB = () => { const db = doneDB(), res = [['bisats', 9, 0], ['prep', 6, 2], ['inversion', 5, 1]].flatMap(([t, n, bad]) => topicItems('sv', t).filter(x => x.target).slice(0, n).map((x, i) => Object.assign({ good:i >= bad, id:x.id, trap:t, ty:i % 3 ? 'cloze' : 'free', q:x.de, target:x.target, ivl:i >= bad ? 9 + i : 1, pivl:4 }, i < bad ? { ans:x.target.split(' ').slice(0, -1).join(' ') } : {})));
+  db.tagRes = { d:TODAY, sv:[17, 0, 3] }; db.tagEnd = { d:TODAY, sv:{ lang:'sv', ok:17, bad:3, res, secs:742, best:8, miles:[], crossed:{ mature:[], anchored:[] } } }; return db; };
 // Vorgetäuschtes Mikrofon (Testsignal mit einer Pause) und eine Test-Stimme, damit Nachsprechen überall gleich aussieht
 const LAUNCH = { ...(process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {}), args:fakeMicArgs(speechWav(path.join(os.tmpdir(), 'tagwerk-sicht-mikro.wav'), [['s', 0.5], ['v', 0.8], ['s', 0.6], ['v', 0.7], ['s', 5]])) };
 const click = sel => p => p.click(sel);
@@ -171,6 +173,9 @@ const ret81DB = () => { const db = rich(); for (let k = 1; k <= 23; k++) { const
 const SCENES = [
   ['heute', rich, []],
   ['heute-erledigt', doneDB, []],
+  // Leiste nach dem Tagwerk als Taste zum Rundenende (seit 26.12.33)
+  ['heute-ergebnis', endDB, []],
+  ['ergebnis-wieder', endDB, [click('.tagres')]],
   ['heute-nachtraeglich', fixDB, [p => p.waitForTimeout(1200)]],
   ['heute-ruht', restDB, []],
   // Nichts fällig (seit 26.12.28): neue Sätze und Übungen; ist alles eingeführt, nur Übungen

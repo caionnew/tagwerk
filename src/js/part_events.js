@@ -478,6 +478,8 @@ const ACTIONS = {
     else render();
   },
   'postopen'(b, e, r, a){ S.pop = { type:'post', lang:S.lang, id:b.dataset.id }; renderPopup(); },
+  // Rundenende des heutigen Tagwerks noch einmal; ein offenes Tagwerk der anderen Sprache bleibt offen (openDaily)
+  'tagend'(b, e, r, a){ const x = tagEnd(S.lang); if (!x) return; if (r && !r.finished && r.kind === 'daily') S.dailyRun = r; S.run = x; S.mileAll = false; S.topicOpen = null; goView('runDone'); },
   'himmel'(b, e, r, a){ S.pop = { type:'himmel', lang:S.lang }; renderPopup(); },
   'uvas'(b, e, r, a){ S.pop = { type:'uvas', lang:'es', eat:uvasDone() ? UVA_POS.map((x, i) => i) : [] }; renderPopup(); },
   'uva'(b, e, r, a){ uvaEat(Number(b.dataset.i)); },
@@ -592,6 +594,8 @@ const ACTIONS = {
       // Beim Lesen nachgeschlagene Wörter dieser Sprache (für Lesetext-Lücken)
       if (DB.used && DB.used.looked) Object.keys(DB.used.looked).forEach(k => { if (k.startsWith(lang + ':')) delete DB.used.looked[k]; });
       if (DB.run && DB.run.lang === lang) DB.run = null;
+      if (DB.tagEnd) delete DB.tagEnd[lang];
+      S.end = null;
       if (S.dailyRun && S.dailyRun.lang === lang) S.dailyRun = null;
       S.armed = null; save(); buildBank(); note(`${LANG[lang].deName} ist zurückgesetzt.`, 'ok');
     } else S.armed = key;

@@ -447,6 +447,11 @@ button.row.toggle::after{ display:none; }
 .today-kpis + .tbar{ margin-top:-6px; }
 .today .num + .tbar{ margin-top:12px; }
 .tbar-k{ margin:-10px 0 14px; text-align:right; font-size:var(--fs-3); color:var(--muted); }
+/* Nach dem Tagwerk ist die Leiste eine Taste zum Rundenende: gleiche Lage wie ohne, der Rand um sie nur zum Antippen (gut 44 px hoch) */
+.tagres{ display:block; width:calc(100% + 20px); margin:-18px -10px 4px; padding:12px 10px 10px; border:0; border-radius:var(--r-s); background:none; text-align:right; }
+.tagres .tbar{ margin:0 0 6px; }
+.tagres .tbar-k{ display:block; margin:0; }
+.tagres .tbar-k::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 2px 1px 8px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .tk-ok{ color:var(--ok); } .tk-near{ color:var(--warn); } .tk-bad{ color:var(--bad); }
 .choices{ border:1px solid var(--line); border-radius:var(--r-m); overflow:hidden; margin-top:4px; }
 /* Auf „Heute“ (seit 24.126.0) ohne eigenen Rahmen: Die Zeilen fluchten mit dem Text der Karte */
@@ -1874,8 +1879,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
 button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
-.mrow, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
-button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
+.tagres, .mrow, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
+button.tagres:active, button.row:not([disabled]):active, label.row:active, button.mrow:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
 .link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
 /* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */

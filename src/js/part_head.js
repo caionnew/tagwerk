@@ -752,7 +752,7 @@ function applyBackup(d){ adoptDB(d); buildBank(); applyNachtrag(); rejudgeStored
 // (sonst ginge „Fortsetzen“ ins alte Tagwerk, und das nächste Speichern schriebe es über das eingespielte).
 // Nach Einspielen oder Rückgängig: offene Runden aus dem neuen Stand und die Sprache des Tages wie beim Start
 // (sonst zeigte „Heute“ bis zum Neustart die vorher gewählte Sprache, ein offenes Tagwerk der anderen fehlte dort)
-function runsFromDB(){ S.run = null; S.dailyRun = null; restoreRun(); S.lang = dayLang(); }
+function runsFromDB(){ S.run = null; S.dailyRun = null; S.end = null; restoreRun(); S.lang = dayLang(); }
 function backupSummary(){
   const n = Object.keys(DB.st || {}).length, days = Object.keys(DB.log || {}).length;
   return `${n === 1 ? '1 Satz' : `${n} Sätze`}, ${days === 1 ? '1 Übungstag' : `${days} Übungstage`}`;

@@ -338,6 +338,21 @@ function zurufFor(lang, ok, total, perfect){
   const list = ZURUF[lang][k];
   return list[(dayIndex(today()) + total) % list.length];
 }
+// Rundenende des Tagwerks aufheben, um es am selben Tag noch einmal anzusehen (seit 26.12.33, Tipp auf die Leiste der Tageskarte):
+// nur, was viewRunDone braucht, ohne die Aufgaben selbst, rund 6 KB je Sprache; der nächste Tag überschreibt es. Schätzungen,
+// Serie und „Morgen kommen …“ rechnet die Ansicht wie immer neu: Wer danach weiterübt, sieht den Stand von jetzt gegen den vor dem Tagwerk.
+const END_KEYS = ['lang', 'ok', 'bad', 'res', 'secs', 'best', 'est0', 'clear0', 'miles', 'crossed', 'month', 'post'];
+function keepEnd(r){
+  const o = {}; END_KEYS.forEach(k => { if (r[k] != null) o[k] = r[k]; });
+  DB.tagEnd = Object.assign(DB.tagEnd && DB.tagEnd.d === today() ? DB.tagEnd : { d:today() }, { [r.lang]:o });
+  S.end = Object.assign(S.end && S.end.d === today() ? S.end : { d:today() }, { [r.lang]:r });
+}
+// In derselben Sitzung die Runde selbst (der Bonus-Satz bleibt stehen), nach einem Neustart aus dem Gespeicherten. Ohne Stempel, der
+// sich zeichnet, und ohne Aufleuchten (stamped)
+function tagEnd(lang){
+  const live = S.end && S.end.d === today() && S.end[lang], o = DB.tagEnd && DB.tagEnd.d === today() && DB.tagEnd[lang];
+  return live || (o && Array.isArray(o.res) ? Object.assign({ kind:'daily', queue:[], idx:0 }, JSON.parse(JSON.stringify(o)), { finished:true, stamped:true }) : null);
+}
 function viewRunDone(){
   const r = S.run, lang = r.lang;
   const daily = r.kind === 'daily';

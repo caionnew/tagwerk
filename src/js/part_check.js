@@ -1243,7 +1243,7 @@ function finishRun(){
   r.miles = r.wayBefore ? (() => { const before = new Set(r.wayBefore); return wayEvents().done.filter(e => !before.has(wayKey(e))); })() : [];
   r.crossed = { mature:crossedIn(r, MATURE), anchored:crossedIn(r, ANCHORED) };
   persistWay(); S.mileAll = false; S.topicOpen = null;
-  if (r.kind === 'daily') r.month = monthCard();
+  if (r.kind === 'daily') { r.month = monthCard(); keepEnd(r); }
   dictAfter(r);
   if (r.miles.length) buzz('mile');
   // Ruhen nach dem Stand der Leiter (seit 24.135.0; der Vorschlag zum Niveau ist mit 24.173.0 entfallen)

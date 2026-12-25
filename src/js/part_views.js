@@ -139,9 +139,9 @@ function backupHint(){
 // Leiste der Tageskarte (seit 24.171.0): zeigt Anteile, nie die Reihenfolge (die Runde mischt die Aufgaben selbst). Vorher die
 // Arten (Wiederholungen, neue Sätze, Grammatik) in den Farben ihrer Zahlen darüber, während des Tagwerks vorn das Erledigte nach
 // Ergebnis und dahinter der Rest nach Art, danach richtig, fast richtig und falsch in den Farben der Fortschrittsleiste der Runde.
-function tagBar(parts, aria){
+function tagBar(parts, aria, tag = 'div'){
   const n = parts.reduce((a, x) => a + x[0], 0); if (!n) return '';
-  return `<div class="tbar${n > 44 ? ' d2' : n > 30 ? ' d1' : ''}" role="img" aria-label="${esc(aria)}">${parts.map(([k, cls]) => `<i class="seg ${cls}"></i>`.repeat(k)).join('')}</div>`;
+  return `<${tag} class="tbar${n > 44 ? ' d2' : n > 30 ? ' d1' : ''}" ${aria ? `role="img" aria-label="${esc(aria)}"` : 'aria-hidden="true"'}>${parts.map(([k, cls]) => `<i class="seg ${cls}"></i>`.repeat(k)).join('')}</${tag}>`;
 }
 // Ergebnis des heutigen Tagwerks einer Sprache ([richtig, fast richtig, falsch] der ersten Versuche, DB.tagRes seit 24.171.0;
 // gilt nur für den Tag, an dem es gemacht wurde). Ohne Eintrag (Tagwerk vor dem Update) steht nur „Heute“ mit den Zahlen.
@@ -151,7 +151,10 @@ function tagResHtml(lang){
   const [ok, near, bad] = x, words = [ok && `${ok} richtig`, near && `${near} fast richtig`, bad && `${bad} falsch`].filter(Boolean);
   // Beschriftet wird, was nicht richtig war (am Ende der Leiste); Farbe allein reicht nicht (Rot und Grün, gleich hell im Dunkeln)
   const key = near || bad ? [near && `<span class="tk-near">${near} fast richtig</span>`, bad && `<span class="tk-bad">${bad} falsch</span>`].filter(Boolean).join(' · ') : '<span class="tk-ok">alles richtig</span>';
-  return `${tagBar([[ok, 's-ok'], [near, 's-near'], [bad, 's-bad']], `Tagwerk: ${words.join(', ')}`)}<p class="tbar-k" aria-hidden="true">${key}</p>`;
+  const segs = [[ok, 's-ok'], [near, 's-near'], [bad, 's-bad']], say = `Tagwerk: ${words.join(', ')}`;
+  // Seit 26.12.33 führt die Leiste zurück zum Rundenende. Tagwerke von vor dem Update haben keins, dort bleibt sie ein Bild.
+  return tagEnd(lang) ? `<button type="button" class="tagres" data-a="tagend" aria-label="${esc(say)}. Ergebnis ansehen">${tagBar(segs, '', 'span')}<span class="tbar-k" aria-hidden="true">${key}</span></button>`
+    : `${tagBar(segs, say)}<p class="tbar-k" aria-hidden="true">${key}</p>`;
 }
 function viewHome(){
   const lang = S.lang;

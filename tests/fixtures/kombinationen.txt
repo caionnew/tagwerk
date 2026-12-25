@@ -2669,6 +2669,8 @@ Varje medarbetare får ett eget skrivbord.
 Varje medarbetare får eget skrivbord.
 Alla anställda får ett eget skrivbord.
 Alla anställda får eget skrivbord.
+Alla medarbetare får ett eget skrivbord.
+Alla medarbetare får eget skrivbord.
 # sv sin | Barnen städade sitt rum själva.
 Barnen har städat sitt rum på egen hand.
 Barnen städade sina rum på egen hand.
@@ -3967,8 +3969,10 @@ Plötsligt upptäckte vi en älg vid kanten av skogen.
 # sv kollok | Min svärfar gick i pension förra året och seglar nu i skärgården.
 Min svärfar gick i pension i fjol och seglar i skärgården nu.
 Min svärfar gick i pension i fjol och seglar numera i skärgården.
+Min svärfar gick i pension i fjol och nu seglar han i skärgården.
 Min svärfar blev pensionär förra året och seglar i skärgården nu.
 Min svärfar blev pensionär förra året och seglar numera i skärgården.
+Min svärfar blev pensionär förra året och nu seglar han i skärgården.
 # sv kollok | Efter fem år tillsammans gjorde de slut i somras.
 Efter fem år ihop gjorde de slut förra sommaren.
 # sv kollok | Alla är här, så nu sätter vi igång med årsmötet.

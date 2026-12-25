@@ -39,7 +39,7 @@ test('Spanisch: primer und tercer nur vor männlichem Nomen, weibliche Formen, a
 test('Gezogene Aufgaben: gültige Tage, Sätze wechseln, je Stufe die passenden Sorten, die Zahl passt in den Satz', () => {
   for (const lang of ['sv', 'es']) for (const [niv, sorts] of [['grund', ['dat', 'ord']], ['mittel', ['dat', 'ord', 'sek', 'kung']], ['fort', ['dat', 'voll', 'ord', 'sek', 'kung']]]) {
     seed(5); level(niv, lang);
-    const L = draw(lang, 900), F = run(`DATE_FRAMES.${lang}`), len = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const L = draw(lang, 400), F = run(`DATE_FRAMES.${lang}`), len = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
     assert.deepEqual([...new Set(L.map(d => d.ds))].sort(), [...sorts].sort(), `${lang} ${niv}`);
     for (const d of L) {
       const [tpl, sort, lo, hi] = F[d.fr];
@@ -144,14 +144,14 @@ test('Themenblatt: Beispiele mit deutscher Schreibweise, Könige mit römischer 
 
 test('Mischung der täglichen Übung: alle drei Teile, der Anteil des Datums steigt mit der Stufe; ohne Stimme nie hören', () => {
   const part = {};
-  for (const niv of ['grund', 'mittel', 'fort']) { seed(9); level(niv); const L = run(`Array.from({ length:2000 }, () => genTime('sv').trap)`); part[niv] = L.filter(t => t === 'datum').length / L.length; assert.deepEqual([...new Set(L)].sort(), ['datum', 'zahl', 'zeit']); }
+  for (const niv of ['grund', 'mittel', 'fort']) { seed(9); level(niv); const L = run(`Array.from({ length:700 }, () => genTime('sv').trap)`); part[niv] = L.filter(t => t === 'datum').length / L.length; assert.deepEqual([...new Set(L)].sort(), ['datum', 'zahl', 'zeit']); }
   assert.ok(part.grund < part.mittel && part.mittel < part.fort && part.grund > 0.15 && part.fort < 0.42, JSON.stringify(part));
   seed(10); assert.ok(run(`Array.from({ length:60 }, () => genTime('sv', 'datum').trap)`).every(t => t === 'datum'));
   assert.ok(draw('sv', 300, false).every(d => d.mode !== 'hear'));
 });
 
 test('Neues kommt dran: Der Teil ohne Antworten hat Vorrang, die Übungsform macht dem Diktat nur an der Hälfte der Tage Platz', () => {
-  const share = log => { seed(12); level('fort'); app.run(`DB.tlog = { [addDays(today(), -2)]:{ sv:${JSON.stringify(log)} } }`); const L = run(`Array.from({ length:1500 }, () => genTime('sv').trap)`); return L.filter(t => t === 'datum').length / L.length; };
+  const share = log => { seed(12); level('fort'); app.run(`DB.tlog = { [addDays(today(), -2)]:{ sv:${JSON.stringify(log)} } }`); const L = run(`Array.from({ length:500 }, () => genTime('sv').trap)`); return L.filter(t => t === 'datum').length / L.length; };
   const known = { 'p:zeit':[40, 2], 'p:zahl':[40, 3] }, none = share(known), good = share(Object.assign({ 'p:datum':[40, 2] }, known)), bad = share(Object.assign({ 'p:datum':[40, 20] }, known));
   assert.ok(none > 0.55 && good < 0.45 && bad > 0.75, `${none} ${good} ${bad}`);
   // Uhrzeiten sitzen am besten: ohne Datum-Antworten an der Hälfte der Tage, auch wer täglich die Sprache wechselt; danach wieder vier von fünf Tagen draußen

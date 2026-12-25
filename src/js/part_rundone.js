@@ -181,7 +181,7 @@ function topicsHtml(r){
     const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span><span class="tline"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}${est ? `<span class="mright">${est}</span>` : ''}</span></span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
-    return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${roundTasksHtml(t.list, lang)}${estInnerHtml(r, t)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;
+    return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${estInnerHtml(r, t)}${roundTasksHtml(t.list, lang)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;
   }).join('');
   S.topicEnter = false;
   const off = tps.some(t => t.off) ? '<p class="legend inrows dkey"><i class="dk d-bad"></i>Fehler im Thema<i class="dk d-off"></i>anderer Fehler im Satz</p>' : '';

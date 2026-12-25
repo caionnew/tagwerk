@@ -3,10 +3,10 @@
 const { test, expect, APP, seed, richDB } = require('./helpers');
 // Eine Runde des Generators über einen eingefügten Knopf (der Zeitstrahl steht nicht in der Übungsliste)
 const start = (page, lang) => page.evaluate(g => { const b = document.createElement('button'); b.dataset.a = 'form'; b.dataset.g = g; document.body.appendChild(b); b.click(); }, `strahl_${lang}`);
-for (const lang of ['sv', 'es']) test(`Zeitstrahl ${lang}: Bild über dem Satz, nach dem Prüfen die Lösung im Bild`, async ({ page }) => {
-  await seed(page, richDB(lang));
+test('Zeitstrahl: Bild über dem Satz, nach dem Prüfen die Lösung im Bild', async ({ page }) => {
+  await seed(page, richDB('sv'));
   await page.goto(APP);
-  await start(page, lang);
+  await start(page, 'sv');
   const tl = page.locator('.ex-a > .tl');
   await expect(tl).toBeVisible();
   // Das Bild steht über dem Satz mit der Lücke und hat eine Beschreibung

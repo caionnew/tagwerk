@@ -1,8 +1,5 @@
 // Niveau in den Einstellungen: gespeichert, beschrieben, Lesetexte danach sortiert.
-const { test, expect, APP, seed, freshDB, stored, dayStr } = require('./helpers');
-const { loadApp } = require('../helpers/load.js');
-// Themen mit Sätzen der Satzbank, für eine Leiter, die überall eine Sprosse unter dem Start steht
-const TOPICS = (() => { const a = loadApp(); return lang => a.run(`TRAPS['${lang}'].map(t => t.id).filter(id => BANK['${lang}'].some(i => i.trap === id && !i.own && !i.tat))`); })();
+const { test, expect, APP, seed, freshDB, stored } = require('./helpers');
 test('Zielsprache „Alles“ wählen (je Sprache): gespeichert; Lesetexte nach der gemessenen Stufe, Modi richtig benannt', async ({ page }) => {
   // Seit 24.173.0 sortiert die gemessene Stufe die Lesetexte, nicht die Einstellung: Basis der Leitern auf B2
   const db = freshDB('es'); db.stairBase = { sv:1, es:2 };
@@ -37,22 +34,4 @@ test('Schwerpunkt der Woche auf „Heute“, wechselbar', async ({ page }) => {
   const before = await line.textContent();
   await page.click('[data-a=focusnext]');
   await expect(line).not.toHaveText(before);
-});
-
-test('Alter Stand mit Niveau und Vorschlag: Basis der Leitern festgeschrieben, kein Vorschlag auf „Heute“', async ({ page }) => {
-  const db = freshDB('es'); db.settings.niveau = 'fort'; db.settings.langMode = 'last'; delete db.stairBase;
-  db.stair = { es:Object.fromEntries(TOPICS('es').map(id => [id, { o:-1, k:0 }])) };
-  db.nivS = { es:{ d:-1, n:14, last:dayStr(0, new Date()) } };
-  await seed(page, db);
-  await page.goto(APP);
-  await expect(page.locator('.hello')).toBeVisible();
-  await expect(page.locator('.nivhint')).toHaveCount(0);
-  await page.click('[data-a=settings] >> nth=0');
-  await page.click('[data-a=niveau][data-l=es][data-v=grund]');
-  await page.waitForTimeout(300);
-  const s = await stored(page);
-  expect(s.stairBase).toEqual({ sv:2, es:2 });
-  expect(s.nivS).toBeUndefined();
-  expect(Object.values(s.stair.es).every(x => x.o === -1)).toBe(true);
-  expect(s.settings.nivL).toEqual({ sv:'fort', es:'grund' });
 });

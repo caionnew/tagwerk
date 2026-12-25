@@ -102,7 +102,8 @@ test('si-Satz: Subjuntivo statt Konditional und umgekehrt wird benannt, nur bei 
     ['Dijo que viniera', 'Dijo que vendría.']]) assert.equal(esCondWhy(a, b), '', a);
 });
 test('Keine richtige Fassung der Satzbank löst den Hinweis aus', () => {
-  for (const it of BANK.es) { const all = [it.target].concat(it.alts); for (const a of all) for (const b of all) assert.equal(esCondWhy(a, b), '', `${a} / ${b}`); }
+  // Jede Fassung gegen die Lösung und ihre Nachbarn, nicht jede gegen jede: Das wuchs mit dem Quadrat der Alternativen (6 s)
+  for (const it of BANK.es) { const all = [it.target].concat(it.alts); all.forEach((a, i) => [it.target, all[i + 1] || it.target].forEach(b => { assert.equal(esCondWhy(a, b), '', `${a} / ${b}`); assert.equal(esCondWhy(b, a), '', `${b} / ${a}`); })); }
 });
 test('Satz „Wenn es nicht regnen würde“: dar un paseo und ir a pasear gelten, diéramos ist falsch und benannt', () => {
   const it = BANK.es.find(i => i.target === 'Si no lloviera, saldríamos a pasear.');

@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const GENS = app.get('GENS'), S = app.get('S'), prepCur = app.get('prepCur'), genKey = app.get('genKey');
-const RUN = 10, ROUNDS = 200;
+const RUN = 10, ROUNDS = 60;
 for (const g of Object.keys(GENS)) {
   test(`Generator ${g}: keine Wiederholung in ${ROUNDS} Runden à ${RUN}`, () => {
     let within = 0, back = 0, prevLast = null;

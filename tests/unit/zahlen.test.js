@@ -87,12 +87,12 @@ test('Wörterbuch: jedes zusammengesetzte schwedische Zahlwort führt zurück zu
 
 test('Größen je Stufe: Grundlagen bis 999, Mittel dazu Tausender und Jahre, Fortgeschritten dazu große Zahlen', () => {
   for (const lang of ['sv', 'es']) {
-    const share = niv => { level(niv, lang); seed(11); const n = {}; draw(lang, 1500).forEach(d => { const s = sizeOf(d); n[s] = (n[s] || 0) + 1; }); return n; };
+    const share = niv => { level(niv, lang); seed(11); const n = {}; draw(lang, 600).forEach(d => { const s = sizeOf(d); n[s] = (n[s] || 0) + 1; }); return n; };
     const g = share('grund'), m = share('mittel'), f = share('fort');
     assert.deepEqual(Object.keys(g).sort(), ['hundert', 'zehn'], lang);
     assert.deepEqual(Object.keys(m).sort(), ['hundert', 'jahr', 'tausend', 'zehn'], lang);
     assert.deepEqual(Object.keys(f).sort(), ['gross', 'hundert', 'jahr', 'tausend', 'zehn'], lang);
-    assert.ok(g.zehn > g.hundert && f.zehn < 0.25 * 1500, `${lang}: Zweistellige sind bei „Fortgeschritten“ die Ausnahme: ${JSON.stringify(f)}`);
+    assert.ok(g.zehn > g.hundert && f.zehn < 0.25 * 600, `${lang}: Zweistellige sind bei „Fortgeschritten“ die Ausnahme: ${JSON.stringify(f)}`);
   }
 });
 
@@ -129,12 +129,12 @@ test('Sätze: jeder kommt vor, keiner gleich wieder, Zahl im Bereich des Satzes'
 test('Zahlen auf 1: schwedisch nie vor einem Nomen; spanisch mit un oder una, nicht hinter página und vor por ciento', () => {
   level('fort', 'sv'); seed(3);
   const one = n => n % 10 === 1 && n % 100 !== 11;
-  const sv = draw('sv', 3000), fsv = run(`NUM_FRAMES.sv`);
+  const sv = draw('sv', 1500), fsv = run(`NUM_FRAMES.sv`);
   assert.ok(!sv.some(d => !d.yr && one(d.num) && fsv[d.fr][2]), 'schwedisch');
   assert.ok(sv.some(d => !d.yr && one(d.num) && !fsv[d.fr][2]), 'hinter dem Nomen oder allein kommen sie vor (Ta buss 41)');
-  assert.ok(!sv.concat(draw('es', 1500)).some(d => !d.yr && d.num >= 2000 && one(Math.floor(d.num / 1000))), 'keine Tausender auf 1');
+  assert.ok(!sv.concat(draw('es', 600)).some(d => !d.yr && d.num >= 2000 && one(Math.floor(d.num / 1000))), 'keine Tausender auf 1');
   level('fort', 'es'); seed(4);
-  const es = draw('es', 4000), fes = run(`NUM_FRAMES.es`);
+  const es = draw('es', 1500), fes = run(`NUM_FRAMES.es`);
   assert.ok(!es.some(d => one(d.num) && fes[d.fr][6] === 'x'));
   const un = es.filter(d => !d.yr && one(d.num) && fes[d.fr][2] && fes[d.fr][6] !== 'f'), una = es.filter(d => one(d.num) && fes[d.fr][6] === 'f');
   assert.ok(un.length > 5 && una.length > 0, `${un.length} ${una.length}`);
@@ -161,13 +161,13 @@ test('Gesagt wird: Jahre in Hunderten, Preise mit runden Hundertern halb so oft 
 });
 
 test('Hören vor allem bei „Fortgeschritten“; ohne Stimme nie; sonst die Richtung der Runde', () => {
-  const modes = (niv, hear) => { level(niv); seed(8); const n = { read:0, hear:0, write:0 }; draw('sv', 2000, `'read'`, hear).forEach(d => { n[d.mode]++; }); return n; };
+  const modes = (niv, hear) => { level(niv); seed(8); const n = { read:0, hear:0, write:0 }; draw('sv', 700, `'read'`, hear).forEach(d => { n[d.mode]++; }); return n; };
   const f = modes('fort', true);
-  assert.ok(f.hear > f.write && f.write > f.read && f.hear > 800, JSON.stringify(f));
+  assert.ok(f.hear > f.write && f.write > f.read && f.hear > 280, JSON.stringify(f));
   const q = modes('fort', false);
   assert.equal(q.hear, 0);
-  assert.ok(q.read > 800 && q.write > 800);
-  assert.deepEqual(modes('mittel', true), { read:2000, hear:0, write:0 });
+  assert.ok(q.read > 280 && q.write > 280);
+  assert.deepEqual(modes('mittel', true), { read:700, hear:0, write:0 });
 });
 
 test('Aufgabe: Ziffern als Antwort beim Lesen und Hören; beim Schreiben gelten Wort, Wort mit Nomen und ganzer Satz', () => {

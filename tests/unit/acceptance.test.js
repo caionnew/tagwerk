@@ -82,9 +82,9 @@ test('Uhrzeit ausschreiben und Lückenwörter: keine Ziffern, keine Tippfehler-K
   const gap = { type:'gen', gen:'conj', data:{ gap:true, answers:['hablamos'] } };
   assert.equal(res('hablamso', gap.data.answers, 'es', judgeOpts(gap)), 'bad');
 });
-test('Erzeugte Aufgaben: die Musterlösung und alle Alternativen werden immer erkannt (je 200)', () => {
+test('Erzeugte Aufgaben: die Musterlösung und alle Alternativen werden immer erkannt (je 80)', () => {
   const bad = [];
-  for (const g of Object.keys(GENS)) for (let k = 0; k < 200; k++) {
+  for (const g of Object.keys(GENS)) for (let k = 0; k < 80; k++) {
     const d = GENS[g].make();
     if (!d || !d.answers || d.kind === 'spot' || d.kind === 'genus') continue;
     const ex = { type:'gen', gen:g, data:d };

@@ -1,17 +1,15 @@
 // Land & Leute: Karten an den passenden Karten, Filter nach Kategorie, Beispielsatz ins Tagwerk, Lesetexte mit Rückweg.
 // Grammatik-Begriffe: Liste und Erklärung je Sprache.
 const { test, expect, APP, seed, freshDB, stored } = require('./helpers');
-for (const [lang, maps] of [['es', 13], ['sv', 4]]) {
-  test(`${lang}: ${maps} Karten mit Beschriftung für Screenreader`, async ({ page }) => {
-    await seed(page, freshDB(lang));
-    await page.goto(APP);
-    await page.click('[data-a=tab][data-v=extra]');
-    await page.click('[data-a=ref][data-r=kultur]');
-    await expect(page.locator('.kcard svg.map')).toHaveCount(maps);
-    const labels = await page.$$eval('.kcard svg.map', els => els.map(e => e.getAttribute('aria-label')));
-    labels.forEach(l => expect(l).toMatch(/^Karte/));
-  });
-}
+test('Karten mit Beschriftung für Screenreader', async ({ page }) => {
+  await seed(page, freshDB('es'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]');
+  await page.click('[data-a=ref][data-r=kultur]');
+  await expect(page.locator('.kcard svg.map')).toHaveCount(13);
+  const labels = await page.$$eval('.kcard svg.map', els => els.map(e => e.getAttribute('aria-label')));
+  labels.forEach(l => expect(l).toMatch(/^Karte/));
+});
 test('Satz übernehmen: landet in den eigenen Sätzen, Karte bestätigt', async ({ page }) => {
   await seed(page, freshDB('sv'));
   await page.goto(APP);
@@ -50,15 +48,13 @@ test('Lesetext aus einer Karte: zurück führt nach Land & Leute, der Filter ble
   await expect(page.locator('h1.vt')).toHaveText('Land & Leute');
   await expect(page.locator('[data-a=kultcat][data-c=gesellschaft]')).toHaveAttribute('aria-checked', 'true');
 });
-for (const [lang, has, not, ex] of [['sv', 'Supinum', 'Subjuntivo', 'Jag har aldrig sett'], ['es', 'Subjuntivo', 'Supinum', 'He comido']]) {
-  test(`${lang}: Grammatik-Begriffe nur für die Sprache, Perfekt mit eigenem Beispiel`, async ({ page }) => {
-    await seed(page, freshDB(lang));
-    await page.goto(APP);
-    await page.click('[data-a=tab][data-v=extra]');
-    await page.click('[data-a=ref][data-r=terms]');
-    await expect(page.locator('.rows .rt', { hasText:has })).toHaveCount(1);
-    await expect(page.locator('.rows .rt', { hasText:not })).toHaveCount(0);
-    await page.click('[data-a=term][data-k=perfekt]');
-    await expect(page.locator('.pop .termex')).toContainText(ex);
-  });
-}
+test('Grammatik-Begriffe nur für die Sprache, Perfekt mit eigenem Beispiel', async ({ page }) => {
+  await seed(page, freshDB('es'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]');
+  await page.click('[data-a=ref][data-r=terms]');
+  await expect(page.locator('.rows .rt', { hasText:'Subjuntivo' })).toHaveCount(1);
+  await expect(page.locator('.rows .rt', { hasText:'Supinum' })).toHaveCount(0);
+  await page.click('[data-a=term][data-k=perfekt]');
+  await expect(page.locator('.pop .termex')).toContainText('He comido');
+});

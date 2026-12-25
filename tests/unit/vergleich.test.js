@@ -38,6 +38,16 @@ test('Vergleich und Regel: was dasteht, was es heißt oder welche Form es ist, u
   }
 });
 
+test('Fotos vom 25.12.: „imorgon“ ist kein Fehler, die Erklärung findet auch die Grundform, vier Fassungen gelten', () => {
+  const T = 'Jag håller tummarna för dig inför intervjun på reklambyrån i morgon.', a = answer('sv', 'free', T, 'Jag håller tummarna för din anställningsintervju hos annonsagenturen imorgon');
+  assert.equal(a.result, 'bad'); assert.deepEqual(cmpRows(a.fb), ['− annonsagenturen', '+ reklambyrån'], 'nicht „annonsagenturen imorgon → reklambyrån i morgon“');
+  assert.match(text(a.fb), /Agenturen heißen meist byrå: reklambyrå/, 'im Satz steht reklambyrån, in der Erklärung reklambyrå');
+  assert.deepEqual(run(`[diffWords('Jag kommer i morgon.'), diffWords('Hon är i Dalarna i dag')]`), [['Jag', 'kommer', 'i morgon.'], ['Hon', 'är', 'i', 'Dalarna', 'i dag']]);
+  for (const [t, v] of [[T, 'Jag håller tummarna för din jobbintervju på reklambyrån imorgon'], [SKULD, 'Skulderna var ett ämne som familjen aldrig pratade om'], ['Varje anställd får sitt eget skrivbord.', 'Alla medarbetare får sitt eget skrivbord'],
+    ['Min svärfar gick i pension förra året och seglar nu i skärgården.', 'Min svärfar gick i pension förra året och nu seglar han i skärgården']]) assert.equal(answer('sv', 'free', t, v).result, 'ok', v);
+  assert.match(text(answer('es', 'free', 'Todavía no he tenido tiempo de leer tu mensaje.', 'Aún no tenía tiempo por leer tu mensaje').fb), /tiempo de oder tiempo para \+ Infinitiv/);
+});
+
 test('Erklärung nur, wo sie die Stelle trifft: vom Satz die Sätze mit deinem Wort, sonst nichts', () => {
   const t = text(answer('sv', 'free', DEBATT, 'Sin debattartikel väckte stor uppmärksamhet i hela landet').fb);
   assert.match(t, /Der Beitrag ist das Subjekt, darum hennes und nicht sin\./); assert.doesNotMatch(t, /Aufmerksamkeit erregen/, 'väcka uppmärksamhet stimmte');

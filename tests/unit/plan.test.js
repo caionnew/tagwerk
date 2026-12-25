@@ -158,7 +158,7 @@ for (const lang of ['es', 'sv']) test(`Reihenfolge über viele Tagwerke (${lang}
   const d = mixDB(T, lang); Object.keys(d.st).filter(id => BANK[lang].find(i => i.id === id).trap === BIG[lang]).slice(5).forEach(id => { d.st[id].due = ds(-3); });
   setupL(d, lang);
   assert.equal(run(`dailyPlan('${lang}').fresh`), 6);
-  const res = withRandom(LCG, `(() => { let adj = 0, exp = 0; const N = 400; for (let k = 0; k < N; k++) {
+  const res = withRandom(LCG, `(() => { let adj = 0, exp = 0; const N = 150; for (let k = 0; k < N; k++) {
     const keys = dailyPlan('${lang}').queue.map(taskTopic), c = {};
     keys.forEach((x, i) => { c[x] = (c[x] || 0) + 1; if (i && x === keys[i - 1]) adj++; });
     exp += Object.values(c).reduce((a, n) => a + n * (n - 1), 0) / keys.length;

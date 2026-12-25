@@ -198,7 +198,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await off.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
   await page.click('.pop [data-a=popclose]');
-  // Aufgeklappt: Schätzung unter den Aufgaben (seit 26.12.6), gebaut wie eine Zeile; die Pfeilspitze unter der des Themas
+  // Aufgeklappt: Schätzung über den Aufgaben (seit 26.12.35), gebaut wie eine Zeile; die Pfeilspitze unter der des Themas
   await page.click('.trow[data-k=inversion]');
   const est = page.locator('.tdet .tdest');
   await expect(est).toHaveCount(1);
@@ -207,7 +207,7 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   const [c1, c2] = await page.$$eval('.trow.open, .tdest', els => els.map(e => { const s = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return r.right - parseFloat(getComputedStyle(e).paddingRight) - parseFloat(s.marginRight || 0); }));
   expect(Math.abs(c1 - c2)).toBeLessThan(1);
   // Kante an Kante, ohne Abstand: Firefox rechnet unten als oben + Höhe und landet dabei Bruchteile eines Pixels daneben (CI am 24.12.)
-  const gap = await page.evaluate(() => document.querySelector('.tdest').getBoundingClientRect().top - document.querySelector('.tdet .rks').getBoundingClientRect().bottom);
+  const gap = await page.evaluate(() => document.querySelector('.tdet .rks').getBoundingClientRect().top - document.querySelector('.tdest').getBoundingClientRect().bottom);
   expect(gap).toBeGreaterThan(-1);
   await expect(page.locator('.tdet .rk-links .link')).toHaveText(['Regel und Beispiele', 'Thema üben']);
   await est.click();

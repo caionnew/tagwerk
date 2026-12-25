@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.35
+**Nordlicht flüssig, Fehlerquote über den Sätzen, kürzere Prüfung.** Deine Fotos und Wünsche vom 25.12.
+- **Aufleuchten nach dem Tagwerk:** Es ruckelte, weil die App selbst nur etwa 30 Bilder je Sekunde zeichnete und dafür viel rechnete. Jetzt zeichnet sie jedes Bild, das der Bildschirm zeigt, mit weniger als der halben Arbeit. Oben rechts hatte das Polarlicht eine harte Kante, die ist weg.
+- **Ende des Tagwerks:** Im aufgeklappten Thema steht die Fehlerquote über deinen Antworten.
+- **Neue richtige Fassungen:** „som familjen aldrig pratade om“, „Alla medarbetare får sitt eget skrivbord“, „och nu seglar han i skärgården“, „för din jobbintervju på reklambyrån“.
+- **Rückmeldung:** „imorgon“ steht nicht mehr als Fehler neben „i morgon“. Erklärungen dazu, warum gick und nicht har gått, warum byrå und nicht agentur, und welche Präposition nach tiempo steht.
+- **Tests:** Vor einer Lieferung laufen nur noch die, die zur Änderung passen; 20 doppelte oder veraltete sind gestrichen (Zahlen in docs/BEFUNDE.md).
+
 ## 26.12.34
 **Zurücksetzen lässt sich rückgängig machen.**
 - **Sieben Tage aufgehoben:** Nach dem Zurücksetzen einer Sprache steht gleich „Rückgängig“ da, danach in den Einstellungen eine Zeile zum Wiederherstellen, auch nach einem Neustart der App. Zurück kommt alles: Sätze, Statistik, Etappen, gesammelte Sätze. Was du seitdem in der Sprache geübt hast, wird ersetzt; davor fragt die App.

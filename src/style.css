@@ -721,6 +721,7 @@ html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(
   mask:linear-gradient(#000 calc(var(--t0) - 16px), rgba(0,0,0,.4) var(--t0), rgba(0,0,0,.4) var(--t1), #000 calc(var(--t1) + 20px)), linear-gradient(#000 calc(var(--sky-t2, 100%) - 45%), transparent var(--sky-t2, 100%)); mask-composite:intersect; }
 .sky[data-mode="strip"]{ height:170px; }
 /* Aufleuchten nach dem Tagwerk (skyFlare): eigene Leinwand hinter dem Rundenende, nach gut vier Sekunden wieder weg */
+.sky.hold, .sky.hold *{ animation-play-state:paused; }
 .sky-flare{ position:absolute; left:0; top:0; width:100%; height:420px; z-index:-1; pointer-events:none; }
 .sky-clouds, .sky-aurora, .sky-fog{ position:absolute; inset:0; }
 .sky-clouds i{ position:absolute; border-radius:50%; }
@@ -737,7 +738,7 @@ html{ transition:--sk1 1.6s var(--ease), --sk2 1.6s var(--ease), --sk3 1.6s var(
 html[data-sky="dark"] .sky-aurora{ opacity:calc(var(--au, 0) * .95); mix-blend-mode:screen; }
 .sky-aurora i{ position:absolute; left:0; right:0; height:240px; border-radius:50%; transform-origin:50% 100%;
   background:linear-gradient(to top, transparent 0%, #3CE0A0 14%, rgba(43,195,201,.75) 42%, rgba(130,100,240,.45) 74%, transparent 100%);
-  -webkit-mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px); }
+  -webkit-mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px), linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); -webkit-mask-composite:source-in; mask:repeating-linear-gradient(90deg, #000 0, rgba(0,0,0,.55) 4px, rgba(0,0,0,.9) 7px, rgba(0,0,0,.45) 11px, #000 15px), linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); mask-composite:intersect; }
 .sky-aurora i:nth-child(1){ top:-60px; }
 .sky-aurora i:nth-child(2){ top:-10px; left:25%; right:-15%; opacity:.85; }
 .sky-aurora i:nth-child(3){ top:-110px; left:-10%; right:30%; opacity:.6; }
@@ -1669,9 +1670,9 @@ section.ex #fb:empty{ display:none; }
 .trow.open::after{ transform:translateY(-2px) rotate(135deg); }
 .tdet{ padding:2px 16px 12px; border-top:1px solid var(--line); background:color-mix(in srgb, var(--bg) 55%, var(--surface)); }
 .tdet.enter{ animation:fadeIn var(--dur-2) var(--ease); }
-/* Aufgeklapptes Thema: Schätzung unter den Aufgaben (bis 26.12.5 darüber, mit Legende), gebaut wie eine Zeile der Themenliste ohne
+/* Aufgeklapptes Thema: Schätzung über den Aufgaben (seit 26.12.35 wieder, dein Wunsch; dazwischen darunter), gebaut wie eine Zeile der Themenliste ohne
    Namen; die Pfeilspitze steht unter der des Themas, Tipp öffnet „Deine Zahlen“ mit der Erklärung. */
-.tdest{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); color:var(--ink); padding:14px 0 10px; }
+.tdest{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); color:var(--ink); padding:12px 0 14px; }
 .tdest .txt{ flex:1; min-width:0; }
 button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
 .tdest .mname{ font-weight:var(--fw-regular); }

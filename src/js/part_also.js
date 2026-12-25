@@ -81,7 +81,7 @@ function alsoAll(ex, shown, typed){
     // Was nur in einer Gegend gilt, steht hinter dem, was überall gilt
     if (/^(Lateinamerika|Mexiko|Spanien)/.test(use)) s -= .55;
     const k = sense && sense !== sense0 ? 'sense ' + sense : fresh.length ? fresh.join(' ') : small ? 'small ' + small : order ? 'order ' + (ex.type === 'tiles' ? key(B.slice(0, 2).join(' ')) : '') : key(cores(B.slice(b0, b1))), cur = best.get(k);
-    if (!cur || s > cur.s) best.set(k, { text, s, fresh, own:fresh.length ? fresh.every(l => his.has(l)) : small !== '' && small.split(' ').every(l => his.has(l)), gap:inGap.get(text) || '', i0:b0, i1:b1, frag:(order ? B.slice(from, to).join(' ').replace(/[.,;:]+$/, '') : cores(B.slice(from, to))) + (long && to < B.length ? ' …' : ''), pre:from === 0 || ends(B[from - 1]) ? '' : wordCore(B[from - 1]), post:long || order ? '' : after(B, to), de:sense && sense !== sense0 ? sense : use });
+    if (!cur || s > cur.s) best.set(k, { text, s, fresh, own:fresh.length ? fresh.every(l => his.has(l)) : small !== '' && small.split(' ').every(l => his.has(l)), gap:inGap.get(text) || '', i0:b0, i1:b1, frag:(order ? B.slice(from, to).join(' ').replace(/[.,;:]+$/, '') : cores(B.slice(from, to))) + ((long || order) && to < B.length ? ' …' : ''), pre:from === 0 || ends(B[from - 1]) ? '' : wordCore(B[from - 1]), post:long || order ? '' : after(B, to), de:sense && sense !== sense0 ? sense : use });
   });
   // Der Reihe nach, ohne Zusammengezähltes: Was nur Wörter bringt, die schon dastehen oder einzeln vorkommen, fällt weg
   const all = [...best.values()].filter(x => x.s >= ALSO_MIN).sort((x, y) => y.s - x.s || x.text.length - y.text.length), out = [], seen = new Set(), senses = new Set();

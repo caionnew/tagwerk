@@ -12,10 +12,10 @@ test('Satzbank: jedes Wort ist nachschlagbar', () => {
 test('Satzbank: Alternativen und erzeugte Fassungen sind nachschlagbar', () => {
   for (const lang of ['sv', 'es']) assert.deepEqual(missing(lang, BANK[lang].filter(i => !i.own && !i.tat).flatMap(i => [...i.alts])), [], lang);
 });
-test('erzeugte Aufgaben: jedes Wort ist nachschlagbar (300 je Generator; Lesetext-Lücken ausgenommen, Texte haben eigene Hilfen)', () => {
+test('erzeugte Aufgaben: jedes Wort ist nachschlagbar (120 je Generator; Lesetext-Lücken ausgenommen, Texte haben eigene Hilfen)', () => {
   for (const g of Object.keys(GENS).filter(k => !GENS[k].noGloss)) {
     const texts = [];
-    for (let k = 0; k < 300; k++) { const d = GENS[g].make(); texts.push(d.full || d.answers[0]); if (d.words) texts.push(d.words.join(' ')); }
+    for (let k = 0; k < 120; k++) { const d = GENS[g].make(); texts.push(d.full || d.answers[0]); if (d.words) texts.push(d.words.join(' ')); }
     assert.deepEqual(missing(GENS[g].lang, texts), [], g);
   }
 });

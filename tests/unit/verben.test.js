@@ -277,7 +277,7 @@ test('Runden aus älteren Fassungen: Aufgaben ohne Muster laufen wie bisher', ()
 });
 
 test('Auswahl: was öfter falsch war, kommt öfter; Regelmäßiges selten; die Stufe begrenzt die Zeitformen', () => {
-  const share = (lang, setup, hit) => J(seeded(11, `DB = freshDB(); DB.settings.niveau = 'fort'; ${setup} let n = 0; for (let k = 0; k < 4000; k++) { const c = verbPick('${lang}'); if (${hit}) n++; } return n / 4000;`));
+  const share = (lang, setup, hit) => J(seeded(11, `DB = freshDB(); DB.settings.niveau = 'fort'; ${setup} let n = 0; for (let k = 0; k < 1200; k++) { const c = verbPick('${lang}'); if (${hit}) n++; } return n / 1200;`));
   const base = share('es', '', `c.k === 'indef:stark'`), weak = share('es', `DB.vf = { es:{ 'indef:stark':'000000000000' } };`, `c.k === 'indef:stark'`), sure = share('es', `DB.vf = { es:{ 'indef:stark':'111111111111' } };`, `c.k === 'indef:stark'`);
   assert.ok(weak > base * 1.7 && sure < base * 0.6, S([base, weak, sure]));
   const reg = share('es', '', `/reg$/.test(c.k)`);
@@ -285,8 +285,8 @@ test('Auswahl: was öfter falsch war, kommt öfter; Regelmäßiges selten; die S
   const regSv = share('sv', '', `/^[123]/.test(c.k)`);
   assert.ok(regSv > 0.07 && regSv < 0.2, `schwach ${regSv}`);
   // Ein Muster mit vielen Verben kommt öfter als eins mit wenigen
-  assert.ok(share('es', '', `c.k === 'indef:stark'`) > 1.4 * share('es', '', `c.k === 'indef:3'`));
-  const tenses = lv => J(seeded(3, `DB = freshDB(); DB.settings.niveau = '${lv}'; const s = new Set(); for (let k = 0; k < 2000; k++) s.add(verbPick('es').t); return [...s].sort();`));
+  assert.ok(base > 1.4 * share('es', '', `c.k === 'indef:3'`));
+  const tenses = lv => J(seeded(3, `DB = freshDB(); DB.settings.niveau = '${lv}'; const s = new Set(); for (let k = 0; k < 500; k++) s.add(verbPick('es').t); return [...s].sort();`));
   assert.deepEqual(tenses('grund'), ['fut', 'imp', 'indef', 'pres', 'subj'], 'neues Gerät: gemessen wird „Mittel“, die höhere Stufe gilt');
   assert.deepEqual(tenses('fort'), ['cond', 'fut', 'imp', 'indef', 'pres', 'ra', 'subj']);
   // Nur ein Muster (Runde vom Themenblatt): unabhängig von der Stufe

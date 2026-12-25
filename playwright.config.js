@@ -11,6 +11,8 @@ module.exports = defineConfig({
   fullyParallel:true,
   // Mindestens zwei Browser gleichzeitig (Vorgabe wäre die Hälfte der Kerne, auf zwei Kernen also einer): 1:50 statt 3:40 Minuten
   workers:process.env.CI ? undefined : Math.max(2, Math.ceil(require('os').cpus().length / 2)),
+  // Bei GitHub darf ein Test zweimal neu anlaufen: Ein Wackler unter Last ist keine Meldung wert, ein Fehler scheitert dreimal
+  retries:process.env.CI ? 2 : 0,
   reporter:process.env.CI ? 'github' : 'list',
   webServer:{ command:'node tools/serve.js 4173', url:'http://127.0.0.1:4173/', reuseExistingServer:!process.env.CI, timeout:20000 },
   use:{

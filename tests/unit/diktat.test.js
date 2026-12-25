@@ -50,15 +50,15 @@ test('z und s: mit einer Stimme aus Spanien verhört, mit einer aus Lateinamerik
   const la = loadApp({ voices:true }); la.run(`speechSynthesis.getVoices = () => [{ lang:'es-MX' }]`);
   assert.equal(la.run(`dictAlign('La plaza es grande.', 'la plasa es grande', 'es').st.join('')`), '2122');
 });
-test('Satzbank: jeder Satz stimmt mit sich selbst; fehlt ein Wort, ist genau diese eine Stelle offen und lässt sich füllen', () => {
-  const R = J(`(() => { const bad = []; let n = 0; for (const l of ['sv', 'es']) for (const it of BANK[l]) { const W = dictWords(it.target);
+test('Satzbank: jeder Satz stimmt mit sich selbst; fehlt ein Wort (jeder fünfte Satz), ist genau diese eine Stelle offen und lässt sich füllen', () => {
+  const R = J(`(() => { const bad = []; let n = 0; for (const l of ['sv', 'es']) for (const [at, it] of BANK[l].entries()) { const W = dictWords(it.target);
     for (const t of [it.target, W.map(w => w.core.toLowerCase()).join(' ')]) { const a = dictAlign(it.target, t, l); if (a.st.some(x => x !== 2) || a.n !== W.length || a.sp.length + a.near.length + a.extra.length) bad.push(['gleich', t]); }
-    if (W.length > 2) W.forEach((w, i) => { n++; const a = dictAlign(it.target, W.filter((_, k) => k !== i).map(x => x.core).join(' '), l), x = a.sp[0];
+    if (W.length > 2 && at % 5 === 0) W.forEach((w, i) => { n++; const a = dictAlign(it.target, W.filter((_, k) => k !== i).map(x => x.core).join(' '), l), x = a.sp[0];
       if (a.sp.length !== 1 || a.near.length || a.extra.length) { bad.push(['Stelle', it.target, w.core]); return; }
       const ok = [dictText(W, x.a, x.b), dictText(W, x.a - 1, x.b + 1)].every(t => dictHit(it.target, x, t, l)) && !dictHit(it.target, x, 'zzz', l), why = dictSpotWhy(l, W, x);
       if (!ok || /undefined|‹›|‹ | ›/.test(why)) bad.push(['Lücke', it.target, w.core, why]); }); }
     return { n, bad:bad.slice(0, 5) }; })()`);
-  assert.deepEqual(R.bad, []); assert.ok(R.n > 10000);
+  assert.deepEqual(R.bad, []); assert.ok(R.n > 1500);
 });
 test('Gleich klingende Wörter: nur, was wirklich gleich klingt', () => {
   const eq = (l, a, b) => app.run(`dictEq('${l}', '${a}', '${b}', '')`);

@@ -420,34 +420,58 @@ function skyArtDraw(cv, t, grow){
 // Einmal, wenn das Tagwerk geschafft ist, kurz nach dem Stempel, gut vier Sekunden: Polarlicht, wenn über Stockholm gerade welches stehen
 // kann (Herbst bis Frühling, dunkel), sonst nachts Sterne und eine Sternschnuppe, am Tag und in der Dämmerung Sonnenwellen im
 // Punktraster, von dort, wo die Sonne steht. Jeden Tag etwas anders (seed). Nicht bei „Bewegung reduzieren“.
-const FLARE = { wait:0.75, end:4.6 };
+const FLARE = { wait:0.75, end:4.6, text:0.72 };
 const flareKind = st => (st.h > -7 ? 'sol' : st.aurora > 0.2 ? 'aurora' : 'stern');
 // Stärke: rasch hell, kurz voll, langsam aus
 const flareGlow = t => { const u = t - FLARE.wait; return u <= 0 ? 0 : (1 - Math.pow(1 - clamp01(u / 0.55), 3)) * (1 - smooth01((u - 1) / 2.6)); };
-function flareAurora(x, W, t, e, dark, seed){
+// Polarlicht: weich, darum in kleiner Auflösung direkt in die Bildpunkte gerechnet (halbe Breite, ein Viertel der Höhe) und vom Browser
+// vergrößert. Bis 26.12.34 waren es 390 Farbverläufe je Bild und höchstens 30 Bilder je Sekunde: Das ruckelte.
+const AU_X = 2, AU_Y = 4;
+// Zwischenspeicher über die Bilder eines Aufleuchtens hinweg; skyFlare räumt sie am Ende weg
+/** @type {{ im:any, sum:any }} */
+const auBuf = { im:null, sum:null };
+/** @type {{ P:any }} */
+const solBuf = { P:null };
+function flareAurora(x, W, H, t, e, dark, seed, mask){
+  const w = Math.ceil(W / AU_X), h = Math.ceil(H / AU_Y), im = auBuf.im && auBuf.im.width === w && auBuf.im.height === h ? auBuf.im : (auBuf.im = x.createImageData(w, h)), d = im.data, sum = auBuf.sum && auBuf.sum.length === w * h * 4 ? auBuf.sum.fill(0) : (auBuf.sum = new Float32Array(w * h * 4));
   const s0 = seed % 97, wave = (v, k) => 0.5 + 0.5 * Math.sin(v * 0.021 * k + 1.7 * k + s0 + t * 0.5 * k) * Math.sin(v * 0.013 + t * 0.35 + k + s0);
-  const C = dark ? [[70, 235, 170], [40, 200, 190], [150, 110, 235]] : [[24, 170, 120], [20, 140, 160], [120, 90, 205]], top = dark ? [90, 90, 210] : [120, 100, 215];
-  x.globalCompositeOperation = dark ? 'lighter' : 'source-over';
-  [[112, 32, 150, 1, 0], [160, 26, 185, 0.72, 2.1], [80, 22, 120, 0.6, 4.4]].forEach(([y0, amp, ht, str, ph], q) => {
-    for (let i = 0; i <= W; i += 3) {
-      const base = y0 * (0.55 + 0.45 * e) + amp * Math.sin(i * 0.012 + ph + s0 + t * 0.42) + 9 * Math.sin(i * 0.035 + ph * 2 - t * 0.6), h = ht * (0.55 + 0.45 * wave(i, 1 + q)) * (0.35 + 0.65 * e);
-      const al = (dark ? 0.46 : 0.3) * str * e * (0.35 + 0.65 * Math.pow(wave(i, 3 + q), 1.4) * (0.75 + 0.25 * Math.sin(i * 0.55 + ph + t * 1.3))), g = x.createLinearGradient(0, base + 16, 0, base - h);
-      g.addColorStop(0, `rgba(${C[q]},0)`); g.addColorStop(0.12, `rgba(${C[q]},${al.toFixed(3)})`); g.addColorStop(0.45, `rgba(${C[q].map((v, k) => Math.round(v * 0.6 + top[k] * 0.4))},${(al * 0.45).toFixed(3)})`); g.addColorStop(1, `rgba(${top},0)`);
-      x.fillStyle = g; x.fillRect(i - 1.6, base - h, 4.6, h + 16);
+  const C = dark ? [[70, 235, 170], [40, 200, 190], [150, 110, 235]] : [[24, 170, 120], [20, 140, 160], [120, 90, 205]], top = dark ? [90, 90, 210] : [120, 100, 215], str = dark ? 0.46 : 0.3;
+  [[112, 32, 150, 1, 0], [160, 26, 185, 0.72, 2.1], [80, 22, 120, 0.6, 4.4]].forEach(([y0, amp, ht, st, ph], q) => {
+    const c = C[q], mid = c.map((v, k) => v * 0.6 + top[k] * 0.4);
+    for (let i = 0; i < w; i++) {
+      const u = i * AU_X, base = y0 * (0.55 + 0.45 * e) + amp * Math.sin(u * 0.012 + ph + s0 + t * 0.42) + 9 * Math.sin(u * 0.035 + ph * 2 - t * 0.6), hi = ht * (0.55 + 0.45 * wave(u, 1 + q)) * (0.35 + 0.65 * e), len = hi + 16;
+      const al = str * st * e * (0.35 + 0.65 * Math.pow(wave(u, 3 + q), 1.4) * (0.75 + 0.25 * Math.sin(u * 0.55 + ph + t * 1.3)));
+      const j0 = Math.max(0, Math.floor((base - hi) / AU_Y)), j1 = Math.min(h - 1, Math.ceil((base + 16) / AU_Y));
+      // Von der Unterkante (g = 0) nach oben: rasch hell, dann langsam in die obere Farbe aus
+      for (let j = j0; j <= j1; j++) {
+        const g = (base + 16 - j * AU_Y) / len; if (g <= 0 || g >= 1) continue;
+        let a, m; if (g < 0.12) { a = al * g / 0.12; m = 0; } else if (g < 0.45) { const f = (g - 0.12) / 0.33; a = al * (1 - 0.55 * f); m = f; } else { const f = (g - 0.45) / 0.55; a = al * 0.45 * (1 - f); m = 1 + f; }
+        const k = (j * w + i) * 4, f2 = m > 1 ? m - 1 : 0, f1 = m > 1 ? 1 - f2 : m, f0 = m > 1 ? 0 : 1 - m;
+        sum[k] += a * (c[0] * f0 + mid[0] * f1 + top[0] * f2); sum[k + 1] += a * (c[1] * f0 + mid[1] * f1 + top[1] * f2); sum[k + 2] += a * (c[2] * f0 + mid[2] * f1 + top[2] * f2); sum[k + 3] += a;
+      }
     }
   });
-  x.globalCompositeOperation = 'source-over';
+  for (let k = 0, n = 0; k < sum.length; k += 4, n++) { const a = sum[k + 3]; d[k + 3] = 0; if (a < 0.002) continue; d[k] = sum[k] / a; d[k + 1] = sum[k + 1] / a; d[k + 2] = sum[k + 2] / a; d[k + 3] = 255 * Math.min(1, a) * (mask ? 1 - FLARE.text * mask[n] / 255 : 1); }
+  x.putImageData(im, 0, 0);
 }
+// Sonnenwellen im Punktraster: Lage, Abstand und Strahl jedes Punkts stehen fest und werden einmal gerechnet, je Bild nur die Größe
 function flareSol(x, W, H, t, e, dark, st){
   const u = t - FLARE.wait; if (u <= 0) return;
-  const cx = Math.min(W * 0.9, Math.max(W * 0.1, skyX(st.az, W))), cy = -14, R = 40 + 460 * (1 - Math.pow(1 - clamp01(u / 1.7), 3)), low = clamp01((8 - st.h) / 10), g = 6, dy = g * 0.866;
-  const mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * low)).join(','), col = dark ? mix([246, 186, 78], [240, 132, 78]) : mix([222, 146, 24], [222, 104, 52]);
-  const hof = x.createRadialGradient(cx, cy, 0, cx, cy, 300); hof.addColorStop(0, `rgba(${mix([255, 196, 84], [255, 140, 90])},${(0.5 * e).toFixed(3)})`); hof.addColorStop(1, `rgba(${mix([255, 180, 70], [255, 120, 80])},0)`);
-  x.fillStyle = hof; x.fillRect(0, 0, W, H); x.fillStyle = `rgb(${col})`; x.globalAlpha = dark ? 0.62 : 0.7; x.beginPath();
-  for (let j = 0, y = 0; y < H; j++, y += dy) for (let xx = j & 1 ? g / 2 : 0; xx < W + g; xx += g) {
-    const d = Math.hypot(xx - cx, y - cy), ray = 0.6 + 0.4 * Math.cos(Math.atan2(y - cy, xx - cx) * 18 + 0.6), v = (Math.exp(-Math.pow((d - R) / 58, 2)) * ray + 0.8 * Math.max(0, 1 - d / 150)) * e * Math.max(0, 1 - d / 500) * (1 - smooth01((y - H * 0.6) / (H * 0.38)));
-    if (v < 0.02) continue;
-    const r = g * 0.5 * Math.sqrt(Math.min(1, v)); x.moveTo(xx + r, y); x.arc(xx, y, r, 0, 6.2832);
+  const low = clamp01((8 - st.h) / 10), g = 6, mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * low)).join(',');
+  let P = solBuf.P;
+  if (!P || P.st !== st) {
+    const cx = Math.min(W * 0.9, Math.max(W * 0.1, skyX(st.az, W))), cy = -14, dots = [], hof = x.createRadialGradient(cx, cy, 0, cx, cy, 300);
+    for (let j = 0, y = 0; y < H; j++, y += g * 0.866) for (let xx = j & 1 ? g / 2 : 0; xx < W + g; xx += g) {
+      const d = Math.hypot(xx - cx, y - cy), w = Math.max(0, 1 - d / 500) * (1 - smooth01((y - H * 0.6) / (H * 0.38))); if (w > 0.02) dots.push([xx, y, d, w * (0.6 + 0.4 * Math.cos(Math.atan2(y - cy, xx - cx) * 18 + 0.6)), w * 0.8 * Math.max(0, 1 - d / 150)]);
+    }
+    hof.addColorStop(0, `rgba(${mix([255, 196, 84], [255, 140, 90])},.5)`); hof.addColorStop(1, `rgba(${mix([255, 180, 70], [255, 120, 80])},0)`);
+    P = solBuf.P = { st, dots, hof, col:`rgb(${dark ? mix([246, 186, 78], [240, 132, 78]) : mix([222, 146, 24], [222, 104, 52])})` };
+  }
+  const R = 40 + 460 * (1 - Math.pow(1 - clamp01(u / 1.7), 3));
+  x.globalAlpha = e; x.fillStyle = P.hof; x.fillRect(0, 0, W, 300); x.fillStyle = P.col; x.globalAlpha = dark ? 0.62 : 0.7; x.beginPath();
+  for (const [px, py, d, ray, core] of P.dots) {
+    const z = (d - R) / 58, v = ((z > 2.6 || z < -2.6 ? 0 : Math.exp(-z * z) * ray) + core) * e; if (v < 0.02) continue;
+    const r = g * 0.5 * Math.sqrt(Math.min(1, v)); x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.2832);
   }
   x.fill(); x.globalAlpha = 1;
 }
@@ -464,26 +488,40 @@ function flareStern(x, W, t, e, dark, seed){
   x.strokeStyle = g; x.lineWidth = 2.2; x.lineCap = 'round'; x.beginPath(); x.moveTo(X, Y); x.lineTo(X - sx / n * L, Y - sy / n * L); x.stroke();
   const gl = x.createRadialGradient(X, Y, 0, X, Y, 12); gl.addColorStop(0, `rgba(${dark ? '255,250,235' : '60,70,160'},${a})`); gl.addColorStop(1, `rgba(${col},0)`); x.fillStyle = gl; x.fillRect(X - 12, Y - 12, 24, 24);
 }
-// mask: Hinter der Schrift bleibt es deutlich schwächer, weich verlaufend (die Maske der Tageskarte, stark verkleinert)
+// mask: Hinter der Schrift bleibt es deutlich schwächer, weich verlaufend (die Maske der Tageskarte, stark verkleinert): als Bild für
+// Sonne und Sterne, als Werte im Raster des Polarlichts
 function flareDraw(x, kind, W, H, t, dark, st, seed, mask){
-  const e = flareGlow(t); x.clearRect(0, 0, W, H);
-  if (kind === 'aurora') flareAurora(x, W, t, e, dark, seed); else if (kind === 'sol') flareSol(x, W, H, t, e, dark, st); else flareStern(x, W, t, e, dark, seed);
-  if (mask) { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.72; x.drawImage(mask, 0, 0, W, H); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+  const e = flareGlow(t);
+  if (kind === 'aurora') return flareAurora(x, W, H, t, e, dark, seed, mask);
+  x.clearRect(0, 0, W, H);
+  if (kind === 'sol') flareSol(x, W, H, t, e, dark, st); else flareStern(x, W, t, e, dark, seed);
+  if (mask) { x.globalCompositeOperation = 'destination-out'; x.globalAlpha = FLARE.text; x.drawImage(mask, 0, 0, W, H); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+}
+function flareMask(cv, W, H, w, h, values){
+  const box = $('#app .donebox'); if (!box) return null;
+  SKY.mask = null; const m = skyTextMask(cv, cv.getBoundingClientRect(), box).cv; SKY.mask = null;
+  const small = document.createElement('canvas'); small.width = Math.ceil(W / 12); small.height = Math.ceil(H / 12); const y = small.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(m, 0, 0, small.width, small.height);
+  if (!values) return small;
+  const big = document.createElement('canvas'); big.width = w; big.height = h; const z = big.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(small, 0, 0, w, h);
+  return z.getImageData(0, 0, w, h).data.filter((v, k) => k % 4 === 3);
 }
 function skyFlare(lang){
   if (calmMotion() || !window.requestAnimationFrame) return;
   document.querySelectorAll('.sky-flare').forEach(e => e.remove());
   const st = skyState(Date.now(), lang, today()), kind = flareKind(st), dark = document.documentElement.dataset.sky === 'dark', seed = dayIndex(today());
-  const cv = document.createElement('canvas'), W = document.documentElement.clientWidth, H = 420, z = kind === 'aurora' ? 1 : Math.min(2, window.devicePixelRatio || 1);
-  cv.className = 'sky-flare'; cv.dataset.kind = kind; cv.setAttribute('aria-hidden', 'true'); cv.width = W * z; cv.height = H * z; document.body.append(cv);
-  const x = cv.getContext('2d'); x.scale(z, z);
-  let t0 = 0, last = 0, mask = null;
+  const cv = document.createElement('canvas'), W = document.documentElement.clientWidth, H = 420, au = kind === 'aurora', z = Math.min(1.5, window.devicePixelRatio || 1);
+  cv.className = 'sky-flare'; cv.dataset.kind = kind; cv.setAttribute('aria-hidden', 'true'); cv.width = au ? Math.ceil(W / AU_X) : W * z; cv.height = au ? Math.ceil(H / AU_Y) : H * z; document.body.append(cv);
+  const x = cv.getContext('2d'); if (!au) x.scale(z, z);
+  // Solange es leuchtet, steht der Himmel darunter still: Zwei weiche Bewegungen übereinander sieht niemand, sie kosten aber beide
+  const calm = on => { if (SKY && SKY.el) SKY.el.classList.toggle('hold', on); }; calm(true);
+  let t0 = 0, mask = null;
   const step = now => {
-    if (!t0) { t0 = now; const box = $('#app .donebox'); if (box) { SKY.mask = null; const m = skyTextMask(cv, cv.getBoundingClientRect(), box).cv; SKY.mask = null; mask = document.createElement('canvas'); mask.width = Math.ceil(W / 12); mask.height = Math.ceil(H / 12); const y = mask.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(m, 0, 0, mask.width, mask.height); } }
+    if (!t0) { t0 = now; mask = flareMask(cv, W, H, cv.width, cv.height, au); }
     const t = (now - t0) / 1000;
     // Wer weitergeht, nimmt es nicht mit
-    if (t > FLARE.end || S.view !== 'runDone') return cv.remove();
-    if (now - last >= 30) { last = now; flareDraw(x, kind, W, H, t, dark, st, seed, mask); }
+    if (t > FLARE.end || S.view !== 'runDone') { calm(false); auBuf.im = auBuf.sum = solBuf.P = null; return cv.remove(); }
+    // Vor dem Stempel ist nichts zu sehen und nichts zu rechnen; danach jedes Bild, das der Bildschirm hergibt
+    if (t > FLARE.wait) flareDraw(x, kind, W, H, t, dark, st, seed, mask);
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

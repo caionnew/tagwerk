@@ -16,7 +16,7 @@ const corr = (x, y) => { const mx = x.reduce((a, b) => a + b, 0) / x.length, my 
 test('Etappe mit Gewicht 1: Abstand 4 + beta-geometrisch, Mittel 45, ohne Obergrenze, ohne Muster', () => {
   const r = run(`(() => {
     const gaps = [], wd = [0, 0, 0, 0, 0, 0, 0]; let n = 0, last = '2027-01-01', p = postP('sv', last, 1);
-    for (let i = 1; i <= 500000; i++) {
+    for (let i = 1; i <= 200000; i++) {
       const t = addDays('2027-01-01', i); n++;
       if (postRand('sv', t) < postHazard(n, p)) { gaps.push(n); wd[new Date(t + 'T12:00:00Z').getUTCDay()]++; n = 0; last = t; p = postP('sv', last, 1); }
     }

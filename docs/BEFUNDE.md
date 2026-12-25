@@ -2,6 +2,34 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Was die Tests kosten, und was sie finden (Frage vom 25.12.), erledigt in 26.12.35
+
+Vor jeder Lieferung liefen zuletzt 17 bis 20 Minuten. Gemessen über die fünf Lieferungen 26.12.30 bis 26.12.34:
+
+| Prüfung | je Lauf | gefunden |
+|---|---|---|
+| Einheitstests, einmal in UTC und einmal in Berlin | 2 × 40 bis 70 s | beim Arbeiten viel; der zweite Lauf nur eine zu enge Schwelle in einem neuen Test |
+| `npm run lint` extra | 5 s | nichts, steckt in den Einheitstests |
+| alle Browser-Tests, oft zweimal | 4 bis 5 min | nichts, was die Tests zu den geänderten Dateien nicht auch gefunden hätten; ein Pixel Überstand fiel erst bei GitHub auf (andere Schriften) |
+| `sicht -- --druck` über alle Ansichten | gut 2 min | nichts |
+| `kalender.js`, sechs Tage | gut 9 min | nichts (am 25.12. beim ersten Mal drei Tests) |
+| Trockenlauf | 20 s | nichts, bleibt: Ein Fehler dort träfe dich beim Einspielen |
+
+- **Jetzt `tools/pruefen.js`:** Einheitstests einmal in Berliner Zeit (GitHub läuft in UTC, damit sind beide Tage um Mitternacht abgedeckt), dazu Start, Gestaltung und die Browser-Tests zu den geänderten Dateien. Eine Änderung nur am Inhalt braucht damit rund eine Minute, diese große Lieferung (zehn Quelldateien, 91 Browser-Tests) gut drei.
+- **Einheitstests:** ein Viertel schneller (hintereinander gemessen 194 → 150 s Rechenzeit, 102 → 80 s Dauer; die Maschine war dabei langsam, an guten Tagen sind es 40 bis 50 s). Neun von 98 Dateien waren über die Hälfte, vor allem Stichproben: 4000 Ziehungen für eine Schwelle, die mit 1200 ebenso sicher ist; 200 Runden je Generator statt 60; jede Fassung gegen jede andere.
+- **Gestrichen, 20 von 205 Browser-Tests:** zwölfmal dieselbe Taste „Meine ist auch richtig“ je Übung und einmal bei Uhrzeiten (jetzt ein Einheitstest), fünf Läufe in der zweiten Sprache mit demselben Ablauf, zwei Umstellungen alter Lernstände.
+- **Wackler:** GitHub lässt einen gescheiterten Browser-Test zweimal neu anlaufen und meldet erst dann.
+
+## Nordlicht am Ende des Tagwerks (Meldung vom 25.12.), erledigt in 26.12.35
+
+Es lag an der App, nicht an Firefox: Gezeichnet wurde höchstens alle 30 ms, mit 390 Farbverläufen je Bild, und der Himmel dahinter bewegte sich mit. Mit vierfach gebremstem Prozessor (Chromium): 146 → 242 Bilder in 4,6 s, Abstand 32 → 16 ms, Rechenzeit je Bild 5 → 2 ms. In Firefox hier nicht messbar.
+
+## Sechs Bildschirmfotos (25.12.), erledigt in 26.12.35
+
+- **Zu Unrecht falsch oder nicht bekannt:** „… som familjen aldrig pratade om“, „Alla medarbetare får sitt eget skrivbord“ und „… och nu seglar han i skärgården“ gelten jetzt.
+- **Zu Recht falsch:** har gått mit förra året (Präteritum), det behövs inte skämmas, annonsagenturen (reklambyrån), tiempo por leer (tiempo de oder para).
+- **Rückmeldung berichtigt:** „imorgon“ stand als Fehler neben „i morgon“, obwohl beides gilt: Der Vergleich nimmt i morgon, i dag, i går … jetzt als ein Wort. Die Erklärung zu byrå fehlte, weil im Satz reklambyrån steht und in ihr reklambyrå; lange Wörter werden jetzt auch in der Grundform gesucht.
+
 ## Land & Leute zum Moment: wie oft, wie verteilt (25.12.), erledigt in 26.12.30
 
 Ein Jahr gerechnet, die App täglich einmal zu wechselnder Uhrzeit offen, ohne alte Sätze zum Erinnern (dann sind es 224 bis 229 Karten im Jahr; mit ihnen rund ein Drittel weniger).

@@ -31,12 +31,12 @@ test('Spanisch: Neben der Lücke falsch verbunden, die Rückmeldung nennt die fe
   await expect(page.locator('#fb .expl')).toHaveText('vergessen = olvidarse de.');
 });
 
-for (const [l, rule] of [['sv', 'Vi räknar med att hon kommer.'], ['es', 'Me di cuenta de que mentía.']]) test(`Themenblatt und „Thema üben“ (${l}): vier Punkte, sieben Sätze und drei Auswahlaufgaben`, async ({ page }) => {
-  const db = freshDB(l); db.settings.autoplay = false;
+test('Themenblatt und „Thema üben“: vier Punkte, sieben Sätze und drei Auswahlaufgaben', async ({ page }) => {
+  const db = freshDB('es'); db.settings.autoplay = false;
   await seed(page, db);
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=ref][data-r=topics]'); await page.click('[data-a=topic][data-t=prep]');
-  await expect(page.locator('.pop')).toContainText(rule);
+  await expect(page.locator('.pop')).toContainText('Me di cuenta de que mentía.');
   await page.click('.pop [data-a=trapgo]');
   let sentences = 0, generated = 0;
   for (let k = 0; k < 10; k++) {

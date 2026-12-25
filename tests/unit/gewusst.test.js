@@ -142,6 +142,14 @@ test('Erzeugte Aufgabe: die eine andere Stelle misst gegen die nächste richtige
   assert.ok(s.after.res.good && !s.after.res.near);
   assert.equal(s.after.slips.slip, 1);
 });
+test('„Meine ist auch richtig“ nur, wo es mehrere richtige Fassungen geben kann (bis 26.12.34 zwölf Browser-Tests)', () => {
+  for (const [gen, shown] of [['serestar', false], ['porpara', false], ['conj', false], ['np', true], ['tempus', true], ['inte', true], ['trans_sv', true], ['spot_sv', false], ['genus_sv', false], ['det_es', true], ['verbind_sv', false], ['prep_es', false]])
+    for (let k = 0; k < 6; k++) {
+      const data = JSON.parse(app.run(`JSON.stringify(GENS['${gen}'].make())`)), can = app.run(`canAcceptMine({ type:'gen', gen:'${gen}', data:${JSON.stringify(data)} }, { result:'bad', input:'zzz' })`);
+      assert.equal(can, shown && !data.gap, `${gen}: ${data.full}`);
+    }
+  assert.equal(app.run(`canAcceptMine({ type:'free' }, { result:'bad', input:'', gaveUp:true })`), false, 'nach „Weiß ich nicht“ nie');
+});
 test('Uhrzeit in Worten: „Meine ist auch richtig“ nach „Doch gewusst“, beim Hören (Zahl) nicht', () => {
   const write = { type:'gen', gen:'time_sv', data:{ kind:'time', mode:'write', clock:'8:15', answers:['kvart över åtta'], full:'Klockan är kvart över åtta.', note:'', label:'', trap:'zeit' } };
   const hear = { type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say:'Klockan är kvart över sju.', clock:'7:15', h:7, m:15, answers:['7:15'], full:'Klockan är kvart över sju.', note:'', label:'', trap:'zeit' } };

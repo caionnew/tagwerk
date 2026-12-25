@@ -274,9 +274,9 @@ test('Rundenende: je Thema Schätzung und Veränderung, aufgeklappt von wo nach 
   let h = run(`(S.topicOpen = 'species', topicsHtml(S.run))`);
   assert.doesNotMatch(h, /klar über Schnitt/i, 'kein Wechsel');
   const det = h.slice(h.lastIndexOf('<', h.indexOf('class="tdet')));
-  assert.match(text(det), /^die guten Hunde.*Fehlerquote [\d,]+ → [\d,]+ % Regel und Beispiele/);
+  assert.match(text(det), /Fehlerquote [\d,]+ → [\d,]+ % die guten Hunde.*Regel und Beispiele/);
   assert.equal((det.match(/class="mring"/g) || []).length, 1);
-  assert.ok(det.indexOf('class="tdest"') > det.indexOf('class="rks"'), 'erst die Antworten, dann die Schätzung (seit 26.12.6)');
+  assert.ok(det.indexOf('class="tdest"') < det.indexOf('class="rks"'), 'erst die Schätzung, dann die Antworten (dein Wunsch vom 25.12., 26.12.6 bis .34 umgekehrt)');
   // Gebaut wie eine Zeile: Tipp öffnet „Deine Zahlen“ (vorher ein eigener Link darunter)
   assert.match(det, /<button type="button" data-a="topic" data-t="species" data-z="1" class="tdest" aria-label="Geschätzte Fehlerquote: geschätzt [\d\s]+% falsch, wahrscheinlich [\d\s]+% bis [\d\s]+%, durch dieses Tagwerk von [\d,]+ auf\s[\d,]+\s%">/);
   assert.match(det, /data-t="species">Regel und Beispiele<\/button><button type="button" class="link" data-a="trapgo" data-t="species">Thema üben/);

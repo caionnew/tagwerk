@@ -5,8 +5,10 @@
 // Erklärung steht nur da, wenn er genau diese Stelle trifft. Bis 26.12.5 standen hier Sätze wie „Der knifflige Teil stimmt: „om“. Nur
 // zwei Wörter sind anders: …“, die den Vergleich darüber wiederholten.
 
-const diffKey = w => deacc(altKey(w));
-const diffWords = x => String(x || '').split(/\s+/).filter(w => wordCore(w));
+// „i morgon“ ist ein Wort (seit 26.12.35), sonst stand „hos annonsagenturen imorgon → på reklambyrån i morgon“ da, obwohl imorgon stimmt
+const DIFF_ONE = /^(?:dag|morgon|går|kväll|morse|natt|stället)(?=$|[^\p{L}])/iu;
+const diffKey = w => deacc(altKey(w)).replace(/^i /, 'i');
+const diffWords = x => String(x || '').split(/\s+/).filter(w => wordCore(w)).reduce((a, w) => { if (a.length && /^i$/i.test(a[a.length - 1]) && DIFF_ONE.test(w)) a[a.length - 1] += ` ${w}`; else a.push(w); return a; }, []);
 const cores = ws => ws.map(wordCore).join(' ');
 // Stellen, an denen deine Antwort von der richtigen Fassung abweicht, von links nach rechts:
 //   { m, w } deins und richtig (m leer: fehlt, w leer: zu viel), { order:[m, w] } dieselben Wörter in anderer Folge,
@@ -390,7 +392,9 @@ function fixInfo(lang, ex, c){
   const outside = !c.aim && !part && !!(!!c.keyOk || !!c.posOk || (c.kind === 'vocab' && !c.vocabTopic) || c.kind === 'spell');
   const note = d ? d.note || '' : noteOf(item) || (item && trapMeta(lang, item.trap) ? trapMeta(lang, item.trap).short : '') || '';
   // Aus der Erklärung nur die Sätze, die eines der Wörter nennen (täcka heißt zudecken), nicht die zur richtigen Stelle
-  const words = spots.flatMap(s => [s.m, s.w]).flatMap(x => String(x || '').split(/\s*…\s*/)).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase());
+  const words = spots.flatMap(s => [s.m, s.w]).flatMap(x => String(x || '').split(/\s*…\s*/)).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase())
+    // Lange Wörter auch in der Grundform: Die Erklärung sagt reklambyrå, im Satz steht reklambyrån (seit 26.12.35)
+    .flatMap(x => { const e = x.length >= 7 && !/ /.test(x) ? lookupWord(lang, x) : null; return e && e.l && e.l.length >= 6 ? [x, e.l.toLowerCase()] : [x]; });
   const S0 = note.split(' ').reduce((a, w) => { const l = a.length - 1; if (l >= 0 && (!endsSentence(a[l]) || a[l].endsWith('…') || /(^| )(ugs|bzw|etw|jmd|z|B)\.$/.test(a[l]))) a[l] += ` ${w}`; else a.push(w); return a; }, []);
   const names = t => { const N = ' ' + t.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' '; return words.some(w => N.includes(' ' + w + ' ')); };
   // „Auch …“ und „Oder …“ schließen an den Satz davor an

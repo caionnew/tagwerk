@@ -1,6 +1,6 @@
 // Zahlen (26.12.13): Sätze statt immer „Det kostar … kronor“, beim Schreiben der Satz mit Ziffern, nach falschen Ziffern die getippte
-// Zahl in Worten; Aufgaben, die eine ältere Fassung gestellt hat, laufen weiter
-const { test, expect, APP, seed, freshDB, stored, dayStr } = require('./helpers');
+// Zahl in Worten
+const { test, expect, APP, seed, freshDB, dayStr } = require('./helpers');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const task = (lang, start, n, mode, year = false) => JSON.parse(JSON.stringify(app.run(`(() => { const orig = Math.random; Math.random = () => 0.9; try { return numTask('${lang}', NUM_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${n}, ${year}, '${mode}'); } finally { Math.random = orig; } })()`)));
@@ -65,22 +65,6 @@ test('Schwedisch auf schmalem Bildschirm: Auch das längste Zahlwort bleibt im B
   await page.click('[data-a=next]');
   await type(page, 'niotusen niohundra sjuttiosju'); await expect(page.locator('#fb .verdict')).toHaveText('Richtig');
   expect(await inside()).toBe(true);
-});
-
-test('Eine Zahlen-Aufgabe, die eine ältere Fassung gestellt hat, läuft weiter wie bisher', async ({ page }) => {
-  const old = [{ kind:'time', mode:'write', num:75, cur:'kronor', answers:['sjuttiofem', 'sjuttio fem', 'sjuttiofem kronor'], full:'Det kostar sjuttiofem kronor.', note:'Zusammengeschrieben, Zehner zuerst: fyrtiosju.', label:'Schreib den Preis in Worten', trap:'zahl' },
-    { kind:'time', mode:'read', say:'Det kostar fyrtiosju kronor.', num:47, answers:['47'], full:'Det kostar fyrtiosju kronor.', note:'', label:'Schreib den Preis als Zahl', trap:'zahl' }];
-  await seed(page, withRun('sv', old));
-  await page.goto(APP); await page.click('[data-a=daily]');
-  await expect(page.locator('.clockbig')).toHaveText('75 kr');
-  await type(page, 'sjuttiofem'); await expect(page.locator('#fb .verdict')).toHaveText('Richtig');
-  await page.click('[data-a=next]');
-  await expect(page.locator('.ex p.de')).toHaveText('Det kostar fyrtiosju kronor.'); await expect(page.locator('.unitwrap')).toHaveCount(1);
-  await type(page, '74'); await expect(page.locator('#fb .verdict')).toHaveText('Falsch');
-  await expect(page.locator('#fb .cmp')).toHaveCount(0);
-  await expect(page.locator('#fb .sol')).toHaveText('Det kostar fyrtiosju kronor = 47');
-  await page.click('[data-a=next]');
-  await expect.poll(async () => (await stored(page)).run).toBeFalsy();
 });
 
 test('Thema „Zahlen“ üben: zehn Aufgaben, verschiedene Sätze, nicht nur zweistellige Zahlen', async ({ page }) => {

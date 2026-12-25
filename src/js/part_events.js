@@ -478,6 +478,9 @@ const ACTIONS = {
     else render();
   },
   'postopen'(b, e, r, a){ S.pop = { type:'post', lang:S.lang, id:b.dataset.id }; renderPopup(); },
+  'himmel'(b, e, r, a){ S.pop = { type:'himmel', lang:S.lang }; renderPopup(); },
+  'uvas'(b, e, r, a){ S.pop = { type:'uvas', lang:'es', eat:uvasDone() ? UVA_POS.map((x, i) => i) : [] }; renderPopup(); },
+  'uva'(b, e, r, a){ uvaEat(Number(b.dataset.i)); },
   'posttab'(b, e, r, a){ S.postTab = b.dataset.t; render(); },
   'postadd'(b, e, r, a){
     const lang = (S.view === 'runDone' && S.run && S.run.lang) || (S.pop && S.pop.type === 'post' && S.pop.lang) || S.lang;
@@ -603,7 +606,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.a;
   if (!['coldel', 'reset'].includes(a)) S.armed = null;
   if (a === 'reset' && S.armed && S.armed !== 'reset:' + (b.dataset.l || S.lang)) S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postadd'].includes(a)) { S.pop = null; renderPopup(); }
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   const fn = ACTIONS[a];
   if (fn) fn(b, e, r, a);

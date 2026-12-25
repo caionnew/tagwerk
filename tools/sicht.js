@@ -114,6 +114,7 @@ const answerKlar = p => answerOnly(p, topicItems('sv', 'bisats'));
 // Im Themenblatt bis zu einer Zwischenüberschrift scrollen (Anfang des Texts, etwa „Verlauf seit …“)
 const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = (document.querySelector('.popin') || document.querySelector('.pop')); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);
 const toHead = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === t); if (h) h.scrollIntoView({ block:'start' }); }, text);
+const toFind = p => p.evaluate(() => document.querySelector('.find').scrollIntoView({ block:'end' }));
 // Nomen tauschen: das typische Versehen, nur das Nomen ersetzt und den Rest stehen gelassen
 const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = await p.textContent('.ex .de b'), b = await p.textContent('.vocab .swapto'); await p.fill('#answer', src.trim().replace(a.trim(), b.trim())); await p.click('[data-a=check]'); };
 const swapOpen = [click('[data-a=tab][data-v=extra]'), click('[data-a=forms]'), click('[data-a=gengo][data-g=det_es]')];
@@ -296,6 +297,16 @@ const SCENES = [
   ['himmel-madrid-sichel', () => skyDoneDB('es'), [], '2027-01-12T18:30:00'],
   ['himmel-madrid-milchstrasse', () => skyDoneDB('es'), [], '2026-12-29T20:00:00'],
   ['himmel-madrid-august', () => skyDoneDB('es'), [], '2027-08-03T21:30:00'],
+  // Land & Leute zum Moment, Himmelsblatt, zwölf Trauben (seit 26.12.30)
+  ['moment-mond', rich, [toFind], '2026-11-20T18:30:00'],
+  ['moment-merienda', () => richDB('es'), [toFind], '2026-11-18T17:30:00'],
+  ['moment-daemmerung', rich, [toFind], '2027-01-05T14:50:00'],
+  ['moment-smultron', rich, [toFind], '2027-06-20T19:00:00'],
+  ['blatt-himmel-sv', rich, [click('[data-a=himmel]')], '2026-12-25T18:30:00'],
+  ['blatt-himmel-es', () => richDB('es'), [click('[data-a=himmel]')], '2027-06-10T13:00:00'],
+  ['silvester', () => richDB('es'), [toFind], '2026-12-31T18:00:00'],
+  ['trauben', () => richDB('es'), [click('[data-a=uvas]'), click('.uva >> nth=5'), click('.uva >> nth=1'), click('.uva >> nth=11'), p => p.waitForTimeout(400)], '2026-12-31T18:00:00'],
+  ['trauben-fertig', () => richDB('es'), [click('[data-a=uvas]'), async p => { for (let i = 0; i < 12; i++) await p.click(`.uva[data-i="${i}"]`); }], '2026-12-31T18:00:00'],
   ['himmel-see-sommer', rich, [], '2027-07-15T11:00:00'],
   ['himmel-lucia', rich, [], '2026-12-13T16:00:00'],
   ['himmel-valborg', rich, [], '2027-04-30T19:30:00'],

@@ -4,6 +4,13 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Flair, vorgeschlagen am 25.12. und nicht gewählt (gebaut in 26.12.30: Land & Leute zum Moment, Himmelsblatt, Trauben):**
+  - *Auf Postkarten antworten* (B): zwei, drei Sätze zurückschreiben. Dein Urteil: möchtest du nicht.
+  - *Stempelbuch mit Orten* (C+): sammelt, was der Kalender und das Album schon zeigen.
+  - *Ton zu den Trauben* (C): Glockenschläge am Handy, meist in Gesellschaft; nicht ungefragt.
+  - *Sätze im Himmelsblatt* („Heute ist es drei Minuten heller“) (C+): Die Zahlen sagen dasselbe kürzer.
+  - *Hinweis auf das Wetter* (D): die App weiß es offline nicht; der Himmel darf es malen, behaupten darf sie es nicht.
+
 - **Alte Quote am Rundenende, vier Darstellungen (24.12.; gebaut in 26.12.26: großer Ring um vorher, Punkt für jetzt):**
   - *Ring so groß wie der Punkt, darunter* (C, bis 26.12.19): bis etwa einen Prozentpunkt unsichtbar.
   - *Schweif von vorher zum Punkt* (C, 26.12.20 bis 26.12.25): dasselbe Problem, und wo vorher war, liest man nicht ab. Dein Urteil: die alte Quote soll zu sehen sein.

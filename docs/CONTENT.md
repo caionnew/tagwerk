@@ -121,6 +121,7 @@ Eine Zeile pro Form: `Form|Grundform|Deutsch`. Verbformen der Generatoren erzeug
 | Datei | Inhalt |
 |---|---|
 | `src/data/kultur.js` | Land & Leute: Kategorie, Titel (Zielsprache), Text, Beispielsatz, optional Varianten mit Flagge, Karte und passende Lesetexte (`txt`) |
+| `src/data/bilder.js` | Bilder zu Land & Leute, gleiche `id` wie die Karte; Beschreibung in `BILD_DESC` |
 | `src/data/terms.js` | Grammatik- und App-Begriffe zum Antippen; Suchmuster als regulärer Ausdruck, Erklärung und Beispiel je Sprache |
 | `src/data/fundstueck.js` | Feste mit Datumsfunktion (bewegliche Feste über `easter()`), falsche Freunde, Begrüßungen |
 | `src/js/forms.js` | Genus-Wörter (`GENUS`, Träger in `GENUS_CARRY`, Stoffnamen in `GENUS_MASS`, Paare mit gleicher Endung und verschiedenem Genus für „Welches Wort passt?“ in `GENUS_PAIRS`), Fehler-finden-Rahmen, Umbauen, Uhrzeiten |
@@ -156,6 +157,8 @@ Ruhig und sachlich, keine Ausrufezeichen, keine Füllwörter, Fakten nur, wenn s
 - **Abgrenzung:** Falsche Freunde (Deutsch–Zielsprache) stehen in `fundstueck.js`, Redewendungen in der Satzbank (Thema „Redewendungen“), längere Geschichten in den Lesetexten. Eine Karte wiederholt keinen dieser Einträge; gibt es einen passenden Lesetext, verlinkt sie ihn mit `txt`.
 - **„Ohne deutsches Wort“ (Kategorie `wort`, seit 26.12.7):** ein Wort, für das Deutsch mehrere braucht. Gibt es doch eines, gehört es nicht hierher (klämdag = Brückentag, vergüenza ajena = Fremdscham). Der Text sagt die Bedeutung und eine Sache, die man sonst nicht wüsste (woraus es gebaut ist, was das Gegenstück ist). Der Beispielsatz muss sich aus dem Deutschen zurückübersetzen lassen, denn er geht mit „Ins Tagwerk“ in die Übung.
 - **Karte nur, wenn sie etwas zeigt:** regionale Verteilung, die man sich über das Bild merkt. Länder, für die die Quellen nicht übereinstimmen, bleiben grau statt geraten.
+- **Zum Moment (seit 26.12.30, `KULTUR_WANN` in `part_moment.js`):** Eine Karte kann eine Bedingung haben (Uhrzeit, Wochentag, Datum, Sonne, Mond) und nennt dann den Grund über sich. Der Grund ist eine Tatsache in höchstens 34 Zeichen, kein Satz und nichts über das Wetter. Neue Karten brauchen keine Bedingung; nur wenn es einen Augenblick gibt, zu dem das Wort wirklich gehört.
+- **Bild nur, wenn das Wort ein Bild ist** (mångata ja, senast nein). Gezeichnet wie die vorhandenen: Flächen und Verläufe, 320 × 160, ohne Text außer Wörtern der Zielsprache, bewegt nur `transform` und `opacity`.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

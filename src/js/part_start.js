@@ -116,12 +116,13 @@ function greeting(lang, now = new Date()){
   if (h >= 14 && h < 16 && di % 2) return on(G.noon);
   return on(G[slot]);
 }
-// Gruß für den Kopf von „Heute“: Wörter antippbar, am Feiertag mit Zeichen. Bewegt wird das Zeichen nur beim ersten Zeichnen am Tag.
+// Gruß für den Kopf von „Heute“: Wörter antippbar, dahinter ein Zeichen: am Feiertag das passende, sonst Sonne oder Mond, wie sie
+// gerade stehen (seit 26.12.30). Tipp öffnet das Himmelsblatt (skyBtn in part_moment.js). Bewegt wird das Zeichen nur beim ersten Zeichnen am Tag.
 function greetHtml(lang, now = new Date()){
   const t = fmt(now), g = greeting(lang, now), hol = holidayGreet(lang, t), orn = hol && hol.g === g ? hol.orn : '';
   const anim = orn && S.greetAnim !== t + lang;
   if (anim) S.greetAnim = t + lang;
-  return `<p class="hello-g wordrow" lang="${lang}">${hangLead(linkWords(g, lang))}${orn ? `<svg class="orn orn-${orn}${anim ? ' go' : ''}" viewBox="0 0 24 24" aria-hidden="true">${ORN[orn]}</svg>` : ''}</p>`;
+  return `<p class="hello-g wordrow" lang="${lang}">${hangLead(linkWords(g, lang))}${skyBtn(lang, orn ? `<svg class="orn orn-${orn}${anim ? ' go' : ''}" viewBox="0 0 24 24" aria-hidden="true">${ORN[orn]}</svg>` : '', now)}</p>`;
 }
 // Der Gruß steht in einer Zeile neben Sprache und Zahnrad (CSS: nowrap; bis 24.170 neben der Woche). Wie breit er ist, hängt an der Schrift des Geräts: Noto Serif und
 // Georgia laufen gut ein Sechstel breiter als Times, DejaVu Serif (Linux ohne Noto, so in der CI) noch breiter. Darum gemessen statt

@@ -5331,6 +5331,16 @@ utgåva||Ausgabe (en-Wort)
 utgåvan|utgåva|die Ausgabe
 pappersutgåvan|pappersutgåva|die gedruckte Ausgabe
 upplagan|upplaga|die Auflage, die Ausgabe
+soluppgång||Sonnenaufgang (en-Wort)
+solnedgång||Sonnenuntergang (en-Wort)
+månuppgång||Mondaufgang (en-Wort)
+månnedgång||Monduntergang (en-Wort)
+månen|måne|der Mond
+längd||Länge (en-Wort)
+nymåne||Neumond (en-Wort)
+fullmåne||Vollmond (en-Wort)
+tilltagande||zunehmend
+avtagande||abnehmend
 `,
 es: `tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig
@@ -6353,7 +6363,7 @@ conferencia|conferencia|Konferenz, Vortrag
 ayuntamiento|ayuntamiento|Rathaus, Stadtverwaltung
 increíble|increíble|unglaublich
 cambiado|cambiar|verändert (Partizip)
-llena|lleno|voll (weiblich); se llena de = füllt sich mit
+llena|lleno|voll (weiblich); se llena de = füllt sich mit; luna llena = Vollmond
 pescador|pescador|Fischer
 vestido|vestido|Kleid; als Partizip: gekleidet, angezogen
 vestida|vestido|gekleidet, angezogen (weiblich: vestida de negro = schwarz gekleidet)
@@ -8799,7 +8809,7 @@ sepúlveda||Sepúlveda (Nachname)
 jimmy||Jimmy (Vorname)
 gómez||Gómez (Nachname)
 misión||Mission, Auftrag; misión cumplida = Auftrag erfüllt
-salida||Ausgang; Abfahrt
+salida||Ausgang; Abfahrt; salida del sol = Sonnenaufgang
 punta||Spitze
 promedio||Durchschnitt; en promedio = im Durchschnitt
 firme||fest, stabil (auch: unterschreibe, von firmar)
@@ -10669,6 +10679,14 @@ felicitar||beglückwünschen, gratulieren; felicitar por = gratulieren zu
 oler||riechen; oler a = riechen nach
 fallecer||sterben (gehoben), versterben
 utilizar||benutzen, verwenden
+duración||Dauer (la duración)
+creciente||zunehmend; luna creciente = zunehmender Mond
+menguante||abnehmend; luna menguante = abnehmender Mond
+salud||Gesundheit (la salud); ¡salud! = prost!, auch: Gesundheit!
+amor||Liebe (el amor)
+valor||Mut; Wert (el valor)
+aventuras|aventura|Abenteuer
+puesta|poner|gestellt, gelegt (Partizip, weiblich); puesta de sol = Sonnenuntergang; puesta de la luna = Monduntergang
 `
 };
 

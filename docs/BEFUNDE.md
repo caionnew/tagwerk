@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Land & Leute zum Moment: wie oft, wie verteilt (25.12.), erledigt in 26.12.30
+
+Ein Jahr gerechnet, die App täglich einmal zu wechselnder Uhrzeit offen, ohne alte Sätze zum Erinnern (dann sind es 224 bis 229 Karten im Jahr; mit ihnen rund ein Drittel weniger).
+
+- **47 bis 72 der Karten im Jahr passen zum Moment,** je nach Übungszeit; nur morgens und nachmittags 39. Der Rest kommt der Reihe nach, jede Karte kommt weiter dran.
+- **Abstand sechs statt vier Wochen:** Bei vier kam ‹mångata› 18-mal im Jahr, bei sechs 12-mal (davon 6-mal der Reihe nach). Die Reihe überspringt, was in den letzten acht Tagen zum Moment kam.
+- **Genauigkeit der Auf- und Untergänge:** geprüft an den Sonnenwenden 2026 und 2027 für beide Städte, höchstens vier Minuten Abweichung vom Kalender erlaubt (Test).
+
 ## Zahl der Übungen, und warum trotz freier Plätze etwas wartet (25.12.), erledigt in 26.12.29
 
 **Deine Frage: Was, wenn auch bei den Übungen alles sitzt?** Bis 26.12.28 blieb es bei sechs, und die Übung des Tages lief dann doch wieder reihum (alle 8 bis 10 Tage statt der Kontrolle nach vier Wochen). Jetzt hängt die Zahl daran, was sitzt (B+): keine Übung des Tages, wenn keine offen und keine Kontrolle fällig ist; tägliche Formen, die sitzen, jeden dritten Tag; mindestens zwei Übungen. Die leeren Plätze bekommen wartende Sätze, sonst wird das Tagwerk kürzer.

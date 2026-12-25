@@ -602,6 +602,70 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .find-p .wordrow{ font-size:var(--fs-9); color:var(--accent-ink); }
 .find-g{ font-size:var(--fs-4); color:var(--muted); }
 .find .link{ margin-top:8px; }
+/* Bilder zu Land & Leute (bilder.js), randlos über dem Titel. Bewegt nur auf „Heute“ (.live), in der Sammlung stehen sie still. */
+.kpic{ margin:0 -16px 12px; line-height:0; }
+.kbild{ display:block; width:100%; height:auto; aspect-ratio:2; }
+.kcard .kpic{ margin-top:-14px; }
+.kcard .kbild{ border-radius:var(--r-l) var(--r-l) 0 0; }
+.find-k + .kpic{ margin-top:8px; }
+.kb-t{ font-family:var(--serif); font-size:var(--fs-4); font-style:italic; fill:#F3E7D4; }
+.kb-cat, .kb-lamp{ transform-box:fill-box; }
+.kb-cat{ transform-origin:30% 100%; }
+@media (prefers-reduced-motion: no-preference){
+  .live .kb-sh{ animation:kbShim 3.4s ease-in-out calc(var(--i) * -.55s) infinite; }
+  .live .kb-steam{ animation:kbSteam 4s ease-in-out infinite; }
+  .live .kb-mist{ animation:kbMist 26s ease-in-out infinite alternate; }
+  .live .kb-cat{ animation:kbCat 5s ease-in-out infinite; }
+  .live .kb-curt{ animation:kbCurt 9s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 0; }
+}
+@keyframes kbShim{ 50%{ opacity:.25; transform:translateX(3px); } }
+@keyframes kbSteam{ 0%{ opacity:0; transform:translateY(5px); } 40%{ opacity:.6; } 100%{ opacity:0; transform:translateY(-6px); } }
+@keyframes kbMist{ to{ transform:translateX(50px); } }
+@keyframes kbCat{ 0%, 62%, 100%{ transform:none; } 70%, 80%{ transform:rotate(3deg); } 75%{ transform:rotate(-1deg); } }
+@keyframes kbCurt{ to{ transform:skewX(-2deg); } }
+/* Himmel heute: Zeichen neben dem Gruß (Tippfläche 44 px, rechts 8 px in den Rand von .hello-g), Bild und Angaben im Blatt */
+.skyb{ position:relative; display:inline-block; margin:0; padding:0; border:0; background:none; font:inherit; line-height:inherit; color:inherit; }
+.skyb::after{ content:''; position:absolute; right:-8px; top:calc(50% - 22px); width:44px; height:44px; }
+.skyb:active{ opacity:.6; }
+.orn-mo circle{ stroke-width:1.2; opacity:.32; }
+.orn-mo path{ fill:currentColor; stroke:none; }
+.hfig{ display:block; width:100%; height:auto; margin:12px 0 2px; overflow:visible; }
+.hf-s, .hf-m, .hf-o{ fill:none; stroke-linecap:round; }
+.hf-s{ stroke:#E5A23C; stroke-width:2; }
+.hf-m{ stroke:var(--muted); stroke-width:1.2; opacity:.55; }
+.hf-o{ stroke:#E5A23C; stroke-width:1.4; stroke-dasharray:.1 5; opacity:.8; }
+.hf-h{ stroke:var(--faint); stroke-width:1; }
+.hf-t{ font-size:var(--fs-1); fill:var(--muted); paint-order:stroke; stroke:var(--surface); stroke-width:3; stroke-opacity:.7; }
+.hf-sun{ fill:var(--surface); stroke:#E5A23C; stroke-width:2; }
+.hf-sun.on{ fill:#F2B34C; }
+.hf-moon circle{ fill:var(--surface); stroke:var(--muted); stroke-width:1.2; }
+.hf-moon path{ fill:var(--muted); }
+.htab th[scope="row"]{ font-size:var(--fs-6); font-weight:var(--fw-regular); }
+.htab td{ font-weight:var(--fw-medium); }
+.htab tbody + tbody tr:first-child > *{ padding-top:16px; }
+/* Zwölf Trauben: Dolde zum Antippen, unten Monat und Wunsch */
+.uvas-c .primary{ margin-top:12px; }
+.uvb{ position:relative; max-width:300px; margin:14px auto 0; aspect-ratio:300 / 176; }
+.uvb svg{ position:absolute; inset:0 0 auto; width:100%; height:auto; overflow:visible; }
+.uv-l{ fill:#7E9B5A; }
+.uv-s{ fill:none; stroke:#8A6B45; stroke-width:4; stroke-linecap:round; }
+.uva{ position:absolute; width:17%; aspect-ratio:1; margin:0; padding:0; border:0; border-radius:50%; translate:-50% 0; background:radial-gradient(circle at 34% 28%, #EEF3BE 0 7%, #C3CF7C 24%, #93A84F 62%, #6D8440); box-shadow:0 2px 5px rgba(40, 50, 20, .28); transition:transform var(--dur-1) var(--ease); }
+.uva:active{ transform:scale(.92); }
+.uva.ate{ transform:scale(.3); opacity:0; pointer-events:none; }
+.uv-w{ margin:14px 0 0; font-family:var(--serif); font-size:var(--fs-11); line-height:1.25; text-align:center; color:var(--accent-ink); }
+.uv-d{ margin:2px 0 4px; font-size:var(--fs-4); text-align:center; color:var(--muted); }
+.uvl{ width:auto; margin:14px auto 4px; }
+.uvl th[scope="row"]{ width:auto; font-size:var(--fs-3); font-weight:var(--fw-regular); color:var(--muted); }
+.uvl td{ padding-left:8px; text-align:left; font-family:var(--serif); font-size:var(--fs-6); font-weight:var(--fw-regular); color:var(--accent-ink); }
+.uvl td + th[scope="row"]{ padding-left:16px; }
+@media (max-width:374px){ .uvl td{ font-size:var(--fs-5); } .uvl td + th[scope="row"]{ padding-left:10px; } }
+.uvfw{ position:relative; height:72px; }
+.uvfw i{ position:absolute; left:50%; top:60%; width:3px; height:12px; margin:-6px -1.5px; border-radius:var(--r-pill); background:#E5A23C; transform:rotate(var(--a)) translateY(-26px); }
+.uvfw i:nth-child(even){ height:7px; background:#D9705A; }
+@media (prefers-reduced-motion: no-preference){ .uvfw.fresh i{ animation:uvBurst .8s var(--ease) both; } }
+@media (prefers-reduced-motion: no-preference){ .uva.now{ animation:uvEat var(--dur-2) var(--ease) both; } .uv-w.now{ animation:fadeIn var(--dur-2) var(--ease); } }
+@keyframes uvEat{ from{ transform:none; opacity:1; } }
+@keyframes uvBurst{ from{ opacity:0; transform:rotate(var(--a)) translateY(-4px) scaleY(.4); } }
 /* Bewegung: kurz, nur wo sie Orientierung gibt */
 @keyframes fbIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
 @keyframes popIn{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
@@ -651,7 +715,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 #tabs button{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:var(--fs-3); padding-top:7px; padding-bottom:7px; }
 #tabs .ico{ width:21px; height:21px; }
 /* Begrüßung */
-.hello-g{ margin:0; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); white-space:nowrap; }
+.hello-g{ margin:0 -8px 0 0; padding-right:8px; font-family:var(--serif); font-size:var(--fs-12); line-height:1.2; color:var(--accent-ink); white-space:nowrap; }
 /* Anweisung in der Zielsprache („Fortgeschritten“): wie die Anweisung, gepunktet unterstrichen, Tipp zeigt sie deutsch */
 .kick-tl{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; border-bottom:1.5px dotted color-mix(in srgb, currentColor 45%, transparent); }
 /* Himmel über Stockholm und Madrid (seit 24.169.0, part_sky.js). Die Farben der drei Wolken setzt skyRender auf <html> (--sk1 bis

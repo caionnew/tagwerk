@@ -103,7 +103,8 @@ function weekStrip(){
 function findHtml(lang){
   // Offene Reihe: Fortsetzung statt Fundstück (part_series.js)
   const cont = seriesContinue(lang); if (cont) return cont;
-  const f = fundstueck(lang);
+  if (lang === 'es' && uvasOn()) return uvasHtml();
+  const f = fundstueck(lang, today(), new Date());
   if (f.kind === 'event') {
     const when = f.diff === 0 ? 'heute' : f.diff === 1 ? 'morgen' : `in ${f.diff} Tagen`;
     return `<section class="find"><p class="find-k">${lang === 'sv' ? 'Bald in Schweden' : 'Bald in der spanischsprachigen Welt'} · ${when}</p>
@@ -119,7 +120,8 @@ function findHtml(lang){
       <p class="find-h find-de" lang="de">${esc(f.item.de)}</p>
       ${open ? `<div class="find-p reveal"><span class="wordrow" lang="${lang}">${hangLead(linkWords(f.item.target, lang))}</span>${speakBtn(f.item.target, lang)}</div>` : `<button type="button" class="link" data-a="findopen" data-id="${f.item.id}">Auflösen</button>`}</section>`;
   }
-  if (f.kind === 'kultur') return `<section class="find"><p class="find-k">Land & Leute · ${KULTUR_CATS[f.e.cat]}</p>${kulturBody(f.e, lang, true)}<button type="button" class="link find-more" data-a="ref" data-r="kultur">Alle ${KULTUR[lang].length} ansehen</button></section>`;
+  if (f.kind === 'kultur' && f.hit) kulturSeen(f.e.id);
+  if (f.kind === 'kultur') return `<section class="find"><p class="find-k">Land & Leute · ${esc(f.why || KULTUR_CATS[f.e.cat])}</p>${kulturBody(f.e, lang, true)}<button type="button" class="link find-more" data-a="ref" data-r="kultur">Alle ${KULTUR[lang].length} ansehen</button></section>`;
   const ff = f.ff;
   return `<section class="find"><p class="find-k">Falscher Freund</p>
     <p class="find-h"><span class="wordrow" lang="${lang}">${esc(ff[0])}</span> = ${esc(ff[1])}</p>
@@ -411,6 +413,8 @@ function sheetOf(P){
   if (P.type === 'topic') return topicSheetHtml(P);
   if (P.type === 'term') return termSheetHtml(P);
   if (P.type === 'post') return postSheetHtml(P);
+  if (P.type === 'himmel') return skySheetHtml(P);
+  if (P.type === 'uvas') return uvasSheetHtml(P);
   const e = P.entry;
   let body;
   const exs = examplesFor(P.lang, P.w);

@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.30
+**„Heute“ passt öfter zum Augenblick.** Die drei Ideen, die du ausgesucht hast.
+- **Land & Leute zum Moment:** Steht der Mond über Stockholm, kommt ‹mångata›, am Nachmittag ‹merendar›, im Juli ‹smultronställe›. Warum gerade diese Karte, steht darüber. 17 schwedische und 15 spanische Karten haben so eine Regel; dieselbe kommt auf diesem Weg erst nach sechs Wochen wieder, sonst läuft die Reihe weiter wie bisher.
+- **Zwölf Bilder dazu,** sechs je Sprache, gezeichnet. Bei ‹mångata› hat der Mond seine Phase von heute, solange er mehr als halb voll ist.
+- **Sonne und Mond zum Antippen:** Neben dem Gruß steht jetzt die Sonne oder der Mond, wie er gerade aussieht. Antippen zeigt Aufgang, Untergang und Tageslänge in Stockholm oder Madrid, auf Schwedisch oder Spanisch, dazu den Lauf beider über den Tag. Jedes Wort lässt sich nachschlagen.
+- **An Silvester zwölf Trauben:** nur im Spanischen, vom 31. Dezember bis in die Nacht. Jede Traube ist ein Monat mit einem Wunsch, zuerst Wörter aus deinen Sätzen.
+
 ## 26.12.29
 **Freie Plätze bleiben nicht mehr leer.** Es konnte vorkommen, dass 17 Wiederholungen kamen und trotzdem 6 Sätze warteten: Aus einem Thema kam höchstens ein Viertel, auch wenn noch Platz war.
 - **Wiederholungen:** Das Viertel je Thema gilt nur noch, solange der Tag damit voll wird. Sind danach Plätze frei, kommen die wartenden Sätze dran. Weniger wartende heißt auch: mehr neue Sätze.

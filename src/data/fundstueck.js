@@ -119,8 +119,15 @@ function roundPick(k, n){
   let s = 7; while (gcd(s, n) > 1) s++;
   return (k * s) % n;
 }
-// Wählt die Karte des Tages: ein Fest in den nächsten zwei Wochen, ein eigener Satz zum Erinnern oder ein falscher Freund
-function fundstueck(lang, t = today()){
+// Land & Leute nach der Reihe: Karte des Tages oder null, wenn ein falscher Freund dran ist. q zählt die Viererblöcke: zwei Tage Land &
+// Leute je Block (der dritte, solange es noch keine alten Sätze gibt, läuft versetzt mit)
+function kulturTurn(lang, di){
+  const slot = di % 4, q = Math.floor(di / 4), k = KULTUR[lang];
+  return slot === 0 ? null : k[roundPick(slot === 2 ? 2 * q + Math.floor(k.length / 2) : 2 * q + (slot === 3 ? 1 : 0), k.length)];
+}
+// Wählt die Karte des Tages: ein Fest in den nächsten zwei Wochen, ein eigener Satz zum Erinnern oder ein falscher Freund.
+// Mit now (seit 26.12.30) geht an den Tagen für Land & Leute vor, was zum Augenblick passt (kulturMoment in part_moment.js)
+function fundstueck(lang, t = today(), now = null){
   const di = dayIndex(t);
   const ev = nextEvent(lang, t, 14);
   // Feste am Tag selbst und sonst jeden dritten Tag, damit nicht tagelang dieselbe Karte steht
@@ -132,9 +139,8 @@ function fundstueck(lang, t = today()){
     const item = old[(di * 7919) % old.length];
     return { kind:'recall', item, ago:dayDiff(t, stOf(item.id).last) };
   }
-  // q zählt die Viererblöcke: zwei Tage Land & Leute je Block (der dritte, solange es noch keine alten Sätze gibt, läuft versetzt mit)
-  const q = Math.floor(di / 4);
-  if (slot !== 0) { const k = KULTUR[lang]; return { kind:'kultur', e:k[roundPick(slot === 2 ? 2 * q + Math.floor(k.length / 2) : 2 * q + (slot === 3 ? 1 : 0), k.length)] }; }
+  const turn = kulturTurn(lang, di), hit = turn && now ? kulturMoment(lang, now) : null;
+  if (turn) return { kind:'kultur', e:hit ? hit.e : now ? kulturPlain(lang, turn, t) : turn, why:hit ? hit.why : '', hit:!!hit };
   const list = FALSE_FRIENDS[lang];
-  return { kind:'friend', ff:list[roundPick(q, list.length)] };
+  return { kind:'friend', ff:list[roundPick(Math.floor(di / 4), list.length)] };
 }

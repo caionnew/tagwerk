@@ -98,12 +98,16 @@ test('Feiertage: eigener Gruß je Sprache und Zeitraum, Einzeltage vor Zeiträum
   }
 });
 
-test('Kopf: Zeichen zum Feiertagsgruß, bewegt nur beim ersten Zeichnen am Tag; gewöhnliche Tage ohne Zeichen', () => {
+test('Kopf: Zeichen zum Feiertagsgruß, bewegt nur beim ersten Zeichnen am Tag; an gewöhnlichen Tagen Sonne oder Mond (seit 26.12.30)', () => {
   const html = () => run(`greetHtml('sv', new Date(2026, 11, 13, 9, 0))`);
   run('S.greetAnim = null');
   assert.match(html(), /Glad.*lucia.*<svg class="orn orn-candle go"/);
   assert.match(html(), /<svg class="orn orn-candle"/, 'beim zweiten Mal ohne Bewegung');
-  assert.doesNotMatch(run(`greetHtml('sv', new Date(2026, 11, 1, 9, 0))`), /orn/);
+  // 1. Juni mittags steht die Sonne am Himmel, 1. Dezember abends nicht
+  const plain = when => run(`greetHtml('sv', new Date(${when}))`);
+  assert.match(plain('2026, 5, 1, 12, 0'), /<button type="button" class="skyb" data-a="himmel"[^>]*><svg class="orn" [^>]*><circle/);
+  assert.match(plain('2026, 11, 1, 20, 0'), /<svg class="orn" [^>]*><g class="orn-mo"/);
+  assert.match(html(), /<button type="button" class="skyb"[^>]*><svg class="orn orn-candle"/, 'auch das Festzeichen öffnet das Himmelsblatt');
   // Ohne Layout (Node) tut die Anpassung nichts
   run('fitGreeting()');
 });

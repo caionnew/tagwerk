@@ -4,6 +4,10 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Zeichen neben dem Gruß, zwei Vorschläge vom 25.12. (dein Urteil: ist okay so):**
+  - *An Festtagen Sonne oder Mond als Tippstelle, das Festzeichen nur daneben* (B−): Heute führt der Stern zum Himmelsblatt, das errät man nicht.
+  - *Um Neumond eine dunkle Scheibe mit deutlichem Rand und Stern* (C+): Heute steht dort ein blasser Ring; Tippen und Blatt gehen wie sonst.
+
 - **Bilder zu Land & Leute, was es nicht wurde (25.12.; gebaut in 26.12.31: Halbton-Druck):**
   - *Glatte Flächengrafik mit Verläufen* (D, 26.12.30): sieht aus wie aus dem Baukasten und passt nicht zum Punktraster des Himmels.
   - *Fotos von Commons wie bei den Postkarten* (C+): Lizenz und Größe je Bild, und für mångata oder friolero gibt es selten das eine passende.

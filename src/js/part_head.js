@@ -758,15 +758,15 @@ function backupSummary(){
   return `${n === 1 ? '1 Satz' : `${n} Sätze`}, ${days === 1 ? '1 Übungstag' : `${days} Übungstage`}`;
 }
 let saveTimer = null;
-// Speicherbedarf in Zeichen (≈ Byte): eigener Lernstand und alles andere unter derselben Adresse.
+// Speicherbedarf in Zeichen (≈ Byte): eigener Lernstand, Aufgehobenes der App (kept, part_reset.js) und alles andere unter derselben Adresse.
 // Firefox erlaubt pro Adresse etwa 5 MB localStorage, alle Seiten unter caionnew.github.io teilen sich das.
-const STORE = { own:0, other:0, limit:5 * 1024 * 1024, persisted:null };
+const STORE = { own:0, kept:0, other:0, limit:5 * 1024 * 1024, persisted:null };
 function measureStore(){
-  let own = 0, other = 0;
-  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = k.length + (localStorage.getItem(k) || '').length; if (k === KEY) own = n; else other += n; } } catch (e) {}
-  STORE.own = own; STORE.other = other;
+  let own = 0, kept = 0, other = 0;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), n = k.length + (localStorage.getItem(k) || '').length; if (k === KEY) own = n; else if (k.startsWith(KEY)) kept += n; else other += n; } } catch (e) {}
+  STORE.own = own; STORE.kept = kept; STORE.other = other;
 }
-const storeUsed = () => STORE.own + STORE.other;
+const storeUsed = () => STORE.own + STORE.kept + STORE.other;
 const STORE_WARN = 3 * 1024 * 1024;
 function save(){
   clearTimeout(saveTimer);

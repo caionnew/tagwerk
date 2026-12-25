@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = pat
 const ORDER = [
   'js/part_text.js', 'data/content.js', 'js/generators.js', 'js/forms.js', 'js/datum.js', 'js/verbformen.js', 'js/part_verb.js', 'data/gloss.js', 'data/fundstueck.js', 'data/terms.js', 'data/kultur.js', 'data/bilder.js', 'data/texte.js', 'data/reihen.js', 'data/geo.js', 'data/post.js', 'data/hier.js', 'data/nachtrag.js',
   'js/part_head.js', 'js/part_icons.js', 'js/part_fsrs.js', 'js/part_check.js', 'js/part_diff.js', 'js/part_also.js', 'js/part_online.js', 'js/part_speech.js', 'js/part_radio.js', 'js/part_read.js', 'js/part_series.js', 'js/part_start.js', 'js/part_shadow.js', 'js/part_dict.js',
-  'js/part_stats.js', 'js/part_model.js', 'js/part_long.js', 'js/part_write.js', 'js/part_ref.js', 'js/part_post.js', 'js/part_verlauf.js', 'js/part_sky.js', 'js/part_moment.js', 'js/part_bild.js', 'js/part_views.js', 'js/part_keys.js', 'js/part_run.js', 'js/part_rundone.js', 'js/part_progress.js', 'js/part_events.js'
+  'js/part_stats.js', 'js/part_model.js', 'js/part_long.js', 'js/part_write.js', 'js/part_ref.js', 'js/part_post.js', 'js/part_verlauf.js', 'js/part_sky.js', 'js/part_moment.js', 'js/part_bild.js', 'js/part_views.js', 'js/part_reset.js', 'js/part_keys.js', 'js/part_run.js', 'js/part_rundone.js', 'js/part_progress.js', 'js/part_events.js'
 ];
 function build(){
   const missing = ORDER.filter(f => !fs.existsSync(path.join(SRC, f)));

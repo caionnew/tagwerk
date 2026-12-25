@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.34
+**Zurücksetzen lässt sich rückgängig machen.**
+- **Sieben Tage aufgehoben:** Nach dem Zurücksetzen einer Sprache steht gleich „Rückgängig“ da, danach in den Einstellungen eine Zeile zum Wiederherstellen, auch nach einem Neustart der App. Zurück kommt alles: Sätze, Statistik, Etappen, gesammelte Sätze. Was du seitdem in der Sprache geübt hast, wird ersetzt; davor fragt die App.
+- **Blatt statt zweitem Tipp:** Es zeigt, wie viele Sätze und Übungstage gelöscht würden, und bietet vorher ein Backup an. Gelöscht wird erst mit der roten Taste, und die ist eine halbe Sekunde gesperrt, damit ein Doppeltipp nichts anrichtet.
+- **Gründlicher:** Auch der Schwerpunkt der Woche und das Gedächtnis für „klar über Schnitt“ werden jetzt mit zurückgesetzt; vorher blieben sie stehen.
+
 ## 26.12.33
 **Das Ergebnis des Tagwerks lässt sich noch einmal ansehen.** Dein Wunsch vom 25.12.
 - **Tipp auf die Leiste** der Tageskarte nach dem Tagwerk (die grünen und roten Felder, jetzt mit Pfeil): Das Rundenende ist wieder da, mit Themen, Fehlern und Bonus-Satz. Es bleibt bis zum Ende des Tages, auch nach einem Neustart der App, für jede Sprache eins.

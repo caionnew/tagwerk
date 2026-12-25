@@ -135,10 +135,28 @@ test('Rückgängig nach dem Einspielen bringt auch nachgeschlagene Wörter und T
   await page.click('.notice [data-a=undoimport]');
   await expect.poll(async () => (await stored(page)).used.looked).toEqual(db.used.looked);
   expect((await stored(page)).pace).toEqual(db.pace);
-  await page.click('[data-a=reset][data-l=sv]'); await page.click('[data-a=reset][data-l=sv]');
+  await page.click('[data-a=reset][data-l=sv]'); await page.click('.pop [data-a=resetgo]');
   await expect(page.locator('.notice')).toContainText('zurückgesetzt');
   await expect.poll(async () => (await stored(page)).used.looked).toEqual({ 'es:campoamor':{ diputada:'2026-01-02' } });
   expect((await stored(page)).pace).toEqual({ es:db.pace.es });
+});
+test('Sprache zurücksetzen: Doppeltipp auf die Zeile löscht nichts; Rückgängig, Neustart, Wiederherstellen', async ({ page }) => {
+  await page.setViewportSize({ width:360, height:640 });
+  await seed(page, richDB('es')); await page.goto(APP); await page.click('[data-a=settings] >> nth=0');
+  const count = async () => Object.keys((await stored(page)).st).filter(k => k.startsWith('es:')).length, n = await count(); expect(n).toBeGreaterThan(10);
+  const line = page.locator('[data-a=reset][data-l=es]'); await line.scrollIntoViewIfNeeded(); const at = await line.boundingBox();
+  // Zwei schnelle Tipps auf dieselbe Stelle, einmal wo die Zeile ist, einmal dort, wo die rote Taste liegt
+  await page.mouse.dblclick(at.x + at.width * 0.8, at.y + at.height / 2);
+  await page.waitForTimeout(700); expect(await count()).toBe(n);
+  if (!await page.locator('.pop').count()) await line.click();
+  const go = page.locator('.pop [data-a=resetgo]'); await expect(page.locator('.pop')).toContainText('Schwedisch bleibt, wie es ist'); await expect(page.locator('.pop .rtab')).toContainText('Geübte Sätze');
+  await page.click('.pop [data-a=popclose]'); await line.click(); await expect(go).toBeDisabled(); await go.click();
+  await expect(page.locator('.notice')).toContainText('Spanisch ist zurückgesetzt.'); await expect.poll(count).toBe(0);
+  await page.click('.notice [data-a=resetback]'); await expect(page.locator('.notice')).toContainText('Spanisch ist wieder da'); await expect.poll(count).toBe(n);
+  await line.click(); await go.click(); await expect.poll(count).toBe(0);
+  // Nach dem Neustart steht es noch in den Einstellungen
+  await page.reload(); await page.click('[data-a=settings] >> nth=0'); await expect(page.locator('[data-a=resetback][data-l=es]')).toContainText('Noch 7 Tage möglich');
+  await page.click('[data-a=resetback][data-l=es]'); await expect.poll(count).toBe(n); await expect(page.locator('[data-a=resetback]')).toHaveCount(0);
 });
 test('Backup aus einer alten Version: wird übernommen und umgerechnet', async ({ page }) => {
   await page.goto(APP);

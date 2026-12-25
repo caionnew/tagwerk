@@ -4,6 +4,11 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **Zurücksetzen sichern, andere Wege (25.12.; gebaut in 26.12.34: Blatt, Backup-Taste, sieben Tage wiederherstellbar):**
+  - *Bestätigung eintippen oder warten müssen* (C): hält auf, und wer es ernst meint, kommt trotzdem nicht zurück.
+  - *Die Zeile weiter von „Backup einspielen“ wegrücken* (C+): mit dem Blatt kaum noch wichtig.
+  - *Papierkorb für einzelne Sätze* (C): Ein gelöschter eigener Satz ist schnell neu angelegt.
+
 - **Ergebnis noch einmal ansehen, andere Wege (25.12.; gebaut in 26.12.33: Tipp auf die Leiste der Tageskarte):**
   - *Eigene Zeile „Ergebnis ansehen“ unter der Karte* (C+): noch eine Zeile neben den Angeboten; die Leiste zeigt das Ergebnis schon.
   - *Rundenenden mehrerer Tage aufheben* (C): rund 4,5 MB im Jahr, der Speicher fasst etwa 5; was älter ist, steht in Fortschritt.

@@ -567,39 +567,15 @@ const ACTIONS = {
       .then(() => { DB.lastBackup = today(); save(); note('Backup geteilt.', 'ok'); render(); })
       .catch(err => { if (!err || err.name !== 'AbortError') { note('Teilen hat nicht geklappt. Nimm „Backup exportieren“.', 'warn'); render(); } });
   },
-  'reset'(b, e, r, a){
-    const key = 'reset:' + (b.dataset.l || S.lang);
-    if (S.armed === key) {
-      const lang = b.dataset.l || S.lang;
-      Object.keys(DB.st).forEach(id => { if (id.startsWith(lang + ':')) delete DB.st[id]; });
-      DB.own[lang] = []; DB.tat[lang] = [];
-      Object.keys(DB.gen).forEach(g => { if (GENS[g] && GENS[g].lang === lang) delete DB.gen[g]; });
-      if (DB.vf) delete DB.vf[lang];
-      Object.values(DB.log).forEach(d => { delete d[lang]; });
-      if (DB.snap) Object.values(DB.snap).forEach(d => { delete d[lang]; });
-      if (DB.genus) delete DB.genus[lang];
-      if (DB.pace) delete DB.pace[lang];
-      if (DB.first) delete DB.first[lang];
-      if (DB.ff) delete DB.ff[lang];
-      if (DB.ear) delete DB.ear[lang];
-      if (DB.stair) delete DB.stair[lang];
-      if (DB.rj) delete DB.rj[lang];
-      // Fehlerprotokoll und Themen-Etappen dieser Sprache (bis 24.62 blieb das Fehlerprotokoll beim Zurücksetzen stehen)
-      if (DB.tlog) Object.values(DB.tlog).forEach(d => { delete d[lang]; });
-      if (DB.tweek) Object.values(DB.tweek).forEach(d => { delete d[lang]; });
-      if (DB.tblk) delete DB.tblk[lang];
-      if (Array.isArray(DB.etap)) DB.etap = DB.etap.filter(e => e.l !== lang);
-      if (Array.isArray(DB.way)) DB.way = DB.way.filter(e => e.l !== lang);
-      if (DB.logArch && DB.logArch.m) Object.values(DB.logArch.m).forEach(m => { delete m[lang]; });
-      // Beim Lesen nachgeschlagene Wörter dieser Sprache (für Lesetext-Lücken)
-      if (DB.used && DB.used.looked) Object.keys(DB.used.looked).forEach(k => { if (k.startsWith(lang + ':')) delete DB.used.looked[k]; });
-      if (DB.run && DB.run.lang === lang) DB.run = null;
-      if (DB.tagEnd) delete DB.tagEnd[lang];
-      S.end = null;
-      if (S.dailyRun && S.dailyRun.lang === lang) S.dailyRun = null;
-      S.armed = null; save(); buildBank(); note(`${LANG[lang].deName} ist zurückgesetzt.`, 'ok');
-    } else S.armed = key;
-    render();
+  // Zurücksetzen und Wiederherstellen (part_reset.js): Die Zeile öffnet ein Blatt, gelöscht wird erst dort
+  'reset'(b, e, r, a){ openReset(b.dataset.l, 'weg'); },
+  'resetback'(b, e, r, a){ const l = b.dataset.l; if (langSum(l).n) return openReset(l, 'zurueck'); if (restoreLang(l)) { backNote(l); render(); } },
+  'resetgo'(b, e, r, a){
+    const P = S.pop; if (!P || P.type !== 'reset' || !P.ready) return;
+    if (P.how === 'zurueck') { if (restoreLang(P.lang)) backNote(P.lang); }
+    else if (resetLang(P.lang, !P.hard)) { if (P.hard) note(`${LANG[P.lang].deName} ist zurückgesetzt.`, 'ok'); else resetNote(P.lang); }
+    else return openReset(P.lang, 'weg', true);
+    S.pop = null; render(); window.scrollTo(0, 0);
   }
 };
 const ACTION_ALIAS = { spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
@@ -608,9 +584,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b || b.disabled) return;
   const a = b.dataset.a;
-  if (!['coldel', 'reset'].includes(a)) S.armed = null;
-  if (a === 'reset' && S.armed && S.armed !== 'reset:' + (b.dataset.l || S.lang)) S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva'].includes(a)) { S.pop = null; renderPopup(); }
+  if (a !== 'coldel') S.armed = null;
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva', 'export', 'resetgo'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   const fn = ACTIONS[a];
   if (fn) fn(b, e, r, a);
@@ -723,7 +698,7 @@ persistWay();
 pruneTlog();
 compactSnaps();
 // Den Browser bitten, die Daten dauerhaft zu behalten und nicht bei Speicherknappheit zu löschen
-measureStore();
+measureStore(); keptSweep();
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).then(p => { STORE.persisted = !!p; if (S.view === 'settings') render(); }).catch(() => {}); } catch (e) {}
 restoreRun();
 syncThemeColor();

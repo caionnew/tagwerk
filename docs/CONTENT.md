@@ -75,7 +75,7 @@ Dieselbe Frage für erzeugte Übungen. Eine Übung **sitzt** (`genDone`), wenn v
 
 - **40 verschiedene Aufgaben genügen.** So viele merkt sich die App (`GEN_MEMORY`), vorher wiederholt sich keine. Bei 90 % richtig sitzt eine Übung nach 15 Aufgaben (in neun von zehn Fällen nach höchstens 36), bei 80 % nach 39, bei 70 % nach 144.
 - **Fällig** ist eine größere Liste nur, wenn die Übung nicht sitzt und schon mehr Aufgaben gelöst sind, als sie verschiedene hat (`node tools/bestand.js <backup>`, Spalte „Stand“: „Liste“). Dann aber zuerst Erklärung und Übungsform ansehen: Wer 42 verschiedene Aufgaben hatte und noch bei 70 % liegt, dem fehlt selten die dreiundvierzigste.
-- Gilt für die Übung des Tages. „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen täglich und brauchen darum mehrere hundert (haben sie); von ihnen macht die beste dem Diktat Platz.
+- „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen täglich, wenn sie sitzen jeden dritten Tag. Sie brauchen darum mehrere hundert Aufgaben (und haben sie).
 
 Aus Paket 12 („Verben mit Präposition“, `prep`, beide Sprachen, 26.12.17):
 - **Lücke** ist genau eine Präposition, einmal im Satz (Test), ohne Hinweis. Auch ‹del› und ‹al› zählen. Ein zweites ‹på› oder ‹de› im Satz vermeiden; im Spanischen kostet das Wendungen wie ‹faltas de ortografía› (stattdessen ‹errores ortográficos›).

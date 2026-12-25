@@ -92,16 +92,17 @@ function mixDB(condDue, lang = 'es'){
 }
 const setupL = (d, lang) => { app.setDB(d); run(`buildBank(); S.lang = "${lang}"; S.run = null; S.dailyRun = null;`); };
 const plan = (lang = 'es') => run(`(() => { const p = dailyPlan('${lang}'); return { due:p.due, fresh:p.fresh, q:p.queue.map(ex => ({ k:taskTopic(ex), rev:!!(ex.id && stOf(ex.id)), id:ex.id || null, gen:ex.gen || null })) }; })()`);
-for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): höchstens 5 Wiederholungen und 2 neue Sätze je Thema, Einstieg mit einer Wiederholung`, () => {
+for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): zuerst 5 Wiederholungen je Thema, freie Plätze aufgefüllt; höchstens 2 neue Sätze je Thema, Einstieg mit einer Wiederholung`, () => {
   setupL(mixDB(T, lang), lang);
   for (let k = 0; k < 150; k++) {
     const p = plan(lang), n = {}, nNew = {};
     p.q.forEach(x => { if (x.rev) n[x.k] = (n[x.k] || 0) + 1; else if (x.id) nNew[x.k] = (nNew[x.k] || 0) + 1; });
-    assert.equal(n[BIG[lang]], 5, JSON.stringify(n));
-    assert.ok(Object.values(n).every(v => v <= 5));
+    // 10 aus anderen Themen, 5 aus dem großen, dann aus ihm die fünf freien Plätze (bis 26.12.28 blieben sie leer)
+    assert.equal(n[BIG[lang]], 10, JSON.stringify(n));
+    assert.ok(Object.entries(n).every(([k, v]) => v <= 5 || k === BIG[lang]));
     assert.ok(p.q[0].rev, 'zuerst eine Wiederholung');
-    // 11 Wiederholungen warten: nur noch der eine neue Satz, der immer bleibt (je 2 wartende einer weniger, seit 24.135.0 mindestens einer)
-    assert.equal(p.due, 15); assert.equal(p.fresh, 1);
+    // 6 Wiederholungen warten: drei neue Sätze weniger
+    assert.equal(p.due, 20); assert.equal(p.fresh, 3);
   }
   // Ohne Rückstand: sechs neue, höchstens zwei je Thema
   setupL(mixDB(ds(-3), lang), lang);
@@ -113,7 +114,7 @@ for (const lang of ['es', 'sv']) test(`Tagwerk (${lang}): höchstens 5 Wiederhol
   }
 });
 test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tagwerk passen, ein neuer weniger, mindestens einer', () => {
-  const withWait = w => { const d = mixDB(T); Object.keys(d.st).filter(id => BANK.es.find(i => i.id === id).trap === BIG.es).slice(5 + w).forEach(id => { d.st[id].due = ds(-3); }); return d; };
+  const withWait = w => { const d = mixDB(T); Object.values(d.st).forEach((s, k) => { s.due = k < 20 + w ? T : ds(-3); }); return d; };
   // Bis 24.134 bei 11 wartenden keiner mehr: Dann stand die Leiter je Thema still (sie misst am ersten Kontakt)
   for (const [w, n] of [[0, 6], [1, 5], [3, 4], [4, 4], [10, 1], [11, 1]]) {
     setup(withWait(w));
@@ -238,10 +239,10 @@ const fresh = () => run('planMemo.es = null; planMemo.sv = null');
 test('Vorschau: erster Tag genau wie das Tagwerk, danach mit Wiederkehrern; fester Zufall, also bei jedem Aufruf gleich', () => {
   setup(mixDB(T)); fresh();
   const P = run(`reviewPlan('es', today(), 7)`);
-  assert.deepEqual([P[0].n, P[0].wait], [15, 11], '16 eines Themas: 5 kommen, 11 warten');
+  assert.deepEqual([P[0].n, P[0].wait], [20, 6], '26 fällig: 20 kommen, 6 warten');
   assert.equal(P[0].n, run(`pickDue('es', size().maxRev).length`));
-  // Morgen: die 11 wartenden und die heute vergessenen; nie mehr als die Obergrenze
-  assert.ok(P[1].n + P[1].wait >= 11 && P.every(p => p.n <= 20 && p.max === 20), JSON.stringify(P));
+  // Morgen: die 6 wartenden und die heute vergessenen; nie mehr als die Obergrenze
+  assert.ok(P[1].n + P[1].wait >= 6 && P.every(p => p.n <= 20 && p.max === 20), JSON.stringify(P));
   // Mindestens alles, was schon geplant ist: jeder in der Woche fällige Satz kommt dran oder wartet am Ende noch (± Rundung)
   const due = run(`BANK.es.filter(i => { const s = stOf(i.id); return s && s.due <= addDays(today(), 6); }).length`);
   assert.ok(P.reduce((a, p) => a + p.n, 0) + P[6].wait >= due - 4, JSON.stringify(P));
@@ -284,8 +285,8 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   assert.ok(h.includes(`aria-label="Gestern: 18 Wiederholungen, davon 3 vergessen; 4 neue Sätze"><span class="mcv">22</span><span class="mcb"><i class="k-new" style="height:${px(4)}px"></i><i class="k-bad" style="height:${px(3)}px"></i><i class="k-rev" style="height:${px(15)}px"></i></span>`), h);
   assert.match(h, /aria-label="[^"]*: 2 neue Sätze"/, 'nur neue: keine „0 Wiederholungen“');
   assert.match(h, /aria-label="[^"]*: nicht geübt"/);
-  // Heute genau (ohne „etwa“): 15 kommen, 11 warten, dazu der eine neue Satz, der seit 24.135.0 immer bleibt; in der Säule die 16
-  assert.ok(h.includes(`aria-label="Heute: 15 Wiederholungen, 11 warten; 1 neuer Satz"><span class="mcv">16</span><span class="mcb"><i class="k-new" style="height:${px(1)}px"></i><i class="k-rev" style="height:${px(15)}px"></i></span>`), (h.match(/aria-label="Heute[^"]*"[^]{0,300}/) || [])[0]);
+  // Heute genau (ohne „etwa“): 20 kommen, 6 warten, dazu drei neue Sätze; in der Säule die 23
+  assert.ok(h.includes(`aria-label="Heute: 20 Wiederholungen, 6 warten; 3 neue Sätze"><span class="mcv">23</span><span class="mcb"><i class="k-new" style="height:${px(3)}px"></i><i class="k-rev" style="height:${px(20)}px"></i></span>`), (h.match(/aria-label="Heute[^"]*"[^]{0,300}/) || [])[0]);
   assert.doesNotMatch(h, /mccap|k-wait|class="mcx"|height:[\d.]+%/);
   assert.ok(fc.slice(1).every(f => !f.n || h.includes(`aria-label="${run(`fcDayText(${JSON.stringify(f)}, false)`)}"`)));
   // Obergrenze als Linie über alle Säulen (wie der Schnitt bei den Lernminuten), wenn ein Tag sie erreicht
@@ -293,7 +294,7 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   // Legende nennt, was vorkommt; der Rückstand steht als Zeile darunter
   assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon falsch<\/span>/);
   assert.match(h, /<i class="mavgk"><\/i><span class="kt"><button type="button" class="term" data-a="term" data-k="obergrenze">Obergrenze<\/button> 20 Wiederholungen<\/span><\/span>/);
-  assert.match(h, /<p class="legend">Fällig, aber noch nicht dran: heute 11 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
+  assert.match(h, /<p class="legend">Fällig, aber noch nicht dran: heute 6 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
   // Antippen zeigt den Tag als Karte wie bei den Lernminuten, ein zweiter Tipp schließt
   run(`S.fcDay = '${y}'`);
   h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
@@ -355,21 +356,21 @@ test('Behalten je Woche: Säulen ab 0 %, Wert darüber, grün ab 80, gelb darunt
 });
 test('Tagwerk erledigt: „Morgen kommen …“ nennt, was das Tagwerk morgen bringt, nicht alles, was fällig ist', () => {
   setup(mixDB(ds(-1)));
-  // Morgen dran wären 26: 16 eines Themas, morgen fällig, und 10 von heute übrig. Das Tagwerk bringt davon 15 (5 + 10).
+  // Morgen dran wären 26: 16 eines Themas, morgen fällig, und 10 von heute übrig. Das Tagwerk bringt davon 20.
   const tom = () => run(`(() => { S.run = { kind:'daily', lang:'es', queue:[], idx:0, ok:5, bad:0, res:Array.from({ length:5 }, () => ({ good:true })), combo:0, best:0, stamped:true };
     S.view = 'runDone'; return viewRunDone().replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' '); })()`).match(/Morgen (kommt|kommen) [^.]*\./);
-  assert.equal(tom()[0], 'Morgen kommen 15 Sätze zur Wiederholung.');
+  assert.equal(tom()[0], 'Morgen kommen 20 Sätze zur Wiederholung.');
   assert.equal(run(`BANK.es.filter(i => { const s = stOf(i.id); return s && s.due <= addDays(today(), 1); }).length`), 26);
 });
 // 24.128.0: Der Begriff „Obergrenze“ erklärt, warum Sätze warten; seine Zahlen müssen zu SIZES, pickFrom und newToday passen.
 test('Begriff Obergrenze: Zahlen wie in SIZES, je Thema ein Viertel (mindestens 3), je zwei wartende ein neuer Satz weniger', () => {
   const [txt, ex] = run(`TERMS.find(t => t.k === 'obergrenze').app`), S = run('SIZES');
   assert.ok(txt.includes(`Kurz ${S.kurz.maxRev}, Normal ${S.normal.maxRev}, Lang ${S.lang.maxRev}.`), txt);
-  // je Thema ein Viertel, mindestens 3: aus 12 fälligen Sätzen eines Themas nimmt Normal 5, Kurz 3
-  const pick = (max, n) => run(`pickFrom(Array.from({ length:${n} }, (_, i) => ({ k:'a', i })), ${max}, x => x.k, () => 0).length`);
-  assert.equal(pick(20, 12), 5); assert.equal(pick(10, 12), 3); assert.equal(pick(35, 12), 9);
-  // zwei Tage überfällig kommen trotzdem dran
-  assert.equal(run(`pickFrom(Array.from({ length:12 }, () => ({ k:'a' })), 20, x => x.k, () => 2).length`), 12);
+  // je Thema zuerst ein Viertel, mindestens 3: Neben genug anderen Themen nimmt Normal 5 von 12 Sätzen eines Themas, Kurz 3
+  const pick = (max, others) => run(`(() => { const l = Array.from({ length:12 }, () => ({ k:'a' })).concat(Array.from({ length:${others} }, (_, i) => ({ k:'b' + i }))); const p = pickFrom(l, ${max}, x => x.k); return [p.filter(x => x.k === 'a').length, p.length]; })()`);
+  assert.deepEqual(pick(20, 40), [5, 20]); assert.deepEqual(pick(10, 40), [3, 10]); assert.deepEqual(pick(35, 40), [9, 35]);
+  // Bleiben Plätze frei, kommen die übrigen dazu (bis 26.12.28 warteten sie): 12 von einem Thema und 11 andere, also 9 + 11; allein alle 12
+  assert.deepEqual(pick(20, 11), [9, 20]); assert.deepEqual(pick(20, 0), [12, 12]);
   // Beispiel: 10 warten, statt 6 neuer Sätze einer; 1 wartet: einer weniger (aufgerundet)
   assert.match(ex, /20 kommen dran, 10 warten, und statt 6 neuer Sätze kommt einer\./);
   assert.equal(run('newToday(6, 10)'), 1); assert.equal(run('newToday(6, 1)'), 5);

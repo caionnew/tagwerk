@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.29
+**Freie Plätze bleiben nicht mehr leer.** Es konnte vorkommen, dass 17 Wiederholungen kamen und trotzdem 6 Sätze warteten: Aus einem Thema kam höchstens ein Viertel, auch wenn noch Platz war.
+- **Wiederholungen:** Das Viertel je Thema gilt nur noch, solange der Tag damit voll wird. Sind danach Plätze frei, kommen die wartenden Sätze dran. Weniger wartende heißt auch: mehr neue Sätze.
+- **Die Zahl der Übungen richtet sich danach, was sitzt.** Braucht dich keine Grammatik-Übung, fällt sie an dem Tag aus. „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen, wenn sie sitzen, nur jeden dritten Tag. Zwei Übungen bleiben immer.
+- **Den Platz** bekommen Sätze, die auf ihre Wiederholung warten; wartet keiner, wird das Tagwerk kürzer.
+- **„Sitzt“ erklärt:** Unter „Grammatik-Training“ steht, wie viele Übungen sitzen. Antippen zeigt, was das heißt.
+
 ## 26.12.28
 **Was sitzt, kommt seltener; was hakt, öfter.** Die Grammatik-Übung des Tages lief bisher stur reihum. Jetzt richtet sie sich danach, was du brauchst.
 - **Sitzt** heißt: 90 % der letzten 20 Aufgaben richtig, frühestens nach 15. Dann kommt die Übung nur noch alle vier Wochen zur Kontrolle, und wenn dabei zu viel danebengeht, wieder öfter. Unter „Grammatik-Training“ steht es dabei.

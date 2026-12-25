@@ -2,6 +2,15 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Zahl der Übungen, und warum trotz freier Plätze etwas wartet (25.12.), erledigt in 26.12.29
+
+**Deine Frage: Was, wenn auch bei den Übungen alles sitzt?** Bis 26.12.28 blieb es bei sechs, und die Übung des Tages lief dann doch wieder reihum (alle 8 bis 10 Tage statt der Kontrolle nach vier Wochen). Jetzt hängt die Zahl daran, was sitzt (B+): keine Übung des Tages, wenn keine offen und keine Kontrolle fällig ist; tägliche Formen, die sitzen, jeden dritten Tag; mindestens zwei Übungen. Die leeren Plätze bekommen wartende Sätze, sonst wird das Tagwerk kürzer.
+
+- **Bei dir ändert sich zuerst fast nichts:** Nach dem Backup vom 23.12. im ersten Monat 5,9 statt 6 Übungen am Tag. Bleiben deine Trefferquoten, sind es auch nach einem Jahr 5,4 bis 5,8. Sinkt der Fehleranteil je Aufgabe um 1 % (angenommen, nicht gemessen), sind es nach vier Monaten 4,4 bis 4,9 und nach einem Jahr rund 3,5.
+- **Sitzt alles,** hat ein Tag zwei bis drei Übungen, alle vier Wochen eine gute Woche lang fünf bis sechs, wenn die Kontrollen zusammenfallen.
+
+**Deine Beobachtung: 17 Wiederholungen, aber 6 warten.** Das Viertel je Thema (5 von 20) hielt Sätze auch dann zurück, wenn Plätze frei waren; erst ab zwei Tagen Verspätung kamen sie trotzdem. Gedacht war es gegen Tage aus einem einzigen Thema. Dem Gedächtnis schadet ein Tag Warten kaum (1 bis 3 Punkte, unten „Fällige, aber wartende Sätze“), aber je zwei wartende Sätze kosteten einen neuen, und an der Anzeige war es nicht zu verstehen. Jetzt gilt das Viertel, solange der Tag damit voll wird, danach wird aufgefüllt (A−). In der Vorschau über acht Monate macht das wenig aus (im zweiten Monat 98 statt 96 neue Sätze je Sprache); es betrifft die Tage mit knapp 20 fälligen Sätzen.
+
 ## Wie viel Inhalt braucht ein Thema, eine Übung? (25.12.), erledigt in 26.12.28
 
 Deine Frage: Ist dokumentiert, wie viel Inhalt je Thema, Regel oder Übung nötig ist? Für Sätze ja (seit 26.12.2), für erzeugte Übungen nur „mindestens 36“, und kein „sitzt“.
@@ -11,7 +20,7 @@ Deine Frage: Ist dokumentiert, wie viel Inhalt je Thema, Regel oder Übung nöti
 - **Schwelle:** 85 % der letzten 20 hätte auch bei 70 % Können in 38 % der Fälle bis zur 42. Aufgabe „sitzt“ gemeldet, 90 % in 16 %.
 - **Größe der Listen:** Alle Übungen haben mindestens 42 verschiedene Aufgaben, das genügt. Bisher kamen davon unter den ersten 42 nur 31 verschiedene, weil sich die App nur 12 merkte; jetzt 41 bis 42. Keine Liste ist fällig.
 - **Berichtigt:** „Die Sätze reichen weit über ein Jahr“ (Runde davor) stimmt nur bei einem neuen Satz am Tag wie zuletzt. Die Vorschau der App rechnet bei einem Tagwerk an jedem Tag mit 8 Monaten (Schwedisch) und 9 (Spanisch). Fällig ist trotzdem kein Paket: Maßstab ist das Thema, nicht der Vorrat.
-- **Nichts fällig:** Kommt nach der Vorschau in den nächsten 400 Tagen nicht vor (im Mittel nie unter 7 Wiederholungen am Tag). Wenn doch: sechs neue Sätze und sechs Übungen, etwa ein Drittel eines vollen Tagwerks; ist alles eingeführt, nur die sechs Übungen. Aufgefüllt wird nicht: Zu früh abgefragte Sätze bringen wenig, und ein kurzer Tag schadet nicht. Festgehalten als Test und in zwei Ansichten.
+- **Nichts fällig:** Kommt nach der Vorschau in den nächsten 400 Tagen nicht vor (im Mittel nie unter 7 Wiederholungen am Tag). Wenn doch: sechs neue Sätze und sechs Übungen, etwa ein Drittel eines vollen Tagwerks; ist alles eingeführt, nur die sechs Übungen. Aufgefüllt wird nicht mit Sätzen, die noch nicht fällig sind: Zu früh abgefragte bringen wenig, und ein kurzer Tag schadet nicht. Festgehalten als Test und in zwei Ansichten.
 - **Weggelassen:** eine Zahl für Lesetexte (deine Entscheidung).
 
 ## Inhaltsrunde: Datum und Ordnungszahlen (25.12.), erledigt in 26.12.27

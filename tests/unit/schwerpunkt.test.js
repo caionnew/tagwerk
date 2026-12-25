@@ -15,7 +15,7 @@ const setup = (ft, nf, no, focus) => run(`(() => { DB = freshDB(); S.lang = 'sv'
   DB.focus = { sv:{ trap:'${focus}', week:mondayOf(t) } };
 })()`);
 // Auswahl wie ohne Schwerpunkt (so zählt pickDue)
-const plain = max => run(`(() => { const t = today(); return pickFrom(dueItems('sv'), ${max}, i => taskTopic({ id:i.id }), i => dayDiff(t, stOf(i.id).due)).map(i => i.trap); })()`);
+const plain = max => run(`pickFrom(dueItems('sv'), ${max}, i => taskTopic({ id:i.id })).map(i => i.trap)`);
 const topicCount = (list, ft) => list.filter(t => t === ft).length;
 
 test('Wiederholungen: gleiche Zahl, der Schwerpunkt bekommt bis zu einem Drittel statt einem Viertel, seine Sätze zuerst', () => {
@@ -26,12 +26,9 @@ test('Wiederholungen: gleiche Zahl, der Schwerpunkt bekommt bis zu einem Drittel
   assert.equal(withF.length, 20);
   assert.ok(topicCount(without, 'kollok') <= 5, 'ohne Schwerpunkt höchstens ein Viertel');
   assert.equal(topicCount(withF, 'kollok'), 7, 'mit Schwerpunkt ein Drittel von 20');
-  // Ohne Rückstand bleibt die Zahl auch dann gleich, wenn das Viertel Sätze des Schwerpunkts zurückhielte
+  // Ohne Rückstand kommt alles, mit und ohne Schwerpunkt
   setup('kollok', 9, 4, 'kollok');
-  const a = plain(20).length;
-  assert.ok(topicCount(plain(20), 'kollok') < 7);
-  assert.equal(run(`pickDue('sv', 20).length`), a);
-  assert.equal(topicCount(run(`pickDue('sv', 20).map(i => i.trap)`), 'kollok'), Math.min(7, a));
+  assert.equal(plain(20).length, 13); assert.equal(run(`pickDue('sv', 20).length`), 13);
 });
 test('Vorschau und Tagwerk zählen gleich: Der erste Tag der Vorschau ist die Zahl im Tagwerk', () => {
   setup('kollok', 12, 40, 'kollok');

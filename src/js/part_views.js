@@ -338,7 +338,8 @@ function viewPickTopic(){
 }
 function viewPickGen(){
   const lang = S.lang;
-  return backBar('Grammatik-Training') + `<div class="rows">${genIds(lang).map(g => row('gengo', GENS[g].label, genStatText(g), ` data-g="${g}"`)).join('')}</div>`;
+  const ids = genIds(lang), sit = ids.filter(genDone).length;
+  return backBar('Grammatik-Training') + `${sit ? `<p class="lead-s grp-lead">${sit} von ${ids.length} Übungen ${termBtn('sitzt', sit === 1 ? 'sitzt' : 'sitzen')}.</p>` : ''}<div class="rows">${ids.map(g => row('gengo', GENS[g].label, genStatText(g), ` data-g="${g}"`)).join('')}</div>`;
 }
 function viewWrite(){
   const w = S.write, lang = w.lang, L = LANG[lang];
@@ -498,7 +499,7 @@ function viewSettings(){
   return backBar('Einstellungen', S.settingsFrom || 'home') + noticeHtml() + `
   <h2 class="grp">Länge des Tagwerks</h2>
   <div class="seg3" role="radiogroup">${Object.entries(SIZES).map(([k, v]) => `<button type="button" role="radio" aria-checked="${DB.settings.size === k}" data-a="size" data-s="${k}">${v.label}<span>bis ${v.newPer + v.maxRev + v.gen} Aufgaben</span></button>`).join('')}</div>
-  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Übungen zu Grammatik und Hören. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
+  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Übungen zu Grammatik und Hören. Fallen Übungen weg, weil sie sitzen, rücken Wiederholungen nach. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
   <h2 class="grp">Sprache beim Start</h2>
   <div class="seg2" role="radiogroup">${[['auto', 'Nach Bedarf'], ['last', 'Zuletzt gewählte']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.langMode || 'auto') === k}" data-a="langmode" data-v="${k}">${l}</button>`).join('')}</div>
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}

@@ -1147,6 +1147,7 @@ const formIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && G
 // gerader Zahl immer dieselbe Hälfte). Eine Übung sitzt, wenn von ihren letzten 20 Antworten, mindestens 15, 90 % richtig sind: Dann
 // kommt sie nur noch zur Kontrolle, 28 Tage nach dem letzten Mal. Die übrigen teilen sich die Tage: Wartezeit mal Bedarf, der Bedarf
 // ist die geglättete Fehlerquote (ohne Antworten ein Viertel), und keine kommt öfter als jeden dritten Tag. Rechnung: tools/erledigt.js
+// Steht keine Kontrolle an und keine offene bereit, null: Dann hat der Tag keine (seit 26.12.29, planDrills).
 const GEN_WIN = 20, GEN_MIN = 15, GEN_SURE = 0.9, GEN_KEEP = 28, GEN_GAP = 3;
 const genLast = g => (((DB.gen[g] || {}).recent) || []).slice(-GEN_WIN), genOkN = a => a.reduce((x, y) => x + y, 0);
 const genDone = g => { const a = genLast(g); return a.length >= GEN_MIN && genOkN(a) / a.length >= GEN_SURE; };
@@ -1158,7 +1159,7 @@ function dayGen(lang){
   // Gleichstand (am Anfang alle): reihum nach dem Tag
   const g = ids.slice(off).concat(ids.slice(0, off)), top = (list, f) => list.reduce((b, x) => (b == null || f(x) > f(b) ? x : b), null);
   return top(g.filter(x => genDone(x) && genWait(x) >= GEN_KEEP), genWait)
-    || top(g.filter(x => !genDone(x) && genWait(x) >= GEN_GAP), x => genWait(x) * genNeed(x)) || top(g, genWait);
+    || top(g.filter(x => !genDone(x) && genWait(x) >= GEN_GAP), x => genWait(x) * genNeed(x));
 }
 const exFor = item => ({ type:stage(item), id:item.id });
 // Grammatikthema einer Aufgabe. Eigene und Tatoeba-Sätze haben keins und zählen je für sich.
@@ -1166,34 +1167,27 @@ function taskTopic(ex){
   if (ex.id) { const it = itemById(ex.id); return it && it.trap && it.trap !== 'eigene' ? it.trap : 'eigene:' + ex.id; }
   return (GENS[ex.gen] && GENS[ex.gen].trap) || ex.gen;
 }
-// Wiederholungen fürs Tagwerk: je Thema höchstens ein Viertel der Plätze, damit nicht ein Thema das Tagwerk füllt und man
-// vorher weiß, was kommt. Was darüber hinausgeht, bleibt fällig und kommt am nächsten Tag zuerst. Ist danach noch Platz,
-// kommen Sätze, die schon zwei Tage überfällig sind, auch über die Grenze hinaus dran.
-// Schwerpunkt der Woche (seit 24.163.0): bei gleicher Zahl Wiederholungen zuerst seine fälligen Sätze, bis zu einem Drittel der Plätze
-// statt einem Viertel. Gezählt wird ohne ihn (base), dann neu gewählt: Er ändert, welche Fälligen heute drankommen, nie wie viele.
+// Wiederholungen fürs Tagwerk: erst je Thema höchstens ein Viertel der Plätze, damit nicht ein Thema das Tagwerk füllt und man vorher
+// weiß, was kommt. Bleiben danach Plätze frei, füllen die übrigen Fälligen sie auf, die am längsten fälligen zuerst (seit 26.12.29;
+// vorher erst ab zwei Tagen Verspätung, dann kamen 17 von 20, und 6 warteten). Es wartet also nur, was über der Obergrenze liegt.
+// Schwerpunkt der Woche (seit 24.163.0): seine fälligen Sätze zuerst, bis zu einem Drittel der Plätze statt einem Viertel. Er ändert,
+// welche Fälligen heute drankommen, nie wie viele.
 function pickDue(lang, max){
-  const t = today(), list = dueItems(lang), topicOf = i => taskTopic({ id:i.id }), late = i => dayDiff(t, stOf(i.id).due);
-  const base = pickFrom(list, max, topicOf, late), ft = focusTrap(lang);
-  if (!ft || !list.some(i => i.trap === ft)) return base;
-  return pickFrom(list, max, topicOf, late, { n:base.length, focus:ft });
+  const list = dueItems(lang), ft = focusTrap(lang);
+  return pickFrom(list, max, i => taskTopic({ id:i.id }), ft && list.some(i => i.trap === ft) ? ft : null);
 }
-// list: fällige Sätze, nach Fälligkeit sortiert; topicOf: Thema, late: Tage überfällig (auch für die Vorschau, reviewPlan, dort
-// ohne Schwerpunkt: Er verschiebt nur, welche warten). opt.n: höchstens so viele (sonst max), opt.focus: Thema mit einem Drittel.
-function pickFrom(list, max, topicOf, late, opt){
-  const o = opt || {}, cap = Math.max(3, Math.ceil(max / 4)), capF = Math.max(cap, Math.ceil(max / 3)), lim = o.n != null ? o.n : max, n = {}, out = [], over = new Set();
-  // Der Schwerpunkt zuerst (bis zu seinem Drittel); was über den Grenzen liegt, danach in der Reihenfolge der Fälligkeit
-  const seq = o.focus ? list.filter(i => topicOf(i) === o.focus).concat(list.filter(i => topicOf(i) !== o.focus)) : list;
-  seq.forEach(i => {
-    const k = topicOf(i);
-    if (k.startsWith('eigene:') || (n[k] || 0) < (k === o.focus ? capF : cap)) { if (out.length < lim) { out.push(i); n[k] = (n[k] || 0) + 1; } }
-    else over.add(i);
-  });
-  list.filter(i => over.has(i) && late(i) >= 2).forEach(i => { if (out.length < lim) out.push(i); });
-  return out;
+// list: fällige Sätze, nach Fälligkeit sortiert; topicOf: Thema (auch für die Vorschau, reviewPlan, dort ohne Schwerpunkt: Er verschiebt
+// nur, welche warten)
+function pickFrom(list, max, topicOf, focus){
+  const cap = Math.max(3, Math.ceil(max / 4)), capF = Math.max(cap, Math.ceil(max / 3)), n = {}, out = new Set();
+  const seq = focus ? list.filter(i => topicOf(i) === focus).concat(list.filter(i => topicOf(i) !== focus)) : list;
+  seq.forEach(i => { const k = topicOf(i); if (out.size < max && (k.startsWith('eigene:') || (n[k] || 0) < (k === focus ? capF : cap))) { out.add(i); n[k] = (n[k] || 0) + 1; } });
+  list.forEach(i => { if (out.size < max) out.add(i); });
+  return [...out];
 }
 // Wiederholungen der nächsten Tagwerke (seit 24.109.0), ab from für days Tage: Erwartungswert über PLAN_SIMS Läufe mit festem
-// Startwert, damit die Säulen beim Neuzeichnen stehen bleiben. Jeder Tag wählt wie pickDue (Obergrenze, je Thema ein Viertel,
-// zwei Tage Überfällige auch darüber); was nicht drankommt, wartet (wait). Was drankommt, plant FSRS neu: gewusst mit der
+// Startwert, damit die Säulen beim Neuzeichnen stehen bleiben. Jeder Tag wählt wie pickDue (Obergrenze, je Thema
+// zuerst ein Viertel); was nicht drankommt, wartet (wait). Was drankommt, plant FSRS neu: gewusst mit der
 // Abrufwahrscheinlichkeit des Tages, sonst falsch (dann meist am nächsten Tag wieder). Erstmals frei und nach einem Fehler gilt
 // seit 26.12.9 statt dessen deine Quote der letzten 30 Tage in dieser Lage (planLage): Mit der des Plans (91 statt 60 % beim ersten
 // freien Versuch) rechnete die Vorschau den Rückstand zu klein. Dazu jeden Tag die neuen Sätze des
@@ -1208,7 +1202,8 @@ function planLage(lang){
   return { n:z[0] >= PLAN_LAGE_MIN ? z[1] / z[0] : null, e:z[3] >= PLAN_LAGE_MIN ? z[4] / z[3] : null, k:null };
 }
 function reviewPlan(lang, from, days){
-  const sz = size(), max = sz.maxRev, last = addDays(from, days - 1), M = topicModel(lang);
+  // Plätze ausgefallener Übungen kommen dazu, gerechnet mit dem Stand von heute (planDrills)
+  const sz = size(), max = sz.maxRev + planDrills(lang).free, last = addDays(from, days - 1), M = topicModel(lang);
   const pNew = 1 - (M.mu != null ? M.mu : 0.2), pL = planLage(lang);
   const items = BANK[lang].filter(i => { const s = stOf(i.id); return s && !s.rest && s.due <= last; });
   const unseen = BANK[lang].filter(i => !stOf(i.id)).length;
@@ -1224,7 +1219,7 @@ function reviewPlan(lang, from, days){
     const pool = base.map(x => Object.assign({}, x));
     let fresh = unseen;
     for (let d = 0; d < days; d++) {
-      const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf, x => d - x.due);
+      const cand = pool.filter(x => x.due <= d).sort((a, b) => a.due - b.due), pick = pickFrom(cand, max, topicOf);
       sum[d][0] += pick.length; sum[d][1] += cand.length - pick.length;
       pick.forEach(x => { const p = pL[x.w ? 'e' : x.reps === (x.fa || FREE_AFTER) ? 'n' : 'k']; review(x, rnd() < (p != null ? p : x.s && x.last != null ? FSRS.recallP(d - x.last, x.s) : 0) ? 3 : 1, d); });
       const nn = Math.min(newToday(sz.newPer, cand.length - pick.length), fresh); fresh -= nn; sum[d][2] += nn;
@@ -1264,39 +1259,49 @@ const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NE
 function formOut(fx, day){
   const rate = f => { const a = (DB.gen[f] && DB.gen[f].recent) || []; return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
   const rank = fx.slice().sort((a, b) => rate(b) - rate(a));
-  const young = /^time_/.test(rank[0]) && Object.keys(TIME_MIX.fort).some(id => topicTail(rank[0].slice(5), id, 10)[0] < 10);
-  return rank[(day % 5 === 0 || (young && day % 4 > 1)) && rank.length > 1 ? 1 : 0];
+  return rank[(day % 5 === 0 || (timeYoung(rank[0]) && day % 4 > 1)) && rank.length > 1 ? 1 : 0];
 }
+// Hat ein Teil der Uhrzeiten (Uhrzeit, Zahl, Datum) noch keine zehn Antworten?
+const timeYoung = f => /^time_/.test(f) && Object.keys(TIME_MIX.fort).some(id => topicTail(f.slice(5), id, 10)[0] < 10);
 // Die letzten Antworten zu einem Thema aus dem Tagesprotokoll, vom jüngsten Tag zurück, bis want beisammen sind: [Antworten, Fehler]
 function topicTail(lang, id, want){
   const sum = [0, 0];
   Object.keys(DB.tlog || {}).sort().reverse().some(d => { const L = DB.tlog[d] && DB.tlog[d][lang], x = L && L['p:' + id]; if (Array.isArray(x)) { sum[0] += x[0]; sum[1] += x[1]; } return sum[0] >= want; });
   return sum;
 }
-function dailyPlan(lang){
-  const sz = size();
-  const due = pickDue(lang, sz.maxRev);
-  const fresh = pickNew(lang, newToday(sz.newPer, dueItems(lang).length - due.length));
-  // Schwerpunkt der Woche mit eigener Übung (bisats → inte, tempus, ser/estar, Perífrasis, por/para): Sie ist die Übung des Tages,
-  // (seit 24.163.0)
-  const ft = focusTrap(lang), fg = focusGen(lang), g = fg || dayGen(lang);
-  const base = due.map(exFor).concat(fresh.map(exFor));
-  // Die Hälfte der Grammatik-Aufgaben aus dem Generator des Tages, der Rest aus den anderen Übungsformen, täglich wechselnd
-  const fx = formIds(lang).filter(f => GENS[f].daily), day = Math.floor(Date.now() / 86400000);
-  const nForm = fx.length ? Math.floor(sz.gen / 2) : 0;
+// Die Übungen eines Tagwerks. Die Hälfte der Plätze gehört der Übung des Tages (Schwerpunkt der Woche oder dayGen), der Rest „Fehler
+// finden“, „Umbauen“, „Uhrzeiten, Zahlen, Datum“ und einem Diktat (seit 26.12.11). Seit 26.12.29 hängt die Zahl daran, was sitzt: Braucht
+// keine Übung den Tag, fällt sie aus, und eine Form, die sitzt, kommt nur jeden dritten Tag. free zählt die leeren Plätze; sie gehen im
+// Tagwerk an wartende Sätze. Zwei Übungen bleiben immer.
+function planDrills(lang){
+  const sz = size(), ft = focusTrap(lang), fg = focusGen(lang), g = fg || dayGen(lang), day = Math.floor(Date.now() / 86400000);
+  const fx = formIds(lang).filter(f => GENS[f].daily), nForm = fx.length ? Math.floor(sz.gen / 2) : 0, dict = !!nForm && dictDaily(lang);
   /** @type {any[]} */
-  const drills = g ? Array.from({ length:sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
+  const out = g ? Array.from({ length:sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
-  for (let i = 0; i < nForm; i++) { const f = fx[(day + i) % fx.length]; drills.push(ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f }); }
-  // Ein Satz als Diktat statt der Übungsform, die am besten sitzt (seit 26.12.11, dictInPlan); alt: was „Ohne Ton“ daraus macht
-  if (nForm && dictDaily(lang)) {
-    const out = formOut(fx, day), k = drills.findIndex((d, i) => i >= drills.length - nForm && d.gen === out), at = k >= 0 ? k : drills.length - 1;
-    drills[at] = { type:'dict', alt:drills[at] };
-  }
+  const task = f => (ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f });
+  // Die am längsten wartende zuerst, bei Gleichstand reihum nach dem Tag
+  const turn = fx.length ? fx.slice(day % fx.length).concat(fx.slice(0, day % fx.length)).sort((a, b) => genWait(b) - genWait(a)) : [];
+  const due = turn.filter(f => !genDone(f) || timeYoung(f) || genWait(f) >= GEN_GAP), slots = nForm - (dict ? 1 : 0);
+  // Reicht der Platz nicht für alle, macht die beste dem Diktat Platz (formOut)
+  const cut = dict && due.length > slots ? formOut(due, day) : null, pool = due.filter(f => f !== cut);
+  const n = due.length === fx.length ? slots : Math.min(slots, pool.length);
+  const forms = pool.length ? Array.from({ length:n }, (_, i) => pool[i % pool.length]) : [];
+  turn.forEach(f => { if (out.length + forms.length + (dict ? 1 : 0) < 2 && !forms.includes(f)) forms.push(f); });
+  forms.forEach(f => out.push(task(f)));
+  // alt: was „Ohne Ton“ aus dem Diktat macht
+  if (dict) out.push({ type:'dict', alt:task(cut || turn.find(f => !forms.includes(f)) || turn[0]) });
+  return { drills:out, gen:g, free:Math.max(0, sz.gen - out.length) };
+}
+function dailyPlan(lang){
+  const sz = size(), D = planDrills(lang), drills = D.drills;
+  const due = pickDue(lang, sz.maxRev + D.free);
+  const fresh = pickNew(lang, newToday(sz.newPer, dueItems(lang).length - due.length));
+  const base = due.map(exFor).concat(fresh.map(exFor));
   // Sätze (Wiederholungen und neue) und Übungen in einer Reihe, nach Thema gemischt
   const queue = spreadTopics(base.concat(drills));
   const genLabels = [...new Set(drills.filter(x => x.gen).sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))].concat(drills.some(x => x.type === 'dict') ? 'Diktat' : []);
-  return { queue, due:due.length, fresh:fresh.length, gen:g, genN:drills.length, genLabels };
+  return { queue, due:due.length, fresh:fresh.length, gen:D.gen, genN:drills.length, genLabels };
 }
 // Zeitschätzung aus dem eigenen Tempo. DB.pace[sprache][übungsart]: Sekunden der letzten 20 ersten Versuche (ohne Pausen
 // über zwei Minuten). Ab 5 Werten einer Übungsart zählen sie selbst; ab 8 Werten insgesamt werden die Richtwerte (SECS)
@@ -1337,7 +1342,7 @@ function startRun(kind, opts){
   if (kind === 'daily') { queue = dailyPlan(lang).queue; dictFill(lang, queue); }
   else if (kind === 'quick') {
     // Seit 24.160.0 gemischt wie das Tagwerk: höchstens zwei Sätze je Thema. Nach dem Tagwerk sind die fälligen Sätze genau die
-    // wartenden, und die liegen meist in wenigen Themen (über dem Viertel je Thema, pickFrom). Bis dahin kamen die sechs am längsten
+    // wartenden, und die liegen oft in wenigen Themen (pickFrom nimmt aus einem zuerst höchstens ein Viertel). Bis dahin kamen die sechs am längsten
     // fälligen am Stück, oft aus einem Thema: geblockt, leichter als im Tagwerk, und FSRS plante danach zu lange Abstände.
     // Reihenfolge: Fällige (die am längsten fälligen zuerst), Schwache aus anderen Themen, weitere Fällige, dann Grammatik.
     const QUICK = 6, CAP_Q = 2, t = today(), n = {}, out = [], topicOf = i => taskTopic({ id:i.id });

@@ -282,8 +282,8 @@ function forecastHtml(fc, past){
   const line = capHit ? `<span class="mavg" style="top:${(17 + (1 - cap / full) * FC_H).toFixed(1)}px" aria-hidden="true"></span>` : '';
   const anyBad = past.some(f => f.bad), anyNew = cols.some(f => f.fresh), last = fc[fc.length - 1];
   const key = `<p class="legend keyrow mkey"><span><i class="sq k-rev"></i>wiederholt</span>${anyBad ? '<span><i class="sq k-bad"></i>davon falsch</span>' : ''}${anyNew ? '<span><i class="sq k-new"></i>neu</span>' : ''}${capHit ? `<span><i class="mavgk"></i><span class="kt">${termBtn('obergrenze', 'Obergrenze')} ${cap} Wiederholungen</span></span>` : ''}</p>`;
-  // Rückstand: was fällig ist und nicht drankommt (Obergrenze, je Thema ein Viertel), am ersten geplanten Tag, am Tag mit dem
-  // meisten (wenn er dazwischen liegt) und am letzten. Nicht „über der Obergrenze“: Das Viertel je Thema hält auch darunter zurück.
+  // Rückstand: was fällig ist und nicht drankommt (über der Obergrenze), am ersten geplanten Tag, am Tag mit dem
+  // meisten (wenn er dazwischen liegt) und am letzten.
   const when = f => (f.ds === addDays(t, 7) ? 'in einer Woche' : `am ${WDAYS_FULL[dateOf(f.ds).getDay()]}`);
   const peak = fc.reduce((a, f) => (f.wait > a.wait ? f : a), fc[0]), mid = peak !== fc[0] && peak !== last && peak.wait > last.wait;
   const wait = fc.some(f => f.wait) ? `<p class="legend">Fällig, aber noch nicht dran: ${fcDayName(fc[0].ds)} ${fc[0].wait ? plural(fc[0].wait, 'Satz', 'Sätze') : 'keine Sätze'}, ${mid ? `${when(peak)} etwa ${peak.wait}, ` : ''}${when(last)} ${last.wait ? `${mid ? 'noch ' : ''}etwa ${last.wait}` : 'keine mehr'}.</p>` : '';

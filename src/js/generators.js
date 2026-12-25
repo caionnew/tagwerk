@@ -91,7 +91,7 @@ function genNP(){
       const make = (f, p) => `${f.pl} ${p}`, x = plAlso(make, a => a[0]);
       prompt = `${A[1]}e ${dePl}`;
       answers = forms.map(f => make(f, pl)).concat(x.answers);
-      note = `Plural unbestimmt: Adjektiv auf -a, Substantiv im Plural (${pl}).${x.note}`;
+      note = `Plural unbestimmt: Adjektiv auf -a, Nomen im Plural (${pl}).${x.note}`;
       break;
     }
     case 'defpl': {
@@ -988,7 +988,7 @@ function genPluralSv(){
   const frames = PLURAL_FRAMES.filter(f => !f[3] || (f[3] === 'm' ? fl === 'm' : fl !== 't'));
   const f = pick(frames.concat(frames.filter(x => !x[2])));
   const ans = f[2] ? defPl : pl, prompt = f[0];
-  return { prompt, deLine:f[1].replace('{p}', dePl), answers:[ans], label:f[2] ? 'Setz die bestimmte Mehrzahl ein' : 'Setz die Mehrzahl ein', hint:`${art} ${sg}`,
+  return { prompt, deLine:f[1].replace('{p}', dePl), answers:[ans], label:f[2] ? 'Setz den bestimmten Plural ein' : 'Setz den Plural ein', hint:`${art} ${sg}`,
     note:`${sg} → ${pl}, bestimmt ${defPl}. ${PLURAL_NOTE[cls]}`, gap:true, full:prompt.replace('___', ans) };
 }
 

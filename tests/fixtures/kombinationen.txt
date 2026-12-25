@@ -3866,6 +3866,8 @@ På kvällarna visar vi hänsyn mot grannarna och spelar inte musik högt.
 På kvällarna visar vi hänsyn mot grannarna och har inte hög musik på.
 # sv kollok | Han gav sin mamma ett löfte att sluta snusa.
 Han gav ett löfte till sin mamma att sluta med snuset.
+Han gav ett löfte till sin mamma om att sluta med snuset.
+Han gav sin mamma löftet om att sluta med snuset.
 # sv kollok | Det spelar ingen roll om du kommer lite senare till kräftskivan.
 Det gör ingenting om du kommer lite sent till kräftskivan.
 # sv kollok | Glöm inte att borsta tänderna innan du går och lägger dig.
@@ -5148,12 +5150,22 @@ De pronto se cortó la luz y todo el barrio se quedó a oscuras.
 # es pasado | La abuela nos contaba historias de la guerra mientras cocinaba.
 La abuela solía contarnos historias sobre la guerra mientras cocinaba.
 La abuela nos solía contar historias sobre la guerra mientras cocinaba.
+La abuela siempre nos solía contar historias sobre la guerra mientras cocinaba.
+La abuela siempre nos contaba historias sobre la guerra mientras cocinaba.
+La abuela nos contaba siempre historias sobre la guerra mientras cocinaba.
+La abuela siempre nos solía contar historias de la guerra mientras cocinaba.
 Mientras cocinaba, la abuela nos contaba historias de la guerra.
 Mientras cocinaba, la abuela nos contaba historias sobre la guerra.
 Mientras cocinaba, la abuela solía contarnos historias de la guerra.
 Mientras cocinaba, la abuela nos solía contar historias de la guerra.
+Mientras cocinaba, la abuela siempre nos contaba historias de la guerra.
+Mientras cocinaba, la abuela nos contaba siempre historias de la guerra.
 Mientras cocinaba, la abuela solía contarnos historias sobre la guerra.
 Mientras cocinaba, la abuela nos solía contar historias sobre la guerra.
+Mientras cocinaba, la abuela siempre nos solía contar historias sobre la guerra.
+Mientras cocinaba, la abuela siempre nos contaba historias sobre la guerra.
+Mientras cocinaba, la abuela nos contaba siempre historias sobre la guerra.
+Mientras cocinaba, la abuela siempre nos solía contar historias de la guerra.
 # es pasado | El juicio duró casi un año y terminó con una multa para la empresa.
 El juicio duró casi un año y acabó con una multa para la compañía.
 El proceso duró casi un año y acabó con una multa para la compañía.
@@ -6325,6 +6337,15 @@ Cuando las personas hablan por el celular en el cine, me molesta.
 Me da lástima que te vayas tan temprano.
 Me da lástima que te marches tan temprano.
 Me da lástima que te marches tan pronto.
+Es una pena que te vayas tan temprano.
+Es una pena que te marches tan temprano.
+Es una pena que te marches tan pronto.
+Es una lástima que te vayas tan temprano.
+Es una lástima que te marches tan temprano.
+Es una lástima que te marches tan pronto.
+Me parece una pena que te vayas tan temprano.
+Me parece una pena que te marches tan temprano.
+Me parece una pena que te marches tan pronto.
 Siento que te vayas tan temprano.
 Siento que te marches tan temprano.
 Siento que te marches tan pronto.

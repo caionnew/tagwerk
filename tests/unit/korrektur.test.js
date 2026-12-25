@@ -175,7 +175,7 @@ test('Screenshots vom 7.12.: was falsch bleibt, sagt genau, warum', () => {
   const b = answer(STELLE, 'free', 'Om två veckor börjar jag en ny anställning');
   assert.equal(b.result, 'bad');
   assert.equal(b.best, 'Om två veckor börjar jag min nya anställning.');
-  assert.deepEqual(cmpRows(b.fb), ['− en: ein, eine (en-Wort)', '+ min: mein, meine (en-Wort)', '− ny: en-Wort', '+ nya: Mehrzahl, bestimmte Form']);
+  assert.deepEqual(cmpRows(b.fb), ['− en: ein, eine (en-Wort)', '+ min: mein, meine (en-Wort)', '− ny: en-Wort', '+ nya: Plural, bestimmte Form']);
   // Imperfecto statt llevar + Gerundium bleibt falsch, mit der Regel
   const c = answer(WARTEN, 'free', 'Ya esperábamos una hora cuando venía el tren');
   assert.equal(c.result, 'bad'); assert.match(text(c.fb), /llevaba \+ Zeitraum \+ Gerundium/);
@@ -416,7 +416,7 @@ test('hade statt har und umgekehrt: Zeitform im Vergleich, die Regel ist Präter
   const a = answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var hade ingen märkt något');
   assert.equal(a.result, 'bad');
   assert.deepEqual(cmpRows(a.fb), ['− hade: Plusquamperfekt', '+ har: Perfekt']); assert.deepEqual(ruleOf(a.fb), ['Regel', 'tempus']);
-  const b = answer(item('sv', 'Sie war enttäuscht, als sie merkte, dass sich niemand auch nur an ihren Geburtstag erinnert hatte.'), 'free', 'Hon blev besviken när hon märkte att ingen ens har kommit ihåg hennes födelsedag');
+  const b = answer(item('sv', 'Sie war enttäuscht, als sie merkte, dass niemand auch nur an ihren Geburtstag gedacht hatte.'), 'free', 'Hon blev besviken när hon märkte att ingen ens har kommit ihåg hennes födelsedag');
   assert.deepEqual(cmpRows(b.fb), ['− har: Perfekt', '+ hade: Plusquamperfekt']);
   // Anderes Wort anders: kein Satz zur Zeitform
   assert.equal(answer(item('sv', 'Zum Glück hat niemand etwas gemerkt.'), 'free', 'Som tur var har ingen sett något').refl, null);

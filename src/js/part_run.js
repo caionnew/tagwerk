@@ -50,7 +50,7 @@ function progressBar(r){
 function tipChip(text, lang, c, kind0){
   const kind = kind0 || (/^Grundform/.test(text) ? 'Grundform' : /^wörtlich/.test(text) ? 'Wörtlich' : '');
   const hide = tlPref(S.run ? S.run.lang : lang) === 'fort' && kind && !c.tip && c.state !== 'done';
-  const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`);
+  const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`).replace(/^\((.*)\)$/, '$1');
   return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }
 // Lücke nach dem Prüfen als Text statt Eingabefeld: das Richtige kräftig; fast richtig zeigt die richtige Form mit den Buchstaben, die
@@ -106,7 +106,7 @@ function viewRun(){
       <div class="ex-a"><p class="spot${c.intro ? ' enter' : ''}" lang="${lang}">${d.words.map((w, i) => {
         const cls = c.fixing ? (d.wrong.includes(i) ? (done && c.result !== 'bad' ? ' hit' : ' found') : '') : !done ? '' : i === c.pick ? (d.wrong.includes(i) ? ' hit' : ' alarm') : d.wrong.includes(i) ? ' was' : '';
         return `<button type="button" class="sw-w${cls}" data-a="spotpick" data-i="${i}"${locked ? ' disabled' : ''}>${esc(w)}</button>`;
-      }).join(' ')}</p>${c.fixing ? `<label class="fixlbl" for="answer">${ui('Statt', lang, c)} <span lang="${lang}">${esc(uiQ(wrongText, lang, c))}</span>:</label>
+      }).join(' ')}</p>${c.fixing ? `<label class="fixlbl" for="answer">${ui('Statt', lang, c)} ${uiW(wrongText, lang, c)}:</label>
       <input type="text" id="answer" class="tw" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Richtige Form">
       ${done ? '' : charbar(lang)}` : ''}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'genus') {
@@ -135,7 +135,7 @@ function viewRun(){
     const d = ex.data;
     // Nomen tauschen: das alte Nomen im Satz fett, darunter das neue (antippbar für die Bedeutung). Kein Satzanfang vorgegeben.
     const src = d.swap ? d.src.split(' ').map(t => { const m = wordParts(t); return m.core.toLowerCase() === d.swap[0].toLowerCase() ? `${esc(m.pre)}<b>${esc(m.core)}</b>${esc(m.post)}` : esc(t); }).join(' ') : esc(d.src);
-    const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} <span lang="${lang}">${esc(uiQ(d.start.trim() + ' …', lang, c))}</span>${d.aim ? `. ${ui(d.aim, lang, c)}` : ''}`;
+    const how = d.swap ? `${ui('Mit', lang, c)} <b class="swapto" lang="${lang}" data-a="lookup" data-w="${esc(d.swap[1])}">${esc(d.swap[1])}</b> ${ui('statt', lang, c)} <span lang="${lang}">${esc(d.swap[0])}</span>` : `${ui('Beginne mit', lang, c)} ${uiW(d.start.trim() + ' …', lang, c)}${d.aim ? `${tlTask(c, lang) ? '.' : ''} ${ui(d.aim, lang, c)}` : ''}`;
     body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}</p><p class="de" lang="${lang}">${src}</p><p class="vocab">${how}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Umgebauter Satz">${esc(c.input)}</textarea>`}
       ${done ? '' : charbar(lang)}</div>`;
@@ -160,7 +160,7 @@ function viewRun(){
   if (!done) {
     const giveup = `<button type="button" class="ghost" data-a="giveup">${ui(c.dk && !c.dk.re ? 'Auflösen' : 'Weiß ich nicht', lang, c)}</button>`;
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
-      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'So prüfen' : 'Prüfen', lang, c)}</button>`;
+      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'Trotzdem prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
     // „Doch gewusst“ (seit 24.162.0) nach jeder falschen Antwort, außer nach „Weiß ich nicht“: ein Schalter, die Rückmeldung bleibt
     // stehen (knewToggle). Vorher stand hier „Meine ist auch richtig“; das kommt jetzt erst danach, als Verweis in der Rückmeldung.
@@ -217,6 +217,8 @@ function strahlSvg(tl, alt, lang, /** @type {any} */ o = {}){
   return `<div class="${cls}" data-t="${tl.t}" role="img" aria-label="${esc((alt || 'Zeitstrahl') + (said ? `: ${said}` : ''))}"><svg viewBox="${o.mini ? '0 22 320 80' : '0 0 320 100'}" lang="${lang}" aria-hidden="true">${g}</svg></div>`;
 }
 const normChip = (ex, lang, c) => { const n = exNorm(ex); return n ? `<span class="hintw norm">${ui(NORM_LABEL[n], lang, c)}</span>` : ''; };
+// Urteil dazu: wo deine Form richtig ist (bis 26.12.36 „Andere Norm“)
+const normVerdict = asked => `Richtig in ${NORM_NAME[asked === 'es' ? 'la' : 'es']}`;
 // Rückmeldung bei der Form der anderen Norm: beide Formen untereinander, die gefragte vorn und kräftig, dann ein Satz mit dem Signalwort
 function normPairHtml(ex, c, lang){
   const f = normForms(ex, c), n = c.why.norm, o = n === 'es' ? 'la' : 'es';
@@ -247,7 +249,7 @@ const boldIn = (full, part) => { const i = part ? full.toLowerCase().indexOf(par
 function hesitHtml(c, lang){
   const h = c.hesit;
   // Kennt das Wörterbuch das Wort nicht (seit 24.156.0), steht nur das Wort da
-  const w = `<button type="button" class="link" data-a="hesitsel" lang="${lang}">„${esc(h.typed)}“</button>`;
+  const w = `<button type="button" class="link tlw" data-a="hesitsel" lang="${lang}">${esc(h.typed)}</button>`;
   return `<p class="expl hesit">${h.mean ? `${w} heißt „${esc(h.mean)}“. So gemeint?` : `${w}: so gemeint?`}</p>`;
 }
 // „Meine ist auch richtig“: nur, wo es mehrere richtige Fassungen geben kann. Nicht bei eindeutigen Aufgaben (Auswahl wie Fehler finden,
@@ -263,7 +265,7 @@ function feedbackHtml(r, ex, c){
   const lang = r.lang;
   const near = lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   // Form der anderen Norm: richtiges Spanisch, nur nicht gefragt. „Fast richtig“ hieße, an der Form fehle etwas.
-  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? 'Andere Norm' : c.dk && !c.dk.re ? 'Beim zweiten Hören' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
+  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? normVerdict(c.why.norm) : c.dk && !c.dk.re ? 'Beim zweiten Hören' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
   const combo = c.combo >= 3 && (c.combo === 3 || c.combo % 5 === 0) ? `<span class="combo">${comboText(c.combo, lang, c)}</span>` : '';
   // Bei Lücken steht rechts der Knopf zum Vorlesen; Urteil und Serie brechen links davon um.
   // Wann der Satz wiederkommt, steht nicht da (bis 24.106: „übermorgen wieder“): Planung, die beim Lernen nicht hilft.
@@ -281,7 +283,7 @@ function feedbackHtml(r, ex, c){
     // Oben im Satz ist die Stelle schon markiert; hier nur, was man dort nicht sieht
     const line = clean ? (c.result === 'ok' ? 'Der Satz stimmt.' : 'Der Satz war richtig.')
       : c.none ? `Übersehen: <span lang="${lang}">„${esc(d.wrong.map(i => wordCore(d.words[i])).join(' '))}“</span>.`
-      : c.fixBad ? `Stelle gefunden, aber es heißt <span lang="${lang}">„${esc(fixWord)}“</span>.`
+      : c.fixBad ? `Stelle gefunden, aber es heißt <span class="tlw" lang="${lang}">${esc(fixWord)}</span>.`
       : c.result === 'near' ? (lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.') : '';
     if (line) out += `<p class="expl spotline">${line}</p>`;
     out += `<div class="solrow"><p class="sol" lang="${lang}">${fixed.map((w, i) => `<span data-a="lookup" data-w="${esc(wordCore(w))}"${changed.has(i) ? ' class="w-fix"' : ''}>${esc(w)}</span>`).join(' ')}</p>${speakBtn(d.full, lang)}</div>`;
@@ -335,8 +337,8 @@ function feedbackHtml(r, ex, c){
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += `<p class="expl">Grammatik richtig, nur ein anderes Wort.</p>${diffRowsHtml(F.rows, lang)}`;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
   // Nach dem Zögern richtig (seit 24.156.0): Ob der Hinweis geholfen hat, sagst du selbst
-  else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
-  else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span lang="${lang}">„${esc(c.why.typed)}“</span>.</p>`;
+  else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
+  else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
   if (c.result === 'bad') {
     // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken
@@ -352,7 +354,7 @@ function feedbackHtml(r, ex, c){
     if (!originShown) { out += originLine; originShown = true; }
     out += acceptLink(ex, c);
     if (ex.type === 'free' && !c.gaveUp && c.input) {
-      if (c.lt === undefined) out += `<p class="hint"><button type="button" class="link" data-a="ltfree">Mit LanguageTool prüfen</button></p>`;
+      if (c.lt === undefined) out += `<p class="hint"><button type="button" class="link" data-a="ltfree">Online prüfen</button></p>`;
       else if (c.lt === 'loading') out += `<p class="hint"><span class="dots">Prüfe</span></p>`;
       else if (typeof c.lt === 'string') out += `<p class="hint">${esc(c.lt)}</p>`;
       // Nichts gefunden heißt nicht richtig (neben „Falsch“ las sich das grüne „Keine Fehler gefunden“ so): neutral, mit der Grenze dazu
@@ -393,8 +395,8 @@ function diag(lang, input, solution){
   }
   if (lang === 'sv') {
     const perf = /\s(har|hade)\s+(\S+\s+)?\S+(at|it|tt|t)\s/;
-    if (perf.test(a) && !perf.test(b)) return 'Mit einem Zeitpunkt in der Vergangenheit steht Präteritum, nicht „har …“.';
-    if (!perf.test(a) && perf.test(b)) return 'Ohne Zeitpunkt, als Erfahrung oder bis heute andauernd: Perfekt mit „har …“.';
+    if (perf.test(a) && !perf.test(b)) return 'Mit einem Zeitpunkt in der Vergangenheit steht Präteritum, nicht ‹har …›.';
+    if (!perf.test(a) && perf.test(b)) return 'Ohne Zeitpunkt, als Erfahrung oder bis heute andauernd: Perfekt mit ‹har …›.';
   }
   return '';
 }

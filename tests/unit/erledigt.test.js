@@ -50,10 +50,10 @@ test('Neue Sätze: ein erledigtes Thema erst, wenn die anderen keine mehr haben;
 });
 test('Themenblatt „Deine Zahlen“: erledigt statt der Stufe; oben vorher der Stand dort', () => {
   const txt = extra => { reset(extra); return run(`topicNumbersHtml('es', 'cambio', false)`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); };
-  assert.match(txt("DB.stair = { es:{ cambio:{ o:1, k:0, h:'1101111111' } } }"), /Für neue Sätze erledigt: Auf der obersten Stufe waren 9 der letzten 10 ersten Versuche richtig\. Neue kommen erst wieder, wenn andere Themen keine mehr haben\./);
-  assert.match(txt("DB.stair = { es:{ cambio:{ o:1, k:0, h:'1101' } } }"), /Neue Sätze kommen auf B2, frei übersetzt schon nach einer Lücke; erste Versuche dort: 3 von 4 richtig, erledigt ab 8 Versuchen mit mindestens 80\s%\./);
+  assert.match(txt("DB.stair = { es:{ cambio:{ o:1, k:0, h:'1101111111' } } }"), /Keine neuen Sätze: Auf der obersten Stufe waren 9 der letzten 10 auf Anhieb richtig\. Neue kommen erst wieder, wenn die anderen Themen keine mehr haben\./);
+  assert.match(txt("DB.stair = { es:{ cambio:{ o:1, k:0, h:'1101' } } }"), /Neue Sätze kommen auf Stufe B2\. Dort waren 3 von 4 auf Anhieb richtig; ab 8 mit mindestens 80\s% kommen keine neuen mehr\./);
   // Oben genug richtig, aber bei den Wiederholungen klar über dem Schnitt: der Grund statt der Schwelle
   assert.match(txt(`DB.stair = { es:{ cambio:{ o:1, k:0, h:'1101111111' } } }; DB.tlog = { [today()]:{ es:{ 'p:cambio':[60, 30], 'p:reflexivo':[60, 3], 'p:pasado':[60, 3], 'p:perfecto':[60, 3], 'p:subjuntivo':[60, 3], 'p:porpara':[60, 3] } } }`),
-    /erste Versuche dort: 9 von 10 richtig, aber bei den Wiederholungen liegt das Thema klar über deinem Fehlerschnitt\./);
+    /Dort waren 9 von 10 auf Anhieb richtig, bei den Wiederholungen liegt das Thema aber klar über deinem Schnitt\./);
   assert.doesNotMatch(txt(''), /erledigt/);
 });

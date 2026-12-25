@@ -151,6 +151,22 @@ Mercator scheidet für beide aus: Über den amerikanischen Ausschnitt beträgt s
 
 Ruhig und sachlich, keine Ausrufezeichen, keine Füllwörter, Fakten nur, wenn sie stabil sind (keine Tagespolitik). Kulturkarten verknüpfen immer Sprache mit Inhalt und haben einen übernehmbaren Beispielsatz ohne deutsche Klammerzusätze im Zielsatz.
 
+### Wortwahl in der Oberfläche (seit 26.12.37)
+
+Ein Ding hat überall denselben Namen; ein neuer Text nimmt den, den es schon gibt.
+
+- **Zielsprachiges Wort in deutschem Text:** `‹…›` (über `ruleHtml`, in Aufgaben `uiW`), erscheint kursiv in der Schrift der Sätze. „…“ nur für deutsche Wörter und Bedeutungen. In den Karten zu Land & Leute steht sonst „hus“ klingt wie „höus“, und man sieht nicht, was Schwedisch ist.
+- **Grammatik:** Singular, Plural, Nomen, Genus, wie im Begriffsverzeichnis; nicht Einzahl, Mehrzahl, Substantiv.
+- **Zahlen:** „Fehlerquote“, beim ersten Mal in einer Ansicht „geschätzte Fehlerquote“; nicht „geschätzt … falsch“. „auf Anhieb richtig“ für den ersten Versuch. „Lernzeit“, nicht Lernminuten.
+- **Zwei Formen zur Wahl:** „oder“, nicht „vs.“. Regionen mit Namen („Richtig in Lateinamerika“), nicht „Norm“.
+- **Kachel, Seite und Verweis heißen gleich** (Lesetexte, Falsche Freunde, Feste und Feiertage). Zwei Tasten mit derselben Wirkung heißen gleich („Online prüfen“).
+- **Die App sagt nicht „ich“** und lobt sich nicht (kein „ausgezeichnet“, „frisch“, „ganz ohne“). Eine Kachel sagt, was man dort tut oder wie viel es gibt.
+- **Keine Erklärung zweimal:** Was die Überschrift sagt, steht nicht noch einmal im Vorspann.
+
+### Deutsche Sätze der Satzbank
+
+Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sagt, und trotzdem zum Zielsatz führen: „Es fällt mir immer schwerer“ statt „Es wird mir immer schwerer“, „Er fährt mit dem Fahrrad“ statt „nimmt das Fahrrad“. Ist das Deutsche schief, nur das Deutsche ändern (am Zielsatz hängt der Lernstand) und die Fassungen, die der neue Wortlaut nahelegt, zu den Alternativen nehmen.
+
 ### Land & Leute: was hinein gehört
 
 - **Ein Gedanke je Karte, den es sonst in der App nicht gibt.** Neue Wortvarianten nach Land (coche, carro, auto) bringen ab der fünften wenig; besser sind andere Arten von Unterschied: gleiches Wort mit anderer Bedeutung (tortilla), anderer Stilebene (coger), anderer Aussprache (seseo, skånska).

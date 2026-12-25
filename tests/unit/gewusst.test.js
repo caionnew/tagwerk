@@ -36,17 +36,17 @@ test('Screenshot vom 13.12.: erst zögern, das Wort mit Bedeutung nennen, die L�
   const r = play(FREE, 'es', [WRONG]);
   const s = r.steps[0];
   assert.equal(s.state, 'answer'); assert.equal(s.hesit, 'corrupción');
-  assert.match(text(s.view), /„corrupción“ heißt „Korruption“\. So gemeint\?/);
-  assert.match(text(s.view), /So prüfen/);
+  assert.match(text(s.view), /corrupción heißt „Korruption“\. So gemeint\?/);
+  assert.match(text(s.view), /Trotzdem prüfen/);
   assert.ok(!/construcción/.test(s.view), 'die Lösung bleibt verborgen');
 });
 
 test('Nach dem Zögern: geändert zählt als richtig, „Hinweis gebraucht“ als fast richtig; unverändert falsch, „Doch gewusst“ bleibt', () => {
   const fixed = play(FREE, 'es', [WRONG, WRONG.replace('corrupción', 'construcción')], 'help');
   assert.equal(fixed.steps[1].result, 'ok');
-  assert.match(text(fixed.fb), /Nach dem Hinweis auf „corrupción“\. Hinweis gebraucht/);
+  assert.match(text(fixed.fb), /Nach dem Hinweis auf corrupción\. Hinweis gebraucht/);
   assert.equal(fixed.helped.result, 'near');
-  assert.match(text(fixed.helped.fb), /Zählt als fast richtig, mit dem Hinweis auf „corrupción“/);
+  assert.match(text(fixed.helped.fb), /Zählt als fast richtig, mit dem Hinweis auf corrupción/);
   assert.deepEqual(fixed.after.slips, { hes:1, fixed:1, same:0, slip:0, help:1 });
   const same = play(FREE, 'es', [WRONG, WRONG]);
   assert.equal(same.steps[1].result, 'bad');
@@ -64,7 +64,7 @@ test('Kein Zögern: gleiche Grundform, passende Bedeutung, geprüfter Teil, kurz
   // Unbekannt im Wörterbuch (seit 24.156.0): zögern ohne Bedeutung; ein Tippfehler im selben Wort nicht
   assert.deepEqual(sus(FREE, WRONG.replace('corrupción', 'contratación'), 'es'), { typed:'contratación', mean:'' });
   assert.equal(sus(FREE, WRONG.replace('corrupción', 'construccón'), 'es'), null, 'gleicher Wortanfang: Tippfehler');
-  assert.match(text(play(FREE, 'es', [WRONG.replace('corrupción', 'contratación')]).steps[0].view), /„contratación“: so gemeint\?/);
+  assert.match(text(play(FREE, 'es', [WRONG.replace('corrupción', 'contratación')]).steps[0].view), /contratación: so gemeint\?/);
   assert.equal(run(`[meaningFits('Bau, Konstruktion', 'Der Bau des neuen Flughafens'), meaningFits('kosten', 'hat viel gekostet'), meaningFits('Korruption', 'Der Bau des neuen Flughafens')]`).join(), 'true,true,false');
 });
 

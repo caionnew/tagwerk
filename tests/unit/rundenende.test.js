@@ -73,7 +73,7 @@ test('Bonus prüfen: ganzer Satz, nicht der Übungssatz, Ausdruck auch in andere
   assert.equal(chk('Hon har glömt sin väska hemma.', 'sina').ok, false, 'Funktionswort: genau diese Form');
   assert.equal(chk('Barnen letar efter sina skor.', 'sina').ok, true);
   assert.equal(chk('Jag glömmer alltid min telefon.', 'glömt').ok, true, 'Inhaltswort: andere Form zählt');
-  assert.match(chk('Vi åker till stan imorgon.', 'glömt').msg, /„glömt“ kommt noch nicht vor/);
+  assert.match(chk('Vi åker till stan imorgon.', 'glömt').msg, /‹glömt› kommt noch nicht vor/);
 });
 
 // Seit 26.12.33: Das Rundenende des Tagwerks lässt sich am selben Tag noch einmal öffnen (Leiste auf „Heute“)

@@ -341,7 +341,7 @@ function wayHtml(){
     html += `<li class="wl wstart" style="height:${SH}px"><svg class="wg-svg" width="${RW}" height="${SH}" aria-hidden="true">${lines}<circle cx="${LX('x')}" cy="${cy}" r="10.5" class="ws-ring"/><circle cx="${LX('x')}" cy="${cy}" r="6.5" class="ws-dot"/></svg><span class="tl-t"><span class="ws-t">${esc(anchor.t)}</span><span class="tl-s">${wayAgo(dayDiff(today(), anchor.d))}</span></span><span class="tl-d">${full}</span></li>`;
   }
   return `<h2 class="grp" id="way">Dein Weg</h2><div class="chart way">
-    <p class="legend wleg">${lanes.map(k => `<span><i class="sq rl-${k}-sq"></i>${k === 'x' ? 'gemeinsam' : LANG[k].deName}</span>`).join('')}</p>
+    <p class="legend keyrow wleg">${lanes.map(k => `<span><i class="sq rl-${k}-sq"></i>${k === 'x' ? 'gemeinsam' : LANG[k].deName}</span>`).join('')}</p>
     <ol class="wrail">${html}</ol>
   </div>`;
 }

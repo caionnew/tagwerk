@@ -112,11 +112,11 @@ test('Ohne Eintrag beginnen bei „Fortgeschritten“ Themen klar über Schnitt 
 test('Themenblatt nennt die Stufe neuer Sätze; Einstellungen sagen, dass sie sich je Thema anpassen', () => {
   const text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   reset('fort', "DB.stair = { es:{ cambio:{ o:-1, k:0 }, reflexivo:{ o:1, k:0 } } }");
-  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf B1\./);
-  assert.match(text(run("topicNumbersHtml('es', 'reflexivo')")), /Neue Sätze kommen auf B2, frei übersetzt schon nach einer Lücke\./);
-  assert.match(text(run("topicNumbersHtml('es', 'pasado')")), /Neue Sätze kommen auf B2\./);
+  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf Stufe B1\./);
+  assert.match(text(run("topicNumbersHtml('es', 'reflexivo')")), /Neue Sätze kommen auf Stufe B2\./);
+  assert.match(text(run("topicNumbersHtml('es', 'pasado')")), /Neue Sätze kommen auf Stufe B2\./);
   run("S.view = 'settings'");
-  assert.match(text(run('viewSettings()')), /Wie schwer neue Sätze sind, passt die App je Thema selbst an\./);
+  assert.match(text(run('viewSettings()')), /Wie schwer neue Sätze sind, passt die App je Thema an\./);
 });
 
 test('Vorschau: Ein Satz auf der obersten Sprosse ist nach seiner einen Lücke morgen frei wieder da, sonst nicht', () => {

@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.37
+**Durchsicht: klarere Texte, gleiche Dinge gleich benannt, 15 deutsche Sätze berichtigt.** Dein Auftrag vom 25.12.
+- **Übersetzungen:** Deutsche Sätze, die nach Übersetzung klangen, zum Beispiel „Sie fährt mit ihrem Fahrrad zur Arbeit“ (vorher „nimmt ihr Fahrrad zur Arbeit“), „Es fällt mir immer schwerer, früh aufzustehen“ (vorher „Es wird mir immer schwerer“), „Doktorarbeit“ statt „Abschlussarbeit“ für tesis. Dein Lernstand bleibt.
+- **Neue richtige Fassungen:** „löfte om att …“, „Det var ju typiskt“, „Hon cyklar till jobbet“, „Es una pena que …“ und weitere.
+- **Ein Name je Sache:** Fehlerquote, Lernzeit, Singular und Plural, Nomen, Online prüfen; „oder“ statt „vs.“ in Themennamen. Kachel und Seite heißen gleich.
+- **„Richtig in Lateinamerika“** oder „Richtig in Spanien“ statt „Andere Norm“.
+- **Schwedische und spanische Wörter** stehen in deutschen Texten überall kursiv in ihrer eigenen Schrift, auch in Land & Leute, bei falschen Freunden und in den Hinweisen beim Üben.
+- **Klarer:** „Deine Zahlen“ im Thema, hartnäckige Sätze, Wiederholungen über der Obergrenze, die Texte der Kacheln unter „Üben“, die Einstellungen (neue Gruppen „Nach dem Prüfen“ und „Neue Sätze“).
+- **Karten:** Auf Heute, in Land & Leute und bei den Festen steht der Beispielsatz über seiner Übersetzung, der Lautsprecher immer rechts daneben. Kennzahlen der Lernzeit kleben nicht mehr aneinander, ein Punkt rutscht nicht mehr allein in die nächste Zeile.
+
 ## 26.12.36
 **Prozentzahlen am Ende des Tagwerks in einer Linie.** Dein Hinweis vom 25.12.
 - **Alle mit Nachkommastelle:** Bisher stand 41 % in der Zeile und 41,1 % darunter. Jetzt überall 41,1 %, auch beim Schnitt in der Legende, und die Rechnung geht auf: 40,2 und +0,9 sind 41,1.

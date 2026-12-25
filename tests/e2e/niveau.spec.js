@@ -11,7 +11,7 @@ test('Zielsprache „Alles“ wählen (je Sprache): gespeichert; Lesetexte nach 
   await expect(page.locator('[data-a=niveau][data-l=es][data-v=fort]')).toHaveText('Alles');
   // Schwedisch bleibt, wie es war (seit 24.135.0 je Sprache)
   await expect(page.locator('[data-a=niveau][data-l=sv][data-v=mittel]')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('#app')).toContainText('Wie schwer neue Sätze sind, passt die App je Thema selbst an.');
+  await expect(page.locator('#app')).toContainText('Wie schwer neue Sätze sind, passt die App je Thema an.');
   await page.waitForTimeout(300);
   const s = await stored(page);
   expect(s.settings.nivL).toEqual({ sv:'mittel', es:'fort' });

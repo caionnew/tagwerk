@@ -43,7 +43,7 @@ test('Eine Stelle verhört: Lücke mit Fokus, genau diese Stelle spielt, richtig
   const t = await said(page), w = bare(t), i = w.length - 2;
   await page.fill('#answer', w.map((x, k) => (k === i ? 'zzz' : x)).join(' ')); await page.keyboard.press('Enter');
   const gap = page.locator('.cloze input#answer');
-  await expect(gap).toBeFocused(); await expect(gap).toHaveValue(''); await expect(page.locator('.dsub > span')).toHaveText('Du hattest „zzz“');
+  await expect(gap).toBeFocused(); await expect(gap).toHaveValue(''); await expect(page.locator('.dsub > span')).toHaveText('Du hattest zzz');
   await expect.poll(async () => bare(await said(page))).toEqual(w.slice(i - 1, i + 2));
   await expect(page.locator('.dp.cur')).toHaveCount(1); await expect(page.locator('#fb')).toBeHidden();
   await page.click('[data-a=dall]'); expect(await said(page)).toBe(t);

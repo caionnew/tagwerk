@@ -104,11 +104,11 @@ function viewTexts(){
   const cards = list.map(t => { const d = done[lang + ':' + t.id];
     const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '';
     return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
-  return backBar('Lesen und Hören') + `
+  return backBar('Lesetexte') + `
     <div class="seg2 tmode" role="radiogroup" aria-label="Wie möchtest du die Texte?">${[['read', 'Lesen und hören'], ['listen', 'Nur hören']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${textMode() === k}" data-a="tdefmode" data-v="${k}">${l}</button>`).join('')}</div>
     ${seriesCards(lang)}<div class="tgrid2">${cards}</div>
-    <h2 class="grp">Frischer Lesestoff</h2>
-    <div class="rows">${row('wiki', 'Wikipedia-Fundstück', navigator.onLine === false ? 'Braucht eine Internetverbindung' : 'Ein ausgezeichneter Artikel, gern mit Bezug zum Land', '')}</div>`;
+    <h2 class="grp">Aus der Wikipedia</h2>
+    <div class="rows">${row('wiki', 'Wikipedia-Fundstück', navigator.onLine === false ? 'Braucht eine Internetverbindung' : 'Ein guter Artikel, zufällig gewählt', '')}</div>`;
 }
 const PICO = {
   play:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
@@ -121,7 +121,7 @@ const PICO = {
 };
 function viewText(){
   const T = S.text;
-  if (!T) return backBar('Lesen und Hören', 'texts') + '<p class="lead">Kein Text geöffnet.</p>';
+  if (!T) return backBar('Lesetexte', 'texts') + '<p class="lead">Kein Text geöffnet.</p>';
   const W = T.wiki, t = W ? null : textById(T.lang, T.id), lang = T.lang;
   const list = flatSents(T), done = textDone(T, t), finished = done && T.qi >= t.q.length;
   const veil = T.hidden && !done && !T.unveiled;
@@ -178,7 +178,7 @@ function viewText(){
       ${t.series ? '' : `<div class="btnrow"><button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button><button type="button" class="primary" data-a="tnexttext">Nächster Text</button></div>`}
     </section>${t.series ? seriesEnd(t, lang) : ''}` : '';
   const sr = t.series && seriesById(lang, t.series);
-  return backBar(sr ? sr.title : 'Lesen und Hören', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
+  return backBar(sr ? sr.title : 'Lesetexte', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
 }
 // Wikipedia-Fundstück: nur Artikel, die die Wikipedia-Gemeinschaft selbst ausgezeichnet hat (exzellent bzw. gut),
 // solche mit Bezug zum Kulturraum der Sprache zuerst, schon Gesehenes nicht noch einmal. Zufällig ist nur der

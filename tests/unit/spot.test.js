@@ -62,7 +62,7 @@ test('Rundenthemen nach dem Thema der erzeugten Aufgabe; nach fehlerfreier Runde
   // Schwächstes Thema außerhalb der Runde, sicher über dem Schnitt (Fehlermodell); ser/estar war in der Runde
   app.run(`DB.tlog = { '${d}': { es:{ 'p:pasado':[20, 11], 'p:serestar':[10, 5], 'p:gustar':[30, 2], 'p:prep':[30, 2] } } };`);
   const html = app.get('nextTopicHtml')(r);
-  assert.match(html, /Indefinido vs\. Imperfecto/); assert.match(html, /geschätzt \d+\u00a0% falsch/);
+  assert.match(html, /Indefinido oder Imperfecto/); assert.match(html, /geschätzte Fehlerquote \d+\u00a0%/);
   assert.equal(app.get('nextTopicHtml')(Object.assign({}, r, { bad:1 })), '');
 });
 test('jede Fehlerart einzeln: genau eine Fehlerstelle, die Verbesserung passt zum richtigen Satz', () => {
@@ -86,7 +86,7 @@ test('sin/hans aus der Satzbank: nur wo „sin“ nicht stehen kann, mit passend
   // „Peter tycker om sin syster“ wäre ein richtiger Satz (seine eigene Schwester), also keine Aufgabe
   assert.ok(!Object.keys(by).some(s => s.startsWith('Peter tycker om')));
 });
-test('gustar & Co.: Einzahl und Mehrzahl vertauscht, ohne „me da igual“ und ohne Wendungen aus zwei Wörtern', () => {
+test('gustar & Co.: Singular und Plural vertauscht, ohne „me da igual“ und ohne Wendungen aus zwei Wörtern', () => {
   const all = app.get('bankSpotsEs')().filter(f => f.trap === 'gustar').map(f => f().words.join(' '));
   assert.ok(all.includes('Me gusta los libros.') && all.includes('Me duele los pies.') && all.includes('Me encantan la música.'));
   assert.ok(all.every(s => !/\bdan? (igual|pena)\b/.test(s)), all.find(s => /\bdan? /.test(s)));

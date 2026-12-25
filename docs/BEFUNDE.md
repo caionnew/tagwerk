@@ -2,6 +2,17 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Durchsicht: Wortlaut, Zusammenhalt, Übersetzungen (dein Auftrag vom 25.12.), erledigt in 26.12.37
+
+Alle Ansichten und jeder sichtbare Text, dazu alle 1 693 Sätze der Satzbank Deutsch gegen Ziel gelesen. Das Wörterbuch nur in Stichproben.
+
+- **Dasselbe unter mehreren Namen, der häufigste Fund:** „geschätzt 29 % falsch“, „Schätzung“ und „Fehlerquote“; Lernzeit und Lernminuten; Mehrzahl und Plural; Kachel „Lesetexte“, Seite „Lesen und Hören“; „Online prüfen“ und „Mit LanguageTool prüfen“; zwei Meldungen zum gesperrten Mikrofon, eine davon nur für Chrome. Regeln dazu stehen jetzt in CONTENT.md („Wortwahl in der Oberfläche“).
+- **Zielsprache und Deutsch gleich ausgezeichnet:** Bei den 47 falschen Freunden und auf gut 40 Karten zu Land & Leute standen schwedische und spanische Wörter mal in „…“, mal ohne alles.
+- **Rätselhafte Sätze:** „Deine Zahlen“ im Themenblatt, die Zeile zur Obergrenze, „Andere Norm“, die Erklärung unter den hartnäckigen Sätzen.
+- **Übersetzungen:** 15 deutsche Sätze berichtigt, meist zu wörtlich. Dabei fiel auf, dass „löfte om att sluta snusa“ und „Det var ju typiskt“ falsch zählten.
+- **Falsch oder schief in den Beispielen:** s-Passiv mit „öppnas“ (üblich ist öppnar), jetzt „säljs“.
+- **Bewusst gelassen:** „Affären öppnas klockan nio“ und „Det var ju klart“ als Zielsatz (an ihm hängt der Lernstand; das Üblichere gilt als Antwort). Zeile „Noch ohne Schätzung“ mit allen übrigen Themen: lang, aber der einzige Weg von dort zu ihren Regeln.
+
 ## Was die Tests kosten, und was sie finden (Frage vom 25.12.), erledigt in 26.12.35
 
 Vor jeder Lieferung liefen zuletzt 17 bis 20 Minuten. Gemessen über die fünf Lieferungen 26.12.30 bis 26.12.34:

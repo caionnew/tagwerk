@@ -43,18 +43,18 @@ test('Alte Stände: Basis der Leiter aus dem alten Niveau festgeschrieben, Leite
   assert.equal(run(`stairBase('sv')`), 0); assert.equal(run(`stairBase('es')`), 0);
 });
 
-test('Einstellungen: je Sprache „Inhalte“, „Mehr“, „Alles“, darunter nur, was die Wahl bewirkt, und ein Satz zur Schwierigkeit', () => {
+test('Einstellungen: je Sprache „Wenig“, „Mehr“, „Alles“, darunter nur, was die Wahl bewirkt, und ein Satz zur Schwierigkeit', () => {
   reset(`DB.settings.nivL = { sv:'fort', es:'mittel' }; S.view = 'settings'`);
   const h = run('viewSettings()'), t = text(h);
   // Verschiedene Wahl: je Sprache eine Zeile unter ihrer Wahl
-  assert.match(t, /Zielsprache in den Aufgaben Schwedisch Inhalte Mehr Alles Auch die Aufgaben in der Sprache, Deutsch auf Tipp\. Spanisch Inhalte Mehr Alles Sätze, Texte, Serie und Zuruf in der Sprache, die Aufgaben auf Deutsch\. Wie schwer/);
+  assert.match(t, /Zielsprache in den Aufgaben Schwedisch Wenig Mehr Alles Auch die Aufgaben in der Sprache, Deutsch auf Tipp\. Spanisch Wenig Mehr Alles Sätze, Texte, Serie und Zuruf in der Sprache, die Aufgaben auf Deutsch\. Nach dem Prüfen/);
   assert.match(h, /data-a="niveau" data-l="sv" data-v="fort"[^>]*>Alles/);
   assert.match(h, /aria-checked="true" data-a="niveau" data-l="es" data-v="mittel"/);
-  assert.match(t, /Wie schwer neue Sätze sind, passt die App je Thema selbst an\. Vorlesen/);
+  assert.match(t, /Automatisch von Tatoeba holen Wie schwer neue Sätze sind, passt die App je Thema an\./);
   assert.doesNotMatch(t, /Niveau|Fortgeschritten|Grundlagen|Kontakt|freien Übersetzung/);
   // Gleiche Wahl: eine Zeile
   run(`DB.settings.nivL = { sv:'grund', es:'grund' }`);
-  assert.match(text(run('viewSettings()')), /Spanisch Inhalte Mehr Alles Sätze und Texte in der Sprache, alles andere auf Deutsch\. Wie schwer/);
+  assert.match(text(run('viewSettings()')), /Spanisch Wenig Mehr Alles Sätze und Texte in der Sprache, alles andere auf Deutsch\. Nach dem Prüfen/);
   assert.equal((run('viewSettings()').match(/alles andere auf Deutsch/g) || []).length, 1);
   // Kein Vorschlag mehr auf „Heute“, auch mit altem Vorschlag im Stand
   reset(`DB.nivS = { es:{ d:-1, n:20, last:today() } }; S.view = 'home'`);

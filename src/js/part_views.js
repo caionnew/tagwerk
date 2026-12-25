@@ -125,7 +125,7 @@ function findHtml(lang){
   const ff = f.ff;
   return `<section class="find"><p class="find-k">Falscher Freund</p>
     <p class="find-h"><span class="wordrow" lang="${lang}">${esc(ff[0])}</span> = ${esc(ff[1])}</p>
-    <p class="find-t">Achtung: ${esc(ff[2])}.</p>
+    <p class="find-t">${ruleHtml(ff[2], lang)}.</p>
     <button type="button" class="link find-more" data-a="ref" data-r="friends">Alle ${FALSE_FRIENDS[lang].length} falschen Freunde</button></section>`;
 }
 function backupHint(){
@@ -205,7 +205,7 @@ function viewHome(){
       <button type="button" class="primary" data-a="daily">${LANG[lang].deName}-Tagwerk starten</button>`;
     // Nur, wenn wirklich kein Satz mehr offen ist. Bremst der Rückstand die neuen Sätze (newToday), steht nichts da (24.126.1):
     // Vorher hieß es dann „Gerade keine neuen Sätze, neue kommen, sobald du online bist“, mit Hunderten offener Sätze.
-    if (!p.fresh && !BANK[lang].some(i => !stOf(i.id))) card += DB.settings.refill ? `<p class="hint">Gerade keine neuen Sätze, neue kommen, sobald du online bist.</p>` : `<p class="hint">Alle Sätze sind eingeführt. <button type="button" class="link" data-a="tat">Beispielsätze suchen</button></p>`;
+    if (!p.fresh && !BANK[lang].some(i => !stOf(i.id))) card += DB.settings.refill ? `<p class="hint">Gerade keine neuen Sätze, neue kommen, sobald du online bist.</p>` : `<p class="hint">Keine neuen Sätze mehr. <button type="button" class="link" data-a="tat">Beispielsätze suchen</button></p>`;
   }
   // Kopf in einer Zeile (seit 24.171.0): Gruß in der Zielsprache, rechts Sprache und Einstellungen. Das Datum stand bis 24.170
   // darunter (in der Zielsprache), die Woche daneben; die Woche steht jetzt auf der Karte, das Datum nicht mehr auf „Heute“.
@@ -262,11 +262,11 @@ function topicRows(lang){
       return { id, label:tr.label, gen:true, clear, est, mean:x ? x.mean : 0, base:est ? '' : touched ? 'Noch zu wenige Aufgaben für eine Schätzung' : 'Noch nicht geübt', touched };
     }
     const items = BANK[lang].filter(i => i.trap === id), seen = items.filter(i => stOf(i.id)).length;
-    return { id, label:tr.label, clear, est, mean:x ? x.mean : 0, pct:items.length ? Math.round(seen / items.length * 100) : 0, base:seen ? `${seen} von ${items.length} Sätzen geübt` : `${items.length} Sätze, noch nicht begonnen`, touched:seen > 0 };
+    return { id, label:tr.label, clear, est, mean:x ? x.mean : 0, pct:items.length ? Math.round(seen / items.length * 100) : 0, base:seen ? `${seen} von ${items.length} Sätzen geübt` : `${items.length} Sätze`, touched:seen > 0 };
   });
 }
-const rowText = r => `<span class="txt"><span class="rt">${esc(keepHyph(r.label))}</span><span class="rd">${r.est ? `geschätzt ${pctPill(r.mean, r.clear)} falsch${r.base ? ' · ' : ''}` : ''}${esc(r.base)}</span></span>`;
-const barRow = r => rowText(r) + (r.gen ? '' : `<span class="bar" aria-hidden="true"><span style="width:${Math.max(3, r.pct)}%"></span></span>`);
+const rowText = r => `<span class="txt"><span class="rt">${esc(keepHyph(r.label))}</span><span class="rd">${r.est ? `Fehlerquote ${pctPill(r.mean, r.clear)}${r.base ? ' · ' : ''}` : ''}${esc(r.base)}</span></span>`;
+const barRow = r => rowText(r) + (r.gen ? '' : `<span class="bar" aria-hidden="true"><span style="width:${r.pct ? Math.max(3, r.pct) : 0}%"></span></span>`);
 // Heute, „Höchste Fehlerquoten“: die höchsten Schätzungen unter den übbaren Themen (topRates, part_model.js), sobald das Modell
 // rechnet (bis 24.139 immer drei, auch wenn alle Themen gleich lagen; seit 24.140.0 nur über dem Schnitt, siehe weakSplit). „Klar über Schnitt“ (Hysterese) ist rot hinterlegt. Antippen öffnet
 // das Themenblatt auf „Regel“, von dort „10 Aufgaben üben“ (bis 24.88 ging es gleich in die Übung); Themen ohne Blatt zur Übung.
@@ -300,7 +300,7 @@ function weakHtml(lang){
 function restRowHtml(rest, mu, max, all){
   const lo = Math.min(...rest.map(x => x.mean)), hi = Math.max(...rest.map(x => x.mean)), one = pct(lo) === pct(hi);
   const label = all ? plural(rest.length, 'Thema', 'Themen') : rest.length === 1 ? '1 weiteres Thema' : `${rest.length} weitere Themen`;
-  const aria = `${label}: geschätzt ${one ? pct(hi) : `${pct(lo)} bis ${pct(hi)}`} falsch. Alle Themen im Fortschritt`;
+  const aria = `${label}: geschätzte Fehlerquote ${one ? pct(hi) : `${pct(lo)} bis ${pct(hi)}`}. Alle Themen im Fortschritt`;
   return `<button type="button" class="row mrest" data-a="toerr" aria-label="${esc(aria)}"><span class="txt">${mLine(`<span class="rt">${label}</span>`, `<span class="mval">${one ? pct(hi) : `${Math.round(lo * 100)}–${pct(hi)}`}</span>`)}${modelDotsHtml(rest, mu, max)}</span></button>`;
 }
 function viewExtra(){
@@ -320,15 +320,15 @@ function viewExtra(){
   <h2 class="grp">Kurz zwischendurch</h2>
   <div class="rows">${row('quick', 'Kurze Runde', seen < 3 ? '6 Grammatik-Aufgaben für den Anfang' : '6 Aufgaben aus bekannten Sätzen')}${g('genus', lang === 'sv' ? 'en oder ett?' : 'el oder la?', 'Das Genus in schnellen Runden', 'genus')}${g('time', 'Uhrzeiten, Zahlen, Datum', '', 'time')}</div>
   <h2 class="grp">Grammatik</h2>
-  <div class="rows">${row('pickTopic', 'Thema üben', '10 Aufgaben zu einem Thema')}${row('forms', 'Grammatik-Training', `Endlos neue Aufgaben, ${genIds(lang).length} Bereiche`)}${g('spot', 'Fehler finden', 'Richtig oder falsch?', 'spot')}${g('trans', 'Umbauen', 'Sätze umformen, ganz ohne Deutsch', 'trans')}</div>
+  <div class="rows">${row('pickTopic', 'Thema üben', '10 Aufgaben zu einem Thema')}${row('forms', 'Grammatik-Training', `${genIds(lang).length} Übungen, immer neue Aufgaben`)}${g('spot', 'Fehler finden', 'Richtig oder falsch?', 'spot')}${g('trans', 'Umbauen', 'Sätze umformen, ohne Deutsch', 'trans')}</div>
   <h2 class="grp">Lesen und Hören</h2>
-  <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein ausgezeichneter Artikel'), '')}${postGot(lang).length ? row('ref', 'Postkarten', `${plural(postGot(lang).length, 'Karte', 'Karten')} von ${POST[lang].from}`, ' data-r="post"', 'post') : ''}</div>
+  <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein guter Artikel, zufällig gewählt'), '')}${postGot(lang).length ? row('ref', 'Postkarten', `${plural(postGot(lang).length, 'Karte', 'Karten')} von ${POST[lang].from}`, ' data-r="post"', 'post') : ''}</div>
   <h2 class="grp">Hören und Sprechen</h2>
-  <div class="rows">${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören, ohne Antippen', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
+  <div class="rows">${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
   <h2 class="grp">Schreiben und Sammeln</h2>
   <div class="rows">${row('write', 'Text schreiben', 'Ein paar Sätze, mit Auswertung')}${row('tat', 'Beispielsätze suchen', net('Echte Sätze aus Tatoeba'))}${row('own', 'Eigenen Satz eintragen', '')}</div>
   <h2 class="grp">Nachschlagen</h2>
-  <div class="rows">${row('ref', 'Grammatik kurz erklärt', 'Alle Regeln mit Beispielen', ' data-r="topics"', 'rules')}${row('ref', 'Grammatik-Begriffe', `${termsFor(lang).length} Fachwörter wie ${lang === 'sv' ? 'Supinum und Inversion' : 'Subjuntivo und Gerundium'}, in Alltagssprache`, ' data-r="terms"', 'terms')}${row('ref', 'Land & Leute', `${KULTUR[lang].length} Einblicke in Sprache, Alltag und Gesellschaft`, ' data-r="kultur"', 'globe')}${row('ref', 'Falsche Freunde', `${FALSE_FRIENDS[lang].length} Wörter, die anders gemeint sind`, ' data-r="friends"', 'friends')}${row('ref', lang === 'sv' ? 'Feste in Schweden' : 'Feste und Feiertage', `${EVENTS[lang].length} Feste`, ' data-r="feasts"', 'feast')}</div>`;
+  <div class="rows">${row('ref', 'Grammatik kurz erklärt', 'Alle Regeln mit Beispielen', ' data-r="topics"', 'rules')}${row('ref', 'Grammatik-Begriffe', `${termsFor(lang).length} Fachwörter wie ${lang === 'sv' ? 'Supinum und Inversion' : 'Subjuntivo und Gerundium'}`, ' data-r="terms"', 'terms')}${row('ref', 'Land & Leute', `${KULTUR[lang].length} Karten zu Sprache, Alltag und Gesellschaft`, ' data-r="kultur"', 'globe')}${row('ref', 'Falsche Freunde', `${FALSE_FRIENDS[lang].length} Wörter, die man leicht verwechselt`, ' data-r="friends"', 'friends')}${row('ref', 'Feste und Feiertage', `${EVENTS[lang].length} ${lang === 'sv' ? 'in Schweden' : 'in Spanien und Lateinamerika'}`, ' data-r="feasts"', 'feast')}</div>`;
 }
 // Oben dieselben Fehlerquoten wie auf Heute (die drei höchsten und alle klar über Schnitt), darunter die übrigen Themen in fester
 // Reihenfolge, ohne Doppelung
@@ -338,8 +338,8 @@ function viewPickTopic(){
   const top = topIds.map(id => rows.find(r => r.id === id)).filter(Boolean), rest = rows.filter(r => !topIds.includes(r.id)), gens = rest.filter(r => r.gen);
   return backBar('Thema üben') + `
     ${top.length ? `<h2 class="grp">Höchste Fehlerquoten</h2><p class="lead-s grp-lead"><button type="button" class="term" data-a="term" data-k="schaetzung">Geschätzt</button>, dein Schnitt ${pct(topicModel(lang).mu)}.${rows.some(r => r.clear && r.est) ? ' <span class="mpct cl kpill">%</span> klar über Schnitt.' : ''}</p>${list(top)}` : ''}
-    <h2 class="grp">Sätze</h2>${list(rest.filter(r => !r.gen))}
-    ${gens.length ? `<h2 class="grp">Immer neu erzeugt</h2>${list(gens)}` : ''}`;
+    <h2 class="grp">${top.length ? 'Weitere Themen' : 'Themen'}</h2>${list(rest.filter(r => !r.gen))}
+    ${gens.length ? `<h2 class="grp">Immer neue Aufgaben</h2>${list(gens)}` : ''}`;
 }
 function viewPickGen(){
   const lang = S.lang;
@@ -360,12 +360,12 @@ function viewWrite(){
     ${tlP ? `<p class="de wq wordrow" lang="${lang}">${hangLead(linkWords(tlP, lang))}</p>${w.kickDe ? `<p class="wq-de" lang="de">${esc(w.prompt)}</p>` : ''}` : `<p class="de" lang="de">${esc(w.prompt)}</p>`}
     <p class="vocab"><button type="button" class="link" data-a="wnew">Andere Aufgabe</button>${tlP && !w.kickDe ? '<button type="button" class="link dim" data-a="kickde">Auf Deutsch</button>' : ''}</p>
     ${ex ? `<div class="wextra"><span class="wx-t">Extra: ${esc(ex.t)}</span><span class="wx-b"><button type="button" class="link dim" data-a="wextra">Andere</button><button type="button" class="link dim" data-a="wextraoff">Ohne</button></span></div>` : `<p class="vocab"><button type="button" class="link dim" data-a="wextra">Mit Extra-Aufgabe schreiben</button></p>`}
-    ${w.sugg && w.sugg.length ? `<p class="wsugg">Aus deinen neuen Sätzen, gern gebeugt: ${w.sugg.map(x => `<button type="button" class="wchip" data-a="lookup" data-w="${esc(x.base)}" lang="${lang}">${esc(x.base)}</button>`).join('')}${w.suggMore ? ' <button type="button" class="link dim" data-a="wsugg">Andere Wörter</button>' : ''}</p>` : ''}
+    ${w.sugg && w.sugg.length ? `<p class="wsugg">Wörter aus deinen neuen Sätzen: ${w.sugg.map(x => `<button type="button" class="wchip" data-a="lookup" data-w="${esc(x.base)}" lang="${lang}">${esc(x.base)}</button>`).join('')}${w.suggMore ? ' <button type="button" class="link dim" data-a="wsugg">Andere Wörter</button>' : ''}</p>` : ''}
     <textarea id="wtext" class="tw" lang="${lang}" rows="7" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="${esc(L.ph)}">${esc(w.text)}</textarea>
     ${charbar(lang)}
     ${w.prof ? profileHtml(lang, w.prof, w.extra) : ''}
     ${ltBlock}
-    ${w.copied ? '<p class="hint">Kopiert.</p>' : `<p class="hint"><button type="button" class="link dim" data-a="wcopy">Kopieren, um ihn Muttersprachlern zu zeigen</button></p>`}
+    ${w.copied ? '<p class="hint">Kopiert.</p>' : `<p class="hint"><button type="button" class="link dim" data-a="wcopy">Text kopieren</button></p>`}
     ${archiveHtml(lang)}
     <div class="actionbar"><div class="in"><button type="button" class="ghost" data-a="wlt">Online prüfen</button><button type="button" class="primary" data-a="weval">Auswerten</button></div></div>`;
 }
@@ -507,7 +507,7 @@ function viewSettings(){
   return backBar('Einstellungen', S.settingsFrom || 'home') + noticeHtml() + `
   <h2 class="grp">Länge des Tagwerks</h2>
   <div class="seg3" role="radiogroup">${Object.entries(SIZES).map(([k, v]) => `<button type="button" role="radio" aria-checked="${DB.settings.size === k}" data-a="size" data-s="${k}">${v.label}<span>bis ${v.newPer + v.maxRev + v.gen} Aufgaben</span></button>`).join('')}</div>
-  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Übungen zu Grammatik und Hören. Fallen Übungen weg, weil sie sitzen, rücken Wiederholungen nach. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
+  ${(z => `<p class="setl-n">Bis zu ${z.newPer} neue Sätze, bis zu ${z.maxRev} Wiederholungen und bis zu ${z.gen} Übungen zu Grammatik und Hören. Was falsch war, kommt in der Runde noch einmal.</p>`)(size())}
   <h2 class="grp">Sprache beim Start</h2>
   <div class="seg2" role="radiogroup">${[['auto', 'Nach Bedarf'], ['last', 'Zuletzt gewählte']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${(DB.settings.langMode || 'auto') === k}" data-a="langmode" data-v="${k}">${l}</button>`).join('')}</div>
   ${(DB.settings.langMode || 'auto') === 'auto' ? '<p class="setl-n">Die Sprache, in der mehr fällig ist.</p>' : ''}
@@ -518,19 +518,16 @@ function viewSettings(){
     const same = tlPref('sv') === tlPref('es'), line = l => `<p class="setl-n">${TL_DESC[tlPref(l)]}</p>`;
     return same ? seg('sv') + seg('es') + line('sv') : seg('sv') + line('sv') + seg('es') + line('es');
   })()}
-  <p class="setl-n">Wie schwer neue Sätze sind, passt die App je Thema selbst an.</p>
-  <h2 class="grp">Vorlesen</h2>
+  <h2 class="grp">Nach dem Prüfen</h2>
   <div class="rows">
-    <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung nach dem Prüfen vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>
+    <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>
+    ${navigator.vibrate ? `<button type="button" class="row toggle" role="switch" aria-checked="${DB.settings.haptics !== false}" data-a="haptics"><span class="txt"><span class="rt">Kurz vibrieren</span></span><span class="sw" aria-hidden="true"></span></button>` : ''}
   </div>
-  ${navigator.vibrate ? `<h2 class="grp">Vibration</h2>
+  <h2 class="grp">Neue Sätze</h2>
   <div class="rows">
-    <button type="button" class="row toggle" role="switch" aria-checked="${DB.settings.haptics !== false}" data-a="haptics"><span class="txt"><span class="rt">Kurz vibrieren nach dem Prüfen</span></span><span class="sw" aria-hidden="true"></span></button>
-  </div>` : ''}
-  <h2 class="grp">Nachschub</h2>
-  <div class="rows">
-    <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.refill}" data-a="refill"><span class="txt"><span class="rt">Neue Sätze automatisch von Tatoeba holen</span>${autoN ? `<span class="rd">Bisher ${autoN} Sätze für ${L.deName}.</span>` : ''}</span><span class="sw" aria-hidden="true"></span></button>
+    <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.refill}" data-a="refill"><span class="txt"><span class="rt">Automatisch von Tatoeba holen</span>${autoN ? `<span class="rd">Bisher ${autoN} Sätze für ${L.deName}.</span>` : ''}</span><span class="sw" aria-hidden="true"></span></button>
   </div>
+  <p class="setl-n">Wie schwer neue Sätze sind, passt die App je Thema an.</p>
   <h2 class="grp">Daten</h2>
   <div class="rows">
     ${storeRow()}

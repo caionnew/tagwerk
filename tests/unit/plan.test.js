@@ -126,13 +126,13 @@ test('Neue Sätze nach dem Rückstand: je zwei Wiederholungen, die nicht ins Tag
   assert.equal(run(`dueItems('es').length - pickDue('es', 10).length`), 0); assert.equal(plan().fresh, 3);
   run(`DB.settings.size = 'lang'`); assert.equal(plan().fresh, 10);
   // Bremst der Rückstand, steht auf „Heute“ kein Hinweis auf fehlende Sätze (bis 24.126.0: „… sobald du online bist“)
-  const note = /sobald du online bist|Alle Sätze sind eingeführt/;
+  const note = /sobald du online bist|Keine neuen Sätze mehr/;
   for (const refill of [true, false]) { setup(withWait(11)); run(`DB.settings.refill = ${refill}`); assert.doesNotMatch(run('viewHome()'), note); }
-  // Erst wenn kein Satz mehr offen ist: mit Nachschub der Hinweis auf online, ohne „Alle Sätze sind eingeführt“
+  // Erst wenn kein Satz mehr offen ist: mit Nachschub der Hinweis auf online, ohne „Keine neuen Sätze mehr“
   setup(mixDB(ds(-3))); run(`BANK.es.forEach(i => { if (!DB.st[i.id]) DB.st[i.id] = { due:addDays(today(), 30), last:today(), s:30, d:5, reps:1, lapses:0 }; })`);
   assert.equal(plan().fresh, 0);
   run('DB.settings.refill = true'); assert.match(run('viewHome()'), /Gerade keine neuen Sätze, neue kommen, sobald du online bist\./);
-  run('DB.settings.refill = false'); assert.match(run('viewHome()'), /Alle Sätze sind eingeführt\./);
+  run('DB.settings.refill = false'); assert.match(run('viewHome()'), /Keine neuen Sätze mehr\./);
   // „Neue Sätze extra“ bleibt, wie gewählt
   setup(withWait(11)); run(`startRun('extraNew', { n:5 })`);
   assert.equal(run('S.run.queue.length'), 5);
@@ -294,7 +294,7 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   // Legende nennt, was vorkommt; der Rückstand steht als Zeile darunter
   assert.match(h, /<i class="sq k-rev"><\/i>wiederholt<\/span><span><i class="sq k-bad"><\/i>davon falsch<\/span>/);
   assert.match(h, /<i class="mavgk"><\/i><span class="kt"><button type="button" class="term" data-a="term" data-k="obergrenze">Obergrenze<\/button> 20 Wiederholungen<\/span><\/span>/);
-  assert.match(h, /<p class="legend">Fällig, aber noch nicht dran: heute 6 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
+  assert.match(h, /<p class="legend">Wegen der Obergrenze warten heute 6 Sätze, (am \S+ etwa \d+, )?am \S+ (noch etwa \d+|etwa \d+|keine mehr)\.<\/p>/, h);
   // Antippen zeigt den Tag als Karte wie bei den Lernminuten, ein zweiter Tipp schließt
   run(`S.fcDay = '${y}'`);
   h = run(`forecastHtml(forecast('es'), pastDays('es', today()))`);
@@ -302,7 +302,7 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   assert.match(h, /<th scope="col">wiederholt<\/th><th scope="col">davon falsch<\/th><th scope="col">neu<\/th><\/tr><\/thead><tbody><tr><th scope="row">Sätze<\/th><td>18<\/td><td>3<\/td><td>4<\/td>/);
   assert.match(h, new RegExp(`class="mc sel" data-a="fcpick" data-k="${y}" aria-pressed="true"`));
   run(`S.fcDay = '${ds(-2)}'`);
-  assert.match(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), /<p class="dc-h">\S+<\/p><p class="dc-s">\d+\. \S+ · geplant, geschätzt<\/p>.*<th scope="col">wiederholt<\/th><th scope="col">neu<\/th><th scope="col">warten<\/th>/);
+  assert.match(run(`forecastHtml(forecast('es'), pastDays('es', today()))`), /<p class="dc-h">\S+<\/p><p class="dc-s">\d+\. \S+ · geplant<\/p>.*<th scope="col">wiederholt<\/th><th scope="col">neu<\/th><th scope="col">warten<\/th>/);
   run(`S.fcDay = null`);
   // Heute erledigt: geplant ab morgen, heute gehört zu den geübten
   run(`DB.doneLang = { [today()]: { es:true } }`); fresh();
@@ -311,11 +311,11 @@ test('Wiederholungen und neue Sätze: links geübt (wiederholt, vergessen, neu),
   assert.equal(run(`pastDays('es', forecast('es')[0].ds)`)[6].ds, T);
   // Rückstand: der Tag mit den meisten Wartenden steht dabei, wenn er zwischen dem ersten und dem letzten liegt
   const wf = (w, last) => [0, 1, 2, 3, 4, 5, 6].map(i => ({ ds: run(`addDays(today(), ${i})`), n: 20, fresh: 0, wait: w[i], max: 20, label: '' }));
-  const fcw = w => run(`forecastHtml(${JSON.stringify(wf(w))}, [])`).match(/<p class="legend">Fällig[^<]*<\/p>/)[0];
+  const fcw = w => run(`forecastHtml(${JSON.stringify(wf(w))}, [])`).match(/<p class="legend">Wegen[^<]*<\/p>/)[0];
   const wd = i => run(`WDAYS_FULL[dateOf(addDays(today(), ${i})).getDay()]`);
-  assert.equal(fcw([0, 0, 80, 70, 53, 40, 35]), `<p class="legend">Fällig, aber noch nicht dran: heute keine Sätze, am ${wd(2)} etwa 80, am ${wd(6)} noch etwa 35.</p>`);
-  assert.equal(fcw([1, 3, 5, 7, 9, 11, 13]), `<p class="legend">Fällig, aber noch nicht dran: heute 1 Satz, am ${wd(6)} etwa 13.</p>`);
-  assert.equal(fcw([5, 2, 0, 0, 0, 0, 0]), `<p class="legend">Fällig, aber noch nicht dran: heute 5 Sätze, am ${wd(6)} keine mehr.</p>`);
+  assert.equal(fcw([0, 0, 80, 70, 53, 40, 35]), `<p class="legend">Wegen der Obergrenze warten heute keine Sätze, am ${wd(2)} etwa 80, am ${wd(6)} noch etwa 35.</p>`);
+  assert.equal(fcw([1, 3, 5, 7, 9, 11, 13]), `<p class="legend">Wegen der Obergrenze wartet heute 1 Satz, am ${wd(6)} etwa 13.</p>`);
+  assert.equal(fcw([5, 2, 0, 0, 0, 0, 0]), `<p class="legend">Wegen der Obergrenze warten heute 5 Sätze, am ${wd(6)} keine mehr.</p>`);
   // Nichts wartet und keiner erreicht die Obergrenze: weder Linie noch Rückstand
   const d = mixDB(ds(-3));
   Object.keys(d.st).slice(0, 4).forEach(id => { d.st[id].due = T; });

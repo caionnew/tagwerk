@@ -61,7 +61,7 @@ test('Spanisch: Aspekt am Bild; Hintergrund auch mit estar + Gerundium; â€žhoyâ€
   const t = ds.find(x => x.tl.t === 'today');
   assert.equal(play('es', t, t.answers[0]).result, 'ok');
   const o = play('es', t, t.other[0]);
-  assert.equal(o.result, 'near'); assert.match(o.html, /Andere Norm/); assert.match(o.view, /wie in Spanien/);
+  assert.equal(o.result, 'near'); assert.match(o.html, /Richtig in Lateinamerika/); assert.match(o.view, /wie in Spanien/);
   const bg = ds.find(x => x.tl.t === 'bg' && x.answers.length === 2);
   assert.equal(play('es', bg, bg.answers[1]).result, 'ok');
 });

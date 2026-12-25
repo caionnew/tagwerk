@@ -89,7 +89,7 @@ test('Fehler finden Spanisch: keine Sätze, in denen auch der Indikativ stimmt (
   const n = run('BANK_SPOTS_ES.length');
   for (let i = 0; i < n; i++) { const d = run(`BANK_SPOTS_ES[${i}]()`); assert.ok(!/\b(alguien que|lo que|un \S+ que|una \S+ que|aunque)\b/i.test(d.full), d.full); }
 });
-test('Pluralklassen: bestimmte Mehrzahl auf -na oder -en, Zeitwörter nur unbestimmt, Erklärung nennt beide Formen', () => {
+test('Pluralklassen: bestimmte Plural auf -na oder -en, Zeitwörter nur unbestimmt, Erklärung nennt beide Formen', () => {
   const P = app.get('PLURAL_SV');
   assert.ok(P.length >= 36, String(P.length));
   for (const [sg, art, pl, defPl, , , cls, fl] of P) {

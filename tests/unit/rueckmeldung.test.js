@@ -33,9 +33,9 @@ test('Formfehler: der Vergleich nennt die Form, die anders ist (Geschlecht, Zahl
   assert.deepEqual(cmpRows(a.fb), ['− tenso: männlich', '+ tensa: weiblich']); assert.deepEqual(ruleOf(a.fb), ['Regel', 'concord']);
   assert.doesNotMatch(text(a.fb), /angespannt|kniffl/);
   const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
-  assert.deepEqual([labels('es', 'pálido', 'pálidas'), labels('es', 'hablo', 'habla'), labels('es', 'tiene', 'tenga')], [['männlich', 'weiblich, Mehrzahl'], ['yo', 'él, ella, usted'], ['Indikativ', 'Subjuntivo']]);
+  assert.deepEqual([labels('es', 'pálido', 'pálidas'), labels('es', 'hablo', 'habla'), labels('es', 'tiene', 'tenga')], [['männlich', 'weiblich, Plural'], ['yo', 'él, ella, usted'], ['Indikativ', 'Subjuntivo']]);
   assert.deepEqual([labels('sv', 'stor', 'stort'), labels('sv', 'arbeta', 'arbetar'), labels('sv', 'ringde', 'har ringt')], [['en-Wort', 'ett-Wort oder Adverb'], ['Grundform', 'Präsens'], ['Präteritum', 'Perfekt']]);
-  assert.deepEqual(run(`[esGenderNum('tenso', 'tensas'), esGenderNum('casa', 'caso') && 1, esGenderNum('este', 'esta')]`), [['männliche Form', 'weibliche Mehrzahl'], 1, null]);
+  assert.deepEqual(run(`[esGenderNum('tenso', 'tensas'), esGenderNum('casa', 'caso') && 1, esGenderNum('este', 'esta')]`), [['männliche Form', 'weiblicher Plural'], 1, null]);
 });
 
 test('Zweiter Versuch: Stimmte die Lücke schon, kommt der ganze Satz noch einmal; sonst wie bisher die Lücke', () => {
@@ -212,11 +212,11 @@ test('Geprüfter Teil richtig, nur ein Wort anders: die beiden Bedeutungen, ohne
   assert.doesNotMatch(text(a.fb), /Grammatik|woanders|kniffl|anders/);
 });
 
-test('„Ayer he visitado“: Thema Perfecto vs. Indefinido, die Erklärung nennt he visitado', () => {
+test('„Ayer he visitado“: Thema Perfecto oder Indefinido, die Erklärung nennt he visitado', () => {
   const it = item('es', 'Ayer visité a mi abuela.');
   assert.equal(it.trap, 'perfecto');
   const t = text(answer(it, 'free', 'Ayer he visitado a mi abuela').fb);
-  assert.match(t, /he visitado Perfecto visité Indefinido .*nicht he visitado.* Regel Perfecto vs\. Indefinido$/);
+  assert.match(t, /he visitado Perfecto visité Indefinido .*nicht he visitado.* Regel Perfecto oder Indefinido$/);
 });
 
 // 24.126.0: Tinte beim Prüfen, nur in der ersten Ansicht nach dem Prüfen (wie das Einblenden der Rückmeldung)

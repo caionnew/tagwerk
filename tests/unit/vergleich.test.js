@@ -56,7 +56,7 @@ test('Erklärung nur, wo sie die Stelle trifft: vom Satz die Sätze mit deinem W
   assert.match(text(answer('sv', 'free', FEHLER, 'Alla gör misstag ibland det behövs inte skämmas för').fb), /fehlt man dafür muss man sich nicht … = det behöver man inte …; behövs heißt „wird gebraucht“\./);
   // Mit der geübten Form darunter gehört ihre Erklärung dazu
   assert.match(text(answer('sv', 'free', 'Kan du ta reda på när affären öppnar?', 'Kan du hitta ut när affären öppnar').fb), /Mit der geübten Form: Kan du ta reda på när affären öppnar\? Feste Verbindung: ta reda på = herausfinden/);
-  assert.deepEqual(run(`[pairLabels('es', { m:'sueldo', w:'sueldos' }), pairLabels('es', { m:'los', w:'las' })]`), [['Einzahl', 'Mehrzahl'], ['männlich, Mehrzahl', 'weiblich, Mehrzahl']]);
+  assert.deepEqual(run(`[pairLabels('es', { m:'sueldo', w:'sueldos' }), pairLabels('es', { m:'los', w:'las' })]`), [['Singular', 'Plural'], ['männlich, Plural', 'weiblich, Plural']]);
   // Geprüfter Teil falsch: die ganze Erklärung
   assert.match(text(answer('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?', 'täcka').fb), /^Falsch täcka bedecken, zudecken duka decken \(den Tisch\) duka bordet = den Tisch decken\. täcka heißt zudecken; abräumen heißt duka av\. Regel Feste Verbindungen$/);
 });
@@ -118,10 +118,10 @@ test('Vergleich mit Pfeil (26.12.22): was zusammengehört, steht zusammen; nur, 
   assert.deepEqual(sp('sv', 'Hon säger att hon har varit här med sina barn ofta', 'Hon säger att hon ofta har varit här med sina barn'), [[['barn ofta', ''], ['hon ofta har', 'andere Stelle']]]);
   const lab = (l, m, w, B, at) => run(`pairLabels('${l}', ${JSON.stringify({ m, w, B:B && B.split(' '), I:B && B.split(' '), at, in:at })})`);
   // Adjektive: womit die Form steht; Adverb nur, wo es eins sein kann; nicht bei Nomen (lagen, laget) und nicht, wo die Bedeutung hilft
-  assert.deepEqual(lab('sv', 'hög', 'höga'), ['en-Wort', 'Mehrzahl, bestimmte Form']); assert.deepEqual(lab('sv', 'tidig', 'tidigt', 'Det blir mörkt tidigt', 3), ['en-Wort', 'ett-Wort oder Adverb']);
-  assert.deepEqual(lab('sv', 'känd', 'känt', 'Området är känt för sina bergsjöar', 2), ['en-Wort', 'ett-Wort']); assert.deepEqual(lab('sv', 'svart', 'svarta'), ['Einzahl', 'Mehrzahl, bestimmte Form']);
+  assert.deepEqual(lab('sv', 'hög', 'höga'), ['en-Wort', 'Plural, bestimmte Form']); assert.deepEqual(lab('sv', 'tidig', 'tidigt', 'Det blir mörkt tidigt', 3), ['en-Wort', 'ett-Wort oder Adverb']);
+  assert.deepEqual(lab('sv', 'känd', 'känt', 'Området är känt för sina bergsjöar', 2), ['en-Wort', 'ett-Wort']); assert.deepEqual(lab('sv', 'svart', 'svarta'), ['Singular', 'Plural, bestimmte Form']);
   assert.deepEqual(lab('sv', 'lagen', 'laget'), ['das Gesetz', 'die Mannschaft']); assert.deepEqual(lab('sv', 'lång', 'långt'), ['lang', 'weit (Adverb)']);
-  assert.deepEqual(lab('sv', 'hotell', 'hotellet'), ['Hotel', 'das Hotel']); assert.deepEqual(lab('sv', 'sin', 'sitt'), ['eigener, en-Wort', 'eigenes, ett-Wort']); assert.deepEqual(lab('sv', 'min', 'mina'), ['en-Wort', 'Mehrzahl']);
+  assert.deepEqual(lab('sv', 'hotell', 'hotellet'), ['Hotel', 'das Hotel']); assert.deepEqual(lab('sv', 'sin', 'sitt'), ['eigener, en-Wort', 'eigenes, ett-Wort']); assert.deepEqual(lab('sv', 'min', 'mina'), ['en-Wort', 'Plural']);
   assert.deepEqual(lab('sv', 'någon', 'något', 'Som tur var märkte ingen något', 5), ['jemand', 'etwas']); assert.deepEqual(lab('sv', 'någon', 'något', 'Har du något problem', 2), ['en-Wort', 'ett-Wort']);
   // Zeitangaben, Fristen, „werden“
   assert.deepEqual(lab('sv', 'I', 'Om', 'Om två veckor börjar jag', 0), ['Dauer', 'von jetzt an']); assert.equal(lab('sv', 'i', 'om', 'Hon talar om kriget', 2), null);

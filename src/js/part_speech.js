@@ -72,11 +72,13 @@ function listen(lang, done, onInterim){
   rec.onend = () => end({ ok:false, err:'no-speech' });
   try { rec.start(); activeRec = rec; } catch (e) { end({ ok:false, err:'busy' }); }
 }
+// Gesperrtes Mikrofon: eine Meldung für Diktieren, Spracherkennung und Nachsprechen (MIC_ERR in part_shadow.js)
+const MIC_BLOCKED = 'Das Mikrofon ist für Tagwerk gesperrt. Erlaube es in den Einstellungen der Seite (Symbol links neben der Adresse) und tipp dann noch einmal.';
 const LISTEN_ERR = {
-  'not-allowed':'Das Mikrofon ist für Tagwerk nicht freigegeben. Du kannst es in den Chrome-Einstellungen der Seite erlauben.',
+  'not-allowed':MIC_BLOCKED,
   'service-not-allowed':'Die Spracherkennung ist hier nicht verfügbar.',
   network:'Die Spracherkennung braucht Internet.',
-  'no-speech':'Nichts gehört. Tipp nochmal und sprich direkt los.',
+  'no-speech':'Nichts gehört. Tipp noch einmal und sprich direkt los.',
   'audio-capture':'Kein Mikrofon gefunden.',
   unsupported:'Dieser Browser hat keine Spracherkennung. In Chrome geht es.'
 };

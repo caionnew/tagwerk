@@ -228,7 +228,7 @@ function minutesHtml(){
   const free = streakData().free, freeKey = data.some(x => !x.pre && free.has(x.key) && !minTasks(x)) ? '<span><i class="sq c0 fr"></i>Pausetag</span>' : '';
   const key = none ? '' : activeLangs().length > 1 ? `<p class="legend keyrow mkey"><span><i class="sq m-sv"></i>Schwedisch</span><span><i class="sq m-es"></i>Spanisch</span>${avgKey}${freeKey}</p>` : avgKey || freeKey ? `<p class="legend keyrow mkey">${avgKey}${freeKey}</p>` : '';
   const unm = data.some(x => minTasks(x) > 0 && !minSecs(x)) ? '<p class="legend">„–“: geübt, noch ohne Zeitmessung.</p>' : '';
-  return `<h2 class="grp">${canM ? 'Lernzeit' : 'Lernminuten, letzte 14 Tage'}</h2>${mseg}<div class="chart mins">
+  return `<h2 class="grp">${canM ? 'Lernzeit' : 'Lernzeit, letzte 14 Tage'}</h2>${mseg}<div class="chart mins">
     <div class="kpis mk">${kp.map(([v, lab]) => `<div><b>${v}</b><span>${lab}</span></div>`).join('')}</div>
     ${prevTxt ? `<p class="legend mprev">${prevTxt}</p>` : ''}
     ${ch}${key}${unm}
@@ -258,7 +258,7 @@ function fcDayText(f, first){
 }
 // Karte zum angetippten Tag, wie dayCard bei den Lernminuten: Titel, Datum, eine Zeile Zahlen
 function fcDayCard(f, first){
-  const title = fcDayName(f.ds, true), long = fmtDayLong(f.ds), how = f.past ? 'geübt' : first ? 'geplant' : 'geplant, geschätzt';
+  const title = fcDayName(f.ds, true), long = fmtDayLong(f.ds), how = f.past ? 'geübt' : 'geplant';
   // Steht der Wochentag schon im Titel, darunter nur das Datum
   const cols = f.past ? [['wiederholt', f.rev], ['davon falsch', f.bad], ['neu', f.fresh]] : [['wiederholt', f.n], ['neu', f.fresh], ['warten', f.wait]];
   const sub = title === long ? how : WDAYS_FULL.includes(title) ? `${fmtDayShort(f.ds)} · ${how}` : `${long} · ${how}`;
@@ -286,7 +286,7 @@ function forecastHtml(fc, past){
   // meisten (wenn er dazwischen liegt) und am letzten.
   const when = f => (f.ds === addDays(t, 7) ? 'in einer Woche' : `am ${WDAYS_FULL[dateOf(f.ds).getDay()]}`);
   const peak = fc.reduce((a, f) => (f.wait > a.wait ? f : a), fc[0]), mid = peak !== fc[0] && peak !== last && peak.wait > last.wait;
-  const wait = fc.some(f => f.wait) ? `<p class="legend">Fällig, aber noch nicht dran: ${fcDayName(fc[0].ds)} ${fc[0].wait ? plural(fc[0].wait, 'Satz', 'Sätze') : 'keine Sätze'}, ${mid ? `${when(peak)} etwa ${peak.wait}, ` : ''}${when(last)} ${last.wait ? `${mid ? 'noch ' : ''}etwa ${last.wait}` : 'keine mehr'}.</p>` : '';
+  const wait = fc.some(f => f.wait) ? `<p class="legend">Wegen der Obergrenze ${fc[0].wait === 1 ? 'wartet' : 'warten'} ${fcDayName(fc[0].ds)} ${fc[0].wait ? plural(fc[0].wait, 'Satz', 'Sätze') : 'keine Sätze'}, ${mid ? `${when(peak)} etwa ${peak.wait}, ` : ''}${when(last)} ${last.wait ? `${mid ? 'noch ' : ''}etwa ${last.wait}` : 'keine mehr'}.</p>` : '';
   const pick = sel ? cols.find(f => f.ds === sel) : null;
   return `<div class="chart"><div class="mchart fchart" role="group" aria-label="Wiederholungen und neue Sätze, letzte und nächste sieben Tage">${line}${html}</div>${key}${wait}${pick ? fcDayCard(pick, pick === fc[0]) : ''}</div>`;
 }

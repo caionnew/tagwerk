@@ -164,7 +164,7 @@ function verlaufSaetze(D){
     { v:pts.map(p => (p.k == null ? null : vFmt(p.k))), key:'lk l-k', label:termBtn('abrufbar', 'abrufbar') });
   const th = pcThen(D), a = pts[th.i], z = pts[lastI];
   const head = a.m != null ? `<p class="pcstat"><b>${signed(z.m - a.m)}</b> gefestigt, <b>${signed(z.n - a.n)}</b> geübt ${th.when}</p>`
-    : `<p class="pcstat"><b>${signed(z.n - a.n)}</b> geübt ${th.when}</p>`;
+    : `<p class="pcstat"><b>${signed(z.n - a.n)}</b> Sätze ${th.when}</p>`;
   return head + pcSvg(Object.assign({}, D, { cells }), inner, grid.g, dots, `Sätze im Verlauf: ${z.m} gefestigt, ${z.n - z.m} im Aufbau, ${z.k} abrufbar`) + pcCells(Object.assign({}, D, { cells }));
 }
 

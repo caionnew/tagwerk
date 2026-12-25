@@ -479,7 +479,7 @@ function modelDotsHtml(list, mu, max){
   return `<span class="mstrip mdots" aria-hidden="true"><i class="mmu" style="left:${at(mu)}"></i>${list.map(x => `<i class="mpt" style="left:${at(x.mean)}"></i>`).join('')}</span>`;
 }
 const modelAxisHtml = max => `<div class="maxis" aria-hidden="true">${Array.from({ length:Math.round(max * 4) + 1 }, (_, i) => `<span style="left:${(i / (max * 4) * 100).toFixed(1)}%">${i * 25}\u00a0%</span>`).join('')}</div>`;
-const modelAria = (label, x) => `${label}: geschätzt ${pct(x.mean)} falsch, wahrscheinlich ${pct(x.lo)} bis ${pct(x.hi)}`;
+const modelAria = (label, x) => `${label}: geschätzte Fehlerquote ${pct(x.mean)}, wahrscheinlich ${pct(x.lo)} bis ${pct(x.hi)}`;
 // Quote rechts in der Zeile. „Klar über Schnitt“ (clearSet, Hysterese 90/60) ist rot hinterlegt, gleich auf Heute, in der
 // Themenliste, in „Thema üben“ und im Themenblatt (bis 24.74 als roter Text unter dem Namen). Die Hinterlegung ragt nach rechts
 // in den Rand, die Ziffern stehen wie in jeder anderen Zeile; .mval gibt der Quote eine feste Breite, damit Pfeile fluchten.
@@ -593,10 +593,10 @@ const KIND_LABEL = k => (k === 'gave' ? 'Weiß ich nicht' : ERR_KINDS[k] ? ERR_K
 const ERR_TYPE_DESC = { free:'Den ganzen Satz übersetzen.', gap:'Ein Wort oder eine Form im Satz ergänzen.', tiles:'Wörter in die richtige Reihenfolge bringen.',
   hear:'Einen gehörten Satz oder Preis aufschreiben.', spot:'Das falsche Wort im Satz finden.', genus:'Das Genus eines Nomens wählen.',
   time:'Uhrzeiten und Preise in Worten oder Ziffern schreiben.', trans:'Einen Satz umbauen, etwa in eine andere Zeitform.' };
-const WC_DESC = { verb:['Verbformen, auch Hilfs- und Modalverben', { sv:'är, har, ska', es:'he, estaba, fuera' }], prep:['Präpositionen', { sv:'i, på, om, till', es:'a, en, de, por, para' }],
-  art:['Artikel und Pronomen', { sv:'en, den, sin, honom', es:'el, la, lo, le, se' }], form:[{ sv:'Endungen von Nomen und Adjektiven für Zahl, Genus und Bestimmtheit', es:'Endungen von Nomen und Adjektiven für Zahl und Geschlecht' }, null],
+const WC_DESC = { verb:['Verbformen, auch Hilfs- und Modalverben', { sv:'är, har, ska', es:'he, estaba, fuera' }], prep:['Zum Beispiel', { sv:'i, på, om, till', es:'a, en, de, por, para' }],
+  art:['Artikel und Pronomen', { sv:'en, den, sin, honom', es:'el, la, lo, le, se' }], form:[{ sv:'Endungen von Nomen und Adjektiven für Zahl, Genus und Bestimmtheit', es:'Endungen von Nomen und Adjektiven für Zahl und Genus' }, null],
   func:['Konjunktionen, Partikeln und kleine Adverbien', { sv:'då, där, ju, nog', es:'como, donde, ya, también' }] };
-const wcDesc = (lang, id) => { const [t0, ex] = WC_DESC[id] || ['', null], t = typeof t0 === 'string' ? t0 : t0[lang]; return ex ? `${t} wie ${ex[lang].split(', ').map(w => `<span class="tlw" lang="${lang}">${w}</span>`).join(', ')}.` : `${t}.`; };
+const wcDesc = (lang, id) => { const [t0, ex] = WC_DESC[id] || ['', null], t = typeof t0 === 'string' ? t0 : t0[lang]; return ex ? `${t}${id === 'prep' ? '' : ' wie'} ${ex[lang].split(', ').map(w => `<span class="tlw" lang="${lang}">${w}</span>`).join(', ')}.` : `${t}.`; };
 // Aufgeklappte Zeile, bei Übungsart und Wortart gleich gebaut (seit 24.174.0): worum es geht, die letzten 30 Tage, die Themen mit
 // den meisten Fehlern (kommt alles aus einem Thema, nur der Verweis darauf, ohne dieselbe Zahl ein zweites Mal), bei Übungsarten
 // mit Tippen die Art der Fehler. Bis 24.173 klappte nur Wortart auf, mit Zahl und Themen.
@@ -633,11 +633,11 @@ function errorWaysHtml(lang){
   let body = '', note = '';
   const last = (i, n) => (i === n - 1 ? ' mlast' : '');
   if (tab === 's') {
-    body = `<div class="erows">${hard.map((i, j) => { const st = stOf(i.id), tap = !!(i.trap && trapMeta(lang, i.trap)), tag = tap ? 'button' : 'div';
+    body = `${hard.length ? '<p class="legend">Bei Wiederholungen mindestens zweimal nicht gewusst</p>' : ''}<div class="erows">${hard.map((i, j) => { const st = stOf(i.id), tap = !!(i.trap && trapMeta(lang, i.trap)), tag = tap ? 'button' : 'div';
       return `<${tap ? `button type="button" data-a="topic" data-t="${i.trap}"` : 'div'} class="mrow msent${last(j, hard.length)}">${mLine(`<span lang="${lang}">${esc(i.target)}</span>`, `<span class="mpct">${st.lapses}×</span>`, esc(i.de))}${tap ? `<span class="msub stp">${esc(keepHyph(trapLabel(lang, i.trap)))}${st.rest ? ' · ruht' : ''}</span>` : ''}</${tag}>`; }).join('')}</div>`;
     const pat = hardPattern(lang, hard);
     note = !hard.length ? 'Gerade kein Satz, den du bei Wiederholungen mehrmals nicht wusstest.'
-      : `${pat ? `<b>${esc(keepHyph(trapLabel(lang, pat.trap)))}</b> steckt in ${pat.n} von ${hard.length} Sätzen. ` : ''}Mindestens zweimal nicht gewusst.${hard.some(i => stOf(i.id).rest) ? ' „Ruht“: kommt erst wieder, wenn neue Sätze des Themas seine Stufe erreichen.' : ''}`;
+      : `${pat ? `Am häufigsten: <b>${esc(keepHyph(trapLabel(lang, pat.trap)))}</b>, ${pat.n} von ${hard.length}. ` : ''}${hard.some(i => stOf(i.id).rest) ? '„Ruht“: kommt wieder, wenn das Thema diese Stufe erreicht.' : ''}`;
   } else {
     // Übungsart und Wortart: Fehlerquote mit Bereich. Jede Zeile klappt auf (Pfeil wie am Rundenende), siehe errDetHtml;
     // Übungsarten seit 24.174.0, vorher nur Wortarten

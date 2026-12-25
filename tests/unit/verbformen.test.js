@@ -129,7 +129,7 @@ test('Wörterbuch: Verb mit angehängten Pronomen', () => {
   assert.equal(look('es', 'nosotros'), '- | wir');
 });
 
-test('Wörterbuch: Mehrzahl nicht über gebeugte Verbformen, wohl über Partizipien', () => {
+test('Wörterbuch: Plural nicht über gebeugte Verbformen, wohl über Partizipien', () => {
   // comes ist eine eigene Form (tú), nicht die Mehrzahl von come
   assert.match(look('es', 'comes'), /^comer \| essen.* \(Präsens, tú\)$/);
   assert.equal(lookupWord('es', 'cerradas').l, 'cerrado');

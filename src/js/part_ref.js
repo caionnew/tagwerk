@@ -106,10 +106,10 @@ function topicNumbersHtml(lang, trap, enter){
   let h = '';
   if (est) {
     const max = modelScale([x], M.mu);
-    h += `<p class="dbig">${pctPill(x.mean, clear)}<span>geschätzt falsch${clear ? ', klar über Schnitt' : ''}</span></p>${modelStripHtml(x, M.mu, max)}${modelAxisHtml(max)}`;
+    h += `<p class="dbig">${pctPill(x.mean, clear)}<span>geschätzte Fehlerquote${clear ? ', klar über Schnitt' : ''}</span></p>${modelStripHtml(x, M.mu, max)}${modelAxisHtml(max)}`;
   } else h += '<p class="dtxt">Noch zu wenige Aufgaben für eine Schätzung.</p>';
   const kv = [];
-  if (est) kv.push(kvRow('95-%-Bereich', `${Math.round(x.lo * 100)}–${pct(x.hi)}`), kvRow(`Dein ${termBtn('schaetzung', 'Schnitt')}`, pct(M.mu)), kvRow('Wahrscheinlichkeit darüber', probPct(x.pAbove)));
+  if (est) kv.push(kvRow('95-%-Bereich', `${Math.round(x.lo * 100)}–${pct(x.hi)}`), kvRow(`Dein ${termBtn('schaetzung', 'Schnitt')}`, pct(M.mu)), kvRow('Wahrscheinlichkeit, darüber zu liegen', probPct(x.pAbove)));
   if (x && x.n30) kv.push(kvRow('Letzte 30 Tage', ofWrong(x.k30, x.n30)));
   // Seit Beginn nur, wenn es mehr ist als die letzten 30 Tage
   if (T.n && T.n > (x ? x.n30 : 0)) kv.push(kvRow(`Seit ${sinceText(T.first)}`, ofWrong(T.k, T.n)));
@@ -123,7 +123,7 @@ function topicNumbersHtml(lang, trap, enter){
     const per = (from, to, v) => kvRow(`${fmtDM(from)} bis ${fmtDM(to)}`, v && v.n ? `${ofWrong(v.k, v.n)} · ${pct(v.k / v.n)}` : 'keine Aufgaben');
     const verdict = !c || c.p == null ? 'Zu wenige Aufgaben für einen Vergleich.'
       : c.lvl ? `<b class="dchg"><span class="nobr">${arrowSvg(c.better, c.lvl)}${changeWord(c).replace(' ', '</span> ')}</b>.`
-      : Math.round(Math.max(c.p, 1 - c.p) * 100) === 50 ? 'Besser und schlechter gleich wahrscheinlich, kein Pfeil.' : `${capFirst(changeWord(c))}, zu unsicher für einen Pfeil.`;
+      : Math.round(Math.max(c.p, 1 - c.p) * 100) === 50 ? 'Keine Veränderung zu erkennen.' : `${capFirst(changeWord(c))}, also keine klare Veränderung.`;
     h += `<p class="pop-sub">Veränderung</p><div class="dkvs">${per(C.bFrom, addDays(C.aFrom, -1), c && c.B)}${per(C.aFrom, addDays(C.mon, -1), c && c.A)}</div><p class="dverd">${verdict}</p>`;
   }
   h += topicTrendHtml(lang, trap, enter);
@@ -142,14 +142,14 @@ function topicNumbersHtml(lang, trap, enter){
     // ist, die Messungen dort und was fehlt
     const hx = String((((DB.stair || {})[lang] || {})[trap] || {}).h || ''), ones = hx.split('1').length - 1, isDone = topicsDone(lang).has(trap);
     // Oben genug richtig, aber bei den Wiederholungen klar über dem Schnitt (clearSet): sagen, warum es nicht erledigt ist
-    const meets = hx.length >= DONE_N && doneShare(hx) >= DONE_P, why = meets ? ', aber bei den Wiederholungen liegt das Thema klar über deinem Fehlerschnitt' : `, erledigt ab ${DONE_N} Versuchen mit mindestens ${pct(DONE_P)}`;
-    const next = isDone ? `Für neue Sätze erledigt: Auf der obersten Stufe waren ${ones} der letzten ${hx.length} ersten Versuche richtig. Neue kommen erst wieder, wenn andere Themen keine mehr haben.`
-      : sx && fresh ? `Neue Sätze kommen auf ${LVL_LABEL[sx.lvl]}${sx.r === RUNG_TOP ? `, frei übersetzt schon nach einer Lücke${hx ? `; erste Versuche dort: ${ones} von ${hx.length} richtig${why}` : ''}` : ''}.` : '';
+    const meets = hx.length >= DONE_N && doneShare(hx) >= DONE_P, why = meets ? ', bei den Wiederholungen liegt das Thema aber klar über deinem Schnitt' : `; ab ${DONE_N} mit mindestens ${pct(DONE_P)} kommen keine neuen mehr`;
+    const next = isDone ? `Keine neuen Sätze: Auf der obersten Stufe waren ${ones} der letzten ${hx.length} auf Anhieb richtig. Neue kommen erst wieder, wenn die anderen Themen keine mehr haben.`
+      : sx && fresh ? `Neue Sätze kommen auf Stufe ${LVL_LABEL[sx.lvl]}.${sx.r === RUNG_TOP && hx ? ` Dort waren ${ones} von ${hx.length} auf Anhieb richtig${why}.` : ''}` : '';
     // Ruhende Sätze (seit 24.135.0, syncRest): wie viele und ab welcher Stufe sie wiederkommen
     const rest = items.filter(i => stOf(i.id) && stOf(i.id).rest), rl = [...new Set(rest.map(itemLvl))].sort();
-    const restTxt = !rest.length ? '' : `${rest.length === 1 ? 'Ein Satz' : `${rest.length} Sätze`} auf ${rl.map(v => LVL_LABEL[v]).join(' und ')} ${rest.length === 1 ? 'ruht' : 'ruhen'}, bis neue wieder auf ${rl.length > 1 ? 'ihrer Stufe' : rl[0] < 3 ? `${LVL_LABEL[rl[0]]} oder höher` : LVL_LABEL[rl[0]]} kommen.`;
+    const restTxt = !rest.length ? '' : `${rest.length === 1 ? 'Ein Satz' : `${rest.length} Sätze`} der ${rl.length > 1 ? 'Stufen' : 'Stufe'} ${rl.map(v => LVL_LABEL[v]).join(' und ')} ${rest.length === 1 ? 'ruht' : 'ruhen'}, bis das Thema wieder ${rl.length > 1 ? 'dort' : 'so weit'} ist.`;
     const txt = [d ? `${signed(d)} gefestigt in 30 Tagen.` : '', next, restTxt].filter(Boolean).join(' ');
-    h += `<p class="pop-sub">Stand, ${items.length} Sätze</p>${bar}${key}${txt ? `<p class="dtxt">${txt}</p>` : ''}`;
+    h += `<p class="pop-sub">${items.length} Sätze</p>${bar}${key}${txt ? `<p class="dtxt">${txt}</p>` : ''}`;
   }
   // Etappen des Themas (part_stats.js), erst wenn es eine gibt. Wie oft geprüft wird, ist ein Verfahren und steht nicht hier.
   const et = (Array.isArray(DB.etap) ? DB.etap : []).filter(e => e.l === lang && e.k === trap);
@@ -224,10 +224,10 @@ function viewRef(){
       <h2 class="grp">Begriffe der App</h2><div class="rows">${TERMS.filter(t => t.app).sort((a, b) => a.t.localeCompare(b.t, 'de')).map(t => `<button type="button" class="row" data-a="term" data-k="${t.k}"><span class="txt"><span class="rt">${esc(t.t)}</span><span class="rd">${esc(t.app[0].split(/[.:] /)[0].replace(/\.$/, ''))}.</span></span></button>`).join('')}</div>`;
   }
   if (kind === 'friends') {
-    return backBar('Falsche Freunde', back) + `<div class="rows">${FALSE_FRIENDS[lang].map(f => `<div class="row static ffrow"><span class="txt"><span class="rt"><span class="wordrow" lang="${lang}">${linkWords(f[0], lang)}</span> = ${esc(f[1])}</span><span class="rd">${esc(capFirst(f[2]))}.</span></span></div>`).join('')}</div>`;
+    return backBar('Falsche Freunde', back) + `<div class="rows">${FALSE_FRIENDS[lang].map(f => `<div class="row static ffrow"><span class="txt"><span class="rt"><span class="wordrow" lang="${lang}">${linkWords(f[0], lang)}</span> = ${esc(f[1])}</span><span class="rd">${ruleHtml(f[2], lang)}.</span></span></div>`).join('')}</div>`;
   }
   const list = EVENTS[lang].map(ev => ({ ev, dt:nextDateOf(ev) })).filter(x => x.dt).sort((a, b) => a.dt - b.dt);
-  return backBar(lang === 'sv' ? 'Feste in Schweden' : 'Feste in der spanischsprachigen Welt', back) + `<div class="rows">${list.map(({ ev, dt }) => { const n = dayDiff(ymd(dt), today()); return `<div class="row static feast"><span class="txt"><span class="rt">${esc(ev[0])}<span class="find-d"> · ${dt.getDate()}. ${MONTHS_FULL[dt.getMonth()]}${n === 0 ? ' · heute' : n === 1 ? ' · morgen' : n < 60 ? ` · in ${n} Tagen` : ''}</span></span><span class="rd">${esc(ev[2])}</span><span class="feast-p"><span class="wordrow" lang="${lang}">${linkWords(ev[3], lang)}</span> <span class="find-g">${esc(ev[4])}</span></span></span>${speakBtn(ev[3], lang)}</div>`; }).join('')}</div>`;
+  return backBar('Feste und Feiertage', back) + `<div class="rows">${list.map(({ ev, dt }) => { const n = dayDiff(ymd(dt), today()); return `<div class="row static feast"><span class="txt"><span class="rt">${esc(ev[0])}</span><span class="rd">${dt.getDate()}. ${MONTHS_FULL[dt.getMonth()]}${n === 0 ? ', heute' : n === 1 ? ', morgen' : n < 60 ? `, in ${n} Tagen` : ''}</span><span class="feast-t">${esc(ev[2])}</span><span class="feast-p"><span class="wordrow" lang="${lang}">${linkWords(ev[3], lang)}</span> <span class="find-g">${esc(ev[4])}</span></span></span>${speakBtn(ev[3], lang)}</div>`; }).join('')}</div>`;
 }
 
 // Land & Leute: Karte und Sammlung. Der Beispielsatz lässt sich in die eigenen Sätze übernehmen, passende Lesetexte sind verlinkt.
@@ -237,7 +237,7 @@ function kulturBody(e, lang, small){
   const texts = small ? [] : (e.txt || []).map(id => textById(lang, id)).filter(Boolean);
   const pic = bildHtml(e.id, small);
   return `${pic ? `<div class="kpic">${pic}</div>` : ''}<div class="khead"><p class="find-h"><span class="wordrow" lang="${lang}">${linkWords(e.title, lang)}</span></p>${add}</div>
-    <p class="find-t">${esc(e.text)}</p>
+    <p class="find-t">${ruleHtml(e.text, lang)}</p>
     ${e.map ? mapSvg(e.map, mapLabel(e), small) : ''}
     ${e.vars ? `<div class="kvars">${e.vars.map((v, i) => `<div class="kvar${v[0] ? '' : ' nf'}">${v[0] ? `<span class="kf" aria-hidden="true">${v[0]}</span>` : ''}<span class="kw" lang="${lang}">${e.map && e.map.g && i < e.map.g.length ? `<span class="kdot mg${mapCol(e.map, i)}${(e.map.soft || []).includes(i) ? ' msoft' : ''}" aria-hidden="true"></span>` : ''}${esc(v[1])}</span><span class="kr">${esc(v[2])}</span></div>`).join('')}</div>` : ''}
     <div class="find-p"><span class="wordrow" lang="${lang}">${hangLead(linkWords(e.ex[0], lang))}</span>${speakBtn(e.ex[0], lang)}<span class="find-g">${esc(e.ex[1])}</span></div>
@@ -249,8 +249,7 @@ function viewKultur(back){
   const cur = cats.includes(S.kultCat) ? S.kultCat : 'alle';
   const chip = (c, label, n) => `<button type="button" role="radio" aria-checked="${cur === c}" data-a="kultcat" data-c="${c}">${label}<span class="kn">${n}</span></button>`;
   const cards = items => items.map(e => `<section class="find kcard">${kulturBody(e, lang)}</section>`).join('');
-  return backBar('Land & Leute', back) + `<p class="lead-s">${lang === 'sv' ? 'Schweden und das Schwedische' : 'Spanien, Lateinamerika und das Spanische'} in ${list.length} Einblicken.</p>`
-    + `<div class="kchips" role="radiogroup" aria-label="Kategorie">${chip('alle', 'Alle', list.length)}${cats.map(c => chip(c, KULTUR_CATS[c], list.filter(e => e.cat === c).length)).join('')}</div>`
+  return backBar('Land & Leute', back) + `<div class="kchips" role="radiogroup" aria-label="Kategorie">${chip('alle', 'Alle', list.length)}${cats.map(c => chip(c, KULTUR_CATS[c], list.filter(e => e.cat === c).length)).join('')}</div>`
     + (cur === 'alle' ? cats.map(c => `<h2 class="grp">${KULTUR_CATS[c]}</h2>${cards(list.filter(e => e.cat === c))}`).join('') : cards(list.filter(e => e.cat === cur)));
 }
 

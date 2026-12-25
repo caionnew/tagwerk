@@ -31,7 +31,7 @@ test('Tage: Kennzahlen, Vergleich mit den 14 Tagen davor, 14 Säulen, nichts vor
   assert.equal((h.match(/class="mc[ "]/g) || []).length, 14);
   // 13 Übungstage: 13 × 10 Min. Schwedisch, Spanisch an den Tagen 0, 6, 9, 12 je 6 Min.
   // Schnitt über alle 14 Tage, auch den Pausetag: 154 / 14 = 11
-  assert.match(text(h), new RegExp(`^Lernminuten, letzte 14 Tage ${13 * 10 + 4 * 6} Minuten 13 von 14 Tagen geübt 11 Minuten pro Tag`));
+  assert.match(text(h), new RegExp(`^Lernzeit, letzte 14 Tage ${13 * 10 + 4 * 6} Minuten 13 von 14 Tagen geübt 11 Minuten pro Tag`));
   assert.match(text(h), /Die 14 Tage davor: \d+ Minuten\./);
   assert.doesNotMatch(h, /aria-pressed="true"/);
   assert.doesNotMatch(text(h), /Tipp auf einen Tag/);
@@ -71,7 +71,7 @@ test('Kein Wochenumschalter; ohne Lernzeit kein Abschnitt', () => {
   setup();
   const h = run('minutesHtml()');
   assert.doesNotMatch(h, /data-a="mrange"/);
-  assert.match(text(h), /^Lernminuten, letzte 14 Tage/);
+  assert.match(text(h), /^Lernzeit, letzte 14 Tage/);
   app.setDB({ v:3, settings:{ size:'normal', lang:'sv' }, st:{}, own:{ sv:[], es:[] }, tat:{ sv:[], es:[] }, log:{}, done:{}, gen:{}, run:null });
   run('buildBank()');
   assert.equal(run('minutesHtml()'), '');
@@ -142,7 +142,7 @@ test('14 Tage ohne Übung: Nullen statt Striche, Bahnen bleiben, Hinweis statt L
   for (let k = 40; k >= 15; k--) d.log[ds(k)] = { sv:{ n:10, secs:600 }, es:{ n:5, secs:300 } };
   app.setDB(d); run('buildBank(); S.minDay = null');
   const h = run('minutesHtml()'), t = text(h);
-  assert.match(t, /^Lernminuten, letzte 14 Tage 0 Minuten 0 von 13 Tagen geübt 0 Minuten pro Tag/);
+  assert.match(t, /^Lernzeit, letzte 14 Tage 0 Minuten 0 von 13 Tagen geübt 0 Minuten pro Tag/);
   assert.equal((h.match(/data-a="mpick"/g) || []).length, 14);
   assert.doesNotMatch(h, /class="mavg"/);
   assert.doesNotMatch(h, /keyrow/);

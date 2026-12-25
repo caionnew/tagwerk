@@ -94,18 +94,18 @@ test('Backup einspielen gleicht ab; ältere Stände ohne Ruhen laden', () => {
 
 test('Sichtbar: Themenblatt, „Wie du Fehler machst“ und „Behalten“ nennen ruhende Sätze', () => {
   setup(); run(`DB.st['${B2[1].id}'] = ${leech()}; syncRest('es')`);
-  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf B1\. 2 Sätze auf B2 ruhen, bis neue wieder auf B2 kommen\./);
+  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf Stufe B1\. 2 Sätze der Stufe B2 ruhen, bis das Thema wieder so weit ist\./);
   setup(-2); run(`DB.st['${B1[0].id}'] = ${leech()}; syncRest('es')`);
-  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf A2\. 2 Sätze auf B1 und B2 ruhen, bis neue wieder auf ihrer Stufe kommen\./);
+  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Neue Sätze kommen auf Stufe A2\. 2 Sätze der Stufen B1 und B2 ruhen, bis das Thema wieder dort ist\./);
   run(`delete DB.st['${B2[0].id}']; delete DB.st['${B2[1].id}']; syncRest('es')`);
-  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Ein Satz auf B1 ruht, bis neue wieder auf B1 oder höher kommen\./);
+  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Ein Satz der Stufe B1 ruht, bis das Thema wieder so weit ist\./);
   run(`DB.st['${B2[0].id}'] = ${leech()}`);
   run(`DB.stair.es.cambio.o = -1; syncRest('es')`);
-  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Ein Satz auf B2 ruht, bis neue wieder auf B2 kommen\./);
+  assert.match(text(run("topicNumbersHtml('es', 'cambio')")), /Ein Satz der Stufe B2 ruht, bis das Thema wieder so weit ist\./);
   run(`S.errTab = 's'`);
   const e = text(run(`errorWaysHtml('es')`));
   assert.match(e, /Cambio[^·]*· ruht|· ruht/);
-  assert.match(e, /„Ruht“: kommt erst wieder, wenn neue Sätze des Themas seine Stufe erreichen\./);
+  assert.match(e, /„Ruht“: kommt wieder, wenn das Thema diese Stufe erreicht\./);
   run(`S.errTab = null`);
   // „Behalten“ (seit 24.141.0 ohne Absatz): eine Zeile, dass ruhende Sätze dort nicht mitzählen
   const rh = run(`retHtml('es', 0.74, 200, 148, 0.999)`).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');

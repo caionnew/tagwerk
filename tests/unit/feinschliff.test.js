@@ -33,6 +33,6 @@ test('Sprachen im Überblick: Kachel allein in voller Breite, antippbar', () => 
 test('Land & Leute ohne Bedienhinweis', () => {
   run(`DB = freshDB(); S.lang = 'sv';`);
   const h = text(run(`viewKultur('home')`));
-  assert.match(h, /Schweden und das Schwedische in \d+ Einblicken\./);
+  assert.match(h, /Land &amp; Leute Alle 33 Ohne deutsches Wort \d+/);
   assert.doesNotMatch(h, /übernimmt/);
 });

@@ -13,7 +13,7 @@ function db(){
   targets.filter(t => t !== 'Det är väl inte hela världen.').forEach(t => { d.st['sv:' + hash(t)] = { s:9, d:5, ivl:9, last:'2026-01-01', due:far, reps:1, ok:1, bad:0, alts:[] }; });
   return d;
 }
-test('Redewendung beim ersten Kontakt: „Visa ordagrant“, auf Tipp das Bild; beim nächsten Satz kein Bild', async ({ page }) => {
+test('Redewendung beim ersten Kontakt: „Visa ordagrann översättning“, auf Tipp das Bild; beim nächsten Satz kein Bild', async ({ page }) => {
   await seed(page, db());
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
@@ -22,7 +22,7 @@ test('Redewendung beim ersten Kontakt: „Visa ordagrant“, auf Tipp das Bild; 
   await expect(page.locator('.de')).toHaveText('Das ist doch nicht das Ende der Welt.');
   const tip = page.locator('.kicker [data-a=showtip]');
   // Knopf und Etikett bei „Fortgeschritten“ schwedisch (seit 24.123.0), das Bild selbst deutsch
-  await expect(tip).toHaveText('Visa ordagrant');
+  await expect(tip).toHaveText('Visa ordagrann översättning');
   await tip.click();
   await expect(page.locator('.kicker .hintw')).toHaveText('ordagrant: nicht die ganze Welt');
   await expect(page.locator('#answer')).toBeFocused();

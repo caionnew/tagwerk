@@ -54,7 +54,7 @@ test('Kein kurzfristiger Trend (seit 24.72.1): ein starker Rückgang in drei Woc
   const h = run(`topicListHtml('sv')`) + run(`weakHtml('sv')`) + run(`S.view = 'progress'; openTopic('sv', 'bisats', 'num'); topicSheetHtml(S.pop)`);
   // Nur die Zahlen prüfen: Die Beispielsätze im Themenblatt sind zufällig und dürfen „besser“ enthalten
   // („Jag hoppas att du snart mår bättre.“), daran ist 24.72.1 auf GitHub gescheitert.
-  assert.match(h, /geschätzt falsch/); assert.doesNotMatch(h, /class="mtr|class="arw|Letzte 14 Tage|als die 28 davor|>besser<|>schlechter</);
+  assert.match(h, /geschätzte Fehlerquote/); assert.doesNotMatch(h, /class="mtr|class="arw|Letzte 14 Tage|als die 28 davor|>besser<|>schlechter</);
   // Vor acht Wochen keine Ankündigung, ab wann verglichen wird, und kein Abschnitt „Veränderung“; die rohe Zahl steht unter der Schätzung
   const t = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.doesNotMatch(t, /vergleicht|Veränderung/); assert.match(t, /Letzte 30 Tage \d+ von \d+ falsch/);
@@ -123,7 +123,7 @@ test('Themenblatt „Deine Zahlen“: Schätzung mit Bereich, Abstand zum Schnit
   run(SYN); run(`S.view = 'progress'; openTopic('sv', 'species', 'num')`);
   const t = run(`topicSheetHtml(S.pop)`).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   // Seit 24.140.0 als Tabelle statt zweier Sätze in verschiedenen Farben
-  assert.match(t, /43 % geschätzt falsch .*95-%-Bereich 14–76 % Dein Schnitt 31 % Wahrscheinlichkeit darüber 77 % Letzte 30 Tage 4 von 7 falsch /);
+  assert.match(t, /43 % geschätzte Fehlerquote .*95-%-Bereich 14–76 % Dein Schnitt 31 % Wahrscheinlichkeit, darüber zu liegen 77 % Letzte 30 Tage 4 von 7 falsch /);
   assert.doesNotMatch(t, /Veränderung|vergleicht|Seit /, 'alles aus den letzten 30 Tagen: keine zweite Zeile „seit“');
   run(`openTopic('sv', 'framtid', 'num')`);
   assert.match(run(`topicSheetHtml(S.pop)`), /Noch zu wenige Aufgaben für eine Schätzung\./, 'ohne Daten keine Schätzung');
@@ -140,7 +140,7 @@ test('„Als Nächstes“ nach fehlerfreier Runde: höchste Schätzung, mit mind
   run(`DB = freshDB(); DB.tlog = { [today()]: { es: { 'p:pasado':[20, 11], 'p:serestar':[10, 5], 'p:porpara':[30, 1], 'p:gustar':[30, 2], 'p:prep':[20, 2] } } };`);
   const r = { lang:'es', kind:'form', ok:4, bad:0, res:[{ good:true, gen:'spot_es', trap:'serestar' }, { good:true, gen:'spot_es', trap:'subjuntivo' }] };
   const html = run(`nextTopicHtml(${JSON.stringify(r)})`);
-  assert.match(html, /<b>Indefinido vs\. Imperfecto<\/b>: geschätzt \d+ % falsch, dein Schnitt \d+ %\./);
+  assert.match(html, /<b>Indefinido oder Imperfecto<\/b>: geschätzte Fehlerquote \d+\s%, dein Schnitt \d+ %\./);
   run(`DB.tlog = { [today()]: { es: { 'p:pasado':[20, 2], 'p:porpara':[20, 2], 'p:gustar':[20, 2] } } };`);
   assert.equal(run(`nextTopicHtml(${JSON.stringify(r)})`), '', 'kein Thema sicher über dem Schnitt');
 });

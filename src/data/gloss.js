@@ -1165,6 +1165,7 @@ ronja||Ronja (Vorname)
 rövardotter||Räubertochter; Ronja Rövardotter = Ronja Räubertochter
 lejonhjärta||Löwenherz; bröderna Lejonhjärta = die Brüder Löwenherz
 översatta|översätta|übersetzt (Plural)
+översättning||die Übersetzung
 översätta||übersetzen; översätta till = übersetzen in
 surströmming||Surströmming, gesäuerter Ostseehering (en-Wort)
 strömming||Ostseehering (en-Wort)
@@ -4150,6 +4151,7 @@ mellanslag||Leerzeichen (ett-Wort)
 kolon||Doppelpunkt (ett-Wort)
 grundform||Grundform (en-Wort)
 ordagrant||wörtlich, Wort für Wort
+ordagrann|ordagrann|wörtlich
 mönster||Muster (ett-Wort)
 uttryck||Ausdruck (ett-Wort)
 dagsverke||Tagwerk, Arbeit eines Tages (ett-Wort)
@@ -4716,7 +4718,7 @@ prenumeration||Abonnement (en-Wort, etwa für Zeitungen und Dienste)
 beräkna||berechnen, schätzen; beräknas = wird erwartet
 beräknas|beräkna|wird erwartet, wird berechnet (Präsens Passiv)
 utsåld||ausverkauft
-utsålda|utsåld|ausverkauft (Mehrzahl)
+utsålda|utsåld|ausverkauft (Plural)
 brinna||brennen; brinna ner = abbrennen
 brann|brinna|brannte (Präteritum)
 flyga||fliegen
@@ -4730,7 +4732,7 @@ kännedom||Kenntnis (en-Wort); ta kännedom om = zur Kenntnis nehmen
 oråd||Unheil; ana oråd = Verdacht schöpfen
 misstänksam||misstrauisch, argwöhnisch
 rak||gerade
-raka|rak|gerade (Mehrzahl); tre raka förluster = drei Niederlagen in Folge
+raka|rak|gerade (Plural); tre raka förluster = drei Niederlagen in Folge
 nederlag||Niederlage (ett-Wort)
 hinder||Hindernis (ett-Wort); lägga hinder i vägen = Steine in den Weg legen
 byggprojekt||Bauprojekt, Bauvorhaben (ett-Wort)
@@ -4803,7 +4805,7 @@ dakota||Dakota (Volk im Gebiet des heutigen Minnesota)
 dakotafolk||das Volk der Dakota (ett-Wort)
 dakotafolket|dakotafolk|das Volk der Dakota
 dakotafolkets|dakotafolk|des Volkes der Dakota (Genitiv)
-dakotakrigare||Dakota-Krieger (en-Wort, Mehrzahl gleich)
+dakotakrigare||Dakota-Krieger (en-Wort, Plural gleich)
 dakotamän|dakota|Dakota-Männer
 däck||Deck (ett-Wort); under däck = unter Deck, på däck = an Deck
 därifrån||von dort, von da aus
@@ -4848,7 +4850,7 @@ liverpool||Liverpool
 luften|luft|die Luft
 lukta||riechen; lukta fisk = nach Fisch riechen
 luktade|lukta|riechen (Präteritum); lukta fisk = nach Fisch riechen
-löften|löfte|Versprechen (Mehrzahl)
+löften|löfte|Versprechen (Plural)
 lönerna|lön|die Löhne
 mankato||Mankato (Stadt in Minnesota)
 mellandäck||Zwischendeck (ett-Wort): billigste Klasse auf Auswandererschiffen
@@ -4862,7 +4864,7 @@ morbrors|morbror|des Onkels (Genitiv)
 månsson||Månsson (Familienname)
 new||New (englisch: neu); New York
 nordsjön||die Nordsee
-nybyggare||Siedler, Neusiedler (en-Wort, Mehrzahl gleich)
+nybyggare||Siedler, Neusiedler (en-Wort, Plural gleich)
 nödår||Notjahr, Hungerjahr (ett-Wort)
 nödåren|nödår|die Notjahre, die Hungerjahre
 odla||anbauen, bebauen
@@ -4882,7 +4884,7 @@ prästen|präst|der Pfarrer
 reling||Reling (en-Wort)
 relingen|reling|die Reling
 resten||der Rest; resten av = der Rest von
-riktiga|riktig|richtig, echt (Mehrzahl)
+riktiga|riktig|richtig, echt (Plural)
 räls||Schiene, Gleis (en-Wort)
 rälsen|räls|die Schienen, das Gleis
 rättegångar|rättegång|Gerichtsverfahren, Prozesse
@@ -4890,7 +4892,7 @@ saint||Saint (englisch: heilig); Saint Paul = Hauptstadt von Minnesota
 sikte||Sicht (ett-Wort); land i sikte = Land in Sicht
 sjöman||Seemann (en-Wort)
 sjösjuk||seekrank
-sjösjuka|sjösjuk|seekrank (Mehrzahl); auch: die Seekrankheit
+sjösjuka|sjösjuk|seekrank (Plural); auch: die Seekrankheit
 sjöss|sjö|till sjöss = auf See
 skorsten||Schornstein (en-Wort)
 skorstenar|skorsten|Schornsteine
@@ -4914,7 +4916,7 @@ svalt|svälta|hungerte, hungerten (Präteritum von svälta); auch: kühl (ett-Fo
 svält||Hunger, Hungersnot (en-Wort)
 säd||Getreide, Saat (en-Wort)
 säden|säd|das Getreide
-tiggare||Bettler (en-Wort, Mehrzahl gleich)
+tiggare||Bettler (en-Wort, Plural gleich)
 torka||Dürre (en-Wort); auch: trocknen, abtrocknen
 torkan|torka|die Dürre
 torp||Kate, kleiner Pachthof (ett-Wort)
@@ -4935,12 +4937,12 @@ växlade|växla|wechseln (Präteritum); växla pengar = Geld wechseln
 våg||Welle, Woge (en-Wort)
 vågen|våg|die Welle
 york||York; New York
-åkrar||Äcker, Felder (Mehrzahl von åker)
+åkrar||Äcker, Felder (Plural von åker)
 ångbåt||Dampfer, Dampfschiff (en-Wort)
 ångbåten|ångbåt|der Dampfer
 östergötland||Östergötland (Landschaft in Ostschweden)
 fången||gefangen; hålla någon fången = jemanden gefangen halten
-fångna|fången|gefangen (Mehrzahl); hållas fångna = gefangen gehalten werden
+fångna|fången|gefangen (Plural); hållas fångna = gefangen gehalten werden
 eriks|erik|Eriks (Genitiv)
 täcke||Bettdecke (ett-Wort)
 prova||probieren, anprobieren
@@ -5650,12 +5652,12 @@ huele|oler|riecht; oler a = riechen nach
 limón||Zitrone
 nuestro||unser
 nuestra|nuestro|unsere
-nuestros|nuestro|unsere (männlich, Mehrzahl)
-nuestras|nuestro|unsere (weiblich, Mehrzahl)
-estos|este|diese (männlich, Mehrzahl)
+nuestros|nuestro|unsere (männlich, Plural)
+nuestras|nuestro|unsere (weiblich, Plural)
+estos|este|diese (männlich, Plural)
 ese||dieser (da); la ese = der Buchstabe S
-esos|ese|diese (da, männlich, Mehrzahl)
-esas|ese|diese (da, weiblich, Mehrzahl)
+esos|ese|diese (da, männlich, Plural)
+esas|ese|diese (da, weiblich, Plural)
 vecina|vecino|Nachbarin
 aquel||jener
 tardamos|tardar|wir brauchten (Zeit); tardar en = brauchen, um
@@ -6314,6 +6316,7 @@ gastos|gasto|Ausgaben, Kosten
 han|haber|haben (sie, Hilfsverb)
 helado||Eis (Speiseeis); als Adjektiv: eisig, eiskalt, gefroren (un viento helado = ein eisiger Wind)
 helada|helado|eisig, eiskalt, gefroren; als Nomen: der Frost
+igualmente||trotzdem; ebenso, gleichfalls
 igual||gleich; me da igual = das ist mir egal
 inocente||unschuldig; ¡Inocente! = Reingelegt! (28. Dezember)
 larga|largo|lang
@@ -6645,15 +6648,15 @@ quedé|quedarse|ich blieb, wurde (Indefinido); me quedé de piedra = ich war wie
 piedra|piedra|Stein
 anoche|anoche|gestern Abend, letzte Nacht
 pegué|pegar|ich klebte (Indefinido); no pegar ojo = kein Auge zutun
-alegrarían|alegrar|würden freuen (Konditional, Mehrzahl)
-encantarían|encantar|würden sehr gefallen (Konditional, Mehrzahl)
-encantan|encantar|gefallen sehr (Mehrzahl): me encantan los libros
-molestan|molestar|stören (Mehrzahl): me molestan los ruidos
-parecen|parecer|scheinen (Mehrzahl); ¿qué te parecen? = was hältst du davon?
-apetecen|apetecer|haben Lust auf (Mehrzahl): me apetecen unas tapas
-interesan|interesar|interessieren (Mehrzahl): me interesan los idiomas
-cuestan|costar|kosten, fallen schwer (Mehrzahl)
-alcanzan|alcanzar|reichen, erreichen (Mehrzahl)
+alegrarían|alegrar|würden freuen (Konditional, Plural)
+encantarían|encantar|würden sehr gefallen (Konditional, Plural)
+encantan|encantar|gefallen sehr (Plural): me encantan los libros
+molestan|molestar|stören (Plural): me molestan los ruidos
+parecen|parecer|scheinen (Plural); ¿qué te parecen? = was hältst du davon?
+apetecen|apetecer|haben Lust auf (Plural): me apetecen unas tapas
+interesan|interesar|interessieren (Plural): me interesan los idiomas
+cuestan|costar|kosten, fallen schwer (Plural)
+alcanzan|alcanzar|reichen, erreichen (Plural)
 sienta|sentar|steht (Kleidung): te sienta bien = steht dir gut
 preguntar|preguntar|fragen; preguntar por = fragen nach
 curso|curso|Kurs; Schuljahr
@@ -8310,7 +8313,7 @@ presentación||Präsentation, Vortrag
 regalar||schenken
 regalaste|regalar|schenktest (Indefinido)
 sonado|sonar|geklingelt
-sonar||klingeln, läuten; klingen; sonar a plural = nach Mehrzahl klingen
+sonar||klingeln, läuten; klingen; sonar a plural = nach Plural klingen
 sucursal||Filiale, Zweigstelle
 sucursales|sucursal|Filialen (Plural)
 sueldo||Gehalt, Lohn
@@ -10184,7 +10187,7 @@ cantera||Steinbruch
 chabola||Hütte, Baracke
 circular||Rundschreiben; kreisförmig
 científico||wissenschaftlich; Wissenschaftler
-científicos|científico|Wissenschaftler (Mehrzahl)
+científicos|científico|Wissenschaftler (Plural)
 condena||Strafe, Verurteilung
 convoy||Konvoi, Transport
 cruz||Kreuz
@@ -10209,7 +10212,7 @@ fundador||Gründer
 glorioso||glorreich
 granito||Granit
 libertador||befreiend; Befreier
-libertadoras|libertador|befreiend (weiblich, Mehrzahl); fuerzas libertadoras = Befreiungstruppen
+libertadoras|libertador|befreiend (weiblich, Plural); fuerzas libertadoras = Befreiungstruppen
 mercancía||Ware; tren de mercancías = Güterzug
 mercancías|mercancía|Waren; tren de mercancías = Güterzug
 monasterio||Kloster
@@ -10299,7 +10302,7 @@ peluca||Perücke
 prescripción||Verjährung
 realidad||Wirklichkeit; en realidad = eigentlich; hacerse realidad = wahr werden
 rencor||Groll
-rencores|rencor|Groll (Mehrzahl)
+rencores|rencor|Groll (Plural)
 voluntad||Wille
 votante||Wähler, Wählerin
 atocha||Atocha (Straße und Bahnhof in Madrid)

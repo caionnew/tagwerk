@@ -147,7 +147,7 @@ test('Pronomen: Das Genus steht nicht im Artikel oder in der Endung des Nomens',
   assert.ok(par && par.answers.every(a => /\blo\b|lo\.$/.test(a)), par && par.answers.join(' / '));
 });
 
-test('Nomen tauschen, Schwedisch: das neue Nomen in der Grundform; ett-Wort ohne eigene Mehrzahl gilt auch als Mehrzahl', () => {
+test('Nomen tauschen, Schwedisch: das neue Nomen in der Grundform; ett-Wort ohne eigene Plural gilt auch als Plural', () => {
   const ds = withSeed(23, () => Array.from({ length:600 }, () => run('svAgree()')));
   // Keine bestimmte Form mehr (huset, affären, butikerna), die das Genus zeigte
   const old = new Set(['bilen', 'huset', 'skorna', 'väskan', 'kortet', 'jackan', 'glasögonen', 'köket', 'mobilen', 'affären', 'kaféet', 'butikerna', 'biblioteket', 'restaurangen', 'museet']);
@@ -197,8 +197,8 @@ test('Spanisch: para que und porque, cuando, es cierto que; „el lunes pasado�
   assert.equal(play('es', hoy, hoy.answers[0]).result, 'ok');
   const other = play('es', hoy, hoy.other[0]);
   assert.equal(other.result, 'near');
-  assert.match(other.html, /Andere Norm/);
-  assert.match(other.html, /„Hoy“ läuft noch, darum in Spanien /);
+  assert.match(other.html, /Richtig in Lateinamerika/);
+  assert.match(other.html, /<span class="tlw" lang="es">Hoy<\/span> läuft noch, darum in Spanien /);
   assert.match(run(`(() => { S.run = { kind:'form', lang:'es', queue:[{ type:'gen', gen:'trans_es', data:${JSON.stringify(hoy)} }], idx:0, ok:0, bad:0, res:[], missed:[], cur:{ input:'', state:'answer' } }; return viewRun(); })()`), /wie in Spanien/);
 });
 // 24.175.0: si-Satz wirklich → unwirklich (jetzt und Vergangenheit) und „Si mañana …“, wo nach si das Präsens bleibt

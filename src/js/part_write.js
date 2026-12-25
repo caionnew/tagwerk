@@ -90,7 +90,7 @@ function textHints(lang, text){
     }
     for (const m of t.matchAll(/\bsi\s+(?:[^\s,]+\s+){0,2}?([^\s,]+?(?:ría|rías|ríamos|rían))\b/gi)) add(m[0], `Nach „si“ steht kein Konditional: si tuviera …, dann ${m[1]}.`, 'condicional');
     for (const m of t.matchAll(/\b(me|te|le|nos|les)\s+(gusta|encanta|interesa)\s+(los|las|mis|tus|sus|estos|estas)\s+\S+/gi)) add(m[0], `Das Verb richtet sich nach dem, was gefällt: ${m[1].toLowerCase()} ${m[2].toLowerCase()}n ${m[3].toLowerCase()} …`, 'gustar');
-    for (const m of t.matchAll(new RegExp(String.raw`\b(me|te|le|nos|les)\s+(gustan|encantan|interesan)\s+(el|la|mi|tu|su|este|esta)\s+(\S+?)${rxSet(P_CLOSE)}?(?=\s)`, 'gi'))) if (!/s$/.test(m[4])) add(m[0], `Bei einer Sache in der Einzahl: ${m[1].toLowerCase()} ${m[2].toLowerCase().slice(0, -1)} ${m[3].toLowerCase()} ${m[4]}.`, 'gustar');
+    for (const m of t.matchAll(new RegExp(String.raw`\b(me|te|le|nos|les)\s+(gustan|encantan|interesan)\s+(el|la|mi|tu|su|este|esta)\s+(\S+?)${rxSet(P_CLOSE)}?(?=\s)`, 'gi'))) if (!/s$/.test(m[4])) add(m[0], `Bei einer Sache im Singular: ${m[1].toLowerCase()} ${m[2].toLowerCase().slice(0, -1)} ${m[3].toLowerCase()} ${m[4]}.`, 'gustar');
     const PASTMARK = /(ayer|anoche|anteayer|la semana pasada|el (año|mes|verano|invierno|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana) pasado|hace \S+ (años|días|semanas|meses)|en (19|20)\d\d)/i;
     sents.forEach(s => { const pm = s.match(PASTMARK), hm = s.match(/\b(he|has|ha|hemos|habéis|han)\s+(\S+?(?:ado|ido)|hecho|dicho|visto|escrito|puesto|vuelto|abierto)\b/i); if (pm && hm) add(`${pm[0]} … ${hm[0]}`, `Mit „${pm[0].toLowerCase()}“ steht in Spanien das Indefinido, nicht „${hm[0].toLowerCase()}“.`, 'perfecto'); });
     for (const m of t.matchAll(/\b(soy|eres|es|somos|son)\s+(cansad[oa]s?|enferm[oa]s?|content[oa]s?|ocupad[oa]s?|nervios[oa]s?|preocupad[oa]s?|enfadad[oa]s?|aburrid[oa]s?)\b/gi)) {
@@ -98,7 +98,7 @@ function textHints(lang, text){
       if ((v === 'es' || v === 'son') && /aburrid|cansad/i.test(m[2])) continue; // „es aburrido“ = ist langweilig, „es cansado“ = ist anstrengend
       add(m[0], `Für einen Zustand steht estar: ${({ soy:'estoy', eres:'estás', es:'está', somos:'estamos', son:'están' })[v]} ${m[2].toLowerCase()}.`, 'serestar');
     }
-    for (const m of t.matchAll(/\bla gente\s+(son|están|tienen|van|quieren|dicen|piensan)\b/gi)) add(m[0], `„la gente“ ist Einzahl: la gente ${({ son:'es', están:'está', tienen:'tiene', van:'va', quieren:'quiere', dicen:'dice', piensan:'piensa' })[m[1].toLowerCase()]}.`, 'konjugation');
+    for (const m of t.matchAll(/\bla gente\s+(son|están|tienen|van|quieren|dicen|piensan)\b/gi)) add(m[0], `„la gente“ ist Singular: la gente ${({ son:'es', están:'está', tienen:'tiene', van:'va', quieren:'quiere', dicen:'dice', piensan:'piensa' })[m[1].toLowerCase()]}.`, 'konjugation');
     const g = Object.fromEntries((GENUS.es || []).map(x => [x[0], x[1]]));
     const STRESS_A = /^(agua|águila|hambre|hacha|alma|área|arma|aula|ala|hada)$/;
     for (const m of t.matchAll(new RegExp(String.raw`\b(el|la|un|una)\s+(\S+?)${rxSet(P_CLOSE)}?(?=\s)`, 'gi'))) {

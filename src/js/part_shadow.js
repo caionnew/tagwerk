@@ -208,7 +208,6 @@ const shTempo = (speech, orig) => { if (!(orig > 0.3) || !(speech > 0)) return n
 const SH = { stream:null, rec:null, src:null, an:null, buf:null, raf:0, timer:0, frames:[], chunks:[], t0:0, live:null, drawn:0, discard:false, ctx:null, play:null, ptoken:0, nat:{} };
 const AC = window.AudioContext || window.webkitAudioContext;
 const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-const MIC_BLOCKED = 'Das Mikrofon ist für Tagwerk gesperrt. Erlaube es in den Einstellungen der Seite (Symbol links neben der Adresse) und tipp dann noch einmal.';
 const MIC_ERR = { NotAllowedError:MIC_BLOCKED, SecurityError:MIC_BLOCKED, NotFoundError:'Kein Mikrofon gefunden.', NotReadableError:'Das Mikrofon ist gerade belegt, etwa durch einen Anruf oder eine andere App.', AbortError:'Das Mikrofon ist gerade belegt, etwa durch einen Anruf oder eine andere App.' };
 function shCtx(){
   if (!AC) return null;
@@ -534,7 +533,7 @@ function shDrawLive(t){
   if (box) box.innerHTML = shLiveWave(t);
   if (stat) stat.textContent = fmtSec(t);
   const L = SH.live;
-  if (msg && L) msg.textContent = L.onset == null ? (t > 2.5 ? 'Noch nichts zu hören. Sprich ruhig lauter.' : 'Sprich jetzt') : L.top < 0.012 ? 'Sehr leise. Halt das Handy näher.' : 'Ich höre dich';
+  if (msg && L) msg.textContent = L.onset == null ? (t > 2.5 ? 'Noch nichts zu hören. Sprich ruhig lauter.' : 'Sprich jetzt') : L.top < 0.012 ? 'Sehr leise. Halt das Handy näher.' : 'Gut zu hören';
 }
 // Nur die Teile neu zeichnen, die sich beim Abspielen ändern (gedrückte Knöpfe), damit nichts springt
 function shPatch(){
@@ -624,7 +623,7 @@ function shBarHtml(sh){
   if (sh.phase === 'starting') { left = '<button type="button" class="ghost" data-a="shcancel">Abbrechen</button>'; right = '<button type="button" class="primary" disabled>Mikrofon startet …</button>'; }
   else if (sh.phase === 'rec') { left = '<button type="button" class="ghost" data-a="shcancel">Verwerfen</button>'; right = `<button type="button" class="primary shmain shstop" data-a="shstop">${SHI.stop}<span>Fertig</span></button>`; }
   else if (sh.phase === 'proc') right = '<button type="button" class="primary" disabled>Wird ausgewertet …</button>';
-  else if (sh.listening) right = '<button type="button" class="primary" disabled>Ich höre zu …</button>';
+  else if (sh.listening) right = '<button type="button" class="primary" disabled>Hört zu …</button>';
   else if (sh.phase === 'done' && sh.takes.length) {
     left = `<button type="button" class="ghost" data-a="shrec">${SHI.rec}<span>Nochmal</span></button>`;
     right = `<button type="button" class="primary" data-a="shnext">${last ? 'Zur Übersicht' : 'Nächster Satz'}</button>`;
@@ -663,7 +662,7 @@ function shSummaryHtml(){
   else kp.push([stock, stock === 1 ? 'Stockung' : 'Stockungen']);
   const list = rows.map(r => { const it = itemById(r.id), an = r.take.an; return `<div class="row static shrow"><span class="txt"><span class="rt" lang="${lang}">${esc(it ? it.target : '')}</span>${shTrack(shWaveSvg(r.take.bins, { t0:an.onset - 0.1, t1:an.offset + 0.1, pz:an.pauses, cls:'mini' }), an.onset - 0.1, an.offset - an.onset + 0.2, ` data-i="${r.i}"`)}</span><button type="button" class="pbtn" data-a="shone" data-i="${r.i}" data-sh="one${r.i}" aria-pressed="${sh.playing === 'one' + r.i}" aria-label="Original und dich im Wechsel hören">${SHI.ab}</button></div>`; }).join('');
   return backBar('Nachsprechen') + `<div class="donebox">
-    <h1 class="done-h">Runde geschafft</h1>
+    <h1 class="done-h">Runde beendet</h1>
     <p class="lead">${rows.length === 1 ? 'Ein Satz' : rows.length + ' Sätze'} nachgesprochen.</p>
     <div class="kpis done-kpis">${kp.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div></div>
     <h2 class="grp">Deine Aufnahmen</h2>

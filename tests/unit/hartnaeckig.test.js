@@ -30,7 +30,7 @@ for (const lang of ['sv', 'es']) {
     // Keine Übungsarten mit Daten: Die Karte öffnet direkt mit „Sätze“
     const html = app.run(`errorWaysHtml('${lang}')`);
     assert.ok(html.includes('aria-checked="true" data-a="errtab" data-t="s"'), 'Reiter „Sätze“ vorgewählt');
-    assert.ok(html.includes(`steckt in 2 von 2 Sätzen`));
+    assert.match(html, /Bei Wiederholungen mindestens zweimal nicht gewusst<\/p>/, 'sagt oben, was die Zahl zählt'); assert.match(html, /Am häufigsten: <b>[^<]+<\/b>, 2 von 2\./);
     assert.equal((html.match(/class="mrow msent( mlast)?"/g) || []).length, 2, 'Satzzeilen im selben Aufbau wie die anderen Reiter');
     assert.match(html, /<span class="msub stp">/);
     assert.ok(html.includes(`data-a="topic" data-t="${x.trap}"`), 'Antippen öffnet die Regel');

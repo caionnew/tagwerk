@@ -49,7 +49,7 @@ test('Nachsprechen: hören, mitsprechen, aufnehmen; Auswertung, Abspielposition,
   await expect(page.locator('#shlive svg')).toBeVisible();
   await expect(page.locator('.shbar .primary')).toHaveText('Fertig');
   expect(await page.evaluate(() => window.__micC.audio.autoGainControl)).toBe(false);
-  await expect(page.locator('#shsay')).toHaveText('Ich höre dich', { timeout:4000 });
+  await expect(page.locator('#shsay')).toHaveText('Gut zu hören', { timeout:4000 });
   // Stoppt von selbst nach der Stille, Mikrofon sofort frei
   await expect(page.locator('.shtiles')).toBeVisible({ timeout:15000 });
   expect(await liveTracks(page)).toBe(0);
@@ -94,7 +94,7 @@ test('Nachsprechen: hören, mitsprechen, aufnehmen; Auswertung, Abspielposition,
   await expect(page.locator('#shtip')).toContainText('Versuch 1', { timeout:15000 });
   // Beenden: Übersicht mit den Aufnahmen beider Sätze, Versuche insgesamt
   await page.click('[data-a=shquit]');
-  await expect(page.locator('.done-h')).toHaveText('Runde geschafft');
+  await expect(page.locator('.done-h')).toHaveText('Runde beendet');
   await expect(page.locator('.shrow')).toHaveCount(2);
   await expect(page.locator('.kpis')).toContainText('3Versuche');
   await page.click('[data-a=shall]');

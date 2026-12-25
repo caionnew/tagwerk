@@ -79,7 +79,7 @@ function ownWords(lang, input, text){
   return out;
 }
 // Spanisch: dasselbe Wort mit anderer Endung für Geschlecht und Zahl (tenso, tensa, tensos, tensas)
-const ES_GN = { o:'männliche Form', a:'weibliche Form', os:'männliche Mehrzahl', as:'weibliche Mehrzahl' };
+const ES_GN = { o:'männliche Form', a:'weibliche Form', os:'männlicher Plural', as:'weiblicher Plural' };
 function esGenderNum(x, m){
   const a = deacc(String(x).toLowerCase()).match(/^(.+?)(os|as|o|a)$/), b = deacc(String(m).toLowerCase()).match(/^(.+?)(os|as|o|a)$/);
   return a && b && a[1] === b[1] && a[2] !== b[2] ? [ES_GN[a[2]], ES_GN[b[2]]] : null;
@@ -603,8 +603,8 @@ const NORM_NAME = { es:'Spanien', la:'Lateinamerika' };
 function normReason(ex, c){
   const gen = ex.type === 'gen' ? ex.data : null, item = gen ? null : itemById(ex.id), cz = ex.type === 'cloze' ? clozeOf(ex) : null;
   const cue = gen ? normCue(gen.full, [gen.nf.want]) : cz ? normCue(cz.target, [cz.gap]) : normCue(c.best || item.target, item.gapAlts);
-  if (c.why.norm === 'es') return cue ? `„${cue.cue}“ ${cue.why}, darum in Spanien Perfecto.` : 'Der Zeitraum reicht bis jetzt, darum in Spanien Perfecto.';
-  return `In Lateinamerika steht für Abgeschlossenes meist Indefinido${cue ? `, auch mit „${cue.cue}“` : ''}.`;
+  if (c.why.norm === 'es') return cue ? `‹${cue.cue}› ${cue.why}, darum in Spanien Perfecto.` : 'Der Zeitraum reicht bis jetzt, darum in Spanien Perfecto.';
+  return `In Lateinamerika steht für Abgeschlossenes meist Indefinido${cue ? `, auch mit ‹${cue.cue}›` : ''}.`;
 }
 // Die beiden Formen nebeneinander: gefragt (Norm der Aufgabe) und deine (andere Norm). Bei der Lücke deine Eingabe,
 // beim Übersetzen die markierte Form aus deinem Satz und die passende aus der gezeigten Lösung.
@@ -1112,7 +1112,7 @@ const cutText = (t, n) => { const s = t.length <= n ? t : t.slice(0, n - 1).repl
 function roundWhy(lang, ex, c){
   if (c.result === 'near') {
     const k = c.why && c.why.kind;
-    if (k === 'norm') return { why:`Andere Norm, gefragt war ${NORM_NAME[c.why.norm]}` };
+    if (k === 'norm') return { why:`${normVerdict(c.why.norm)}, gefragt war ${NORM_NAME[c.why.norm]}` };
     if (k === 'hesit') return { why:`Nach dem Hinweis auf „${c.why.typed}“` };
     if (k === 'typo') return { why:'Tippfehler' };
     if (k === 'vocab') return { cmp:fixInfo(lang, ex, c).rows };

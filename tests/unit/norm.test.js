@@ -55,14 +55,14 @@ test('Jede Fassung jedes markierten Satzes: in ihrer Norm richtig, in der andere
   }
   assert.deepEqual(problems, []);
 });
-test('„wie in Spanien“: perdí ist „Andere Norm“, beide Formen mit Grund, und zählt beim Thema als Fehler', () => {
+test('„wie in Spanien“: perdí ist „Richtig in Lateinamerika“, beide Formen mit Grund, und zählt beim Thema als Fehler', () => {
   const it = item('Esta mañana he perdido el autobús.');
   const r = show({ type:'free', id:it.id, norm:'es' }, { input:'Esta mañana perdí el autobús', check:true, next:true });
   // Bei „Fortgeschritten“ die Anweisung spanisch (24.92.0), seit 24.123.0 auch die Norm; die Erklärung bleibt deutsch
   assert.match(r.kicker, /Traduce al español<\/button><span class="hintw norm"><span lang="es">como en España<\/span><\/span>/);
   assert.equal(r.result, 'near');
   assert.deepEqual(r.why, { kind:'norm', norm:'es' });
-  assert.match(r.fb, /Andere Norm/);
+  assert.match(r.fb, /Richtig in Lateinamerika/);
   assert.doesNotMatch(r.fb, /Fast richtig/);
   // Formenpaar: gefragte Form, dann deine
   assert.match(r.fb, /Spanien he perdido gefragt Lateinamerika perdí deine/);
@@ -148,10 +148,10 @@ test('Regelblatt: Übersicht nach Signalwort, beide Normen je Zeile, die Abfrage
   assert.ok(tr.table.slice(1).every(r => /Spanien/.test(r[1]) && /Lateinamerika/.test(r[1])));
   const rule = run("rulePoints(trapMeta('es', 'perfecto')).flat().map(rulePlain).join(' ')");
   assert.match(rule, /„wie in Spanien“ oder „wie in Lateinamerika“/);
-  assert.match(rule, /„Andere Norm“, kommt gleich noch einmal/);
+  assert.match(rule, /Mit der Form der anderen Region kommt der Satz gleich noch einmal/);
 });
 test('Rundenende: Grund bei der anderen Norm', () => {
-  assert.deepEqual(run(`roundWhy('es', {}, { result:'near', why:{ kind:'norm', norm:'la' } })`), { why:'Andere Norm, gefragt war Lateinamerika' });
+  assert.deepEqual(run(`roundWhy('es', {}, { result:'near', why:{ kind:'norm', norm:'la' } })`), { why:'Richtig in Spanien, gefragt war Lateinamerika' });
 });
 test('Rundenende: Antwort in der anderen Norm ist kein „Fehlerfrei“', () => {
   const it = item('Esta mañana he perdido el autobús.'), ok = item('Ayer no dormí bien.');
@@ -165,6 +165,6 @@ test('Rundenende: Antwort in der anderen Norm ist kein „Fehlerfrei“', () => 
   // Seit 24.93.0 kein „Fehlerfrei“-Titel mehr; auch der Zuruf ist nicht der für eine fehlerfreie Runde
   for (const z of app.get('ZURUF').es.perfect) assert.ok(!done.includes(z.replace(/[¡!]/g, '')), z);
   // Kopf bei „Fortgeschritten“ spanisch (seit 24.123.0), die Auswertung darunter deutsch
-  assert.match(done, /Ronda terminada .* 2 de 3 bien a la primera, 1 en la otra norma\./);
-  assert.match(done, /Andere Norm, gefragt war Spanien/);
+  assert.match(done, /Ronda terminada .* 2 de 3 bien a la primera, 1 con la forma de la otra región\./);
+  assert.match(done, /Richtig in Lateinamerika, gefragt war Spanien/);
 });

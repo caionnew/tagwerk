@@ -26,7 +26,7 @@ function nextTopicHtml(r){
   const lang = r.lang, here = new Set(roundTopics(r).map(t => t.trap).filter(Boolean)), M = topicModel(lang), cl = clearSet(lang);
   const x = M.topics.find(y => y.id !== 'eigene' && trapMeta(lang, y.id) && !here.has(y.id) && cl.has(y.id));
   if (!x) return '';
-  return `<h2 class="grp">Als Nächstes</h2><p class="hint bundle"><b>${esc(keepHyph(trapLabel(lang, x.id)))}</b>: geschätzt ${pct(x.mean)} falsch, dein Schnitt ${pct(M.mu)}. <button type="button" class="link inl" data-a="trapgo" data-t="${x.id}">Thema üben</button></p>`;
+  return `<h2 class="grp">Als Nächstes</h2><p class="hint bundle"><b>${esc(keepHyph(trapLabel(lang, x.id)))}</b>: geschätzte Fehlerquote ${pct(x.mean)}, dein Schnitt ${pct(M.mu)}. <button type="button" class="link inl" data-a="trapgo" data-t="${x.id}">Thema üben</button></p>`;
 }
 // Fehler finden: ein Satz, die falschen Wörter gestrichen, die richtigen an ihrer Stelle
 function shownFixHtml(shown, want){
@@ -156,7 +156,7 @@ function estInnerHtml(r, t){
   const lang = r.lang, id = modelIdOf(t), M = topicModel(lang), x = modelX(M, id);
   if (!x) return '';
   const e = estParts(r, id, x, M), at = numsAttr(lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${e.line(false)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(capFirst(e.aria))}"><span class="txt">${e.line(false)}${e.strip}</span></${tag}>`;
 }
 function topicsHtml(r){
   const tps = roundTopics(r), lang = r.lang;
@@ -231,19 +231,19 @@ function bonusCheck(lang, text, cand){
   if (item && (norm(text, lang) === norm(item.target, lang) || (same / Math.max(toks.length, model.length) >= 0.8))) return { ok:false, msg:'Das ist fast der Satz aus der Übung. Schreib einen eigenen.' };
   // Ab hier ist es ein eigener Satz: LanguageTool prüft ihn in jedem Fall, der Ausdruck ist nur die Aufgabe dazu
   const has = tokens(cand.expr).map(w => w.toLowerCase()).every(w => toks.some(t => deacc(t) === deacc(w) || (!isFunc(lang, w) && w.length >= 4 && sameWord(lang, t, w))));
-  return has ? { ok:true, own:true, msg:`„${cand.expr}“ steckt drin.` } : { ok:false, own:true, msg:`„${cand.expr}“ kommt noch nicht vor.` };
+  return has ? { ok:true, own:true, msg:`‹${cand.expr}› steckt drin.` } : { ok:false, own:true, msg:`‹${cand.expr}› kommt noch nicht vor.` };
 }
 function bonusHtml(r){
   const cands = bonusCands(r), lang = r.lang;
   if (!cands.length) return '';
   const b = r.bonus, c = cands[(b ? b.k : 0) % cands.length];
   const ex = `<b lang="${lang}">${esc(c.expr)}</b>${c.hint ? ` <span class="bde">${esc(c.hint)}</span>` : c.de ? ` <span class="bde">– ${esc(c.de)}</span>` : ''}`;
-  if (!b || !b.open) return `<h2 class="grp">Bonus</h2><div class="rows"><button type="button" class="row" data-a="bonus"><span class="txt"><span class="rt">Eigener Satz</span><span class="rd">Schreib einen Satz mit „${esc(c.expr)}“, ganz ohne Vorlage.</span></span></button></div>`;
+  if (!b || !b.open) return `<h2 class="grp">Bonus</h2><div class="rows"><button type="button" class="row" data-a="bonus"><span class="txt"><span class="rt">Eigener Satz</span><span class="rd">Schreib einen Satz mit <span class="tlw" lang="${lang}">${esc(c.expr)}</span>, ohne Vorlage.</span></span></button></div>`;
   const item = itemById(c.id), tr = trapMeta(lang, c.trap);
   const lt = b.lt === 'loading' ? '<p class="hint"><span class="dots">Wird geprüft</span></p>'
     : typeof b.lt === 'string' ? `<p class="hint">${esc(b.lt)}</p>`
     : b.lt ? ltHtml(b.ltText || b.text, b.lt, lang, false) + `<p class="src">Geprüft von <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>.</p>` : '';
-  const res = b.res ? `<p class="hint bres ${b.res.ok ? 'is-ok' : 'is-warn'}">${esc(b.res.msg)}${b.res.ok ? ` ${speakBtn(b.text, lang)}` : ''}</p>` : '';
+  const res = b.res ? `<p class="hint bres ${b.res.ok ? 'is-ok' : 'is-warn'}">${ruleHtml(b.res.msg, lang)}${b.res.ok ? ` ${speakBtn(b.text, lang)}` : ''}</p>` : '';
   return `<h2 class="grp">Bonus: eigener Satz</h2><section class="chart bonus">
     <p class="bq">${kick('Schreib einen eigenen Satz mit', lang, b)} ${ex}</p>
     ${tr && tr.id !== 'eigene' ? `<p class="legend">Thema: ${esc(keepHyph(tr.label))}</p>` : ''}
@@ -286,7 +286,7 @@ function mileHtml(r){
   }).join('')}</div>${list.length > 3 ? `<button type="button" class="link mr-more" data-a="mileall">${S.mileAll ? 'Weniger zeigen' : `und ${list.length - 3} weitere`}</button>` : ''}` : '';
   const others = miles.filter(e => !group.includes(e));
   const also = others.length ? `<p class="mr-also">Außerdem: ${others.map(e => esc(e.t) + (e.l && e.l !== r.lang ? ` (${LANG[e.l].deName})` : '')).join(', ')}.</p>` : '';
-  const links = `<p class="mr-links">${topic && m.trap ? `<button type="button" class="link" data-a="topic" data-l="${m.l}" data-t="${m.trap}">Themenblatt</button>` : ''}<button type="button" class="link" data-a="toway">Dein Weg</button></p>`;
+  const links = `<p class="mr-links">${topic && m.trap ? `<button type="button" class="link" data-a="topic" data-l="${m.l}" data-t="${m.trap}">Regel und Beispiele</button>` : ''}<button type="button" class="link" data-a="toway">Dein Weg</button></p>`;
   return `<section class="mile" aria-label="Etappe"><p class="mile-eb">${miles.length > 1 ? 'Etappen' : 'Etappe'}</p>${head}${rail}${counts}${sents}${also}${links}</section>`;
 }
 // Monatsbilanz beim ersten Tagwerk eines Monats: drei Zahlen und der Vormonat als Kalender in derselben Kodierung wie „Übungstage“
@@ -373,11 +373,11 @@ function viewRunDone(){
   const D = tlTask(null, lang) && DONE_TL[lang];
   const title = D ? (daily ? D.daily : D.round) : daily ? 'Tagwerk erledigt' : 'Runde beendet';
   const lead = D ? (!total ? D.none : perfect ? (total === 1 ? D.one : D.all(total)) : D.some(first, total, nNorm))
-    : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${first} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} in der anderen Norm` : ''}.`;
+    : !total ? 'Keine Aufgabe beantwortet.' : perfect ? (total === 1 ? 'Auf Anhieb richtig.' : `Alle ${total} auf Anhieb richtig.`) : `${first} von ${total} auf Anhieb richtig${nNorm ? `, ${nNorm} mit der Form der anderen Region` : ''}.`;
   const zl = tlPref(lang) === 'grund' ? 'de' : lang, la = D ? ` lang="${lang}"` : '';
   // Ergebnis je Aufgabe als Leiste: auf einen Blick, wo es gehakt hat
   const nOk = res.filter(x => x.good && !x.near).length, nNear = res.filter(x => x.near).length, nBad = res.length - nOk - nNear;
-  const strip = res.length > 1 ? `<div class="rstrip${r.stamped ? '' : ' anim'}" role="img" aria-label="Ergebnis je Aufgabe: ${nOk} richtig${nNear - nNorm ? `, ${nNear - nNorm} fast richtig` : ''}${nNorm ? `, ${nNorm} andere Norm` : ''}${nBad ? `, ${nBad} falsch` : ''}">${res.map((x, k) => `<i class="rs ${x.good ? (x.near ? 'rs-near' : 'rs-ok') : 'rs-bad'}" style="--i:${k}"></i>`).join('')}</div>` : '';
+  const strip = res.length > 1 ? `<div class="rstrip${r.stamped ? '' : ' anim'}" role="img" aria-label="Ergebnis je Aufgabe: ${nOk} richtig${nNear - nNorm ? `, ${nNear - nNorm} fast richtig` : ''}${nNorm ? `, ${nNorm} richtig in der anderen Region` : ''}${nBad ? `, ${nBad} falsch` : ''}">${res.map((x, k) => `<i class="rs ${x.good ? (x.near ? 'rs-near' : 'rs-ok') : 'rs-bad'}" style="--i:${k}"></i>`).join('')}</div>` : '';
   // Kennzahlen nur, wenn sie etwas sagen
   const fresh = res.filter(x => x.fresh).length;
   const kp = [];

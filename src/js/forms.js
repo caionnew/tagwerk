@@ -414,7 +414,7 @@ const SV_ASKNOUN = [['sett', 'Lisas cykel', 'en', 1], ['lånat', 'Eriks bok', 'e
 function svIt(){
   const [v, phrase, g, perf] = pick(SV_ASKNOUN), n = phrase.split(' ').pop(), it = SV_IT[g], no = Math.random() < 0.55;
   const answers = perf ? [no ? `Nej, jag har inte ${v} ${it}.` : `Ja, jag har ${v} ${it}.`] : no ? [`Nej, jag ${v} ${it} inte.`, `Nej, jag ${v} inte ${it}.`] : [`Ja, jag ${v} ${it}.`];
-  const note = `${g === 'pl' ? `${n} ist Mehrzahl: dem` : `${n} ist ein ${g}-Wort: ${it}`}.`
+  const note = `${g === 'pl' ? `${n} ist Plural: dem` : `${n} ist ein ${g}-Wort: ${it}`}.`
     + (!no ? '' : perf ? ` Mit har steht das Pronomen hinter dem Partizip: har inte ${v} ${it}.` : ` Mit einfachem Verb rückt das Pronomen meist vor „inte“: jag ${v} ${it} inte.`);
   return transData(perf ? `Har du ${v} ${phrase}?` : `${capFirst(v)} du ${phrase}?`, no ? 'Nej, jag ' : 'Ja, jag ', answers, note, no ? 'inversion' : g === 'pl' ? '' : 'genus', 'Mit Pronomen statt Nomen',
     // Die Stellung von inte prüft jedes der drei Pronomen: Ein falsches Genus (den statt det) ist kein Stellungsfehler
@@ -446,7 +446,7 @@ function svAgreeRender(tpl, n, g){
 }
 function svAgreeTask(i, from, to){
   const [tpl, list] = SV_AGREE[i], G = Object.fromEntries(list.split(' ').map(x => x.split(':'))), A = svAgreeRender(tpl, from, G[from]), B = svAgreeRender(tpl, to, G[to]);
-  const what = G[to] === 'pl' ? `${to} ist Mehrzahl` : `${to} ist ein ${G[to]}-Wort`;
+  const what = G[to] === 'pl' ? `${to} ist Plural` : `${to} ist ein ${G[to]}-Wort`;
   const fixed = /gamla|nya/.exec(tpl), poss = B.keys[0];
   const note = (G[to] === G[from] ? `${what} wie ${from}: Es bleibt alles, wie es ist.` : `${what}: ${B.words.join(', ')}.`) + (fixed ? ` Nach ${SV_AGREE_W[poss].join(', ')} heißt es immer ${fixed[0]}.` : '');
   const P = SV_ZERO_PL.has(to) && G[to] === 'ett' ? svAgreeRender(tpl, to, 'pl') : null;
@@ -614,9 +614,9 @@ function esToday(){
   const [inf, comp] = pick(ES_DAY), p = pick([0, 2, 3]), who = p === 2 ? 'Ana ' : '';
   const pf = `${HABER[p]} ${participle(inf)}`, ind = conjugate(inf, 'indef', p), perf = `Hoy ${who}${pf} ${comp}.`;
   // Seit 24.165.0 „wie in Spanien“ wie bei den Sätzen: Vorher galt das Indefinido auch, und wer nur „ayer“ durch „hoy“ ersetzte und
-  // das Verb abschrieb, hatte immer recht. Das Indefinido ist jetzt „Andere Norm“ (fast richtig, zählt beim Thema als Fehler).
+  // das Verb abschrieb, hatte immer recht. Das Indefinido ist jetzt „Richtig in Lateinamerika“ (fast richtig, zählt beim Thema als Fehler).
   return Object.assign(transData(`Ayer ${who}${ind} ${comp}.`, 'Hoy ', withPron([perf], 'Hoy', p),
-    `Mit „hoy“ nimmt man in Spanien das Perfecto (${pf}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Dieselbe Handlung, nur heute schon passiert (nicht: passiert gerade).',
+    `Mit „hoy“ nimmt man in Spanien das Perfecto (${pf}). In Lateinamerika ist auch Indefinido üblich.`, 'perfecto', 'Es ist heute schon passiert.',
     [tPart('Zeitform', 'perfecto', pf)]), { norm:'es', other:withPron([`Hoy ${who}${ind} ${comp}.`], 'Hoy', p), nf:{ want:pf, mine:ind } });
 }
 // Wiedergegebene Rede: Aussage (1. → 3. Person; nach dijo que Imperfecto) oder Bitte (pedir que + Subjuntivo, nach pidió que -ra/-se)
@@ -661,7 +661,7 @@ const ES_OBJ = [['traer', 'tu pasaporte', 'lo'], ['encontrar', 'tu llave', 'la']
   ['dar', 'tus llaves', 'las', 'a Marta', 'dárselas'], ['enviar', 'tu paquete', 'lo', 'a tu madre', 'enviárselo']];
 const ES_IT_ART = { lo:'el', la:'la', los:'los', las:'las' };
 const ES_IT_WHY = { foto:'Kurz für la fotografía, darum weiblich.', moto:'Kurz für la motocicleta, darum weiblich.', mapa:'Endet auf -a, ist aber männlich.',
-  problema:'Viele Wörter auf -ma sind männlich.', paraguas:'Sieht aus wie eine Mehrzahl, ist aber Einzahl: el paraguas, los paraguas.' };
+  problema:'Viele Wörter auf -ma sind männlich.', paraguas:'Sieht aus wie ein Plural, ist aber Singular: el paraguas, los paraguas.' };
 function esIt(){
   const [inf, obj, pr, io, both] = pick(ES_OBJ), no = Math.random() < 0.45, fut = Math.random() < 0.35, yes = no ? 'No, no' : 'Sí,';
   const cl = io ? `se ${pr}` : pr, ioMine = io ? io.replace(/\btu\b/, 'mi') : '', le = obj === 'a Luis';
@@ -669,7 +669,7 @@ function esIt(){
   const tail = x => [x + '.'].concat(io ? [`${x} ${ioMine}.`] : []);
   let answers = fut ? tail(`${yes} voy a ${both || inf + pr}`).concat(tail(`${yes} ${cl} voy a ${inf}`)) : tail(`${yes} ${cl} he ${participle(inf)}`);
   if (le) answers = answers.concat(answers.map(a => a.replace(/\blo\b/, 'le').replace('verlo', 'verle')));
-  const what = { lo:'männlich, Einzahl', la:'weiblich, Einzahl', los:'männlich, Mehrzahl', las:'weiblich, Mehrzahl' }[pr];
+  const what = { lo:'männlich, Singular', la:'weiblich, Singular', los:'männlich, Plural', las:'weiblich, Plural' }[pr];
   // Das Genus steht nicht da: Possessiv und ein Nomen, dessen Endung es nicht oder falsch zeigt. Dann zählt ein falsches Pronomen beim Genus
   const noun = obj.split(' ').pop(), poss = /^(tu|tus|mi|mis) /.test(obj), hidden = poss && (!/[oa]s?$/.test(noun) || !!ES_IT_WHY[noun]);
   const note = `${poss ? `${ES_IT_ART[pr]} ${noun}` : obj.replace(/^a /, '')} → ${pr} (${what})${io ? `, ${io} → le, und vor ${pr} wird le zu se: se ${pr}` : ''}.${ES_IT_WHY[noun] ? ' ' + ES_IT_WHY[noun] : ''}`
@@ -698,12 +698,12 @@ function esAgreeRender(tpl, n, k){
 }
 function esAgreeTask(i, a, b){
   const [tpl, fam] = ES_AGREE[i], F = ES_PEOPLE[fam], A = esAgreeRender(tpl, F[a], a), B = esAgreeRender(tpl, F[b], b);
-  const what = `${F[b]} ist ${b % 2 ? 'weiblich' : 'männlich'}, ${b > 1 ? 'Mehrzahl' : 'Einzahl'}`;
+  const what = `${F[b]} ist ${b % 2 ? 'weiblich' : 'männlich'}, ${b > 1 ? 'Plural' : 'Singular'}`;
   const changed = B.words.filter((w, k) => w !== A.words[k]);
   const extra = [];
   if (tpl.includes('{amable}') && (a % 2) !== (b % 2)) extra.push(`amable hat für beide Geschlechter nur eine Form${b > 1 ? ': amables' : ''}.`);
   if (tpl.includes('{Mi}') && (a % 2) !== (b % 2)) extra.push(`mi bleibt für beide Geschlechter gleich${b > 1 ? ': mis' : ''}.`);
-  if (fam === 'profesor' && b === 2) extra.push('profesor bildet die Mehrzahl auf -es.');
+  if (fam === 'profesor' && b === 2) extra.push('profesor bildet den Plural auf -es.');
   const note = `${what}: ${changed.length ? changed.map(w => w.toLowerCase()).join(', ') : 'nichts ändert sich'}.${extra.length ? ' ' + extra.join(' ') : ''}`;
   return { kind:'trans', src:A.text, start:'', answers:[B.text], full:B.text, swap:[F[a], F[b]], note, trap:'concord', label:'Tausch das Nomen aus und pass den Satz an',
     parts:B.words.map(w => tPart(`„${w.toLowerCase()}“`, 'concord', w)), rep:'esagree' + i };
@@ -1027,7 +1027,7 @@ const GENUS = {
     ['clima', 'el', 'das Klima', 'Viele Wörter auf -ma sind männlich.'], ['sofá', 'el', 'das Sofa'], ['planeta', 'el', 'der Planet', 'Ausnahme: endet auf -a, ist aber männlich.'],
     ['mano', 'la', 'die Hand', 'Ausnahme: endet auf -o, ist aber weiblich.'], ['foto', 'la', 'das Foto', 'Kurz für la fotografía, darum weiblich.'], ['moto', 'la', 'das Motorrad', 'Kurz für la motocicleta, darum weiblich.'],
     ['agua', 'el', 'das Wasser', 'Eigentlich weiblich (el agua fría), aber vor betontem a steht el.'],
-    ['leche', 'la', 'die Milch'], ['sal', 'la', 'das Salz'], ['coche', 'el', 'das Auto'], ['noche', 'la', 'die Nacht'], ['clase', 'la', 'der Unterricht'], ['gente', 'la', 'die Leute', 'Im Spanischen Einzahl: la gente es simpática (die Leute sind nett).'],
+    ['leche', 'la', 'die Milch'], ['sal', 'la', 'das Salz'], ['coche', 'el', 'das Auto'], ['noche', 'la', 'die Nacht'], ['clase', 'la', 'der Unterricht'], ['gente', 'la', 'die Leute', 'Im Spanischen Singular: la gente es simpática (die Leute sind nett).'],
     ['puente', 'el', 'die Brücke'], ['sangre', 'la', 'das Blut'], ['color', 'el', 'die Farbe'], ['crisis', 'la', 'die Krise'], ['viaje', 'el', 'die Reise'], ['calle', 'la', 'die Straße'],
     ['carne', 'la', 'das Fleisch'], ['lunes', 'el', 'der Montag'], ['ciudad', 'la', 'die Stadt', 'Wörter auf -dad sind weiblich.'], ['nube', 'la', 'die Wolke'], ['diente', 'el', 'der Zahn'],
     ['pared', 'la', 'die Wand'], ['reloj', 'el', 'die Uhr'], ['llave', 'la', 'der Schlüssel'], ['café', 'el', 'der Kaffee'], ['verdad', 'la', 'die Wahrheit', 'Wörter auf -dad sind weiblich.'], ['flor', 'la', 'die Blume'],
@@ -1286,7 +1286,7 @@ function strahlSv(){
   if (kind === 'day') {
     const sub = pick(['past', 'fut', 'habit']), d = Math.floor(Math.random() * (sub === 'habit' ? 7 : 3)), day = SV_DAYS[d], de = DE_DAYS[d];
     const ans = sub === 'past' ? [`i ${day}s`] : sub === 'fut' ? [`på ${day}`] : [`på ${day}ar`, `på ${day}arna`];
-    const note = { past:`Letzter ${de}: i ${day}s, mit -s wie igår.`, fut:`Kommender ${de}: på ${day}.`, habit:`Jeden ${de}: på ${day}ar (Mehrzahl).` }[sub]
+    const note = { past:`Letzter ${de}: i ${day}s, mit -s wie igår.`, fut:`Kommender ${de}: på ${day}.`, habit:`Jeden ${de}: på ${day}ar (Plural).` }[sub]
       + ' ' + { past:`Der kommende hieße på ${day}, jeder på ${day}ar.`, fut:`Der letzte hieße i ${day}s, jeder på ${day}ar.`, habit:`Nur der kommende hieße på ${day}, der letzte i ${day}s.` }[sub];
     const on = sub === 'past' ? [d] : sub === 'fut' ? [7 + d] : [d, 7 + d];
     return tlData(pick(SV_TL_DAY[sub]).replace('{T}', '___'), ans, note, 'tid', { t:'days', cells:SV_DAY_SHORT.concat(SV_DAY_SHORT), today:3, on, now:'idag', ans:ans[0] },

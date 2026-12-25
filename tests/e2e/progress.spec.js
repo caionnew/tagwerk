@@ -60,8 +60,8 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   // Tipp auf ein Thema: Themenblatt auf „Deine Zahlen“ mit Verlauf; „Regel“ zeigt die Erklärung
   await rows.first().click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
-  await expect(page.locator('.pop')).toContainText('geschätzt falsch');
-  await expect(page.locator('.pop .dverd')).toHaveText(/(besser|schlechter|Besser und schlechter|Zu wenige)/);
+  await expect(page.locator('.pop')).toContainText('geschätzte Fehlerquote');
+  await expect(page.locator('.pop .dverd')).toHaveText(/(besser|schlechter|Veränderung|Zu wenige)/);
   await expect(page.locator('.pop svg#tpsvg')).toBeVisible();
   await page.click('.pop [data-a=toptab][data-t=rule]');
   await expect(page.locator('.pop [data-a=toptab][data-t=rule]')).toHaveAttribute('aria-checked', 'true');
@@ -139,11 +139,11 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über de
   // Adjektivendungen haben seit 26.12.14 Sätze und darum einen Balken, noch ist keiner geübt
   await expect(page.locator('.row.bars[data-t=species]')).toHaveCount(1);
   await expect(page.locator('.row.bars[data-t=species] .bar')).toHaveCount(1);
-  await expect(page.locator('.row.bars[data-t=species] .rd')).toHaveText(/geschätzt \d+\u00a0% falsch · 53 Sätze, noch nicht begonnen/);
+  await expect(page.locator('.row.bars[data-t=species] .rd')).toHaveText(/Fehlerquote \d+\u00a0% · 53 Sätze$/);
   await expect(page.locator('.row.bars[data-t=lesen] .bar')).toHaveCount(0);
   await expect(page.locator('.row.bars[data-t=lesen] .rd')).not.toContainText('richtig');
   await expect(page.locator('.row.bars[data-t=inversion] .bar')).toHaveCount(1);
-  await expect(page.locator('.row.bars[data-t=inversion] .rd')).toHaveText(/geschätzt \d+\u00a0% falsch · \d+ von \d+ Sätzen geübt/);
+  await expect(page.locator('.row.bars[data-t=inversion] .rd')).toHaveText(/Fehlerquote \d+\u00a0% · \d+ von \d+ Sätzen geübt/);
   await page.click('.grp-lead [data-a=term][data-k=schaetzung]');
   await expect(page.locator('.pop')).toContainText('Klar über Schnitt');
   await page.click('.pop [data-a=popclose] >> nth=-1');

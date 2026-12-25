@@ -161,7 +161,7 @@ function fitGreeting(){
 // auch bei „Fortgeschritten“ (heute „Alles“) deutsch; die Grenze lief mitten durch die Aufgabe („Incorrecto“ neben „Meine ist auch richtig“).
 // Je Sprache (seit 24.135.0): settings.nivL[sprache], sonst das gemeinsame settings.niveau (ältere Stände, und solange noch keine
 // Sprache eigens eingestellt ist). Die Namen der Felder stammen aus der Zeit als Niveau. Ohne Angabe die gezeigte Sprache.
-const NIVS = ['grund', 'mittel', 'fort'], TL_NAME = { grund:'Inhalte', mittel:'Mehr', fort:'Alles' };
+const NIVS = ['grund', 'mittel', 'fort'], TL_NAME = { grund:'Wenig', mittel:'Mehr', fort:'Alles' };
 const TL_DESC = { grund:'Sätze und Texte in der Sprache, alles andere auf Deutsch.', mittel:'Sätze, Texte, Serie und Zuruf in der Sprache, die Aufgaben auf Deutsch.', fort:'Auch die Aufgaben in der Sprache, Deutsch auf Tipp.' };
 const tlPref = lang => { const m = DB.settings.nivL, l = lang || S.lang; return (m && NIVS.includes(m[l]) && m[l]) || DB.settings.niveau || 'mittel'; };
 const STREAK_TL = {
@@ -176,7 +176,7 @@ const KICK_TL = {
     'Tipp auf das falsche Wort. Stimmt der Satz, tipp auf „Kein Fehler“.':'Tryck på ordet som är fel. Stämmer meningen: ”Inget fel”.', 'Gefunden. Wie heißt es richtig?':'Hittat! Hur ska det vara?',
     'Finde den Fehler':'Hitta felet', 'Bau den Satz um':'Skriv om meningen', 'Tausch das Nomen aus und pass den Satz an':'Byt ut substantivet och anpassa meningen', 'Welches Wort passt?':'Vilket ord passar?', 'Welche Präposition?':'Vilken preposition?',
     'Welches Possessivpronomen?':'Vilket possessivpronomen?', 'Welche Form nach dem Possessivpronomen?':'Vilken form efter possessivpronomenet?', 'Welche Form nach den/det här?':'Vilken form efter den/det här?',
-    'Setz die passende Verbform ein':'Skriv rätt verbform', 'den, det oder de?':'den, det eller de?', 'en oder ett?':'en eller ett?', 'Ergänze nach dem Zeitstrahl':'Fyll i efter tidslinjen', 'min oder mitt?':'min eller mitt?', 'ingen oder inget?':'ingen eller inget?', 'Vilken fin oder Vilket fint?':'Vilken fin eller Vilket fint?', 'Setz die Mehrzahl ein':'Skriv pluralformen', 'Setz die bestimmte Mehrzahl ein':'Skriv bestämd form plural',
+    'Setz die passende Verbform ein':'Skriv rätt verbform', 'den, det oder de?':'den, det eller de?', 'en oder ett?':'en eller ett?', 'Ergänze nach dem Zeitstrahl':'Fyll i efter tidslinjen', 'min oder mitt?':'min eller mitt?', 'ingen oder inget?':'ingen eller inget?', 'Vilken fin oder Vilket fint?':'Vilken fin eller Vilket fint?', 'Setz den Plural ein':'Skriv pluralformen', 'Setz den bestimmten Plural ein':'Skriv bestämd form plural',
     'Schreib die Uhrzeit in Worten':'Skriv klockslaget med bokstäver', 'Schreib die Uhrzeit als Zahl':'Skriv klockslaget med siffror', 'Hör zu und schreib die Uhrzeit als Zahl':'Lyssna och skriv klockslaget med siffror',
     'Schreib die Zahl in Worten':'Skriv talet med bokstäver', 'Schreib die Zahl in Ziffern':'Skriv talet med siffror', 'Hör zu und schreib die Zahl in Ziffern':'Lyssna och skriv talet med siffror',
     'Schreib das Datum in Worten':'Skriv datumet med bokstäver', 'Schreib das Datum in Ziffern':'Skriv datumet med siffror', 'Hör zu und schreib das Datum in Ziffern':'Lyssna och skriv datumet med siffror', 'Das wievielte Jahrhundert?':'Vilket århundrade?', 'Hör zu: das wievielte Jahrhundert?':'Lyssna: vilket århundrade?', 'Schreib den Preis in Worten':'Skriv priset med bokstäver', 'Schreib den Preis als Zahl':'Skriv priset med siffror', 'Hör zu und schreib den Preis als Zahl':'Lyssna och skriv priset med siffror' },
@@ -202,7 +202,7 @@ function kickTL(lang, de){
 // Schreibaufgabe in der Zielsprache (seit 24.95.0, bei „Fortgeschritten“): gleiche Stelle in WRITE_PROMPTS_TL; Deutsch ist der Schlüssel
 const promptTL = (lang, de) => { const i = WRITE_PROMPTS.indexOf(de); return i < 0 ? '' : (WRITE_PROMPTS_TL[lang] || [])[i] || ''; };
 // Urteil nach dem Prüfen und Treffer in Folge (seit 24.95.0): bei „Fortgeschritten“ in der Zielsprache wie die Anweisung, sodass die
-// Aufgabe bis auf die Erklärung zielsprachig ist. Die Farbe trägt die Bedeutung. „Andere Norm“ bleibt deutsch: eine Erklärung, kein
+// Aufgabe bis auf die Erklärung zielsprachig ist. Die Farbe trägt die Bedeutung. „Richtig in Lateinamerika“ bleibt deutsch: eine Erklärung, kein
 // Urteil. Wer auf die Anweisung tippt, bekommt auch das Urteil deutsch (c.kickDe).
 const VERDICT_TL = {
   sv:{ 'Richtig':'Rätt', 'Fast richtig':'Nästan rätt', 'Falsch':'Fel', 'Lösung':'Lösning', 'Doch gewusst':'Det kunde jag', 'Beim zweiten Hören':'På andra försöket', combo:n => `${n} i rad` },
@@ -217,16 +217,16 @@ const comboText = (n, lang, c) => (tlTask(c, lang) && VERDICT_TL[lang] ? `<span 
 // Was sonst auf dem Aufgabenbildschirm steht (seit 24.123.0): Knöpfe, Leiste oben, Platzhalter, Etiketten der Hinweise, Norm.
 // Schlüssel ist das Deutsche; was fehlt, bleibt deutsch.
 const UI_TL = {
-  sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'So prüfen':'Kontrollera så', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
+  sv:{ 'Pause':'Paus', 'Beenden':'Avsluta', 'Prüfen':'Kontrollera', 'Trotzdem prüfen':'Kontrollera ändå', 'Weiß ich nicht':'Vet inte', 'Weiter':'Fortsätt', 'Kein Fehler':'Inget fel',
     'Doch gewusst':'Det kunde jag', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud', 'Auflösen':'Visa svaret', 'Ganzer Satz':'Hela meningen', 'Du hattest':'Du skrev',
     'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Gleiches Muster':'Samma mönster', 'gleiches Muster':'samma mönster', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
-    'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrant', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
+    'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrann översättning', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
     q:t => `”${t}”`,
     words:(k, n) => `${k} av ${n} ord`, heard:(k, n) => `Du hörde ${k} av ${n} ord`, missing:n => (n === 1 ? 'Ett ord saknas' : `${n} ord saknas`) },
-  es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'So prüfen':'Comprobar así', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
+  es:{ 'Pause':'Pausa', 'Beenden':'Terminar', 'Prüfen':'Comprobar', 'Trotzdem prüfen':'Comprobar igualmente', 'Weiß ich nicht':'No lo sé', 'Weiter':'Continuar', 'Kein Fehler':'No hay error',
     'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido', 'Auflösen':'Ver la solución', 'Ganzer Satz':'Frase entera', 'Du hattest':'Has escrito',
     'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Gleiches Muster':'El mismo patrón', 'gleiches Muster':'el mismo patrón', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
@@ -245,14 +245,14 @@ const uiText = (de, lang, c) => (tlTask(c, lang) && UI_TL[lang] && typeof UI_TL[
 const ui = (de, lang, c) => { const t = uiText(de, lang, c); return t === de ? esc(de) : `<span lang="${lang}">${esc(t)}</span>`; };
 // Zwei Wahlmöglichkeiten („ser oder estar“): spanisch „u“ vor o- und ho- (siete u ocho)
 const uiOr = (a, b, lang, c) => { const o = uiText('oder', lang, c); return `${a} ${o === 'o' && /^h?o/i.test(b) ? 'u' : o} ${b}`; };
-// Anführung in der Sprache des umgebenden Satzes
-const uiQ = (t, lang, c) => (tlTask(c, lang) && UI_TL[lang] ? UI_TL[lang].q(t) : `„${t}“`);
+// Zielsprachiges Wort im Hinweis: in Anführungszeichen der Sprache, wenn der Satz darum zielsprachig ist, sonst in ihrer eigenen Schrift
+const uiW = (t, lang, c) => (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${esc(UI_TL[lang].q(t))}</span>` : `<span class="tlw" lang="${lang}">${esc(t)}</span>`);
 // Kopf des Rundenendes: Titel und Ergebnis (bei „Fortgeschritten“ in der Zielsprache; der Zuruf ist es ab „Mittel“)
 const DONE_TL = {
   sv:{ daily:'Dagsverket klart', round:'Omgången klar', none:'Ingen uppgift besvarad.', one:'Rätt på första försöket.', all:n => `Alla ${n} rätt på första försöket.`,
     some:(k, n) => `${k} av ${n} rätt på första försöket.` },
   es:{ daily:'Jornada cumplida', round:'Ronda terminada', none:'Ninguna tarea respondida.', one:'Bien a la primera.', all:n => `${n} de ${n} bien a la primera.`,
-    some:(k, n, m) => `${k} de ${n} bien a la primera${m ? `, ${m} en la otra norma` : ''}.` }
+    some:(k, n, m) => `${k} de ${n} bien a la primera${m ? `, ${m} con la forma de la otra región` : ''}.` }
 };
 function kick(de, lang, c){
   const tl = tlTask(c, lang) ? kickTL(lang, de) : '';

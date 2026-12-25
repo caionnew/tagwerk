@@ -45,7 +45,7 @@ test('Themenblatt „Deine Zahlen“: Stand nennt Sätze, geübt und gefestigt (
   assert.ok(n > 3);
   // Seit 24.140.0 als Balken mit Legende: gefestigt, im Aufbau, noch nicht geübt (zusammen alle Sätze des Themas)
   const st = run(`topicNumbersHtml('sv', 'inversion')`);
-  assert.match(text(st), new RegExp(`Stand, ${n} Sätze 1 gefestigt 2 im Aufbau ${n - 3} noch nicht geübt`));
+  assert.match(text(st), new RegExp(`${n} Sätze 1 gefestigt 2 im Aufbau ${n - 3} noch nicht geübt`));
   assert.match(st, new RegExp(`<div class="sbar" role="img" aria-label="1 gefestigt, 2 im Aufbau, ${n - 3} noch nicht geübt von ${n} Sätzen"><span class="sfill"><i class="s-m" style="width:${(100 / n).toFixed(1)}%"></i><i class="s-y" style="width:${(200 / n).toFixed(1)}%"></i></span></div>`));
   // Ohne Schätzungen führt die Themenliste zu Regel und Beispielen aller Themen; kein Raster mehr
   const list = run(`topicListHtml('sv')`);
@@ -112,7 +112,7 @@ test('Themenliste: Schätzung aus dem Fehlermodell, Streifen mit Bereich, Achse,
   assert.match(html, /<div class="maxis" aria-hidden="true"><span style="left:0\.0%">0\u00a0%<\/span>/);
   assert.equal((html.match(/class="mrow mlast"/g) || []).length, 1);
   // Vorlesen: was die Grafik zeigt, als Satz
-  assert.match(html, /aria-label="Adjektivendungen &amp; bestimmte Form: geschätzt \d+\u00a0% falsch, wahrscheinlich \d+\u00a0% bis \d+\u00a0%/);
+  assert.match(html, /aria-label="Adjektivendungen &amp; bestimmte Form: geschätzte Fehlerquote \d+\u00a0%, wahrscheinlich \d+\u00a0% bis \d+\u00a0%/);
   // Ohne acht Wochen Protokoll noch keine Pfeile und kein Hinweis, ab wann
   assert.doesNotMatch(html, /class="aslot"|class="arw/);
   assert.doesNotMatch(text(html), /zeigen Pfeile/);
@@ -135,7 +135,7 @@ test('Thema üben: Schätzung je Thema; oben dieselben drei höchsten Fehlerquot
     BANK.es.filter(i => i.trap === 'condicional').slice(0, 2).forEach(i => { DB.st[i.id] = { ok: 2, bad: 0, alts: [], s: 30, d: 5, ivl: 6, last: t, due: addDays(t, 6), reps: 2 }; });
     S.lang = 'es'; })()`);
   let html = run('viewPickTopic()');
-  let [sents, gens] = html.split('Immer neu erzeugt');
+  let [sents, gens] = html.split('Immer neue Aufgaben');
   assert.ok(gens, 'zweite Gruppe fehlt');
   const sentRows = run(`topicRows('es').filter(r => !r.gen).length`), genRows = run(`topicRows('es').filter(r => r.gen).length`);
   assert.equal((sents.match(/class="bar"/g) || []).length, sentRows);
@@ -153,22 +153,22 @@ test('Thema üben: Schätzung je Thema; oben dieselben drei höchsten Fehlerquot
   run(`DB.tlog = { [today()]: { es: { 'p:condicional':[40, 16], 'p:prep':[24, 10], 'p:porpara':[30, 1], 'p:serestar':[30, 1], 'p:pasado':[30, 2] } } };`);
   html = run('viewPickTopic()');
   const est = id => run(`pct(topicModel('es').topics.find(x => x.id === '${id}').mean)`), mu = run(`pct(topicModel('es').mu)`), top3 = run(`weakTopics('es').map(x => x.id)`), clear = run(`[...clearSet('es')]`);
-  const [, topPart] = html.split('<h2 class="grp">Höchste Fehlerquoten</h2>'), top = topPart.split('<h2 class="grp">Sätze</h2>')[0];
+  const [, topPart] = html.split('<h2 class="grp">Höchste Fehlerquoten</h2>'), top = topPart.split('<h2 class="grp">Weitere Themen</h2>')[0];
   assert.match(text(top), new RegExp(`^Geschätzt ?, dein Schnitt ${mu}\\.`));
   assert.deepEqual((top.match(/data-t="[^"]+"/g) || []).map(x => x.slice(8, -1)), top3);
   assert.deepEqual(top3.slice(0, 2).sort(), ['condicional', 'prep']);
   assert.ok(clear.includes('condicional'), JSON.stringify(run(`topicModel('es').topics.map(x => [x.id, x.pAbove])`)));
   // „Klar über Schnitt“ als rot hinterlegte Quote, erklärt in der Zeile darüber
-  assert.match(row(top, 'condicional'), new RegExp(`^Konditional &amp; si.Sätze geschätzt ${est('condicional')} falsch · 2 von \\d+ Sätzen geübt$`));
-  assert.match(top.split('data-t="condicional"')[1], new RegExp(`^[^>]*>.*?geschätzt <span class="mpct cl">${est('condicional')}</span> falsch`));
+  assert.match(row(top, 'condicional'), new RegExp(`^Konditional &amp; si.Sätze Fehlerquote ${est('condicional')} · 2 von \\d+ Sätzen geübt$`));
+  assert.match(top.split('data-t="condicional"')[1], new RegExp(`^[^>]*>.*?Fehlerquote <span class="mpct cl">${est('condicional')}</span>`));
   assert.match(text(top), /klar über Schnitt\./);
   // Seit 26.12.17 hat das Thema Sätze
-  assert.match(row(top, 'prep'), new RegExp(`^Verben mit Präposition geschätzt ${est('prep')} falsch · \\d+ Sätze, noch nicht begonnen$`));
+  assert.match(row(top, 'prep'), new RegExp(`^Verben mit Präposition Fehlerquote ${est('prep')} · \\d+ Sätze$`));
   assert.equal(/<span class="mpct cl">/.test(top.split('data-t="prep"')[1].split('</button>')[0]), clear.includes('prep'));
   for (const id of top3) assert.equal((html.match(new RegExp(`data-t="${id}"`, 'g')) || []).length, 1, 'nicht doppelt: ' + id);
-  [sents, gens] = html.split('<h2 class="grp">Sätze</h2>')[1].split('Immer neu erzeugt');
+  [sents, gens] = html.split('<h2 class="grp">Weitere Themen</h2>')[1].split('Immer neue Aufgaben');
   const low = ['porpara', 'serestar', 'pasado'].find(id => !top3.includes(id));
-  assert.match(row(sents, low), new RegExp(`geschätzt ${est(low)} falsch · \\d+ Sätze, noch nicht begonnen$`));
+  assert.match(row(sents, low), new RegExp(`Fehlerquote ${est(low)} · \\d+ Sätze$`));
 });
 
 test('Grammatik-Training zählt nur den Generator (ab 10 Aufgaben als Anteil), „Thema üben“ das ganze Thema', () => {
@@ -207,7 +207,7 @@ test('Heute, „Höchste Fehlerquoten“: bis zu drei Themen über dem Schnitt u
   // Die übrigen Themen mit Schätzung: eine Zeile mit Anzahl, Spanne und je Thema einem Punkt, zur Themenliste im Sprach-Tab
   const rest = est.filter(x => !ids.includes(x.id)), pc = v => run(`pct(${v})`);
   const restRow = html.split('class="row mrest"')[1].split('</button>')[0];
-  assert.match(html, /<button type="button" class="row mrest" data-a="toerr" aria-label="3 weitere Themen: geschätzt 5\u00a0% bis 8\u00a0% falsch\. Alle Themen im Fortschritt">/);
+  assert.match(html, /<button type="button" class="row mrest" data-a="toerr" aria-label="3 weitere Themen: geschätzte Fehlerquote 5\u00a0% bis 8\u00a0%\. Alle Themen im Fortschritt">/);
   assert.equal(text('<x' + restRow), `3 weitere Themen ${Math.round(Math.min(...rest.map(x => x.mean)) * 100)}–${pc(Math.max(...rest.map(x => x.mean)))}`);
   assert.equal((restRow.match(/class="mpt"/g) || []).length, 3);
   assert.equal((restRow.match(/class="mmu"/g) || []).length, 1, 'mit dem Schnitt');
@@ -227,7 +227,7 @@ test('Heute, „Höchste Fehlerquoten“: bis zu drei Themen über dem Schnitt u
   assert.deepEqual(run(`weakTopics('es')`), []);
   const eq = run(`weakHtml('es')`);
   assert.match(eq, /^<h2 class="grp">Fehlerquoten<\/h2>/);
-  assert.match(eq, /<button type="button" class="row mrest" data-a="toerr" aria-label="4 Themen: geschätzt \d+\u00a0% falsch\. Alle Themen im Fortschritt">/, 'eine Zahl statt Spanne, alle gleich');
+  assert.match(eq, /<button type="button" class="row mrest" data-a="toerr" aria-label="4 Themen: geschätzte Fehlerquote \d+\u00a0%\. Alle Themen im Fortschritt">/, 'eine Zahl statt Spanne, alle gleich');
   assert.equal((eq.match(/class="mpt"/g) || []).length, 4);
   assert.doesNotMatch(eq, /mpct cl|klar über|class="row mrowh"/);
   // Eins darüber, zwei darunter: eine Zeile, die beiden anderen als Punkte (bis 24.139 standen alle drei als „höchste“ da)
@@ -266,7 +266,7 @@ test('Erzeugte Themen: keine zweite Quote „zuletzt richtig“ in der Themenlis
   run(`openTopic('es', 'prep', 'num')`);
   const sheet = text(run('topicSheetHtml(S.pop)'));
   assert.doesNotMatch(sheet, /richtig\./);
-  assert.match(sheet, /\d+\s% geschätzt falsch/);
+  assert.match(sheet, /\d+\s% geschätzte Fehlerquote/);
 });
 
 test('Kurznamen der Generatoren auf Deutsch, in beiden Sprachen gleich', () => {
@@ -352,7 +352,7 @@ test('Pfeile: die vier Wochen bis Sonntag gegen die vier davor, Stufen nach Sich
   // „Deine Zahlen“ nennt dieselben Zahlen, seit 24.140.0 als zwei Zeilen (erst die vier Wochen davor, dann die letzten vier) und das Urteil
   const z = text(run(`topicNumbersHtml('sv', 'species')`)), dm = d => run(`fmtDM('${d}')`);
   assert.match(z, new RegExp(`Veränderung ${dm(C.bFrom)} bis ${dm(run(`addDays('${C.aFrom}', -1)`))} ${sp.B.k} von 84 falsch · \\d+\u00a0% ${dm(C.aFrom)} bis ${dm(run(`addDays('${C.mon}', -1)`))} ${sp.A.k} von 84 falsch · \\d+\u00a0% besser mit ${run(`probPct(${sp.p})`)} Wahrscheinlichkeit ?\\.`));
-  assert.match(text(run(`topicNumbersHtml('sv', 'tempus')`)), /0 von 28 falsch · 0\u00a0% Besser und schlechter gleich wahrscheinlich, kein Pfeil\./);
+  assert.match(text(run(`topicNumbersHtml('sv', 'tempus')`)), /0 von 28 falsch · 0\u00a0% Keine Veränderung zu erkennen\./);
   // Unter acht Wochen: kein Pfeil, kein Abschnitt „Veränderung“, keine Ankündigung
   run(`Object.keys(DB.tlog).filter(d => d < addDays(today(), -40)).forEach(d => delete DB.tlog[d])`);
   const C2 = run(`topicChange('sv')`);
@@ -377,7 +377,7 @@ test('Themenblatt: zwei Reiter, aus Fortschritt auf „Deine Zahlen“; Zahlen a
   assert.doesNotMatch(h, /Typischer Fehler/);
   // Zahlen zur Schätzung als Tabelle; „seit“ nur, weil es mehr ist als die letzten 30 Tage (31 Tage Protokoll)
   const M = run(`topicModel('sv')`), x = M.topics.find(y => y.id === 'inversion'), pc = v => run(`pct(${v})`), first = run(`addDays(today(), -30)`);
-  assert.match(text(h), new RegExp(`\\d+\u00a0% geschätzt falsch .*95-%-Bereich ${Math.round(x.lo * 100)}–${pc(x.hi)} Dein Schnitt ${pc(M.mu)} Wahrscheinlichkeit darüber ${run(`probPct(${x.pAbove})`)} Letzte 30 Tage 10 von 120 falsch Seit ${run(`fmtDM('${first}')`)} 11 von 124 falsch`));
+  assert.match(text(h), new RegExp(`\\d+\u00a0% geschätzte Fehlerquote .*95-%-Bereich ${Math.round(x.lo * 100)}–${pc(x.hi)} Dein Schnitt ${pc(M.mu)} Wahrscheinlichkeit, darüber zu liegen ${run(`probPct(${x.pAbove})`)} Letzte 30 Tage 10 von 120 falsch Seit ${run(`fmtDM('${first}')`)} 11 von 124 falsch`));
   // Verlauf seit dem ersten Tag des Themas (bis 24.139: zwölf Wochen fest, auch wenn das Thema erst vier alt war); beim Öffnen einmal eingeblendet
   assert.match(text(h), new RegExp(`Verlauf seit ${run(`fmtDM('${first}')`)}`));
   assert.match(h, /<svg viewBox="0 0 340 176" class="pcsvg enter" id="tpsvg" tabindex="0" role="img"/);
@@ -446,7 +446,7 @@ test('Erklärung „Schätzung“: klar über Schnitt (90/60), Pfeile, Unterschi
   assert.doesNotMatch(all, /Fehlerquelle/);
   run(`DB = freshDB(); DB.settings.niveau = 'fort'; S.view = 'settings'`);
   const st = text(run('viewSettings()'));
-  assert.match(st, /Auch die Aufgaben in der Sprache, Deutsch auf Tipp\. Wie schwer neue Sätze sind, passt die App je Thema selbst an\./);
+  assert.match(st, /Auch die Aufgaben in der Sprache, Deutsch auf Tipp\. Nach dem Prüfen Lösung vorlesen .*Neue Sätze Automatisch von Tatoeba holen Wie schwer neue Sätze sind, passt die App je Thema an\./);
   assert.doesNotMatch(st, /Einfache nur in Themen|FSRS|Gilt ab dem nächsten Tagwerk/);
 });
 

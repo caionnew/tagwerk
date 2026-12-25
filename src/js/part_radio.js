@@ -81,7 +81,7 @@ function viewRadio(){
       <div class="rsteps">${steps}</div>
       ${R.show ? `<p class="radio-t" lang="${lang}">${hangLead(esc(item.target))}</p><p class="radio-de">${esc(item.de || '')}</p>` : '<p class="radio-t radio-hidden">Nur hören</p>'}
     </section>
-    <div class="rows mt-16">${sw('rde', R.de, 'Deutsch dazwischen', 'Erst der Satz, dann die Bedeutung')}${sw('rshow', R.show, 'Text zeigen', 'Aus: reines Hörverstehen')}${sw('rslow', R.slow, 'Erstes Mal langsamer')}</div>
+    <div class="rows mt-16">${sw('rde', R.de, 'Deutsch dazwischen', 'Erst der Satz, dann die Bedeutung')}${sw('rshow', R.show, 'Text zeigen')}${sw('rslow', R.slow, 'Beim ersten Mal langsam')}</div>
     <div class="actionbar reader-bar"><div class="in">
       <button type="button" class="pbtn" data-a="rprev" aria-label="Vorheriger Satz">${PICO.prev}</button>
       <button type="button" class="pbtn play${R.playing ? ' on' : ''}" data-a="rplay" aria-label="${R.playing ? 'Pause' : 'Weiter'}">${R.playing ? PICO.pause : PICO.play}</button>

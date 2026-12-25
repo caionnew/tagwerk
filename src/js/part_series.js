@@ -75,7 +75,7 @@ function seriesBar(s, st){
 /* Übersicht einer Reihe */
 function viewSeries(){
   const P = S.series, lang = P && P.lang, s = P && seriesById(lang, P.id);
-  if (!s) return backBar('Lesen und Hören', 'texts') + '<p class="lead">Keine Reihe geöffnet.</p>';
+  if (!s) return backBar('Lesetexte', 'texts') + '<p class="lead">Keine Reihe geöffnet.</p>';
   const st = seriesState(lang, s), N = s.parts.length, reach = seriesReach(st);
   const rows = s.parts.map((p, i) => {
     const open = partOpen(st, i), cls = st.read[i] ? 'done' : i === st.next ? 'now' : 'next';
@@ -103,7 +103,7 @@ function viewSeries(){
     : s.books.map((_, b) => { const c = cast.filter(x => (bookOf(s, (x[2] || 1) - 1) || {}).b === b); return c.length ? `<p class="sbook" lang="${lang}">${esc(bookName(lang, b))}</p><div class="rows">${c.map(castRow).join('')}</div>` : ''; }).join('');
   const words = (s.words || []).filter(w => (w[1] || 1) <= reach);
   const go = st.all ? [0, 'Von vorn lesen'] : [st.next, st.n ? `Weiter mit Teil ${st.next + 1}` : 'Beginnen'];
-  return backBar('Lesen und Hören', 'texts') + `<header class="rhero">
+  return backBar('Lesetexte', 'texts') + `<header class="rhero">
       <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span><span class="tag">${seriesPlan(s) > N ? `${N} von ${seriesPlan(s)} Teilen` : `${N} Teile`}</span></div>
       <h1 class="rtitle" lang="${lang}">${hangLead(esc(s.title))}</h1>
       ${tlOrDe(s.intro, lang, 'shook', P.de)}${tlPref(lang) !== 'grund' && !P.de ? '<p class="vocab"><button type="button" class="link dim" data-a="sde">Auf Deutsch</button></p>' : ''}

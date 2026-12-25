@@ -249,7 +249,7 @@ test('Bonus „Eigener Satz“: aufklappen, Kopie und fehlender Ausdruck werden 
   await box.fill(`Igår sa min granne något om ${expr} på bussen.`);
   await page.click('[data-a=bonuscheck]');
   // Ein Antippen: Ausdruck geprüft und gleich LanguageTool gefragt
-  await expect(page.locator('.bres.is-ok')).toContainText(`„${expr}“ steckt drin.`);
+  await expect(page.locator('.bres.is-ok')).toContainText(`${expr} steckt drin.`);
   await expect(box).toHaveValue(`Igår sa min granne något om ${expr} på bussen.`);
   await expect(page.locator('.bonus .lt-ok')).toHaveText('Keine Fehler gefunden.');
   await expect(page.locator('.bonus .dots')).toHaveCount(0);

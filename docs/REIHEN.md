@@ -5,10 +5,10 @@ Stand: 13. Dezember 2026 (Rahmen seit 24.97.0, Inhalte folgen in Paketen; Fragen
 ## Was eine Reihe ist
 
 Mehrere Lesetexte, die aufeinander aufbauen und nur in fester Reihenfolge gelesen werden: eine Geschichte in Teilen, kein Stapel
-„Thema 1, Teil 1“. Sie leben in „Lesen und Hören“ über den Einzeltexten und nutzen denselben Leser (Vorlesen, „Nur hören“, Antippen,
+„Thema 1, Teil 1“. Sie leben in „Lesetexte“ über den Einzeltexten und nutzen denselben Leser (Vorlesen, „Nur hören“, Antippen,
 Fragen mit Textstelle, „Ins Tagwerk“, Lückentext). Neu ist die Ebene darüber:
 
-- **Karte** in „Lesen und Hören“: Thema, Niveau, Fortschritt als Striche; die Erzählform zeigt die App nicht (man soll unvoreingenommen
+- **Karte** in „Lesetexte“: Thema, Niveau, Fortschritt als Striche; die Erzählform zeigt die App nicht (man soll unvoreingenommen
   hineinlesen), sie steht nur in den Daten und unten unter „Konzept, Formen und Themen“. Tipp auf eine begonnene Reihe öffnet gleich
   den nächsten Teil, sonst die Übersicht.
 - **Übersicht:** Einleitung, „Was ist echt?“, die Teile als Schiene (wie „Dein Weg“), Personen und Wörter der Reihe. Titel und Zeitangaben

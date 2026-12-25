@@ -143,7 +143,7 @@ test('Themen: Halbierung kurz- und langfristig, wiederholt; die nächste braucht
   const last = J("wayEvents().done.filter(e => e.trap === 'bisats').pop()");
   const lh = app.run(`mileHtml({ lang:'sv', miles:[${JSON.stringify(last)}], crossed:{} })`);
   assert.match(lh, /class="mr done"><i><\/i><span class="mr-t">Fehler halbiert<span class="mr-s">17\u00a0% → 5\u00a0%<\/span>/);
-  assert.match(text(lh), /^Etappe Wortstellung im Nebensatz Schwedisch Fehler halbiert 17 % → 5 % \d+\. \S+ Fehler wieder halbiert 5 % → 0,8 % heute Je 480 Aufgaben: vorher 24 falsch, zuletzt 4\. Themenblatt Dein Weg$/);
+  assert.match(text(lh), /^Etappe Wortstellung im Nebensatz Schwedisch Fehler halbiert 17 % → 5 % \d+\. \S+ Fehler wieder halbiert 5 % → 0,8 % heute Je 480 Aufgaben: vorher 24 falsch, zuletzt 4\. Regel und Beispiele Dein Weg$/);
   // Als Nächstes: wieder halbiert, mit dem Ziel; unter 2 % Fehler keine nächste Halbierung mehr (bräuchte Tausende Aufgaben)
   const nx = J(`wayNext(wayEvents().done.filter(e => e.trap === 'bisats')[0])`);
   assert.match(nx.t, /wieder halbiert$/); assert.equal(nx.rest, 'auf unter 2,5\u00a0%');

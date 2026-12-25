@@ -29,7 +29,7 @@ test('Lernzeit je Monat: Protokoll und Monatssummen zusammen, lückenlos vom ers
 test('Lernzeit je Monat: Umschalter nach acht Wochen, Säulen in Stunden, Schnitt über volle Monate, Monat antippen', () => {
   setup(50);
   assert.doesNotMatch(run('minutesHtml()'), /data-a="minmode"/, 'unter acht Wochen nur die 14 Tage');
-  assert.match(text(run('minutesHtml()')), /^Lernminuten, letzte 14 Tage/);
+  assert.match(text(run('minutesHtml()')), /^Lernzeit, letzte 14 Tage/);
   setup(500);
   let h = run('minutesHtml()');
   assert.match(h, /<h2 class="grp">Lernzeit<\/h2><div class="seg2 pcr" role="radiogroup" aria-label="Zeitraum"><button type="button" role="radio" aria-checked="true" data-a="minmode" data-v="d">Letzte 14 Tage<\/button><button type="button" role="radio" aria-checked="false" data-a="minmode" data-v="m">Je Monat<\/button><\/div>/);

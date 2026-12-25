@@ -17,10 +17,10 @@ function kicker(id, { niveau = 'fort', seen = false, requeue = false, tip = fals
 }
 
 // Seit 24.123.0 stehen Knopf und Etikett bei „Fortgeschritten“ in der Zielsprache, das Bild selbst bleibt deutsch
-test('Wendung beim ersten Kontakt: bei „Fortgeschritten“ „Visa ordagrant“, auf Tipp das Bild', () => {
+test('Wendung beim ersten Kontakt: bei „Fortgeschritten“ „Visa ordagrann översättning“, auf Tipp das Bild', () => {
   assert.equal(world.note.includes('(wörtlich: nicht die ganze Welt)'), true);
   const k = kicker(world.id);
-  assert.ok(k.includes('data-a="showtip"><span lang="sv">Visa ordagrant</span></button>'), k);
+  assert.ok(k.includes('data-a="showtip"><span lang="sv">Visa ordagrann översättning</span></button>'), k);
   assert.ok(!k.includes('nicht die ganze Welt'), 'Bild erst auf Tipp');
   const shown = kicker(world.id, { tip:true });
   assert.ok(shown.includes('<span class="hintw" lang="de">ordagrant: nicht die ganze Welt</span>'), shown);

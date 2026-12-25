@@ -178,15 +178,15 @@ const isInf = t => { const x = String(t).replace(/\s*\([^()]*\)/g, '').split(','
 const infMean = (lang, l) => { const t = glossMean(lang, l); return isInf(t) ? t : ''; };
 // Paare, bei denen das Wörterbuch den Unterschied nicht sagt: Zeitangaben (i två veckor, om två veckor), hasta und para, die Verben für
 // „werden“. Nur, was unabhängig vom Satz stimmt.
-const SV_TPREP = { i:'Dauer', om:'von jetzt an', på:'nach inte oder första gången', efter:'nach', under:'während', sedan:'seit' };
+const SV_TPREP = { i:'Dauer', om:'von jetzt an', på:'nach ‹inte› oder ‹första gången›', efter:'nach', under:'während', sedan:'seit' };
 const SV_SPAN = /^(år|månad(er)?|veck(a|or)|dag(ar)?|timm(e|ar)|minut(er)?|sekund(er)?)$/, SV_JAHRZEIT = '(vinter|vintern|sommar|sommaren|höst|hösten|vår|våren)';
 const SV_DETS = ['en ett', 'min mitt mina', 'din ditt dina', 'vår vårt våra', 'er ert era', 'denna detta dessa', 'ingen inget inga', 'vilken vilket vilka', 'annan annat andra', 'sådan sådant sådana', 'egen eget egna'].map(x => x.split(' '));
-const ES_BECOME = { ponerse:'kurz: Gefühl, Aussehen', volverse:'bleibend: Charakter', hacerse:'allmählich: Beruf, Zeit', quedarse:'als Folge, oft ein Verlust', convertirse:'mit en vor einem Nomen' };
+const ES_BECOME = { ponerse:'kurz: Gefühl, Aussehen', volverse:'bleibend: Charakter', hacerse:'allmählich: Beruf, Zeit', quedarse:'als Folge, oft ein Verlust', convertirse:'mit ‹en› vor einem Nomen' };
 function knownPair(lang, s){
   const m = String(s.m).toLowerCase(), w = String(s.w).toLowerCase();
   if (lang === 'sv') {
     const det = SV_DETS.find(g => g.includes(m) && g.includes(w));
-    if (det && m !== w) return [m, w].map(x => ['en-Wort', 'ett-Wort', 'Mehrzahl'][det.indexOf(x)]);
+    if (det && m !== w) return [m, w].map(x => ['en-Wort', 'ett-Wort', 'Plural'][det.indexOf(x)]);
     const season = t => { const x = t.match(new RegExp(`^(i|på) ${SV_JAHRZEIT}$`)); return x && (x[1] === 'i' ? 'dieses Jahr' : 'jedes Jahr'); };
     if (season(m) && season(w)) return [season(m), season(w)];
     if (!s.B || s.at == null) return null;
@@ -220,9 +220,9 @@ function svAdjPair(s){
   const base = [m, w, m.slice(0, -1), w.slice(0, -1)].find(b => b.length > 1 && form(b, m) >= 0 && form(b, w) >= 0);
   if (!base || form(base, m) === form(base, w)) return null;
   const adv = ![s.B && s.B[s.at - 1], s.I && s.I[s.in - 1]].some(x => x && SV_COPULA.test(wordCore(x).toLowerCase())) && !/[dn]$/.test(base) && !isNoun((lookupWord('sv', s.B ? wordCore(s.B[s.at + 1] || '') : '') || {}).de || '');
-  return [m, w].map(x => [svTForm(base) === base ? 'Einzahl' : 'en-Wort', adv ? 'ett-Wort oder Adverb' : 'ett-Wort', 'Mehrzahl, bestimmte Form'][form(base, x)]);
+  return [m, w].map(x => [svTForm(base) === base ? 'Singular' : 'en-Wort', adv ? 'ett-Wort oder Adverb' : 'ett-Wort', 'Plural, bestimmte Form'][form(base, x)]);
 }
-const ES_GN_SHORT = { 'männliche Form':'männlich', 'weibliche Form':'weiblich', 'männliche Mehrzahl':'männlich, Mehrzahl', 'weibliche Mehrzahl':'weiblich, Mehrzahl' };
+const ES_GN_SHORT = { 'männliche Form':'männlich', 'weibliche Form':'weiblich', 'männlicher Plural':'männlich, Plural', 'weiblicher Plural':'weiblich, Plural' };
 const PREPS = { sv:new Set('i på om till med av för från ur ut in hos vid efter före under över mellan utan mot emot inför åt'.split(' ')), es:new Set('a de del al con por para sin sobre entre desde hasta hacia en'.split(' ')) };
 // Beschriftung eines Paars: [deins, richtig]. Dasselbe Verb: die Formen; dasselbe Adjektiv: Geschlecht und Zahl; sonst die
 // Bedeutungen. null, wenn sich nichts Unterscheidendes sagen lässt (dann reicht, was gestrichen und grün ist).
@@ -246,7 +246,7 @@ function pairLabels(lang, s){
   const gn = lang === 'es' && esGenderNum(s.m, s.w);
   if (gn && ((a.lemma && a.lemma === b.lemma) || (thin(lang, s.m) && thin(lang, s.w)))) {
     const l = gn.map(x => ES_GN_SHORT[x]), sex = l.map(x => x.split(',')[0]);
-    return sex[0] === sex[1] ? l.map(x => (x.includes('Mehrzahl') ? 'Mehrzahl' : 'Einzahl')) : l;
+    return sex[0] === sex[1] ? l.map(x => (x.includes('Plural') ? 'Plural' : 'Singular')) : l;
   }
   // Präpositionen haben je nach Verb eine andere Bedeutung, Relativ- und Objektpronomen je nach Satz: „in“ gegen „auf“ oder „was“ gegen
   // „welches“ erklärte nichts, die Regel schon. ser und estar heißen beide „sein“: der Unterschied dazu
@@ -276,7 +276,7 @@ function pairLabels(lang, s){
   // Schwedisches Nomen mit und ohne Endung (hotell, hotellet), im Wörterbuch gleich übersetzt: Hotel und das Hotel
   if (lang === 'sv' && form && da === db && isNoun(da)) { const bare = da.replace(/(^|, )(der|die|das) /g, '$1'); return s.m.length < s.w.length ? [bare, db] : [da, bare]; }
   const rest = t => (t.match(/^(.*?) \((.*)\)$/) || [t, t, '']), [, ma, ra] = rest(da), [, mb, rb] = rest(db);
-  if (ma === mb && !pa && !pb) { if (!ra || !rb) return !ra && !rb ? ['', `heißt beides „${ma}“`] : [da, db]; return [ra, rb].map(t => t.replace('Plural', 'Mehrzahl')); }
+  if (ma === mb && !pa && !pb) { if (!ra || !rb) return !ra && !rb ? ['', `heißt beides „${ma}“`] : [da, db]; return [ra, rb]; }
   // Zwei Verben, dazu in verschiedener Form (samla, plockar): die Form dahinter, sonst liest man den Unterschied nur am Deutschen ab
   const fa = a.forms.map(x => x.t), fb = b.forms.map(x => x.t);
   // Beide im Infinitiv, wenn eins so dasteht oder die Form dahinter kommt (är, har … gått: sein, Präsens und gehen, Perfekt)
@@ -306,7 +306,7 @@ function diffRows(lang, spots, bare){
 const cmpLong = t => t.length > 22 || t.split(' ').some(w => w.length > 13);
 function diffRowsHtml(groups, lang){
   if (!groups.length) return '';
-  const dt = (k, t) => (t ? `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt>` : '<dt class="slot"></dt>'), dd = t => (t ? `<dd>${esc(t)}</dd>` : '');
+  const dt = (k, t) => (t ? `<dt class="${k === 'm' ? 'w-extra' : 'w-fix'}" lang="${lang}">${k === 'm' ? esc(t) : linkWords(t, lang)}</dt>` : '<dt class="slot"></dt>'), dd = t => (t ? `<dd>${esc(t).replace(TL_MARK, (_, x) => `<span class="tlw" lang="${lang}">${x}</span>`)}</dd>` : '');
   return `<dl class="cmp">${groups.map(g => {
     const [k, t, d] = g[0], one = g.length === 1 && String(d).match(/^(fehlt|zu viel)(?: \((.*)\))?$/), more = one ? one[2] || '' : d;
     const [m, w] = g.length > 1 ? [g[0].slice(1), g[1].slice(1)] : k === 'm' ? [[t, more], ['', one ? one[1] : '']] : [['', one ? one[1] : ''], [t, more]];
@@ -351,7 +351,7 @@ function spotTopic(lang, s, best){
   if (!Array.isArray(l)) return '';
   const t = TENSE_TOPIC[lang].find(([, x, y]) => (l[0] === x && l[1] === y) || (l[0] === y && l[1] === x));
   if (t) return t[0];
-  if (lang === 'es') return Object.values(ES_GN_SHORT).concat('Einzahl', 'Mehrzahl').includes(l[0]) ? 'concord' : ES_PERS6.includes(l[0]) ? 'konjugation' : '';
+  if (lang === 'es') return Object.values(ES_GN_SHORT).concat('Singular', 'Plural').includes(l[0]) ? 'concord' : ES_PERS6.includes(l[0]) ? 'konjugation' : '';
   // Dasselbe Adjektiv in anderer Endung (stor, stort, stora): im Wörterbuch deutsch klein geschrieben, kein Verb
   const base = lookupWord('sv', lemmaOf('sv', s.w) || s.w);
   return sameWord('sv', s.m, s.w) && base && /^[a-zäöü]/.test(base.de) && !verbReadings('sv', s.w).length ? 'species' : '';

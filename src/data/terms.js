@@ -19,8 +19,8 @@ const TERMS = [
     sv:['Die Grundform eines Verbs, so wie sie im Wörterbuch steht. Im Schwedischen endet sie meist auf -a, oft mit att davor wie „zu“. Nach Modalverben wie kan oder vill steht sie ohne att.', 'Det är svårt att sova. = Es ist schwer zu schlafen. · Jag kan komma. = Ich kann kommen.', 'framtid'],
     es:['Die Grundform eines Verbs, so wie sie im Wörterbuch steht. Im Spanischen endet sie auf -ar, -er oder -ir.', 'hablar (sprechen) · comer (essen) · vivir (leben, wohnen)', 'konjugation'] },
   { k:'grundform', t:'Grundform', re:'Grundform',
-    sv:['Die Form, unter der ein Wort im Wörterbuch steht: beim Verb der Infinitiv, beim Substantiv die unbestimmte Einzahl, beim Adjektiv die Form ohne Endung.', 'såg → se · huset → hus · stort → stor', ''],
-    es:['Die Form, unter der ein Wort im Wörterbuch steht: beim Verb der Infinitiv, beim Substantiv die Einzahl, beim Adjektiv die männliche Einzahl.', 'comí → comer · casas → casa · buena → bueno', ''] },
+    sv:['Die Form, unter der ein Wort im Wörterbuch steht: beim Verb der Infinitiv, beim Nomen der unbestimmte Singular, beim Adjektiv die Form ohne Endung.', 'såg → se · huset → hus · stort → stor', ''],
+    es:['Die Form, unter der ein Wort im Wörterbuch steht: beim Verb der Infinitiv, beim Nomen der Singular, beim Adjektiv der männliche Singular.', 'comí → comer · casas → casa · buena → bueno', ''] },
   { k:'partizip', t:'Partizip', re:'Partizips?|Partizipien',
     es:['Die Verbform nach „haber“, wie „gegessen“ im Deutschen. Sie endet meist auf -ado oder -ido.', 'he comido = ich habe gegessen · has hablado = du hast gesprochen', 'perfecto'],
     sv:['Die Verbform, die wie ein Adjektiv gebraucht wird und sich nach dem Nomen richtet. Nach „har“ steht nicht sie, sondern das Supinum.', 'ett skrivet brev = ein geschriebener Brief · Hon har skrivit brevet. = Sie hat den Brief geschrieben.', 'verbform'] },
@@ -55,8 +55,8 @@ const TERMS = [
   { k:'partikel', t:'Partikel', re:'Partikel',
     sv:['Das kleine, betonte Zusatzwort bei einem Partikelverb.', 'tycka om → „om“ ist die Partikel', 'partikel'] },
   { k:'genus', t:'Genus', re:'Genus',
-    sv:['Das grammatische Geschlecht eines Substantivs. Schwedisch hat zwei: en-Wörter und ett-Wörter. Es passt oft nicht zum Deutschen.', 'en bok, aber das Buch · ett äpple, aber der Apfel', 'species'],
-    es:['Das grammatische Geschlecht eines Substantivs. Spanisch hat zwei: männlich (el) und weiblich (la). Wörter auf -o sind meist männlich, auf -a meist weiblich, mit Ausnahmen wie el día und la mano.', 'el puente, aber die Brücke · la sal, aber das Salz', 'concord'] },
+    sv:['Das grammatische Geschlecht eines Nomens. Schwedisch hat zwei: en-Wörter und ett-Wörter. Es passt oft nicht zum Deutschen.', 'en bok, aber das Buch · ett äpple, aber der Apfel', 'species'],
+    es:['Das grammatische Geschlecht eines Nomens. Spanisch hat zwei: männlich (el) und weiblich (la). Wörter auf -o sind meist männlich, auf -a meist weiblich, mit Ausnahmen wie el día und la mano.', 'el puente, aber die Brücke · la sal, aber das Salz', 'concord'] },
   { k:'enwort', t:'en-Wort und ett-Wort', re:'en-Wort|en-Wörter[n]?|ett-Wort|ett-Wörter[n]?',
     sv:['Die beiden Geschlechter im Schwedischen. Davon hängen Artikel und Adjektivendung ab. Die meisten Wörter sind en-Wörter.', 'en bil, en stor bil · ett hus, ett stort hus', 'species'] },
   { k:'bestimmt', t:'Bestimmte Form', re:'bestimmte[n]? Form|Bestimmte[n]? Form',
@@ -66,7 +66,7 @@ const TERMS = [
   { k:'tform', t:'t-Form', re:'t-Form',
     sv:['Die Adjektivform mit -t, die bei ett-Wörtern steht.', 'ett stort hus · ett nytt år', 'species'] },
   { k:'spassiv', t:'s-Passiv', re:'s-Passiv',
-    sv:['Im Schwedischen bildet man das Passiv oft einfach mit -s am Verb, wo das Deutsche „werden“ braucht.', 'Affären öppnas klockan nio. = Das Geschäft wird um neun geöffnet.', 'passiv'] },
+    sv:['Im Schwedischen bildet man das Passiv oft einfach mit -s am Verb, wo das Deutsche „werden“ braucht.', 'Boken säljs i hela Europa. = Das Buch wird in ganz Europa verkauft.', 'passiv'] },
   { k:'possessiv', t:'Possessivpronomen', re:'Possessivpronomens?|Possessivpronomen|Possessiv',
     sv:['Wörter, die sagen, wem etwas gehört: mein, dein, sein. Für „sein“ und „ihr“ hat Schwedisch zwei: sin, wenn es dem Subjekt gehört, sonst hans oder hennes.', 'Anna ringer sin mamma. (ihre eigene) · Anna ringer hennes mamma. (die einer anderen Frau)', 'sin'],
     es:['Wörter, die sagen, wem etwas gehört: mein, dein, sein. Im Spanischen richten sie sich nach dem Besitz, nicht nach dem Besitzer. „su“ heißt sein, ihr oder Ihr.', 'mi casa · mis casas · su coche = sein, ihr oder Ihr Auto', 'concord'] },
@@ -125,9 +125,11 @@ const termFor = m => TERMS.find(t => new RegExp('^(?:' + t.re + ')$').test(m));
 const termText = (t, lang) => t.app || t[lang] || t.sv || t.es;
 // Begriffe, die zu einer Sprache gehören (ohne App-Begriffe), für die Liste
 const termsFor = lang => TERMS.filter(t => t[lang]);
-// Text sicher ausgeben und Fachbegriffe antippbar machen
+// Text sicher ausgeben und Fachbegriffe antippbar machen. Ein Satzzeichen dahinter bleibt am Begriff: Neben einer Taste darf die Zeile
+// sonst umbrechen, und der Punkt stünde allein in der nächsten (seit 26.12.37).
 function termify(text){
-  return esc(String(text)).replace(TERM_RE, m => { const t = termFor(m); return t ? `<button type="button" class="term" data-a="term" data-k="${t.k}">${m}</button>` : m; });
+  return esc(String(text)).replace(TERM_RE, m => { const t = termFor(m); return t ? `<button type="button" class="term" data-a="term" data-k="${t.k}">${m}</button>` : m; })
+    .replace(/(<button[^>]*>[^<]*<\/button>)([^\s\p{L}\p{N}<&‹]+)/gu, '<span class="nobr">$1$2</span>');
 }
 function termSheetHtml(P){
   const t = TERMS.find(x => x.k === P.k); if (!t) return '';

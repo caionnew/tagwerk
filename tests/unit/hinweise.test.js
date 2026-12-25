@@ -29,13 +29,13 @@ test('Periphrasen bei „Fortgeschritten“: Muster verdeckt, auf Tipp und nach 
   const k = show(ex).kicker;
   assert.ok(k.includes('data-a="showtip"><span lang="es">Ver patrón</span></button>'), k);
   assert.ok(!k.includes('acabar de'), 'Muster erst auf Tipp');
-  assert.ok(show(ex, { tip:true }).kicker.includes('(acabar de + Infinitiv)'));
+  assert.ok(show(ex, { tip:true }).kicker.includes('>acabar de + Infinitiv<'));
   const done = show(ex, { input:'acaba', check:true });
   assert.equal(done.result, 'ok');
-  assert.ok(done.kicker.includes('(acabar de + Infinitiv)'), 'nach dem Prüfen steht das Muster da');
+  assert.ok(done.kicker.includes('>acabar de + Infinitiv<'), 'nach dem Prüfen steht das Muster da');
 });
 test('Periphrasen bei „Mittel“: Muster steht gleich da', () => {
-  assert.ok(show(genEx('___ a llover.'), { niveau:'mittel' }).kicker.includes('(volver a + Infinitiv)'));
+  assert.ok(show(genEx('___ a llover.'), { niveau:'mittel' }).kicker.includes('>volver a + Infinitiv<'));
 });
 test('Periphrasen: Ohne Muster zählt jede richtige Füllung, falsche bleiben falsch', () => {
   const ok = [['No ___ de llover desde ayer.', 'ha parado'], ['No ___ de llover desde ayer.', 'ha dejado'], ['A pesar del ruido, ___ durmiendo.', 'seguía'],

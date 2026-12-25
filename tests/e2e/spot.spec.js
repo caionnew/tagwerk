@@ -48,5 +48,5 @@ test('Fehler finden: Wort im richtigen Satz angetippt, falsche Form nach dem Fin
   await page.fill('#answer', 'vienes');
   await page.keyboard.press('Enter');
   await expect(page.locator('#fb')).toHaveClass(/fb-bad/);
-  await expect(page.locator('.spotline')).toContainText('„vengas“');
+  await expect(page.locator('.spotline')).toContainText('es heißt vengas.');
 });

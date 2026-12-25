@@ -67,7 +67,7 @@ test('Lösung in deinen Wörtern: nur gleichwertige Wörter, die du benutzt hast
 
 test('Vergleich: nur, was das Wörterbuch sicher weiß; Kauderwelsch und Präpositionen stehen ohne Beschriftung da', () => {
   const labels = (lang, m, w) => run(`pairLabels('${lang}', { m:'${m}', w:'${w}' })`);
-  assert.deepEqual(labels('sv', 'röd', 'röda'), ['en-Wort', 'Mehrzahl, bestimmte Form']);
+  assert.deepEqual(labels('sv', 'röd', 'röda'), ['en-Wort', 'Plural, bestimmte Form']);
   assert.deepEqual(labels('sv', 'träffat', 'träffade'), ['Supinum', 'Präteritum']);
   // suelo kennt das Wörterbuch nur als Nomen (der Boden), hier ist es soler: lieber nichts als etwas Falsches
   assert.equal(labels('es', 'normalmente', 'suelo'), null);
@@ -278,7 +278,7 @@ test('Rundenende: je Thema Schätzung und Veränderung, aufgeklappt von wo nach 
   assert.equal((det.match(/class="mring"/g) || []).length, 1);
   assert.ok(det.indexOf('class="tdest"') < det.indexOf('class="rks"'), 'erst die Schätzung, dann die Antworten (dein Wunsch vom 25.12., 26.12.6 bis .34 umgekehrt)');
   // Gebaut wie eine Zeile: Tipp öffnet „Deine Zahlen“ (vorher ein eigener Link darunter)
-  assert.match(det, /<button type="button" data-a="topic" data-t="species" data-z="1" class="tdest" aria-label="Geschätzte Fehlerquote: geschätzt [\d\s]+% falsch, wahrscheinlich [\d\s]+% bis [\d\s]+%, durch dieses Tagwerk von [\d,]+ auf\s[\d,]+\s%">/);
+  assert.match(det, /<button type="button" data-a="topic" data-t="species" data-z="1" class="tdest" aria-label="Geschätzte Fehlerquote [\d\s]+%, wahrscheinlich [\d\s]+% bis [\d\s]+%, durch dieses Tagwerk von [\d,]+ auf\s[\d,]+\s%">/);
   assert.match(det, /data-t="species">Regel und Beispiele<\/button><button type="button" class="link" data-a="trapgo" data-t="species">Thema üben/);
   assert.doesNotMatch(det, />Deine Zahlen</);
   // Die Zeilen selbst: Name, Veränderung mit Vorzeichen, Quote; die Differenz passt zu den Zahlen im aufgeklappten Thema

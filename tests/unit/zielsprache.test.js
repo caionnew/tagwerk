@@ -68,7 +68,7 @@ test('¡ und ¿ hängen am Anfang großer Zeilen vor der Kante, das Zeichen blei
   assert.doesNotMatch(run(`greetHtml('sv', new Date(2026, 11, 24, 10, 30))`), /hang/);
 });
 
-test('Urteil nach dem Prüfen: bei „Fortgeschritten“ in der Zielsprache (Deutsch im title), „Andere Norm“ deutsch, Tipp auf die Anweisung zeigt es deutsch', () => {
+test('Urteil nach dem Prüfen: bei „Fortgeschritten“ in der Zielsprache (Deutsch im title), „Richtig in Lateinamerika“ deutsch, Tipp auf die Anweisung zeigt es deutsch', () => {
   const fb = (lang, niv, c) => run(`(() => { DB = freshDB(); DB.settings.niveau = '${niv}'; const it = BANK.${lang}.find(i => !i.own && !i.tat);
     return feedbackHtml({ lang:'${lang}' }, { type:'free', id:it.id }, Object.assign({ input:'x', nextIvl:3, combo:0 }, ${JSON.stringify(c)})); })()`);
   const pill = h => (h.match(/<span class="verdict [^"]+"[^>]*>[^<]+<\/span>/) || [''])[0];
@@ -77,7 +77,7 @@ test('Urteil nach dem Prüfen: bei „Fortgeschritten“ in der Zielsprache (Deu
   assert.equal(pill(fb('sv', 'fort', { result:'bad' })), '<span class="verdict v-bad" lang="sv" title="Falsch">Fel</span>');
   assert.equal(pill(fb('es', 'fort', { result:'bad', gaveUp:true })), '<span class="verdict v-bad" lang="es" title="Lösung">Solución</span>');
   assert.equal(pill(fb('es', 'fort', { result:'near' })), '<span class="verdict v-mid" lang="es" title="Fast richtig">Casi correcto</span>');
-  assert.equal(pill(fb('es', 'fort', { result:'near', why:{ kind:'norm' } })), '<span class="verdict v-mid">Andere Norm</span>');
+  assert.equal(pill(fb('es', 'fort', { result:'near', why:{ kind:'norm', norm:'es' } })), '<span class="verdict v-mid">Richtig in Lateinamerika</span>');
   assert.equal(pill(fb('es', 'fort', { result:'ok', kickDe:true })), '<span class="verdict v-ok">Richtig</span>');
   assert.equal(pill(fb('sv', 'mittel', { result:'ok' })), '<span class="verdict v-ok">Richtig</span>');
   assert.match(fb('sv', 'fort', { result:'ok', combo:3 }), /<span class="combo"><span lang="sv">3 i rad<\/span><\/span>/);

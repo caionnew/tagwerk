@@ -206,6 +206,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
 .solrow .speak{ margin-top:calc((var(--fs-9) * 1.38 - 40px) / 2); }
 .sol{ font-family:var(--serif); font-size:var(--fs-9); line-height:1.38; margin:0; flex:1; }
 .expl{ font-size:var(--fs-6); margin:10px 0 0; }
+.expl.hesit{ margin:0; }
 .more{ margin:6px 0 0; font-size:var(--fs-5); color:var(--muted); }
 .more summary{ cursor:pointer; color:var(--accent-ink); }
 .more p{ margin:6px 0 0; }
@@ -351,7 +352,7 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 .sq.fr{ outline:1.2px dashed var(--muted); outline-offset:-1px; }
 .cal .sel{ stroke:var(--ink); stroke-width:2; stroke-dasharray:none; }
 /* Lernminuten: Säulen zum Antippen (gestapelt nach Sprache), Durchschnitt gestrichelt, Pausetag gestrichelt wie im Kalender */
-.mins .kpis.mk{ margin:0; padding:0; border-top:0; }
+.mins .kpis.mk{ grid-template-columns:repeat(3, auto); justify-content:space-between; gap:16px; margin:0; padding:0; border-top:0; }
 .mprev{ margin:6px 0 0; line-height:1.5; }
 .mchart{ position:relative; display:flex; gap:3px; align-items:flex-end; margin-top:16px; }
 .mc{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; background:none; border:0; border-radius:var(--r-s); padding:0 0 4px; color:inherit; }
@@ -470,7 +471,8 @@ button.row.toggle::after{ display:none; }
 .notice .link{ flex:none; font-weight:var(--fw-semibold); }
 .armnote{ display:block; font-size:var(--fs-3); color:var(--bad); margin-top:2px; }
 .row.static .link + .armnote{ text-align:right; }
-.setl-n{ font-size:var(--fs-3); color:var(--muted); margin:-4px 4px 8px; }
+.setl-n{ text-wrap:pretty; font-size:var(--fs-3); color:var(--muted); margin:-4px 4px 8px; }
+.rows + .setl-n{ margin-top:8px; }
 button.row[disabled]::after{ display:none; }
 
 @supports (field-sizing: content){
@@ -603,8 +605,10 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 .find-de{ font-family:var(--serif); font-weight:var(--fw-medium); }
 .find-d{ font-weight:var(--fw-medium); color:var(--muted); font-size:var(--fs-5); }
 .find-t{ margin:6px 0 0; font-size:var(--fs-5); line-height:1.45; color:var(--ink); }
-.find-p{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin-top:10px; }
+/* Satz und Übersetzung untereinander, Lautsprecher immer rechts oben (bis 26.12.36 je nach Satzlänge daneben, darunter oder neben der Übersetzung) */
+.find-p{ display:grid; grid-template-columns:1fr auto; align-items:start; gap:4px 10px; margin-top:10px; }
 .find-p .wordrow{ font-size:var(--fs-9); color:var(--accent-ink); }
+.find-p > button{ grid-column:2; grid-row:1 / span 2; }
 .find-g{ font-size:var(--fs-4); color:var(--muted); }
 .find .link{ margin-top:8px; }
 /* Bilder zu Land & Leute (bilder.js, part_bild.js): Leinwand, randlos über dem Titel */
@@ -1009,6 +1013,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .find-more{ display:inline-block; margin-top:8px; font-size:var(--fs-4); }
 .ffrow .rt .wordrow{ font-family:var(--serif); color:var(--accent-ink); }
 .feast .rd{ margin-top:2px; }
+.feast-t{ display:block; margin-top:4px; font-size:var(--fs-4); line-height:1.45; }
 .feast-p{ display:block; margin-top:4px; }
 .feast-p .wordrow{ font-family:var(--serif); color:var(--accent-ink); }
 
@@ -1186,7 +1191,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 /* Kennzahlen in der Sprachkarte */
 .kpis{ display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
 .kpis div{ display:flex; flex-direction:column; gap:2px; }
-.kpis b{ font-size:var(--fs-9); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; }
+.kpis b{ white-space:nowrap; font-size:var(--fs-9); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; }
 .kpis span{ font-size:var(--fs-3); color:var(--muted); line-height:1.3; }
 .kpis .up{ color:var(--accent-ink); font-weight:var(--fw-semibold); }
 /* Dein Weg */
@@ -1402,7 +1407,7 @@ section.ex #fb:empty{ display:none; }
 .sq.pb, .wk.pb i{ box-sizing:border-box; border:0; padding:1.6px; background:linear-gradient(135deg, var(--sv) 50%, var(--es) 50%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
 .cal .ov{ fill:transparent; }
 /* Dein Weg als Gleisplan */
-.wleg{ display:flex; gap:14px; margin:0 0 6px; font-size:var(--fs-3); color:var(--muted); }
+.wleg{ margin:0 0 6px; }
 .sq.rl-sv-sq{ background:var(--sv); } .sq.rl-x-sq{ background:var(--muted); } .sq.rl-es-sq{ background:var(--es); }
 .wrail{ list-style:none; margin:0 0 6px; padding:0; }
 .wl{ position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:10px; min-height:38px; }

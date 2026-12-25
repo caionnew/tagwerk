@@ -2,6 +2,17 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Inhaltsrunde: Datum und Ordnungszahlen (25.12.), erledigt in 26.12.27
+
+Auftrag: selbst entscheiden, was gebraucht wird. Mit dem Backup vom 23.12. gerechnet:
+
+- **Mehr Sätze braucht es nicht (C):** Von 810 schwedischen Sätzen sind 631 noch neu, von 883 spanischen 723. Bei ein bis drei neuen am Tag reicht das weit über ein Jahr; kein Thema geht zur Neige (`tools/bestand.js`).
+- **Mehr Lesetexte auch nicht (C):** 46 von 48 ungelesen, die Reihen sind auch erst angefangen.
+- **Datum und Ordnungszahlen (A−, vorher B+):** Fehlten als Übung ganz, in der Satzbank standen nur Einzelfälle, und das Wörterbuch kannte von den schwedischen Ordnungszahlen bis 31 sieben. Im Alltag täglich nötig, und die Sprachen sind spiegelverkehrt: schwedisch immer Ordnungszahl, spanisch beim Datum nie und sonst nur bis zehn.
+- **Weggelassen:** Dezimalzahlen und Brüche (C+), Regeln zur Zählung der Stockwerke (in Schweden uneinheitlich, darum kein Wort dazu).
+- **Gelesen:** 45 schwedische und 53 spanische Sätze mit jeder Zahl, 475 Zeilen. Geändert dabei: ‹maratón› (gibt es männlich und weiblich) zu ‹novela›, Kapitel nur bis zwölf, ‹Felipe sexto es el rey› (veraltet irgendwann) zu ‹nació en Madrid›. Regeln nachgelesen bei der RAE (Los ordinales); ‹förste/andre› bei Männern auf schwedischen Sprachseiten, nicht bei Språkrådet gefunden.
+- **Beinahe umsonst gebaut:** Seit dem Diktat im Tagwerk (26.12.11) fällt jeden Tag die Übungsform weg, die am besten sitzt. Das sind die Uhrzeiten (92 %), also kamen sie noch an 12 von 60 Tagen, das Datum wäre in zwei Monaten vier- bis fünfmal drangekommen. Jetzt hat Vorrang, was neu ist oder oft falsch: an 36 von 60 Tagen, bis zehn Antworten da sind, und innerhalb der Übung gut 60 % Datum statt 37 %.
+
 ## Tests mit festem Datum (25.12.), erledigt in 26.12.26
 
 Kurz nach Mitternacht scheiterten zwei Einheitstests, die mittags grün waren: angefangenes Tagwerk vom `2026-12-24`, am nächsten Tag zu Recht verworfen. Kein Fehler der App. Mit gestellter Uhr (25.12., 31.12., 1.1., 20.1., 28.2., 28.3., 21.6.) fielen drei weitere auf: ein Protokoll vom `2026-12-20`, das nach 30 Tagen nicht mehr zählt (ab 20.1.), „bis 27. Dez 2026“ mit Jahreszahl (ab 1.1.) und „18 von 18 Monaten geübt“ am ersten Tag eines Monats. Seitdem `tools/kalender.js`. Die Browser-Tests laufen mit der echten Uhr und sind damit nicht geprüft.

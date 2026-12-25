@@ -106,6 +106,13 @@ const TRAPS = {
       rule:[['Die Zehner enden auf ‹-tio›, nur ‹tjugo› nicht.', 'tjugo, trettio, fyrtio, femtio, sextio, sjuttio, åttio, nittio'],
         'Gesprochen oft kürzer: ‹fyrtio› klingt wie „förti“, ‹sjuttio› wie „sjutti“.',
         ['Hundert und tausend, auch mit ‹ett› davor.', '(ett) hundra, tvåhundra, (ett) tusen']] },
+    { id:'datum', label:'Datum & Ordnungszahlen', kind:'gen', gen:'datum_sv', short:'‹den sjuttonde mars›: Tage, Stockwerke und Könige stehen mit Ordnungszahl, wie im Deutschen.',
+      table:[['1 bis 6', 'einzeln lernen', 'första, andra, tredje, fjärde, femte, sjätte'], ['7 bis 12', 'einzeln lernen', 'sjunde, åttonde, nionde, tionde, elfte, tolfte'], ['13 bis 30', '‹-de› oder ‹-nde›', 'trettonde, artonde, tjugonde, trettionde'], ['23.', 'nur die Einer, in einem Wort', 'tjugotredje'],
+        ['18. Jh.', 'nach den Hundertern, nicht nach der Nummer', 'på sjuttonhundratalet (1700-talet)'], ['XII', 'Könige mit ‹den›', 'Karl den tolfte']],
+      rule:[['Beim Datum steht ‹den›, der Monat klein.', 'den sjätte juni'],
+        ['Im Alltag nennt man oft die Zahl des Monats.', 'den sjuttonde i tredje = 17.3.'],
+        ['Mit Ziffern: ‹17/3›, ‹den 17 mars›; kurz ‹1:a›, ‹2:a›, ‹3:e›.', 'på 3:e våningen'],
+        ['Bei Männern ‹förste› und ‹andre›.', 'Oscar den andre']] }
   ],
   es:[
     { id:'prep', label:'Verben mit Präposition', kind:'form', gen:'prep_es', short:'Viele Verben und Adjektive haben eine feste Präposition, oft eine andere als im Deutschen.',
@@ -220,6 +227,13 @@ const TRAPS = {
         ['Vor einem männlichen Nomen ‹veintiún›, vor einem weiblichen ‹veintiuna›.', 'veintiún años, veintiuna personas'],
         ['‹cien› für genau 100, sonst ‹ciento›.', 'cien euros, ciento uno, ciento cincuenta'],
         ['Hunderter ab 200 richten sich nach dem Geschlecht.', 'doscientos libros, doscientas casas']] },
+    { id:'datum', label:'Datum & Ordnungszahlen', kind:'gen', gen:'datum_es', short:'‹el tres de mayo›: Beim Datum steht die Grundzahl. Ordnungszahlen braucht man fast nur bis zehn.',
+      table:[['3.5.', 'Grundzahl, zweimal ‹de› mit Jahr', 'el tres de mayo de mil novecientos ochenta'], ['1.5.', 'Spanien · Lateinamerika', 'el uno de mayo · el primero de mayo'], ['1 bis 5', 'einzeln lernen', 'primero, segundo, tercero, cuarto, quinto'], ['6 bis 10', 'einzeln lernen', 'sexto, séptimo, octavo, noveno, décimo'],
+        ['1. und 3.', 'vor männlichem Nomen kurz', 'el primer piso, el tercer piso'], ['18. Jh.', 'ab elf Grundzahl', 'el siglo dieciocho (XVIII)'], ['VI, XIII', 'Könige: bis neun Ordnungszahl, ab elf Grundzahl', 'Felipe sexto, Alfonso trece']],
+      rule:[['Ordnungszahlen richten sich nach dem Nomen.', 'el cuarto piso, la cuarta planta'],
+        ['Ohne Nomen die volle Form.', 'Vive en el tercero.'],
+        ['„Heute ist der …“ ohne Artikel oder mit ‹estar a›.', 'Hoy es tres de mayo. · Estamos a tres de mayo.'],
+        ['Mit Ziffern: ‹3/5›; kurz ‹1.º›, ‹1.ª›, ‹1.er›.', 'el 3.er piso']] }
   ]
 };
 const SIZES = {
@@ -1233,10 +1247,19 @@ const NEW_PER_WAIT = 2;
 const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NEW_PER_WAIT)) : 0);
 // Übungsform, die dem Diktat Platz macht: die mit den meisten richtigen unter den letzten Antworten (im Dezember die Uhrzeiten, 92 %).
 // Jeden fünften Tag die zweitbeste, damit auch die beste wiederkommt. Unter zehn Antworten zählt sie als halb gekonnt.
+// Solange ein Teil der Uhrzeiten noch keine zehn Antworten hat (seit 26.12.27: das Datum), macht die Form nur an zwei von vier Tagen Platz (je zwei am Stück, damit es auch bei täglich wechselnder Sprache stimmt);
+// sonst käme Neues darin alle fünf Tage dran, weil Uhrzeiten und Zahlen schon sitzen.
 function formOut(fx, day){
   const rate = f => { const a = (DB.gen[f] && DB.gen[f].recent) || []; return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
   const rank = fx.slice().sort((a, b) => rate(b) - rate(a));
-  return rank[day % 5 === 0 && rank.length > 1 ? 1 : 0];
+  const young = /^time_/.test(rank[0]) && Object.keys(TIME_MIX.fort).some(id => topicTail(rank[0].slice(5), id, 10)[0] < 10);
+  return rank[(day % 5 === 0 || (young && day % 4 > 1)) && rank.length > 1 ? 1 : 0];
+}
+// Die letzten Antworten zu einem Thema aus dem Tagesprotokoll, vom jüngsten Tag zurück, bis want beisammen sind: [Antworten, Fehler]
+function topicTail(lang, id, want){
+  const sum = [0, 0];
+  Object.keys(DB.tlog || {}).sort().reverse().some(d => { const L = DB.tlog[d] && DB.tlog[d][lang], x = L && L['p:' + id]; if (Array.isArray(x)) { sum[0] += x[0]; sum[1] += x[1]; } return sum[0] >= want; });
+  return sum;
 }
 function dailyPlan(lang){
   const sz = size();

@@ -894,7 +894,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .gx-t b{ font-weight:var(--fw-bold); }
 .gx-de{ margin:4px 0 0; font-size:var(--fs-4); color:var(--muted); }
 .genus-ex .solrow .speak{ margin-top:calc((var(--fs-8) * 1.4 - 40px) / 2); }
-/* Uhrzeiten & Zahlen */
+/* Uhrzeiten, Zahlen, Datum */
 /* Zahl in Worten schreiben: der Satz mit der Zahl in Ziffern */
 .numq b{ font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .clockbig{ font-size:var(--fs-13); font-weight:var(--fw-bold); letter-spacing:.02em; margin:6px 0 14px; font-variant-numeric:tabular-nums; }

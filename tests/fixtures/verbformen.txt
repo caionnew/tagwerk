@@ -537,6 +537,7 @@ sv övertyga (Gruppe 1): övertygar, övertygade, övertygat; övertygad, övert
 es abandonar: abandono abandona abandonamos, abandoné abandonó abandonaron, abandone abandonemos, abandonaré, abandonara, abandonado, abandonando, abandona abandonad
 es abarcar: abarco abarca abarcamos, abarqué abarcó abarcaron, abarque abarquemos, abarcaré, abarcara, abarcado, abarcando, abarca abarcad
 es abdicar: abdico abdica abdicamos, abdiqué abdicó abdicaron, abdique abdiquemos, abdicaré, abdicara, abdicado, abdicando, abdica abdicad
+es abolir: abolo abole abolimos, abolí abolió abolieron, abola abolamos, aboliré, aboliera, abolido, aboliendo, abole abolid
 es abrazar: abrazo abraza abrazamos, abracé abrazó abrazaron, abrace abracemos, abrazaré, abrazara, abrazado, abrazando, abraza abrazad
 es abrigar: abrigo abriga abrigamos, abrigué abrigó abrigaron, abrigue abriguemos, abrigaré, abrigara, abrigado, abrigando, abriga abrigad
 es abrir: abro abre abrimos, abrí abrió abrieron, abra abramos, abriré, abriera, abierto, abriendo, abre abrid
@@ -689,6 +690,7 @@ es confiar: confío confía confiamos, confié confió confiaron, confíe confie
 es confirmar: confirmo confirma confirmamos, confirmé confirmó confirmaron, confirme confirmemos, confirmaré, confirmara, confirmado, confirmando, confirma confirmad
 es conmutar: conmuto conmuta conmutamos, conmuté conmutó conmutaron, conmute conmutemos, conmutaré, conmutara, conmutado, conmutando, conmuta conmutad
 es conocer: conozco conoce conocemos, conocí conoció conocieron, conozca conozcamos, conoceré, conociera, conocido, conociendo, conoce conoced
+es conquistar: conquisto conquista conquistamos, conquisté conquistó conquistaron, conquiste conquistemos, conquistaré, conquistara, conquistado, conquistando, conquista conquistad
 es conseguir: consigo consigue conseguimos, conseguí consiguió consiguieron, consiga consigamos, conseguiré, consiguiera, conseguido, consiguiendo, consigue conseguid
 es conservar: conservo conserva conservamos, conservé conservó conservaron, conserve conservemos, conservaré, conservara, conservado, conservando, conserva conservad
 es considerar: considero considera consideramos, consideré consideró consideraron, considere consideremos, consideraré, considerara, considerado, considerando, considera considerad
@@ -1110,6 +1112,7 @@ es resumir: resumo resume resumimos, resumí resumió resumieron, resuma resumam
 es retener: retengo retiene retenemos, retuve retuvo retuvieron, retenga retengamos, retendré, retuviera, retenido, reteniendo, retened
 es retirar: retiro retira retiramos, retiré retiró retiraron, retire retiremos, retiraré, retirara, retirado, retirando, retira retirad
 es retransmitir: retransmito retransmite retransmitimos, retransmití retransmitió retransmitieron, retransmita retransmitamos, retransmitiré, retransmitiera, retransmitido, retransmitiendo, retransmite retransmitid
+es retratar: retrato retrata retratamos, retraté retrató retrataron, retrate retratemos, retrataré, retratara, retratado, retratando, retrata retratad
 es reunir: reúno reúne reunimos, reuní reunió reunieron, reúna reunamos, reuniré, reuniera, reunido, reuniendo, reúne reunid
 es revisar: reviso revisa revisamos, revisé revisó revisaron, revise revisemos, revisaré, revisara, revisado, revisando, revisa revisad
 es rezar: rezo reza rezamos, recé rezó rezaron, rece recemos, rezaré, rezara, rezado, rezando, reza rezad

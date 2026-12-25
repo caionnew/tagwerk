@@ -128,7 +128,7 @@ function viewRun(){
       : d.mode === 'hear' ? `<div class="dplayer"><button type="button" class="pbtn play" data-a="tplay" data-rate="0.9" data-text="${esc(d.say)}" aria-label="${esc(ui('Abspielen', lang, c))}">${PICO.play}</button><div class="dmid"><div class="dtrack"><i class="dp" style="--n:12"></i></div>${done ? '' : `<p class="dsub"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>`}</div><button type="button" class="pbtn" data-a="tplay" data-rate="0.65" data-text="${esc(d.say)}" aria-label="${esc(ui('Langsam', lang, c))}">${PICO.slow}</button></div>${done ? `<p class="de" lang="${lang}">${esc(d.say)}</p>` : ''}`
       : `<p class="de" lang="${lang}">${esc(d.say)}</p>`;
     body = `<p class="kicker">${kick(d.label, lang, c)}</p>${d.mode === 'hear' ? '' : shown}
-      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && sym ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && sym ? `<span class="unit" aria-hidden="true">${esc(sym)}</span></div>` : ''}
+      <div class="ex-a">${d.mode === 'hear' ? shown : ''}${d.mode !== 'write' && sym ? `<div class="unitwrap">` : ''}<input type="text" id="answer" class="tw${d.mode !== 'write' ? ' numin' : ''}" lang="${d.mode === 'write' ? lang : 'de'}" inputmode="${d.mode === 'write' ? 'text' : (d.clock || d.mon ? 'decimal' : 'numeric')}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${d.mode === 'write' ? esc(L.ph) : `${tlTask(c, lang) ? EG_TL[lang] : 'z. B.'} ${d.clock ? '7.45' : d.ds ? dateEg(d) : '47'}`}" value="${esc(c.input)}"${done ? ' readonly' : ''} aria-label="Antwort">${d.mode !== 'write' && sym ? `<span class="unit" aria-hidden="true">${esc(sym)}</span></div>` : ''}
       ${d.mode !== 'write' && d.clock && !done ? `<p class="vocab mt-12">${ui('Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.', lang, c)}</p>` : ''}
       ${done || d.mode !== 'write' ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'trans') {
@@ -306,8 +306,9 @@ function feedbackHtml(r, ex, c){
     if (also.length) out += `<p class="legend">Auch richtig: ${esc(also.join(', '))}</p>`;
     // Zahlen seit 26.12.13: nach einer falschen Zahl in Ziffern steht da, wie die getippte Zahl hieße. Die Erklärung nur nach Fehlern
     // (bei Uhrzeiten und in Aufgaben älterer Fassungen wie bisher immer).
-    const typedN = d.fr != null && d.mode !== 'write' && c.result === 'bad' && !c.gaveUp ? Number(String(c.input).replace(/\D/g, '')) : 0, typedW = typedN ? numSaid(lang, d, typedN) : '';
-    if (typedW) out += diffRowsHtml([[['m', typedW, numDigits(lang, typedN, d.yr)], ['w', numSaid(lang, d, d.num), d.dig]]], lang);
+    const typedOk = d.fr != null && d.mode !== 'write' && c.result === 'bad' && !c.gaveUp, typedN = typedOk && !d.ds ? Number(String(c.input).replace(/\D/g, '')) : 0;
+    const typedW = typedN ? numSaid(lang, d, typedN) : '', two = typedOk && d.ds ? dateDiff(lang, d, c.input) : typedW ? [[typedW, numDigits(lang, typedN, d.yr)], [numSaid(lang, d, d.num), d.dig]] : null;
+    if (two) out += diffRowsHtml([[['m', ...two[0]], ['w', ...two[1]]]], lang);
     if (d.note && (d.fr == null || c.result !== 'ok')) out += `<p class="expl">${noteHtml(lang, d.note, [d.full, ...(d.options || []), ...(d.answers || [])].join(' '))}</p>`;
     return out + acceptLink(ex, c) + foot(d.trap || (GENS[ex.gen] || {}).trap);
   }

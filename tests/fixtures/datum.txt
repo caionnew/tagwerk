@@ -1,0 +1,573 @@
+# sv Hon fyller år den #. (dat)
+1/5 | Hon fyller år den första maj. | auch: första i femte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11/11 | Hon fyller år den elfte november. | auch: elfte i elfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+21/6 | Hon fyller år den tjugoförsta juni. | auch: tjugoförsta i sjätte | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+# sv Mötet är den #. (dat)
+2/1 | Mötet är den andra januari. | auch: andra i första | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12/10 | Mötet är den tolfte oktober. | auch: tolfte i tionde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+22/7 | Mötet är den tjugoandra juli. | auch: tjugoandra i sjunde | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+# sv Vi åker den #. (dat)
+3/12 | Vi åker den tredje december. | auch: tredje i tolfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+13/4 | Vi åker den trettonde april. | auch: trettonde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+30/4 | Vi åker den trettionde april. | auch: trettionde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Kursen börjar den #. (dat)
+7/2 | Kursen börjar den sjunde februari. | auch: sjunde i andra | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+17/3 | Kursen börjar den sjuttonde mars. | auch: sjuttonde i tredje | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+31/1 | Kursen börjar den trettioförsta januari. | auch: trettioförsta i första | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+# sv Räkningen ska betalas senast den #. (dat)
+8/8 | Räkningen ska betalas senast den åttonde augusti. | auch: åttonde i åttonde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+20/9 | Räkningen ska betalas senast den tjugonde september. | auch: tjugonde i nionde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+1/5 | Räkningen ska betalas senast den första maj. | auch: första i femte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Bröllopet är den #. (dat)
+11/11 | Bröllopet är den elfte november. | auch: elfte i elfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+21/6 | Bröllopet är den tjugoförsta juni. | auch: tjugoförsta i sjätte | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+2/1 | Bröllopet är den andra januari. | auch: andra i första | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Utställningen öppnar den #. (dat)
+12/10 | Utställningen öppnar den tolfte oktober. | auch: tolfte i tionde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+22/7 | Utställningen öppnar den tjugoandra juli. | auch: tjugoandra i sjunde | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+3/12 | Utställningen öppnar den tredje december. | auch: tredje i tolfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Vi flyttar in den #. (dat)
+13/4 | Vi flyttar in den trettonde april. | auch: trettonde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+30/4 | Vi flyttar in den trettionde april. | auch: trettionde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+7/2 | Vi flyttar in den sjunde februari. | auch: sjunde i andra | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Affären är stängd den #. (dat)
+17/3 | Affären är stängd den sjuttonde mars. | auch: sjuttonde i tredje | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+31/1 | Affären är stängd den trettioförsta januari. | auch: trettioförsta i första | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+8/8 | Affären är stängd den åttonde augusti. | auch: åttonde i åttonde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Ansökan ska vara inne senast den #. (dat)
+20/9 | Ansökan ska vara inne senast den tjugonde september. | auch: tjugonde i nionde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+1/5 | Ansökan ska vara inne senast den första maj. | auch: första i femte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11/11 | Ansökan ska vara inne senast den elfte november. | auch: elfte i elfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv I dag är det den #. (dat)
+21/6 | I dag är det den tjugoförsta juni. | auch: tjugoförsta i sjätte | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+2/1 | I dag är det den andra januari. | auch: andra i första | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12/10 | I dag är det den tolfte oktober. | auch: tolfte i tionde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Vi ses den #. (dat)
+22/7 | Vi ses den tjugoandra juli. | auch: tjugoandra i sjunde | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+3/12 | Vi ses den tredje december. | auch: tredje i tolfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+13/4 | Vi ses den trettonde april. | auch: trettonde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Konserten har flyttats till den #. (dat)
+30/4 | Konserten har flyttats till den trettionde april. | auch: trettionde i fjärde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+7/2 | Konserten har flyttats till den sjunde februari. | auch: sjunde i andra | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+17/3 | Konserten har flyttats till den sjuttonde mars. | auch: sjuttonde i tredje | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Semestern börjar den #. (dat)
+31/1 | Semestern börjar den trettioförsta januari. | auch: trettioförsta i första | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+8/8 | Semestern börjar den åttonde augusti. | auch: åttonde i åttonde | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+20/9 | Semestern börjar den tjugonde september. | auch: tjugonde i nionde | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Biljetterna släpps den #. (dat)
+1/5 | Biljetterna släpps den första maj. | auch: första i femte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11/11 | Biljetterna släpps den elfte november. | auch: elfte i elfte | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+21/6 | Biljetterna släpps den tjugoförsta juni. | auch: tjugoförsta i sjätte | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+# sv Han är född den #. (voll, 1950 bis 2010)
+1.5.1950 | Han är född den första maj nittonhundrafemtio. | 
+17.3.2010 | Han är född den sjuttonde mars tjugohundratio. | Nicht verwechseln: ‹sjunde› (7.), ‹sjuttonde› (17.), ‹tjugonde› (20.).
+31.8.1987 | Han är född den trettioförsta augusti nittonhundraåttiosju. | 
+# sv De gifte sig den #. (voll, 1960 bis 2023)
+1.5.1960 | De gifte sig den första maj nittonhundrasextio. | 
+17.3.2023 | De gifte sig den sjuttonde mars tjugohundratjugotre. | Nicht verwechseln: ‹sjunde› (7.), ‹sjuttonde› (17.), ‹tjugonde› (20.).
+31.8.1987 | De gifte sig den trettioförsta augusti nittonhundraåttiosju. | 
+# sv Avtalet skrevs under den #. (voll, 1990 bis 2025)
+1.5.1990 | Avtalet skrevs under den första maj nittonhundranittio. | 
+17.3.2025 | Avtalet skrevs under den sjuttonde mars tjugohundratjugofem. | Nicht verwechseln: ‹sjunde› (7.), ‹sjuttonde› (17.), ‹tjugonde› (20.).
+31.8.1990 | Avtalet skrevs under den trettioförsta augusti nittonhundranittio. | 
+# sv Huset såldes den #. (voll, 1970 bis 2025)
+1.5.1970 | Huset såldes den första maj nittonhundrasjuttio. | 
+17.3.2025 | Huset såldes den sjuttonde mars tjugohundratjugofem. | Nicht verwechseln: ‹sjunde› (7.), ‹sjuttonde› (17.), ‹tjugonde› (20.).
+31.8.1987 | Huset såldes den trettioförsta augusti nittonhundraåttiosju. | 
+# sv Vi bor på # våningen. (ord, 1 bis 12)
+1:a | Vi bor på första våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Vi bor på andra våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Vi bor på tredje våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Vi bor på fjärde våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Vi bor på femte våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Vi bor på sjätte våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Vi bor på sjunde våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Vi bor på åttonde våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Vi bor på nionde våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Vi bor på tionde våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Vi bor på elfte våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Vi bor på tolfte våningen. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Det är # gången jag är här. (ord, 1 bis 10)
+1:a | Det är första gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Det är andra gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Det är tredje gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Det är fjärde gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Det är femte gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Det är sjätte gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Det är sjunde gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Det är åttonde gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Det är nionde gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Det är tionde gången jag är här. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Hon kom på # plats. (ord, 1 bis 20)
+1:a | Hon kom på första plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Hon kom på andra plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Hon kom på tredje plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Hon kom på fjärde plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Hon kom på femte plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Hon kom på sjätte plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Hon kom på sjunde plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Hon kom på åttonde plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Hon kom på nionde plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Hon kom på tionde plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Hon kom på elfte plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Hon kom på tolfte plats. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+13:e | Hon kom på trettonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+14:e | Hon kom på fjortonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+15:e | Hon kom på femtonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+16:e | Hon kom på sextonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+17:e | Hon kom på sjuttonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+18:e | Hon kom på artonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+19:e | Hon kom på nittonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+20:e | Hon kom på tjugonde plats. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Ta # gatan till höger. (ord, 1 bis 4)
+1:a | Ta första gatan till höger. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Ta andra gatan till höger. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Ta tredje gatan till höger. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Ta fjärde gatan till höger. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv De väntar sitt # barn. (ord, 1 bis 6)
+1:a | De väntar sitt första barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | De väntar sitt andra barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | De väntar sitt tredje barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | De väntar sitt fjärde barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | De väntar sitt femte barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | De väntar sitt sjätte barn. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Vi har kommit till # kapitlet. (ord, 2 bis 12)
+2:a | Vi har kommit till andra kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Vi har kommit till tredje kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Vi har kommit till fjärde kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Vi har kommit till femte kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Vi har kommit till sjätte kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Vi har kommit till sjunde kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Vi har kommit till åttonde kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Vi har kommit till nionde kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Vi har kommit till tionde kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Vi har kommit till elfte kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Vi har kommit till tolfte kapitlet. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Vi sitter på # raden. (ord, 1 bis 25)
+1:a | Vi sitter på första raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Vi sitter på andra raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Vi sitter på tredje raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Vi sitter på fjärde raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Vi sitter på femte raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Vi sitter på sjätte raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Vi sitter på sjunde raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Vi sitter på åttonde raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Vi sitter på nionde raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Vi sitter på tionde raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Vi sitter på elfte raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Vi sitter på tolfte raden. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+13:e | Vi sitter på trettonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+14:e | Vi sitter på fjortonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+15:e | Vi sitter på femtonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+16:e | Vi sitter på sextonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+17:e | Vi sitter på sjuttonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+18:e | Vi sitter på artonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+19:e | Vi sitter på nittonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+20:e | Vi sitter på tjugonde raden. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+21:a | Vi sitter på tjugoförsta raden. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+22:a | Vi sitter på tjugoandra raden. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+23:e | Vi sitter på tjugotredje raden. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+24:e | Vi sitter på tjugofjärde raden. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+25:e | Vi sitter på tjugofemte raden. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+# sv Han firade sin # födelsedag i lördags. (ord, 18 20 25 30 40 50 60 70 80 90)
+18:e | Han firade sin artonde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+20:e | Han firade sin tjugonde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+25:e | Han firade sin tjugofemte födelsedag i lördags. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+30:e | Han firade sin trettionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+40:e | Han firade sin fyrtionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+50:e | Han firade sin femtionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+60:e | Han firade sin sextionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+70:e | Han firade sin sjuttionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+80:e | Han firade sin åttionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+90:e | Han firade sin nittionde födelsedag i lördags. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Det är # veckan i rad. (ord, 2 bis 12)
+2:a | Det är andra veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Det är tredje veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Det är fjärde veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Det är femte veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Det är sjätte veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Det är sjunde veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Det är åttonde veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Det är nionde veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Det är tionde veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Det är elfte veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Det är tolfte veckan i rad. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+# sv Hon sprang sitt # maraton i år. (ord, 1 bis 30)
+1:a | Hon sprang sitt första maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+2:a | Hon sprang sitt andra maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+3:e | Hon sprang sitt tredje maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+4:e | Hon sprang sitt fjärde maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+5:e | Hon sprang sitt femte maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+6:e | Hon sprang sitt sjätte maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+7:e | Hon sprang sitt sjunde maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+8:e | Hon sprang sitt åttonde maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+9:e | Hon sprang sitt nionde maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+10:e | Hon sprang sitt tionde maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+11:e | Hon sprang sitt elfte maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+12:e | Hon sprang sitt tolfte maraton i år. | Bis zwölf einzeln zu lernen: ‹fjärde›, ‹femte›, ‹sjätte›, ‹sjunde›, ‹åttonde›, ‹nionde›, ‹tionde›, ‹elfte›, ‹tolfte›.
+13:e | Hon sprang sitt trettonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+14:e | Hon sprang sitt fjortonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+15:e | Hon sprang sitt femtonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+16:e | Hon sprang sitt sextonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+17:e | Hon sprang sitt sjuttonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+18:e | Hon sprang sitt artonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+19:e | Hon sprang sitt nittonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+20:e | Hon sprang sitt tjugonde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+21:a | Hon sprang sitt tjugoförsta maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+22:a | Hon sprang sitt tjugoandra maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+23:e | Hon sprang sitt tjugotredje maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+24:e | Hon sprang sitt tjugofjärde maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+25:e | Hon sprang sitt tjugofemte maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+26:e | Hon sprang sitt tjugosjätte maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+27:e | Hon sprang sitt tjugosjunde maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+28:e | Hon sprang sitt tjugoåttonde maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+29:e | Hon sprang sitt tjugonionde maraton i år. | Nur die Einer werden zur Ordnungszahl, alles in einem Wort: ‹tjugotredje›.
+30:e | Hon sprang sitt trettionde maraton i år. | Ab 13 an die Zahl ‹-de› oder ‹-nde›: ‹femtonde›, ‹tjugonde›, ‹trettionde›.
+# sv Kyrkan är från #. (sek, 13 bis 20)
+1200-talet | Kyrkan är från tolvhundratalet. | ‹tolvhundratalet› sind die Jahre 1200 bis 1299, also das 13. Jahrhundert.
+1300-talet | Kyrkan är från trettonhundratalet. | ‹trettonhundratalet› sind die Jahre 1300 bis 1399, also das 14. Jahrhundert.
+1400-talet | Kyrkan är från fjortonhundratalet. | ‹fjortonhundratalet› sind die Jahre 1400 bis 1499, also das 15. Jahrhundert.
+1500-talet | Kyrkan är från femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Kyrkan är från sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Kyrkan är från sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Kyrkan är från artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+1900-talet | Kyrkan är från nittonhundratalet. | ‹nittonhundratalet› sind die Jahre 1900 bis 1999, also das 20. Jahrhundert.
+# sv Slottet byggdes på #. (sek, 16 bis 19)
+1500-talet | Slottet byggdes på femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Slottet byggdes på sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Slottet byggdes på sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Slottet byggdes på artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+# sv Romanen utspelar sig på #. (sek, 14 bis 20)
+1300-talet | Romanen utspelar sig på trettonhundratalet. | ‹trettonhundratalet› sind die Jahre 1300 bis 1399, also das 14. Jahrhundert.
+1400-talet | Romanen utspelar sig på fjortonhundratalet. | ‹fjortonhundratalet› sind die Jahre 1400 bis 1499, also das 15. Jahrhundert.
+1500-talet | Romanen utspelar sig på femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Romanen utspelar sig på sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Romanen utspelar sig på sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Romanen utspelar sig på artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+1900-talet | Romanen utspelar sig på nittonhundratalet. | ‹nittonhundratalet› sind die Jahre 1900 bis 1999, also das 20. Jahrhundert.
+# sv Staden grundades på #. (sek, 13 bis 18)
+1200-talet | Staden grundades på tolvhundratalet. | ‹tolvhundratalet› sind die Jahre 1200 bis 1299, also das 13. Jahrhundert.
+1300-talet | Staden grundades på trettonhundratalet. | ‹trettonhundratalet› sind die Jahre 1300 bis 1399, also das 14. Jahrhundert.
+1400-talet | Staden grundades på fjortonhundratalet. | ‹fjortonhundratalet› sind die Jahre 1400 bis 1499, also das 15. Jahrhundert.
+1500-talet | Staden grundades på femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Staden grundades på sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Staden grundades på sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+# sv Tavlan målades på #. (sek, 15 bis 20)
+1400-talet | Tavlan målades på fjortonhundratalet. | ‹fjortonhundratalet› sind die Jahre 1400 bis 1499, also das 15. Jahrhundert.
+1500-talet | Tavlan målades på femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Tavlan målades på sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Tavlan målades på sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Tavlan målades på artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+1900-talet | Tavlan målades på nittonhundratalet. | ‹nittonhundratalet› sind die Jahre 1900 bis 1999, also das 20. Jahrhundert.
+# sv Ordet kom in i svenskan på #. (sek, 14 bis 20)
+1300-talet | Ordet kom in i svenskan på trettonhundratalet. | ‹trettonhundratalet› sind die Jahre 1300 bis 1399, also das 14. Jahrhundert.
+1400-talet | Ordet kom in i svenskan på fjortonhundratalet. | ‹fjortonhundratalet› sind die Jahre 1400 bis 1499, also das 15. Jahrhundert.
+1500-talet | Ordet kom in i svenskan på femtonhundratalet. | ‹femtonhundratalet› sind die Jahre 1500 bis 1599, also das 16. Jahrhundert.
+1600-talet | Ordet kom in i svenskan på sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Ordet kom in i svenskan på sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Ordet kom in i svenskan på artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+1900-talet | Ordet kom in i svenskan på nittonhundratalet. | ‹nittonhundratalet› sind die Jahre 1900 bis 1999, also das 20. Jahrhundert.
+# sv Huset är från slutet av #. (sek, 17 bis 20)
+1600-talet | Huset är från slutet av sextonhundratalet. | ‹sextonhundratalet› sind die Jahre 1600 bis 1699, also das 17. Jahrhundert.
+1700-talet | Huset är från slutet av sjuttonhundratalet. | ‹sjuttonhundratalet› sind die Jahre 1700 bis 1799, also das 18. Jahrhundert.
+1800-talet | Huset är från slutet av artonhundratalet. | ‹artonhundratalet› sind die Jahre 1800 bis 1899, also das 19. Jahrhundert.
+1900-talet | Huset är från slutet av nittonhundratalet. | ‹nittonhundratalet› sind die Jahre 1900 bis 1999, also das 20. Jahrhundert.
+# sv Karl # dog i Norge. (kung)
+XII | Karl den tolfte dog i Norge. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Gustav # sköts på en maskeradbal. (kung)
+III | Gustav den tredje sköts på en maskeradbal. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Erik # fängslades av sin egen bror. (kung)
+XIV | Erik den fjortonde fängslades av sin egen bror. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Karl # tog mark från adeln. (kung)
+XI | Karl den elfte tog mark från adeln. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Unionen med Norge upplöstes under Oscar #. (kung)
+II | Unionen med Norge upplöstes under Oscar den andre. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Carl # Gustaf gifte sig med Silvia. (kung)
+XVI | Carl den sextonde Gustaf gifte sig med Silvia. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Gustav # Adolf stupade vid Lützen. (kung)
+II | Gustav den andre Adolf stupade vid Lützen. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Karl # Johan föddes i Frankrike. (kung)
+XIV | Karl den fjortonde Johan föddes i Frankrike. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# sv Gustav # Adolf avsattes av sina officerare. (kung)
+IV | Gustav den fjärde Adolf avsattes av sina officerare. | Die römische Zahl liest man als Ordnungszahl mit ‹den›: ‹Karl den tolfte›. Bei Männern heißt es ‹förste› und ‹andre›.
+# es Su cumpleaños es el #. (dat)
+1/5 | Su cumpleaños es el uno de mayo. | auch: primero de mayo | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+11/11 | Su cumpleaños es el once de noviembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+21/6 | Su cumpleaños es el veintiuno de junio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es La reunión es el #. (dat)
+2/1 | La reunión es el dos de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+12/10 | La reunión es el doce de octubre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+22/7 | La reunión es el veintidós de julio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Salimos de viaje el #. (dat)
+3/12 | Salimos de viaje el tres de diciembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+13/4 | Salimos de viaje el trece de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+30/4 | Salimos de viaje el treinta de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es El curso empieza el #. (dat)
+7/2 | El curso empieza el siete de febrero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+17/3 | El curso empieza el diecisiete de marzo. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+31/1 | El curso empieza el treinta y uno de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Hay que pagar el recibo antes del #. (dat)
+8/8 | Hay que pagar el recibo antes del ocho de agosto. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+20/9 | Hay que pagar el recibo antes del veinte de septiembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+1/5 | Hay que pagar el recibo antes del uno de mayo. | auch: primero de mayo | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+# es La boda es el #. (dat)
+11/11 | La boda es el once de noviembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+21/6 | La boda es el veintiuno de junio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+2/1 | La boda es el dos de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es La exposición se inaugura el #. (dat)
+12/10 | La exposición se inaugura el doce de octubre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+22/7 | La exposición se inaugura el veintidós de julio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+3/12 | La exposición se inaugura el tres de diciembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Nos mudamos el #. (dat)
+13/4 | Nos mudamos el trece de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+30/4 | Nos mudamos el treinta de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+7/2 | Nos mudamos el siete de febrero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es La tienda estará cerrada el #. (dat)
+17/3 | La tienda estará cerrada el diecisiete de marzo. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+31/1 | La tienda estará cerrada el treinta y uno de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+8/8 | La tienda estará cerrada el ocho de agosto. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es El plazo termina el #. (dat)
+20/9 | El plazo termina el veinte de septiembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+1/5 | El plazo termina el uno de mayo. | auch: primero de mayo | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+11/11 | El plazo termina el once de noviembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Hoy es #. (dat)
+21/6 | Hoy es veintiuno de junio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+2/1 | Hoy es dos de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+12/10 | Hoy es doce de octubre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Nos vemos el #. (dat)
+22/7 | Nos vemos el veintidós de julio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+3/12 | Nos vemos el tres de diciembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+13/4 | Nos vemos el trece de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Han aplazado el concierto al #. (dat)
+30/4 | Han aplazado el concierto al treinta de abril. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+7/2 | Han aplazado el concierto al siete de febrero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+17/3 | Han aplazado el concierto al diecisiete de marzo. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Las vacaciones empiezan el #. (dat)
+31/1 | Las vacaciones empiezan el treinta y uno de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+8/8 | Las vacaciones empiezan el ocho de agosto. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+20/9 | Las vacaciones empiezan el veinte de septiembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Las entradas salen a la venta el #. (dat)
+1/5 | Las entradas salen a la venta el uno de mayo. | auch: primero de mayo | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+11/11 | Las entradas salen a la venta el once de noviembre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+21/6 | Las entradas salen a la venta el veintiuno de junio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Estamos a #. (dat)
+2/1 | Estamos a dos de enero. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+12/10 | Estamos a doce de octubre. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+22/7 | Estamos a veintidós de julio. | Beim Datum stehen Grundzahlen, keine Ordnungszahlen: ‹el tres de mayo› (der dritte Mai).
+# es Nació el #. (voll, 1950 bis 2010)
+1.5.1950 | Nació el uno de mayo de mil novecientos cincuenta. | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+17.3.2010 | Nació el diecisiete de marzo de dos mil diez. | 
+31.8.1987 | Nació el treinta y uno de agosto de mil novecientos ochenta y siete. | 
+# es Se casaron el #. (voll, 1960 bis 2023)
+1.5.1960 | Se casaron el uno de mayo de mil novecientos sesenta. | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+17.3.2023 | Se casaron el diecisiete de marzo de dos mil veintitrés. | 
+31.8.1987 | Se casaron el treinta y uno de agosto de mil novecientos ochenta y siete. | 
+# es Firmaron el contrato el #. (voll, 1990 bis 2025)
+1.5.1990 | Firmaron el contrato el uno de mayo de mil novecientos noventa. | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+17.3.2025 | Firmaron el contrato el diecisiete de marzo de dos mil veinticinco. | 
+31.8.1990 | Firmaron el contrato el treinta y uno de agosto de mil novecientos noventa. | 
+# es Vendieron la casa el #. (voll, 1970 bis 2025)
+1.5.1970 | Vendieron la casa el uno de mayo de mil novecientos setenta. | Der Erste: in Spanien meist ‹el uno›, in Lateinamerika ‹el primero›. Alle anderen Tage sind Grundzahlen.
+17.3.2025 | Vendieron la casa el diecisiete de marzo de dos mil veinticinco. | 
+31.8.1987 | Vendieron la casa el treinta y uno de agosto de mil novecientos ochenta y siete. | 
+# es Vivimos en el # piso. (ord, 1 bis 9, m)
+1.er | Vivimos en el primer piso. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.º | Vivimos en el segundo piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.er | Vivimos en el tercer piso. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Vivimos en el cuarto piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Vivimos en el quinto piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Vivimos en el sexto piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+7.º | Vivimos en el séptimo piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+8.º | Vivimos en el octavo piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+9.º | Vivimos en el noveno piso. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es La oficina está en la # planta. (ord, 1 bis 10, f)
+1.ª | La oficina está en la primera planta. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.ª | La oficina está en la segunda planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | La oficina está en la tercera planta. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | La oficina está en la cuarta planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+5.ª | La oficina está en la quinta planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+6.ª | La oficina está en la sexta planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+7.ª | La oficina está en la séptima planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+8.ª | La oficina está en la octava planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+9.ª | La oficina está en la novena planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+10.ª | La oficina está en la décima planta. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es Es la # vez que vengo. (ord, 1 bis 10, f)
+1.ª | Es la primera vez que vengo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.ª | Es la segunda vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | Es la tercera vez que vengo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | Es la cuarta vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+5.ª | Es la quinta vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+6.ª | Es la sexta vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+7.ª | Es la séptima vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+8.ª | Es la octava vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+9.ª | Es la novena vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+10.ª | Es la décima vez que vengo. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es Quedó en # lugar. (ord, 1 bis 10, m)
+1.er | Quedó en primer lugar. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.º | Quedó en segundo lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.er | Quedó en tercer lugar. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Quedó en cuarto lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Quedó en quinto lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Quedó en sexto lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+7.º | Quedó en séptimo lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+8.º | Quedó en octavo lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+9.º | Quedó en noveno lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+10.º | Quedó en décimo lugar. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es Toma la # calle a la derecha. (ord, 1 bis 4, f)
+1.ª | Toma la primera calle a la derecha. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.ª | Toma la segunda calle a la derecha. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | Toma la tercera calle a la derecha. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | Toma la cuarta calle a la derecha. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es Esperan su # hijo. (ord, 1 bis 6, m)
+1.er | Esperan su primer hijo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.º | Esperan su segundo hijo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.er | Esperan su tercer hijo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Esperan su cuarto hijo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Esperan su quinto hijo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Esperan su sexto hijo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es Voy por el # capítulo. (ord, 1 bis 10, m)
+1.er | Voy por el primer capítulo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.º | Voy por el segundo capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.er | Voy por el tercer capítulo. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Voy por el cuarto capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Voy por el quinto capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Voy por el sexto capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+7.º | Voy por el séptimo capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+8.º | Voy por el octavo capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+9.º | Voy por el noveno capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+10.º | Voy por el décimo capítulo. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es Nos sentamos en la # fila. (ord, 1 bis 10, f)
+1.ª | Nos sentamos en la primera fila. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.ª | Nos sentamos en la segunda fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | Nos sentamos en la tercera fila. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | Nos sentamos en la cuarta fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+5.ª | Nos sentamos en la quinta fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+6.ª | Nos sentamos en la sexta fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+7.ª | Nos sentamos en la séptima fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+8.ª | Nos sentamos en la octava fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+9.ª | Nos sentamos en la novena fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+10.ª | Nos sentamos en la décima fila. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es Estudia # de Medicina. (ord, 1 bis 6)
+1.º | Estudia primero de Medicina. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+2.º | Estudia segundo de Medicina. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.º | Estudia tercero de Medicina. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Estudia cuarto de Medicina. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Estudia quinto de Medicina. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Estudia sexto de Medicina. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es Vive en el #, sin ascensor. (ord, 2 bis 6)
+2.º | Vive en el segundo, sin ascensor. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+3.º | Vive en el tercero, sin ascensor. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.º | Vive en el cuarto, sin ascensor. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+5.º | Vive en el quinto, sin ascensor. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+6.º | Vive en el sexto, sin ascensor. | Bis zehn einzeln zu lernen: ‹cuarto›, ‹quinto›, ‹sexto›, ‹séptimo›, ‹octavo›, ‹noveno›, ‹décimo›.
+# es Es la # semana seguida de lluvia. (ord, 2 bis 10, f)
+2.ª | Es la segunda semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | Es la tercera semana seguida de lluvia. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | Es la cuarta semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+5.ª | Es la quinta semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+6.ª | Es la sexta semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+7.ª | Es la séptima semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+8.ª | Es la octava semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+9.ª | Es la novena semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+10.ª | Es la décima semana seguida de lluvia. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es Ya es su # novela. (ord, 2 bis 10, f)
+2.ª | Ya es su segunda novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+3.ª | Ya es su tercera novela. | Vor einem männlichen Nomen kurz: ‹el primer piso›, ‹el tercer piso›. Sonst voll: ‹el tercero›, ‹la tercera planta›.
+4.ª | Ya es su cuarta novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+5.ª | Ya es su quinta novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+6.ª | Ya es su sexta novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+7.ª | Ya es su séptima novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+8.ª | Ya es su octava novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+9.ª | Ya es su novena novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+10.ª | Ya es su décima novela. | Ordnungszahlen richten sich nach dem Nomen: ‹la cuarta planta›, ‹el cuarto piso›.
+# es La iglesia es del siglo #. (sek, 12 bis 19)
+XII | La iglesia es del siglo doce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIII | La iglesia es del siglo trece. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIV | La iglesia es del siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | La iglesia es del siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | La iglesia es del siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | La iglesia es del siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | La iglesia es del siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | La iglesia es del siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es El castillo se construyó en el siglo #. (sek, 11 bis 16)
+XI | El castillo se construyó en el siglo once. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XII | El castillo se construyó en el siglo doce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIII | El castillo se construyó en el siglo trece. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIV | El castillo se construyó en el siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | El castillo se construyó en el siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | El castillo se construyó en el siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es La novela se desarrolla en el siglo #. (sek, 14 bis 20)
+XIV | La novela se desarrolla en el siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | La novela se desarrolla en el siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | La novela se desarrolla en el siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | La novela se desarrolla en el siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | La novela se desarrolla en el siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | La novela se desarrolla en el siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XX | La novela se desarrolla en el siglo veinte. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es La ciudad se fundó en el siglo #. (sek, 11 bis 18)
+XI | La ciudad se fundó en el siglo once. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XII | La ciudad se fundó en el siglo doce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIII | La ciudad se fundó en el siglo trece. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIV | La ciudad se fundó en el siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | La ciudad se fundó en el siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | La ciudad se fundó en el siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | La ciudad se fundó en el siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | La ciudad se fundó en el siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es El cuadro es de finales del siglo #. (sek, 15 bis 20)
+XV | El cuadro es de finales del siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | El cuadro es de finales del siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | El cuadro es de finales del siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | El cuadro es de finales del siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | El cuadro es de finales del siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XX | El cuadro es de finales del siglo veinte. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es La palabra entró en el español en el siglo #. (sek, 12 bis 20)
+XII | La palabra entró en el español en el siglo doce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIII | La palabra entró en el español en el siglo trece. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIV | La palabra entró en el español en el siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | La palabra entró en el español en el siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | La palabra entró en el español en el siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | La palabra entró en el español en el siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | La palabra entró en el español en el siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | La palabra entró en el español en el siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XX | La palabra entró en el español en el siglo veinte. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es Vivió a principios del siglo #. (sek, 13 bis 20)
+XIII | Vivió a principios del siglo trece. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIV | Vivió a principios del siglo catorce. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XV | Vivió a principios del siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | Vivió a principios del siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | Vivió a principios del siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | Vivió a principios del siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | Vivió a principios del siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XX | Vivió a principios del siglo veinte. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es El palacio es de mediados del siglo #. (sek, 15 bis 19)
+XV | El palacio es de mediados del siglo quince. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVI | El palacio es de mediados del siglo dieciséis. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVII | El palacio es de mediados del siglo diecisiete. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XVIII | El palacio es de mediados del siglo dieciocho. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+XIX | El palacio es de mediados del siglo diecinueve. | Jahrhunderte liest man ab dem elften als Grundzahl: ‹siglo dieciocho›.
+# es Felipe # nació en Madrid. (kung)
+VI | Felipe sexto nació en Madrid. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Felipe # mandó construir El Escorial. (kung)
+II | Felipe segundo mandó construir El Escorial. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Alfonso # murió en Roma. (kung)
+XIII | Alfonso trece murió en Roma. | Könige und Päpste ab elf mit Grundzahl: ‹Alfonso trece›. Bis neun mit Ordnungszahl: ‹Felipe sexto›.
+# es A Alfonso # lo llaman el Sabio. (kung)
+X | A Alfonso décimo lo llaman el Sabio. | auch: diez | Bei der Zahl X geht beides: ‹décimo› und ‹diez›.
+# es El emperador Carlos # se retiró a Yuste. (kung)
+V | El emperador Carlos quinto se retiró a Yuste. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Fernando # abolió la Constitución de Cádiz. (kung)
+VII | Fernando séptimo abolió la Constitución de Cádiz. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Isabel # murió en París. (kung, f)
+II | Isabel segunda murió en París. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Goya retrató a la familia de Carlos #. (kung)
+IV | Goya retrató a la familia de Carlos cuarto. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Luis # hizo ampliar Versalles. (kung)
+XIV | Luis catorce hizo ampliar Versalles. | Könige und Päpste ab elf mit Grundzahl: ‹Alfonso trece›. Bis neun mit Ordnungszahl: ‹Felipe sexto›.
+# es El papa Benedicto # renunció al cargo. (kung)
+XVI | El papa Benedicto dieciséis renunció al cargo. | Könige und Päpste ab elf mit Grundzahl: ‹Alfonso trece›. Bis neun mit Ordnungszahl: ‹Felipe sexto›.
+# es Juan Pablo # nació en Polonia. (kung)
+II | Juan Pablo segundo nació en Polonia. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Alfonso # conquistó Toledo. (kung)
+VI | Alfonso sexto conquistó Toledo. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.
+# es Enrique # se casó seis veces. (kung)
+VIII | Enrique octavo se casó seis veces. | Könige und Päpste bis neun mit Ordnungszahl: ‹Felipe sexto›. Ab elf mit Grundzahl: ‹Alfonso trece›.

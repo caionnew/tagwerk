@@ -143,6 +143,10 @@ const verbDB = (lang, cells) => () => { const db = richDB(lang); db.settings.niv
 const numTaskOf = (lang, start, n, mode, year = false) => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(VAPP.run(`(() => { const o = Math.random; Math.random = () => 0.9; try { return numTask('${lang}', NUM_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${n}, ${year}, '${mode}'); } finally { Math.random = o; } })()`))); };
 const numDB = (lang, tasks) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false;
   db.run = { date:TODAY, lang, queue:tasks.map(t => ({ type:'gen', gen:`time_${lang}`, data:numTaskOf(lang, ...t) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Datum und Ordnungszahlen (seit 26.12.27): Satzanfang, Angabe, Richtung
+const dateDB = (lang, tasks) => () => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false;
+  const mk = ([start, o, dir]) => JSON.parse(JSON.stringify(VAPP.run(`(() => { const r = Math.random; Math.random = () => 0.9; try { return dateTask('${lang}', DATE_FRAMES.${lang}.findIndex(f => f[0].startsWith(${JSON.stringify(start)})), ${JSON.stringify(o)}, '${dir}'); } finally { Math.random = r; } })()`)));
+  db.run = { date:TODAY, lang, queue:tasks.map(t => ({ type:'gen', gen:`time_${lang}`, data:mk(t) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 const verbSheet = lang => [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click(`[data-a=topic][data-t=${lang === 'es' ? 'konjugation' : 'verbform'}]`), click('.pop [data-a=toptab][data-t=num]')];
 // Eine bestimmte Aufgabe „Umbauen“: so lange ziehen, bis Satz und Anfang passen
 const transDB = (lang, make, src, start) => () => {
@@ -418,6 +422,17 @@ const SCENES = [
   ['zahl-lesen', numDB('sv', [['Staden har', 45000, 'read'], ['Det kostar', 47, 'read']]), [click('[data-a=daily]')]],
   ['zahl-hoeren-falsch', numDB('sv', [['Hon är född', 1987, 'hear', true], ['Det kostar', 47, 'read']]), [click('[data-a=daily]'), answer('1978')]],
   ['zahl-hoeren-falsch-es', numDB('es', [['El libro tiene', 453, 'hear'], ['Cuesta', 47, 'read']]), [click('[data-a=daily]'), answer('353')]],
+  ['datum-schreiben', dateDB('sv', [['Vi ses', { n:17, m:3 }, 'write'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
+  ['datum-schreiben-falsch', dateDB('es', [['Nos vemos', { n:3, m:5 }, 'write'], ['Vivimos', { n:3, form:'m' }, 'write']]), [click('[data-a=daily]'), answer('tercero de mayo')]],
+  ['datum-hoeren', dateDB('sv', [['Han är född', { n:17, m:3, y:1987 }, 'hear'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
+  ['datum-hoeren-falsch', dateDB('sv', [['Kursen', { n:17, m:3 }, 'hear'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]'), answer('7.3.')]],
+  ['datum-voll-falsch', dateDB('es', [['Vendieron', { n:31, m:8, y:1987 }, 'hear'], ['Vivimos', { n:3, form:'m' }, 'write']]), [click('[data-a=daily]'), answer('30.8.1987')]],
+  ['datum-jahrhundert', dateDB('sv', [['Slottet', { n:18 }, 'read'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
+  ['datum-jahrhundert-falsch', dateDB('sv', [['Slottet', { n:18 }, 'read'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]'), answer('17')]],
+  ['datum-koenig', dateDB('sv', [['Karl # dog', { n:12 }, 'write'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
+  ['datum-stock-falsch', dateDB('es', [['Vivimos', { n:3, form:'m' }, 'write'], ['Nos vemos', { n:3, m:5 }, 'write']]), [click('[data-a=daily]'), answer('tercero')]],
+  ['datum-blatt', dateDB('sv', [['Vi ses', { n:17, m:3 }, 'write']]), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=datum]')]],
+  ['datum-blatt-es', dateDB('es', [['Nos vemos', { n:17, m:3 }, 'write']]), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=datum]')]],
   ['zahl-blatt', numDB('sv', [['Det kostar', 47, 'read']]), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=zahl]')]],
   ['thema-ueben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=pickTopic]')]],
   ['grammatik', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]')]],

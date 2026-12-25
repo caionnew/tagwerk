@@ -51,7 +51,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Zahlen, was bei 26.12.13 nicht gebaut wurde (24.12.):**
   - **Statistik je Zahlengröße und danach gewichten (C+):** neuer Speicher für eine Übung, die zwei- bis dreimal in der Woche kommt; bis die Zahlen etwas sagen, vergehen Monate. Die Stufe bestimmt die Mischung.
   - **Millionen und Milliarden (C):** ‹en miljon›, ‹un millón de›: eine Regel, die sich in zwei Sätzen lernen lässt; große Zahlen bis 950 000 üben das Hören genauso.
-  - **Dezimalzahlen und Brüche (C+):** ‹tre komma fem›, ‹tres coma cinco›, ‹en halv›. Selten nötig; wenn, dann zusammen mit Datum und Ordnungszahlen (IDEEN.md).
+  - **Dezimalzahlen und Brüche (C+):** ‹tre komma fem›, ‹tres coma cinco›, ‹en halv›. Selten nötig; auch in der Runde mit Datum und Ordnungszahlen (26.12.27) nicht dazugenommen.
   - **Telefonnummern (C):** In beiden Sprachen in Paaren oder einzeln gesprochen, ohne feste Regel; die Aufgabe hätte viele richtige Lesarten.
   - **Zahl sprechen statt tippen (C):** Die Spracherkennung liefert Zahlen meist als Ziffern zurück, geprüft würde also die Erkennung, nicht die Aussprache; in Firefox fehlt sie ganz.
   - **Hunderter-Zählweise auch bei Einwohnern und Höhen sagen (C):** ‹sjuttiosjuhundra personer› hört man kaum; gesagt wird sie nur bei Preisen.

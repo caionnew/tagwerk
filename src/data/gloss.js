@@ -1673,6 +1673,39 @@ läsåret|läsår|das Schuljahr
 läsår||Schuljahr (ett-Wort)
 ungefär||ungefähr
 sjätte||sechste
+femte||fünfte
+sjunde||siebte
+åttonde||achte
+nionde||neunte
+tionde||zehnte
+elfte||elfte
+tolfte||zwölfte
+trettonde||dreizehnte
+femtonde||fünfzehnte
+sextonde||sechzehnte
+sjuttonde||siebzehnte
+artonde||achtzehnte
+nittonde||neunzehnte
+trettionde||dreißigste
+förste|första|erste (bei einem Mann: den förste)
+våningen|våning|das Stockwerk, die Etage
+kapitlet|kapitel|das Kapitel
+raden|rad|die Reihe; i rad = hintereinander
+romanen|roman|der Roman
+maskeradbal||Maskenball (en-Wort)
+fängslades|fängsla|wurde eingesperrt (fängsla)
+adeln|adel|der Adel
+unionen|union|die Union
+upplöstes|upplösa|wurde aufgelöst (upplösa)
+stupade|stupa|fiel, im Krieg (stupa)
+avsattes|avsätta|wurde abgesetzt (avsätta)
+officerare||Offizier, Offiziere (en-Wort)
+karl||Kerl, Mann; auch Vorname: Karl
+carl||Vorname; Carl XVI Gustaf, schwedischer König seit 1973
+oscar||Vorname; Oscar II, schwedischer König 1872–1907
+silvia||Silvia, Königin von Schweden
+lützen||Lützen bei Leipzig, Schlacht 1632
+frankrike||Frankreich
 grundskoleelev||Schüler der Grundschule (Klasse 1–9) (en-Wort)
 tredje||dritte
 gymnasieelev||Gymnasiast (en-Wort)
@@ -6234,7 +6267,7 @@ feliz||glücklich, froh
 navidad||Weihnachten
 nuevo||neu; Año Nuevo = Neujahr; de nuevo = wieder
 menos||weniger; más o menos = ungefähr; por lo menos = mindestens; al menos = mindestens; bei Uhrzeiten: vor (las ocho menos cuarto = 7:45)
-cuarto||Viertel; Zimmer
+cuarto||vierter; Viertel; Zimmer
 cuesta|costar|kostet; cuesta creer = es ist kaum zu glauben; la cuesta = der Hang, die Steigung
 paciencia||Geduld
 deberes||Hausaufgaben
@@ -8069,7 +8102,7 @@ sorprende|sorprender|überrascht
 sorpresa||Überraschung
 taladro||Bohrmaschine
 tarta||Torte, Kuchen
-tercero||Dritter; el tercero = der dritte Stock
+tercero||dritter; el tercero = der dritte Stock
 terminarla|terminar|sie beenden, abschließen
 testigos|testigo|Zeugen
 toca|tocar|ist dran; te toca = du bist dran
@@ -9272,6 +9305,31 @@ tele||Fernseher, Fernsehen (umgangssprachlich)
 pestañear||blinzeln; sin pestañear = ohne mit der Wimper zu zucken
 atraganté|atragantarse|me atraganté = ich verschluckte mich (Indefinido)
 séptima|séptimo|siebte
+sexto||sechster
+sexta|sexto|sechste
+séptimo||siebter
+octavo||achter
+octava|octavo|achte
+noveno||neunter
+novena|noveno|neunte
+décimo||zehnter
+décima|décimo|zehnte
+setiembre|septiembre|September (Nebenform)
+capítulo||Kapitel
+ascensor||Aufzug
+roma||Rom
+sabio||weise; Weiser (Alfonso X el Sabio = Alfons der Weise)
+emperador||Kaiser
+yuste||Yuste, Kloster in Extremadura
+abolir||abschaffen
+abolió|abolir|schaffte ab (abolir)
+retratar||porträtieren
+retrató|retratar|porträtierte (retratar)
+versalles||Versailles
+benedicto||Benedikt (Vorname)
+polonia||Polen
+conquistar||erobern
+conquistó|conquistar|eroberte (conquistar)
 ataque||Angriff, Anfall; ataque de risa = Lachanfall
 risa||Lachen
 roscón||Dreikönigskuchen (roscón de Reyes, ein Hefekranz)
@@ -10827,7 +10885,7 @@ function lookupWord(lang, w){
   // Auch ein Doppelpunkt am Ende („pocas:“), damit Mehrzahl und weibliche Formen gefunden werden
   const k = wordCore(String(w || '').toLowerCase());
   const hit = GLOSS[lang][k] || GLOSS[lang][k.replace(/:/g, '')];
-  if (lang !== 'es') { const n = hit ? null : svNumParse(k); return hit || (n ? { l:'', de:String(n) } : null); }
+  if (lang !== 'es') { const n = hit ? null : svNumParse(k); return hit || (n ? { l:'', de:String(n) } : svOrdParse(k)); }
   const pl = esPluralBase(k);
   // Abgeleitete Verbform, die zugleich Mehrzahl oder weibliche Form eines Wortes von Hand ist (unas: una, unir; bajas: bajo, bajar;
   // cuentas: cuenta, contar): beide Lesarten, wie bei zwei Verben mit derselben Form. Nur Nomen und Adjektive, keine Verbform von Hand
@@ -10857,6 +10915,14 @@ function esPluralBase(k){
     if (e && !e.v) return Object.assign({}, e, { l:e.l || b, fem });
   }
   return null;
+}
+// Schwedische Ordnungszahlen über den eingetragenen (tjugotredje, åttionde) und Jahrhunderte (sjuttonhundratalet), seit 26.12.27
+let SV_ORDS = null;
+function svOrdParse(w){
+  const c = String(w).match(/^(.+)hundratalet?$/), h = c ? svNumParse(c[1] + 'hundra') : 0;
+  if (h) return h % 100 || h < 1000 || h > 2000 ? null : { l:'', de:`${/t$/.test(w) ? 'das ' : ''}${h / 100 + 1}. Jahrhundert (${h} bis ${h + 99})` };
+  const O = SV_ORDS || (SV_ORDS = new Map(Array.from({ length:99 }, (x, i) => [svOrd(i + 1), i + 1]))), n = O.get(w) || O.get(w.replace(/förste$/, 'första'));
+  return n ? { l:'', de:`${n}. (Ordnungszahl)` } : null;
 }
 async function wiktionary(lang, w){
   const word = String(w).toLowerCase();

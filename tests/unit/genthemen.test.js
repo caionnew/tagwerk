@@ -8,7 +8,7 @@ const fresh = lang => app.run(`DB = freshDB(); DB.settings.lang = '${lang}'; S.l
 
 for (const lang of ['sv', 'es']) test(`${lang}: Genus, Uhrzeiten und Zahlen sind Themen mit Generator, Regel und Beispielen`, () => {
   fresh(lang);
-  for (const id of ['genus', 'zeit', 'zahl']) {
+  for (const id of ['genus', 'zeit', 'zahl', 'datum']) {
     const tr = run(`trapMeta('${lang}', '${id}')`);
     assert.equal(tr.kind, 'gen'); assert.ok(tr.short && tr.rule, id);
     assert.ok(run(`!!GENS['${tr.gen}'] && GENS['${tr.gen}'].form && !GENS['${tr.gen}'].daily`), `${id}: eigene Übung, nicht zusätzlich im Tagwerk`);
@@ -23,11 +23,11 @@ for (const lang of ['sv', 'es']) test(`${lang}: Genus, Uhrzeiten und Zahlen sind
     const ex = run('S.pop.examples');
     assert.equal(ex.length, 3);
     assert.ok(ex.every(x => x.target && x.de), JSON.stringify(ex));
-    if (id !== 'genus') assert.ok(ex.every(x => /\d/.test(x.de)), JSON.stringify(ex));
+    if (id !== 'genus') assert.ok(ex.every(x => /\d|^[IVX]+$/.test(x.de)), JSON.stringify(ex));
   }
   // Im Tagwerk weiter gemischt wie bisher (time_*), nicht in den Wochenschwerpunkt
   assert.ok(run(`GENS.time_${lang}.daily`));
-  assert.ok(!run(`focusCandidates('${lang}')`).some(id => ['genus', 'zeit', 'zahl'].includes(id)));
+  assert.ok(!run(`focusCandidates('${lang}')`).some(id => ['genus', 'zeit', 'zahl', 'datum'].includes(id)));
 });
 test('Aufgaben aus dem Tagwerk (Uhrzeiten & Zahlen gemischt) landen am Rundenende beim jeweiligen Thema', () => {
   fresh('sv');

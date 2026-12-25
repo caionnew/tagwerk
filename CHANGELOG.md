@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.27
+**Neu: Datum und Ordnungszahlen in beiden Sprachen.** Sätze und Lesetexte reichen noch weit über ein Jahr, das hier fehlte ganz. Es kommt im Tagwerk mit den Uhrzeiten und Zahlen dran und hat ein eigenes Thema zum Üben.
+- **Schwedisch:** ‹den sjuttonde mars›, ‹på tredje våningen›, ‹på sjuttonhundratalet› (das 18. Jahrhundert), ‹Karl den tolfte›. Zu hören ist vor allem der Unterschied von ‹sjunde›, ‹sjuttonde› und ‹tjugonde› schwer.
+- **Spanisch:** ‹el diecisiete de marzo› mit Grundzahl, ‹el tercer piso›, aber ‹la tercera planta›, ‹siglo dieciocho›, ‹Felipe sexto›, aber ‹Alfonso trece›.
+- **98 Sätze,** bei „Fortgeschritten“ zur Hälfte zum Hören. Ziffern kannst du tippen, wie du magst: 17.3., 17/3, 17 3 oder 17 mars. Nach einem Fehler steht in Worten da, was du getippt hast; bei einem Datum mit Jahr nur der Teil, der nicht stimmt.
+- **Uhrzeiten, Zahlen, Datum kommen wieder öfter:** Seit dem Diktat im Tagwerk machte jeden Tag die Übung Platz, die am besten sitzt, und das waren fast immer die Uhrzeiten. Neues bleibt jetzt an der Hälfte der Tage drin, und in der Übung kommt öfter, was neu ist oder oft falsch.
+- **Wörterbuch:** Ordnungszahlen (schwedisch bis 99, spanisch bis zehn), Jahrhunderte mit den Jahren, dazu gut 30 weitere Wörter.
+
 ## 26.12.26
 **Am Ende der Runde siehst du die alte Quote wieder in der Grafik.** Dein Wunsch vom 24.12.
 - **Ring für vorher, Punkt für jetzt:** So war es bis 26.12.19, nur lag der Ring meist unsichtbar unter dem Punkt, weil ein Tagwerk ein Thema im Median um 0,4 Punkte verschiebt. Er ist jetzt größer als der Punkt; schon bei kleinen Änderungen sitzt der Punkt sichtbar außermittig darin. Der Schweif aus 26.12.20 entfällt.

@@ -702,7 +702,7 @@ function check(){
     const box = $('#answer'); c.input = box ? box.value : c.input;
     if (!c.input.trim()) return;
     const d = ex.data;
-    c.result = d.clock ? (timeMatches(c.input, d.h, d.m) ? 'ok' : 'bad') : (Number(c.input.replace(/\D/g, '')) === d.num ? 'ok' : 'bad');
+    c.result = d.clock ? (timeMatches(c.input, d.h, d.m) ? 'ok' : 'bad') : d.ds ? (dateMatches(r.lang, d, c.input) ? 'ok' : 'bad') : (Number(c.input.replace(/\D/g, '')) === d.num ? 'ok' : 'bad');
   } else {
     const box = $('#answer'); c.input = box ? box.value : c.input;
     // Schwedische Zahl in Worten (seit 26.12.13): Leerzeichen zählen nicht (tvåtusenfemhundra, tvåtusen femhundra)

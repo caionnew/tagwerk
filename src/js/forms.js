@@ -777,7 +777,7 @@ function esOrder(){
 const TRANS_ES = [[esMood, 20], [esWhen, 20], [esToday, 10], [esTold, 18], [esIt, 16], [esAgree, 16], [esIf, 14], [esOrder, 15]];
 const genTransEs = () => transPick(TRANS_ES);
 
-/* ---------- 3) Uhrzeiten & Zahlen ---------- */
+/* ---------- 3) Uhrzeiten, Zahlen, Datum (Datum in datum.js) ---------- */
 const SV_H = ['tolv', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'];
 const ES_H = ['doce', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
 function timeWords(lang, h, m){
@@ -812,10 +812,13 @@ function numWords(lang, n){
   if (ES_TEENS[n]) return ES_TEENS[n];
   return ES_TENS[Math.floor(n / 10)] + (n % 10 ? ' y ' + ES_UNITS[n % 10] : '');
 }
-// only: 'zeit' oder 'zahl' für „Thema üben“ (seit 24.109.0), sonst gemischt wie im Tagwerk
+// only: 'zeit', 'zahl' oder 'datum' für „Thema üben“ (seit 24.109.0), sonst gemischt wie im Tagwerk. Bis 26.12.26 halb Uhrzeiten, halb
+// Zahlen; seit 26.12.27 dazu Datum und Ordnungszahlen (datum.js), je höher die Stufe, desto seltener die leichten Uhrzeiten. Das ist
+// der Anteil, solange alle drei gleich gut sitzen: Dazu zählt die Fehlerquote der letzten 30 Antworten je Teil (ohne Antworten ein Viertel)
+const TIME_MIX = { grund:{ zeit:45, zahl:35, datum:20 }, mittel:{ zeit:35, zahl:35, datum:30 }, fort:{ zeit:25, zahl:38, datum:37 } };
 function genTime(lang, only){
-  // Halb Uhrzeiten, halb Zahlen (bis 26.12.12 zwei Drittel Uhrzeiten: Die Zahlen waren 87 Preise in einem Satz)
-  const isTime = only ? only === 'zeit' : Math.random() < 0.5;
+  const mix = TIME_MIX[topNiv(lang)], need = k => { const [n, bad] = topicTail(lang, k, 30); return mix[k] * (bad + 1) / (n + 4); };
+  const kind = only || pickWeighted(Object.keys(mix), need), isTime = kind === 'zeit';
   const canHear = canSpeak() && voiceFor(lang);
   const dirRoll = Math.random(), dir = dirRoll < 0.5 ? 'read' : dirRoll < 0.72 && canHear ? 'hear' : 'write';
   if (isTime) {
@@ -826,7 +829,7 @@ function genTime(lang, only){
     if (dir === 'write') return { kind:'time', mode:'write', clock, answers:words, full:say, note, label:'Schreib die Uhrzeit in Worten', trap:'zeit' };
     return { kind:'time', mode:dir, say, clock, h, m, answers:[clock], full:say, note, label:dir === 'hear' ? 'Hör zu und schreib die Uhrzeit als Zahl' : 'Schreib die Uhrzeit als Zahl', trap:'zeit' };
   }
-  return genNum(lang, dir, canHear);
+  return kind === 'datum' ? genDate(lang, dir, canHear) : genNum(lang, dir, canHear);
 }
 
 /* ----- Zahlen (seit 26.12.13 neu) -----
@@ -986,7 +989,7 @@ function numSaid(lang, d, n){
 // „Ohne Ton“: aus der Hörvariante wird die Lesevariante mit derselben Uhrzeit oder Zahl
 function timeQuiet(d){
   if (!d || d.kind !== 'time' || d.mode !== 'hear') return d;
-  d.mode = 'read'; d.label = d.clock ? 'Schreib die Uhrzeit als Zahl' : d.fr != null ? 'Schreib die Zahl in Ziffern' : 'Schreib den Preis als Zahl';
+  d.mode = 'read'; d.label = d.clock ? 'Schreib die Uhrzeit als Zahl' : d.ds ? DATE_LABEL[d.mon ? 'dat' : d.ds === 'sek' ? 'sek' : 'zahl'].read : d.fr != null ? 'Schreib die Zahl in Ziffern' : 'Schreib den Preis als Zahl';
   return d;
 }
 // Uhrzeit-Eingabe tolerant prüfen: 7:45, 7.45, 7,45, „7 45“, 7h45 und 745 oder 0745 ohne Trennzeichen sind gleich.
@@ -1377,15 +1380,17 @@ Object.assign(GENS, {
   spot_es:{ lang:'es', form:true, daily:true, label:'Fehler finden', make:genSpotEs, makeFor:t => spotFor('es', t), seen:d => spotSeen('es', d) },
   trans_sv:{ lang:'sv', form:true, daily:true, label:'Umbauen', make:genTransSv, makeFor:transFor(TRANS_SV) },
   trans_es:{ lang:'es', form:true, daily:true, label:'Umbauen', make:genTransEs, makeFor:transFor(TRANS_ES) },
-  time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('sv') },
-  time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten & Zahlen', make:() => genTime('es') },
+  time_sv:{ lang:'sv', form:true, daily:true, label:'Uhrzeiten, Zahlen, Datum', make:() => genTime('sv') },
+  time_es:{ lang:'es', form:true, daily:true, label:'Uhrzeiten, Zahlen, Datum', make:() => genTime('es') },
   strahl_sv:{ lang:'sv', trap:'tid', short:'Zeitstrahl', label:'Zeitstrahl', make:strahlSv, makeFor:tlFor(strahlSv) },
   strahl_es:{ lang:'es', trap:'pasado', short:'Zeitstrahl', label:'Zeitstrahl', make:strahlEs, makeFor:tlFor(strahlEs) },
   genus_sv:{ lang:'sv', form:true, label:'en oder ett?', make:() => genGenus('sv') },
   genus_es:{ lang:'es', form:true, label:'el oder la?', make:() => genGenus('es') },
-  // Nur für „Thema üben“ bei Uhrzeiten und Zahlen (nicht im Tagwerk, nicht in den Listen)
+  // Nur für „Thema üben“ bei Uhrzeiten, Zahlen und Datum (nicht im Tagwerk, nicht in den Listen)
   zeit_sv:{ lang:'sv', form:true, label:'Uhrzeiten', make:() => genTime('sv', 'zeit') },
   zahl_sv:{ lang:'sv', form:true, label:'Zahlen', make:() => genTime('sv', 'zahl') },
+  datum_sv:{ lang:'sv', form:true, label:'Datum & Ordnungszahlen', make:() => genTime('sv', 'datum') },
+  datum_es:{ lang:'es', form:true, label:'Datum & Ordnungszahlen', make:() => genTime('es', 'datum') },
   zeit_es:{ lang:'es', form:true, label:'Uhrzeiten', make:() => genTime('es', 'zeit') },
   zahl_es:{ lang:'es', form:true, label:'Zahlen', make:() => genTime('es', 'zahl') }
 });

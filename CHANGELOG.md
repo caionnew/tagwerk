@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.36
+**Prozentzahlen am Ende des Tagwerks in einer Linie.** Dein Hinweis vom 25.12.
+- **Alle mit Nachkommastelle:** Bisher stand 41 % in der Zeile und 41,1 % darunter. Jetzt überall 41,1 %, auch beim Schnitt in der Legende, und die Rechnung geht auf: 40,2 und +0,9 sind 41,1.
+- **Zwei feste Spalten:** rechts die Quote, davor die Veränderung oder die Quote von vorher, Komma unter Komma, in der Liste, im aufgeklappten Thema und bei „klar über Schnitt“.
+- **Jede Quote nur einmal:** Bei „klar über Schnitt“ stand sie oben gerundet und darunter noch einmal genau. Jetzt steht dort nur noch „28,1 → 25,4 %“.
+- **„Schwerpunkt“:** Wird es auf schmalen Bildschirmen eng, rutscht es unter die Punkte. Vorher stapelten sich die Punkte.
+
 ## 26.12.35
 **Nordlicht flüssig, Fehlerquote über den Sätzen, kürzere Prüfung.** Deine Fotos und Wünsche vom 25.12.
 - **Aufleuchten nach dem Tagwerk:** Es ruckelte, weil die App selbst nur etwa 30 Bilder je Sekunde zeichnete und dafür viel rechnete. Jetzt zeichnet sie jedes Bild, das der Bildschirm zeigt, mit weniger als der halben Arbeit. Oben rechts hatte das Polarlicht eine harte Kante, die ist weg.

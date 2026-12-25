@@ -1141,12 +1141,17 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 /* Rundenende: Ring um die Schätzung vor der Runde, größer als der Punkt für jetzt; dieselben Zeichen klein vor den Zahlen */
 .mstrip .mring{ top:-2px; width:16px; height:16px; margin-left:-8px; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--ink) 75%, transparent); }
 .mstrip .mdot.now{ box-shadow:none; }
-.mfrto{ white-space:nowrap; }
-.mfrto > i{ display:inline-block; width:8px; height:8px; margin:0 4px 0 3px; border-radius:50%; background:var(--bad); }
-.mfrto > .mk-ring{ width:10px; height:10px; margin-bottom:-1px; border:1.5px solid color-mix(in srgb, var(--ink) 75%, transparent); background:none; }
-/* Veränderung durch die Runde, an der Stelle des Pfeils der Themenliste; die Quoten daneben fluchten */
-.mdelta, .mshift{ font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; }
-.mdelta + .mval{ min-width:2.7em; }
+.rc-a > .mk-ring{ display:inline-block; width:10px; height:10px; margin:0 5px -1px 0; border-radius:50%; border:1.5px solid color-mix(in srgb, var(--ink) 75%, transparent); }
+/* Rundenende: Zahlen in zwei festen Spalten, Veränderung oder Quote von vorher und die Quote; gleich breite Ziffern, gleiche Größe,
+   Komma unter Komma. Die mittlere Spalte hält Platz für den Pfeil, auch wo keiner steht (rechts daneben die 7 px, die eine rot hinterlegte Quote übersteht),
+   die rechte ist immer so breit wie eine zweistellige Quote, in jeder Schrift: Vor 5,0 % rückt nichts nach */
+.rcols{ display:inline-grid; grid-template-columns:auto 1.9em auto; align-items:baseline; white-space:nowrap; font-size:var(--fs-4); line-height:1.25; font-variant-numeric:tabular-nums; }
+.rc-a{ text-align:right; color:var(--muted); }
+.rc-m{ text-align:center; color:var(--muted); }
+.rc-m:has(+ .rc-b .cl){ padding-right:7px; }
+.rc-b{ grid-column:3; text-align:right; }
+.rc-b::after{ content:'88,8\a0%'; display:block; height:0; overflow:hidden; visibility:hidden; font-weight:var(--fw-semibold); }
+.rc-l{ font-size:var(--fs-4); font-weight:var(--fw-regular); color:var(--muted); }
 .maxis{ position:relative; height:16px; margin:2px 0 0; font-size:var(--fs-1); color:var(--muted); font-variant-numeric:tabular-nums; }
 .maxis span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
 .maxis span:first-child{ transform:none; }
@@ -1529,10 +1534,11 @@ section.ex #fb:empty{ display:none; }
 .trow{ min-height:46px; padding-top:7px; padding-bottom:7px; }
 .trow .rt{ font-size:var(--fs-5); line-height:1.25; overflow-wrap:break-word; hyphens:auto; }
 .row.static.trow::after{ display:block; content:''; flex:none; width:8px; height:8px; margin-left:4px; visibility:hidden; }
-.tline{ display:flex; align-items:center; gap:10px; margin-top:2px; line-height:1.25; }
+.tline{ display:flex; align-items:flex-start; gap:10px; margin-top:2px; line-height:1.25; }
+/* Wird es eng, rutscht „Schwerpunkt“ unter die Punkte; die Punkte bleiben nebeneinander (seit 26.12.36, vorher stapelten sie sich) */
+.tl-l{ flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
 .tline .mfocus{ margin-left:0; }
-.tline .mright{ margin-left:auto; }
-.tdots{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.tdots{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-height:18px; }
 .tdots i{ width:9px; height:9px; border-radius:50%; background:var(--line); }
 .tdots .d-ok{ background:var(--ok-dim); }
 .tdots .d-near{ background:var(--warn); }
@@ -1675,7 +1681,6 @@ section.ex #fb:empty{ display:none; }
 .tdest{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); color:var(--ink); padding:12px 0 14px; }
 .tdest .txt{ flex:1; min-width:0; }
 button.tdest::after{ content:''; flex:none; width:8px; height:8px; margin-left:4px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
-.tdest .mname{ font-weight:var(--fw-regular); }
 .tdest .mstrip{ margin-top:8px; }
 .rks{ list-style:none; margin:0; padding:0; }
 .rk{ display:flex; align-items:flex-start; gap:10px; padding:14px 0; border-bottom:1px solid var(--line); }

@@ -48,7 +48,7 @@ test('Themenliste (seit 26.12.20): alle Themen der Runde, die mit Fehlern zuerst
   assert.deepEqual(keys(h), [all[0], all[1], all[5], ...all.slice(2).filter(t => t !== all[5])]);
   assert.doesNotMatch(h, /topicsall|weitere Themen|Weniger zeigen/);
   // Ohne Schätzung (hier kein Protokoll) stehen rechts keine Zahlen und darunter keine Legende dazu
-  assert.doesNotMatch(h, /mpct|mdelta|Prozentpunkten/);
+  assert.doesNotMatch(h, /mpct|rcols|Prozentpunkten/);
 });
 test('Bonus: Lücke als Ausdruck, sonst seltenes Inhaltswort; Gewusstes zuerst; keine Funktionswörter', () => {
   const gapItem = bank.find(i => i.gap && i.gap.split(' ').length >= 2);

@@ -508,7 +508,7 @@ function estFigHtml(){
     <path class="ef-g" d="M${lo} 56V84M${hi} 56V84"/><path class="ef-l" d="M${lo} 84V88H${hi}V84"/><text class="ef-t" x="${(lo + hi) / 2}" y="102" text-anchor="middle">zu 95 % hier</text>
   </svg>`;
 }
-const modelKeyHtml = (mu, /** @type {any} */ o = {}) => `<span class="mkey"><span><i class="mk-dot"></i><button type="button" class="term" data-a="term" data-k="schaetzung">Schätzung</button></span><span><i class="mk-band"></i>Bereich</span><span><i class="mk-mu"></i>${o.mu || 'Schnitt'} ${pct(mu)}</span>${o.clear ? '<span><span class="mpct cl kpill">%</span>klar über Schnitt</span>' : ''}</span>`;
+const modelKeyHtml = (mu, /** @type {any} */ o = {}) => `<span class="mkey"><span><i class="mk-dot"></i><button type="button" class="term" data-a="term" data-k="schaetzung">Schätzung</button></span><span><i class="mk-band"></i>Bereich</span><span><i class="mk-mu"></i>${o.mu || 'Schnitt'} ${o.fine ? `${o.fine}\u00a0%` : pct(mu)}</span>${o.clear ? '<span><span class="mpct cl kpill">%</span>klar über Schnitt</span>' : ''}</span>`;
 const changeKeyHtml = () => `<p class="legend akey"><span class="nobr">${arrowSvg(true, 3)}${arrowSvg(true, 1)} besser,</span> <span class="nobr">${arrowSvg(false, 3)} schlechter</span> als die vier Wochen davor; kräftiger = sicherer</p>`;
 // Fehlerquoten teilen eine Skala: bis 50, 75 oder 100 %
 const rateScale = top => (top <= 0.5 ? 0.5 : top <= 0.75 ? 0.75 : 1);

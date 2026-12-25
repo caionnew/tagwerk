@@ -89,22 +89,26 @@ function estShift(prev, now){
   if (prev == null) return null;
   const a = tenths(prev), b = tenths(now), d = b - a;
   return { d, text:d ? `von ${pt1(a / 10)} auf\u00a0${pt1(b / 10)}\u00a0%` : `unverändert ${pt1(b / 10)}\u00a0%`,
-    html:d ? `<span class="mfrto"><i class="mk-ring"></i>${pt1(a / 10)} → <i class="mk-dot"></i>${pt1(b / 10)}\u00a0%</span>` : `unverändert ${pt1(b / 10)}\u00a0%`, num:d ? `${d > 0 ? '+' : '\u2212'}${pt1(Math.abs(d) / 10)}` : '±0' };
+    was:d ? `<i class="mk-ring"></i>${pt1(a / 10)}` : 'unverändert', num:d ? `${d > 0 ? '+' : '\u2212'}${pt1(Math.abs(d) / 10)}` : '±0' };
 }
+// Die Zahlen am Rundenende in zwei Spalten, überall gleich: rechts die Quote, davor, was sich geändert hat (Differenz oder Quote von
+// vorher). Alle mit einer Nachkommastelle, Komma unter Komma (seit 26.12.36, dein Hinweis). Bis dahin stand 41 % neben +0,9 und über
+// 41,1 %, und je Stelle endeten die Zahlen woanders.
+const rateCols = (left, mean, clear, arrow) => `<span class="rcols">${left ? `<span class="rc-a">${left}</span><span class="rc-m">${arrow ? '→' : ''}</span>` : ''}<span class="rc-b"><span class="mpct${clear ? ' cl' : ''}">${pt1(tenths(mean) / 10)}\u00a0%</span></span></span>`;
 const estBefore = (r, id) => (r.est0 && r.est0[id] != null ? r.est0[id] : null);
 // Schätzung eines Themas am Rundenende (Runde mit einem Thema, Wechsel bei „klar über Schnitt“, aufgeklapptes Thema): Quote, von wo
 // nach wo, Streifen mit einem Ring für vorher
 function estParts(r, id, x, M){
   const lang = r.lang, prev = estBefore(r, id), sh = estShift(prev, x.mean), clear = clearSet(lang).has(id);
   const aria = `${modelAria('', x).replace(/^: /, '')}${clear ? ', klar über Schnitt' : ''}${sh ? `, durch ${r.kind === 'daily' ? 'dieses Tagwerk' : 'diese Runde'} ${sh.text}` : ''}`;
-  return { shift:sh ? sh.html : '', sub:sh ? (sh.d ? ' ' : ', ') + sh.html : '', aria, clear, right:modelRight({ mean:x.mean, clear }), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev), key:modelKeyHtml(M.mu, { clear }) };
+  return { aria, line:pill => mLine(`<span class="rc-l">${sh ? 'Fehlerquote' : 'Geschätzte Fehlerquote'}</span>`, rateCols(sh ? sh.was : '', x.mean, pill && clear, !!(sh && sh.d))), strip:modelStripHtml(x, M.mu, rateScale(Math.max(M.mu, x.hi, prev || 0)), prev) };
 }
 // Tipp öffnet „Deine Zahlen“, wo es ein Themenblatt gibt (Genus und Uhrzeiten haben keins)
 const numsAttr = (lang, id) => (id && trapMeta(lang, id) ? `data-a="topic" data-t="${id}" data-z="1"` : '');
-// Zeile mit Namen, Quote, „geschätzte Fehlerquote 13,4 → 14,7 %“ und Streifen, wie in der Themenliste
+// Zeile mit Namen, darunter „Fehlerquote 13,4 → 14,7 %“ und Streifen. Bis 26.12.35 stand die Quote oben gerundet und darunter noch einmal
 function estRowHtml(r, t, id, x, M){
   const e = estParts(r, id, x, M), at = numsAttr(r.lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt">${mLine(`<span class="rt">${esc(keepHyph(t.label))}</span>`, e.right, `geschätzte Fehlerquote${e.sub}`)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="row mrowh" aria-label="${esc(`${t.label}: ${e.aria}`)}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span>${e.line(true)}${e.strip}</span></${tag}>`;
 }
 // Wechsel bei „klar über Schnitt“ als Überschrift. Was „klar“ heißt (90 % hinein, unter 60 % heraus), erklärt der Begriff
 // „Schätzung“ in der Legende; in der Legende selbst stand es in 24.78.1 doppelt.
@@ -124,7 +128,7 @@ function oneTopicHtml(r, t){
     const chg = clearChanges(lang, [id], r.clear0)[0];
     if (chg) lead = `<p class="lead-s grp-lead">${chg.on ? 'Jetzt klar über deinem Schnitt.' : 'Nicht mehr klar über deinem Schnitt.'}</p>`;
     // Die rote Quote erklärt bei einem Wechsel der Satz darüber, sonst die Legende
-    head = `${estRowHtml(r, t, id, x, M)}<p class="legend inrows">${modelKeyHtml(M.mu, { clear:clearSet(lang).has(id) && !chg })}</p>`;
+    head = `${estRowHtml(r, t, id, x, M)}<p class="legend inrows">${modelKeyHtml(M.mu, { fine:pt1(tenths(M.mu) / 10), clear:clearSet(lang).has(id) && !chg })}</p>`;
   } else head = `<div class="row"><span class="txt"><span class="rt">${label}</span></span></div>`;
   // „Thema üben“ nur, wenn die Runde nicht schon dieses Thema war (dort ist es „Noch eine Runde“)
   const links = !off.length ? '' : (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '')
@@ -143,7 +147,7 @@ function clearChangeHtml(r, tps){
   const lang = r.lang, M = topicModel(lang), ids = [...new Set(tps.map(modelIdOf).filter(Boolean))];
   const ch = clearChanges(lang, ids, r.clear0).filter(c => modelX(M, c.id));
   const groups = [true, false].map(on => ch.filter(c => c.on === on)).filter(g => g.length);
-  return groups.map(g => `<h2 class="grp">${clearHead(g[0].on)}</h2><div class="rows">${g.map(c => estRowHtml(r, tps.find(t => modelIdOf(t) === c.id), c.id, modelX(M, c.id), M)).join('')}<p class="legend inrows">${modelKeyHtml(M.mu)}</p></div>`).join('');
+  return groups.map(g => `<h2 class="grp">${clearHead(g[0].on)}</h2><div class="rows">${g.map(c => estRowHtml(r, tps.find(t => modelIdOf(t) === c.id), c.id, modelX(M, c.id), M)).join('')}<p class="legend inrows">${modelKeyHtml(M.mu, { fine:pt1(tenths(M.mu) / 10) })}</p></div>`).join('');
 }
 // Aufgeklapptes Thema (seit 24.78): über den Aufgaben die Schätzung, gebaut wie eine Zeile der Themenliste ohne Namen (der steht
 // darüber): „Geschätzte Fehlerquote“, rechts von wo nach wo, darunter der Streifen; Tipp öffnet „Deine Zahlen“. Die Quote selbst und
@@ -152,7 +156,7 @@ function estInnerHtml(r, t){
   const lang = r.lang, id = modelIdOf(t), M = topicModel(lang), x = modelX(M, id);
   if (!x) return '';
   const e = estParts(r, id, x, M), at = numsAttr(lang, id), tag = at ? 'button' : 'div';
-  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${mLine(`<span class="mlab">${e.shift ? 'Fehlerquote' : 'Geschätzte Fehlerquote'}</span>`, e.shift ? `<span class="mshift">${e.shift}</span>` : e.right)}${e.strip}</span></${tag}>`;
+  return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(`Geschätzte Fehlerquote: ${e.aria}`)}"><span class="txt">${e.line(false)}${e.strip}</span></${tag}>`;
 }
 function topicsHtml(r){
   const tps = roundTopics(r), lang = r.lang;
@@ -177,8 +181,8 @@ function topicsHtml(r){
     const ok = t.dots.length - t.bad - t.off, aria = `${ok} richtig${t.bad ? `, ${t.bad} falsch` : ''}${t.off ? `, ${t.off} mit Fehler außerhalb des Themas` : ''}`;
     const open = S.topicOpen === t.key, sheet = t.trap && t.trap !== 'eigene', id = modelIdOf(t), x = modelX(M, id), sh = x && estShift(estBefore(r, id), x.mean);
     if (sh) moved = true;
-    const est = !x ? '' : (sh ? `<span class="mdelta">${sh.num}</span>` : '') + modelRight({ mean:x.mean, clear:cl.has(id) });
-    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span><span class="tline"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}${est ? `<span class="mright">${est}</span>` : ''}</span></span></button>`;
+    const est = !x ? '' : rateCols(sh ? sh.num : '', x.mean, cl.has(id));
+    const head = `<button type="button" class="row trow${open ? ' open' : ''}" data-a="topicopen" data-k="${esc(t.key)}" aria-expanded="${open}" aria-controls="tdet-${i}"><span class="txt"><span class="rt">${esc(keepHyph(t.label))}</span><span class="tline"><span class="tl-l"><span class="tdots" role="img" aria-label="${aria}">${t.dots.slice(0, 20).map(dot).join('')}${t.dots.length > 20 ? `<b>+${t.dots.length - 20}</b>` : ''}</span>${ft ? focusTag(lang, t.trap) : ''}</span>${est}</span></span></button>`;
     if (!open) return head;
     const links = (sheet ? `<button type="button" class="link" data-a="topic" data-t="${t.trap}">Regel und Beispiele</button>` : '') + (go(t) ? `<button type="button" class="link" ${go(t)}>Thema üben</button>` : '');
     return head + `<div class="tdet${S.topicEnter ? ' enter' : ''}" id="tdet-${i}">${estInnerHtml(r, t)}${roundTasksHtml(t.list, lang)}${links ? `<p class="rk-links">${links}</p>` : ''}</div>`;

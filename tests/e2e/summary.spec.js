@@ -1,5 +1,7 @@
 // Rundenende: Ergebnisleiste, Fehler je Thema ohne sofortige Übungsrunde, passende Knöpfe. Tagesbilanz auf „Heute“.
 const { test, expect, APP, seed, richDB, klarRunDB, topicItems, answerOnly, answerWrong, dayStr, stored } = require('./helpers');
+// Größter Abstand der Kommas aller Zahlen einer Spalte am Rundenende
+const commas = (page, sel) => page.$$eval(`.donebox ${sel}`, L => { const X = L.flatMap(e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const i = n.data.indexOf(','); if (i >= 0) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return [r.getBoundingClientRect().left]; } } return []; }); return X.length < 2 ? 99 : Math.max(...X) - Math.min(...X); });
 test('Kurze Runde: Leiste je Aufgabe, Fehler beim Thema, keine sofortige Übungsrunde', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -93,12 +95,12 @@ test('Tagwerk-Ende: alle Themen mit Punkten, Quote und Veränderung, auch nach e
   // Jede Aufgabe hat ihren Punkt: Kein Thema fehlt
   expect(await page.locator('.tdots i.d-bad, .tdots i.d-off').count()).toBe(await page.locator('.rstrip .rs-bad').count());
   // Quoten und Veränderungen je in einer Spalte; alles falsch: nach oben
-  for (const s of ['.trow .mdelta', '.trow .mval']) await expect.poll(() => page.$$eval(s, els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size), s).toBe(1);
+  for (const s of ['.trow .rc-a', '.trow .rc-b']) await expect.poll(() => page.$$eval(s, els => new Set(els.map(e => Math.round(e.getBoundingClientRect().right))).size), s).toBe(1);
   // Der Name hat die ganze Breite für sich, Veränderung und Quote stehen auf Höhe der Punkte (26.12.21; vorher brachen die Namen um).
   // Geprüft an der Breite, nicht am Umbruch: Der hängt von den Schriften des Rechners ab
-  expect(await page.$$eval('.trow:has(.mval)', L => L.filter(r => { const box = e => r.querySelector(e).getBoundingClientRect(), n = box('.rt'), v = box('.mval'), d = box('.tdots i');
+  expect(await page.$$eval('.trow:has(.rc-b)', L => L.filter(r => { const box = e => r.querySelector(e).getBoundingClientRect(), n = box('.rt'), v = box('.rc-b'), d = box('.tdots i');
     return Math.abs(n.width - box('.txt').width) > 1 || v.top < n.bottom - 1 || Math.abs((v.top + v.bottom) / 2 - (d.top + d.bottom) / 2) > 6; }).length)).toBe(0);
-  await expect(page.locator('.trow .mdelta').first()).toHaveText(/^\+\d+,\d$/);
+  await expect(page.locator('.trow .rc-a').first()).toHaveText(/^\+\d+,\d$/);
   await expect(page.locator('.donebox .rows .legend', { hasText:'Prozentpunkten' })).toHaveText('Geschätzte Fehlerquote, davor die Veränderung durch dieses Tagwerk in Prozentpunkten');
   // Antippen klappt auf: deine Antwort, die Lösung, ins Bild geholt über den Knöpfen; nochmal tippen klappt zu
   const first = page.locator('button.trow').first();
@@ -107,6 +109,9 @@ test('Tagwerk-Ende: alle Themen mit Punkten, Quote und Veränderung, auch nach e
   const det = page.locator('.tdet');
   await expect(det).toHaveCount(1);
   await expect(det.locator('.rk-s').first()).not.toBeEmpty();
+  // Zeile und aufgeklapptes Thema: Komma unter Komma in beiden Spalten, auch schmal (26.12.36)
+  for (const w of [412, 340]) { await page.setViewportSize({ width:w, height:860 }); for (const s of ['.rc-a', '.rc-b']) expect(await commas(page, s), `${s} bei ${w} px`).toBeLessThan(1); }
+  await page.setViewportSize({ width:412, height:860 });
   // Ganz im Bild über den Knöpfen, oder (wenn länger als der Platz) der Kopf oben am Bildrand (intoView: 70 px). Geprüft am Kopf,
   // nicht an der Liste: Ein langer Themenname bricht um („Adjektivendungen & bestimmte Form“, Kopf 68 statt 46 px), dann beginnt
   // die Liste bei 138 px. Bis 24.128.1 hieß es „Liste ab höchstens 130 px“, und die CI scheiterte, wenn dieses Thema mit vielen
@@ -154,7 +159,7 @@ test('Runde mit einem Thema: Schätzung, von wo nach wo, falsche Aufgaben gleich
   await expect(page.locator('.trow')).toHaveCount(0);
   await expect(page.locator('.tdet .rk .w-extra')).toHaveCount(await page.locator('.rstrip .rs').count());
   const row = page.locator('.donebox .mrowh[data-z]');
-  await expect(row.locator('.msub')).toHaveText(/^geschätzte Fehlerquote \d+,\d → \d+,\d\s%$/);
+  await expect(row.locator('.mtop')).toHaveText(/^Fehlerquote\s*\d+,\d\s*→\s*\d+,\d\s%$/);
   // Adjektivendungen lagen vorher bei 77 % über dem Schnitt; zehn falsche machen sie „klar über Schnitt“: unter der Überschrift
   // genannt (24.78.1); die Legende wiederholt es nicht (24.78.2)
   await expect(page.locator('.donebox h2.grp:text-is("Thema dieser Runde") + .grp-lead')).toHaveText('Jetzt klar über deinem Schnitt.');
@@ -187,13 +192,13 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   await expect(on.locator('.mpct.cl')).toHaveCount(1);
   await expect(off.locator('.rt')).toHaveText('Wortstellung im Nebensatz');
   await expect(off.locator('.mpct.cl')).toHaveCount(0);
-  for (const r of [on, off]) await expect(r.locator('.msub')).toHaveText('geschätzte Fehlerquote');
-  await expect(page.locator('.donebox .mring, .donebox .mdelta')).toHaveCount(0);
+  for (const r of [on, off]) await expect(r.locator('.rc-l')).toHaveText('Geschätzte Fehlerquote');
+  await expect(page.locator('.donebox .mring, .donebox .rc-a')).toHaveCount(0);
   // In jedem Abschnitt dieselbe kurze Legende (24.78.2): „klar über Schnitt“ steht nur in den Überschriften
   const keys = page.locator('.donebox .legend.inrows:not(.dkey)');
   await expect(keys).toHaveCount(2);
   expect(await keys.nth(0).textContent()).toBe(await keys.nth(1).textContent());
-  await expect(keys.nth(0)).toHaveText(/^Schätzung\s*Bereich\s*Schnitt \d+\s%$/);
+  await expect(keys.nth(0)).toHaveText(/^Schätzung\s*Bereich\s*Schnitt \d+,\d\s%$/);
   // Tipp öffnet „Deine Zahlen“
   await off.click();
   await expect(page.locator('.pop [data-a=toptab][data-t=num]')).toHaveAttribute('aria-checked', 'true');
@@ -203,6 +208,8 @@ test('Tagwerk-Ende: Thema rein und raus bei „klar über Schnitt“ (fortgesetz
   const est = page.locator('.tdet .tdest');
   await expect(est).toHaveCount(1);
   await expect(est.locator('.mname')).toHaveText('Geschätzte Fehlerquote');
+  // Alle Quoten der Seite, oben, in der Liste und aufgeklappt, enden an derselben Kante, Komma unter Komma
+  expect(await page.locator('.donebox .rc-b').count()).toBeGreaterThanOrEqual(5); expect(await commas(page, '.rc-b')).toBeLessThan(1);
   await expect(est.locator('.msub')).toHaveCount(0);
   const [c1, c2] = await page.$$eval('.trow.open, .tdest', els => els.map(e => { const s = getComputedStyle(e, '::after'), r = e.getBoundingClientRect(); return r.right - parseFloat(getComputedStyle(e).paddingRight) - parseFloat(s.marginRight || 0); }));
   expect(Math.abs(c1 - c2)).toBeLessThan(1);

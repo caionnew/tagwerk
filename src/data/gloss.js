@@ -1,6 +1,105 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `försenat|försenad|verspätet
+sv: `brorsan|brorsa|der Bruder (umgangssprachlich)
+yngre|ung|jünger (Komparativ)
+sämst|dålig|am schlechtesten (Superlativ)
+värre||schlimmer (Komparativ)
+närmast|nära|am nächsten (Superlativ)
+envisare|envis|sturer (Komparativ)
+pendlarna|pendlare|die Pendler
+ständiga|ständig|ständig (bestimmte Form, Plural)
+förseningar|försening|Verspätungen (Plural)
+konstanta|konstant|konstant, ständig (bestimmte Form, Plural)
+eviga|evig|ewig (bestimmte Form, Plural)
+snickaren|snickare|der Tischler, der Schreiner
+gamlare|gammal|falsche Form (richtig: äldre)
+hellre|gärna|lieber (Komparativ)
+föredrar|föredra|vorziehen (Präsens); föredra framför = vorziehen vor
+gärnare|gärna|falsche Form (richtig: hellre)
+kortast|kort|am kürzesten (Superlativ)
+kortaste|kort|kürzeste (Superlativ)
+yngst|ung|am jüngsten (Superlativ)
+yngste|ung|jüngste (Superlativ, bei Männern)
+ungast|ung|falsche Form (richtig: yngst)
+sämre|dålig|schlechter (Komparativ)
+mera||mehr (wie mer)
+enklare|enkel|einfacher (Komparativ)
+dubbelt||doppelt; dubbelt så = doppelt so
+max||höchstens, maximal
+maximalt||höchstens, maximal
+ryms|rymmas|Platz haben, hineinpassen (Präsens)
+rymmer|rymma|fassen, Platz bieten für (Präsens)
+kocken|kock|der Koch, die Köchin
+kock||Koch, Köchin (en-Wort)
+duktigaste|duktig|beste, tüchtigste (Superlativ)
+favoritglass||Lieblingseis (en-Wort)
+sorts|sort|Art (en sorts = eine Art)
+frun|fru|die Frau (Ehefrau)
+bokhandlar|bokhandel|Buchhandlungen (Plural)
+bokhandlarna|bokhandel|die Buchhandlungen
+bokaffärer|bokaffär|Buchläden (Plural)
+envis||stur, hartnäckig
+tjurig||stur, bockig
+tjurskallig||dickköpfig, stur
+likadan||gleich, genauso beschaffen
+avsevärt||beträchtlich, erheblich
+väsentligt||wesentlich
+skandinaviens||Skandinaviens
+sökande||Bewerber, Bewerberin (en-Wort, Plural gleich)
+yrkeserfarenhet||Berufserfahrung (en-Wort)
+yrkeserfarenheten|yrkeserfarenhet|die Berufserfahrung
+arbetslivserfarenhet||Berufserfahrung (en-Wort)
+yrket|yrke|der Beruf
+samtliga||sämtliche, alle
+kandidater|kandidat|Kandidaten, Bewerber (Plural)
+kandidaten|kandidat|der Kandidat, die Kandidatin
+röster|röst|Stimmen (Plural)
+rösterna|röst|die Stimmen
+oväntat||unerwartet; oväntat nog = überraschenderweise
+isolerade|isolerad|isoliert, gedämmt (Plural)
+isolering||Isolierung, Dämmung (en-Wort)
+nybyggen|nybygge|Neubauten (Plural)
+nybyggda|nybyggd|neu gebaut (Plural)
+vanligen||gewöhnlich, meistens
+engagerade|engagerad|engagiert (Plural)
+intresseradare|intresserad|falsche Form (richtig: mer intresserad)
+romanens|roman|des Romans
+uppföljare||Fortsetzung, Nachfolger (en-Wort)
+uppföljaren|uppföljare|die Fortsetzung, der Nachfolger
+fortsättningen|fortsättning|die Fortsetzung
+spännandare|spännande|falsche Form (richtig: mer spännande)
+nattskift||Nachtschicht (ett-Wort)
+nattpass||Nachtschicht (ett-Wort)
+kommissarien|kommissarie|der Kommissar, die Kommissarin
+snarare||eher; snarare än = eher als
+argt|arg|wütend (bei ett-Wörtern)
+argast|arg|am wütendsten (Superlativ)
+ilsken||wütend, zornig
+förbannad||stinksauer (derb); verdammt
+nätters|natt|Nächte (Genitiv Plural: tre nätters arbete = die Arbeit von drei Nächten)
+haglet|hagel|der Hagel (ett-Wort)
+hagel||Hagel (ett-Wort)
+hagelstormen|hagelstorm|der Hagelsturm
+hagelovädret|hageloväder|das Hagelunwetter
+förargar|förarga|ärgern (Präsens)
+affärerna|affär|die Läden, die Geschäfte
+glaciären|glaciär|der Gletscher
+sport||Sport, Sportart (en-Wort)
+idrott||Sport, Sportart (en-Wort)
+omtyckt||beliebt
+fotbollen|fotboll|der Fußball
+herre||Herr (en-Wort)
+barnvagnen|barnvagn|der Kinderwagen
+köerna|kö|die Warteschlangen
+akuten||die Notaufnahme
+akutmottagningen|akutmottagning|die Notaufnahme
+nånsin||jemals (gesprochen für någonsin)
+väntetiderna|väntetid|die Wartezeiten
+kartan|karta|die Karte, der Stadtplan
+stadskartan|stadskarta|der Stadtplan
+centralstationen|centralstation|der Hauptbahnhof
+fiket|fik|das Café (umgangssprachlich)
+försenat|försenad|verspätet
 följaktligen|följaktligen|folglich
 missade|missa|verpassen (Präteritum)
 ändå|ändå|trotzdem, dennoch
@@ -840,7 +939,7 @@ kläder|kläder|Kleider, Kleidung
 kläderna|kläder|die Kleider, die Kleidung
 städade|städa|räumte auf, putzte (Präteritum)
 själva|själv|selbst (Plural)
-dess|dess|dessen, deren (bei Sachen und Firmen)
+dess|dess|dessen, deren (bei Sachen und Firmen); im Vergleich wie desto
 kunder|kund|Kunden (Plural)
 lever|leva|lebt; en lever = eine Leber
 åsikt|åsikt|Meinung, Ansicht
@@ -2134,13 +2233,13 @@ studentfiranden|studentfirande|die Abiturfeiern
 studentfirande||Abiturfeier (ett-Wort)
 stränga|sträng|streng (Plural und bestimmte Form)
 villkor||Bedingung (ett-Wort)
-högst||höchstens
+högst||höchstens; am höchsten
 vägar|väg|Straßen, Wege (Plural)
 hastighetsgränsen|hastighetsgräns|die Geschwindigkeitsbegrenzung
 hastighetsgräns||Geschwindigkeitsbegrenzung (en-Wort)
 räcket|räcke|das Geländer
 räcke||Geländer (ett-Wort)
-minst||mindestens
+minst||mindestens; am wenigsten, am kleinsten
 centimeter||Zentimeter
 föraren|förare|der Fahrer
 förare||Fahrer (en-Wort)
@@ -5350,7 +5449,62 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `tenis||Tennis (el tenis)
+es: `superior||höher; superior a = höher als
+mínimo||Minimum; como mínimo = mindestens
+peligroso||gefährlich
+inscribieron|inscribir|einschreiben; inscribirse = sich anmelden (Indefinido, ellos, ellas)
+atracan|atracar|anlegen (Schiff); überfallen (Präsens, ellos, ellas)
+protestan|protestar|protestieren (Präsens, ellos, ellas)
+atraquen|atracar|anlegen (Schiff); überfallen (Subjuntivo, ellos, ellas)
+protestarán|protestar|protestieren (Futur, ellos, ellas)
+tuyo||deiner; el tuyo = deiner
+superdifícil||superschwer
+extremadamente||äußerst, extrem
+complicadísimo|complicado|äußerst kompliziert
+aparenta|aparentar|aussehen wie, zu sein scheinen (Präsens, él, ella)
+profe||Lehrer, Lehrerin (umgangssprachlich)
+varones|varón|männlich, Jungen (Plural)
+contratista||Bauunternehmer (el contratista)
+asistieron|asistir|teilnehmen, besuchen (Indefinido, ellos, ellas)
+calurosa|caluroso|heiß (Wetter, Orte)
+principalmente||hauptsächlich
+encarecen|encarecer|teurer machen; encarecerse = teurer werden (Präsens, ellos, ellas)
+facturación||Umsatz (la facturación)
+inferior||niedriger, geringer; inferior a = niedriger als
+inferiores|inferior|niedriger, geringer (Plural)
+considerablemente||beträchtlich
+pensionistas|pensionista|Rentner (Plural)
+hierbas|hierba|Kräuter, Gräser
+medicinales|medicinal|Heil-, medizinisch (Plural); hierbas medicinales = Heilkräuter
+carné||Ausweis; Führerschein (el carné de conducir)
+carnet||Ausweis; Führerschein (wie carné)
+oliva||Olive (la oliva); aceite de oliva = Olivenöl
+concede|conceder|gewähren, bewilligen (Präsens, él, ella)
+entretenida|entretenido|unterhaltsam
+entretenido||unterhaltsam
+entretenidísima|entretenido|höchst unterhaltsam
+sumamente||äußerst, höchst
+amena|ameno|unterhaltsam, kurzweilig
+amenísima|ameno|höchst kurzweilig
+divertidísima|divertido|äußerst lustig
+ponencia||Vortrag, Referat (la ponencia)
+estricto||streng
+injusto||ungerecht
+severo||streng, hart
+sumo||äußerster, höchster; a lo sumo = höchstens
+exigente||anspruchsvoll, fordernd
+riguroso||streng, gründlich
+electricidad||Strom, Elektrizität (la electricidad)
+murciélagos|murciélago|Fledermäuse
+peligrosos|peligroso|gefährlich (Plural)
+colecciones|colección|Sammlungen
+valiosas|valioso|wertvoll (Plural)
+alberga|albergar|beherbergen (Präsens, él, ella)
+numismáticas|numismático|Münz- (Plural); colección numismática = Münzsammlung
+ambas|ambos|beide
+solicitantes|solicitante|Bewerber, Bewerberinnen (Plural)
+forestales|forestal|Wald- (Plural); incendio forestal = Waldbrand
+tenis||Tennis (el tenis)
 independiente||unabhängig, selbstständig
 hobby||Hobby (el hobby)
 profesión||Beruf (la profesión)
@@ -5589,7 +5743,7 @@ aprobar|aprobar|bestehen (Prüfung); genehmigen
 echo|echar|werfen (Präsens, ich); echar de menos = vermissen
 llevó|llevar|tragen, bringen (Indefinido, er/sie); llevar a cabo = durchführen
 cabo|cabo|das Ende, das Kap; llevar a cabo = durchführen
-reforma|reforma|die Reform
+reforma|reforma|die Reform; Renovierung, Umbau
 prisa|prisa|die Eile; tener prisa = es eilig haben
 vergüenza|vergüenza|die Scham; dar vergüenza = peinlich sein
 público|público|öffentlich; als Nomen: das Publikum (el público)
@@ -5682,13 +5836,13 @@ llamarte|llamar|dich anrufen
 ganas||Lust; tener ganas de = Lust haben auf
 embargo||sin embargo = trotzdem, jedoch
 suspendió|suspender|ist durchgefallen; suspender = durchfallen
-tanto||so viel; por lo tanto = deshalb; por tanto = deshalb, also; mientras tanto = inzwischen
+tanto||so viel; por lo tanto = deshalb; por tanto = deshalb, also; mientras tanto = inzwischen; tanto mejor = umso besser
 barato||billig
 además||außerdem
 prefiere|preferir|bevorzugt, mag lieber
 contestabas|contestar|du hast geantwortet (Imperfecto)
 sino||sondern (nach Verneinung)
-cuanto||en cuanto = sobald; cuanto más = je mehr
+cuanto||en cuanto = sobald; cuanto más = je mehr; cuanto antes = so bald wie möglich
 iremos|ir|wir werden gehen, fahren
 decisión||Entscheidung
 pregunta||Frage
@@ -5763,7 +5917,7 @@ solo||nur; allein (está solo = ist allein)
 solos|solo|allein (Plural)
 vacaciones||Urlaub, Ferien
 pena||Kummer; Strafe; pena de muerte = Todesstrafe; me da pena = es tut mir leid; vale la pena = es lohnt sich
-tan||so
+tan||so; tan rápido como = so schnell wie
 firmaría|firmar|würde unterschreiben
 nada||nichts
 leerlo|leer|es lesen
@@ -6059,7 +6213,7 @@ llueve|llover|es regnet
 lluvia||Regen
 llámame|llamar|ruf mich an!
 llévate|llevarse|nimm mit!
-lo||es, ihn (Objekt)
+lo||es, ihn (Objekt); mit Adjektiv das: lo peor = das Schlimmste
 los||die (Plural)
 lugar||Ort; en tu lugar = an deiner Stelle
 luz||Licht
@@ -7130,7 +7284,7 @@ cuerpo||Körper; Leiche
 laguna||Lagune
 derechos|derecho|Rechte
 derecho||Recht; Rechtswissenschaft
-menor||kleiner, geringer; el Mar Menor = Lagune in Murcia
+menor||kleiner, geringer; el Mar Menor = Lagune in Murcia; jünger (Geschwister)
 murcia||Murcia (Region im Südosten Spaniens)
 salado||salzig
 estrecho||eng, schmal; als Nomen: die Meerenge; el Estrecho = die Straße von Gibraltar; pasar el Estrecho = die Meerenge durchfahren

@@ -2,6 +2,18 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Was wird nicht trainiert? (deine Frage vom 26.12.), Vergleichen erledigt in 26.12.43
+
+**Gesucht** wurden Bauarten in allen 810 und 883 Sätzen (auch: steht sie in der Lücke?) und in den Übungen, ohne Lesetexte.
+
+- **Vergleichen (A−):** je Sprache ein Satz mit „mehr als“ (stigit kraftigare än väntat, más reclamaciones que), kein ‹lika … som›, kein ‹tan … como›, keine Übung. Die größte Lücke; seit 26.12.43 je 44 Sätze.
+- **ligger, står, sitter; hem, hemma, dit, där (Schwedisch, B+):** 14 und 24 Sätze, in der Lücke fast nie.
+- **Unpersönliches se (Spanisch, B+):** drei Sätze.
+- **Befehlsform (Spanisch, B):** 20 Sätze, keiner in der Lücke; nur im Umbauen.
+- **Keine Lücke: indirekte Rede.** In der Satzbank selten (Spanisch zwei Sätze), aber eine eigene Familie im Umbauen in beiden Sprachen (`svTold`, `svAsked`, `esTold`).
+- **Fertigkeiten:** 25 von rund 2.800 Aufgaben bis zum 23.12. waren Hören (1 %); seit 26.12.11 kommt ein Diktat je Tagwerk dazu. Sprechen und freies Schreiben kommen im Tagwerk nicht vor. Vorschläge dazu in [IDEEN.md](IDEEN.md).
+- **Eigene Übersetzungen gegen die Prüfung:** 199 Fassungen aus dem Deutschen, 18 richtige galten zunächst als falsch (9 %) und sind jetzt drin. Beim Lesen der gut 1.600 erzeugten Fassungen fielen zwei Fehler der Umstell-Regel auf („Este verano, … tantos incendios como.“, „Más suben los alquileres mientras más …“); beide behoben.
+
 ## Üben, ohne Richtiges falsch zu nennen (deine Fragen vom 26.12.), erledigt in 26.12.41 und 26.12.42
 
 **Frage:** Richtige Übersetzungen sollen als richtig zählen, bestimmte Wörter aber gezielt geübt werden. Und die Zeile über der Aufgabe liest man nicht mehr, weil dort meistens nur „Ergänze die Lücke“ steht.

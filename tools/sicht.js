@@ -342,6 +342,11 @@ const SCENES = [
   ['fassungen-lang', runDB('es', 'free', 'Por aquel entonces no tendría dinero para la matrícula, por eso dejó la carrera.'), [click('[data-a=daily]'), answer('Entonces no tendría dinero para la matrícula, por eso deja la carrera'), click('.al-r >> nth=0')]],
   ['fassungen-luecke', runDB('sv', 'cloze', 'Han kommer nog snart.'), [click('[data-a=daily]'), answer('väl')]],
   ['fassungen-gegend', runDB('es', 'free', 'Me da vergüenza hablar delante de un auditorio abarrotado.'), [click('[data-a=daily]'), answer('Me da vergüenza hablar delante de un auditorio abarrotada')]],
+  // Vergleichen & Steigern (seit 26.12.43): Themenblätter, som statt än, mer statt fler
+  ['vergleich-blatt-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=vergleich]')]],
+  ['vergleich-blatt-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=vergleich]')]],
+  ['vergleich-falsch-sv', runDB('sv', 'free', 'Den nya bron blev betydligt dyrare än kommunen hade räknat med.'), [click('[data-a=daily]'), answer('Den nya bron blev mycket dyrare som kommunen hade planerat')]],
+  ['vergleich-falsch-es', runDB('es', 'cloze', 'La facturación es muy inferior a la del año pasado.'), [click('[data-a=daily]'), answer('inferior que')]],
   ['prep-blatt-sv', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   ['prep-blatt-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=prep]')]],
   // Blätter (seit 26.12.18): in der Mitte (Rand oben und unten), ganz unten, ein Wort über dem Themenblatt

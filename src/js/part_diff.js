@@ -23,7 +23,7 @@ function diffSpots(lang, input, best){
   const pickW = (ws, a, b, no) => cores(ws.slice(a, b).filter((_, k) => !no.has(a + k)));
   const mine = r => pickW(I, r.b0, r.b1, split.i), want = r => pickW(B, r.a0, r.a1, split.b);
   const same = (x, y) => { const f = t => deacc(equiv(norm(t, lang), lang)); return !!x && !!y && f(x) === f(y); };
-  /** @type {{ m?:string, w?:string, at?:number, in?:number, order?:string[], move?:string, aux?:boolean, I?:string[], B?:string[] }[]} */
+  /** @type {{ m?:string, w?:string, at?:number, in?:number, order?:string[], move?:string, aux?:boolean, I?:string[], B?:string[], pre?:string[] }[]} */
   const out = split.spot ? [split.spot] : [];
   const used = new Set();
   e.forEach((r, i) => {
@@ -182,8 +182,23 @@ const SV_TPREP = { i:'Dauer', om:'von jetzt an', på:'nach ‹inte› oder ‹f�
 const SV_SPAN = /^(år|månad(er)?|veck(a|or)|dag(ar)?|timm(e|ar)|minut(er)?|sekund(er)?)$/, SV_JAHRZEIT = '(vinter|vintern|sommar|sommaren|höst|hösten|vår|våren)';
 const SV_DETS = ['en ett', 'min mitt mina', 'din ditt dina', 'vår vårt våra', 'er ert era', 'denna detta dessa', 'ingen inget inga', 'vilken vilket vilka', 'annan annat andra', 'sådan sådant sådana', 'egen eget egna'].map(x => x.split(' '));
 const ES_BECOME = { ponerse:'kurz: Gefühl, Aussehen', volverse:'bleibend: Charakter', hacerse:'allmählich: Beruf, Zeit', quedarse:'als Folge, oft ein Verlust', convertirse:'mit ‹en› vor einem Nomen' };
+// Vergleichen (seit 26.12.43): Im Vergleich heißen kleine Wörter etwas anderes als sonst (än als statt noch, que als statt dass)
+const CMP_SV = { 'som/än':{ som:'wie', än:'als' }, 'fler/mer':{ mer:'bei Mengen', fler:'was man zählt' }, 'färre/mindre':{ mindre:'bei Mengen; kleiner', färre:'was man zählt' }, 'flest/mest':{ mest:'bei Mengen', flest:'was man zählt' } };
+const CMP_ES = /^(más|menos|mejor|peor|mayor|menor|tan|tant[oa]s?|mism[oa]s?|igual|inferior(es)?|superior(es)?|prefier\p{L}*|prefer\p{L}*)$/iu;
+function comparePair(lang, m, w, s){
+  const at = t => ({ m:t[m], w:t[w] }), out = t => { const x = at(t); return x.m && x.w ? [x.m, x.w] : null; }, key = [m, w].sort().join('/');
+  if (lang === 'sv') return CMP_SV[key] ? out(CMP_SV[key]) : null;
+  const B = (s.pre || []).concat((s.B || []).slice(0, s.at == null ? 0 : s.at)).map(x => wordCore(x).toLowerCase()).filter(x => CMP_ES.test(x)), head = B[B.length - 1] || '';
+  if (!head) return null;
+  if (key === 'como/que') return /^(mism|igual)/.test(head) ? out({ como:'wie, nach ‹tan›', que:`wie, nach ‹${head}›` }) : out({ como:'wie', que:/^tan/.test(head) ? 'als; so …, dass' : 'als' });
+  if (key === 'de/que' && /^(más|menos)$/.test(head)) return out({ que:'als', de:'als, vor Zahlen' });
+  if (key === 'a/que' && /^(inferior|superior|pref)/.test(head)) return out({ que:'als, nach ‹más›', a:`als, nach ‹${/^pref/.test(head) ? 'preferir' : head}›` });
+  return null;
+}
 function knownPair(lang, s){
   const m = String(s.m).toLowerCase(), w = String(s.w).toLowerCase();
+  const cmp = comparePair(lang, m, w, s);
+  if (cmp) return cmp;
   if (lang === 'sv') {
     const det = SV_DETS.find(g => g.includes(m) && g.includes(w));
     if (det && m !== w) return [m, w].map(x => ['en-Wort', 'ett-Wort', 'Plural'][det.indexOf(x)]);
@@ -345,6 +360,7 @@ function spotTopic(lang, s, best){
     return ws.some(w => verbReadings('sv', w).some(x => /^(Präsens|Präteritum)$/.test(x.t))) ? 'inversion' : '';
   }
   if (!s.m || !s.w) return '';
+  if (comparePair(lang, low(s.m), low(s.w), s) || [s.m, s.w].some(x => /\((Komparativ|Superlativ)/.test((lookupWord(lang, low(x)) || {}).de || ''))) return 'vergleich';
   const set = setTopic(lang, s.m, s.w);
   if (set) return set;
   const l = pairLabels(lang, s);
@@ -381,6 +397,8 @@ function fixInfo(lang, ex, c){
   const want = ex.type === 'cloze' ? clozeFix(ex, c) || clozeOf(ex).gap : c.best || (d && d.answers && d.answers[0]) || '';
   const norm0 = !!(c.why && c.why.kind === 'norm');
   const spots = typed && !c.gaveUp && !norm0 && c.input && (bad || (c.why && c.why.kind === 'vocab')) ? diffSpots(lang, c.input, want) : [];
+  // Lücke: die Wörter davor, für Wörter, die im Vergleich etwas anderes heißen (comparePair)
+  if (gap && spots.length) { const cz = d ? { target:d.prompt || '', pos:String(d.prompt || '').indexOf('___') } : clozeOf(ex); if (cz.pos > 0) spots.forEach(x => { x.pre = diffWords(cz.target.slice(0, cz.pos)); }); }
   // Umbauen: Fehlt eine geprüfte Anpassung, liegt der Fehler dort, und ihr Thema geht dem der Aufgabe vor (seit 26.12.7)
   const part = c.partTrap && trapMeta(lang, c.partTrap) ? c.partTrap : '';
   const own = part || (d ? (d.trap && trapMeta(lang, d.trap) ? d.trap : (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id || '') : item && !['eigene', 'lesen'].includes(item.trap) ? item.trap : '');

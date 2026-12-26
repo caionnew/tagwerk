@@ -17,6 +17,7 @@ const TAT_Q = {
     kollok:['"fatta ett beslut"', '"ställa en fråga"', '"tog examen"', '"ta hänsyn"', '"spelar ingen roll"', '"ta en paus"', '"gick i pension"'],
     idiom:['"ta det lugnt"', '"ingen fara"', '"kostar skjortan"', '"samma båt"', '"fullt upp"', '"bita ihop"'],
     falska:ffQuery('sv'),
+    vergleich:['"större än"', '"bättre än"', '"lika stor som"', '"äldre än"', '"mer än"', '"mindre än"', '"den bästa"'],
     relativ:['"som jag"', '"som bor"', 'vars', '", vilket"', '"vad som"', '"den som"', '"där jag"', '"allt som"']
   },
   es:{
@@ -36,6 +37,7 @@ const TAT_Q = {
     kollok:['"tomar una decisión"', '"hacer una pregunta"', '"dar un paseo"', '"tener razón"', '"hacer cola"', '"me da miedo"', '"echo de menos"'],
     idiom:['"no pasa nada"', '"una mano"', '"la pata"', '"el pelo"', '"pan comido"', '"hecho polvo"'],
     falsos:ffQuery('es'),
+    vergleich:['"más que"', '"mejor que"', '"tan alto como"', '"mayor que"', '"menos que"', '"el mejor"', '"la mejor"'],
     relativ:['"lo que"', '"en el que"', '"con quien"', '"en la que"', '"todo lo que"', '"donde vive"', '"el que"', '"del que"']
   }
 };
@@ -52,6 +54,7 @@ const TAT_ADV = {
     kollok:['"vidta åtgärder"', '"äger rum"', '"dra slutsatser"', '"utgör ett hot"', '"ta ansvar"', '"väckte uppmärksamhet"', '"ta ställning"'],
     idiom:['"över en kam"', '"ko på isen"', '"het gröt"', '"skinn på näsan"', '"i klistret"', '"mitt i handen"'],
     passiv:['"har byggts"', '"måste göras"', 'anses', 'sägs', '"har hittats"', 'diskuterades'],
+    vergleich:['"ju mer"', '"än någonsin"', '"allt fler"', '"betydligt mer"', '"dubbelt så"', '"snarare än"'],
     relativ:['vars', 'varav', 'varpå', '"vilket innebär"', '"något som"', '"som man"', '"dit"']
   },
   es:{
@@ -70,6 +73,7 @@ const TAT_ADV = {
     reflexivo:['"se dio cuenta"', '"me quedé"', '"se puso"', '"nos llevamos"', '"se atrevió"', '"se arrepintió"'],
     cambio:['"llegó a ser"', '"se ha vuelto"', '"se quedó sin"', '"se ha convertido en"', '"se me hace"', '"se puso tenso"'],
     preposiciones:['"consiste en"', '"se trata de"', '"cuenta con"', '"se fía de"', '"insistió en"', '"se negó a"'],
+    vergleich:['"cuanto más"', '"de lo que pensaba"', '"cada vez más"', '"más que nunca"', '"tanto como"', '"el doble de"'],
     relativ:['cuyo', 'cuya', 'cuyos', '"lo cual"', '"el cual"', '"por lo que"', '"de los cuales"', '"según el cual"']
   }
 };

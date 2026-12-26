@@ -77,6 +77,13 @@ Dieselbe Frage für erzeugte Übungen. Eine Übung **sitzt** (`genDone`), wenn v
 - **Fällig** ist eine größere Liste nur, wenn die Übung nicht sitzt und schon mehr Aufgaben gelöst sind, als sie verschiedene hat (`node tools/bestand.js <backup>`, Spalte „Stand“: „Liste“). Dann aber zuerst Erklärung und Übungsform ansehen: Wer 42 verschiedene Aufgaben hatte und noch bei 70 % liegt, dem fehlt selten die dreiundvierzigste.
 - „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen täglich, wenn sie sitzen jeden dritten Tag. Sie brauchen darum mehrere hundert Aufgaben (und haben sie).
 
+Aus Paket 13 („Vergleichen & Steigern“, `vergleich`, beide Sprachen, 26.12.43):
+- **Eine Falle je Satz:** als oder wie (‹än, som›; ‹que, como, de, de lo que, a›), zählbar oder Menge (‹fler, mer›; ‹tantos, tanto›), unregelmäßige Formen, Superlativ allein oder vor dem Nomen, ‹ju … desto›, ‹cuanto más›, immer mehr, höchstens und mindestens. `tests/unit/vergleichen.test.js` prüft, dass jede vorkommt.
+- **Formen, die es nicht gibt** (‹gamlare›, ‹ungast›), sind gute typische Fehler. Sie stehen im Wörterbuch als „falsche Form (richtig: äldre)“; die richtige in Klammern, sonst hält `noteMark` sie für Deutsch.
+- **Kein typischer Fehler,** was eine Lesart hat: ‹dagarna är mest korta› (meistens kurz), ‹dåligare› (bei Krankheit üblich), ‹No tengo más de diez euros› (höchstens zehn).
+- **Neue Wörter:** 29 % der Inhaltswörter in den B2-Sätzen, der Maßstab der Lesetexte ist 34 und 38 %. Die Vergleichswörter selbst sind bekannt und stehen in jedem Satz; dafür hat jeder B2-Satz bis auf einen mindestens ein neues Wort.
+- **Erklärung von Hand auszeichnen,** wenn kleine Wörter darin gemeint sind (nicht ‹el›, ohne ‹no›): Steht ein `‹` im Text, lässt `noteMark` ihn, wie er ist.
+
 Aus Paket 12 („Verben mit Präposition“, `prep`, beide Sprachen, 26.12.17):
 - **Lücke** ist genau eine Präposition, einmal im Satz (Test), ohne Hinweis. Auch ‹del› und ‹al› zählen. Ein zweites ‹på› oder ‹de› im Satz vermeiden; im Spanischen kostet das Wendungen wie ‹faltas de ortografía› (stattdessen ‹errores ortográficos›).
 - **Auswahl:** Verben, deren Präposition nicht die wörtliche ist, dazu solche, die im Deutschen gar keine haben (‹sospechar de›, ‹gå miste om›). Je Satz ein Verb, das in der Sprache noch nicht geübt wird; nicht mehr als 40 % dieselbe Präposition (Test), sonst reicht Raten.

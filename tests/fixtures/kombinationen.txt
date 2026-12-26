@@ -3577,6 +3577,975 @@ Boken trycktes i endast 500 exemplar och är numera mycket eftertraktad.
 # sv passiv | Det finns fortfarande mycket som kan förenklas.
 Det finns ännu mycket som skulle kunna förenklas.
 Det finns ännu mycket som kunde förenklas.
+# sv vergleich | Min bror är äldre än jag.
+Min brorsa är äldre än mig.
+Brorsan är äldre än mig.
+Min brorsa är äldre än vad jag är.
+Brorsan är äldre än vad jag är.
+# sv vergleich | Hon är lika lång som sin mamma.
+Hon är lika stor som hennes mamma.
+# sv vergleich | På vintern är dagarna kortast.
+Om vintern är dagarna som kortast.
+Om vintern har vi de kortaste dagarna.
+# sv vergleich | Vem är yngst i familjen?
+Vem är den yngsta i er familj?
+Vem är den yngsta i din familj?
+Vem är den yngste i er familj?
+Vem är den yngste i din familj?
+# sv vergleich | Maten här är sämre än förra gången.
+Maten är sämre här än sist.
+Maten här smakar sämre än sist.
+Maten är sämre här än senast.
+Maten här smakar sämre än senast.
+Maten är sämre här än den var förra gången.
+Maten här smakar sämre än den var förra gången.
+# sv vergleich | Jag har mer tid än du.
+Jag har mera tid än dig.
+Jag har mera tid än vad du har.
+Jag har mera tid än du har.
+# sv vergleich | Ju mer jag övar, desto lättare blir det.
+Ju mera jag övar, ju lättare blir det.
+Ju mera jag övar, ju lättare går det.
+Ju mer jag övar, ju lättare går det.
+Ju mera jag övar, dess lättare blir det.
+Ju mera jag övar, dess lättare går det.
+Ju mer jag övar, dess lättare går det.
+Ju mer jag tränar, desto enklare blir det.
+Ju mera jag tränar, desto enklare blir det.
+Ju mera jag tränar, desto lättare blir det.
+Ju mera jag tränar, desto lättare går det.
+Ju mer jag tränar, desto lättare går det.
+Ju mera jag övar, desto enklare blir det.
+Det blir lättare ju mera jag övar.
+Det blir lättare ju mera jag tränar.
+Ju mera jag övar, desto lättare går det.
+Ju mera jag tränar, ju lättare går det.
+Ju mera jag tränar, ju lättare blir det.
+Ju mer jag tränar, ju lättare går det.
+# sv vergleich | Filmen var bättre än jag hade väntat mig.
+Filmen var bättre än vad jag förväntade mig.
+Filmen var bättre än vad jag trodde.
+# sv vergleich | Det blir allt dyrare att bo i Stockholm.
+Det blir dyrare och dyrare att leva i Stockholm.
+Att leva i Stockholm blir allt dyrare.
+Att leva i Stockholm blir dyrare och dyrare.
+Det blir ständigt dyrare att leva i Stockholm.
+Det blir bara dyrare och dyrare att leva i Stockholm.
+# sv vergleich | Min lägenhet är inte lika stor som din.
+Min lägenhet är inte så stor som din lägenhet.
+Min lägenhet är mindre än din lägenhet.
+# sv vergleich | Hon är den bästa kocken jag känner.
+Hon är den bästa kock jag vet.
+Hon är den bästa kocken som jag vet.
+Hon är den duktigaste kocken som jag vet.
+Hon är den duktigaste kocken som jag känner.
+Hon är den bästa kock som jag vet.
+Hon är den duktigaste kocken jag vet.
+# sv vergleich | Vilken glass tycker du bäst om?
+Vilken sorts glass tycker du mest om?
+Vilken sorts glass gillar du mest?
+Vilken sorts glass äter du helst?
+# sv vergleich | Han tjänar mindre än sin fru.
+Han tjänar mindre pengar än hans fru.
+Han tjänar sämre än hans fru.
+Han tjänar mindre pengar än sin hustru.
+Han tjänar sämre än sin hustru.
+Han tjänar inte lika mycket som sin hustru.
+Han tjänar inte så mycket som sin hustru.
+Han tjänar mindre pengar än frun.
+Han tjänar sämre än frun.
+# sv vergleich | Det finns allt färre bokhandlar.
+Det finns färre och färre bokaffärer.
+Det blir allt färre bokaffärer.
+Det blir färre och färre bokaffärer.
+# sv vergleich | Kom så fort som möjligt!
+Kom hit så snabbt som möjligt!
+Kom hit så snart som möjligt!
+Kom hit så fort du kan!
+Kom hit så snabbt du kan!
+Kom hit så snart du kan!
+Kom hit så fort det går!
+Kom hit så snabbt det går!
+# sv vergleich | Han är precis lika envis som sin pappa.
+Han är lika envis som hans pappa.
+Han är lika tjurig som hans pappa.
+Han är lika tjurskallig som hans pappa.
+Han är lika tjurig som sin pappa.
+Han är lika tjurskallig som sin pappa.
+Han är precis lika tjurig som hans pappa.
+Han är exakt lika tjurig som hans pappa.
+Han är exakt lika envis som hans pappa.
+Han är exakt lika tjurskallig som hans pappa.
+Han är precis lika tjurskallig som hans pappa.
+Han är exakt lika tjurig som sin pappa.
+Han är exakt lika tjurskallig som sin pappa.
+# sv vergleich | Hon har samma cykel som jag.
+Hon har likadan cykel som mig.
+Hon har en likadan cykel som mig.
+Hon har samma sorts cykel som mig.
+Hon har likadan cykel som jag har.
+Hon har en likadan cykel som jag har.
+Hon har samma sorts cykel som jag har.
+# sv vergleich | Den nya bron blev betydligt dyrare än kommunen hade räknat med.
+Den nya bron blev mycket dyrare än vad kommunen hade planerat.
+Nya bron blev mycket dyrare än vad kommunen hade planerat.
+Den nya bron blev avsevärt dyrare än vad kommunen hade planerat.
+Nya bron blev avsevärt dyrare än vad kommunen hade planerat.
+Den nya bron blev klart dyrare än vad kommunen hade planerat.
+Nya bron blev klart dyrare än vad kommunen hade planerat.
+Den nya bron blev väsentligt dyrare än vad kommunen hade planerat.
+Nya bron blev väsentligt dyrare än vad kommunen hade planerat.
+Nya bron blev betydligt dyrare än vad kommunen hade planerat.
+Nya bron kostade betydligt mer än vad kommunen hade planerat.
+Den nya bron kostade betydligt mer än vad kommunen hade planerat.
+Den nya bron blev mycket dyrare än kommunen hade planerat.
+Nya bron blev mycket dyrare än kommunen hade planerat.
+Den nya bron blev avsevärt dyrare än kommunen hade planerat.
+Nya bron blev avsevärt dyrare än kommunen hade planerat.
+Den nya bron blev klart dyrare än kommunen hade planerat.
+Nya bron blev klart dyrare än kommunen hade planerat.
+Den nya bron blev väsentligt dyrare än kommunen hade planerat.
+Nya bron blev väsentligt dyrare än kommunen hade planerat.
+Nya bron blev betydligt dyrare än kommunen hade planerat.
+Nya bron kostade betydligt mer än kommunen hade planerat.
+Den nya bron kostade betydligt mer än kommunen hade planerat.
+Den nya bron blev betydligt dyrare än vad kommunen planerat för.
+Den nya bron blev mycket dyrare än vad kommunen planerat för.
+Nya bron blev mycket dyrare än vad kommunen planerat för.
+Den nya bron blev avsevärt dyrare än vad kommunen planerat för.
+Nya bron blev avsevärt dyrare än vad kommunen planerat för.
+Den nya bron blev klart dyrare än vad kommunen planerat för.
+Nya bron blev klart dyrare än vad kommunen planerat för.
+Den nya bron blev väsentligt dyrare än vad kommunen planerat för.
+Nya bron blev väsentligt dyrare än vad kommunen planerat för.
+Nya bron blev betydligt dyrare än vad kommunen planerat för.
+Nya bron kostade betydligt mer än vad kommunen planerat för.
+Den nya bron kostade betydligt mer än vad kommunen planerat för.
+Den nya bron blev mycket dyrare än kommunen planerat för.
+Nya bron blev mycket dyrare än kommunen planerat för.
+Den nya bron blev avsevärt dyrare än kommunen planerat för.
+Nya bron blev avsevärt dyrare än kommunen planerat för.
+Den nya bron blev klart dyrare än kommunen planerat för.
+Nya bron blev klart dyrare än kommunen planerat för.
+Den nya bron blev väsentligt dyrare än kommunen planerat för.
+Nya bron blev väsentligt dyrare än kommunen planerat för.
+Nya bron blev betydligt dyrare än kommunen planerat för.
+Nya bron kostade betydligt mer än kommunen planerat för.
+Den nya bron kostade betydligt mer än kommunen planerat för.
+Den nya bron blev betydligt dyrare än vad kommunen räknat med.
+Den nya bron blev mycket dyrare än vad kommunen räknat med.
+Nya bron blev mycket dyrare än vad kommunen räknat med.
+Den nya bron blev avsevärt dyrare än vad kommunen räknat med.
+Nya bron blev avsevärt dyrare än vad kommunen räknat med.
+Den nya bron blev klart dyrare än vad kommunen räknat med.
+Nya bron blev klart dyrare än vad kommunen räknat med.
+Den nya bron blev väsentligt dyrare än vad kommunen räknat med.
+Nya bron blev väsentligt dyrare än vad kommunen räknat med.
+Nya bron blev betydligt dyrare än vad kommunen räknat med.
+Nya bron kostade betydligt mer än vad kommunen räknat med.
+Den nya bron kostade betydligt mer än vad kommunen räknat med.
+Den nya bron blev mycket dyrare än vad kommunen planerat.
+Nya bron blev mycket dyrare än vad kommunen planerat.
+Den nya bron blev avsevärt dyrare än vad kommunen planerat.
+Nya bron blev avsevärt dyrare än vad kommunen planerat.
+Den nya bron blev klart dyrare än vad kommunen planerat.
+Nya bron blev klart dyrare än vad kommunen planerat.
+Den nya bron blev väsentligt dyrare än vad kommunen planerat.
+Nya bron blev väsentligt dyrare än vad kommunen planerat.
+Nya bron blev betydligt dyrare än vad kommunen planerat.
+Nya bron kostade betydligt mer än vad kommunen planerat.
+Den nya bron kostade betydligt mer än vad kommunen planerat.
+Den nya bron blev betydligt dyrare än vad kommunen hade tänkt sig.
+Den nya bron blev mycket dyrare än vad kommunen hade tänkt sig.
+Nya bron blev mycket dyrare än vad kommunen hade tänkt sig.
+Den nya bron blev avsevärt dyrare än vad kommunen hade tänkt sig.
+Nya bron blev avsevärt dyrare än vad kommunen hade tänkt sig.
+Den nya bron blev klart dyrare än vad kommunen hade tänkt sig.
+Nya bron blev klart dyrare än vad kommunen hade tänkt sig.
+Den nya bron blev väsentligt dyrare än vad kommunen hade tänkt sig.
+Nya bron blev väsentligt dyrare än vad kommunen hade tänkt sig.
+Nya bron blev betydligt dyrare än vad kommunen hade tänkt sig.
+Nya bron kostade betydligt mer än vad kommunen hade tänkt sig.
+Den nya bron kostade betydligt mer än vad kommunen hade tänkt sig.
+Den nya bron blev mycket dyrare än vad kommunen hade räknat med.
+Nya bron blev mycket dyrare än vad kommunen hade räknat med.
+Nya bron blev mycket dyrare än vad kommunen hade beräknat.
+Den nya bron blev mycket dyrare än vad kommunen hade beräknat.
+Den nya bron blev avsevärt dyrare än vad kommunen hade räknat med.
+Nya bron blev avsevärt dyrare än vad kommunen hade räknat med.
+Nya bron blev avsevärt dyrare än vad kommunen hade beräknat.
+Den nya bron blev avsevärt dyrare än vad kommunen hade beräknat.
+Den nya bron blev klart dyrare än vad kommunen hade räknat med.
+Nya bron blev klart dyrare än vad kommunen hade räknat med.
+Nya bron blev klart dyrare än vad kommunen hade beräknat.
+Den nya bron blev klart dyrare än vad kommunen hade beräknat.
+Den nya bron blev väsentligt dyrare än vad kommunen hade räknat med.
+Nya bron blev väsentligt dyrare än vad kommunen hade räknat med.
+Nya bron blev väsentligt dyrare än vad kommunen hade beräknat.
+Den nya bron blev väsentligt dyrare än vad kommunen hade beräknat.
+Nya bron blev betydligt dyrare än vad kommunen hade räknat med.
+Nya bron kostade betydligt mer än vad kommunen hade räknat med.
+Nya bron kostade betydligt mer än vad kommunen hade beräknat.
+Nya bron blev betydligt dyrare än vad kommunen hade beräknat.
+Den nya bron kostade betydligt mer än vad kommunen hade räknat med.
+Den nya bron kostade betydligt mer än vad kommunen hade beräknat.
+Den nya bron blev betydligt dyrare än vad kommunen hade beräknat.
+Den nya bron blev mycket dyrare än kommunen räknat med.
+Nya bron blev mycket dyrare än kommunen räknat med.
+Den nya bron blev avsevärt dyrare än kommunen räknat med.
+Nya bron blev avsevärt dyrare än kommunen räknat med.
+Den nya bron blev klart dyrare än kommunen räknat med.
+Nya bron blev klart dyrare än kommunen räknat med.
+Den nya bron blev väsentligt dyrare än kommunen räknat med.
+Nya bron blev väsentligt dyrare än kommunen räknat med.
+Nya bron blev betydligt dyrare än kommunen räknat med.
+Nya bron kostade betydligt mer än kommunen räknat med.
+Den nya bron kostade betydligt mer än kommunen räknat med.
+Den nya bron blev mycket dyrare än kommunen planerat.
+Nya bron blev mycket dyrare än kommunen planerat.
+Den nya bron blev avsevärt dyrare än kommunen planerat.
+Nya bron blev avsevärt dyrare än kommunen planerat.
+Den nya bron blev klart dyrare än kommunen planerat.
+Nya bron blev klart dyrare än kommunen planerat.
+Den nya bron blev väsentligt dyrare än kommunen planerat.
+Nya bron blev väsentligt dyrare än kommunen planerat.
+Nya bron blev betydligt dyrare än kommunen planerat.
+Nya bron kostade betydligt mer än kommunen planerat.
+Den nya bron kostade betydligt mer än kommunen planerat.
+Den nya bron blev mycket dyrare än kommunen hade tänkt sig.
+Nya bron blev mycket dyrare än kommunen hade tänkt sig.
+Den nya bron blev avsevärt dyrare än kommunen hade tänkt sig.
+Nya bron blev avsevärt dyrare än kommunen hade tänkt sig.
+Den nya bron blev klart dyrare än kommunen hade tänkt sig.
+Nya bron blev klart dyrare än kommunen hade tänkt sig.
+Den nya bron blev väsentligt dyrare än kommunen hade tänkt sig.
+Nya bron blev väsentligt dyrare än kommunen hade tänkt sig.
+Nya bron blev betydligt dyrare än kommunen hade tänkt sig.
+Nya bron kostade betydligt mer än kommunen hade tänkt sig.
+Den nya bron kostade betydligt mer än kommunen hade tänkt sig.
+Nya bron blev mycket dyrare än kommunen hade räknat med.
+Nya bron blev mycket dyrare än kommunen hade beräknat.
+Den nya bron blev mycket dyrare än kommunen hade beräknat.
+Nya bron blev avsevärt dyrare än kommunen hade räknat med.
+Nya bron blev avsevärt dyrare än kommunen hade beräknat.
+Den nya bron blev avsevärt dyrare än kommunen hade beräknat.
+Nya bron blev klart dyrare än kommunen hade räknat med.
+Nya bron blev klart dyrare än kommunen hade beräknat.
+Den nya bron blev klart dyrare än kommunen hade beräknat.
+Nya bron blev väsentligt dyrare än kommunen hade räknat med.
+Nya bron blev väsentligt dyrare än kommunen hade beräknat.
+Den nya bron blev väsentligt dyrare än kommunen hade beräknat.
+Nya bron kostade betydligt mer än kommunen hade räknat med.
+Nya bron kostade betydligt mer än kommunen hade beräknat.
+Nya bron blev betydligt dyrare än kommunen hade beräknat.
+Den nya bron kostade betydligt mer än kommunen hade beräknat.
+# sv vergleich | Göteborg är landets näst största stad och har Skandinaviens största hamn.
+Göteborg är den näst största staden i landet och har den största hamnen i Skandinavien.
+Göteborg är näst störst i landet och har den största hamnen i Skandinavien.
+Göteborg är Sveriges näst största stad och har den största hamnen i Skandinavien.
+Göteborg är Sveriges näst största stad med Skandinaviens största hamn.
+# sv vergleich | Ju högre räntorna stiger, desto färre unga familjer har råd med ett radhus.
+Ju högre räntan stiger, desto färre unga familjer har råd med radhus.
+Ju högre räntan stiger, ju färre unga familjer har råd med radhus.
+Ju högre räntan stiger, dess färre unga familjer har råd med radhus.
+Ju högre räntan stiger, desto färre unga familjer har råd att köpa radhus.
+Ju högre räntan stiger, ju färre unga familjer har råd att köpa radhus.
+Ju högre räntan stiger, dess färre unga familjer har råd att köpa radhus.
+Ju högre räntan stiger, desto färre unga familjer har råd att köpa ett radhus.
+Ju högre räntan stiger, ju färre unga familjer har råd att köpa ett radhus.
+Ju högre räntan stiger, dess färre unga familjer har råd att köpa ett radhus.
+Ju högre räntan stiger, ju färre unga familjer har råd med ett radhus.
+Ju högre räntan stiger, ju färre unga familjer kan köpa ett radhus.
+Ju högre räntan stiger, dess färre unga familjer har råd med ett radhus.
+Ju högre räntan stiger, dess färre unga familjer kan köpa ett radhus.
+Ju högre räntan stiger, desto färre unga familjer kan köpa ett radhus.
+Ju mer räntorna stiger, desto färre unga familjer har råd med radhus.
+Ju mer räntorna stiger, ju färre unga familjer har råd med radhus.
+Ju mer räntorna stiger, dess färre unga familjer har råd med radhus.
+Ju högre räntorna stiger, ju färre unga familjer har råd med radhus.
+Ju högre räntorna stiger, dess färre unga familjer har råd med radhus.
+Ju mer räntorna stiger, desto färre unga familjer har råd att köpa radhus.
+Ju mer räntorna stiger, ju färre unga familjer har råd att köpa radhus.
+Ju mer räntorna stiger, dess färre unga familjer har råd att köpa radhus.
+Ju högre räntorna stiger, ju färre unga familjer har råd att köpa radhus.
+Ju högre räntorna stiger, dess färre unga familjer har råd att köpa radhus.
+Ju mer räntorna stiger, desto färre unga familjer har råd att köpa ett radhus.
+Ju mer räntorna stiger, ju färre unga familjer har råd att köpa ett radhus.
+Ju mer räntorna stiger, dess färre unga familjer har råd att köpa ett radhus.
+Ju högre räntorna stiger, ju färre unga familjer har råd att köpa ett radhus.
+Ju högre räntorna stiger, dess färre unga familjer har råd att köpa ett radhus.
+Ju mer räntorna stiger, ju färre unga familjer har råd med ett radhus.
+Ju mer räntorna stiger, ju färre unga familjer kan köpa ett radhus.
+Ju mer räntorna stiger, dess färre unga familjer har råd med ett radhus.
+Ju mer räntorna stiger, dess färre unga familjer kan köpa ett radhus.
+Ju mer räntorna stiger, desto färre unga familjer kan köpa ett radhus.
+Ju högre räntorna stiger, ju färre unga familjer kan köpa ett radhus.
+Ju högre räntorna stiger, dess färre unga familjer kan köpa ett radhus.
+# sv vergleich | Av alla sökande hade hon mest yrkeserfarenhet.
+Hon hade mest yrkeserfarenhet av samtliga sökande.
+Av samtliga sökande var det hon som hade mest yrkeserfarenhet.
+Av samtliga sökande var det hon som hade mest arbetslivserfarenhet.
+Av samtliga sökande var det hon som hade mest erfarenhet av yrket.
+Av alla sökande var det hon som hade mest arbetslivserfarenhet.
+Av alla sökande var det hon som hade mest erfarenhet av yrket.
+Av samtliga sökande var hon den som hade mest yrkeserfarenhet.
+Av samtliga sökande var hon den som hade mest arbetslivserfarenhet.
+Av samtliga sökande var hon den som hade mest erfarenhet av yrket.
+Av alla sökande var hon den som hade mest arbetslivserfarenhet.
+Av alla sökande var hon den som hade mest erfarenhet av yrket.
+Av samtliga sökande hade hon den största yrkeserfarenheten.
+Av samtliga sökande hade hon störst yrkeserfarenhet.
+Av samtliga sökande hade hon längst yrkeserfarenhet.
+Av samtliga sökande hade hon mest arbetslivserfarenhet.
+Av samtliga sökande hade hon mest erfarenhet av yrket.
+Av alla kandidater hade hon den största yrkeserfarenheten.
+Av alla kandidater hade hon störst yrkeserfarenhet.
+Av alla kandidater hade hon längst yrkeserfarenhet.
+Av alla kandidater hade hon mest arbetslivserfarenhet.
+Av alla kandidater hade hon mest erfarenhet av yrket.
+Av alla som sökte hade hon den största yrkeserfarenheten.
+Av alla som sökte hade hon störst yrkeserfarenhet.
+Av alla som sökte hade hon längst yrkeserfarenhet.
+Av alla som sökte hade hon mest arbetslivserfarenhet.
+Av alla som sökte hade hon mest erfarenhet av yrket.
+# sv vergleich | Överraskande nog fick den yngsta kandidaten flest röster.
+Oväntat nog fick den yngsta kandidaten de flesta rösterna.
+Till allas förvåning fick den yngsta kandidaten de flesta rösterna.
+# sv vergleich | Äldre hus är oftast sämre isolerade än nybyggen.
+Äldre hus är för det mesta sämre isolerade än nya hus.
+Gamla hus är för det mesta sämre isolerade än nya hus.
+Äldre hus är för det mesta sämre isolerade än nybyggda hus.
+Gamla hus är för det mesta sämre isolerade än nybyggda hus.
+Äldre hus är för det mesta sämre isolerade än nybyggda.
+Gamla hus är för det mesta sämre isolerade än nybyggda.
+Äldre hus är för det mesta sämre isolerade än nya.
+Gamla hus är för det mesta sämre isolerade än nya.
+Gamla hus är för det mesta sämre isolerade än nybyggen.
+Gamla hus är oftast sämre isolerade än nya hus.
+Gamla hus är vanligtvis sämre isolerade än nya hus.
+Gamla hus är vanligen sämre isolerade än nya hus.
+Gamla hus är i regel sämre isolerade än nya hus.
+Gamla hus har oftast sämre isolering än nya hus.
+Äldre hus är vanligtvis sämre isolerade än nya hus.
+Äldre hus är vanligen sämre isolerade än nya hus.
+Äldre hus är i regel sämre isolerade än nya hus.
+Oftast är äldre hus sämre isolerade än nya hus.
+Äldre hus har oftast sämre isolering än nya hus.
+Gamla hus är oftast sämre isolerade än nybyggda hus.
+Gamla hus är vanligtvis sämre isolerade än nybyggda hus.
+Gamla hus är vanligen sämre isolerade än nybyggda hus.
+Gamla hus är i regel sämre isolerade än nybyggda hus.
+Gamla hus har oftast sämre isolering än nybyggda hus.
+Äldre hus är vanligtvis sämre isolerade än nybyggda hus.
+Äldre hus är vanligen sämre isolerade än nybyggda hus.
+Äldre hus är i regel sämre isolerade än nybyggda hus.
+Oftast är äldre hus sämre isolerade än nybyggda hus.
+Äldre hus har oftast sämre isolering än nybyggda hus.
+Gamla hus är oftast sämre isolerade än nybyggda.
+Gamla hus är vanligtvis sämre isolerade än nybyggda.
+Gamla hus är vanligen sämre isolerade än nybyggda.
+Gamla hus är i regel sämre isolerade än nybyggda.
+Gamla hus har oftast sämre isolering än nybyggda.
+Äldre hus är vanligtvis sämre isolerade än nybyggda.
+Äldre hus är vanligen sämre isolerade än nybyggda.
+Äldre hus är i regel sämre isolerade än nybyggda.
+Oftast är äldre hus sämre isolerade än nybyggda.
+Äldre hus har oftast sämre isolering än nybyggda.
+Gamla hus är oftast sämre isolerade än nya.
+Gamla hus är vanligtvis sämre isolerade än nya.
+Gamla hus är vanligen sämre isolerade än nya.
+Gamla hus är i regel sämre isolerade än nya.
+Gamla hus har oftast sämre isolering än nya.
+Äldre hus är vanligtvis sämre isolerade än nya.
+Äldre hus är vanligen sämre isolerade än nya.
+Äldre hus är i regel sämre isolerade än nya.
+Oftast är äldre hus sämre isolerade än nya.
+Äldre hus har oftast sämre isolering än nya.
+Gamla hus är vanligtvis sämre isolerade än nybyggen.
+Gamla hus är vanligen sämre isolerade än nybyggen.
+Gamla hus är i regel sämre isolerade än nybyggen.
+Gamla hus har oftast sämre isolering än nybyggen.
+Gamla hus är oftast inte lika väl isolerade som nybyggen.
+# sv vergleich | Ungdomarna är mer politiskt intresserade idag än för tio år sedan.
+Ungdomar är idag mer politiskt intresserade än för tio år sedan.
+Ungdomar är mer politiskt intresserade nu än för tio år sedan.
+Ungdomar är politiskt mer intresserade nu än för tio år sedan.
+Ungdomar är mer politiskt intresserade nuförtiden än för tio år sedan.
+Ungdomar är politiskt mer intresserade nuförtiden än för tio år sedan.
+Ungdomar är mer politiskt engagerade idag än för tio år sedan.
+Ungdomar är politiskt mer intresserade idag än för tio år sedan.
+Dagens ungdomar är politiskt mer intresserade än för tio år sedan.
+Ungdomarna är politiskt mer intresserade nu än för tio år sedan.
+Ungdomarna är politiskt mer intresserade nuförtiden än för tio år sedan.
+# sv vergleich | Romanens uppföljare är ännu mer spännande än den första delen.
+Uppföljaren till romanen är än mer spännande än den första delen.
+Uppföljaren till romanen är än mer spännande än första delen.
+Uppföljaren till romanen är än mer spännande än första boken.
+Uppföljaren till romanen är än mer spännande än den första boken.
+Uppföljaren till romanen är än mer spännande än det första bandet.
+Uppföljaren till romanen är ännu mer spännande än första delen.
+Uppföljaren till romanen är ännu mer spännande än första boken.
+Uppföljaren till romanen är till och med mer spännande än första boken.
+Uppföljaren till romanen är till och med mer spännande än första delen.
+Uppföljaren till romanen är ännu mer spännande än den första boken.
+Uppföljaren till romanen är till och med mer spännande än den första boken.
+Uppföljaren till romanen är ännu mer spännande än det första bandet.
+Uppföljaren till romanen är till och med mer spännande än det första bandet.
+Uppföljaren till romanen är till och med mer spännande än den första delen.
+Fortsättningen på romanen är än mer spännande än den första delen.
+Fortsättningen på romanen är än mer spännande än första delen.
+Fortsättningen på romanen är än mer spännande än första boken.
+Fortsättningen på romanen är än mer spännande än den första boken.
+Fortsättningen på romanen är än mer spännande än det första bandet.
+Fortsättningen på romanen är ännu mer spännande än första delen.
+Fortsättningen på romanen är ännu mer spännande än första boken.
+Fortsättningen på romanen är till och med mer spännande än första boken.
+Fortsättningen på romanen är till och med mer spännande än första delen.
+Fortsättningen på romanen är ännu mer spännande än den första boken.
+Fortsättningen på romanen är till och med mer spännande än den första boken.
+Fortsättningen på romanen är ännu mer spännande än det första bandet.
+Fortsättningen på romanen är till och med mer spännande än det första bandet.
+Fortsättningen på romanen är till och med mer spännande än den första delen.
+Romanens fortsättning är än mer spännande än den första delen.
+Romanens fortsättning är än mer spännande än första delen.
+Romanens fortsättning är än mer spännande än första boken.
+Romanens fortsättning är än mer spännande än den första boken.
+Romanens fortsättning är än mer spännande än det första bandet.
+Romanens fortsättning är ännu mer spännande än första delen.
+Romanens fortsättning är ännu mer spännande än första boken.
+Romanens fortsättning är till och med mer spännande än första boken.
+Romanens fortsättning är till och med mer spännande än första delen.
+Romanens fortsättning är ännu mer spännande än den första boken.
+Romanens fortsättning är till och med mer spännande än den första boken.
+Romanens fortsättning är ännu mer spännande än det första bandet.
+Romanens fortsättning är till och med mer spännande än det första bandet.
+Romanens fortsättning är till och med mer spännande än den första delen.
+Fortsättningen av romanen är än mer spännande än den första delen.
+Fortsättningen av romanen är än mer spännande än första delen.
+Fortsättningen av romanen är än mer spännande än första boken.
+Fortsättningen av romanen är än mer spännande än den första boken.
+Fortsättningen av romanen är än mer spännande än det första bandet.
+Fortsättningen av romanen är ännu mer spännande än första delen.
+Fortsättningen av romanen är ännu mer spännande än första boken.
+Fortsättningen av romanen är till och med mer spännande än första boken.
+Fortsättningen av romanen är till och med mer spännande än första delen.
+Fortsättningen av romanen är ännu mer spännande än den första boken.
+Fortsättningen av romanen är till och med mer spännande än den första boken.
+Fortsättningen av romanen är ännu mer spännande än det första bandet.
+Fortsättningen av romanen är till och med mer spännande än det första bandet.
+Fortsättningen av romanen är till och med mer spännande än den första delen.
+Romanens uppföljare är än mer spännande än första delen.
+Romanens uppföljare är än mer spännande än första boken.
+Uppföljaren är än mer spännande än första boken.
+Uppföljaren är än mer spännande än första delen.
+Romanens uppföljare är än mer spännande än den första boken.
+Uppföljaren är än mer spännande än den första boken.
+Romanens uppföljare är än mer spännande än det första bandet.
+Uppföljaren är än mer spännande än det första bandet.
+Uppföljaren är än mer spännande än den första delen.
+Romanens uppföljare är ännu mer spännande än första boken.
+Romanens uppföljare är till och med mer spännande än första boken.
+Uppföljaren är till och med mer spännande än första boken.
+Uppföljaren är ännu mer spännande än första boken.
+Romanens uppföljare är till och med mer spännande än första delen.
+Uppföljaren är till och med mer spännande än första delen.
+Uppföljaren är ännu mer spännande än första delen.
+Romanens uppföljare är till och med mer spännande än den första boken.
+Uppföljaren är till och med mer spännande än den första boken.
+Uppföljaren är ännu mer spännande än den första boken.
+Romanens uppföljare är till och med mer spännande än det första bandet.
+Uppföljaren är till och med mer spännande än det första bandet.
+Uppföljaren är ännu mer spännande än det första bandet.
+Uppföljaren är till och med mer spännande än den första delen.
+# sv vergleich | De senaste åren har allt fler vargar vandrat in i södra Sverige.
+Under de senaste åren har fler och fler vargar vandrat in i södra Sverige.
+Under de senaste åren har fler och fler vargar vandrat in till södra Sverige.
+Under de senaste åren har fler och fler vargar invandrat till södra Sverige.
+Under de senaste åren har fler och fler vargar kommit till södra Sverige.
+Under de senaste åren har fler och fler vargar sökt sig till södra Sverige.
+Under de senaste åren har fler och fler vargar tagit sig till södra Sverige.
+Under de senaste åren har fler och fler vargar vandrat in i Sydsverige.
+Under de senaste åren har allt fler vargar vandrat in till södra Sverige.
+Under de senaste åren har allt fler vargar invandrat till södra Sverige.
+Under de senaste åren har allt fler vargar kommit till södra Sverige.
+Under de senaste åren har allt fler vargar sökt sig till södra Sverige.
+Under de senaste åren har allt fler vargar tagit sig till södra Sverige.
+Under de senaste åren har allt fler vargar vandrat in i Sydsverige.
+Under de senaste åren har det vandrat in allt fler vargar i Sydsverige.
+Under de senaste åren har det vandrat in allt fler vargar i södra Sverige.
+På senare år har fler och fler vargar vandrat in i södra Sverige.
+På senare år har fler och fler vargar vandrat in till södra Sverige.
+På senare år har fler och fler vargar invandrat till södra Sverige.
+På senare år har fler och fler vargar kommit till södra Sverige.
+På senare år har fler och fler vargar sökt sig till södra Sverige.
+På senare år har fler och fler vargar tagit sig till södra Sverige.
+På senare år har fler och fler vargar vandrat in i Sydsverige.
+På senare år har allt fler vargar vandrat in till södra Sverige.
+På senare år har allt fler vargar invandrat till södra Sverige.
+På senare år har allt fler vargar kommit till södra Sverige.
+På senare år har allt fler vargar sökt sig till södra Sverige.
+På senare år har allt fler vargar tagit sig till södra Sverige.
+På senare år har allt fler vargar vandrat in i Sydsverige.
+På senare år har det vandrat in allt fler vargar i Sydsverige.
+På senare år har det vandrat in allt fler vargar i södra Sverige.
+Under senare år har fler och fler vargar vandrat in i södra Sverige.
+Under senare år har fler och fler vargar vandrat in till södra Sverige.
+Under senare år har fler och fler vargar invandrat till södra Sverige.
+Under senare år har fler och fler vargar kommit till södra Sverige.
+Under senare år har fler och fler vargar sökt sig till södra Sverige.
+Under senare år har fler och fler vargar tagit sig till södra Sverige.
+Under senare år har fler och fler vargar vandrat in i Sydsverige.
+Under senare år har allt fler vargar vandrat in till södra Sverige.
+Under senare år har allt fler vargar invandrat till södra Sverige.
+Under senare år har allt fler vargar kommit till södra Sverige.
+Under senare år har allt fler vargar sökt sig till södra Sverige.
+Under senare år har allt fler vargar tagit sig till södra Sverige.
+Under senare år har allt fler vargar vandrat in i Sydsverige.
+Under senare år har det vandrat in allt fler vargar i Sydsverige.
+Under senare år har det vandrat in allt fler vargar i södra Sverige.
+De senaste åren har fler och fler vargar vandrat in till södra Sverige.
+De senaste åren har fler och fler vargar invandrat till södra Sverige.
+De senaste åren har fler och fler vargar kommit till södra Sverige.
+De senaste åren har fler och fler vargar sökt sig till södra Sverige.
+De senaste åren har fler och fler vargar tagit sig till södra Sverige.
+De senaste åren har fler och fler vargar vandrat in i Sydsverige.
+Allt fler vargar har de senaste åren vandrat in till södra Sverige.
+Allt fler vargar har de senaste åren vandrat in i Sydsverige.
+De senaste åren har det vandrat in allt fler vargar i Sydsverige.
+# sv vergleich | Efter tre nattskift verkade kommissarien snarare trött än arg.
+Efter tre nattpass verkade kommissarien mer trött än arg.
+Efter tre nattpass verkade kommissarien mer trött än ilsken.
+Efter tre nattpass verkade kommissarien mer trött än rasande.
+Efter tre nattpass verkade kommissarien mer trött än förbannad.
+Efter tre nattskift såg kommissarien mer trött ut än arg.
+Efter tre nattskift såg kommissarien mer trött ut än ilsken.
+Efter tre nattskift såg kommissarien mer trött ut än rasande.
+Efter tre nattskift såg kommissarien mer trött ut än förbannad.
+Efter tre nattskift verkade kommissarien mer trött än ilsken.
+Efter tre nattskift tycktes kommissarien mer trött än ilsken.
+Efter tre nätters arbete verkade kommissarien mer trött än ilsken.
+Efter tre nätters jobb verkade kommissarien mer trött än ilsken.
+Efter tre nattskift verkade kommissarien mer trött än rasande.
+Efter tre nattskift tycktes kommissarien mer trött än rasande.
+Efter tre nätters arbete verkade kommissarien mer trött än rasande.
+Efter tre nätters jobb verkade kommissarien mer trött än rasande.
+Efter tre nattskift verkade kommissarien mer trött än förbannad.
+Efter tre nattskift tycktes kommissarien mer trött än förbannad.
+Efter tre nätters arbete verkade kommissarien mer trött än förbannad.
+Efter tre nätters jobb verkade kommissarien mer trött än förbannad.
+Efter tre nattskift tycktes kommissarien mer trött än arg.
+Efter tre nätters arbete verkade kommissarien mer trött än arg.
+Efter tre nätters jobb verkade kommissarien mer trött än arg.
+Efter tre nattpass verkade kommissarien snarare trött än ilsken.
+Efter tre nattpass verkade kommissarien snarare trött än rasande.
+Efter tre nattpass verkade kommissarien snarare trött än förbannad.
+Efter tre nattskift såg kommissarien snarare trött ut än ilsken.
+Efter tre nattskift såg kommissarien snarare trött ut än rasande.
+Efter tre nattskift såg kommissarien snarare trött ut än förbannad.
+Efter tre nattskift tycktes kommissarien snarare trött än ilsken.
+Efter tre nätters arbete verkade kommissarien snarare trött än ilsken.
+Efter tre nätters jobb verkade kommissarien snarare trött än ilsken.
+Efter tre nattskift tycktes kommissarien snarare trött än rasande.
+Efter tre nätters arbete verkade kommissarien snarare trött än rasande.
+Efter tre nätters jobb verkade kommissarien snarare trött än rasande.
+Efter tre nattskift tycktes kommissarien snarare trött än förbannad.
+Efter tre nätters arbete verkade kommissarien snarare trött än förbannad.
+Efter tre nätters jobb verkade kommissarien snarare trött än förbannad.
+# sv vergleich | Mer än hälften av skörden förstördes av haglet.
+Över hälften av skörden förstördes av hagel.
+Över hälften av skörden blev förstörd av hagel.
+Över hälften av skörden har förstörts av hagel.
+Över hälften av skörden förstördes på grund av hagel.
+Över hälften av skörden blev förstörd av haglet.
+Över hälften av skörden blev förstörd av hagelstormen.
+Över hälften av skörden blev förstörd av hagelovädret.
+Över hälften av skörden förstördes av hagelstormen.
+Över hälften av skörden har förstörts av hagelstormen.
+Över hälften av skörden förstördes på grund av hagelstormen.
+Över hälften av skörden förstördes av hagelovädret.
+Över hälften av skörden har förstörts av hagelovädret.
+Över hälften av skörden förstördes på grund av hagelovädret.
+Över hälften av skörden har förstörts av haglet.
+Över hälften av skörden förstördes på grund av haglet.
+Mer än halva skörden förstördes av hagel.
+Mer än halva skörden blev förstörd av hagel.
+Mer än halva skörden har förstörts av hagel.
+Mer än halva skörden förstördes på grund av hagel.
+Mer än halva skörden blev förstörd av haglet.
+Mer än halva skörden blev förstörd av hagelstormen.
+Mer än halva skörden blev förstörd av hagelovädret.
+Mer än halva skörden förstördes av hagelstormen.
+Mer än halva skörden har förstörts av hagelstormen.
+Mer än halva skörden förstördes på grund av hagelstormen.
+Mer än halva skörden förstördes av hagelovädret.
+Mer än halva skörden har förstörts av hagelovädret.
+Mer än halva skörden förstördes på grund av hagelovädret.
+Mer än halva skörden har förstörts av haglet.
+Mer än halva skörden förstördes på grund av haglet.
+Haglet förstörde mer än halva skörden.
+Mer än hälften av skörden blev förstörd av hagel.
+Mer än hälften av skörden har förstörts av hagel.
+Mer än hälften av skörden förstördes på grund av hagel.
+Mer än hälften av skörden blev förstörd av hagelstormen.
+Mer än hälften av skörden blev förstörd av hagelovädret.
+Mer än hälften av skörden har förstörts av hagelstormen.
+Mer än hälften av skörden förstördes på grund av hagelstormen.
+Mer än hälften av skörden har förstörts av hagelovädret.
+Mer än hälften av skörden förstördes på grund av hagelovädret.
+# sv vergleich | Det som irriterar pendlarna mest är de ständiga förseningarna.
+Vad som stör pendlarna mest är de ständiga förseningarna.
+Vad som stör pendlarna mest är alla förseningar.
+Vad som stör pendlarna mest är de konstanta förseningarna.
+Vad som stör pendlarna mest är de eviga förseningarna.
+Det som stör pendlarna mest är alla förseningar.
+Det som stör pendlarna mest är de konstanta förseningarna.
+Det som stör pendlarna mest är de eviga förseningarna.
+De ständiga förseningarna är det som stör pendlarna mest.
+Vad som retar pendlarna mest är de ständiga förseningarna.
+Vad som retar pendlarna mest är alla förseningar.
+Vad som retar pendlarna mest är de konstanta förseningarna.
+Vad som retar pendlarna mest är de eviga förseningarna.
+Det som retar pendlarna mest är alla förseningar.
+Det som retar pendlarna mest är de konstanta förseningarna.
+Det som retar pendlarna mest är de eviga förseningarna.
+De ständiga förseningarna är det som retar pendlarna mest.
+Vad som irriterar pendlarna mest är alla förseningar.
+Vad som irriterar pendlarna mest är de konstanta förseningarna.
+Vad som irriterar pendlarna mest är de eviga förseningarna.
+Mest irriterar pendlarna sig på de konstanta förseningarna.
+Mest irriterar pendlarna sig på de eviga förseningarna.
+# sv vergleich | En av stadens äldsta butiker måste stänga i höst.
+En av stans äldsta affärer måste stänga i höst.
+En av stans äldsta affärer måste stänga till hösten.
+En av stans äldsta affärer måste slå igen i höst.
+En av stans äldsta affärer måste lägga ner i höst.
+En av stans äldsta butiker tvingas stänga i höst.
+En av stans äldsta butiker tvingas stänga till hösten.
+En av stans äldsta butiker måste stänga till hösten.
+En av stans äldsta butiker måste slå igen i höst.
+En av stans äldsta butiker måste lägga ner i höst.
+En av de äldsta butikerna i staden måste stänga till hösten.
+En av de äldsta butikerna i staden måste slå igen i höst.
+En av de äldsta butikerna i staden måste lägga ner i höst.
+En av de äldsta butikerna i stan måste stänga till hösten.
+En av de äldsta butikerna i stan måste slå igen i höst.
+En av de äldsta butikerna i stan måste lägga ner i höst.
+En av stadens äldsta affärer måste stänga till hösten.
+En av stadens äldsta affärer måste slå igen i höst.
+En av stadens äldsta affärer måste lägga ner i höst.
+En av de äldsta affärerna i staden måste stänga till hösten.
+En av de äldsta affärerna i staden måste slå igen i höst.
+En av de äldsta affärerna i staden måste lägga ner i höst.
+En av de äldsta affärerna i stan måste stänga till hösten.
+En av de äldsta affärerna i stan måste slå igen i höst.
+En av de äldsta affärerna i stan måste lägga ner i höst.
+En av stadens äldsta butiker tvingas stänga till hösten.
+# sv vergleich | Glaciären är bara hälften så lång som för hundra år sedan.
+Glaciären är numera bara hälften så lång som den var för hundra år sedan.
+Glaciären är numera bara halvt så lång som den var för hundra år sedan.
+Glaciären är numera bara halvt så lång som för hundra år sedan.
+Glaciären är nu bara hälften så lång som den var för hundra år sedan.
+Glaciären är nu bara halvt så lång som den var för hundra år sedan.
+Glaciären är nu bara halvt så lång som för hundra år sedan.
+Glaciären är idag bara hälften så lång som den var för hundra år sedan.
+Glaciären är idag bara halvt så lång som den var för hundra år sedan.
+Glaciären är idag bara halvt så lång som för hundra år sedan.
+Glaciären är endast hälften så lång som den var för hundra år sedan.
+Glaciären är inte mer än hälften så lång som den var för hundra år sedan.
+Glaciären är bara halvt så lång som den var för hundra år sedan.
+# sv vergleich | Om snickaren har tid redan imorgon, desto bättre.
+Om snickaren hinner redan imorgon, så mycket bättre.
+Om snickaren kan redan imorgon, så mycket bättre.
+Om snickaren kan komma redan imorgon, så mycket bättre.
+Om snickaren redan har tid imorgon, så mycket bättre.
+Har snickaren tid redan imorgon är det desto bättre.
+Om snickaren hinner redan imorgon är det desto bättre.
+Om snickaren kan redan imorgon är det desto bättre.
+Om snickaren kan komma redan imorgon är det desto bättre.
+Om snickaren redan har tid imorgon är det desto bättre.
+Har snickaren tid redan imorgon är det så mycket bättre.
+Om snickaren hinner redan imorgon är det så mycket bättre.
+Om snickaren kan redan imorgon är det så mycket bättre.
+Om snickaren kan komma redan imorgon är det så mycket bättre.
+Om snickaren redan har tid imorgon är det så mycket bättre.
+Har snickaren tid redan imorgon, ännu bättre.
+Desto bättre om snickaren hinner redan imorgon.
+Desto bättre om snickaren kan redan imorgon.
+Desto bättre om snickaren kan komma redan imorgon.
+Desto bättre om snickaren redan har tid imorgon.
+Så mycket bättre om snickaren hinner redan imorgon.
+Så mycket bättre om snickaren kan redan imorgon.
+Så mycket bättre om snickaren kan komma redan imorgon.
+Så mycket bättre om snickaren redan har tid imorgon.
+Om snickaren hinner redan imorgon, ännu bättre.
+Om snickaren kan redan imorgon, ännu bättre.
+Om snickaren kan komma redan imorgon, ännu bättre.
+Om snickaren redan har tid imorgon, ännu bättre.
+Ännu bättre om snickaren hinner redan imorgon.
+Ännu bättre om snickaren kan redan imorgon.
+Ännu bättre om snickaren kan komma redan imorgon.
+Ännu bättre om snickaren redan har tid imorgon.
+# sv vergleich | Ingen annan sport är lika populär i Sverige som fotboll.
+Ingen annan idrott är så populär i Sverige som fotboll.
+Ingen annan idrott är så populär i Sverige som fotbollen.
+Ingen annan sport i Sverige är så populär som fotboll.
+Ingen sport i Sverige är så populär som fotboll.
+Ingen sport i Sverige är så populär som fotbollen.
+Ingen annan sport i Sverige är så populär som fotbollen.
+Ingen sport är så populär i Sverige som fotboll.
+Det finns ingen sport som är så populär i Sverige som fotboll.
+Det finns ingen sport som är så populär i Sverige som fotbollen.
+Ingen sport är så populär i Sverige som fotbollen.
+Det finns ingen annan sport som är så populär i Sverige som fotboll.
+Det finns ingen annan sport som är så populär i Sverige som fotbollen.
+Ingen annan sport är så populär i Sverige som fotbollen.
+Ingen annan idrott är lika omtyckt i Sverige som fotboll.
+Ingen annan idrott är lika omtyckt i Sverige som fotbollen.
+Ingen annan idrott är lika populär i Sverige som fotbollen.
+Ingen sport i Sverige är lika populär som fotboll.
+Ingen sport i Sverige är lika populär som fotbollen.
+Ingen annan sport i Sverige är lika populär som fotbollen.
+Ingen sport är lika omtyckt i Sverige som fotboll.
+Det finns ingen sport som är lika omtyckt i Sverige som fotboll.
+Det finns ingen sport som är lika omtyckt i Sverige som fotbollen.
+Ingen sport är lika omtyckt i Sverige som fotbollen.
+Det finns ingen annan sport som är lika omtyckt i Sverige som fotboll.
+Det finns ingen annan sport som är lika omtyckt i Sverige som fotbollen.
+Ingen annan sport är lika omtyckt i Sverige som fotbollen.
+Det finns ingen sport som är lika populär i Sverige som fotboll.
+Det finns ingen sport som är lika populär i Sverige som fotbollen.
+Ingen sport är lika populär i Sverige som fotbollen.
+Det finns ingen annan sport som är lika populär i Sverige som fotbollen.
+# sv vergleich | En äldre herre hjälpte henne att lyfta in barnvagnen i spårvagnen.
+En äldre man hjälpte henne lyfta in barnvagnen i spårvagnen.
+En äldre man hjälpte henne lyfta in barnvagnen på spårvagnen.
+En äldre man hjälpte henne lyfta upp barnvagnen på spårvagnen.
+En äldre man hjälpte henne lyfta upp barnvagnen i spårvagnen.
+En äldre man hjälpte henne lyfta på barnvagnen på spårvagnen.
+En äldre man hjälpte henne med att lyfta in barnvagnen i spårvagnen.
+En äldre man hjälpte henne med att lyfta in barnvagnen på spårvagnen.
+En äldre man hjälpte henne med att lyfta upp barnvagnen på spårvagnen.
+En äldre man hjälpte henne med att få in barnvagnen på spårvagnen.
+En äldre man hjälpte henne med att lyfta upp barnvagnen i spårvagnen.
+En äldre man hjälpte henne med att lyfta på barnvagnen på spårvagnen.
+En äldre man hjälpte henne med att få in barnvagnen i spårvagnen.
+En äldre man hjälpte henne med att få upp barnvagnen på spårvagnen.
+En äldre man hjälpte henne att lyfta in barnvagnen på spårvagnen.
+En äldre man hjälpte henne att lyfta upp barnvagnen på spårvagnen.
+En äldre man hjälpte henne att få in barnvagnen på spårvagnen.
+En äldre man hjälpte henne in med barnvagnen på spårvagnen.
+En äldre man hjälpte henne att lyfta upp barnvagnen i spårvagnen.
+En äldre man hjälpte henne att lyfta på barnvagnen på spårvagnen.
+En äldre man hjälpte henne att få in barnvagnen i spårvagnen.
+En äldre man hjälpte henne att få upp barnvagnen på spårvagnen.
+En äldre man hjälpte henne in med barnvagnen i spårvagnen.
+En äldre herre hjälpte henne lyfta in barnvagnen på spårvagnen.
+En äldre herre hjälpte henne lyfta upp barnvagnen på spårvagnen.
+En äldre herre hjälpte henne lyfta upp barnvagnen i spårvagnen.
+En äldre herre hjälpte henne lyfta på barnvagnen på spårvagnen.
+En äldre herre hjälpte henne med att lyfta in barnvagnen på spårvagnen.
+En äldre herre hjälpte henne med att lyfta upp barnvagnen på spårvagnen.
+En äldre herre hjälpte henne med att få in barnvagnen på spårvagnen.
+En äldre herre hjälpte henne med att lyfta upp barnvagnen i spårvagnen.
+En äldre herre hjälpte henne med att lyfta på barnvagnen på spårvagnen.
+En äldre herre hjälpte henne med att få in barnvagnen i spårvagnen.
+En äldre herre hjälpte henne med att få upp barnvagnen på spårvagnen.
+En äldre herre hjälpte henne att få in barnvagnen på spårvagnen.
+En äldre herre hjälpte henne in med barnvagnen på spårvagnen.
+# sv vergleich | Det är bäst att vi går nu, innan det börjar snöa.
+Det är nog bäst att gå nu, innan det börjar snöa.
+Det är nog bäst att vi ger oss av nu, innan det börjar snöa.
+Det är nog bäst att vi sticker nu, innan det börjar snöa.
+Det är nog bäst att vi går innan det börjar snöa.
+Det är väl bäst att gå nu, innan det börjar snöa.
+Det är väl bäst att vi ger oss av nu, innan det börjar snöa.
+Det är väl bäst att vi sticker nu, innan det börjar snöa.
+Det är väl bäst att vi går innan det börjar snöa.
+Bäst att vi ger oss av nu, innan det börjar snöa.
+Bäst att vi sticker nu, innan det börjar snöa.
+Bäst att vi går innan det börjar snöa.
+# sv vergleich | Köerna på akuten är längre än någonsin.
+Köerna på akutmottagningen är längre än nånsin.
+Väntetiderna på akutmottagningen är längre än nånsin.
+Köerna på akutmottagningen är längre än någonsin förr.
+Väntetiderna på akutmottagningen är längre än någonsin förr.
+Köerna på akutmottagningen är längre än någonsin tidigare.
+Väntetiderna på akutmottagningen är längre än någonsin tidigare.
+Väntetiderna på akutmottagningen är längre än någonsin.
+Köerna till akuten är längre än nånsin.
+Köerna till akuten är längre än någonsin förr.
+Köerna till akuten är längre än någonsin tidigare.
+Köerna till akuten har aldrig varit så långa.
+Köerna till akuten har aldrig varit längre.
+Köerna till akutmottagningen är längre än nånsin.
+Köerna till akutmottagningen är längre än någonsin förr.
+Köerna till akutmottagningen är längre än någonsin tidigare.
+Köerna i akutmottagningen är längre än nånsin.
+Väntetiderna på akuten är längre än nånsin.
+Köerna i akutmottagningen är längre än någonsin förr.
+Väntetiderna på akuten är längre än någonsin förr.
+Köerna i akutmottagningen är längre än någonsin tidigare.
+Väntetiderna på akuten är längre än någonsin tidigare.
+Väntetiderna på akuten har aldrig varit så långa.
+Väntetiderna på akuten har aldrig varit längre.
+# sv vergleich | Kaféet ligger närmare stationen än det ser ut på kartan.
+Kaféet ligger närmare stationen än vad det ser ut på stadskartan.
+Kaféet ligger närmare stationen än vad det ser ut som på stadskartan.
+Kaféet ligger närmare järnvägsstationen än vad det ser ut som på stadskartan.
+Kaféet är närmare järnvägsstationen än vad det ser ut som på stadskartan.
+Fiket ligger närmare järnvägsstationen än vad det ser ut som på stadskartan.
+Kaféet ligger närmare tågstationen än vad det ser ut som på stadskartan.
+Kaféet är närmare tågstationen än vad det ser ut som på stadskartan.
+Fiket ligger närmare tågstationen än vad det ser ut som på stadskartan.
+Kaféet ligger närmare centralstationen än vad det ser ut som på stadskartan.
+Kaféet är närmare centralstationen än vad det ser ut som på stadskartan.
+Fiket ligger närmare centralstationen än vad det ser ut som på stadskartan.
+Kaféet är närmare stationen än vad det ser ut som på stadskartan.
+Fiket ligger närmare stationen än vad det ser ut som på stadskartan.
+Kaféet ligger närmare järnvägsstationen än vad det ser ut på stadskartan.
+Kaféet är närmare järnvägsstationen än vad det ser ut på stadskartan.
+Kaféet är närmare järnvägsstationen än vad det verkar på stadskartan.
+Kaféet ligger närmare järnvägsstationen än vad det verkar på stadskartan.
+Fiket ligger närmare järnvägsstationen än vad det verkar på stadskartan.
+Fiket ligger närmare järnvägsstationen än vad det ser ut på stadskartan.
+Kaféet ligger närmare tågstationen än vad det ser ut på stadskartan.
+Kaféet är närmare tågstationen än vad det ser ut på stadskartan.
+Kaféet är närmare tågstationen än vad det verkar på stadskartan.
+Kaféet ligger närmare tågstationen än vad det verkar på stadskartan.
+Fiket ligger närmare tågstationen än vad det verkar på stadskartan.
+Fiket ligger närmare tågstationen än vad det ser ut på stadskartan.
+Kaféet ligger närmare centralstationen än vad det ser ut på stadskartan.
+Kaféet är närmare centralstationen än vad det ser ut på stadskartan.
+Kaféet är närmare centralstationen än vad det verkar på stadskartan.
+Kaféet ligger närmare centralstationen än vad det verkar på stadskartan.
+Fiket ligger närmare centralstationen än vad det verkar på stadskartan.
+Fiket ligger närmare centralstationen än vad det ser ut på stadskartan.
+Kaféet är närmare stationen än vad det ser ut på stadskartan.
+Kaféet är närmare stationen än vad det verkar på stadskartan.
+Kaféet ligger närmare stationen än vad det verkar på stadskartan.
+Fiket ligger närmare stationen än vad det verkar på stadskartan.
+Fiket ligger närmare stationen än vad det ser ut på stadskartan.
+Kaféet ligger närmare stationen än vad det ser ut som på kartan.
+Kaféet ligger närmare järnvägsstationen än vad det ser ut som på kartan.
+Kaféet är närmare järnvägsstationen än vad det ser ut som på kartan.
+Fiket ligger närmare järnvägsstationen än vad det ser ut som på kartan.
+Kaféet ligger närmare tågstationen än vad det ser ut som på kartan.
+Kaféet är närmare tågstationen än vad det ser ut som på kartan.
+Fiket ligger närmare tågstationen än vad det ser ut som på kartan.
+Kaféet ligger närmare centralstationen än vad det ser ut som på kartan.
+Kaféet är närmare centralstationen än vad det ser ut som på kartan.
+Fiket ligger närmare centralstationen än vad det ser ut som på kartan.
+Kaféet är närmare stationen än vad det ser ut som på kartan.
+Fiket ligger närmare stationen än vad det ser ut som på kartan.
+Kaféet ligger närmare järnvägsstationen än vad det ser ut på kartan.
+Kaféet är närmare järnvägsstationen än vad det ser ut på kartan.
+Kaféet är närmare järnvägsstationen än vad det verkar på kartan.
+Kaféet ligger närmare järnvägsstationen än vad det verkar på kartan.
+Fiket ligger närmare järnvägsstationen än vad det verkar på kartan.
+Fiket ligger närmare järnvägsstationen än vad det ser ut på kartan.
+Kaféet ligger närmare tågstationen än vad det ser ut på kartan.
+Kaféet är närmare tågstationen än vad det ser ut på kartan.
+Kaféet är närmare tågstationen än vad det verkar på kartan.
+Kaféet ligger närmare tågstationen än vad det verkar på kartan.
+Fiket ligger närmare tågstationen än vad det verkar på kartan.
+Fiket ligger närmare tågstationen än vad det ser ut på kartan.
+Kaféet ligger närmare centralstationen än vad det ser ut på kartan.
+Kaféet är närmare centralstationen än vad det ser ut på kartan.
+Kaféet är närmare centralstationen än vad det verkar på kartan.
+Kaféet ligger närmare centralstationen än vad det verkar på kartan.
+Fiket ligger närmare centralstationen än vad det verkar på kartan.
+Fiket ligger närmare centralstationen än vad det ser ut på kartan.
+Kaféet är närmare stationen än vad det ser ut på kartan.
+Kaféet är närmare stationen än vad det verkar på kartan.
+Kaféet ligger närmare stationen än vad det verkar på kartan.
+Fiket ligger närmare stationen än vad det verkar på kartan.
+Fiket ligger närmare stationen än vad det ser ut på kartan.
+Kaféet ligger närmare stationen än det ser ut som på stadskartan.
+Kaféet ligger närmare järnvägsstationen än det ser ut som på stadskartan.
+Kaféet är närmare järnvägsstationen än det ser ut som på stadskartan.
+Fiket ligger närmare järnvägsstationen än det ser ut som på stadskartan.
+Kaféet ligger närmare tågstationen än det ser ut som på stadskartan.
+Kaféet är närmare tågstationen än det ser ut som på stadskartan.
+Fiket ligger närmare tågstationen än det ser ut som på stadskartan.
+Kaféet ligger närmare centralstationen än det ser ut som på stadskartan.
+Kaféet är närmare centralstationen än det ser ut som på stadskartan.
+Fiket ligger närmare centralstationen än det ser ut som på stadskartan.
+Kaféet är närmare stationen än det ser ut som på stadskartan.
+Fiket ligger närmare stationen än det ser ut som på stadskartan.
+Kaféet ligger närmare järnvägsstationen än det ser ut på stadskartan.
+Kaféet är närmare järnvägsstationen än det ser ut på stadskartan.
+Kaféet är närmare järnvägsstationen än det verkar på stadskartan.
+Kaféet är närmare järnvägsstationen än man tror när man tittar på stadskartan.
+Kaféet ligger närmare järnvägsstationen än det verkar på stadskartan.
+Fiket ligger närmare järnvägsstationen än det verkar på stadskartan.
+Kaféet ligger närmare järnvägsstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare järnvägsstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare järnvägsstationen än det ser ut på stadskartan.
+Kaféet ligger närmare tågstationen än det ser ut på stadskartan.
+Kaféet är närmare tågstationen än det ser ut på stadskartan.
+Kaféet är närmare tågstationen än det verkar på stadskartan.
+Kaféet är närmare tågstationen än man tror när man tittar på stadskartan.
+Kaféet ligger närmare tågstationen än det verkar på stadskartan.
+Fiket ligger närmare tågstationen än det verkar på stadskartan.
+Kaféet ligger närmare tågstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare tågstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare tågstationen än det ser ut på stadskartan.
+Kaféet ligger närmare centralstationen än det ser ut på stadskartan.
+Kaféet är närmare centralstationen än det ser ut på stadskartan.
+Kaféet är närmare centralstationen än det verkar på stadskartan.
+Kaféet är närmare centralstationen än man tror när man tittar på stadskartan.
+Kaféet ligger närmare centralstationen än det verkar på stadskartan.
+Fiket ligger närmare centralstationen än det verkar på stadskartan.
+Kaféet ligger närmare centralstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare centralstationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare centralstationen än det ser ut på stadskartan.
+Kaféet är närmare stationen än det ser ut på stadskartan.
+Kaféet är närmare stationen än det verkar på stadskartan.
+Kaféet är närmare stationen än man tror när man tittar på stadskartan.
+Kaféet ligger närmare stationen än det verkar på stadskartan.
+Fiket ligger närmare stationen än det verkar på stadskartan.
+Kaféet ligger närmare stationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare stationen än man tror när man tittar på stadskartan.
+Fiket ligger närmare stationen än det ser ut på stadskartan.
+Kaféet ligger närmare järnvägsstationen än det ser ut som på kartan.
+Kaféet är närmare järnvägsstationen än det ser ut som på kartan.
+Fiket ligger närmare järnvägsstationen än det ser ut som på kartan.
+Kaféet ligger närmare tågstationen än det ser ut som på kartan.
+Kaféet är närmare tågstationen än det ser ut som på kartan.
+Fiket ligger närmare tågstationen än det ser ut som på kartan.
+Kaféet ligger närmare centralstationen än det ser ut som på kartan.
+Kaféet är närmare centralstationen än det ser ut som på kartan.
+Fiket ligger närmare centralstationen än det ser ut som på kartan.
+Kaféet är närmare stationen än det ser ut som på kartan.
+Fiket ligger närmare stationen än det ser ut som på kartan.
+Kaféet är närmare järnvägsstationen än det ser ut på kartan.
+Kaféet är närmare järnvägsstationen än det verkar på kartan.
+Kaféet är närmare järnvägsstationen än man tror när man tittar på kartan.
+Kaféet ligger närmare järnvägsstationen än det verkar på kartan.
+Fiket ligger närmare järnvägsstationen än det verkar på kartan.
+Kaféet ligger närmare järnvägsstationen än man tror när man tittar på kartan.
+Fiket ligger närmare järnvägsstationen än man tror när man tittar på kartan.
+Fiket ligger närmare järnvägsstationen än det ser ut på kartan.
+Kaféet är närmare tågstationen än det ser ut på kartan.
+Kaféet är närmare tågstationen än det verkar på kartan.
+Kaféet är närmare tågstationen än man tror när man tittar på kartan.
+Kaféet ligger närmare tågstationen än det verkar på kartan.
+Fiket ligger närmare tågstationen än det verkar på kartan.
+Kaféet ligger närmare tågstationen än man tror när man tittar på kartan.
+Fiket ligger närmare tågstationen än man tror när man tittar på kartan.
+Fiket ligger närmare tågstationen än det ser ut på kartan.
+Kaféet är närmare centralstationen än det ser ut på kartan.
+Kaféet är närmare centralstationen än det verkar på kartan.
+Kaféet är närmare centralstationen än man tror när man tittar på kartan.
+Kaféet ligger närmare centralstationen än det verkar på kartan.
+Fiket ligger närmare centralstationen än det verkar på kartan.
+Kaféet ligger närmare centralstationen än man tror när man tittar på kartan.
+Fiket ligger närmare centralstationen än man tror när man tittar på kartan.
+Fiket ligger närmare centralstationen än det ser ut på kartan.
+Kaféet är närmare stationen än det verkar på kartan.
+Kaféet är närmare stationen än man tror när man tittar på kartan.
+Fiket ligger närmare stationen än det verkar på kartan.
+Fiket ligger närmare stationen än man tror när man tittar på kartan.
 # sv relativ | Deckaren som du lånade ut till mig var spännande ända till sista sidan.
 Deckaren du lånade mig var spännande ända till sista sidan.
 Deckaren du lånade mig var spännande ända till slutet.
@@ -10343,6 +11312,738 @@ Antes de que la fuga inunde todo el sótano, llama al fontanero.
 Antes de que la fuga inunde el sótano entero, llama al fontanero.
 Antes de que la fuga inunde todo el sótano, llama al plomero.
 Antes de que la fuga inunde el sótano entero, llama al plomero.
+# es vergleich | Mi coche es tan viejo como el tuyo.
+Mi carro es igual de viejo que el tuyo.
+Mi auto es igual de viejo que el tuyo.
+Mi carro es tan antiguo como el tuyo.
+Mi auto es tan antiguo como el tuyo.
+# es vergleich | Es el restaurante más caro de la ciudad.
+Este es el restaurante más caro de toda la ciudad.
+Este es el más caro de los restaurantes de toda la ciudad.
+Este es el más caro de los restaurantes de la ciudad.
+Ese es el restaurante más caro de toda la ciudad.
+Ese es el más caro de los restaurantes de toda la ciudad.
+Ese es el más caro de los restaurantes de la ciudad.
+Es el más caro de los restaurantes de toda la ciudad.
+# es vergleich | Hoy me encuentro peor que ayer.
+Me va peor hoy que ayer.
+# es vergleich | En invierno duermo más que en verano.
+Duermo más en el invierno que en el verano.
+# es vergleich | ¿Quién de vosotros cocina mejor?
+¿Cuál de vosotros es el que mejor cocina?
+¿Cuál de vosotros es quien mejor cocina?
+¿Cuál de ustedes cocina mejor?
+# es vergleich | Es mayor de lo que parece.
+Es más viejo de lo que aparenta.
+Es más mayor de lo que aparenta.
+# es vergleich | En el pueblo viven más de trescientas personas.
+Más de 300 personas viven en el pueblo.
+En ese pueblo viven más de trescientos habitantes.
+En ese pueblo viven más de 300 personas.
+En este pueblo viven más de trescientos habitantes.
+En este pueblo viven más de 300 personas.
+Viven más de trescientas personas en el pueblo.
+Viven más de trescientas personas en ese pueblo.
+Viven más de trescientas personas en este pueblo.
+Viven más de trescientos habitantes en el pueblo.
+Viven más de 300 personas en el pueblo.
+Viven más de trescientos habitantes en ese pueblo.
+Viven más de 300 personas en ese pueblo.
+Viven más de trescientos habitantes en este pueblo.
+Viven más de 300 personas en este pueblo.
+# es vergleich | Cuanto más leo, menos entiendo.
+Mientras más leo, tanto menos comprendo.
+Mientras más leo, tanto menos entiendo.
+Entre más leo, menos comprendo.
+Entre más leo, tanto menos comprendo.
+Cuanto más leo, tanto menos comprendo.
+Entre más leo, tanto menos entiendo.
+# es vergleich | Hace cada vez más frío.
+Hace más frío cada día.
+# es vergleich | Habla español tan bien como su profesor.
+Habla el español igual de bien que su profesor.
+Habla el español igual de bien que su profe.
+Habla el español igual de bien que su maestro.
+Habla español igual de bien que su profe.
+Habla español igual de bien que su maestro.
+Habla el español tan bien como su profe.
+Habla el español tan bien como su maestro.
+Habla tan bien español como su profe.
+Habla tan bien español como su maestro.
+Habla tan bien el español como su profe.
+Habla tan bien el español como su maestro.
+Habla castellano tan bien como su profe.
+Habla castellano tan bien como su maestro.
+# es vergleich | Trabajo tanto como mis compañeros, pero gano menos.
+Trabajo igual que mis colegas, pero gano menos.
+Trabajo igual que mis compañeros de trabajo, pero gano menos.
+Trabajo lo mismo que mis colegas, pero gano menos.
+Trabajo lo mismo que mis compañeros de trabajo, pero gano menos.
+# es vergleich | Es la mejor película que he visto en mi vida.
+Esta es la mejor película que haya visto nunca.
+Esa es la mejor película que haya visto nunca.
+Esta es la mejor película que he visto nunca.
+Esa es la mejor película que he visto nunca.
+Es la mejor película que haya visto jamás.
+Esta es la mejor película que haya visto jamás.
+Esa es la mejor película que haya visto jamás.
+Esta es la mejor película que he visto jamás.
+Esa es la mejor película que he visto jamás.
+Esta es la mejor película que vi en mi vida.
+Esa es la mejor película que vi en mi vida.
+Esta es la mejor película que haya visto.
+Esa es la mejor película que haya visto.
+Esta es la mejor película que haya visto en mi vida.
+Esta es la mejor película que haya visto hasta ahora.
+Esa es la mejor película que haya visto en mi vida.
+Esa es la mejor película que haya visto hasta ahora.
+Es la mejor película que haya visto hasta ahora.
+Esta es la mejor película que he visto hasta ahora.
+Esa es la mejor película que he visto hasta ahora.
+# es vergleich | ¡Ven a casa lo antes posible!
+¡Vuelve a casa cuanto antes!
+¡Regresa a casa cuanto antes!
+¡Vuelve a casa en cuanto puedas!
+¡Vuelve a casa lo más pronto posible!
+¡Vuelve a casa tan pronto como puedas!
+¡Vuelve a casa tan pronto como sea posible!
+¡Vuelve a casa lo más rápido posible!
+¡Regresa a casa en cuanto puedas!
+¡Regresa a casa lo más pronto posible!
+¡Regresa a casa tan pronto como puedas!
+¡Regresa a casa tan pronto como sea posible!
+¡Regresa a casa lo más rápido posible!
+# es vergleich | Este hotel cuesta el doble que el otro.
+Este hotel vale el doble del otro.
+# es vergleich | No me quedan más que diez euros.
+Ya no tengo más que diez euros.
+# es vergleich | El autobús es más lento, pero mucho más barato.
+El bus es más lento, pero muchísimo más barato.
+El bus es más lento, pero muchísimo más económico.
+El bus es más lento, pero mucho más económico.
+El autobús va más lento, pero es mucho más económico.
+El autobús es más lento, pero muchísimo más económico.
+# es vergleich | Nos hemos reído más que nunca.
+Nos reímos más que nunca antes.
+Hemos reído como nunca.
+Hemos reído como nunca antes.
+Hemos reído más que nunca antes.
+Reímos más que nunca antes.
+Nos hemos reído como nunca antes.
+Nos reímos como nunca antes.
+# es vergleich | Es el mayor de cuatro hermanos.
+Es el hermano mayor de los cuatro.
+Es el mayor de los cuatro hermanos varones.
+# es vergleich | La reforma ha durado mucho más de lo que había prometido el contratista.
+La reforma duró mucho más de lo que el contratista había prometido.
+La reforma duró mucho más tiempo de lo que el contratista había prometido.
+La reforma duró mucho más tiempo del que el contratista había prometido.
+Las obras han durado mucho más de lo que el contratista había prometido.
+Las obras han durado mucho más tiempo de lo que el contratista había prometido.
+Las obras han durado mucho más tiempo del que el contratista había prometido.
+Las obras duraron mucho más de lo que el contratista había prometido.
+Las obras duraron mucho más tiempo de lo que el contratista había prometido.
+Las obras duraron mucho más tiempo del que el contratista había prometido.
+La renovación ha durado mucho más de lo que el contratista había prometido.
+La renovación ha durado mucho más tiempo de lo que el contratista había prometido.
+La renovación ha llevado mucho más tiempo de lo que el contratista había prometido.
+La renovación ha tardado mucho más tiempo de lo que el contratista había prometido.
+La renovación ha durado mucho más tiempo del que el contratista había prometido.
+La renovación ha llevado mucho más tiempo del que el contratista había prometido.
+La renovación ha tardado mucho más tiempo del que el contratista había prometido.
+La renovación ha llevado mucho más de lo que el contratista había prometido.
+La renovación ha tardado mucho más de lo que el contratista había prometido.
+La reforma ha durado mucho más tiempo de lo que el contratista había prometido.
+La reforma ha llevado mucho más tiempo de lo que el contratista había prometido.
+La reforma ha tardado mucho más tiempo de lo que el contratista había prometido.
+La reforma ha durado mucho más tiempo del que el contratista había prometido.
+La reforma ha llevado mucho más tiempo del que el contratista había prometido.
+La reforma ha tardado mucho más tiempo del que el contratista había prometido.
+La reforma ha llevado mucho más de lo que el contratista había prometido.
+La reforma ha tardado mucho más de lo que el contratista había prometido.
+La reforma duró mucho más de lo que prometió el contratista.
+La reforma duró mucho más de lo que prometió el constructor.
+La reforma duró mucho más tiempo de lo que prometió el constructor.
+La reforma duró mucho más tiempo del que prometió el constructor.
+La reforma duró mucho más tiempo de lo que prometió el contratista.
+La reforma duró mucho más tiempo del que prometió el contratista.
+La reforma duró mucho más de lo que había prometido el constructor.
+La reforma duró mucho más tiempo de lo que había prometido el constructor.
+La reforma duró mucho más tiempo del que había prometido el constructor.
+La reforma duró mucho más de lo que había prometido la constructora.
+La reforma duró mucho más tiempo de lo que había prometido la constructora.
+La reforma duró mucho más tiempo del que había prometido la constructora.
+La reforma duró mucho más tiempo de lo que había prometido el contratista.
+La reforma duró mucho más tiempo del que había prometido el contratista.
+La reforma ha durado mucho más de lo que prometió el constructor.
+Las obras han durado mucho más de lo que prometió el constructor.
+Las obras han durado mucho más tiempo de lo que prometió el constructor.
+Las obras han durado mucho más tiempo del que prometió el constructor.
+Las obras duraron mucho más de lo que prometió el constructor.
+Las obras duraron mucho más tiempo de lo que prometió el constructor.
+Las obras duraron mucho más tiempo del que prometió el constructor.
+La renovación ha durado mucho más de lo que prometió el constructor.
+La renovación ha durado mucho más tiempo de lo que prometió el constructor.
+La renovación ha llevado mucho más tiempo de lo que prometió el constructor.
+La renovación ha tardado mucho más tiempo de lo que prometió el constructor.
+La renovación ha durado mucho más tiempo del que prometió el constructor.
+La renovación ha llevado mucho más tiempo del que prometió el constructor.
+La renovación ha tardado mucho más tiempo del que prometió el constructor.
+La renovación ha llevado mucho más de lo que prometió el constructor.
+La renovación ha tardado mucho más de lo que prometió el constructor.
+La reforma ha durado mucho más tiempo de lo que prometió el constructor.
+La reforma ha llevado mucho más tiempo de lo que prometió el constructor.
+La reforma ha tardado mucho más tiempo de lo que prometió el constructor.
+La reforma ha durado mucho más tiempo del que prometió el constructor.
+La reforma ha llevado mucho más tiempo del que prometió el constructor.
+La reforma ha tardado mucho más tiempo del que prometió el constructor.
+La reforma ha llevado mucho más de lo que prometió el constructor.
+La reforma ha tardado mucho más de lo que prometió el constructor.
+Las obras han durado mucho más de lo que prometió el contratista.
+Las obras han durado mucho más tiempo de lo que prometió el contratista.
+Las obras han durado mucho más tiempo del que prometió el contratista.
+Las obras duraron mucho más de lo que prometió el contratista.
+Las obras duraron mucho más tiempo de lo que prometió el contratista.
+Las obras duraron mucho más tiempo del que prometió el contratista.
+La renovación ha durado mucho más de lo que prometió el contratista.
+La renovación ha durado mucho más tiempo de lo que prometió el contratista.
+La renovación ha llevado mucho más tiempo de lo que prometió el contratista.
+La renovación ha tardado mucho más tiempo de lo que prometió el contratista.
+La renovación ha durado mucho más tiempo del que prometió el contratista.
+La renovación ha llevado mucho más tiempo del que prometió el contratista.
+La renovación ha tardado mucho más tiempo del que prometió el contratista.
+La renovación ha llevado mucho más de lo que prometió el contratista.
+La renovación ha tardado mucho más de lo que prometió el contratista.
+La reforma ha durado mucho más tiempo de lo que prometió el contratista.
+La reforma ha llevado mucho más tiempo de lo que prometió el contratista.
+La reforma ha tardado mucho más tiempo de lo que prometió el contratista.
+La reforma ha durado mucho más tiempo del que prometió el contratista.
+La reforma ha llevado mucho más tiempo del que prometió el contratista.
+La reforma ha tardado mucho más tiempo del que prometió el contratista.
+La reforma ha llevado mucho más de lo que prometió el contratista.
+La reforma ha tardado mucho más de lo que prometió el contratista.
+Las obras han durado mucho más de lo que había prometido el constructor.
+Las obras han durado mucho más tiempo de lo que había prometido el constructor.
+Las obras han durado mucho más tiempo del que había prometido el constructor.
+Las obras duraron mucho más de lo que había prometido el constructor.
+Las obras duraron mucho más tiempo de lo que había prometido el constructor.
+Las obras duraron mucho más tiempo del que había prometido el constructor.
+La renovación ha durado mucho más de lo que había prometido el constructor.
+La renovación ha durado mucho más tiempo de lo que había prometido el constructor.
+La renovación ha llevado mucho más tiempo de lo que había prometido el constructor.
+La renovación ha tardado mucho más tiempo de lo que había prometido el constructor.
+La renovación ha durado mucho más tiempo del que había prometido el constructor.
+La renovación ha llevado mucho más tiempo del que había prometido el constructor.
+La renovación ha tardado mucho más tiempo del que había prometido el constructor.
+La renovación ha llevado mucho más de lo que había prometido el constructor.
+La renovación ha tardado mucho más de lo que había prometido el constructor.
+La reforma ha durado mucho más tiempo de lo que había prometido el constructor.
+La reforma ha llevado mucho más tiempo de lo que había prometido el constructor.
+La reforma ha tardado mucho más tiempo de lo que había prometido el constructor.
+La reforma ha durado mucho más tiempo del que había prometido el constructor.
+La reforma ha llevado mucho más tiempo del que había prometido el constructor.
+La reforma ha tardado mucho más tiempo del que había prometido el constructor.
+La reforma ha llevado mucho más de lo que había prometido el constructor.
+La reforma ha tardado mucho más de lo que había prometido el constructor.
+Las obras han durado mucho más de lo que había prometido la constructora.
+Las obras han durado mucho más tiempo de lo que había prometido la constructora.
+Las obras han durado mucho más tiempo del que había prometido la constructora.
+Las obras duraron mucho más de lo que había prometido la constructora.
+Las obras duraron mucho más tiempo de lo que había prometido la constructora.
+Las obras duraron mucho más tiempo del que había prometido la constructora.
+La renovación ha durado mucho más de lo que había prometido la constructora.
+La renovación ha durado mucho más tiempo de lo que había prometido la constructora.
+La renovación ha llevado mucho más tiempo de lo que había prometido la constructora.
+La renovación ha tardado mucho más tiempo de lo que había prometido la constructora.
+La renovación ha durado mucho más tiempo del que había prometido la constructora.
+La renovación ha llevado mucho más tiempo del que había prometido la constructora.
+La renovación ha tardado mucho más tiempo del que había prometido la constructora.
+La renovación ha llevado mucho más de lo que había prometido la constructora.
+La renovación ha tardado mucho más de lo que había prometido la constructora.
+La reforma ha durado mucho más tiempo de lo que había prometido la constructora.
+La reforma ha llevado mucho más tiempo de lo que había prometido la constructora.
+La reforma ha tardado mucho más tiempo de lo que había prometido la constructora.
+La reforma ha durado mucho más tiempo del que había prometido la constructora.
+La reforma ha llevado mucho más tiempo del que había prometido la constructora.
+La reforma ha tardado mucho más tiempo del que había prometido la constructora.
+La reforma ha llevado mucho más de lo que había prometido la constructora.
+La reforma ha tardado mucho más de lo que había prometido la constructora.
+Las obras han durado mucho más tiempo de lo que había prometido el contratista.
+Las obras han durado mucho más tiempo del que había prometido el contratista.
+Las obras duraron mucho más tiempo de lo que había prometido el contratista.
+Las obras duraron mucho más tiempo del que había prometido el contratista.
+La renovación ha durado mucho más tiempo de lo que había prometido el contratista.
+La renovación ha llevado mucho más tiempo de lo que había prometido el contratista.
+La renovación ha tardado mucho más tiempo de lo que había prometido el contratista.
+La renovación ha durado mucho más tiempo del que había prometido el contratista.
+La renovación ha llevado mucho más tiempo del que había prometido el contratista.
+La renovación ha tardado mucho más tiempo del que había prometido el contratista.
+La renovación ha llevado mucho más de lo que había prometido el contratista.
+La renovación ha tardado mucho más de lo que había prometido el contratista.
+La reforma ha llevado mucho más tiempo de lo que había prometido el contratista.
+La reforma ha tardado mucho más tiempo de lo que había prometido el contratista.
+La reforma ha llevado mucho más tiempo del que había prometido el contratista.
+La reforma ha tardado mucho más tiempo del que había prometido el contratista.
+# es vergleich | Se apuntaron más voluntarios de los que esperábamos.
+Se ofrecieron más voluntarios de los que habíamos esperado.
+Se ofrecieron más voluntarios de lo que habíamos esperado.
+Se presentaron más voluntarios de los que habíamos esperado.
+Se presentaron más voluntarios de lo que habíamos esperado.
+Se inscribieron más voluntarios de los que habíamos esperado.
+Se inscribieron más voluntarios de lo que habíamos esperado.
+Se han apuntado más voluntarios de los que habíamos esperado.
+Se han apuntado más voluntarios de lo que habíamos esperado.
+Se han presentado más voluntarios de los que habíamos esperado.
+Se han presentado más voluntarios de lo que habíamos esperado.
+Se han ofrecido más voluntarios de los que habíamos esperado.
+Se han ofrecido más voluntarios de lo que habíamos esperado.
+Hubo más voluntarios de los que habíamos esperado.
+Hubo más voluntarios de lo que habíamos esperado.
+Se apuntaron más voluntarios de lo que habíamos esperado.
+Se ofrecieron más voluntarios de los que habíamos previsto.
+Se ofrecieron más voluntarios de lo que habíamos previsto.
+Se ofrecieron más voluntarios de lo que esperábamos.
+Se ofrecieron más voluntarios de los esperados.
+Se presentaron más voluntarios de los que habíamos previsto.
+Se presentaron más voluntarios de lo que habíamos previsto.
+Se presentaron más voluntarios de lo que esperábamos.
+Se presentaron más voluntarios de los esperados.
+Se inscribieron más voluntarios de los que habíamos previsto.
+Se inscribieron más voluntarios de lo que habíamos previsto.
+Se inscribieron más voluntarios de lo que esperábamos.
+Se inscribieron más voluntarios de los esperados.
+Se han apuntado más voluntarios de los que habíamos previsto.
+Se han apuntado más voluntarios de lo que habíamos previsto.
+Se han apuntado más voluntarios de lo que esperábamos.
+Se han apuntado más voluntarios de los esperados.
+Se han presentado más voluntarios de los que habíamos previsto.
+Se han presentado más voluntarios de lo que habíamos previsto.
+Se han presentado más voluntarios de lo que esperábamos.
+Se han presentado más voluntarios de los esperados.
+Se han ofrecido más voluntarios de los que habíamos previsto.
+Se han ofrecido más voluntarios de lo que habíamos previsto.
+Se han ofrecido más voluntarios de lo que esperábamos.
+Se han ofrecido más voluntarios de los esperados.
+Hubo más voluntarios de los que habíamos previsto.
+Hubo más voluntarios de lo que habíamos previsto.
+Hubo más voluntarios de lo que esperábamos.
+Hubo más voluntarios de los esperados.
+Se apuntaron más voluntarios de lo que habíamos previsto.
+# es vergleich | En agosto, Sevilla es más calurosa que ninguna otra gran ciudad de Europa.
+En agosto, Sevilla es más calurosa que cualquier otra gran ciudad europea.
+En agosto, Sevilla es más caliente que cualquier otra gran ciudad europea.
+Sevilla es en agosto más caliente que cualquier otra gran ciudad europea.
+Sevilla es en agosto más calurosa que cualquier otra gran ciudad europea.
+Sevilla es más calurosa en agosto que cualquier otra gran ciudad europea.
+En agosto, Sevilla es más caliente que cualquier otra gran ciudad de Europa.
+Sevilla es en agosto más caliente que cualquier otra gran ciudad de Europa.
+Sevilla es en agosto más calurosa que cualquier otra gran ciudad de Europa.
+Sevilla es más calurosa en agosto que cualquier otra gran ciudad de Europa.
+En agosto, Sevilla es más caliente que ninguna otra gran ciudad europea.
+Sevilla es en agosto más caliente que ninguna otra gran ciudad europea.
+Sevilla es en agosto más calurosa que ninguna otra gran ciudad europea.
+Sevilla es más calurosa en agosto que ninguna otra gran ciudad europea.
+Sevilla es en agosto más caliente que ninguna otra gran ciudad de Europa.
+# es vergleich | Valencia es la tercera ciudad más grande de España y vive sobre todo del puerto.
+Valencia es la tercera ciudad de España y vive sobre todo de su puerto.
+Valencia es la tercera ciudad de España y vive ante todo de su puerto.
+Valencia, la tercera ciudad de España, vive ante todo de su puerto.
+Valencia, la tercera ciudad de España, vive sobre todo de su puerto.
+Valencia es la tercera ciudad de España y vive principalmente del puerto.
+Valencia, la tercera ciudad de España, vive principalmente del puerto.
+Valencia es la tercera ciudad de España y vive ante todo del puerto.
+Valencia, la tercera ciudad de España, vive ante todo del puerto.
+Valencia, la tercera ciudad de España, vive sobre todo del puerto.
+Valencia es la tercera mayor ciudad de España y vive sobre todo de su puerto.
+Valencia es la tercera mayor ciudad de España y vive ante todo de su puerto.
+Valencia, la tercera mayor ciudad de España, vive ante todo de su puerto.
+Valencia, la tercera mayor ciudad de España, vive sobre todo de su puerto.
+Valencia es la tercera mayor ciudad de España y vive principalmente del puerto.
+Valencia, la tercera mayor ciudad de España, vive principalmente del puerto.
+Valencia es la tercera mayor ciudad de España y vive ante todo del puerto.
+Valencia, la tercera mayor ciudad de España, vive ante todo del puerto.
+Valencia, la tercera mayor ciudad de España, vive sobre todo del puerto.
+Valencia es la tercera ciudad más grande de España y vive ante todo de su puerto.
+Valencia, la tercera ciudad más grande de España, vive ante todo de su puerto.
+Valencia, la tercera ciudad más poblada de España, vive ante todo de su puerto.
+Valencia es la tercera ciudad más poblada de España y vive ante todo de su puerto.
+Valencia, la tercera ciudad más grande de España, vive sobre todo de su puerto.
+Valencia, la tercera ciudad más poblada de España, vive sobre todo de su puerto.
+Valencia es la tercera ciudad más poblada de España y vive sobre todo de su puerto.
+Valencia, la tercera ciudad más grande de España, vive principalmente del puerto.
+Valencia, la tercera ciudad más poblada de España, vive principalmente del puerto.
+Valencia es la tercera ciudad más poblada de España y vive principalmente del puerto.
+Valencia, la tercera ciudad más grande de España, vive ante todo del puerto.
+Valencia, la tercera ciudad más poblada de España, vive ante todo del puerto.
+Valencia es la tercera ciudad más poblada de España y vive ante todo del puerto.
+Valencia, la tercera ciudad más poblada de España, vive sobre todo del puerto.
+# es vergleich | Cuantos más cruceros atracan en el puerto, más protestan los vecinos.
+Cuantos más cruceros llegan al puerto, más se quejan los vecinos.
+Cuantos más cruceros llegan al puerto, más se quejan los residentes.
+Mientras más cruceros llegan al puerto, más se quejan los residentes.
+Mientras más cruceros llegan al puerto, más se quejan los vecinos.
+Cuantos más cruceros llegan al puerto, más protestan los residentes.
+Mientras más cruceros llegan al puerto, más protestan los residentes.
+Mientras más cruceros llegan al puerto, más protestan los vecinos.
+Los vecinos protestan más cuantos más cruceros llegan al puerto.
+Cuantos más cruceros hay en el puerto, más se quejan los vecinos.
+Cuantos más cruceros hay en el puerto, más se quejan los residentes.
+Mientras más cruceros hay en el puerto, más se quejan los residentes.
+Mientras más cruceros hay en el puerto, más se quejan los vecinos.
+Cuantos más cruceros hay en el puerto, más protestan los residentes.
+Mientras más cruceros hay en el puerto, más protestan los residentes.
+Mientras más cruceros hay en el puerto, más protestan los vecinos.
+Los vecinos protestan más cuantos más cruceros hay en el puerto.
+Cuantos más cruceros atraquen en el puerto, más protestarán los residentes.
+Mientras más cruceros atraquen en el puerto, más protestarán los residentes.
+Mientras más cruceros atraquen en el puerto, más protestarán los vecinos.
+Cuantos más cruceros atracan en el puerto, más se quejan los residentes.
+Cuantos más barcos de crucero atracan en el puerto, más se quejan los residentes.
+Mientras más barcos de crucero atracan en el puerto, más se quejan los residentes.
+Mientras más cruceros atracan en el puerto, más se quejan los residentes.
+Cuantos más barcos de crucero atracan en el puerto, más se quejan los vecinos.
+Mientras más barcos de crucero atracan en el puerto, más se quejan los vecinos.
+Mientras más cruceros atracan en el puerto, más se quejan los vecinos.
+Cuantos más barcos de crucero atracan en el puerto, más protestan los residentes.
+Mientras más barcos de crucero atracan en el puerto, más protestan los residentes.
+Mientras más cruceros atracan en el puerto, más protestan los residentes.
+Mientras más barcos de crucero atracan en el puerto, más protestan los vecinos.
+Los vecinos protestan más cuantos más barcos de crucero atracan en el puerto.
+# es vergleich | La facturación es muy inferior a la del año pasado.
+La facturación es claramente inferior a la del año anterior.
+El volumen de ventas es claramente inferior al del año anterior.
+El volumen de ventas es claramente inferior al del año pasado.
+La facturación es bastante inferior a la del año anterior.
+El volumen de ventas es bastante inferior al del año anterior.
+El volumen de ventas es bastante inferior al del año pasado.
+La facturación es considerablemente inferior a la del año anterior.
+El volumen de ventas es considerablemente inferior al del año anterior.
+El volumen de ventas es considerablemente inferior al del año pasado.
+La facturación es notablemente inferior a la del año anterior.
+El volumen de ventas es notablemente inferior al del año anterior.
+El volumen de ventas es notablemente inferior al del año pasado.
+La facturación es mucho menor que la del año anterior.
+La facturación es claramente menor que la del año anterior.
+La facturación está muy por debajo de la del año anterior.
+La facturación está claramente por debajo de la del año anterior.
+Las ventas son claramente inferiores a las del año anterior.
+Las ventas están muy por debajo de las del año anterior.
+El volumen de ventas es muy inferior al del año anterior.
+# es vergleich | Muchos jubilados prefieren el pueblo a la gran ciudad.
+Muchos jubilados prefieren los pueblos a la ciudad.
+Muchos pensionistas prefieren los pueblos a la ciudad.
+Muchos pensionistas prefieren el pueblo a la ciudad.
+Muchos pensionistas prefieren el pueblo antes que la ciudad.
+Muchos jubilados prefieren el pueblo antes que la ciudad.
+Muchos pensionistas prefieren los pueblos a las grandes ciudades.
+Muchos pensionistas prefieren los pueblos a la gran ciudad.
+Muchos pensionistas prefieren vivir en un pueblo a vivir en una gran ciudad.
+Muchos pensionistas prefieren vivir en un pueblo que en una gran ciudad.
+Muchos pensionistas prefieren vivir en un pueblo antes que en una gran ciudad.
+Muchos pensionistas prefieren el pueblo antes que la gran ciudad.
+# es vergleich | Mi abuela sabía más de hierbas medicinales que nadie en el pueblo.
+Mi abuela sabía de hierbas medicinales más que nadie del pueblo.
+Mi abuela sabía de plantas medicinales más que nadie del pueblo.
+Mi abuela sabía de hierbas medicinales más que cualquier otra persona del pueblo.
+Mi abuela sabía de plantas medicinales más que cualquier otra persona del pueblo.
+Mi abuela sabía de hierbas medicinales más que cualquiera en el pueblo.
+Mi abuela sabía de plantas medicinales más que cualquiera en el pueblo.
+Mi abuela sabía de hierbas medicinales más que ninguna otra persona del pueblo.
+Mi abuela sabía de plantas medicinales más que ninguna otra persona del pueblo.
+Mi abuela sabía de plantas medicinales más que nadie en el pueblo.
+Nadie en el pueblo sabía de plantas medicinales más que mi abuela.
+Nadie en el pueblo sabía de hierbas medicinales más que mi abuela.
+Mi abuela sabía más sobre hierbas medicinales que nadie del pueblo.
+Mi abuela entendía más sobre hierbas medicinales que nadie del pueblo.
+Mi abuela sabía más de plantas medicinales que nadie del pueblo.
+Mi abuela entendía más de plantas medicinales que nadie del pueblo.
+Mi abuela entendía más de hierbas medicinales que nadie del pueblo.
+Mi abuela entendía más que nadie del pueblo de hierbas medicinales.
+Mi abuela sabía más que nadie del pueblo de hierbas medicinales.
+Mi abuela sabía más sobre hierbas medicinales que cualquier otra persona del pueblo.
+Mi abuela entendía más sobre hierbas medicinales que cualquier otra persona del pueblo.
+Mi abuela sabía más de plantas medicinales que cualquier otra persona del pueblo.
+Mi abuela entendía más de plantas medicinales que cualquier otra persona del pueblo.
+Mi abuela entendía más de hierbas medicinales que cualquier otra persona del pueblo.
+Mi abuela entendía más que cualquier otra persona del pueblo de hierbas medicinales.
+Mi abuela sabía más que cualquier otra persona del pueblo de hierbas medicinales.
+Mi abuela sabía más sobre hierbas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más sobre hierbas medicinales que cualquiera en el pueblo.
+Mi abuela sabía más de plantas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más de plantas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más de hierbas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más que cualquiera en el pueblo de hierbas medicinales.
+Mi abuela sabía más que cualquiera en el pueblo de hierbas medicinales.
+Mi abuela sabía más sobre hierbas medicinales que ninguna otra persona del pueblo.
+Mi abuela entendía más sobre hierbas medicinales que ninguna otra persona del pueblo.
+Mi abuela sabía más de plantas medicinales que ninguna otra persona del pueblo.
+Mi abuela entendía más de plantas medicinales que ninguna otra persona del pueblo.
+Mi abuela entendía más de hierbas medicinales que ninguna otra persona del pueblo.
+Mi abuela entendía más que ninguna otra persona del pueblo de hierbas medicinales.
+Mi abuela sabía más que ninguna otra persona del pueblo de hierbas medicinales.
+Mi abuela entendía más sobre hierbas medicinales que nadie en el pueblo.
+Nadie en el pueblo sabía más sobre hierbas medicinales que mi abuela.
+Mi abuela entendía más de plantas medicinales que nadie en el pueblo.
+Nadie en el pueblo sabía más de plantas medicinales que mi abuela.
+Mi abuela entendía más que nadie en el pueblo de hierbas medicinales.
+# es vergleich | Cada vez menos jóvenes se sacan el carné nada más cumplir los dieciocho.
+Cada vez menos jóvenes se sacan el carné de conducir nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carné de conducir nada más cumplir dieciocho años.
+Cada vez menos adolescentes se sacan el carné de conducir nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carné de conducir nada más cumplir los dieciocho.
+Cada vez menos adolescentes se sacan el carné de conducir nada más cumplir los dieciocho.
+Cada vez menos jóvenes sacan el carné en cuanto cumplen los dieciocho.
+Cada vez menos adolescentes se sacan el carné en cuanto cumplen los dieciocho.
+Cada vez menos jóvenes sacan el carné a los dieciocho.
+Cada vez menos adolescentes se sacan el carné a los dieciocho.
+Cada vez menos jóvenes se sacan el carné al cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carné al cumplir dieciocho años.
+Cada vez menos adolescentes se sacan el carné al cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carné al cumplir los dieciocho.
+Cada vez menos adolescentes se sacan el carné al cumplir los dieciocho.
+Cada vez menos jóvenes sacan el carné nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carnet nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan el permiso de conducir nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan la licencia nada más cumplir dieciocho años.
+Cada vez menos jóvenes se sacan el carnet nada más cumplir dieciocho años.
+Cada vez menos adolescentes se sacan el carnet nada más cumplir dieciocho años.
+Cada vez menos jóvenes se sacan el permiso de conducir nada más cumplir dieciocho años.
+Cada vez menos adolescentes se sacan el permiso de conducir nada más cumplir dieciocho años.
+Cada vez menos jóvenes se sacan la licencia nada más cumplir dieciocho años.
+Cada vez menos adolescentes se sacan la licencia nada más cumplir dieciocho años.
+Cada vez menos adolescentes se sacan el carné nada más cumplir dieciocho años.
+Cada vez menos jóvenes sacan el carnet nada más cumplir los dieciocho.
+Cada vez menos jóvenes sacan el permiso de conducir nada más cumplir los dieciocho.
+Cada vez menos jóvenes sacan la licencia nada más cumplir los dieciocho.
+Cada vez menos jóvenes sacan el carné a los dieciocho años.
+Cada vez menos adolescentes se sacan el carnet nada más cumplir los dieciocho.
+Cada vez menos adolescentes se sacan el permiso de conducir nada más cumplir los dieciocho.
+Cada vez menos adolescentes se sacan la licencia nada más cumplir los dieciocho.
+Cada vez menos adolescentes se sacan el carné a los dieciocho años.
+En cuanto cumplen los dieciocho, cada vez menos jóvenes se sacan el carné.
+Al cumplir los dieciocho, cada vez menos jóvenes se sacan el carné.
+A los dieciocho años, cada vez menos jóvenes se sacan el carné.
+En cuanto cumplen los dieciocho, cada vez menos jóvenes sacan el carné.
+En cuanto cumplen los dieciocho, cada vez menos adolescentes se sacan el carné.
+Al cumplir dieciocho años, cada vez menos jóvenes se sacan el carné.
+Al cumplir dieciocho años, cada vez menos jóvenes sacan el carné.
+Al cumplir dieciocho años, cada vez menos adolescentes se sacan el carné.
+Al cumplir los dieciocho, cada vez menos jóvenes sacan el carné.
+Al cumplir los dieciocho, cada vez menos adolescentes se sacan el carné.
+A los dieciocho años, cada vez menos jóvenes sacan el carné.
+A los dieciocho años, cada vez menos adolescentes se sacan el carné.
+# es vergleich | Ningún otro país exporta tanto aceite de oliva como España.
+No hay ningún país que exporte tanto aceite de oliva como España.
+Ningún país del mundo exporta tanto aceite de oliva como España.
+# es vergleich | Si el banco aprueba antes el crédito, tanto mejor.
+Si el banco concede antes el préstamo, tanto mejor.
+Si el banco concede antes el crédito, mejor que mejor.
+Si el banco concede antes el crédito, mucho mejor.
+Si el banco concede antes el crédito, mejor aún.
+Si el banco concede antes el crédito, mejor todavía.
+Si el banco concede antes el crédito, mejor.
+Tanto mejor si el banco concede antes el crédito.
+Mejor que mejor si el banco concede antes el crédito.
+Si el banco concede antes el préstamo, mucho mejor.
+Si el banco autoriza antes el préstamo, tanto mejor.
+Si el banco autoriza antes el crédito, mejor que mejor.
+Si el banco autoriza antes el crédito, mucho mejor.
+Si el banco autoriza antes el crédito, mejor aún.
+Si el banco autoriza antes el crédito, mejor todavía.
+Si el banco autoriza antes el crédito, mejor.
+Tanto mejor si el banco autoriza antes el crédito.
+Mejor que mejor si el banco autoriza antes el crédito.
+Si el banco autoriza antes el préstamo, mucho mejor.
+Tanto mejor si el banco aprueba el crédito antes.
+Tanto mejor si el banco concede el crédito antes.
+Tanto mejor si el banco aprueba antes el préstamo.
+Mucho mejor si el banco aprueba antes el crédito.
+Mejor aún si el banco aprueba antes el crédito.
+Mejor todavía si el banco aprueba antes el crédito.
+Mucho mejor si el banco aprueba antes el préstamo.
+Tanto mejor si el banco concede antes el préstamo.
+Mucho mejor si el banco concede antes el crédito.
+Mejor aún si el banco concede antes el crédito.
+Mejor todavía si el banco concede antes el crédito.
+Mucho mejor si el banco concede antes el préstamo.
+Tanto mejor si el banco autoriza antes el préstamo.
+Mucho mejor si el banco autoriza antes el crédito.
+Mejor aún si el banco autoriza antes el crédito.
+Mejor todavía si el banco autoriza antes el crédito.
+Mucho mejor si el banco autoriza antes el préstamo.
+# es vergleich | La conferencia sobre volcanes fue de lo más entretenida.
+La charla sobre volcanes fue entretenidísima.
+La charla sobre los volcanes fue entretenidísima.
+La ponencia sobre volcanes fue entretenidísima.
+La ponencia sobre los volcanes fue entretenidísima.
+La conferencia sobre los volcanes fue entretenidísima.
+La charla sobre volcanes fue sumamente entretenida.
+La charla sobre los volcanes fue sumamente entretenida.
+La ponencia sobre volcanes fue sumamente entretenida.
+La ponencia sobre los volcanes fue sumamente entretenida.
+La conferencia sobre los volcanes fue sumamente entretenida.
+La charla sobre volcanes fue extremadamente entretenida.
+La charla sobre los volcanes fue extremadamente entretenida.
+La ponencia sobre volcanes fue extremadamente entretenida.
+La ponencia sobre los volcanes fue extremadamente entretenida.
+La conferencia sobre los volcanes fue extremadamente entretenida.
+La charla sobre volcanes fue de lo más amena.
+La charla sobre volcanes ha sido de lo más amena.
+La charla sobre los volcanes ha sido de lo más amena.
+La charla sobre los volcanes fue de lo más amena.
+La ponencia sobre volcanes fue de lo más amena.
+La ponencia sobre volcanes ha sido de lo más amena.
+La ponencia sobre los volcanes ha sido de lo más amena.
+La ponencia sobre los volcanes fue de lo más amena.
+La conferencia sobre volcanes ha sido de lo más amena.
+La conferencia sobre los volcanes ha sido de lo más amena.
+La conferencia sobre los volcanes fue de lo más amena.
+La charla sobre volcanes fue amenísima.
+La charla sobre los volcanes fue amenísima.
+La ponencia sobre volcanes fue amenísima.
+La ponencia sobre los volcanes fue amenísima.
+La conferencia sobre los volcanes fue amenísima.
+La charla sobre volcanes fue sumamente amena.
+La charla sobre los volcanes fue sumamente amena.
+La ponencia sobre volcanes fue sumamente amena.
+La ponencia sobre los volcanes fue sumamente amena.
+La conferencia sobre los volcanes fue sumamente amena.
+La charla sobre volcanes fue de lo más divertida.
+La charla sobre volcanes ha sido de lo más divertida.
+La charla sobre los volcanes ha sido de lo más divertida.
+La charla sobre los volcanes fue de lo más divertida.
+La ponencia sobre volcanes fue de lo más divertida.
+La ponencia sobre volcanes ha sido de lo más divertida.
+La ponencia sobre los volcanes ha sido de lo más divertida.
+La ponencia sobre los volcanes fue de lo más divertida.
+La conferencia sobre volcanes ha sido de lo más divertida.
+La conferencia sobre los volcanes ha sido de lo más divertida.
+La conferencia sobre los volcanes fue de lo más divertida.
+La charla sobre volcanes fue divertidísima.
+La charla sobre los volcanes fue divertidísima.
+La ponencia sobre volcanes fue divertidísima.
+La ponencia sobre los volcanes fue divertidísima.
+La conferencia sobre los volcanes fue divertidísima.
+La charla sobre volcanes fue muy entretenida.
+La charla sobre los volcanes fue muy entretenida.
+La ponencia sobre volcanes fue muy entretenida.
+La ponencia sobre los volcanes fue muy entretenida.
+La conferencia sobre los volcanes fue muy entretenida.
+La charla sobre volcanes ha sido de lo más entretenida.
+La charla sobre los volcanes ha sido de lo más entretenida.
+La charla sobre los volcanes ha sido de lo más entretenido.
+La charla sobre volcanes ha sido de lo más entretenido.
+La charla sobre los volcanes fue de lo más entretenida.
+La charla sobre los volcanes fue de lo más entretenido.
+La charla sobre volcanes fue de lo más entretenido.
+La ponencia sobre volcanes ha sido de lo más entretenida.
+La ponencia sobre los volcanes ha sido de lo más entretenida.
+La ponencia sobre los volcanes ha sido de lo más entretenido.
+La ponencia sobre volcanes ha sido de lo más entretenido.
+La ponencia sobre los volcanes fue de lo más entretenida.
+La ponencia sobre los volcanes fue de lo más entretenido.
+La ponencia sobre volcanes fue de lo más entretenido.
+La conferencia sobre los volcanes ha sido de lo más entretenida.
+La conferencia sobre los volcanes ha sido de lo más entretenido.
+La conferencia sobre volcanes ha sido de lo más entretenido.
+La conferencia sobre los volcanes fue de lo más entretenido.
+# es vergleich | El nuevo entrenador es más estricto que injusto.
+El entrenador nuevo es más bien estricto que injusto.
+El entrenador nuevo es más severo que injusto.
+El entrenador nuevo es más exigente que injusto.
+El entrenador nuevo es estricto, más que injusto.
+El entrenador nuevo es más riguroso que injusto.
+# es vergleich | Lo peor del apagón fue que nadie nos informó.
+Lo peor del apagón es que no nos informó nadie.
+Lo más grave del apagón es que no nos informó nadie.
+Lo peor del apagón es que nadie nos avisó.
+Lo más grave del apagón es que nadie nos avisó.
+Lo peor del apagón es que nadie nos informara.
+Lo más grave del apagón es que nadie nos informara.
+Lo más grave del apagón es que nadie nos informó.
+Lo más grave del apagón es que nadie nos dijo nada.
+Lo peor del apagón es que nadie nos dijo nada.
+Lo peor del corte de luz fue que no nos informó nadie.
+Lo más grave del corte de luz fue que no nos informó nadie.
+Lo peor del corte de electricidad fue que no nos informó nadie.
+Lo más grave del corte de electricidad fue que no nos informó nadie.
+Lo más grave del apagón fue que no nos informó nadie.
+Lo peor del corte de luz fue que nadie nos avisó.
+Lo más grave del corte de luz fue que nadie nos avisó.
+Lo peor del corte de luz fue que nadie nos informara.
+Lo más grave del corte de luz fue que nadie nos informara.
+Lo más grave del corte de luz fue que nadie nos informó.
+Lo más grave del corte de luz fue que nadie nos dijo nada.
+Lo peor del corte de luz fue que nadie nos dijo nada.
+Lo peor del corte de electricidad fue que nadie nos avisó.
+Lo más grave del corte de electricidad fue que nadie nos avisó.
+Lo peor del corte de electricidad fue que nadie nos informara.
+Lo más grave del corte de electricidad fue que nadie nos informara.
+Lo más grave del corte de electricidad fue que nadie nos informó.
+Lo más grave del corte de electricidad fue que nadie nos dijo nada.
+Lo peor del corte de electricidad fue que nadie nos dijo nada.
+Lo más grave del apagón fue que nadie nos avisó.
+Lo más grave del apagón fue que nadie nos informara.
+Lo más grave del apagón fue que nadie nos dijo nada.
+Lo más grave del apagón ha sido que nadie nos ha informado.
+Lo peor del apagón fue que nadie nos informase.
+Lo peor del apagón es que nadie nos informase.
+Lo más grave del apagón es que nadie nos informase.
+Lo peor del corte de luz fue que nadie nos informase.
+Lo más grave del corte de luz fue que nadie nos informase.
+Lo peor del corte de electricidad fue que nadie nos informase.
+Lo más grave del corte de electricidad fue que nadie nos informase.
+Lo más grave del apagón fue que nadie nos informase.
+# es vergleich | El museo posee una de las colecciones de monedas más valiosas del mundo.
+El museo tiene una de las más valiosas colecciones de monedas del mundo.
+El museo tiene una de las colecciones numismáticas más valiosas del mundo.
+El museo cuenta con una de las más valiosas colecciones de monedas del mundo.
+El museo cuenta con una de las colecciones numismáticas más valiosas del mundo.
+El museo alberga una de las más valiosas colecciones de monedas del mundo.
+El museo alberga una de las colecciones numismáticas más valiosas del mundo.
+# es vergleich | Las dos candidatas están igual de bien preparadas.
+Ambas candidatas están igualmente bien preparadas.
+Las dos aspirantes están igualmente bien preparadas.
+Las dos solicitantes están igualmente bien preparadas.
+Ambas candidatas están igual de preparadas.
+Ambas candidatas están igualmente preparadas.
+Ambas candidatas están tan bien preparadas la una como la otra.
+Ambas candidatas se han preparado igual de bien.
+Las dos aspirantes están igual de preparadas.
+Las dos solicitantes están igual de preparadas.
+Las dos aspirantes están igualmente preparadas.
+Las dos solicitantes están igualmente preparadas.
+Las dos aspirantes están tan bien preparadas la una como la otra.
+Las dos solicitantes están tan bien preparadas la una como la otra.
+# es vergleich | Hacía veinte años que no había tantos incendios forestales como este verano.
+Hacía veinte años que no se producían tantos incendios como este verano.
+Desde hacía veinte años no se producían tantos incendios como este verano.
+Desde hacía veinte años no se producían tantos incendios como en este verano.
+No se producían tantos incendios como este verano desde hacía veinte años.
+No se producían tantos incendios como en este verano desde hacía veinte años.
+Hace veinte años que no se producían tantos incendios como este verano.
+Hace veinte años que no se producían tantos incendios como en este verano.
+Hacía veinte años que no se producían tantos incendios como en este verano.
+Desde hacía veinte años no se producían tantos incendios forestales como este verano.
+Desde hacía veinte años no se producían tantos incendios forestales como en este verano.
+No se producían tantos incendios forestales como este verano desde hacía veinte años.
+No se producían tantos incendios forestales como en este verano desde hacía veinte años.
+Hace veinte años que no se producían tantos incendios forestales como este verano.
+Hace veinte años que no se producían tantos incendios forestales como en este verano.
+Hacía veinte años que no se producían tantos incendios forestales como en este verano.
+Desde hacía veinte años no había tantos incendios como este verano.
+Desde hacía veinte años no había tantos incendios como en este verano.
+No había tantos incendios como este verano desde hacía veinte años.
+No había tantos incendios como en este verano desde hacía veinte años.
+Hace veinte años que no había tantos incendios como este verano.
+Hace veinte años que no había tantos incendios como en este verano.
+Hace veinte años que no hay tantos incendios como este verano.
+Hace veinte años que no hay tantos incendios como en este verano.
+Hacía veinte años que no había tantos incendios como en este verano.
+Desde hacía veinte años no había tantos incendios forestales como en este verano.
+No había tantos incendios forestales como en este verano desde hacía veinte años.
+Hace veinte años que no había tantos incendios forestales como en este verano.
+Hace veinte años que no hay tantos incendios forestales como en este verano.
 # es relativ | La mujer que vive al lado es comadrona.
 La señora que vive al lado es matrona.
 La señora que vive al lado es partera.

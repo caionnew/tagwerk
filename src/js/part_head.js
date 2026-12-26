@@ -79,6 +79,12 @@ const TRAPS = {
         ['Allgemeine Aussagen oft mit ‹man›.', 'Här talar man svenska.'],
         ['„Es gibt“ heißt ‹det finns›, nie ‹det ger›.', 'Det finns ett kafé här.'],
         ['Für eine Veränderung auch ‹bli› mit einer Form wie ‹såld›.', 'Huset blev sålt.']] },
+    { id:'vergleich', label:'Vergleichen & Steigern', kind:'form', short:'Ungleich: ‹varmare än›. Gleich: ‹lika varm som›. Gesteigert wird mit ‹-are› und ‹-ast›.',
+      table:[['varmare än', 'wärmer als', 'Idag är det varmare än igår.'], ['lika … som', 'so … wie', 'Hon är lika lång som jag.'], ['inte så … som', 'nicht so … wie, auch ‹inte lika … som›', 'Den är inte så dyr som din.'], ['varmast', 'am wärmsten, nach ‹är› ohne Artikel', 'I juli är det varmast.'], ['den varmaste', 'der, die, das wärmste', 'den varmaste dagen på året'], ['ju … desto', 'je … desto, danach gleich das Verb', 'Ju fler vi är, desto roligare blir det.'], ['allt varmare', 'immer wärmer', 'Det blir allt varmare.'], ['fler, färre, flest', 'mehr, weniger, die meisten: was man zählt', 'fler stolar, färre bilar'], ['mer, mindre, mest', 'mehr, weniger, das meiste: Mengen', 'mer tid, mindre stress']],
+      rule:[['Unregelmäßig: ‹bra, bättre, bäst› und ‹dålig, sämre, sämst›; ‹gammal, äldre, äldst› und ‹ung, yngre, yngst›; ‹stor, större, störst› und ‹liten, mindre, minst›.', 'Han är äldre än jag.'],
+        ['Mit ‹mer› und ‹mest› steigern Adjektive auf ‹-ad›, ‹-ande› und ‹-isk›.', 'mer intresserad, mest spännande, mer praktisk'],
+        ['Vor der Steigerung steht ‹mycket› oder ‹betydligt›; noch besser heißt ‹ännu bättre›.', 'mycket billigare'],
+        ['Vor ‹möjligt› und nach ‹dubbelt› steht ‹så›, nicht ‹lika›.', 'så fort som möjligt, dubbelt så dyr som']] },
     { id:'relativ', label:'Relativsätze', kind:'form', short:'‹som› heißt der, die, das, ohne Fall; eine Präposition rückt ans Ende: ‹staden som hon bor i›.',
       table:[['som', 'der, die, das; als Objekt weglassbar', 'boken (som) jag läser'], ['som … i, på, med', 'Präposition am Ende', 'staden som hon bor i'], ['vars', 'dessen, deren; danach ohne Artikel', 'grannen vars hund skäller'], ['vilket', 'was, bezogen auf den ganzen Satz', 'han ljög, vilket alla visste'], ['där, dit, då', 'wo, wohin, als (Zeit)', 'byn där hon föddes'], ['det som, allt som, något som', 'das, was; alles, was; etwas, was', 'allt som hände'], ['den som', 'wer (jeder, der)', 'den som väntar'], ['vad som, vem som', 'was, wer als Subjekt im Nebensatz', 'jag vet inte vad som hände'], ['varav', 'von denen (Teil einer Menge)', 'tio sökande, varav tre']],
       rule:['„was“ heißt nie ‹vad›, wenn es sich auf etwas davor bezieht: ‹vilket›, ‹det som› oder ‹något som›.',
@@ -197,6 +203,12 @@ const TRAPS = {
     { id:'preposiciones', label:'Präpositionen & „a“', kind:'form', short:'Feste Präposition oder persönliches ‹a›: nicht wörtlich aus dem Deutschen übersetzen.',
       table:[['a + Person', 'vor einer bestimmten Person als Objekt', 'Veo a mi hermana.'], ['pensar en', 'denken an', 'Pienso en ti.'], ['casarse con', 'heiraten', 'Se casó con Ana.'], ['enamorarse de', 'sich verlieben in', 'Se enamoró de él.'], ['depender de', 'abhängen von', 'Depende de ti.'], ['tardar en', 'brauchen, um zu', 'Tardé una hora en llegar.'], ['desde hace', 'seit (Dauer bis jetzt)', 'Vivo aquí desde hace dos años.'], ['hace', 'vor (Zeit)', 'Llegué hace dos años.']],
       rule:[['Kein persönliches ‹a› nach ‹tener› und vor unbestimmten Personen.', 'Tengo dos hijos. · Busco un médico.']] },
+    { id:'vergleich', label:'Vergleichen & Steigern', kind:'form', short:'Ungleich: ‹más … que›. Gleich: ‹tan … como›, vor Nomen ‹tanto, tanta … como›.',
+      table:[['más, menos … que', 'mehr, weniger … als', 'Es más alta que yo.'], ['más de', 'mehr als, vor Zahlen', 'más de cien euros'], ['de lo que', 'als, vor einem ganzen Satz', 'Es mayor de lo que parece.'], ['tan … como', 'so … wie, vor Adjektiven', 'tan rápido como tú'], ['tanto … como', 'so viel … wie; richtet sich nach dem Nomen', 'tantas horas como tú'], ['el más … de', 'der …ste, danach ‹de›', 'el bar más antiguo de la ciudad'], ['cuanto más, más', 'je …, desto …', 'Cuanto más practico, más me gusta.'], ['cada vez más', 'immer mehr, immer …er', 'Es cada vez más caro.'], ['el mismo … que', 'derselbe … wie', 'Tengo el mismo móvil que tú.']],
+      rule:[['Vier haben eigene Formen: ‹mejor, peor, mayor, menor›. ‹más› steht nie davor.', 'Este es mejor que el otro.'],
+        ['Vor ‹más, menos, mejor› und ‹peor› steht ‹mucho›, nie ‹muy›.', 'mucho más barato, mucho mejor'],
+        ['Im Vergleich stehen ‹nunca, nadie› und ‹nada› ohne ‹no›.', 'más que nunca', 'mehr als je zuvor'],
+        ['Mit ‹a› stehen ‹preferir, inferior› und ‹superior›.', 'Prefiero el té al café.']] },
     { id:'relativ', label:'Relativsätze', kind:'form', short:'‹que› passt fast immer; nach Präposition mit Artikel (‹para la que›), für einen ganzen Satz ‹lo que›.',
       table:[['que', 'der, die, das ohne Präposition', 'el libro que leo'], ['el que, la que, los que, las que', 'nach Präposition', 'la casa en la que vivo'], ['quien, quienes', 'Personen nach Präposition oder zwischen Kommas', 'la amiga con quien viajo'], ['lo que, lo cual', 'was, bezogen auf den ganzen Satz; das, was', 'llegó tarde, lo que molestó a todos'], ['cuyo, cuya, cuyos, cuyas', 'dessen, deren; wie das Besessene', 'la autora cuyos libros leo'], ['donde, adonde', 'wo, wohin', 'el pueblo donde nací'], ['el cual, la cual', 'gehoben; nach längerer Präposition, zum Unterscheiden', 'el acuerdo según el cual'], ['quien, el que', 'wer (jeder, der)', 'quien busca, encuentra']],
       rule:[['Ohne Präposition kein Artikel.', 'el libro que leo'],
@@ -529,7 +541,8 @@ function esReorder(s, keepCap){
   const rest = (a, b) => low.slice(a, b).some((w, i) => coord(a + i) || ES_EMBED.has(w)) || /^como$/.test(low[a]);
   // Angabe oder Nebensatz vorn → hinten. Mit Komma: bis zum Komma; ohne: nur feste Formen (Zeitangabe, Präposition mit Begleiter)
   const frontLen = () => {
-    if (starts(0, ES_FRONT_NOT)) return 0;
+    // mientras más …, más …: je …, desto … bleibt in dieser Folge
+    if (starts(0, ES_FRONT_NOT) || (low[0] === 'mientras' && /^(más|menos)$/.test(low[1]))) return 0;
     const sub = starts(0, ES_SUB), adv = starts(0, ES_TIME_ADV);
     if (commas.length === 1) {
       const c = commas[0] + 1;
@@ -572,7 +585,7 @@ function esReorder(s, keepCap){
         const ask = low.slice(0, i).some(x => ES_SI_ASK.has(x) || ES_SI_ASK.has((lookupWord('es', x) || {}).l || x));
         if (sub.length === 1 && w === 'si' && (ES_SI_NOT.has(prev) || ask || (prev === 'ver' && low[i - 2] === 'a'))) continue;
         if (sub.length === 1 && w === 'cuando' && ES_CUANDO_NOT.has(prev)) continue;
-        if (w === 'mientras' && low[i + 1] === 'tanto') continue;
+        if (w === 'mientras' && /^(tanto|más|menos)$/.test(low[i + 1])) continue;
         if (w === 'en' && /^(a|al)$/.test(low[i + 2])) continue;
         k = i;
       } else if (sc) continue;
@@ -583,7 +596,8 @@ function esReorder(s, keepCap){
       else if (/^(después|antes)$/.test(low[i]) && /^(de|del)$/.test(low[i + 1]) && n - i <= 6) k = i;
       else if (/^(tras|durante)$/.test(low[i]) && ES_DET.has(low[i + 1]) && n - i <= 5) k = i;
       else if (low[i] === 'a' && low[i + 1] === 'los' && low[i + 3] === 'años' && i + 4 === n) k = i;
-      else if (/^(este|esta|cada)$/.test(low[i]) && ES_TIME_N.has(low[i + 1]) && i + 2 === n) k = i;
+      // Nicht im Vergleich: tantos incendios como este verano
+      else if (/^(este|esta|cada)$/.test(low[i]) && low[i - 1] !== 'como' && ES_TIME_N.has(low[i + 1]) && i + 2 === n) k = i;
       else if (ES_TIME_DET.has(low[i]) && ES_TIME_N.has(low[i + 1]) && /^(pasado|pasada|siguiente|anterior)$/.test(low[i + 2]) && i + 3 === n) k = i;
     }
     // Zeitangabe nach einem Infinitiv gehört zu ihm (Sería mejor ir mañana): bleibt hinten; „hace …“ liegt zurück und gehört

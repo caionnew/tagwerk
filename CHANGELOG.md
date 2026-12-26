@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.43
+**Neues Thema „Vergleichen & Steigern“ in beiden Sprachen, je 44 Sätze.** Die größte Lücke aus deiner Frage vom 26.12.
+- **Schwedisch:** varmare än, lika … som, ju … desto, allt dyrare, fler oder mer, färre oder mindre, bättre und bäst, störst und största, dubbelt så, än någonsin, det är bäst att.
+- **Spanisch:** más … que, más de, de lo que, tan und tanto … como, cuanto más, cada vez menos, mejor und peor, -ísimo, el doble que, más que nadie, inferior a.
+- **Themenblatt** mit neun Zeilen Übersicht und vier Punkten, dazu „Fehler finden“ aus den Sätzen.
+- **Rückmeldung:** Im Vergleich stehen die kleinen Wörter mit ihrer Bedeutung dort: än „als“ (nicht „noch“), que „als“ (nicht „dass“). Formen, die es nicht gibt, nennt sie beim Namen: gamlare, richtig äldre.
+- Das Tagwerk wird nicht länger. Die Sätze kommen dort nach und nach, wie alle neuen; schneller geht es im Themenblatt mit „10 Aufgaben üben“.
+
 ## 26.12.42
 **Konnektoren und Präpositionen: Was dir fehlt, kommt gezielt wieder.** Teil 2 von 2 zu deinen Fragen vom 26.12.
 - **Umgangen:** Löst du einen Satz mit como, ist das richtig. Die App merkt sich, dass „ya que“ noch fehlt, und zeigt nach drei Tagen „Y…“ in der Lücke. Schreibst du dort wieder ein anderes richtiges Wort, fragt sie einmal nach; beim nächsten Mal steht ein Buchstabe mehr da.

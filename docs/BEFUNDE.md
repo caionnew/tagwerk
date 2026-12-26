@@ -2,7 +2,7 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
-## Üben, ohne Richtiges falsch zu nennen (deine Fragen vom 26.12.), Teil 1 erledigt in 26.12.41
+## Üben, ohne Richtiges falsch zu nennen (deine Fragen vom 26.12.), erledigt in 26.12.41 und 26.12.42
 
 **Frage:** Richtige Übersetzungen sollen als richtig zählen, bestimmte Wörter aber gezielt geübt werden. Und die Zeile über der Aufgabe liest man nicht mehr, weil dort meistens nur „Ergänze die Lücke“ steht.
 
@@ -11,7 +11,9 @@ Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus 
 - **Ein Grundsatz für alle Übungen:** Was richtig ist, zählt als richtig. Soll etwas Bestimmtes geübt werden, steht es in der Lücke, bevor man schreibt.
 - **Alle 200 Sätze durchgegangen:** 269 gleichwertige Lösungen und 29, die in den Satz passen, aber etwas anderes heißen (när bei „sobald“). Diese gelten als fast richtig, mit der Bedeutung. Die in 26.12.40 eingeführte Nachfrage entfällt dort wieder; bei ser/estar, por/para und den/det/de bleibt sie und gilt jetzt auch für die 97 Lücken aus der Satzbank mit dieser Wahl.
 - **Verworfen:** Auswahl beim ersten Mal offen (B−: Der erste Versuch ist der lehrreichste, und die Lösung mit Regel kommt sofort danach). Rückfrage „Hier ist ein anderes Wort gesucht“ (C: Sie nennt eine richtige Antwort unerwünscht, ohne vorher zu sagen, was erwünscht wäre).
-- **Teil 2:** Wer immer porque schreibt, bekommt es immer richtig und lernt ya que nie. Das löst die Planung: Was noch nicht vorkam oder nicht gewusst war, kommt gezielt wieder.
+- **Teil 2 (26.12.42):** Wer immer porque schreibt, bekommt es immer richtig und schreibt ya que nie. Das löst die Planung: Das umgangene Wort kommt nach drei Tagen mit seinem Anfang in der Lücke („Y…“), ein nicht gewusstes nach drei Tagen wie zuvor. Je Tagwerk höchstens eines, auf einem Platz der Übung des Tages.
+- **Simuliert über 180 Tage** (98 Konnektoren und Präpositionen je Sprache, jeweils eine Vereinfachung: Die Übungen wechseln zufällig): Kennt man 80 % beim ersten Mal, sind nach 90 Tagen 61 (Spanisch) und 70 (Schwedisch) selbst geschrieben, nach 180 Tagen 89 und 92; der Extraplatz kommt an 16 bis 19 der 180 Tage vor. Kennt man die Hälfte, sind es 82 und 85, an 37 bis 49 Tagen mit Extraplatz. An den Stichtagen (30, 60, 90, 120, 180) waren höchstens vier offen.
+- **Nebenbei:** Der Test zur Wiederholungssperre scheiterte bei den Periphrasen selten zufällig (42 Aufgaben, 40 gemerkt: In 80 Versuchen fand sich manchmal keine der freien). `GEN_TRIES` ist jetzt 160.
 
 ## „Pablo se ve muy guapo hoy“ (Bildschirmfoto vom 26.12.), erledigt in 26.12.40
 

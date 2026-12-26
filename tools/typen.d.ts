@@ -28,7 +28,7 @@ interface Daten {
   // Lernstand, eigene und gesammelte Sätze
   st: any; own: any; tat: any; tatFetch: any;
   // Laufendes Tagwerk und Ergebnis von heute
-  run?: any; tagRes?: any; tagEnd?: any; dayLang?: any; doneLang?: any; done: any; draft?: any; focus?: any;
+  run?: any; tagRes?: any; tagEnd?: any; dayLang?: any; doneLang?: any; done: any; draft?: any; focus?: any; words?: any;
   // Protokoll, Tagesstände, Summen
   log: any; logArch?: any; snap?: any; tlog?: any; tweek?: any; tblk?: any; first?: any; ff?: any; pace?: any; texts?: any;
   // Leitern, Etappen, Themen

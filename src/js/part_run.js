@@ -59,13 +59,14 @@ function tipChip(text, lang, c, kind0){
 // fehlten; falsch zeigt deine Antwort gestrichen und die Lösung daneben. So steht nie dasselbe Wort doppelt da.
 // Die Wörter der Lösung lassen sich wie im übrigen Satz antippen.
 function gapDone(c, want, lang){
-  // Mit der Auswahl gelöst: Die Antwort stimmt, sie steht wie eine richtige da
-  if (c.result === 'ok' || (c.why && c.why.kind === 'pick')) return `<span class="gapdone ok" lang="${lang}">${linkWords(c.input.trim() || want, lang)}</span>`;
-  if (c.result === 'near' && !(c.why && c.why.kind === 'loose')) return `<span class="gapdone near" lang="${lang}">${want.split(' ').map((w, i, l) => { const y = c.input.trim().split(/\s+/); return l.length === y.length ? nearHtml(w, y[i]) : linkWords(w, lang); }).join(' ')}</span>`;
-  return `${c.input.trim() && !c.gaveUp ? `<s class="gapdone bad" lang="${lang}">${esc(c.input.trim())}</s> ` : ''}<span class="gapdone fix" lang="${lang}">${linkWords(want, lang)}</span>`;
+  // Mit der Auswahl gelöst: Die Antwort stimmt, sie steht wie eine richtige da. Am Satzanfang groß, auch wenn du klein geschrieben hast
+  if (c.result === 'ok' || (c.why && c.why.kind === 'pick')) return `<span class="gapdone ok" lang="${lang}">${linkWords(!c.input.trim() ? want : /^\p{Lu}/u.test(want) ? capFirst(c.input.trim()) : c.input.trim(), lang)}</span>`;
+  if (c.result === 'near' && !(c.why && /^(loose|cue)$/.test(c.why.kind))) return `<span class="gapdone near" lang="${lang}">${want.split(' ').map((w, i, l) => { const y = c.input.trim().split(/\s+/); return l.length === y.length ? nearHtml(w, y[i]) : linkWords(w, lang); }).join(' ')}</span>`;
+  // Ein anderes richtiges Wort als das gesuchte (cue) wird nicht durchgestrichen, die Rückmeldung nennt es
+  return `${c.input.trim() && !c.gaveUp && !(c.why && c.why.kind === 'cue') ? `<s class="gapdone bad" lang="${lang}">${esc(c.input.trim())}</s> ` : ''}<span class="gapdone fix" lang="${lang}">${linkWords(want, lang)}</span>`;
 }
 // Eingabefeld in der Lücke. ask: was verlangt ist (ser / estar, Plural), grau an der Stelle, an der man ohnehin hinsieht; ph: der
-// Anfang des gesuchten Worts (p…). Beides verschwindet beim Tippen. Ein langer Text macht das Feld breiter (Firefox kennt field-sizing nicht).
+// Anfang des gesuchten Worts (Lesetext-Lücke d.ph, umgangener Konnektor d.cue). Beides verschwindet beim Tippen. Ein langer Text macht das Feld breiter (Firefox kennt field-sizing nicht).
 function gapInput(c, lang, ask, ph){
   const t = ph || (ask ? uiText(ask, lang, c) : '');
   return `<input type="text" id="answer" class="gapin" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${t ? ` placeholder="${esc(t)}"${t.length > 13 ? ` style="min-width:${t.length + 1}ch"` : ''}` : ''} aria-label="Lücke${ph ? `, beginnt mit ${esc(ph.replace('…', ''))}` : ask ? `: ${esc(t.replace(/ \/ /g, ' oder '))}` : ''}">`;
@@ -158,7 +159,7 @@ function viewRun(){
     const d = ex.data;
     if (d.gap) {
       const pos = d.prompt.indexOf('___');
-      const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : gapInput(c, lang, d.ask, d.ph);
+      const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : gapInput(c, lang, d.ask, d.cue || d.ph);
       // Zeitstrahl direkt über dem Satz (seit 24.167.0; vorher oben, durch die Lücke zum Daumenbereich vom Satz getrennt)
       body = `${kickLine(d.label, lang, c, `${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}`, d.quiet)}${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
         <div class="ex-a">${d.tl ? strahlSvg(d.tl, d.alt, lang, { done, enter:c.intro, solved:done && c.enter }) : ''}<p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>
@@ -261,6 +262,8 @@ const boldIn = (full, part) => { const i = part ? full.toLowerCase().indexOf(par
 // Zögern vor dem Prüfen (seit 24.155.0): das verdächtige Wort mit seiner Bedeutung; Antippen markiert es im Eingabefeld
 function hesitHtml(c, lang){
   const h = c.hesit;
+  // Anfang des gesuchten Worts vorgegeben, ein anderes richtiges geschrieben
+  if (h.cue) return `<p class="expl hesit">${uiW(h.typed, lang, { kickDe:true })} ist auch richtig. Gesucht ist hier ein Wort mit ${uiW(h.cue, lang, { kickDe:true })}</p>`;
   // Feste Auswahl, etwas anderes geschrieben (offChoice)
   if (h.among) {
     const W = h.among.map(a => uiW(a, lang, { kickDe:true })), list = `${W.slice(0, -1).join(', ')} und ${W[W.length - 1]}`;
@@ -359,6 +362,7 @@ function feedbackHtml(r, ex, c){
   else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'pick') out += '<p class="expl">Mit der Auswahl gelöst, zählt als fast richtig.</p>';
+  else if (c.result === 'near' && c.why && c.why.kind === 'cue') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> ist auch richtig. Gesucht war hier <span class="tlw" lang="${lang}">${esc(ex.data.answers[0])}</span>.</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'loose') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> passt in den Satz, heißt aber „${esc(c.why.mean)}“.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
   if (c.result === 'bad') {

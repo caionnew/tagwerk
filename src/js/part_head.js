@@ -1281,6 +1281,9 @@ function planDrills(lang){
   const fx = formIds(lang).filter(f => GENS[f].daily), nForm = fx.length ? Math.floor(sz.gen / 2) : 0, dict = !!nForm && dictDaily(lang);
   /** @type {any[]} */
   const out = g ? Array.from({ length:sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
+  // Ein Wort, das noch fehlt (Konnektor, Präposition), bekommt je Tagwerk einen dieser Plätze. word: zählt nicht als Übung des Tages (next)
+  const wg = wordGen(lang);
+  if (wg && wg !== g) out.splice(Math.max(0, out.length - 1), 1, { type:'gen', gen:wg, word:true });
   // „Fehler finden“ und „Umbauen“ aus dem Schwerpunkt, wo es welche gibt (makeFresh mit ex.focus, sonst wie immer)
   const task = f => (ft && GENS[f].makeFor ? { type:'gen', gen:f, focus:ft } : { type:'gen', gen:f });
   // Die am längsten wartende zuerst, bei Gleichstand reihum nach dem Tag
@@ -1416,19 +1419,73 @@ function freshFirst(items, slot, n, prefer){
   mem[slot] = recent.concat(out.map(i => i.id)).slice(-30);
   return out;
 }
+/* ---------- Konnektoren und Präpositionen gezielt üben (seit 26.12.42) ----------
+   Jedes passende Wort gilt. Wer immer porque schreibt, bekäme es also immer richtig und schriebe ya que nie. Darum merkt sich die App je
+   Wort, ob du es selbst geschrieben hast: DB.words[sprache][wort] = { c: Mal in Folge, d: Tag, o: Buchstaben als Vorgabe }. c 0 heißt offen:
+   nicht gewusst oder nur mit geöffneter Auswahl (kommt nach drei Tagen wie zuvor wieder), oder mit einem anderen richtigen Wort gelöst (o:
+   kommt nach drei Tagen mit dem Anfang des gesuchten Worts in der Lücke wieder, jedes weitere Mal ein Buchstabe mehr). Bei Präpositionen
+   zählt der Satz: „tänka på“ ist das Gelernte, nicht „på“. Rund 40 Zeichen je Wort, zusammen höchstens 9 KB. */
+const WORD_WAIT = 3, WORD_GAPS = [14, 45, 120];
+const wordKey = (g, row) => (GENS[g].trap === 'prep' ? 'p:' + hash(row[0]) : row[1].toLowerCase());
+const wordsOf = lang => { const W = DB.words = DB.words && typeof DB.words === 'object' ? DB.words : {}; return W[lang] = W[lang] || {}; };
+const wordDue = w => dayDiff(today(), w.d) >= (w.c ? WORD_GAPS[Math.min(w.c, WORD_GAPS.length) - 1] : WORD_WAIT);
+// Gleichwertige Fassungen desselben Worts (så fort, så fort som) erfüllen die Vorgabe beide
+const oneWord = (a, b, lang) => { const x = norm(a, lang), y = norm(b, lang); return x === y || x.startsWith(y + ' ') || y.startsWith(x + ' '); };
+// So viele Buchstaben, dass kein anderes richtiges Wort so anfängt (pu… für puesto que neben porque), und n − 1 dazu, aber nie das
+// ganze Wort. Fängt doch noch eines so an (till dess att bei till… für tills), erfüllt es die Vorgabe auch: Mehr stand nicht da.
+function wordCue(row, n, lang){
+  const a = row[1], low = a.toLowerCase(), rest = (row[5] || []).filter(x => x[0] !== '~' && !oneWord(x, a, lang)).map(x => x.toLowerCase());
+  let k = 1;
+  while (k < a.length - 1 && rest.some(x => x.startsWith(low.slice(0, k)))) k++;
+  return a.slice(0, Math.max(k, Math.min(k + n - 1, a.length - 2))) + '…';
+}
+const wordsOpen = g => { const W = wordsOf(GENS[g].lang); return GENS[g].rows.filter(row => { const w = W[wordKey(g, row)]; return w && !w.c && wordDue(w); }); };
+// Welche Übung heute ein offenes Wort hat: die mit dem am längsten wartenden
+function wordGen(lang){
+  const day = g => wordsOpen(g).map(row => wordsOf(lang)[wordKey(g, row)].d).sort()[0];
+  return genIds(lang).filter(g => GENS[g].rows && day(g)).sort((a, b) => (day(a) < day(b) ? -1 : day(a) > day(b) ? 1 : 0))[0] || null;
+}
+// Die nächste Aufgabe: zuerst Offenes (das älteste), dann neue Wörter und gekonnte nach 14, 45 oder 120 Tagen, sonst das am längsten vergangene
+function wordTask(g, seen){
+  const G = GENS[g], W = wordsOf(G.lang), st = row => W[wordKey(g, row)], open = wordsOpen(g);
+  const task = row => { const w = st(row), d = Object.assign(verbindTask(row, w && !w.c && w.o ? wordCue(row, w.o, G.lang) : ''), { unit:wordKey(g, row) }); if (G.trap === 'prep') d.label = 'Welche Präposition?'; return d; };
+  // Gezeigt, aber nicht beantwortet (Runde abgebrochen): erst die anderen
+  const top = (rows, f) => { const m = Math.max(...rows.map(f)); return pick(rows.filter(r => f(r) === m)); }, last = row => -seen(task(row));
+  if (open.length) return task(top(open, r => dayDiff(today(), st(r).d)));
+  const next = G.rows.filter(r => !st(r) || (st(r).c && wordDue(st(r))));
+  if (next.length) return task(top(next, last));
+  const old = Math.max(...G.rows.map(r => dayDiff(today(), st(r).d)));
+  return task(top(G.rows.filter(r => dayDiff(today(), st(r).d) === old), last));
+}
+// Nach der Antwort. Zählt für das Wort, das du geschrieben hast; ein anderes als das gesuchte lässt dieses offen
+function wordNote(lang, ex, c, good){
+  const d = ex.data, W = wordsOf(lang), k = d.unit, w = W[k], kind = (c.why && c.why.kind) || '';
+  const known = key => { const x = W[key]; if (!x || !x.c || wordDue(x)) W[key] = { c:((x && x.c) || 0) + 1, d:today() }; };
+  const open = o => { W[k] = Object.assign({ c:0, d:today() }, o ? { o } : {}); }, o = (w && w.o) || 0;
+  if (!good || c.tip) { open(o); return; }
+  if (kind === 'loose' || kind === 'cue') { open(o + 1); return; }
+  const mine = wordUsed(d, c.input, lang);
+  if (/^p:/.test(k) || d.cue || (mine && oneWord(mine, d.answers[0], lang))) { known(k); return; }
+  // Ein anderes richtiges: gekonnt, wenn es selbst geübt wird; das gesuchte bleibt offen, sofern es nicht gerade erst dran war
+  if (mine && GENS[ex.gen].rows.some(r => r[1].toLowerCase() === mine)) known(mine);
+  if (!w || !w.c || wordDue(w)) open(o + 1);
+}
+const cueMet = (d, input, lang) => { const w = wordUsed(d, input, lang) || String(input).trim().toLowerCase(); return oneWord(w, d.answers[0], lang) || w.startsWith(d.cue.replace('…', '').toLowerCase()); };
+// Welche der richtigen Lösungen du geschrieben hast (Tippfehler zählt mit), sonst ''
+const wordUsed = (d, input, lang) => { const x = norm(input, lang); return d.answers.find(a => norm(a, lang) === x) || d.answers.find(a => { const y = norm(a, lang); return y.length > 3 && lev(deacc(y), deacc(x)) <= 1; }) || ''; };
 // Erzeugte Aufgaben ohne Wiederholung: Jeder Generator merkt sich seine letzten Aufgaben, auch über Runden hinweg.
 // 40 statt 12 seit 26.12.28: So viele Aufgaben braucht eine Übung bei 90 % richtig, bis sie sitzt (genDone), und bis dahin soll keine
 // wiederkommen. Gemerkt wird eine Prüfsumme, der Platz bleibt damit bei rund 300 Byte je Übung.
-const GEN_MEMORY = 40, GEN_TRIES = 80;
+const GEN_MEMORY = 40, GEN_TRIES = 160;
 // rep: gleiche Vorlage mit anderen Wörtern zählt als Wiederholung (Nomen tauschen)
 const genKey = d => String(d.rep || d.word || d.full || (d.answers && d.answers[0]) || d.prompt || '').toLowerCase();
 // focus: Thema des Schwerpunkts (Tagwerk, seit 24.163.0); gibt es dazu keine Aufgabe, wie immer
 function makeFresh(g, focus){
   const mem = DB.used.genRecent = DB.used.genRecent || {};
-  const list = mem[g] = mem[g] || [], G = GENS[g], make = () => (focus && G.makeFor && G.makeFor(focus)) || G.make();
+  const list = mem[g] = mem[g] || [], G = GENS[g], make = () => G.rows ? wordTask(g, x => list.lastIndexOf(hash(genKey(x)))) : (focus && G.makeFor && G.makeFor(focus)) || G.make();
   // Die erste, die nicht gemerkt ist; ist alles gemerkt (Teil einer Übung, ein einziger Lesetext), die am längsten vergangene
   let d = null, k = '', at = Infinity;
-  for (let tries = 0; tries < GEN_TRIES && at >= 0; tries++) { const x = make(), h = hash(genKey(x)), i = list.lastIndexOf(h); if (i < at) { d = x; k = h; at = i; } }
+  for (let tries = 0; tries < (G.rows ? 1 : GEN_TRIES) && at >= 0; tries++) { const x = make(), h = hash(genKey(x)), i = list.lastIndexOf(h); if (i < at) { d = x; k = h; at = i; } }
   list.push(k); if (list.length > GEN_MEMORY) list.splice(0, list.length - GEN_MEMORY);
   if (GENS[g].seen) GENS[g].seen(d);
   return d;

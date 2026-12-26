@@ -487,11 +487,13 @@ const VERB_ES = [
   ['Iremos de excursión, ___ llueva.', 'a menos que', ['a menos que', 'para que', 'porque'], 'Wir machen einen Ausflug, es sei denn, es regnet.', 'a menos que + Subjuntivo = es sei denn.', ['a no ser que', 'salvo que', 'excepto que']],
   ['Ya no fuma; ___, hace deporte todos los días.', 'es más', ['es más', 'sin embargo', 'aun así'], 'Er raucht nicht mehr; mehr noch, er treibt jeden Tag Sport.', 'es más = mehr noch, ja sogar.', ['más aún', '~de hecho: tatsächlich', '~además: außerdem', '~incluso: sogar']]
 ];
-const genVerbind = list => () => {
-  const [p, a, opts, de, note, more = []] = pick(list), low = t => t.toLowerCase();
+// cue: Anfang des gesuchten Worts in der Lücke („y…“), wenn du beim letzten Mal ein anderes richtiges geschrieben hast (wordTask, part_head.js)
+const verbindTask = ([p, a, opts, de, note, more = []], cue) => {
+  const low = t => t.toLowerCase();
   const loose = Object.fromEntries(more.filter(x => x[0] === '~').map(x => { const [w, m] = x.slice(1).split(': '); return [low(w), m]; }));
-  return Object.assign({ prompt:p, deLine:de, answers:[a, ...more.filter(x => x[0] !== '~')].map(low), label:'Welches Wort passt?', quiet:true, hint:opts.slice().sort(() => Math.random() - 0.5).join(' / '), tip:'Auswahl', note, gap:true, full:p.replace('___', a) }, Object.keys(loose).length ? { loose } : {});
+  return Object.assign({ prompt:p, deLine:de, answers:[a, ...more.filter(x => x[0] !== '~')].map(low), label:'Welches Wort passt?', quiet:true, hint:opts.slice().sort(() => Math.random() - 0.5).join(' / '), tip:'Auswahl', note, gap:true, full:p.replace('___', a) }, Object.keys(loose).length ? { loose } : {}, cue ? { cue } : {});
 };
+const genVerbind = list => () => verbindTask(pick(list));
 
 /* ---------- Verben mit Präposition: tänka på, vänta på, soñar con, depender de ---------- */
 const PREP_SV = [
@@ -1135,10 +1137,10 @@ const GENS = {
   porpara:{ lang:'es', trap:'porpara', short:'por/para', label:'por oder para', make:genPorPara },
   cambio_es:{ lang:'es', trap:'cambio', short:'werden', label:'„werden“: ponerse & Co.', make:genCambio },
   det_es:{ lang:'es', trap:'concord', short:'Übereinstimmung', label:'Nomen tauschen', make:genSwapEs },
-  verbind_sv:{ lang:'sv', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_SV) },
-  verbind_es:{ lang:'es', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_ES) },
-  prep_sv:{ lang:'sv', trap:'prep', short:'Präpositionen', label:'Verben mit Präposition', make:genPrep(PREP_SV) },
-  prep_es:{ lang:'es', trap:'prep', short:'Präpositionen', label:'Verben mit Präposition', make:genPrep(PREP_ES) },
+  verbind_sv:{ lang:'sv', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_SV), rows:VERB_SV },
+  verbind_es:{ lang:'es', trap:'verbind', short:'Konnektoren', label:'Konnektoren', make:genVerbind(VERB_ES), rows:VERB_ES },
+  prep_sv:{ lang:'sv', trap:'prep', short:'Präpositionen', label:'Verben mit Präposition', make:genPrep(PREP_SV), rows:PREP_SV },
+  prep_es:{ lang:'es', trap:'prep', short:'Präpositionen', label:'Verben mit Präposition', make:genPrep(PREP_ES), rows:PREP_ES },
   textgap_sv:{ lang:'sv', trap:'lesen', short:'Lesetext-Lücken', label:'Lücken aus Lesetexten', make:genTextGap('sv'), noGloss:true, avail:() => readTexts('sv').length > 0, unavail:'Lies zuerst einen Text und beantworte die Fragen dazu. Danach kommen Lücken aus diesem Text.' },
   textgap_es:{ lang:'es', trap:'lesen', short:'Lesetext-Lücken', label:'Lücken aus Lesetexten', make:genTextGap('es'), noGloss:true, avail:() => readTexts('es').length > 0, unavail:'Lies zuerst einen Text und beantworte die Fragen dazu. Danach kommen Lücken aus diesem Text.' }
 };

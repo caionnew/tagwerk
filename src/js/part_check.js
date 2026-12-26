@@ -734,14 +734,18 @@ function check(){
     const pickT = ex.type === 'gen' && ex.data.tip === 'Auswahl';
     if (pickT && j.res === 'bad' && ex.data.loose && ex.data.loose[c.input.trim().toLowerCase()]) j = { res:'near', why:{ kind:'loose', mean:ex.data.loose[c.input.trim().toLowerCase()] } };
     if (pickT && j.res === 'ok' && c.tip) j = { res:'near', why:{ kind:'pick' } };
+    // Der Anfang des gesuchten Worts steht in der Lücke (y…), geschrieben ist ein anderes richtiges (porque): einmal nachfragen, dann fast richtig
+    const cued = pickT && !!ex.data.cue && j.res !== 'bad' && !(j.why && j.why.kind === 'loose') && !cueMet(ex.data, c.input, r.lang);
+    if (cued && c.hesitDone) j = { res:'near', why:{ kind:'cue' } };
     // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
     // Nach dem Zögern: richtig geändert zählt als richtig (seit 24.156.0; vorher fast richtig). Ob der Hinweis geholfen hat, weißt
     // nur du: „Hinweis gebraucht“ macht daraus fast richtig. Unverändert geprüft heißt „so gemeint“: kein „Vertippt“ für das Wort.
     if (c.hesit) {
       const h = c.hesit; c.hesit = null; c.hesitKept = c.input === h.input;
-      if (!h.among) slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
-      if (j.res === 'ok' && !h.among) j = { res:'ok', why:{ kind:'hesit', typed:h.typed } };
+      if (!h.among && !h.cue) slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
+      if (j.res === 'ok' && !h.among && !h.cue) j = { res:'ok', why:{ kind:'hesit', typed:h.typed } };
     }
+    else if (cued && !c.hesitDone) { c.hesit = { cue:ex.data.cue, typed:String(c.input).trim(), input:c.input }; c.hesitDone = true; save(); kbHold(); render(); return; }
     else if (j.res === 'bad' && !c.hesitDone) {
       const off = offChoice(ex, c.input, r.lang), h = off || slipSuspect(ex, c.input, r.lang);
       if (h) { c.hesit = Object.assign(h, { input:c.input }); c.hesitDone = true; if (!off) slipCount('hes'); save(); kbHold(); render(); return; }
@@ -1114,6 +1118,8 @@ function resDetail(x, ex, c, ra, lang){
   // Form der anderen Norm: zählt in der Runde nicht als „auf Anhieb richtig“ (die Frage nannte die Norm)
   if (c.why && c.why.kind === 'norm') x.nrm = 1;
   if (c.best && c.best !== x.target) x.best = c.best;
+  // Ein anderes richtiges Wort als das gesuchte: nicht streichen, die Erklärung nennt es (roundWhy)
+  if (c.why && c.why.kind === 'cue') delete x.ans;
   // Lücke (seit 26.12.6): der ganze Satz mit der gezeigten Füllung (full) und wo sie steht (at), damit deine Antwort am Rundenende
   // gestrichen an ihrem Platz steht
   if (x.ty === 'cloze') {
@@ -1136,6 +1142,7 @@ function roundWhy(lang, ex, c){
     if (k === 'hesit') return { why:`Nach dem Hinweis auf „${c.why.typed}“` };
     if (k === 'typo') return { why:'Tippfehler' };
     if (k === 'pick') return { why:'Mit der Auswahl gelöst' };
+    if (k === 'cue') return { why:`‹${String(c.input).trim()}› ist auch richtig, gesucht war ‹${ex.data.answers[0]}›` };
     if (k === 'loose') return { why:`‹${String(c.input).trim()}› heißt „${c.why.mean}“` };
     if (k === 'vocab') return { cmp:fixInfo(lang, ex, c).rows };
     return { why:lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.' };
@@ -1236,7 +1243,8 @@ function next(){
       const g = DB.gen[ex.gen] || (DB.gen[ex.gen] = { ok:0, bad:0 });
       if (good) g.ok++; else g.bad++;
       // Mit der Auswahl gelöst oder etwas anderes gesagt: noch nicht aus dem Kopf gewusst, also kein Schritt zu „sitzt“
-      g.recent = (g.recent || []).concat(good && !(ex.data.tip === 'Auswahl' && (c.tip || (c.why && c.why.kind === 'loose'))) ? 1 : 0).slice(-50); g.d = today(); if (ex.data.tip === 'Auswahl') g.o = 1;
+      g.recent = (g.recent || []).concat(good && !(ex.data.tip === 'Auswahl' && (c.tip || (c.why && /^(loose|cue)$/.test(c.why.kind)))) ? 1 : 0).slice(-50); if (!ex.word) g.d = today(); if (ex.data.tip === 'Auswahl') g.o = 1;
+      if (ex.data.unit) wordNote(r.lang, ex, c, good);
       if (ex.data.kind === 'genus') {
         DB.genus = DB.genus || {}; const gl = DB.genus[r.lang] = DB.genus[r.lang] || {};
         const w = gl[ex.data.word] = gl[ex.data.word] || { ok:0, bad:0 };

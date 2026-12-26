@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.42
+**Konnektoren und Präpositionen: Was dir fehlt, kommt gezielt wieder.** Teil 2 von 2 zu deinen Fragen vom 26.12.
+- **Umgangen:** Löst du einen Satz mit como, ist das richtig. Die App merkt sich, dass „ya que“ noch fehlt, und zeigt nach drei Tagen „Y…“ in der Lücke. Schreibst du dort wieder ein anderes richtiges Wort, fragt sie einmal nach; beim nächsten Mal steht ein Buchstabe mehr da.
+- **Nicht gewusst, falsch oder mit Auswahl gelöst:** kommt nach drei Tagen wieder.
+- **Selbst geschrieben:** kommt nach 14, 45 und 120 Tagen wieder. Dazwischen kommen Wörter, die noch nie dran waren.
+- **Im Tagwerk** höchstens eines am Tag, auf einem Platz der Übung des Tages. Es werden also nicht mehr Aufgaben.
+- **Am Satzanfang** steht dein Wort nach dem Prüfen groß, auch wenn du es klein geschrieben hast.
+- Zurücksetzen und Backup nehmen den Stand mit. Er braucht höchstens 9 KB.
+
 ## 26.12.41
 **Was richtig ist, zählt als richtig; was verlangt ist, steht in der Lücke.** Teil 1 von 2 zu deinen Fragen vom 26.12.
 - **Konnektoren und Präpositionen:** Die drei Vorgaben stehen nicht mehr offen da, sondern hinter „Auswahl zeigen“. Wer sie öffnet, bekommt höchstens „fast richtig“.

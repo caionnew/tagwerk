@@ -1,9 +1,30 @@
 /* ---------- Vorlesen & Aufnahme ---------- */
 const canSpeak = () => !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+/* Stimmen einer Sprache, die passendste zuerst (seit 26.12.48): erst die aus dem Land der Sprache (Spanien vor Mexiko), darunter die
+   neuronalen vor den alten (Edge am Rechner nennt sie „Natural“). Firefox auf Android meldet ISO-Kürzel mit drei Buchstaben und einem
+   Anhang („swe-SE-f000“ statt „sv-SE“, github.com/HadrienGardeur/web-speech-recommended-voices/issues/17), andere Browser „sv_SE“.
+   Bis 26.12.47 fand die App dort keine Stimme, und die erste spanische gewann, auch eine aus den USA. */
+const VOICE_TAGS = { sv:[['sv', 'swe'], ['se', 'swe']], es:[['es', 'spa'], ['es', 'esp']], de:[['de', 'deu', 'ger'], ['de', 'deu']] };
+const voiceTag = v => str(v.lang).toLowerCase().split(/[-_]/);
+const voiceHome = (v, lang) => VOICE_TAGS[lang][1].includes(voiceTag(v)[1]);
+function voicesFor(lang){
+  if (!canSpeak()) return [];
+  const rank = v => (voiceHome(v, lang) ? 2 : 0) + (/natural|neural|premium|enhanced|erweitert/i.test(str(v.name)) ? 1 : 0);
+  return Array.from(speechSynthesis.getVoices()).filter(v => VOICE_TAGS[lang][0].includes(voiceTag(v)[0])).map((v, i) => ({ v, i, r:rank(v) })).sort((a, b) => b.r - a.r || a.i - b.i).map(x => x.v);
+}
+// Die gewählte Stimme (Einstellungen, je Sprache der Name), sonst die passendste
 function voiceFor(lang){
-  if (!canSpeak()) return null;
-  const vs = speechSynthesis.getVoices();
-  return vs.find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang)) || null;
+  const vs = voicesFor(lang), own = DB && DB.settings.voice && DB.settings.voice[lang];
+  return (own && vs.find(v => v.name === own)) || vs[0] || null;
+}
+const VOICE_TRY = { sv:'Hej! Så här låter jag när jag läser en text för dig.', es:'¡Hola! Así sueno cuando te leo un texto.' };
+function voiceRows(){
+  if (!canSpeak()) return '';
+  const row = l => { const vs = voicesFor(l), v = voiceFor(l), names = [...new Set(vs.map(x => str(x.name)))];
+    const pick = names.length > 1 ? `<select data-voice="${l}" aria-label="Stimme für ${LANG[l].deName}">${names.map(n => `<option${v.name === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : `<span class="rd">${v ? esc(v.name || 'Stimme des Geräts') : 'Keine Stimme gefunden'}</span>`;
+    return `<div class="row static vrow"><span class="txt"><span class="rt">${LANG[l].deName}</span>${pick}</span>${v ? speakBtn(VOICE_TRY[l], l) : ''}</div>`; };
+  const phone = /android/i.test(navigator.userAgent || '');
+  return `<h2 class="grp">Stimmen</h2><div class="rows">${row('sv')}${row('es')}</div>${phone ? '<p class="setl-n">Eine andere Stimme je Sprache wählst du in den Einstellungen des Handys unter „Sprachausgabe“.</p>' : ''}`;
 }
 /* Was gerade klingt (seit 26.12.16): der Text und ob langsam. Jede Taste, die genau diesen Text vorliest (data-text), trägt
    solange .on: einen Hof in der Sprachfarbe, am Lautsprecher bewegen sich die Wellen (style.css, „Ton“). Vorher zeigte keine

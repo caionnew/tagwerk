@@ -24,7 +24,7 @@ interface Zustand {
 // Tippfehler am teuersten: Er legte still ein zweites Feld an, und das richtige bliebe leer.
 interface Daten {
   v?: number;
-  settings: { size?: any; lang?: any; langMode?: any; refill?: any; autoplay?: any; haptics?: any; niveau?: any; nivL?: any; radio?: any; shHints?: any; slowRead?: any; textMode?: any; wextra?: any };
+  settings: { size?: any; lang?: any; langMode?: any; refill?: any; autoplay?: any; haptics?: any; niveau?: any; nivL?: any; radio?: any; shHints?: any; slowRead?: any; textMode?: any; voice?: any; wextra?: any };
   // Lernstand, eigene und gesammelte Sätze
   st: any; own: any; tat: any; tatFetch: any;
   // Laufendes Tagwerk und Ergebnis von heute

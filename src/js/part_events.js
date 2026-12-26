@@ -582,7 +582,7 @@ const ACTIONS = {
     S.pop = null; render(); window.scrollTo(0, 0);
   }
 };
-const ACTION_ALIAS = { tellplay:'tell', tellslow:'tell', tellread:'tell', tellkey:'tell', tellhear:'tell', tellwrite:'tell', tellback:'tell', tellother:'tell', tellnext:'tell', tellcmp:'tell', telllt:'tell', spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
+const ACTION_ALIAS = { tellplay:'tell', tellslow:'tell', tellread:'tell', tellkey:'tell', tellhear:'tell', tellwrite:'tell', tellback:'tell', tellother:'tell', tellnext:'tell', tellcmp:'tell', telllt:'tell', spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tqde:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
 Object.entries(ACTION_ALIAS).forEach(([k, v]) => { ACTIONS[k] = ACTIONS[v]; });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -626,6 +626,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'tatTrap' && S.tat) S.tat.trap = el.value;
+  // Stimme gewählt: merken und gleich hören
+  if (el.dataset && el.dataset.voice) { const l = el.dataset.voice; DB.settings.voice = Object.assign({}, DB.settings.voice, { [l]:el.value }); save(); render(); speak(VOICE_TRY[l], l); }
   if (el.id === 'importFile' && el.files && el.files[0]) {
     const fr = new FileReader();
     fr.onload = () => {
@@ -720,7 +722,7 @@ setTimeout(() => { refill('sv'); refill('es'); }, 1500);
 // Tagesstand erst jetzt (seit 26.12.23): Er zählt deinen Wortschatz und braucht dafür die Verbformen, die sonst doch vor dem ersten Bild
 // entstünden (so von 24.106.0 bis 26.12.22, ein Viertel der Startzeit). Am Ende jeder Runde wird er ohnehin geschrieben.
 setTimeout(snapshot, 2200);
-if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra') render(); }; }
+if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra' || S.view === 'settings') render(); }; }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   // Nach einem Update: Hinweis, sobald die neue Version bereitsteht (nicht beim allerersten Installieren)
   const hadController = !!navigator.serviceWorker.controller;

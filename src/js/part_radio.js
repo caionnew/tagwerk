@@ -33,7 +33,7 @@ function sayThen(text, tts, rate, done){
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = tts; u.rate = rate;
-    const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(tts.slice(0, 2)));
+    const v = voiceFor(tts.slice(0, 2));
     if (v) u.voice = v;
     u.onend = fin; u.onerror = fin;
     setTimeout(fin, 2500 + text.length * 110 / rate);

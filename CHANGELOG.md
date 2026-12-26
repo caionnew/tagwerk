@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.48
+**Fragen zu Lesetexten in der Zielsprache, Ausgang unten, Stimmen.**
+- **Fragen und Antworten auf Schwedisch und Spanisch,** wenn „Zielsprache in den Aufgaben“ auf „Alles“ steht. Bei den Reihen war das schon so, bei den 48 Lesetexten fehlten die Fassungen. „Auf Deutsch“ neben der Nummer zeigt eine Frage deutsch, jetzt auch bei den Reihen.
+- **„Fertig“ in der Leiste unten,** sobald die Fragen beantwortet sind, an derselben Stelle wie eben noch „Ergebnis“. Vorher ging es nur über den Pfeil ganz oben. Auch beim Nacherzählen und bei Wikipedia-Artikeln; „Online prüfen“ steht beim Nacherzählen jetzt über der Leiste.
+- **Stimmen, behoben:** Firefox auf Android kann Sprachen mit drei Buchstaben melden („swe“, „spa“). Die App suchte nur nach „sv“ und „es“, fand dann keine Stimme und bot „Genau hinhören“, das Hördiktat im Tagwerk und Zahlen zum Hören nicht an. Außerdem gewann die erste spanische Stimme, auch eine aus den USA; jetzt geht Spanien vor.
+- **Einstellungen, „Stimmen“:** welche Stimme je Sprache liest, mit Hörprobe, und zur Auswahl, wo der Browser mehrere anbietet.
+
 ## 26.12.47
 **16 neue Lesetexte statt der ältesten.** Die ersten Texte waren kurz, klangen nach Schulbuch und erzählten, was man schon weiß.
 - **Dieselben Gegenden, andere Geschichten,** alle wirklich passiert: nicht die Vasa, sondern das Verhör danach, nicht das Rezept für Surströmming, sondern eine Dose, die ein Dach anhebt. Etwa doppelt so lang, meist B2.

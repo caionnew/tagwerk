@@ -195,6 +195,8 @@ const SCENES = [
   ['zuruecksetzen', rich, [click('[data-a=settings] >> nth=0'), click('[data-a=reset][data-l=sv]'), p => p.waitForTimeout(800)]],
   ['zurueckgesetzt', rich, [click('[data-a=settings] >> nth=0'), click('[data-a=reset][data-l=sv]'), click('.pop [data-a=resetgo]')]],
   ['wiederherstellen', rich, [click('[data-a=settings] >> nth=0'), click('[data-a=reset][data-l=sv]'), click('.pop [data-a=resetgo]'), p => p.evaluate(() => document.querySelector('[data-a=resetback].row').scrollIntoView({ block:'center' }))]],
+  // Mehrere Stimmen je Sprache wie in Edge am Rechner
+  ['einstellungen-stimmen', rich, [p => p.evaluate(() => { speechSynthesis.getVoices = () => [{ lang:'swe-SE-f000', name:'Schwedisch (Schweden)' }, { lang:'es-ES', name:'Microsoft Elvira Online (Natural)' }, { lang:'es-MX', name:'Microsoft Dalia Online (Natural)' }]; }), click('[data-a=settings] >> nth=0'), toHead('Stimmen')]],
   ['einstellungen-zielsprache', rich, [click('[data-a=settings] >> nth=0'), toHead('Zielsprache in den Aufgaben')]],
   ['thema-ruht', restDB, [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=relativ]'), click('[data-a=toptab][data-t=num]'), p => p.evaluate(() => { const e = document.querySelector('.popin') || document.querySelector('.pop'); e.scrollTop = e.scrollHeight; })]],
   ['fehler-ruht', restDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wie du Fehler machst'), click('[data-a=errtab][data-t=s]'), toHead('Wie du Fehler machst')]],
@@ -514,6 +516,8 @@ const SCENES = [
   ['lesen-wort-hier', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('.reader [data-a=lookup][data-w=full]')]],
   ['lesen-wendung', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('.reader [data-a=lookup][data-w=enkelt]')]],
   ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
+  // „Alles“: Frage und Antworten in der Zielsprache, Deutsch auf Tipp (seit 26.12.48)
+  ['lesen-frage-fort', () => { const db = richDB('es'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=entierrotomate]'), click('[data-a=tquiz]')]],
   ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'),
     ...[0, 1, 2].flatMap(k => [click(`[data-a=tpick][data-k="${k}"][data-i="0"]`), click('[data-a=tqnext]')])]]
 ].filter(([n]) => !ONLY || ONLY.split(',').includes(n));

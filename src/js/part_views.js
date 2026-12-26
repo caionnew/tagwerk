@@ -523,6 +523,7 @@ function viewSettings(){
     <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.autoplay}" data-a="autoplay"><span class="txt"><span class="rt">Lösung vorlesen</span></span><span class="sw" aria-hidden="true"></span></button>
     ${navigator.vibrate ? `<button type="button" class="row toggle" role="switch" aria-checked="${DB.settings.haptics !== false}" data-a="haptics"><span class="txt"><span class="rt">Kurz vibrieren</span></span><span class="sw" aria-hidden="true"></span></button>` : ''}
   </div>
+  ${voiceRows()}
   <h2 class="grp">Neue Sätze</h2>
   <div class="rows">
     <button type="button" class="row toggle" role="switch" aria-checked="${!!DB.settings.refill}" data-a="refill"><span class="txt"><span class="rt">Automatisch von Tatoeba holen</span>${autoN ? `<span class="rd">Bisher ${autoN} Sätze für ${L.deName}.</span>` : ''}</span><span class="sw" aria-hidden="true"></span></button>

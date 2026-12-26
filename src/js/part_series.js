@@ -138,7 +138,6 @@ function seriesEnd(t, lang){
     ${nx.hook ? `<p class="snext-t wordrow" lang="${lang}">${linkWords(nx.hook, lang)}</p>` : ''}
     <div class="btnrow">${gap}<button type="button" class="primary" data-a="snext" data-s="${s.id}" data-i="${t.part + 1}" aria-label="Weiter mit Teil ${t.part + 2}">Weiter</button></div></section>${src}`;
 }
-// Fragen eines Teils bei „Fortgeschritten“ in der Zielsprache, wenn der Teil sie mitbringt (q[3] Frage, q[4] Antworten)
 // „Erinnerst du dich?“ (seit 24.119.0): Ab Teil 3 darf eine Frage einen früheren Teil abfragen. Steht die Textstelle nicht im Teil
 // selbst, wird sie in den früheren Teilen gesucht (der nächstliegende zuerst); k ist der Index des Teils
 function earlierSource(lang, t, src){
@@ -146,7 +145,8 @@ function earlierSource(lang, t, src){
   for (let k = t.part - 1; k >= 0; k--) { const x = textSentences(s.parts[k].body).flat().find(y => y.includes(src)); if (x) return { k, s:x }; }
   return null;
 }
-const seriesQ = (t, q, lang) => (t.series && tlPref(lang) === 'fort' && q[3] && q[4] ? { q:q[3], opts:q[4], tl:true } : { q:q[0], opts:q[1], tl:false });
+// Fragen zu Reihen und Lesetexten bei „Fortgeschritten“ in der Zielsprache (q[3] Frage, q[4] Antworten); „Auf Deutsch“ (de) zeigt sie deutsch
+const textQ = (q, lang, de) => (tlPref(lang) === 'fort' && q[3] && q[4] && !de ? { q:q[3], opts:q[4], tl:true } : { q:q[0], opts:q[1], tl:false });
 
 /* Heute: Fortsetzung statt Fundstück, solange eine Reihe offen ist, in den letzten sieben Tagen gelesen wurde und heute noch kein
    Teil dran war. Danach kommt das Fundstück wieder. */

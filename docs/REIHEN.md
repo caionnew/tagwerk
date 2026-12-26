@@ -28,7 +28,7 @@ Fragen mit Textstelle, „Ins Tagwerk“, Lückentext). Neu ist die Ebene darüb
 |---|---|---|---|
 | Titel, Vorschau, Kartentext | Zielsprache | Zielsprache | Zielsprache |
 | Einleitung, „Bisher“ | Deutsch | Zielsprache, „Auf Deutsch“ darunter (Einleitung) | wie Mittel |
-| Fragen | Deutsch | Deutsch | Zielsprache, wenn der Teil sie mitbringt |
+| Fragen | Deutsch | Deutsch | Zielsprache, wenn der Teil sie mitbringt; „Auf Deutsch“ je Frage |
 | „Was ist echt?“, Personen, Bedienung | Deutsch | Deutsch | Deutsch |
 
 ## Aufbau in data/reihen.js

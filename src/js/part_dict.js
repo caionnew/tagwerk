@@ -41,7 +41,7 @@ const ES_LAUT = [['h', w => w.replace(/(?<!c)h/g, '')], ['bv', w => w.replace(/v
   ['cz', w => w.replace(/c(?=[eiéí])/g, 'z')], ['kqu', w => w.replace(/qu(?=[eiéí])/g, 'k').replace(/c(?![heiéí])/g, 'k')], ['gu', w => w.replace(/gu(?=[eiéí])/g, 'g')], ['ps', w => w.replace(/^ps/, 's')], ['mn', w => w.replace(/n(?=[bvp])/g, 'm')], ['zs', w => w.replace(/c(?=[eiéí])|z/g, 's')]];
 const esBare = w => w.replace(/ñ/g, 'ɲ').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // z und s klingen in Lateinamerika gleich, in Spanien nicht: Mit einer Stimme aus Spanien ist das Wort dann verhört
-const esSeseo = () => { const v = voiceFor('es'); return !(v && /^es[-_]es/i.test(v.lang)); };
+const esSeseo = () => { const v = voiceFor('es'); return !(v && voiceHome(v, 'es')); };
 const esLaut = w => { const same = esSeseo(); return esBare(ES_LAUT.reduce((x, [k, f]) => (k === 'zs' && !same ? x : f(x)), w)).replace(/y$/, 'i'); };
 // Welche Silbe trägt die Betonung, von hinten gezählt (1 letzte)? 0: einsilbig oder unbetont
 function esBeat(w){

@@ -102,13 +102,13 @@ function tellDoneHtml(T, story){
     ${hints.length ? `<p class="pop-sub">Prüf mal</p><ul class="whints">${hints.map(h => `<li><span class="wh-at" lang="${lang}">${esc(h.at)}</span><span class="wh-m">${termify(h.msg)}</span>${trapMeta(lang, h.topic) ? `<button type="button" class="link" data-a="topic" data-t="${h.topic}">Regel ansehen</button>` : ''}</li>`).join('')}</ul>` : ''}
     ${unknown.length ? `<p class="hint">Nicht im Wörterbuch, vielleicht vertippt: <span lang="${lang}">${esc(unknown.join(', '))}</span>.</p>` : ''}
     ${T.lt === 'loading' ? '<p class="hint"><span class="dots">Wird geprüft</span></p>' : typeof T.lt === 'string' ? `<p class="hint">${esc(T.lt)}</p>` : T.lt ? `<p class="pop-sub">Online geprüft</p>${ltHtml(T.text, T.lt, lang, false)}<p class="src">Geprüft von <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>. Dein Text wurde dafür an LanguageTool gesendet.</p>` : ''}
-    <p class="hint"><button type="button" class="link dim" data-a="tellback">Am Text weiterschreiben</button></p>`;
+    <p class="vocab"><button type="button" class="link dim" data-a="telllt">Online prüfen</button><button type="button" class="link dim" data-a="tellback">Am Text weiterschreiben</button></p>`;
 }
 function viewTell(){
   const T = S.tell; if (!T) return backBar('Nacherzählen') + '<p class="lead">Keine Geschichte geöffnet.</p>';
   const story = tellStory(T), lang = T.lang, n = story.s.length, bar = (l, r) => `<div class="actionbar"><div class="in">${l}${r}</div></div>`;
   const head = kick => backBar('Nacherzählen') + `<p class="kicker">${kick}</p><h2 class="nz-t" lang="${lang}">${linkWords(story.t, lang)}</h2>`;
-  if (T.step === 'done') return head('Der Text und deine Fassung') + tellDoneHtml(T, story) + bar('<button type="button" class="ghost" data-a="telllt">Online prüfen</button>', '<button type="button" class="primary" data-a="tellnext">Nächste Geschichte</button>');
+  if (T.step === 'done') return head('Der Text und deine Fassung') + tellDoneHtml(T, story) + bar('<button type="button" class="ghost" data-a="tab" data-v="extra">Fertig</button>', '<button type="button" class="primary" data-a="tellnext">Nächste Geschichte</button>');
   if (T.step === 'write') return head(T.old ? 'Dein Entwurf von vorhin' : `Schreib auf ${LANG[lang].deName}, was du noch weißt`) + `
     <p class="vocab nz-key">${T.key ? `<span lang="${lang}">${story.k.map(esc).join(' · ')}</span>` : '<button type="button" class="link" data-a="tellkey">Stichwörter zeigen</button>'}</p>
     <textarea id="ttext" class="tw" lang="${lang}" rows="9" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" aria-label="Deine Fassung" placeholder="${esc(LANG[lang].ph)}">${esc(T.text)}</textarea>

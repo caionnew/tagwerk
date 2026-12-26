@@ -1358,6 +1358,8 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .sdots i.on{ background:var(--accent); }
 .sdots i.ok{ background:var(--ok); }
 .sdots i.bad{ background:var(--bad); }
+.tq-head .link{ margin-left:10px; font-weight:var(--fw-medium); }
+.vrow select{ margin-top:7px; padding:8px 10px; font-size:var(--fs-5); }
 .tq-q{ margin:10px 0 12px; font-weight:var(--fw-semibold); font-size:var(--fs-7); line-height:1.4; }
 .tq-o{ display:flex; flex-direction:column; gap:8px; }
 .tq-b{ text-align:left; width:100%; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:var(--r-m); padding:13px 14px; font-size:var(--fs-6); transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease); }

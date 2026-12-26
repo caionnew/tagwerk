@@ -83,6 +83,11 @@ test('Nur hören: vorher gewählt und gemerkt, Text verschwommen, Antippen spiel
   const db = await stored(page);
   expect(db.used.texts['es:diego'].heard).toBe(true);
   expect(db.settings.textMode).toBe('listen');
+  // Hinaus ohne Hochscrollen (seit 26.12.48): „Fertig“ steht in der Leiste, wo eben noch „Ergebnis“ stand
+  const leave = page.locator('.reader-bar .pnext');
+  await expect(leave).toHaveText('Fertig'); await expect(leave).toBeInViewport({ ratio:1 });
+  await leave.click();
+  await expect(page.locator('.tcard').first()).toBeVisible();
 });
 test('Wikipedia-Fundstück: nur ausgezeichnete Artikel, Bezug zum Kulturraum zuerst, Gesehenes nicht noch einmal', async ({ page }) => {
   let fail = false; const urls = [];

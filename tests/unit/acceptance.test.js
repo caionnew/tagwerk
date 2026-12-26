@@ -204,5 +204,9 @@ test('müde: tener sueño gilt in jedem Satz, das de vor que bleibt nötig', () 
     ['es', 'Me da igual.', 'Me da lo mismo', 'ok'], ['es', 'Esta mañana me he levantado temprano.', 'Esta mañana me he levantado pronto', 'ok'],
     ['es', 'La película es aburrida.', 'La peli es aburrida', 'ok'], ['es', 'No te pongas furioso, solo era una broma.', 'No te pongas furioso, solamente era una broma', 'ok'],
     ['sv', 'Företaget måste informera sina kunder om dataläckan.', 'Firman måste informera sina kunder om dataläckan', 'ok'],
+    // 26.12.: „novelista“ fehlte, und „fueron traducidas“ galt nur zusammen mit „aislada“
+    ['es', 'La autora, cuyas novelas se han traducido a treinta idiomas, vive retirada en el campo.', 'La novelista cuyas novelas fueron traducidas a treinta idiomas vive aislada en el campo', 'ok'],
+    ['es', 'La autora, cuyas novelas se han traducido a treinta idiomas, vive retirada en el campo.', 'La autora cuyas novelas fueron traducidas a treinta idiomas vive retirada en el campo', 'ok'],
+    ['es', 'La autora, cuyas novelas se han traducido a treinta idiomas, vive retirada en el campo.', 'La novelista cuyas novelas fueron traducidas a treinta idiomas vive aislado en el campo', 'bad'],
     ['sv', 'Räkningen måste betalas senast på fredag.', 'Fakturan måste betalas senast på fredag', 'ok']]) assert.equal(judge(lang, t, v), want, v);
 });

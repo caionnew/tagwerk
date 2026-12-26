@@ -32,6 +32,19 @@ function kbHold(){
   const sp = document.querySelector('.ex-sp');
   if (sp && kbOpen()) { KB.h = window.innerHeight; kbKeep(); kbFreeze(sp.getBoundingClientRect().height); }
 }
+// Die Tastatur ist zu und die Karte (el) ragt unten hinaus: Zuerst gibt der gemerkte Abstand Platz her, gerollt wird nur der Rest
+// (seit 26.12.39). Antwort und Karte rücken hoch wie beim Rollen, aber die Aufgabe bleibt stehen, statt oben aus dem Bild zu gehen.
+// Rückgabe: spielt die Bewegung ab, nach dem Messen.
+const KB_GAP = 18; // so viel bleibt zwischen Aufgabe und Antwort, wie .ex-sp ohne Tastatur mindestens hat
+function kbYield(el){
+  const sp = document.querySelector('.ex-sp[data-hold]'), none = () => {};
+  if (!sp || kbOpen()) return none;
+  const h = sp.getBoundingClientRect().height, dy = Math.min(el.getBoundingClientRect().bottom - viewEdge(), h - KB_GAP);
+  if (dy <= 0) return none;
+  const below = [...sp.parentElement.children].slice([...sp.parentElement.children].indexOf(sp) + 1);
+  kbFreeze(h - dy);
+  return () => { if (!calmMotion()) below.forEach(x => { if (x.animate) x.animate([{ transform:`translateY(${dy}px)` }, { transform:'none' }], { duration:MOTION.base, easing:MOTION.ease }); }); };
+}
 const kbSpacer = ex => `<div class="ex-sp${S.hold && S.hold.ex === ex ? `" style="--hold:${S.hold.h}px" data-hold="1` : ''}" aria-hidden="true"></div>`;
 // Erst wenn die Tastatur zu ist (oder nach einer halben Sekunde, falls sie offen bleibt)
 function kbSettled(fn){

@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.39
+**Richtige Antworten, die zu Unrecht falsch waren, und kein leerer Raum mehr über deiner Antwort.** Zu deinem Bildschirmfoto vom 26.12.
+- **„La novelista, cuyas novelas …“ gilt.** Falsch bleibt an deinem Satz nur „aislado“ (richtig: aislada).
+- **123 weitere Fassungen in 85 Sätzen gelten jetzt einzeln.** Sie galten bisher nur, wenn man zugleich noch etwas anderes änderte: „fueron traducidas“ nur zusammen mit „vive aislada“, „i föreningen“ nur zusammen mit „Först i fjol“.
+- **Nach dem Prüfen:** Braucht die Rückmeldung mehr Platz, schrumpft zuerst der Abstand zwischen Aufgabe und Antwort. Bisher blieb er stehen, und der deutsche Satz rollte oben aus dem Bild.
+
 ## 26.12.38
 **Zwei schwedische Sätze ersetzt, die so kaum jemand sagt.** Deine Entscheidung vom 26.12.
 - **s-Passiv:** „Dörrarna stängs när konserten börjar“ statt „Affären öppnas klockan nio“. Türen werden im Schwedischen mit -s geschlossen, Geschäfte öffnen und schließen ohne: Affären öppnar klockan nio.

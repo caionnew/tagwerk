@@ -9103,6 +9103,8 @@ adonde||wohin (als Relativwort: la ciudad adonde vamos)
 misterio||Rätsel, Geheimnis
 motivo||Grund, Anlass
 autora||Autorin
+novelista||Romanautorin, Romanautor (la oder el novelista)
+recluida||zurückgezogen, abgeschottet (weiblich); vive recluida = lebt zurückgezogen
 traducir||übersetzen
 encuesta||Umfrage
 encuestas|encuesta|Umfragen (Plural)

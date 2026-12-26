@@ -148,7 +148,8 @@ test('Tastatur: Aufgabe und Antwort bleiben beim Prüfen und bei der nächsten A
     expect([await top('.ex .de'), await top('.tw-done')]).toEqual([q, a]); expect(await page.evaluate(() => scrollY)).toBe(0);
     await page.setViewportSize(FULL);
     await page.waitForTimeout(900);
-    expect([await top('.ex .de'), await top('.tw-done')]).toEqual([q, a]);
+    // Fehlt der Karte Platz, gibt ihn zuerst der Abstand her (seit 26.12.39): Der Satz bleibt stehen, gerollt wird erst, wenn der Abstand aufgebraucht ist
+    expect(await top('.ex .de')).toBe(q); expect(await top('.tw-done')).toBeLessThanOrEqual(a); expect(await page.evaluate(() => scrollY === 0 || document.querySelector('.ex-sp').getBoundingClientRect().height < 19)).toBe(true);
     // Die Karte ist ganz zu sehen
     expect(await page.evaluate(() => document.querySelector('#fb').getBoundingClientRect().bottom <= document.querySelector('.actionbar').getBoundingClientRect().top + 1)).toBe(true);
     // Nächste Aufgabe: schon so hoch wie mit Tastatur, die gerade aufgeht

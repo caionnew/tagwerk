@@ -2,6 +2,12 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## „La novelista“ und die Lücke über der Antwort (Bildschirmfoto vom 26.12.), erledigt in 26.12.39
+
+- **„novelista“ fehlte als Alternative.** Damit stand auch die Erklärung zu cuyo da, obwohl cuyas stimmte: Der Satz „nicht wie la autora“ nennt eines der verglichenen Wörter. Mit der Alternative fällt beides weg.
+- **Verkoppelte Alternativen:** Beim Nachprüfen war „fueron traducidas … vive retirada“ falsch, weil „fueron traducidas“ nur zusammen mit „vive aislada“ hinterlegt war. Die App kombiniert Alternativen, trennt sie aber nicht. Gesucht wurde nach Alternativen mit genau zwei Stellen und mindestens drei gleichen Wörtern dazwischen: 117 Sätze, 187 Fassungen. 123 davon (85 Sätze) sind richtig und jetzt einzeln da; 17 galten schon als „Richtig in Lateinamerika“; der Rest gehört zusammen (Genus, Zahl, Zeitform) oder passt nicht. Alle 725 neu erzeugten Kombinationen gelesen.
+- **Lücke:** Der Abstand bleibt beim Prüfen so hoch wie beim Tippen, damit nichts springt (26.12.6). War die Karte danach zu lang, rollte die Seite, und 110 px blieben leer, während der Satz oben verschwand. Nachgestellt mit deinen Maßen (393 × 826, mit Tastatur 612): Satz vorher 163 px über dem Rand, jetzt 21 px; die Karte ist in beiden Fällen ganz zu sehen.
+
 ## Durchsicht: Wortlaut, Zusammenhalt, Übersetzungen (dein Auftrag vom 25.12.), erledigt in 26.12.37
 
 Alle Ansichten und jeder sichtbare Text, dazu alle 1 693 Sätze der Satzbank Deutsch gegen Ziel gelesen. Das Wörterbuch nur in Stichproben.

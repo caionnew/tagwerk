@@ -15,11 +15,13 @@ function cardIntoView(open, where){
 }
 // Etwas Aufgeklapptes ganz ins Bild holen, ohne seinen Kopf (head, sonst es selbst) oben hinauszuschieben.
 // Unten begrenzen die Knöpfe der Ansicht oder die Leiste.
+function viewEdge(){
+  const bar = document.querySelector('#app .actionbar'), nav = document.getElementById('tabs');
+  return (bar ? bar.getBoundingClientRect().top : nav && !nav.hidden ? nav.getBoundingClientRect().top : innerHeight) - 12;
+}
 function intoView(el, head){
   if (!el) return;
-  const r = el.getBoundingClientRect(), bar = document.querySelector('#app .actionbar'), nav = document.getElementById('tabs');
-  const edge = (bar ? bar.getBoundingClientRect().top : nav && !nav.hidden ? nav.getBoundingClientRect().top : innerHeight) - 12;
-  const dy = Math.min(r.bottom - edge, (head || el).getBoundingClientRect().top - 70);
+  const r = el.getBoundingClientRect(), dy = Math.min(r.bottom - viewEdge(), (head || el).getBoundingClientRect().top - 70);
   if (dy > 0) window.scrollBy({ top:dy, behavior:calmMotion() ? 'auto' : 'smooth' });
 }
 // Nur als Antwort aufs Antippen: Die Karte blendet mit einer kleinen Bewegung nach oben ein, beim Wechsel zu einem

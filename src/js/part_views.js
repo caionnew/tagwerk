@@ -633,4 +633,4 @@ function sizeGap(el){
   else el.style.width = `calc(${val.length + 2}ch + 12px)`;
 }
 // Karte ganz über die Knopfleiste holen (seit 26.12.6 mit ihr gerechnet: „Regel“ am Fuß der Karte lag sonst darunter)
-function scrollFb(){ kbSettled(() => { const f = $('#fb'); if (f && f.innerHTML) intoView(f, f); }); }
+function scrollFb(){ kbSettled(() => { const f = $('#fb'); if (f && f.innerHTML) { const lift = kbYield(f); intoView(f, f); lift(); } }); }

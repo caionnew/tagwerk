@@ -401,6 +401,7 @@ dricker|dricka|trinkt (trinken)
 du||du
 där||da, dort
 dörren|dörr|die Tür
+dörrarna|dörr|die Türen (Plural)
 efter||nach
 eftersom||weil, da
 en||ein, eine (en-Wort)
@@ -746,6 +747,8 @@ påsk||Ostern
 valborg||Walpurgisnacht (30. April)
 nationaldag||Nationalfeiertag
 midsommar||Mittsommer
+midsommaren|midsommar|Mittsommer
+midsommarafton||Tag vor Mittsommer, an dem gefeiert wird (en-Wort)
 fika||Kaffeepause (mit etwas Süßem); fika = Kaffee trinken gehen
 tänder|tända|zündet an
 ljus||Licht; Kerze; als Adjektiv: hell

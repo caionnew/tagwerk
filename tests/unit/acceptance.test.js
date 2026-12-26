@@ -203,6 +203,6 @@ test('müde: tener sueño gilt in jedem Satz, das de vor que bleibt nötig', () 
     ['es', 'Estaba cansado, así que se acostó temprano.', 'Tenía sueño, así que se acostó pronto', 'ok'], ['es', 'Sé que estás cansado.', 'Sé que tienes sueño', 'ok'],
     ['es', 'Me da igual.', 'Me da lo mismo', 'ok'], ['es', 'Esta mañana me he levantado temprano.', 'Esta mañana me he levantado pronto', 'ok'],
     ['es', 'La película es aburrida.', 'La peli es aburrida', 'ok'], ['es', 'No te pongas furioso, solo era una broma.', 'No te pongas furioso, solamente era una broma', 'ok'],
-    ['sv', 'Affären öppnas klockan nio.', 'Affären öppnar klockan nio', 'ok'], ['sv', 'Företaget måste informera sina kunder om dataläckan.', 'Firman måste informera sina kunder om dataläckan', 'ok'],
+    ['sv', 'Företaget måste informera sina kunder om dataläckan.', 'Firman måste informera sina kunder om dataläckan', 'ok'],
     ['sv', 'Räkningen måste betalas senast på fredag.', 'Fakturan måste betalas senast på fredag', 'ok']]) assert.equal(judge(lang, t, v), want, v);
 });

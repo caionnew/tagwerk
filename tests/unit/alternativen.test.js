@@ -15,7 +15,7 @@ test('Schwedisch: gleichwertige Wörter und freie Fassungen gelten', () => {
   ok('Die Ärztin meinte, dass ich wahrscheinlich nicht operiert werden muss.', 'Doktorn sa att jag troligtvis inte behöver opereras');
   ok('Wenn wir uns nicht beeilen, verpassen wir den letzten Bus.', 'Om vi inte skyndar oss missar vi sista bussen');
   ok('Worum geht es in dem Film?', 'Vad handlar filmen om?');
-  ok('Das Geschäft wird um neun Uhr geöffnet.', 'Affären öppnar klockan nio');
+  ok('Die Türen werden geschlossen, wenn das Konzert beginnt.', 'När konserten startar stängs dörrarna');
   ok('Er hat mit dem Rauchen aufgehört, seit sein Vater einen Herzinfarkt hatte.', 'Han har slutat röka sedan hans pappa fick en hjärtinfarkt');
   ok('Als Kind verbrachte er jeden Sommer bei seinen Großeltern in Dalarna.', 'Som barn tillbringade han varje sommar hos sina farföräldrar i Dalarna');
   ok('Die Verhandlungen sind gescheitert.', 'Förhandlingarna har strandat');

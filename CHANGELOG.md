@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.38
+**Zwei schwedische Sätze ersetzt, die so kaum jemand sagt.** Deine Entscheidung vom 26.12.
+- **s-Passiv:** „Dörrarna stängs när konserten börjar“ statt „Affären öppnas klockan nio“. Türen werden im Schwedischen mit -s geschlossen, Geschäfte öffnen und schließen ohne: Affären öppnar klockan nio.
+- **ju:** „Det var ju klart att det skulle regna på midsommar“ statt nur „Det var ju klart“. Allein kann das auch heißen, dass etwas fertig war.
+- Beide Sätze kommen als neue. Der erste stand bei dir auf dreimal richtig, der zweite war im Backup vom 23.12. noch nicht dran.
+
 ## 26.12.37
 **Durchsicht: klarere Texte, gleiche Dinge gleich benannt, 15 deutsche Sätze berichtigt.** Dein Auftrag vom 25.12.
 - **Übersetzungen:** Deutsche Sätze, die nach Übersetzung klangen, zum Beispiel „Sie fährt mit ihrem Fahrrad zur Arbeit“ (vorher „nimmt ihr Fahrrad zur Arbeit“), „Es fällt mir immer schwerer, früh aufzustehen“ (vorher „Es wird mir immer schwerer“), „Doktorarbeit“ statt „Abschlussarbeit“ für tesis. Dein Lernstand bleibt.

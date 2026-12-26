@@ -2596,6 +2596,39 @@ Kom då, vi är försenade!
 # sv modal | Hon vet nog vad hon gör.
 Hon vet säkert vad hon håller på med.
 Hon vet väl vad hon håller på med.
+# sv modal | Det var ju klart att det skulle regna på midsommar.
+Det var ju klart att det skulle bli regn på midsommarafton.
+Det var ju självklart att det skulle bli regn på midsommarafton.
+Det var ju givet att det skulle bli regn på midsommarafton.
+Det var ju väntat att det skulle bli regn på midsommarafton.
+Det var ju uppenbart att det skulle bli regn på midsommarafton.
+Det var ju typiskt att det skulle bli regn på midsommarafton.
+Det var ju självklart att det skulle regna på midsommarafton.
+Det var ju givet att det skulle regna på midsommarafton.
+Det var ju väntat att det skulle regna på midsommarafton.
+Det var ju uppenbart att det skulle regna på midsommarafton.
+Det var ju typiskt att det skulle regna på midsommarafton.
+Det var ju klart att det skulle bli regn på midsommaren.
+Det var ju självklart att det skulle bli regn på midsommaren.
+Det var ju givet att det skulle bli regn på midsommaren.
+Det var ju väntat att det skulle bli regn på midsommaren.
+Det var ju uppenbart att det skulle bli regn på midsommaren.
+Det var ju typiskt att det skulle bli regn på midsommaren.
+Det var ju självklart att det skulle regna på midsommaren.
+Det var ju givet att det skulle regna på midsommaren.
+Det var ju väntat att det skulle regna på midsommaren.
+Det var ju uppenbart att det skulle regna på midsommaren.
+Det var ju typiskt att det skulle regna på midsommaren.
+Det var ju självklart att det skulle regna under midsommar.
+Det var ju givet att det skulle regna under midsommar.
+Det var ju väntat att det skulle regna under midsommar.
+Det var ju uppenbart att det skulle regna under midsommar.
+Det var ju typiskt att det skulle regna under midsommar.
+Det var ju självklart att det skulle bli regn på midsommar.
+Det var ju givet att det skulle bli regn på midsommar.
+Det var ju väntat att det skulle bli regn på midsommar.
+Det var ju uppenbart att det skulle bli regn på midsommar.
+Det var ju typiskt att det skulle bli regn på midsommar.
 # sv modal | Du har väl inte glömt att vi ska vattna grannarnas blommor medan de är utomlands?
 Du har väl inte glömt att vi lovade att vattna grannarnas blommor så länge de är utomlands?
 Du har väl inte glömt bort att vi lovade att vattna grannarnas blommor så länge de är i utlandet?
@@ -3166,9 +3199,9 @@ Elektrikern skulle ha kommit i förrgår, men han har ännu inte hört av sig.
 # sv framtid | Regeringen borde inte skjuta upp pensionsreformen längre.
 Regeringen bör inte vänta längre med pensionsreformen.
 Regeringen bör inte dra ut på pensionsreformen längre.
-# sv passiv | Affären öppnas klockan nio.
-Butiken öppnas kl. nio.
-Butiken öppnas vid nio.
+# sv passiv | Dörrarna stängs när konserten börjar.
+Man stänger dörrarna när konserten startar.
+Dörrarna kommer att stängas när konserten startar.
 # sv passiv | Maten serveras klockan sex.
 Middagen serveras vid sex.
 Middagen serveras kl. sex.

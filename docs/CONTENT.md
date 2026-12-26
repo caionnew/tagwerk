@@ -165,7 +165,7 @@ Ein Ding hat überall denselben Namen; ein neuer Text nimmt den, den es schon gi
 
 ### Deutsche Sätze der Satzbank
 
-Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sagt, und trotzdem zum Zielsatz führen: „Es fällt mir immer schwerer“ statt „Es wird mir immer schwerer“, „Er fährt mit dem Fahrrad“ statt „nimmt das Fahrrad“. Ist das Deutsche schief, nur das Deutsche ändern (am Zielsatz hängt der Lernstand) und die Fassungen, die der neue Wortlaut nahelegt, zu den Alternativen nehmen.
+Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sagt, und trotzdem zum Zielsatz führen: „Es fällt mir immer schwerer“ statt „Es wird mir immer schwerer“, „Er fährt mit dem Fahrrad“ statt „nimmt das Fahrrad“. Ist das Deutsche schief, nur das Deutsche ändern (am Zielsatz hängt der Lernstand) und die Fassungen, die der neue Wortlaut nahelegt, zu den Alternativen nehmen. Ist der Zielsatz unüblich, wird er ersetzt (neue Kennung, neuer Lernstand): im selben Thema und mit derselben Schwierigkeit, nicht durch die übliche Form, wenn die das Thema nicht mehr übt.
 
 ### Land & Leute: was hinein gehört
 

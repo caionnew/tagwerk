@@ -11,7 +11,8 @@ Alle Ansichten und jeder sichtbare Text, dazu alle 1 693 Sätze der Satzbank Deu
 - **Rätselhafte Sätze:** „Deine Zahlen“ im Themenblatt, die Zeile zur Obergrenze, „Andere Norm“, die Erklärung unter den hartnäckigen Sätzen.
 - **Übersetzungen:** 15 deutsche Sätze berichtigt, meist zu wörtlich. Dabei fiel auf, dass „löfte om att sluta snusa“ und „Det var ju typiskt“ falsch zählten.
 - **Falsch oder schief in den Beispielen:** s-Passiv mit „öppnas“ (üblich ist öppnar), jetzt „säljs“.
-- **Bewusst gelassen:** „Affären öppnas klockan nio“ und „Det var ju klart“ als Zielsatz (an ihm hängt der Lernstand; das Üblichere gilt als Antwort). Zeile „Noch ohne Schätzung“ mit allen übrigen Themen: lang, aber der einzige Weg von dort zu ihren Regeln.
+- **Zwei Zielsätze, ersetzt in 26.12.38 (deine Entscheidung vom 26.12.):** „Affären öppnas klockan nio“ ist grammatisch richtig, für ein Geschäft aber unüblich; „öppnar“ als Ziel hätte das Thema s-Passiv verfehlt. Im Zeitplan eines Konzerts im Stockholmer Konserthuset (hurbra.se) stehen beide nebeneinander: „Konserthuset öppnar“, aber „Dörrarna stängs“; daher jetzt „Dörrarna stängs när konserten börjar“. „Det var ju klart“ steht üblicherweise mit att (Belege aus EU-Texten), allein auch „war ja fertig“; jetzt „Det var ju klart att det skulle regna på midsommar“. Neue Kennungen, der Lernstand des ersten (dreimal richtig) entfällt.
+- **Bewusst gelassen:** Zeile „Noch ohne Schätzung“ unter der Themenliste (siehe ZURUECKGESTELLT.md).
 
 ## Was die Tests kosten, und was sie finden (Frage vom 25.12.), erledigt in 26.12.35
 

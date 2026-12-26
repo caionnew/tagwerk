@@ -1,6 +1,6 @@
 # Tagwerk
 
-Eine Lern-App für **Schwedisch und Spanisch**, die jeden Tag ein kurzes „Tagwerk“ zusammenstellt: neue Sätze, fällige Wiederholungen und gemischte Grammatik. Sie läuft offline auf dem Handy, braucht kein Konto und keine KI und speichert alles nur auf dem Gerät.
+Eine Lern-App für **Schwedisch und Spanisch**, die jeden Tag ein kurzes „Tagwerk“ zusammenstellt: neue Sätze, fällige Wiederholungen und gemischte Grammatik. Sie läuft offline auf dem Handy, braucht kein Konto, kommt beim Üben ohne KI aus und speichert alles nur auf dem Gerät. Lesetexte gibt es auch als Aufnahme, vorab mit einer Computerstimme erzeugt.
 
 <p>
 <img src="docs/screenshots/heute.png" width="190" alt="Startseite mit Tagesplan">
@@ -18,7 +18,7 @@ Eine Lern-App für **Schwedisch und Spanisch**, die jeden Tag ein kurzes „Tagw
 - **Wörterbuch** für jedes angezeigte Wort, offline, mit Beispielen aus den eigenen Sätzen.
 - **Land & Leute:** Sprachvarianten, Geografie, Alltag und Gesellschaft, nach Kategorie filterbar, viele mit Karte; Beispielsätze lassen sich in die Wiederholung übernehmen, passende Lesetexte sind verlinkt. Feste mit berechneten Terminen, falsche Freunde.
 - **Fortschritt:** Serie mit einem Pausetag pro Woche, Kalender, Lernminuten, Tageszeit, Behalten, Themen (Fehlerquote je Thema geschätzt, mit Pfeil für die Veränderung gegenüber den vier Wochen davor; Themenblatt mit „Deine Zahlen“), wie du Fehler machst (Übungsart und Wortart, je Zeile aufklappbar mit Themen und Art der Fehler; hartnäckige Sätze), „Dein Weg“ mit Etappen, „Jahr für Jahr“ ab dem zweiten Jahr, Entwicklung der eigenen Texte.
-- **Lesen und Hören:** kurze Texte zu allem Möglichen, zum Lesen oder nur Hören, mit Verständnisfragen; dazu ein ausgezeichneter Wikipedia-Artikel, bevorzugt mit Bezug zum Land, auch als Lückentext (online).
+- **Lesen und Hören:** kurze Texte zu allem Möglichen, zum Lesen oder nur Hören, mit Verständnisfragen, auf Wunsch als Aufnahme; dazu ein ausgezeichneter Wikipedia-Artikel, bevorzugt mit Bezug zum Land, auch als Lückentext (online).
 - **Hörrunde:** geübte Sätze nebenbei hören, Satz, Deutsch, langsam, ohne Antippen.
 - **Nachschub** von Tatoeba, sobald die eingebauten Sätze zur Neige gehen: gezielt zu schwachen Themen, bei „Fortgeschritten“ nach B2-Mustern, ohne Sätze, die vorhandenen zu sehr ähneln (online, abschaltbar).
 
@@ -62,7 +62,7 @@ tests/
   helpers/, fixtures/ Lader für die VM, FSRS-Referenzdaten
 docs/                 Installation, Architektur, Inhalte, Forschungsgrundlagen, Ideen
 CLAUDE.md             Arbeitsweise am Repo: Tests, Lieferung als Patch, Code-Landkarte, festgelegte Entscheidungen
-.github/workflows/    CI (Tests) und Pages (Veröffentlichung)
+.github/workflows/    CI (Tests), Pages (Veröffentlichung), Vertonen (Aufnahmen zu Lesetexten)
 ```
 
 Details: [Architektur](docs/ARCHITECTURE.md) · [Inhalte pflegen](docs/CONTENT.md) · [Forschungsgrundlagen](docs/RESEARCH.md) · [Ideen](docs/IDEEN.md) · [Befunde](docs/BEFUNDE.md) · [Zurückgestellt](docs/ZURUECKGESTELLT.md) · [Änderungen](CHANGELOG.md) · [Arbeitsweise am Repo](CLAUDE.md)

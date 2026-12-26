@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.50
+**Aufnahmen für die Lesetexte.** Gelesen von Computerstimmen von Google, jeder Text am Stück, mit eigenem Erzähler und eigenem Ton.
+- **Erzeugt wird auf GitHub,** nicht in der App: „Actions“ → „Vertonen“ → „Run workflow“, zuerst eine Probe mit vier Texten. Den Schlüssel dafür legst du einmal an, Anleitung in docs/INSTALL.md unter „Aufnahmen“.
+- **In der App** läuft der Text beim Hören weiter mit. „Satz noch einmal“, Antippen und „Langsam“ gehen wie bisher, „Langsam“ jetzt ohne Neubeginn des Satzes. Einmal geöffnet, ist die Aufnahme offline da.
+- Solange es nicht für alle Texte eine gibt, stehen die mit Aufnahme oben. Die übrigen liest wie bisher die Stimme des Handys.
+
 ## 26.12.49
 **Wörter in den Fragen nachschlagen.**
 - **In der Frage jederzeit,** bei Lesetexten und Reihen. In den Antworten erst nach der Wahl, vorher zählt ein Tipp darauf als Antwort. Auch der Satz unter „Im Text“ lässt sich antippen.

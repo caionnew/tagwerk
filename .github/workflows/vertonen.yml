@@ -1,0 +1,65 @@
+# Nimmt Lesetexte mit einer Computerstimme von Google auf (tools/vertonen.js) und veröffentlicht sie mit der App.
+# Einmalig: Schlüssel von aistudio.google.com/apikey unter Settings → Secrets and variables → Actions als GEMINI_API_KEY eintragen.
+# Starten: Actions → Vertonen → „Run workflow“. Anleitung: docs/INSTALL.md, „Aufnahmen“.
+# Die Dateien liegen im Zweig „ton“, der immer nur einen Commit hat: So wächst das Repo nicht mit jeder neuen Fassung, und Updates
+# auf main bleiben davon unberührt.
+name: Vertonen
+on:
+  workflow_dispatch:
+    inputs:
+      umfang:
+        description: Was aufnehmen?
+        type: choice
+        options: ['Probe (vier Texte)', 'Alle Lesetexte']
+        default: 'Probe (vier Texte)'
+      neu:
+        description: 'Nur diese noch einmal, etwa sv:burken,es:mate (sonst leer lassen)'
+        type: string
+        default: ''
+  # Reicht das Kontingent eines Tages nicht für alle, macht dieser Lauf am nächsten Tag weiter. Ohne offenen Auftrag endet er sofort
+  schedule:
+    - cron: '23 9 * * *'
+permissions: { contents: write, actions: write }
+concurrency: { group: vertonen, cancel-in-progress: false }
+jobs:
+  vertonen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - id: offen
+        run: |
+          if [ "${{ github.event_name }}" != schedule ] || gh api "repos/${{ github.repository }}/contents/auftrag.json?ref=ton" >/dev/null 2>&1; then echo "ja=1" >> "$GITHUB_OUTPUT"; else echo "Kein offener Auftrag."; fi
+      - if: steps.offen.outputs.ja
+        uses: actions/checkout@v7
+      - if: steps.offen.outputs.ja
+        uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - if: steps.offen.outputs.ja
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; } >/dev/null
+          mkdir -p ton
+          if git fetch -q --depth 1 origin ton; then git archive FETCH_HEAD | tar -x -C ton; fi
+      - id: aufnehmen
+        if: steps.offen.outputs.ja
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UMFANG: ${{ inputs.umfang }}
+          NEU: ${{ inputs.neu }}
+        run: |
+          if [ "${{ github.event_name }}" = schedule ]; then set -- --weiter
+          elif [ -n "$NEU" ]; then set -- --neu "$NEU"
+          elif [ "$UMFANG" = 'Alle Lesetexte' ]; then set -- --alle
+          else set -- --probe; fi
+          node tools/vertonen.js --ziel ton "$@"
+      # Auch nach einem Abbruch sichern, was schon aufgenommen ist
+      - if: always() && steps.offen.outputs.ja && steps.aufnehmen.outcome != 'skipped'
+        run: |
+          cd ton
+          if [ ! -f index.json ]; then echo "Nichts zu sichern."; exit 0; fi
+          cat bericht.md >> "$GITHUB_STEP_SUMMARY"
+          git init -q -b ton
+          git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A && git commit -q -m "Aufnahmen: $(ls *.ogg 2>/dev/null | wc -l) Texte"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ton
+          gh workflow run pages.yml --repo "${{ github.repository }}" --ref main

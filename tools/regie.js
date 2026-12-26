@@ -1,0 +1,62 @@
+// Wer liest welchen Lesetext, und wie (für tools/vertonen.js, seit 26.12.50). Je Text: Stimme und Ton in wenigen englischen Worten.
+// Stimmen: die 30 aus der Doku der Gemini API (Kore, Charon, Puck …), auch Kennungen aus deren größerer Bibliothek.
+// Der Ton beschreibt die Haltung über den ganzen Text. Laut Doku kurz halten, keine Eigenschaften der Person (Alter, Akzent) und keine
+// Mahnungen („gleichmäßig sprechen“), die machen es schlechter. vor: Zeichen vor einem Satz (Nummer ab 0), nur <short pause>, <chuckle> …
+// Ändert sich eine Zeile, nimmt der nächste Lauf genau diesen Text neu auf. Die Erzähler wechseln, benachbarte Texte haben verschiedene.
+const MODEL = 'gemini-3.8-flash-tts', CHECK = 'gemini-3.8-flash';
+const LANGS = { sv:'sv-SE', es:'es-ES' };
+const REGIE = {
+  // Schwedisch
+  'sv:barplockarna':['Iapetus', 'calm investigative radio report, controlled indignation'],
+  'sv:vasaforhoret':['Charon', 'true-crime storyteller, quiet tension, unhurried', { 19:'<short pause>' }],
+  'sv:tvattstugan':['Sulafat', 'dry humour, affectionate, observant'],
+  'sv:pomperipossa':['Aoede', 'lively anecdote, a little mischievous'],
+  'sv:burken':['Kore', 'deadpan comic story told among friends, relaxed', { 21:'<short pause>' }],
+  'sv:algtestet':['Orus', 'brisk and curious, building suspense'],
+  'sv:hoahoa':['Vindemiatrix', 'warm portrait, gentle smile'],
+  'sv:offentlighet':['Rasalgethi', 'clear explanation, engaged'],
+  'sv:grannenslon':['Achird', 'conversational, amused'],
+  'sv:kiruna':['Gacrux', 'thoughtful documentary, a little melancholy'],
+  'sv:samer':['Schedar', 'serious documentary, respectful'],
+  'sv:friskolor':['Erinome', 'balanced current-affairs report, attentive'],
+  'sv:nato':['Alnilam', 'sober history programme, measured'],
+  'sv:systembolaget':['Callirrhoe', 'easy-going, wry'],
+  'sv:miljonprogrammet':['Umbriel', 'reflective documentary, matter-of-fact'],
+  'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion'],
+  'sv:kalleanka':['Leda', 'cosy, fond, slightly amused'],
+  'sv:studentflak':['Zephyr', 'bright and energetic'],
+  'sv:almedalen':['Sadaltager', 'knowledgeable, relaxed summer radio'],
+  'sv:vargen':['Algenib', 'nature documentary, low and intent'],
+  'sv:vasaloppet':['Fenrir', 'gripping sports history, spirited'],
+  'sv:alvamyrdal':['Despina', 'thoughtful portrait, balanced'],
+  'sv:meankieli':['Achernar', 'soft, personal, quietly proud'],
+  // Spanisch
+  'es:sevendepueblo':['Iapetus', 'curious reportage, slightly ironic'],
+  'es:irulegi':['Sadaltager', 'intrigued, savouring a mystery'],
+  'es:inocentes':['Puck', 'playful, conspiratorial'],
+  'es:casco':['Aoede', 'vivid reportage, admiring'],
+  'es:flechas':['Achird', 'warm storyteller, light humour'],
+  'es:diego':['Callirrhoe', 'amused nature story, tender'],
+  'es:lizarraga':['Charon', 'quiet irony, unhurried, intimate radio story', { 16:'<short pause>' }],
+  'es:desfile':['Laomedeia', 'lively, tongue-in-cheek'],
+  'es:entierrotomate':['Kore', 'mock-solemn comic story, relaxed', { 19:'<short pause>' }],
+  'es:hora':['Zubenelgenubi', 'casual, puzzled amusement'],
+  'es:memoria':['Schedar', 'grave documentary, restrained'],
+  'es:marmenor':['Erinome', 'concerned environmental report, clear'],
+  'es:once':['Sulafat', 'warm, respectful'],
+  'es:chile':['Alnilam', 'serious current-affairs report, measured'],
+  'es:uruguay':['Umbriel', 'relaxed explanation, curious'],
+  'es:bolivia':['Despina', 'attentive documentary, even-handed'],
+  'es:barcelona':['Autonoe', 'engaged city report'],
+  'es:eccehomo':['Vindemiatrix', 'fond, gently comic'],
+  'es:uvas':['Zephyr', 'festive, bright'],
+  'es:silbo':['Algieba', 'soft wonder'],
+  'es:lince':['Algenib', 'nature documentary, low and hopeful'],
+  'es:cholitas':['Sadachbia', 'spirited, crowd excitement kept under control'],
+  'es:campoamor':['Gacrux', 'dignified portrait, underlying urgency'],
+  'es:ratonperez':['Leda', 'fairy-tale tone, playful'],
+  'es:mate':['Rasalgethi', 'sociable, relaxed']
+};
+// Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
+const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
+module.exports = { MODEL, CHECK, LANGS, REGIE, PROBE };

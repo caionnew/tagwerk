@@ -18,6 +18,13 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:unit
+      # Aufnahmen der Lesetexte dazulegen (Zweig „ton“, geschrieben von vertonen.yml). Gibt es ihn nicht, liest die Stimme des Geräts
+      - run: |
+          if git fetch -q --depth 1 origin ton; then
+            mkdir -p dist/ton && git archive FETCH_HEAD | tar -x -C dist/ton
+            rm -f dist/ton/bericht.md dist/ton/auftrag.json dist/ton/stimmen.json
+            ls dist/ton | wc -l
+          else echo "Noch keine Aufnahmen."; fi
       # Eigener Artefaktname je Versuch: Bei „Re-run jobs“ lädt der zweite Versuch sonst ein zweites „github-pages“
       # in denselben Lauf, und deploy-pages bricht mit „Multiple artifacts named github-pages“ ab.
       - uses: actions/upload-pages-artifact@v5

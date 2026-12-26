@@ -141,6 +141,10 @@ const pairDB = (lang, first) => () => { VAPP = VAPP || require('../tests/helpers
 const TELL_DEMO = { sv:'År 1719 hittade gruvarbetare en död man nere i Falu gruva. Han såg ut som om han dog dagen innan. Till slut kom en gammal kvinna och kände igen sin fästman. Han hade gått ner i gruvan för fyrtiotvå år sedan och kom aldrig upp igen. Alla blev tysta. Vattnet hade bevarat kroppen, så han var fortfarande ung, men hon var gammal.',
   es:'En Sodeto, un pueblo de Aragón, unas mujeres vendían lotería de puerta en puerta. En la Navidad de 2011 les tocó el Gordo y casi todos podían pagar sus deudas. Solo un vecino no tenía nada, un griego que se había mudado allí por amor. Nadie se acordó de llamar en su puerta. Cuando oyó los gritos salió a la calle con la cámara, porque era director de cine.' };
 // LanguageTool ohne Netz: findet nichts
+// Verzeichnis mit zwei Aufnahmen (die Seite liegt unter file://, darum statt einer Route eine eigene Antwort auf fetch)
+const mockTon = p => { const app = require('../tests/helpers/load.js').loadApp(), h = app.get('hash'), split = app.get('textSentences');
+  const texte = Object.fromEntries(app.get('TEXTS').sv.filter(t => ['burken', 'vasaforhoret'].includes(t.id)).map(t => ['sv:' + t.id, { f:t.id + '.ogg', h:h(t.body), t:split(t.body).flat().concat('').map((_, i) => i * 4) }]));
+  return p.evaluate(x => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(JSON.stringify({ v:1, texte:x }))) : real(u, o)); }, texte); };
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
 // Verbformen (seit 26.12.12): feste Aufgaben, so wie die App sie baut (immer das erste Subjekt), als Tagwerk; dazu Antworten je Muster
@@ -518,6 +522,8 @@ const SCENES = [
   ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
   // „Alles“: Frage und Antworten in der Zielsprache, Deutsch auf Tipp (seit 26.12.48)
   ['lesen-frage-fort', () => { const db = richDB('es'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=entierrotomate]'), click('[data-a=tquiz]')]],
+  ['lesen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), p => p.locator('[data-a=textopen] >> nth=0').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
+  ['einstellungen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('.backbar button >> nth=0'), click('[data-a=tab][data-v=home]'), click('[data-a=settings]'), p => p.locator('.grp:text-is("Stimmen")').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
   ['lesen-frage-wort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('.tq-q [data-w="faran"]')]],
   ['lesen-frage-antwort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-i="1"]')]],
   ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'),

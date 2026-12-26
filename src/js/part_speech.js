@@ -24,7 +24,7 @@ function voiceRows(){
     const pick = names.length > 1 ? `<select data-voice="${l}" aria-label="Stimme für ${LANG[l].deName}">${names.map(n => `<option${v.name === n ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : `<span class="rd">${v ? esc(v.name || 'Stimme des Geräts') : 'Keine Stimme gefunden'}</span>`;
     return `<div class="row static vrow"><span class="txt"><span class="rt">${LANG[l].deName}</span>${pick}</span>${v ? speakBtn(VOICE_TRY[l], l) : ''}</div>`; };
   const phone = /android/i.test(navigator.userAgent || '');
-  return `<h2 class="grp">Stimmen</h2><div class="rows">${row('sv')}${row('es')}</div>${phone ? '<p class="setl-n">Eine andere Stimme je Sprache wählst du in den Einstellungen des Handys unter „Sprachausgabe“.</p>' : ''}`;
+  return `<h2 class="grp">Stimmen</h2><div class="rows">${row('sv')}${row('es')}</div>${phone ? '<p class="setl-n">Eine andere Stimme je Sprache wählst du in den Einstellungen des Handys unter „Sprachausgabe“.</p>' : ''}${tonNote()}`;
 }
 /* Was gerade klingt (seit 26.12.16): der Text und ob langsam. Jede Taste, die genau diesen Text vorliest (data-text), trägt
    solange .on: einen Hof in der Sprachfarbe, am Lautsprecher bewegen sich die Wellen (style.css, „Ton“). Vorher zeigte keine
@@ -46,7 +46,7 @@ function soundOn(text, slow){
 }
 function soundOff(){ SND.n++; SND.text = ''; clearTimeout(SND.watch); paintSound(); }
 // Jeden laufenden Ton beenden, Aufnahme wie Sprachausgabe
-function stopSound(){ pauseClip(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} soundOff(); }
+function stopSound(){ pauseClip(); if (S.text && S.text.ton && S.text.playing) { stopReading(); setTimeout(() => { if (S.view === 'text') render(); }, 0); } try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} soundOff(); }
 // ev (optional): start(), end(fehler), word(Zeichenposition) für Messung und Mitlesen
 function speak(text, lang, rate, ev){
   if (!canSpeak()) { if (ev) ev.end(true); return; }

@@ -73,6 +73,23 @@ printf '#!%s/bin/sh\nexec sh "$HOME/tagwerk/tools/einspielen.sh"\n' "$PREFIX" > 
 
 **Wenn „Pages“ rot ist:** unter Actions → Pages → „Run workflow“ einen neuen Lauf starten, oder einfach das nächste Update einspielen. „Re-run jobs“ bei einem fehlgeschlagenen Lauf funktioniert seit 24.11.1 ebenfalls.
 
+## Aufnahmen für die Lesetexte
+
+Einmalig, geht alles im Browser auf dem Handy:
+
+1. Auf [aistudio.google.com/apikey](https://aistudio.google.com/apikey) mit einem Google-Konto anmelden und den Schlüssel kopieren.
+2. Auf GitHub im Repository: „Settings“ → „Secrets and variables“ → „Actions“ → „New repository secret“. Name `GEMINI_API_KEY`, bei „Secret“ den Schlüssel einfügen, „Add secret“. Er lässt sich danach nur noch ersetzen, nicht ansehen, und er gehört nirgendwo sonst hin.
+
+Aufnehmen:
+
+3. „Actions“ → links „Vertonen“ → „Run workflow“. „Probe (vier Texte)“ stehen lassen, grüne Taste.
+4. Ist der Lauf fertig (ein paar Minuten), veröffentlicht „Pages“ von selbst. Danach die App öffnen: Unter „Lesetexte“ stehen die Texte mit Aufnahme oben, mit dem Vermerk „Aufnahme“.
+5. Gefällt es, noch einmal „Run workflow“ mit „Alle Lesetexte“. Reicht das Kontingent des Tages nicht, geht es am nächsten Tag von selbst weiter.
+
+Einen Text noch einmal aufnehmen: bei „Nur diese noch einmal“ seine Kennung eintragen, etwa `sv:burken`. Was herauskam, steht auf der Seite des Laufs unter „Summary“. Ist „Vertonen“ rot, nennt die letzte Zeile des Schritts den Grund, etwa einen fehlenden Schlüssel.
+
+Kosten: Auf GitHub keine. Bei Google gibt es eine Stufe ohne Kosten mit einem Tageskontingent, das nur im eigenen Konto steht (aistudio.google.com/rate-limit); bezahlt kosten alle Lesetexte zusammen rund 2 $.
+
 Für Claude: Ist das Repository öffentlich, reicht der Link (`https://github.com/DEIN-NAME/tagwerk`), um den aktuellen Stand zu holen; ein ZIP ist dann nicht mehr nötig.
 
 ## Was nur in der installierten App geht

@@ -10,12 +10,13 @@ const textMode = () => (DB.settings.textMode === 'listen' ? 'listen' : 'read');
 // back: wohin „zurück“ führt, wenn der Text nicht aus der Übersicht kommt (etwa aus Land & Leute)
 function openText(lang, id, mode, back){
   const t = textById(lang, id); if (!t) return;
-  stopReading();
+  stopReading(); tonClose(S.text);
   S.text = { lang, id, back:back || null, hidden:(mode || textMode()) === 'listen', sents:textSentences(t.body), si:0, playing:false, slow:!!DB.settings.slowRead, picks:{}, qi:0, revealed:[], looked:[], quiz:false, tapped:null, t0:Date.now() };
+  tonOpen(S.text, t.body);
   goView('text');
   if (S.text.hidden) readPlay();
 }
-function stopReading(){ readToken++; clearTimeout(readTimer); if (S.text) S.text.playing = false; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+function stopReading(){ readToken++; clearTimeout(readTimer); if (S.text) { S.text.playing = false; if (S.text.ton) S.text.ton.el.pause(); } try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
 function flatSents(T){ return T.sents.flat(); }
 // Aktuellen Satz sichtbar halten, ohne zu springen, wenn er schon im Bild ist
 function followSentence(sel){
@@ -23,7 +24,8 @@ function followSentence(sel){
   const r = el.getBoundingClientRect(), bar = document.querySelector('.reader-bar'), bottom = (bar ? bar.getBoundingClientRect().top : innerHeight) - 16;
   if (r.top < 70 || r.bottom > bottom) { const calm = calmMotion(); el.scrollIntoView({ block:sel ? 'start' : 'center', behavior:calm ? 'auto' : 'smooth' }); }
 }
-function readPlay(){
+// Aufnahme, wo es eine gibt (part_ton.js), sonst die Stimme des Geräts Satz für Satz; how 'tts': dabei bleiben, auch wenn inzwischen eine da ist
+function readPlay(how){
   const T = S.text; if (!T) return;
   const list = flatSents(T);
   if (T.si >= list.length) {
@@ -35,10 +37,12 @@ function readPlay(){
   T.playing = true; T.startedAt = Date.now();
   const tok = ++readToken, tts = LANG[T.lang].tts;
   if (S.view === 'text') { render(); if (!T.quiz) followSentence(); }
+  if (how !== 'tts' && T.tonWait) { T.tonWait.then(() => { if (tok === readToken && S.text === T && T.playing) readPlay(); }); return; }
+  if (how !== 'tts' && T.ton) { tonRun(T, tok); return; }
   sayThen(list[T.si], tts, T.slow ? 0.72 : 0.92, () => {
     if (tok !== readToken || S.text !== T || !T.playing) return;
     clearTimeout(readTimer);
-    readTimer = setTimeout(() => { if (tok === readToken && S.text === T && T.playing) { T.si++; readPlay(); } }, 650);
+    readTimer = setTimeout(() => { if (tok === readToken && S.text === T && T.playing) { T.si++; readPlay('tts'); } }, 650);
   });
 }
 function textDone(T, t){ return !!t && Object.keys(T.picks).length >= t.q.length; }
@@ -52,7 +56,7 @@ function readCmd(a, b){
     const back = T.playing && Date.now() - (T.startedAt || 0) < 1200 && T.si > 0;
     stopReading(); if (back) T.si--; readPlay(); return;
   }
-  else if (a === 'tslow') { T.slow = !T.slow; DB.settings.slowRead = T.slow; save(); if (T.playing) { stopReading(); readPlay(); return; } }
+  else if (a === 'tslow') { T.slow = !T.slow; DB.settings.slowRead = T.slow; save(); if (T.playing && T.ton && !T.ton.el.paused) T.ton.el.playbackRate = tonRate(T); else if (T.playing) { stopReading(); readPlay(); return; } }
   else if (a === 'tshowall') { T.unveiled = !T.unveiled; if (!T.unveiled) T.revealed = []; }
   else if (a === 'treveal') {
     // Verschwommener Satz: erstes Antippen spielt ihn noch einmal, zweites deckt ihn auf
@@ -102,9 +106,12 @@ function keepAboveBar(sel){
 function viewTexts(){
   const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = measuredNiv(lang), rank = { A2:1, B1:2, B2:3, C1:4 };
   const list = niv === 'mittel' ? TEXTS[lang] : TEXTS[lang].slice().sort((a, b) => (niv === 'fort' ? rank[b.level] - rank[a.level] : rank[a.level] - rank[b.level]));
-  const cards = list.map(t => { const d = done[lang + ':' + t.id];
-    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '';
-    return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
+  // Solange es nicht für alle Texte eine Aufnahme gibt, stehen die mit Aufnahme oben und sind gekennzeichnet
+  if (!TON.list) tonList().then(() => { if (S.view === 'texts' && Object.keys(TON.list || {}).length) render(); });
+  const has = t => !!tonEntry(lang + ':' + t.id, t.body), some = list.some(t => !has(t));
+  const cards = (some ? list.filter(has).concat(list.filter(t => !has(t))) : list).map(t => { const d = done[lang + ':' + t.id];
+    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '', rec = some && has(t) ? '<span class="tag">Aufnahme</span>' : '';
+    return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>${rec}${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
   return backBar('Lesetexte') + `
     <div class="seg2 tmode" role="radiogroup" aria-label="Wie möchtest du die Texte?">${[['read', 'Lesen und hören'], ['listen', 'Nur hören']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${textMode() === k}" data-a="tdefmode" data-v="${k}">${l}</button>`).join('')}</div>
     ${seriesCards(lang)}<div class="tgrid2">${cards}</div>

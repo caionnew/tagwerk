@@ -254,7 +254,7 @@ const ACTIONS = {
     box.focus(); box.dispatchEvent(new Event('input', { bubbles:true }));
   },
   'radio'(b, e, r, a){ startRadio(); },
-  'texts'(b, e, r, a){ stopReading(); S.text = null; goView('texts'); },
+  'texts'(b, e, r, a){ stopReading(); tonClose(S.text); S.text = null; goView('texts'); },
   'textopen'(b, e, r, a){ openText(S.lang, b.dataset.id, null, b.dataset.back); },
   'sopen'(b, e, r, a){ seriesCmd(b.dataset.a, b); },
   'kultcat'(b, e, r, a){ S.kultCat = b.dataset.c; render(); },

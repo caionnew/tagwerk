@@ -67,9 +67,6 @@ ljus = hell (en ljus sommarkväll = ein heller Sommerabend)`,
   'post:sv-f-julafton':`klockan = um (klockan tre = um drei Uhr)`,
   'post:sv-f-valborg':`sig = (ha … på sig = anhaben, tragen: har vita mössor på sig = tragen weiße Mützen)
 rasat = vorbeigestürmt („Vintern rasat“ = „Der Winter ist vorbeigestürmt“, Frühlingslied)`,
-  'text:es:espanavaciada':`ido = nach und nach (han ido perdiendo = haben nach und nach verloren)`,
-  'text:es:muertos':`vuelven = kommen wieder (vuelven a visitarlas = besuchen sie wieder)`,
-  'text:es:tomatina':`pone = wird (se pone rojo = wird rot)`,
   'text:es:hora':`queda = liegt (España queda en … = Spanien liegt in …)
 sale = geht auf (el sol sale = die Sonne geht auf)
 pone = geht unter (el sol se pone = die Sonne geht unter)`,
@@ -144,17 +141,192 @@ cuenta = erzählt`,
   'text:es:guerracasa-4':`fondo = Bestand (eines Archivs)
 responde = bürgt (responde por él = bürgt für ihn)
 llamaron = beriefen ein`,
-  'text:sv:vasa':`kalla = kalt (Östersjöns kalla vatten = das kalte Wasser der Ostsee)
-väl = gut (väl bevarat = gut erhalten)`,
-  'text:sv:astrid':`hittade = erfand (hitta på = erfinden)
-på = (hittade på = erfand)`,
-  'text:sv:surstromming':`under = während
-in = ein (bjuda in = einladen)`,
-  'text:sv:ishotellet':`runt = ungefähr, etwa
-sedan = seit (sedan några år = seit einigen Jahren)
-ser = sieht (ser annorlunda ut = sieht anders aus)
-ut = aus (se ut = aussehen)`,
-  'text:sv:foraldraledig':`ut = (ta ut dagar = Tage nehmen)`,
+  'text:sv:barplockarna':`svenska = schwedisch (de svenska skogarna = die schwedischen Wälder)
+steg = standen auf (stiga upp = aufstehen)
+händer = Hände (ont om händer = zu wenig Hände)
+gott = reichlich (gott om bär = reichlich Beeren)
+fick = bekamen
+bär = Beeren
+passade = nutzten die Zeit (passa på = die Gelegenheit nutzen)
+grov = schwer (vor Gericht: grovt brott = schweres Verbrechen)
+ont = knapp (ont om händer = zu wenig Hände)`,
+  'text:sv:vasaforhoret':`hunnit = geschafft (innan kläderna hade hunnit torka = noch bevor die Kleider trocken waren)
+full = betrunken
+fram = heraus (det kom fram = es kam heraus)
+väg = los (i väg = los, fort)
+skulle = sollte (Vasa skulle i väg = die Vasa sollte auslaufen)
+ingen = niemand
+torka = trocknen
+mått = Maße (ett mått = ein Maß)`,
+  'text:sv:tvattstugan':`svenska = schwedisch
+slog = setzte sich durch (slå igenom = sich durchsetzen)
+delar = teilen (dela på maskinerna = sich die Maschinen teilen)
+bygger = beruht (bygga på = beruhen auf)
+kom = komm (kom i tid = komm pünktlich)
+bryter = verstößt (bryta mot en regel = gegen eine Regel verstoßen)
+får = bekommt (får höra = bekommt zu hören)
+ställt = ausgestellt (ställa ut = ausstellen)
+ingen = niemand
+tavla = Tafel (zum Eintragen)`,
+  'text:sv:pomperipossa':`fick = bekam (fick höra = bekam zu hören)
+bäst = am besten (det hon var bäst på = was sie am besten konnte)
+räknar = rechnet nach (räkna efter = nachrechnen)
+sträng = Sträng (Nachname des Ministers)
+visade = stellte heraus (det visade sig = es stellte sich heraus)
+få = dazu bringen (få någon att räkna = jemanden dazu bringen zu rechnen)
+irriterad = verärgert
+begrep = verstand etwas (begripa sig på något = sich mit etwas auskennen)
+fälla = stürzen, zu Fall bringen`,
+  'text:sv:burken':`över = übrig (en blev över = eine blieb übrig)
+svenska = schwedisch
+rätt = der richtige
+tog = setzte auf (ta på sig = anziehen, aufsetzen)
+rena = rein (rena dumheterna = der reine Unsinn)
+löst = aufgelöst (lösa upp sig = sich auflösen)
+håller = stimmt zu (hålla med någon = jemandem recht geben)
+nog = wohl
+inge = Inge (norwegischer Vorname)
+jäst = vergoren
+försvarets = der Armee
+tryck = Druck (under tryck = unter Druck)`,
+  'text:sv:algtestet':`svenska = schwedisch
+åt = nach (åt vänster = nach links)
+fram = heraus (det kom fram = es kam heraus)
+byggdes = wurde umgebaut (bygga om = umbauen)
+fick = bekamen
+krav = Pflicht (det är krav på = … ist vorgeschrieben)
+mest = vor allem
+ingen = niemand`,
+  'text:sv:hoahoa':`någon = jemand
+ställa = mitmachen (ställa upp = mitmachen)
+just = genau (just det = genau das)
+sedan = seit (sedan 1995 = seit 1995)
+fick = bekam
+ingen = niemand`,
+  'text:es:sevendepueblo':`portal = Portal (portal inmobiliario = Immobilienportal im Internet)
+ni = und auch kein (no … ni = weder … noch)
+hasta = sogar
+presa = Staudamm
+falta = nötig (dejar de hacer falta = nicht mehr gebraucht werden)
+llevaba = war schon (llevaba treinta años vacío = stand seit dreißig Jahren leer)
+consiguió = schaffte
+pidió = verlangte (als Preis)
+bajó = senkte (bajar el precio = den Preis senken)
+gracia = lustig (hacer gracia = lustig wirken)
+anuncio = Anzeige, Inserat
+salto = Teil des Ortsnamens (ein salto ist auch ein Wasserkraftwerk)
+levantó = baute, errichtete
+marcharon = zogen weg (marcharse = weggehen)
+visitas = Aufrufe (einer Internetseite)
+volvía = wieder (volver a estar = wieder sein)`,
+  'text:es:irulegi':`cosa = Besonderes (no parecía gran cosa = sah nach nichts Besonderem aus)
+comienzos = Anfang (a comienzos del siglo = am Anfang des Jahrhunderts)
+antes = vor (antes de Cristo = vor Christus)
+habla = Sprache (dejar sin habla = sprachlos machen)
+parece = ähnelt (parecerse a = ähneln)
+parecido = Ähnlichkeit (el parecido)
+ciertas = bestimmte (ciertas reglas = bestimmte Regeln)
+sigue = befolgt (no las sigue = hält sie nicht ein)
+hecho = geworden (se ha hecho popular = ist beliebt geworden)
+popular = beliebt
+colgaba = hing
+colgada = hängend (colgada del cuello = um den Hals)
+advirtieron = gaben zu bedenken`,
+  'text:es:inocentes':`español = spanisch
+inocentes = die Unschuldigen Kinder: Fest am 28. Dezember
+inocente = der Arglose, der alles glaubt
+mandó = ließ (mandó matar = ließ töten)
+mandaban = hatten das Sagen
+mandan = das Sagen haben
+mandar = das Sagen haben (vuelve a mandar = hat wieder das Sagen)
+pasó = wurde (pasó a ser = wurde zu)
+llega = geht (llegar lejos = weit gehen)
+cumple = befolgt (cumplir una ley = ein Gesetz befolgen)
+causa = Zweck (una buena causa = ein guter Zweck)
+firma = schließt (firmar la paz = Frieden schließen)
+paz = Frieden
+vuelve = wieder (vuelve a mandar = hat wieder das Sagen)
+gastan = macht man (gastar bromas = Streiche spielen)
+pintada = bemalt`,
+  'text:es:casco':`llevan = seit (llevan doscientos años levantando = sie bauen seit zweihundert Jahren)
+cuenta = zählt (cada kilo cuenta = jedes Kilo zählt)
+pisos = Stockwerke
+hacia = um (hacia 1980 = um 1980)
+razón = recht (dar la razón a alguien = jemandem recht geben)
+llevaba = seit (llevaba tiempo hablando = sprach schon länger davon)
+acabaron = waren vorbei (se acabaron las dudas = die Zweifel waren vorbei)
+pidió = bat um
+esperaba = erwartete
+fija = achtet (fijarse en = achten auf)
+estado = gewesen (estar)
+levantando = errichten, bauen
+altas = hoch
+probando = ausprobieren`,
+  'text:es:flechas':`bote = Dose, Eimer (un bote de pintura = ein Eimer Farbe)
+pintura = Farbe
+mismo = selbst (él mismo = er selbst)
+real = echt, wirklich
+llegó = kam dazu (no llegó a verlo = er hat es nicht mehr erlebt)
+lleva = führt
+perdían = verliefen sich (perderse = sich verlaufen)
+contado = erzählt`,
+  'text:es:diego':`hijos = Kinder
+española = Española: Insel im Süden der Galápagos
+acabó = landete
+pasó = verbrachte
+dieron = stießen (dar con = stoßen auf)
+puso = fing an (ponerse a trabajar = anfangen zu arbeiten)
+llamaron = nannten
+estado = gewesen (estar)
+fuera = weg, fort
+crías = Jungtiere
+contaron = erzählten`,
+  'text:es:lizarraga':`profesor = Dozent, Professor
+pasó = ging ein (pasar a la historia = in die Geschichte eingehen)
+tierras = Land, Felder
+encontrado = gestoßen (encontrarse con = stoßen auf)
+varias = mehrere
+diario = Tagebuch
+primero = als Erster
+mandó = ließ (mandó limpiar = ließ säubern)
+acabaron = landeten
+reclamó = forderte zurück
+pasan = kommen vorbei
+línea = Zeile
+enseñó = zeigte
+apuntó = notierte`,
+  'text:es:desfile':`pasan = verbringt man
+parecido = Ähnliches (nada parecido = nichts Ähnliches)
+estreno = Premiere, Kinostart
+varias = mehrere
+partes = überall (en todas partes = überall)
+hace = vor (hace un siglo = vor einem Jahrhundert)
+llegó = brachte es (llegó a reunir = brachte es auf)
+agente = Agent
+preferida = Lieblings- (la comida preferida = das Lieblingsessen)
+recorrió = zog durch
+mexicanos = Mexikaner
+reunir = versammeln`,
+  'text:es:entierrotomate':`iba = lag (dentro iba = darin lag)
+medio = Mitte (meterse en medio = sich dazwischendrängen)
+puesto = Stand (un puesto de verduras = ein Gemüsestand)
+policía = Polizei
+santo = Heiliger
+ni = und ohne
+hasta = sogar
+muerto = Toter
+puso = stellte auf (poner reglas = Regeln aufstellen)
+fama = Ruhm
+extranjeros = Ausländer
+entrada = Eintrittskarte
+doble = das Doppelte
+banda = Musikkapelle
+tocaba = spielte (ein Instrument)
+marchas = Märsche
+meterse = sich hineindrängen
+mandaba = das Sagen hatte
+amenazas = Drohungen
+marca = zeigt an`,
   'text:sv:offentlighet':`lagar = Gesetze (Plural von en lag)`,
   'text:sv:grannenslon':`går = lässt sich (går att få fram = lässt sich ermitteln)
 fram = (få fram = ermitteln)`,

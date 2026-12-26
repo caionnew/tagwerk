@@ -75,7 +75,7 @@ test('Hördiktat: Langsam leuchtet an der Schildkröte, Abspielen an der Abspiel
 
 test('Lesen und Hörrunde: dieselbe runde Abspiel-Taste mit Pause, Langsam als runde Taste daneben', async ({ page }) => {
   await open(page);
-  await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=texts]'); await page.click('[data-a=textopen][data-id=vasa]');
+  await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=texts]'); await page.click('[data-a=textopen][data-id=vasaforhoret]');
   const play = page.locator('.reader-bar .pbtn.play'), slow = page.locator('.reader-bar [data-a=tslow]');
   await expect(play).toHaveAttribute('aria-label', 'Vorlesen'); await expect(play).not.toHaveClass(on);
   await expect(slow).toHaveClass(/pbtn/); await expect(slow).toHaveAttribute('aria-pressed', 'false');

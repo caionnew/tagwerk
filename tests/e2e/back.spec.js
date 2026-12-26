@@ -6,10 +6,10 @@ test('Zurück führt Schritt für Schritt durch die App: Text, Liste, Üben, Heu
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
-  await page.click('[data-a=textopen][data-id=vasa]');
-  await expect(page.locator('.rtitle')).toHaveText('Regalskeppet Vasa');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
+  await expect(page.locator('.rtitle')).toHaveText('Förhöret efter Vasa');
   await back(page);
-  await expect(page.locator('[data-a=textopen][data-id=vasa]')).toBeVisible();
+  await expect(page.locator('[data-a=textopen][data-id=vasaforhoret]')).toBeVisible();
   await back(page);
   await expect(page.locator('.bottomnav [data-v=extra]')).toHaveAttribute('aria-current', 'page');
   await back(page);
@@ -22,15 +22,15 @@ test('Zurück schließt ein offenes Fenster, die Ansicht bleibt', async ({ page 
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
-  await page.click('[data-a=textopen][data-id=vasa]');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
   await page.click('[data-a=lookup] >> nth=0');
   await expect(page.locator('.pop')).toBeVisible();
   await back(page);
   await expect(page.locator('.pop')).toHaveCount(0);
-  await expect(page.locator('.rtitle')).toHaveText('Regalskeppet Vasa');
+  await expect(page.locator('.rtitle')).toHaveText('Förhöret efter Vasa');
   // Das nächste Zurück geht wie gewohnt einen Schritt weiter
   await back(page);
-  await expect(page.locator('[data-a=textopen][data-id=vasa]')).toBeVisible();
+  await expect(page.locator('[data-a=textopen][data-id=vasaforhoret]')).toBeVisible();
 });
 test('Zurück im Tagwerk pausiert es; danach geht es auf „Heute“ weiter, wo man war', async ({ page }) => {
   await seed(page, richDB('sv'));

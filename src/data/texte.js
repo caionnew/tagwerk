@@ -3,81 +3,120 @@
    Absätze im Text mit Leerzeile trennen. Jeder Satz endet mit . ! oder ?, damit Vorlesen und Antippen satzweise gehen. */
 const TEXTS = {
 sv:[
-{ id:'allemansratten', topic:'Natur', level:'B1', title:'Allemansrätten',
-  body:`I Sverige får alla röra sig fritt i naturen, även på mark som någon annan äger. Det kallas allemansrätten. Du får vandra i skogen, bada i sjöar och plocka bär och svamp. Du får också tälta ett eller två dygn på samma ställe, om du inte är för nära ett hus.
+{ id:'barplockarna', topic:'Arbeit', level:'B2', title:'Vem plockar blåbären?',
+  body:`Varje sommar står de svenska skogarna fulla av blåbär. Tack vare allemansrätten får vem som helst plocka dem, även i någon annans skog, och till och med sälja dem. Ändå ruttnar det mesta där det växer.
 
-Men rätten kommer med ansvar. Man ska inte störa djur eller människor, och man får inte skada träd eller lämna skräp efter sig. Att göra upp eld är ofta förbjudet på sommaren, när det är torrt. Regeln är enkel: inte störa, inte förstöra.
+Svenskarna själva plockar mest till den egna frysen. Den stora skörden sköttes länge av thailändare. Tusentals kom varje sommar, många av dem bönder som passade på mellan sina egna skördar. De lånade till resan, steg upp före gryningen och gick i skogen hela dagen. Var säsongen dålig åkte de hem med skulder i stället för pengar.
 
-Allemansrätten är ingen vanlig lag med många paragrafer. Den är en gammal sedvänja som nämns i grundlagen.`,
-  q:[['Worauf beruht die Allemansrätten?', ['Auf altem Brauch, nicht auf einem Gesetzbuch', 'Auf einem eigenen Gesetz mit vielen genauen Paragrafen', 'Auf Verträgen mit den Landbesitzern'], 'Den är en gammal sedvänja som nämns i grundlagen.'],
-     ['Wann ist Feuermachen oft verboten?', ['Im trockenen Sommer', 'Auf fremdem Land im Winter', 'Nachts in der Nähe von Seen'], 'Att göra upp eld är ofta förbjudet på sommaren, när det är torrt.'],
-     ['Was gilt beim Zelten?', ['Ein, zwei Tage, nicht zu nah an einem Haus', 'Nur mit Erlaubnis des Landbesitzers vorab', 'Nur auf ausgewiesenen Zeltplätzen'], 'Du får också tälta ett eller två dygn på samma ställe, om du inte är för nära ett hus.']],
-  keep:[['Du får vandra i skogen, bada i sjöar och plocka bär och svamp.', 'Du darfst im Wald wandern, in Seen baden und Beeren und Pilze sammeln.'],
-        ['Regeln är enkel: inte störa, inte förstöra.', 'Die Regel ist einfach: nicht stören, nicht zerstören.']] },
-{ id:'vasa', topic:'Geschichte', level:'B2', title:'Regalskeppet Vasa',
-  body:`Den 10 augusti 1628 seglade det nya krigsskeppet Vasa ut från Stockholm. Skeppet var stort, vackert och fullt av kanoner. Kungen, Gustav II Adolf, ville visa hela Europa hur mäktigt Sverige var. Men efter bara drygt tusen meter kom en vindby. Vasa lutade, vatten forsade in genom kanonportarna och skeppet sjönk mitt i hamnen.
+Sommaren 2023 slog plockare i Åsele i Västerbotten larm. De berättade om långa arbetsdagar, för lite mat och löner som aldrig kom. För första gången åtalades svenska bärföretagare för människohandel. Paret dömdes till slut för grov människoexploatering, till två och ett halvt års fängelse.
 
-Skeppet var helt enkelt för smalt och för högt. Det låg kvar på botten i 333 år. I Östersjöns kalla vatten, som bara innehåller lite salt, kan skeppsmasken inte leva, och därför var träet väl bevarat. År 1961 lyftes Vasa upp. I dag står skeppet i Vasamuseet, ett av de mest besökta museerna i Skandinavien.`,
-  q:[['Warum wurde die Vasa so prächtig gebaut?', ['Der König wollte Europa Schwedens Macht zeigen', 'Sie sollte die Königin nach Deutschland bringen', 'Sie sollte als Handelsschiff Geld einbringen'], 'Kungen, Gustav II Adolf, ville visa hela Europa hur mäktigt Sverige var.'],
-     ['Was war der eigentliche Grund für das Sinken?', ['Die Bauweise: zu schmal und zu hoch', 'Ein Felsen im Hafen, der den Rumpf aufriss', 'Ein ungewöhnlich heftiger Sturm vor der Küste'], 'Skeppet var helt enkelt för smalt och för högt.'],
-     ['Warum ist die Vasa so gut erhalten?', ['Im salzarmen Wasser fehlt der Schiffsbohrwurm', 'Das Holz war besonders dick geteert worden', 'Sie lag tief im Schlamm vergraben'], 'kan skeppsmasken inte leva']],
-  keep:[['Skeppet var helt enkelt för smalt och för högt.', 'Das Schiff war einfach zu schmal und zu hoch.'],
-        ['År 1961 lyftes Vasa upp.', '1961 wurde die Vasa gehoben.']] },
-{ id:'midnattssol', topic:'Natur', level:'B1', title:'Midnattssol och mörkertid',
-  body:`Norr om polcirkeln är året fullt av kontraster. På sommaren går solen inte ner på flera veckor. I Kiruna kan man se midnattssolen från slutet av maj till mitten av juli. Många har svårt att sova och sätter upp mörka gardiner.
+Efter det granskade Migrationsverket villkoren hårdare och sa nej till de flesta ansökningar. Sommaren 2025 fick bara drygt åttio thailändska plockare arbetstillstånd. Resultatet märktes direkt: gott om bär, ont om händer och rekordhöga priser.
 
-På vintern är det tvärtom. Då kommer solen inte upp över horisonten, och det kallas mörkertid. Helt mörkt är det ändå inte. Mitt på dagen blir himlen blå och rosa i några timmar, och snön lyser upp landskapet.
+Kanske var blåbären aldrig så billiga som de såg ut. Det var bara någon annan som hade betalat mellanskillnaden.`,
+  q:[['Warum durften die Thailänder in fremden Wäldern pflücken?', ['Das Jedermannsrecht erlaubt es allen', 'Der Staat hatte die Wälder an Firmen verpachtet', 'Die Waldbesitzer bekamen Geld dafür'], 'Tack vare allemansrätten får vem som helst plocka dem, även i någon annans skog'],
+     ['Wofür wurde das Unternehmerpaar am Ende verurteilt?', ['Wegen schwerer Ausbeutung von Menschen', 'Wegen Menschenhandels, wie es die Anklage wollte', 'Wegen nicht bezahlter Steuern'], 'Paret dömdes till slut för grov människoexploatering'],
+     ['Was meint der letzte Satz?', ['Billig waren die Beeren auf Kosten der Pflücker', 'Der Staat hat den Preis der Beeren gestützt', 'Die Kunden haben die Beeren zu teuer bezahlt'], 'Det var bara någon annan som hade betalat mellanskillnaden.']],
+  keep:[['Ändå ruttnar det mesta där det växer.', 'Trotzdem verfault das meiste dort, wo es wächst.'],
+        ['Kanske var blåbären aldrig så billiga som de såg ut.', 'Vielleicht waren die Blaubeeren nie so billig, wie sie aussahen.'],
+        ['Sommaren 2023 slog plockare i Åsele i Västerbotten larm.', 'Im Sommer 2023 schlugen Pflücker in Åsele in Västerbotten Alarm.']] },
+{ id:'vasaforhoret', topic:'Geschichte', level:'B2', title:'Förhöret efter Vasa',
+  body:`Den 10 augusti 1628 sjönk Sveriges stoltaste krigsskepp mitt i Stockholm, efter ungefär 1 300 meter och inför en stor publik. Historien om Vasa brukar sluta där. Men redan nästa dag började en annan: jakten på den skyldige.
 
-Den som bor i norr lär sig att leva med ljuset. På sommaren grillar folk mitt i natten, och på vintern tänder man levande ljus och letar efter norrsken.`,
-  q:[['Warum hängen viele im Sommer dunkle Vorhänge auf?', ['Weil es nachts hell bleibt', 'Gegen die Hitze der Mitternachtssonne', 'Um im Winter die Kälte abzuhalten'], 'Många har svårt att sova och sätter upp mörka gardiner.'],
-     ['Ist es in der „mörkertid“ ganz dunkel?', ['Nein, mittags wird der Himmel für Stunden hell', 'Ja, wochenlang ist es rund um die Uhr dunkel', 'Nur in Kiruna, weiter südlich nicht'], 'Helt mörkt är det ändå inte.'],
-     ['Wie gehen die Menschen im Norden mit dem Licht um?', ['Sie richten ihr Leben danach ein', 'Sie ziehen im Winter in den Süden', 'Sie meiden das Licht draußen, so gut sie können'], 'Den som bor i norr lär sig att leva med ljuset.']],
-  keep:[['På sommaren går solen inte ner på flera veckor.', 'Im Sommer geht die Sonne mehrere Wochen lang nicht unter.'],
-        ['På vintern är det tvärtom.', 'Im Winter ist es umgekehrt.']] },
-{ id:'astrid', topic:'Kultur', level:'B1', title:'Astrid Lindgren',
-  body:`Astrid Lindgren föddes 1907 på en gård utanför Vimmerby i Småland. Som barn lekte hon mycket ute, och många av hennes berättelser handlar om fria barn i naturen.
+Kaptenen, Söfring Hansson, greps innan kläderna hade hunnit torka. Hade han varit full? Hade kanonerna rullat? Han svarade att alla var nyktra och att kanonerna satt fast. Skeppet hade helt enkelt varit för rankt.
 
-Hon började skriva på allvar när hennes dotter Karin var sjuk och ville höra en saga. Karin hittade själv på namnet Pippi Långstrump. Boken kom ut 1945 och blev en succé. Pippi är starkare än alla vuxna, bor ensam med en häst och en apa och bestämmer själv över sitt liv.
+Då kom det fram att man hade vetat. Före avfärden hade kaptenen låtit trettio man springa fram och tillbaka över däcket för att testa skeppet. Efter tre vändor gungade det så kraftigt att amiralen avbröt provet. Han lär ha suckat att han önskade att kungen var hemma. Men kungen låg i krig och skickade brev efter brev om att Vasa skulle i väg.
 
-Astrid Lindgren skrev också om Emil i Lönneberga, Ronja Rövardotter och bröderna Lejonhjärta. Hennes böcker är översatta till över hundra språk.`,
-  q:[['Was brachte Astrid Lindgren zum ernsthaften Schreiben?', ['Ihre kranke Tochter wollte eine Geschichte', 'Ein Verlag suchte Kinderbücher', 'Erinnerungen an ihre Kindheit auf dem Hof'], 'Hon började skriva på allvar när hennes dotter Karin var sjuk och ville höra en saga.'],
-     ['Was macht Pippi zu einer besonderen Figur?', ['Sie bestimmt ihr Leben selbst', 'Sie lebt bei ihren Großeltern auf dem Land', 'Sie gehorcht den Erwachsenen aufs Wort'], 'Pippi är starkare än alla vuxna, bor ensam med en häst och en apa och bestämmer själv över sitt liv.'],
-     ['Was verbindet viele ihrer Geschichten mit ihrer Kindheit?', ['Kinder, die frei in der Natur spielen', 'Das Leben in einer großen Stadt', 'Reisen in ferne Länder'], 'Som barn lekte hon mycket ute, och många av hennes berättelser handlar om fria barn i naturen.']],
-  keep:[['Hon började skriva på allvar när hennes dotter Karin var sjuk och ville höra en saga.', 'Sie begann ernsthaft zu schreiben, als ihre Tochter Karin krank war und ein Märchen hören wollte.'],
-        ['Hennes böcker är översatta till över hundra språk.', 'Ihre Bücher sind in über hundert Sprachen übersetzt.']] },
-{ id:'surstromming', topic:'Kurioses', level:'B1', title:'Surströmming',
-  body:`Surströmming är strömming från Östersjön som får jäsa i flera månader. Fisken läggs först i saltlake och sedan i burkar. Under jäsningen bildas gaser, och därför kan burkarna bli runda och buckliga.
+Skeppsbyggmästaren kunde inte svara, för han hade dött året innan. Hans efterträdare sa att skeppet hade de mått som kungen själv hade godkänt. Längre än så kom man inte. Ingen dömdes. Den som hade drivit på hårdast bar krona, och honom kunde ingen förhöra.
 
-Lukten är berömd, och många tycker att den är fruktansvärd. Därför öppnar man burken utomhus, gärna under vatten eller i en hink. Den som vågar smaka äter fisken på tunnbröd med potatis, lök och gräddfil.
+Så småningom glömdes Vasa bort. Först 1956 drog en envis amatörforskare upp en bit svart ek från botten och förstod vad han hade hittat.`,
+  q:[['Woran hätte man die Gefahr vorher erkennen können?', ['An einem Versuch mit dreißig laufenden Männern', 'An den Warnungen des alten Schiffbauers', 'An einer kurzen Probefahrt im Hafen'], 'Före avfärden hade kaptenen låtit trettio man springa fram och tillbaka över däcket'],
+     ['Warum wurde niemand verurteilt?', ['Die Spur führte zum König', 'Der Kapitän war geflohen und wurde nie gefunden', 'Alle Zeugen waren mit dem Schiff ertrunken'], 'Den som hade drivit på hårdast bar krona, och honom kunde ingen förhöra.'],
+     ['Wer hat die Vasa 1956 gefunden?', ['Ein hartnäckiger Amateurforscher', 'Ein Taucher der schwedischen Marine', 'Fischer, deren Netz hängen blieb'], 'Först 1956 drog en envis amatörforskare upp en bit svart ek']],
+  keep:[['Men redan nästa dag började en annan: jakten på den skyldige.', 'Doch schon am nächsten Tag begann eine andere: die Jagd nach dem Schuldigen.'],
+        ['Längre än så kom man inte.', 'Weiter kam man nicht.'],
+        ['Så småningom glömdes Vasa bort.', 'Mit der Zeit geriet die Vasa in Vergessenheit.']] },
+{ id:'tvattstugan', topic:'Alltag', level:'B2', title:'Kriget i källaren',
+  body:`I källaren på många svenska hyreshus finns ett rum där det bråkas mer än någon annanstans. Det kallas tvättstugan.
 
-Traditionen är starkast i Norrland, särskilt längs Höga kusten. Säsongen börjar i augusti, och då bjuder många in till surströmmingsfest. Några älskar det, andra flyr så fort burken öppnas.`,
-  q:[['Warum öffnet man die Dose draußen, gern unter Wasser?', ['Wegen des berüchtigten Geruchs', 'Weil es so Brauch an der Küste ist', 'Damit der Fisch frisch und kalt bleibt'], 'Därför öppnar man burken utomhus, gärna under vatten eller i en hink.'],
-     ['Was zeigt eine gewölbte Dose?', ['Dass der Fisch darin noch gärt', 'Dass der Fisch verdorben ist', 'Dass die Dose zu warm gelagert wurde'], 'Under jäsningen bildas gaser, och därför kan burkarna bli runda och buckliga.'],
-     ['Wie stehen die Schweden zum Surströmming?', ['Die Meinungen gehen weit auseinander', 'Fast alle essen ihn regelmäßig gern', 'Er ist überall im Land beliebt'], 'Några älskar det, andra flyr så fort burken öppnas.']],
-  keep:[['Lukten är berömd, och många tycker att den är fruktansvärd.', 'Der Geruch ist berühmt, und viele finden ihn furchtbar.'],
-        ['Några älskar det, andra flyr så fort burken öppnas.', 'Manche lieben es, andere fliehen, sobald die Dose geöffnet wird.']] },
-{ id:'ishotellet', topic:'Reisen', level:'B1', title:'Ett hotell av is',
-  body:`I Jukkasjärvi, inte långt från Kiruna, byggs ett hotell av is varje vinter. Isen tas från Torne älv på våren, sparas i kalla hallar och används när det blir kallt igen.
+Idén var vacker. Att tvätta för hand var ett tungt arbete, och det gjordes nästan alltid av kvinnor. När folkhemmet byggdes skulle alla få tillgång till moderna maskiner, inte bara de rika. På 1950-talet slog den gemensamma tvättstugan igenom i flerfamiljshusen. Sedan dess delar grannarna på maskinerna och bokar sin tid på en tavla.
 
-Konstnärer från hela världen formar rummen. Det finns sängar, stolar och lampor av is, och varje rum ser annorlunda ut. Inne är det runt minus fem grader. Gästerna sover i varma sovsäckar på renfällar.
+Systemet bygger på tre regler: kom i tid, gå i tid och ta bort luddet. Den som bryter mot dem får sällan höra det direkt. I stället hänger det en lapp på väggen nästa morgon, anonym och med många utropstecken. De arga lapparna har blivit ett begrepp. Nordiska museet i Stockholm har till och med ställt ut dem, en hel vägg full.
 
-På våren smälter hotellet och vattnet rinner tillbaka till älven. Sedan några år finns det också en del som är öppen hela året, med kylning som drivs av solenergi.`,
-  q:[['Warum kann das Hotel jeden Winter neu entstehen?', ['Eis aus dem Fluss wird über den Sommer gelagert', 'Das Eis kommt aus großen Kühlhallen in Kiruna', 'Künstler gießen es aus Leitungswasser'], 'Isen tas från Torne älv på våren, sparas i kalla hallar och används när det blir kallt igen.'],
-     ['Wie schläft man bei minus fünf Grad?', ['In Schlafsäcken auf Rentierfellen', 'In beheizten Holzbetten mit Wolldecken', 'In einem warmen Nebengebäude aus Holz'], 'Gästerna sover i varma sovsäckar på renfällar.'],
-     ['Was ist am ganzjährigen Teil besonders?', ['Seine Kühlung läuft mit Sonnenenergie', 'Er besteht aus Glas statt aus Eis', 'Er liegt tief unter der Erde im Permafrost'], 'med kylning som drivs av solenergi']],
-  keep:[['Inne är det runt minus fem grader.', 'Drinnen sind es etwa minus fünf Grad.'],
-        ['Gästerna sover i varma sovsäckar på renfällar.', 'Die Gäste schlafen in warmen Schlafsäcken auf Rentierfellen.']] },
-{ id:'foraldraledig', topic:'Gesellschaft', level:'B2', title:'Föräldraledighet',
-  body:`I Sverige har föräldrar rätt till 480 dagar med föräldrapenning per barn. Dagarna kan delas mellan föräldrarna, men 90 dagar är reserverade för var och en av dem. Om en förälder inte tar sina dagar, försvinner de.
+En forskare i Lund har beskrivit tvättstugan som en plats mellan smutstvätt och social kontroll. Man vet knappt vad grannarna heter, men man vet att de på tredje våningen lämnar ludd efter sig.
 
-Systemet infördes 1974, och Sverige blev då det första landet i världen där även pappor kunde vara föräldralediga med ersättning. I dag är det vanligt att se pappor med barnvagn mitt på dagen. De kallas ibland lattepappor.
+I dag har allt fler en egen maskin, och tiden bokas ofta i en app. Ändå lever tvättstugan kvar. Kanske säger den något om landet: allt är gemensamt, alla är lika, och ingen säger vad han tycker förrän han har hittat en penna.`,
+  q:[['Was war die Idee hinter der gemeinsamen Waschküche?', ['Alle sollten moderne Maschinen nutzen können', 'Die Nachbarn sollten sich besser kennenlernen', 'Die Wohnungen sollten kleiner und billiger werden'], 'skulle alla få tillgång till moderna maskiner, inte bara de rika'],
+     ['Wie erfährt man, dass man etwas falsch gemacht hat?', ['Durch einen anonymen Zettel an der Wand', 'Durch einen Anruf vom Vermieter', 'Der Nachbar klingelt und beschwert sich'], 'I stället hänger det en lapp på väggen nästa morgon'],
+     ['Worüber macht sich der Schluss lustig?', ['Kritik äußert man lieber schriftlich', 'Niemand liest die Zettel in der Waschküche', 'In der Waschküche fehlt immer ein Stift'], 'ingen säger vad han tycker förrän han har hittat en penna']],
+  keep:[['Den som bryter mot dem får sällan höra det direkt.', 'Wer gegen sie verstößt, bekommt das selten direkt zu hören.'],
+        ['De arga lapparna har blivit ett begrepp.', 'Die wütenden Zettel sind zu einem Begriff geworden.'],
+        ['Ändå lever tvättstugan kvar.', 'Trotzdem gibt es die Waschküche noch.']] },
+{ id:'pomperipossa', topic:'Persönlichkeiten', level:'B2', title:'Pomperipossa och 102 procent',
+  body:`I början av 1976 fick Astrid Lindgren höra något som hon först inte trodde på. Hennes marginalskatt det året skulle bli 102 procent. För varje ny krona hon tjänade skulle hon alltså betala mer än en krona i skatt. Orsaken var att den som hade eget företag betalade både inkomstskatt och sociala avgifter.
 
-Ändå tar mammor fortfarande ut de flesta dagarna. Debatten handlar därför ofta om hur ledigheten ska delas mer jämnt.`,
-  q:[['Wozu sind für jeden Elternteil 90 Tage reserviert?', ['Damit beide Eltern einen Teil nehmen', 'Damit der Staat dabei Geld spart', 'Damit Großeltern einen Teil übernehmen können'], 'men 90 dagar är reserverade för var och en av dem'],
-     ['Was zeigt das Wort „lattepappor“?', ['Väter mit Kinderwagen sind Alltag', 'Väter in Elternzeit jobben in Cafés', 'Väter nehmen inzwischen die meisten Tage'], 'I dag är det vanligt att se pappor med barnvagn mitt på dagen.'],
-     ['Worum geht es in der Debatte bis heute?', ['Mütter nehmen noch immer die meisten Tage', 'Väter bekommen weniger Geld als Mütter', 'Die 480 Tage reichen nicht aus'], 'Ändå tar mammor fortfarande ut de flesta dagarna.']],
-  keep:[['Om en förälder inte tar sina dagar, försvinner de.', 'Wenn ein Elternteil seine Tage nicht nimmt, verfallen sie.'],
-        ['I dag är det vanligt att se pappor med barnvagn mitt på dagen.', 'Heute sieht man oft Väter mit Kinderwagen mitten am Tag.']] },
+Hon gjorde det hon var bäst på. Den 3 mars publicerade kvällstidningen Expressen en saga om Pomperipossa, som bor i landet Monismanien och skriver barnböcker. Pomperipossa är stolt över sitt land och betalar gärna sin skatt. Men när hon räknar efter upptäcker hon att hon förlorar på varje bok hon säljer.
+
+Finansministern Gunnar Sträng blev irriterad. I riksdagen lät han förstå att Lindgren var duktig på att berätta men inte begrep sig på skatter. Hon svarade att han borde byta jobb med henne: berätta sagor kunde han ju, men inte räkna. Det visade sig nämligen att hennes siffra stämde.
+
+Hela landet skrattade, och reglerna ändrades snabbt. I september förlorade Socialdemokraterna valet, efter mer än fyrtio år vid makten. Sagan var inte hela förklaringen, striden om kärnkraften spelade också en stor roll. Men det är Pomperipossa som folk minns.
+
+Det märkligaste är kanske vad Lindgren själv tyckte. Hon var socialdemokrat och fortsatte att vara det. Hon hade aldrig velat fälla partiet, bara få det att räkna rätt.`,
+  q:[['Wie kamen 102 Prozent zustande?', ['Selbstständige zahlten Steuer und Sozialabgaben', 'Ein Beamter hatte sich um zwei Prozent verrechnet', 'Für Bücher galt damals eine eigene Steuer'], 'den som hade eget företag betalade både inkomstskatt och sociala avgifter'],
+     ['Was stellte sich nach dem Streit mit dem Finanzminister heraus?', ['Lindgrens Zahl war richtig', 'Beide hatten falsch gerechnet', 'Sie hatte die neue Regel falsch verstanden'], 'Det visade sig nämligen att hennes siffra stämde.'],
+     ['Wie stand Lindgren zu den Sozialdemokraten?', ['Sie blieb ihnen trotz allem treu', 'Sie trat aus Protest aus der Partei aus', 'Sie hatte sie noch nie leiden können'], 'Hon var socialdemokrat och fortsatte att vara det.']],
+  keep:[['Hon gjorde det hon var bäst på.', 'Sie tat das, was sie am besten konnte.'],
+        ['Men det är Pomperipossa som folk minns.', 'Aber woran sich die Leute erinnern, ist Pomperipossa.'],
+        ['Hon hade aldrig velat fälla partiet, bara få det att räkna rätt.', 'Sie hatte die Partei nie stürzen wollen, nur dazu bringen, richtig zu rechnen.']] },
+{ id:'burken', topic:'Kurioses', level:'B1', title:'Burken under taket',
+  body:`I mars 1990 hade Inge Haugen och hans fru fest i sin stuga i Trysil i Norge. De bjöd på surströmming, jäst fisk från Sverige med en lukt som man aldrig glömmer. De hade köpt tre burkar, men en blev över. Den hamnade under taket, och där låg den kvar.
+
+Surströmming fortsätter att jäsa i burken. Det bildas gas, och efter en tid blir burken rund som en boll. Den här låg i nästan tjugofem år. En dag upptäckte paret att taket hade lyft sig två centimeter. Det var burken som tryckte upp det.
+
+Vad gör man med en fisk som kanske exploderar? Inge frågade försvarets experter på bomber. Till slut hittade han rätt man, Ruben Madsen från Surströmmingsakademien i Sverige. Han lovade att komma. Om det fanns någon fisk kvar skulle han äta upp den.
+
+I februari 2014 stod journalister från flera länder utanför stugan. Madsen tog på sig hjälm och öppnade försiktigt burken. Det pyste, och lukten spred sig snabbt, men någon explosion blev det inte. Fisken var borta. Den hade löst upp sig helt.
+
+Flera flygbolag har förbjudit surströmming ombord, eftersom en burk under tryck är farlig. Svenska tillverkare tyckte att det var rena dumheterna. I Trysil håller man nog med flygbolagen.`,
+  q:[['Warum hat sich das Dach gehoben?', ['Die Dose blähte sich immer weiter auf', 'Im Winter hatte zu viel Schnee darauf gelegen', 'Das Holz war durch die Feuchtigkeit gequollen'], 'Det var burken som tryckte upp det.'],
+     ['Was wollte Ruben Madsen mit dem Fisch machen?', ['Ihn essen', 'Ihn im Labor untersuchen', 'Ihn in ein Museum bringen'], 'Om det fanns någon fisk kvar skulle han äta upp den.'],
+     ['Was war nach fast 25 Jahren in der Dose?', ['Kein Fisch mehr, er hatte sich aufgelöst', 'Ein erstaunlich gut erhaltener Hering', 'Gar nichts, sie war völlig ausgetrocknet'], 'Den hade löst upp sig helt.']],
+  keep:[['De hade köpt tre burkar, men en blev över.', 'Sie hatten drei Dosen gekauft, aber eine blieb übrig.'],
+        ['I Trysil håller man nog med flygbolagen.', 'In Trysil gibt man den Fluggesellschaften wohl recht.'],
+        ['Den hade löst upp sig helt.', 'Er hatte sich völlig aufgelöst.']] },
+{ id:'algtestet', topic:'Technik', level:'B2', title:'Bilen som välte',
+  body:`I oktober 1997 testade tidningen Teknikens Värld nya bilar på en bana utanför Stockholm. En av dem var en liten Mercedes, den nya A-klassen, som hade kostat miljarder att utveckla. Journalisten Robert Collin körde i ungefär sextio kilometer i timmen, svängde snabbt åt vänster och sedan tillbaka igen. Bilen lyfte från marken och välte.
+
+Provet var inget nytt. Varje år krockar tusentals svenska bilister med älgar, och en älg kan väga lika mycket som en häst. Den som måste väja behöver en bil som står kvar på hjulen. Namnet kom däremot från Tyskland. Det var en tysk tidning som skrev om älgtestet.
+
+Mercedes försökte först skylla på däcken och menade att ingen kör på det viset. Värre blev det när det kom fram att en gammal Trabant från Östtyskland hade klarat samma manöver. Skämten spred sig över hela Tyskland.
+
+Efter några veckor gav företaget upp. Försäljningen stoppades i tre månader, bilen byggdes om, och alla fick ett antisladdsystem som tidigare mest hade funnits i dyra modeller. Det kostade hundratals miljoner.
+
+I efterhand blev katastrofen till nytta. När en liten bil hade systemet kunde de andra inte vara sämre, och i dag är det krav på alla nya bilar i EU. Hur många liv en journalist på en provbana har räddat vet ingen.`,
+  q:[['Woher kommt der Name „Elchtest“?', ['Aus einer deutschen Zeitung', 'Von der Zeitschrift, die den Test erfunden hat', 'Von Mercedes, das den Test lächerlich machen wollte'], 'Det var en tysk tidning som skrev om älgtestet.'],
+     ['Was machte die Sache für Mercedes besonders peinlich?', ['Ein alter Trabant hatte den Test bestanden', 'Der eigene Testfahrer hatte vorher gewarnt', 'Der Wagen war kurz vorher Auto des Jahres geworden'], 'en gammal Trabant från Östtyskland hade klarat samma manöver'],
+     ['Welche Folge hatte der Unfall auf lange Sicht?', ['Das Schleuderschutzsystem wurde Pflicht', 'Kleine Autos müssen seitdem breiter sein', 'Zeitschriften dürfen solche Tests nicht mehr machen'], 'i dag är det krav på alla nya bilar i EU']],
+  keep:[['Den som måste väja behöver en bil som står kvar på hjulen.', 'Wer ausweichen muss, braucht ein Auto, das auf den Rädern bleibt.'],
+        ['I efterhand blev katastrofen till nytta.', 'Im Nachhinein war die Katastrophe zu etwas gut.'],
+        ['Provet var inget nytt.', 'Der Test war nichts Neues.']] },
+{ id:'hoahoa', topic:'Gesellschaft', level:'B2', title:'Tyngdlyftaren med bebisen',
+  body:`Affischen är en av de mest kända i Sverige. En enorm man i blågul tröja håller en bebis på sin muskulösa arm. Under bilden står det: Barnledig pappa!
+
+År 1974 blev Sverige det första landet i världen där även pappor kunde vara hemma med barnen och få betalt. Men papporna kom inte. Fyra år senare tog männen ut mindre än fem procent av dagarna. En man som tog hand om småbarn ansågs omanlig, nästan löjlig. Myndigheten behövde någon som ingen vågade skratta åt.
+
+Valet föll på tyngdlyftaren Lennart Dahlgren, kallad Hoa-Hoa. Kampanjen blev en succé, åtminstone som bild. I dag finns affischen på museum.
+
+Bakom kulisserna var det krångligare. Bebisen var inte hans. Själv tog han aldrig ut någon pappaledighet. Och när SVT intervjuade honom nästan fyrtio år senare sa han att han aldrig skulle ställa upp igen. Staten vet inte bättre än familjerna hur dagarna ska delas, tyckte han.
+
+Men det var just det staten hade börjat bestämma. Sedan 1995 är en del av dagarna reserverade för var och en av föräldrarna. Den som inte tar sina förlorar dem. Det hjälpte mer än någon affisch. I dag tar papporna ut omkring trettio procent, och ingen vänder sig om efter en man med barnvagn.
+
+Bebisen på bilden då? Han växte upp, fick egna barn och tog pappaledigt.`,
+  q:[['Warum wählte man gerade einen Gewichtheber?', ['Über ihn traute sich niemand zu lachen', 'Er war als liebevoller Vater bekannt', 'Er arbeitete selbst bei der Behörde'], 'Myndigheten behövde någon som ingen vågade skratta åt.'],
+     ['Was dachte Dahlgren später über die Sache?', ['Die Familien sollen selbst entscheiden', 'Väter müssten noch viel mehr Tage nehmen', 'Er hätte für das Bild mehr Geld verlangen sollen'], 'Staten vet inte bättre än familjerna hur dagarna ska delas, tyckte han.'],
+     ['Was hat laut Text am meisten bewirkt?', ['Tage, die nur ein Elternteil nehmen kann', 'Das Plakat mit dem Baby auf dem Arm', 'Höhere Löhne für junge Väter'], 'Det hjälpte mer än någon affisch.']],
+  keep:[['Men papporna kom inte.', 'Aber die Väter kamen nicht.'],
+        ['Den som inte tar sina förlorar dem.', 'Wer seine nicht nimmt, verliert sie.'],
+        ['Bakom kulisserna var det krångligare.', 'Hinter den Kulissen war es komplizierter.']] },
 { id:'offentlighet', topic:'Politik', level:'B2', title:'Offentlighetsprincipen',
   body:`Redan 1766 fick Sverige en tryckfrihetsförordning, en av världens första lagar om pressfrihet. Den gav också alla rätt att läsa myndigheternas handlingar. Principen gäller fortfarande och kallas offentlighetsprincipen.
 
@@ -318,105 +357,154 @@ För en bred publik blev Tornedalen känt genom Mikael Niemis roman Populärmusi
         ['Hur många som talar det vet ingen säkert, och uppskattningarna går kraftigt isär.', 'Wie viele es sprechen, weiß niemand genau, und die Schätzungen gehen weit auseinander.']] }
 ],
 es:[
-{ id:'espanavaciada', topic:'Gesellschaft', level:'B2', title:'La España vaciada',
-  body:`En las últimas décadas, miles de pueblos del interior de España han ido perdiendo a sus habitantes. Los jóvenes se marchan a las ciudades en busca de trabajo, y en muchos lugares solo quedan personas mayores. En algunas comarcas viven menos de diez personas por kilómetro cuadrado.
+{ id:'sevendepueblo', topic:'Gesellschaft', level:'B2', title:'Se vende pueblo',
+  body:`En noviembre de 2022 apareció un anuncio extraño en un portal inmobiliario. No se vendía un piso ni una finca, sino un pueblo entero: 44 viviendas, iglesia, escuela, bar, piscina y hasta un cuartel de la Guardia Civil. Costaba 260.000 euros, menos que un piso normal en Barcelona.
 
-Para describir este fenómeno se habla de la España vaciada. El término no es casual: sugiere que el campo no se ha quedado vacío por sí solo, sino que lo han ido dejando atrás la economía y la política.
+Salto de Castro, en la provincia de Zamora, junto a la frontera portuguesa, nunca fue un pueblo como los demás. Lo levantó una compañía eléctrica a mediados del siglo pasado para los obreros de una presa. Cuando dejaron de hacer falta, las familias se marcharon. Llevaba más de treinta años vacío.
 
-Sin embargo, hay señales de cambio. Desde que se extendió el teletrabajo, algunas familias han decidido instalarse en pueblos donde la vivienda es barata y la vida más tranquila. Que esta tendencia se mantenga dependerá, sobre todo, de que lleguen la fibra óptica, los médicos y las escuelas.`,
-  q:[['Was legt der Begriff „España vaciada“ nahe?', ['Wirtschaft und Politik haben das Land zurückgelassen', 'Die Menschen auf dem Land sind freiwillig gegangen', 'Das Land war schon immer dünn besiedelt'], 'sugiere que el campo no se ha quedado vacío por sí solo, sino que lo han ido dejando atrás la economía y la política'],
-     ['Was bringt manche Familien zurück aufs Land?', ['Homeoffice und billiges Wohnen', 'Neue Fabriken und Jobs in den Dörfern', 'Staatliche Prämien für jeden Umzug'], 'Desde que se extendió el teletrabajo, algunas familias han decidido instalarse en pueblos donde la vivienda es barata y la vida más tranquila.'],
-     ['Wovon hängt ab, ob der Trend anhält?', ['Von Internet, Ärzten und Schulen', 'Von noch billigeren Häusern', 'Von Jobs in der Landwirtschaft vor Ort'], 'Que esta tendencia se mantenga dependerá, sobre todo, de que lleguen la fibra óptica, los médicos y las escuelas.']],
-  keep:[['Los jóvenes se marchan a las ciudades en busca de trabajo, y en muchos lugares solo quedan personas mayores.', 'Die Jungen ziehen auf der Suche nach Arbeit in die Städte, und an vielen Orten bleiben nur ältere Menschen.'],
-        ['Que esta tendencia se mantenga dependerá, sobre todo, de que lleguen la fibra óptica, los médicos y las escuelas.', 'Ob dieser Trend anhält, hängt vor allem davon ab, dass Glasfaser, Ärzte und Schulen kommen.']] },
-{ id:'lenguas', topic:'Sprache', level:'B2', title:'Las lenguas de España',
-  body:`Aunque mucha gente piensa que en España solo se habla español, el país tiene varias lenguas oficiales. Además del castellano, el catalán, el gallego y el euskera son cooficiales en sus comunidades autónomas.
+Un hombre lo había comprado con la idea de convertirlo en un hotel, pero nunca lo consiguió. Durante un tiempo pidió 6,5 millones. Al final, con más de ochenta años, bajó el precio, y en una semana el anuncio recibió unas 50.000 visitas. Pocos días después, un empresario de Toledo pagó 300.000 euros. Un año más tarde, el pueblo volvía a estar en venta, más caro.
 
-El euskera, la lengua del País Vasco, es un caso especial: no está emparentado con ninguna otra lengua conocida y ya se hablaba en la región mucho antes de que llegaran los romanos. Durante la dictadura de Franco, el uso público de estas lenguas estuvo muy limitado, por lo que muchas familias dejaron de transmitirlas a sus hijos.
+Fuera de España el caso hizo gracia. Dentro, menos. En el interior del país hay cientos de pueblos que se vacían de verdad, sin anuncio y sin comprador. Sus vecinos no hablan de la España vacía, sino de la España vaciada. Es solo una sílaba más, pero cambia la pregunta: ya no se trata de cómo está el campo, sino de quién lo dejó así.`,
+  q:[['Wer hat Salto de Castro gebaut?', ['Eine Stromfirma für die Arbeiter eines Staudamms', 'Die Guardia Civil für die Familien ihrer Beamten', 'Ein Unternehmer, der ein Hotel daraus machen wollte'], 'Lo levantó una compañía eléctrica a mediados del siglo pasado para los obreros de una presa.'],
+     ['Warum war der Ort plötzlich so gefragt?', ['Der Besitzer hatte den Preis drastisch gesenkt', 'Die Regierung zahlte Käufern einen Zuschuss', 'Ein Film hatte ihn bekannt gemacht'], 'bajó el precio, y en una semana el anuncio recibió unas 50.000 visitas'],
+     ['Was drückt „vaciada“ im Gegensatz zu „vacía“ aus?', ['Jemand ist für die Leere verantwortlich', 'Die Dörfer füllen sich allmählich wieder', 'Die Dörfer waren schon immer menschenleer'], 'sino de quién lo dejó así']],
+  keep:[['Fuera de España el caso hizo gracia.', 'Außerhalb Spaniens fand man den Fall lustig.'],
+        ['Llevaba más de treinta años vacío.', 'Es stand seit über dreißig Jahren leer.'],
+        ['Cuando dejaron de hacer falta, las familias se marcharon.', 'Als man sie nicht mehr brauchte, zogen die Familien weg.']] },
+{ id:'irulegi', topic:'Sprache', level:'C1', title:'La mano de Irulegi',
+  body:`En junio de 2021, unos arqueólogos excavaban un poblado antiguo cerca de Pamplona. Junto a la entrada de una casa encontraron una lámina de bronce con forma de mano. Estaba cubierta de tierra y no parecía gran cosa. Pasaron meses hasta que, al limpiarla, aparecieron unas letras.
 
-Hoy, en cambio, se enseñan en las escuelas, y en Barcelona, Santiago o Bilbao es habitual que los carteles estén en dos idiomas. Para quien aprende español conviene saberlo: a veces la lengua de la calle no es la que uno espera.`,
-  q:[['Welche verbreitete Annahme korrigiert der Text?', ['Dass in Spanien nur Spanisch gesprochen wird', 'Dass Baskisch mit Spanisch verwandt ist', 'Dass Katalanisch nur ein Dialekt des Spanischen ist'], 'Aunque mucha gente piensa que en España solo se habla español, el país tiene varias lenguas oficiales.'],
-     ['Warum gaben viele Familien ihre Sprache nicht weiter?', ['Unter Franco war sie öffentlich kaum erlaubt', 'Die Kinder wollten lieber Englisch lernen', 'Sie galt als Sprache der Römer'], 'Durante la dictadura de Franco, el uso público de estas lenguas estuvo muy limitado, por lo que muchas familias dejaron de transmitirlas a sus hijos.'],
-     ['Was sollte man als Spanischlernender in Barcelona oder Bilbao wissen?', ['Auf der Straße hört man oft eine andere Sprache', 'Dort sprechen die Menschen besonders langsam Spanisch', 'Schilder gibt es dort nur auf Spanisch und Englisch'], 'a veces la lengua de la calle no es la que uno espera']],
-  keep:[['Aunque mucha gente piensa que en España solo se habla español, el país tiene varias lenguas oficiales.', 'Obwohl viele denken, dass in Spanien nur Spanisch gesprochen wird, hat das Land mehrere Amtssprachen.'],
-        ['Hoy, en cambio, se enseñan en las escuelas, y en Barcelona, Santiago o Bilbao es habitual que los carteles estén en dos idiomas.', 'Heute dagegen werden sie in den Schulen unterrichtet, und in Barcelona, Santiago oder Bilbao sind Schilder meist zweisprachig.']] },
-{ id:'siesta', topic:'Alltag', level:'A2', title:'La siesta',
-  body:`Mucha gente cree que en España todo el mundo duerme la siesta. No es verdad. La mayoría de los españoles trabaja por la tarde y no tiene tiempo para dormir.
+Eran unos cuarenta signos en cuatro líneas, escritos a comienzos del siglo primero antes de Cristo. La primera palabra dejó a los expertos sin habla: sorioneku. En el euskera de hoy, zorioneko significa afortunado, de buena suerte. Probablemente la mano colgaba en la puerta para proteger la casa.
 
-Lo que sí es típico es una pausa larga a mediodía. En muchos pueblos las tiendas cierran entre las dos y las cinco. La gente come tranquilamente, a veces con la familia, y la comida de mediodía es la más importante del día.
+El euskera no se parece a ninguna otra lengua conocida, y nadie sabe con certeza de dónde viene. Además, se creía que sus antepasados apenas escribían. Cuando la mano se presentó en noviembre de 2022, muchos periódicos hablaron del texto más antiguo en euskera.
 
-En verano, cuando hace mucho calor, una siesta corta es una buena idea. Algunos médicos dicen que veinte minutos son suficientes. Si duermes más, puedes despertarte cansado.`,
-  q:[['Welches Klischee widerlegt der Text?', ['Dass alle Spanier Siesta halten', 'Dass Spanier spät zu Abend essen', 'Dass das Mittagessen die wichtigste Mahlzeit ist'], 'Mucha gente cree que en España todo el mundo duerme la siesta.'],
-     ['Was ist tatsächlich typisch?', ['Eine lange Pause am Mittag', 'Mittagsschlaf für alle', 'Ein schnelles Essen im Stehen'], 'Lo que sí es típico es una pausa larga a mediodía.'],
-     ['Warum reichen laut einigen Ärzten zwanzig Minuten?', ['Wer länger schläft, wacht oft müde auf', 'Sonst schläft man nachts schlecht', 'Dann öffnen die Geschäfte wieder'], 'Si duermes más, puedes despertarte cansado.']],
-  keep:[['En muchos pueblos las tiendas cierran entre las dos y las cinco.', 'In vielen Dörfern schließen die Geschäfte zwischen zwei und fünf.'],
-        ['Algunos médicos dicen que veinte minutos son suficientes.', 'Einige Ärzte sagen, dass zwanzig Minuten genügen.']] },
-{ id:'castells', topic:'Kultur', level:'B1', title:'Los castells',
-  body:`En Cataluña, en las fiestas de muchos pueblos, grupos de personas construyen torres humanas. Se llaman castells, que significa castillos en catalán.
+Luego llegaron las dudas. Algunos lingüistas advirtieron que el parecido puede engañar: las palabras cambian con los siglos siguiendo ciertas reglas, y esta no las sigue. Las demás palabras del texto siguen sin traducción. Hoy los especialistas prefieren hablar de lengua vascónica, una pariente antigua del euskera.
 
-Abajo, cientos de personas forman la pinya, una base fuerte que sostiene la torre. Encima suben los demás, de pie sobre los hombros de los otros. Cuanto más alto, más ligeros son. Arriba del todo sube un niño o una niña, que lleva casco y levanta la mano para saludar. En ese momento el castell está completo.
+Mientras ellos discuten, la mano se ha hecho popular, y hay quien la lleva colgada del cuello. Conviene recordar un detalle: el poblado acabó ardiendo en una guerra de los romanos. Buena suerte, lo que se dice buena suerte, no trajo.`,
+  q:[['Wann hat man die Schrift entdeckt?', ['Erst Monate später, beim Reinigen', 'Sofort, als man die Hand aus der Erde zog', 'Als ein Museum die Hand ausstellen wollte'], 'Pasaron meses hasta que, al limpiarla, aparecieron unas letras.'],
+     ['Warum zweifeln manche Sprachforscher?', ['Die Ähnlichkeit passt nicht zu den üblichen Lautregeln', 'Sie halten die Hand für eine moderne Fälschung', 'Das Wort kommt auch in lateinischen Texten vor'], 'las palabras cambian con los siglos siguiendo ciertas reglas, y esta no las sigue'],
+     ['Worauf spielt der Schluss an?', ['Der Glücksbringer hat die Siedlung nicht gerettet', 'Die Forscher haben sich mit dem Fund blamiert', 'Die Hand ist heute wieder verschwunden'], 'el poblado acabó ardiendo en una guerra de los romanos']],
+  keep:[['Estaba cubierta de tierra y no parecía gran cosa.', 'Sie war voller Erde und sah nach nichts Besonderem aus.'],
+        ['Luego llegaron las dudas.', 'Dann kamen die Zweifel.'],
+        ['Las demás palabras del texto siguen sin traducción.', 'Die übrigen Wörter des Textes sind bis heute nicht übersetzt.']] },
+{ id:'inocentes', topic:'Bräuche', level:'B2', title:'El día en que todo es mentira',
+  body:`Si el 28 de diciembre lees en un periódico español una noticia demasiado buena, desconfía. Es el día de los Santos Inocentes, y se gastan bromas como en otros países el primero de abril.
 
-Esta tradición tiene más de doscientos años. Desde 2010 es Patrimonio Cultural Inmaterial de la Humanidad.`,
-  q:[['Wer trägt den ganzen Turm?', ['Hunderte Menschen in der „pinya“', 'Die stärksten Männer ganz oben', 'Ein Gerüst aus Holz unter den Leuten'], 'Abajo, cientos de personas forman la pinya, una base fuerte que sostiene la torre.'],
-     ['Wann ist ein castell vollständig?', ['Wenn das Kind oben die Hand hebt', 'Wenn alle wieder unten sind', 'Wenn die Musik aufhört'], 'En ese momento el castell está completo.'],
-     ['Wie sind die Menschen im Turm verteilt?', ['Je höher, desto leichter', 'Die Kinder stehen unten', 'Je höher, desto stärker und schwerer'], 'Cuanto más alto, más ligeros son.']],
-  keep:[['Cuanto más alto, más ligeros son.', 'Je höher, desto leichter sind sie.'],
-        ['Esta tradición tiene más de doscientos años.', 'Diese Tradition ist über zweihundert Jahre alt.']] },
-{ id:'camino', topic:'Reisen', level:'A2', title:'El Camino de Santiago',
-  body:`Cada año, cientos de miles de personas caminan hacia Santiago de Compostela, una ciudad en Galicia, en el noroeste de España. Es el Camino de Santiago.
+El origen tiene poco de gracioso. La fecha recuerda a los niños de Belén que, según la Biblia, mandó matar el rey Herodes. Con el tiempo se mezcló con antiguas fiestas de invierno en las que, por un día, mandaban los que nunca mandan. Así, el inocente dejó de ser una víctima y pasó a ser el que se lo cree todo.
 
-Hay muchos caminos diferentes. El más famoso, el Camino Francés, empieza en los Pirineos y tiene unos ochocientos kilómetros. Por la noche, los peregrinos duermen en albergues baratos.
+La broma clásica consiste en pegarle a alguien un muñeco de papel en la espalda sin que se dé cuenta. En México, además, conviene no prestar nada: según la costumbre, lo que se presta ese día no se devuelve.
 
-Cada peregrino tiene una credencial, un pequeño pasaporte. En los albergues, bares e iglesias le ponen sellos. Quien camina por lo menos los últimos cien kilómetros recibe al final la Compostela, un certificado. Muchos dicen que lo más bonito no es la meta, sino la gente que conocen por el camino.`,
-  q:[['Was ist für viele Pilger das Schönste am Weg?', ['Die Menschen, die man unterwegs trifft', 'Die Ankunft in der Kathedrale', 'Die Urkunde, die man am Ende in Santiago bekommt'], 'Muchos dicen que lo más bonito no es la meta, sino la gente que conocen por el camino.'],
-     ['Wer bekommt die Compostela?', ['Wer mindestens die letzten 100 km geht', 'Wer den ganzen Camino Francés geht', 'Wer in allen Herbergen geschlafen hat'], 'Quien camina por lo menos los últimos cien kilómetros recibe al final la Compostela, un certificado.'],
-     ['Wozu dient die „credencial“?', ['Für Stempel unterwegs', 'Als Eintrittskarte für Kirchen', 'Als Rabattkarte für Herbergen'], 'En los albergues, bares e iglesias le ponen sellos.']],
-  keep:[['Hay muchos caminos diferentes.', 'Es gibt viele verschiedene Wege.'],
-        ['Por la noche, los peregrinos duermen en albergues baratos.', 'Nachts schlafen die Pilger in günstigen Herbergen.']] },
-{ id:'galapagos', topic:'Natur', level:'B1', title:'Las islas Galápagos',
-  body:`Las islas Galápagos están en el océano Pacífico, a unos mil kilómetros de la costa de Ecuador. Son islas volcánicas, y algunas todavía tienen volcanes activos.
+Donde más lejos llega la broma es en Ibi, un pueblo de Alicante conocido por sus juguetes. Por la mañana, un grupo de vecinos con la cara pintada y uniformes ridículos da un golpe de Estado, nombra a su propio alcalde y dicta leyes absurdas. Quien no las cumple paga una multa, que va a una buena causa. La oposición se defiende, y la plaza termina cubierta de harina, huevos y petardos.
 
-Muchos animales de las islas no existen en ningún otro lugar del mundo. Hay tortugas gigantes que pueden vivir más de cien años, iguanas que nadan en el mar y pájaros con patas azules. Como casi no tienen enemigos, muchos animales no tienen miedo de las personas.
+Por la tarde se firma la paz y se baila. Al día siguiente vuelve a mandar el alcalde de verdad, que lo primero que hace es llamar a los de la limpieza.`,
+  q:[['Woran erinnert der Tag ursprünglich?', ['An die ermordeten Kinder von Bethlehem', 'An einen mittelalterlichen König, der gern scherzte', 'An einen Aufstand gegen den Bürgermeister von Ibi'], 'La fecha recuerda a los niños de Belén'],
+     ['Warum sollte man in Mexiko an diesem Tag nichts verleihen?', ['Man bekommt es nach altem Brauch nicht zurück', 'Wer etwas verleiht, gilt als geizig', 'Verliehenes bringt dem Besitzer Unglück'], 'lo que se presta ese día no se devuelve'],
+     ['Was passiert mit den Bußgeldern in Ibi?', ['Sie kommen einem guten Zweck zugute', 'Davon werden Mehl und Eier gekauft', 'Sie werden am Abend zurückgezahlt'], 'paga una multa, que va a una buena causa']],
+  keep:[['El origen tiene poco de gracioso.', 'Der Ursprung ist wenig lustig.'],
+        ['Por la tarde se firma la paz y se baila.', 'Am Nachmittag wird Frieden geschlossen und getanzt.'],
+        ['Quien no las cumple paga una multa, que va a una buena causa.', 'Wer sie nicht befolgt, zahlt eine Strafe, die einem guten Zweck zugutekommt.']] },
+{ id:'casco', topic:'Kultur', level:'B2', title:'El casco de los castells',
+  body:`En Cataluña llevan más de doscientos años levantando torres humanas, y más de doscientos años viéndolas caer. La base, formada por cientos de personas apretadas, sostiene la torre y a la vez sirve de colchón.
 
-En 1835 llegó Charles Darwin. Lo que observó allí le ayudó más tarde a desarrollar su teoría de la evolución. Hoy casi todo el archipiélago es parque nacional, y muchas zonas solo se pueden visitar con un guía.`,
-  q:[['Warum haben viele Tiere keine Angst vor Menschen?', ['Sie haben kaum natürliche Feinde', 'Sie werden von den Führern gefüttert', 'Sie sind seit Darwin an Menschen gewöhnt'], 'Como casi no tienen enemigos, muchos animales no tienen miedo de las personas.'],
-     ['Welche Rolle spielten die Inseln für Darwin?', ['Seine Beobachtungen halfen später bei seiner Theorie', 'Er entwickelte dort sofort seine ganze Theorie', 'Er entdeckte die Inseln als erster Europäer überhaupt'], 'Lo que observó allí le ayudó más tarde a desarrollar su teoría de la evolución.'],
-     ['Was macht die Tierwelt besonders?', ['Viele Arten gibt es nirgendwo sonst', 'Alle Tiere stammen aus Ecuador', 'Die Tiere sind alle sehr klein'], 'Muchos animales de las islas no existen en ningún otro lugar del mundo.']],
-  keep:[['Muchos animales de las islas no existen en ningún otro lugar del mundo.', 'Viele Tiere der Inseln gibt es nirgendwo sonst auf der Welt.'],
-        ['En 1835 llegó Charles Darwin.', '1835 kam Charles Darwin.']] },
-{ id:'machupicchu', topic:'Geschichte', level:'B1', title:'Machu Picchu',
-  body:`Machu Picchu es una ciudad inca construida en el siglo quince en las montañas de Perú, a unos dos mil cuatrocientos metros de altura. Los incas la construyeron con piedras tan bien cortadas que entre ellas no cabe ni un cuchillo.
+Arriba del todo sube siempre un niño, porque cada kilo cuenta. Al llegar, levanta la mano un instante, y solo entonces el castell se considera completo. Las torres más altas tienen diez pisos.
 
-Cuando llegaron los españoles, la ciudad ya estaba abandonada, y nunca la encontraron. Por eso se conservó tan bien. En 1911 el explorador estadounidense Hiram Bingham la dio a conocer al mundo, aunque los campesinos de la zona siempre supieron que estaba allí.
+Durante mucho tiempo solo subieron hombres. Cuando las mujeres empezaron a entrar en los grupos, hacia 1980, algunos veteranos protestaron. Pero la plaza les dio la razón a ellas: muchas eran más ligeras y más flexibles, y con ellas volvieron torres que no se veían desde el siglo XIX.
 
-Hoy es Patrimonio de la Humanidad y una de las ruinas más visitadas de América. Para protegerla, el número de visitantes por día está limitado.`,
-  q:[['Warum blieb die Stadt so gut erhalten?', ['Die Spanier haben sie nie gefunden', 'Sie wurde 1911 restauriert', 'Die Steine waren mit Mörtel verbunden'], 'Cuando llegaron los españoles, la ciudad ya estaba abandonada, y nunca la encontraron.'],
-     ['Was ist an der „Entdeckung“ von 1911 zu relativieren?', ['Die Bauern der Gegend kannten sie schon immer', 'Bingham fand nur einen Teil der Stadt', 'Die Spanier hatten sie schon beschrieben'], 'aunque los campesinos de la zona siempre supieron que estaba allí'],
-     ['Wie genau bauten die Inkas?', ['Kein Messer passt zwischen die Steine', 'Sie bauten nur mit Holz und viel Lehm', 'Sie nutzten Eisenwerkzeuge der Spanier'], 'entre ellas no cabe ni un cuchillo']],
-  keep:[['Cuando llegaron los españoles, la ciudad ya estaba abandonada, y nunca la encontraron.', 'Als die Spanier kamen, war die Stadt schon verlassen, und sie fanden sie nie.'],
-        ['Por eso se conservó tan bien.', 'Deshalb blieb sie so gut erhalten.']] },
-{ id:'muertos', topic:'Kultur', level:'A2', title:'El Día de Muertos',
-  body:`En México, el 1 y el 2 de noviembre se celebra el Día de Muertos. No es un día triste. Las familias recuerdan a las personas que han muerto y creen que esos días vuelven a visitarlas.
+El 23 de julio de 2006, en Mataró, se cayó un castell de nueve pisos. Mariona Galindo, de doce años, se golpeó la cabeza y murió unos días después. El mundo casteller llevaba tiempo hablando de un casco para los niños. Ya existía un modelo y algunos grupos lo estaban probando, pero muchos dudaban. Después de Mataró se acabaron las dudas. En pocas semanas lo llevaban todos.
 
-En casa preparan una ofrenda, una especie de altar con fotos, velas y flores naranjas de cempasúchil. También ponen la comida favorita de los muertos y el pan de muerto, un pan dulce que solo se hace en esta época.
+La familia de Mariona pidió entonces algo que nadie esperaba: que no dejaran de hacer castells.
 
-Muchas familias pasan la noche en el cementerio. Limpian las tumbas, las decoran con flores, comen juntos y a veces hay música. Las calaveras de azúcar, de muchos colores, son uno de los símbolos más conocidos de la fiesta.`,
-  q:[['Wie ist die Stimmung an diesen Tagen?', ['Nicht traurig: Man erinnert sich gemeinsam', 'Still und ernst, wie bei einer Beerdigung', 'Ausgelassen, mit Masken und Umzügen'], 'No es un día triste.'],
-     ['Was glauben die Familien über diese Tage?', ['Die Toten kommen zu Besuch', 'Die Toten bringen Glück für das Jahr', 'Man darf nicht auf den Friedhof gehen'], 'creen que esos días vuelven a visitarlas'],
-     ['Was stellt man auf die ofrenda?', ['Fotos, Kerzen, Blumen und Lieblingsessen', 'Nur Blumen und brennende Kerzen', 'Briefe an die Toten und Geschenke für Kinder'], 'También ponen la comida favorita de los muertos y el pan de muerto']],
-  keep:[['No es un día triste.', 'Es ist kein trauriger Tag.'],
-        ['Muchas familias pasan la noche en el cementerio.', 'Viele Familien verbringen die Nacht auf dem Friedhof.']] },
-{ id:'tomatina', topic:'Kurioses', level:'A2', title:'La Tomatina',
-  body:`Cada año, el último miércoles de agosto, el pueblo de Buñol, cerca de Valencia, se pone rojo. Es la Tomatina, una batalla de tomates.
+Desde aquel verano ningún niño ha sufrido una lesión de cabeza con secuelas. Quien ve hoy un castell por primera vez apenas se fija en el casco. Parece que siempre hubiera estado ahí.`,
+  q:[['Wozu dient die Basis außer zum Tragen?', ['Sie fängt die Stürzenden auf', 'Sie gibt mit Rufen den Takt vor', 'Sie hält die Zuschauer auf Abstand'], 'sostiene la torre y a la vez sirve de colchón'],
+     ['Wie veränderten die Frauen die Türme?', ['Es gelangen wieder besonders schwierige Türme', 'Die Türme wurden niedriger, aber sicherer', 'Seitdem gibt es getrennte Gruppen für Frauen'], 'con ellas volvieron torres que no se veían desde el siglo XIX'],
+     ['Worum bat Marionas Familie?', ['Weiterhin Türme zu bauen', 'Keine Kinder mehr klettern zu lassen', 'Den Helm nach ihr zu benennen'], 'que no dejaran de hacer castells']],
+  keep:[['Después de Mataró se acabaron las dudas.', 'Nach Mataró war es mit den Zweifeln vorbei.'],
+        ['Parece que siempre hubiera estado ahí.', 'Es ist, als wäre er schon immer da gewesen.'],
+        ['Durante mucho tiempo solo subieron hombres.', 'Lange Zeit kletterten nur Männer hinauf.']] },
+{ id:'flechas', topic:'Reisen', level:'B1', title:'El cura de las flechas',
+  body:`En 1984, la Guardia Civil encontró a un hombre sospechoso en los Pirineos. Llevaba un bote de pintura amarilla y pintaba flechas en los árboles y en las piedras. Los agentes le preguntaron qué estaba haciendo. Preparo una invasión, contestó él.
 
-Llegan a la plaza camiones llenos de tomates maduros, y durante una hora miles de personas se los tiran unos a otros. Las reglas son pocas: hay que aplastar los tomates antes de tirarlos, para no hacer daño, y no se puede romper la ropa de otros.
+El hombre se llamaba Elías Valiña y era el cura de O Cebreiro, un pueblo pequeño de Galicia. Conocía muy bien el Camino de Santiago, que en la Edad Media llevaba peregrinos de media Europa. En aquellos años casi nadie lo hacía ya. Los pocos que lo intentaban se perdían, porque no había señales.
 
-Cuando termina la batalla, las calles están cubiertas de una salsa roja. Los bomberos limpian todo con agua, y los participantes se lavan en duchas o en el río. Nadie sabe exactamente cómo empezó, pero la primera Tomatina fue en 1945.`,
-  q:[['Warum zerdrückt man die Tomaten vor dem Werfen?', ['Damit sich niemand verletzt', 'Damit sie besser und weiter fliegen', 'Damit die Straßen leichter sauber werden'], 'hay que aplastar los tomates antes de tirarlos, para no hacer daño'],
-     ['Was weiß man über den Ursprung?', ['Kaum etwas, nur das erste Jahr 1945', 'Sie geht auf ein Erntefest zurück', 'Sie erinnert an eine alte Schlacht'], 'Nadie sabe exactamente cómo empezó, pero la primera Tomatina fue en 1945.'],
-     ['Was passiert nach der Schlacht?', ['Die Feuerwehr spritzt alles ab', 'Die Reste werden zu Soße verkocht', 'Jeder räumt seine Straße auf'], 'Los bomberos limpian todo con agua']],
-  keep:[['Cuando termina la batalla, las calles están cubiertas de una salsa roja.', 'Wenn die Schlacht vorbei ist, sind die Straßen mit einer roten Soße bedeckt.'],
-        ['Nadie sabe exactamente cómo empezó, pero la primera Tomatina fue en 1945.', 'Niemand weiß genau, wie es anfing, aber die erste Tomatina war 1945.']] },
+Valiña decidió marcar el camino él mismo, desde los Pirineos hasta Santiago, casi ochocientos kilómetros. Se fue con unos sobrinos y unos amigos. El color no tiene ningún misterio. Según la versión más conocida, era pintura barata que sobraba de las carreteras.
+
+La escena con la Guardia Civil se ha contado tantas veces que quizá esté un poco adornada. La invasión, en cambio, fue real. En 1985 llegaron a Santiago con certificado menos de mil peregrinos. Hoy son alrededor de medio millón al año. Valiña murió en 1989 y no llegó a verlo.
+
+Las flechas siguen siendo amarillas, y muchas las pintan voluntarios. De vez en cuando aparece una falsa, que lleva a la gente por donde no es. Entonces la Guardia Civil tiene que buscar otra vez a un hombre con un bote de pintura.`,
+  q:[['Warum war der Pilgerweg damals schwer zu gehen?', ['Es gab keine Wegweiser', 'Die Polizei hatte ihn aus Sicherheitsgründen gesperrt', 'Die Herbergen waren alle geschlossen'], 'Los pocos que lo intentaban se perdían, porque no había señales.'],
+     ['Warum sind die Pfeile gelb?', ['Die Farbe war vom Straßenbau übrig', 'Gelb ist die Farbe des Apostels Jakobus', 'Die Fahne Galiciens hat dieselbe Farbe'], 'era pintura barata que sobraba de las carreteras'],
+     ['Womit hatte der Pfarrer recht behalten?', ['Es kamen tatsächlich Massen von Menschen', 'Die Polizei hat ihn nie wieder angehalten', 'Alle Pfeile sind bis heute von ihm'], 'La invasión, en cambio, fue real.']],
+  keep:[['El color no tiene ningún misterio.', 'Die Farbe hat nichts Geheimnisvolles.'],
+        ['Valiña murió en 1989 y no llegó a verlo.', 'Valiña starb 1989 und hat es nicht mehr erlebt.'],
+        ['La invasión, en cambio, fue real.', 'Die Invasion dagegen war echt.']] },
+{ id:'diego', topic:'Natur', level:'B1', title:'Diego vuelve a casa',
+  body:`Diego pesa ochenta kilos, tiene más de cien años y unos ochocientos hijos. Es una tortuga gigante, y durante mucho tiempo nadie supo lo valiosa que era.
+
+En los años treinta, unos científicos estadounidenses se la llevaron de Española, una isla de las Galápagos. Acabó en el zoo de San Diego, en California, y allí pasó unos treinta años.
+
+Mientras tanto, su especie desaparecía. Los marineros habían llenado sus barcos de tortugas vivas, porque aguantan meses sin comer. Además, las cabras que llevaron a la isla se comían todas las plantas. Al final quedaban en Española doce hembras y dos machos, tan lejos unos de otros que ya no se encontraban.
+
+Los científicos los llevaron a otra isla para que tuvieran crías y buscaron más machos por todo el mundo. Así dieron con Diego, que volvió a las Galápagos en 1976. Se puso a trabajar enseguida. Los periódicos lo llamaron el playboy que salvó a su especie.
+
+Pero los análisis contaron otra historia. Diego era el padre de cuatro de cada diez crías. Las otras seis eran de un macho tranquilo del que casi nadie habla. Ni siquiera tiene nombre: en los papeles se llama E5.
+
+En junio de 2020 ya vivían en la isla unas dos mil tortugas, y el programa terminó. Los guardas del parque llevaron a los quince padres a casa, a la espalda, en mochilas. Diego había estado fuera más de ochenta años.`,
+  q:[['Warum nahmen Seeleute früher Schildkröten mit?', ['Als Proviant, der lange am Leben bleibt', 'Um sie an Zoos in Amerika zu verkaufen', 'Weil sie Glück auf See bringen sollten'], 'porque aguantan meses sin comer'],
+     ['Was zeigten die Untersuchungen?', ['Ein anderes Männchen hatte mehr Nachwuchs', 'Diego gehörte gar nicht zu dieser Art', 'Fast alle Jungtiere stammten von Diego ab'], 'Las otras seis eran de un macho tranquilo del que casi nadie habla.'],
+     ['Wie kamen die alten Tiere zurück auf ihre Insel?', ['Männer trugen sie in Rucksäcken', 'Man flog sie mit dem Hubschrauber hin', 'Sie schwammen das letzte Stück selbst'], 'Los guardas del parque llevaron a los quince padres a casa, a la espalda, en mochilas.']],
+  keep:[['Se puso a trabajar enseguida.', 'Er machte sich gleich an die Arbeit.'],
+        ['Pero los análisis contaron otra historia.', 'Aber die Untersuchungen erzählten eine andere Geschichte.'],
+        ['Mientras tanto, su especie desaparecía.', 'Inzwischen verschwand seine Art.']] },
+{ id:'lizarraga', topic:'Geschichte', level:'B2', title:'Un nombre en la pared',
+  body:`En julio de 1911, el profesor estadounidense Hiram Bingham llegó a Machu Picchu y pasó a la historia como su descubridor. Había un pequeño problema. En una pared del templo de las Tres Ventanas, alguien había escrito con carbón un apellido y un año: Lizárraga, 1902.
+
+Agustín Lizárraga era un agricultor de la zona. Nueve años antes que Bingham había subido la montaña en busca de tierras para cultivar y se había encontrado con la ciudad cubierta de selva. En realidad, tampoco él la había descubierto. Cuando llegó el profesor, allí arriba vivían varias familias de campesinos, y fue un niño quien le enseñó las ruinas.
+
+Bingham apuntó el nombre en su diario y reconoció que Lizárraga había llegado primero. Un año después mandó limpiar las paredes, y el nombre desapareció. Con el tiempo desapareció también de sus libros. Lizárraga no pudo protestar: en febrero de 1912 se ahogó en el río Urubamba.
+
+No fue lo único que se perdió de vista. Las expediciones de Bingham sacaron del país miles de objetos, que acabaron en la Universidad de Yale. Perú los reclamó durante décadas. Los últimos volvieron en 2012, un siglo más tarde.
+
+La carretera que sube a las ruinas lleva hoy el nombre de Hiram Bingham, y por ella pasan cada día miles de visitantes. Lizárraga tiene una línea en el diario de otro.`,
+  q:[['Warum war Lizárraga auf den Berg gestiegen?', ['Er suchte Land für seine Felder', 'Er hatte von einem Schatz der Inka gehört', 'Er sollte für Bingham einen Weg finden'], 'había subido la montaña en busca de tierras para cultivar'],
+     ['Warum war auch Lizárraga nicht der Entdecker?', ['Dort oben lebten schon Bauernfamilien', 'Ein Spanier hatte die Stadt schon beschrieben', 'Er war gar nicht bis nach oben gekommen'], 'allí arriba vivían varias familias de campesinos'],
+     ['Was wurde aus der Inschrift?', ['Bingham ließ sie entfernen', 'Der Regen hat sie langsam abgewaschen', 'Sie hängt heute in der Universität Yale'], 'Un año después mandó limpiar las paredes, y el nombre desapareció.']],
+  keep:[['En realidad, tampoco él la había descubierto.', 'In Wirklichkeit hatte auch er sie nicht entdeckt.'],
+        ['Con el tiempo desapareció también de sus libros.', 'Mit der Zeit verschwand er auch aus seinen Büchern.'],
+        ['Perú los reclamó durante décadas.', 'Peru forderte sie jahrzehntelang zurück.']] },
+{ id:'desfile', topic:'Kultur', level:'B2', title:'Gracias, James Bond',
+  body:`Una película de James Bond, Spectre, empieza en Ciudad de México. El agente camina entre miles de personas disfrazadas de esqueleto y calaveras gigantes. Es el gran desfile del Día de Muertos. Solo tenía un defecto: no existía.
+
+En México, los primeros días de noviembre se pasan sobre todo en casa y en el cementerio. Las familias montan altares con flores, velas, fotos y la comida preferida de sus muertos. Limpian las tumbas y comen juntas al lado. También había procesiones, y en algunos barrios la gente se disfrazaba, pero nada parecido a lo que se veía en el cine. Aquello era cosa de los guionistas.
+
+Tras el estreno, en 2015, las autoridades se dieron cuenta de que los turistas iban a venir a ver algo que no había. Así que lo hicieron. El 29 de octubre de 2016 recorrió el centro el primer gran desfile, con más de mil actores y bailarines y con varias figuras que habían sobrado del rodaje.
+
+No le gustó a todo el mundo. Para muchos mexicanos, Hollywood les estaba devolviendo su propia fiesta convertida en espectáculo. Otros respondieron que el Día de Muertos siempre ha sido una mezcla. La Catrina, esa calavera elegante con sombrero que hoy está en todas partes, nació hace poco más de un siglo como caricatura.
+
+El desfile llegó a reunir a más de un millón de personas. Muchos niños creen que existe desde siempre. Dentro de cien años tendrán razón.`,
+  q:[['Woher stammt die Idee zu dem Umzug?', ['Drehbuchautoren hatten ihn sich ausgedacht', 'Aus einem alten Brauch der Azteken', 'Studenten hatten ihn als Protest begonnen'], 'Aquello era cosa de los guionistas.'],
+     ['Warum organisierte die Stadt ihn dann wirklich?', ['Sie rechnete mit Touristen, die ihn suchen würden', 'Die Filmfirma hatte es im Vertrag verlangt', 'Die Bewohner hatten Unterschriften gesammelt'], 'los turistas iban a venir a ver algo que no había'],
+     ['Wofür steht die Catrina im Text?', ['Auch Altbekanntes war einmal neu', 'Der Film hat die Figur falsch dargestellt', 'Die Figur ist älter als das Fest'], 'nació hace poco más de un siglo como caricatura']],
+  keep:[['Solo tenía un defecto: no existía.', 'Er hatte nur einen Fehler: Es gab ihn nicht.'],
+        ['No le gustó a todo el mundo.', 'Nicht allen hat es gefallen.'],
+        ['Dentro de cien años tendrán razón.', 'In hundert Jahren werden sie recht haben.']] },
+{ id:'entierrotomate', topic:'Kurioses', level:'B2', title:'El entierro del tomate',
+  body:`En agosto de 1957, los vecinos de Buñol, un pueblo cerca de Valencia, acompañaron un ataúd por las calles. La banda tocaba marchas fúnebres. Dentro iba un tomate enorme.
+
+Todo había empezado doce años antes, durante un desfile de gigantes y cabezudos. Unos jóvenes quisieron meterse en medio, hubo empujones y alguien acabó en el suelo. Al lado, por desgracia o por suerte, había un puesto de verduras. Cuando llegó la policía, la plaza era una ensalada.
+
+Al año siguiente, los jóvenes volvieron el mismo día, esta vez con tomates traídos de casa. Las autoridades lo prohibieron una y otra vez. Era la España de Franco, y una batalla sin santo ni motivo no podía gustar a quien mandaba. Hubo amenazas de multa y hasta de cárcel. La gente siguió tirando tomates.
+
+El entierro fue la respuesta más elegante: a nadie se le puede prohibir llorar a un muerto. Poco después, el Ayuntamiento cedió y puso reglas. Antes de tirar un tomate hay que aplastarlo, y un cohete marca el principio y el final.
+
+La fama llegó con la televisión, en los años ochenta. Vinieron tantos extranjeros que desde 2013 hay que comprar entrada. Caben unas veinte mil personas, más del doble de los habitantes del pueblo.
+
+Una hora después del primer tomate, los bomberos limpian la plaza con mangueras. Los vecinos aseguran que ningún otro día del año está tan limpia.`,
+  q:[['Warum trugen die Leute 1957 einen Tomatensarg durchs Dorf?', ['Aus Protest gegen das Verbot der Schlacht', 'Weil die Tomatenernte ausgefallen war', 'Weil bei der Schlacht jemand gestorben war'], 'El entierro fue la respuesta más elegante'],
+     ['Wie hatte alles angefangen?', ['Mit einem Gerangel neben einem Gemüsestand', 'Mit einem Streit unter den Bauern um die Preise', 'Mit einer Wette zwischen zwei Nachbarorten'], 'hubo empujones y alguien acabó en el suelo'],
+     ['Was gilt seit 2013?', ['Man braucht eine Eintrittskarte', 'Nur Einwohner dürfen noch mitmachen', 'Die Schlacht dauert nur noch halb so lang'], 'desde 2013 hay que comprar entrada']],
+  keep:[['La gente siguió tirando tomates.', 'Die Leute warfen weiter Tomaten.'],
+        ['Cuando llegó la policía, la plaza era una ensalada.', 'Als die Polizei kam, war der Platz ein einziger Salat.'],
+        ['Dentro iba un tomate enorme.', 'Darin lag eine riesige Tomate.']] },
 { id:'hora', topic:'Alltag', level:'B2', title:'La hora equivocada',
   body:`Si se mira un mapa, España queda en la misma franja de longitud que el Reino Unido y Portugal. El meridiano de Greenwich incluso atraviesa el este del país. Sin embargo, sus relojes marcan la misma hora que Berlín o Varsovia.
 

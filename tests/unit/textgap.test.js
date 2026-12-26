@@ -15,7 +15,7 @@ test('nur aus gelesenen Texten (Schlüssel „es:campoamor“), ohne gelesenen T
   assert.ok(!run("genIds('es')").includes('textgap_es'), 'ohne gelesenen Text nicht im Grammatik-Training');
   run("startRun('trap', { trap:'lesen' })");
   assert.equal(run('S.run'), null, 'Thema „Lücken aus Lesetexten“ startet ohne gelesenen Text nicht');
-  app.run(read('sv', 'vasa'));
+  app.run(read('sv', 'vasaforhoret'));
   assert.ok(!run("genIds('es')").includes('textgap_es'), 'ein schwedischer Text zählt nicht für Spanisch');
   app.run(read('es', 'campoamor'));
   assert.ok(run("genIds('es')").includes('textgap_es'));
@@ -105,13 +105,13 @@ test('nachgeschlagen: höchstens 300 je Sprache, die ältesten fallen heraus; al
   fresh('es', read('es', 'campoamor'));
   app.run('delete DB.used.looked');
   assert.ok(run('GENS.textgap_es.make().prompt'), 'Stand ohne das neue Feld');
-  app.run(`DB.used.looked = { 'sv:vasa':{ skeppet:'2026-01-01' }, 'es:campoamor':{} };
+  app.run(`DB.used.looked = { 'sv:vasaforhoret':{ skeppet:'2026-01-01' }, 'es:campoamor':{} };
     for (let i = 0; i < 305; i++) DB.used.looked['es:campoamor']['palabra' + String.fromCharCode(97 + (i % 26)) + String.fromCharCode(97 + Math.floor(i / 26))] = '2026-01-' + String(10 + (i % 20)).padStart(2, '0');
     rememberLooked('es', 'campoamor', 'abogada');`);
   const es = run("Object.keys(DB.used.looked['es:campoamor']).length");
   assert.equal(es, 300);
   assert.ok(run("DB.used.looked['es:campoamor'].abogada"), 'das neue Wort bleibt');
-  assert.deepEqual(run("DB.used.looked['sv:vasa']"), { skeppet:'2026-01-01' }, 'andere Sprache unberührt');
+  assert.deepEqual(run("DB.used.looked['sv:vasaforhoret']"), { skeppet:'2026-01-01' }, 'andere Sprache unberührt');
 });
 
 test('Runde direkt nach dem Lesen: eben nachgeschlagene Wörter zuerst, acht Lücken', () => {

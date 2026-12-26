@@ -401,7 +401,7 @@ const SCENES = [
   ['ton-zahl-langsam', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn[data-rate="0.65"]'), p => p.waitForTimeout(120)]],
   ['ton-satz-klingt', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år'), click('#fb .speak'), p => p.waitForTimeout(120)]],
   ['ton-diktat-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=dict]'), click('.dplayer .pbtn[data-slow]'), p => p.waitForTimeout(120)]],
-  ['ton-lesen-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tslow]')]],
+  ['ton-lesen-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tslow]')]],
   ['preis-ohne-ton', hearDB, [click('[data-a=daily]'), click('[data-a=tquiet]')]],
   ['nomen-tauschen', () => richDB('es'), swapOpen],
   // 26.12.16: derselbe Kopf in jeder Runde. Endlos nach fünf Aufgaben (Leiste ohne Ende, Zähler nur die Nummer) und ein zweiter
@@ -511,10 +511,10 @@ const SCENES = [
   ['luecke-relativ', runDB('es', 'cloze', 'Hemos alquilado una casa cuyo jardín llega hasta el río.'), [click('[data-a=daily]'), answer('cuya')]],
   ['lesen', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]')]],
   // Nachschlagen im Lesetext: erst was das Wort hier heißt, dann der Eintrag (seit 24.136.0)
-  ['lesen-wort-hier', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('.reader [data-a=lookup][data-w=kalla]')]],
-  ['lesen-wendung', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('.reader [data-a=lookup][data-w=enkelt]')]],
-  ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
-  ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasa]'), click('[data-a=tquiz]'),
+  ['lesen-wort-hier', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('.reader [data-a=lookup][data-w=full]')]],
+  ['lesen-wendung', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('.reader [data-a=lookup][data-w=enkelt]')]],
+  ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
+  ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'),
     ...[0, 1, 2].flatMap(k => [click(`[data-a=tpick][data-k="${k}"][data-i="0"]`), click('[data-a=tqnext]')])]]
 ].filter(([n]) => !ONLY || ONLY.split(',').includes(n));
 

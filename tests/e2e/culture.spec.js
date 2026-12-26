@@ -42,7 +42,7 @@ test('Lesetext aus einer Karte: zurück führt nach Land & Leute, der Filter ble
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=ref][data-r=kultur]');
   await page.click('[data-a=kultcat][data-c=gesellschaft]');
-  await page.click('.kcard [data-a=textopen][data-id=allemansratten]');
+  await page.click('.kcard [data-a=textopen][data-id=barplockarna]');
   await expect(page.locator('.reader')).toBeVisible();
   await page.click('.backbar .x');
   await expect(page.locator('h1.vt')).toHaveText('Land & Leute');

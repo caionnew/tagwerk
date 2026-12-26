@@ -75,7 +75,7 @@ function fullDB(){
   db.own = { sv:[{ id:'sv:own1', target:'Jag har ont i huvudet.', de:'Ich habe Kopfschmerzen.', trap:'eigene', created:days[1] }], es:[] };
   db.tat = { sv:[], es:[{ id:'es:t1', target:'Hace frío hoy.', de:'Heute ist es kalt.', trap:'eigene', owner:'x', license:'CC BY 2.0 FR', audio:{ url:'https://audio.tatoeba.org/x.mp3', author:'y' }, created:days[2], auto:true }] };
   db.used = Object.assign(db.used, { wikiSeen:{ sv:['Vasaskeppet'] }, recentPick:{ shadow_sv:['sv:own1'] },
-    texts:{ 'sv:vasa':{ best:3, n:1, last:days[0], heard:false } }, looked:{ 'sv:vasa':{ krigsskeppet:days[0] }, 'es:campoamor':{ diputada:days[1] } } });
+    texts:{ 'sv:vasaforhoret':{ best:3, n:1, last:days[0], heard:false } }, looked:{ 'sv:vasaforhoret':{ krigsskepp:days[0] }, 'es:campoamor':{ diputada:days[1] } } });
   db.focus = { [days[3]]:{ sv:'bisats' } };
   // Eigenes Tempo für die Zeitschätzung (24.54.0)
   db.pace = { sv:{ free:[14, 16, 12, 15, 13, 18], gen:[7, 6, 9, 8, 5] }, es:{ cloze:[9, 11, 10, 8, 12] } };
@@ -114,15 +114,15 @@ test('Backup: der ganze Stand kommt zurück, auch alles, was in späteren Versio
   if (await fresh.$('[data-a=form][data-g=textgap_sv]')) await fresh.click('[data-a=form][data-g=textgap_sv]');
   else { await fresh.click('[data-a=forms]'); await fresh.click('[data-a=gengo][data-g=textgap_sv]'); }
   // Bei „Fortgeschritten“ schwedisch (24.92.0)
-  await expect(fresh.locator('.kicker')).toContainText('Uppslaget i ”Regalskeppet Vasa”');
-  await fresh.fill('#answer', 'krigsskeppet'); await fresh.click('[data-a=check]'); await fresh.click('[data-a=next]');
+  await expect(fresh.locator('.kicker')).toContainText('Uppslaget i ”Förhöret efter Vasa”');
+  await fresh.fill('#answer', 'krigsskepp'); await fresh.click('[data-a=check]'); await fresh.click('[data-a=next]');
   await expect.poll(async () => (await stored(fresh)).used.looked).toEqual({ 'es:campoamor':start.used.looked['es:campoamor'] });
   expect(errors).toEqual([]);
   await ctx.close();
 });
 test('Rückgängig nach dem Einspielen bringt auch nachgeschlagene Wörter und Tempo zurück; Zurücksetzen löscht beides nur für die eine Sprache', async ({ page }) => {
   const db = richDB('sv');
-  db.used = Object.assign(db.used, { looked:{ 'sv:vasa':{ krigsskeppet:'2026-01-01' }, 'es:campoamor':{ diputada:'2026-01-02' } } });
+  db.used = Object.assign(db.used, { looked:{ 'sv:vasaforhoret':{ krigsskepp:'2026-01-01' }, 'es:campoamor':{ diputada:'2026-01-02' } } });
   db.pace = { sv:{ gen:[7, 8, 6, 9, 7] }, es:{ gen:[5, 6, 7, 5, 6] } };
   await seed(page, db);
   await page.goto(APP);

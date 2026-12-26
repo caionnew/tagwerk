@@ -14,15 +14,15 @@ test('Lesen: Fragen erst nach dem Text, einzeln mit Textstelle, Wörter in „Na
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
   await expect(page.locator('[data-a=tdefmode][data-v=read]')).toHaveAttribute('aria-checked', 'true');
-  await page.click('[data-a=textopen][data-id=vasa]');
-  await expect(page.locator('.rtitle')).toHaveText('Regalskeppet Vasa');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
+  await expect(page.locator('.rtitle')).toHaveText('Förhöret efter Vasa');
   await expect(page.locator('.tq')).toHaveCount(0);
   expect(await page.locator('.reader [data-a=lookup]').count()).toBeGreaterThan(50);
-  await page.click('.reader [data-a=lookup][data-w=krigsskeppet]');
+  await page.click('.reader [data-a=lookup][data-w=krigsskepp]');
   // Für Lesetext-Lücken gemerkt (mit Datum), auch nach dem Schließen des Textes
-  await expect.poll(async () => Object.keys(((await stored(page)).used.looked || {})['sv:vasa'] || {})).toEqual(['krigsskeppet']);
+  await expect.poll(async () => Object.keys(((await stored(page)).used.looked || {})['sv:vasaforhoret'] || {})).toEqual(['krigsskepp']);
   await page.click('[data-a=tsay]');
-  await expect.poll(() => page.evaluate(() => window.__said[0] || '')).toBe('Den 10 augusti 1628 seglade det nya krigsskeppet Vasa ut från Stockholm.');
+  await expect.poll(() => page.evaluate(() => window.__said[0] || '')).toBe('Den 10 augusti 1628 sjönk Sveriges stoltaste krigsskepp mitt i Stockholm, efter ungefär 1 300 meter och inför en stor publik.');
   await page.click('[data-a=tplayall]');
   await expect(page.locator('.wtray .wchip')).toHaveCount(1);
   await page.click('[data-a=tquiz]');
@@ -30,7 +30,7 @@ test('Lesen: Fragen erst nach dem Text, einzeln mit Textstelle, Wörter in „Na
   // Die Fragekarte blendet bei einer neuen Frage ein, nicht beim Antippen einer Antwort
   await expect(page.locator('.tq.enter')).toHaveCount(1);
   await page.click('[data-a=tpick][data-k="0"][data-i="0"]');
-  await expect(page.locator('.tq-src')).toContainText('Kungen, Gustav II Adolf, ville visa hela Europa hur mäktigt Sverige var.');
+  await expect(page.locator('.tq-src')).toContainText('Före avfärden hade kaptenen låtit trettio man springa fram och tillbaka över däcket');
   await expect(page.locator('.tq')).not.toHaveClass(/\benter\b/);
   await page.click('[data-a=tqnext]');
   await expect(page.locator('.tq.enter')).toHaveCount(1);
@@ -42,18 +42,18 @@ test('Lesen: Fragen erst nach dem Text, einzeln mit Textstelle, Wörter in „Na
   await expect(page.locator('.reader .rs-s.ev')).toHaveCount(3);
   await page.waitForTimeout(300);
   let db = await stored(page);
-  expect(db.used.texts['sv:vasa'].best).toBe(2);
+  expect(db.used.texts['sv:vasaforhoret'].best).toBe(2);
   await page.click('[data-a=tkeep][data-k="0"]');
   // „Ins Tagwerk“ wie bei Land & Leute: Knopf, danach „✓ Im Tagwerk“
   await expect(page.locator('.tdone .kadd.on').first()).toHaveText('✓ Im Tagwerk');
   await expect(page.locator('[data-a=tkeep][data-k="0"]')).toHaveCount(0);
   await page.waitForTimeout(300);
   db = await stored(page);
-  expect(db.own.sv.some(o => o.target === 'Skeppet var helt enkelt för smalt och för högt.')).toBe(true);
+  expect(db.own.sv.some(o => o.target === 'Men redan nästa dag började en annan: jakten på den skyldige.')).toBe(true);
   await page.click('[data-a=tnexttext]');
-  await expect(page.locator('.rtitle')).not.toHaveText('Regalskeppet Vasa');
+  await expect(page.locator('.rtitle')).not.toHaveText('Förhöret efter Vasa');
   await page.click('.backbar [data-a=tab]');
-  await expect(page.locator('[data-a=textopen][data-id=vasa]')).toContainText('2 von 3');
+  await expect(page.locator('[data-a=textopen][data-id=vasaforhoret]')).toContainText('2 von 3');
 });
 test('Nur hören: vorher gewählt und gemerkt, Text verschwommen, Antippen spielt und deckt dann auf, Fragen kommen von selbst', async ({ page }) => {
   await page.addInitScript(fakeSpeech);
@@ -62,16 +62,16 @@ test('Nur hören: vorher gewählt und gemerkt, Text verschwommen, Antippen spiel
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
   await page.click('[data-a=tdefmode][data-v=listen]');
-  await page.click('[data-a=textopen][data-id=siesta]');
+  await page.click('[data-a=textopen][data-id=diego]');
   const total = await page.locator('.reader .rs-s').count();
   await expect(page.locator('.reader .rs-s.veil')).toHaveCount(total);
   await expect.poll(() => page.evaluate(() => window.__said.length), { timeout:8000 }).toBeGreaterThanOrEqual(2);
   const said = await page.evaluate(() => window.__said);
-  expect(said[0]).toBe('Mucha gente cree que en España todo el mundo duerme la siesta.');
-  expect(said[1]).toBe('No es verdad.');
+  expect(said[0]).toBe('Diego pesa ochenta kilos, tiene más de cien años y unos ochocientos hijos.');
+  expect(said[1]).toBe('Es una tortuga gigante, y durante mucho tiempo nadie supo lo valiosa que era.');
   // Erstes Antippen: Satz 2 noch einmal hören, zweites: aufdecken
   await page.click('.reader [data-a=treveal][data-i="1"]');
-  await expect.poll(() => page.evaluate(() => window.__said.filter(x => x === 'No es verdad.').length)).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => window.__said.filter(x => x === 'Es una tortuga gigante, y durante mucho tiempo nadie supo lo valiosa que era.').length)).toBeGreaterThanOrEqual(2);
   await expect(page.locator('.reader .rs-s.veil')).toHaveCount(total);
   await page.click('.reader [data-a=treveal][data-i="1"]');
   await expect(page.locator('.reader .rs-s.veil')).toHaveCount(total - 1);
@@ -81,7 +81,7 @@ test('Nur hören: vorher gewählt und gemerkt, Text verschwommen, Antippen spiel
   await expect(page.locator('.reader .rs-s.veil')).toHaveCount(0);
   await page.waitForTimeout(300);
   const db = await stored(page);
-  expect(db.used.texts['es:siesta'].heard).toBe(true);
+  expect(db.used.texts['es:diego'].heard).toBe(true);
   expect(db.settings.textMode).toBe('listen');
 });
 test('Wikipedia-Fundstück: nur ausgezeichnete Artikel, Bezug zum Kulturraum zuerst, Gesehenes nicht noch einmal', async ({ page }) => {
@@ -113,7 +113,7 @@ test('Hören: nach der Antwort stehen Frage, Fundstelle und „Nächste Frage“
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
   await page.click('[data-a=tdefmode][data-v=listen]');
-  await page.click('[data-a=textopen][data-id=vasa]');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
   await page.click('[data-a=tquiz]');
   await expect(page.locator('.reader.folded')).toHaveCount(1);
   await page.click('[data-a=tpick][data-k="0"][data-i="0"]');
@@ -136,7 +136,7 @@ test('Hören: „Text zeigen“ lässt sich mit „Verbergen“ wieder zurückne
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
   await page.click('[data-a=tdefmode][data-v=listen]');
-  await page.click('[data-a=textopen][data-id=vasa]');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
   const chip = page.locator('.reader-bar [data-a=tshowall]');
   await expect(page.locator('.reader .rs-s.veil').first()).toBeVisible();
   await chip.click();
@@ -154,7 +154,7 @@ test('Hören: Bei den Fragen spielt „Abspielen“ den ganzen Text von vorn, di
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
   await page.click('[data-a=tdefmode][data-v=listen]');
-  await page.click('[data-a=textopen][data-id=siesta]');
+  await page.click('[data-a=textopen][data-id=diego]');
   await expect(page.locator('.tq')).toBeVisible({ timeout:20000 });
   const play = page.locator('.reader-bar [data-a=tplayall]');
   await expect(play).toHaveAttribute('aria-label', 'Von vorn hören');
@@ -163,7 +163,7 @@ test('Hören: Bei den Fragen spielt „Abspielen“ den ganzen Text von vorn, di
   const top = () => page.evaluate(() => Math.round(document.querySelector('.tq-q').getBoundingClientRect().top));
   const qTop = await top();
   await play.click();
-  await expect.poll(() => page.evaluate(n => window.__said.slice(n), before)).toContain('Mucha gente cree que en España todo el mundo duerme la siesta.');
+  await expect.poll(() => page.evaluate(n => window.__said.slice(n), before)).toContain('Diego pesa ochenta kilos, tiene más de cien años y unos ochocientos hijos.');
   await expect.poll(() => page.evaluate(n => window.__said.length - n, before), { timeout:8000 }).toBeGreaterThanOrEqual(3);
   expect(await top()).toBe(qTop);
 });
@@ -186,14 +186,14 @@ test('Lückentext: aus dem Wikipedia-Fundstück und aus einem Lesetext, „Noch 
   await page.click('[data-a=quit]');
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
-  await page.click('[data-a=textopen][data-id=vasa]');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
   await page.click('[data-a=tquiz]');
   for (let k = 0; k < 3; k++) { await page.click(`[data-a=tpick][data-k="${k}"][data-i="0"]`); await page.click('[data-a=tqnext]'); }
-  await page.click('[data-a=textgap][data-id=vasa]');
-  await expect(page.locator('#app')).toContainText('Aus „Regalskeppet Vasa“');
+  await page.click('[data-a=textgap][data-id=vasaforhoret]');
+  await expect(page.locator('#app')).toContainText('Aus „Förhöret efter Vasa“');
   for (let k = 0; k < 20 && await page.$('.runbar'); k++) { await page.fill('#answer', 'zzz'); await page.click('[data-a=check]'); await page.click('[data-a=next]'); }
   await page.click('[data-a=again]');
-  await expect(page.locator('#app')).toContainText('Aus „Regalskeppet Vasa“');
+  await expect(page.locator('#app')).toContainText('Aus „Förhöret efter Vasa“');
 });
 
 test('Nachschlagen im Lesetext: erst „Hier“ und „Wendung“, dann der Eintrag fürs ganze Wörterbuch', async ({ page }) => {
@@ -201,19 +201,19 @@ test('Nachschlagen im Lesetext: erst „Hier“ und „Wendung“, dann der Eint
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=texts]');
-  await page.click('[data-a=textopen][data-id=vasa]');
-  // „Östersjöns kalla vatten“: hier kalt, im Wörterbuch zuerst nennen
-  await page.click('.reader [data-a=lookup][data-w=kalla]');
-  await expect(page.locator('.pop .pophere')).toHaveText(/^Hier kalt/);
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
+  // „Hade han varit full?“: hier betrunken, im Wörterbuch zuerst voll
+  await page.click('.reader [data-a=lookup][data-w=full]');
+  await expect(page.locator('.pop .pophere')).toHaveText(/^Hier betrunken/);
   await expect(page.locator('.pop .pop-sub')).toHaveText('Im Wörterbuch');
-  await expect(page.locator('.pop')).toContainText('nennen');
+  await expect(page.locator('.pop')).toContainText('voll');
   await page.click('.pop [data-a=popclose] >> nth=-1');
   // „helt enkelt“: die Wendung, auch vom zweiten Wort aus
   await page.click('.reader [data-a=lookup][data-w=enkelt]');
   await expect(page.locator('.pop .pophere')).toHaveText('Wendung helt enkelt = einfach, schlicht');
   await page.click('.pop [data-a=popclose] >> nth=-1');
   // Ohne Wendung und ohne Bedeutung hier: nur der Eintrag, ohne Zwischentitel
-  await page.click('.reader [data-a=lookup][data-w=krigsskeppet]');
+  await page.click('.reader [data-a=lookup][data-w=krigsskepp]');
   await expect(page.locator('.pop .pophere')).toHaveCount(0);
   await expect(page.locator('.pop .pop-sub')).toHaveCount(0);
 });

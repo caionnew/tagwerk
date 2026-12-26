@@ -1,6 +1,186 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `släppas|släppa|freigelassen werden, losgelassen werden (Passiv)
+sv: `1950-tal||die Fünfzigerjahre (på 1950-talet = in den Fünfzigern)
+gemensam||gemeinsam
+orsak||Ursache, Grund (en-Wort)
+tak||Dach, Zimmerdecke (ett-Wort)
+hjul||Rad (ett-Wort)
+vis||Art, Weise (ett-Wort)
+kuliss||Kulisse (en-Wort)
+blåbären|blåbär|die Blaubeeren
+blåbär||Blaubeere, Blaubeeren (ett-Wort)
+skogarna|skog|die Wälder
+vare||sei; tack vare = dank
+ruttnar|ruttna|verfaulen (Präsens)
+ruttna||verfaulen, verrotten
+frysen|frys|die Tiefkühltruhe, der Gefrierschrank
+frys||Tiefkühltruhe, Gefrierschrank (en-Wort)
+thailändare||Thailänder (en-Wort)
+thailändska|thailändsk|thailändisch
+thailändsk||thailändisch
+skördar|skörd|Ernten (Plural); ernten (Präsens von skörda)
+gryningen|gryning|die Morgendämmerung
+gryning||Morgendämmerung (en-Wort)
+plockare||Pflücker (en-Wort)
+åsele||Åsele (Ort in Lappland)
+västerbotten||Västerbotten (Provinz in Nordschweden)
+arbetsdagar|arbetsdag|Arbeitstage (Plural)
+bärföretagare||Unternehmer im Beerengeschäft (en-Wort)
+människohandel||Menschenhandel (en-Wort)
+grov||grob; bei Straftaten: schwer
+människoexploatering||Ausbeutung von Menschen (en-Wort)
+migrationsverket||die schwedische Einwanderungsbehörde
+villkoren|villkor|die Bedingungen
+ansökningar|ansökan|Anträge, Bewerbungen (Plural)
+arbetstillstånd||Arbeitserlaubnis (ett-Wort)
+ont||weh; ont om = knapp an
+rekordhöga|rekordhög|rekordhoch
+rekordhög||rekordhoch
+priser|pris|Preise (Plural)
+mellanskillnaden|mellanskillnad|die Differenz, der Unterschiedsbetrag
+mellanskillnad||Differenz, Unterschiedsbetrag (en-Wort)
+förhöret|förhör|das Verhör
+stoltaste|stolt|der, die, das stolzeste
+skyldige|skyldig|der Schuldige
+söfring||Söfring (Name)
+hansson||Hansson (Name)
+kanonerna|kanon|die Kanonen
+nyktra|nykter|nüchtern
+nykter||nüchtern
+rankt|rank|rank, leicht kippend (vom Schiff)
+rank||rank, leicht kippend (vom Schiff); rank, schlank
+avfärden|avfärd|die Abfahrt
+avfärd||Abfahrt (en-Wort)
+däcket|däck|das Deck
+däcken|däck|die Reifen; die Decks
+vändor|vända|Durchgänge, Runden (Plural)
+gungade|gunga|schaukeln, schwanken (Präteritum)
+gunga||schaukeln, schwanken; Schaukel (en-Wort)
+amiralen|amiral|der Admiral
+amiral||Admiral (en-Wort)
+skeppsbyggmästaren|skeppsbyggmästare|der Schiffbaumeister
+skeppsbyggmästare||Schiffbaumeister (en-Wort)
+efterträdare||Nachfolger (en-Wort)
+hårdast|hård|am härtesten, am stärksten
+krona||Krone (en-Wort), auch die Währung
+förhöra||verhören
+småningom||allmählich; så småningom = mit der Zeit
+amatörforskare||Hobbyforscher (en-Wort)
+ek||Eiche, Eichenholz (en-Wort)
+hyreshus||Mietshaus (ett-Wort)
+tvättstugan|tvättstuga|die Waschküche
+tvättstuga||Waschküche (en-Wort)
+tungt|tung|schwer
+folkhemmet|folkhem|das „Volksheim“, der schwedische Wohlfahrtsstaat
+folkhem||„Volksheim“, Bild für den Wohlfahrtsstaat (ett-Wort)
+tillgång||Zugang (en-Wort)
+maskiner|maskin|Maschinen (Plural)
+maskinerna|maskin|die Maschinen
+maskin||Maschine (en-Wort)
+gemensamma|gemensam|gemeinsam
+flerfamiljshusen|flerfamiljshus|die Mehrfamilienhäuser
+flerfamiljshus||Mehrfamilienhaus (ett-Wort)
+luddet|ludd|die Fusseln
+ludd||Fusseln (ett-Wort)
+anonym||anonym
+utropstecken||Ausrufezeichen (ett-Wort)
+lapparna|lapp|die Zettel (Plural)
+begrepp||Begriff (ett-Wort)
+nordiska|nordisk|nordisch
+nordisk||nordisch
+smutstvätt||Schmutzwäsche (en-Wort)
+social||sozial
+sociala|social|sozial
+kontroll||Kontrolle (en-Wort)
+app||App (en-Wort)
+pomperipossa||Pomperipossa (Figur von Astrid Lindgren)
+marginalskatt||Grenzsteuersatz, Steuer auf jede zusätzlich verdiente Krone (en-Wort)
+orsaken|orsak|die Ursache, der Grund
+inkomstskatt||Einkommensteuer (en-Wort)
+avgifter|avgift|Abgaben, Gebühren (Plural)
+kvällstidningen|kvällstidning|die Abendzeitung, das Boulevardblatt
+kvällstidning||Abendzeitung, Boulevardblatt (en-Wort)
+expressen||Expressen (schwedische Boulevardzeitung)
+monismanien||Monismanien (erfundenes Land)
+barnböcker|barnbok|Kinderbücher (Plural)
+barnbok||Kinderbuch (en-Wort)
+finansministern|finansminister|der Finanzminister
+finansminister||Finanzminister (en-Wort)
+skatter|skatt|Steuern (Plural); Schätze
+sagor|saga|Märchen (Plural)
+sagan|saga|das Märchen
+förklaringen|förklaring|die Erklärung
+märkligaste|märklig|der, die, das merkwürdigste
+haugen||Haugen (Name)
+trysil||Trysil (Ort in Norwegen)
+boll||Ball (en-Wort)
+exploderar|explodera|explodieren (Präsens)
+explodera||explodieren
+försvarets|försvar|der Streitkräfte (Genitiv); der Verteidigung
+ruben||Ruben (Name)
+madsen||Madsen (Name)
+surströmmingsakademien||die Surströmming-Akademie (Verein der Liebhaber)
+hjälm||Helm (en-Wort)
+pyste|pysa|zischen, entweichen (Präteritum)
+pysa||zischen, entweichen (Luft, Gas)
+explosion||Explosion (en-Wort)
+flygbolag||Fluggesellschaft (ett-Wort)
+flygbolagen|flygbolag|die Fluggesellschaften
+dumheterna|dumhet|die Dummheiten; rena dumheterna = der reine Unsinn
+dumhet||Dummheit (en-Wort)
+välte|välta|umkippen (Präteritum)
+välta||umkippen
+teknikens|teknik|der Technik (Genitiv)
+bana||Bahn, Strecke (en-Wort)
+mercedes||Mercedes (Automarke)
+a-klassen||die A-Klasse (Automodell)
+robert||Robert (Name)
+collin||Collin (Name)
+krockar|krocka|zusammenstoßen, einen Unfall haben (Präsens)
+krocka||zusammenstoßen
+bilister|bilist|Autofahrer (Plural)
+bilist||Autofahrer (en-Wort)
+väga||wiegen
+väja||ausweichen
+hjulen|hjul|die Räder
+älgtestet|älgtest|der Elchtest
+älgtest||Elchtest (ett-Wort)
+skylla||die Schuld geben; skylla på = die Schuld schieben auf
+viset|vis|die Art; på det viset = so, auf diese Weise
+trabant||Trabant (Auto aus der DDR)
+östtyskland||Ostdeutschland, DDR
+manöver||Manöver (en-Wort)
+skämten|skämt|die Witze
+försäljningen|försäljning|der Verkauf
+försäljning||Verkauf (en-Wort)
+antisladdsystem||Schleuderschutz, ESP (ett-Wort)
+modeller|modell|Modelle (Plural)
+modell||Modell (en-Wort)
+katastrofen|katastrof|die Katastrophe
+katastrof||Katastrophe (en-Wort)
+provbana||Teststrecke (en-Wort)
+tyngdlyftaren|tyngdlyftare|der Gewichtheber
+tyngdlyftare||Gewichtheber (en-Wort)
+bebisen|bebis|das Baby
+bebis||Baby (en-Wort)
+enorm||enorm, riesig
+muskulösa|muskulös|muskulös
+muskulös||muskulös
+barnledig||in Elternzeit
+papporna|pappa|die Väter
+småbarn||Kleinkind, kleine Kinder (ett-Wort)
+omanlig||unmännlich
+dahlgren||Dahlgren (Name)
+hoa-hoa||Hoa-Hoa (Spitzname)
+kampanjen|kampanj|die Kampagne
+kampanj||Kampagne (en-Wort)
+krångligare|krånglig|umständlicher, komplizierter
+pappaledighet||Elternzeit des Vaters (en-Wort)
+intervjuade|intervjua|interviewen (Präteritum)
+intervjua||interviewen
+pappaledigt|pappaledig|in Vaterzeit; ta pappaledigt = Vaterzeit nehmen
+pappaledig||in Vaterzeit
+släppas|släppa|freigelassen werden, losgelassen werden (Passiv)
 besök||Besuch (ett-Wort); besuch!
 växt||Pflanze (en-Wort); gewachsen (Supinum von växa)
 skär||Schäre, Felseninsel (ett-Wort); schneidet (skära)
@@ -2058,7 +2238,7 @@ anhängare||Anhänger, Befürworter (en-Wort)
 valfriheten|valfrihet|die Wahlfreiheit
 valfrihet||Wahlfreiheit (en-Wort)
 gett|ge|geben (Supinum)
-fler||mehr (zählbar)
+fler||mehr (zählbar); allt fler = immer mehr
 alternativ||Alternative (ett-Wort)
 alternativen|alternativ|die Alternativen, die Möglichkeiten zur Wahl
 tvingat|tvinga|zwingen (Supinum)
@@ -5152,7 +5332,7 @@ dakotafolket|dakotafolk|das Volk der Dakota
 dakotafolkets|dakotafolk|des Volkes der Dakota (Genitiv)
 dakotakrigare||Dakota-Krieger (en-Wort, Plural gleich)
 dakotamän|dakota|Dakota-Männer
-däck||Deck (ett-Wort); under däck = unter Deck, på däck = an Deck
+däck||Deck, auch Reifen (ett-Wort); under däck = unter Deck, på däck = an Deck
 därifrån||von dort, von da aus
 döden|död|der Tod; döma till döden = zum Tode verurteilen
 england||England
@@ -5689,7 +5869,138 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `forzada|forzar|aufgebrochen, gezwungen (Partizip)
+es: `costar||kosten
+faltar||fehlen
+mezclar||mischen
+clásico||klassisch
+consistir||bestehen; consistir en = bestehen in, darin bestehen
+golpear||schlagen, stoßen
+ahogarse||ertrinken
+procesión||Prozession
+copias|copia|Kopien, Abzüge (Plural); kopierst (copiar)
+copia||Kopie, Abzug; kopiert (copiar)
+segundos||Sekunden; zweite (Plural)
+anuncio||Anzeige, Werbung; ich kündige an (anunciar)
+marca||Marke; zeigt an, markiert (marcar)
+lees|leer|lesen (Präsens, tú)
+inmobiliario||Immobilien- (Adjektiv)
+castro||Castro (Name)
+zamora||Zamora (Stadt und Provinz)
+comprador||Käufer
+sílaba||Silbe
+irulegi||Irulegi (Ort in Navarra)
+poblado||Siedlung (el poblado); bewohnt
+lámina||Platte, dünnes Blech; Bildtafel (la lámina)
+signos|signo|Zeichen (Plural)
+signo||Zeichen
+sorioneku||Wort auf der Bronzehand, vermutlich „glücklich“
+zorioneko||baskisch: glücklich, vom Glück begünstigt
+afortunado||glücklich, vom Glück begünstigt
+certeza||Gewissheit, Sicherheit
+lingüistas|lingüista|Sprachwissenschaftler (Plural)
+lingüista||Sprachwissenschaftler, Sprachwissenschaftlerin
+engañar||täuschen, betrügen
+vascónica|vascónico|vaskonisch, zu den Vasconen gehörig
+vascónico||vaskonisch, zu den Vasconen (Volk im Norden Spaniens) gehörig
+pariente||Verwandter, Verwandte
+belén||Bethlehem; Weihnachtskrippe
+herodes||Herodes
+mezcló|mezclar|mischen (Indefinido)
+muñeco||Puppe, Figur
+ibi||Ibi (Ort bei Alicante)
+juguetes|juguete|Spielzeuge (Plural)
+juguete||Spielzeug
+ridículos|ridículo|lächerlich
+ridículo||lächerlich
+dicta|dictar|diktieren; Gesetze erlassen (Präsens)
+dictar||diktieren; Gesetze erlassen, ein Urteil sprechen
+absurdas|absurdo|absurd
+absurdo||absurd
+petardos|petardo|Knallkörper (Plural)
+petardo||Knallkörper, Böller
+apretadas|apretado|eng gedrängt, dicht an dicht
+apretado||eng gedrängt, fest; knapp
+veteranos|veterano|Altgediente, alte Hasen (Plural)
+veterano||Altgedienter, alter Hase
+protestaron|protestar|protestieren (Indefinido)
+protestó|protestar|protestieren (Indefinido)
+protestar||protestieren, sich beschweren
+flexibles|flexible|beweglich, biegsam
+flexible||beweglich, biegsam; flexibel
+xix||19. (Jahrhundert, römische Zahl)
+mataró||Mataró (Stadt bei Barcelona)
+mariona||Mariona (Name)
+galindo||Galindo (Name)
+golpeó|golpear|schlagen, stoßen (Indefinido)
+casteller||der Turmbauer (katalanisch, el casteller); el mundo casteller = die Welt der Menschentürme
+modelo||Modell
+secuelas|secuela|Folgeschäden (Plural)
+secuela||Folgeschaden; Fortsetzung (Film)
+flechas|flecha|Pfeile (Plural)
+flecha||Pfeil
+invasión||Invasion, Einmarsch
+valiña||Valiña (Name)
+cebreiro||O Cebreiro (Dorf in Galicien)
+sobrinos|sobrino|Neffen, Neffen und Nichten (Plural)
+sobrino||Neffe
+adornada|adornado|ausgeschmückt
+adornado||geschmückt, ausgeschmückt
+valiosa|valioso|wertvoll
+valioso||wertvoll
+zoo||Zoo
+california||Kalifornien
+marineros|marinero|Seeleute (Plural)
+marinero||Seemann
+hembras|hembra|Weibchen (Plural)
+hembra||Weibchen (Tier)
+machos|macho|Männchen (Plural)
+macho||Männchen (Tier)
+playboy||Playboy
+e5||E5 (Nummer eines Tiers)
+descubridor||Entdecker
+carbón||Kohle
+lizárraga||Lizárraga (Name)
+agustín||Agustín (Name)
+selva||Urwald, Dschungel
+urubamba||Urubamba (Fluss in Peru)
+expediciones|expedición|Expeditionen (Plural)
+yale||Yale (Universität in den USA)
+james||James (Name)
+bond||Bond (Name)
+spectre||Spectre (Film von 2015)
+disfrazadas|disfrazado|verkleidet
+disfrazado||verkleidet
+esqueleto||Skelett
+defecto||Fehler, Mangel
+disfrazaba|disfrazar|verkleiden (Imperfecto)
+aquello||das da, das damals
+guionistas|guionista|Drehbuchautoren (Plural)
+guionista||Drehbuchautor, Drehbuchautorin
+bailarines|bailarín|Tänzer (Plural)
+bailarín||Tänzer
+rodaje||Dreharbeiten (Film)
+hollywood||Hollywood
+mezcla||Mischung; mischt (mezclar)
+catrina||die Catrina (elegante Skelettdame, Figur vom Tag der Toten)
+elegante||elegant
+caricatura||Karikatur
+fúnebres|fúnebre|Trauer-, zum Begräbnis gehörig
+fúnebre||Trauer-, zum Begräbnis gehörig
+cabezudos|cabezudo|Großköpfe (Figuren bei Umzügen, Plural)
+cabezudo||Großkopf (Figur mit riesigem Pappkopf bei Umzügen)
+empujones|empujón|Stöße, Geschubse (Plural)
+desgracia||Unglück; por desgracia = leider
+cohete||Rakete
+mangueras|manguera|Schläuche (Plural)
+manguera||Schlauch
+habana||Havanna, in: La Habana
+cubano||kubanisch; Kubaner
+acto||Veranstaltung, Feier; Tat
+boina||Baskenmütze
+editor||Verleger
+che||Che Guevara, in: el Che
+vodka||Wodka
+forzada|forzar|aufgebrochen, gezwungen (Partizip)
 envío||der Versand, die Sendung (el envío); ich schicke (enviar)
 carga||die Ladung, die Fracht (la carga); lädt (cargar)
 quito||Quito (Hauptstadt von Ecuador); ich nehme weg (quitar)
@@ -6303,7 +6614,7 @@ veranos|verano|Sommer (Plural); todos los veranos = jeden Sommer
 encontrado|encontrar|gefunden (encontrar = finden)
 tus|tu|deine (Plural)
 durante||während, lang (Zeitraum)
-edad||Alter
+edad||Alter; la Edad Media = das Mittelalter
 pasas|pasar|reichst, gibst (pasar); ¿me pasas …? = gibst du mir …?
 les|les|ihnen (indirektes Objekt)
 genial||toll, genial
@@ -6715,7 +7026,7 @@ veo|ver|ich sehe
 ver||sehen
 verdad||Wahrheit; de verdad = echt, wirklich
 verla|ver|sie sehen
-vez||Mal; alguna vez = schon einmal; cada vez más = immer mehr; a la vez = gleichzeitig
+vez||Mal; alguna vez = schon einmal; cada vez más = immer mehr; a la vez = gleichzeitig; de vez en cuando = ab und zu
 viajamos|viajar|wir reisten
 viajaría|viajar|ich würde reisen
 viaje||Reise
@@ -9340,7 +9651,7 @@ llaman|llamar|rufen an, nennen (Präsens, ellos, ellas); se llaman = heißen
 finales|final|Ende (Plural); a finales de agosto = Ende August
 pie||der Fuß (el pie); de pie = stehend
 transistor||Transistorradio, Kofferradio; Transistor
-guardia||Wache; guardia civil = Angehöriger der Guardia Civil (spanische Gendarmerie)
+guardia||Wache; guardia civil = Angehöriger der Guardia Civil (spanische Gendarmerie); la Guardia Civil = die Guardia Civil (spanische Gendarmerie)
 armado||bewaffnet
 asaltar||stürmen, überfallen
 democracia||Demokratie

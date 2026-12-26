@@ -79,7 +79,7 @@ So entsteht ein Paket:
    Kriegskinder fand); alles beim Schreiben an Quellen prüfen. Vorschlag: je ein zusätzlicher Teil „Was man heute weiß“ statt
    Umschreiben der vorhandenen Teile.
 
-Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen für später](CONTENT.md#lesetexte-themen-für-später) (46 von 48 noch ungelesen, darum vorerst C+).
+Sonst nach Bedarf aus „Bewertet: lohnend“; neue Lesetexte aus den [Themen für später](CONTENT.md#lesetexte-themen-für-später) (seit 26.12.47 sind 16 der 48 neu und alle 48 ungelesen, darum vorerst C+).
 
 ## Bewertet: lohnend
 

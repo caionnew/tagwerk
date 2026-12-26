@@ -12,7 +12,7 @@ const full = db => { const t = J('today()'), y = J('addDays(today(), -1)');
     tagRes:{ d:t, sv:[5, 0, 1], es:[4, 1, 0] }, tagEnd:{ d:t, sv:{ lang:'sv', res:[], ok:1, bad:0 }, es:{ lang:'es', res:[], ok:0, bad:1 } }, tweek:{ [y]:{ sv:{ prep:[1, 0] }, es:{ ser:[1, 1] } } },
     own:{ sv:[{ id:'sv:own:1', de:'a', target:'b' }], es:[{ id:'es:own:1', de:'c', target:'d' }] }, tat:{ sv:[{ id:'sv:tat:1', de:'a', target:'b' }], es:[] }, gen:{ np:{ ok:3, bad:1, recent:[1, 0] }, conj:{ ok:1, bad:1, recent:[0, 1] } },
     etap:[{ l:'es', k:'ser', d:y }, { l:'sv', k:'prep', d:y }, { l:'es', k:'por', d:t }], way:[{ d:y, k:'first' }, { d:y, k:'words', l:'sv', v:100 }, { d:y, k:'words', l:'es', v:100 }, { d:t, k:'tasks', v:500 }, { d:t, k:'mature', l:'es', v:50 }] });
-  db.used = Object.assign({}, db.used, { looked:{ 'sv:vasa':{ skepp:y }, 'es:sol':{ luz:y } } }); return db; };
+  db.used = Object.assign({}, db.used, { looked:{ 'sv:vasaforhoret':{ skepp:y }, 'es:sol':{ luz:y } } }); return db; };
 const tidy = o => { if (!o || typeof o !== 'object' || Array.isArray(o)) return o; const r = {}; Object.keys(o).sort().forEach(k => { const v = tidy(o[k]); if (v && typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) return; if (v !== null) r[k] = v; }); return r; };
 
 test('Herausnehmen und wieder einsetzen ergibt denselben Stand, auch mit Archiv aus Jahren', () => {

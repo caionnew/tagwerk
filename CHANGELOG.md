@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.47
+**16 neue Lesetexte statt der ältesten.** Die ersten Texte waren kurz, klangen nach Schulbuch und erzählten, was man schon weiß.
+- **Dieselben Gegenden, andere Geschichten,** alle wirklich passiert: nicht die Vasa, sondern das Verhör danach, nicht das Rezept für Surströmming, sondern eine Dose, die ein Dach anhebt. Etwa doppelt so lang, meist B2.
+- Sie gelten als ungelesen. Was du aus den alten Texten ins Tagwerk übernommen hast, bleibt dort.
+- **Nacherzählen:** eine Geschichte ersetzt, die einer Reihe das Ende vorwegnahm.
+- Rund 240 neue Wörter im Wörterbuch, dazu an gut 200 Stellen die Bedeutung, die das Wort genau dort hat.
+
 ## 26.12.46
 **„Nacherzählen“ mit 24 neuen Geschichten.** Die ersten waren erfundene Alltagsszenen, alle nach demselben Muster und ohne dass man etwas erfuhr.
 - **Alle neuen sind wirklich passiert,** in Schweden, Spanien und Lateinamerika: Kriminalfälle, Technik, Kriege, Kunst, Wissenschaft, Komisches. Etwas länger, gut 70 Wörter.

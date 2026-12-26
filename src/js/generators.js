@@ -272,8 +272,10 @@ const SE_SHIFT = [
   ['Nosotros ___ listos.', 'Wir sind fertig.', 'estamos', 'listo mit estar: fertig. Mit ser: klug.'],
   ['La sopa ___ muy rica.', 'Die Suppe ist sehr lecker.', 'está', 'Von diesem Essen jetzt: estar rico, lecker. Bei Personen heißt ser rico reich.'],
   ['Su tío ___ muy rico.', 'Sein Onkel ist sehr reich.', 'es', 'Bei Personen heißt ser rico reich. estar rico sagt man von Essen: lecker.'],
-  ['Pablo ___ muy guapo hoy.', 'Pablo sieht heute sehr gut aus.', 'está', 'guapo mit estar: wie jemand gerade aussieht. Mit ser: wie jemand grundsätzlich ist.']
+  ['Pablo ___ muy guapo hoy.', 'Pablo sieht heute sehr gut aus.', 'está', 'guapo mit estar: wie jemand gerade aussieht. Mit ser: wie jemand grundsätzlich ist.', ['se ve', 'luce']]
 ];
+// Andere Verben, die im Satz auch richtig wären, aber nicht zur Wahl stehen (offChoice in part_check.js)
+const SE_FIND = ['me encuentro', 'te encuentras', 'se encuentra', 'nos encontramos', 'se encuentran'];
 function genSerEstar(){
   const s = pick(SUBJ_ES);
   const frames = [
@@ -281,15 +283,15 @@ function genSerEstar(){
     [1, () => { const a = pick(SE_CHAR); return [`${s.es} ___ muy ${agree(a[0], a[1], s)}.`, `${s.de} ${SEIN[s.p]} sehr ${a[2]}.`, SER[s.p], 'Eigenschaft, also wie jemand ist: ser.']; }],
     [1, () => { const a = pick(SE_PROF), pl = s.p >= 3, f = s.g === 'f'; return [`${s.es} ___ ${a[(pl ? 2 : 0) + (f ? 1 : 0)]}.`, `${s.de} ${SEIN[s.p]} ${a[4 + (pl ? 2 : 0) + (f ? 1 : 0)]}.`, SER[s.p], 'Beruf: ser, und zwar ohne Artikel.']; }],
     [0.8, () => { const a = pick(SE_FROM); return [`${s.es} ___ de ${a[0]}.`, `${s.de} ${KOMMEN[s.p]} aus ${a[1]}.`, SER[s.p], 'Herkunft: ser de. Auch wenn man im Deutschen „kommen aus“ sagt.']; }],
-    [1.4, () => { const a = pick(SE_LOC); return [`${s.es} ___ ${a[0]}.`, `${s.de} ${SEIN[s.p]} ${a[1]}.`, ESTAR[s.p], 'Wo sich jemand befindet: estar.']; }],
-    [0.9, () => { const e = pick(SE_EVENT), l = pick(e[2]); return [`${e[0]} ___ ${l}.`, `${e[1]} ist ${SE_EVLOC[l]}.`, 'es', 'Wo ein Ereignis stattfindet: ser, nicht estar.']; }],
+    [1.4, () => { const a = pick(SE_LOC); return [`${s.es} ___ ${a[0]}.`, `${s.de} ${SEIN[s.p]} ${a[1]}.`, ESTAR[s.p], 'Wo sich jemand befindet: estar.', [SE_FIND[s.p]]]; }],
+    [0.9, () => { const e = pick(SE_EVENT), l = pick(e[2]); return [`${e[0]} ___ ${l}.`, `${e[1]} ist ${SE_EVLOC[l]}.`, 'es', 'Wo ein Ereignis stattfindet: ser, nicht estar.', ['se celebra', 'tiene lugar'], ['será']]; }],
     [0.8, () => { const t = pick(SE_TIME); return [t[0], t[1], t[2], 'Uhrzeit, Tag und Datum: ser.']; }],
     [1.3, () => { const t = pick(SE_RESULT), adj = pick(t[4]); const f = t[2] === 'f' ? adj.replace(/o$/, 'a') : adj; return [`${t[0]} ___ ${t[3] ? plEs(f) : f}.`, `${t[1]} ${t[3] ? 'sind' : 'ist'} ${SE_RES_DE[adj]}.`, t[3] ? 'están' : 'está', 'Zustand als Ergebnis (offen, geschlossen, schmutzig): estar.']; }],
     [1, () => pick(SE_SHIFT)]
   ];
-  const [es, de, ans, note] = pickWeighted(frames, f => f[0])[1]();
+  const [es, de, ans, note, also, more = []] = pickWeighted(frames, f => f[0])[1]();
   // Lücke am Satzanfang („___ las tres.“): Der fertige Satz beginnt groß
-  return { prompt:es, deLine:de, answers:[ans], label:'Setz ser oder estar ein', note, gap:true, full:es.startsWith('___') ? capFirst(ans) + es.slice(3) : es.replace('___', ans) };
+  return { prompt:es, deLine:de, answers:[ans, ...more], label:'Setz ser oder estar ein', among:['ser', 'estar'], also, note, gap:true, full:es.startsWith('___') ? capFirst(ans) + es.slice(3) : es.replace('___', ans) };
 }
 
 /* ---------- por oder para ---------- */
@@ -297,7 +299,7 @@ const PP_PARA = [
   () => pick([['Estudio español ___ trabajar en México.', 'Ich lerne Spanisch, um in Mexiko zu arbeiten.'], ['Ahorro dinero ___ comprar una casa.', 'Ich spare Geld, um ein Haus zu kaufen.'], ['Me levanto temprano ___ llegar a tiempo.', 'Ich stehe früh auf, um pünktlich zu sein.'], ['Necesito gafas ___ leer.', 'Ich brauche eine Brille zum Lesen.'], ['Vamos al mercado ___ comprar fruta.', 'Wir gehen auf den Markt, um Obst zu kaufen.']]).concat('Zweck (um zu): para.'),
   () => { const t = pick([['Este regalo es', 'Dieses Geschenk ist'], ['Esta carta es', 'Dieser Brief ist'], ['Estas flores son', 'Diese Blumen sind']]), w = pick([['ti', 'dich'], ['Ana', 'Ana'], ['mi madre', 'meine Mutter'], ['los niños', 'die Kinder']]); return [`${t[0]} ___ ${w[0]}.`, `${t[1]} für ${w[1]}.`, 'Für wen etwas bestimmt ist: para. Nach Präpositionen heißt es ti, nicht tú.']; },
   () => { const d = pick([['el lunes', 'Montag'], ['el viernes', 'Freitag'], ['mañana', 'morgen']]); return [`Necesito el informe ___ ${d[0]}.`, `Ich brauche den Bericht bis ${d[1]}.`, 'Frist (bis zu einem Zeitpunkt): para.']; },
-  () => { const c = pick(['Sevilla', 'Valencia', 'Bilbao', 'Málaga']), h = pick([['diez', 'zehn'], ['ocho', 'acht'], ['cinco', 'fünf']]); return [`El tren ___ ${c} sale a las ${h[0]}.`, `Der Zug nach ${c} fährt um ${h[1]} ab.`, 'Ziel einer Fahrt: para.']; },
+  () => { const c = pick(['Sevilla', 'Valencia', 'Bilbao', 'Málaga']), h = pick([['diez', 'zehn'], ['ocho', 'acht'], ['cinco', 'fünf']]); return [`El tren ___ ${c} sale a las ${h[0]}.`, `Der Zug nach ${c} fährt um ${h[1]} ab.`, 'Ziel einer Fahrt: para.', ['a']]; },
   () => pick([['___ mí, es demasiado caro.', 'Für mich ist das zu teuer.'], ['___ mí, la película fue aburrida.', 'Für mich war der Film langweilig.'], ['___ ella, el español es fácil.', 'Für sie ist Spanisch leicht.']]).concat('Meinung oder Sicht (für mich): para.')
 ];
 const PP_POR = [
@@ -310,9 +312,9 @@ const PP_POR = [
 ];
 function genPorPara(){
   const para = Math.random() < 0.5;
-  const [es, de, note] = pick(para ? PP_PARA : PP_POR)();
+  const [es, de, note, also] = pick(para ? PP_PARA : PP_POR)();
   const ans = es.startsWith('___') ? (para ? 'Para' : 'Por') : (para ? 'para' : 'por');
-  return { prompt:es, deLine:de, answers:[ans.toLowerCase()], label:'Setz por oder para ein', note, gap:true, full:es.replace('___', ans) };
+  return { prompt:es, deLine:de, answers:[ans.toLowerCase()], label:'Setz por oder para ein', among:['por', 'para'], also, note, gap:true, full:es.replace('___', ans) };
 }
 
 /* ---------- Stellung von „inte“ und anderen Satzadverbien ---------- */
@@ -484,8 +486,9 @@ const VERB_ES = [
   ['Ya no fuma; ___, hace deporte todos los días.', 'es más', ['es más', 'sin embargo', 'aun así'], 'Er raucht nicht mehr; mehr noch, er treibt jeden Tag Sport.', 'es más = mehr noch, ja sogar.']
 ];
 const genVerbind = list => () => {
-  const [p, a, opts, de, note] = pick(list);
-  return { prompt:p, deLine:de, answers:[a.toLowerCase()], label:'Welches Wort passt?', hint:opts.slice().sort(() => Math.random() - 0.5).join(' / '), note, gap:true, full:p.replace('___', a) };
+  // Gemischt, auch für die Nachfrage (offChoice): In der Liste steht die Lösung vorn
+  const [p, a, opts, de, note] = pick(list), among = opts.slice().sort(() => Math.random() - 0.5);
+  return { prompt:p, deLine:de, answers:[a.toLowerCase()], label:'Welches Wort passt?', among, also:(note.match(/\(oder (\p{L}+)\)/u) || []).slice(1), hint:among.join(' / '), note, gap:true, full:p.replace('___', a) };
 };
 
 /* ---------- Verben mit Präposition: tänka på, vänta på, soñar con, depender de ---------- */
@@ -779,8 +782,8 @@ function genDetSv(){
   }
   const [de, gde, dePl, sv, art, def, pl, defPl] = pick(NOUNS), d = art === 'ett' ? 'det' : 'den', da = { m:'dieser', f:'diese', n:'dieses' }[gde];
   if (type === 'posspl') { const P = pick(POSS_SV); return { prompt:`___ ${pl}`, deLine:`${P[0]}e ${dePl}`, answers:[P[3]], label:'Welches Possessivpronomen?', hint:P[0] + 'e', gap:true, full:`${P[3]} ${pl}`, note:`Im Plural immer ${P[3]}, ob en- oder ett-Wort.` }; }
-  if (type === 'dem') return { prompt:`___ här ${def}`, deLine:`${da} ${de} hier`, answers:[d], label:'den, det oder de?', hint:'den / det / de', gap:true, full:`${d} här ${def}`, note:`${sv} ist ein ${art}-Wort, also ${d} här ${def}.` };
-  if (type === 'dempl') return { prompt:`___ här ${defPl}`, deLine:`diese ${dePl} hier`, answers:['de'], label:'den, det oder de?', hint:'den / det / de', gap:true, full:`de här ${defPl}`, note:'Im Plural: de här und die bestimmte Pluralform.' };
+  if (type === 'dem') return { prompt:`___ här ${def}`, deLine:`${da} ${de} hier`, answers:[d], label:'den, det oder de?', among:['den', 'det', 'de'], hint:'den / det / de', gap:true, full:`${d} här ${def}`, note:`${sv} ist ein ${art}-Wort, also ${d} här ${def}.` };
+  if (type === 'dempl') return { prompt:`___ här ${defPl}`, deLine:`diese ${dePl} hier`, answers:['de'], label:'den, det oder de?', among:['den', 'det', 'de'], hint:'den / det / de', gap:true, full:`de här ${defPl}`, note:'Im Plural: de här und die bestimmte Pluralform.' };
   return { prompt:`${d} här ___`, deLine:`${da} ${de} hier`, answers:[def], label:'Welche Form nach den/det här?', hint:sv, gap:true, full:`${d} här ${def}`, note:`Anders als im Deutschen steht nach den/det här die bestimmte Form: ${d} här ${def}.` };
 }
 /* ---------- Nomen tauschen (Spanisch): Begleiter, Adjektive, Partizipien und Pronomen richten sich nach dem Nomen ---------- */

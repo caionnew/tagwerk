@@ -9396,7 +9396,7 @@ mapa||die Landkarte (el mapa); poner en el mapa = bekannt machen
 vivir||leben, wohnen
 levanta|levantar|hebt; se levanta = steht auf
 dura|durar|dauert (Präsens); als Adjektiv: hart, schwer (weiblich)
-ve|ver|sieht (Präsens, él, ella, usted); se ve = man sieht; auch: geh! (ir, Imperativ)
+ve|ver|sieht (Präsens, él, ella, usted); se ve = sieht aus, man sieht; auch: geh! (ir, Imperativ)
 duras|duro|hart, schwer (weiblich, Plural); auch: dauerst (durar)
 peli||Film (umgangssprachlich, kurz für película)
 recién||gerade, eben; recién empezó = hat gerade angefangen (Lateinamerika); recién llegado = gerade angekommen

@@ -667,6 +667,18 @@ function slipSuspect(ex, input, lang){
   if (known && de && meaningFits(wx.de, de)) return null;
   return { typed:x, mean:known ? spotMeaning(lang, x) : '' };
 }
+// Aufgabe mit fester Auswahl (d.among: ser oder estar, por oder para, den/det/de, vorgegebene Konnektoren und Präpositionen): Steht
+// etwas ganz anderes in der Lücke, ist die Frage noch nicht beantwortet. Dann fragt die App einmal nach, statt zu werten (seit
+// 26.12.40, Screenshot vom 26.12.: „Pablo se ve muy guapo“ ist gutes Spanisch, galt aber als falsch). Eine Form der Auswahl,
+// auch eine falsche oder vertippte, ist eine Antwort und wird gewertet. d.also: was im Satz auch richtig wäre.
+function offChoice(ex, input, lang){
+  const d = ex.type === 'gen' ? ex.data : null;
+  if (!d || !d.gap || !d.among) return null;
+  const n = t => deacc(norm(t, lang)), w = n(input), W = w.split(' ');
+  const forms = d.among.flatMap(a => (lang === 'es' && IRR_ES[a] && /^(ser|estar)$/.test(a) ? [a, a === 'ser' ? 'sido' : 'estado'].concat(TENSES_ES.flatMap(t => [0, 1, 2, 3, 4].map(p => conjugate(a, t.id, p)))) : [a])).map(n);
+  if (!w || forms.some(f => f === w || W.includes(f) || (lev(f, w) <= 1 && w.length > 1) || (f.length > 3 && w.startsWith(f.slice(0, 3))))) return null;
+  return { among:d.among, typed:String(input).trim(), also:(d.also || []).some(a => n(a) === w) };
+}
 // Das verdächtige Wort im Eingabefeld markieren: Antippen, dann gleich überschreiben (oder neu wischen)
 function selectSlip(){
   const box = $('#answer'), h = S.run && S.run.cur && S.run.cur.hesit;
@@ -719,12 +731,12 @@ function check(){
     // nur du: „Hinweis gebraucht“ macht daraus fast richtig. Unverändert geprüft heißt „so gemeint“: kein „Vertippt“ für das Wort.
     if (c.hesit) {
       const h = c.hesit; c.hesit = null; c.hesitKept = c.input === h.input;
-      slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
-      if (j.res === 'ok') j = { res:'ok', why:{ kind:'hesit', typed:h.typed } };
+      if (!h.among) slipCount(j.res !== 'bad' ? 'fixed' : c.hesitKept ? 'same' : 'other');
+      if (j.res === 'ok' && !h.among) j = { res:'ok', why:{ kind:'hesit', typed:h.typed } };
     }
     else if (j.res === 'bad' && !c.hesitDone) {
-      const h = slipSuspect(ex, c.input, r.lang);
-      if (h) { c.hesit = Object.assign(h, { input:c.input }); c.hesitDone = true; slipCount('hes'); save(); kbHold(); render(); return; }
+      const off = offChoice(ex, c.input, r.lang), h = off || slipSuspect(ex, c.input, r.lang);
+      if (h) { c.hesit = Object.assign(h, { input:c.input }); c.hesitDone = true; if (!off) slipCount('hes'); save(); kbHold(); render(); return; }
     }
     const res = j.res;
     c.result = res; c.why = j.why; markSeen(c, ex.id);

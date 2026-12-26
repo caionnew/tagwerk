@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.40
+**Aufgaben mit fester Auswahl fragen nach, statt eine andere richtige Lösung als falsch zu werten.** Zu deinem Bildschirmfoto „Pablo se ve muy guapo hoy“ vom 26.12.
+- **Neu:** Schreibst du bei „ser oder estar“ ein ganz anderes Verb, kommt erst ein Hinweis („se ve ist auch richtig. Zur Wahl stehen hier aber ser und estar.“). Danach zählt, was du dann schreibst. Ebenso bei por oder para, den/det/de, Konnektoren und Präpositionen mit Vorgaben.
+- **Eine Form der Auswahl zählt sofort**, auch eine falsche oder vertippte (es statt está).
+- **„La fiesta será en el parque“ gilt.** Bisher galt dort nur „es“.
+- **Wörterbuch:** „se ve“ heißt auch „sieht aus“, bisher stand dort nur „man sieht“.
+
 ## 26.12.39
 **Richtige Antworten, die zu Unrecht falsch waren, und kein leerer Raum mehr über deiner Antwort.** Zu deinem Bildschirmfoto vom 26.12.
 - **„La novelista, cuyas novelas …“ gilt.** Falsch bleibt an deinem Satz nur „aislado“ (richtig: aislada).

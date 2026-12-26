@@ -160,3 +160,26 @@ test('Uhrzeit in Worten: „Meine ist auch richtig“ nach „Doch gewusst“, b
   assert.match(h.knew.view, /data-a="knew"/);
   assert.doesNotMatch(h.knew.view, /data-a="accept"/);
 });
+
+test('Feste Auswahl (ser oder estar, por oder para, den/det/de, Vorgaben): etwas ganz anderes fragt nach, statt falsch zu zählen', () => {
+  // Screenshot vom 26.12.: „Pablo se ve muy guapo hoy“ galt als falsch, mit „man sieht“ als Bedeutung
+  const gen = (make, re) => run(`(() => { for (let i = 0; i < 20000; i++) { const d = ${make}; if (${re}.test(d.prompt)) return { type:'gen', gen:'serestar', data:d }; } })()`);
+  const PABLO = gen('genSerEstar()', '/guapo/'), r = play(PABLO, 'es', ['se ve', 'está'], 'next');
+  assert.equal(r.steps[0].state, 'answer');
+  assert.match(text(r.steps[0].view), /se ve ist auch richtig\. Zur Wahl stehen hier aber ser und estar\./);
+  assert.equal(r.steps[1].result, 'ok'); assert.doesNotMatch(text(r.fb), /Hinweis/, 'ser oder estar war damit noch nicht verraten');
+  assert.deepEqual([r.after.ok, r.after.bad], [1, 0]); assert.equal(r.after.slips, null, 'kein Fall von Autokorrektur');
+  // Unverändert geprüft: gewertet, mit der passenden Bedeutung
+  const kept = play(PABLO, 'es', ['se ve', 'se ve']);
+  assert.equal(kept.steps[1].result, 'bad'); assert.match(text(kept.fb), /se ve sieht aus/);
+  // Eine Form der Auswahl ist eine Antwort, auch falsch oder vertippt
+  ['es', 'estaba', 'estás', 'sta', 'ha estado'].forEach(w => assert.equal(play(PABLO, 'es', [w]).steps[0].result, 'bad', w));
+  const said = (ex, w, lang) => text(play(ex, lang, [w]).steps[0].view).match(/(?:\S+ ist auch richtig\. )?Zur Wahl stehen hier [^.]+\./);
+  assert.equal(said(gen('genPorPara()', '/El tren/'), 'a', 'es')[0], 'a ist auch richtig. Zur Wahl stehen hier aber por und para.');
+  assert.equal(said(gen('genDetSv()', '/^___ här/'), 'min', 'sv')[0], 'Zur Wahl stehen hier den, det und de.');
+  // Vorgaben in der Reihenfolge der Anzeige: In der Liste steht die Lösung vorn
+  const K = gen('GENS.verbind_es.make()', '/estaba enfermo/');
+  assert.equal(said(K, 'ya que', 'es')[0].replace(/^Zur Wahl stehen hier |\.$/g, '').split(/, | und /).join(' / '), K.data.hint);
+  // Ort eines Ereignisses: Auch das Futur ist ser
+  assert.equal(play(gen('genSerEstar()', '/^La fiesta/'), 'es', ['será']).steps[0].result, 'ok');
+});

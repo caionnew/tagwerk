@@ -2,6 +2,10 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## „Pablo se ve muy guapo hoy“ (Bildschirmfoto vom 26.12.), erledigt in 26.12.40
+
+Aufgabe „Setz ser oder estar ein“, Antwort „se ve“: gutes Spanisch, gewertet als falsch, mit der Bedeutung „man sieht“, die hier nicht passt. Wer etwas anderes als die Auswahl schreibt, hat die Frage nach ser oder estar noch nicht beantwortet; als Fehler im Thema sagt das nichts aus. Darum fragt die App in allen fünf Übungen mit fester Auswahl einmal nach (`offChoice`, ARCHITECTURE.md). Als „auch richtig“ stehen nur Fassungen, die sicher stimmen (se ve, luce, se encuentra, se celebra, tiene lugar, el tren a Sevilla, dazu „oder …“ aus den Erklärungen); sonst nennt der Hinweis nur die Auswahl. Nicht aufgenommen: „Welches Verb für ‚werden‘?“ und Verbformen, dort gibt es keine sichtbare Auswahl.
+
 ## „La novelista“ und die Lücke über der Antwort (Bildschirmfoto vom 26.12.), erledigt in 26.12.39
 
 - **„novelista“ fehlte als Alternative.** Damit stand auch die Erklärung zu cuyo da, obwohl cuyas stimmte: Der Satz „nicht wie la autora“ nennt eines der verglichenen Wörter. Mit der Alternative fällt beides weg.

@@ -248,6 +248,11 @@ const boldIn = (full, part) => { const i = part ? full.toLowerCase().indexOf(par
 // Zögern vor dem Prüfen (seit 24.155.0): das verdächtige Wort mit seiner Bedeutung; Antippen markiert es im Eingabefeld
 function hesitHtml(c, lang){
   const h = c.hesit;
+  // Feste Auswahl, etwas anderes geschrieben (offChoice)
+  if (h.among) {
+    const W = h.among.map(a => uiW(a, lang, { kickDe:true })), list = `${W.slice(0, -1).join(', ')} und ${W[W.length - 1]}`;
+    return `<p class="expl hesit">${h.also ? `${uiW(h.typed, lang, { kickDe:true })} ist auch richtig. Zur Wahl stehen hier aber ${list}.` : `Zur Wahl stehen hier ${list}.`}</p>`;
+  }
   // Kennt das Wörterbuch das Wort nicht (seit 24.156.0), steht nur das Wort da
   const w = `<button type="button" class="link tlw" data-a="hesitsel" lang="${lang}">${esc(h.typed)}</button>`;
   return `<p class="expl hesit">${h.mean ? `${w} heißt „${esc(h.mean)}“. So gemeint?` : `${w}: so gemeint?`}</p>`;

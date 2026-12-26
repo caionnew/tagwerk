@@ -9,7 +9,7 @@ const text = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 test('Rückmeldung einer Grammatik-Aufgabe im Tagwerk: die Zeile „Regel“ öffnet das Themenblatt', () => {
   const fb = run(`(() => { DB = freshDB(); S.lang = 'sv'; const ex = { type:'gen', gen:'prep_sv', data:GENS.prep_sv.make() };
     S.run = { kind:'quick', lang:'sv', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
-    S.run.cur = { input:'zzz qqq', state:'answer' }; check(); return feedbackHtml(S.run, ex, S.run.cur); })()`);
+    S.run.cur = { input:'zzz qqq', state:'answer', hesitDone:true }; check(); return feedbackHtml(S.run, ex, S.run.cur); })()`);
   assert.deepEqual(ruleOf(fb), ['Regel', 'prep']); assert.match(fb, /<span class="fbr-t">Verben mit Präposition<\/span><\/button>$/, 'am Fuß der Karte');
   // Das Themenblatt öffnet sich in der Runde ohne „10 Aufgaben üben“
   run(`openTopic('sv', 'prep')`);

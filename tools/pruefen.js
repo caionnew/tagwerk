@@ -7,8 +7,8 @@ const fs = require('fs'), path = require('path'), { spawnSync, execFileSync } = 
 const ROOT = path.join(__dirname, '..');
 // Quelldatei → Browser-Tests. Ein neues Modul braucht hier eine Zeile (tests/unit/anleitung.test.js prüft es); leer: Einheitstests genügen
 const SPECS = {
-  'style.css':'blatt beruehrung', 'index.html':'offline platform', 'datum.js':'datum', 'forms.js':'spot swap zahlen', 'generators.js':'swap', 'verbformen.js':'verben',
-  'part_also.js':'fassungen', 'part_bild.js':'moment', 'part_check.js':'rueckmeldung exercise', 'part_dict.js':'dictation ton', 'part_diff.js':'rueckmeldung', 'part_events.js':'wischen back popup',
+  'style.css':'blatt beruehrung', 'index.html':'offline platform', 'datum.js':'datum', 'forms.js':'spot swap zahlen', 'generators.js':'swap fixes', 'verbformen.js':'verben',
+  'part_also.js':'fassungen', 'part_bild.js':'moment', 'part_check.js':'rueckmeldung exercise fixes', 'part_dict.js':'dictation ton', 'part_diff.js':'rueckmeldung', 'part_events.js':'wischen back popup',
   'part_fsrs.js':'', 'part_head.js':'backup exercise', 'part_icons.js':'', 'part_keys.js':'rueckmeldung caret', 'part_long.js':'way etappe', 'part_model.js':'progress', 'part_moment.js':'moment culture',
   'part_online.js':'offline read', 'part_post.js':'postkarten', 'part_progress.js':'progress minutes behalten monate', 'part_radio.js':'radio', 'part_read.js':'read reihen', 'part_ref.js':'culture lookup',
   'part_reset.js':'backup', 'part_run.js':'rueckmeldung exercise runbar kopf', 'part_rundone.js':'summary etappe', 'part_series.js':'reihen', 'part_shadow.js':'shadow', 'part_sky.js':'himmel moment',

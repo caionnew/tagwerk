@@ -38,6 +38,9 @@ test('Lücke nach dem Prüfen: falsch = durchgestrichen + Lösung, kein Eingabef
   if (await page.$('[data-a=form][data-g=prep_es]')) await page.click('[data-a=form][data-g=prep_es]');
   else { await page.click('[data-a=forms]'); await page.click('[data-a=gengo][data-g=prep_es]'); }
   await page.fill('#answer', 'zzz'); await page.click('[data-a=check]');
+  // Feste Auswahl: Erst fragt die App nach, die Eingabe bleibt stehen (seit 26.12.40)
+  await expect(page.locator('#fb .hesit')).toContainText('Zur Wahl stehen hier'); await expect(page.locator('#answer')).toHaveValue('zzz');
+  await page.click('[data-a=check]');
   await expect(page.locator('.cloze s.gapdone.bad')).toHaveText('zzz');
   await expect(page.locator('.cloze .gapdone.fix')).toHaveCount(1);
   await expect(page.locator('#answer')).toHaveCount(0);

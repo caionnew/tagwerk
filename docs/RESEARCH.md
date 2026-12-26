@@ -113,6 +113,12 @@ Lally et al. (2010), 96 Teilnehmende über 12 Wochen: Median 66 Tage bis zur Aut
 - Verworfen: automatische Niveaustufen (A2, B1 …). Aus kurzen Texten ohne Sprachmodell nicht verlässlich.
 - Die Offline-Hinweise prüfen nur die Fallen der App und sind auf Treffsicherheit ausgelegt: im Test 0 Fehlalarme bei 31 korrekten Sätzen, 15 von 15 typischen Fehlern erkannt. Der Testsatz ist selbst erstellt; echte Texte enthalten Fehler, die keine Regel erfasst.
 
+## Offen fragen, Vorgaben sichtbar machen (seit 26.12.41)
+
+- **Weniger Hinweise beim Abruf, besseres Behalten:** [Carpenter & DeLosh 2006](https://doi.org/10.3758/bf03193405) (*Memory & Cognition* 34, 268–276). Wer ein Wort mit weniger vorgegebenen Buchstaben abrief, behielt es besser; freier Abruf half mehr als Wiedererkennen. Darum stehen bei Konnektoren und Präpositionen keine drei Vorgaben mehr offen da: Damit war es Wiedererkennen, und oft genügte Ausschließen (deine Quote dort: 27 von 29).
+- **Wer eine Struktur umgehen kann, umgeht sie:** Loschky & Bley-Vroman 1993 („task-essentialness“, in Crookes & Gass, *Tasks and Language Learning*). Eine Aufgabe übt eine Form nur sicher, wenn man sie ohne diese Form nicht lösen kann. Richtige Umwege als Fehler zu werten, löst das nicht; es bestraft gutes Spanisch. Darum steht die Vorgabe in der Lücke, wo es um genau diese Wahl geht, und sonst zählt jedes richtige Wort.
+- **Was immer gleich dasteht, wird nicht mehr gelesen:** [Vance u. a. 2018](https://doi.org/10.25300/MISQ/2018/14124) (*MIS Quarterly* 42(2)), untersucht an Sicherheitswarnungen: Die Aufmerksamkeit sinkt mit jeder Wiederholung derselben Meldung, bei wechselnden weniger. Übertragen auf eine Anweisungszeile ist das ein Schluss, kein Beleg.
+
 ## Weitere Grundlagen
 
 - Korrektives Feedback hilft, Lücken zu bemerken; darum zeigt jede falsche Antwort Lösung, Markierung und Regel.

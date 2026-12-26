@@ -1721,6 +1721,7 @@ valfrihet||Wahlfreiheit (en-Wort)
 gett|ge|geben (Supinum)
 fler||mehr (zählbar)
 alternativ||Alternative (ett-Wort)
+alternativen|alternativ|die Alternativen, die Möglichkeiten zur Wahl
 tvingat|tvinga|zwingen (Supinum)
 tvinga||zwingen
 kommunala|kommunal|kommunal (Plural und bestimmte Form)
@@ -4153,6 +4154,8 @@ punkt||Punkt (en-Wort)
 mellanslag||Leerzeichen (ett-Wort)
 kolon||Doppelpunkt (ett-Wort)
 grundform||Grundform (en-Wort)
+form||Form (en-Wort)
+plural||Plural, Mehrzahl (en-Wort)
 ordagrant||wörtlich, Wort für Wort
 ordagrann|ordagrann|wörtlich
 mönster||Muster (ett-Wort)

@@ -49,7 +49,9 @@ function progressBar(r){
 // Text kommt deutsch („Grundform: hacer“, „wörtlich: …“); das Etikett steht bei „Fortgeschritten“ in der Zielsprache (seit 24.123.0).
 function tipChip(text, lang, c, kind0){
   const kind = kind0 || (/^Grundform/.test(text) ? 'Grundform' : /^wörtlich/.test(text) ? 'Wörtlich' : '');
-  const hide = tlPref(S.run ? S.run.lang : lang) === 'fort' && kind && !c.tip && c.state !== 'done';
+  // Die Auswahl verrät die Lösung halb: verdeckt auf jeder Stufe, und wer sie öffnet, bekommt höchstens „fast richtig“ (check)
+  const hide = (kind === 'Auswahl' || tlPref(S.run ? S.run.lang : lang) === 'fort') && kind && !c.tip && c.state !== 'done';
+  if (kind === 'Auswahl' && c.state === 'done' && !c.tip) return '<span class="hintw gone" aria-hidden="true">·</span>';
   const shown = text.replace(/^(Grundform|wörtlich):/, (m, k) => `${uiText(k, S.run ? S.run.lang : lang, c)}:`).replace(/^\((.*)\)$/, '$1');
   return hide ? `<button type="button" class="hintw tipbtn" data-a="showtip">${ui(`${kind} zeigen`, S.run ? S.run.lang : lang, c)}</button>` : `<span class="hintw" lang="${lang}">${esc(shown)}</span>`;
 }
@@ -57,9 +59,22 @@ function tipChip(text, lang, c, kind0){
 // fehlten; falsch zeigt deine Antwort gestrichen und die Lösung daneben. So steht nie dasselbe Wort doppelt da.
 // Die Wörter der Lösung lassen sich wie im übrigen Satz antippen.
 function gapDone(c, want, lang){
-  if (c.result === 'ok') return `<span class="gapdone ok" lang="${lang}">${linkWords(c.input.trim() || want, lang)}</span>`;
-  if (c.result === 'near') return `<span class="gapdone near" lang="${lang}">${want.split(' ').map((w, i, l) => { const y = c.input.trim().split(/\s+/); return l.length === y.length ? nearHtml(w, y[i]) : linkWords(w, lang); }).join(' ')}</span>`;
+  // Mit der Auswahl gelöst: Die Antwort stimmt, sie steht wie eine richtige da
+  if (c.result === 'ok' || (c.why && c.why.kind === 'pick')) return `<span class="gapdone ok" lang="${lang}">${linkWords(c.input.trim() || want, lang)}</span>`;
+  if (c.result === 'near' && !(c.why && c.why.kind === 'loose')) return `<span class="gapdone near" lang="${lang}">${want.split(' ').map((w, i, l) => { const y = c.input.trim().split(/\s+/); return l.length === y.length ? nearHtml(w, y[i]) : linkWords(w, lang); }).join(' ')}</span>`;
   return `${c.input.trim() && !c.gaveUp ? `<s class="gapdone bad" lang="${lang}">${esc(c.input.trim())}</s> ` : ''}<span class="gapdone fix" lang="${lang}">${linkWords(want, lang)}</span>`;
+}
+// Eingabefeld in der Lücke. ask: was verlangt ist (ser / estar, Plural), grau an der Stelle, an der man ohnehin hinsieht; ph: der
+// Anfang des gesuchten Worts (p…). Beides verschwindet beim Tippen. Ein langer Text macht das Feld breiter (Firefox kennt field-sizing nicht).
+function gapInput(c, lang, ask, ph){
+  const t = ph || (ask ? uiText(ask, lang, c) : '');
+  return `<input type="text" id="answer" class="gapin" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${t ? ` placeholder="${esc(t)}"${t.length > 13 ? ` style="min-width:${t.length + 1}ch"` : ''}` : ''} aria-label="Lücke${ph ? `, beginnt mit ${esc(ph.replace('…', ''))}` : ask ? `: ${esc(t.replace(/ \/ /g, ' oder '))}` : ''}">`;
+}
+// Erzeugte Lücke: der ganze Satz, bei einer anderen richtigen Füllung mit deiner (ya que statt porque)
+function genFull(ex, c){
+  const d = ex.data, pos = d.gap && d.prompt ? d.prompt.indexOf('___') : -1, mine = String((c && c.input) || '').trim();
+  if (pos < 0 || !mine || !(c.result === 'ok' || (c.why && c.why.kind === 'pick')) || norm(mine, S.run ? S.run.lang : S.lang) === norm(d.answers[0], S.run ? S.run.lang : S.lang)) return d.full || d.answers[0];
+  return d.prompt.slice(0, pos) + (pos ? mine : capFirst(mine)) + d.prompt.slice(pos + 3);
 }
 // Satz um die Lücke: nach dem Prüfen zum Nachschlagen antippbar (er ist dann die Lösung, die Rückmeldung wiederholt ihn nicht)
 const gapText = (t, lang, done) => (done ? linkWords(t, lang) : esc(t));
@@ -83,18 +98,17 @@ function viewRun(){
   } else if (ex.type === 'cloze') {
     const item = itemById(ex.id), cz = clozeOf(ex);
     const pos = cz.pos;
-    const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
-    const field = done ? gapDone(c, clozeFix(ex, c) || cz.gap, lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`;
-    const h = item.hint.replace(/[()]/g, '').trim();
-    const hintTxt = !h ? '' : h.includes('/') ? h.split('/').map(x => x.trim()).reduce((a, b) => uiOr(a, b, lang, c)) : `Grundform: ${h}`;
+    // Zwei zur Wahl (ser/estar): in der Lücke; Grundform als Hinweis darüber
+    const h = item.hint.replace(/[()]/g, '').trim(), ask = gapChoice(item).join(' / '), hintTxt = !h || ask ? '' : `Grundform: ${h}`;
+    const field = done ? gapDone(c, clozeFix(ex, c) || cz.gap, lang) : gapInput(c, lang, ask);
     // Feste Wendung beim ersten Kontakt: das wörtliche Bild als Hinweis, danach nicht mehr (dann ist es Abruf)
     const lit = !ex.requeue && !stOf(item.id) ? literalOf(item) : '';
-    body = `<p class="kicker">${kick('Ergänze die Lücke', lang, c)}${normChip(ex, lang, c)}${hintTxt ? tipChip(hintTxt, lang, c) : ''}${lit ? tipChip(`wörtlich: ${lit}`, 'de', c) : ''}</p><p class="de" lang="de">${esc(item.de)}</p>
+    body = `${kickLine('Ergänze die Lücke', lang, c, `${normChip(ex, lang, c)}${hintTxt ? tipChip(hintTxt, lang, c) : ''}${lit ? tipChip(`wörtlich: ${lit}`, 'de', c) : ''}`, true)}<p class="de" lang="de">${esc(item.de)}</p>
       <div class="ex-a"><p class="cloze" lang="${lang}">${pos >= 0 ? `${gapText(cz.target.slice(0, pos), lang, done)}${field}${gapText(cz.target.slice(pos + cz.gap.length), lang, done)}` : field}</p>
       ${done ? '' : charbar(lang)}</div>`;
   } else if (ex.type === 'free') {
     const item = itemById(ex.id);
-    body = `<p class="kicker">${kick(`Übersetze ${L.deAcc}`, lang, c)}${normChip(ex, lang, c)}</p><p class="de" lang="de">${esc(item.de)}</p>
+    body = `${kickLine(`Übersetze ${L.deAcc}`, lang, c, normChip(ex, lang, c), true)}<p class="de" lang="de">${esc(item.de)}</p>
       <div class="ex-a">${done ? doneAnswer(c, lang) : `<textarea id="answer" class="tw" lang="${lang}" rows="3" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="${esc(L.ph)}">${esc(c.input)}</textarea>`}
       ${done ? '' : `<div class="inrow">${charbar(lang)}${canListen() ? `<button type="button" class="micbtn${S.listening ? ' on' : ''}" data-a="dictate" aria-label="Antwort sprechen">${ICONS.mic}</button>` : ''}</div>`}</div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'spot') {
@@ -116,7 +130,7 @@ function viewRun(){
     // Seit 26.12.1 das Deutsche ohne Artikel; bei „Welches Wort passt?“ beide Bedeutungen in der Folge der Knöpfe
     const fill = done ? `<span class="genus-fill${c.enter ? ' enter' : ''}">${esc(d.answer)}</span>` : '<span class="genus-gap">___</span>';
     const shownW = d.frame ? esc(d.frame).replace('___', fill) : done ? `${fill} ${esc(d.word)}` : esc(d.word), long = d.options.some(o => o.length > 6);
-    body = `<p class="kicker">${kick(d.label, lang, c)}</p>
+    body = `${kickLine(d.label, lang, c, '', / oder .+\?$/.test(d.label))}
       <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.optDe || genusBare(d.deLine))}</p></div>
       <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
   } else if (ex.type === 'gen' && ex.data.kind === 'time') {
@@ -144,10 +158,9 @@ function viewRun(){
     const d = ex.data;
     if (d.gap) {
       const pos = d.prompt.indexOf('___');
-      const cls = done ? (c.result === 'ok' ? ' ok' : c.result === 'near' ? ' near' : ' bad') : '';
-      const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : `<input type="text" id="answer" class="gapin${cls}" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}"${d.ph ? ` placeholder="${esc(d.ph)}"` : ''}${done ? ' readonly' : ''} aria-label="Lücke${d.ph ? `, beginnt mit ${esc(d.ph.replace('…', ''))}` : ''}">${done && c.result !== 'ok' ? ` <span class="gapfix">${esc(d.answers[0])}</span>` : ''}`;
+      const field = done ? gapDone(c, d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), lang) : gapInput(c, lang, d.ask, d.ph);
       // Zeitstrahl direkt über dem Satz (seit 24.167.0; vorher oben, durch die Lücke zum Daumenbereich vom Satz getrennt)
-      body = `<p class="kicker">${kick(d.label, lang, c)}${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}</p>${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
+      body = `${kickLine(d.label, lang, c, `${normChip(ex, lang, c)}${d.hint ? tipChip(d.hint, lang, c, d.tip) : ''}`, d.quiet)}${d.deLine ? `<p class="de" lang="de">${esc(d.deLine)}</p>` : ''}
         <div class="ex-a">${d.tl ? strahlSvg(d.tl, d.alt, lang, { done, enter:c.intro, solved:done && c.enter }) : ''}<p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>
         ${done ? '' : charbar(lang)}</div>`;
     } else {
@@ -237,7 +250,7 @@ function solShown(lang, ex, c){
   const fix = clozeFix(ex, c);
   if (fix) { const cz = clozeOf(ex); return cz.target.slice(0, cz.pos) + fix + cz.target.slice(cz.pos + cz.gap.length); }
   // Satzbank: der Zielsatz in der gefragten Norm (taskTarget), bei Lücken der ganze Satz dieser Norm
-  const solution = ex.type === 'gen' ? (ex.data.full || ex.data.answers[0]) : taskTarget(ex);
+  const solution = ex.type === 'gen' ? genFull(ex, c) : taskTarget(ex);
   const showDiff = c.result !== 'ok' && c.diff && c.input && !c.gaveUp && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap);
   // Andere Norm: die nächste Fassung der gefragten Norm, ohne Markierung (sie ist ja nicht falsch)
   if (c.why && c.why.kind === 'norm' && ex.type === 'free' && c.best) return c.best;
@@ -331,19 +344,22 @@ function feedbackHtml(r, ex, c){
   const cz = ex.type === 'cloze' && item ? clozeOf(ex) : null;
   const altGap = cz && c.result === 'ok' && cz.gap && String(c.input || '').trim() && norm(c.input, lang) !== norm(cz.gap, lang);
   const pos = altGap ? cz.pos : -1;
+  // Erzeugte Lücke: der Satz mit deiner Füllung (genFull), die übrigen richtigen darunter
   const spoken = pos >= 0 ? cz.target.slice(0, pos) + c.input.trim() + cz.target.slice(pos + cz.gap.length) : sol;
   // Aufnahme von Tatoeba nur, wenn der Zielsatz dasteht (nicht bei deiner Füllung oder der nächsten richtigen)
   const sBtn = item && item.tat && item.tat.audio && sol === item.target && pos < 0 ? speakItemBtn(item) : speakBtn(spoken, lang);
   // Lücke: Der Satz steht oben schon ganz da, mit der Lösung an ihrem Platz. Hier nicht noch einmal, nur der Knopf zum Vorlesen.
   // Steht dort deine Fassung oder die nächste richtige (clozeFix), folgt die erste als „Auch richtig“.
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);
-  if (gapTask) out = vrow(sBtn) + (cz && cz.gap && !c.gaveUp ? alsoGaps(ex, c, spoken, altGap || clozeFix(ex, c) ? cz.gap : '', lang) : '');
+  if (gapTask) out = vrow(sBtn) + (cz ? (cz.gap && !c.gaveUp ? alsoGaps(ex, c, spoken, altGap || clozeFix(ex, c) ? cz.gap : '', lang) : '') : ex.data.tip === 'Auswahl' ? alsoGen(ex, c, lang) : '');
   else out += `<div class="solrow"><p class="sol" lang="${lang}">${showDiff ? c.diff.html : linkWords(sol, lang)}</p>${sBtn}</div>`;
   if (c.result === 'near' && c.why && c.why.kind === 'vocab') out += `<p class="expl">Grammatik richtig, nur ein anderes Wort.</p>${diffRowsHtml(F.rows, lang)}`;
   else if (c.result === 'near' && c.why && c.why.kind === 'norm') out += normPairHtml(ex, c, lang);
   // Nach dem Zögern richtig (seit 24.156.0): Ob der Hinweis geholfen hat, sagst du selbst
   else if (c.result === 'ok' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Nach dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p><p class="hint"><button type="button" class="link" data-a="hesithelp">Hinweis gebraucht</button></p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p>`;
+  else if (c.result === 'near' && c.why && c.why.kind === 'pick') out += '<p class="expl">Mit der Auswahl gelöst, zählt als fast richtig.</p>';
+  else if (c.result === 'near' && c.why && c.why.kind === 'loose') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> passt in den Satz, heißt aber „${esc(c.why.mean)}“.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
   if (c.result === 'bad') {
     // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken

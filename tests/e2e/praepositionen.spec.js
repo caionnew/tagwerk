@@ -41,7 +41,8 @@ test('Themenblatt und „Thema üben“: vier Punkte, sieben Sätze und drei Aus
   let sentences = 0, generated = 0;
   for (let k = 0; k < 10; k++) {
     await expect(page.locator('#answer').first()).toBeVisible();
-    if ((await page.locator('.kicker').first().textContent()).startsWith('Ergänze die Lücke')) sentences++; else generated++;
+    // Erzeugte Aufgaben haben „Auswahl zeigen“, Sätze aus der Satzbank höchstens eine Grundform
+    if (await page.locator('.kicker').getByText('Auswahl zeigen').count()) generated++; else sentences++;
     await page.click('[data-a=giveup]'); await expect(page.locator('#fb')).toBeVisible();
     await page.click('[data-a=next]');
   }

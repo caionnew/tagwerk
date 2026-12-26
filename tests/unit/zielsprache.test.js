@@ -47,13 +47,13 @@ test('jede Anweisung, die eine Aufgabe zeigen kann, hat eine Übersetzung in ihr
   assert.deepEqual([...miss], []);
 });
 
-test('In der Aufgabe: Lücke bei „Fortgeschritten“ mit „Fyll i luckan“, nach dem Tipp deutsch', () => {
+test('In der Aufgabe: „Fyll i luckan“ nur noch für Vorleseprogramme, auf Deutsch deutsch', () => {
   const html = run(`(() => { DB = freshDB(); DB.settings.niveau = 'fort'; const it = BANK.sv.find(i => i.gap && i.trap === 'tempus' && !i.own && !i.tat);
     S.run = { kind:'quick', lang:'sv', queue:[{ type:'cloze', id:it.id }], idx:0, ok:0, bad:0, res:[], combo:0, best:0 }; S.view = 'run';
     S.run.cur = { input:'', state:'answer' }; return viewRun(); })()`);
-  assert.match(html, /<p class="kicker"><button type="button" class="kick-tl" data-a="kickde" lang="sv" title="Ergänze die Lücke">Fyll i luckan<\/button>/);
+  assert.match(html, /<p class="kicker"><span class="sr-only" lang="sv">Fyll i luckan<\/span>/);
   const de = run(`(() => { S.run.cur.kickDe = true; return viewRun(); })()`);
-  assert.match(de, /<p class="kicker">Ergänze die Lücke/);
+  assert.match(de, /<p class="kicker"><span class="sr-only">Ergänze die Lücke<\/span>/);
   run('S.run = null; S.view = "home"');
 });
 

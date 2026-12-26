@@ -87,6 +87,6 @@ test('Keine festen Abstände in den Vorlagen: Abstände über Klassen (m0, mt-8,
 // Gelb für dieselbe Stelle nebeneinander: Urteil, Karte, dein Wort, das richtige
 test('Ergebnisfarben stehen nicht in Sätzen: gestrichen und kräftig statt rot und grün', () => {
   const bad = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(m => /var\(--(ok|bad|warn)(-soft|-dim)?\)/.test(m[2])).map(m => m[1].trim())
-    .filter(x => /\.(w-(ok|near|miss|fix|extra)|gapdone|gapfix|tile\.|dw|dn|dsent|dp|hb|rk-(s|2|miss)|errx|okx|genus-fill|pc-(ok|miss)|ltlist|rep|cmp|sol|ms-tag)\b/.test(x));
+    .filter(x => /\.(w-(ok|near|miss|fix|extra)|gapdone|tile\.|dw|dn|dsent|dp|hb|rk-(s|2|miss)|errx|okx|genus-fill|pc-(ok|miss)|ltlist|rep|cmp|sol|ms-tag)\b/.test(x));
   assert.deepEqual(bad, []);
 });

@@ -169,6 +169,8 @@ label.row{ cursor:pointer; }
 /* Mit Hinweis-Chip: Bricht ein langer Hinweis (wörtliches Bild) um, beginnt er bündig links statt um den Abstand eingerückt */
 .kicker:has(> .hintw){ display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; row-gap:4px; }
 .kicker:has(> .hintw) > .hintw{ margin-left:0; }
+/* Versteht sich die Aufgabe von selbst, steht die Zeile nur für Vorleseprogramme da (kickLine) */
+.kicker:has(> .sr-only:only-child){ margin:0; }
 .hintw{ display:inline-block; font-size:var(--fs-4); color:var(--accent-ink); background:var(--accent-soft); border-radius:var(--r-xs); padding:0 7px; margin-left:8px; }
 .de{ font-family:var(--serif); font-size:var(--fs-11); line-height:1.38; margin:0 0 16px; }
 .vocab{ font-size:var(--fs-5); color:var(--muted); margin:-8px 0 14px; }
@@ -215,7 +217,7 @@ input.tw[readonly], textarea[readonly]{ background:transparent; border-style:das
    Auswahl auch auf dem, was du angetippt hast. Was anders ist, zeigt im Text die Form: deins grau gestrichen, das Richtige kräftig,
    bei fehlenden Punkten oder Akzenten nur die Buchstaben. Bis 26.12.10 standen für dieselbe Stelle Rot, Grün und die Farbe der Karte
    nebeneinander, dazu die Sprachfarbe, im Spanischen fast dieselbe wie „fast richtig“. */
-.w-miss, .w-fix, .gapfix, .dw, .gapdone.ok, .gapdone.fix, .genus-fill{ color:var(--ink); font-weight:var(--fw-bold); }
+.w-miss, .w-fix, .dw, .gapdone.ok, .gapdone.fix, .genus-fill{ color:var(--ink); font-weight:var(--fw-bold); }
 .w-near b, .gapdone.near b{ font-weight:var(--fw-bold); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:var(--muted); }
 .w-extra, .gapdone.bad, .errx .w-bad{ color:var(--muted); font-weight:var(--fw-regular); text-decoration:line-through; text-decoration-thickness:1.5px; }
 /* Vergleich der Stellen: dein Wort (.cm), Pfeil, das richtige (.cw); unter jedem, was es heißt oder welche Form es ist. Mehrere
@@ -465,6 +467,7 @@ button.row.toggle::after{ display:none; }
 .lead-s{ color:var(--muted); font-size:var(--fs-5); margin:-6px 4px 16px; }
 
 /* Lücke: feste Mindestbreite für alle Lücken, wächst mit dem Text, bricht notfalls um */
+#app input.gapin::placeholder{ color:var(--muted); opacity:1; }
 #app input.gapin{ display:inline-block; box-sizing:border-box; vertical-align:baseline; width:150px; min-width:150px; max-width:100%; font-family:var(--serif); font-size:var(--fs-9); line-height:1.3; color:var(--ink); background:var(--surface); border:0; border-bottom:2px solid var(--accent); border-radius:var(--r-xs) var(--r-xs) 0 0; padding:3px 10px; margin:2px 3px; }
 .gapmeasure{ position:absolute; left:-9999px; top:0; visibility:hidden; white-space:pre; font-family:var(--serif); font-size:var(--fs-9); padding:0; }
 .x.xt{ font-size:var(--fs-4); font-weight:var(--fw-semibold); padding:0 8px 0 2px; color:var(--muted); background:none; border:0; min-width:0; }
@@ -1469,9 +1472,13 @@ section.ex #fb:empty{ display:none; }
 .dt.yt tbody td{ font-weight:var(--fw-semibold); }
 .pcr{ margin:0 0 10px; }
 
-.hintw.tipbtn{ border:1px dashed currentColor; background:none; cursor:pointer; font:inherit; font-size:inherit; }
+/* Gleich hoch wie der Hinweis, der nach dem Tippen dasteht: Der Satz darunter bleibt stehen. Tippfläche größer als der Knopf */
+.hintw.tipbtn{ position:relative; border:1px dashed currentColor; background:none; cursor:pointer; font:inherit; font-size:var(--fs-4); margin-block:-1px; }
+.hintw.tipbtn::after{ content:''; position:absolute; inset:-12px -9px; }
+/* Nicht geöffnete Auswahl nach dem Prüfen: Sie sagt nichts mehr, ihre Zeile bleibt stehen */
+.hintw.gone{ visibility:hidden; }
 /* Norm der Aufgabe („wie in Spanien“): Teil der Frage, darum mit Rahmen und kräftiger als die Hinweise */
-.hintw.norm{ background:none; border:1px solid currentColor; font-weight:var(--fw-semibold); }
+.hintw.norm{ margin-block:-1px; background:none; border:1px solid currentColor; font-weight:var(--fw-semibold); }
 /* Rückmeldung „Andere Norm“: gefragte und deine Form untereinander, Spalten bündig */
 .np{ display:grid; grid-template-columns:auto auto minmax(0, 1fr); column-gap:12px; row-gap:2px; align-items:baseline; margin:12px 0 0; }
 .np-l{ font-size:var(--fs-4); color:var(--muted); }

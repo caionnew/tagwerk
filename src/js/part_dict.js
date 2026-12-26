@@ -384,7 +384,7 @@ function dictGapHtml(W, dk, c, lang){
     if (i > x.a) return;
     const pre = esc(w.pre), post = esc(W[x.b].post), txt = esc(dictText(W, x.a, x.b));
     out.push(pre + (k < dk.k ? `<span class="gapdone fix">${txt}</span>` : k > dk.k ? '<span class="dgap" aria-label="offen"></span>'
-      : `<input type="text" id="answer" class="gapin" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`) + post);
+      : gapInput(c, lang)) + post);
   });
   return `<p class="cloze dline" lang="${lang}">${out.join(' ')}</p>`;
 }

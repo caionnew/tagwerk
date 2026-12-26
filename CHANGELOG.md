@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.41
+**Was richtig ist, zählt als richtig; was verlangt ist, steht in der Lücke.** Teil 1 von 2 zu deinen Fragen vom 26.12.
+- **Konnektoren und Präpositionen:** Die drei Vorgaben stehen nicht mehr offen da, sondern hinter „Auswahl zeigen“. Wer sie öffnet, bekommt höchstens „fast richtig“.
+- **Jedes passende Wort gilt,** ohne Nachfrage: „Se quedó en casa ya que estaba enfermo“ ist richtig, darunter steht „Auch richtig: porque, puesto que, dado que“. 269 weitere Lösungen in 200 Sätzen.
+- **Passt in den Satz, heißt aber etwas anderes** (när statt så fort für „sobald“): fast richtig, mit der Bedeutung.
+- **ser / estar, por / para, den / det / de, bestimmter Plural** stehen grau in der Lücke. Schreibst du etwas anderes, fragt die App einmal nach, jetzt auch bei Sätzen aus der Satzbank.
+- **Die Zeile „Übersetze …“ und „Ergänze die Lücke“ ist weg.** Steht oben noch etwas, ist es wichtig.
+- **Der Satz bleibt stehen,** wenn du „Grundform zeigen“ oder „Auswahl zeigen“ antippst (rutschte 4 px).
+- „Sitzt“ zählt bei Konnektoren und Präpositionen von vorn, weil ein Teil der alten Treffer vom Ausschließen kam. Deine Statistik bleibt.
+
 ## 26.12.40
 **Aufgaben mit fester Auswahl fragen nach, statt eine andere richtige Lösung als falsch zu werten.** Zu deinem Bildschirmfoto „Pablo se ve muy guapo hoy“ vom 26.12.
 - **Neu:** Schreibst du bei „ser oder estar“ ein ganz anderes Verb, kommt erst ein Hinweis („se ve ist auch richtig. Zur Wahl stehen hier aber ser und estar.“). Danach zählt, was du dann schreibst. Ebenso bei por oder para, den/det/de, Konnektoren und Präpositionen mit Vorgaben.

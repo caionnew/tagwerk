@@ -311,9 +311,9 @@ function verbLink(r, ex, good){
 /* ----- Anzeige ----- */
 function verbBody(ex, c, lang, done){
   const d = ex.data, v = d.vf, pos = d.prompt.indexOf('___'), want = d.full.slice(pos, d.full.length - (d.prompt.length - pos - 3)), tl = tlTask(c, lang);
-  const field = done ? gapDone(c, want, lang) : `<input type="text" id="answer" class="gapin" lang="${lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(c.input)}" aria-label="Lücke">`;
+  const field = done ? gapDone(c, want, lang) : gapInput(c, lang);
   // Bei „Fortgeschritten“ ohne die deutsche Bedeutung: Antippen der Grundform schlägt sie nach
-  return `<p class="kicker">${kick(d.label, lang, c)}</p>
+  return `${kickLine(d.label, lang, c, '', true)}
     <p class="vline"><b lang="${lang}" data-a="lookup" data-w="${esc(v.inf)}">${esc(v.inf)}</b>${tl ? '' : `<span class="vl-de" lang="de">${esc(v.de)}</span>`}<span class="vl-t"${tl ? ` lang="${lang}"` : ''}>${esc(vfSlotName(v, tl))}</span></p>
     <div class="ex-a"><p class="cloze" lang="${lang}">${gapText(d.prompt.slice(0, pos), lang, done)}${field}${gapText(d.prompt.slice(pos + 3), lang, done)}</p>${done ? '' : charbar(lang)}</div>`;
 }

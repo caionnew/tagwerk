@@ -667,13 +667,16 @@ function slipSuspect(ex, input, lang){
   if (known && de && meaningFits(wx.de, de)) return null;
   return { typed:x, mean:known ? spotMeaning(lang, x) : '' };
 }
-// Aufgabe mit fester Auswahl (d.among: ser oder estar, por oder para, den/det/de, vorgegebene Konnektoren und Präpositionen): Steht
+// Aufgabe mit fester Auswahl (d.among: ser oder estar, por oder para, den/det/de; seit 26.12.41 steht sie grau in der Lücke): Steht
 // etwas ganz anderes in der Lücke, ist die Frage noch nicht beantwortet. Dann fragt die App einmal nach, statt zu werten (seit
 // 26.12.40, Screenshot vom 26.12.: „Pablo se ve muy guapo“ ist gutes Spanisch, galt aber als falsch). Eine Form der Auswahl,
-// auch eine falsche oder vertippte, ist eine Antwort und wird gewertet. d.also: was im Satz auch richtig wäre.
+// auch eine falsche oder vertippte, ist eine Antwort und wird gewertet. d.also: was im Satz auch richtig wäre. Lücken aus der
+// Satzbank mit dem Hinweis „ser/estar“ oder „por/para“ (gapChoice) verhalten sich genauso.
+const gapChoice = item => (item.hint.includes('/') ? item.hint.replace(/[()]/g, '').split('/').map(x => x.trim()) : []);
 function offChoice(ex, input, lang){
-  const d = ex.type === 'gen' ? ex.data : null;
-  if (!d || !d.gap || !d.among) return null;
+  const g = ex.type === 'gen' ? ex.data : null, own = ex.type === 'cloze' ? gapChoice(itemById(ex.id)) : [];
+  const d = g || { gap:true, among:own.length ? own : null };
+  if (!d.gap || !d.among) return null;
   const n = t => deacc(norm(t, lang)), w = n(input), W = w.split(' ');
   const forms = d.among.flatMap(a => (lang === 'es' && IRR_ES[a] && /^(ser|estar)$/.test(a) ? [a, a === 'ser' ? 'sido' : 'estado'].concat(TENSES_ES.flatMap(t => [0, 1, 2, 3, 4].map(p => conjugate(a, t.id, p)))) : [a])).map(n);
   if (!w || forms.some(f => f === w || W.includes(f) || (lev(f, w) <= 1 && w.length > 1) || (f.length > 3 && w.startsWith(f.slice(0, 3))))) return null;
@@ -726,6 +729,11 @@ function check(){
     if (j.res === 'near' && ex.type === 'gen' && ex.data.vf && verbOther(ex.data.vf, c.input)) j = { res:'bad' };
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:exNorm(ex) } }; }
+    // Konnektoren (seit 26.12.41): Was in den Satz passt, aber etwas anderes heißt als im Deutschen (när statt så fort), ist fast richtig.
+    // Mit offener Auswahl gelöst ebenso.
+    const pickT = ex.type === 'gen' && ex.data.tip === 'Auswahl';
+    if (pickT && j.res === 'bad' && ex.data.loose && ex.data.loose[c.input.trim().toLowerCase()]) j = { res:'near', why:{ kind:'loose', mean:ex.data.loose[c.input.trim().toLowerCase()] } };
+    if (pickT && j.res === 'ok' && c.tip) j = { res:'near', why:{ kind:'pick' } };
     // Erst einmal zögern, wenn ein Wort nach Autokorrektur aussieht (slipSuspect)
     // Nach dem Zögern: richtig geändert zählt als richtig (seit 24.156.0; vorher fast richtig). Ob der Hinweis geholfen hat, weißt
     // nur du: „Hinweis gebraucht“ macht daraus fast richtig. Unverändert geprüft heißt „so gemeint“: kein „Vertippt“ für das Wort.
@@ -1110,7 +1118,7 @@ function resDetail(x, ex, c, ra, lang){
   // gestrichen an ihrem Platz steht
   if (x.ty === 'cloze') {
     const cz = ex.type === 'cloze' ? clozeOf(ex) : null, fix = cz ? clozeFix(ex, c) || cz.gap : '', at = cz ? cz.pos : d.prompt ? d.prompt.indexOf('___') : -1;
-    if (at >= 0) { x.full = cz ? solShown(lang, ex, c) : d.full; x.at = at; x.fix = cz ? fix : x.full.slice(at, x.full.length - (d.prompt.length - at - 3)); }
+    if (at >= 0) { x.full = cz ? solShown(lang, ex, c) : genFull(ex, c); x.at = at; x.fix = cz ? fix : x.full.slice(at, x.full.length - (d.prompt.length - at - 3)); }
   }
   if (!x.good && ra.topicOk) x.off = 1;
   Object.assign(x, roundWhy(lang, ex, c));
@@ -1127,6 +1135,8 @@ function roundWhy(lang, ex, c){
     if (k === 'norm') return { why:`${normVerdict(c.why.norm)}, gefragt war ${NORM_NAME[c.why.norm]}` };
     if (k === 'hesit') return { why:`Nach dem Hinweis auf „${c.why.typed}“` };
     if (k === 'typo') return { why:'Tippfehler' };
+    if (k === 'pick') return { why:'Mit der Auswahl gelöst' };
+    if (k === 'loose') return { why:`‹${String(c.input).trim()}› heißt „${c.why.mean}“` };
     if (k === 'vocab') return { cmp:fixInfo(lang, ex, c).rows };
     return { why:lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.' };
   }
@@ -1174,7 +1184,7 @@ function next(){
     if (counts) {
       const ra = recordAnswer(r.lang, ex, c, good);
       const item = ex.id ? itemById(ex.id) : null;
-      (r.res = r.res || []).push(resDetail({ good, near:c.result === 'near', fresh:!!f.fresh, id:ex.id || null, gen:ex.type === 'gen' ? ex.gen : undefined, trap:ex.type === 'gen' && ex.data ? c.partTrap || ex.data.trap : undefined, target:item ? taskTarget(ex) : (ex.data && (ex.data.full || ex.data.answers[0])) || '' }, ex, c, ra, r.lang));
+      (r.res = r.res || []).push(resDetail({ good, near:c.result === 'near', fresh:!!f.fresh, id:ex.id || null, gen:ex.type === 'gen' ? ex.gen : undefined, trap:ex.type === 'gen' && ex.data ? c.partTrap || ex.data.trap : undefined, target:item ? taskTarget(ex) : (ex.data && genFull(ex, c)) || '' }, ex, c, ra, r.lang));
     } else if (ex.vk) verbLink(r, ex, good);
     else if (ex.id) {
       // Zweiter Versuch eines falschen Satzes: am Rundenende „beim zweiten Mal richtig“
@@ -1225,7 +1235,8 @@ function next(){
     if (ex.type === 'gen'  && counts) {
       const g = DB.gen[ex.gen] || (DB.gen[ex.gen] = { ok:0, bad:0 });
       if (good) g.ok++; else g.bad++;
-      g.recent = (g.recent || []).concat(good ? 1 : 0).slice(-50); g.d = today();
+      // Mit der Auswahl gelöst oder etwas anderes gesagt: noch nicht aus dem Kopf gewusst, also kein Schritt zu „sitzt“
+      g.recent = (g.recent || []).concat(good && !(ex.data.tip === 'Auswahl' && (c.tip || (c.why && c.why.kind === 'loose'))) ? 1 : 0).slice(-50); g.d = today(); if (ex.data.tip === 'Auswahl') g.o = 1;
       if (ex.data.kind === 'genus') {
         DB.genus = DB.genus || {}; const gl = DB.genus[r.lang] = DB.genus[r.lang] || {};
         const w = gl[ex.data.word] = gl[ex.data.word] || { ok:0, bad:0 };

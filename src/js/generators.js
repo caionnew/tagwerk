@@ -291,7 +291,7 @@ function genSerEstar(){
   ];
   const [es, de, ans, note, also, more = []] = pickWeighted(frames, f => f[0])[1]();
   // Lücke am Satzanfang („___ las tres.“): Der fertige Satz beginnt groß
-  return { prompt:es, deLine:de, answers:[ans, ...more], label:'Setz ser oder estar ein', among:['ser', 'estar'], also, note, gap:true, full:es.startsWith('___') ? capFirst(ans) + es.slice(3) : es.replace('___', ans) };
+  return { prompt:es, deLine:de, answers:[ans, ...more], label:'Setz ser oder estar ein', quiet:true, ask:'ser / estar', among:['ser', 'estar'], also, note, gap:true, full:es.startsWith('___') ? capFirst(ans) + es.slice(3) : es.replace('___', ans) };
 }
 
 /* ---------- por oder para ---------- */
@@ -314,7 +314,7 @@ function genPorPara(){
   const para = Math.random() < 0.5;
   const [es, de, note, also] = pick(para ? PP_PARA : PP_POR)();
   const ans = es.startsWith('___') ? (para ? 'Para' : 'Por') : (para ? 'para' : 'por');
-  return { prompt:es, deLine:de, answers:[ans.toLowerCase()], label:'Setz por oder para ein', among:['por', 'para'], also, note, gap:true, full:es.replace('___', ans) };
+  return { prompt:es, deLine:de, answers:[ans.toLowerCase()], label:'Setz por oder para ein', quiet:true, ask:'por / para', among:['por', 'para'], also, note, gap:true, full:es.replace('___', ans) };
 }
 
 /* ---------- Stellung von „inte“ und anderen Satzadverbien ---------- */
@@ -395,100 +395,102 @@ function genInte(){
 
 
 /* ---------- Konnektoren (B1–B2): Satzlogik. Feste Verbindungen (fatta ett beslut) sind seit 24.88.0 ein Satzbank-Thema (kollok) ---------- */
-// [Satz mit ___, Lösung, drei Optionen, Deutsch, Erklärung]
+// [Satz mit ___, Lösung, drei Optionen, Deutsch, Erklärung, was sonst noch richtig ist]
+// Die Auswahl steht seit 26.12.41 erst auf Tippen da (d.tip). Darum gilt alles, was im Satz dasselbe heißt; „~när: wenn“ passt in den
+// Satz, heißt aber etwas anderes als im Deutschen und zählt als fast richtig, mit dieser Bedeutung (d.loose).
 const VERB_SV = [
-  ['Det regnade hela dagen. ___ stannade vi inne.', 'Därför', ['Därför', 'Dessutom', 'Däremot'], 'Es regnete den ganzen Tag. Deshalb blieben wir drinnen.', 'därför = deshalb (Folge). Danach Inversion: Därför stannade vi.'],
-  ['Lägenheten är billig. ___ ligger den nära stationen.', 'Dessutom', ['Dessutom', 'Däremot', 'Därför'], 'Die Wohnung ist billig. Außerdem liegt sie nah am Bahnhof.', 'dessutom = außerdem (Zusatz).'],
-  ['Min bror älskar fotboll. Jag ___ tycker att det är tråkigt.', 'däremot', ['däremot', 'dessutom', 'därför'], 'Mein Bruder liebt Fußball. Ich dagegen finde es langweilig.', 'däremot = dagegen (Gegensatz).'],
-  ['Vi gick ut ___ det regnade.', 'trots att', ['trots att', 'eftersom', 'så att'], 'Wir gingen raus, obwohl es regnete.', 'trots att = obwohl, danach Nebensatz-Wortstellung.'],
-  ['Jag tar bussen ___ jag inte har något körkort.', 'eftersom', ['eftersom', 'fast', 'medan'], 'Ich nehme den Bus, weil ich keinen Führerschein habe.', 'eftersom = weil. fast = obwohl, medan = während.'],
-  ['Hon pratade tyst ___ barnen inte skulle vakna.', 'så att', ['så att', 'trots att', 'eftersom'], 'Sie sprach leise, damit die Kinder nicht aufwachten.', 'så att = damit, sodass.'],
-  ['___ jag lagade mat dukade han bordet.', 'Medan', ['Medan', 'Innan', 'Eftersom'], 'Während ich kochte, deckte er den Tisch.', 'medan = während (gleichzeitig).'],
-  ['Ring mig ___ du kommer fram.', 'när', ['när', 'om', 'innan'], 'Ruf mich an, wenn du ankommst.', 'när = wenn (zeitlich, es passiert sicher). om = falls.'],
+  ['Det regnade hela dagen. ___ stannade vi inne.', 'Därför', ['Därför', 'Dessutom', 'Däremot'], 'Es regnete den ganzen Tag. Deshalb blieben wir drinnen.', 'därför = deshalb (Folge). Danach Inversion: Därför stannade vi.', ['Följaktligen', 'Alltså', 'Således', 'Av den anledningen', 'På grund av det']],
+  ['Lägenheten är billig. ___ ligger den nära stationen.', 'Dessutom', ['Dessutom', 'Däremot', 'Därför'], 'Die Wohnung ist billig. Außerdem liegt sie nah am Bahnhof.', 'dessutom = außerdem (Zusatz).', ['Därtill', 'Därutöver', 'Utöver det']],
+  ['Min bror älskar fotboll. Jag ___ tycker att det är tråkigt.', 'däremot', ['däremot', 'dessutom', 'därför'], 'Mein Bruder liebt Fußball. Ich dagegen finde es langweilig.', 'däremot = dagegen (Gegensatz).', ['å andra sidan']],
+  ['Vi gick ut ___ det regnade.', 'trots att', ['trots att', 'eftersom', 'så att'], 'Wir gingen raus, obwohl es regnete.', 'trots att = obwohl, danach Nebensatz-Wortstellung.', ['fast', 'fastän', 'även om']],
+  ['Jag tar bussen ___ jag inte har något körkort.', 'eftersom', ['eftersom', 'fast', 'medan'], 'Ich nehme den Bus, weil ich keinen Führerschein habe.', 'eftersom = weil. fast = obwohl, medan = während.', ['därför att', 'för att', 'då', 'i och med att', 'emedan']],
+  ['Hon pratade tyst ___ barnen inte skulle vakna.', 'så att', ['så att', 'trots att', 'eftersom'], 'Sie sprach leise, damit die Kinder nicht aufwachten.', 'så att = damit, sodass.', ['för att', 'så']],
+  ['___ jag lagade mat dukade han bordet.', 'Medan', ['Medan', 'Innan', 'Eftersom'], 'Während ich kochte, deckte er den Tisch.', 'medan = während (gleichzeitig).', ['Samtidigt som', 'Under tiden som', 'Under tiden', '~När: als']],
+  ['Ring mig ___ du kommer fram.', 'när', ['när', 'om', 'innan'], 'Ruf mich an, wenn du ankommst.', 'när = wenn (zeitlich, es passiert sicher). om = falls.', ['då', '~så fort: sobald', '~så snart: sobald', '~om: falls']],
   ['Han är inte bara snäll ___ också rolig.', 'utan', ['utan', 'men', 'och'], 'Er ist nicht nur nett, sondern auch witzig.', 'Nach Verneinung heißt „sondern“ utan, nicht men.'],
-  ['Tåget var försenat. ___ missade vi mötet.', 'Följaktligen', ['Följaktligen', 'Däremot', 'Dessutom'], 'Der Zug hatte Verspätung. Folglich verpassten wir das Treffen.', 'följaktligen = folglich (gehoben). Danach Inversion: Följaktligen missade vi.'],
-  ['Han har bott här i tio år. ___ pratar han nästan ingen svenska.', 'Ändå', ['Ändå', 'Därför', 'Alltså'], 'Er wohnt seit zehn Jahren hier. Trotzdem spricht er kaum Schwedisch.', 'ändå = trotzdem. Danach Inversion: Ändå pratar han.'],
-  ['___ jag vet har ingen ringt.', 'Såvitt', ['Såvitt', 'Såsom', 'Sålunda'], 'Soweit ich weiß, hat niemand angerufen.', 'såvitt jag vet = soweit ich weiß.'],
-  ['Du får låna bilen ___ du kör försiktigt.', 'förutsatt att', ['förutsatt att', 'trots att', 'så att'], 'Du darfst dir das Auto leihen, vorausgesetzt, du fährst vorsichtig.', 'förutsatt att = vorausgesetzt, dass.'],
-  ['Vi åker ___ det regnar eller inte.', 'oavsett om', ['oavsett om', 'eftersom', 'medan'], 'Wir fahren, egal ob es regnet oder nicht.', 'oavsett om = egal ob.'],
-  ['___ priserna har stigit handlar folk mindre.', 'I och med att', ['I och med att', 'Trots att', 'Innan'], 'Da die Preise gestiegen sind, kaufen die Leute weniger ein.', 'i och med att = dadurch dass, da. Nach dem Nebensatz folgt Inversion: handlar folk.'],
-  ['Hon pluggar ___ hon arbetar heltid.', 'samtidigt som', ['samtidigt som', 'innan', 'sedan'], 'Sie studiert und arbeitet gleichzeitig Vollzeit.', 'samtidigt som = gleichzeitig, während.'],
-  ['Det var kallt ute. ___ var det soligt.', 'Å andra sidan', ['Å andra sidan', 'Därför', 'Följaktligen'], 'Draußen war es kalt. Andererseits war es sonnig.', 'å andra sidan = andererseits. Danach Inversion: var det.'],
-  ['Vi ses klockan sju, ___ du inte hör något annat från mig.', 'såvida', ['såvida', 'eftersom', 'därför'], 'Wir sehen uns um sieben, sofern du nichts anderes von mir hörst.', 'såvida inte = sofern nicht, es sei denn. „inte“ steht im Nebensatz vor dem Verb.'],
-  ['___ hon var sjuk gick hon till jobbet.', 'Fastän', ['Fastän', 'Eftersom', 'Sedan'], 'Obwohl sie krank war, ging sie zur Arbeit.', 'fastän = obwohl (wie trots att).'],
-  ['Det var mörkt, ___ vi tände ljus.', 'så', ['så', 'för', 'men'], 'Es war dunkel, also zündeten wir Kerzen an.', 'så = also, deshalb (Folge).'],
-  ['Jag kan inte komma, ___ jag är sjuk.', 'för', ['för', 'så', 'fast'], 'Ich kann nicht kommen, denn ich bin krank.', 'för = denn, danach normale Wortstellung.'],
-  ['Ta på dig jackan, ___ fryser du.', 'annars', ['annars', 'därför', 'dessutom'], 'Zieh dir die Jacke an, sonst frierst du.', 'annars = sonst. Danach Inversion: annars fryser du.'],
-  ['Bussen kom aldrig. ___ tog vi en taxi.', 'I stället', ['I stället', 'Dessutom', 'Annars'], 'Der Bus kam nie. Stattdessen nahmen wir ein Taxi.', 'i stället = stattdessen. Danach Inversion: I stället tog vi.'],
-  ['Lägenheten är ___ liten, men den har en stor balkong.', 'visserligen', ['visserligen', 'dessutom', 'därför'], 'Die Wohnung ist zwar klein, aber sie hat einen großen Balkon.', 'visserligen … men = zwar … aber.'],
+  ['Tåget var försenat. ___ missade vi mötet.', 'Följaktligen', ['Följaktligen', 'Däremot', 'Dessutom'], 'Der Zug hatte Verspätung. Folglich verpassten wir das Treffen.', 'följaktligen = folglich (gehoben). Danach Inversion: Följaktligen missade vi.', ['Därför', 'Alltså', 'Således', 'Därmed', 'Av den anledningen', 'På grund av det']],
+  ['Han har bott här i tio år. ___ pratar han nästan ingen svenska.', 'Ändå', ['Ändå', 'Därför', 'Alltså'], 'Er wohnt seit zehn Jahren hier. Trotzdem spricht er kaum Schwedisch.', 'ändå = trotzdem. Danach Inversion: Ändå pratar han.', ['Trots det', 'Trots detta', 'Likväl', 'Icke desto mindre', 'Inte desto mindre']],
+  ['___ jag vet har ingen ringt.', 'Såvitt', ['Såvitt', 'Såsom', 'Sålunda'], 'Soweit ich weiß, hat niemand angerufen.', 'såvitt jag vet = soweit ich weiß.', ['Så vitt', 'Vad', 'Efter vad']],
+  ['Du får låna bilen ___ du kör försiktigt.', 'förutsatt att', ['förutsatt att', 'trots att', 'så att'], 'Du darfst dir das Auto leihen, vorausgesetzt, du fährst vorsichtig.', 'förutsatt att = vorausgesetzt, dass.', ['under förutsättning att', 'bara', 'så länge', 'på villkor att', '~om: wenn']],
+  ['Vi åker ___ det regnar eller inte.', 'oavsett om', ['oavsett om', 'eftersom', 'medan'], 'Wir fahren, egal ob es regnet oder nicht.', 'oavsett om = egal ob.', ['vare sig', 'antingen', 'oberoende av om']],
+  ['___ priserna har stigit handlar folk mindre.', 'I och med att', ['I och med att', 'Trots att', 'Innan'], 'Da die Preise gestiegen sind, kaufen die Leute weniger ein.', 'i och med att = dadurch dass, da. Nach dem Nebensatz folgt Inversion: handlar folk.', ['Eftersom', 'Då', 'Därför att', 'På grund av att']],
+  ['Hon pluggar ___ hon arbetar heltid.', 'samtidigt som', ['samtidigt som', 'innan', 'sedan'], 'Sie studiert und arbeitet gleichzeitig Vollzeit.', 'samtidigt som = gleichzeitig, während.', ['medan', 'på samma gång som']],
+  ['Det var kallt ute. ___ var det soligt.', 'Å andra sidan', ['Å andra sidan', 'Därför', 'Följaktligen'], 'Draußen war es kalt. Andererseits war es sonnig.', 'å andra sidan = andererseits. Danach Inversion: var det.', ['Däremot', '~Samtidigt: gleichzeitig', '~Dessutom: außerdem']],
+  ['Vi ses klockan sju, ___ du inte hör något annat från mig.', 'såvida', ['såvida', 'eftersom', 'därför'], 'Wir sehen uns um sieben, sofern du nichts anderes von mir hörst.', 'såvida inte = sofern nicht, es sei denn. „inte“ steht im Nebensatz vor dem Verb.', ['om', 'ifall', 'så länge']],
+  ['___ hon var sjuk gick hon till jobbet.', 'Fastän', ['Fastän', 'Eftersom', 'Sedan'], 'Obwohl sie krank war, ging sie zur Arbeit.', 'fastän = obwohl (wie trots att).', ['Trots att', 'Fast', 'Även om']],
+  ['Det var mörkt, ___ vi tände ljus.', 'så', ['så', 'för', 'men'], 'Es war dunkel, also zündeten wir Kerzen an.', 'så = also, deshalb (Folge).', ['varför']],
+  ['Jag kan inte komma, ___ jag är sjuk.', 'för', ['för', 'så', 'fast'], 'Ich kann nicht kommen, denn ich bin krank.', 'för = denn, danach normale Wortstellung.', ['eftersom', 'därför att', 'för att', 'då', 'ty']],
+  ['Ta på dig jackan, ___ fryser du.', 'annars', ['annars', 'därför', 'dessutom'], 'Zieh dir die Jacke an, sonst frierst du.', 'annars = sonst. Danach Inversion: annars fryser du.', ['i annat fall', 'eljest']],
+  ['Bussen kom aldrig. ___ tog vi en taxi.', 'I stället', ['I stället', 'Dessutom', 'Annars'], 'Der Bus kam nie. Stattdessen nahmen wir ein Taxi.', 'i stället = stattdessen. Danach Inversion: I stället tog vi.', ['Istället']],
+  ['Lägenheten är ___ liten, men den har en stor balkong.', 'visserligen', ['visserligen', 'dessutom', 'därför'], 'Die Wohnung ist zwar klein, aber sie hat einen großen Balkon.', 'visserligen … men = zwar … aber.', ['förvisso', 'i och för sig', '~visst: anscheinend']],
   ['Vi kan ___ ta tåget eller flyga.', 'antingen', ['antingen', 'både', 'medan'], 'Wir können entweder den Zug nehmen oder fliegen.', 'antingen … eller = entweder … oder. varken … eller = weder … noch.'],
-  ['Han dricker ___ kaffe eller te, bara vatten.', 'varken', ['varken', 'antingen', 'både'], 'Er trinkt weder Kaffee noch Tee, nur Wasser.', 'varken … eller = weder … noch.'],
+  ['Han dricker ___ kaffe eller te, bara vatten.', 'varken', ['varken', 'antingen', 'både'], 'Er trinkt weder Kaffee noch Tee, nur Wasser.', 'varken … eller = weder … noch.', ['vare sig']],
   ['Hon talar ___ spanska och portugisiska.', 'både', ['både', 'varken', 'antingen'], 'Sie spricht sowohl Spanisch als auch Portugiesisch.', 'både … och = sowohl … als auch.'],
   ['Tvätta händerna ___ du äter.', 'innan', ['innan', 'tills', 'sedan'], 'Wasch dir die Hände, bevor du isst.', 'innan = bevor. sedan = seit, nachdem; tills = bis.'],
-  ['Vänta här ___ jag kommer tillbaka.', 'tills', ['tills', 'innan', 'medan'], 'Warte hier, bis ich zurückkomme.', 'tills = bis (zeitlich).'],
-  ['___ hon flyttade hit har hon bytt jobb två gånger.', 'Sedan', ['Sedan', 'Innan', 'Tills'], 'Seit sie hierhergezogen ist, hat sie zweimal die Stelle gewechselt.', 'sedan = seit, mit Perfekt im Hauptsatz: har hon bytt.'],
-  ['Ring mig ___ du vet något!', 'så fort', ['så fort', 'trots att', 'så att'], 'Ruf mich an, sobald du etwas weißt!', 'så fort = sobald.'],
-  ['Matchen spelas ___ det regnar.', 'även om', ['även om', 'eftersom', 'så att'], 'Das Spiel findet statt, auch wenn es regnet.', 'även om = auch wenn, selbst wenn.'],
+  ['Vänta här ___ jag kommer tillbaka.', 'tills', ['tills', 'innan', 'medan'], 'Warte hier, bis ich zurückkomme.', 'tills = bis (zeitlich).', ['till dess att', 'tills dess att', 'till dess']],
+  ['___ hon flyttade hit har hon bytt jobb två gånger.', 'Sedan', ['Sedan', 'Innan', 'Tills'], 'Seit sie hierhergezogen ist, hat sie zweimal die Stelle gewechselt.', 'sedan = seit, mit Perfekt im Hauptsatz: har hon bytt.', ['Sen', 'Ända sedan', 'Alltsedan']],
+  ['Ring mig ___ du vet något!', 'så fort', ['så fort', 'trots att', 'så att'], 'Ruf mich an, sobald du etwas weißt!', 'så fort = sobald.', ['så snart', 'så fort som', 'så snart som', '~när: wenn']],
+  ['Matchen spelas ___ det regnar.', 'även om', ['även om', 'eftersom', 'så att'], 'Das Spiel findet statt, auch wenn es regnet.', 'även om = auch wenn, selbst wenn.', ['även ifall', 'till och med om', '~trots att: obwohl', '~fast: obwohl', '~fastän: obwohl']],
   ['___ mer jag läser om saken, desto mindre förstår jag.', 'Ju', ['Ju', 'Så', 'Än'], 'Je mehr ich darüber lese, desto weniger verstehe ich.', 'ju … desto = je … desto.'],
-  ['Du får stanna ___ du vill.', 'så länge', ['så länge', 'så att', 'trots att'], 'Du darfst bleiben, solange du willst.', 'så länge = solange.'],
+  ['Du får stanna ___ du vill.', 'så länge', ['så länge', 'så att', 'trots att'], 'Du darfst bleiben, solange du willst.', 'så länge = solange.', ['så länge som']],
   ['Han lämnade festen ___ säga hej då till någon.', 'utan att', ['utan att', 'så att', 'eftersom'], 'Er verließ die Party, ohne sich von jemandem zu verabschieden.', 'utan att = ohne zu.'],
-  ['Hon sparar varje månad ___ kunna resa till Japan.', 'för att', ['för att', 'så att', 'eftersom'], 'Sie spart jeden Monat, um nach Japan reisen zu können.', 'för att = um zu.'],
-  ['Han beter sig ___ ingenting har hänt.', 'som om', ['som om', 'även om', 'så att'], 'Er benimmt sich, als ob nichts passiert wäre.', 'som om = als ob, mit normaler Zeitform: som om ingenting har hänt.'],
-  ['Tåget var försenat, ___ gjorde att vi missade mötet.', 'vilket', ['vilket', 'som', 'vad'], 'Der Zug hatte Verspätung, was dazu führte, dass wir die Besprechung verpassten.', 'vilket = was, bezogen auf den ganzen Satz davor. som bezieht sich nur auf ein Wort.'],
-  ['Jag kan inte komma i morgon. Jag ska ___ till tandläkaren.', 'nämligen', ['nämligen', 'däremot', 'annars'], 'Ich kann morgen nicht kommen. Ich muss nämlich zum Zahnarzt.', 'nämligen = nämlich; steht nach dem Verb.'],
-  ['Butiken stänger om tio minuter. Vi måste ___ skynda oss.', 'alltså', ['alltså', 'däremot', 'visserligen'], 'Der Laden schließt in zehn Minuten. Wir müssen uns also beeilen.', 'alltså = also, folglich.'],
-  ['Planen är bra. Den är ___ ganska dyr.', 'dock', ['dock', 'därför', 'alltså'], 'Der Plan ist gut. Er ist allerdings ziemlich teuer.', 'dock = jedoch, allerdings (gehoben); steht nach dem Verb.'],
-  ['Först tvättar man grönsakerna, ___ skär man dem i bitar.', 'sedan', ['sedan', 'innan', 'medan'], 'Zuerst wäscht man das Gemüse, dann schneidet man es in Stücke.', 'sedan = dann, danach, mit Inversion: sedan skär man. Umgangssprachlich: sen.']
+  ['Hon sparar varje månad ___ kunna resa till Japan.', 'för att', ['för att', 'så att', 'eftersom'], 'Sie spart jeden Monat, um nach Japan reisen zu können.', 'för att = um zu.', ['i syfte att']],
+  ['Han beter sig ___ ingenting har hänt.', 'som om', ['som om', 'även om', 'så att'], 'Er benimmt sich, als ob nichts passiert wäre.', 'som om = als ob, mit normaler Zeitform: som om ingenting har hänt.', ['precis som om', 'som att', 'såsom om']],
+  ['Tåget var försenat, ___ gjorde att vi missade mötet.', 'vilket', ['vilket', 'som', 'vad'], 'Der Zug hatte Verspätung, was dazu führte, dass wir die Besprechung verpassten.', 'vilket = was, bezogen auf den ganzen Satz davor. som bezieht sich nur auf ein Wort.', ['något som', 'och det']],
+  ['Jag kan inte komma i morgon. Jag ska ___ till tandläkaren.', 'nämligen', ['nämligen', 'däremot', 'annars'], 'Ich kann morgen nicht kommen. Ich muss nämlich zum Zahnarzt.', 'nämligen = nämlich; steht nach dem Verb.', ['~ju: ja']],
+  ['Butiken stänger om tio minuter. Vi måste ___ skynda oss.', 'alltså', ['alltså', 'däremot', 'visserligen'], 'Der Laden schließt in zehn Minuten. Wir müssen uns also beeilen.', 'alltså = also, folglich.', ['därför', 'således', 'följaktligen']],
+  ['Planen är bra. Den är ___ ganska dyr.', 'dock', ['dock', 'därför', 'alltså'], 'Der Plan ist gut. Er ist allerdings ziemlich teuer.', 'dock = jedoch, allerdings (gehoben); steht nach dem Verb.', ['däremot', 'emellertid']],
+  ['Först tvättar man grönsakerna, ___ skär man dem i bitar.', 'sedan', ['sedan', 'innan', 'medan'], 'Zuerst wäscht man das Gemüse, dann schneidet man es in Stücke.', 'sedan = dann, danach, mit Inversion: sedan skär man. Umgangssprachlich: sen.', ['sen', 'därefter', 'därpå', 'efter det']]
 ];
 const VERB_ES = [
-  ['Estudió mucho; ___, suspendió el examen.', 'sin embargo', ['sin embargo', 'por lo tanto', 'además'], 'Er hat viel gelernt; trotzdem ist er durchgefallen.', 'sin embargo = trotzdem, jedoch (Gegensatz).'],
-  ['No tenía dinero; ___, no fue al concierto.', 'por lo tanto', ['por lo tanto', 'sin embargo', 'en cambio'], 'Er hatte kein Geld; deshalb ging er nicht zum Konzert.', 'por lo tanto = deshalb, folglich.'],
-  ['El hotel es barato y, ___, está en el centro.', 'además', ['además', 'en cambio', 'sin embargo'], 'Das Hotel ist günstig und liegt außerdem im Zentrum.', 'además = außerdem.'],
-  ['A mí me encanta el frío; mi hermana, ___, prefiere el verano.', 'en cambio', ['en cambio', 'además', 'por eso'], 'Ich liebe die Kälte; meine Schwester dagegen mag lieber den Sommer.', 'en cambio = dagegen.'],
-  ['Te lo explico ___ lo entiendas.', 'para que', ['para que', 'porque', 'aunque'], 'Ich erkläre es dir, damit du es verstehst.', 'para que = damit, immer mit Subjuntivo.'],
-  ['___ hacía frío, salimos a pasear.', 'Aunque', ['Aunque', 'Porque', 'Como'], 'Obwohl es kalt war, gingen wir spazieren.', 'aunque = obwohl.'],
-  ['___ no contestabas, te dejé un mensaje.', 'Como', ['Como', 'Porque', 'Aunque'], 'Da du nicht geantwortet hast, habe ich dir eine Nachricht hinterlassen.', 'Am Satzanfang heißt „da, weil“ como, nicht porque.'],
+  ['Estudió mucho; ___, suspendió el examen.', 'sin embargo', ['sin embargo', 'por lo tanto', 'además'], 'Er hat viel gelernt; trotzdem ist er durchgefallen.', 'sin embargo = trotzdem, jedoch (Gegensatz).', ['no obstante', 'aun así', 'a pesar de ello', 'a pesar de eso', 'a pesar de todo', 'pese a ello', 'con todo']],
+  ['No tenía dinero; ___, no fue al concierto.', 'por lo tanto', ['por lo tanto', 'sin embargo', 'en cambio'], 'Er hatte kein Geld; deshalb ging er nicht zum Konzert.', 'por lo tanto = deshalb, folglich.', ['por tanto', 'por consiguiente', 'en consecuencia', 'por eso', 'por ello', 'por esa razón', 'por esta razón', 'por ese motivo', 'por este motivo']],
+  ['El hotel es barato y, ___, está en el centro.', 'además', ['además', 'en cambio', 'sin embargo'], 'Das Hotel ist günstig und liegt außerdem im Zentrum.', 'además = außerdem.', ['encima', 'aparte', 'asimismo']],
+  ['A mí me encanta el frío; mi hermana, ___, prefiere el verano.', 'en cambio', ['en cambio', 'además', 'por eso'], 'Ich liebe die Kälte; meine Schwester dagegen mag lieber den Sommer.', 'en cambio = dagegen.', ['por el contrario', 'por su parte', 'sin embargo']],
+  ['Te lo explico ___ lo entiendas.', 'para que', ['para que', 'porque', 'aunque'], 'Ich erkläre es dir, damit du es verstehst.', 'para que = damit, immer mit Subjuntivo.', ['a fin de que', 'con el fin de que', 'de modo que', 'de manera que', 'de forma que']],
+  ['___ hacía frío, salimos a pasear.', 'Aunque', ['Aunque', 'Porque', 'Como'], 'Obwohl es kalt war, gingen wir spazieren.', 'aunque = obwohl.', ['Si bien', 'A pesar de que', 'Pese a que', 'Aun cuando']],
+  ['___ no contestabas, te dejé un mensaje.', 'Como', ['Como', 'Porque', 'Aunque'], 'Da du nicht geantwortet hast, habe ich dir eine Nachricht hinterlassen.', 'Am Satzanfang heißt „da, weil“ como, nicht porque.', ['Ya que', 'Puesto que', 'Dado que', 'Visto que', 'En vista de que']],
   ['No es caro, ___ barato.', 'sino', ['sino', 'pero', 'sin embargo'], 'Es ist nicht teuer, sondern billig.', 'Nach Verneinung heißt „sondern“ sino.'],
   ['Llámame en ___ llegues.', 'cuanto', ['cuanto', 'cuando', 'mientras'], 'Ruf mich an, sobald du ankommst.', 'en cuanto = sobald; bei Zukünftigem mit Subjuntivo.'],
-  ['Iremos a la playa ___ que no llueva.', 'siempre', ['siempre', 'aunque', 'ya'], 'Wir fahren an den Strand, sofern es nicht regnet.', 'siempre que + Subjuntivo = sofern, vorausgesetzt dass.'],
-  ['Llovía a cántaros; ___, el partido se jugó.', 'no obstante', ['no obstante', 'por consiguiente', 'además'], 'Es regnete in Strömen; dennoch wurde das Spiel ausgetragen.', 'no obstante = dennoch, jedoch (gehoben).'],
-  ['Ha subido el precio de la gasolina; ___, la gente usa más el tren.', 'por consiguiente', ['por consiguiente', 'no obstante', 'en cambio'], 'Der Benzinpreis ist gestiegen; folglich nutzen die Leute mehr den Zug.', 'por consiguiente = folglich.'],
-  ['Te presto el coche ___ me lo devuelvas mañana.', 'con tal de que', ['con tal de que', 'a pesar de que', 'ya que'], 'Ich leihe dir das Auto, vorausgesetzt, du gibst es mir morgen zurück.', 'con tal de que = vorausgesetzt, dass; immer mit Subjuntivo.'],
-  ['No iré ___ me lo pidas tú.', 'a no ser que', ['a no ser que', 'puesto que', 'así que'], 'Ich gehe nicht hin, es sei denn, du bittest mich darum.', 'a no ser que = es sei denn; immer mit Subjuntivo.'],
-  ['___ estás aquí, ayúdame con esto.', 'Ya que', ['Ya que', 'Aunque', 'Para que'], 'Wo du schon hier bist, hilf mir dabei.', 'ya que = da ja, wo schon (bekannter Grund).'],
+  ['Iremos a la playa ___ que no llueva.', 'siempre', ['siempre', 'aunque', 'ya'], 'Wir fahren an den Strand, sofern es nicht regnet.', 'siempre que + Subjuntivo = sofern, vorausgesetzt dass.', ['con tal de', 'a condición de', 'con la condición de', '~en caso de: falls']],
+  ['Llovía a cántaros; ___, el partido se jugó.', 'no obstante', ['no obstante', 'por consiguiente', 'además'], 'Es regnete in Strömen; dennoch wurde das Spiel ausgetragen.', 'no obstante = dennoch, jedoch (gehoben).', ['sin embargo', 'aun así', 'a pesar de ello', 'a pesar de eso', 'a pesar de todo', 'pese a ello', 'con todo']],
+  ['Ha subido el precio de la gasolina; ___, la gente usa más el tren.', 'por consiguiente', ['por consiguiente', 'no obstante', 'en cambio'], 'Der Benzinpreis ist gestiegen; folglich nutzen die Leute mehr den Zug.', 'por consiguiente = folglich.', ['por lo tanto', 'por tanto', 'en consecuencia', 'por eso', 'por ello', 'por esa razón', 'por esta razón', 'por ese motivo', 'por este motivo']],
+  ['Te presto el coche ___ me lo devuelvas mañana.', 'con tal de que', ['con tal de que', 'a pesar de que', 'ya que'], 'Ich leihe dir das Auto, vorausgesetzt, du gibst es mir morgen zurück.', 'con tal de que = vorausgesetzt, dass; immer mit Subjuntivo.', ['siempre que', 'siempre y cuando', 'a condición de que', 'con la condición de que', 'mientras']],
+  ['No iré ___ me lo pidas tú.', 'a no ser que', ['a no ser que', 'puesto que', 'así que'], 'Ich gehe nicht hin, es sei denn, du bittest mich darum.', 'a no ser que = es sei denn; immer mit Subjuntivo.', ['a menos que', 'salvo que', 'excepto que']],
+  ['___ estás aquí, ayúdame con esto.', 'Ya que', ['Ya que', 'Aunque', 'Para que'], 'Wo du schon hier bist, hilf mir dabei.', 'ya que = da ja, wo schon (bekannter Grund).', ['Puesto que', 'Como', 'Dado que', 'Visto que', '~Ahora que: jetzt, wo']],
   ['___ de que estaba cansado, siguió trabajando.', 'A pesar', ['A pesar', 'En vez', 'Antes'], 'Obwohl er müde war, arbeitete er weiter.', 'a pesar de que = obwohl.'],
-  ['No solo no me ayudó, ___ se rio de mí.', 'sino que', ['sino que', 'pero', 'sin embargo'], 'Er hat mir nicht nur nicht geholfen, sondern mich sogar ausgelacht.', 'Vor einem konjugierten Verb heißt „sondern“ sino que.'],
-  ['Hacía mucho calor, ___ nos quedamos en casa.', 'así que', ['así que', 'aunque', 'para que'], 'Es war sehr heiß, also blieben wir zu Hause.', 'así que = also, deshalb (Folge).'],
-  ['Mi hermano es muy ordenado, ___ yo soy un desastre.', 'mientras que', ['mientras que', 'ya que', 'así que'], 'Mein Bruder ist sehr ordentlich, während ich ein Chaot bin.', 'mientras que = während (Gegensatz).'],
-  ['___ a la economía, el informe es optimista.', 'En cuanto', ['En cuanto', 'A pesar', 'Por lo tanto'], 'Was die Wirtschaft betrifft, ist der Bericht optimistisch.', 'en cuanto a = was … betrifft.'],
-  ['___ lo que dices, mañana hará buen tiempo.', 'Según', ['Según', 'Mientras', 'Aunque'], 'Nach dem, was du sagst, wird das Wetter morgen schön.', 'según = laut, nach.'],
-  ['Estudia mucho ___ aprobar.', 'con el fin de', ['con el fin de', 'a pesar de', 'en lugar de'], 'Er lernt viel, um zu bestehen.', 'con el fin de + Infinitiv = um zu (gehoben).'],
-  ['Llegó tarde; ___, perdió el tren.', 'por eso', ['por eso', 'sin embargo', 'en cambio'], 'Er kam spät; deshalb verpasste er den Zug.', 'por eso = deshalb, alltäglicher als por lo tanto.'],
-  ['Es una persona muy discreta; ___, no habla mucho de sí misma.', 'es decir', ['es decir', 'sin embargo', 'aunque'], 'Sie ist ein sehr zurückhaltender Mensch, das heißt, sie spricht nicht viel über sich.', 'es decir = das heißt.'],
-  ['___ llegues a casa, mándame un mensaje.', 'Cuando', ['Cuando', 'Si', 'Porque'], 'Wenn du zu Hause ankommst, schick mir eine Nachricht.', 'cuando + Subjuntivo für die Zukunft: cuando llegues. si steht nie mit Subjuntivo Präsens.'],
+  ['No solo no me ayudó, ___ se rio de mí.', 'sino que', ['sino que', 'pero', 'sin embargo'], 'Er hat mir nicht nur nicht geholfen, sondern mich sogar ausgelacht.', 'Vor einem konjugierten Verb heißt „sondern“ sino que.', ['sino que encima', 'sino que además', 'sino que incluso']],
+  ['Hacía mucho calor, ___ nos quedamos en casa.', 'así que', ['así que', 'aunque', 'para que'], 'Es war sehr heiß, also blieben wir zu Hause.', 'así que = also, deshalb (Folge).', ['de modo que', 'de manera que', 'de forma que', 'por lo que', 'conque', 'por eso', 'por lo tanto', 'por tanto']],
+  ['Mi hermano es muy ordenado, ___ yo soy un desastre.', 'mientras que', ['mientras que', 'ya que', 'así que'], 'Mein Bruder ist sehr ordentlich, während ich ein Chaot bin.', 'mientras que = während (Gegensatz).', ['mientras', 'en tanto que', 'en cambio', '~pero: aber', '~y: und']],
+  ['___ a la economía, el informe es optimista.', 'En cuanto', ['En cuanto', 'A pesar', 'Por lo tanto'], 'Was die Wirtschaft betrifft, ist der Bericht optimistisch.', 'en cuanto a = was … betrifft.', ['Respecto', 'Con respecto', 'En lo que respecta', 'Por lo que respecta', 'En lo referente']],
+  ['___ lo que dices, mañana hará buen tiempo.', 'Según', ['Según', 'Mientras', 'Aunque'], 'Nach dem, was du sagst, wird das Wetter morgen schön.', 'según = laut, nach.', ['De acuerdo con', 'Conforme a', 'Por', 'A juzgar por']],
+  ['Estudia mucho ___ aprobar.', 'con el fin de', ['con el fin de', 'a pesar de', 'en lugar de'], 'Er lernt viel, um zu bestehen.', 'con el fin de + Infinitiv = um zu (gehoben).', ['para', 'a fin de', 'con el objetivo de', 'con el propósito de', 'con la intención de', 'con objeto de']],
+  ['Llegó tarde; ___, perdió el tren.', 'por eso', ['por eso', 'sin embargo', 'en cambio'], 'Er kam spät; deshalb verpasste er den Zug.', 'por eso = deshalb, alltäglicher als por lo tanto.', ['por lo tanto', 'por tanto', 'por consiguiente', 'en consecuencia', 'por ello', 'por esa razón', 'por esta razón', 'por ese motivo', 'por este motivo']],
+  ['Es una persona muy discreta; ___, no habla mucho de sí misma.', 'es decir', ['es decir', 'sin embargo', 'aunque'], 'Sie ist ein sehr zurückhaltender Mensch, das heißt, sie spricht nicht viel über sich.', 'es decir = das heißt.', ['o sea', 'esto es', 'en otras palabras', 'dicho de otro modo']],
+  ['___ llegues a casa, mándame un mensaje.', 'Cuando', ['Cuando', 'Si', 'Porque'], 'Wenn du zu Hause ankommst, schick mir eine Nachricht.', 'cuando + Subjuntivo für die Zukunft: cuando llegues. si steht nie mit Subjuntivo Präsens.', ['~En cuanto: sobald', '~Apenas: sobald', '~Tan pronto como: sobald']],
   ['Salimos ___ de que empezara a llover.', 'antes', ['antes', 'en vez', 'por'], 'Wir gingen los, bevor es zu regnen begann.', 'antes de que + Subjuntivo = bevor.'],
-  ['Hablaba ___ si nada hubiera pasado.', 'como', ['como', 'aunque', 'porque'], 'Er sprach, als ob nichts passiert wäre.', 'como si + Subjuntivo Imperfecto = als ob.'],
+  ['Hablaba ___ si nada hubiera pasado.', 'como', ['como', 'aunque', 'porque'], 'Er sprach, als ob nichts passiert wäre.', 'como si + Subjuntivo Imperfecto = als ob.', ['igual que']],
   ['Lo hizo ___ que nadie se diera cuenta.', 'sin', ['sin', 'aunque', 'porque'], 'Er tat es, ohne dass es jemand merkte.', 'sin que + Subjuntivo = ohne dass.'],
-  ['Trabaja muchísimo; ___, nunca tiene dinero.', 'aun así', ['aun así', 'por eso', 'es decir'], 'Er arbeitet sehr viel; trotzdem hat er nie Geld.', 'aun así = trotzdem, dennoch.'],
-  ['___ estudies, sin práctica no aprobarás.', 'Por mucho que', ['Por mucho que', 'Ya que', 'Para que'], 'So viel du auch lernst, ohne Übung wirst du nicht bestehen.', 'por mucho que + Subjuntivo = so sehr auch, wie viel auch.'],
+  ['Trabaja muchísimo; ___, nunca tiene dinero.', 'aun así', ['aun así', 'por eso', 'es decir'], 'Er arbeitet sehr viel; trotzdem hat er nie Geld.', 'aun así = trotzdem, dennoch.', ['sin embargo', 'no obstante', 'a pesar de ello', 'a pesar de eso', 'a pesar de todo', 'pese a ello', 'con todo', 'así y todo']],
+  ['___ estudies, sin práctica no aprobarás.', 'Por mucho que', ['Por mucho que', 'Ya que', 'Para que'], 'So viel du auch lernst, ohne Übung wirst du nicht bestehen.', 'por mucho que + Subjuntivo = so sehr auch, wie viel auch.', ['Por más que', '~Aunque: auch wenn']],
   ['Hay muchas opciones; ___, podemos ir en tren o en autobús.', 'por ejemplo', ['por ejemplo', 'sin embargo', 'en cambio'], 'Es gibt viele Möglichkeiten; zum Beispiel können wir mit dem Zug oder mit dem Bus fahren.', 'por ejemplo = zum Beispiel.'],
-  ['Primero lava las verduras y ___ córtalas en trozos.', 'luego', ['luego', 'antes', 'mientras'], 'Wasch zuerst das Gemüse und schneide es dann in Stücke.', 'luego = dann, danach; auch: después.'],
-  ['No he terminado el informe; ___ lo he empezado.', 'ni siquiera', ['ni siquiera', 'por eso', 'además'], 'Ich habe den Bericht nicht fertig; ich habe ihn nicht einmal angefangen.', 'ni siquiera = nicht einmal.'],
-  ['Iré a la fiesta ___ esté cansado.', 'aunque', ['aunque', 'porque', 'para que'], 'Ich gehe zur Party, auch wenn ich müde bin.', 'aunque + Subjuntivo = auch wenn (offen, ob es so kommt).'],
-  ['Se quedó en casa ___ estaba enfermo.', 'porque', ['porque', 'aunque', 'para que'], 'Er blieb zu Hause, weil er krank war.', 'porque = weil, mit Indikativ.'],
-  ['___ la lluvia, el vuelo salió puntual.', 'A pesar de', ['A pesar de', 'Debido a', 'Gracias a'], 'Trotz des Regens startete der Flug pünktlich.', 'a pesar de + Nomen = trotz.'],
-  ['El tren no funcionaba, ___ fuimos en coche.', 'de modo que', ['de modo que', 'aunque', 'mientras'], 'Der Zug fuhr nicht, also fuhren wir mit dem Auto.', 'de modo que = sodass, also (Folge).'],
-  ['___ terminó la reunión, todos se fueron a casa.', 'En cuanto', ['En cuanto', 'Aunque', 'Para que'], 'Sobald die Besprechung zu Ende war, gingen alle nach Hause.', 'en cuanto = sobald; über Vergangenes mit Indikativ: en cuanto terminó.'],
-  ['Me encanta esta ciudad. ___, es demasiado cara.', 'Eso sí', ['Eso sí', 'Por eso', 'Es decir'], 'Ich liebe diese Stadt. Allerdings ist sie zu teuer.', 'eso sí = allerdings (Einschränkung, umgangssprachlich).'],
-  ['Ponte el abrigo, ___ hace mucho frío.', 'que', ['que', 'aunque', 'para que'], 'Zieh den Mantel an, denn es ist sehr kalt.', 'que = denn, umgangssprachlich nach einer Aufforderung.'],
+  ['Primero lava las verduras y ___ córtalas en trozos.', 'luego', ['luego', 'antes', 'mientras'], 'Wasch zuerst das Gemüse und schneide es dann in Stücke.', 'luego = dann, danach; auch: después.', ['después', 'a continuación', 'seguidamente', '~entonces: dann, in dem Fall', '~más tarde: später']],
+  ['No he terminado el informe; ___ lo he empezado.', 'ni siquiera', ['ni siquiera', 'por eso', 'además'], 'Ich habe den Bericht nicht fertig; ich habe ihn nicht einmal angefangen.', 'ni siquiera = nicht einmal.', ['ni', 'ni tan siquiera']],
+  ['Iré a la fiesta ___ esté cansado.', 'aunque', ['aunque', 'porque', 'para que'], 'Ich gehe zur Party, auch wenn ich müde bin.', 'aunque + Subjuntivo = auch wenn (offen, ob es so kommt).', ['aun cuando', 'a pesar de que', 'pese a que']],
+  ['Se quedó en casa ___ estaba enfermo.', 'porque', ['porque', 'aunque', 'para que'], 'Er blieb zu Hause, weil er krank war.', 'porque = weil, mit Indikativ.', ['ya que', 'puesto que', 'dado que', 'pues', 'debido a que']],
+  ['___ la lluvia, el vuelo salió puntual.', 'A pesar de', ['A pesar de', 'Debido a', 'Gracias a'], 'Trotz des Regens startete der Flug pünktlich.', 'a pesar de + Nomen = trotz.', ['Pese a', 'Aun con']],
+  ['El tren no funcionaba, ___ fuimos en coche.', 'de modo que', ['de modo que', 'aunque', 'mientras'], 'Der Zug fuhr nicht, also fuhren wir mit dem Auto.', 'de modo que = sodass, also (Folge).', ['así que', 'de manera que', 'de forma que', 'por lo que', 'conque', 'por eso', 'por lo tanto', 'por tanto']],
+  ['___ terminó la reunión, todos se fueron a casa.', 'En cuanto', ['En cuanto', 'Aunque', 'Para que'], 'Sobald die Besprechung zu Ende war, gingen alle nach Hause.', 'en cuanto = sobald; über Vergangenes mit Indikativ: en cuanto terminó.', ['Apenas', 'Tan pronto como', 'Una vez que', 'No bien', '~Cuando: als', '~Una vez: einmal, nachdem']],
+  ['Me encanta esta ciudad. ___, es demasiado cara.', 'Eso sí', ['Eso sí', 'Por eso', 'Es decir'], 'Ich liebe diese Stadt. Allerdings ist sie zu teuer.', 'eso sí = allerdings (Einschränkung, umgangssprachlich).', ['Ahora bien', 'Sin embargo', 'No obstante', '~Aun así: trotzdem']],
+  ['Ponte el abrigo, ___ hace mucho frío.', 'que', ['que', 'aunque', 'para que'], 'Zieh den Mantel an, denn es ist sehr kalt.', 'que = denn, umgangssprachlich nach einer Aufforderung.', ['porque', 'pues', 'ya que', 'puesto que']],
   ['A ___ que pasaban los años, se volvía más tranquilo.', 'medida', ['medida', 'causa', 'menos'], 'Je mehr Jahre vergingen, desto ruhiger wurde er.', 'a medida que = in dem Maße, wie; je mehr.'],
-  ['Iremos de excursión, ___ llueva.', 'a menos que', ['a menos que', 'para que', 'porque'], 'Wir machen einen Ausflug, es sei denn, es regnet.', 'a menos que + Subjuntivo = es sei denn.'],
-  ['Ya no fuma; ___, hace deporte todos los días.', 'es más', ['es más', 'sin embargo', 'aun así'], 'Er raucht nicht mehr; mehr noch, er treibt jeden Tag Sport.', 'es más = mehr noch, ja sogar.']
+  ['Iremos de excursión, ___ llueva.', 'a menos que', ['a menos que', 'para que', 'porque'], 'Wir machen einen Ausflug, es sei denn, es regnet.', 'a menos que + Subjuntivo = es sei denn.', ['a no ser que', 'salvo que', 'excepto que']],
+  ['Ya no fuma; ___, hace deporte todos los días.', 'es más', ['es más', 'sin embargo', 'aun así'], 'Er raucht nicht mehr; mehr noch, er treibt jeden Tag Sport.', 'es más = mehr noch, ja sogar.', ['más aún', '~de hecho: tatsächlich', '~además: außerdem', '~incluso: sogar']]
 ];
 const genVerbind = list => () => {
-  // Gemischt, auch für die Nachfrage (offChoice): In der Liste steht die Lösung vorn
-  const [p, a, opts, de, note] = pick(list), among = opts.slice().sort(() => Math.random() - 0.5);
-  return { prompt:p, deLine:de, answers:[a.toLowerCase()], label:'Welches Wort passt?', among, also:(note.match(/\(oder (\p{L}+)\)/u) || []).slice(1), hint:among.join(' / '), note, gap:true, full:p.replace('___', a) };
+  const [p, a, opts, de, note, more = []] = pick(list), low = t => t.toLowerCase();
+  const loose = Object.fromEntries(more.filter(x => x[0] === '~').map(x => { const [w, m] = x.slice(1).split(': '); return [low(w), m]; }));
+  return Object.assign({ prompt:p, deLine:de, answers:[a, ...more.filter(x => x[0] !== '~')].map(low), label:'Welches Wort passt?', quiet:true, hint:opts.slice().sort(() => Math.random() - 0.5).join(' / '), tip:'Auswahl', note, gap:true, full:p.replace('___', a) }, Object.keys(loose).length ? { loose } : {});
 };
 
 /* ---------- Verben mit Präposition: tänka på, vänta på, soñar con, depender de ---------- */
@@ -506,31 +508,31 @@ const PREP_SV = [
   ['Hon är gift ___ en svensk.', 'med', ['med', 'till', 'åt'], 'Sie ist mit einem Schweden verheiratet.', 'gift med = verheiratet mit.'],
   ['Jag letar ___ mina nycklar.', 'efter', ['efter', 'på', 'för'], 'Ich suche meine Schlüssel.', 'leta efter = suchen nach.'],
   ['Tack ___ hjälpen!', 'för', ['för', 'på', 'om'], 'Danke für die Hilfe!', 'tack för = danke für.'],
-  ['Han är bra ___ matte.', 'på', ['på', 'för', 'med'], 'Er ist gut in Mathe.', 'bra på = gut in.'],
+  ['Han är bra ___ matte.', 'på', ['på', 'för', 'med'], 'Er ist gut in Mathe.', 'bra på = gut in.', ['i']],
   ['Jag har vant mig ___ kylan.', 'vid', ['vid', 'med', 'på'], 'Ich habe mich an die Kälte gewöhnt.', 'vänja sig vid = sich gewöhnen an.'],
   ['Jag bryr mig inte ___ vad andra tycker.', 'om', ['om', 'för', 'på'], 'Es ist mir egal, was andere denken.', 'bry sig om = sich kümmern um, Wert legen auf.'],
   ['Vi måste ta hand ___ barnen.', 'om', ['om', 'på', 'för'], 'Wir müssen uns um die Kinder kümmern.', 'ta hand om = sich kümmern um.'],
   ['Hon är arg ___ sin bror.', 'på', ['på', 'för', 'av'], 'Sie ist wütend auf ihren Bruder.', 'arg på någon = wütend auf jemanden.'],
-  ['Han är orolig ___ provet.', 'för', ['för', 'på', 'med'], 'Er macht sich Sorgen wegen der Prüfung.', 'orolig för = besorgt um, wegen (auch: orolig över).'],
+  ['Han är orolig ___ provet.', 'för', ['för', 'på', 'med'], 'Er macht sich Sorgen wegen der Prüfung.', 'orolig för = besorgt um, wegen (auch: orolig över).', ['över', 'inför']],
   ['Jag längtar ___ dig.', 'efter', ['efter', 'på', 'om'], 'Ich sehne mich nach dir.', 'längta efter = sich sehnen nach.'],
   ['Det handlar ___ kärlek.', 'om', ['om', 'på', 'av'], 'Es geht um Liebe.', 'handla om = handeln von, gehen um.'],
   ['Hon är duktig ___ att sjunga.', 'på', ['på', 'för', 'av'], 'Sie kann gut singen.', 'duktig på = gut in, begabt für.'],
   ['Jag tror ___ dig.', 'på', ['på', 'för', 'av'], 'Ich glaube an dich.', 'tro på = glauben an.'],
   ['Grattis ___ födelsedagen!', 'på', ['på', 'för', 'om'], 'Herzlichen Glückwunsch zum Geburtstag!', 'grattis på födelsedagen ist fest; sonst grattis till.'],
-  ['Han deltar ___ mötet.', 'i', ['i', 'för', 'av'], 'Er nimmt an der Besprechung teil.', 'delta i = teilnehmen an.'],
+  ['Han deltar ___ mötet.', 'i', ['i', 'för', 'av'], 'Er nimmt an der Besprechung teil.', 'delta i = teilnehmen an.', ['vid', 'på']],
   ['Jag ber ___ ursäkt.', 'om', ['om', 'på', 'av'], 'Ich bitte um Entschuldigung.', 'be om = bitten um.'],
-  ['Hon skäms ___ sitt misstag.', 'över', ['över', 'på', 'med'], 'Sie schämt sich für ihren Fehler.', 'skämmas över (oder för) = sich schämen für.'],
+  ['Hon skäms ___ sitt misstag.', 'över', ['över', 'på', 'med'], 'Sie schämt sich für ihren Fehler.', 'skämmas över (oder för) = sich schämen für.', ['för']],
   ['Jag är säker ___ det.', 'på', ['på', 'om', 'av'], 'Da bin ich mir sicher.', 'säker på = sicher sein.'],
   ['Vi litar ___ dig.', 'på', ['på', 'i', 'om'], 'Wir vertrauen dir.', 'lita på = vertrauen, sich verlassen auf.'],
-  ['Han klagar alltid ___ maten.', 'på', ['på', 'för', 'med'], 'Er beschwert sich immer über das Essen.', 'klaga på (oder över) = sich beschweren über.'],
+  ['Han klagar alltid ___ maten.', 'på', ['på', 'för', 'med'], 'Er beschwert sich immer über das Essen.', 'klaga på (oder över) = sich beschweren über.', ['över']],
   ['Hon påminner ___ sin mamma.', 'om', ['om', 'på', 'av'], 'Sie erinnert an ihre Mutter.', 'påminna om = erinnern an.'],
   ['Jag är beroende ___ kaffe.', 'av', ['av', 'på', 'för'], 'Ich bin abhängig von Kaffee.', 'beroende av = abhängig von.'],
-  ['Hon var nöjd ___ resultatet.', 'med', ['med', 'på', 'av'], 'Sie war mit dem Ergebnis zufrieden.', 'nöjd med = zufrieden mit.'],
+  ['Hon var nöjd ___ resultatet.', 'med', ['med', 'på', 'av'], 'Sie war mit dem Ergebnis zufrieden.', 'nöjd med = zufrieden mit.', ['över']],
   ['Jag är van ___ det.', 'vid', ['vid', 'med', 'på'], 'Ich bin daran gewöhnt.', 'van vid = gewöhnt an.'],
   ['Hon blev förvånad ___ beskedet.', 'över', ['över', 'på', 'med'], 'Sie war über die Nachricht überrascht.', 'förvånad över = überrascht über.'],
   ['Han är känd ___ sina böcker.', 'för', ['för', 'av', 'på'], 'Er ist für seine Bücher bekannt.', 'känd för = bekannt für.'],
   ['Vilket lag håller du ___?', 'på', ['på', 'med', 'för'], 'Für welche Mannschaft bist du?', 'hålla på ett lag = Fan sein; hålla med = zustimmen.'],
-  ['Jag ser fram ___ semestern.', 'emot', ['emot', 'på', 'till'], 'Ich freue mich auf den Urlaub.', 'se fram emot = sich freuen auf.'],
+  ['Jag ser fram ___ semestern.', 'emot', ['emot', 'på', 'till'], 'Ich freue mich auf den Urlaub.', 'se fram emot = sich freuen auf.', ['mot']],
   ['Hon tackade ___ presenten.', 'för', ['för', 'på', 'om'], 'Sie bedankte sich für das Geschenk.', 'tacka för = danken für.'],
   ['Han är ansvarig ___ projektet.', 'för', ['för', 'av', 'på'], 'Er ist für das Projekt verantwortlich.', 'ansvarig för = verantwortlich für.'],
   ['Det består ___ tre delar.', 'av', ['av', 'i', 'med'], 'Es besteht aus drei Teilen.', 'bestå av = bestehen aus.'],
@@ -569,7 +571,7 @@ const PREP_ES = [
   ['Aprendí ___ nadar de pequeño.', 'a', ['a', 'de', 'en'], 'Ich habe als Kind schwimmen gelernt.', 'aprender a = lernen zu.'],
   ['Tengo ganas ___ verte.', 'de', ['de', 'a', 'por'], 'Ich freue mich darauf, dich zu sehen.', 'tener ganas de = Lust haben auf.'],
   ['Depende ___ ti.', 'de', ['de', 'en', 'a'], 'Das hängt von dir ab.', 'depender de = abhängen von.'],
-  ['Me quejé ___ ruido.', 'del', ['del', 'al', 'en'], 'Ich habe mich über den Lärm beschwert.', 'quejarse de = sich beschweren über; de + el = del.'],
+  ['Me quejé ___ ruido.', 'del', ['del', 'al', 'en'], 'Ich habe mich über den Lärm beschwert.', 'quejarse de = sich beschweren über; de + el = del.', ['por el']],
   ['Se parece mucho ___ su madre.', 'a', ['a', 'de', 'con'], 'Sie sieht ihrer Mutter sehr ähnlich.', 'parecerse a = ähneln.'],
   ['Nos despedimos ___ nuestros amigos.', 'de', ['de', 'a', 'con'], 'Wir verabschiedeten uns von unseren Freunden.', 'despedirse de = sich verabschieden von.'],
   ['Me encargo ___ la comida.', 'de', ['de', 'en', 'a'], 'Ich kümmere mich um das Essen.', 'encargarse de = sich kümmern um.'],
@@ -581,11 +583,11 @@ const PREP_ES = [
   ['Ella se dedica ___ la enseñanza.', 'a', ['a', 'en', 'de'], 'Sie arbeitet als Lehrerin.', 'dedicarse a = sich widmen, beruflich machen.'],
   ['No me atrevo ___ decírselo.', 'a', ['a', 'de', 'en'], 'Ich traue mich nicht, es ihm zu sagen.', 'atreverse a = sich trauen zu.'],
   ['Cuento ___ vosotros.', 'con', ['con', 'en', 'de'], 'Ich zähle auf euch.', 'contar con = zählen auf.'],
-  ['Nos reímos ___ sus chistes.', 'de', ['de', 'en', 'a'], 'Wir lachten über seine Witze.', 'reírse de = lachen über.'],
+  ['Nos reímos ___ sus chistes.', 'de', ['de', 'en', 'a'], 'Wir lachten über seine Witze.', 'reírse de = lachen über.', ['con']],
   ['Se casó ___ un actor.', 'con', ['con', 'de', 'a'], 'Sie heiratete einen Schauspieler.', 'casarse con = heiraten.'],
   ['Me cuesta acostumbrarme ___ horario.', 'al', ['al', 'en', 'con'], 'Es fällt mir schwer, mich an die Zeiten zu gewöhnen.', 'acostumbrarse a = sich gewöhnen an.'],
   ['Trato ___ entenderte.', 'de', ['de', 'a', 'en'], 'Ich versuche, dich zu verstehen.', 'tratar de = versuchen zu.'],
-  ['Quedamos ___ las ocho.', 'a', ['a', 'con', 'de'], 'Wir haben uns für acht Uhr verabredet.', 'quedar a una hora = sich verabreden für.'],
+  ['Quedamos ___ las ocho.', 'a', ['a', 'con', 'de'], 'Wir haben uns für acht Uhr verabredet.', 'quedar a una hora = sich verabreden für.', ['para']],
   ['Me equivoqué ___ número.', 'de', ['de', 'en', 'con'], 'Ich habe mich verwählt.', 'equivocarse de = das Falsche nehmen (Nummer, Zug, Tür).'],
   ['Se convirtió ___ un problema.', 'en', ['en', 'a', 'de'], 'Es wurde zu einem Problem.', 'convertirse en = werden zu.'],
   ['Volví ___ casa tarde.', 'a', ['a', 'en', 'para'], 'Ich kam spät nach Hause.', 'volver a casa = nach Hause zurückkommen.'],
@@ -594,11 +596,11 @@ const PREP_ES = [
   ['Estoy de acuerdo ___ tu propuesta.', 'con', ['con', 'de', 'en'], 'Ich bin mit deinem Vorschlag einverstanden.', 'estar de acuerdo con = einverstanden sein mit.'],
   ['Huele ___ café.', 'a', ['a', 'de', 'con'], 'Es riecht nach Kaffee.', 'oler a = riechen nach.'],
   ['Sabe ___ limón.', 'a', ['a', 'de', 'con'], 'Es schmeckt nach Zitrone.', 'saber a = schmecken nach.'],
-  ['Se fía ___ su instinto.', 'de', ['de', 'con', 'por'], 'Er verlässt sich auf seinen Instinkt.', 'fiarse de = vertrauen, sich verlassen auf (seltener auch fiarse en).'],
+  ['Se fía ___ su instinto.', 'de', ['de', 'con', 'por'], 'Er verlässt sich auf seinen Instinkt.', 'fiarse de = vertrauen, sich verlassen auf (seltener auch fiarse en).', ['en']],
   ['Siempre presume ___ su coche.', 'de', ['de', 'con', 'en'], 'Er gibt immer mit seinem Auto an.', 'presumir de = angeben mit.'],
   ['Me arrepiento ___ lo que dije.', 'de', ['de', 'en', 'a'], 'Ich bereue, was ich gesagt habe.', 'arrepentirse de = bereuen.'],
   ['Se empeñó ___ comprar la casa.', 'en', ['en', 'de', 'a'], 'Er bestand darauf, das Haus zu kaufen.', 'empeñarse en = darauf bestehen, sich in den Kopf setzen.'],
-  ['El libro trata ___ la guerra.', 'de', ['de', 'en', 'con'], 'Das Buch handelt vom Krieg.', 'tratar de = handeln von (auch: tratar sobre).'],
+  ['El libro trata ___ la guerra.', 'de', ['de', 'en', 'con'], 'Das Buch handelt vom Krieg.', 'tratar de = handeln von (auch: tratar sobre).', ['sobre']],
   ['Se burlan ___ él.', 'de', ['de', 'con', 'a'], 'Sie machen sich über ihn lustig.', 'burlarse de = sich lustig machen über.'],
   ['Ha optado ___ estudiar medicina.', 'por', ['por', 'a', 'de'], 'Sie hat sich entschieden, Medizin zu studieren.', 'optar por = sich entscheiden für.'],
   ['Se conformó ___ un empate.', 'con', ['con', 'de', 'en'], 'Er gab sich mit einem Unentschieden zufrieden.', 'conformarse con = sich zufriedengeben mit.'],
@@ -606,9 +608,9 @@ const PREP_ES = [
   ['Abusa ___ su poder.', 'de', ['de', 'con', 'en'], 'Er missbraucht seine Macht.', 'abusar de = missbrauchen.'],
   ['Me harté ___ esperar.', 'de', ['de', 'a', 'con'], 'Ich hatte es satt zu warten.', 'hartarse de = etwas satthaben.'],
   ['Están obligados ___ pagar.', 'a', ['a', 'de', 'en'], 'Sie sind verpflichtet zu zahlen.', 'estar obligado a = verpflichtet sein zu.'],
-  ['Se acercó ___ la ventana.', 'a', ['a', 'de', 'en'], 'Er ging ans Fenster.', 'acercarse a = sich nähern, hingehen zu.'],
+  ['Se acercó ___ la ventana.', 'a', ['a', 'de', 'en'], 'Er ging ans Fenster.', 'acercarse a = sich nähern, hingehen zu.', ['hacia']],
   ['Me comprometo ___ ayudarte.', 'a', ['a', 'de', 'en'], 'Ich verpflichte mich, dir zu helfen.', 'comprometerse a = sich verpflichten zu.'],
-  ['Se interesa ___ la política.', 'por', ['por', 'de', 'a'], 'Er interessiert sich für Politik.', 'interesarse por (oder en) = sich interessieren für.'],
+  ['Se interesa ___ la política.', 'por', ['por', 'de', 'a'], 'Er interessiert sich für Politik.', 'interesarse por (oder en) = sich interessieren für.', ['en']],
   ['Huyó ___ la policía.', 'de', ['de', 'a', 'en'], 'Er floh vor der Polizei.', 'huir de = fliehen vor.']
 ];
 const genPrep = list => () => { const d = genVerbind(list)(); d.label = 'Welche Präposition?'; return d; };
@@ -777,14 +779,14 @@ function genDetSv(){
   if (type === 'poss' || type === 'possnoun') {
     const [w, g, de] = pick(GENUS.sv.filter(x => !NO_POSS_SV.includes(x[0]))), parts = de.split(' '), P = pick(POSS_SV), det = g === 'ett' ? P[2] : P[1];
     const deL = `${P[0]}${parts[0] === 'die' ? 'e' : ''} ${parts.slice(1).join(' ')}`;
-    if (type === 'poss') return { prompt:`___ ${w}`, deLine:deL, answers:[det], label:'Welches Possessivpronomen?', hint:P[0], gap:true, full:`${det} ${w}`, note:`${w} ist ein ${g}-Wort, also ${det} ${w}.` };
-    return { prompt:`${det} ___`, deLine:deL, answers:[w], label:'Welche Form nach dem Possessivpronomen?', hint:w, gap:true, full:`${det} ${w}`, note:`Nach min, mitt und mina steht die unbestimmte Form: ${det} ${w}.` };
+    if (type === 'poss') return { prompt:`___ ${w}`, deLine:deL, answers:[det], label:'Welches Possessivpronomen?', quiet:true, gap:true, full:`${det} ${w}`, note:`${w} ist ein ${g}-Wort, also ${det} ${w}.` };
+    return { prompt:`${det} ___`, deLine:deL, answers:[w], label:'Welche Form nach dem Possessivpronomen?', quiet:true, hint:w, gap:true, full:`${det} ${w}`, note:`Nach min, mitt und mina steht die unbestimmte Form: ${det} ${w}.` };
   }
   const [de, gde, dePl, sv, art, def, pl, defPl] = pick(NOUNS), d = art === 'ett' ? 'det' : 'den', da = { m:'dieser', f:'diese', n:'dieses' }[gde];
-  if (type === 'posspl') { const P = pick(POSS_SV); return { prompt:`___ ${pl}`, deLine:`${P[0]}e ${dePl}`, answers:[P[3]], label:'Welches Possessivpronomen?', hint:P[0] + 'e', gap:true, full:`${P[3]} ${pl}`, note:`Im Plural immer ${P[3]}, ob en- oder ett-Wort.` }; }
-  if (type === 'dem') return { prompt:`___ här ${def}`, deLine:`${da} ${de} hier`, answers:[d], label:'den, det oder de?', among:['den', 'det', 'de'], hint:'den / det / de', gap:true, full:`${d} här ${def}`, note:`${sv} ist ein ${art}-Wort, also ${d} här ${def}.` };
-  if (type === 'dempl') return { prompt:`___ här ${defPl}`, deLine:`diese ${dePl} hier`, answers:['de'], label:'den, det oder de?', among:['den', 'det', 'de'], hint:'den / det / de', gap:true, full:`de här ${defPl}`, note:'Im Plural: de här und die bestimmte Pluralform.' };
-  return { prompt:`${d} här ___`, deLine:`${da} ${de} hier`, answers:[def], label:'Welche Form nach den/det här?', hint:sv, gap:true, full:`${d} här ${def}`, note:`Anders als im Deutschen steht nach den/det här die bestimmte Form: ${d} här ${def}.` };
+  if (type === 'posspl') { const P = pick(POSS_SV); return { prompt:`___ ${pl}`, deLine:`${P[0]}e ${dePl}`, answers:[P[3]], label:'Welches Possessivpronomen?', quiet:true, gap:true, full:`${P[3]} ${pl}`, note:`Im Plural immer ${P[3]}, ob en- oder ett-Wort.` }; }
+  if (type === 'dem') return { prompt:`___ här ${def}`, deLine:`${da} ${de} hier`, answers:[d], label:'den, det oder de?', quiet:true, ask:'den / det / de', among:['den', 'det', 'de'], gap:true, full:`${d} här ${def}`, note:`${sv} ist ein ${art}-Wort, also ${d} här ${def}.` };
+  if (type === 'dempl') return { prompt:`___ här ${defPl}`, deLine:`diese ${dePl} hier`, answers:['de'], label:'den, det oder de?', quiet:true, ask:'den / det / de', among:['den', 'det', 'de'], gap:true, full:`de här ${defPl}`, note:'Im Plural: de här und die bestimmte Pluralform.' };
+  return { prompt:`${d} här ___`, deLine:`${da} ${de} hier`, answers:[def], label:'Welche Form nach den/det här?', quiet:true, hint:sv, gap:true, full:`${d} här ${def}`, note:`Anders als im Deutschen steht nach den/det här die bestimmte Form: ${d} här ${def}.` };
 }
 /* ---------- Nomen tauschen (Spanisch): Begleiter, Adjektive, Partizipien und Pronomen richten sich nach dem Nomen ---------- */
 // Ein Satz, ein Nomen wird ersetzt, alles, was sich danach richtet, muss mit. Geprüft wird beides zugleich: das Geschlecht des
@@ -991,7 +993,7 @@ function genPluralSv(){
   const frames = PLURAL_FRAMES.filter(f => !f[3] || (f[3] === 'm' ? fl === 'm' : fl !== 't'));
   const f = pick(frames.concat(frames.filter(x => !x[2])));
   const ans = f[2] ? defPl : pl, prompt = f[0];
-  return { prompt, deLine:f[1].replace('{p}', dePl), answers:[ans], label:f[2] ? 'Setz den bestimmten Plural ein' : 'Setz den Plural ein', hint:`${art} ${sg}`,
+  return { prompt, deLine:f[1].replace('{p}', dePl), answers:[ans], label:f[2] ? 'Setz den bestimmten Plural ein' : 'Setz den Plural ein', quiet:true, ask:f[2] ? 'bestimmter Plural' : 'Plural', hint:`${art} ${sg}`,
     note:`${sg} → ${pl}, bestimmt ${defPl}. ${PLURAL_NOTE[cls]}`, gap:true, full:prompt.replace('___', ans) };
 }
 
@@ -1045,7 +1047,7 @@ const PERI_ES = [
 ];
 function genPerifrasis(){
   const [p, ans, pat, de, note] = pick(PERI_ES);
-  return { prompt:p, deLine:de, answers:ans.map(a => a.toLowerCase()), label:'Setz die passende Form ein', hint:`(${pat})`, tip:'Muster', note, gap:true, full:p.replace('___', ans[0]) };
+  return { prompt:p, deLine:de, answers:ans.map(a => a.toLowerCase()), label:'Setz die passende Form ein', quiet:true, hint:`(${pat})`, tip:'Muster', note, gap:true, full:p.replace('___', ans[0]) };
 }
 
 /* „werden“: ponerse, quedarse, hacerse, volverse, convertirse en, llegar a ser (seit 24.168.0)
@@ -1117,7 +1119,7 @@ function genCambio(){
   const answers = lemmas.flatMap(l => tenses.map(t => cambioChunk(l, t, p)));
   const others = lemmas.slice(1).map(l => cambioChunk(l, tenses[0], p));
   const note = CAMBIO_WHY[lemmas[0]] + (others.length ? ` Hier geht auch: ${others.join(', ')}.` : '') + (tenses.length > 1 ? ` Auch ${cambioChunk(lemmas[0], tenses[1], p)}.` : '');
-  return { prompt:es, deLine:de, answers, label:'Welches Verb für „werden“?', note, gap:true, full:capFirst(es.replace('___', answers[0])) };
+  return { prompt:es, deLine:de, answers, label:'Welches Verb für „werden“?', quiet:true, note, gap:true, full:capFirst(es.replace('___', answers[0])) };
 }
 
 const GENS = {

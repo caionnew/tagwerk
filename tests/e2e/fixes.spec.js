@@ -37,10 +37,10 @@ test('Lücke nach dem Prüfen: falsch = durchgestrichen + Lösung, kein Eingabef
   await page.click('[data-a=tab][data-v=extra]');
   if (await page.$('[data-a=form][data-g=prep_es]')) await page.click('[data-a=form][data-g=prep_es]');
   else { await page.click('[data-a=forms]'); await page.click('[data-a=gengo][data-g=prep_es]'); }
+  // Die Auswahl steht erst nach dem Tippen da, die Schreibmarke bleibt in der Lücke und der Satz an seiner Stelle (26.12.41)
+  const top = () => page.locator('.ex .de').evaluate(e => Math.round(e.getBoundingClientRect().top)), before = await top();
+  await page.click('.kicker [data-a=showtip]'); await expect(page.locator('.kicker .hintw')).toContainText(' / '); await expect(page.locator('#answer')).toBeFocused(); expect(await top()).toBe(before);
   await page.fill('#answer', 'zzz'); await page.click('[data-a=check]');
-  // Feste Auswahl: Erst fragt die App nach, die Eingabe bleibt stehen (seit 26.12.40)
-  await expect(page.locator('#fb .hesit')).toContainText('Zur Wahl stehen hier'); await expect(page.locator('#answer')).toHaveValue('zzz');
-  await page.click('[data-a=check]');
   await expect(page.locator('.cloze s.gapdone.bad')).toHaveText('zzz');
   await expect(page.locator('.cloze .gapdone.fix')).toHaveCount(1);
   await expect(page.locator('#answer')).toHaveCount(0);

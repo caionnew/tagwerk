@@ -221,7 +221,7 @@ const UI_TL = {
     'Doch gewusst':'Det kunde jag', 'Zurücksetzen':'Börja om', 'Abspielen':'Spela upp', 'Langsam':'Långsamt', 'Ohne Ton':'Utan ljud', 'Auflösen':'Visa svaret', 'Ganzer Satz':'Hela meningen', 'Du hattest':'Du skrev',
     'Zweiter Versuch':'Andra försöket', 'zweiter Versuch':'andra försöket', 'Gleiches Muster':'Samma mönster', 'gleiches Muster':'samma mönster', 'Tipp die Wörter unten der Reihe nach an':'Tryck på orden nedan i rätt ordning',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'Det går också med punkt, komma eller mellanslag i stället för kolon.',
-    'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrann översättning', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant', 'oder':'eller',
+    'Auswahl zeigen':'Visa alternativen', 'Plural':'plural', 'bestimmter Plural':'plural, bestämd form', 'Grundform zeigen':'Visa grundform', 'Wörtlich zeigen':'Visa ordagrann översättning', 'Muster zeigen':'Visa mönster', 'Grundform':'Grundform', 'wörtlich':'ordagrant',
     'statt':'i stället för', 'Statt':'I stället för', 'Mit':'Med', 'Beginne mit':'Börja med', 'Anderer Ausdruck':'Annat uttryck', 'Dein Satz':'Din mening',
     'Mit Pronomen statt Nomen':'Med pronomen i stället för substantiv',
     q:t => `”${t}”`,
@@ -230,7 +230,7 @@ const UI_TL = {
     'Doch gewusst':'Lo sabía', 'Zurücksetzen':'Empezar de nuevo', 'Abspielen':'Reproducir', 'Langsam':'Despacio', 'Ohne Ton':'Sin sonido', 'Auflösen':'Ver la solución', 'Ganzer Satz':'Frase entera', 'Du hattest':'Has escrito',
     'Zweiter Versuch':'Segundo intento', 'zweiter Versuch':'segundo intento', 'Gleiches Muster':'El mismo patrón', 'gleiches Muster':'el mismo patrón', 'Tipp die Wörter unten der Reihe nach an':'Toca las palabras de abajo en orden',
     'Punkt, Komma oder Leerzeichen statt Doppelpunkt geht auch.':'También vale con punto, coma o espacio en lugar de dos puntos.',
-    'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente', 'oder':'o',
+    'Auswahl zeigen':'Ver opciones', 'Grundform zeigen':'Ver forma base', 'Wörtlich zeigen':'Ver traducción literal', 'Muster zeigen':'Ver patrón', 'Grundform':'Forma base', 'wörtlich':'literalmente',
     'statt':'en lugar de', 'Statt':'En lugar de', 'Mit':'Con', 'Beginne mit':'Empieza con', 'Anderer Ausdruck':'Otra expresión', 'Dein Satz':'Tu frase',
     'Mit Pronomen statt Nomen':'Con pronombre en lugar de sustantivo',
     'Unwirklich: Es ist nicht so.':'Irreal: no es así.', 'Unwirklich, in der Vergangenheit: Es war nicht so.':'Irreal, en el pasado: no fue así.',
@@ -243,8 +243,6 @@ const EG_TL = { sv:'t.ex.', es:'p. ej.' };
 // Text (ohne HTML) und HTML mit lang-Angabe; c wie bei tlTask (Tipp auf die Anweisung: deutsch)
 const uiText = (de, lang, c) => (tlTask(c, lang) && UI_TL[lang] && typeof UI_TL[lang][de] === 'string' ? UI_TL[lang][de] : de);
 const ui = (de, lang, c) => { const t = uiText(de, lang, c); return t === de ? esc(de) : `<span lang="${lang}">${esc(t)}</span>`; };
-// Zwei Wahlmöglichkeiten („ser oder estar“): spanisch „u“ vor o- und ho- (siete u ocho)
-const uiOr = (a, b, lang, c) => { const o = uiText('oder', lang, c); return `${a} ${o === 'o' && /^h?o/i.test(b) ? 'u' : o} ${b}`; };
 // Zielsprachiges Wort im Hinweis: in Anführungszeichen der Sprache, wenn der Satz darum zielsprachig ist, sonst in ihrer eigenen Schrift
 const uiW = (t, lang, c) => (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${esc(UI_TL[lang].q(t))}</span>` : `<span class="tlw" lang="${lang}">${esc(t)}</span>`);
 // Kopf des Rundenendes: Titel und Ergebnis (bei „Fortgeschritten“ in der Zielsprache; der Zuruf ist es ab „Mittel“)
@@ -254,6 +252,14 @@ const DONE_TL = {
   es:{ daily:'Jornada cumplida', round:'Ronda terminada', none:'Ninguna tarea respondida.', one:'Bien a la primera.', all:n => `${n} de ${n} bien a la primera.`,
     some:(k, n, m) => `${k} de ${n} bien a la primera${m ? `, ${m} con la forma de la otra región` : ''}.` }
 };
+// Zeile über der Aufgabe (seit 26.12.41). „Übersetze“ und „Ergänze die Lücke“ standen über 78 % der Aufgaben im Tagwerk, und man las
+// die Zeile auch dann nicht mehr, wenn sie etwas verlangte (ser oder estar). Was sich von selbst versteht (quiet), steht nur noch für
+// Vorleseprogramme da; was verlangt ist, steht in der Lücke (d.ask). chips: Hinweise, die bleiben (Grundform zeigen, wie in Spanien).
+function kickLine(de, lang, c, chips, quiet){
+  if (!quiet) return `<p class="kicker">${kick(de, lang, c)}${chips}</p>`;
+  const tl = tlTask(c, lang) ? kickTL(lang, de) : '';
+  return `<p class="kicker"><span class="sr-only"${tl ? ` lang="${lang}"` : ''}>${esc(tl || de)}</span>${chips}</p>`;
+}
 function kick(de, lang, c){
   const tl = tlTask(c, lang) ? kickTL(lang, de) : '';
   return tl ? `<button type="button" class="kick-tl" data-a="kickde" lang="${lang}" title="${esc(de)}">${esc(tl)}</button>` : esc(de);

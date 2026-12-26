@@ -59,7 +59,7 @@ test('„wie in Spanien“: perdí ist „Richtig in Lateinamerika“, beide For
   const it = item('Esta mañana he perdido el autobús.');
   const r = show({ type:'free', id:it.id, norm:'es' }, { input:'Esta mañana perdí el autobús', check:true, next:true });
   // Bei „Fortgeschritten“ die Anweisung spanisch (24.92.0), seit 24.123.0 auch die Norm; die Erklärung bleibt deutsch
-  assert.match(r.kicker, /Traduce al español<\/button><span class="hintw norm"><span lang="es">como en España<\/span><\/span>/);
+  assert.match(r.kicker, /Traduce al español<\/span><span class="hintw norm"><span lang="es">como en España<\/span><\/span>/);
   assert.equal(r.result, 'near');
   assert.deepEqual(r.why, { kind:'norm', norm:'es' });
   assert.match(r.fb, /Richtig in Lateinamerika/);

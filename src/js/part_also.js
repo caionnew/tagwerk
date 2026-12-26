@@ -113,6 +113,11 @@ function alsoGaps(ex, c, shown, first, lang){
   const list = (first ? [{ gap:first, de:'' }] : []).concat(alsoAll(ex, shown, shown).filter(x => x.s > 2.7 && !(c.result === 'bad' && ` ${norm(itemById(ex.id).note || '', lang)} `.includes(` ${norm(x.gap, lang)} `)) && norm(x.gap, lang) !== norm(first || '', lang) && norm(x.gap, lang) !== norm(c.input || '', lang))).slice(0, c.result === 'bad' ? ALSO_MAX : 2);
   return list.length ? `<p class="legend also">Auch richtig: ${list.map(x => `<span lang="${lang}">${linkWords(x.gap, lang)}</span>${x.de ? ` (${esc(x.de)})` : ''}`).join(', ')}</p>` : '';
 }
+// Konnektoren und Präpositionen (seit 26.12.41): höchstens drei andere richtige Füllungen, die Hauptlösung zuerst. Nach einem Fehler steht sie schon oben.
+function alsoGen(ex, c, lang){
+  const k = t => norm(t, lang), mine = k(c.input || ''), list = ex.data.answers.filter((a, i) => k(a) !== mine && (i || (c.result === 'ok' || (c.why && c.why.kind === 'pick')))).slice(0, 3);
+  return list.length ? `<p class="legend also">Auch richtig: ${list.map(a => `<span lang="${lang}">${linkWords(a, lang)}</span>`).join(', ')}</p>` : '';
+}
 function alsoHtml(ex, c, shown, lang){
   if (ex.type === 'cloze') return '';
   const list = alsoPick(ex, c, shown);

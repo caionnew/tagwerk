@@ -2,6 +2,17 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Üben, ohne Richtiges falsch zu nennen (deine Fragen vom 26.12.), Teil 1 erledigt in 26.12.41
+
+**Frage:** Richtige Übersetzungen sollen als richtig zählen, bestimmte Wörter aber gezielt geübt werden. Und die Zeile über der Aufgabe liest man nicht mehr, weil dort meistens nur „Ergänze die Lücke“ steht.
+
+- **Zahlen aus dem Backup vom 23.12.:** Konnektoren 27 von 29 richtig, Präpositionen 31 von 37, ser/estar und por/para je 12 von 12. In rund 78 % der Aufgaben eines Tagwerks stand oben nur „Übersetze …“ oder „Ergänze die Lücke“.
+- **Drei Vorgaben über der Lücke** machten aus dem Abrufen ein Wiedererkennen, und zwei davon passten oft schon grammatisch nicht. Zugleich galt ya que als falsch, weil es nicht zur Wahl stand.
+- **Ein Grundsatz für alle Übungen:** Was richtig ist, zählt als richtig. Soll etwas Bestimmtes geübt werden, steht es in der Lücke, bevor man schreibt.
+- **Alle 200 Sätze durchgegangen:** 269 gleichwertige Lösungen und 29, die in den Satz passen, aber etwas anderes heißen (när bei „sobald“). Diese gelten als fast richtig, mit der Bedeutung. Die in 26.12.40 eingeführte Nachfrage entfällt dort wieder; bei ser/estar, por/para und den/det/de bleibt sie und gilt jetzt auch für die 97 Lücken aus der Satzbank mit dieser Wahl.
+- **Verworfen:** Auswahl beim ersten Mal offen (B−: Der erste Versuch ist der lehrreichste, und die Lösung mit Regel kommt sofort danach). Rückfrage „Hier ist ein anderes Wort gesucht“ (C: Sie nennt eine richtige Antwort unerwünscht, ohne vorher zu sagen, was erwünscht wäre).
+- **Teil 2:** Wer immer porque schreibt, bekommt es immer richtig und lernt ya que nie. Das löst die Planung: Was noch nicht vorkam oder nicht gewusst war, kommt gezielt wieder.
+
 ## „Pablo se ve muy guapo hoy“ (Bildschirmfoto vom 26.12.), erledigt in 26.12.40
 
 Aufgabe „Setz ser oder estar ein“, Antwort „se ve“: gutes Spanisch, gewertet als falsch, mit der Bedeutung „man sieht“, die hier nicht passt. Wer etwas anderes als die Auswahl schreibt, hat die Frage nach ser oder estar noch nicht beantwortet; als Fehler im Thema sagt das nichts aus. Darum fragt die App in allen fünf Übungen mit fester Auswahl einmal nach (`offChoice`, ARCHITECTURE.md). Als „auch richtig“ stehen nur Fassungen, die sicher stimmen (se ve, luce, se encuentra, se celebra, tiene lugar, el tren a Sevilla, dazu „oder …“ aus den Erklärungen); sonst nennt der Hinweis nur die Auswahl. Nicht aufgenommen: „Welches Verb für ‚werden‘?“ und Verbformen, dort gibt es keine sichtbare Auswahl.

@@ -706,6 +706,9 @@ function adoptDB(d){
   DB.tat = Object.assign({ sv:[], es:[] }, d.tat || {});
   migrateStates();
   migrateTopics();
+  // Konnektoren und Präpositionen fragen seit 26.12.41 ohne sichtbare Auswahl. Die alten Treffer (27 von 29) kamen vom Ausschließen und
+  // sagen über die neue Aufgabe nichts: „sitzt“ zählt von vorn (o: seitdem gezählt).
+  ['verbind_sv', 'verbind_es', 'prep_sv', 'prep_es'].forEach(g => { const x = DB.gen[g]; if (x && !x.o) { delete x.recent; x.o = 1; } });
   // Leiter-Basis (seit 24.173.0): Stände ohne sie haben ihre Leitern relativ zur alten Niveau-Einstellung gespeichert; die wird
   // einmal festgeschrieben, damit die Einstellung (jetzt nur noch die Zielsprache der Aufgaben) die Leitern nicht mehr verschiebt.
   if (!d.stairBase || typeof d.stairBase !== 'object') DB.stairBase = { sv:NIV_RUNG[tlPref('sv')] ?? 1, es:NIV_RUNG[tlPref('es')] ?? 1 };

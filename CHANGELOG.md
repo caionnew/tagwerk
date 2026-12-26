@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.46
+**„Nacherzählen“ mit 24 neuen Geschichten.** Die ersten waren erfundene Alltagsszenen, alle nach demselben Muster und ohne dass man etwas erfuhr.
+- **Alle neuen sind wirklich passiert,** in Schweden, Spanien und Lateinamerika: Kriminalfälle, Technik, Kriege, Kunst, Wissenschaft, Komisches. Etwas länger, gut 70 Wörter.
+- **Hintergrund:** Nach dem Vergleichen steht auf Deutsch dabei, wie es ausging, wer es war und was daran umstritten ist.
+- Der Vergleich ordnet Sätze genauer zu: Ein einzelnes gemeinsames Allerweltswort reicht nicht mehr.
+- Rund 240 neue Wörter im Wörterbuch, einige falsche Bedeutungen berichtigt (hoppades war „springen“ statt „hoffen“, skär nur „schneiden“ statt auch „Schäre“).
+
 ## 26.12.45
 **Neu unter „Üben“: „Nacherzählen“.** Eine kurze Geschichte zweimal hören, aus dem Kopf aufschreiben, dann stehen beide Fassungen Satz für Satz untereinander.
 - **Zwölf Geschichten je Sprache,** sechs Sätze, gut 60 Wörter. Der Text bleibt beim Hören verborgen; „Lieber lesen“ zeigt ihn, „Langsam“ gibt es auch. Beim Schreiben ist er weg, Stichwörter auf Wunsch.

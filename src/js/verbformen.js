@@ -6,7 +6,7 @@
    (busqué, conozco, sigo, cojo, construyo, envío). Ein Verb mit Stammwechsel, das in keiner Liste steht, bekäme regelmäßige Formen:
    neue Verben mit e oder o im Stamm darum gegen die Listen prüfen. */
 const ES_PERS6 = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ellas'];
-const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
+const ES_IE = new Set(('pensar empezar desterrar comenzar cerrar despertar encerrar sentar nevar helar atravesar recomendar manifestar fregar calentar gobernar negar regar sembrar ' +
   'enterrar merendar temblar tropezar confesar apretar quebrar entender perder querer defender extender encender tender atender descender ascender sentir preferir ' +
   'sugerir convertir divertir mentir advertir herir hervir referir consentir invertir arrepentir').split(' '));
 const ES_UE = new Set(('contar encontrar recordar acordar costar mostrar demostrar probar comprobar aprobar soñar volar sonar soltar acostar renovar repoblar ' +
@@ -182,7 +182,7 @@ const SV_STRONG = {
   hålla:'håller höll hållit hållen', strida:'strider stred stridit -', låta:'låter lät låtit -', gråta:'gråter grät gråtit -', slå:'slår slog slagit slagen', dra:'drar drog dragit dragen',
   le:'ler log lett -', be:'ber bad bett -', slippa:'slipper slapp sluppit -', sticka:'sticker stack stuckit stucken', spricka:'spricker sprack spruckit -',
   hugga:'hugger högg huggit huggen', slita:'sliter slet slitit sliten', skrika:'skriker skrek skrikit -', fara:'far for farit -', växa:'växer växte vuxit/växt -', hända:'händer hände hänt -',
-  sälja:'säljer sålde sålt såld', välja:'väljer valde valt vald', dölja:'döljer dolde dolt dold', heta:'heter hette hetat -', känna:'känner kände känt känd',
+  sälja:'säljer sålde sålt såld', välja:'väljer valde valt vald', dölja:'döljer dolde dolt dold', heta:'heter hette hetat -', känna:'känner kände känt känd', spänna:'spänner spände spänt spänd',
   försvinna:'försvinner försvann försvunnit -', glömma:'glömmer glömde glömt glömd', kliva:'kliver klev klivit -', tåla:'tål tålde tålt -', dyka:'dyker dök/dykte dykt -', sprida:'sprider spred/spridde spritt spridd',
   skilja:'skiljer skilde skilt skild', glädja:'gläder gladde glatt -', stödja:'stöder stödde stött stödd', svälja:'sväljer svalde svalt -', vänja:'vänjer vande vant van',
   frikänna:'frikänner frikände frikänt frikänd', tiga:'tiger teg tigit -', undvika:'undviker undvek undvikit undviken',

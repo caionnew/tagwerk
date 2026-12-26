@@ -174,7 +174,7 @@ Umgesetzt: Aufleuchten nach dem Tagwerk, Bilder als Halbton-Druck (26.12.31); La
 
 ### Schreiben
 
-- **Nacherzählen: erledigt (26.12.45).** Zwölf Geschichten je Sprache. Offen: **mehr Geschichten (B)**, wenn du es benutzt; Regeln in CONTENT.md. Ob es ins Tagwerk gehört (einmal die Woche), erst entscheiden, wenn es sich bewährt: Es dauert geschätzt zehn Minuten.
+- **Nacherzählen: erledigt (26.12.45, seit 26.12.46 mit wahren Begebenheiten).** Zwölf Geschichten je Sprache. Offen: **mehr Geschichten (B)**, wenn du es benutzt; Regeln in CONTENT.md. Ob es ins Tagwerk gehört (einmal die Woche), erst entscheiden, wenn es sich bewährt: Es dauert geschätzt zehn Minuten.
 - **Satz mit Vorgabe (B, 26.12.).** „Schreib einen Satz mit ya que und llegar.“ Geprüft wird, ob beides vorkommt und ob eine der bekannten Fallen zuschnappt; ob der ganze Satz stimmt, weiß die App nicht, und das muss dastehen.
 
 10. **Korrekturen aus dem Schreiben ins Tagwerk (C+ solange du nicht schreibst, sonst B+).** Aus eigenen Fehlern lernt man am meisten. Herabgestuft, weil LanguageTool für Schwedisch fast nur die Rechtschreibung prüft und es nur greift, wenn du regelmäßig schreibst.

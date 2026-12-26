@@ -48,10 +48,10 @@ const tellKeys = (lang, s) => new Set(wTokens(s).map(w => { const e = lookupWord
 function tellCompare(lang, orig, text){
   const mine = sentSplit(text), O = orig.map(s => tellKeys(lang, s)), U = mine.map(s => tellKeys(lang, s));
   const w = k => 1 / Math.max(1, O.filter(o => o.has(k)).length), sum = ks => [...ks].reduce((a, k) => a + w(k), 0);
-  const both = (u, o) => sum([...u].filter(k => o.has(k)));
+  const both = (u, o) => sum([...u].filter(k => o.has(k))), common = (u, o) => [...u].filter(k => o.has(k)).length;
   const best = U.map((u, j) => {
     let b = -1, top = 0.25;
-    O.forEach((o, i) => { const sc = both(u, o) / Math.sqrt(Math.max(0.1, sum(u)) * Math.max(0.1, sum(o))) + 0.1 * (1 - Math.abs(i / Math.max(1, O.length - 1) - j / Math.max(1, U.length - 1))); if (both(u, o) >= 0.5 && sc > top) { top = sc; b = i; } });
+    O.forEach((o, i) => { const sc = both(u, o) / Math.sqrt(Math.max(0.1, sum(u)) * Math.max(0.1, sum(o))) + 0.1 * (1 - Math.abs(i / Math.max(1, O.length - 1) - j / Math.max(1, U.length - 1))); if (both(u, o) >= 0.5 && sc > top && (common(u, o) > 1 || sc >= 0.4)) { top = sc; b = i; } }); // ein einzelnes gemeinsames Wort (dag) reicht nur in kurzen Sätzen
     return b;
   });
   // Ein eigener Satz ohne gemeinsame Wörter gehört in die Lücke, wenn zwischen seinen Nachbarn genau ein Satz fehlt
@@ -65,7 +65,7 @@ function tellCompare(lang, orig, text){
   O.forEach((o, i) => {
     if (into[i] >= 0) return;
     let top = 0.28;
-    best.forEach((b, j) => { if (b < 0) return; const s = both(U[j], o), c = s / Math.max(0.1, sum(o)), n = [...U[j]].filter(k => o.has(k)).length; if (c > top && (n > 1 || c >= 0.5)) { top = c; into[i] = b; } });
+    best.forEach((b, j) => { if (b < 0) return; const s = both(U[j], o), c = s / Math.max(0.1, sum(o)), n = common(U[j], o); if (c > top && (n > 1 || c >= 0.5)) { top = c; into[i] = b; } });
   });
   // Blöcke in der Folge des Textes; was dazwischen fehlt, bleibt an seiner Stelle und steht als nicht erzählt da (gap)
   const blocks = []; let at = 0;
@@ -98,6 +98,7 @@ function tellDoneHtml(T, story){
   return `<p class="lead-s nz-sum">${C.told === n ? `Alle ${n} Sätze erzählt` : `${C.told} von ${n} Sätzen erzählt`}, ${plural(C.words, 'Wort', 'Wörter')}. Kräftig ist, was nur in einer der beiden Fassungen steht. Anders heißt nicht falsch.</p>
     <ul class="nz">${C.blocks.map(li).join('')}</ul>
     ${C.extra.length ? `<p class="pop-sub">Nur bei dir</p><ul class="nz-x" lang="${lang}">${C.extra.map(j => `<li>${tellText(C.mine[j], lang, new Set())}</li>`).join('')}</ul>` : ''}
+    ${story.h ? `<p class="pop-sub">Hintergrund</p><p class="hint nz-h">${ruleHtml(story.h, lang)}</p>` : ''}
     ${hints.length ? `<p class="pop-sub">Prüf mal</p><ul class="whints">${hints.map(h => `<li><span class="wh-at" lang="${lang}">${esc(h.at)}</span><span class="wh-m">${termify(h.msg)}</span>${trapMeta(lang, h.topic) ? `<button type="button" class="link" data-a="topic" data-t="${h.topic}">Regel ansehen</button>` : ''}</li>`).join('')}</ul>` : ''}
     ${unknown.length ? `<p class="hint">Nicht im Wörterbuch, vielleicht vertippt: <span lang="${lang}">${esc(unknown.join(', '))}</span>.</p>` : ''}
     ${T.lt === 'loading' ? '<p class="hint"><span class="dots">Wird geprüft</span></p>' : typeof T.lt === 'string' ? `<p class="hint">${esc(T.lt)}</p>` : T.lt ? `<p class="pop-sub">Online geprüft</p>${ltHtml(T.text, T.lt, lang, false)}<p class="src">Geprüft von <a href="https://languagetool.org" target="_blank" rel="noopener">LanguageTool</a>. Dein Text wurde dafür an LanguageTool gesendet.</p>` : ''}

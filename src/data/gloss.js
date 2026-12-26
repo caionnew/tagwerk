@@ -1,6 +1,175 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `stressad||gestresst
+sv: `släppas|släppa|freigelassen werden, losgelassen werden (Passiv)
+besök||Besuch (ett-Wort); besuch!
+växt||Pflanze (en-Wort); gewachsen (Supinum von växa)
+skär||Schäre, Felseninsel (ett-Wort); schneidet (skära)
+hoppades|hoppas|hoffen (Präteritum)
+falu||von Falun (Falu gruva, Falu rödfärg)
+fästman||Verlobter (en-Wort)
+kroppen|kropp|der Körper
+kropp||Körper (en-Wort)
+toronto||Toronto (Name)
+vinterkväll||Winterabend (en-Wort)
+nittiotalet|nittiotal|die Neunzigerjahre
+ingenjör||Ingenieur (en-Wort)
+pub||Kneipe (en-Wort)
+sladd||Kabel, Schnur (en-Wort)
+öl||Bier (ett-Wort), ein Glas oder eine Flasche: en öl
+vikingar|viking|Wikinger (Plural)
+svensken|svensk|der Schwede
+tipsade|tipsa|einen Tipp geben, empfehlen (Präteritum)
+tipsa||einen Tipp geben, empfehlen
+harald||Harald (Name)
+blåtand||Blauzahn (Beiname), englisch Bluetooth
+enade|ena|einigen, vereinen (Präteritum)
+amerikanen|amerikan|der Amerikaner
+amerikan||Amerikaner (en-Wort)
+tekniken|teknik|die Technik
+teknik||Technik (en-Wort)
+kräva||fordern, verlangen
+krävde|kräva|fordern, verlangen (Präteritum)
+kontanter||Bargeld (Plural)
+banker|bank|Banken (Plural)
+fattig||arm
+rånades|råna|wurden überfallen (Passiv, Präteritum)
+råna||ausrauben, überfallen
+rånarna|rånare|die Räuber (Plural)
+rånare||Räuber (en-Wort)
+bankrånare||Bankräuber (en-Wort)
+idén|idé|die Idee
+bohlin||Bohlin (Name)
+konstruerat|konstruera|konstruiert (Supinum)
+konstruera||konstruieren, entwerfen
+katapultstolar|katapultstol|Schleudersitze (Plural)
+katapultstol||Schleudersitz (en-Wort)
+stridsflygplan||Kampfflugzeug (ett-Wort)
+volvo||Volvo (Name)
+anställa||einstellen (jemanden für eine Arbeit)
+anställde|anställa|einstellen (Präteritum)
+piloten|pilot|der Pilot
+pilot||Pilot (en-Wort)
+bältet|bälte|der Gurt
+bälte||Gurt, Gürtel (ett-Wort)
+spänna||spannen; spänna fast = festschnallen
+uppfinning||Erfindung (en-Wort)
+patentet|patent|das Patent
+patent||Patent (ett-Wort)
+biltillverkare||Autohersteller (en-Wort)
+löjtnantens|löjtnant|des Leutnants (Genitiv)
+påhitt||Einfall, Idee (ett-Wort)
+tronföljare||Thronfolger (en-Wort)
+paris||Paris (Name)
+erbjöd|erbjuda|anbieten (Präteritum)
+tronen|tron|der Thron
+fransk||französisch
+marskalk||Marschall (en-Wort)
+marskalken|marskalk|der Marschall
+arresterad|arrestera|verhaftet (Partizip)
+arrestera||verhaften
+dum||dumm
+napoleon||Napoleon (Name)
+ättlingar|ättling|Nachkommen (Plural)
+ättling||Nachkomme (en-Wort)
+farliga|farlig|gefährlich
+drycken|dryck|das Getränk
+1700-talet||das 18. Jahrhundert
+1740-talet||die 1740er-Jahre
+importen|import|der Import
+import||Import, Einfuhr (en-Wort)
+smugglade|smuggla|schmuggeln (Präteritum)
+smuggla||schmuggeln
+bönor|böna|Bohnen (Plural)
+böna||Bohne (en-Wort)
+smyg||i smyg = heimlich
+böta||Strafe zahlen
+bevisa||beweisen
+dödsdömd||zum Tode verurteilt
+nordpolen|nordpol|der Nordpol
+ballongen|ballong|der Ballon
+tunga|tung|schwer (Plural); Zunge (en-Wort)
+slädar|släde|Schlitten (Plural)
+släde||Schlitten (en-Wort)
+norsk||norwegisch
+expedition||Expedition (en-Wort)
+öde||verlassen, öde; Schicksal (ett-Wort)
+dagböcker|dagbok|Tagebücher (Plural)
+kamera||Kamera (en-Wort)
+kameror|kamera|Kameras (Plural)
+kamerorna|kamera|die Kameras (Plural)
+framkalla||entwickeln (Film); hervorrufen
+valvet|valv|der Tresorraum, das Gewölbe
+valv||Gewölbe, Tresorraum (ett-Wort)
+beväpnad||bewaffnet
+gisslan||Geisel, Geiseln (en-Wort)
+fängelset|fängelse|das Gefängnis
+instängda|instängd|eingeschlossen (Plural)
+instängd||eingeschlossen, eingesperrt
+dramat|drama|das Drama
+drama||Drama (ett-Wort)
+sprutade|spruta|spritzen, sprühen (Präteritum)
+spruta||spritzen, sprühen; Spritze (en-Wort)
+tårgas||Tränengas (en-Wort)
+stockholmssyndromet|stockholmssyndrom|das Stockholm-Syndrom
+astronomen|astronom|der Astronom
+astronom||Astronom (en-Wort)
+celsius||Celsius (Name)
+temperaturskala||Temperaturskala (en-Wort)
+kokande||kochend
+skalan|skala|die Skala
+skala||Skala (en-Wort); schälen
+von||von (in Namen)
+linné||Linné (Name); Leinen, Unterhemd (ett-Wort)
+oktobermorgon||Oktobermorgen (en-Wort)
+ubåt||U-Boot (en-Wort)
+ubåten|ubåt|das U-Boot
+karlskrona||Karlskrona (Stadt)
+sovjetisk||sowjetisch
+militärt|militär|militärisch (t-Form)
+kaptenen|kapten|der Kapitän
+kapten||Kapitän (en-Wort)
+kärnvapen||Atomwaffe, Atomwaffen (ett-Wort)
+ombord||an Bord
+andan||hålla andan = den Atem anhalten
+bogserades|bogsera|wurde abgeschleppt (Passiv, Präteritum)
+bogsera||abschleppen, schleppen
+grevinnans|grevinna|der Gräfin (Genitiv)
+grevinnan|grevinna|die Gräfin
+grevinna||Gräfin (en-Wort)
+experiment||Experiment (ett-Wort)
+experimentera||experimentieren
+rika|rik|reich (Plural)
+människors|människa|der Menschen (Genitiv, Plural)
+trädgårdar|trädgård|Gärten (Plural)
+eva||Eva (Name)
+ekeblad||Ekeblad (Name)
+gods||Gutshof, Gut (ett-Wort)
+brännvin||Branntwein, Schnaps (ett-Wort)
+spriten|sprit|der Alkohol, der Schnaps
+vetenskapsakademien|vetenskapsakademi|die Akademie der Wissenschaften
+nöja||nöja sig med = sich begnügen mit
+hederstitel||Ehrentitel (en-Wort)
+ledamöter|ledamot|Mitglieder (Plural)
+ledamot||Mitglied, Abgeordneter (en-Wort)
+astronauten|astronaut|der Astronaut
+astronaut||Astronaut (en-Wort)
+astronauterna|astronaut|die Astronauten (Plural)
+walter||Walter (Name)
+schirra||Schirra (Name)
+fotoaffär||Fotogeschäft (en-Wort)
+houston||Houston (Name)
+hasselblad||Hasselblad (Kameramarke)
+kollegerna|kollega|die Kollegen (Plural)
+fotona|foto|die Fotos (Plural)
+rymden|rymd|der Weltraum
+rymd||Weltraum (en-Wort)
+nasa||Nasa (Name)
+hemresan|hemresa|die Heimreise
+hemresa||Heimreise (en-Wort)
+kilo||Kilo (ett-Wort)
+stenar|sten|Steine (Plural)
+dussin||Dutzend (ett-Wort)
+stressad||gestresst
 halvtimme||halbe Stunde (en-Wort)
 veckans|vecka|der Woche (Genitiv)
 köksfönster||Küchenfenster (ett-Wort)
@@ -275,7 +444,7 @@ swishar|swisha|per Swish (App) Geld schicken
 pengarna|pengar|das Geld
 vad|vad|was
 heter|heta|heißen
-plocka|plocka|pflücken, sammeln
+plocka||pflücken, sammeln; plocka ut = herausnehmen
 skogen|skog|der Wald
 systemet|system|das System; umgangssprachlich: Systembolaget
 stänger|stänga|schließen
@@ -2295,7 +2464,7 @@ flak||Ladefläche (ett-Wort)
 pyntat|pynta|geschmückt (t-Form)
 pynta||schmücken
 ballonger|ballong|Luftballons (Plural)
-ballong||Luftballon (en-Wort)
+ballong||Ballon (en-Wort)
 banderoll||Banner, Spruchband (en-Wort)
 skämtsam||scherzhaft
 slogan||Slogan (en-Wort)
@@ -5117,7 +5286,7 @@ york||York; New York
 ångbåt||Dampfer, Dampfschiff (en-Wort)
 ångbåten|ångbåt|der Dampfer
 östergötland||Östergötland (Landschaft in Ostschweden)
-fången||gefangen; hålla någon fången = jemanden gefangen halten
+fången||der Gefangene; gefangen: hålla någon fången = jemanden gefangen halten
 fångna|fången|gefangen (Plural); hållas fångna = gefangen gehalten werden
 eriks|erik|Eriks (Genitiv)
 täcke||Bettdecke (ett-Wort)
@@ -5228,7 +5397,7 @@ influensa||die Grippe (en-Wort)
 influensan|influensa|die Grippe
 sjukskrivna|sjukskriven|krankgeschrieben (Plural)
 återhämtningen|återhämtning|die Erholung, die Genesung
-ena||der, die, das eine (von zweien); den ena … den andra = der eine … der andere
+ena||der, die, das eine (von zweien): den ena … den andra = der eine … der andere; auch: einigen, vereinen
 ene|ena|der eine (bei einem Mann)
 andre|annan|der andere (bei einem Mann)
 brodern|bror|der Bruder
@@ -5520,7 +5689,78 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `suegra||die Schwiegermutter (la suegra)
+es: `forzada|forzar|aufgebrochen, gezwungen (Partizip)
+envío||der Versand, die Sendung (el envío); ich schicke (enviar)
+carga||die Ladung, die Fracht (la carga); lädt (cargar)
+quito||Quito (Hauptstadt von Ecuador); ich nehme weg (quitar)
+unas||einige, ein paar
+nazca||Nazca (Stadt in Peru); auch: geboren werden (Subjuntivo von nacer)
+sodeto||Sodeto (Dorf in Aragón)
+amas|ama|ama de casa = Hausfrau
+gordo||dick; el Gordo = Hauptgewinn der Weihnachtslotterie
+deudas|deuda|die Schulden (Plural)
+deuda||die Schuld, die Schulden (la deuda)
+costis||Costis (Name)
+costaba|costar|kosten (Imperfecto, él, ella, usted)
+faltaba|faltar|fehlen (Imperfecto, él, ella, usted)
+garaje||die Garage (el garaje)
+efectivo||das Bargeld (el efectivo); en efectivo = bar
+escoba||der Besen (la escoba)
+reiche||Reiche (Name)
+matemática||die Mathematikerin (la matemática)
+dresde||Dresden
+bruja||die Hexe (la bruja)
+insultó|insultar|beschimpfen, beleidigen (Indefinido, él, ella, usted)
+insultar||beschimpfen, beleidigen
+líjar||Líjar (Dorf bei Almería)
+indignado||empört
+cálculos|cálculo|die Berechnungen (Plural)
+cálculo||die Berechnung (el cálculo)
+meninas|menina|die Hofdamen (Plural)
+estructura||die Konstruktion, die Struktur (la estructura)
+dalí||Dalí (Name)
+enric||Enric (Name)
+bernat||Bernat (Name)
+manchaban|manchar|schmutzig machen (Imperfecto, ellos, ellas)
+manchar||schmutzig machen, beflecken
+caramelos|caramelo|die Bonbons (Plural)
+caramelo||das Bonbon (el caramelo)
+palo||der Stiel, der Stock (el palo)
+producto||das Produkt (el producto)
+logotipo||das Logo (el logotipo)
+dibujó|dibujar|zeichnen (Indefinido, él, ella, usted)
+dibujo||die Zeichnung (el dibujo); ich zeichne (dibujar)
+margarita||die Margerite (la margarita)
+encerraron|encerrarse|sich einschließen (Indefinido, ellos, ellas)
+encerrarse||sich einschließen
+filipinas||die Philippinen
+encerrar||einschließen, einsperren
+trampa||die Falle (la trampa)
+coruña||La Coruña (Stadt in Galicien)
+huérfanos|huérfano|Waisen, verwaist (Plural)
+huérfano||die Waise, verwaist
+vacuna||die Impfung, der Impfstoff (la vacuna)
+viruela||die Pocken (la viruela)
+transportarla|transportar|sie transportieren
+transportar||transportieren
+vacunaba|vacunar|impfen (Imperfecto, él, ella, usted)
+vacunar||impfen
+líquido||die Flüssigkeit (el líquido)
+zendal||Zendal (Name)
+expedición||die Expedition (la expedición)
+estatua||die Statue (la estatua)
+torero||der Stierkämpfer (el torero)
+toreros|torero|die Stierkämpfer (Plural)
+bronce||die Bronze (el bronce)
+escocés||schottisch; der Schotte
+infección||die Infektion (la infección)
+fleming||Fleming (Name)
+penicilina||das Penizillin (la penicilina)
+cornadas|cornada|die Hornstöße (Plural)
+cornada||der Hornstoß des Stiers (la cornada)
+hemisferio||die Halbkugel (el hemisferio)
+gps||das GPS (el GPS)
+suegra||die Schwiegermutter (la suegra)
 chica||Mädchen, junge Frau (la chica)
 novia||Freundin; Braut (la novia)
 ayuda||die Hilfe (la ayuda); hilft (ayudar)
@@ -5760,7 +6000,7 @@ estará|estar|wird sein (Futur); Vermutung: ist wohl
 estaría|estar|wäre, würde sein (Konditional)
 estaríamos|estar|wir wären (Konditional)
 explicaba|explicar|erklärte (Imperfecto)
-extraña|extrañar|wundert; me extraña que = es wundert mich, dass
+extraña|extraño|seltsam; me extraña que = es wundert mich, dass
 financiado|financiar|finanziert (Partizip)
 fontanero||Klempner (Lateinamerika: plomero)
 haberlo|haber|es (getan) haben; de haberlo sabido = hätte ich es gewusst
@@ -8964,7 +9204,7 @@ san||Sankt (vor Namen); San Juan = Johannistag
 nochebuena||Heiligabend
 fiarse||trauen, sich verlassen; ¡no te fíes! = trau dem nicht!
 fallas||Fallas: Fest in Valencia, große Figuren werden verbrannt; auch: du versagst (fallar)
-viva||es lebe!, hoch!; ¡Viva México! = Es lebe Mexiko!; auch Subjuntivo von vivir
+viva|vivo|lebendig; ¡viva! = es lebe!, hoch!
 jueves||Donnerstag
 febrero||Februar
 abril||April

@@ -169,11 +169,13 @@ function viewText(){
   const srcSent = at >= 0 ? flatSents(T)[at] : prev ? prev.s : '';
   // Einblenden nur bei einer neuen Frage oder dem Ergebnis, nicht bei jedem Antippen einer Antwort
   const enter = T.enter ? ' enter' : ''; T.enter = false;
-  const quiz = !T.quiz || finished ? '' : `<section class="tq${picked == null ? '' : ' answered'}${enter}" aria-live="polite">
+  // Wörter zum Nachschlagen (seit 26.12.49): in der Frage immer, in den Antworten erst nach der Wahl, vorher ist ein Tipp darauf die Antwort
+  const quiz = !T.quiz || finished ? '' : `<section class="tq${picked == null ? '' : ' answered'}${enter}" aria-live="polite"${hk ? ` data-here="${hk}"` : ''}>
       <div class="tq-head"><span>Frage ${qi + 1} von ${t.q.length}${qtl ? ' <button type="button" class="link dim" data-a="tqde">Auf Deutsch</button>' : ''}</span><span class="sdots">${t.q.map((_, i) => `<i class="${T.picks[i] == null ? (i === qi ? 'on' : '') : T.picks[i] === 0 ? 'ok' : 'bad'}"></i>`).join('')}</span></div>
-      <p class="tq-q"${qtl ? ` lang="${lang}"` : ''}>${esc(q)}</p>
-      <div class="tq-o">${optionOrder(t.id, qi, opts.length).map(i => `<button type="button" class="tq-b${picked != null ? (i === 0 ? ' right' : i === picked ? ' wrong' : ' dim') : ''}" data-a="tpick" data-k="${qi}" data-i="${i}"${picked != null ? ' disabled' : ''}${qtl ? ` lang="${lang}"` : ''}>${esc(opts[i])}</button>`).join('')}</div>
-      ${picked != null ? `<p class="tq-src"><span class="lbl-s">${prev ? `In Teil ${prev.k + 1}` : 'Im Text'}</span> <span lang="${lang}">${esc(srcSent)}</span></p>` : ''}
+      <p class="tq-q${qtl ? ' wordrow' : ''}"${qtl ? ` lang="${lang}"` : ''}>${qtl ? linkWords(q, lang) : esc(q)}</p>
+      <div class="tq-o">${optionOrder(t.id, qi, opts.length).map(i => picked == null ? `<button type="button" class="tq-b" data-a="tpick" data-k="${qi}" data-i="${i}"${qtl ? ` lang="${lang}"` : ''}>${esc(opts[i])}</button>`
+        : `<div class="tq-b${i === 0 ? ' right' : i === picked ? ' wrong' : ' dim'}${qtl ? ' wordrow' : ''}"${qtl ? ` lang="${lang}"` : ''}>${qtl ? linkWords(opts[i], lang) : esc(opts[i])}</div>`).join('')}</div>
+      ${picked != null ? `<p class="tq-src"><span class="lbl-s">${prev ? `In Teil ${prev.k + 1}` : 'Im Text'}</span> <span lang="${lang}"${prev ? ` data-here="text:${lang}:${t.series}-${prev.k + 1}"` : ''}>${linkWords(srcSent, lang)}</span></p>` : ''}
     </section>`;
   const own = new Set((DB.own[lang] || []).map(o => o.id));
   const after = finished ? `<section class="tdone${enter}">

@@ -213,10 +213,12 @@ test('Teil im Leser: Kopf, Datumszeile, „Bisher“ je Niveau, am Ende die Vors
   assert.doesNotMatch(run('viewText()'), /sbisher/, 'Teil 1 ohne „Bisher“');
 });
 
+// Text eines Absatzes ohne die Auszeichnung der einzelnen Wörter
+const plain = (h, cls) => { const m = h.match(new RegExp(`<p class="${cls}[^>]*>(.*?)</p>`, 's')); return m && m[1].replace(/<[^>]+>/g, ''); };
 test('Fragen eines Teils bei „Fortgeschritten“ in der Zielsprache, sonst deutsch', () => {
   reset('fort'); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 0); S.text.quiz = true;`);
   let h = run('viewText()');
-  assert.match(h, /<p class="tq-q" lang="sv">Var har Olof och Lisbet Palme varit i kväll\?<\/p>/);
+  assert.equal(plain(h, 'tq-q'), 'Var har Olof och Lisbet Palme varit i kväll?');
   assert.match(h, /lang="sv">På bio<\/button>/);
   reset('mittel'); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 0); S.text.quiz = true;`);
   assert.match(run('viewText()'), /<p class="tq-q">Wo waren Olof und Lisbet Palme an diesem Abend\?<\/p>/);
@@ -225,7 +227,8 @@ test('„Erinnerst du dich?“: Textstelle aus einem früheren Teil steht nach d
   reset('mittel', readPart(1) + readPart(2)); run(`openPart('sv', SERIES.sv.find(s => s.id === 'test'), 2); Object.assign(S.text, { quiz:true, qi:1 });`);
   assert.doesNotMatch(run('viewText()'), /In Teil/, 'vor der Antwort keine Textstelle');
   run('S.text.picks[1] = 1');
-  assert.match(run('viewText()'), /<p class="tq-src"><span class="lbl-s">In Teil 2<\/span> <span lang="sv">En taxichaufför som står vid rödljuset har sett allt\.<\/span>/);
+  assert.equal(plain(run('viewText()'), 'tq-src'), 'In Teil 2 En taxichaufför som står vid rödljuset har sett allt.');
+  assert.match(run('viewText()'), /data-here="text:sv:test-2"/, 'Bedeutungen aus dem Teil, aus dem der Satz stammt');
   run('Object.assign(S.text, { qi:0 }); S.text.picks[0] = 0');
   assert.match(run('viewText()'), /<span class="lbl-s">Im Text<\/span>/);
 });

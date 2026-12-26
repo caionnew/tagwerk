@@ -512,7 +512,8 @@ const ACTIONS = {
     const sent = S.view === 'text' && b.closest('.rs-s[data-i]');
     if (S.view === 'text' && S.text && S.text.looked && !S.text.looked.includes(w)) { S.text.looked.push(w); setTimeout(render, 0); }
     // Für Lesetext-Lücken merken (nur eingebaute Texte, Wikipedia-Fundstücke haben keine feste Kennung)
-    if (S.view === 'text' && S.text && S.text.id) rememberLooked(lang, S.text.id, w);
+    // und nur Wörter aus dem Text, nicht aus den Fragen dazu
+    if (S.view === 'text' && S.text && S.text.id && !b.closest('.tq')) rememberLooked(lang, S.text.id, w);
     save();
     // Zusammenhang (seit 24.136.0): die Wörter daneben für Wendungen, die Stelle (Postkarte, Lesetext) für die Bedeutung hier
     const row = b.parentElement ? [...b.parentElement.children].filter(x => x.dataset && x.dataset.a === 'lookup') : [b], zone = b.closest('[data-here]');

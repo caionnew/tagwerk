@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.49
+**Wörter in den Fragen nachschlagen.**
+- **In der Frage jederzeit,** bei Lesetexten und Reihen. In den Antworten erst nach der Wahl, vorher zählt ein Tipp darauf als Antwort. Auch der Satz unter „Im Text“ lässt sich antippen.
+- Rund 490 neue Wörter im Wörterbuch, dazu an knapp 50 Stellen die Bedeutung, die das Wort genau dort hat (slut: zu Ende, bajas: niedrig).
+- Was du aus einer Frage nachschlägst, wird nicht zur Lücke im Lückentext; das bleiben Wörter aus dem Text.
+- Zwei Fragen und eine Antwort klarer formuliert.
+
 ## 26.12.48
 **Fragen zu Lesetexten in der Zielsprache, Ausgang unten, Stimmen.**
 - **Fragen und Antworten auf Schwedisch und Spanisch,** wenn „Zielsprache in den Aufgaben“ auf „Alles“ steht. Bei den Reihen war das schon so, bei den 48 Lesetexten fehlten die Fassungen. „Auf Deutsch“ neben der Nummer zeigt eine Frage deutsch, jetzt auch bei den Reihen.

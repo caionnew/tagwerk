@@ -1363,6 +1363,8 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tq-q{ margin:10px 0 12px; font-weight:var(--fw-semibold); font-size:var(--fs-7); line-height:1.4; }
 .tq-o{ display:flex; flex-direction:column; gap:8px; }
 .tq-b{ text-align:left; width:100%; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:var(--r-m); padding:13px 14px; font-size:var(--fs-6); transition:background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease); }
+/* Nach der Wahl sind Antworten keine Tasten mehr, sondern Zeilen aus Wörtern zum Nachschlagen; Schrift und Höhe bleiben */
+.tq .wordrow{ font-family:inherit; }
 .tq-b.right{ border-color:var(--ok); background:var(--ok-soft); }
 .tq-b.wrong{ border-color:var(--bad); background:var(--bad-soft); }
 .tq-b.dim{ opacity:.45; }

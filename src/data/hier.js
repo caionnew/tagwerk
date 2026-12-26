@@ -69,26 +69,38 @@ ljus = hell (en ljus sommarkväll = ein heller Sommerabend)`,
 rasat = vorbeigestürmt („Vintern rasat“ = „Der Winter ist vorbeigestürmt“, Frühlingslied)`,
   'text:es:hora':`queda = liegt (España queda en … = Spanien liegt in …)
 sale = geht auf (el sol sale = die Sonne geht auf)
-pone = geht unter (el sol se pone = die Sonne geht unter)`,
-  'text:es:once':`once = ONCE: Organización Nacional de Ciegos Españoles (once = elf)`,
+pone = geht unter (el sol se pone = die Sonne geht unter)
+cuesta = fällt schwer (cuesta tanto = es ist so schwer)`,
+  'text:es:once':`once = ONCE: Organización Nacional de Ciegos Españoles (once = elf)
+críticas = Kritik (las críticas)`,
   'text:es:chile':`subió = erhöhte (subió treinta pesos = um dreißig Pesos)
 partidos = Parteien
-sigue = bleibt (sigue con = bleibt bei)`,
-  'text:es:uruguay':`fija = legt fest (el precio lo fija el Estado = den Preis legt der Staat fest)`,
+sigue = bleibt (sigue con = bleibt bei)
+hace = vor (hace treinta años = vor dreißig Jahren)`,
+  'text:es:uruguay':`fija = legt fest (el precio lo fija el Estado = den Preis legt der Staat fest)
+pesan = haben Gewicht, wirken sich aus`,
   'text:es:bolivia':`partido = Partei
-sigue = immer noch (sigue dominando = dominiert immer noch)`,
-  'text:es:barcelona':`cuenta = zählt (cada piso cuenta = jede Wohnung zählt)`,
-  'text:es:eccehomo':`mapa = (poner en el mapa = bekannt machen)`,
+sigue = immer noch (sigue dominando = dominiert immer noch)
+mandando = das Sagen haben (sigue mandando = hat weiter das Sagen)`,
+  'text:es:barcelona':`cuenta = zählt (cada piso cuenta = jede Wohnung zählt)
+volverán = werden wieder (volver a ser = wieder sein)`,
+  'text:es:eccehomo':`mapa = (poner en el mapa = bekannt machen)
+vino = kam
+mandó = ließ (mandó reconstruir = ließ wiederherstellen)`,
   'text:es:uvas':`siguen = verfolgen (las siguen en directo = verfolgen sie live)`,
-  'text:es:silbo':`pasó = ging über (pasó a reproducir = gab dann … wieder)`,
+  'text:es:silbo':`pasó = ging über (pasó a reproducir = gab dann … wieder)
+castellanos = die Kastilier`,
   'text:es:lince':`daban = gaben (daban la especie por perdida = gaben die Art verloren)
 pasó = stufte (lo pasó de … a … = stufte ihn von … auf … herab)
 sigue = immer noch (sigue dependiendo = ist immer noch abhängig)`,
   'text:es:cholitas':`alto = El Alto: Stadt oberhalb von La Paz
 hace = vor (hace décadas = vor Jahrzehnten)
-llaves = Griffe (beim Ringen)`,
+llaves = Griffe (beim Ringen)
+valor = Wert (dar valor a algo = etwas wertschätzen)`,
   'text:es:campoamor':`partido = Partei (Partido Radical)`,
-  'text:es:ratonperez':`lleva = nimmt mit, führt`,
+  'text:es:ratonperez':`lleva = nimmt mit, führt
+curioso = merkwürdig
+recuerda = erinnert an`,
   'text:es:mate':`toma = trinkt (se toma = man trinkt)`,
   'text:es:los33-1':`dura = hart (la roca es dura = der Fels ist hart)`,
   'text:es:los33-2':`pasó = kam hinaus (pasó de los 700 metros = kam über 700 Meter hinaus)
@@ -110,7 +122,8 @@ llevan = sind seit (llevan más de siete horas allí = sind seit über sieben St
   'text:es:transistores-5':`armada = Armada: Nachname (Alfonso Armada, General)
 solo = allein
 bajo = niedrig (de rango más bajo = mit niedrigerem Rang)
-golpe = Putsch`,
+golpe = Putsch
+puesto = Stelle, Posten`,
   'text:es:cuenca-1':`cuenca = Cuenca: Stadt und Provinz in Kastilien-La Mancha
 león = León: Vorname (león = Löwe)
 van = nach und nach (se van acumulando = sammeln sich nach und nach an)
@@ -141,6 +154,26 @@ cuenta = erzählt`,
   'text:es:guerracasa-4':`fondo = Bestand (eines Archivs)
 responde = bürgt (responde por él = bürgt für ihn)
 llamaron = beriefen ein`,
+  'text:sv:miljonprogrammet':`programmet = das Bauprogramm`,
+  'text:sv:almedalen':`belagt = belegt, nachgewiesen`,
+  'text:sv:amerika-5':`jorden = das Land, der Boden`,
+  'text:es:marmenor':`aprobara = verabschiedet wurde (aprobar una ley = ein Gesetz verabschieden)`,
+  'text:es:guerralarga-2':`rendido = ergeben (rendirse = sich ergeben)`,
+  'text:es:guerralarga-8':`Viejas = Casas Viejas: Dorf in Andalusien
+Casas = Casas Viejas: Dorf in Andalusien
+oficiales = Offiziere`,
+  'text:es:guerralarga-7':`Primo = Primo de Rivera: Nachname`,
+  'text:es:guerralarga-12':`Primo = Primo de Rivera: Nachname`,
+  'text:es:guerralarga-26':`Primo = Primo de Rivera: Nachname`,
+  'text:es:guerralarga-15':`oficiales = Offiziere`,
+  'text:es:guerralarga-17':`Rojo = Vicente Rojo, General`,
+  'text:es:guerralarga-20':`Rojo = Vicente Rojo, General`,
+  'text:es:guerralarga-22':`Casado = Segismundo Casado, Oberst
+oficiales = Offiziere`,
+  'text:es:guerralarga-23':`Serrano = Ramón Serrano Suñer
+vale = gilt`,
+  'text:es:guerralarga-24':`tiendas = Zelte`,
+  'text:es:sefarad-1':`baja = geht (bajar a tierra = an Land gehen)`,
   'text:sv:barplockarna':`svenska = schwedisch (de svenska skogarna = die schwedischen Wälder)
 steg = standen auf (stiga upp = aufstehen)
 händer = Hände (ont om händer = zu wenig Hände)
@@ -149,7 +182,8 @@ fick = bekamen
 bär = Beeren
 passade = nutzten die Zeit (passa på = die Gelegenheit nutzen)
 grov = schwer (vor Gericht: grovt brott = schweres Verbrechen)
-ont = knapp (ont om händer = zu wenig Hände)`,
+ont = knapp (ont om händer = zu wenig Hände)
+meningen = der Satz (sista meningen = der letzte Satz)`,
   'text:sv:vasaforhoret':`hunnit = geschafft (innan kläderna hade hunnit torka = noch bevor die Kleider trocken waren)
 full = betrunken
 fram = heraus (det kom fram = es kam heraus)
@@ -157,7 +191,8 @@ väg = los (i väg = los, fort)
 skulle = sollte (Vasa skulle i väg = die Vasa sollte auslaufen)
 ingen = niemand
 torka = trocknen
-mått = Maße (ett mått = ein Maß)`,
+mått = Maße (ett mått = ein Maß)
+flytt = geflohen (fly = fliehen)`,
   'text:sv:tvattstugan':`svenska = schwedisch
 slog = setzte sich durch (slå igenom = sich durchsetzen)
 delar = teilen (dela på maskinerna = sich die Maschinen teilen)
@@ -167,7 +202,8 @@ bryter = verstößt (bryta mot en regel = gegen eine Regel verstoßen)
 får = bekommt (får höra = bekommt zu hören)
 ställt = ausgestellt (ställa ut = ausstellen)
 ingen = niemand
-tavla = Tafel (zum Eintragen)`,
+tavla = Tafel (zum Eintragen)
+driver = macht sich lustig (driva med något = sich über etwas lustig machen)`,
   'text:sv:pomperipossa':`fick = bekam (fick höra = bekam zu hören)
 bäst = am besten (det hon var bäst på = was sie am besten konnte)
 räknar = rechnet nach (räkna efter = nachrechnen)
@@ -261,7 +297,8 @@ fija = achtet (fijarse en = achten auf)
 estado = gewesen (estar)
 levantando = errichten, bauen
 altas = hoch
-probando = ausprobieren`,
+probando = ausprobieren
+bajas = niedrig`,
   'text:es:flechas':`bote = Dose, Eimer (un bote de pintura = ein Eimer Farbe)
 pintura = Farbe
 mismo = selbst (él mismo = er selbst)
@@ -269,7 +306,8 @@ real = echt, wirklich
 llegó = kam dazu (no llegó a verlo = er hat es nicht mehr erlebt)
 lleva = führt
 perdían = verliefen sich (perderse = sich verlaufen)
-contado = erzählt`,
+contado = erzählt
+volvería = würde wieder (volver a hacer algo = etwas wieder tun)`,
   'text:es:diego':`hijos = Kinder
 española = Española: Insel im Süden der Galápagos
 acabó = landete
@@ -280,7 +318,8 @@ llamaron = nannten
 estado = gewesen (estar)
 fuera = weg, fort
 crías = Jungtiere
-contaron = erzählten`,
+contaron = erzählten
+llevaban = nahmen mit (llevarse = mitnehmen)`,
   'text:es:lizarraga':`profesor = Dozent, Professor
 pasó = ging ein (pasar a la historia = in die Geschichte eingehen)
 tierras = Land, Felder
@@ -334,7 +373,9 @@ fram = (få fram = ermitteln)`,
 står = kommt auf (står för = trägt, übernimmt)
 under = während (under två dagar = zwei Tage lang)`,
   'text:sv:samer':`under = während (under 1900-talet = im 20. Jahrhundert)`,
-  'text:sv:friskolor':`uppgifterna = die Aufgaben`,
+  'text:sv:friskolor':`uppgifterna = die Aufgaben
+svenska = schwedisch
+klart = deutlich (klart bättre = deutlich besser)`,
   'text:sv:nato':`sedan = seit
 fram = (växa fram = entstehen)
 in = ein (lämna in = einreichen)
@@ -344,13 +385,16 @@ höll = hielt an (höll i sig = hielt an)
 under = in, während (under de följande veckorna = in den folgenden Wochen)`,
   'text:sv:kalleanka':`stannar = steht still
 sedan = seit
-under = während`,
+under = während
+gav = gab nach (ge sig = nachgeben)`,
   'text:sv:studentflak':`ut = (gå ut gymnasiet = das Gymnasium abschließen)
-under = während`,
+under = während
+lagar = Gesetze`,
   'text:sv:vargen':`få = wenige (få djur = wenige Tiere)
 dagens = heutigen (dagens stam = der heutige Bestand)
 får = Schafe (ett får = ein Schaf)
-tal = Zahl`,
+tal = Zahl
+saknades = fehlte`,
   'text:sv:vasaloppet':`hann = holten ein (hinna upp = einholen)
 åt = in (åt motsatt håll = in die entgegengesetzte Richtung)`,
   'text:sv:alvamyrdal':`gav = gab heraus (ge ut = herausgeben)
@@ -359,7 +403,8 @@ fråga = Frage, Thema`,
   'text:sv:meankieli':`fick = mussten (fick skämmas = mussten sich schämen)`,
   'text:sv:palme-1':`stannar = bleiben stehen (stannar framför = bleiben vor … stehen)`,
   'text:sv:palme-2':`uppgifter = Aufgaben (tar över statsministerns uppgifter = übernimmt die Aufgaben des Ministerpräsidenten)
-tagit = (vart han har tagit vägen = wo er geblieben ist)`,
+tagit = (vart han har tagit vägen = wo er geblieben ist)
+slut = zu Ende (är slut = ist vorbei)`,
   'text:sv:palme-3':`Hans = Hans: Vorname (Hans Holmér)
 sköts = erschossen wurde (skjuta, Präteritum Passiv)
 släpps = wird freigelassen (släpps … fri)`,
@@ -368,7 +413,9 @@ slår = schlägt zu (slå till = zuschlagen)
 släpps = werden freigelassen`,
   'text:sv:palme-5':`ser = sieht … aus (ser det annorlunda ut = sieht es anders aus)
 ut = aus (se ut = aussehen)
-fram = heraus (det kommer fram att = es stellt sich heraus, dass)`,
+fram = heraus (det kommer fram att = es stellt sich heraus, dass)
+avgå = zurücktreten
+saknas = fehlt`,
   'text:sv:palme-6':`runt = (komma runt = umgehen, vorbeikommen an)
 läggs = wird eingestellt (läggs ner)`,
   'text:sv:tvamammor-1':`sedan = seit (sedan förra sommaren = seit letztem Sommer)
@@ -389,10 +436,12 @@ spåret = das Gleis`,
 berg = Berg: Nachname (Fridtjuv Berg, Minister)
 ser = sieht … aus (ser naket ut = sieht nackt aus)
 ut = aus (se ut = aussehen)
-in = ein (lämna in = einreichen)`,
+in = ein (lämna in = einreichen)
+avgå = zurücktreten`,
   'text:sv:hvad-2':`bror = Bror: Vorname (bror = Bruder)`,
   'text:sv:hvad-3':`sedan = seit (sedan den 1 juli = seit dem 1. Juli)
-räcker = hebt (räcka upp handen = sich melden)`,
+räcker = hebt (räcka upp handen = sich melden)
+skiljer = unterscheidet`,
   'text:sv:hvad-4':`sedan = seit (sedan 1874)`,
 };
 let HERE_MAP = null;

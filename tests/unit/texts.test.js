@@ -45,16 +45,28 @@ test('jede Frage auch in der Zielsprache; die richtige Antwort steht nicht wört
 test('Fragen zum Lesetext: bei „Fortgeschritten“ in der Zielsprache, „Auf Deutsch“ zeigt diese eine deutsch; am Ende „Fertig“ in der Leiste', () => {
   const run = app.run, view = () => run('viewText()');
   run(`DB = freshDB(); DB.settings.niveau = 'fort'; S.lang = 'sv'; openText('sv', 'burken'); S.text.quiz = true;`);
-  assert.match(view(), /<p class="tq-q" lang="sv">Varför hade taket lyft sig\?<\/p>/); assert.match(view(), /data-a="tqde">Auf Deutsch</);
+  const ask = () => view().match(/<p class="tq-q[^>]*>(.*?)<\/p>/)[1].replace(/<[^>]+>/g, '');
+  assert.equal(ask(), 'Varför hade taket lyft sig?'); assert.match(view(), /data-a="tqde">Auf Deutsch</);
   assert.doesNotMatch(view(), />Fertig</);
   run(`readCmd('tqde', {})`);
   assert.match(view(), /<p class="tq-q">Warum hat sich das Dach gehoben\?<\/p>/); assert.doesNotMatch(view(), /data-a="tqde"/);
   run(`S.text.picks[0] = 0; readCmd('tqnext', {})`);
-  assert.match(view(), /<p class="tq-q" lang="sv">Vad ville Ruben Madsen göra med fisken\?<\/p>/, 'die nächste wieder schwedisch');
+  assert.equal(ask(), 'Vad ville Ruben Madsen göra med fisken?', 'die nächste wieder schwedisch');
   run(`S.text.picks[1] = 0; S.text.picks[2] = 0; S.text.qi = 3`);
   assert.match(view(), /data-a="tab" data-v="texts">Fertig<\/button>\s*<\/div>/);
   run(`DB.settings.niveau = 'mittel'; openText('sv', 'burken'); S.text.quiz = true;`);
   assert.match(view(), /<p class="tq-q">Warum hat sich das Dach gehoben\?<\/p>/); assert.doesNotMatch(view(), /tqde/);
+});
+test('Frage und Antworten zum Nachschlagen: Wörter der Frage immer, Antworten erst nach der Wahl; Nachgeschlagenes daraus zählt nicht als Textwort', () => {
+  const run = app.run, view = () => run('viewText()').match(/<section class="tq[\s\S]*?<\/section>/)[0];
+  run(`DB = freshDB(); DB.settings.niveau = 'fort'; S.lang = 'sv'; openText('sv', 'burken'); S.text.quiz = true;`);
+  const word = /data-a="lookup"/g;
+  assert.equal(view().match(word).length, 5, 'fünf Wörter in „Varför hade taket lyft sig?“'); assert.equal(view().match(/<button[^>]*data-a="tpick"/g).length, 3);
+  assert.match(view(), /data-here="text:sv:burken"/);
+  run('S.text.picks[0] = 1');
+  assert.doesNotMatch(view(), /data-a="tpick"/); assert.ok(view().match(word).length > 15, 'Frage, drei Antworten und die Textstelle');
+  run(`DB.settings.niveau = 'mittel'; openText('sv', 'burken'); S.text.quiz = true;`);
+  assert.doesNotMatch(view(), word, 'deutsche Fragen ohne Wörterbuch');
 });
 test('Antworten gemischt, aber für denselben Text stabil; die richtige steht nicht immer oben', () => {
   const optionOrder = app.get('optionOrder');

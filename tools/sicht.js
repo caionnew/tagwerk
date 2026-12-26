@@ -518,6 +518,8 @@ const SCENES = [
   ['hoeren-antwort', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=tdefmode][data-v=listen]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-k="0"][data-i="0"]')]],
   // „Alles“: Frage und Antworten in der Zielsprache, Deutsch auf Tipp (seit 26.12.48)
   ['lesen-frage-fort', () => { const db = richDB('es'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=entierrotomate]'), click('[data-a=tquiz]')]],
+  ['lesen-frage-wort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('.tq-q [data-w="faran"]')]],
+  ['lesen-frage-antwort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-i="1"]')]],
   ['lesen-ende', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'),
     ...[0, 1, 2].flatMap(k => [click(`[data-a=tpick][data-k="${k}"][data-i="0"]`), click('[data-a=tqnext]')])]]
 ].filter(([n]) => !ONLY || ONLY.split(',').includes(n));

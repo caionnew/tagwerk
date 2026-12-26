@@ -201,7 +201,7 @@ Under 1900-talet förde staten en hård politik. Samiska barn skickades till nom
 
 I september 2026 lämnade en sanningskommission sin slutrapport om statens politik mot samerna och dess följder. Kommissionen föreslår bland annat att staten ska be det samiska folket om ursäkt. Hur regeringen och riksdagen svarar är ännu inte avgjort.`,
   q:[['Was entschied das Oberste Gericht 2020?', ['Girjas, nicht der Staat, vergibt Jagd und Fischerei', 'Der Staat muss sich bei den Samen entschuldigen', 'Die Samen dürfen in ganz Schweden ohne Genehmigung jagen'], 'Högsta domstolen slog fast att Girjas sameby, och inte staten, har rätt att upplåta småviltsjakt och fiske på sitt område ovanför odlingsgränsen',
-       'Vad kom Högsta domstolen fram till 2020?', ['Girjas bestämmer över jakt och fiske, inte staten', 'Staten måste be samerna om ursäkt för sin politik', 'Samer får jaga i hela Sverige utan tillstånd']],
+       'Vad beslutade Högsta domstolen 2020?', ['Girjas bestämmer över jakt och fiske, inte staten', 'Staten måste be samerna om ursäkt för sin politik', 'Samer får jaga i hela Sverige utan tillstånd']],
      ['Was zeigt die Reaktion auf das Urteil?', ['Es spaltete: Jubel bei Samen, Wut bei Jägern', 'Fast alle Seiten begrüßten das Urteil am Ende', 'Die Regierung hob das Urteil kurz darauf wieder auf'], 'Domen hyllades av många samer men väckte ilska hos en del jägare',
        'Vad visar reaktionerna på domen?', ['Den gladde samer men retade upp jägare', 'Nästan alla var till slut nöjda med den', 'Regeringen upphävde den kort därefter']],
      ['Wie steht es um eine Entschuldigung des Staates?', ['Vorgeschlagen, aber noch nicht entschieden', 'Der König hat sie 2026 ausgesprochen', 'Das Parlament hat sie abgelehnt'], 'Hur regeringen och riksdagen svarar är ännu inte avgjort.',
@@ -558,7 +558,7 @@ La carretera que sube a las ruinas lleva hoy el nombre de Hiram Bingham, y por e
      ['Warum war auch Lizárraga nicht der Entdecker?', ['Dort oben lebten schon Bauernfamilien', 'Ein Spanier hatte die Stadt schon beschrieben', 'Er war gar nicht bis nach oben gekommen'], 'allí arriba vivían varias familias de campesinos',
        '¿Por qué tampoco Lizárraga fue el descubridor?', ['Ya vivía gente allí arriba', 'Un español ya había descrito la ciudad', 'No había llegado hasta la cima']],
      ['Was wurde aus der Inschrift?', ['Bingham ließ sie entfernen', 'Der Regen hat sie langsam abgewaschen', 'Sie hängt heute in der Universität Yale'], 'Un año después mandó limpiar las paredes, y el nombre desapareció.',
-       '¿Qué pasó con el nombre de la pared?', ['Lo borraron por orden de Bingham', 'La lluvia lo fue borrando poco a poco', 'Hoy se conserva en la Universidad de Yale']]],
+       '¿Qué fue del nombre escrito en la pared?', ['Lo borraron por orden de Bingham', 'La lluvia lo fue borrando poco a poco', 'Hoy se conserva en la Universidad de Yale']]],
   keep:[['En realidad, tampoco él la había descubierto.', 'In Wirklichkeit hatte auch er sie nicht entdeckt.'],
         ['Con el tiempo desapareció también de sus libros.', 'Mit der Zeit verschwand er auch aus seinen Büchern.'],
         ['Perú los reclamó durante décadas.', 'Peru forderte sie jahrzehntelang zurück.']] },

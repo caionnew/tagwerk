@@ -135,6 +135,27 @@ test('Hören: nach der Antwort stehen Frage, Fundstelle und „Nächste Frage“
   await expect(page.locator('.tq-head')).toContainText('Frage 2 von 3');
   await expect(page.locator('.reader-bar [data-a=tslow]')).toBeVisible();
 });
+test('Fragen: ein Wort in der Frage antippen schlägt es nach, nach der Wahl auch in den Antworten; die Zeilen springen dabei nicht', async ({ page }) => {
+  const db = freshDB('sv'); db.settings.niveau = 'fort';
+  await seed(page, db);
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]');
+  await page.click('[data-a=texts]');
+  await page.click('[data-a=textopen][data-id=vasaforhoret]');
+  await page.click('[data-a=tquiz]');
+  await page.click('.tq-q [data-w="faran"]');
+  await expect(page.locator('.pop')).toContainText('Gefahr');
+  await page.click('.pop [data-a=popclose].ghost');
+  await expect(page.locator('.pop')).toHaveCount(0);
+  await expect(page.locator('.tq.answered')).toHaveCount(0);
+  const heights = () => page.evaluate(() => [...document.querySelectorAll('.tq-b')].map(b => Math.round(b.getBoundingClientRect().height)));
+  const before = await heights();
+  await page.click('[data-a=tpick][data-i="1"]');
+  await expect(page.locator('.tq.answered')).toHaveCount(1);
+  expect(await heights()).toEqual(before);
+  await page.click('.tq-b.right [data-a=lookup]');
+  await expect(page.locator('.pop')).toBeVisible();
+});
 test('Hören: „Text zeigen“ lässt sich mit „Verbergen“ wieder zurücknehmen', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);

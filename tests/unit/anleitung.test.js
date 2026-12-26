@@ -18,6 +18,13 @@ test('tools/pruefen.js: jede Quelldatei hat ihre Browser-Tests, und die gibt es'
   assert.deepEqual([files.filter(f => SPECS[f] == null), Object.keys(SPECS).filter(f => !files.includes(f))], [[], []]);
   assert.deepEqual([...new Set(Object.values(SPECS).flatMap(s => s.split(' ').filter(Boolean)))].filter(s => !fs.existsSync(path.join(ROOT, 'tests/e2e', `${s}.spec.js`))), []);
 });
+test('tools/pruefen.js: findet Browser-Tests, die einen entfernten Text erwarten', () => {
+  const { goneTexts } = require('../../tools/pruefen.js'), before = "d:'Ein ausgezeichneter Artikel', t:'Lesetexte', v:'Zu wenige Aufgaben'", now = "d:'Ein guter Artikel', t:'Lesetexte', v:'Noch offen'";
+  assert.deepEqual(goneTexts("await expect(w).toHaveText('Ein ausgezeichneter Artikel');\nawait expect(k).toHaveText('Lesetexte');", before, now), ['Ein ausgezeichneter Artikel']);
+  assert.deepEqual(goneTexts('toHaveText(/(besser|Zu wenige)/); toHaveText(`${n} Zu wenige Aufgaben`)', before, now), ['Zu wenige', 'Zu wenige Aufgaben']);
+  // Was nie im Quelltext stand (Eingaben, Kommentare), zählt nicht
+  assert.deepEqual(goneTexts("// 'Ein ausgezeichneter Artikel'\nfill('min egen mening')", before, now), []);
+});
 test('CLAUDE.md: keine Versionsnummer und keine Testzahlen (die ändern sich mit jedem Update)', () => {
   assert.doesNotMatch(text, /\b2\d\.\d{1,3}\.\d{1,3}\b/);
   assert.doesNotMatch(text, /\(zurzeit \d+\)/);

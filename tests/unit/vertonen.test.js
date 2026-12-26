@@ -100,3 +100,21 @@ test('Schlecht wiedererkannt: ein zweiter Versuch, danach mit Hinweis im Bericht
   const d = dir(), api = fakeApi({ garble:'något helt annat' }); assert.equal((await run(d, ['--neu', 'sv:burken'], api)).done, 1);
   assert.equal(api.seen.filter(b => b.model.endsWith('-tts')).length, 2); assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /nicht gehört/);
 });
+const order = d => (fs.existsSync(path.join(d, 'auftrag.json')) ? JSON.parse(fs.readFileSync(path.join(d, 'auftrag.json'), 'utf8')) : null);
+test('Kontingent endet beim zweiten Versuch: Die erste Aufnahme bleibt, danach ist Schluss', async () => {
+  const d = dir(), api = fakeApi({ quotaAfter:1, garble:'något helt annat' }), r = await run(d, ['--alle'], api);
+  assert.equal(r.done, 1); assert.match(r.stop, /Kontingent/); assert.equal(Object.keys(index(d).texte).length, 1);
+  assert.equal(api.seen.filter(b => b.model.endsWith('-tts')).length, 2, 'keine weitere Anfrage nach der Absage');
+});
+test('Kontingent des Abgleichs verbraucht: Es wird ohne ihn weiter aufgenommen und nicht je Text neu gefragt', async () => {
+  const d = dir(), api = fakeApi(), get = async (u, i) => { const b = JSON.parse(i.body); if (b.model.endsWith('-tts')) return api.get(u, i); api.checks = (api.checks || 0) + 1; return { ok:false, status:429, text:async () => JSON.stringify({ error:{ code:'quota_exceeded', message:'Daily quota exceeded' } }) }; };
+  const r = await run(d, ['--probe'], { get }); assert.equal(r.done, 4); assert.equal(api.checks, 1); assert.equal(index(d).texte['sv:burken'].p, undefined);
+});
+test('Täglicher Lauf gibt auf: ein Text nach drei gescheiterten Tagen, der ganze Auftrag nach drei leeren Läufen', async () => {
+  const d = dir(), bad = () => { const api = fakeApi(); return { get:async (u, i) => { const b = JSON.parse(i.body); const mute = b.model.endsWith('-tts') && b.input[0].content[0].text.includes('Inge Haugen'); return mute ? { ok:true, status:200, text:async () => JSON.stringify({ status:'completed', steps:[] }) } : api.get(u, i); }, seen:api.seen }; };
+  assert.equal((await run(d, ['--alle'], bad())).done, 47); assert.deepEqual(order(d).fehl, { 'sv:burken':1 });
+  await run(d, ['--weiter'], bad()); await run(d, ['--weiter'], bad()); assert.equal(order(d), null);
+  assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /Aufgegeben nach 3 Tagen:\*\* sv:burken/);
+  const e = dir(), none = () => fakeApi({ quotaAfter:0 }); await run(e, ['--alle'], none()); await run(e, ['--weiter'], none()); await run(e, ['--weiter'], none()); assert.equal(order(e).leer, 3);
+  const last = none(); await run(e, ['--weiter'], last); assert.equal(last.seen.length, 0); assert.equal(order(e), null);
+});

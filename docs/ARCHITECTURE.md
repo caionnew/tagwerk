@@ -172,6 +172,8 @@ Die App erzeugt keine Stimme und kennt keinen Schlüssel. Der Weg (seit 26.12.50
 4. Ergebnis im Zweig `ton`, immer genau ein Commit: `<sprache>-<id>.<hash>.ogg` (Opus, 24 kbit/s, rund 230 KB je Text), `index.json`, `bericht.md`, `stimmen.json` (Stimmen der größeren Bibliothek für Schweden und Spanien), bei offenem Auftrag `auftrag.json`.
 5. `pages.yml` legt den Zweig beim Veröffentlichen unter `dist/ton/`. Der Build kennt ihn nicht, `dist/` bleibt gleich.
 
+**Kontingent:** Zu schnell gefragt (429 `rate_limit_exceeded`): warten, 30 bis 180 s, höchstens sechsmal. Tagesgrenze (`quota_exceeded`): aufhören, Fertiges sichern, `auftrag.json` bleibt, der Lauf um 9:23 UTC macht weiter (Google setzt um Mitternacht kalifornischer Zeit zurück). Gespeichert wird nach jedem Text, der Schritt endet nach 150 Minuten von selbst. `auftrag.json` zählt je Text gescheiterte Tage (`fehl`) und Läufe ohne Ergebnis (`leer`), beides bis drei. Nur „Alle Lesetexte“ läuft von selbst weiter, Probe und einzelne Texte nicht.
+
 `index.json`: `texte['sv:burken'] = { f:Datei, h:hash(body), t:[Anfang je Satz …, Ende], v:Stimme, r:Hash der Regie, z:Abweichung der Satzdauer, p:Anteil wiedererkannt, miss:nicht gehörte Wörter }`. Passt `h` nicht zum Text, nimmt die App die Aufnahme nicht; passt `h` oder `r` nicht, nimmt der nächste Lauf neu auf. Zum Lesen des Berichts: `git fetch origin ton && git show FETCH_HEAD:bericht.md`.
 
 ## Etappen

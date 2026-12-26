@@ -74,6 +74,8 @@ async function record(job, opt){
     let res;
     try { res = await ask(body, opt); }
     catch (e) {
+      // Der zweite Versuch scheitert, etwa am Kontingent: Der erste ist bezahlt und besser als nichts
+      if (best && best.t && e instanceof ApiError) { opt.log(`  kein zweiter Versuch (${e.code})`); opt.spent = e.code === 'quota_exceeded' ? e : opt.spent; break; }
       // Kennt die Schnittstelle ein Feld nicht (mehr), ohne die beiden entbehrlichen weiterfragen
       if (e.status !== 400 || !(body.store === false || body.generation_config.speech_config[0].language)) throw e;
       opt.log(`  ${e.message}; noch einmal ohne Sprachangabe`);
@@ -83,8 +85,8 @@ async function record(job, opt){
     const raw = Buffer.from(au.data, 'base64');
     const wav = level(raw.toString('latin1', 0, 4) === 'RIFF' ? readWav(raw) : { rate:Number((/rate=(\d+)/.exec(au.mime_type || '') || [])[1]) || au.sample_rate || 24000, x:Float32Array.from({ length:raw.length >> 1 }, (_, i) => raw.readInt16LE(i * 2) / 32768) });
     const c = cut(wav, job.sentences), secs = wav.x.length / wav.rate; let cmp = null;
-    try { cmp = compare(job.sentences.join(' '), parts(await ask(checkBody(writeWav(wav), job.lang), opt), 'text').map(x => x.text).join(' '), job.lang); }
-    catch (e) { opt.log(`  Abgleich nicht möglich: ${e.message}`); }
+    if (!opt.deaf) try { cmp = compare(job.sentences.join(' '), parts(await ask(checkBody(writeWav(wav), job.lang), opt), 'text').map(x => x.text).join(' '), job.lang); }
+    catch (e) { opt.log(`  Abgleich nicht möglich: ${e.message}`); if (e.code === 'quota_exceeded') { opt.deaf = true; opt.log('  Der Rest dieses Laufs kommt ohne Abgleich'); } }
     const take = { wav, secs, t:c && c.t, z:c ? c.z : 99, cmp }, score = x => (x.t ? 1 : 0) + (x.cmp ? x.cmp.share : 0.95) - (x.z > Z_LIMIT ? 0.05 : 0);
     if (!best || score(take) > score(best)) best = take;
     if (best.t && best.z <= Z_LIMIT && (!best.cmp || best.cmp.share >= 0.94)) break;
@@ -92,12 +94,12 @@ async function record(job, opt){
   }
   return best;
 }
-const Z_LIMIT = 2.2;
+const Z_LIMIT = 2.2, GIVE_UP = 3;
 const pct = x => (x == null ? '' : `${(100 * x).toFixed(1).replace('.', ',')} %`);
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
-function report(index, open, stop){
+function report(index, open, stop, lost = []){
   const rows = Object.entries(index.texte).sort((a, b) => b[0].localeCompare(a[0]));
-  return `# Aufnahmen\n\n${rows.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
+  return `# Aufnahmen\n\n${rows.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
     rows.map(([k, e]) => `| ${k} | ${e.v} | ${mmss(e.t[e.t.length - 1])} | ${pct(e.p)} | ${[e.z > Z_LIMIT ? 'Satzgrenzen prüfen' : '', e.miss ? `nicht gehört: ${e.miss}` : ''].filter(Boolean).join('; ')} |`).join('\n') + '\n';
 }
 // Alle Texte mit dem, was zum Aufnehmen gehört
@@ -138,30 +140,38 @@ async function main(args, env, opt = {}){
   // Entfallene Texte aus dem Verzeichnis nehmen, ihre Dateien löschen
   for (const k of Object.keys(index.texte)) if (!all.some(j => j.key === k)) { fs.rmSync(path.join(dir, index.texte[k].f), { force:true }); delete index.texte[k]; }
   const fresh = j => { const e = index.texte[j.key]; return e && e.h === j.h && e.r === j.r; };
-  const whole = flag('alle') || flag('weiter'); if (whole) fs.writeFileSync(ORDER, JSON.stringify({ umfang:'alle' }) + '\n');
-  const list = again.length ? all.filter(j => again.includes(j.key)) : (whole ? all : all.filter(j => PROBE.includes(j.key))).filter(j => !fresh(j));
+  /* Offener Auftrag „alle“ mit Gedächtnis, damit der tägliche Lauf nicht ewig dasselbe versucht (bezahlt kostete das jeden Tag):
+     leer zählt Läufe hintereinander ohne eine einzige Aufnahme, fehl je Text die gescheiterten Tage. Beides endet bei drei; „Alle
+     Lesetexte“ von Hand fängt neu an. leer steigt vor dem Lauf, so zählt auch einer, der abbricht. */
+  const whole = flag('alle') || flag('weiter'), order = flag('weiter') ? { leer:0, fehl:{}, ...JSON.parse(fs.readFileSync(ORDER, 'utf8')) } : { umfang:'alle', leer:0, fehl:{} };
+  if (whole && order.leer >= GIVE_UP) { fs.rmSync(ORDER, { force:true }); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
+  const keep = () => fs.writeFileSync(ORDER, JSON.stringify(order) + '\n'), lost = j => whole && (order.fehl[j.key] || 0) >= GIVE_UP;
+  if (whole) { order.leer++; keep(); }
+  const list = again.length ? all.filter(j => again.includes(j.key)) : (whole ? all : all.filter(j => PROBE.includes(j.key))).filter(j => !fresh(j) && !lost(j));
   const ctx = { key:env.GEMINI_API_KEY.trim(), log, fetch:opt.fetch, wait:opt.wait }; if (!ctx.fetch) delete ctx.fetch; if (!ctx.wait) delete ctx.wait;
   if (!opt.fetch || opt.voices) await voices(dir, ctx);
-  const save = stop => { const open = whole ? all.filter(j => !fresh(j)).length : list.length - done; if (whole && !open) fs.rmSync(ORDER, { force:true });
-    fs.writeFileSync(INDEX, JSON.stringify(index) + '\n'); fs.writeFileSync(path.join(dir, 'bericht.md'), report(index, open, stop)); return open; };
+  const save = stop => { const open = whole ? all.filter(j => !fresh(j) && !lost(j)).length : list.length - done; if (whole) { if (done) order.leer = 0; keep(); } if (whole && !open) fs.rmSync(ORDER, { force:true });
+    fs.writeFileSync(INDEX, JSON.stringify(index) + '\n'); fs.writeFileSync(path.join(dir, 'bericht.md'), report(index, open, stop, whole ? all.filter(lost).map(j => j.key) : [])); return open; };
+  const miss = j => { failed++; if (whole) order.fehl[j.key] = (order.fehl[j.key] || 0) + 1; };
   let done = 0, stop = '', failed = 0;
   log(`${list.length} ${list.length === 1 ? 'Text' : 'Texte'} aufzunehmen`);
   for (const j of list) {
     log(`${j.key} (${j.voice})`);
     try {
       const b = await record(j, ctx);
-      if (!b.t) { log('  Satzgrenzen nicht gefunden, übersprungen'); failed++; continue; }
+      if (!b.t) { log('  Satzgrenzen nicht gefunden, übersprungen'); miss(j); continue; }
       const old = index.texte[j.key], tmp = path.join(dir, `neu-${j.lang}-${j.id}.ogg`); (opt.encode || toOpus)(b.wav, tmp);
       const f = `${j.lang}-${j.id}.${require('crypto').createHash('sha256').update(fs.readFileSync(tmp)).digest('hex').slice(0, 8)}.ogg`;
       if (old && old.f !== f) fs.rmSync(path.join(dir, old.f), { force:true });
       fs.renameSync(tmp, path.join(dir, f));
       index.texte[j.key] = { f, h:j.h, t:b.t, v:j.voice, r:j.r, z:b.z, ...(b.cmp ? { p:b.cmp.share, ...(b.cmp.miss.length ? { miss:b.cmp.miss.slice(0, 12).join(' ') } : {}) } : {}) };
       done++; save(); log(`  ${mmss(b.secs)}, wiedererkannt ${b.cmp ? pct(b.cmp.share) : 'nicht geprüft'}`);
+      if (ctx.spent) throw ctx.spent;
     } catch (e) {
       if (!(e instanceof ApiError)) throw e;
       if (e.code === 'quota_exceeded') { stop = `Das Kontingent für heute ist verbraucht. ${whole ? 'Der Rest folgt von selbst an den nächsten Tagen.' : 'Morgen noch einmal starten.'} (${e.message})`; break; }
       if (e.status === 401 || e.status === 403 || (e.status === 400 && /api.?key/i.test(e.message))) throw new Error(`Google nimmt den Schlüssel nicht an: ${e.message}`);
-      failed++; log(`  gescheitert: ${e.message}`); if (failed >= 3 && !done) { stop = `Drei Texte hintereinander gescheitert, zuletzt: ${e.message}`; break; }
+      miss(j); log(`  gescheitert: ${e.message}`); if (failed >= 3 && !done) { stop = `Drei Texte hintereinander gescheitert, zuletzt: ${e.message}`; break; }
     }
   }
   const open = save(stop); if (stop) log(stop); log(`Fertig: ${done} aufgenommen, ${open} offen`);

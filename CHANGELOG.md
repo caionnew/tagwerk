@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.51
+**„Vertonen“: sparsamer mit dem Kontingent.** Drei Grenzfälle, beim Durchsehen gefunden:
+- Endete das Kontingent beim zweiten Versuch für einen Text, ging auch die erste, brauchbare Aufnahme verloren. Jetzt bleibt sie.
+- War das Kontingent des Modells verbraucht, das die Aufnahmen gegenhört, konnte jeder weitere Text minutenlang darauf warten. Jetzt geht es ohne Gegenhören weiter, im Bericht steht dann kein Anteil.
+- Der tägliche Lauf versuchte einen Text, der nie gelingt, für immer. Jetzt gibt er nach drei Tagen auf und nennt den Text im Bericht. Nach drei Läufen ohne eine einzige Aufnahme endet der Auftrag.
+
 ## 26.12.50
 **Aufnahmen für die Lesetexte.** Gelesen von Computerstimmen von Google, jeder Text am Stück, mit eigenem Erzähler und eigenem Ton.
 - **Erzeugt wird auf GitHub,** nicht in der App: „Actions“ → „Vertonen“ → „Run workflow“, zuerst eine Probe mit vier Texten. Den Schlüssel dafür legst du einmal an, Anleitung in docs/INSTALL.md unter „Aufnahmen“.

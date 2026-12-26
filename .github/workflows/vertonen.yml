@@ -16,7 +16,8 @@ on:
         description: 'Nur diese noch einmal, etwa sv:burken,es:mate (sonst leer lassen)'
         type: string
         default: ''
-  # Reicht das Kontingent eines Tages nicht für alle, macht dieser Lauf am nächsten Tag weiter. Ohne offenen Auftrag endet er sofort
+  # Reicht das Kontingent eines Tages nicht für alle, macht dieser Lauf am nächsten Tag weiter. Ohne offenen Auftrag endet er sofort.
+  # Google setzt das Tageskontingent um Mitternacht in Kalifornien zurück, das ist 7 oder 8 Uhr UTC
   schedule:
     - cron: '23 9 * * *'
 permissions: { contents: write, actions: write }
@@ -40,8 +41,10 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; } >/dev/null
           mkdir -p ton
           if git fetch -q --depth 1 origin ton; then git archive FETCH_HEAD | tar -x -C ton; fi
+      # Eigenes Zeitlimit, kürzer als das des ganzen Laufs: Danach bleibt Zeit, das Aufgenommene zu sichern
       - id: aufnehmen
         if: steps.offen.outputs.ja
+        timeout-minutes: 150
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           UMFANG: ${{ inputs.umfang }}

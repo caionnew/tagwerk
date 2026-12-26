@@ -103,6 +103,9 @@ const TRAPS = {
       table:[['-het, -ing, -ion', 'fast immer en', 'en frihet, en tidning, en station'], ['-eri, -um', 'fast immer ett', 'ett bageri, ett museum'], ['-ande', 'Handlung: ett; Person: en', 'ett leende, en sökande']],
       rule:[['Personen sind meist en-Wörter.', 'en lärare, en kvinna'],
         ['Das Genus bestimmt die bestimmte Form und die Endung des Adjektivs.', 'bilen, huset · en stor bil, ett stort hus']] },
+    { id:'laute', label:'Genau hinhören', kind:'gen', gen:'pair_sv', short:'Ein Laut macht den Unterschied: ‹Jag hyr en båt› oder ‹Jag hör en båt›.',
+      table:[['ful, full', 'langer Vokal vor einem Konsonanten, kurzer vor zweien', 'Han är ful. · Han är full.'], ['hyr, hör', '‹y› ist ein ü, ‹ö› vor ‹r› offener', 'Jag hyr en båt. · Jag hör en båt.'], ['sång, säng', '‹å› wie o, ‹ä› wie ein offenes e', 'Sången var kort. · Sängen var kort.'], ['skära, köra', '‹sk› und ‹sj› weit hinten, ‹k› und ‹tj› vorn wie in „ich“', 'Ska jag skära? · Ska jag köra?'], ['log, ljög', '‹lj› klingt wie j', 'Han log. · Han ljög.'], ['-et, -en', 'eins, mehrere', 'Barnet sover. · Barnen sover.'], ['-ton, -tio', '13 bis 19, die Zehner', 'sjutton, sjuttio']],
+      rule:[['‹o› klingt oft wie u, ‹å› wie o.', 'min stol, min skål'], ['Vor ‹ä, ö, i, y› ändern ‹k, sk› und ‹g› ihren Klang.', 'köra, skära, göra']] },
     { id:'zeit', label:'Uhrzeiten', kind:'gen', gen:'zeit_sv', short:'‹halv tre› ist 2:30: ‹halv› zählt wie im Deutschen zur nächsten Stunde.',
       table:[['2:10', 'zehn nach', 'tio över två'], ['2:15', 'Viertel nach', 'kvart över två'], ['2:25', 'fünf vor halb', 'fem i halv tre'], ['2:30', 'halb (zur nächsten Stunde)', 'halv tre'], ['2:35', 'fünf nach halb', 'fem över halv tre'], ['2:45', 'Viertel vor', 'kvart i tre']],
       rule:[['Im Alltag zählt man zwölf Stunden, in Fahrplänen 24.', 'klockan 14.30']] },
@@ -227,6 +230,9 @@ const TRAPS = {
     { id:'genus', label:'el oder la', kind:'gen', gen:'genus_es', short:'Auf ‹-o› meist männlich, auf ‹-a› meist weiblich, aber nicht immer: ‹el día›, ‹el mapa›, ‹la mano›.',
       table:[['-ción, -sión, -dad, -tad, -tud', 'fast immer weiblich', 'la canción, la ciudad, la juventud'], ['-aje, -or', 'meist männlich', 'el viaje, el color; aber la flor'], ['-ma', 'oft männlich (aus dem Griechischen)', 'el problema, el tema, el sistema']],
       rule:[['Vor betontem ‹a-› steht ‹el›; das Wort bleibt weiblich.', 'el agua fría, las aguas']] },
+    { id:'laute', label:'Genau hinhören', kind:'gen', gen:'pair_es', short:'Ein Laut macht den Unterschied: ‹Llego tarde› oder ‹Llegó tarde›.',
+      table:[['hablo, habló', 'ich spreche; er sprach', 'Hablo con Ana. · Habló con Ana.'], ['firme, firmé', 'unterschreiben Sie; ich unterschrieb', 'Firme aquí. · Firmé aquí.'], ['vive, viven', 'er wohnt; sie wohnen', 'Vive aquí. · Viven aquí.'], ['comes, come', 'du isst; er isst', '¿Comes carne? · ¿Come carne?'], ['pero, perro', '‹r› schlägt einmal an, ‹rr› rollt', 'Hay un pero. · Hay un perro.'], ['cana, caña', '‹ñ› wie gn in „Kognak“', 'Tiene una cana. · Tiene una caña.']],
+      rule:[['Der Akzent zeigt, welche Silbe betont ist. Ohne ihn liegt die Betonung vorn.', 'pago, pagó'], ['Am Anfang rollt auch ein einfaches ‹r›.', 'la rosa, el río']] },
     { id:'zeit', label:'Uhrzeiten', kind:'gen', gen:'zeit_es', short:'‹Es la una›, aber ‹son las dos›: Die Stunde steht mit Artikel, ab zwei im Plural.',
       table:[['3:10', 'zehn nach', 'las tres y diez'], ['3:15', 'Viertel nach', 'las tres y cuarto'], ['3:30', 'halb, ab der vollen Stunde', 'las tres y media'], ['3:40', 'zwanzig vor', 'las cuatro menos veinte'], ['3:45', 'Viertel vor', 'las cuatro menos cuarto']],
       rule:[['‹y media› zählt ab der vollen Stunde, anders als das deutsche „halb vier“.', 'las tres y media = 3:30'],
@@ -1159,7 +1165,7 @@ function pickNew(lang, n, onlyTrap){
 // avail: Übung gerade möglich (Lesetext-Lücken erst nach einem gelesenen Text)
 const genOk = g => !GENS[g].avail || GENS[g].avail();
 const genIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && !GENS[g].form && genOk(g));
-const formIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && GENS[g].form);
+const formIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && GENS[g].form && genOk(g));
 // Übung des Tages (seit 26.12.28 nach Bedarf, vorher stur reihum nach dem Kalendertag; wer die Sprache täglich wechselt, sah bei
 // gerader Zahl immer dieselbe Hälfte). Eine Übung sitzt, wenn von ihren letzten 20 Antworten, mindestens 15, 90 % richtig sind: Dann
 // kommt sie nur noch zur Kontrolle, 28 Tage nach dem letzten Mal. Die übrigen teilen sich die Tage: Wartezeit mal Bedarf, der Bedarf
@@ -1275,7 +1281,8 @@ const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NE
 // sonst käme Neues darin alle fünf Tage dran, weil Uhrzeiten und Zahlen schon sitzen.
 function formOut(fx, day){
   const rate = f => { const a = (DB.gen[f] && DB.gen[f].recent) || []; return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
-  const rank = fx.slice().sort((a, b) => rate(b) - rate(a));
+  // Bei gleicher Quote weicht, was am kürzesten her ist (fx kommt nach Wartezeit)
+  const rank = fx.slice().reverse().sort((a, b) => rate(b) - rate(a));
   return rank[(day % 5 === 0 || (timeYoung(rank[0]) && day % 4 > 1)) && rank.length > 1 ? 1 : 0];
 }
 // Hat ein Teil der Uhrzeiten (Uhrzeit, Zahl, Datum) noch keine zehn Antworten?
@@ -1287,7 +1294,7 @@ function topicTail(lang, id, want){
   return sum;
 }
 // Die Übungen eines Tagwerks. Die Hälfte der Plätze gehört der Übung des Tages (Schwerpunkt der Woche oder dayGen), der Rest „Fehler
-// finden“, „Umbauen“, „Uhrzeiten, Zahlen, Datum“ und einem Diktat (seit 26.12.11). Seit 26.12.29 hängt die Zahl daran, was sitzt: Braucht
+// finden“, „Umbauen“, „Uhrzeiten, Zahlen, Datum“, „Genau hinhören“ (seit 26.12.44, nur mit Stimme) und einem Diktat (seit 26.12.11). Seit 26.12.29 hängt die Zahl daran, was sitzt: Braucht
 // keine Übung den Tag, fällt sie aus, und eine Form, die sitzt, kommt nur jeden dritten Tag. free zählt die leeren Plätze; sie gehen im
 // Tagwerk an wartende Sätze. Zwei Übungen bleiben immer.
 function planDrills(lang){
@@ -1509,6 +1516,7 @@ function prepCur(){
   r.shownAt = Date.now();
   if (!ex) { r.cur = null; return; }
   if (r.quiet && ex.type === 'dict') ex = r.queue[r.idx] = dictQuiet(ex);
+  if (r.quiet && ex.type === 'gen' && GENS[ex.gen].hear) ex = r.queue[r.idx] = pairQuiet(r.lang);
   if (ex.type === 'gen' && !ex.data) ex.data = makeFresh(ex.gen, ex.focus);
   // Nach „Ohne Ton“ für den Rest der Runde keine Hörvarianten, auch nicht bei der Wiederholung einer falschen Aufgabe
   if (r.quiet && ex.type === 'gen') timeQuiet(ex.data);

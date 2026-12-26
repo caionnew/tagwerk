@@ -75,7 +75,7 @@ Dieselbe Frage für erzeugte Übungen. Eine Übung **sitzt** (`genDone`), wenn v
 
 - **40 verschiedene Aufgaben genügen.** So viele merkt sich die App (`GEN_MEMORY`), vorher wiederholt sich keine. Bei 90 % richtig sitzt eine Übung nach 15 Aufgaben (in neun von zehn Fällen nach höchstens 36), bei 80 % nach 39, bei 70 % nach 144.
 - **Fällig** ist eine größere Liste nur, wenn die Übung nicht sitzt und schon mehr Aufgaben gelöst sind, als sie verschiedene hat (`node tools/bestand.js <backup>`, Spalte „Stand“: „Liste“). Dann aber zuerst Erklärung und Übungsform ansehen: Wer 42 verschiedene Aufgaben hatte und noch bei 70 % liegt, dem fehlt selten die dreiundvierzigste.
-- „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ kommen täglich, wenn sie sitzen jeden dritten Tag. Sie brauchen darum mehrere hundert Aufgaben (und haben sie).
+- „Fehler finden“, „Umbauen“ und „Uhrzeiten, Zahlen, Datum“ teilen sich mit „Genau hinhören“ zwei bis drei Plätze am Tag; was sitzt, kommt höchstens jeden dritten Tag. Die ersten drei brauchen darum mehrere hundert Aufgaben (und haben sie). Bei den Satzpaaren schadet Wiederkehr nicht: Welcher Satz klingt, wechselt.
 
 Aus Paket 13 („Vergleichen & Steigern“, `vergleich`, beide Sprachen, 26.12.43):
 - **Eine Falle je Satz:** als oder wie (‹än, som›; ‹que, como, de, de lo que, a›), zählbar oder Menge (‹fler, mer›; ‹tantos, tanto›), unregelmäßige Formen, Superlativ allein oder vor dem Nomen, ‹ju … desto›, ‹cuanto más›, immer mehr, höchstens und mindestens. `tests/unit/vergleichen.test.js` prüft, dass jede vorkommt.
@@ -242,6 +242,17 @@ Je Sprache eine Liste von Sätzen mit `#`: `[Satz, Sorte, von, bis, Form]`. Bei 
 - **Tage:** spanisch Grundzahl, nur beim Ersten beides (‹el uno›, ‹el primero›). Schwedisch gilt im Alltag auch die Zahl des Monats (‹den sjuttonde i tredje›).
 
 Nach jeder Änderung: `node tools/datum.js` zeigt die Sätze mit allen Zahlen. Alles lesen (Form richtig, Satz idiomatisch, Aussage wahr), dann `--write`.
+
+### Genau hinhören (`PAIRS` in `src/js/paare.js`, seit 26.12.44)
+
+Je Paar `[Art, Satz, Deutsch, Satz, Deutsch, eigener Hinweis]`. Regeln:
+
+- **Ein Wort, ein Laut:** Beide Sätze sind sonst gleich und beide im Alltag sagbar, einer darf nicht deutlich seltsamer sein (sonst rät man richtig, ohne zu hören).
+- **Der Unterschied steht in der Schreibung.** Nur dann spricht ihn auch die Computerstimme. Keine Gleichklänge (‹sätt, sett›; ‹tuvo, tubo›), nichts Verschliffenes (‹och› wie å: Das sagt die Stimme nicht), nichts, was nur in Spanien verschieden klingt (‹casa, caza›; ‹cayó, calló›).
+- **Deutsch:** Beide Bedeutungen müssen sich sofort unterscheiden. Spanische dritte Person als „er“, der Hinweis nennt „er oder sie“.
+- **Hinweis** je Art in `PAIR_KIND`, höchstens zwei Sätze; ein eigener nur, wo die Art nicht passt. Leer, wenn der Unterschied offensichtlich ist.
+
+Tests: tests/unit/paare.test.js (ein Unterschied, kein Gleichklang, keine Dopplung).
 
 ### Umbauen (`src/js/forms.js`, seit 24.154.0)
 

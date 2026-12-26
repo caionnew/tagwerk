@@ -165,9 +165,9 @@ Umgesetzt: Aufleuchten nach dem Tagwerk, Bilder als Halbton-Druck (26.12.31); La
 
 ### Hören und Sprechen
 
-6a. **Gleich Klingendes im Diktat (A−, deine Frage vom 26.12.).** Was gleich klingt, unterscheidet nur der Satz: och und att (å), de und dem (dom), sätt und sett; a ver und haber, hecho und echo, ha hecho mit verschlucktem ha. Der tägliche Diktatsatz nimmt bevorzugt solche Stellen, es kommt keine Aufgabe dazu. Die Funktionswörter überhört man ohnehin am ehesten (Field 2008, RESEARCH.md).
+6a. **Gleich Klingendes im Diktat: verworfen (26.12.).** och und att wie å, ha hecho mit verschlucktem ha: Das sagt nur ein Mensch, die Computerstimme spricht jedes Wort aus. Und was ganz gleich klingt (sätt, sett), hört niemand; das wäre Rechtschreibung. Dafür gebaut: „Genau hinhören“ (6).
 6b. **Erst sagen, dann hören (B, 26.12.).** Deutscher Satz, laut sagen, Lösung hören, selbst einschätzen. Ohne Erkennung, geht in Firefox. Verwandt mit 7.
-6. **Hörunterscheidung, spanische Betonung (B, vorher B+), sonst Minimalpaare (B).** Nett, aber kein Engpass. término, termino, terminó: Betonung entscheidet über die Bedeutung, und die Akzente zählen beim Prüfen nur als „fast richtig“. Schwedische Paare (tak, tack) bringen auf deinem Niveau weniger. Paare nur aus geprüften Listen.
+6. **Hörunterscheidung: erledigt (26.12.44, „Genau hinhören“).** Satzpaare mit einem Laut Unterschied, in beiden Sprachen, reihum mit den anderen kurzen Übungen. Offen: **mehrere Stimmen (C+)**. Manche Geräte haben zwei je Sprache; die Studien dazu sind uneinheitlich, und die zweite ist oft die schlechtere.
 7. **Unterwegs: Deutsch hören, selbst sagen, dann die Lösung (B).** Anders als die Hörrunde (erst die Zielsprache) übt das den Abruf, ohne Antippen. Ohne Wertung, also ohne Wirkung auf die Wiederholung; nutzt die Bildschirmsperre-Lösung der Hörrunde.
 8. **Muttersprachler-Aufnahmen offline (B, vorher B+).** Nutzen klar, Machbarkeit offen: Tatoeba liefert die Dateien vermutlich ohne CORS-Freigabe, dann wären sie im Cache nur undurchsichtig nutzbar, und der Speicher wächst. Erst prüfen, dann entscheiden.
 9. **Diktat ganzer Lesetexte (B−).** Längeres Hören mit Zusammenhang; die Hörrunde und das Diktat decken viel davon schon ab.

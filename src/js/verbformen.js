@@ -177,7 +177,7 @@ const SV_STRONG = {
   sova:'sover sov sovit -', bryta:'bryter bröt brutit bruten', gripa:'griper grep gripit gripen', bita:'biter bet bitit biten', rida:'rider red ridit riden', lida:'lider led lidit -', stiga:'stiger steg stigit -',
   driva:'driver drev drivit driven', riva:'river rev rivit riven', skina:'skiner sken skinit -', krypa:'kryper kröp krupit -', rinna:'rinner rann runnit -', brinna:'brinner brann brunnit -',
   sjunka:'sjunker sjönk sjunkit -', bjuda:'bjuder bjöd bjudit bjuden', skjuta:'skjuter sköt skjutit skjuten', frysa:'fryser frös frusit frusen',
-  njuta:'njuter njöt njutit -', flyta:'flyter flöt flutit -', ljuga:'ljuger ljög ljugit -', stjäla:'stjäl stal stulit stulen', bära:'bär bar burit buren',
+  njuta:'njuter njöt njutit -', flyta:'flyter flöt flutit -', ljuga:'ljuger ljög ljugit -', skryta:'skryter skröt skrutit -', tjuta:'tjuter tjöt tjutit -', stjäla:'stjäl stal stulit stulen', bära:'bär bar burit buren',
   skära:'skär skar skurit skuren', svära:'svär svor svurit -', sitta:'sitter satt suttit -', ligga:'ligger låg legat -', falla:'faller föll fallit -',
   hålla:'håller höll hållit hållen', strida:'strider stred stridit -', låta:'låter lät låtit -', gråta:'gråter grät gråtit -', slå:'slår slog slagit slagen', dra:'drar drog dragit dragen',
   le:'ler log lett -', be:'ber bad bett -', slippa:'slipper slapp sluppit -', sticka:'sticker stack stuckit stucken', spricka:'spricker sprack spruckit -',

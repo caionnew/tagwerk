@@ -1,6 +1,28 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `brorsan|brorsa|der Bruder (umgangssprachlich)
+sv: `damm||Teich (en-Wort); Staub (ett-Wort)
+skryter|skryta|prahlen, angeben (Präsens)
+skryta||prahlen, angeben
+sången|sång|das Lied
+låst|låsa|abgeschlossen
+låsa||abschließen
+uppgiften|uppgift|die Aufgabe
+skål||Schüssel, Schale (en-Wort); Prost
+tjuter|tjuta|heulen (Präsens)
+tjuta||heulen
+älgarna|älg|die Elche
+viskade|viska|flüstern (Präteritum)
+viska||flüstern
+hoppar|hoppa|springen (Präsens)
+hoppa||springen, hüpfen
+döv||taub, gehörlos
+ris||Reis (ett-Wort)
+panna||Pfanne (en-Wort); Stirn
+blont|blond|blond (t-Form)
+blond||blond
+fågeln|fågel|der Vogel
+lös||lose, frei
+brorsan|brorsa|der Bruder (umgangssprachlich)
 yngre|ung|jünger (Komparativ)
 sämst|dålig|am schlechtesten (Superlativ)
 värre||schlimmer (Komparativ)
@@ -2642,7 +2664,7 @@ bygga||bauen
 kraftig||kräftig, stark
 plan||Plan (en-Wort); Ebene
 sätta||setzen; sätta upp = aufstellen, aufhängen, inszenieren
-full||voll
+full||voll; betrunken
 väg||Weg, Straße (en-Wort)
 behöva||brauchen
 ung||jung
@@ -4418,7 +4440,7 @@ spåra||aufspüren, verfolgen; spåra ur = entgleisen, aus dem Ruder laufen
 spårade|spåra|spårade ur = entgleiste, lief aus dem Ruder (Präteritum); spürte auf
 urarta||ausarten, aus dem Ruder laufen
 överstyr||gå överstyr = aus dem Ruder laufen, schiefgehen
-styr||gå över styr = aus dem Ruder laufen (wie gå överstyr)
+styr|styra|steuert; gå över styr = aus dem Ruder laufen (wie gå överstyr)
 totalt||völlig, total
 troligtvis||wahrscheinlich
 dessvärre||leider (gehoben)
@@ -5449,7 +5471,19 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `superior||höher; superior a = höher als
+es: `coro||der Chor (el coro)
+cana||graues Haar (la cana)
+caña||Angel, Rohr; kleines Bier vom Fass (la caña)
+mono||Overall; Affe (el mono)
+moño||Dutt (el moño)
+pollo||Hähnchen (el pollo)
+pescado||Fisch als Essen (el pescado)
+pecado||Sünde (el pecado)
+beso||Kuss (el beso)
+cazar||jagen
+pera||Birne (la pera)
+perra||Hündin (la perra)
+superior||höher; superior a = höher als
 mínimo||Minimum; como mínimo = mindestens
 peligroso||gefährlich
 inscribieron|inscribir|einschreiben; inscribirse = sich anmelden (Indefinido, ellos, ellas)
@@ -6056,7 +6090,7 @@ caro||teuer
 carrera||Studium
 carta||Brief; Karte (Speisekarte, Spielkarte); carta náutica = Seekarte
 casa||Haus; en casa = zu Hause
-casó|casarse|se casó con = heiratete
+casó|casarse|heiratete; se casó con = heiratete (jemanden)
 cayó|caer|fiel (Indefinido); se me cayó = mir ist … heruntergefallen; me cayó bien = war mir sympathisch
 centro||Zentrum
 chaqueta||Jacke
@@ -6214,7 +6248,7 @@ lluvia||Regen
 llámame|llamar|ruf mich an!
 llévate|llevarse|nimm mit!
 lo||es, ihn (Objekt); mit Adjektiv das: lo peor = das Schlimmste
-los||die (Plural)
+los||die (Plural); sie (Objekt, Plural)
 lugar||Ort; en tu lugar = an deiner Stelle
 luz||Licht
 madre||Mutter
@@ -8416,7 +8450,7 @@ mío||meiner; el mío = meiner
 olla||Topf, Kochtopf
 oportunidad||Gelegenheit, Chance
 ordenador||Computer
-oído||Ohr, Gehör
+oído||gehört (Partizip von oír); Ohr, Gehör
 panadería||Bäckerei
 pantalón||Hose
 pareció|parecer|schien (Indefinido); me pareció = ich fand
@@ -8975,7 +9009,7 @@ misión||Mission, Auftrag; misión cumplida = Auftrag erfüllt
 salida||Ausgang; Abfahrt; salida del sol = Sonnenaufgang
 punta||Spitze
 promedio||Durchschnitt; en promedio = im Durchschnitt
-firme||fest, stabil (auch: unterschreibe, von firmar)
+firme||fest, stabil; unterschreiben Sie (firmar)
 mostrar||zeigen
 entregar||übergeben, abgeben; entregar el turno = die Schicht übergeben
 vino||Wein (auch: kam, von venir)

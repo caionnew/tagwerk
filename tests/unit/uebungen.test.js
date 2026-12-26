@@ -67,7 +67,7 @@ test('Über ein halbes Jahr: schwache Übungen etwa jeden fünften Tag, starke s
 const FORMS = ['spot_sv', 'trans_sv', 'time_sv'], SIT = [20, 0, 5], OPEN = [12, 8, 5];
 const load = (spec, { size = 'normal', voice = false } = {}) => {
   const a = voice ? talk : app, ids = run(`genIds('sv')`).filter(g => !FORMS.includes(g));
-  const gens = Object.assign(Object.fromEntries(ids.map(g => [g, SIT])), Object.fromEntries(FORMS.map(g => [g, SIT])), spec);
+  const gens = Object.assign(Object.fromEntries(ids.map(g => [g, SIT])), Object.fromEntries(FORMS.map(g => [g, SIT])), { pair_sv:[20, 0, 1] }, spec);
   return JSON.parse(a.run(`(() => { DB = freshDB(); S.lang = 'sv'; DB.settings.size = '${size}'; DB.gen = {}; Object.entries(${JSON.stringify(gens)}).forEach(([g, [ok, bad, ago]]) => { DB.gen[g] = { ok, bad, recent:Array(bad).fill(0).concat(Array(ok).fill(1)), d:addDays(today(), -ago) }; });
     // Uhrzeit, Zahl und Datum haben genug Antworten; 30 Sätze fällig aus vielen Themen
     DB.tlog = { [addDays(today(), -9)]:{ sv:{ 'p:zeit':[20, 0], 'p:zahl':[20, 0], 'p:datum':[20, 0] } } }; DB.focus = { sv:{ trap:'kollok', week:mondayOf(today()) } };
@@ -90,6 +90,9 @@ test('Zahl der Übungen: offen sechs wie bisher; was sitzt, fällt aus oder komm
   r = load({ spot_sv:[20, 0, 1], trans_sv:[20, 0, 2], time_sv:[20, 0, 1] }); assert.equal(r.gens.length, 2); assert.equal(r.gens[0], 'trans_sv'); assert.equal(r.free, 4);
   // Jeden dritten Tag wieder
   r = load({ spot_sv:OPEN, trans_sv:[20, 0, 3], time_sv:[20, 0, 1] }, { voice:true }); assert.deepEqual(r.gens.slice().sort(), ['dict', 'spot_sv', 'trans_sv']);
+  // „Genau hinhören“ (26.12.44) reiht sich ein, nur mit Stimme und ohne dass es mehr werden
+  r = load({ tempus:OPEN, spot_sv:[12, 8, 1], trans_sv:[12, 8, 2], time_sv:[20, 0, 1], pair_sv:[12, 8, 3] }, { voice:true }); assert.deepEqual(r.gens, ['tempus', 'tempus', 'tempus', 'pair_sv', 'trans_sv', 'dict']);
+  r = load({ tempus:OPEN, spot_sv:OPEN, trans_sv:OPEN, time_sv:OPEN, pair_sv:[12, 8, 9] }); assert.ok(!r.gens.includes('pair_sv')); assert.equal(r.gens.length, 6);
   // Kontrolle nach vier Wochen
   r = load({ np:[20, 0, 28], spot_sv:[20, 0, 1], trans_sv:[20, 0, 1], time_sv:[20, 0, 1] }, { voice:true }); assert.deepEqual(r.gens, ['np', 'np', 'np', 'dict']);
 });

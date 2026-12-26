@@ -638,7 +638,7 @@ function meaningFits(gloss, de){
 }
 function slipSuspect(ex, input, lang){
   const d = ex.type === 'gen' ? ex.data : null;
-  if (ex.type !== 'free' && !(d && !d.gap && !['spot', 'genus', 'time'].includes(d.kind))) return null;
+  if (ex.type !== 'free' && !(d && !d.gap && !['spot', 'genus', 'time', 'pair'].includes(d.kind))) return null;
   const best = closest(input, keyAnswers(ex, input, lang), lang, ex.type === 'free'), s = oneSpot(input, best);
   if (!s || !s[0] || !s[1] || /\s/.test(s[0] + s[1])) return null;
   const [x, y] = s, a = deacc(x.toLowerCase()), b = deacc(y.toLowerCase());
@@ -847,6 +847,7 @@ function choose(value){
     }
   }
   else if (d.kind === 'genus') { c.input = value; c.result = value === d.answer ? 'ok' : 'bad'; }
+  else if (d.kind === 'pair') { stopSound(); c.input = value; c.result = value === d.full ? 'ok' : 'bad'; }
   else return;
   finishAnswer(r, ex, c);
 }
@@ -866,12 +867,14 @@ function answered(r, c){
 function selfPlays(r, ex){
   if (!r || !ex) return '';
   if (ex.type === 'dict') return dictSelf(r) ? 'item' : '';
+  // „Genau hinhören“ selbst gewählt: immer, wie das Hördiktat
+  if (ex.type === 'gen' && ex.data && ex.data.kind === 'pair') return !r.quiet && (r.kind !== 'daily' || DB.settings.autoplay) ? 'say' : '';
   return ex.type === 'gen' && ex.data && ex.data.kind === 'time' && ex.data.mode === 'hear' && DB.settings.autoplay && !r.quiet ? 'say' : '';
 }
 // „Ohne Ton“ (unterwegs, ohne Kopfhörer): diese Aufgabe als Lesevariante, für den Rest der Runde keine Hörvarianten und kein Vorlesen
 function goQuiet(r){
   r.quiet = true; stopSound();
-  const ex = r.queue[r.idx]; if (ex && ex.type === 'gen') timeQuiet(ex.data); else if (ex && ex.type === 'dict') prepCur();
+  const ex = r.queue[r.idx]; if (ex && (ex.type === 'dict' || (ex.type === 'gen' && GENS[ex.gen].hear))) prepCur(); else if (ex && ex.type === 'gen') timeQuiet(ex.data);
   persistRun();
 }
 function autoSpeak(r, ex){
@@ -1052,7 +1055,7 @@ function selfAccept(){
 function slipOffer(ex, c, lang){
   const d = ex.type === 'gen' ? ex.data : null;
   if (!c.input || c.gaveUp || c.hesitKept) return null;
-  if (!['free', 'cloze'].includes(ex.type) && !(d && !['spot', 'genus'].includes(d.kind) && !(d.kind === 'time' && d.mode !== 'write'))) return null;
+  if (!['free', 'cloze'].includes(ex.type) && !(d && !['spot', 'genus', 'pair'].includes(d.kind) && !(d.kind === 'time' && d.mode !== 'write'))) return null;
   const best = d ? closest(c.input, answersFor(ex), lang) : c.best;
   return (best && oneSpot(c.input, best)) || null;
 }

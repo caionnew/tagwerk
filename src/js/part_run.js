@@ -134,7 +134,8 @@ function viewRun(){
     body = `${kickLine(d.label, lang, c, '', / oder .+\?$/.test(d.label))}
       <div class="genus${c.intro ? ' enter' : ''}"><p class="genus-w${d.frame ? ' genus-f' : ''}" lang="${lang}">${shownW}</p><p class="genus-de">${esc(d.optDe || genusBare(d.deLine))}</p></div>
       <div class="ex-a"><div class="genus-opts">${d.options.map(o => `<button type="button" class="genus-o${long ? ' long' : ''}${done ? (o === d.answer ? ' right' : o === c.input ? ' wrong' : '') : ''}" data-a="genuspick" data-v="${esc(o)}"${done ? ' disabled' : ''} lang="${lang}">${esc(o)}</button>`).join('')}</div></div>`;
-  } else if (ex.type === 'gen' && ex.data.kind === 'time') {
+  } else if (ex.type === 'gen' && ex.data.kind === 'pair') body = pairBody(ex.data, c, lang, r.kind === 'daily');
+  else if (ex.type === 'gen' && ex.data.kind === 'time') {
     const d = ex.data;
     // Zahlen seit 26.12.13: beim Schreiben der Satz mit der Zahl in Ziffern (ob 1987 ein Jahr oder ein Preis ist, entscheidet die Form);
     // das Zeichen neben dem Feld (kr, €) nur bei Preisen. Aufgaben älterer Fassungen (ohne fr) sind immer Preise.
@@ -174,7 +175,7 @@ function viewRun(){
   if (!done) {
     const giveup = `<button type="button" class="ghost" data-a="giveup">${ui(c.dk && !c.dk.re ? 'Auflösen' : 'Weiß ich nicht', lang, c)}</button>`;
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
-      : ex.type === 'gen' && ex.data.kind === 'genus' ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'Trotzdem prüfen' : 'Prüfen', lang, c)}</button>`;
+      : ex.type === 'gen' && ['genus', 'pair'].includes(ex.data.kind) ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'Trotzdem prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
     // „Doch gewusst“ (seit 24.162.0) nach jeder falschen Antwort, außer nach „Weiß ich nicht“: ein Schalter, die Rückmeldung bleibt
     // stehen (knewToggle). Vorher stand hier „Meine ist auch richtig“; das kommt jetzt erst danach, als Verweis in der Rückmeldung.
@@ -277,7 +278,7 @@ function hesitHtml(c, lang){
 // Genus, ser/estar, por/para; Verbform in der Lücke; Uhrzeit als Zahl), im Diktat und bei Wortkästchen (jede richtige Reihenfolge
 // steht in den Alternativen). Seit 24.162.0 erst nach „Doch gewusst“, als Verweis in der Rückmeldung statt als Knopf unten.
 function canAcceptMine(ex, c){
-  const fixedAnswer = ex.type === 'gen' && (['spot', 'genus'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
+  const fixedAnswer = ex.type === 'gen' && (['spot', 'genus', 'pair'].includes(ex.data.kind) || ex.data.gap || (ex.data.kind === 'time' && ex.data.mode !== 'write'));
   return c.result === 'bad' && !c.gaveUp && !!c.input && ex.type !== 'dict' && ex.type !== 'tiles' && !fixedAnswer;
 }
 // Erst nach „Doch gewusst“ und nur, wo deine Fassung eine weitere Lösung sein kann: Sie kommt dann zu den Lösungen
@@ -311,6 +312,7 @@ function feedbackHtml(r, ex, c){
     out += `<p class="expl">${noteHtml(lang, d.note, d.full + ' ' + d.words.join(' '))}</p>`;
     return out + foot(d.trap);
   }
+  if (ex.type === 'gen' && ex.data.kind === 'pair') return out + pairFb(ex.data, lang, c.result === 'bad') + foot('laute');
   if (ex.type === 'gen' && ex.data.kind === 'genus') {
     const d = ex.data;
     out += `<div class="solrow"><p class="sol" lang="${lang}">${d.frame ? boldIn(d.full, d.answer) : `<b>${esc(d.answer)}</b> ${esc(d.word)}`}</p>${speakBtn(d.full, lang)}</div>`;

@@ -58,3 +58,26 @@ test('Hören ohne „Lösung vorlesen“: bleibt still bis zum Antippen', async 
   await page.click('[data-a=tplay] >> nth=0');
   expect(await said(page)).toEqual(['Det kostar fyrtiosju kronor.']);
 });
+// Genau hinhören (seit 26.12.44)
+const pair = { type:'gen', gen:'pair_sv', data:{ kind:'pair', rep:'sv-paar-6', say:'Jag hyr en båt.', full:'Jag hyr en båt.', deLine:'Ich miete ein Boot.', other:{ t:'Jag hör en båt.', de:'Ich höre ein Boot.' }, options:[{ t:'Jag hör en båt.', de:'Ich höre ein Boot.' }, { t:'Jag hyr en båt.', de:'Ich miete ein Boot.' }], answers:['Jag hyr en båt.'], label:'Was heißt der Satz?', trap:'laute', note:'‹y› ist ein ü, ‹ö› ein ö.' } };
+test('Genau hinhören: spielt von selbst, eine Bedeutung antippen, danach beide Sätze zum Vergleichen; „Ohne Ton“ bringt eine Aufgabe ohne Hören', async ({ page }) => {
+  await page.addInitScript(voice);
+  const db = withRun(true); db.run.queue = [pair, JSON.parse(JSON.stringify(pair)), JSON.parse(JSON.stringify(pair))];
+  await seed(page, db);
+  await page.goto(APP);
+  await page.click('.today [data-a=daily]');
+  await expect.poll(() => said(page)).toEqual(['Jag hyr en båt.']);
+  await expect(page.locator('#app')).not.toContainText('Jag hyr en båt');
+  await page.getByRole('button', { name:'Ich höre ein Boot.' }).click();
+  await expect(page.locator('#fb .verdict')).toHaveText('Falsch');
+  await expect(page.locator('.prs li')).toHaveCount(2);
+  await expect(page.locator('.prs li b')).toHaveText(['hyr', 'hör']);
+  await page.evaluate(() => { window.__log = []; });
+  await page.click('.prs li >> nth=1 >> button');
+  await expect.poll(() => said(page)).toEqual(['Jag hör en båt.']);
+  await page.click('[data-a=next]');
+  await expect(page.locator('.tq-b')).toHaveCount(2);
+  await page.click('[data-a=tquiet]');
+  await expect(page.locator('[data-a=tplay]')).toHaveCount(0);
+  await expect(page.locator('.spot')).toBeVisible();
+});

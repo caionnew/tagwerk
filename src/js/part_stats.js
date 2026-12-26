@@ -151,6 +151,7 @@ function errType(ex){
   if (ex.type !== 'gen') return null;
   const k = ex.data.kind;
   if (k === 'spot' || k === 'genus' || k === 'trans') return k;
+  if (k === 'pair') return 'hear';
   if (k === 'time') return ex.data.mode === 'hear' ? 'hear' : 'time';
   return ex.data.gap ? 'gap' : 'free';
 }
@@ -172,7 +173,7 @@ function recordAnswer(lang, ex, c, good){
   const t = today(), day = DB.tlog[t] = DB.tlog[t] || {}, L = day[lang] = day[lang] || {};
   const add = (k, ok) => { const v = L[k] = L[k] || [0, 0]; v[0]++; if (!ok) v[1]++; };
   const type = errType(ex);
-  const typed = ['free', 'gap', 'hear', 'trans'].includes(type) || (type === 'time' && ex.data.mode === 'write');
+  const typed = (['free', 'gap', 'hear', 'trans'].includes(type) && !(ex.data && ex.data.kind === 'pair')) || (type === 'time' && ex.data.mode === 'write');
   // Hördiktat (seit 26.12.10): Verhört ist kein Grammatikfehler. Es zählt nur bei „Hören“, nicht beim Thema des Satzes, der Wortart oder
   // der Art des Fehlers; was überhört wird, steht in DB.ear (part_dict.js)
   const dict = ex.type === 'dict';
@@ -292,7 +293,7 @@ function wordClassAdd(lang, ex, c, topicOk, k, trap, add){
   const both = (cls, ok) => { add('w:' + cls, ok); if (trap && trap !== 'eigene') add('y:' + cls + '|' + trap, ok); };
   const d = ex.type === 'gen' ? ex.data || {} : null;
   if (d && d.kind === 'genus') { both('art', topicOk); return; }
-  if (ex.type === 'tiles' || vocabTrap(ex) || (d && (d.kind === 'spot' || d.kind === 'time'))) return;
+  if (ex.type === 'tiles' || vocabTrap(ex) || (d && ['spot', 'time', 'pair'].includes(d.kind))) return;
   const alts = (testedPart(ex) || []).map(wcTokens).filter(a => a.length);
   if (!alts.length) return;
   const inp = wcTokens(c.input).map(deacc), has = t => inp.includes(deacc(t));

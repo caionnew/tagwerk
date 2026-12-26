@@ -2,6 +2,15 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.44
+**Neue Übung „Genau hinhören“.** Zu deiner Frage vom 26.12.: Verschliffenes wie och als å sagt die Computerstimme nicht, darum kein Diktat mit Gleichklängen, sondern Satzpaare mit einem hörbaren Unterschied.
+- **So geht es:** Du hörst einen Satz und tippst an, was er heißt: Jag hyr en båt oder Jag hör en båt, Llego tarde oder Llegó tarde. Danach stehen beide Sätze untereinander, jeder mit Vorlese-Taste, nach einem Fehler mit einem Hinweis zum Laut.
+- **Schwedisch 49 Paare:** langer und kurzer Vokal, y und ö, å, ä und ö, sj und tj, lj, -ton und -tio, barnet und barnen.
+- **Spanisch 54 Paare:** Betonung (pago, pagó; firme, firmé), -n und -s am Ende, r und rr, n und ñ, casado und cansado.
+- **Im Tagwerk** reihum mit „Fehler finden“, „Umbauen“ und den Zahlen, es wird nicht länger. „Ohne Ton“ macht daraus eine Aufgabe ohne Hören. Einzeln unter „Üben“ bei „Hören und Sprechen“, mit Übersicht im Themenblatt.
+- **Planung:** Haben zwei dieser Übungen dieselbe Quote, setzt die aus, die zuletzt dran war. Vorher war es die, die am längsten wartete.
+- Im Wörterbuch stand für pera „aber“ und für perra „Hund“. Berichtigt, dazu rund 30 neue Wörter.
+
 ## 26.12.43
 **Neues Thema „Vergleichen & Steigern“ in beiden Sprachen, je 44 Sätze.** Die größte Lücke aus deiner Frage vom 26.12.
 - **Schwedisch:** varmare än, lika … som, ju … desto, allt dyrare, fler oder mer, färre oder mindre, bättre und bäst, störst und största, dubbelt så, än någonsin, det är bäst att.

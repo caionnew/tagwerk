@@ -133,11 +133,14 @@ const fehlerDB = () => { const db = rich(); db.settings.niveau = 'fort'; db.run 
 const answerFehler = async p => { for (let k = 0; k < 24 && await p.$('.runbar'); k++) { const [, , a, b] = k < FEHLER.length ? FEHLER[k] : FEHLER.filter(x => x[3] !== null)[k - FEHLER.length]; await p.fill('#answer', String(k < FEHLER.length ? a : b || a)); await p.click('[data-a=check]'); if (await p.$('.hesit')) await p.click('[data-a=check]'); await p.click('[data-a=next]'); } };
 // Preis hören im Tagwerk (mit „Ohne Ton“), danach die Lesevariante
 const hearDB = () => { const db = richDB('sv'), say = 'Det kostar fyrtiosju kronor.'; db.run = { date:TODAY, lang:'sv', queue:[{ type:'gen', gen:'time_sv', data:{ kind:'time', mode:'hear', say, num:47, answers:['47'], full:say, note:'', label:'Hör zu und schreib den Preis als Zahl', trap:'zahl' } }], idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+let VAPP = null;
+// Genau hinhören (seit 26.12.44): feste Paare als Tagwerk; k = Nummer des Paars, der gehörte Satz ist der erste
+const pairDB = (lang, first) => () => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); const db = richDB(lang), mk = i => JSON.parse(VAPP.run(`(() => { const p = PAIRS.${lang}[${i}], a = { t:p[1], de:p[2] }, b = { t:p[3], de:p[4] }; return JSON.stringify({ kind:'pair', rep:'${lang}-paar-${i}', say:a.t, full:a.t, deLine:a.de, other:b, options:[b, a], answers:[a.t], label:'Was heißt der Satz?', trap:'laute', note:p[5] || PAIR_KIND.${lang}[p[0]] }); })()`)), i = Number(VAPP.run(`PAIRS.${lang}.findIndex(p => p[1] === ${JSON.stringify(first)})`));
+  db.run = { date:TODAY, lang, queue:[i, i + 1].map(k => ({ type:'gen', gen:`pair_${lang}`, data:mk(k) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
 // Verbformen (seit 26.12.12): feste Aufgaben, so wie die App sie baut (immer das erste Subjekt), als Tagwerk; dazu Antworten je Muster
-let VAPP = null;
 const verbTask = (lang, inf, t, i = 0) => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); return JSON.parse(JSON.stringify(VAPP.run(`(() => { const o = Math.random; Math.random = () => 0; try { return vfTask(vfCells('${lang}').find(c => c.inf === '${inf}' && c.t === '${t}' && c.i === ${i})); } finally { Math.random = o; } })()`))); };
 const VF_DEMO = { es:{ 'indef:stark':'0101101', 'subj:yo':'11011', 'pres:dipht':'111101111', 'ra:stark':'0010', 'pres:reg':'1111111', 'fut:stamm':'110' }, sv:{ iau:'0110', '2b':'1111', egen:'01001011', hilf:'11' } };
 const verbDB = (lang, cells) => () => { const db = richDB(lang); db.settings.niveau = 'fort'; db.settings.autoplay = false; db.vf = VF_DEMO;
@@ -458,6 +461,13 @@ const SCENES = [
   ['zahl-lesen', numDB('sv', [['Staden har', 45000, 'read'], ['Det kostar', 47, 'read']]), [click('[data-a=daily]')]],
   ['zahl-hoeren-falsch', numDB('sv', [['Hon är född', 1987, 'hear', true], ['Det kostar', 47, 'read']]), [click('[data-a=daily]'), answer('1978')]],
   ['zahl-hoeren-falsch-es', numDB('es', [['El libro tiene', 453, 'hear'], ['Cuesta', 47, 'read']]), [click('[data-a=daily]'), answer('353')]],
+  ['paar', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=daily]')]],
+  ['paar-richtig', pairDB('sv', 'Jag glömde nyckeln.'), [click('[data-a=daily]'), click('.tq-b >> nth=1')]],
+  ['paar-falsch', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=daily]'), click('.tq-b >> nth=0')]],
+  ['paar-falsch-es', pairDB('es', 'Llego tarde.'), [click('[data-a=daily]'), click('.tq-b >> nth=0')]],
+  ['paar-blatt', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=laute]')]],
+  ['paar-blatt-es', pairDB('es', 'Llego tarde.'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=laute]')]],
+  ['paar-ueben', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=tab][data-v=extra]')]],
   ['datum-schreiben', dateDB('sv', [['Vi ses', { n:17, m:3 }, 'write'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
   ['datum-schreiben-falsch', dateDB('es', [['Nos vemos', { n:3, m:5 }, 'write'], ['Vivimos', { n:3, form:'m' }, 'write']]), [click('[data-a=daily]'), answer('tercero de mayo')]],
   ['datum-hoeren', dateDB('sv', [['Han är född', { n:17, m:3, y:1987 }, 'hear'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],

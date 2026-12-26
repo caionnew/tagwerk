@@ -175,6 +175,7 @@ sv hindra (Gruppe 1): hindrar, hindrade, hindrat; hindrad, hindrat, hindrade; hi
 sv hinna (unregelmäßig): hinner, hann, hunnit
 sv hitta (Gruppe 1): hittar, hittade, hittat; hittad, hittat, hittade; hittas, hittades
 sv hjälpa (Gruppe 2): hjälper, hjälpte, hjälpt; hjälpt, hjälpt, hjälpta; hjälps, hjälptes
+sv hoppa (Gruppe 1): hoppar, hoppade, hoppat; hoppad, hoppat, hoppade; hoppas, hoppades
 sv hota (Gruppe 1): hotar, hotade, hotat; hotad, hotat, hotade; hotas, hotades
 sv hugga (unregelmäßig): hugger, högg, huggit; huggen, hugget, huggna; huggs, höggs
 sv hylla (Gruppe 1): hyllar, hyllade, hyllat; hyllad, hyllat, hyllade; hyllas, hyllades
@@ -259,6 +260,7 @@ sv lyfta (Gruppe 2): lyfter, lyfte, lyft; lyft, lyft, lyfta; lyfts, lyftes
 sv lysa (Gruppe 2): lyser, lyste, lyst
 sv lyssna (Gruppe 1): lyssnar, lyssnade, lyssnat; lyssnad, lyssnat, lyssnade; lyssnas, lyssnades
 sv låna (Gruppe 1): lånar, lånade, lånat; lånad, lånat, lånade; lånas, lånades
+sv låsa (Gruppe 2): låser, låste, låst; låst, låst, låsta; låses, låstes
 sv låta (unregelmäßig): låter, lät, låtit
 sv låtsas (unregelmäßig): låtsas, låtsades, låtsats
 sv lägga (unregelmäßig): lägger, la/lade, lagt; lagd, lagt, lagda; läggs, lades
@@ -370,6 +372,7 @@ sv skjutsa (Gruppe 1): skjutsar, skjutsade, skjutsat; skjutsad, skjutsat, skjuts
 sv skratta (Gruppe 1): skrattar, skrattade, skrattat
 sv skrika (unregelmäßig): skriker, skrek, skrikit
 sv skriva (unregelmäßig): skriver, skrev, skrivit; skriven, skrivet, skrivna; skrivs, skrevs
+sv skryta (unregelmäßig): skryter, skröt, skrutit
 sv skydda (Gruppe 1): skyddar, skyddade, skyddat; skyddad, skyddat, skyddade; skyddas, skyddades
 sv skynda (Gruppe 1): skyndar, skyndade, skyndat; skyndad, skyndat, skyndade; skyndas, skyndades
 sv skälla (Gruppe 2): skäller, skällde, skällt; skälld, skällt, skällda; skälls, skälldes
@@ -446,6 +449,7 @@ sv tillkomma (unregelmäßig): tillkommer, tillkom, tillkommit
 sv tilltala (Gruppe 1): tilltalar, tilltalade, tilltalat; tilltalad, tilltalat, tilltalade; tilltalas, tilltalades
 sv tillträda (unregelmäßig): tillträder, tillträdde, tillträtt; tillträdd, tillträtt, tillträdda; tillträds, tillträddes
 sv titta (Gruppe 1): tittar, tittade, tittat; tittad, tittat, tittade; tittas, tittades
+sv tjuta (unregelmäßig): tjuter, tjöt, tjutit
 sv tjäna (Gruppe 1): tjänar, tjänade, tjänat; tjänad, tjänat, tjänade; tjänas, tjänades
 sv torka (Gruppe 1): torkar, torkade, torkat; torkad, torkat, torkade; torkas, torkades
 sv trilla (Gruppe 1): trillar, trillade, trillat
@@ -497,6 +501,7 @@ sv vilja (unregelmäßig): vill, ville, velat
 sv vinka (Gruppe 1): vinkar, vinkade, vinkat; vinkad, vinkat, vinkade; vinkas, vinkades
 sv vinna (unregelmäßig): vinner, vann, vunnit; vunnen, vunnet, vunna; vinns, vanns
 sv visa (Gruppe 1): visar, visade, visat; visad, visat, visade; visas, visades
+sv viska (Gruppe 1): viskar, viskade, viskat; viskad, viskat, viskade; viskas, viskades
 sv våga (Gruppe 1): vågar, vågade, vågat; vågad, vågat, vågade; vågas, vågades
 sv vårstäda (Gruppe 1): vårstädar, vårstädade, vårstädat; vårstädad, vårstädat, vårstädade; vårstädas, vårstädades
 sv väcka (Gruppe 2): väcker, väckte, väckt; väckt, väckt, väckta; väcks, väcktes
@@ -653,6 +658,7 @@ es cargar: cargo carga cargamos, cargué cargó cargaron, cargue carguemos, carg
 es casarse: caso casa casamos, casé casó casaron, case casemos, casaré, casara, casado, casando, casa casad
 es castigar: castigo castiga castigamos, castigué castigó castigaron, castigue castiguemos, castigaré, castigara, castigado, castigando, castiga castigad
 es causar: causo causa causamos, causé causó causaron, cause causemos, causaré, causara, causado, causando, causa causad
+es cazar: cazo caza cazamos, cacé cazó cazaron, cace cacemos, cazaré, cazara, cazado, cazando, caza cazad
 es ceder: cedo cede cedemos, cedí cedió cedieron, ceda cedamos, cederé, cediera, cedido, cediendo, cede ceded
 es celebrar: celebro celebra celebramos, celebré celebró celebraron, celebre celebremos, celebraré, celebrara, celebrado, celebrando, celebra celebrad
 es cenar: ceno cena cenamos, cené cenó cenaron, cene cenemos, cenaré, cenara, cenado, cenando, cena cenad

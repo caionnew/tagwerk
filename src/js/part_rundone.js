@@ -50,7 +50,7 @@ function roundTaskHtml(x, lang, i = 0){
   const mark = `<span class="rk-m ${kind === 'ok' ? 'v-ok' : kind === 'near' ? 'v-mid' : 'v-bad'}" role="img" aria-label="${kind === 'ok' ? 'Richtig' : kind === 'near' ? 'Fast richtig' : 'Falsch'}"></span>`;
   const li = (body, say) => `<li class="rk ${kind}" style="--i:${Math.min(i, 8)}">${mark}<div class="rk-b">${say ? speakBtn(say, lang) : ''}${body}</div></li>`;
   if (kind === 'ok') return li(`${q}<span class="rk-s" lang="${lang}">${esc(x.target)}</span>`);
-  const typed = ['free', 'tiles', 'dict', 'trans'].includes(x.ty), missed = x.shown && !x.tap && x.ans === 'Kein Fehler';
+  const typed = ['free', 'tiles', 'dict', 'trans', 'pair'].includes(x.ty), missed = x.shown && !x.tap && x.ans === 'Kein Fehler';
   const gap = x.ty === 'cloze', full = gap && x.full ? x.full : x.target;
   let sol;
   // „Kein Fehler“ ist ein Knopf, keine eigene Antwort: Dann steht da, dass der Fehler übersehen wurde (Runden vor 26.12.4 ohne den Satz)

@@ -243,6 +243,14 @@ Je Sprache eine Liste von Sätzen mit `#`: `[Satz, Sorte, von, bis, Form]`. Bei 
 
 Nach jeder Änderung: `node tools/datum.js` zeigt die Sätze mit allen Zahlen. Alles lesen (Form richtig, Satz idiomatisch, Aussage wahr), dann `--write`.
 
+### Nacherzählen (`TELL` in `src/data/erzaehlen.js`, seit 26.12.45)
+
+- **Eine Begebenheit mit Wendung,** fünf bis sieben Sätze, 45 bis 75 Wörter (ein Test zählt). Was passiert, muss man sich merken können: ein Anlass, drei, vier Schritte, ein Schluss, der etwas dreht. Keine Moral, keine Beschreibung.
+- **Alltag und Vergangenheit:** Die Geschichte läuft im Präteritum oder Indefinido, mit einem Hintergrund (‹hade börjat›, ‹tocaba›), damit beim Vergleichen die Zeitformen auffallen.
+- **Jeder Satz für sich** mit eigenen Inhaltswörtern: Daran erkennt die App, welcher eigene Satz dazugehört. Höchstens ein Komma mit ‹och›, ‹men›, ‹y›, ‹pero›.
+- **Stichwörter** `k`: fünf bis sechs, in der Form und der Folge des Textes, nicht die Pointe.
+- Wörterbuch: jedes Wort. Danach eine eigene Fassung aus dem Kopf schreiben und den Vergleich ansehen.
+
 ### Genau hinhören (`PAIRS` in `src/js/paare.js`, seit 26.12.44)
 
 Je Paar `[Art, Satz, Deutsch, Satz, Deutsch, eigener Hinweis]`. Regeln:

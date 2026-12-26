@@ -186,6 +186,7 @@ const ACTIONS = {
   'tab'(b, e, r, a){
     S.notice = null;
     if (S.view === 'write' && S.write && S.write.text.trim()) saveDraft();
+    if (S.view === 'tell') { tellKeep(); save(); }
     if (r && r.finished) S.run = null;
     goView(b.dataset.v);
   },
@@ -267,6 +268,7 @@ const ACTIONS = {
     S.write = dr && dr.text ? newWrite(S.lang, dr.prompt, dr.text, Object.assign({ restored:true }, dr.id ? { id:dr.id } : {}, dr.extra != null ? { extra:dr.extra } : {})) : newWrite(S.lang, nextPrompt());
     goView('write');
   },
+  'tell'(b, e, r, a){ tellCmd(a); },
   'wsugg'(b, e, r, a){
     const w = S.write, wt = $('#wtext'); if (!w) return; if (wt) w.text = wt.value; Object.assign(w, suggWords(w.lang, (w.sugg || []).map(x => x.base))); render();
   },
@@ -580,7 +582,7 @@ const ACTIONS = {
     S.pop = null; render(); window.scrollTo(0, 0);
   }
 };
-const ACTION_ALIAS = { spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
+const ACTION_ALIAS = { tellplay:'tell', tellslow:'tell', tellread:'tell', tellkey:'tell', tellhear:'tell', tellwrite:'tell', tellback:'tell', tellother:'tell', tellnext:'tell', tellcmp:'tell', telllt:'tell', spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
 Object.entries(ACTION_ALIAS).forEach(([k, v]) => { ACTIONS[k] = ACTIONS[v]; });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -609,6 +611,7 @@ document.addEventListener('input', e => {
   const r = S.run;
   if (e.target.id === 'answer' && r && r.cur) { r.cur.input = e.target.value; sizeGap(e.target); dictTick(); }
   if (e.target.id === 'wtext' && S.write) { S.write.text = e.target.value; saveDraftSoon(); }
+  if (e.target.id === 'ttext' && S.tell) { S.tell.text = e.target.value; clearTimeout(tellSave); tellSave = setTimeout(() => { tellKeep(); save(); }, 800); }
   if (e.target.id === 'bonusText' && r && r.bonus) r.bonus.text = e.target.value;
   if (e.target.id === 'ownDe' && S.own) S.own.de = e.target.value;
   if (e.target.id === 'ownT' && S.own) S.own.t = e.target.value;
@@ -641,7 +644,7 @@ document.addEventListener('change', e => {
   }
 });
 
-window.addEventListener('pagehide', () => { if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); });
+window.addEventListener('pagehide', () => { tellKeep(); if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); });
 /* ---------- Zurück-Geste (Android, auch Firefox): innerhalb der App einen Schritt zurück ----------
    Solange es in der App ein „zurück“ gibt, liegt ein Eintrag im Browserverlauf darüber. Die Geste nimmt ihn weg (popstate),
    die App geht einen Schritt zurück, über dieselben Knöpfe wie in der Oberfläche, und legt bei Bedarf wieder einen an.
@@ -671,7 +674,7 @@ window.addEventListener('popstate', () => {
 });
 // Verbindung kommt oder geht: Menüs mit Online-Diensten zeigen es gleich an
 ['online', 'offline'].forEach(ev => window.addEventListener(ev, () => { if (['extra', 'texts'].includes(S.view)) render(); }));
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S.shadow) { shRecStop(); shStopPlay(); } if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { tellKeep(); if (S.shadow) { shRecStop(); shStopPlay(); } if (S.write && S.view === 'write') { DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text }; } flushSave(); } });
 // Hell/Dunkel: Statusleiste in der Farbe der App und neu zeichnen, wenn das System umschaltet (auch mitten in einer Übung)
 // Seit 24.172.0 die Farbe am oberen Rand des Himmels (skyTopColor), damit die Statusleiste des Handys in ihn übergeht
 function syncThemeColor(){

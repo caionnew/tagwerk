@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.45
+**Neu unter „Üben“: „Nacherzählen“.** Eine kurze Geschichte zweimal hören, aus dem Kopf aufschreiben, dann stehen beide Fassungen Satz für Satz untereinander.
+- **Zwölf Geschichten je Sprache,** sechs Sätze, gut 60 Wörter. Der Text bleibt beim Hören verborgen; „Lieber lesen“ zeigt ihn, „Langsam“ gibt es auch. Beim Schreiben ist er weg, Stichwörter auf Wunsch.
+- **Vergleich:** Kräftig ist, was nur in einer der beiden Fassungen steht (tocaba, tocó; en kaffe, ett kaffe). Was du weggelassen hast, ist benannt, was du dazuerfunden hast, auch. Bei Sätzen, die du ganz frei erzählst, bleibt alles ruhig.
+- **Kein Urteil „falsch“:** Ob deine eigene Wendung stimmt, kann die App nicht wissen. Sie zeigt die Hinweise, die du vom freien Schreiben kennst, und „Online prüfen“.
+- Dein Entwurf bleibt erhalten, wenn du zwischendurch weggehst. Nicht im Tagwerk, das bleibt so lang wie bisher.
+- Im Wörterbuch stand für suegra „Schwiegervater“, für chica „Junge“, für novia „Bräutigam“. Berichtigt, dazu gut 80 neue Wörter.
+
 ## 26.12.44
 **Neue Übung „Genau hinhören“.** Zu deiner Frage vom 26.12.: Verschliffenes wie och als å sagt die Computerstimme nicht, darum kein Diktat mit Gleichklängen, sondern Satzpaare mit einem hörbaren Unterschied.
 - **So geht es:** Du hörst einen Satz und tippst an, was er heißt: Jag hyr en båt oder Jag hör en båt, Llego tarde oder Llegó tarde. Danach stehen beide Sätze untereinander, jeder mit Vorlese-Taste, nach einem Fehler mit einem Hinweis zum Laut.

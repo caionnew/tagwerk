@@ -7,6 +7,7 @@ sv andas (unregelmäßig): andas, andades, andats
 sv ange (unregelmäßig): anger, angav, angett/angivit; angiven, angivet, angivna; anges, angavs
 sv anklaga (Gruppe 1): anklagar, anklagade, anklagat; anklagad, anklagat, anklagade; anklagas, anklagades
 sv anlägga (unregelmäßig): anlägger, anla/anlade, anlagt; anlagd, anlagt, anlagda; anläggs, anlades
+sv anmäla (Gruppe 2): anmäler, anmälde, anmält; anmäld, anmält, anmälda; anmäls, anmäldes
 sv anpassa (Gruppe 1): anpassar, anpassade, anpassat; anpassad, anpassat, anpassade; anpassas, anpassades
 sv anse (unregelmäßig): anser, ansåg, ansett; ansedd, ansett, ansedda; anses, ansågs
 sv anta (unregelmäßig): antar, antog, antagit; antagen, antaget, antagna; antas, antogs
@@ -98,6 +99,7 @@ sv erkänna (unregelmäßig): erkänner, erkände, erkänt; erkänd, erkänt, er
 sv ersätta (unregelmäßig): ersätter, ersatte, ersatt; ersatt, ersatt, ersatta; ersätts, ersattes
 sv extraknäcka (Gruppe 2): extraknäcker, extraknäckte, extraknäckt; extraknäckt, extraknäckt, extraknäckta; extraknäcks, extraknäcktes
 sv falla (unregelmäßig): faller, föll, fallit
+sv fastna (Gruppe 1): fastnar, fastnade, fastnat; fastnad, fastnat, fastnade; fastnas, fastnades
 sv fatta (Gruppe 1): fattar, fattade, fattat; fattad, fattat, fattade; fattas, fattades
 sv finansiera (Gruppe 1): finansierar, finansierade, finansierat; finansierad, finansierat, finansierade; finansieras, finansierades
 sv finna (unregelmäßig): finner, fann, funnit; funnen, funnet, funna; finns, fanns
@@ -269,6 +271,7 @@ sv längta (Gruppe 1): längtar, längtade, längtat
 sv lära (Gruppe 2): lär, lärde, lärt; lärd, lärt, lärda; lärs, lärdes
 sv läsa (Gruppe 2): läser, läste, läst; läst, läst, lästa; läses, lästes
 sv lösa (Gruppe 2): löser, löste, löst; löst, löst, lösta; löses, löstes
+sv mata (Gruppe 1): matar, matade, matat; matad, matat, matade; matas, matades
 sv meddela (Gruppe 1): meddelar, meddelade, meddelat; meddelad, meddelat, meddelade; meddelas, meddelades
 sv medge (unregelmäßig): medger, medgav, medgett/medgivit; medgiven, medgivet, medgivna; medges, medgavs
 sv medla (Gruppe 1): medlar, medlade, medlat; medlad, medlat, medlade; medlas, medlades
@@ -396,6 +399,7 @@ sv sova (unregelmäßig): sover, sov, sovit
 sv spara (Gruppe 1): sparar, sparade, sparat; sparad, sparat, sparade; sparas, sparades
 sv spela (Gruppe 1): spelar, spelade, spelat; spelad, spelat, spelade; spelas, spelades
 sv spendera (Gruppe 1): spenderar, spenderade, spenderat; spenderad, spenderat, spenderade; spenderas, spenderades
+sv spilla (Gruppe 2): spiller, spillde, spillt; spilld, spillt, spillda; spills, spilldes
 sv spricka (unregelmäßig): spricker, sprack, spruckit
 sv sprida (unregelmäßig): sprider, spred/spridde, spritt; spridd, spritt, spridda; sprids, spreds
 sv springa (unregelmäßig): springer, sprang, sprungit
@@ -916,6 +920,7 @@ es insistir: insisto insiste insistimos, insistí insistió insistieron, insista
 es instalarse: instalo instala instalamos, instalé instaló instalaron, instale instalemos, instalaré, instalara, instalado, instalando, instala instalad
 es integrarse: integro integra integramos, integré integró integraron, integre integremos, integraré, integrara, integrado, integrando, integra integrad
 es intentar: intento intenta intentamos, intenté intentó intentaron, intente intentemos, intentaré, intentara, intentado, intentando, intenta intentad
+es intercambiar: intercambio intercambia intercambiamos, intercambié intercambió intercambiaron, intercambie intercambiemos, intercambiaré, intercambiara, intercambiado, intercambiando, intercambia intercambiad
 es interrogar: interrogo interroga interrogamos, interrogué interrogó interrogaron, interrogue interroguemos, interrogaré, interrogara, interrogado, interrogando, interroga interrogad
 es interrumpir: interrumpo interrumpe interrumpimos, interrumpí interrumpió interrumpieron, interrumpa interrumpamos, interrumpiré, interrumpiera, interrumpido, interrumpiendo, interrumpe interrumpid
 es intervenir: intervengo interviene intervenimos, intervine intervino intervinieron, intervenga intervengamos, intervendré, interviniera, intervenido, interviniendo, intervenid

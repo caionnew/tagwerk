@@ -1,0 +1,50 @@
+// Nacherzählen (seit 26.12.45): hören, aus dem Kopf schreiben, vergleichen. Die Stimme ist eine Attrappe, die sofort fertig ist.
+const { test, expect, APP, seed, richDB } = require('./helpers');
+const voice = () => {
+  window.__log = [];
+  const fake = { speak:u => { window.__log.push(u.text); setTimeout(() => u.onend && u.onend(), 30); }, cancel:() => {}, getVoices:() => [{ lang:'sv-SE', name:'sv' }, { lang:'es-ES', name:'es' }], addEventListener:() => {}, onvoiceschanged:null };
+  Object.defineProperty(window, 'speechSynthesis', { value:fake, configurable:true });
+  window.SpeechSynthesisUtterance = function(t){ this.text = t; };
+};
+const open = async page => { await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tell]'); };
+test('Nacherzählen: Text verborgen, ganz vorgelesen, Entwurf übersteht Verlassen und Neuladen, danach Satz für Satz nebeneinander', async ({ page }) => {
+  await page.addInitScript(voice);
+  await seed(page, richDB('sv'));
+  await page.goto(APP);
+  await open(page);
+  await expect(page.locator('.nz-t')).toHaveText('Fel buss');
+  await expect(page.locator('#app')).not.toContainText('Karin');
+  await page.click('[data-a=tellplay]');
+  await expect(page.locator('.dsub')).toContainText('Einmal gehört', { timeout:10000 });
+  expect((await page.evaluate(() => window.__log)).length).toBe(6);
+  await page.click('[data-a=tellwrite]');
+  await page.fill('#ttext', 'I går morse tog Karin fel buss. Hon märkte det när hon såg havet genom fönstret.');
+  await page.click('.backbar .x');
+  await open(page);
+  await expect(page.locator('#ttext')).toHaveValue(/havet genom fönstret/);
+  await page.reload();
+  await open(page);
+  await expect(page.locator('.kicker')).toHaveText('Dein Entwurf von vorhin');
+  await page.click('[data-a=tellcmp]');
+  await expect(page.locator('.nz-sum')).toContainText('2 von 6 Sätzen erzählt');
+  await expect(page.locator('.nz > li')).toHaveCount(6);
+  await expect(page.locator('.nz > li').first().locator('.nz-u b')).toHaveText(['tog']);
+  await expect(page.locator('.nz-u.none')).toHaveCount(4);
+  await page.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
+  await page.click('[data-a=telllt]');
+  await expect(page.locator('.lt-ok')).toHaveText('Keine Fehler gefunden.');
+  await page.click('[data-a=tellnext]');
+  await expect(page.locator('.nz-t')).toHaveText('Grannens katt');
+});
+test('Nacherzählen: „Lieber lesen“ zeigt den Text, beim Schreiben ist er weg', async ({ page }) => {
+  await seed(page, richDB('es'));
+  await page.goto(APP);
+  await open(page);
+  const link = page.locator('[data-a=tellread]');
+  if (await page.locator('[data-a=tellplay]').count()) await link.click();
+  await expect(page.locator('.nz-read')).toContainText('tocó la trompeta');
+  await page.click('[data-a=tellwrite]');
+  await expect(page.locator('#app')).not.toContainText('tocó la trompeta');
+  await page.click('[data-a=tellkey]');
+  await expect(page.locator('.nz-key')).toContainText('el vecino del quinto');
+});

@@ -1,6 +1,55 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `damm||Teich (en-Wort); Staub (ett-Wort)
+sv: `stressad||gestresst
+halvtimme||halbe Stunde (en-Wort)
+veckans|vecka|der Woche (Genitiv)
+köksfönster||Küchenfenster (ett-Wort)
+hemlös||herrenlos, obdachlos
+matade|mata|füttern (Präteritum)
+mata||füttern
+damen|dam|die Dame
+bottenvåningen|bottenvåning|das Erdgeschoss
+bottenvåning||Erdgeschoss (en-Wort)
+paraplyet|paraply|der Regenschirm
+lina||Lina (Name)
+utgången|utgång|der Ausgang
+utgång||Ausgang (en-Wort)
+kantareller|kantarell|Pfifferlinge (Plural)
+kantarell||Pfifferling (en-Wort)
+våras||i våras = letzten Frühling
+johans|johan|Johans (Name, Genitiv)
+anmälde|anmäla|anzeigen, melden (Präteritum)
+anmäla||anzeigen, melden; anmäla sig = sich anmelden
+repa||Kratzer (en-Wort)
+ramen|ram|der Rahmen
+ram||Rahmen (en-Wort)
+säljaren|säljare|der Verkäufer
+säljare||Verkäufer (en-Wort)
+sten||Stein (en-Wort)
+fastnade|fastna|stecken bleiben, hängen bleiben (Präteritum)
+fastna||stecken bleiben, hängen bleiben
+formen|form|die Form
+fredags||i fredags = letzten Freitag
+våning||Stockwerk, Etage (en-Wort)
+kvällar|kväll|Abende (Plural)
+mulet|mulen|bewölkt (t-Form)
+mulen||bewölkt
+pyjamas||Schlafanzug (en-Wort)
+överraskningen|överraskning|die Überraschung
+vardagsrummet|vardagsrum|das Wohnzimmer
+tårta||Torte (en-Wort)
+ljudet|ljud|das Geräusch
+hantverkare||Handwerker (en-Wort)
+bokhyllan|bokhylla|das Bücherregal
+bokhylla||Bücherregal (en-Wort)
+väckarklocka||Wecker (en-Wort)
+batteriet|batteri|die Batterie
+batteri||Batterie (ett-Wort)
+amir||Amir (Name)
+mopp||Wischmopp (en-Wort)
+spillt|spilla|verschüttet (Supinum)
+spilla||verschütten; spilla ut = verschütten
+damm||Teich (en-Wort); Staub (ett-Wort)
 skryter|skryta|prahlen, angeben (Präsens)
 skryta||prahlen, angeben
 sången|sång|das Lied
@@ -2266,7 +2315,7 @@ centimeter||Zentimeter
 föraren|förare|der Fahrer
 förare||Fahrer (en-Wort)
 fyllt|fylla|füllen (Supinum); fylla år = Geburtstag haben, fyllt 21 år = 21 Jahre alt geworden
-fylla||füllen
+fylla||füllen; fylla år = Geburtstag haben
 polisen|polis|die Polizei
 polis||Polizei; Polizist (en-Wort)
 meddelas|meddela|benachrichtigt werden (Präsens Passiv)
@@ -5471,7 +5520,40 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `coro||der Chor (el coro)
+es: `suegra||die Schwiegermutter (la suegra)
+chica||Mädchen, junge Frau (la chica)
+novia||Freundin; Braut (la novia)
+ayuda||die Hilfe (la ayuda); hilft (ayudar)
+hermanos|hermano|Brüder, Geschwister (Plural)
+trompeta||die Trompete (la trompeta)
+preocupamos|preocuparse|nos preocupamos = wir machten uns Sorgen
+oso||der Bär (el oso)
+peluche||der Plüsch (el peluche); oso de peluche = Teddybär
+tarjeta||die Karte (la tarjeta)
+cafetería||das Café (la cafetería)
+intercambiaron|intercambiar|tauschen (Indefinido, ellos, ellas)
+intercambiar||tauschen, austauschen
+marrón||braun
+balcones|balcón|die Balkone (Plural)
+elena||Elena (Name)
+entrevista||das Vorstellungsgespräch, das Interview (la entrevista)
+bibliotecaria||die Bibliothekarin (la bibliotecaria)
+par||das Paar (el par); un par de = ein paar
+javier||Javier (Name)
+invitó|invitar|einladen (Indefinido, él, ella, usted)
+invitaron|invitar|einladen (Indefinido, ellos, ellas)
+clásica|clásico|klassisch
+atajo||die Abkürzung (el atajo)
+olivos|olivo|die Olivenbäume (Plural)
+olivo||der Olivenbaum (el olivo)
+indicó|indicar|zeigen, angeben (Indefinido, él, ella, usted)
+cajones|cajón|die Schubladen (Plural)
+cajón||die Schublade (el cajón)
+ingleses|inglés|englisch (Plural); Engländer
+chorizo||die Paprikawurst (el chorizo)
+patada||der Fußtritt (la patada)
+sonrió|sonreír|lächeln (Indefinido, él, ella, usted)
+coro||der Chor (el coro)
 cana||graues Haar (la cana)
 caña||Angel, Rohr; kleines Bier vom Fass (la caña)
 mono||Overall; Affe (el mono)
@@ -6532,7 +6614,7 @@ pasarías|pasar|würdest du reichen
 pasear||spazieren gehen
 patrias|patrio|Fiestas Patrias = Nationalfeiertage (Chile)
 pelo||Haar
-perdimos|perderse|nos perdimos = wir haben uns verlaufen
+perdimos|perder|wir verloren; nos perdimos = wir haben uns verlaufen
 perros|perro|Hunde
 pierna||Bein
 pilas|pila|Batterien
@@ -7616,7 +7698,7 @@ barrios|barrio|Stadtviertel
 barrio||Stadtviertel
 barceloneta||Barceloneta (Viertel in Barcelona)
 gòtic||Gòtic (Altstadtviertel in Barcelona, katalanisch)
-escalera||Treppe, Treppenhaus
+escalera||Treppe, Treppenhaus; Leiter
 junio||Juni
 alcalde||Bürgermeister
 jaume||Jaume (katalanischer Vorname)
@@ -9937,7 +10019,7 @@ perpetuo||lebenslang, ewig; cadena perpetua = lebenslange Haft
 pisar||betreten, treten auf
 poseer||besitzen
 prender||anzünden, festnehmen; prender fuego a = Feuer legen an
-probar||beweisen; probieren
+probar||probieren, kosten; beweisen
 prohibir||verbieten
 prohíbe|prohibir|verbietet
 pronunciar||aussprechen; pronunciar una frase = einen Satz sagen

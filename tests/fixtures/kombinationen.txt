@@ -8457,8 +8457,12 @@ Con algo más de apoyo, muchos estudiantes aprobarían sin problemas.
 Con un poco más de ayuda, muchos estudiantes aprobarían sin problemas.
 Muchos alumnos aprobarían sin problemas con un poco más de apoyo.
 Muchos alumnos aprobarían sin problemas con algo más de apoyo.
+Muchos alumnos aprobarían sin problemas con un poco más de ayuda.
 Muchos estudiantes aprobarían sin problemas con un poco más de apoyo.
+Muchos alumnos aprobarían sin problemas con algo más de ayuda.
+Muchos estudiantes aprobarían sin problemas con algo más de ayuda.
 Muchos estudiantes aprobarían sin problemas con algo más de apoyo.
+Muchos estudiantes aprobarían sin problemas con un poco más de ayuda.
 # es condicional | Yo que tú pediría una segunda opinión a otro médico.
 Yo en tu lugar pediría una segunda opinión a otro doctor.
 Yo que tú le pediría una segunda opinión a otro doctor.

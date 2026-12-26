@@ -137,6 +137,9 @@ let VAPP = null;
 // Genau hinhören (seit 26.12.44): feste Paare als Tagwerk; k = Nummer des Paars, der gehörte Satz ist der erste
 const pairDB = (lang, first) => () => { VAPP = VAPP || require('../tests/helpers/load.js').loadApp(); const db = richDB(lang), mk = i => JSON.parse(VAPP.run(`(() => { const p = PAIRS.${lang}[${i}], a = { t:p[1], de:p[2] }, b = { t:p[3], de:p[4] }; return JSON.stringify({ kind:'pair', rep:'${lang}-paar-${i}', say:a.t, full:a.t, deLine:a.de, other:b, options:[b, a], answers:[a.t], label:'Was heißt der Satz?', trap:'laute', note:p[5] || PAIR_KIND.${lang}[p[0]] }); })()`)), i = Number(VAPP.run(`PAIRS.${lang}.findIndex(p => p[1] === ${JSON.stringify(first)})`));
   db.run = { date:TODAY, lang, queue:[i, i + 1].map(k => ({ type:'gen', gen:`pair_${lang}`, data:mk(k) })), idx:0, ok:0, bad:0, res:[], secs:0, combo:0, best:0 }; return db; };
+// Nacherzählen (seit 26.12.45): eine Fassung mit gewöhnlichen Abweichungen, einem fehlenden Satz und einem Zusatz
+const TELL_DEMO = { sv:'I går morse tog Karin fel buss. Hon märkte det när hon såg havet genom fönstret. I stället för att bli stressad gick hon av och köpte ett kaffe. Hon satt på en bänk vid vattnet. Solen var varm och hon tog av sig skorna. Sedan sa hon att det var veckans bästa mötet.',
+  es:'Durante unos meses el vecino del quinto tocó la trompeta cada tarde. Tocaba siempre la misma canción y siempre se equivocó en el mismo sitio. Un día no había música y todos nos preocupamos. Él explicó que había vendido la trompeta para no molestar. Ahora tiene otra, la compramos entre todos.' };
 // LanguageTool ohne Netz: findet nichts
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
@@ -468,6 +471,13 @@ const SCENES = [
   ['paar-blatt', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=laute]')]],
   ['paar-blatt-es', pairDB('es', 'Llego tarde.'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=topics]'), click('[data-a=topic][data-t=laute]')]],
   ['paar-ueben', pairDB('sv', 'Jag hyr en båt.'), [click('[data-a=tab][data-v=extra]')]],
+  ['erzaehlen', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]')]],
+  ['erzaehlen-spielt', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellplay]'), p => p.waitForSelector('.dp.t')]],
+  ['erzaehlen-lesen', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellread]')]],
+  ['erzaehlen-schreiben', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellwrite]'), click('[data-a=tellkey]'), p => p.fill('#ttext', TELL_DEMO.sv.split('. ')[0] + '. ')]],
+  ['erzaehlen-fertig', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellwrite]'), p => p.fill('#ttext', TELL_DEMO.sv), click('[data-a=tellcmp]')]],
+  ['erzaehlen-fertig-unten', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellwrite]'), p => p.fill('#ttext', TELL_DEMO.sv), click('[data-a=tellcmp]'), p => p.evaluate(() => window.scrollTo(0, 9999))]],
+  ['erzaehlen-fertig-es', () => richDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=tell]'), click('[data-a=tellwrite]'), p => p.fill('#ttext', TELL_DEMO.es), click('[data-a=tellcmp]')]],
   ['datum-schreiben', dateDB('sv', [['Vi ses', { n:17, m:3 }, 'write'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],
   ['datum-schreiben-falsch', dateDB('es', [['Nos vemos', { n:3, m:5 }, 'write'], ['Vivimos', { n:3, form:'m' }, 'write']]), [click('[data-a=daily]'), answer('tercero de mayo')]],
   ['datum-hoeren', dateDB('sv', [['Han är född', { n:17, m:3, y:1987 }, 'hear'], ['Vi bor', { n:3 }, 'read']]), [click('[data-a=daily]')]],

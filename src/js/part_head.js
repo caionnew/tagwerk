@@ -427,7 +427,8 @@ function esRaForms(){
   glossForms();
   if (RA_FORMS && RA_FORMS.g === GLOSS) return RA_FORMS.set;
   const set = new Set();
-  new Set(Object.entries(GLOSS.es).map(([k, e]) => (e.l || k).replace(/(ar|er|ir)se$/, '$1')).filter(x => /^[a-zñ]+(ar|er|ir)$/.test(x)))
+  // Nomen auf -ar und -er stehen mit Artikel im Wörterbuch (das Paar, el par): Aus par würde sonst para
+  new Set(Object.entries(GLOSS.es).filter(([, e]) => e.l || !/^(der|die|das) /.test(e.de)).map(([k, e]) => (e.l || k).replace(/(ar|er|ir)se$/, '$1')).filter(x => /^[a-zñ]+(ar|er|ir)$/.test(x)))
     .forEach(inf => esPastSubjForms(inf).slice(0, 6).forEach(f => set.add(f)));
   RA_FORMS = { g:GLOSS, set };
   return set;

@@ -1365,6 +1365,25 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .tq-b.wrong{ border-color:var(--bad); background:var(--bad-soft); }
 .tq-b.dim{ opacity:.45; }
 .tq-b[disabled]{ cursor:default; }
+/* Nacherzählen: Titel, Text zum Lesen, danach je Satz das Original und darunter die eigene Fassung */
+.nz-t{ margin:2px 0 14px; font-family:var(--serif); font-size:var(--fs-10); font-weight:var(--fw-regular); line-height:1.25; }
+.nz-read{ margin:0 0 12px; font-family:var(--serif); font-size:var(--fs-8); line-height:1.65; }
+.nz-how{ margin-top:2px; }
+.nz-key span[lang]{ font-family:var(--serif); font-size:var(--fs-6); color:var(--ink); }
+.lead-s.nz-sum{ margin:0 0 8px; }
+.nz{ list-style:none; margin:0; padding:0; }
+.nz > li{ display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line); }
+.nz .speak{ flex:none; }
+.nz-b{ flex:1; min-width:0; }
+.nz-b p{ margin:0; overflow-wrap:anywhere; }
+.nz-o{ font-family:var(--serif); font-size:var(--fs-8); line-height:1.45; }
+.nz-gap{ color:var(--muted); }
+.nz-b .nz-u{ margin-top:6px; font-family:var(--serif); font-size:var(--fs-7); line-height:1.45; color:var(--muted); }
+.nz-du{ margin-right:8px; font-family:var(--sans); font-size:var(--fs-3); font-weight:var(--fw-semibold); }
+.nz-u b{ color:var(--ink); }
+.nz-b .nz-u.none{ font-family:var(--sans); font-size:var(--fs-4); }
+.nz-x{ margin:0; padding:0; list-style:none; font-family:var(--serif); font-size:var(--fs-7); line-height:1.5; }
+.nz [data-a="lookup"], .nz-x [data-a="lookup"], .nz-read [data-a="lookup"], .nz-t [data-a="lookup"]{ cursor:pointer; }
 /* Genau hinhören: beide Sätze zum Vergleichen, jeder mit seiner Taste; das Wort mit dem Unterschied kräftig */
 .prs{ list-style:none; margin:10px 0 0; padding:0; }
 .prs li{ display:flex; align-items:center; gap:12px; padding:9px 0; }

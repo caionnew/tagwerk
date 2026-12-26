@@ -1,5 +1,5 @@
 /* ---------- Ansichten ---------- */
-const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
+const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'tell', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
 const linkWords = (text, lang) => String(text).split(' ').map(w => /[A-Za-zÀ-ÿ0-9]/.test(w) ? `<span data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>` : esc(w)).join(' ');
 function monthRecap(){
   const t = today(), day = Number(t.slice(8, 10));
@@ -326,7 +326,7 @@ function viewExtra(){
   <h2 class="grp">Hören und Sprechen</h2>
   <div class="rows">${row('form', 'Genau hinhören', genOk(`pair_${lang}`) ? 'Zwei Sätze, ein Laut Unterschied: Welcher war es?' : noHear, ` data-g="pair_${lang}"${genOk(`pair_${lang}`) ? '' : ' disabled'}`, 'pair')}${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
   <h2 class="grp">Schreiben und Sammeln</h2>
-  <div class="rows">${row('write', 'Text schreiben', 'Ein paar Sätze, mit Auswertung')}${row('tat', 'Beispielsätze suchen', net('Echte Sätze aus Tatoeba'))}${row('own', 'Eigenen Satz eintragen', '')}</div>
+  <div class="rows">${row('write', 'Text schreiben', 'Ein paar Sätze, mit Auswertung')}${row('tell', 'Nacherzählen', 'Kurze Geschichte hören, aus dem Kopf aufschreiben, vergleichen')}${row('tat', 'Beispielsätze suchen', net('Echte Sätze aus Tatoeba'))}${row('own', 'Eigenen Satz eintragen', '')}</div>
   <h2 class="grp">Nachschlagen</h2>
   <div class="rows">${row('ref', 'Grammatik kurz erklärt', 'Alle Regeln mit Beispielen', ' data-r="topics"', 'rules')}${row('ref', 'Grammatik-Begriffe', `${termsFor(lang).length} Fachwörter wie ${lang === 'sv' ? 'Supinum und Inversion' : 'Subjuntivo und Gerundium'}`, ' data-r="terms"', 'terms')}${row('ref', 'Land & Leute', `${KULTUR[lang].length} Karten zu Sprache, Alltag und Gesellschaft`, ' data-r="kultur"', 'globe')}${row('ref', 'Falsche Freunde', `${FALSE_FRIENDS[lang].length} Wörter, die man leicht verwechselt`, ' data-r="friends"', 'friends')}${row('ref', 'Feste und Feiertage', `${EVENTS[lang].length} ${lang === 'sv' ? 'in Schweden' : 'in Spanien und Lateinamerika'}`, ' data-r="feasts"', 'feast')}</div>`;
 }
@@ -542,6 +542,7 @@ function viewSettings(){
 function render(){
   if (S.view !== 'radio' && S.radio) stopRadio();
   if (S.view !== 'text' && S.text && S.text.playing) stopReading();
+  if (S.view !== 'tell' && S.tell && S.tell.playing) tellStop();
   // Nachsprechen verlassen: Mikrofon und Wiedergabe sofort aus, Aufnahmen verwerfen
   if (S.view !== 'shadow' && S.shadow) { shTeardown(); S.shadow = null; }
   if ((S.view === 'run' || S.view === 'runDone') && !S.run) S.view = 'home';
@@ -565,6 +566,7 @@ function render(){
     case 'series': h = viewSeries(); break;
     case 'text': h = S.text && !S.text.id && !S.text.wiki ? viewWikiLoading() : viewText(); break;
     case 'write': h = viewWrite(); break;
+    case 'tell': h = viewTell(); break;
     case 'own': h = viewOwn(); break;
     case 'tat': h = viewTat(); break;
     case 'settings': h = viewSettings(); break;

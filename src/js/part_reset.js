@@ -3,7 +3,7 @@
 // wieder ein. Ein neues Speicherfeld je Sprache gehört in eine der Listen, sonst übersteht es das Zurücksetzen oder kommt danach nicht
 // wieder (tests/unit/zuruecksetzen.test.js vergleicht den ganzen Stand vorher und nachher). Absichtlich nicht dabei: erledigte Tage und
 // die Serie (gelten für beide Sprachen zusammen), Postkarten, eigene Texte, Einstellungen.
-const LANG_KEYED = ['own', 'tat', 'vf', 'genus', 'pace', 'first', 'ff', 'ear', 'stair', 'rj', 'tblk', 'tagEnd', 'tagRes', 'clear', 'focus', 'words']; // DB.x[sprache]
+const LANG_KEYED = ['own', 'tat', 'vf', 'genus', 'pace', 'first', 'ff', 'ear', 'stair', 'rj', 'tblk', 'tagEnd', 'tagRes', 'clear', 'focus', 'words', 'tell']; // DB.x[sprache]
 const LANG_DAYS = ['log', 'snap', 'tlog', 'tweek']; // DB.x[datum][sprache]
 const LANG_LISTS = ['etap', 'way']; // Listen, Eintrag mit l = Sprache; aufgehoben mit ihrem Platz
 function langCut(db, lang){

@@ -20,7 +20,7 @@ test('Himmelsblatt: Zeichen neben dem Gruß mit 44 px Tippfläche; Wörter nachs
 test('Land & Leute zum Moment: Grund über der Karte, Bild darin, gemerkt, wann sie kam', async ({ page }) => {
   await at(page, '2026-11-18T17:30:00'); await seed(page, richDB('es')); await page.goto(APP);
   await expect(page.locator('.find .find-k')).toHaveText('Land & Leute · Zeit für die Merienda');
-  await expect(page.locator('.find .kbild')).toHaveAttribute('aria-label', /Schokolade/);
+  await expect(page.locator('.find .kbild')).toHaveAttribute('aria-label', /Brücke/);
   await expect.poll(async () => (await stored(page)).used.kw).toEqual({ merendar:'2026-11-18' });
 });
 

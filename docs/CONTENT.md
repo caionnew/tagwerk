@@ -129,7 +129,7 @@ Eine Zeile pro Form: `Form|Grundform|Deutsch`. Verbformen der Generatoren erzeug
 | Datei | Inhalt |
 |---|---|
 | `src/data/kultur.js` | Land & Leute: Kategorie, Titel (Zielsprache), Text, Beispielsatz, optional Varianten mit Flagge, Karte und passende Lesetexte (`txt`) |
-| `src/data/bilder.js` | Bilder zu Land & Leute, gleiche `id` wie die Karte; Beschreibung in `BILD_DESC`. Umrisse aus 3D-Szenen in `bildvorlagen.js` (erzeugt) |
+| `src/data/bilder.js` | Bilder zu Land & Leute, gleiche `id` wie die Karte; Beschreibung in `BILD_DESC`. Umrisse aus 3D-Szenen und erzeugten Bildern in `bildvorlagen.js` (erzeugt) |
 | `src/data/terms.js` | Grammatik- und App-Begriffe zum Antippen; Suchmuster als regulärer Ausdruck, Erklärung und Beispiel je Sprache |
 | `src/data/fundstueck.js` | Feste mit Datumsfunktion (bewegliche Feste über `easter()`), falsche Freunde, Begrüßungen |
 | `src/js/forms.js` | Genus-Wörter (`GENUS`, Träger in `GENUS_CARRY`, Stoffnamen in `GENUS_MASS`, Paare mit gleicher Endung und verschiedenem Genus für „Welches Wort passt?“ in `GENUS_PAIRS`), Fehler-finden-Rahmen, Umbauen, Uhrzeiten |
@@ -184,7 +184,7 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
 - **Zum Moment (seit 26.12.30, `KULTUR_WANN` in `part_moment.js`):** Eine Karte kann eine Bedingung haben (Uhrzeit, Wochentag, Datum, Sonne, Mond) und nennt dann den Grund über sich. Der Grund ist eine Tatsache in höchstens 34 Zeichen, kein Satz und nichts über das Wetter. Neue Karten brauchen keine Bedingung; nur wenn es einen Augenblick gibt, zu dem das Wort wirklich gehört.
 - **Bild nur, wenn das Wort ein Bild ist** (mångata ja, senast nein). Stil seit 26.12.31, dein Urteil über die erste Fassung (glatte bunte Flächen): sah nach Massenware aus. Jetzt wie ein Siebdruck in der Bildsprache der App:
   - **Muss** (nachgeprüft am 27.12. an allen zwölf Bildern: das trifft auf jedes zu, das ihm gefällt):
-    1. *Eine Pointe, die das Wort erklärt.* Ein Fenster ist noch hell (trasnochar), die Schnecke wird weniger (tretår), der Steg führt als Straße ins Mondlicht (mångata), das Brot ist die Brücke zwischen zwei Mahlzeiten (merendar). Prüfen: Könnte das Bild unter einem anderen Wort stehen? Dann ist es nur Dekoration. Zuerst die Pointe in einem Satz aufschreiben, dann zeichnen. Fika (Tasse, Kanne, Schnecke in schönem Licht) hatte keine: „fürchterlich und generisch“.
+    1. *Eine Pointe, die das Wort erklärt.* Ein Fenster ist noch hell (trasnochar), die Schnecke wird weniger (tretår), der Steg führt als Straße ins Mondlicht (mångata), das Brot ist die Brücke vom Topf, der dampft, zu dem, dessen Deckel noch zu ist (merendar). Prüfen: Könnte das Bild unter einem anderen Wort stehen? Dann ist es nur Dekoration. Zuerst die Pointe in einem Satz aufschreiben, dann zeichnen. Fika (Tasse, Kanne, Schnecke in schönem Licht) hatte keine: „fürchterlich und generisch“.
     2. *In zwei Sekunden zu erkennen,* auf Kartenbreite (354 px), hell und dunkel. Klarer Umriss vor allem anderen.
     3. *Unser Druck:* Farben nur aus `BILD_INK`, Töne nur als Punkte (`dots`), nie als Verlauf oder Durchsichtigkeit, Formen mit klarer Kante. Kein Kasten: Der Grund ist die Karte, das Bild läuft in Punkten aus (`weg`, `aus`).
     4. *Nichts, was man für einen Fehler halten kann.* Kein Raster ohne benennbaren Grund (das Wolkenband vor dem Mond), keine falsch gebauten Dinge (Haus ohne Seiten, Kahn wie eine Schale).
@@ -198,21 +198,28 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     | Menschen, sobald man Haltung, Hände oder Kleidung erkennt | Idee und Pointe, Aufbau des Bilds, die Prompts |
     | Hände, auch einzeln | Himmel, Sonne, Mond, Wasser, Landschaft |
     | Tiere, bei denen Haltung oder Gefieder zählt | Häuser, Fassaden, Räume, einfache Dinge (Tasse, Brot, Boot, leerer Stuhl), von Hand oder in 3D |
-    | Stoff und Kleidung am Körper | Tiere und Menschen nur als klarer, kleiner Umriss (Katze von hinten, Wetterhahn, Schulkinder auf dem Brot) |
+    | Stoff und Kleidung am Körper | Tiere und Menschen nur als klarer, kleiner Umriss (Katze von hinten, Wetterhahn) |
     | | Farben hell und dunkel, Punkte, Bewegung, Schatten, Schrift |
 
-    Aus dem erzeugten Bild kommen nur Umrisse und Licht, nie das fertige Bild. Im Zweifel ein Prompt: Der kostet ihn zwei Minuten, eine misslungene Hand drei Runden.
+    Seit 26.12.72 gibt es zwei Wege. *Nur die Figuren* aus dem Modell, der Raum von hier (friolero, sobremesa). Oder *das ganze Bild* aus dem Modell, nur Himmel, Sonne, Mond, Dampf und Bewegung von hier (merendar): das ist der erste Versuch, wenn Menschen und Dinge zusammengehören. Gedruckt wird in beiden Fällen hier. Im Zweifel ein Prompt: Der kostet ihn zwei Minuten, eine misslungene Hand drei Runden.
   - **Ablauf:** 1. Ein Bild nach dem anderen: Von hier kommt der Vorschlag, welches, dazu das jetzige Bild mit markierten Schwächen und die neue Pointe in einem Satz. Er sagt ja oder nein, vorher wird nichts gebaut. 2. Braucht es Menschen oder Tiere: ein Prompt je Gruppe, er sucht das beste Bild aus. 3. Ausschneiden, drucken, Probe neben allen alten Fassungen. 4. Einbauen. Prompts und Handgriffe: tools/bildwerk/LIESMICH.md.
+  - **Prompt für ein ganzes Bild** (drei Runden merendar, 27.12.): Den Inhalt frei lassen, die Größe festlegen. Ganz genau vorgegeben kam ein braves Bild, ganz frei ein schönes, in dem auf Kartenbreite niemand mehr zu erkennen war (acht Kinder, je ein Neuntel der Höhe). Mit diesen Vorgaben gingen drei von drei:
+    - Höchstens drei Figuren, jede rund ein Drittel der Bildhöhe, ohne Überschneidung, vor ruhigem Grund (dann löst sich der Himmel von selbst ab).
+    - Höchstens fünf Dinge; was die Pointe trägt, als *ein* großes Ding je Seite (Topf statt Dorf). Hintergrund aus zwei, drei großen Flächen.
+    - Dunkle Umrisslinien, Bild bis an den Rand, nichts Wichtiges im untersten Sechstel (läuft in Punkten aus).
+    - Keine Schrift, Zahlen, Uhren, Punkte, Körnung. Uhren und Schrift kommen von hier.
+    - Dazusagen, wofür es ist: sehr klein gezeigt, wenige Farben, grobe Punkte. Zwei-, dreimal laufen lassen und das beste nehmen.
+    - Danach prüfen: Stimmt das Ding im Land (Toastbrot ist kein ‹bocadillo›)? Stimmt das Licht (das Brot war im Abend so hell wie am Mittag)? Beides lässt sich nachstellen oder neu bestellen.
   - **Kommt auf das Bild an:**
     - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
     - *Boden und Tiefe:* nur bei räumlichen Bildern. Von oben, von vorn und als Einzelstück auf Papier (smultron) braucht es beides nicht. Vier Bauarten gehen: von vorn, von oben, Silhouette vor Hellem, Raum.
     - *3D-Szene (`tools/bildwerk`):* wo Perspektive, Spiegelung, Körper oder Stoff den Unterschied machen. Von dort kommen Umriss und Licht, nie das fertige Bild.
     - *Kontur:* wo gleiche Farbe an gleicher liegt (weiße Tasse auf weißer Untertasse).
     - *Dunkle Silhouetten* brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe).
-    - *Menschen* als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
+    - *Menschen* mit Gesicht nur, wenn sie groß genug sind (ein Drittel der Höhe), Haut dann fast ohne Punkte, sonst verschwinden die Augen. Kleiner nur als Silhouette oder von hinten. Wörter im Bild nur in der Zielsprache.
   - **Gestrichen,** weil es nicht stimmte: „drei bis fünf Farben“ (es sind sechs bis dreizehn; wichtig ist, dass zwei oder drei das Bild bestimmen und der Rest Akzent bleibt), „ein Licht je Bild“, „immer drei Ebenen“, „alles steht auf etwas“.
   - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen. Bewegte Ebene (`vorn`) klein halten, auf „Heute“ läuft sie zwölfmal je Sekunde; was davor steht, kommt nach `davor`.
-  - **Bildmodelle:** nur als Vorlage für Menschen (Punkt 7), nie als fertiges Bild; Gründe in ZURUECKGESTELLT.md.
+  - **Bildmodelle:** als Vorlage, auch fürs ganze Bild, aber nie ungedruckt eingesetzt. Die Pointe steht vorher fest.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

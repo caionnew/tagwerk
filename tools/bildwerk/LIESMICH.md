@@ -6,7 +6,7 @@ Nur für Bilder, die räumlich sind (Regeln: docs/CONTENT.md, „Bild nur, wenn 
     mkdir -p /tmp/bildwerk/mangata /tmp/bildwerk/merendar /tmp/bildwerk/friolero /tmp/bildwerk/sobremesa
     cd tools/bildwerk
     python3 -I mangata_szene.py 1920 48 && python3 mangata_vorlage.py       # rund eine Minute
-    python3 -I merendar_szene.py && python3 merendar_vorlage.py
+    python3 merendar_bild.py                                         # ganzes erzeugtes Bild, wenige Sekunden
     python3 -I friolero_szene.py 1920 64 88 && python3 friolero_vorlage.py   # knapp zwei Minuten
     python3 -I sobremesa_szene.py 1920 64 && python3 sobremesa_vorlage.py    # rund drei Minuten
     python3 eintragen.py mangata merendar friolero sobremesa        # immer alle nennen, die Datei wird neu geschrieben
@@ -15,6 +15,24 @@ Nur für Bilder, die räumlich sind (Regeln: docs/CONTENT.md, „Bild nur, wenn 
 - `*_szene.py`: das Modell. Rechnet je Fläche eine Kennzahl und das Licht auf mattem Weiß.
 - `*_vorlage.py`: welche Flächen als Umriss mitkommen und wie genau. `vorlage.py`: gemeinsame Teile.
 - Körper aus Abstandsfunktionen (`kapsel`, `ell`, `weich` in `friolero_szene.py`): nur noch für den Schatten, den die Leute in den Sand werfen. Zu sehen sind sie nicht.
+
+## Ein ganzes Bild aus einem Bildmodell
+
+`ganz.py` zerlegt ein erzeugtes Bild in Druckfarben, Punkte und Umrisslinien, `bDruck` in `src/data/bilder.js` druckt sie. Beispiel: `merendar_bild.py` mit `merendar_bild.jpg`. Regeln für den Prompt: docs/CONTENT.md.
+
+1. Himmel abtrennen: Punkte in den Himmel setzen (`saat`), auch zwischen Beine und Henkel. Gefüllt wird bis zur Umrisslinie; dunkle Dinge vor dunklem Himmel brauchen ein Vieleck (`fest`). Mond, Sterne, Sonne und Dampf fallen weg und kommen in `bilder.js` neu.
+2. `licht` stellt nach, was nicht stimmt: Das Brot läuft nach rechts in den Abend, Mondlicht liegt am Rand, Haut wird fast glatt.
+3. Farben, die im Druck schmutzig aussehen, stehen nicht in `PAAR` oder werden mit `ohne` und `nicht` ausgeschlossen (grüne und rote Sprenkel).
+4. Feine Züge wie Augen setzt man in `linien` von Hand.
+5. Größe: rund 60 KB je Bild, davon gut zwei Drittel Umrisse. `eps` macht sie gröber und kleiner.
+
+Der Prompt zu merendar (dreimal gelaufen, das dritte ist es):
+
+> Wide illustration, 16:9, about the Spanish word "merendar": the afternoon snack that carries children from a late lunch to an even later dinner. The idea: a giant sandwich is the bridge between the two, and children cross it. Find the strongest picture for this yourself: viewpoint, place, light, what the children are doing. It should be witty at first glance.
+>
+> Important, because it will be shown very small, about 6 cm wide on a phone, and printed in few flat colours with coarse dots: Two or three children, no more. Each child is about one third of the picture height, with a clear, readable pose. They do not overlap each other. The children stand out against a plain, calm background: dark against light or light against dark. Lunch and dinner are each shown by one single large, simple object or place, not by many small things. At most five things in the whole picture. The background consists of two or three large calm shapes, without small details. Nothing important near the edges or in the bottom sixth of the picture.
+>
+> Style: hand-painted poster, large clear shapes with dark outlines, few strong colours (night blue, warm red, orange, golden yellow, cream), strong light and shadow, natural bodies and movement. The painting fills the whole picture right to the edges, without any painted border or paper margin. No text, no numbers, no clocks, no logos, no halftone dots, no grain.
 
 ## Menschen aus einem Bildmodell
 

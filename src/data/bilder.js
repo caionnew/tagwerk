@@ -3,7 +3,7 @@
 // Mond auf der Tageskarte). Grund ist die Karte selbst; nach unten löst sich jedes Bild in Punkte auf. Hell und Dunkel haben eigene
 // Druckfarben (BILD_INK). Raum 320 × 160. Ein Bild gehört zur Karte mit derselben id in kultur.js und hat bis zu vier Ebenen:
 //   hinten(p, C, t)  hinter dem Bild, bewegt (Sonnenkranz)
-//   grund(p, C, m)   das Bild, steht still und wird aufgehoben; Umrisse aus einer 3D-Szene stehen in data/bildvorlagen.js; m: Mond als { lit, a } für die mångata (Anteil hell, Winkel des Lichts
+//   grund(p, C, m)   das Bild, steht still und wird aufgehoben; Umrisse aus einer 3D-Szene oder einem erzeugten Bild stehen in data/bildvorlagen.js; m: Mond als { lit, a } für die mångata (Anteil hell, Winkel des Lichts
 //                    in Grad, 0 rechts, 90 oben), sonst Vollmond
 //   vorn(p, C, t)    davor, bewegt (Lichtstraße, Dampf, Lidschlag)
 //   davor(p, C)      ganz vorn, steht still und wird aufgehoben (Steg und Kahn vor der Lichtstraße)
@@ -339,61 +339,38 @@ BILDER.trasnochar = { grund(p, C){
   }
   p.aus(118, 158);
 } };
-// Wanduhr: rot, ohne Ziffern; h Stunde mit Bruchteil
-function bUhr(p, C, x, y, r, h){
-  const { fill, line, dots } = p, z = (w, a, b, d) => line(`M${n1(x + a * Math.sin(w))} ${n1(y - a * Math.cos(w))}L${n1(x + b * Math.sin(w))} ${n1(y - b * Math.cos(w))}`, C.tief, d);
-  dots(bEl(x + r * 0.13, y + r * 0.17, r), C.tief, () => 0.6, 2.6, 0, [x - r, y - r, x + 1.3 * r, y + 1.3 * r]);
-  fill(bEl(x, y, r), C.rot); line(bEl(x, y, r), C.tief, 0.9); fill(bEl(x, y, r * 0.82), C.creme); line(bEl(x, y, r * 0.82), C.tief, 0.8);
-  for (let k = 0; k < 12; k++) z(k * Math.PI / 6, r * (k % 3 ? 0.68 : 0.6), r * 0.74, k % 3 ? 0.9 : 1.7);
-  z(h * Math.PI / 6, -r * 0.1, r * 0.4, 2.3); z((h % 1) * 2 * Math.PI, -r * 0.12, r * 0.6, 1.4); fill(bEl(x, y, r * 0.075), C.rot);
+/* Ein ganzes erzeugtes Bild in unseren Farben (tools/bildwerk/ganz.py): je Druckfarbe eine Fläche, darauf Punkte. Die Vorlage nennt zuerst die
+   Farben der Punkte, dann reihum Farbe und Größe für jeden Platz im Raster mit Abstand g; „zug“ sind die Umrisslinien. */
+function bDruck(p, C, V, g = 1.7){
+  const { x, vier, in4 } = p, nx = Math.floor(320 / g) + 2;
+  for (const k in V.t) {
+    const T = V.t[k].split(' '), z = T.pop(), D = T.map(() => []); let n = 0;
+    for (const [, a, b] of z.matchAll(/([0-9A-Z])([a-z]*)/g)) {
+      let m = 1; if (b) { m = 0; for (const c of b) m = m * 26 + c.charCodeAt(0) - 97; }
+      const v = parseInt(a, 36) - 1; if (v < 0) n += m; else for (; m--; n++) D[Math.floor(v / 7)].push([n, 0.53 * g * Math.sqrt((v % 7 + 1) * 0.6 / 7)]);
+    }
+    vier(V.f[k], C[k], 0.5); vier(V.f[k], C[k]);
+    in4(V.f[k], () => D.forEach((q, i) => { x.fillStyle = C[T[i]]; x.beginPath(); for (const [m, r] of q) { const j = Math.floor(m / nx), a = (m % nx + (j & 1) / 2) * g, b = j * g * 0.866; x.moveTo(a + r, b); x.arc(a, b, r, 0, 6.2832); } x.fill(); }));
+  }
+  vier(V.f.zug, C.tief);
 }
-// Schulkind im Profil, 27 hoch, Füße bei 0 0: Glieder als Striche, Ranzen in Farbe. g: [Knie, Fuß, Knie, Fuß], [Ellbogen, Hand, Ellbogen, Hand]
-function bKind(p, C, x, y, s, ranzen, bein, arm, zopf){
-  const { fill, line } = p, glied = (a, [k, f], w) => line(`M${a}L${k}L${f}`, C.tief, w);
-  bAn(p, x, y, 0, s, () => {
-    glied('-.4 -18', arm.slice(2), 2.1); glied('-.6 -10.5', bein.slice(2), 2.9);
-    fill('M-2.6 -19.4C-6 -20 -7.9 -18.6 -8 -16V-11.4C-8 -10 -7.2 -9.4 -6 -9.4H-2z', ranzen); line('M-8 -14H-3', C.tief, 0.7);
-    fill('M-2.9 -19.2C-1.2 -20.4 2 -20.2 2.9 -18.6C3.8 -16 3.6 -12.6 3 -9.4C1.4 -8.6 -1.8 -8.6 -3 -9.4C-3.6 -12.6 -3.7 -16.4 -2.9 -19.2z', C.tief);
-    glied('.6 -10.5', bein, 2.9); bein.filter((_, i) => i % 2).forEach(f => { const [a, b] = f.split(' ').map(Number); fill(`M${a - 1.3} ${b - 1.2}H${a + 1}C${a + 2.8} ${b - 0.8} ${a + 3.6} ${b + 0.2} ${a + 3.4} ${b + 0.9}H${a - 1.5}z`, C.tief); });
-    // Kopf: Stirn, Nase, Kinn; Haar hinten voller
-    fill('M-.8 -19.5L-.6 -21C-3.4 -21.8 -4.3 -24.6 -3.6 -27C-2.8 -29.6 .2 -30.6 2.6 -29.4C4.3 -28.5 4.9 -26.9 4.8 -25.6L5.9 -23.9C6 -23.4 5.3 -23.3 5 -23.2C5.1 -21.9 4.6 -20.8 2.8 -21L2.2 -19.4z', C.tief);
-    if (zopf) line('M-3.2 -26.5C-6.6 -27.5 -7.6 -24.6 -9.2 -23.4', C.tief, 2.2);
-    glied('.6 -18', arm, 2.1);
-  });
-}
-/* Zwischen dem späten Mittagessen und dem noch späteren Abendessen: Das Schokoladenbrot liegt als Brücke zwischen zwei Tischen, links halb drei,
-   rechts halb zehn, und die Kinder laufen hinüber. Das Brot kommt aus einer 3D-Szene (tools/bildwerk), alles andere ist gezeichnet. */
+/* Merienda: Das Brot ist die Brücke vom Mittagstopf, der noch dampft, zum Abendtopf, auf dem der Deckel noch liegt. Töpfe, Brot und Kinder
+   kommen aus einem erzeugten Bild, der Himmel von hier: vier Farben, jede wächst in Punkten in die vorige hinein. */
 BILDER.merendar = { grund(p, C){
-  const { fill, line, dots, vier } = p, V = BILD_VORLAGE.merendar, F = V.f, licht = bNetz(V.t.licht);
-  // Die Wand geht von Nachmittag nach Nacht
-  dots(null, C.gelb, (a, b) => (0.86 - 0.5 * bildS((a - 70) / 160)) * bildS((a + 10) / 46) * (1 - bildS((b - 100) / 46)), 4);
-  dots(null, C.glut, (a, b) => 0.8 * bildG(a, 220, 44) * (1 - bildS((b - 100) / 46)), 4);
-  dots(null, C.nacht, (a, b) => 1.0 * bildS((a - 198) / 70) * (1 - 0.95 * bildS((b - 116) / 34)), 4);
-  [[262, 14], [312, 66], [254, 60], [310, 12], [247, 38]].forEach(([a, b], i) => fill(bEl(a, b, i % 2 ? 0.7 : 1), C.creme));
-  bUhr(p, C, 36, 36, 21, 14.5); bUhr(p, C, 284, 36, 21, 21.5);
-  // Tische mit kariertem Tuch, unten in Zipfeln
-  const tuch = (x0, x1, c) => { const d = `M${x0} 109H${x1}V112L${x1 + (x0 < 100 ? 3 : 0)} 162H${x0 - (x0 > 100 ? 3 : 0)}L${x0} 112z`; fill(d, C.creme); dots(d, c, (a, b) => { const u = Math.floor((a - x0 + 400) / 8) & 1, v = Math.floor((b - 109) / 8) & 1; return b < 111 ? 0 : u && v ? 0.95 : u || v ? 0.42 : 0; }, 2.6, 0, [x0 - 6, 106, x1 + 6, 162]); line(`M${x0 - (x0 > 100 ? 1 : 0)} 109H${x1 + (x0 < 100 ? 1 : 0)}`, C.tief, 1.6); };
-  tuch(-4, 84, C.rot); tuch(236, 324, C.blau);
-  // Links ist das Mittagessen vorbei: Gräte auf dem Teller, leeres Glas
-  const teller = x => { fill(`M${x - 23} 103.4H${x + 23}C${x + 18} 107.6 ${x + 10} 108.6 ${x} 108.6S${x - 18} 107.6 ${x - 23} 103.4z`, C.creme); line(`M${x - 23} 103.4H${x + 23}C${x + 18} 107.6 ${x + 10} 108.6 ${x} 108.6S${x - 18} 107.6 ${x - 23} 103.4z`, C.tief, 0.9); };
-  teller(28); line('M13 97.6C22 96.4 32 96.4 42 97.8', C.tief, 1.5); for (let k = 0; k < 6; k++) { const a = 18.5 + k * 3.7, h = 5 - Math.abs(k - 2) * 0.7; line(`M${n1(a)} 97L${n1(a + 1.8)} ${n1(97 - h)}M${n1(a)} 97L${n1(a + 1.8)} ${n1(97 + h * 0.85)}`, C.tief, 1); }
-  fill('M14.6 92.6C10 93 6.4 95.4 5 98.2C7.4 101 11 102.2 15 101.6C16.6 98.6 16.4 95.4 14.6 92.6z', C.tief); fill(bEl(10.4, 97, 1.1), C.creme); fill('M41 97.8L48.6 92.8C47.4 96 47.6 99.6 49 102.8z', C.tief);
-  // Rechts wartet das Abendessen: leerer Teller, Kerze
-  teller(278);
-  fill('M303 108.4V91.5H308.6V108.4z', C.creme); dots('M303 108.4V91.5H308.6V108.4z', C.grau, a => 0.75 * bildS((a - 304.5) / 4), 2, 0, [302, 90, 310, 110]); line('M303 108.4V91.5H308.6V108.4', C.tief, 0.8); line('M305.8 91.5V89', C.tief, 0.8);
-  dots(null, C.gelb, (a, b) => { const d = Math.hypot(a - 305.8, b - 84); return d < 4 ? 0 : 0.6 * Math.exp(-(d - 4) / 7); }, 3, 0, [272, 56, 322, 112]); fill('M305.8 78.4C308.9 82.6 309.2 85.4 307.6 87.6C306.6 88.8 305 88.8 304 87.6C302.4 85.4 302.9 82.6 305.8 78.4z', C.gelb); fill('M305.8 83C307.2 85.2 307.1 86.6 306.4 87.6H305.1C304.4 86.6 304.4 85.2 305.8 83z', C.creme);
-  fill('M260 90.4L261.4 102.8', C.tief);
-  // Brot: Kruste, Einschnitte, Krume, Schokolade
-  const L = (a, b) => licht(a, b), bb = [58, 60, 262, 114];
-  vier(F.alles, C.tief, 1); vier(F.alles, C.kruste); p.in4(F.alles, () => { dots(null, C.braun, (a, b) => 0.92 * bildS((0.86 - L(a, b)) / 0.62), 2.6, 0, bb); dots(null, C.gelb, (a, b) => 0.75 * bildS((L(a, b) - 0.8) / 0.16) * (1 - bildS((b - 84) / 8)), 2.6, 0, bb); });
-  vier(F.schnitt, C.creme); p.in4(F.schnitt, () => dots(null, C.kruste, (a, b) => 0.15 + 0.8 * bildS((0.84 - L(a, b)) / 0.4), 2.2, 0, bb)); vier(F.schnitt, C.braun, 0.5);
-  vier(F.krume, C.creme); p.in4(F.krume, () => dots(null, C.kruste, () => 0.3, 2.2, 0, bb)); vier(F.schoko, C.kaffee); vier(F.stueck, C.braun); vier(F.stueck, C.glut, 0.35);
-  // Drei auf dem Heimweg
-  bKind(p, C, 108, 66.4, 1.2, C.rot, ['5 -7', '3.6 -.8', '-3.4 -6', '-8.4 -4.6'], ['4.6 -14.6', '7.6 -17.6', '-4 -14', '-1 -11.6'], true);
-  bKind(p, C, 154, 64, 1.12, C.gruen, ['4.4 -7', '9.4 -4.4', '-1.6 -5.6', '-3 -.8'], ['-3.6 -14', '-6.6 -15.6', '4.4 -15', '7 -12.4']);
-  fill(bEl(177, 59, 4.1), C.creme); line(bEl(177, 59, 4.1), C.tief, 0.9); fill('M177 57.2L178.9 58.6L178.2 60.8H175.8L175.1 58.6z', C.tief);
-  bKind(p, C, 203, 65, 1.24, C.himmel, ['2.6 -5.6', '3.4 -.8', '-1.8 -5.4', '-5.4 -1.2'], ['3.6 -14.4', '6.6 -19.4', '2.4 -14', '5.6 -18.6'], true); bAn(p, 213.6, 39.6, -0.35, 1.25, () => { fill('M-3.6 -1.7H4.2C5.2 -1.7 5.2 1.7 4.2 1.7H-3.6C-4.8 1.7 -4.8 -1.7 -3.6 -1.7z', C.kruste); line('M-4 0H4.6', C.kaffee, 0.9); });
-  p.aus(136, 160);
+  const { fill, dots } = p, g = 3.6, um = (x, y, r, a, w) => (q, b) => { const d = Math.hypot(q - x, b - y) - r; return d < g * 0.55 ? 0 : a * Math.exp(-d / w); };
+  fill('M0 0H320V162H0z', C.gelb);
+  [C.glut, C.lila, C.nacht].forEach((c, i) => { const a = [70, 165, 215][i], b = [165, 215, 268][i]; dots(null, c, (q, y) => (q - 0.2 * (y - 80) - a) / (b - a), g); });
+  dots(null, C.creme, um(72.6, 19.3, 13.8, 0.75, 15), g); fill(bEl(72.6, 19.3, 13.8), C.creme);
+  dots(null, C.himmel, um(255, 19, 13.5, 0.5, 13), g); fill('M256.0 5.5A13.5 13.5 0 1 1 243.9 26.7A12.4 12.4 0 0 0 256.0 5.5z', C.creme);
+  [[283.8, 3.8, 0.7], [302, 5.7, 1], [224.8, 9.5, 0.8], [286.9, 29.5, 1.1], [237.6, 43.3, 0.7], [305, 47, 0.8], [204.8, 13.6, 0.6], [309.5, 31, 0.6]].forEach(([x, y, r]) => fill(bEl(x, y, r), C.creme));
+  bDruck(p, C, BILD_VORLAGE.merendar); p.aus(139, 160);
+},
+// Der Mittagstopf dampft
+vorn(p, C, t){
+  for (const [x, y, h, w] of [[46.5, 54.5, 35, 0.4], [56.5, 54.5, 25, 1.2]]) {
+    let l = '', r = ''; for (let i = 0; i <= 14; i++) { const u = i / 14, a = x + Math.sin(u * 6.2 - t * 1.3 + w) * 2.5 * bildS(u * 1.8), b = y - u * h, e = 1.3 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.14)) + 0.1; l += `${i ? 'L' : 'M'}${n1(a - e)} ${n1(b)}`; r = `L${n1(a + e)} ${n1(b)}` + r; }
+    p.fill(l + r + 'z', C.creme);
+  }
 } };
 /* Sitzen bleiben und reden: Lokal nach Feierabend, die Stühle stehen schon auf den Tischen, nur unter der letzten Lampe sitzen noch vier, der
    Kellner wartet auf den Besen gestützt. Leute aus erzeugten Bildern, Raum, Stühle und Schatten aus einer 3D-Szene (tools/bildwerk). */
@@ -493,4 +470,4 @@ davor(p, C){
 // Für Vorleseprogramme
 const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
   solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
-  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Lokal spät am Abend, auf allen Tischen stehen schon die Stühle. Nur an einem Tisch unter der letzten Lampe sitzen noch vier Leute bei leeren Kaffeetassen und reden. Der Kellner wartet auf seinen Besen gestützt, vor dem Fenster steht der Mond.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };
+  merendar:'Ein riesiges belegtes Brot liegt als Brücke über einer Schlucht, drei Kinder laufen darüber. Links dampft in der Sonne der Topf vom Mittagessen, rechts steht unter dem Mond der Topf fürs Abendessen, der Deckel ist noch zu.', sobremesa:'Lokal spät am Abend, auf allen Tischen stehen schon die Stühle. Nur an einem Tisch unter der letzten Lampe sitzen noch vier Leute bei leeren Kaffeetassen und reden. Der Kellner wartet auf seinen Besen gestützt, vor dem Fenster steht der Mond.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };

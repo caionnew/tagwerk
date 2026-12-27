@@ -31,12 +31,15 @@ test('Bilder: jede Ebene zeichnet mit den Druckfarben beider Fassungen, ohne kap
   assert.equal(run('BILD_INK.light.papier').toUpperCase(), surf[0]); assert.equal(run('BILD_INK.dark.papier').toUpperCase(), surf[1]);
 });
 
-test('Vorlagen aus der 3D-Szene: Pfade sauber und im Bild, Lichtnetz vollständig, jede gehört zu einem Bild und wird gebraucht', () => {
+test('Vorlagen: Pfade sauber und im Bild, Lichtnetz vollständig, jede gehört zu einem Bild und wird gebraucht', () => {
   const V = app.get('BILD_VORLAGE'), code = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../src/data/bilder.js'), 'utf8');
   for (const [id, v] of Object.entries(V)) {
-    assert.ok(app.get('BILDER')[id], id);
-    for (const [k, d] of Object.entries(v.f)) { assert.match(d, /^(M\d+ \d+l[-\d ]+z)+$/, `${id} ${k}`); assert.ok(code.includes('F.' + k), `${id}: ${k} wird nicht gezeichnet`); for (const [, x, y] of d.matchAll(/M(\d+) (\d+)l/g)) assert.ok(x <= 1280 && y <= 640, `${id} ${k}`); }
-    for (const [k, s] of Object.entries(v.t)) { let n = 0; for (const [, , z] of s.matchAll(/(\d)([a-z]*)/g)) n += z ? [...z].reduce((a, c) => a * 26 + c.charCodeAt(0) - 97, 0) : 1; const kasten = { 'friolero fein':[206, 42, 82, 90, 1], 'friolero paar':[8, 46, 140, 84, 1], 'sobremesa fein':[42, 58, 150, 92, 1], 'sobremesa kellner':[228, 34, 44, 100, 1] }[`${id} ${k}`] || []; assert.equal(n, kasten.length ? kasten[2] * kasten[3] : 12800, `${id} ${k}`); const f = app.get('bNetz')(s, ...kasten), w = [f(40, 90), f(200, 130), f(0, 0), f(320, 160)]; assert.ok(w.every(x => x >= 0 && x <= 1), `${id} ${k}: ${w}`); }
+    assert.ok(app.get('BILDER')[id], id); const druck = !!v.f.zug;
+    if (druck) assert.ok(code.includes(`bDruck(p, C, BILD_VORLAGE.${id})`), id);
+    for (const [k, d] of Object.entries(v.f)) { assert.match(d, /^(M\d+ \d+l[-\d ]+z)+$/, `${id} ${k}`); assert.ok(druck ? k === 'zug' || app.get('BILD_INK').light[k] && v.t[k] : code.includes('F.' + k), `${id}: ${k} wird nicht gezeichnet`); for (const [, x, y] of d.matchAll(/M(\d+) (\d+)l/g)) assert.ok(x <= 1280 && y <= 640, `${id} ${k}`); }
+    // Ganzes erzeugtes Bild (bDruck): je Farbe erst die Farben der Punkte, dann ein Zeichen je Platz im Raster
+    if (druck) for (const [k, s] of Object.entries(v.t)) { const T = s.split(' '), z = T.pop(); let n = 0, max = 0; for (const [, a, b] of z.matchAll(/([0-9A-Z])([a-z]*)/g)) { n += b ? [...b].reduce((q, c) => q * 26 + c.charCodeAt(0) - 97, 0) : 1; max = Math.max(max, parseInt(a, 36)); } assert.equal(n, 190 * 109, `${id} ${k}`); assert.ok(max <= T.length * 7 && v.f[k] && T.every(c => app.get('BILD_INK').light[c]), `${id} ${k}`); }
+    else for (const [k, s] of Object.entries(v.t)) { let n = 0; for (const [, , z] of s.matchAll(/(\d)([a-z]*)/g)) n += z ? [...z].reduce((a, c) => a * 26 + c.charCodeAt(0) - 97, 0) : 1; const kasten = { 'friolero fein':[206, 42, 82, 90, 1], 'friolero paar':[8, 46, 140, 84, 1], 'sobremesa fein':[42, 58, 150, 92, 1], 'sobremesa kellner':[228, 34, 44, 100, 1] }[`${id} ${k}`] || []; assert.equal(n, kasten.length ? kasten[2] * kasten[3] : 12800, `${id} ${k}`); const f = app.get('bNetz')(s, ...kasten), w = [f(40, 90), f(200, 130), f(0, 0), f(320, 160)]; assert.ok(w.every(x => x >= 0 && x <= 1), `${id} ${k}: ${w}`); }
   }
 });
 

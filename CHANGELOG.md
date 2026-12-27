@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.72
+**Bild zu ‹merendar› neu.** Drei Kinder laufen über ein riesiges belegtes Brot vom Mittag in den Abend: Links dampft der Topf in der Sonne, rechts wartet der andere unter dem Mond, der Deckel ist noch zu. Zum ersten Mal kommt ein ganzes Bild aus einer erzeugten Vorlage; gedruckt ist es in unseren Farben und Punkten, Himmel, Sonne, Mond und Dampf sind von hier.
+
 ## 26.12.71
 **Kein Rest vom nächsten Satz mehr.** Bei „Alltagssprache“, beim Nachsprechen und in den Dialogen konnte am Ende noch der Anfang des nächsten Satzes anklingen. Jeder Satz wird jetzt aus der Aufnahme herausgeschnitten, statt sie dort anzuhalten.
 **Der Vergleich zeigt die Bedeutung, um die es geht.** Hat ein Wort mehrere, zählt die aus dem deutschen Satz: ‹tarde› bei „Wie spät …“ heißt „spät“, nicht „Nachmittag“, und bei ‹hora› steht die Wendung ‹qué hora›.

@@ -43,7 +43,7 @@ function readPlay(how){
     tonRun(T, (textById(T.lang, T.id) || {}).title || '', { live:() => tok === readToken && S.text === T && T.playing, step(){ T.startedAt = Date.now(); show(); }, end(){ readPlay(); }, lost(){ readPlay('tts'); }, halt(){ stopReading(); show(); } });
     return;
   }
-  sayThen(list[T.si], tts, T.slow ? 0.72 : 0.92, () => {
+  sayThen(list[T.si], tts, T.slow ? VOICE_SLOW : voiceRate(T.lang), () => {
     if (tok !== readToken || S.text !== T || !T.playing) return;
     clearTimeout(readTimer);
     readTimer = setTimeout(() => { if (tok === readToken && S.text === T && T.playing) { T.si++; readPlay('tts'); } }, 650);
@@ -80,6 +80,8 @@ function readCmd(a, b){
       const score = Object.values(T.picks).filter(i => i === 0).length;
       DB.used.texts = DB.used.texts || {};
       const prev = DB.used.texts[T.lang + ':' + T.id] || {};
+      // Nur gehört, zum ersten Mal, höchstens zwei Sätze aufgedeckt: sagt etwas über dein Hören. Drei Möglichkeiten je Frage, ein Drittel wäre geraten
+      if (T.hidden && !prev.n && !T.unveiled && (T.revealed || []).length <= 2) hearNote(T.lang, textDiff(T.lang, T.id, t.body, true), score / t.q.length, 1 / 3, 1.5);
       DB.used.texts[T.lang + ':' + T.id] = { best:Math.max(prev.best || 0, score), n:(prev.n || 0) + 1, last:today(), heard:prev.heard || !!T.hidden };
       logDay(T.lang, { secs:Math.min(900, Math.round((Date.now() - (T.t0 || Date.now())) / 1000)) });
       save();
@@ -108,14 +110,16 @@ function keepAboveBar(sel){
   window.scrollBy({ top:Math.min(over, Math.max(0, room)) || over, behavior:calm ? 'auto' : 'smooth' });
 }
 function viewTexts(){
-  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = measuredNiv(lang), rank = { A2:1, B1:2, B2:3, C1:4 };
-  const list = niv === 'mittel' ? TEXTS[lang] : TEXTS[lang].slice().sort((a, b) => (niv === 'fort' ? rank[b.level] - rank[a.level] : rank[a.level] - rank[b.level]));
+  const lang = S.lang, done = (DB.used && DB.used.texts) || {}, niv = measuredNiv(lang), hear = textMode() === 'listen';
+  // Beim Hören zuerst, was zu deiner Hörstufe passt, beim Lesen nach dem, was du kannst
+  const far = t => Math.round(hearFit(lang, textDiff(lang, t.id, t.body, true)) * 2);
+  const list = hear ? TEXTS[lang].slice().sort((a, b) => far(a) - far(b)) : niv === 'mittel' ? TEXTS[lang] : TEXTS[lang].slice().sort((a, b) => (niv === 'fort' ? 1 : -1) * (textStep(lang, b) - textStep(lang, a)));
   // Solange es nicht für alle Texte eine Aufnahme gibt, stehen die mit Aufnahme oben und sind gekennzeichnet
   if (!TON.list) tonList().then(() => { if (S.view === 'texts' && Object.keys(TON.list || {}).length) render(); });
   const has = t => !!tonEntry(lang + ':' + t.id, t.body), some = list.some(t => !has(t));
   const cards = (some ? list.filter(has).concat(list.filter(t => !has(t))) : list).map(t => { const d = done[lang + ':' + t.id];
-    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '', pace = tonPace(lang, t.body, tonEntry(lang + ':' + t.id, t.body)), rec = (some && has(t) ? '<span class="tag">Aufnahme</span>' : '') + (pace ? `<span class="tag">${pace}${some ? '' : ' gesprochen'}</span>` : '');
-    return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>${rec}${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
+    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '', rec = some && has(t) ? '<span class="tag">Aufnahme</span>' : '';
+    return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${textLevel(lang, t, hear)}</span>${rec}${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
   return backBar('Lesetexte') + `
     <div class="seg2 tmode" role="radiogroup" aria-label="Wie möchtest du die Texte?">${[['read', 'Lesen und hören'], ['listen', 'Nur hören']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${textMode() === k}" data-a="tdefmode" data-v="${k}">${l}</button>`).join('')}</div>
     ${seriesCards(lang)}<div class="tgrid2">${cards}</div>
@@ -147,7 +151,7 @@ function viewText(){
     const cls = `rs-s${T.playing && i === T.si ? ' on' : ''}${veiled(i) ? ' veil' : ''}${!veiled(i) && evidence.has(i) ? ' ev' : ''}`;
     return veiled(i) ? `<span class="${cls}" data-a="treveal" data-i="${i}" role="button" aria-label="Satz ${i + 1}: ${T.tapped === i ? 'aufdecken' : 'noch einmal hören'}">${esc(s)}</span>` : `<span class="${cls}" data-i="${i}">${linkWords(s, lang)}</span>`; }).join(' ')}</p>`).join('')}</article>`;
   const hero = `<header class="rhero">
-      ${t && t.series ? seriesHero(t, T) : `<div class="tchips">${W ? `<span class="tag">Wikipedia</span>${W.label ? `<span class="tag">${esc(W.label)}</span>` : ''}` : `<span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>`}<span class="tag">${list.length} Sätze</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`}
+      ${t && t.series ? seriesHero(t, T) : `<div class="tchips">${W ? `<span class="tag">Wikipedia</span>${W.label ? `<span class="tag">${esc(W.label)}</span>` : ''}` : `<span class="tag">${esc(t.topic)}</span><span class="tag">${textLevel(lang, t, T.hidden)}</span>`}<span class="tag">${list.length} Sätze</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`}
       <h1 class="rtitle" lang="${lang}">${hangLead(esc(W ? W.title : t.title))}</h1>${t && t.series ? seriesDate(t) : ''}
       <div class="rprog" aria-hidden="true"><i style="width:${Math.round(100 * Math.min(heard, list.length) / Math.max(1, list.length))}%"></i></div>
       ${veil && !fold ? '<p class="rhint">Antippen spielt einen Satz noch einmal, zweites Antippen zeigt ihn.</p>' : ''}

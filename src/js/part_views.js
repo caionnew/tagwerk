@@ -592,7 +592,7 @@ function render(){
       stopSound();
       setTimeout(() => {
         if (S.run !== run || run.queue[run.idx] !== ex || run.cur.state !== 'answer' || selfPlays(run, ex) !== how) return;
-        if (how === 'item') dictPlay({ all:true, auto:true }); else numSpeak(ex.data.say, run.lang, 0.9);
+        if (how === 'item') dictPlay({ all:true, auto:true }); else numSpeak(ex.data.say, run.lang, voiceRate(run.lang));
       }, 400);
     }
   }

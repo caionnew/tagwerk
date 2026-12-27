@@ -15,30 +15,30 @@ const REGIE = {
   'sv:algtestet':['Orus', 'brisk and curious, building suspense'],
   'sv:hoahoa':['Vindemiatrix', 'warm portrait, gentle smile'],
   'sv:offentlighet':['Rasalgethi', 'clear explanation, engaged'],
-  'sv:grannenslon':['Achird', 'conversational, amused, quick'],
+  'sv:grannenslon':['Achird', 'conversational, amused'],
   'sv:kiruna':['Gacrux', 'thoughtful documentary, a little melancholy'],
   'sv:samer':['Schedar', 'serious documentary, respectful'],
-  'sv:friskolor':['Erinome', 'balanced current-affairs report, attentive, brisk'],
+  'sv:friskolor':['Erinome', 'balanced current-affairs report, attentive'],
   'sv:nato':['Alnilam', 'sober history programme, measured'],
-  'sv:systembolaget':['Callirrhoe', 'easy-going, wry, quick'],
+  'sv:systembolaget':['Callirrhoe', 'easy-going, wry'],
   'sv:miljonprogrammet':['Umbriel', 'reflective documentary, matter-of-fact'],
-  'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion, brisk'],
+  'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion'],
   'sv:kalleanka':['Autonoe', 'cosy, fond, slightly amused'],
-  'sv:studentflak':['Zephyr', 'bright and energetic, fast'],
-  'sv:almedalen':['Sadaltager', 'knowledgeable summer radio, brisk'],
+  'sv:studentflak':['Zephyr', 'bright and energetic'],
+  'sv:almedalen':['Sadaltager', 'knowledgeable summer radio'],
   'sv:vargen':['Algenib', 'nature documentary, low and intent'],
-  'sv:vasaloppet':['Fenrir', 'gripping sports history, spirited, fast'],
+  'sv:vasaloppet':['Fenrir', 'gripping sports history, spirited'],
   'sv:alvamyrdal':['Despina', 'thoughtful portrait, balanced'],
   'sv:meankieli':['Achernar', 'soft, personal, quietly proud'],
   // Spanisch
   'es:sevendepueblo':['Iapetus', 'curious reportage, slightly ironic'],
   'es:irulegi':['Sadaltager', 'intrigued, savouring a mystery'],
-  'es:inocentes':['Puck', 'playful, conspiratorial, quick'],
+  'es:inocentes':['Puck', 'playful, conspiratorial'],
   'es:casco':['Aoede', 'vivid reportage, admiring'],
   'es:flechas':['Achird', 'warm storyteller, light humour'],
   'es:diego':['Callirrhoe', 'amused nature story, tender'],
   'es:lizarraga':['Charon', 'quiet irony, unhurried, intimate radio story', { 16:'<short pause>' }],
-  'es:desfile':['Laomedeia', 'lively, tongue-in-cheek, quick'],
+  'es:desfile':['Laomedeia', 'lively, tongue-in-cheek'],
   'es:entierrotomate':['Kore', 'mock-solemn comic story, relaxed', { 19:'<short pause>' }],
   'es:hora':['Zubenelgenubi', 'casual, puzzled amusement'],
   'es:memoria':['Schedar', 'grave documentary, restrained'],
@@ -83,6 +83,15 @@ const REIHEN = {
   'es:guerralarga':['Schedar', 'history documentary, clear and restrained'],
   'es:sefarad':['Gacrux', 'reflective, gently melancholy']
 };
+/* Tempo je Lesetext (seit 26.12.56), die zweite Achse der Matrix in docs/HOEREN.md: Jede Sprachstufe soll ruhig, normal und schnell
+   vorkommen. Schwere Texte eher ruhig, leichte eher schnell, damit nur eine Achse schwer ist, dazu je Stufe Ausnahmen für später. Was hier
+   fehlt, ist schon aufgenommen (erste Runde, ohne Vorgabe). Was herauskam, zeigt node tools/stufen.js --matrix <Ordner mit index.json>. */
+const TEMPO = { ruhig:'slow and very clearly articulated', normal:'natural pace', schnell:'fast, brisk natural pace' };
+const PLAN = {
+  sv:{ ruhig:['samer', 'alvamyrdal', 'friskolor', 'miljonprogrammet', 'kiruna'], normal:['meankieli', 'nato', 'dagenh', 'kalleanka', 'almedalen'], schnell:['grannenslon', 'systembolaget', 'studentflak', 'vasaloppet', 'vargen'] },
+  es:{ ruhig:['memoria', 'chile', 'lince', 'bolivia', 'marmenor', 'barcelona', 'once'], normal:['cholitas', 'campoamor', 'casco', 'uruguay', 'eccehomo', 'silbo', 'mate'], schnell:['flechas', 'diego', 'inocentes', 'desfile', 'hora', 'uvas', 'ratonperez'] }
+};
+for (const [lang, p] of Object.entries(PLAN)) for (const [k, ids] of Object.entries(p)) for (const id of ids) REGIE[`${lang}:${id}`][1] += ', ' + TEMPO[k];
 /* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Spanisch bekommt die Stimme verschliffen zu lesen („cansao“) und
    dazu eine zweite, deutliche Fassung; Schwedisch verschleift sie bei normaler Schreibung von selbst (Hörtest vom 27.12.). min: Das
    zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht bei den verschliffenen weniger Übereinstimmung. */
@@ -100,4 +109,4 @@ const POSTKARTEN = {
 };
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };

@@ -6,14 +6,14 @@
 let tellToken = 0, tellTimer = null, tellSave = null, tellWake = null;
 const tellDB = lang => { DB.tell = DB.tell || {}; return DB.tell[lang] = DB.tell[lang] || { at:{} }; };
 const tellStory = T => TELL[T.lang].find(x => x.id === T.id);
-// Nächste Geschichte: erst alle noch nicht erzählten in ihrer Reihenfolge, dann die am längsten vergangene. Sind alle aufgenommen, unter
-// den gleich lange vergangenen die, deren Tempo zu deiner Stufe im Hördiktat passt: 1 die ruhigste, 5 die schnellste (je Sprache eigen)
-const tellBody = s => s.s.join(' '), tellRec = (lang, s) => tonEntry(`${lang}:nz-${s.id}`, tellBody(s));
+// Nächste Geschichte: erst alle noch nicht erzählten in ihrer Reihenfolge, dann die am längsten vergangene. Unter
+// gleich lange vergangenen die, die zu deiner Hörstufe passt, Vortrag eingerechnet
+const tellDiff = (lang, s, hear = true) => textDiff(lang, 'nz-' + s.id, s.s.join(' '), hear);
+// „Andere Geschichte“ (not) geht die Reihe weiter: von der passendsten zur unpassendsten, dann von vorn
 function tellNext(lang, not){
-  const at = tellDB(lang).at || {}, list = TELL[lang], from = Math.max(0, list.findIndex(x => x.id === not) + 1);
-  const some = list.slice(from).concat(list.slice(0, from)).filter(x => x.id !== not).sort((a, b) => (at[a.id] || '').localeCompare(at[b.id] || ''));
-  const same = some.filter(x => (at[x.id] || '') === (at[some[0].id] || '')); if (!same.every(x => tellRec(lang, x))) return some[0].id;
-  return same.map(x => [x.id, tonTempo(lang, tellBody(x), tellRec(lang, x))]).sort((a, b) => a[1] - b[1])[Math.round((dictLevel(lang) - 1) / 4 * (same.length - 1))][0];
+  const at = tellDB(lang).at || {}, day = x => at[x.id] || '', rest = TELL[lang].filter(x => x.id !== not), old = rest.map(day).sort()[0], same = TELL[lang].filter(x => day(x) === old);
+  const far = x => hearFit(lang, tellDiff(lang, x)), row = same.slice().sort((a, b) => far(a) - far(b)), i = row.findIndex(x => x.id === not);
+  return (row[i + 1] || row[0]).id;
 }
 const newTell = (lang, id, text) => ({ lang, id, step:text ? 'write' : 'hear', text:text || '', old:!!text, plays:0, si:0, heard:0, playing:false, slow:!!DB.settings.slowRead, read:!canSpeak(), key:false, lt:null, cmp:null, t0:Date.now(), logged:false });
 // Geschichte öffnen; gibt es eine Aufnahme, lädt sie schon. Ohne Stimme auf dem Gerät macht erst sie das Hören möglich
@@ -43,7 +43,7 @@ function tellPlay(how){
     tonRun(T, tellStory(T).t, { live, step(i){ T.heard = Math.max(T.heard, i); if (S.view === 'tell') render(); }, end, lost(){ tellPlay('tts'); }, halt(){ tellStop(); if (S.view === 'tell') render(); } });
     return;
   }
-  sayThen(s[T.si], LANG[T.lang].tts, T.slow ? 0.72 : 0.92, () => {
+  sayThen(s[T.si], LANG[T.lang].tts, T.slow ? VOICE_SLOW : voiceRate(T.lang), () => {
     if (!live()) return;
     clearTimeout(tellTimer);
     tellTimer = setTimeout(() => {
@@ -130,7 +130,7 @@ function viewTell(){
     ${charbar(lang)}${T.short ? '<p class="hint" role="status">Schreib erst ein paar Sätze, dann gibt es etwas zu vergleichen.</p>' : ''}
     ${bar(`<button type="button" class="ghost" data-a="tellhear">${T.read ? 'Noch einmal lesen' : 'Noch einmal hören'}</button>`, '<button type="button" class="primary" data-a="tellcmp">Vergleichen</button>')}`;
   const seg = story.s.map((s, i) => `<i class="dp${T.playing && i === T.si ? ' on' : i < T.heard ? ' t' : ''}" style="--n:${s.split(' ').length}"></i>`).join('');
-  const state = T.plays ? `${T.plays === 1 ? 'Einmal' : T.plays === 2 ? 'Zweimal' : `${T.plays}-mal`} gehört` : `${n} Sätze${T.ton && tonPace(lang, tellBody(story), tellRec(lang, story)) ? `, ${tonPace(lang, tellBody(story), tellRec(lang, story))} gesprochen` : ''}`;
+  const state = T.plays ? `${T.plays === 1 ? 'Einmal' : T.plays === 2 ? 'Zweimal' : `${T.plays}-mal`} gehört` : `${levelName(textScore(lang, 'nz-' + story.id, story.s.join(' '), !T.read))}, ${n} Sätze`;
   return head(T.read ? 'Zweimal lesen, dann aus dem Kopf aufschreiben' : 'Zweimal hören, dann aus dem Kopf aufschreiben') + (T.read
     ? `<p class="nz-read" lang="${lang}">${linkWords(story.s.join(' '), lang)}</p>${T.ton || (canSpeak() && voiceFor(lang)) ? '<p class="vocab"><button type="button" class="link" data-a="tellread">Lieber hören</button></p>' : ''}`
     : `<div class="dplayer"><button type="button" class="pbtn play" data-a="tellplay" aria-label="${T.playing ? 'Pause' : 'Abspielen'}">${T.playing ? PICO.pause : PICO.play}</button><div class="dmid"><div class="dtrack">${seg}</div><p class="dsub"><span>${state}</span><button type="button" class="link" data-a="tellread">Lieber lesen</button></p></div><button type="button" class="pbtn" data-a="tellslow" aria-pressed="${T.slow}" aria-label="Langsam">${PICO.slow}</button></div>

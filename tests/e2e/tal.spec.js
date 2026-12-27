@@ -37,7 +37,7 @@ test('Spanisch: erst deutlich, nach der Lösung zum Vergleich wie unter Freunden
   const texte = {}, hash = app.get('hash'), text = app.get('talText');
   for (const d of [false, true]) texte[app.get('talKey')('es', 0, d)] = { f:`es-tal${d ? 'd' : ''}-1.0a0a0a0a.ogg`, h:hash(text('es', 0, d)), t:[...Array(21).keys()].map(i => i * 10), v:'x' };
   await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte } }) : r.fulfill({ contentType:'audio/ogg', body:'ton' })));
-  const db = freshDB('es'); db.ear = { es:{ l:2 } }; await seed(page, db); await page.goto(APP);
+  const db = freshDB('es'); db.ear = { es:{ h:2.4, n:20, w:{} } }; await seed(page, db); await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tal]');
   await expect(page.locator('.kicker')).toContainText('Alltag, deutlich');
   const log = () => page.evaluate(() => window.__ton.flatMap(x => x.log)), plays = async () => (await log()).length;

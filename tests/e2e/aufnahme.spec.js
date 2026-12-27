@@ -8,7 +8,9 @@ const fakes = () => {
   window.SpeechSynthesisUtterance = function(t){ this.text = t; };
   Object.defineProperty(window, 'speechSynthesis', { value:{ getVoices:() => [{ lang:'sv-SE', name:'S' }, { lang:'es-ES', name:'E' }], speak(u){ window.__said.push(u.text); setTimeout(() => { if (u.onstart) u.onstart(); if (u.onend) u.onend(); }, 60); }, cancel(){}, speaking:false, pending:false, addEventListener(){} }, configurable:true });
   window.Audio = class {
-    constructor(){ this.at = 0; this.from = 0; this.paused = true; this.ended = false; this.playbackRate = 1; window.__ton.push(this); }
+    constructor(){ this.at = 0; this.from = 0; this.paused = true; this.ended = false; this.rate = 1; window.__ton.push(this); }
+    // Wie im Browser: Ein neues Tempo gilt ab jetzt, nicht rückwirkend
+    get playbackRate(){ return this.rate; } set playbackRate(v){ const t = this.currentTime; this.at = t; this.from = performance.now(); this.rate = v; }
     canPlayType(){ return 'probably'; }
     get currentTime(){ return this.paused ? this.at : Math.min(this.dur || 1e9, this.at + (performance.now() - this.from) / 100 * this.playbackRate); }
     set currentTime(v){ this.at = v; this.from = performance.now(); this.ended = false; }
@@ -60,7 +62,8 @@ test('Aufnahme beim Nacherzählen: läuft durch, zählt als gehört, „Langsam�
   const story = app.get('TELL').sv[0], n = story.s.length, h = app.get('hash')(story.s.join(' '));
   await page.addInitScript(fakes); await page.addInitScript(d => { window.__dur = d; delete window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { value:undefined, configurable:true }); }, n * 4);
   await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte:{ ['sv:nz-' + story.id]:{ f:`sv-nz-${story.id}.0a0a0a0a.ogg`, h, t:[...Array(n + 1).keys()].map(i => i * 4), v:'Gacrux' } } } }) : r.fulfill({ contentType:'audio/ogg', body:'ton' })));
-  await seed(page, freshDB('sv')); await page.goto(APP);
+  const db = freshDB('sv'); db.tell = { sv:{ at:Object.fromEntries(app.get('TELL').sv.slice(1).map(x => [x.id, '2026-01-01'])) } };
+  await seed(page, db); await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tell]');
   await page.click('[data-a=tellplay]'); await expect(page.locator('[data-a=tellplay]')).toHaveAttribute('aria-label', 'Pause');
   await expect(page.locator('.dtrack .dp.on')).toHaveCount(1);

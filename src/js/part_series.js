@@ -56,7 +56,7 @@ function seriesCards(lang){
   return `<h2 class="grp">Reihen</h2><div class="tgrid2">${list.map(s => {
     const st = seriesState(lang, s), N = s.parts.length;
     const cta = st.all ? `Alle ${N} Teile gelesen` : st.n ? `Weiter mit Teil ${st.next + 1} ›` : 'Beginnen ›';
-    return `<button type="button" class="tcard scard" data-a="sopen" data-s="${s.id}"><span class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span></span>
+    return `<button type="button" class="tcard scard" data-a="sopen" data-s="${s.id}"><span class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${seriesLevel(lang, s, textMode() === 'listen')}</span></span>
       <span class="ttitle" lang="${lang}">${esc(s.title)}</span><span class="tteaser" lang="${lang}">${esc(s.teaser)}</span>
       <span class="sprog">${seriesBar(s, st)}<span class="scta">${cta}</span></span></button>`;
   }).join('')}</div><h2 class="grp">Einzelne Texte</h2>`;
@@ -104,7 +104,7 @@ function viewSeries(){
   const words = (s.words || []).filter(w => (w[1] || 1) <= reach);
   const go = st.all ? [0, 'Von vorn lesen'] : [st.next, st.n ? `Weiter mit Teil ${st.next + 1}` : 'Beginnen'];
   return backBar('Lesetexte', 'texts') + `<header class="rhero">
-      <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${s.level}</span><span class="tag">${seriesPlan(s) > N ? `${N} von ${seriesPlan(s)} Teilen` : `${N} Teile`}</span></div>
+      <div class="tchips"><span class="tag">${esc(s.topic)}</span><span class="tag">${seriesLevel(lang, s, textMode() === 'listen')}</span><span class="tag">${seriesPlan(s) > N ? `${N} von ${seriesPlan(s)} Teilen` : `${N} Teile`}</span></div>
       <h1 class="rtitle" lang="${lang}">${hangLead(esc(s.title))}</h1>
       ${tlOrDe(s.intro, lang, 'shook', P.de)}${tlPref(lang) !== 'grund' && !P.de ? '<p class="vocab"><button type="button" class="link dim" data-a="sde">Auf Deutsch</button></p>' : ''}
     </header>
@@ -118,7 +118,7 @@ function viewSeries(){
 /* Im Leser: Kopf, „Bisher“ und Ende eines Teils */
 function seriesHero(t, T){
   const s = seriesById(T.lang, t.series), N = s ? seriesPlan(s) : 0, bk = s && bookOf(s, t.part);
-  return `<div class="tchips">${bk ? `<span class="tag" lang="${T.lang}">${bookName(T.lang, bk.b)}</span>` : ''}<span class="tag">Teil ${t.part + 1} von ${N}</span><span class="tag">${t.level}</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`;
+  return `<div class="tchips">${bk ? `<span class="tag" lang="${T.lang}">${bookName(T.lang, bk.b)}</span>` : ''}<span class="tag">Teil ${t.part + 1} von ${N}</span><span class="tag">${s ? seriesLevel(T.lang, s, T.hidden) : t.level}</span>${T.hidden ? '<span class="tag on">Nur hören</span>' : ''}</div>`;
 }
 const seriesDate = t => (t.date ? `<p class="rdate">${esc(t.date)}</p>` : '');
 const seriesRecap = (t, lang) => (t.part > 0 && t.recap ? `<div class="sbisher"><p class="sbisher-k">Bisher</p>${tlOrDe(t.recap, lang, 'sbisher-t')}</div>` : '');

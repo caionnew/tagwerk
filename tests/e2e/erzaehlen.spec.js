@@ -6,10 +6,13 @@ const voice = () => {
   Object.defineProperty(window, 'speechSynthesis', { value:fake, configurable:true });
   window.SpeechSynthesisUtterance = function(t){ this.text = t; };
 };
+// Nur diese Geschichte ist noch nicht erzählt, sonst entscheidet die Hörstufe
+const { loadApp } = require('../helpers/load.js'), TELL = loadApp().get('TELL');
+const only = (lang, id) => { const db = richDB(lang); db.tell = { [lang]:{ at:Object.fromEntries(TELL[lang].filter(x => x.id !== id).map(x => [x.id, '2026-01-01'])) } }; return db; };
 const open = async page => { await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tell]'); };
 test('Nacherzählen: Text verborgen, ganz vorgelesen, Entwurf übersteht Verlassen und Neuladen, danach Satz für Satz nebeneinander', async ({ page }) => {
   await page.addInitScript(voice);
-  await seed(page, richDB('sv'));
+  await seed(page, only('sv', 'gruva'));
   await page.goto(APP);
   await open(page);
   await expect(page.locator('.nz-t')).toHaveText('Mannen i gruvan');
@@ -36,10 +39,10 @@ test('Nacherzählen: Text verborgen, ganz vorgelesen, Entwurf übersteht Verlass
   await page.click('[data-a=telllt]');
   await expect(page.locator('.lt-ok')).toHaveText('Keine Fehler gefunden.');
   await page.click('[data-a=tellnext]');
-  await expect(page.locator('.nz-t')).toHaveText('En kväll i Toronto');
+  await expect(page.locator('.nz-t')).not.toHaveText('Mannen i gruvan');
 });
 test('Nacherzählen: „Lieber lesen“ zeigt den Text, beim Schreiben ist er weg', async ({ page }) => {
-  await seed(page, richDB('es'));
+  await seed(page, only('es', 'sodeto'));
   await page.goto(APP);
   await open(page);
   const link = page.locator('[data-a=tellread]');

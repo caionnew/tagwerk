@@ -158,7 +158,7 @@ function playItemEv(item, rate, ev, auto){
     try {
       stopSound();
       const el = audioEl = new Audio(item.tat.audio.url);
-      el.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
+      el.playbackRate = rate && rate < 0.8 ? TON_SLOW : 1;
       // Hof an der Taste (soundOn), bis die Aufnahme endet, angehalten wird oder nicht lädt
       const off = soundOn(item.target, rate && rate < 0.8);
       el.onpause = el.onerror = off;

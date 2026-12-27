@@ -5,6 +5,8 @@
 
 // ----- Auswertung einer Aufnahme (rein rechnerisch, ohne Browser testbar) -----
 const SH_BIN = 0.02; // Sekunden je Messpunkt
+// Vorsprechen immer gleich ruhig, unabhängig von der Hörstufe: Verstehen darf man Schnelles, nachsprechen soll man Deutliches
+const SH_RATE = 0.9;
 // Lautstärke-Hüllkurve aus Rohdaten (Float32 von -1 bis 1)
 function shBinsFromPCM(data, sr){
   const n = Math.max(1, Math.round(sr * SH_BIN)), out = [];
@@ -226,9 +228,13 @@ function shDecode(ab){
 const shItem = () => { const sh = S.shadow; return sh ? itemById(sh.ids[sh.idx]) : null; };
 const shNative = item => !!(item && item.tat && item.tat.audio && !item.tat.audio.blocked);
 
-// Runde beginnen: geübte Sätze, 3 bis 14 Wörter, bevorzugt mit echter Aufnahme
-function shStart(lang){
+// Ausschnitt aus einer Aufnahme der Alltagssprache (part_tal.js)
+const shClip = item => (item && item.tal && talEntry(item.lang, item.tal.p, item.tal.d)) || null;
+
+// Runde beginnen: geübte Sätze, 3 bis 14 Wörter, bevorzugt mit echter Aufnahme. only: genau diese, nach einer Runde Alltagssprache
+function shStart(lang, only){
   shTeardown();
+  if (only) { S.shadow = { lang, ids:only, idx:0, slow:false, log:[], nTake:0 }; shSentence(); return; }
   const ok = i => stOf(i.id) && (canSpeak() || shNative(i));
   const fit = i => { const n = tokens(i.target).length; return n >= 3 && n <= 14; };
   let pool = BANK[lang].filter(i => ok(i) && fit(i));
@@ -244,12 +250,15 @@ function shSentence(){
 // Echte Aufnahme des Originals laden und vermessen (nur wenn der Server es erlaubt): dann gibt es die Hüllkurve zum Vergleich
 function shPrefetch(){
   const item = shItem();
-  if (!item || !shNative(item) || navigator.onLine === false || typeof fetch !== 'function') return;
+  const clip = shClip(item);
+  if (!item || !(clip || (shNative(item) && navigator.onLine !== false)) || typeof fetch !== 'function') return;
   const id = item.id;
   if (SH.nat[id] !== undefined) { shUseNative(); return; }
   SH.nat[id] = null;
-  fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then(shDecode)
-    .then(buf => { const bins = shBinsFromPCM(buf.getChannelData(0), buf.sampleRate), an = shAnalyze(bins, 0, 0); SH.nat[id] = an.nothing ? false : { bins, an }; shUseNative(); })
+  // Aus der Datei der Alltagssprache nur dieser Satz; sie gehört zur App und lässt sich immer vermessen
+  const cut = buf => { const d = buf.getChannelData(0), sr = buf.sampleRate; return clip ? d.subarray(Math.round(clip.t[item.tal.k] * sr), Math.round(clip.t[item.tal.k + 1] * sr)) : d; };
+  (clip ? tonBlob(clip).then(b => b.arrayBuffer()) : fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); })).then(shDecode)
+    .then(buf => { const bins = shBinsFromPCM(cut(buf), buf.sampleRate), an = shAnalyze(bins, 0, 0); SH.nat[id] = an.nothing ? false : { bins, an }; shUseNative(); })
     .catch(() => { SH.nat[id] = false; });
 }
 function shUseNative(){
@@ -332,8 +341,8 @@ function shHeadStop(){
 function shHeadOrig(kind, rate){
   const sh = S.shadow, o = sh && sh.orig, track = document.querySelector('.shlane.orig .shtrack');
   if (!o || !track) return;
-  if (o.env && kind === 'native') { const d = o.env.bins.length * SH_BIN, r = rate < 0.8 ? 0.75 : 1; shHead(track, 0, d, d / r); }
-  else if (!o.env) shHead(track, 0.15, 0.15 + o.dur, o.dur * (kind === 'tts' ? 0.9 / rate : rate < 0.8 ? 1 / 0.75 : 1));
+  if (o.env && kind === 'native') { const d = o.env.bins.length * SH_BIN, r = rate < 0.8 ? TON_SLOW : 1; shHead(track, 0, d, d / r); }
+  else if (!o.env) shHead(track, 0.15, 0.15 + o.dur, o.dur * (kind === 'tts' ? 0.9 / rate : rate < 0.8 ? 1 / TON_SLOW : 1));
 }
 function shKaraoke(k){ document.querySelectorAll('.shs .w').forEach(el => el.classList.toggle('kar', Number(el.dataset.k) === k)); }
 // mark: 'hear' oder 'along' – dieser Schritt gilt als erledigt, sobald das Original einmal ganz gespielt hat (nicht schon beim Start)
@@ -361,7 +370,7 @@ function shMarkStep(mark){
 // Satz von selbst einmal vorspielen: Hören ist immer der erste Schritt. Nur als Folge eines Antippens (Start, Nächster Satz)
 function shAutoHear(){
   const sh = S.shadow, item = shItem();
-  if (item && sh.phase === 'idle') shSeq('hear', [shOrigStep(item, sh.slow ? 0.65 : 0.9, 'hear')]);
+  if (item && sh.phase === 'idle') shSeq('hear', [shOrigStep(item, sh.slow ? VOICE_SLOW : SH_RATE, 'hear')]);
 }
 // track: Selektor des Wellenbilds, in dem die Abspielposition läuft
 const shTakeStep = (take, from, track) => (done, tok) => {
@@ -642,7 +651,7 @@ function viewShadow(){
   const hints = DB.settings.shHints !== false, leg = hints ? shLegend(item.target, lang) : [];
   if (hints && !leg.length) leg.push('In diesem Satz nichts Besonderes zur Aussprache.');
   const head = `<div class="runbar"><button type="button" class="x xt" data-a="shquit">Beenden</button><div class="progress" aria-hidden="true">${sh.ids.map((_, i) => `<i class="seg${i < sh.idx ? ' s-done' : i === sh.idx ? ' s-cur' : ''}"></i>`).join('')}</div><span class="count">${sh.idx + 1}/${sh.ids.length}</span></div>`;
-  const src = shNative(item) && navigator.onLine !== false ? 'Aufnahme von Tatoeba' : 'Computerstimme';
+  const src = shClip(item) ? 'Aufnahme' : shNative(item) && navigator.onLine !== false ? 'Aufnahme von Tatoeba' : 'Computerstimme';
   return head + `<section class="ex shex">
     <div class="shhead"><span class="tag">${src}</span><button type="button" class="shhint${hints ? ' on' : ''}" data-a="shhints" aria-pressed="${hints}">Aussprachehilfen</button></div>
     <p class="shs${hints ? ' hints' : ''}" lang="${lang}">${shSentenceHtml(item.target, lang, hints, sh.pron && !sh.pron.err ? sh.pron.hit : null)}</p>
@@ -675,7 +684,7 @@ function shSummaryHtml(){
 function shadowCmd(a, b, e){
   if (a === 'shadow') { shStart(S.lang); shAutoHear(); goView('shadow'); return; }
   const sh = S.shadow; if (!sh) return;
-  const item = shItem(), rate = sh.slow ? 0.65 : 0.9, last = sh.takes && sh.takes[sh.takes.length - 1];
+  const item = shItem(), rate = sh.slow ? VOICE_SLOW : SH_RATE, last = sh.takes && sh.takes[sh.takes.length - 1];
   const toggle = (kind, steps) => { if (sh.playing === kind) { shStopPlay(); shPatch(); } else shSeq(kind, steps); };
   switch (a) {
     // Erst abspielen (noch im Antippen, sonst blockt der Browser den Ton), dann zeichnen

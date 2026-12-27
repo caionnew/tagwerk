@@ -410,7 +410,7 @@ const SCENES = [
   // 26.12.16: Ton. Die Taste, die gerade klingt, trägt einen Hof: Abspielen und Langsam im Abspieler der Zahl, Vorlesen am Satz,
   // Abspielen im Hördiktat; beim Lesen ist Langsam eingeschaltet (gefüllt). Die Test-Stimme spricht gut eine Sekunde, das Foto kommt gleich
   ['ton-zahl-klingt', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn.play'), p => p.waitForTimeout(120)]],
-  ['ton-zahl-langsam', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn[data-rate="0.65"]'), p => p.waitForTimeout(120)]],
+  ['ton-zahl-langsam', hearDB, [click('[data-a=daily]'), click('.dplayer .pbtn[aria-label="Langsam"]'), p => p.waitForTimeout(120)]],
   ['ton-satz-klingt', runDB('sv', 'cloze', 'Jag har inte sett dig på flera år!'), [click('[data-a=daily]'), answer('i flera år'), click('#fb .speak'), p => p.waitForTimeout(120)]],
   ['ton-diktat-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=dict]'), click('.dplayer .pbtn[data-slow]'), p => p.waitForTimeout(120)]],
   ['ton-lesen-langsam', rich, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tslow]')]],
@@ -532,6 +532,7 @@ const SCENES = [
   ['tal-frage', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]')]],
   ['tal-geloest', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]'), typeTal, click('[data-a=check]')]],
   ...[2, 5].map(l => [`tal-es-${l === 2 ? 'deutlich' : 'freunde'}`, () => { const db = richDB('es'); db.ear = { es:{ l } }; return db; }, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]'), p => p.fill('#answer', 'Estoy'), click('[data-a=check]')]]),
+  ['hoeren-matrix', () => { const db = richDB('es'); db.ear = { es:{ h:3.7, g:0.35, n:64, w:{ vokal:[40, 9], klein:[90, 14], voll:[200, 16] }, c:{ '00':[14, 12.9], '01':[26, 22.8], '03':[15, 9.6], '10':[6, 4.9], '11':[3, 2] } } }; return db; }, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=es]'), p => p.locator('.hmat').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 160))]],
   ['tal-liste', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.locator('[data-a=tal]').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 260))]],
   ['einstellungen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('.backbar button >> nth=0'), click('[data-a=tab][data-v=home]'), click('[data-a=settings]'), p => p.locator('.grp:text-is("Stimmen")').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
   ['lesen-frage-wort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('.tq-q [data-w="faran"]')]],

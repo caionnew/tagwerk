@@ -55,9 +55,9 @@ function radioPlay(){
     if (S.view === 'radio') render();
     radioPlay();
   };
-  if (R.step === 0) sayThen(item.target, tts, R.slow ? 0.75 : 0.95, () => live() && later(900, advance));
+  if (R.step === 0) sayThen(item.target, tts, R.slow ? VOICE_SLOW : voiceRate(R.lang), () => live() && later(900, advance));
   else if (R.step === 1) sayThen(item.de, 'de-DE', 1, () => live() && later(800, advance));
-  else sayThen(item.target, tts, 0.65, () => live() && later(1800, advance));
+  else sayThen(item.target, tts, VOICE_SLOW, () => live() && later(1800, advance));
 }
 function radioCmd(a){
   const R = S.radio; if (!R) return;

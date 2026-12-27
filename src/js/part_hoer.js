@@ -1,0 +1,77 @@
+/* ---------- Hören und Sprechen aus einem Guss (seit 26.12.56) ----------
+   Konzept, Zahlen und alle Kombinationen: docs/HOEREN.md. Hier steht, was alle Hörübungen gemeinsam haben:
+   - zwei Achsen: Sprache (s: was gesagt wird) und Vortrag (v: Tempo und Sprechweise). Schwierigkeit = s + v, in Stufen des
+     Referenzrahmens (2 A2, 3 B1, 4 B2, 5 C1). Schwerer Text ruhig und leichter Text schnell können gleich schwer sein.
+   - deine Werte je Sprache: h, wie viel du verstehst, und g, was schwerer Vortrag dich mehr kostet als üblich
+     (DB.ear[Sprache]: h, g, n Antworten, c Zählung je Feld der Matrix), gelernt aus jeder Antwort, die sich werten lässt
+   - ein Tempo für die Stimme des Geräts und ein „Langsam“
+   Wer eine neue Hörübung baut, nimmt diese Funktionen und keine eigenen Zahlen. */
+const LEVELS = ['A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'];
+// Halbe Stufen: 0 A2 bis 6 C1
+const levelStep = v => Math.max(0, Math.min(6, Math.floor((v - 2) * 2 + 1e-9))), levelName = v => LEVELS[levelStep(v)];
+
+/* ----- Schwierigkeit ----- */
+// Tempo: Silben je Sekunde mit allen Pausen, 1 ist normal (Schwedisch: Radionachrichten, Spanisch: Gespräche; docs/RESEARCH.md). Ein Fünftel
+// langsamer macht eine halbe Stufe leichter, ein Fünftel schneller eine halbe schwerer. Langsam sprechen macht schwere Wörter nicht leicht,
+// darum nach unten höchstens eine halbe.
+const TON_NORM = { sv:4.4, es:5.2 };
+const tonSyl = (lang, body) => (lang === 'es' ? (body.toLowerCase().replace(/qu|gu(?=[eiéí])/g, 'k').match(/[aeiouáéíóúü]+/g) || []) : (body.toLowerCase().match(/[aeiouyåäöé]/g) || [])).length;
+const tonTempo = (lang, body, e) => tonSyl(lang, body) / Math.max(1, e.t[e.t.length - 1] - e.t[0]) / TON_NORM[lang];
+const paceShift = q => Math.max(-0.5, Math.min(0.75, 2.5 * (q - 1)));
+// Sprechweise: deutlich, locker (Schwedisch im Alltag: å, dom), verschliffen (cansao, pa)
+const STYLE = { klar:0, locker:0.25, frei:0.5 };
+// Ganzer Text: STUFEN (tools/stufen.js) sagt, wie schwer er zu lesen ist; beim Hören kommt die Aufnahme dazu. Liest das Gerät, zählt der Text
+// level: die Handstufe, falls ein Text noch nicht in STUFEN steht
+const textDiff = (lang, id, body, hear, level) => { const e = hear && tonEntry(`${lang}:${id}`, body); return { s:STUFEN[`${lang}:${id}`] || { A2:2.25, B2:4.25, C1:5.25 }[level] || 3.25, v:e ? paceShift(tonTempo(lang, body, e)) : 0 }; };
+const textScore = (lang, id, body, hear, level) => { const d = textDiff(lang, id, body, hear, level); return d.s + d.v; };
+const textStep = (lang, t, hear) => levelStep(textScore(lang, t.id, t.body, hear, t.level));
+const textLevel = (lang, t, hear) => LEVELS[textStep(lang, t, hear)];
+// Eine Reihe hat eine Stufe, das Mittel ihrer Teile
+const seriesLevel = (lang, s, hear) => levelName(s.parts.reduce((a, p, i) => a + textScore(lang, `${s.id}-${i + 1}`, p.body, hear, s.level), 0) / s.parts.length);
+// Einzelner Satz zum Aufschreiben: Schwer ist vor allem, wie viel man auf einmal behalten muss. q: Tempo (1 normal)
+const sayDiff = (words, q, style) => ({ s:2.1 + 0.19 * words, v:paceShift(q) + (STYLE[style] || 0) });
+
+/* ----- Deine Hörstufe ----- */
+// Bei passender Schwierigkeit kommen beim ersten Hören etwa 87 % der Wörter an (AT), eine Stufe schwerer 64 % (STEEP). Jede Antwort schiebt
+// deine Werte um den Unterschied zwischen gehört und erwartet, anfangs stärker (K0). War der Vortrag schwer, geht ein Teil an g. Simuliert:
+// ein Satz am Tag findet h in gut einem Monat, eine Runde am Tag in einer Woche, danach schwankt es um 0,16; g braucht rund 100 Antworten.
+const HEAR = { K:0.25, K0:0.5, STEEP:1.35, AT:1.9, G:0.8, OLD:[0, 2.6, 2.95, 3.4, 4, 4.7] };
+const hearP = d => 1 / (1 + Math.exp(-(HEAR.STEEP * d + HEAR.AT)));
+const earOf = lang => (DB.ear && DB.ear[lang]) || {};
+// Vorher: die Stufe 1 bis 5 des Hördiktats (l), sonst was die App über deine Sätze weiß
+const hearLvl = lang => { const L = earOf(lang); return L.h || HEAR.OLD[L.l] || { grund:2.6, mittel:2.95, fort:3.4 }[measuredNiv(lang)] || 2.95; };
+// z: wie schwer der Vortrag ist, 1 bei einer halben Stufe. Für dich zählt er g·z mehr (oder weniger)
+const hearZ = d => Math.min(1.5, Math.max(0, d.v) / 0.5), hearFor = (lang, d) => d.s + d.v + (earOf(lang).g || 0) * hearZ(d);
+// d Schwierigkeit { s, v }, y gehörter Anteil (0 bis 1), guess: was man auch ohne Hören richtig hätte (Auswahlfragen), w Gewicht
+function hearNote(lang, d, y, guess = 0, w = 1){
+  const L = earLog(lang), h = hearLvl(lang), n = L.n || 0, z = hearZ(d), r3 = x => Math.round(x * 1000) / 1000;
+  // Ein Ausreißer (Lärm, abgelenkt) reißt die Stufe nicht um: je Antwort höchstens 0,05, anfangs mehr
+  const top = 0.05 + 0.3 / (1 + n / 5), e = w * Math.max(-top, Math.min(top, (HEAR.K + HEAR.K0 / (1 + n / 5)) * (y - guess - (1 - guess) * hearP(h - hearFor(lang, d)))));
+  L.h = r3(Math.max(2, Math.min(5.5, h + e * (1 - 0.4 * z)))); if (z) L.g = r3(Math.max(-0.6, Math.min(1, (L.g || 0) - HEAR.G * z * e))); L.n = n + 1; delete L.l; delete L.p;
+  // Feld der Matrix: Antworten und gehörter Anteil (bei Auswahlfragen ohne das Geratene)
+  const C = L.c = L.c || {}, k = hearCell(d), c = C[k] = C[k] || [0, 0]; c[0]++; c[1] = Math.round((c[1] + Math.max(0, (y - guess) / (1 - guess))) * 100) / 100;
+}
+// Gezeigt wird die Stufe erst, wenn sie auf etwas beruht
+const hearShown = lang => { const L = earOf(lang); return L.h && L.n >= 12 ? levelName(L.h) : ''; };
+// Was am besten passt: der kleinste Abstand zu deiner Stufe. So ist möglichst nur eine Achse schwer: Zu einem schweren Text passt ruhiger
+// Vortrag, zu einem leichten schneller
+const hearFit = (lang, d) => Math.abs(hearFor(lang, d) - hearLvl(lang));
+
+/* ----- Matrix: Sprache mal Vortrag ----- */
+// Zeilen und Spalten mit dem Wert, für den die Schätzung gilt. Leichter als B1 zählt zu B1, damit die Matrix klein bleibt
+const HEAR_ROWS = [['B1', 3.25], ['B2', 4.25], ['C1', 5.25]], HEAR_COLS = [['ruhig', -0.4], ['normal', 0], ['schnell', 0.4], ['wie unter Freunden', 0.75]];
+const hearCell = d => `${d.s < 4 ? 0 : d.s < 5 ? 1 : 2}${d.v <= -0.15 ? 0 : d.v < 0.15 ? 1 : d.v < 0.6 ? 2 : 3}`;
+const hearGuess = (lang, r, k) => { const d = { s:HEAR_ROWS[r][1], v:HEAR_COLS[k][1] }; return hearP(hearLvl(lang) - hearFor(lang, d)); };
+function hearMatrixHtml(lang){
+  const L = earOf(lang), lv = hearShown(lang); if (!lv) return '';
+  const cell = (r, k) => { const p = hearGuess(lang, r, k), c = (L.c || {})[`${r}${k}`], n = c ? c[0] : 0; return `<td class="${n ? 'hm-on' : ''}" style="--p:${p.toFixed(2)}"><span>${Math.round(p * 100)}</span></td>`; };
+  return `<h2 class="grp">Hören: ${lv}</h2><section class="chart hmat"><table aria-label="Anteil der Wörter, die du beim ersten Hören verstehst, geschätzt"><thead><tr><th></th>${HEAR_COLS.map(([l]) => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>${HEAR_ROWS.map(([l], r) => `<tr><th scope="row">${l}</th>${HEAR_COLS.map((_, k) => cell(r, k)).join('')}</tr>`).join('')}</tbody></table>
+    <p class="legend">Prozent der Wörter, die du beim ersten Hören verstehst, geschätzt aus ${plural(L.n, 'Antwort', 'Antworten')}. Kräftig: Felder, in denen du schon geantwortet hast.</p></section>`;
+}
+
+/* ----- Stimme des Geräts ----- */
+// Ein Tempo für alle Übungen: 0,85 um A2+, 1 ab B2. „Langsam“ ist überall dasselbe, bei Aufnahmen etwas schneller, gedehnt klingen sie sonst dumpf
+const voiceRate = lang => Math.round(Math.max(0.85, Math.min(1, 0.85 + 0.1 * (hearLvl(lang) - 2.5))) * 100) / 100;
+const VOICE_SLOW = 0.68, TON_SLOW = 0.76;
+// Sätze im Hördiktat: kurze schneller, lange ruhiger, sodass Sprache und Tempo zusammen zu deiner Stufe passen
+const sentRate = (lang, words) => Math.round(Math.max(0.85, Math.min(1.1, 1 + (hearLvl(lang) - sayDiff(words, 1, 'klar').s) / 2.5)) * 100) / 100;

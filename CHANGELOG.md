@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.56
+**Hören und Sprechen aus einem Guss.** Statt eigener Zahlen in jeder Übung gibt es jetzt zwei Achsen für alles: Sprache (was gesagt wird) und Vortrag (wie es gesagt wird). Das Konzept mit allen Kombinationen steht in `docs/HOEREN.md`.
+- **Eine Stufe statt Etiketten daneben:** B1, B1+, B2, B2+ oder C1 ergibt sich beim Hören aus Text und Vortrag. Ein B2-Text, ruhig gelesen, kann B1+ sein, eine leichte Geschichte, schnell erzählt, B2+. „Ruhig“ und „zügig“ aus 26.12.55 stehen nicht mehr extra da.
+- **Deine Hörstufe je Sprache:** gelernt aus Hördiktat, Alltagssprache und den Fragen zu Texten, die du nur gehört hast. Schneller und verschliffener Vortrag zählt getrennt. Danach richten sich alle Hörübungen: Satzlänge und Tempo im Hördiktat, deutliche oder verschliffene Alltagssätze, die nächste Geschichte, die Reihenfolge der Lesetexte bei „Nur hören“, das Tempo der Stimme.
+- **Möglichst nur eines schwer:** Im Hördiktat kommen kurze Sätze schneller und lange ruhiger.
+- **Fortschritt:** je Sprache eine Matrix aus Sprache und Vortrag mit dem Anteil der Wörter, die du beim ersten Hören verstehst, ab zwölf Antworten.
+- **Aussprache:** Nach einer Runde Alltagssprache kannst du dieselben Sätze nachsprechen, auf Spanisch in der deutlichen Fassung.
+- **„Langsam“** ist überall gleich langsam.
+- **Aufnahmen nach Plan:** Die noch fehlenden Lesetexte bekommen ein Tempo, sodass jede Sprachstufe ruhig, normal und schnell vorkommt.
+
 ## 26.12.55
 **Tempo als Schwierigkeit, und die Stimmen stehen fest.** Elin liest Stimme 1, Marta Stimme 2; ab jetzt werden Postkarten und Alltagssprache aufgenommen.
 - **Alltagssprache auf Spanisch in zwei Fassungen:** Jeder Satz kommt erst deutlich. Hast du ihn beim ersten Hören ganz verstanden, kommt er beim nächsten Mal wie unter Freunden (‹¿qué ha pasao?›). Nach der Lösung spielt eine Taste die andere Fassung zum Vergleich.

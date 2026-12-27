@@ -34,35 +34,28 @@ test('Vergleich: der geschriebene Satz ist richtig; wer schreibt, was klingt, ha
   assert.equal(align('Glöm inte att låsa när du går.', 'Glöm inte och låsa när du går', 'sv').sp.length, 0);
   assert.equal(align('De sa att de skulle komma vid sju.', 'Dem sa att dem skulle komma vid sju', 'sv').sp.length, 0);
 });
-test('Ohne Aufnahme gibt es die Übung nicht; kein Eintrag in Wiederholung oder Stufe', () => {
+test('Ohne Aufnahme gibt es die Übung nicht; kein Eintrag in Wiederholung, wohl aber für die Hörstufe', () => {
   assert.equal(run("talReady('sv')"), false); assert.equal(run("itemById('tal-sv-9-1')"), undefined);
-  run(`DB = freshDB(); S.lang = 'sv'; { const W = itemById('tal-sv-0-5'); noteEar('sv', W.target, dictAlign(W.target, 'Glöm inte låsa när du går', 'sv', W.say), true); }`);
-  assert.equal(run('DB.ear.sv.p'), undefined); assert.deepEqual([...run('DB.ear.sv.w.a')], [1, 1]);
+  run(`DB = freshDB(); S.lang = 'sv'; { const W = itemById('tal-sv-0-5'); noteEar(W, dictAlign(W.target, 'Glöm inte låsa när du går', 'sv', W.say)); }`);
+  assert.equal(run('DB.ear.sv.n'), 1, 'zählt für die Hörstufe'); assert.deepEqual([...run('DB.ear.sv.w.a')], [1, 1]);
   assert.equal(run("dictQuiet({ type:'dict', id:'tal-sv-0-5' }).gen"), 'spot_sv');
 });
 test('Schwedisch liest die Stimme fast überall normal geschrieben (Hörtest): kein å, dom, va, ru im Text für sie', () => {
   for (const x of all('sv')) assert.doesNotMatch(x.spoken, /(^|\s)(å|dom|va|ru|sku|ja|e|ä)(?=[\s.?!,])/i, x.spoken);
   assert.ok(all('es').some(x => /cansao/.test(x.spoken)));
 });
-test('Spanisch in zwei Fassungen: erst deutlich, ganz verstanden dann wie unter Freunden; ab Stufe 4 gleich so; Schwedisch nur eine', () => {
+test('Spanisch in zwei Fassungen: die passt, die zur Hörstufe passt; deutlich ganz verstanden, dann wie unter Freunden; Schwedisch nur eine', () => {
   const t = JSON.stringify([...Array(21).keys()].map(i => i * 3));
   run(`DB = freshDB(); S.lang = 'es'; globalThis.fetch = () => Promise.reject(new Error('x')); tonCanWas = tonCan; TON.list = {}; ['es', 'sv'].forEach(l => [0, 1].forEach(p => [false, true].forEach(d => { if (l === 'es' || !d) TON.list[talKey(l, p, d)] = { f:'x', h:hash(talText(l, p, d)), t:${t} }; })));`.replace("tonCanWas = tonCan; ", ''));
   const ids = l => JSON.parse(run(`JSON.stringify(talPick('${l}', 10).map(i => i.id))`));
-  run('DB.ear = { es:{ l:2 }, sv:{ l:2 } }'); assert.ok(ids('es').every(x => x.endsWith('d'))); assert.ok(ids('sv').every(x => !x.endsWith('d')));
-  run('DB.ear.es.l = 4'); assert.ok(ids('es').every(x => !x.endsWith('d'))); run('DB.ear.es.l = 2');
+  // Normales Tempo: deutlich sind die Sätze B1, wie unter Freunden eine halbe Stufe mehr
+  run("['es', 'sv'].forEach(l => [0, 1].forEach(p => [false, true].forEach(d => { const e = TON.list[talKey(l, p, d)]; if (e) { const secs = tonSyl(l, talText(l, p, true)) / TON_NORM[l]; e.t = e.t.map((_, i) => i * secs / 20); } })))");
+  const clear = l => ids(l).filter(x => x.endsWith('d')).length; run('DB.ear = { es:{ h:2.6, n:20 }, sv:{ h:2.6, n:20 } }'); assert.equal(clear('es'), 10); assert.equal(clear('sv'), 0);
+  run('DB.ear.es.h = 4.6'); assert.equal(clear('es'), 0); run('DB.ear.es.h = 3.6; DB.used.recentPick = {}'); const mixed = clear('es'); assert.ok(mixed > 0 && mixed < 10, `gemischt: ${mixed}`); run('DB.ear.es.h = 2.6');
   const it = "itemById('tal-es-0-2d')"; assert.equal(run(`${it}.target`), 'Estoy cansado de decírselo.'); assert.equal(run(`talOther(${it}).id`), 'tal-es-0-2'); assert.equal(run("talOther(itemById('tal-es-0-2')).id"), 'tal-es-0-2d'); assert.equal(run("talOther(itemById('tal-sv-0-2'))"), null);
   run(`talGot(${it}, dictAlign(${it}.target, 'Estoy cansado', 'es'))`); assert.equal(run('DB.ear.es.t.length'), 0);
   run(`talGot(${it}, dictAlign(${it}.target, 'Estoy cansado de decírselo', 'es'))`); assert.equal(run('DB.ear.es.t.join()'), '2');
-  run('DB.used.recentPick = {}'); const next = JSON.parse(run("JSON.stringify(talPick('es', 40).map(i => i.id))")); assert.ok(next.includes('tal-es-0-2')); assert.equal(next.filter(x => x.endsWith('d')).length, 39);
+  run('DB.used.recentPick = {}'); const next = JSON.parse(run("JSON.stringify(talPick('es', 40).map(i => i.id))")); assert.ok(next.includes('tal-es-0-2')); assert.equal(next.filter(x => x.endsWith('d')).length, 39, 'nur der verstandene kommt anders');
   assert.match(run(`talSaid(${it})`), /data-a="talsay" data-id="tal-es-0-2".*Unter Freunden.*<b>cansao<\/b>/); assert.match(run("talSaid(itemById('tal-es-0-2'))"), /Gesprochen.*<b>cansao<\/b>.*data-id="tal-es-0-2d".*Deutlich gesprochen/);
   assert.match(run("talSaid(itemById('tal-sv-0-5'))"), /Gesprochen.*<b>å<\/b> låsa/); assert.doesNotMatch(run("talSaid(itemById('tal-sv-0-5'))"), /talsay/);
-});
-test('Tempo: ruhig und zügig aus Text und Länge; Nacherzählen wählt nach der Stufe im Hördiktat', () => {
-  assert.equal(run("tonSyl('es', 'La guerra que quiero')"), 6); assert.equal(run("tonSyl('sv', 'Vi går ut nu')"), 4);
-  assert.deepEqual([3, 4.3, 5].map(v => run(`tonPace('sv', 'a '.repeat(100), { t:[0, ${100 / v}] })`)), ['ruhig', '', 'zügig']); assert.equal(run("tonPace('sv', 'a', null)"), '');
-  run(`DB = freshDB(); TON.list = {}; TELL.es.forEach((s, i) => { const b = tellBody(s); TON.list['es:nz-' + s.id] = { h:hash(b), t:[0, tonSyl('es', b) / (4 + (i * 5 % 12) / 10)] }; });`);
-  const v = id => run(`tonTempo('es', tellBody(TELL.es.find(s => s.id === '${id}')), TON.list['es:nz-${id}'])`), pick = l => { run(`DB.ear = { es:{ l:${l} } }`); return v(run("tellNext('es')")); };
-  assert.equal(pick(1).toFixed(1), '4.0'); assert.equal(pick(5).toFixed(1), '5.1'); assert.ok(pick(3) > 4.3 && pick(3) < 4.8);
-  // Fehlt eine Aufnahme, bleibt es bei der Reihenfolge
-  run("delete TON.list['es:nz-' + TELL.es[3].id]"); assert.equal(run("tellNext('es')"), run('TELL.es[0].id'));
 });

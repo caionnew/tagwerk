@@ -41,8 +41,8 @@ test('Lösung vorlesen: Die Taste der Rückmeldung leuchtet von selbst mit, obwo
 
 test('Zahl hören: derselbe Abspieler wie im Hördiktat; Abspielen und Langsam leuchten einzeln, das Feld behält den Fokus', async ({ page }) => {
   await open(page, [price]);
-  const play = page.locator('.dplayer .pbtn.play'), slow = page.locator('.dplayer .pbtn[data-rate="0.65"]');
-  await expect(play).toHaveAttribute('aria-label', 'Abspielen'); await expect(slow).toHaveAttribute('aria-label', 'Langsam');
+  const play = page.locator('.dplayer .pbtn.play'), slow = page.locator('.dplayer .pbtn[aria-label="Langsam"]');
+  await expect(play).toHaveAttribute('aria-label', 'Abspielen'); await expect(slow).toHaveCount(1);
   // Eine Spur aus einem Balken (sie verrät nicht, wie viele Wörter die Zahl hat), „Ohne Ton“ steht darunter im Abspieler
   await expect(page.locator('.dplayer .dtrack .dp')).toHaveCount(1); await expect(page.locator('.dplayer [data-a=tquiet]')).toBeVisible();
   await page.locator('#answer').focus(); await page.keyboard.type('4');

@@ -55,7 +55,7 @@ test('Eine Stelle verhört: Lücke mit Fokus, genau diese Stelle spielt, richtig
   await page.click('[data-a=play] >> nth=0'); await expect(page.locator('.dsent .kar')).toHaveCount(1); await expect(page.locator('.dsent .kar')).toHaveCount(0);
 });
 test('Runde: falsch Gehörtes kommt am Ende als Lücke wieder, dann Hörbild; nichts davon zählt beim Grammatikthema', async ({ page }) => {
-  await open(page, { ear:{ sv:{ l:2, w:{ a:[12, 5], klein:[60, 4] } } } });
+  await open(page, { ear:{ sv:{ h:2.97, n:20, w:{ a:[12, 5], klein:[60, 4] } } } });
   for (let k = 0; k < 10; k++) {
     const n = await count(page), w = bare(await said(page));
     if (k === 1) {
@@ -68,7 +68,7 @@ test('Runde: falsch Gehörtes kommt am Ende als Lücke wieder, dann Hörbild; ni
   const w = bare(await said(page)); await page.fill('.cloze input#answer', w[0]); await page.click('[data-a=check]');
   await expect(page.locator('#fb .verdict')).toHaveText('Richtig'); await page.click('[data-a=next]');
   await expect(page.locator('.hb-r')).toHaveCount(10); await expect(page.locator('.hb .dp.miss')).toHaveCount(1);
-  await expect(page.locator('.hb-l')).toHaveText('Eine Stufe höher: jetzt 6 bis 9 Wörter je Satz.'); await expect(page.locator('.rk-2.ok')).toHaveText('Im zweiten Versuch richtig');
+  await expect(page.locator('.hb-l')).toHaveText('Dein Hören ist jetzt bei B1, höher als vor der Runde. Danach richten sich alle Hörübungen.'); await expect(page.locator('.rk-2.ok')).toHaveText('Im zweiten Versuch richtig');
   await expect(page.locator('.ear li').first()).toContainText('och und att wie å'); await expect(page.locator('#app')).not.toContainText('Themen dieser Runde');
   const db = await stored(page), day = Object.values(db.tlog).pop().sv;
   expect(day['t:hear']).toEqual([10, 1]); expect(Object.keys(day).filter(k => /^[pwxe]:/.test(k))).toEqual([]);

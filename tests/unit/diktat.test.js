@@ -124,7 +124,7 @@ test('Was du überhörst: ab 60 Wörtern, Gruppen ab zehn, das Schwerste zuerst;
   assert.match(text(app.run(`errorWaysHtml('sv')`)), /Im Hördiktat überhört och und att wie å 5 von 12 übrige Wörter 1 von 30/); app.run('S.etOpen = null');
 });
 test('Auswahl: Länge nach Stufe, keine Wiederholung in Folge, bevorzugt was überhört wird; Stufe folgt dem Gehörten', () => {
-  app.run(`DB = freshDB(); BANK.sv.forEach(i => { DB.st[i.id] = { ok:1, bad:0, alts:[], s:5, d:5, ivl:5, last:today(), due:addDays(today(), 5), reps:3 }; }); DB.ear = { sv:{ l:4, w:{} } }`);
+  app.run(`DB = freshDB(); BANK.sv.forEach(i => { DB.st[i.id] = { ok:1, bad:0, alts:[], s:5, d:5, ivl:5, last:today(), due:addDays(today(), 5), reps:3 }; }); DB.ear = { sv:{ h:4, n:20, w:{} } }`);
   const len = J(`dictPick('sv').map(i => dictWords(i.target).length)`); assert.equal(len.length, 10); assert.ok(len.every(n => n >= 8 && n <= 12), len.join());
   const ids = J(`[0, 1].map(() => dictPick('sv').map(i => i.id))`); assert.equal(new Set(ids.flat()).size, 20);
   // Wer „de“ und „dem“ überhört, bekommt sie öfter. Mit festem Zufall: Die Anteile streuen (4,8 gegen 2,5 % im Mittel)
@@ -132,11 +132,9 @@ test('Auswahl: Länge nach Stufe, keine Wiederholung in Folge, bevorzugt was üb
     try { for (let k = 0; k < 200; k++) dictPick('sv').forEach(i => { if (/(^| )dem? /i.test(i.target)) n++; }); } finally { Math.random = orig; } return n / 2000; })()`);
   const more = share({ dom:[30, 25], klein:[200, 4], voll:[400, 4], kurz:[100, 2], a:[50, 1] }), base = share({});
   assert.ok(more > base * 1.4, `${more} gegen ${base}`);
-  const after = (l, trs) => J(`(() => { DB.ear = { sv:{ l:${l}, w:{} } }; const r = { lang:'sv', res:[{ ty:'dict' }] }; ${S(trs)}.forEach(tr => noteHeard('sv', tr.length, heardAt1(tr))); dictAfter(r); return [DB.ear.sv.l, r.dl || null, DB.ear.sv.p[0]]; })()`);
-  assert.deepEqual(after(3, Array(8).fill('2222222')), [4, [3, 4], 0]); assert.deepEqual(after(5, Array(8).fill('2222222')), [5, null, 0]);
-  assert.deepEqual(after(3, Array(8).fill('2220222')), [3, null, 0]); assert.deepEqual(after(3, Array(8).fill('2202002')), [2, [3, 2], 0]);
-  // Im Tagwerk kommt ein Satz am Tag dazu: Es wird gesammelt, bis 40 Wörter zusammen sind
-  assert.deepEqual(after(3, Array(3).fill('2222222')), [3, null, 21]);
+  // Alles gehört hebt die Hörstufe, viel überhört senkt sie; gemeldet wird nur eine neue halbe Stufe und erst ab zwölf Antworten
+  const after = (h, n, share) => J(`(() => { DB.ear = { sv:{ h:${h}, n:${n}, w:{} } }; const r = { lang:'sv', h0:${h}, res:[{ ty:'dict' }] }; const it = BANK.sv.filter(i => dictWords(i.target).length === 7).slice(0, 10); it.forEach(i => noteHeard(i, Math.round(7 * ${share}))); dictAfter(r); return [DB.ear.sv.h > ${h}, r.dl || null]; })()`);
+  assert.deepEqual(after(3.45, 30, 1), [true, [2, 3]]); assert.deepEqual(after(3.55, 100, 0.7), [false, [3, 2]]); assert.deepEqual(after(3.02, 30, 1), [true, null]); assert.deepEqual(after(3.45, 0, 1), [true, null]);
 });
 
 // ----- Ein Satz im Tagwerk (seit 26.12.11) -----

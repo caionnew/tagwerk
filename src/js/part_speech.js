@@ -55,7 +55,7 @@ function speak(text, lang, rate, ev){
   try {
     stopSound();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = LANG[lang].tts; u.rate = rate || 0.9;
+    u.lang = LANG[lang].tts; u.rate = rate || voiceRate(lang);
     const v = voiceFor(lang); if (v) u.voice = v;
     const off = soundOn(text, u.rate < 0.8);
     // Wächter: Hat die Stimme begonnen, heißt dreimal Stille hintereinander (900 ms) fertig. Bis dahin darf sie gut vier Sekunden

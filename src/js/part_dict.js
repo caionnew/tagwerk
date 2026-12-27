@@ -187,15 +187,17 @@ function earGroup(lang, W, i){
   if (earSmall(lang, w)) return (/[aeiou]$/.test(w) && nx && esVowelStart(nx)) || (esVowelStart(w) && pv && /[aeiouáéíóú]$/.test(pv)) ? 'vokal' : 'klein';
   return /[áéíó]n?$/.test(w) && esBeat(w) === 1 ? 'ton' : 'voll';
 }
-// DB.ear je Sprache: l Stufe, w Gruppe → [gehörte Wörter insgesamt, davon überhört]. Wenige Zahlen, ohne Löschfrist.
+// DB.ear je Sprache: h Hörstufe und n Messungen (part_hoer.js), w Gruppe → [gehörte Wörter insgesamt, davon überhört]. Wenige Zahlen, ohne Löschfrist.
 function earLog(lang){ const E = DB.ear = DB.ear && typeof DB.ear === 'object' ? DB.ear : {}, L = E[lang] = E[lang] || {}; L.w = L.w || {}; return L; }
-// talk: Alltagssprache zählt für „Was du überhörst“, aber nicht für die Stufe des Hördiktats, sie ist schwerer
-function noteEar(lang, text, al, talk){
-  const W = dictWords(text), w = earLog(lang).w;
+function noteEar(item, al){
+  const lang = item.lang, W = dictWords(item.target), w = earLog(lang).w;
   W.forEach((_, i) => { const g = earGroup(lang, W, i), v = w[g] = w[g] || [0, 0]; v[0]++; if (!al.st[i]) v[1]++; });
-  if (!talk) noteHeard(lang, W.length, al.heard);
+  noteHeard(item, al.heard);
 }
-function noteHeard(lang, n, k){ const L = earLog(lang), p = L.p = L.p || [0, 0]; p[0] += n; p[1] += k; }
+// Schwierigkeit eines Satzes: Länge, Tempo, Sprechweise. Ein Alltagssatz, den du deutlich schon verstanden hast, ist verschliffen leichter
+const tatVoice = item => !!(item.tat && item.tat.audio && !item.tat.audio.blocked);
+const itemDiff = item => { const n = dictWords(item.target).length; return item.tal ? talDiff(item) : sayDiff(n, tatVoice(item) ? 1 : sentRate(item.lang, n), 'klar'); };
+const noteHeard = (item, k) => hearNote(item.lang, itemDiff(item), k / dictWords(item.target).length);
 const earRows = lang => EAR[lang].map(([g, label]) => { const v = ((DB.ear && DB.ear[lang] && DB.ear[lang].w) || {})[g] || [0, 0]; return { g, label, n:v[0], k:v[1] }; }).filter(x => x.n);
 // Anteil je Gruppe als Balken (volle Bahn: alle überhört), das Schwerste zuerst. Ab 60 Wörtern; Gruppen unter zehn sagen noch nichts
 function earHtml(lang){
@@ -205,11 +207,10 @@ function earHtml(lang){
 }
 
 /* ----- Stufe und Auswahl ----- */
-// Stufe: Wörter je Satz und Tempo der Stimme. Nach einer Runde eine höher, wenn du fast alles gehört hast, eine tiefer, wenn viel fehlte
-const DICT_LV = [null, [3, 5, 0.9], [4, 7, 0.9], [6, 9, 0.95], [8, 12, 1], [10, 20, 1]];
-const dictLevel = lang => { const l = DB.ear && DB.ear[lang] && DB.ear[lang].l; return DICT_LV[l] ? l : { grund:1, mittel:2, fort:3 }[measuredNiv(lang)] || 2; };
+// Wörter je Satz folgen aus deiner Hörstufe (part_hoer.js), das Tempo aus beidem (sentRate)
+const DICT_LV = [null, [3, 5], [4, 7], [6, 9], [8, 12], [10, 20]];
+const dictLevel = lang => { const h = hearLvl(lang); return h < 2.75 ? 1 : h < 3.15 ? 2 : h < 3.7 ? 3 : h < 4.4 ? 4 : 5; };
 const dictSpan = l => (l === 5 ? 'ab 10 Wörtern' : `${DICT_LV[l][0]} bis ${DICT_LV[l][1]} Wörter`);
-const DICT_SLOW = 0.65;
 const dictCan = i => canSpeak() || !!(i.tat && i.tat.audio && !i.tat.audio.blocked);
 // Zehn geübte Sätze der Stufe, zuletzt gehörte nicht; die Hälfte davon enthält besonders viel von dem, was du überhörst.
 // not: diese Sätze nicht (dictFill)
@@ -228,13 +229,10 @@ function dictPick(lang, n = 10, not = x => false){
   // Von kurz nach lang, nicht streng
   return out.map(i => [i, len.get(i.id) + Math.random() * 3]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 }
-// Stufe nach einer Runde oder einem Tagwerk (finishRun), sobald seit dem letzten Mal 40 Wörter zusammen sind (p: [Wörter, davon
-// gehört]): eine Runde auf einmal, im Tagwerk mit einem Satz am Tag etwa jede Woche
-const DICT_STEP = 40;
+// Hörstufe vor und nach der Runde (r.h0 setzt startRun), für den Satz am Rundenende: nur wenn sich die halbe Stufe geändert hat
 function dictAfter(r){
-  const L = DB.ear && DB.ear[r.lang], p = L && L.p; if (!p || p[0] < DICT_STEP || !(r.res || []).some(x => x.ty === 'dict')) return;
-  const l = dictLevel(r.lang), q = p[1] / p[0], to = Math.max(1, Math.min(5, l + (q >= 0.95 ? 1 : q < 0.8 ? -1 : 0)));
-  L.l = to; L.p = [0, 0]; if (to !== l) r.dl = [l, to];
+  if (r.h0 == null || !hearShown(r.lang) || !(r.res || []).some(x => x.ty === 'dict')) return;
+  const a = levelStep(r.h0), b = levelStep(hearLvl(r.lang)); if (a !== b) r.dl = [a, b];
 }
 /* ----- Ein Satz im Tagwerk (seit 26.12.11) ----- */
 // Nur mit einer Stimme für die Sprache und genug geübten Sätzen. dailyPlan setzt den Platz, der Satz wird erst beim Start gewählt: Die
@@ -264,7 +262,7 @@ function dictCheck(r, ex, c){
   if (!dictNorm(c.input, lang)) return false;
   if (c.dk) { const sp = c.dk.sp[c.dk.k]; sp.got = c.input.trim().slice(0, 80); sp.ok = dictHit(item.target, sp, c.input, lang, item.say) ? 1 : 0; return dictStep(r, ex, c); }
   const al = c.al = dictAlign(item.target, c.input, lang, item.say);
-  if (!ex.requeue) { noteEar(lang, item.target, al, !!item.tal); if (item.tal) talGot(item, al); }
+  if (!ex.requeue) { noteEar(item, al); if (item.tal) talGot(item, al); }
   if (dictFixable(al)) { c.dk = { first:c.input, k:-1, sp:al.sp.map(x => Object.assign({}, x)) }; return dictStep(r, ex, c); }
   c.result = al.sp.some(x => !x.soft) ? 'bad' : al.sp.length || al.near.length || al.extra.length ? 'near' : 'ok';
   return true;
@@ -292,7 +290,7 @@ function dictEnd(ex, c){
 function dictPart(r, ex, c){
   if (ex.type !== 'dict' || c.dk) return;
   const it = itemById(ex.id), t = it.target; if (dictNorm(c.input, r.lang)) c.al = dictAlign(t, c.input, r.lang, it.say);
-  if (!ex.requeue && !it.tal) noteHeard(r.lang, dictWords(t).length, c.al ? c.al.heard : 0);
+  if (!ex.requeue) noteHeard(it, c.al ? c.al.heard : 0);
 }
 // „Auflösen“ in der Lücke: Rest bleibt offen
 function dictGive(r, ex, c){ c.dk.sp.forEach(x => { if (x.ok == null) x.ok = 0; }); dictEnd(ex, c); finishAnswer(r, ex, c); }
@@ -349,7 +347,7 @@ const dictHere = () => { const r = S.run, ex = r && r.queue[r.idx]; return S.vie
 function dictPlay(/** @type {any} */ o = {}){
   const h = dictHere(); if (!h || !h.item) return;
   const n = dictWords(h.item.target).length, sp = h.c.dk && h.c.state === 'answer' && !o.all && o.from == null ? h.c.dk.sp[h.c.dk.k] : null;
-  dictSpeak(h.item, sp ? Math.max(0, sp.a - 1) : o.from || 0, sp ? Math.min(n - 1, sp.b + 1) : n - 1, o.slow ? DICT_SLOW : DICT_LV[dictLevel(h.r.lang)][2], o.auto, o.slow ? 'slow' : 'play');
+  dictSpeak(h.item, sp ? Math.max(0, sp.a - 1) : o.from || 0, sp ? Math.min(n - 1, sp.b + 1) : n - 1, o.slow ? VOICE_SLOW : sentRate(h.r.lang, n), o.auto, o.slow ? 'slow' : 'play');
 }
 // Was gerade klingt: die Taste, die es ausgelöst hat (Abspielen oder Langsam), der Balken (Wort k), nach der Lösung auch das Wort im Satz
 function dictPaint(k, on){
@@ -464,7 +462,7 @@ function dictRoundHtml(r){
   if (!X.length) return '';
   const n = X.reduce((a, x) => a + (x.tr || '').length, 0), k = X.reduce((a, x) => a + heardAt1(x.tr), 0);
   const rows = X.map((x, i) => { const W = dictWords(itemById(x.id).target); return `<div class="hb-r" style="--i:${i}">${dictTrack(lang, W, x.tr ? dictMarks(x.tr) : W.map(() => 'open'), false)}</div>`; }).join('');
-  const lv = r.dl ? `<p class="hb-l">${r.dl[1] > r.dl[0] ? 'Eine Stufe höher' : 'Eine Stufe tiefer'}: jetzt ${dictSpan(r.dl[1])} je Satz.</p>` : '';
+  const lv = r.dl ? `<p class="hb-l">Dein Hören ist jetzt bei ${LEVELS[r.dl[1]]}, ${r.dl[1] > r.dl[0] ? 'höher' : 'tiefer'} als vor der Runde. Danach richten sich alle Hörübungen.</p>` : '';
   // Im Tagwerk nur, was es zu sagen gibt: der Satz, wenn etwas fehlte, und eine neue Stufe
   const daily = r.kind === 'daily';
   const head = n ? `<p class="hb-n"><b>${k}</b> von ${n} Wörtern beim ersten Hören</p>` : '';
@@ -477,5 +475,6 @@ function dictRoundHtml(r){
   if (daily) return !list && !lv ? '' : `<h2 class="grp">Diktat</h2>${list ? `<div class="rows rkbox"><ul class="rks">${list}</ul></div>` : ''}${lv}`;
   return `<h2 class="grp">Was du gehört hast</h2><section class="chart hbild">${head}<div class="hb${r.stamped ? '' : ' enter'}" role="img" aria-label="Je Satz eine Zeile, je Wort ein Balken: ${k} von ${n} beim ersten Hören gehört">${rows}</div>${lv}</section>
     ${list ? `<h2 class="grp">Noch einmal hören</h2><div class="rows rkbox"><ul class="rks">${list}</ul></div>` : ''}
-    ${ear ? `<h2 class="grp">Was du überhörst</h2><section class="chart">${ear}<p class="legend">Wörter beim ersten Hören, alle Runden zusammen</p></section>` : ''}`;
+    ${ear ? `<h2 class="grp">Was du überhörst</h2><section class="chart">${ear}<p class="legend">Wörter beim ersten Hören, alle Runden zusammen</p></section>` : ''}
+    ${r.tal ? `<h2 class="grp">Und jetzt du</h2><div class="rows">${row('shtal', 'Dieselben Sätze nachsprechen', lang === 'es' ? 'Deutlich gesprochen, mit Aussprachehilfen' : 'Mit Aussprachehilfen', '', 'shadow')}</div>` : ''}`;
 }

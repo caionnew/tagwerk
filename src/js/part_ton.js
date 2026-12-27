@@ -42,7 +42,7 @@ function tonOpen(T, key, body, n, on, ready){
 }
 function tonClose(T){ if (!T || !T.ton) return; try { T.ton.el.pause(); URL.revokeObjectURL(T.ton.el.src); } catch (e) {} T.ton = null; }
 const tonPause = T => { if (T && T.ton) T.ton.el.pause(); };
-const tonRate = T => (T.slow ? 0.78 : 1);
+const tonRate = T => (T.slow ? TON_SLOW : 1);
 /* Ab Satz T.si bis zum Schluss abspielen. h: live() gehört dieser Lauf noch zum letzten Tippen; step(i) ein neuer Satz beginnt; end();
    lost() Fehler, die Stimme des Geräts soll übernehmen; halt() von außen angehalten (Anruf, Kopfhörer, Sperrbildschirm) */
 let tonTimer = null;
@@ -62,13 +62,6 @@ function tonRun(T, title, h){
   try { if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title, artist:'Tagwerk' }); } catch (e) {}
   const p = el.play(); if (p && p.then) p.then(step, e => { if (e && e.name === 'AbortError') return; back(); }); else step();
 }
-/* ----- Tempo einer Aufnahme (seit 26.12.55) ----- */
-// Silben je Sekunde mit allen Pausen, aus Text und Länge: So schnell ist sie wirklich, nicht so schnell, wie die Regie wollte. Grenzen nach
-// den ersten 36 Aufnahmen (sv 3,4 bis 4,8, es 4,3 bis 6,3), je Sprache rund ein Drittel ruhig und ein Drittel zügig
-const TON_PACE = { sv:[4, 4.6], es:[4.9, 5.6] };
-const tonSyl = (lang, body) => (lang === 'es' ? (body.toLowerCase().replace(/qu|gu(?=[eiéí])/g, 'k').match(/[aeiouáéíóúü]+/g) || []) : (body.toLowerCase().match(/[aeiouyåäöé]/g) || [])).length;
-const tonTempo = (lang, body, e) => tonSyl(lang, body) / Math.max(1, e.t[e.t.length - 1] - e.t[0]);
-const tonPace = (lang, body, e) => { if (!e) return ''; const v = tonTempo(lang, body, e), [lo, hi] = TON_PACE[lang]; return v < lo ? 'ruhig' : v >= hi ? 'zügig' : ''; };
 /* ----- Ein kurzer Text als Ganzes: Postkarten (seit 26.12.54) ----- */
 // Die Kennung folgt aus dem Text, denn jede Karte hat Fassungen je Jahreszeit. Noch einmal tippen hält an
 const postTon = (lang, text) => tonEntry(`${lang}:pk-${hash(text)}`, text);

@@ -45,13 +45,13 @@ test('Kräftig: nur was in einer Fassung steht; frei erzählt bleibt ruhig', () 
   assert.deepEqual(m('Cuando volvió la luz, nadie quiso subir a casa.', 'Todos querían quedarse fuera.'), [[], []]);
 });
 test('Reihenfolge: erst die nicht erzählten, dann die am längsten vergangene; „Andere“ bringt nie dieselbe', () => {
-  run('DB = freshDB()'); const ids = TELL.sv.map(x => x.id);
-  assert.equal(run(`tellNext('sv')`), ids[0]); assert.equal(run(`tellNext('sv', '${ids[0]}')`), ids[1]);
+  run('DB = freshDB()'); const ids = TELL.sv.map(x => x.id), one = run(`tellNext('sv')`), two = run(`tellNext('sv', '${one}')`);
+  assert.notEqual(one, two); run(`DB.tell = { sv:{ at:{ ${one}:'2026-12-01' } } }`); assert.equal(run(`tellNext('sv')`), two, 'erzählt heißt hinten');
   run(`DB.tell = { sv:{ at:{ ${ids.map((id, i) => `${id}:'2026-12-${String(28 - i).padStart(2, '0')}'`).join(', ')} } } }`);
   assert.equal(run(`tellNext('sv')`), ids.at(-1)); assert.equal(run(`tellNext('sv', '${ids.at(-1)}')`), ids.at(-2));
 });
 test('Ablauf: Entwurf bleibt beim Verlassen, nach dem Vergleichen nur der Tag; zu kurz wird nicht verglichen', () => {
-  run(`DB = freshDB(); S.lang = 'sv'; document.querySelector = () => null; tellCmd('tell')`);
+  run(`DB = freshDB(); DB.tell = { sv:{ at:{ ${TELL.sv.slice(1).map(x => `${x.id}:'2026-01-01'`).join(', ')} } } }; S.lang = 'sv'; document.querySelector = () => null; tellCmd('tell'); DB.tell.sv.at = {}`);
   assert.deepEqual(J('[S.view, S.tell.step, S.tell.id]'), ['tell', 'hear', TELL.sv[0].id]);
   assert.ok(!/gammal kvinna|Hebel/.test(run('viewTell()')), 'der Text bleibt verborgen');
   run(`tellCmd('tellwrite'); S.tell.text = 'De hittade en död man.'; tellCmd('tellcmp')`);
@@ -62,5 +62,5 @@ test('Ablauf: Entwurf bleibt beim Verlassen, nach dem Vergleichen nur der Tag; z
   assert.deepEqual(J('DB.tell.sv'), { at:{ [TELL.sv[0].id]:run('today()') } }); assert.equal(run(`dayLog(today(), 'sv').n`), 1);
   // Weiterschreiben und noch einmal vergleichen zählt nicht doppelt
   run(`tellCmd('tellback'); tellCmd('tellcmp')`); assert.equal(run(`dayLog(today(), 'sv').n`), 1);
-  run(`tellCmd('tellnext')`); assert.equal(run('S.tell.id'), TELL.sv[1].id);
+  run(`tellCmd('tellnext')`); assert.notEqual(run('S.tell.id'), TELL.sv[0].id);
 });

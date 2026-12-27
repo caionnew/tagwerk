@@ -138,7 +138,7 @@ function pairMark(t, u){
 function pairBody(d, c, lang, quietBtn){
   const done = c.state === 'done';
   return `<p class="kicker">${kick(d.label, lang, c)}</p>
-    <div class="ex-a"><div class="dplayer"><button type="button" class="pbtn play" data-a="tplay" data-rate="0.9" data-text="${esc(d.say)}" aria-label="${esc(ui('Abspielen', lang, c))}">${PICO.play}</button><div class="dmid"><div class="dtrack"><i class="dp" style="--n:12"></i></div>${done || !quietBtn ? '' : `<p class="dsub"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>`}</div><button type="button" class="pbtn" data-a="tplay" data-rate="0.65" data-text="${esc(d.say)}" aria-label="${esc(ui('Langsam', lang, c))}">${PICO.slow}</button></div>
+    <div class="ex-a"><div class="dplayer"><button type="button" class="pbtn play" data-a="tplay" data-rate="${voiceRate(lang)}" data-text="${esc(d.say)}" aria-label="${esc(ui('Abspielen', lang, c))}">${PICO.play}</button><div class="dmid"><div class="dtrack"><i class="dp" style="--n:12"></i></div>${done || !quietBtn ? '' : `<p class="dsub"><button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button></p>`}</div><button type="button" class="pbtn" data-a="tplay" data-rate="${VOICE_SLOW}" data-text="${esc(d.say)}" aria-label="${esc(ui('Langsam', lang, c))}">${PICO.slow}</button></div>
     <div class="tq-o" lang="de">${d.options.map(o => `<button type="button" class="tq-b${done ? (o.t === d.full ? ' right' : o.t === c.input ? ' wrong' : ' dim') : ''}" data-a="genuspick" data-v="${esc(o.t)}"${done ? ' disabled' : ''}>${esc(o.de)}</button>`).join('')}</div></div>`;
 }
 // Rückmeldung: beide Sätze untereinander, der gehörte zuerst, jeder mit seiner Taste

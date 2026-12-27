@@ -3,7 +3,7 @@
    jedes Wort ausspricht. Es gibt sie darum erst, wenn die Aufnahme da ist (talReady). Ein Satz tritt auf wie einer aus der Satzbank
    (itemById), hat aber keine Wiederholung und kein Thema. say: Wort → so gesprochen; wer das Gesprochene hinschreibt, hat richtig gehört.
    Zwei Fassungen (seit 26.12.55, wo es beide gibt, Spanisch): Ein Satz kommt erst deutlich (Kennung mit d am Ende), und wenn du ihn beim
-   ersten Hören ganz verstanden hast, beim nächsten Mal wie unter Freunden. Ab Stufe 4 des Hördiktats gleich so. */
+   ersten Hören ganz verstanden hast, beim nächsten Mal wie unter Freunden. Passt das ohnehin schon besser zu deiner Hörstufe, kommt er gleich so (part_hoer.js). */
 function talParse(raw, lang){
   const say = new Map(); let target = '', spoken = '', html = '';
   raw.split(/(\{[^}]*\})/).forEach(x => {
@@ -27,6 +27,11 @@ const talReady = lang => tonCan() && talPacks(lang).length > 0;
 // Deutlich beim ersten Hören ganz verstanden: DB.ear[Sprache].t, je Satz eine Zahl
 const talNum = x => x.p * 100 + x.k;
 function talGot(item, al){ const L = earLog(item.lang), t = L.t = L.t || [], n = talNum(item.tal); if (item.tal.d && al.heard === dictWords(item.target).length && !t.includes(n)) t.push(n); }
+// Tempo: das gemessene des ganzen Päckchens. Deutlich schon verstanden: verschliffen eine halbe Stufe leichter
+function talDiff(item){
+  const x = item.tal, e = talEntry(item.lang, x.p, x.d), known = !x.d && (earOf(item.lang).t || []).includes(talNum(x));
+  const d = sayDiff(dictWords(item.target).length, e ? tonTempo(item.lang, talText(item.lang, x.p, true), e) : 1, x.d ? 'klar' : item.lang === 'es' ? 'frei' : 'locker'); if (known) d.s -= 0.5; return d;
+}
 // Derselbe Satz in der anderen Fassung, wenn es sie gibt
 const talOther = item => { const x = item.tal, id = `tal-${item.lang}-${x.p}-${x.k}${x.d ? '' : 'd'}`; return talEntry(item.lang, x.p, !x.d) ? talItem(id) : null; };
 // n Sätze, zuletzt gehörte nicht, von kurz nach lang
@@ -35,7 +40,7 @@ function talPick(lang, n){
   const all = talPacks(lang).flatMap(p => ALLTAG[lang][p].map((_, k) => `tal-${lang}-${p}-${k}`)), fresh = shuffle(all.filter(id => !recent.includes(id)));
   const out = fresh.concat(recent.filter(id => all.includes(id))).slice(0, n);
   mem[slot] = [...recent.filter(id => !out.includes(id)), ...out].slice(-Math.max(0, all.length - n));
-  const got = new Set(earLog(lang).t || []), easy = dictLevel(lang) < 4, pick = out.map(id => { const x = talItem(id).tal; return easy && !got.has(talNum(x)) && talEntry(lang, x.p, true) ? id + 'd' : id; });
+  const got = new Set(earLog(lang).t || []), pick = out.map(id => { const x = talItem(id).tal, d = !got.has(talNum(x)) && talEntry(lang, x.p, true) && talItem(id + 'd'); return d && hearFit(lang, talDiff(d)) < hearFit(lang, talDiff(talItem(id))) ? id + 'd' : id; });
   pick.forEach(id => talLoad(lang, talItem(id).tal.p, talItem(id).tal.d).catch(() => {}));
   return pick.map(id => [id, talItem(id).target.length + Math.random() * 12]).sort((a, b) => a[1] - b[1]).map(x => talItem(x[0]));
 }
@@ -53,7 +58,7 @@ function talPlay(item, rate, ev, auto, mark){
   talLoad(item.lang, item.tal.p, item.tal.d).then(({ el, t }) => {
     if (tok !== TALP.tok) { off(); return; }
     const a = t[item.tal.k], b = t[item.tal.k + 1] - 0.03; let on = false;
-    clearInterval(TALP.timer); audioEl = el; el.onended = null; el.playbackRate = slow ? 0.7 : 1; el.currentTime = a;
+    clearInterval(TALP.timer); audioEl = el; el.onended = null; el.playbackRate = slow ? TON_SLOW : 1; el.currentTime = a;
     el.onpause = () => { if (el.paused && tok === TALP.tok && on) { on = false; end(false); } };
     return el.play().then(() => {
       on = true; if (ev) ev.start('native', (b - a) * 1000 / el.playbackRate);

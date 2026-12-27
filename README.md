@@ -69,11 +69,26 @@ Details: [Architektur](docs/ARCHITECTURE.md) · [Inhalte pflegen](docs/CONTENT.m
 
 ## Daten und Datenschutz
 
-Der gesamte Lernstand liegt im Speicher des Browsers auf dem Handy. Es gibt kein Konto, keinen Server, keine Tracker und keine fremden Schriften. Nur bei einer Aktion werden Online-Dienste gefragt: Tatoeba (Suchwort bzw. Sprache für Nachschub), LanguageTool (dein Text, nur beim Prüfen), Wiktionary (das nachgeschlagene Wort, nur wenn es nicht im eingebauten Wörterbuch steht) und die Spracherkennung von Chrome (nur bei „Versteht dich die Spracherkennung?“). Aufnahmen beim Nachsprechen bleiben im Arbeitsspeicher des Handys und verschwinden beim Verlassen.
+Der gesamte Lernstand liegt im Speicher des Browsers auf dem Handy. Es gibt kein Konto, keinen eigenen Server, keine Tracker, keine Cookies und keine fremden Schriften. Aufnahmen beim Nachsprechen bleiben im Arbeitsspeicher des Handys und verschwinden beim Verlassen.
+
+Wer eine Datei von einem fremden Server lädt, übermittelt ihm dabei seine IP-Adresse. Das betrifft:
+
+- **GitHub Pages:** die App selbst, ihre Updates und die Aufnahmen.
+- **Wikimedia Commons:** die Bilder der Postkarten, beim ersten Zeigen; danach liegen sie auf dem Handy.
+- **Tatoeba:** neue Beispielsätze, auf Suche oder nach dem Tagwerk als Nachschub (abschaltbar in den Einstellungen). Gesendet wird das Suchwort bzw. die Sprache.
+- **Wikipedia:** ein Artikel, nur bei „Wikipedia-Fundstück“.
+- **Wiktionary:** das nachgeschlagene Wort, nur wenn es im eingebauten Wörterbuch fehlt und du online nachschlägst.
+- **LanguageTool:** dein Text, nur bei „Online prüfen“.
+- **Spracherkennung von Chrome:** deine Stimme, nur bei „Versteht dich die Spracherkennung?“.
 
 ## Quellen und Lizenzen
 
 - Beispielsätze und Aufnahmen von [Tatoeba](https://tatoeba.org) werden zur Laufzeit geladen und mit Urheber und Lizenz angezeigt (CC BY 2.0 FR bzw. CC0; Aufnahmen nach Lizenz der Sprecher).
+- Das Wikipedia-Fundstück und Einträge aus dem englischen [Wiktionary](https://en.wiktionary.org) werden zur Laufzeit geladen und mit Link gezeigt (CC BY-SA 4.0).
+- Postkarten: gemeinfreie Gemälde von [Wikimedia Commons](https://commons.wikimedia.org), zur Laufzeit geladen. Die Karten, ihre Absenderinnen und deren Geschichte sind erfunden.
+- Aufnahmen (Zweig `ton`): eigene Texte, gelesen von **Computerstimmen**, erzeugt mit der Gemini API von Google. Es spricht kein Mensch, und keine Stimme ahmt eine bestimmte Person nach. Die App sagt das unter Einstellungen, „Stimmen“.
 - Kartendaten: [Natural Earth](https://www.naturalearthdata.com) (gemeinfrei), aufbereitet über [world-atlas](https://github.com/topojson/world-atlas).
 - FSRS: Verfahren des Projekts [open-spaced-repetition](https://github.com/open-spaced-repetition); die Umsetzung hier ist eigenständig.
-- Satzbank, Wörterbuch, Texte und Code dieser App: eigene Inhalte. Eine Lizenz für das Repository ist noch nicht festgelegt.
+- Satzbank, Wörterbuch, Texte, Dialoge, Zeichnungen und Code dieser App: eigene Inhalte.
+
+**Nutzung:** Für dieses Repository ist keine Lizenz vergeben. Ansehen und auf GitHub forken ist nach den Nutzungsbedingungen von GitHub erlaubt, jede weitere Nutzung braucht eine Zustimmung. Für die Inhalte Dritter gelten die oben genannten Lizenzen.

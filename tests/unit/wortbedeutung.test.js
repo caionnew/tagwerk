@@ -55,6 +55,7 @@ test('Jede Zeile in data/hier.js: Ort gibt es, das Wort steht dort, die Bedeutun
   const textOf = key => {
     const [kind, a, b] = key.split(':');
     if (kind === 'post') { const lang = a.slice(0, 2), c = POST[lang].story.concat(POST[lang].fests || []).find(x => x.id === a); return c && [c.text, ...Object.values(c.s || {}), c.ex[0]].join(' '); }
+    if (/^dlg-/.test(b)) { const d = app.run(`dlgById('${a}', '${b.slice(4)}')`); return d && [app.get('dlgBody')(a, d), ...d.pick.flatMap(p => p.no.map(x => x[0])), ...d.q.flatMap(q => [q[3], ...q[4]])].join(' '); }
     const t = TEXTS[a].find(x => x.id === b) || app.run(`seriesPart('${a}', '${b}')`);
     // Fragen und Antworten in der Zielsprache gehören seit 26.12.49 dazu
     return t && [t.body, ...t.q.flatMap(q => [q[3] || '', ...(q[4] || [])])].join(' ');

@@ -240,7 +240,7 @@ const ACTIONS = {
   'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9, false, ''); },
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
-  'hoergo'(b, e, r){ const ex = r && r.queue[r.idx]; if (ex && ex.type === 'hoer') openText(r.lang, ex.t, 'listen', 'run'); },
+  'hoergo'(b, e, r){ const ex = r && r.queue[r.idx]; if (!ex || ex.type !== 'hoer') return; if (/^dlg-/.test(ex.t)) dlgOpen(r.lang, ex.t.slice(4), 'run'); else openText(r.lang, ex.t, 'listen', 'run'); },
   'hoerskip'(b, e, r){ if (r) hearLeave(r, true); },
   'hoerdone'(b, e, r){ if (r) hearLeave(r, false); },
   // Verstehen auch verschliffen, nachsprechen deutlich: Spanisch nimmt die deutliche Fassung (docs/HOEREN.md)
@@ -277,6 +277,7 @@ const ACTIONS = {
     goView('write');
   },
   'tell'(b, e, r, a){ tellCmd(a); },
+  'dlgs'(b, e, r, a){ dlgCmd(a, b); },
   'wsugg'(b, e, r, a){
     const w = S.write, wt = $('#wtext'); if (!w) return; if (wt) w.text = wt.value; Object.assign(w, suggWords(w.lang, (w.sugg || []).map(x => x.base))); render();
   },
@@ -591,7 +592,7 @@ const ACTIONS = {
     S.pop = null; render(); window.scrollTo(0, 0);
   }
 };
-const ACTION_ALIAS = { tellplay:'tell', tellslow:'tell', tellread:'tell', tellkey:'tell', tellhear:'tell', tellwrite:'tell', tellback:'tell', tellother:'tell', tellnext:'tell', tellcmp:'tell', telllt:'tell', spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tqde:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
+const ACTION_ALIAS = { dlgopen:'dlgs', dlgstep:'dlgs', dlgplay:'dlgs', dlgslow:'dlgs', dlgshow:'dlgs', dlgquiz:'dlgs', dlgde:'dlgs', dlgpick:'dlgs', dlgnext:'dlgs', dlgsay:'dlgs', dlgkeep:'dlgs', dlgpeek:'dlgs', dlggo:'dlgs', dlgask:'dlgs', dlgre:'dlgs', dlgorig:'dlgs', dlgsh:'dlgs', tellplay:'tell', tellslow:'tell', tellread:'tell', tellkey:'tell', tellhear:'tell', tellwrite:'tell', tellback:'tell', tellother:'tell', tellnext:'tell', tellcmp:'tell', telllt:'tell', spart:'sopen', snext:'sopen', sde:'sopen', treplay:'tplayall', tslow:'tplayall', tshowall:'tplayall', treveal:'tplayall', tsay:'tplayall', tquiz:'tplayall', tqnext:'tplayall', tqde:'tplayall', tpick:'tplayall', tkeep:'tplayall', tnexttext:'tplayall', rnext:'rplay', rprev:'rplay', rde:'rplay', rshow:'rplay', rslow:'rplay', shhear:'shadow', shalong:'shadow', shrec:'shadow', shstop:'shadow', shcancel:'shadow', shslow:'shadow', shhints:'shadow', shpo:'shadow', shpm:'shadow', shpab:'shadow', shseek:'shadow', shnext:'shadow', shquit:'shadow', shone:'shadow', shall:'shadow', shmine:'shadow', pron:'shadow', settings:'toSettings' };
 Object.entries(ACTION_ALIAS).forEach(([k, v]) => { ACTIONS[k] = ACTIONS[v]; });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -621,6 +622,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'answer' && r && r.cur) { r.cur.input = e.target.value; sizeGap(e.target); dictTick(); }
   if (e.target.id === 'wtext' && S.write) { S.write.text = e.target.value; saveDraftSoon(); }
   if (e.target.id === 'ttext' && S.tell) { S.tell.text = e.target.value; clearTimeout(tellSave); tellSave = setTimeout(() => { tellKeep(); save(); }, 800); }
+  if (e.target.id === 'dtext' && S.dlg) S.dlg.text[2 * S.dlg.k + 1] = e.target.value;
   if (e.target.id === 'bonusText' && r && r.bonus) r.bonus.text = e.target.value;
   if (e.target.id === 'ownDe' && S.own) S.own.de = e.target.value;
   if (e.target.id === 'ownT' && S.own) S.own.t = e.target.value;

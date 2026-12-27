@@ -1,5 +1,5 @@
 /* ---------- Ansichten ---------- */
-const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'tell', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
+const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'tell', 'dlgs', 'dlg', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
 const linkWords = (text, lang) => String(text).split(' ').map(w => /[A-Za-zÀ-ÿ0-9]/.test(w) ? `<span data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>` : esc(w)).join(' ');
 function monthRecap(){
   const t = today(), day = Number(t.slice(8, 10));
@@ -304,7 +304,7 @@ function restRowHtml(rest, mu, max, all){
   return `<button type="button" class="row mrest" data-a="toerr" aria-label="${esc(aria)}"><span class="txt">${mLine(`<span class="rt">${label}</span>`, `<span class="mval">${one ? pct(hi) : `${Math.round(lo * 100)}–${pct(hi)}`}</span>`)}${modelDotsHtml(rest, mu, max)}</span></button>`;
 }
 function viewExtra(){
-  if (!TON.list) tonList().then(() => { if (S.view === 'extra' && talReady(S.lang)) render(); });
+  if (!TON.list) tonList().then(() => { if (S.view === 'extra' && (talReady(S.lang) || dlgReady(S.lang))) render(); });
   const lang = S.lang, L = LANG[lang];
   // Dienste mit Internet: Hinweis nur, wenn gerade keine Verbindung besteht (statt immer „(online)“)
   const net = d => navigator.onLine === false ? 'Braucht eine Internetverbindung' : d;
@@ -325,7 +325,7 @@ function viewExtra(){
   <h2 class="grp">Lesen und Hören</h2>
   <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein guter Artikel, zufällig gewählt'), '')}${postGot(lang).length ? row('ref', 'Postkarten', `${plural(postGot(lang).length, 'Karte', 'Karten')} von ${POST[lang].from}`, ' data-r="post"', 'post') : ''}</div>
   <h2 class="grp">Hören und Sprechen</h2>
-  <div class="rows">${row('form', 'Genau hinhören', genOk(`pair_${lang}`) ? 'Zwei Sätze, ein Laut Unterschied: Welcher war es?' : noHear, ` data-g="pair_${lang}"${genOk(`pair_${lang}`) ? '' : ' disabled'}`, 'pair')}${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${talReady(lang) ? row('tal', 'Alltagssprache', lang === 'sv' ? 'Unter Freunden: ‹glöm inte å låsa›' : 'Erst deutlich, dann ‹¿qué ha pasao?›', '', 'tell') : ''}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
+  <div class="rows">${row('form', 'Genau hinhören', genOk(`pair_${lang}`) ? 'Zwei Sätze, ein Laut Unterschied: Welcher war es?' : noHear, ` data-g="pair_${lang}"${genOk(`pair_${lang}`) ? '' : ' disabled'}`, 'pair')}${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${talReady(lang) ? row('tal', 'Alltagssprache', lang === 'sv' ? 'Unter Freunden: ‹glöm inte å låsa›' : 'Erst deutlich, dann ‹¿qué ha pasao?›', '', 'tell') : ''}${dlgReady(lang) ? row('dlgs', 'Dialoge', 'Zuhören, reagieren, eine Rolle übernehmen', '', 'dlg') : ''}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
   <h2 class="grp">Schreiben und Sammeln</h2>
   <div class="rows">${row('write', 'Text schreiben', 'Ein paar Sätze, mit Auswertung')}${row('tell', 'Nacherzählen', 'Wahre Geschichte hören, aus dem Kopf aufschreiben, vergleichen')}${row('tat', 'Beispielsätze suchen', net('Echte Sätze aus Tatoeba'))}${row('own', 'Eigenen Satz eintragen', '')}</div>
   <h2 class="grp">Nachschlagen</h2>
@@ -429,7 +429,7 @@ function sheetOf(P){
   if (e) body = ctx ? `${ctx}<p class="pop-sub">Im Wörterbuch</p>${entryHtml}` : entryHtml;
   else if (ctx) body = `${ctx}<button type="button" class="go" data-a="popweb">Online nachsehen</button>`;
   else if (P.status === 'loading') body = '<p class="popl"><span class="dots">Suche bei Wiktionary</span></p>';
-  else if (P.status === 'web') body = P.web.length ? `<ul class="popweb">${P.web.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="src">Aus dem englischen Wiktionary</p>` : '<p class="popl">Auch bei Wiktionary nichts gefunden.</p>';
+  else if (P.status === 'web') body = P.web.length ? `<ul class="popweb">${P.web.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="src">Aus dem englischen <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(P.w.toLowerCase())}" target="_blank" rel="noopener">Wiktionary</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>` : '<p class="popl">Auch bei Wiktionary nichts gefunden.</p>';
   else if (P.status === 'error') body = `<p class="popl">${esc(P.err)}</p>`;
   else body = `<p class="popl">Nicht im eingebauten Wörterbuch.</p><button type="button" class="go" data-a="popweb">Online nachsehen</button>`;
   return sheetHtml('', 'Wörterbuch', `<div class="pophead"><span class="popw" lang="${P.lang}">${esc(P.w)}</span>${speakBtn(P.w, P.lang)}</div>
@@ -539,12 +539,13 @@ function viewSettings(){
     ${resetRowsHtml()}
   </div>
   <h2 class="grp">Über Tagwerk</h2>
-  <p class="src mt0">Version ${esc(APP_VERSION)}</p>`;
+  <p class="src mt0">Version ${esc(APP_VERSION)}. Quellen, Lizenzen und Datenschutz stehen <a href="https://github.com/caionnew/tagwerk#daten-und-datenschutz" target="_blank" rel="noopener">auf GitHub</a>.</p>`;
 }
 function render(){
   if (S.view !== 'radio' && S.radio) stopRadio();
   if (S.view !== 'text' && S.text && S.text.playing) stopReading();
   if (S.view !== 'tell' && S.tell && S.tell.playing) tellStop();
+  if (S.view !== 'dlg' && S.dlg && S.dlg.playing) dlgStop();
   // Nachsprechen verlassen: Mikrofon und Wiedergabe sofort aus, Aufnahmen verwerfen
   if (S.view !== 'shadow' && S.shadow) { shTeardown(); S.shadow = null; }
   if ((S.view === 'run' || S.view === 'runDone') && !S.run) S.view = 'home';
@@ -569,6 +570,8 @@ function render(){
     case 'text': h = S.text && !S.text.id && !S.text.wiki ? viewWikiLoading() : viewText(); break;
     case 'write': h = viewWrite(); break;
     case 'tell': h = viewTell(); break;
+    case 'dlgs': h = viewDlgs(); break;
+    case 'dlg': h = viewDlg(); break;
     case 'own': h = viewOwn(); break;
     case 'tat': h = viewTat(); break;
     case 'settings': h = viewSettings(); break;

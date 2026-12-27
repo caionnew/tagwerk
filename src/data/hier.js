@@ -154,6 +154,98 @@ cuenta = erzählt`,
   'text:es:guerracasa-4':`fondo = Bestand (eines Archivs)
 responde = bürgt (responde por él = bürgt für ihn)
 llamaron = beriefen ein`,
+  'text:sv:dlg-buss':`ses = sich treffen (vi skulle ju ses = wir wollten uns doch treffen)
+fick = musste (jag fick gå = ich musste laufen)
+om = in (om tio minuter = in zehn Minuten)
+lugnt = det är lugnt = alles gut, keine Sorge
+länge = så länge = solange, inzwischen
+fast = aber, allerdings
+får = då får det bli = dann nehme ich eben
+fixar = det fixar jag = mache ich
+längst = längst in = ganz hinten
+sen = zu spät dran, verspätet
+slut = aus, alle (fisken är slut = der Fisch ist aus)
+fel = tog fel på tiden = hat sich in der Uhrzeit vertan; på fel tunnelbana = in die falsche U-Bahn
+till = für (till sig själv = für sich selbst)`,
+  'text:sv:dlg-stugan':`skjuta = skjuta upp = aufschieben
+läggas = läggas om = neu gedeckt werden
+hel = en hel del = ziemlich viel
+precis = genau
+händer = Hände (med egna händer = mit eigenen Händen)
+mår = mår bra av = tut gut
+lösa = lösa ut = auszahlen
+löser = löser ut = auszahlt
+ställer = stellt
+stället = i stället = stattdessen
+råd = ha råd med = sich leisten können
+tanke = med tanke på = angesichts
+gång = på en gång = auf einmal
+låter = om vi låter någon = wenn wir jemanden … lassen; det låter = das klingt
+talar = talar för = spricht für
+hyr = hyr ut = vermieten
+rätt = det har du rätt i = da hast du recht
+läggs = läggs om = neu gedeckt wird`,
+  'text:es:dlg-cena':`oye = hör mal, du
+siempre = los de siempre = die übliche Runde
+hecho = estoy hecho polvo = ich bin völlig erledigt
+polvo = estoy hecho polvo = ich bin völlig erledigt
+curro = Arbeit (umgangssprachlich)
+venga = komm schon
+que = denn, weil (que no te vemos = denn wir sehen dich nicht); sonst: dass
+hace = hace un montón que = es ist ewig her, dass
+montón = hace un montón = seit einer Ewigkeit
+si = betont: Ya, si tienes razón = Ja, du hast ja recht
+razón = tienes razón = du hast recht
+quedado = habéis quedado = seid ihr verabredet
+paso = me paso = ich komme vorbei
+pasado = me he pasado = ich bin zu weit gegangen
+serio = va en serio = es ist ernst gemeint
+va = va en serio = es ist ernst gemeint
+casa = a casa = nach Hause
+cierto = por cierto = übrigens
+trae = bring mit
+otro = el otro día = neulich
+debo = te debo una = ich schulde dir was
+debes = me debes una = du schuldest mir was
+verdad = es verdad = stimmt
+luego = y luego = und dann; hasta luego = tschüss
+nada = de nada = gern geschehen
+duda = zögert
+llevar = mitbringen
+cree = no se lo cree = glaubt es ihm nicht
+ofende = se ofende = ist beleidigt`,
+  'text:es:dlg-alquiler':`vence = läuft ab
+apuntado = notiert (lo tenía apuntado = ich hatte es mir notiert)
+parte = por mi parte = von mir aus
+subirle = subirle el alquiler = Ihnen die Miete erhöhen
+subir = erhöhen
+caldera = Gastherme, Heizkessel
+lleva = lleva fallando = spinnt schon die ganze Zeit
+fallando = lleva fallando = spinnt schon die ganze Zeit
+razón = tiene razón = Sie haben recht
+pido = le pido disculpas = ich bitte Sie um Entschuldigung
+largas = dar largas = hinhalten
+dado = me ha dado largas = hat mich hingehalten
+cambiada = ausgetauscht
+parece = me parece = ich finde, das ist
+justo = fair, gerecht
+siempre = siempre que = vorausgesetzt, dass; sonst: immer
+retrase = se retrase = sich verspätet (zu spät zahlt)
+retrasado = me he retrasado = ich war zu spät dran
+cierto = es cierto = das stimmt
+mando = schicke
+importa = si no le importa = wenn es Ihnen nichts ausmacht
+escrito = por escrito = schriftlich
+falta = no hace falta = das ist nicht nötig
+hace = no hace falta = das ist nicht nötig
+retrasa = se retrasa = hat Verspätung
+retraso = me retraso = ich verspäte mich
+hecho = no ha hecho más que = hat immer nur
+pago = zahle
+mudo = me mudo = ich ziehe um
+cara = teuer
+acuerdo = Einigung
+avisó = meldete`,
   'text:sv:miljonprogrammet':`programmet = das Bauprogramm`,
   'text:sv:almedalen':`belagt = belegt, nachgewiesen`,
   'text:sv:amerika-5':`jorden = das Land, der Boden`,

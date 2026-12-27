@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Nimmt Lesetexte, Geschichten zum Nacherzählen und Reihen mit der Gemini API auf (seit 26.12.50). Läuft auf GitHub (.github/workflows/vertonen.yml), geht aber auch am Rechner:
+// Nimmt Lesetexte, Dialoge, Geschichten zum Nacherzählen und Reihen mit der Gemini API auf (seit 26.12.50). Läuft auf GitHub (.github/workflows/vertonen.yml), geht aber auch am Rechner:
 //   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --probe        (vier Texte zum Anhören)
-//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: postkarten, alltag, nacherzaehlen, texte, reihen)
+//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: postkarten, alltag, dialoge, nacherzaehlen, texte, reihen)
 //   … --neu sv:burken,es:nz-dali,sv:palme-2                           (genau diese noch einmal)
 //   … --weiter                                                        (nur, wenn ein Auftrag offen ist, für den täglichen Lauf)
 // Ergebnis im Zielordner: je Text eine .ogg (Opus), index.json für die App (part_ton.js), bericht.md zum Nachlesen.
 // Der Schlüssel steht nur in der Umgebungsvariable, nie in Dateien oder Meldungen. Gesendet werden Texte, die im Repo öffentlich sind.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { readWav, writeWav, cut, level, part } = require('./tonschnitt.js');
-const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE } = require('./regie.js');
+const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE } = require('./regie.js');
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -18,9 +18,13 @@ function script(paras, marks = {}){
   return paras.map(p => p.map(s => { const m = marks[i++]; return m ? `${m} ${s}` : s; }).join(' ')).join('\n\n');
 }
 // Anfrage für einen Eintrag aus bundles(). Zwei Texte mit zwei Stimmen (duo) gehen als Gespräch mit zwei Sprechern: So behält jeder Stimme und
-// Ton, und es zählt als eine Anfrage. slow: mit Pausenzeichen zwischen den Sätzen
+// Ton, und es zählt als eine Anfrage. slow: mit Pausenzeichen zwischen den Sätzen. Ein Dialog (cast) ist dieselbe Form, nur wechseln die beiden je Zeile
 const SPEAKERS = ['Speaker1', 'Speaker2'], voiceOf = u => ({ voice:u.voice, language:LANGS[u.lang] });
 function speechBody(job, slow){
+  if (job.cast) return { model:MODEL, store:false,
+    input:[{ type:'user_input', content:job.turns.map((t, i) => ({ type:'text', text:(i && slow ? '<short pause> ' : '') + t, annotations:[{ type:'speech_metadata', speaker:SPEAKERS[i % 2], style:job.cast[i % 2].style }] })) }],
+    response_format:{ type:'audio' },
+    generation_config:{ speech_config:{ speakers:job.cast.map((c, i) => ({ speaker:SPEAKERS[i], voice:c.voice, language:LANGS[job.lang] })) } } };
   const us = job.duo ? job.units : [job];
   return { model:MODEL, store:false,
     input:[{ type:'user_input', content:us.map((u, i) => ({ type:'text', text:(i ? '<short pause> ' : '') + (slow ? u.slow : u.script), annotations:[{ type:'speech_metadata', ...(job.duo ? { speaker:SPEAKERS[i] } : {}), style:u.style }] })) }],
@@ -93,11 +97,11 @@ async function record(job, opt){
       if (best && best.t && e instanceof ApiError) { opt.log(`  kein zweiter Versuch (${e.code})`); opt.spent = e.code === 'quota_exceeded' ? e : opt.spent; break; }
       // Stimme nicht angenommen: mit dem Ersatz noch einmal. job wird geändert, damit die richtige Stimme im Verzeichnis steht
       if ((e.status === 400 || e.status === 404) && !/api.?key/i.test(e.message) && job.units.some(u => u.alt)) {
-        opt.log(`  ${e.message}; mit Ersatzstimme`); job.units = job.units.map(u => (u.alt ? { ...u, voice:u.alt, alt:'' } : u)); job.voice = job.units[0].voice; body = speechBody(job); n--; continue;
+        opt.log(`  ${e.message}; mit Ersatzstimme`); job.units = job.units.map(u => (u.alt ? { ...u, voice:u.alt, alt:'', ...(u.cast ? { cast:u.cast.map(c => ({ ...c, voice:c.alt || c.voice })) } : {}) } : u)); job.voice = job.units[0].voice; job.cast = job.units[0].cast; body = speechBody(job); n--; continue;
       }
       if (e.status === 400 && job.duo && !/api.?key/i.test(e.message)) throw new ApiError(400, 'duo', e.message);
       // Kennt die Schnittstelle ein Feld nicht (mehr), ohne die beiden entbehrlichen weiterfragen
-      if (e.status !== 400 || job.duo) throw e;
+      if (e.status !== 400 || job.duo || job.cast) throw e;
       opt.log(`  ${e.message}; noch einmal ohne Sprachangabe`);
       body = { ...body, generation_config:{ speech_config:[{ voice:job.voice }] } }; delete body.store; res = await ask(body, opt);
     }
@@ -123,7 +127,7 @@ function report(index, open, stop, lost = []){
   return `# Aufnahmen\n\n${all.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.${cards}\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
     rows.map(([k, e]) => `| ${k} | ${e.v} | ${mmss(e.t[e.t.length - 1])} | ${pct(e.p)} | ${[e.z > Z_LIMIT ? 'Satzgrenzen prüfen' : '', e.miss ? `nicht gehört: ${e.miss}${e.more ? `, dafür: ${e.more}` : ''}` : ''].filter(Boolean).join('; ')} |`).join('\n') + '\n';
 }
-/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Alltagssprache, Postkarten, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
+/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Alltagssprache, Dialoge, Postkarten, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
    pack: was dasselbe Kennzeichen hat, passt zusammen in eine Anfrage, höchstens max Stück. */
 function jobs(app, month = new Date().getUTCMonth() + 1){
   const TEXTS = app.get('TEXTS'), TELL = app.get('TELL'), SERIES = app.get('SERIES'), split = app.get('textSentences'), hash = app.get('hash'), langs = Object.keys(LANGS);
@@ -144,10 +148,15 @@ function jobs(app, month = new Date().getUTCMonth() + 1){
     const P = p.map(x => app.get('talParse')(x[0], lang)), said = P.map(x => [clear ? x.target : x.spoken]), cast = need((clear ? ALLTAG.deutlich : ALLTAG)[lang][n], `Alltag ${lang} ${n + 1}`), key = app.get('talKey')(lang, n, clear);
     return { ...unit('alltag', lang, key.slice(3), app.get('talText')(lang, n, clear), said, [...cast, slowMarks(said)], { pack:key.slice(0, -2), max:2, duo:true, min:clear ? undefined : ALLTAG.min }), sentences:P.map(x => x.target) };
   })));
+  // Dialoge: eine Anfrage je Gespräch, Grenzen je Zeile (nicht je Satz): Zwischen zwei Stimmen liegt immer eine Pause, in einer schnellen Zeile nicht
+  const names = cast => cast.join(' und '), dialogs = turns(langs.map(lang => app.get('DIALOGE')[lang].map(d => {
+    const cast = need(DIALOGE[`${lang}:${d.id}`], `Dialog ${lang}:${d.id}`).map(([voice, style, alt]) => ({ voice, style, alt })), P = d.s.map(x => app.get('talParse')(x, lang)), said = P.map(x => [x.spoken]);
+    return { ...unit('dialoge', lang, `dlg-${d.id}`, app.get('dlgRaw')(d), said, [names(cast.map(c => c.voice)), names(cast.map(c => c.style))]), turns:said.flat(), cast, alt:cast.some(c => c.alt) ? names(cast.map(c => c.alt || c.voice)) : '', min:DIALOGE.min, sentences:P.map(x => x.target) };
+  })));
   const texts = langs.map(lang => TEXTS[lang].map(t => unit('texte', lang, t.id, t.body, split(t.body), need(REGIE[`${lang}:${t.id}`], `${lang}:${t.id}`), { pack:`texte-${lang}`, max:2, duo:true })));
   const mixed = turns(texts);
   const series = langs.flatMap(lang => SERIES[lang].flatMap(s => s.parts.map((p, i) => unit('reihen', lang, `${s.id}-${i + 1}`, p.body, split(p.body), need(REIHEN[`${lang}:${s.id}`], `${lang}:${s.id}`), { pack:`${lang}-${s.id}`, max:3 }))));
-  return [...talk, ...cards, ...tell, ...mixed, ...series];
+  return [...talk, ...dialogs, ...cards, ...tell, ...mixed, ...series];
 }
 /* Eine Anfrage je Eintrag. Gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag), darum kommen mehrere Texte zusammen: mit derselben
    Stimme hintereinander, oder zwei Lesetexte mit zwei Stimmen (duo). Grenze gut fünf Minuten: Länger lässt der Vortrag womöglich nach, und
@@ -204,7 +213,7 @@ async function main(args, env, opt = {}){
   // „Nur …“, während „Alles“ noch offen ist: vorziehen, danach geht es mit allem weiter
   if (val('was') && order.umfang !== 'alles' && [before.umfang, before.danach].some(x => /^alles?$/.test(x || ''))) order.danach = 'alles';
   const close = () => { if (order.danach) fs.writeFileSync(ORDER, JSON.stringify({ umfang:order.danach, leer:0, fehl:{}, ...(order.solo ? { solo:true } : {}) }) + '\n'); else fs.rmSync(ORDER, { force:true }); };
-  if (whole && !['alles', 'postkarten', 'alltag', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
+  if (whole && !['alles', 'postkarten', 'alltag', 'dialoge', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
   const scope = whole ? all.filter(j => order.umfang === 'alles' || j.kind === order.umfang) : [];
   if (whole && order.leer >= GIVE_UP) { close(); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
   const keep = () => fs.writeFileSync(ORDER, JSON.stringify(order) + '\n'), lost = j => whole && (order.fehl[j.key] || 0) >= GIVE_UP;

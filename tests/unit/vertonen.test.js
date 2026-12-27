@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), os = require('os'), path = require('path');
 const { readWav, writeWav, cut, level, pauses, weight } = require('../../tools/tonschnitt.js');
 const { script, compare, main, jobs, bundles, ask } = require('../../tools/vertonen.js');
-const { REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE } = require('../../tools/regie.js');
+const { REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE } = require('../../tools/regie.js');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp(), RATE = 8000;
 // „Sprache“: Ton mit schwankender Lautstärke, so lang, wie der Text erwarten lässt; Kommas werden kurze Pausen
@@ -115,10 +115,10 @@ test('Nacherzählen: drei Geschichten in einer Anfrage, danach drei Dateien mit 
   const b = bundles(jobs(app).filter(j => j.kind === 'reihen')); assert.ok(b.every(x => x.script.length < 5100 && new Set(x.units.map(u => u.pack)).size === 1)); assert.ok(b.some(x => x.units.length === 3)); assert.ok(b.length < 40, String(b.length));
 });
 const CARDS = bundles(jobs(app).filter(j => j.kind === 'postkarten')).length;
-test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache (sobald freigegeben), Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
-  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['alltag', 'postkarten', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
+test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache, Dialoge, Postkarten, Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
+  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['alltag', 'dialoge', 'postkarten', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
   const d = dir(); fs.writeFileSync(path.join(d, 'auftrag.json'), '{"umfang":"alle","leer":0,"fehl":{}}');
-  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:3 + CARDS + 8 + 1 })); assert.equal(r.done, 6 + jobs(app).filter(j => j.kind === 'postkarten').length + 24 + 2); assert.equal(index(d).texte['sv:tal-1'].t.length, 21); assert.ok(index(d).texte['es:tald-2'] && !index(d).texte['sv:tald-1'], 'deutliche Fassung nur auf Spanisch'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
+  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:3 + 4 + CARDS + 8 + 1 })); assert.equal(r.done, 6 + 4 + jobs(app).filter(j => j.kind === 'postkarten').length + 24 + 2); assert.equal(index(d).texte['sv:tal-1'].t.length, 21); assert.ok(index(d).texte['es:tald-2'] && !index(d).texte['sv:tald-1'], 'deutliche Fassung nur auf Spanisch'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
   await assert.rejects(run(dir(), ['--was', 'quatsch'], fakeApi()), /Unbekannter Umfang/);
 });
 test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft, ohne sie neu aufzunehmen', async () => {
@@ -135,7 +135,7 @@ test('Alltagssprache: die Stimme liest die gesprochene Schreibung, zwei Päckche
   for (const lang of ['sv', 'es']) A[lang].forEach((p, n) => { const e = index(d).texte[`${lang}:tal-${n + 1}`]; assert.equal(e.t.length, p.length + 1); assert.equal(e.h, app.get('hash')(app.get('talText')(lang, n))); });
 });
 test('Postkarten: Stimmen, die sonst nirgends lesen; jede Fassung nach Jahreszeit; Bericht und Verzeichnis verraten weder Orte noch Wörter', async () => {
-  const others = new Set([...Object.values(REGIE), ...Object.values(NACHERZAEHLEN).flat(), ...Object.values(REIHEN), ...ALLTAG.sv, ...ALLTAG.es].map(x => x[0]));
+  const others = new Set([...Object.values(REGIE), ...Object.values(NACHERZAEHLEN).flat(), ...Object.values(REIHEN), ...ALLTAG.sv, ...ALLTAG.es, ...Object.values(DIALOGE).filter(Array.isArray).flat()].flatMap(x => [x[0], x[2]]).filter(x => typeof x === 'string'));
   for (const l of ['sv', 'es']) { assert.ok(!others.has(POSTKARTEN[l].stimme[0]), l); POSTKARTEN[l].stimme.forEach(v => assert.ok(!others.has(v), v)); }
   const d = dir(), api = fakeApi({ garble:'något helt annat' }), log = [], P = app.get('POST'), postSaid = app.get('postSaid'), hash = app.get('hash');
   await run(d, ['--was', 'postkarten'], api, log); const T = index(d).texte;
@@ -152,6 +152,18 @@ test('Postkarten: dieselbe Karte nie zweimal in einer Anfrage, zuerst die Fassun
     for (const b of bundles(cards)) { const ids = b.units.map(u => owner[u.key]); assert.equal(new Set(ids).size, ids.length); assert.ok(ids.every(Boolean)); }
   }
 });
+test('Dialoge: eine Anfrage je Gespräch, die Sprecher wechseln je Zeile, Grenzen je Zeile; Ersatzstimmen für beide', async () => {
+  const D = app.get('DIALOGE'), d = dir(), api = fakeApi(), r = await run(d, ['--was', 'dialoge'], api); assert.deepEqual([r.done, r.open], [4, 0]);
+  for (const l of ['sv', 'es']) for (const x of D[l]) {
+    const c = DIALOGE[`${l}:${x.id}`]; assert.equal(c.length, 2, x.id); assert.notEqual(c[0][0], c[1][0]); c.forEach(y => assert.ok(y[1].length > 5 && y[1].length < 80, y[1]));
+    const e = index(d).texte[`${l}:dlg-${x.id}`]; assert.equal(e.t.length, x.s.length + 1); assert.equal(e.h, app.get('hash')(x.s.join('\n'))); assert.equal(e.v, `${c[0][0]} und ${c[1][0]}`); assert.equal(app.run(`TON.list = ${JSON.stringify({ [`${l}:dlg-${x.id}`]:e })}; !!dlgEntry('${l}', DIALOGE.${l}[${D[l].indexOf(x)}])`), true, 'die App erkennt sie');
+  }
+  assert.equal(Object.keys(DIALOGE).length - 1, D.sv.length + D.es.length, 'nichts Überzähliges in der Regie'); app.run('TON.list = null');
+  const b = api.seen.find(x => JSON.stringify(x.input).includes('hecho polvo')), who = b.input[0].content.map(c => c.annotations[0].speaker); assert.deepEqual(who.slice(0, 4), ['Speaker1', 'Speaker2', 'Speaker1', 'Speaker2']); assert.match(b.input[0].content[3].text, /quedao/); assert.equal(b.generation_config.speech_config.speakers.length, 2);
+  // Kennungen aus der größeren Bibliothek abgelehnt: beide Ersatzstimmen, Schwedisch hat keine und braucht keine
+  const no = dir(), refuse = async (u, i) => (JSON.stringify(JSON.parse(i.body).generation_config || '').includes('es-es-') ? { ok:false, status:400, text:async () => '{"error":{"code":"invalid_request","message":"Unknown voice"}}' } : api.get(u, i));
+  await run(no, ['--was', 'dialoge'], { get:refuse }); assert.match(index(no).texte['es:dlg-cena'].v, /^Laomedeia und Zubenelgenubi$/);
+});
 test('„Nur …“ während „Alles“ offen ist: vorgezogen, danach geht „Alles“ weiter', async () => {
   const d = dir(); await run(d, ['--was', 'alles'], fakeApi({ quotaAfter:1 })); assert.equal(order(d).umfang, 'alles');
   await run(d, ['--was', 'postkarten'], fakeApi({ quotaAfter:1 })); assert.equal(order(d).umfang, 'postkarten'); assert.equal(order(d).danach, 'alles');
@@ -160,7 +172,7 @@ test('„Nur …“ während „Alles“ offen ist: vorgezogen, danach geht „A
 });
 test('Stimme aus der größeren Bibliothek nicht angenommen: Ersatzstimme, ohne die Zwei-Sprecher-Form aufzugeben', async () => {
   const api = fakeApi(), refuse = async (u, i) => { const s = JSON.parse(i.body).generation_config; return s && JSON.stringify(s).includes('es-es-') ? { ok:false, status:400, text:async () => '{"error":{"code":"invalid_request","message":"Unknown voice"}}' } : api.get(u, i); };
-  const d = dir(); await run(d, ['--was', 'alles'], { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') && api.seen.length > 11 ? { ok:false, status:429, text:async () => '{"error":{"code":"quota_exceeded","message":"daily"}}' } : refuse(u, i)) });
+  const d = dir(); await run(d, ['--was', 'alles'], { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') && api.seen.length > 19 ? { ok:false, status:429, text:async () => '{"error":{"code":"quota_exceeded","message":"daily"}}' } : refuse(u, i)) });
   const T = index(d).texte, v = Object.keys(T).filter(k => k.startsWith('es:pk-')).map(k => T[k].v); assert.ok(v.length && v.every(x => x === POSTKARTEN.es.stimme[1])); assert.notEqual(order(d).solo, true);
 });
 test('Abgleich: „i dag“ und „idag“, „km/h“ und „kilometer i timmen“ sind dasselbe', () => {

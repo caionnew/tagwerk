@@ -2,6 +2,16 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.59
+**Dialoge: zuhören, reagieren, eine Rolle übernehmen.** Zwei Gespräche je Sprache, gesprochen von zwei Stimmen. Du findest sie unter Üben, „Hören und Sprechen“, sobald ihre Aufnahmen da sind.
+- **Zuhören:** Der Text bleibt verborgen, danach kommen drei Fragen. Ein Dialog kann auch das Hörstück im Tagwerk sein.
+- **Reagieren:** Das Gespräch hält an, wenn du dran bist. Drei Sätze stehen zur Wahl, alle richtig gebaut, einer passt. Bei den anderen steht, warum nicht.
+- **Deine Rolle:** Du bekommst einen Auftrag auf Deutsch und sprichst oder schreibst. Danach steht das Original neben deiner Fassung. Bewertet wird nichts.
+- Nach jedem Schritt kannst du aufhören. Zum Schluss lassen sich deine Zeilen nachsprechen.
+- **Vertonen auf GitHub:** Dialoge kommen gleich nach der Alltagssprache dran; neu ist auch die Auswahl „Nur Dialoge“.
+
+**Quellen und Datenschutz vollständig.** Das README nennt jetzt alle Quellen, die Computerstimmen und jeden Dienst, an den die App etwas sendet. In den Einstellungen führt ein Link dorthin. Einträge aus dem Wiktionary zeigen Link und Lizenz.
+
 ## 26.12.58
 **Zuhören gehört jetzt zum Tagwerk.** Alle zwei bis drei Tage steht zum Schluss ein kurzer Text, nur zum Hören, mit seinen Fragen. Übst du beide Sprachen, wechseln sie sich ab.
 - Dafür entfallen an dem Tag die gemischten Übungen („Fehler finden“, „Umbauen“ und andere) und das Diktat. Wiederholungen, neue Sätze und die Übung des Tages bleiben.

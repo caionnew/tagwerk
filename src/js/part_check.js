@@ -1264,9 +1264,9 @@ function next(){
 function runStep(r){
   r.idx++;
   if (r.endless && r.idx >= r.queue.length) r.queue.push({ type:'gen', gen:r.gen });
-  while (r.queue[r.idx] && r.queue[r.idx].type === 'hoer' && (r.quiet || !textById(r.lang, r.queue[r.idx].t) || r.idx < r.queue.length - 1)) { const [h] = r.queue.splice(r.idx, 1); if (!r.quiet && textById(r.lang, h.t)) r.queue.push(h); }
+  while (r.queue[r.idx] && r.queue[r.idx].type === 'hoer' && (r.quiet || !pieceById(r.lang, r.queue[r.idx].t) || r.idx < r.queue.length - 1)) { const [h] = r.queue.splice(r.idx, 1); if (!r.quiet && pieceById(r.lang, h.t)) r.queue.push(h); }
   if (r.idx >= r.queue.length) { finishRun(); return; }
-  prepCur(); persistRun(); if (S.view === 'text') S.view = 'run'; render(); window.scrollTo(0, 0);
+  prepCur(); persistRun(); if (S.view === 'text' || S.view === 'dlg') S.view = 'run'; render(); window.scrollTo(0, 0);
 }
 function finishRun(){
   const r = S.run;

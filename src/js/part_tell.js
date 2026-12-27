@@ -28,7 +28,7 @@ function tellKeep(){
 // Der Bildschirm bleibt an, solange vorgelesen wird (gut 40 Sekunden ohne Antippen)
 function tellAwake(on){
   if (!on) { try { if (tellWake) tellWake.release(); } catch (e) {} tellWake = null; return; }
-  try { if (!tellWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (S.tell && S.tell.playing) tellWake = l; else l.release(); }).catch(() => {}); } catch (e) {}
+  try { if (!tellWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if ((S.tell && S.tell.playing) || (S.dlg && S.dlg.playing)) tellWake = l; else l.release(); }).catch(() => {}); } catch (e) {}
 }
 function tellStop(){ tellAwake(false); tellToken++; clearTimeout(tellTimer); if (S.tell) { S.tell.playing = false; tonPause(S.tell); } try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
 // how 'tts': bei der Stimme des Geräts bleiben, auch wenn inzwischen eine Aufnahme da ist (wie readPlay)

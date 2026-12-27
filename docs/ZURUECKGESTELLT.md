@@ -216,7 +216,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Die zweite Aufgabe beim Muster mitzählen (C+).** Sie kommt kurz nach der Erklärung; gezählt würde, was noch im Kurzzeitgedächtnis liegt.
 - **Jeden fehlenden Akzent in Verbformen weiter als fast richtig werten (C).** ‹hablo› für ‹habló› ist eine andere Person in einer anderen Zeit, kein Tippfehler.
 - **Erinnerung über eine Kalenderdatei (C+).** Ohne Server keine verlässlichen Benachrichtigungen; ein täglicher Kalendertermin mit Link zur App ginge, ersetzt aber kaum einen selbst gestellten Wecker.
-- **Kurze Dialoge zum Mitspielen (C+).** Wertvoll, aber jeder Dialog muss von Hand geschrieben und geprüft werden; Lesetexte bringen pro Aufwand mehr.
+- **Kurze Dialoge zum Mitspielen (C+, dann gebaut in 26.12.59).** Zurückgestellt, weil jeder Dialog von Hand geschrieben und geprüft werden muss und die Stimme des Geräts keine zwei Leute spielen kann. Mit den Aufnahmen gilt das zweite nicht mehr (HOEREN.md, „Dialoge“).
 - **Wörter zum Einbauen passend zur Schreibaufgabe (C).** Die App weiß nicht, welches Wort zu welchem Thema passt; das wäre Raten. Stattdessen gibt es seit 24.29.0 fünf Grundformen und „Andere Wörter“.
 - **Zurück auf „Heute“ in Firefox.** Die Geste verlässt dort die App, Firefox zeigt dann je nach Version eine leere Seite. Eine Web-App kann sich nicht selbst schließen, und die Geste auf „Heute“ abzufangen hieße, Nutzer in der App festzuhalten.
 - **Neue Sätze erst zeigen, dann abfragen (C).** Bei Grammatik-Sätzen führen Regel und Deutsch zur Lösung; ein Lesedurchgang vorab verdoppelt die Zeit für neue Sätze, ohne dass mehr hängen bleibt. Für feste Wendungen mit fremdem Bild gibt es seit 24.55 beim ersten Kontakt das wörtliche Bild als Hinweis.

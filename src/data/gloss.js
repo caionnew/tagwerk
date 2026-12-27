@@ -1,6 +1,18 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `tokig||verrückt; bli tokig på = verrückt werden von
+sv: `pastan|pasta|die Pasta, die Nudeln
+betalningen|betalning|die Zahlung
+rimligt|rimlig|vernünftig, angemessen (t-Form)
+gud||Gott; men gud = ach du meine Güte
+pasta||Pasta, Nudeln (en-Wort)
+toppen||super, spitze
+baren|bar|die Bar
+värdera||schätzen, bewerten (den Wert)
+betalning||Zahlung (en-Wort)
+rimlig||vernünftig, angemessen
+förutsättning||Voraussetzung, Bedingung (en-Wort)
+rådet|råd|der Rat, der Ratschlag
+tokig||verrückt; bli tokig på = verrückt werden von
 drunkna||ertrinken
 hyresvärd||Vermieter (en-Wort)
 text||Text (en-Wort)
@@ -6167,7 +6179,17 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `aparcar||parken
+es: `dani||Dani (Name, Kurzform von Daniel)
+andrés||Andrés (Name)
+uf||uff
+animar||aufmuntern, ermuntern; animarse = sich aufraffen
+anímate|animar|gib dir einen Ruck; Kopf hoch
+paco||Paco (Name, Kurzform von Francisco)
+eh||hm?, ja? (hakt nach)
+sensato||vernünftig
+retrasar||verzögern; retrasarse = sich verspäten
+reparación||Reparatur
+aparcar||parken
 enfadar||ärgern, verärgern; enfadarse = wütend werden
 malentendido||das Missverständnis (el malentendido)
 postre||der Nachtisch (el postre)

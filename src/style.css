@@ -1398,6 +1398,27 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .nz-b .nz-u.none{ font-family:var(--sans); font-size:var(--fs-4); }
 .nz-x{ margin:0; padding:0; list-style:none; font-family:var(--serif); font-size:var(--fs-7); line-height:1.5; }
 .nz [data-a="lookup"], .nz-x [data-a="lookup"], .nz-read [data-a="lookup"], .nz-t [data-a="lookup"]{ cursor:pointer; }
+/* Dialoge: Spur auf zwei Höhen, oben der andere, unten du; im Gespräch deine Zeilen eingerückt */
+.dl-track .dp{ height:36px; padding:7px 0; }
+.dl-track .dl-you{ align-items:flex-start; }
+.dl-track .dl-me{ align-items:flex-end; }
+.dl-track .dp.on::before{ transform:scaleY(1.5); }
+.dl-steps{ margin-top:12px; }
+.dl-done::before{ content:'✓ '; }
+.hint.dl-sit{ margin:6px 0 0; }
+.tteaser.dl-sit{ font-family:var(--sans); font-size:var(--fs-5); }
+.lead-s.dl-lead{ margin:2px 4px 16px; font-size:var(--fs-6); line-height:1.5; }
+.dl-all > .dl-me{ margin-left:28px; }
+.nz-b .dl-n{ margin-bottom:2px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
+.nz-b .dl-said{ margin-top:4px; font-family:var(--serif); font-size:var(--fs-6); color:var(--muted); }
+.dl-said .lbl-s{ font-family:var(--sans); }
+.dl-src{ display:flex; align-items:flex-start; gap:12px; margin-top:12px; }
+.dl-src .tq-src{ margin:0; }
+.dl-peek{ margin:10px 0 12px; }
+.sdots i.past{ background:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.dl-src + .tq-o, .dl-src + .tq-q{ margin-top:14px; }
+.dl-why{ display:block; margin-top:6px; font-size:var(--fs-5); line-height:1.45; color:var(--ink); }
+.tq .tw{ margin:0; }
 /* Genau hinhören: beide Sätze zum Vergleichen, jeder mit seiner Taste; das Wort mit dem Unterschied kräftig */
 .prs{ list-style:none; margin:10px 0 0; padding:0; }
 .prs li{ display:flex; align-items:center; gap:12px; padding:9px 0; }

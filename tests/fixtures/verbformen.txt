@@ -574,6 +574,7 @@ sv välta (Gruppe 2): välter, välte, vält; vält, vält, välta; välts, väl
 sv vända (Gruppe 2): vänder, vände, vänt; vänd, vänt, vända; vänds, vändes
 sv vänja (unregelmäßig): vänjer, vande, vant; van, vant, vana; vänjs, vandes
 sv vänta (Gruppe 1): väntar, väntade, väntat; väntad, väntat, väntade; väntas, väntades
+sv värdera (Gruppe 1): värderar, värderade, värderat; värderad, värderat, värderade; värderas, värderades
 sv växa (unregelmäßig): växer, växte, vuxit/växt
 sv växla (Gruppe 1): växlar, växlade, växlat; växlad, växlat, växlade; växlas, växlades
 sv åka (Gruppe 2): åker, åkte, åkt; åkt, åkt, åkta; åks, åktes
@@ -651,6 +652,7 @@ es ametrallar: ametrallo ametralla ametrallamos, ametrallé ametralló ametralla
 es amortiguar: amortiguo amortigua amortiguamos, amortigüé amortiguó amortiguaron, amortigüe amortigüemos, amortiguaré, amortiguara, amortiguado, amortiguando, amortigua amortiguad
 es ampliar: amplío amplía ampliamos, amplié amplió ampliaron, amplíe ampliemos, ampliaré, ampliara, ampliado, ampliando, amplía ampliad
 es andar: ando anda andamos, anduve anduvo anduvieron, ande andemos, andaré, anduviera, andado, andando, anda andad
+es animar: animo anima animamos, animé animó animaron, anime animemos, animaré, animara, animado, animando, anima animad
 es anular: anulo anula anulamos, anulé anuló anularon, anule anulemos, anularé, anulara, anulado, anulando, anula anulad
 es anunciar: anuncio anuncia anunciamos, anuncié anunció anunciaron, anuncie anunciemos, anunciaré, anunciara, anunciado, anunciando, anuncia anunciad
 es añadir: añado añade añadimos, añadí añadió añadieron, añada añadamos, añadiré, añadiera, añadido, añadiendo, añade añadid
@@ -1235,6 +1237,7 @@ es retener: retengo retiene retenemos, retuve retuvo retuvieron, retenga retenga
 es retirar: retiro retira retiramos, retiré retiró retiraron, retire retiremos, retiraré, retirara, retirado, retirando, retira retirad
 es retractarse: retracto retracta retractamos, retracté retractó retractaron, retracte retractemos, retractaré, retractara, retractado, retractando, retracta retractad
 es retransmitir: retransmito retransmite retransmitimos, retransmití retransmitió retransmitieron, retransmita retransmitamos, retransmitiré, retransmitiera, retransmitido, retransmitiendo, retransmite retransmitid
+es retrasar: retraso retrasa retrasamos, retrasé retrasó retrasaron, retrase retrasemos, retrasaré, retrasara, retrasado, retrasando, retrasa retrasad
 es retratar: retrato retrata retratamos, retraté retrató retrataron, retrate retratemos, retrataré, retratara, retratado, retratando, retrata retratad
 es reunir: reúno reúne reunimos, reuní reunió reunieron, reúna reunamos, reuniré, reuniera, reunido, reuniendo, reúne reunid
 es revelar: revelo revela revelamos, revelé reveló revelaron, revele revelemos, revelaré, revelara, revelado, revelando, revela revelad

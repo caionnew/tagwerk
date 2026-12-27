@@ -280,6 +280,21 @@ Je Satz `[Satz mit {geschrieben|gesprochen}, Deutsch]`, 20 je Päckchen, höchst
 
 Tests: tests/unit/tal.test.js (jedes Wort nachschlagbar; wer das Gesprochene schreibt, hat nichts falsch).
 
+### Dialoge (`DIALOGE` in `src/data/dialoge.js`, seit 26.12.59)
+
+Zehn Zeilen, abwechselnd gesprochen, die erste vom anderen, die letzte von dir. Felder: `sit` (Lage in ein, zwei Sätzen), `who` (die Namen, du bist der zweite), `s` (Zeilen, mit `{geschrieben|gesprochen}` wie in der Alltagssprache), `cue` und `de` (je Zeile von dir der Auftrag und die Übersetzung), `pick` (drei Stellen mit je zwei falschen Sätzen und dem Grund), `q` (drei Fragen wie bei den Lesetexten), `keep`, `style` (klar, locker, frei). Regeln:
+
+- **Gesprochen, nicht geschrieben:** Füllwörter, Rückfragen, halbe Sätze. Laut lesen; was niemand so sagt, fliegt raus.
+- **Jemand will etwas.** Ein kleiner Konflikt oder ein Plan, der sich ändert, trägt zehn Zeilen; reines Auskunftgeben nicht.
+- **Ein falscher Satz ist richtig gebaut und passt in keiner Lesart,** auch nicht ironisch oder ausweichend. Alle Leser prüfen: Könnte jemand das hier wirklich antworten? Dann ist er unbrauchbar.
+- **Der Grund lehrt etwas:** am besten eine echte Verwechslung (ja und jo, ha råd und råd, me paso und me he pasado, dar largas), sonst, worauf der Satz antworten würde.
+- **Aus dem Auftrag folgt die Zeile,** aber nicht ihr Wortlaut. Alles, was der andere danach braucht, muss im Auftrag stehen.
+- **Die Lage verrät keine Antwort** auf eine Frage.
+- **Nur eine Achse schwer:** leichter Inhalt schnell und locker, schwerer ruhig.
+- Jede Änderung an `s` macht die Aufnahme ungültig. Zu einem neuen Dialog gehören eine Zeile unter `DIALOGE` in `tools/regie.js` (zwei verschiedene Stimmen, nie die der Postkarten), Bedeutungen in `hier.js` (`text:sv:dlg-<id>`) und `node tools/stufen.js --write`.
+
+Tests: tests/unit/dialog.test.js (Aufbau, jedes Wort nachschlagbar), tests/e2e/dialog.spec.js (Bedienung).
+
 ### Umbauen (`src/js/forms.js`, seit 24.154.0)
 
 Familien mit Gewicht in `TRANS_SV` und `TRANS_ES`, gezogen mit `transPick`. Schwedisch: Nebensatz (`svBisats`), Begründung (`svCause`, `SV_CAUSE`: eftersom und därför att mit Nebensatz, för ohne Änderung), Satzanfang (`svFront`), Zeitangabe vorn (`svWhen`, `SV_WHEN`: igår und förra veckan mit Präteritum und Inversion, i morgon und varje dag nur Inversion; varje dag nur mit Verben aus `SV_HABIT`), wiedergegebene Rede (`svTold`, Rahmen in `SV_REPORT`: Pronomen, Wortstellung, nach Rahmen in der Vergangenheit Präteritum oder Präsens), indirekte Frage (`svAsked`: om oder varför, Pronomen, Wortstellung), Antwort mit Pronomen (`svIt`, Nomen nach einem Genitiv in `SV_ASKNOUN`: den/det/dem und die Stellung von inte), Nomen tauschen (`svAgree`, `SV_AGREE`, das neue Nomen in der Grundform; ett-Wörter ohne eigene Mehrzahl in `SV_ZERO_PL` gelten auch als Mehrzahl), Verneinung (`svIngen`, seit 26.12.7: ingen als Objekt nur bei einfachem Verb im Hauptsatz, sonst inte … någon; als Subjekt `SV_NO_SUBJ` bleibt ingen; rückwärts mit „I går …“; `art` und `bare` je Zeile sagen, ob auch „inte hittat en …“ und „inte fått svar“ üblich sind; wiedergegeben nur Sätze mit jag oder det, weil aus „vi“ „de“ oder „vi“ werden kann). Spanisch: Modus (`esMood`, mit Auslösern für den Indikativ wie creo que und Paaren wie para que/porque, cuando mit Kommendem/mit Gewohnheit, no es cierto que/es cierto que), Zeit (`esWhen`: ayer und el lunes pasado, de niño und antes, mañana), Ayer → Hoy (`esToday`, „wie in Spanien“: `norm`, `other` und `nf` in den Daten, das Indefinido ist „Andere Norm“), wiedergegebene Rede (`esTold`: Person, Possessiv mit `{P}` in `ES_SAID`, Bitten mit Subjuntivo), Antwort mit Pronomen (`esIt`, `ES_OBJ` mit Possessiv statt Artikel: Stellung und Form getrennt, die Form zählt beim Genus, wenn das Nomen es nicht zeigt), Nomen tauschen (`esAgree`, Personen in `ES_PEOPLE`), si-Satz (`esIf`, `ES_IF`: wirklich → unwirklich jetzt oder in der Vergangenheit, „Si mañana …“ mit Präsens nach si; Sätze, die mit „mañana“ schief klängen, tragen `nm`), Imperativ mit Pronomen (`esOrder`, `ES_ORDER`, seit 26.12.7: verneint, bejaht, mit usted, nach quiero que; die Formen mit Akzent stehen von Hand da und werden im Test gegen die Konjugation geprüft).

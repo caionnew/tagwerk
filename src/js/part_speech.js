@@ -48,6 +48,7 @@ function soundOff(){ SND.n++; SND.text = ''; clearTimeout(SND.watch); paintSound
 // Jeden laufenden Ton beenden, Aufnahme wie Sprachausgabe
 function stopSound(){ pauseClip(); if (S.text && S.text.ton && S.text.playing) { stopReading(); setTimeout(() => { if (S.view === 'text') render(); }, 0); }
   if (S.tell && S.tell.ton && S.tell.playing) { tellStop(); setTimeout(() => { if (S.view === 'tell') render(); }, 0); }
+  if (S.dlg && S.dlg.playing) { dlgStop(); setTimeout(dlgDraw, 0); }
   try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} soundOff(); }
 // ev (optional): start(), end(fehler), word(Zeichenposition) für Messung und Mitlesen
 function speak(text, lang, rate, ev){

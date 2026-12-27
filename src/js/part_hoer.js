@@ -82,14 +82,15 @@ const sentRate = (lang, words) => Math.round(Math.max(0.85, Math.min(1.1, 1 + (h
    nichts: Zugehört ist zugehört. DB.ear[Sprache].z: Tag des letzten Hörstücks. */
 const HEAR_GAP = 2, HEAR_MAX = 150, HEAR_AGAIN = 60;
 const textDur = e => e.t[e.t.length - 1] - e.t[0], fmtDur = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-// Was in Frage kommt: Texte mit Aufnahme bis zweieinhalb Minuten, noch nicht gehört, von einer Reihe nur der nächste Teil. Ist alles
+// Was in Frage kommt: Texte und Dialoge mit Aufnahme bis zweieinhalb Minuten, noch nicht gehört, von einer Reihe nur der nächste Teil. Ist alles
 // gehört, das am längsten Vergangene. Zuerst, was zur Hörstufe passt; eine begonnene Reihe geht vor, eine neue fängt nicht so leicht an
 function hearPool(lang){
   const seen = (DB.used && DB.used.texts) || {}, ok = t => { const e = tonEntry(`${lang}:${t.id}`, t.body); return !!e && textDur(e) <= HEAR_MAX; };
   const all = TEXTS[lang].map(t => ({ t, plus:0 }));
   seriesList(lang).forEach(s => { const st = seriesState(lang, s); if (!st.all) all.push({ t:partText(s, st.next), plus:st.n ? (dayDiff(today(), st.last) <= 21 ? -0.4 : 0) : 0.2 }); });
+  DIALOGE[lang].forEach(d => { if (dlgEntry(lang, d)) all.push({ t:dlgText(lang, d), plus:0 }); });
   const can = all.filter(x => ok(x.t)), last = t => (seen[`${lang}:${t.id}`] || {}).last || '', fresh = can.filter(x => !last(x.t));
-  const far = x => hearFit(lang, textDiff(lang, x.t.id, x.t.body, true, x.t.level)) + x.plus;
+  const far = x => hearFit(lang, pieceDiff(lang, x.t)) + x.plus;
   if (fresh.length) return fresh.sort((a, b) => far(a) - far(b)).map(x => x.t);
   return can.filter(x => dayDiff(today(), last(x.t)) >= HEAR_AGAIN).sort((a, b) => last(a.t).localeCompare(last(b.t))).map(x => x.t);
 }
@@ -107,22 +108,22 @@ function hearFill(lang, queue){
 }
 const hearRes = (lang, id) => { const d = ((DB.used && DB.used.texts) || {})[`${lang}:${id}`]; return d && d.last === today() ? d : null; };
 function hearRunHtml(r, ex){
-  const lang = r.lang, t = textById(lang, ex.t), e = tonEntry(`${lang}:${ex.t}`, t.body), s = t.series && seriesById(lang, t.series), d = hearRes(lang, ex.t);
-  const tags = [s ? `${esc(s.title)}, Teil ${t.part + 1}` : esc(t.topic), s ? seriesLevel(lang, s, true) : textLevel(lang, t, true), e ? fmtDur(textDur(e)) : ''].filter(Boolean);
+  const lang = r.lang, t = pieceById(lang, ex.t), e = tonEntry(`${lang}:${ex.t}`, t.body), s = t.series && seriesById(lang, t.series), d = hearRes(lang, ex.t);
+  const tags = [s ? `${esc(s.title)}, Teil ${t.part + 1}` : esc(t.topic), s ? seriesLevel(lang, s, true) : t.dlg ? dlgLevel(lang, t.dlg) : textLevel(lang, t, true), e ? fmtDur(textDur(e)) : ''].filter(Boolean);
   const btn = d ? '<button type="button" class="primary" data-a="hoerdone">Weiter</button>' : '<button type="button" class="ghost" data-a="hoerskip">Heute nicht</button><button type="button" class="primary" data-a="hoergo">Zuhören</button>';
   return runBar(r) + `<section class="ex hoer"><p class="kicker">Zum Schluss: zuhören</p><div class="tchips">${tags.map(x => `<span class="tag">${x}</span>`).join('')}</div>
     <h2 class="rtitle" lang="${lang}">${hangLead(esc(t.title))}</h2>${s && !d ? seriesRecap(t, lang) : ''}
-    <p class="hint">${d ? `Gehört, ${d.best} von ${t.q.length} Fragen richtig.` : `Der Text bleibt verborgen, danach kommen ${t.q.length === 2 ? 'zwei' : 'drei'} Fragen.`}</p></section><div class="actionbar"><div class="in">${btn}</div></div>`;
+    <p class="hint">${d ? `Gehört, ${d.best} von ${t.q.length} Fragen richtig.` : t.dlg ? `${esc(t.dlg.sit)} Danach kommen drei Fragen.` : `Der Text bleibt verborgen, danach kommen ${t.q.length === 2 ? 'zwei' : 'drei'} Fragen.`}</p></section><div class="actionbar"><div class="in">${btn}</div></div>`;
 }
 // Zurück ins Tagwerk: gehört (dann zählt der Tag für den Abstand) oder heute nicht (dann kommt morgen wieder eines)
 function hearLeave(r, skip){
   const ex = r.queue[r.idx]; if (!ex || ex.type !== 'hoer') return;
-  const t = textById(r.lang, ex.t), d = hearRes(r.lang, ex.t); stopReading();
+  const t = pieceById(r.lang, ex.t), d = hearRes(r.lang, ex.t); stopReading(); dlgStop();
   if (!skip && d) { earLog(r.lang).z = today(); r.hoer = { t:ex.t, s:d.best, n:t.q.length }; }
   ex.got = 'done'; runStep(r);
 }
 // Am Rundenende: was du gehört hast, antippen führt zum Text
 function hearDoneHtml(r){
-  const t = r.hoer && textById(r.lang, r.hoer.t); if (!t) return '';
-  return `<h2 class="grp">Zugehört</h2><div class="rows">${row('textopen', t.title, `${r.hoer.s} von ${r.hoer.n} Fragen richtig`, ` data-id="${esc(t.id)}"`, 'book')}</div>`;
+  const t = r.hoer && pieceById(r.lang, r.hoer.t); if (!t) return '';
+  return `<h2 class="grp">Zugehört</h2><div class="rows">${row(t.dlg ? 'dlgopen' : 'textopen', t.title, `${r.hoer.s} von ${r.hoer.n} Fragen richtig`, ` data-id="${esc(t.dlg ? t.dlg.id : t.id)}"`, t.dlg ? 'dlg' : 'book')}</div>`;
 }

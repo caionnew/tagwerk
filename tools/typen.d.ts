@@ -12,7 +12,7 @@ interface Zustand {
   // Üben: laufende Runde, das angefangene Tagwerk, Rundenende
   run?: any; dailyRun?: any; end?: any; focus?: any; hold?: any; listening?: any; justDone?: any; mileAll?: any; topicOpen?: any; topicEnter?: any;
   // Heute, Postkarten, Reihen, Lesen, Nachsprechen, Schreiben, Radio
-  greetAnim?: any; postSide?: any; postTab?: any; series?: any; text?: any; wikiErr?: any; shadow?: any; write?: any; tell?: any; radio?: any;
+  greetAnim?: any; postSide?: any; postTab?: any; series?: any; text?: any; wikiErr?: any; shadow?: any; write?: any; tell?: any; dlg?: any; radio?: any;
   // Fortschritt: Reiter, aufgeklappte Teile, gewählte Tage und Wochen, Stelle beim Scrollen
   ptab?: any; errTab?: any; etOpen?: any; wcOpen?: any; colAll?: any; pcAll?: any; pcEnter?: any; pcTab?: any; wayAnim?: any; wayOpen?: any;
   calDay?: any; fcDay?: any; minDay?: any; minMode?: any; moMonth?: any; rtWeek?: any; calScroll?: any; moScroll?: any; rtScroll?: any;

@@ -46,18 +46,18 @@ function talPick(lang, n){
 }
 /* ----- Ton: eine Datei je Päckchen, daraus der Satz von t[k] bis t[k+1] ----- */
 const TALP = { tok:0, files:{}, timer:null };
-function talLoad(lang, p, clear){
-  const e = talEntry(lang, p, clear); if (!e) return Promise.reject(new Error('keine Aufnahme'));
-  return TALP.files[e.f] = TALP.files[e.f] || tonBlob(e).then(b => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(b); return { el, t:e.t }; }).catch(err => { delete TALP.files[e.f]; throw err; });
-}
+const clipLoad = e => TALP.files[e.f] = TALP.files[e.f] || tonBlob(e).then(b => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(b); return { el, t:e.t }; }).catch(err => { delete TALP.files[e.f]; throw err; });
+const talLoad = (lang, p, clear) => { const e = talEntry(lang, p, clear); return e ? clipLoad(e) : Promise.reject(new Error('keine Aufnahme')); };
+// Ausschnitt einer Aufnahme zu einem Satz: aus einem Päckchen oder aus einem Dialog (part_dialog.js). a, b in Sekunden
+const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : null, k = e && (item.tal ? item.tal.k : item.dlg.i); return e ? { e, a:e.t[k], b:e.t[k + 1] } : null; };
 // Wie playItemEv, nur aus der Aufnahme. Lädt sie nicht, liest ausnahmsweise die Stimme des Geräts den geschriebenen Satz
 // mark: Text der Taste, die dabei leuchtet, wenn es nicht die Lösung ist
 function talPlay(item, rate, ev, auto, mark){
   stopSound(); const tok = ++TALP.tok, slow = !!rate && rate < 0.8, off = soundOn(mark || item.target, slow);
   const end = err => { clearInterval(TALP.timer); off(); if (ev) ev.end(err); };
-  talLoad(item.lang, item.tal.p, item.tal.d).then(({ el, t }) => {
+  const c = clipOf(item); (c ? clipLoad(c.e) : Promise.reject(new Error('keine Aufnahme'))).then(({ el }) => {
     if (tok !== TALP.tok) { off(); return; }
-    const a = t[item.tal.k], b = t[item.tal.k + 1] - 0.03; let on = false;
+    const a = c.a, b = c.b - 0.03; let on = false;
     clearInterval(TALP.timer); audioEl = el; el.onended = null; el.playbackRate = slow ? TON_SLOW : 1; el.currentTime = a;
     el.onpause = () => { if (el.paused && tok === TALP.tok && on) { on = false; end(false); } };
     return el.play().then(() => {

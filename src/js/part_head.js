@@ -694,7 +694,7 @@ function buildBank(){
   // Niveau: angegeben in der sechsten Spalte (A2, B1, B2), sonst geschätzt
   ['sv', 'es'].forEach(lang => BANK[lang].forEach(it => { it.lvl = it.lvlTag || estLevel(lang, it.target); }));
 }
-const itemById = id => BANK.sv.find(i => i.id === id) || BANK.es.find(i => i.id === id) || talItem(id);
+const itemById = id => BANK.sv.find(i => i.id === id) || BANK.es.find(i => i.id === id) || talItem(id) || dlgItem(id);
 function trapMeta(lang, id){
   if (id === 'eigene') return { id, label:'Gesammelte Sätze', kind:'order', short:'', rule:'' };
   return TRAPS[lang].find(t => t.id === id);

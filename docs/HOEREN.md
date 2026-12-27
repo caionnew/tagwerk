@@ -19,7 +19,7 @@ Code: `src/js/part_hoer.js` (Skala, Hörstufe, Matrix, Tempo), `tools/stufen.js`
 
 Zwei weitere Achsen ändern nicht die Stufe des Materials, sondern die Aufgabe:
 
-- **Form:** einer erzählt oder zwei reden. Zwei Stimmen, halbe Sätze, Rückfragen und Füllwörter machen Dialoge schwerer (+¼ vorgesehen). Noch nicht gebaut, siehe „Lücken“.
+- **Form:** einer erzählt oder zwei reden. Zwei Stimmen, halbe Sätze, Rückfragen und Füllwörter machen Dialoge schwerer (+¼, `DLG_TWO`).
 - **Hilfe,** überall in derselben Reihenfolge: noch einmal hören, langsam hören, den Text sehen. Gewertet wird immer nur das erste Hören.
 
 ## Was die App über dich lernt
@@ -40,21 +40,36 @@ Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwi
 | Alltagssprache | leicht | Spanisch deutlich oder verschliffen, was besser passt; Schwedisch locker | Aufnahme | aufschreiben | ja |
 | Lesetexte und Reihen, „Nur hören“ | B1 bis C1 | nach Plan in der Regie | Aufnahme, sonst Gerät | Fragen beantworten | ja, beim ersten Mal ohne Aufdecken |
 | Lesetexte, „Lesen und hören“ | B1 bis C1 | wie oben | wie oben | mitlesen | nein, der Text hilft |
+| Dialoge, „Zuhören“ | B1 und B2 | leicht: schnell und locker; schwerer: ruhig | Aufnahme, zwei Stimmen | Fragen beantworten | ja, beim ersten Mal ohne den Text |
+| Dialoge, „Reagieren“ | wie oben | wie oben | wie oben | von drei Sätzen den passenden wählen | nein, geprüft wird das Verstehen der Lage |
+| Dialoge, „Deine Rolle“ | wie oben | wie oben | wie oben | nach einem deutschen Auftrag sprechen oder schreiben | nein, kein Urteil möglich |
 | Nacherzählen | B1+ bis B2+ | gemessen | Aufnahme, sonst Gerät | aus dem Kopf aufschreiben | nein, kein Urteil möglich; gewählt wird nach h |
 | Zahlen und Uhrzeiten hören | Zahl im Satz | `voiceRate` | Gerät | Ziffern tippen | nein, eigene Fähigkeit |
 | Hörrunde | geübte Sätze | `voiceRate` | Gerät | nebenbei | nein, keine Antwort |
 | Postkarten | B1/B2 | ruhig, persönlich | Aufnahme, je Absenderin eine eigene Stimme | Freude | nein |
-| Nachsprechen | geübte Sätze, Alltagssprache | immer ruhig (`SH_RATE`) | Gerät, Tatoeba, Aufnahme | sprechen | nein |
+| Nachsprechen | geübte Sätze, Alltagssprache, deine Zeilen aus einem Dialog | immer ruhig (`SH_RATE`) | Gerät, Tatoeba, Aufnahme | sprechen | nein |
 
 ## Im Tagwerk
 
 Seit 26.12.58, weil es ihm am meisten fehlte (858 freie Übersetzungen, 9 Hördiktate in 30 Tagen).
 
-- **An Tagen mit Hörstück** (`hearDue`) steht zum Schluss ein Lesetext oder der nächste Teil einer Reihe, nur gehört, mit seinen Fragen. Je Sprache alle zwei Tage, drei, wenn die andere Sprache heute schon eines hatte: Wer beide übt, hört etwa jeden Tag eines, abwechselnd.
+- **An Tagen mit Hörstück** (`hearDue`) steht zum Schluss ein Lesetext, ein Dialog oder der nächste Teil einer Reihe, nur gehört, mit seinen Fragen. Je Sprache alle zwei Tage, drei, wenn die andere Sprache heute schon eines hatte: Wer beide übt, hört etwa jeden Tag eines, abwechselnd.
 - **Dafür entfallen** an diesem Tag die gemischten Übungsformen und das Diktat. Die Übung des Tages und alle Wiederholungen bleiben. Das Tagwerk wird etwa zwei Minuten länger.
-- **Auswahl** (`hearPool`): nur mit Aufnahme, bis zweieinhalb Minuten, was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist.
+- **Auswahl** (`hearPool`): nur mit Aufnahme, bis zweieinhalb Minuten, was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist. Von einem Dialog gehört nur „Zuhören“ zum Tagwerk, die beiden anderen Schritte sind danach freiwillig.
 - **Ohne Druck:** zählt nicht zum Ergebnis des Tagwerks, wohl aber für h und g. „Heute nicht“ beendet das Tagwerk, dann kommt morgen wieder eines. „Ohne Ton“ lässt es weg.
 - **An den anderen Tagen** bleibt ein Diktatsatz, jeden zweiten Tag aus der Alltagssprache.
+
+## Dialoge
+
+Seit 26.12.59, zwei je Sprache (`src/data/dialoge.js`, `src/js/part_dialog.js`, Regeln für neue in [CONTENT.md](CONTENT.md)). Sein Auftrag vom 27.12.; davor zweimal nachgefragt, wie viel man frei schreibt. Drei Schritte, jeder für sich wählbar, nach jedem kann man aufhören:
+
+1. **Zuhören.** Text verborgen, danach drei Fragen, danach das Gespräch zum Nachlesen, jede Zeile einzeln anhörbar.
+2. **Reagieren.** Das Gespräch hält an, bevor du dran bist. Drei Sätze, alle richtig gebaut, einer passt. Ein falscher zeigt seinen Grund, dann wählst du noch einmal; es zählt der erste Versuch. Den letzten Satz des anderen zeigt die App nur auf Wunsch.
+3. **Deine Rolle.** Ein deutscher Auftrag je Zeile, damit das Gespräch weitergehen kann. Du sprichst oder schreibst, danach kommt das Original daneben.
+
+**Warum Schritt 3 nicht wertet:** Sein Einwand vom 27.12.: Man kann alles Mögliche schreiben, und es kann richtig sein; zehntausend Fassungen vorherzusehen bringt nichts. Darum vergleicht die App wie beim Nacherzählen: Kräftig ist, was nur in einer Fassung steht, dazu die sicheren Hinweise aus „Prüf mal“ (`textHints`). Geschriebenes wird nicht gespeichert.
+
+**Aufnahme:** eine Anfrage je Dialog, zwei Sprecher, die je Zeile wechseln (`cast`, `turns` in tools/vertonen.js; Stimmen unter `DIALOGE` in tools/regie.js). Zeitmarken je Zeile, nicht je Satz: Zwischen zwei Stimmen liegt immer eine Pause, mitten in einer schnellen Zeile nicht. Ohne Aufnahme ist ein Dialog nicht zu sehen.
 
 ## Aussprache
 
@@ -74,14 +89,37 @@ Seit 26.12.58, weil es ihm am meisten fehlte (858 freie Übersetzungen, 9 Hördi
 
 `TEMPO`, `PLAN` und `PLAN_REIHEN` in `tools/regie.js` geben jedem Lesetext und jeder Reihe ein Tempo, damit jede Sprachstufe ruhig, normal und schnell vorkommt. Vorgabe ist nicht Ergebnis: `node tools/stufen.js --matrix <Ordner mit index.json>` misst, was in welchem Feld liegt. Stand 27.12.: Die ersten 36 Aufnahmen ohne Vorgabe lagen fast alle bei B2, ruhig bis schnell; B1 und C1 waren leer oder fast leer. Mit Plan (aufgenommen + geplant): Schwedisch B1 7/6/5, B2 14/18/8, C1 2/1/1; Spanisch B1 0/5/2, B2 20/44/16, C1 4/2/0 (ruhig/normal/schnell). Leer bleiben die Spalte „wie unter Freunden“ bei allem, was länger als ein Satz ist, dazu Spanisch B1 ruhig und C1 schnell.
 
-## Lücken, in dieser Reihenfolge
+## Was noch fehlt
 
-1. **Dialoge** (Form „zwei reden“), zuerst zwei Felder je Sprache: leichte Sprache schnell und locker, schwerere Sprache ruhig. Zwei Sprecher in einer Anfrage gehen (`duo`). Entwurf vom 27.12., ihm als Skizze zum Durchtippen gezeigt, sein Ja steht aus. Etwa acht Zeilen, drei Schritte, nach jedem kann man aufhören: **Zuhören** (Text verborgen, zwei bis drei Fragen), **Reagieren** (der Dialog hält an, drei korrekte Antworten, eine passt), **Deine Rolle** (deutscher Auftrag, damit der Dialog weitergehen kann; deine Zeile sprechen oder schreiben, danach das Original daneben). Sein Einwand vom 27.12.: Man kann alles Mögliche schreiben, und es kann richtig sein; zehntausend Fassungen vorherzusehen bringt nichts. Darum wird Schritt 3 nicht gewertet, sondern verglichen wie beim Nacherzählen: Unterschiede kräftig, dazu nur die sicheren Hinweise aus „Prüf mal“. Gewertet werden nur Schritt 1 und 2.
-2. **Nach den ersten Aufnahmen mit Tempo-Vorgabe:** Matrix messen. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
-3. **B1 ist dünn** (Lesetexte: Schwedisch 1, Spanisch 2; den Rest tragen vier Reihen). Kurze, leichte Texte, schnell gesprochen, füllen das Feld, das zu gutem Wortschatz und schwächerem Ohr passt.
-4. **C1 wie unter Freunden:** Umgangssprache mit schwerem Inhalt, als Dialog.
+Stand 27.12., nach den ersten vier Dialogen. Gezählt mit `node tools/stufen.js --matrix <Ordner mit index.json>` (aufgenommen und geplant zusammen):
+
+| | ruhig | normal | schnell | wie unter Freunden |
+|---|---|---|---|---|
+| **Schwedisch B1** | 7 | 6 | 5 | **1** |
+| **B2** | 15 | 18 | 8 | **0** |
+| **C1** | 2 | 1 | 1 | **0** |
+| **Spanisch B1** | **0** | 5 | 2 | **1** |
+| **B2** | 21 | 44 | 16 | **0** |
+| **C1** | 4 | 2 | **0** | **0** |
+
+**Inhalte**, in dieser Reihenfolge:
+
+1. **Mehr Dialoge.** Zwei je Sprache reichen zum Ausprobieren. Richtwert etwa zehn je Sprache, davon die Hälfte leicht und schnell, drei B2 wie unter Freunden, zwei C1. Erst weiterschreiben, wenn er die ersten vier gehört hat. Themen, die noch fehlen: Arzt, Werkstatt oder Reklamation, Arbeit, Streit und Versöhnung, Smalltalk, Telefon mit einem Amt.
+2. **B1 bei den Lesetexten ist dünn** (Schwedisch 1, Spanisch 2; den Rest tragen vier Reihen). Kurze, leichte Texte, schnell gesprochen, passen zu gutem Wortschatz und schwächerem Ohr. Auf Spanisch auch zwei, drei ruhige.
+3. **C1 wie unter Freunden:** Umgangssprache mit schwerem Inhalt, als Dialog.
+4. **Fragen zu den Geschichten zum Nacherzählen.** 24 Aufnahmen gibt es schon, mit zwei bis drei Fragen wären sie auch Hörstücke für das Tagwerk.
 5. **Haltung hören** („Wie ist es gemeint?“, IDEEN.md, 6d): derselbe Satz ehrlich, genervt, ironisch.
 6. **Satzbank mit Aufnahmen:** Dann hängt das Hördiktat nicht mehr an der Stimme des Geräts.
+
+**Zu prüfen, sobald es Aufnahmen gibt:**
+
+- Wirkt die Tempo-Vorgabe? Matrix messen. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
+- Klingen zwei Stimmen in einer Anfrage getrennt, und sitzen die Grenzen je Zeile? Der Bericht nennt die Abweichung („Satzgrenzen prüfen“).
+- Nimmt die Schnittstelle zwei Stimmen aus der größeren Bibliothek zusammen (`es-es-…`)? Sonst nimmt sie die Ersatzstimmen, dann steht das unter „Stimme“ im Bericht.
+- Lässt der Vortrag bei fünf Minuten in einer Anfrage nach?
+- Klingt das Spanisch nach Spanien? Sein Urteil steht aus.
+
+**Zu prüfen, sobald er zwei bis drei Wochen gehört hat** (Backup): Passt die Hörstufe zu den Antworten, oder wählt sie zu leicht oder zu schwer? Wie oft drückt er „Heute nicht“? Reichen +¼ für die zweite Stimme und +½ für „wie unter Freunden“?
 
 ## Wer etwas Neues baut
 

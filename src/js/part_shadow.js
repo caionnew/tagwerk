@@ -228,8 +228,8 @@ function shDecode(ab){
 const shItem = () => { const sh = S.shadow; return sh ? itemById(sh.ids[sh.idx]) : null; };
 const shNative = item => !!(item && item.tat && item.tat.audio && !item.tat.audio.blocked);
 
-// Ausschnitt aus einer Aufnahme der Alltagssprache (part_tal.js)
-const shClip = item => (item && item.tal && talEntry(item.lang, item.tal.p, item.tal.d)) || null;
+// Ausschnitt aus einer Aufnahme: Alltagssprache oder Dialog (part_tal.js)
+const shClip = item => clipOf(item);
 
 // Runde beginnen: geübte Sätze, 3 bis 14 Wörter, bevorzugt mit echter Aufnahme. only: genau diese, nach einer Runde Alltagssprache
 function shStart(lang, only){
@@ -255,9 +255,9 @@ function shPrefetch(){
   const id = item.id;
   if (SH.nat[id] !== undefined) { shUseNative(); return; }
   SH.nat[id] = null;
-  // Aus der Datei der Alltagssprache nur dieser Satz; sie gehört zur App und lässt sich immer vermessen
-  const cut = buf => { const d = buf.getChannelData(0), sr = buf.sampleRate; return clip ? d.subarray(Math.round(clip.t[item.tal.k] * sr), Math.round(clip.t[item.tal.k + 1] * sr)) : d; };
-  (clip ? tonBlob(clip).then(b => b.arrayBuffer()) : fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); })).then(shDecode)
+  // Aus der Datei nur dieser Satz; sie gehört zur App und lässt sich immer vermessen
+  const cut = buf => { const d = buf.getChannelData(0), sr = buf.sampleRate; return clip ? d.subarray(Math.round(clip.a * sr), Math.round(clip.b * sr)) : d; };
+  (clip ? tonBlob(clip.e).then(b => b.arrayBuffer()) : fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); })).then(shDecode)
     .then(buf => { const bins = shBinsFromPCM(cut(buf), buf.sampleRate), an = shAnalyze(bins, 0, 0); SH.nat[id] = an.nothing ? false : { bins, an }; shUseNative(); })
     .catch(() => { SH.nat[id] = false; });
 }

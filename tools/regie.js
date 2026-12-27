@@ -107,6 +107,15 @@ const ALLTAG = {
   deutlich:{ es:[['Laomedeia', 'friendly, clear and unhurried'], ['Zubenelgenubi', 'friendly, clear and unhurried']] },
   min:0.6
 };
+/* Dialoge (seit 26.12.59): eine Anfrage je Dialog mit zwei Sprechern, je Sprecher [Stimme, Ton, Ersatzstimme]. Leichte Gespräche schnell und
+   locker, schwere ruhig, damit nur eine Achse schwer ist (docs/HOEREN.md). Nie die Stimmen der Postkarten. min: wie bei der Alltagssprache. */
+const DIALOGE = {
+  'sv:buss':[['Laomedeia', 'on the phone with a close friend, fast and casual, teasing'], ['Zubenelgenubi', 'on the phone with a close friend, fast and casual, out of breath']],
+  'sv:stugan':[['Sulafat', 'serious talk with her brother, calm, clearly articulated'], ['Iapetus', 'serious talk with his sister, calm, clearly articulated']],
+  'es:cena':[['es-es-commercial-7', 'on the phone with a close friend, fast and casual, persuasive', 'Laomedeia'], ['es-es-training-9', 'on the phone with a close friend, fast and casual, tired but amused', 'Zubenelgenubi']],
+  'es:alquiler':[['es-es-csagent-6', 'polite talk with her tenant, calm, clearly articulated', 'Gacrux'], ['es-es-advisor-2', 'polite but firm talk with his landlady, calm, clearly articulated', 'Iapetus']],
+  min:0.85
+};
 /* Postkarten (seit 26.12.54): je Absenderin eine Stimme, die sonst nirgends liest (Test) und die ganze Geschichte über bleibt. Ausgesucht
    hat er sie am 27.12. aus je zweien. Zweiter Eintrag: Ersatz, falls die Schnittstelle die Kennung aus der größeren Bibliothek nicht annimmt. */
 const POSTKARTEN = {
@@ -115,4 +124,4 @@ const POSTKARTEN = {
 };
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, PLAN_REIHEN, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, PLAN_REIHEN, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE };

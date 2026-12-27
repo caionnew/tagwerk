@@ -6,10 +6,14 @@
 let tellToken = 0, tellTimer = null, tellSave = null, tellWake = null;
 const tellDB = lang => { DB.tell = DB.tell || {}; return DB.tell[lang] = DB.tell[lang] || { at:{} }; };
 const tellStory = T => TELL[T.lang].find(x => x.id === T.id);
-// Nächste Geschichte: erst alle noch nicht erzählten in ihrer Reihenfolge, dann die am längsten vergangene
+// Nächste Geschichte: erst alle noch nicht erzählten in ihrer Reihenfolge, dann die am längsten vergangene. Sind alle aufgenommen, unter
+// den gleich lange vergangenen die, deren Tempo zu deiner Stufe im Hördiktat passt: 1 die ruhigste, 5 die schnellste (je Sprache eigen)
+const tellBody = s => s.s.join(' '), tellRec = (lang, s) => tonEntry(`${lang}:nz-${s.id}`, tellBody(s));
 function tellNext(lang, not){
   const at = tellDB(lang).at || {}, list = TELL[lang], from = Math.max(0, list.findIndex(x => x.id === not) + 1);
-  return list.slice(from).concat(list.slice(0, from)).filter(x => x.id !== not).sort((a, b) => (at[a.id] || '').localeCompare(at[b.id] || ''))[0].id;
+  const some = list.slice(from).concat(list.slice(0, from)).filter(x => x.id !== not).sort((a, b) => (at[a.id] || '').localeCompare(at[b.id] || ''));
+  const same = some.filter(x => (at[x.id] || '') === (at[some[0].id] || '')); if (!same.every(x => tellRec(lang, x))) return some[0].id;
+  return same.map(x => [x.id, tonTempo(lang, tellBody(x), tellRec(lang, x))]).sort((a, b) => a[1] - b[1])[Math.round((dictLevel(lang) - 1) / 4 * (same.length - 1))][0];
 }
 const newTell = (lang, id, text) => ({ lang, id, step:text ? 'write' : 'hear', text:text || '', old:!!text, plays:0, si:0, heard:0, playing:false, slow:!!DB.settings.slowRead, read:!canSpeak(), key:false, lt:null, cmp:null, t0:Date.now(), logged:false });
 // Geschichte öffnen; gibt es eine Aufnahme, lädt sie schon. Ohne Stimme auf dem Gerät macht erst sie das Hören möglich
@@ -126,7 +130,7 @@ function viewTell(){
     ${charbar(lang)}${T.short ? '<p class="hint" role="status">Schreib erst ein paar Sätze, dann gibt es etwas zu vergleichen.</p>' : ''}
     ${bar(`<button type="button" class="ghost" data-a="tellhear">${T.read ? 'Noch einmal lesen' : 'Noch einmal hören'}</button>`, '<button type="button" class="primary" data-a="tellcmp">Vergleichen</button>')}`;
   const seg = story.s.map((s, i) => `<i class="dp${T.playing && i === T.si ? ' on' : i < T.heard ? ' t' : ''}" style="--n:${s.split(' ').length}"></i>`).join('');
-  const state = T.plays ? `${T.plays === 1 ? 'Einmal' : T.plays === 2 ? 'Zweimal' : `${T.plays}-mal`} gehört` : `${n} Sätze`;
+  const state = T.plays ? `${T.plays === 1 ? 'Einmal' : T.plays === 2 ? 'Zweimal' : `${T.plays}-mal`} gehört` : `${n} Sätze${T.ton && tonPace(lang, tellBody(story), tellRec(lang, story)) ? `, ${tonPace(lang, tellBody(story), tellRec(lang, story))} gesprochen` : ''}`;
   return head(T.read ? 'Zweimal lesen, dann aus dem Kopf aufschreiben' : 'Zweimal hören, dann aus dem Kopf aufschreiben') + (T.read
     ? `<p class="nz-read" lang="${lang}">${linkWords(story.s.join(' '), lang)}</p>${T.ton || (canSpeak() && voiceFor(lang)) ? '<p class="vocab"><button type="button" class="link" data-a="tellread">Lieber hören</button></p>' : ''}`
     : `<div class="dplayer"><button type="button" class="pbtn play" data-a="tellplay" aria-label="${T.playing ? 'Pause' : 'Abspielen'}">${T.playing ? PICO.pause : PICO.play}</button><div class="dmid"><div class="dtrack">${seg}</div><p class="dsub"><span>${state}</span><button type="button" class="link" data-a="tellread">Lieber lesen</button></p></div><button type="button" class="pbtn" data-a="tellslow" aria-pressed="${T.slow}" aria-label="Langsam">${PICO.slow}</button></div>

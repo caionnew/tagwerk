@@ -62,6 +62,13 @@ function tonRun(T, title, h){
   try { if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title, artist:'Tagwerk' }); } catch (e) {}
   const p = el.play(); if (p && p.then) p.then(step, e => { if (e && e.name === 'AbortError') return; back(); }); else step();
 }
+/* ----- Tempo einer Aufnahme (seit 26.12.55) ----- */
+// Silben je Sekunde mit allen Pausen, aus Text und Länge: So schnell ist sie wirklich, nicht so schnell, wie die Regie wollte. Grenzen nach
+// den ersten 36 Aufnahmen (sv 3,4 bis 4,8, es 4,3 bis 6,3), je Sprache rund ein Drittel ruhig und ein Drittel zügig
+const TON_PACE = { sv:[4, 4.6], es:[4.9, 5.6] };
+const tonSyl = (lang, body) => (lang === 'es' ? (body.toLowerCase().replace(/qu|gu(?=[eiéí])/g, 'k').match(/[aeiouáéíóúü]+/g) || []) : (body.toLowerCase().match(/[aeiouyåäöé]/g) || [])).length;
+const tonTempo = (lang, body, e) => tonSyl(lang, body) / Math.max(1, e.t[e.t.length - 1] - e.t[0]);
+const tonPace = (lang, body, e) => { if (!e) return ''; const v = tonTempo(lang, body, e), [lo, hi] = TON_PACE[lang]; return v < lo ? 'ruhig' : v >= hi ? 'zügig' : ''; };
 /* ----- Ein kurzer Text als Ganzes: Postkarten (seit 26.12.54) ----- */
 // Die Kennung folgt aus dem Text, denn jede Karte hat Fassungen je Jahreszeit. Noch einmal tippen hält an
 const postTon = (lang, text) => tonEntry(`${lang}:pk-${hash(text)}`, text);
@@ -78,7 +85,7 @@ function postSay(lang, text){
 }
 // Hinweis unter „Stimmen“: was Aufnahme ist und dass kein Mensch liest
 function tonNote(){
-  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)).filter(k => !/^(hoertest|vorsprechen)/.test(k)), cards = ks.some(k => k.startsWith('pk-')), tell = ks.filter(k => k.startsWith('nz-')).length, talk = ks.filter(k => k.startsWith('tal-')).length, part = ks.filter(k => /^(?!nz-|tal-).*-\d+$/.test(k)).length, text = ks.filter(k => !k.startsWith('pk-')).length - tell - part - talk;
+  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)).filter(k => !/^(hoertest|vorsprechen)/.test(k)), cards = ks.some(k => k.startsWith('pk-')), tell = ks.filter(k => k.startsWith('nz-')).length, talk = ks.filter(k => k.startsWith('tal-')).length, part = ks.filter(k => /^(?!nz-|tald?-).*-\d+$/.test(k)).length, text = ks.filter(k => !/^(pk|tald)-/.test(k)).length - tell - part - talk;
   const has = [text ? plural(text, 'Lesetext', 'Lesetexte') : '', part ? plural(part, 'Teil', 'Teile') + ' von Reihen' : '', tell ? plural(tell, 'Geschichte', 'Geschichten') + ' zum Nacherzählen' : '', talk ? `${talk * 20} Sätze Alltagssprache` : '', cards ? 'die Postkarten' : ''].filter(Boolean);
   return has.length ? `<p class="setl-n">Als Aufnahme, gelesen von Computerstimmen von Google: ${has.length > 1 ? has.slice(0, -1).join(', ') + ' und ' + has[has.length - 1] : has[0]}. Alles andere liest die Stimme des Geräts.</p>` : '';
 }

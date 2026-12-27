@@ -114,7 +114,7 @@ function viewTexts(){
   if (!TON.list) tonList().then(() => { if (S.view === 'texts' && Object.keys(TON.list || {}).length) render(); });
   const has = t => !!tonEntry(lang + ':' + t.id, t.body), some = list.some(t => !has(t));
   const cards = (some ? list.filter(has).concat(list.filter(t => !has(t))) : list).map(t => { const d = done[lang + ':' + t.id];
-    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '', rec = some && has(t) ? '<span class="tag">Aufnahme</span>' : '';
+    const state = d ? `<span class="tstate${d.best === t.q.length ? ' full' : ''}">${d.best} von ${t.q.length}${d.heard ? ', gehört' : ''}</span>` : '', pace = tonPace(lang, t.body, tonEntry(lang + ':' + t.id, t.body)), rec = (some && has(t) ? '<span class="tag">Aufnahme</span>' : '') + (pace ? `<span class="tag">${pace}${some ? '' : ' gesprochen'}</span>` : '');
     return `<button type="button" class="tcard" data-a="textopen" data-id="${t.id}"><span class="tchips"><span class="tag">${esc(t.topic)}</span><span class="tag">${t.level}</span>${rec}${state}</span><span class="ttitle" lang="${lang}">${esc(t.title)}</span><span class="tteaser" lang="${lang}">${esc(textSentences(t.body)[0][0])}</span></button>`; }).join('');
   return backBar('Lesetexte') + `
     <div class="seg2 tmode" role="radiogroup" aria-label="Wie möchtest du die Texte?">${[['read', 'Lesen und hören'], ['listen', 'Nur hören']].map(([k, l]) => `<button type="button" role="radio" aria-checked="${textMode() === k}" data-a="tdefmode" data-v="${k}">${l}</button>`).join('')}</div>

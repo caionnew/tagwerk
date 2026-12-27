@@ -352,7 +352,7 @@ function feedbackHtml(r, ex, c){
   // Erzeugte Lücke: der Satz mit deiner Füllung (genFull), die übrigen richtigen darunter
   const spoken = pos >= 0 ? cz.target.slice(0, pos) + c.input.trim() + cz.target.slice(pos + cz.gap.length) : sol;
   // Aufnahme von Tatoeba nur, wenn der Zielsatz dasteht (nicht bei deiner Füllung oder der nächsten richtigen)
-  const sBtn = item && item.tat && item.tat.audio && sol === item.target && pos < 0 ? speakItemBtn(item) : speakBtn(spoken, lang);
+  const sBtn = item && (item.tal || (item.tat && item.tat.audio)) && sol === item.target && pos < 0 ? speakItemBtn(item) : speakBtn(spoken, lang);
   // Lücke: Der Satz steht oben schon ganz da, mit der Lösung an ihrem Platz. Hier nicht noch einmal, nur der Knopf zum Vorlesen.
   // Steht dort deine Fassung oder die nächste richtige (clozeFix), folgt die erste als „Auch richtig“.
   const gapTask = ex.type === 'cloze' || (ex.type === 'gen' && ex.data.gap);

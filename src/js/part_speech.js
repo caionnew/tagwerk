@@ -71,7 +71,7 @@ function speak(text, lang, rate, ev){
   } catch (e) { soundOff(); if (ev) ev.end(true); }
 }
 const ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="sw1" d="M16.3 8.6a4.8 4.8 0 0 1 0 6.8"/><path class="sw2" d="M18.9 6a8.4 8.4 0 0 1 0 12"/></g></svg>';
-const speakItemBtn = item => (item.tat && item.tat.audio ? `<button type="button" class="speak native" data-a="speakItem" data-id="${esc(item.id)}" data-text="${esc(item.target)}" aria-label="Aufnahme abspielen">${ICON}</button>` : speakBtn(item.target, item.lang));
+const speakItemBtn = item => (item.tal || (item.tat && item.tat.audio) ? `<button type="button" class="speak native" data-a="speakItem" data-id="${esc(item.id)}" data-text="${esc(item.target)}" aria-label="Aufnahme abspielen">${ICON}</button>` : speakBtn(item.target, item.lang));
 const speakBtn = (text, lang) => (canSpeak() ? `<button type="button" class="speak" data-a="speak" data-lang="${lang}" data-text="${esc(text)}" aria-label="Vorlesen">${ICON}</button>` : '');
 const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 /* ---------- Spracherkennung (Chrome, online): beim Nachsprechen und zum Sprechen von Antworten ---------- */

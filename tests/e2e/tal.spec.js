@@ -1,5 +1,5 @@
 // Alltagssprache: Hördiktat aus einer Aufnahme mit verschliffen gesprochenen Sätzen (part_tal.js)
-const { test, expect, APP, seed, freshDB } = require('./helpers'), { loadApp } = require('../helpers/load.js');
+const { test, expect, APP, seed, freshDB, stored } = require('./helpers'), { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 // Tonelement mit eigener Uhr (wie in aufnahme.spec.js), zehnmal so schnell
 const fakes = () => {
@@ -26,8 +26,24 @@ test('Alltagssprache: zehn Sätze aus der Aufnahme, nur der eigene Satz klingt; 
   const first = await at(), k = first.from / 10, x = app.get('talParse')(app.get('ALLTAG').sv[0][k][0], 'sv');
   await expect.poll(async () => (await at()).off, { timeout:5000 }).toBe(true); const end = await at(); expect(end.now).toBeGreaterThan(first.from + 9); expect(end.now).toBeLessThan(first.from + 11.5);
   await page.click('.dplayer [data-slow]'); await expect.poll(async () => (await at()).rate).toBeLessThan(0.8);
-  await page.fill('#answer', x.spoken); await page.keyboard.press('Enter');
+  const heard = x.html.replace(/<[^>]+>/g, ''); await page.fill('#answer', heard); await page.keyboard.press('Enter');
   await expect(page.locator('.gloss')).toBeVisible();
-  if (x.spoken !== x.target) await expect(page.locator('.tal-s')).toContainText(x.spoken);
-  if (x.say.size) await expect(page.locator('#fb .verdict')).toContainText('Fast richtig');
+  if (x.say.size) await expect(page.locator('.tal-s')).toContainText(heard);
+  // nåt, nån, sen darf man auch so schreiben, å und dom sind fast richtig
+  if ([...x.say.values()].some(w => /^(å|dom|va)$/.test(w))) await expect(page.locator('#fb .verdict')).toContainText('Fast richtig');
+});
+test('Spanisch: erst deutlich, nach der Lösung zum Vergleich wie unter Freunden; ganz verstanden zählt', async ({ page }) => {
+  await page.addInitScript(fakes);
+  const texte = {}, hash = app.get('hash'), text = app.get('talText');
+  for (const d of [false, true]) texte[app.get('talKey')('es', 0, d)] = { f:`es-tal${d ? 'd' : ''}-1.0a0a0a0a.ogg`, h:hash(text('es', 0, d)), t:[...Array(21).keys()].map(i => i * 10), v:'x' };
+  await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte } }) : r.fulfill({ contentType:'audio/ogg', body:'ton' })));
+  const db = freshDB('es'); db.ear = { es:{ l:2 } }; await seed(page, db); await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tal]');
+  await expect(page.locator('.kicker')).toContainText('Alltag, deutlich');
+  const log = () => page.evaluate(() => window.__ton.flatMap(x => x.log)), plays = async () => (await log()).length;
+  await expect.poll(plays).toBeGreaterThan(0); const k = (await log())[0][0] / 10, cur = app.get('talParse')(app.get('ALLTAG').es[0][k][0], 'es').target;
+  await page.fill('#answer', cur); await page.keyboard.press('Enter');
+  const cmp = page.locator('.tal-s [data-a=talsay]'); await expect(cmp).toBeVisible(); await expect(page.locator('.tal-s')).toContainText('Unter Freunden');
+  const n = await plays(); await cmp.click(); await expect.poll(plays).toBe(n + 1); await expect(cmp).toHaveClass(/on/);
+  await page.click('[data-a=next]'); await expect.poll(async () => (await stored(page)).ear.es.t).toEqual([k]);
 });

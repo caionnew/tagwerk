@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.55
+**Tempo als Schwierigkeit, und die Stimmen stehen fest.** Elin liest Stimme 1, Marta Stimme 2; ab jetzt werden Postkarten und Alltagssprache aufgenommen.
+- **Alltagssprache auf Spanisch in zwei Fassungen:** Jeder Satz kommt erst deutlich. Hast du ihn beim ersten Hören ganz verstanden, kommt er beim nächsten Mal wie unter Freunden (‹¿qué ha pasao?›). Nach der Lösung spielt eine Taste die andere Fassung zum Vergleich.
+- **Alltagssprache auf Schwedisch:** Die Stimme spricht ‹att› und ‹och› von selbst wie ‹å›, darum liest sie die Sätze normal geschrieben.
+- **Lesetexte:** Bei Aufnahmen steht „ruhig“ oder „zügig“, gemessen in Silben je Sekunde. Von den Texten, die noch aufgenommen werden, sprechen einige absichtlich schneller, auf Schwedisch mehr als auf Spanisch.
+- **Nacherzählen:** Die nächste Geschichte passt im Tempo zu deiner Stufe im Hördiktat, je Sprache getrennt.
+
 ## 26.12.54
 **Postkarten mit eigener Stimme.** Elin und Marta bekommen je eine Stimme, die sonst nirgends in der App liest und die ganze Geschichte über bleibt.
 - **Zuerst ein Vorsprechen:** „Vertonen“ nimmt je Sprache zwei Stimmen mit demselben erfundenen Kartentext auf. Ist eine ausgesucht, kommen alle Karten dran, in jeder Fassung nach Jahreszeit. Für Marta stehen zwei Stimmen aus Spanien zur Wahl.

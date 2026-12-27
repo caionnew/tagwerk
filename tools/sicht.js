@@ -143,10 +143,12 @@ const TELL_DEMO = { sv:'År 1719 hittade gruvarbetare en död man nere i Falu gr
 // LanguageTool ohne Netz: findet nichts
 // Verzeichnis mit zwei Aufnahmen (die Seite liegt unter file://, darum statt einer Route eine eigene Antwort auf fetch)
 const mockTon = p => { const app = require('../tests/helpers/load.js').loadApp(), h = app.get('hash'), split = app.get('textSentences');
-  const texte = Object.fromEntries(app.get('TEXTS').sv.filter(t => ['burken', 'vasaforhoret'].includes(t.id)).map(t => ['sv:' + t.id, { f:t.id + '.ogg', h:h(t.body), t:split(t.body).flat().concat('').map((_, i) => i * 4) }]));
+  const secs = { burken:98.6, vasaforhoret:90.8, offentlighet:73.4 };   // echte Längen, für „ruhig“ und „zügig“
+  const texte = Object.fromEntries(app.get('TEXTS').sv.filter(t => secs[t.id]).map(t => { const n = split(t.body).flat().length; return ['sv:' + t.id, { f:t.id + '.ogg', h:h(t.body), t:[...Array(n + 1).keys()].map(i => i * secs[t.id] / n) }]; }));
   return p.evaluate(x => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(JSON.stringify({ v:1, texte:x }))) : real(u, o)); }, texte); };
-const mockTal = p => { const app = require('../tests/helpers/load.js').loadApp(), h = app.get('hash')(app.get('talText')('sv', 0));
-  return p.evaluate(h => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(JSON.stringify({ v:1, texte:{ 'sv:tal-1':{ f:'x.ogg', h, t:[...Array(21).keys()].map(i => i * 3) } } }))) : real(u, o)); }, h); };
+const mockTal = p => { const app = require('../tests/helpers/load.js').loadApp(), texte = {};
+  for (const l of ['sv', 'es']) for (const d of l === 'es' ? [false, true] : [false]) texte[app.get('talKey')(l, 0, d)] = { f:'x.ogg', h:app.get('hash')(app.get('talText')(l, 0, d)), t:[...Array(21).keys()].map(i => i * 3) };
+  return p.evaluate(j => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(j)) : real(u, o)); }, JSON.stringify({ v:1, texte })); };
 // Der erste Satz steht durch den festen Zufall fest; hingeschrieben, wie er klingt
 const typeTal = p => p.fill('#answer', 'Den filmen är värd å se');
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
@@ -529,6 +531,7 @@ const SCENES = [
   ['lesen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), p => p.locator('[data-a=textopen] >> nth=0').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
   ['tal-frage', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]')]],
   ['tal-geloest', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]'), typeTal, click('[data-a=check]')]],
+  ...[2, 5].map(l => [`tal-es-${l === 2 ? 'deutlich' : 'freunde'}`, () => { const db = richDB('es'); db.ear = { es:{ l } }; return db; }, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]'), p => p.fill('#answer', 'Estoy'), click('[data-a=check]')]]),
   ['tal-liste', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.locator('[data-a=tal]').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 260))]],
   ['einstellungen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('.backbar button >> nth=0'), click('[data-a=tab][data-v=home]'), click('[data-a=settings]'), p => p.locator('.grp:text-is("Stimmen")').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
   ['lesen-frage-wort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('.tq-q [data-w="faran"]')]],

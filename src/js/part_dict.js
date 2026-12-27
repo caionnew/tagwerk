@@ -264,7 +264,7 @@ function dictCheck(r, ex, c){
   if (!dictNorm(c.input, lang)) return false;
   if (c.dk) { const sp = c.dk.sp[c.dk.k]; sp.got = c.input.trim().slice(0, 80); sp.ok = dictHit(item.target, sp, c.input, lang, item.say) ? 1 : 0; return dictStep(r, ex, c); }
   const al = c.al = dictAlign(item.target, c.input, lang, item.say);
-  if (!ex.requeue) noteEar(lang, item.target, al, !!item.tal);
+  if (!ex.requeue) { noteEar(lang, item.target, al, !!item.tal); if (item.tal) talGot(item, al); }
   if (dictFixable(al)) { c.dk = { first:c.input, k:-1, sp:al.sp.map(x => Object.assign({}, x)) }; return dictStep(r, ex, c); }
   c.result = al.sp.some(x => !x.soft) ? 'bad' : al.sp.length || al.near.length || al.extra.length ? 'near' : 'ok';
   return true;
@@ -417,7 +417,7 @@ function dictBody(ex, c, lang){
     : gap ? W.map((_, i) => { const k = dk.sp.findIndex(z => inSp(z, i)); return k < 0 ? 't' : k === dk.k ? 'cur' : k < dk.k && dk.sp[k].ok ? 't' : k < dk.k ? 'miss' : 'open'; }) : W.map((_, i) => (i < n ? 't' : ''));
   // Nach der Lösung unter der Spur, wie viele Wörter beim ersten Mal ankamen; so bleibt der Abspieler auch gleich hoch
   const under = done ? (c.al ? (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].heard(c.al.heard, W.length)}</span>` : `${c.al.heard} von ${plural(W.length, 'Wort', 'Wörtern')} gehört`) : '&nbsp;') : gap ? (sp.m ? `${ui('Du hattest', lang, c)} ${uiW(sp.m, lang, c)}` : tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].missing(sp.b - sp.a + 1)}</span>` : sp.b > sp.a ? `${sp.b - sp.a + 1} Wörter fehlen` : 'Ein Wort fehlt') : `<span class="dcount">${dictCount(n, W.length, lang, c)}</span>`, whole = gap ? `<button type="button" class="link" data-a="dall">${ui('Ganzer Satz', lang, c)}</button>` : !done && S.run.kind === 'daily' ? `<button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button>` : '';
-  const nat = item.tal ? `<span class="hintw">${kick('Alltagssprache', lang, c)}</span>` : item.tat && item.tat.audio && !item.tat.audio.blocked ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : '';
+  const nat = item.tal ? `<span class="hintw">${kick(item.tal.d ? 'Alltag, deutlich' : 'Alltagssprache', lang, c)}</span>` : item.tat && item.tat.audio && !item.tat.audio.blocked ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : '';
   const field = done ? dictDoneHtml(W, ex, c, lang) : gap ? dictGapHtml(W, dk, c, lang)
     : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`;
   return `<p class="kicker">${kick(kicker, lang, c)}${nat}${gap && dk.sp.length > 1 ? `<span class="hintw">${dk.k + 1}/${dk.sp.length}</span>` : ''}</p>

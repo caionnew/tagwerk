@@ -15,30 +15,30 @@ const REGIE = {
   'sv:algtestet':['Orus', 'brisk and curious, building suspense'],
   'sv:hoahoa':['Vindemiatrix', 'warm portrait, gentle smile'],
   'sv:offentlighet':['Rasalgethi', 'clear explanation, engaged'],
-  'sv:grannenslon':['Achird', 'conversational, amused'],
+  'sv:grannenslon':['Achird', 'conversational, amused, quick'],
   'sv:kiruna':['Gacrux', 'thoughtful documentary, a little melancholy'],
   'sv:samer':['Schedar', 'serious documentary, respectful'],
-  'sv:friskolor':['Erinome', 'balanced current-affairs report, attentive'],
+  'sv:friskolor':['Erinome', 'balanced current-affairs report, attentive, brisk'],
   'sv:nato':['Alnilam', 'sober history programme, measured'],
-  'sv:systembolaget':['Callirrhoe', 'easy-going, wry'],
+  'sv:systembolaget':['Callirrhoe', 'easy-going, wry, quick'],
   'sv:miljonprogrammet':['Umbriel', 'reflective documentary, matter-of-fact'],
-  'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion'],
+  'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion, brisk'],
   'sv:kalleanka':['Autonoe', 'cosy, fond, slightly amused'],
-  'sv:studentflak':['Zephyr', 'bright and energetic'],
-  'sv:almedalen':['Sadaltager', 'knowledgeable, relaxed summer radio'],
+  'sv:studentflak':['Zephyr', 'bright and energetic, fast'],
+  'sv:almedalen':['Sadaltager', 'knowledgeable summer radio, brisk'],
   'sv:vargen':['Algenib', 'nature documentary, low and intent'],
-  'sv:vasaloppet':['Fenrir', 'gripping sports history, spirited'],
+  'sv:vasaloppet':['Fenrir', 'gripping sports history, spirited, fast'],
   'sv:alvamyrdal':['Despina', 'thoughtful portrait, balanced'],
   'sv:meankieli':['Achernar', 'soft, personal, quietly proud'],
   // Spanisch
   'es:sevendepueblo':['Iapetus', 'curious reportage, slightly ironic'],
   'es:irulegi':['Sadaltager', 'intrigued, savouring a mystery'],
-  'es:inocentes':['Puck', 'playful, conspiratorial'],
+  'es:inocentes':['Puck', 'playful, conspiratorial, quick'],
   'es:casco':['Aoede', 'vivid reportage, admiring'],
   'es:flechas':['Achird', 'warm storyteller, light humour'],
   'es:diego':['Callirrhoe', 'amused nature story, tender'],
   'es:lizarraga':['Charon', 'quiet irony, unhurried, intimate radio story', { 16:'<short pause>' }],
-  'es:desfile':['Laomedeia', 'lively, tongue-in-cheek'],
+  'es:desfile':['Laomedeia', 'lively, tongue-in-cheek, quick'],
   'es:entierrotomate':['Kore', 'mock-solemn comic story, relaxed', { 19:'<short pause>' }],
   'es:hora':['Zubenelgenubi', 'casual, puzzled amusement'],
   'es:memoria':['Schedar', 'grave documentary, restrained'],
@@ -83,43 +83,21 @@ const REIHEN = {
   'es:guerralarga':['Schedar', 'history documentary, clear and restrained'],
   'es:sefarad':['Gacrux', 'reflective, gently melancholy']
 };
-/* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Der Text für die Stimme steht dort schon verschliffen („Va ska ru
-   göra“). min: Das zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht hier weniger Übereinstimmung. */
+/* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Spanisch bekommt die Stimme verschliffen zu lesen („cansao“) und
+   dazu eine zweite, deutliche Fassung; Schwedisch verschleift sie bei normaler Schreibung von selbst (Hörtest vom 27.12.). min: Das
+   zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht bei den verschliffenen weniger Übereinstimmung. */
 const ALLTAG = {
   sv:[['Zubenelgenubi', 'fast casual chat with a close friend, relaxed'], ['Laomedeia', 'fast casual chat with a close friend, lively']],
   es:[['Laomedeia', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, relaxed']],
-  min:0.6,
-  // Erst nach dem Hörtest aufnehmen (sein Einwand, 27.12.: Verwirrt „å“ für „att“ die Stimme, oder verschleift sie von selbst?). Bis dahin
-  // lässt „Alles“ diese Sätze aus. Nach seiner Antwort: Schreibung in src/data/alltag.js anpassen, dann frei:true
-  frei:false
+  deutlich:{ es:[['Laomedeia', 'friendly, clear and unhurried'], ['Zubenelgenubi', 'friendly, clear and unhurried']] },
+  min:0.6
 };
-/* Hörtest dazu: derselbe Satz in mehreren Schreibungen hintereinander, eine Stimme. Nur zum Anhören im Chat, die App benutzt ihn nicht.
-   Je Satz: normal, dann mit üblichen gesprochenen Formen, im Schwedischen dann so weit wie möglich verschliffen. */
-const HOERTEST = {
-  voice:'Zubenelgenubi', style:'fast casual chat with a close friend, relaxed',
-  sv:[['Vad ska du göra i kväll?', 'Va ska du göra ikväll?', 'Va ska ru göra ikväll?'],
-    ['Jag orkar inte gå ut och handla nu.', 'Jag orkar inte gå ut å handla nu.', 'Ja orkar inte gå ut å handla nu.'],
-    ['Har du sett någon av dem?', 'Har du sett nån av dom?', 'Ha ru sett nån av dom?'],
-    ['Glöm inte att låsa när du går.', 'Glöm inte å låsa när du går.', 'Glöm inte å låsa när ru går.'],
-    ['De sa att de skulle komma vid sju.', 'Dom sa att dom skulle komma vid sju.', 'Dom sa att dom sku komma vid sju.'],
-    ['Det är något konstigt med bilen.', 'Det är nåt konstigt med bilen.', 'Det e nåt konstigt me bilen.']],
-  es:[['¿Qué ha pasado? Tienes mala cara.', '¿Qué ha pasao? Tienes mala cara.'],
-    ['Estoy cansado de decírselo.', 'Estoy cansao de decírselo.'],
-    ['No hay nada para cenar.', 'No hay na pa cenar.'],
-    ['He estado todo el fin de semana en el sofá.', 'He estao to el fin de semana en el sofá.'],
-    ['Se me ha olvidado el móvil.', 'Se me ha olvidao el móvil.'],
-    ['¿Dónde has dejado el coche?', '¿Dónde has dejao el coche?']]
-};
-/* Postkarten (seit 26.12.54): je Absenderin eine Stimme, die sonst nirgends liest (Test) und die ganze Geschichte über bleibt. Zuerst ein
-   Vorsprechen: zwei Stimmen lesen denselben erfundenen Kartentext, er sucht aus. Danach stimme eintragen und frei:true.
-   Zweiter Eintrag einer Stimme: Ersatz, falls die Schnittstelle die Kennung aus der größeren Bibliothek nicht annimmt (der Ersatz liest auch anderswo: Bliebe es dabei, dort tauschen). */
+/* Postkarten (seit 26.12.54): je Absenderin eine Stimme, die sonst nirgends liest (Test) und die ganze Geschichte über bleibt. Ausgesucht
+   hat er sie am 27.12. aus je zweien. Zweiter Eintrag: Ersatz, falls die Schnittstelle die Kennung aus der größeren Bibliothek nicht annimmt. */
 const POSTKARTEN = {
-  frei:false,
-  sv:{ stimme:['Leda'], ton:'reading her own postcard to a friend, warm, a smile in the voice',
-    vorsprechen:{ stimmen:[['Leda'], ['Pulcherrima']], text:'Hej! Jag sitter på ett kafé vid hamnen och väntar på bussen. Det blåser så mycket att måsarna flyger baklänges. I morse köpte jag en kanelbulle, och innan jag hann betala hade en mås snott den. Kvinnan i kassan skrattade och gav mig en ny. Så nu vet jag: här äter man inomhus. Kram!' } },
-  es:{ stimme:['es-es-commercial-3', 'Zephyr'], ton:'reading her own postcard to a friend, warm, direct, a little dry',
-    vorsprechen:{ stimmen:[['es-es-commercial-3', 'Zephyr'], ['es-es-techagent-5', 'Laomedeia']], text:'¡Hola! Te escribo desde una terraza del puerto. Hace tanto viento que las servilletas salen volando y el camarero corre detrás de ellas. He pedido un café solo y me ha traído también un trozo de tortilla: «Para que no te lleve el viento». Creo que me voy a quedar un rato más. ¡Un abrazo!' } }
+  sv:{ stimme:['Leda'], ton:'reading her own postcard to a friend, warm, a smile in the voice' },
+  es:{ stimme:['es-es-techagent-5', 'Pulcherrima'], ton:'reading her own postcard to a friend, warm, direct, a little dry' }
 };
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, POSTKARTEN, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };

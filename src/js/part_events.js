@@ -240,6 +240,7 @@ const ACTIONS = {
   'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9, false, ''); },
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
+  'talsay'(b){ const it = itemById(b.dataset.id); if (SND.text === it.id) { stopSound(); return; } talPlay(it, 0, null, false, it.id); },
   'postsay'(b){ postSay(b.dataset.lang, b.dataset.text); },
   'char'(b, e, r, a){
     // Auch das Feld einer Lücke (.gapin): Bis 26.12.11 suchte die Leiste nur .tw, bei Lücken schrieb sie nichts

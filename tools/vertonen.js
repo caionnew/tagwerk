@@ -8,7 +8,7 @@
 // Der Schlüssel steht nur in der Umgebungsvariable, nie in Dateien oder Meldungen. Gesendet werden Texte, die im Repo öffentlich sind.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { readWav, writeWav, cut, level, part } = require('./tonschnitt.js');
-const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, POSTKARTEN, PROBE } = require('./regie.js');
+const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE } = require('./regie.js');
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -123,7 +123,7 @@ function report(index, open, stop, lost = []){
   return `# Aufnahmen\n\n${all.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.${cards}\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
     rows.map(([k, e]) => `| ${k} | ${e.v} | ${mmss(e.t[e.t.length - 1])} | ${pct(e.p)} | ${[e.z > Z_LIMIT ? 'Satzgrenzen prüfen' : '', e.miss ? `nicht gehört: ${e.miss}${e.more ? `, dafür: ${e.more}` : ''}` : ''].filter(Boolean).join('; ')} |`).join('\n') + '\n';
 }
-/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Hörtest, Vorsprechen, Postkarten, Alltagssprache, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
+/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Alltagssprache, Postkarten, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
    pack: was dasselbe Kennzeichen hat, passt zusammen in eine Anfrage, höchstens max Stück. */
 function jobs(app, month = new Date().getUTCMonth() + 1){
   const TEXTS = app.get('TEXTS'), TELL = app.get('TELL'), SERIES = app.get('SERIES'), split = app.get('textSentences'), hash = app.get('hash'), langs = Object.keys(LANGS);
@@ -132,24 +132,22 @@ function jobs(app, month = new Date().getUTCMonth() + 1){
   const need = (r, k) => { if (!r) throw new Error(`tools/regie.js: ${k} fehlt`); return r; };
   const tell = langs.flatMap(lang => NACHERZAEHLEN[lang].flatMap(([voice, style, ids], n) => ids.map(id => { const x = need(TELL[lang].find(y => y.id === id), `Geschichte ${id}`); return unit('nacherzaehlen', lang, 'nz-' + id, x.s.join(' '), [x.s], [voice, style], { pack:`nz-${lang}-${n}`, max:3 }); })));
   langs.forEach(l => TELL[l].forEach(x => need(tell.find(u => u.key === `${l}:nz-${x.id}`), `${l} ${x.id}`)));
-  // Hörtest: ein Absatz je Fassung, eine Stimme (tools/regie.js)
-  const trial = langs.map(lang => { const said = HOERTEST[lang].flat().map(s => [s]); return { ...unit('hoertest', lang, 'hoertest', HOERTEST[lang].flat().join('\n'), said, [HOERTEST.voice, HOERTEST.style, slowMarks(said)], { min:ALLTAG.min }) }; });
   // Postkarten: jede Fassung nach Jahreszeit als ganzer Text, zuerst die des Monats, dann rückwärts (schon angekommene Karten). once: dieselbe
   // Karte nie zweimal in einer Anfrage, denn fast gleiche Texte verwirren Vortrag und Schnitt. Die Kennung ist der Hash des Textes, und der Bericht nennt sie nur als Summe:
   // Wer die Karten in der App erleben will, soll hier weder Orte noch Wörter lesen
-  const voiced = ([voice, alt]) => ({ voice, alt }), casting = langs.flatMap(lang => { const c = POSTKARTEN[lang]; return c.vorsprechen.stimmen.map((v, n) => ({ ...unit('vorsprechen', lang, `vorsprechen-${n + 1}`, c.vorsprechen.text, split(c.vorsprechen.text), [v[0], c.ton], { pack:`vor-${lang}`, max:2, duo:true }), ...voiced(v) })); });
+  const voiced = ([voice, alt]) => ({ voice, alt });
   const months = Array.from({ length:12 }, (_, i) => String((month + 11 - i) % 12 + 1).padStart(2, '0')), turns = ls => Array.from({ length:Math.max(...ls.map(x => x.length)) }, (_, i) => ls.map(x => x[i]).filter(Boolean)).flat();
   const cards = turns(langs.map(lang => months.flatMap(m => [...app.get('POST')[lang].story, ...app.get('POST')[lang].fests].map(c => [app.get('postSaid')(lang, c, `2027-${m}-15`), c.id])).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i)
     .map(([t, once]) => ({ ...unit('postkarten', lang, `pk-${hash(t)}`, t, split(t), [POSTKARTEN[lang].stimme[0], POSTKARTEN[lang].ton], { pack:`pk-${lang}`, max:20, once, many:true, secret:true }), ...voiced(POSTKARTEN[lang].stimme) }))));
-  // Alltagssprache: gelesen wird die gesprochene Schreibung, verglichen die geschriebene
-  const talk = langs.flatMap(lang => app.get('ALLTAG')[lang].map((p, n) => {
-    const P = p.map(x => app.get('talParse')(x[0], lang)), said = P.map(x => [x.spoken]);
-    return { ...unit('alltag', lang, `tal-${n + 1}`, app.get('talText')(lang, n), said, [...need(ALLTAG[lang][n], `Alltag ${lang} ${n + 1}`), slowMarks(said)], { pack:`tal-${lang}`, max:2, duo:true, min:ALLTAG.min }), sentences:P.map(x => x.target) };
-  }));
+  // Alltagssprache: gelesen wird die gesprochene Schreibung, verglichen die geschriebene; dazu die deutliche Fassung, wo es sie gibt
+  const talk = [false, true].flatMap(clear => langs.flatMap(lang => (clear && !ALLTAG.deutlich[lang] ? [] : app.get('ALLTAG')[lang]).map((p, n) => {
+    const P = p.map(x => app.get('talParse')(x[0], lang)), said = P.map(x => [clear ? x.target : x.spoken]), cast = need((clear ? ALLTAG.deutlich : ALLTAG)[lang][n], `Alltag ${lang} ${n + 1}`), key = app.get('talKey')(lang, n, clear);
+    return { ...unit('alltag', lang, key.slice(3), app.get('talText')(lang, n, clear), said, [...cast, slowMarks(said)], { pack:key.slice(0, -2), max:2, duo:true, min:clear ? undefined : ALLTAG.min }), sentences:P.map(x => x.target) };
+  })));
   const texts = langs.map(lang => TEXTS[lang].map(t => unit('texte', lang, t.id, t.body, split(t.body), need(REGIE[`${lang}:${t.id}`], `${lang}:${t.id}`), { pack:`texte-${lang}`, max:2, duo:true })));
   const mixed = turns(texts);
   const series = langs.flatMap(lang => SERIES[lang].flatMap(s => s.parts.map((p, i) => unit('reihen', lang, `${s.id}-${i + 1}`, p.body, split(p.body), need(REIHEN[`${lang}:${s.id}`], `${lang}:${s.id}`), { pack:`${lang}-${s.id}`, max:3 }))));
-  return [...trial, ...casting, ...cards, ...talk, ...tell, ...mixed, ...series];
+  return [...talk, ...cards, ...tell, ...mixed, ...series];
 }
 /* Eine Anfrage je Eintrag. Gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag), darum kommen mehrere Texte zusammen: mit derselben
    Stimme hintereinander, oder zwei Lesetexte mit zwei Stimmen (duo). Grenze gut fünf Minuten: Länger lässt der Vortrag womöglich nach, und
@@ -207,8 +205,7 @@ async function main(args, env, opt = {}){
   if (val('was') && order.umfang !== 'alles' && [before.umfang, before.danach].some(x => /^alles?$/.test(x || ''))) order.danach = 'alles';
   const close = () => { if (order.danach) fs.writeFileSync(ORDER, JSON.stringify({ umfang:order.danach, leer:0, fehl:{}, ...(order.solo ? { solo:true } : {}) }) + '\n'); else fs.rmSync(ORDER, { force:true }); };
   if (whole && !['alles', 'postkarten', 'alltag', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
-  // Solange keine Stimme ausgesucht ist, heißt „Nur Postkarten“: nur das Vorsprechen
-  const scope = whole ? all.filter(j => (j.kind === 'postkarten' ? POSTKARTEN.frei && ['alles', 'postkarten'].includes(order.umfang) : j.kind === 'vorsprechen' ? order.umfang === 'postkarten' && !POSTKARTEN.frei || order.umfang === 'alles' : order.umfang === 'alles' ? j.kind !== 'alltag' || ALLTAG.frei : j.kind === order.umfang)) : [];
+  const scope = whole ? all.filter(j => order.umfang === 'alles' || j.kind === order.umfang) : [];
   if (whole && order.leer >= GIVE_UP) { close(); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
   const keep = () => fs.writeFileSync(ORDER, JSON.stringify(order) + '\n'), lost = j => whole && (order.fehl[j.key] || 0) >= GIVE_UP;
   if (whole) { order.leer++; keep(); }

@@ -190,8 +190,19 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     4. *Nichts, was man für einen Fehler halten kann.* Kein Raster ohne benennbaren Grund (das Wolkenband vor dem Mond), keine falsch gebauten Dinge (Haus ohne Seiten, Kahn wie eine Schale).
     5. *Ein Detail aus dem Land,* das man benennen kann (Falunrot mit weißen Ecken, Rollläden, Gräte vom Mittagessen).
     6. *Ein lautes Ding, der Rest ist leise.* Genau eines hebt sich ab (rotes Haus, helles Fenster, die eine in Rot), alles andere bleibt dunkel oder teilt sich zwei, drei verwandte Farben. Viele Farben gleich stark nebeneinander, jede mit Umriss, wirken wie Bausteine: so die verworfene Fassung von friolero mit sechs bunten Gestalten auf der Promenade („sehr geometrisch“, „Farbblöcke“). An der Menge glatter Fläche liegt es nicht, Mångata hat genauso viel.
-    7. *Menschen und Hände nie selbst bauen,* weder aus Kurven noch in 3D: erst wie ein Baukasten, dann hielt die Hand den Becher zweimal falsch. Sie kommen aus einem Bildmodell, das der Nutzer bedient: Der Prompt kommt von hier, er sucht das beste Bild aus und schickt es (friolero, 26.12.67; Prompt und Weg in tools/bildwerk/LIESMICH.md). Übernommen werden nur Umrisse und Licht, gedruckt wird wie immer. Als dunkle Silhouette ohne sichtbare Hände geht es auch aus der 3D-Szene. Von Hand gehen klare Umrisse: Katze, Hahn, Tasse.
-  - **Ablauf:** Pointe in einem Satz, dann eine Probe neben allen alten Fassungen zeigen.
+    7. *Menschen und Hände nie selbst bauen,* weder aus Kurven noch in 3D: erst wie ein Baukasten, dann hielt die Hand den Becher zweimal falsch, und neben einer guten Figur fallen selbst dunkle Silhouetten ab. Sie kommen aus einem Bildmodell (nächster Absatz).
+  - **Wer macht was** (sein Wunsch, 27.12.: festhalten, wofür es einen Prompt braucht):
+
+    | Prompt von hier, Bild vom Nutzer (Gemini-App) | Hier gebaut |
+    |---|---|
+    | Menschen, sobald man Haltung, Hände oder Kleidung erkennt | Idee und Pointe, Aufbau des Bilds, die Prompts |
+    | Hände, auch einzeln | Himmel, Sonne, Mond, Wasser, Landschaft |
+    | Tiere, bei denen Haltung oder Gefieder zählt | Häuser, Fassaden, Räume, einfache Dinge (Tasse, Brot, Boot, leerer Stuhl), von Hand oder in 3D |
+    | Stoff und Kleidung am Körper | Tiere und Menschen nur als klarer, kleiner Umriss (Katze von hinten, Wetterhahn, Schulkinder auf dem Brot) |
+    | | Farben hell und dunkel, Punkte, Bewegung, Schatten, Schrift |
+
+    Aus dem erzeugten Bild kommen nur Umrisse und Licht, nie das fertige Bild. Im Zweifel ein Prompt: Der kostet ihn zwei Minuten, eine misslungene Hand drei Runden.
+  - **Ablauf:** 1. Pointe in einem Satz, er sagt ja oder nein. 2. Braucht es Menschen oder Tiere: ein Prompt je Gruppe, er sucht das beste Bild aus. 3. Ausschneiden, drucken, Probe neben allen alten Fassungen. 4. Einbauen. Prompts und Handgriffe: tools/bildwerk/LIESMICH.md.
   - **Kommt auf das Bild an:**
     - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
     - *Boden und Tiefe:* nur bei räumlichen Bildern. Von oben, von vorn und als Einzelstück auf Papier (smultron) braucht es beides nicht. Vier Bauarten gehen: von vorn, von oben, Silhouette vor Hellem, Raum.

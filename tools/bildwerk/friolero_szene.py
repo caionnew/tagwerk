@@ -134,12 +134,13 @@ def sand():
     vs=np.stack([XX,YY,Z],-1).reshape(-1,3); fs=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1)]; obj(vs,fs,'sand')
 sand()
 PA=(-1.44,.10); PB=(-.68,.24); PF=(.98,-.10)
-stuhl(PA,.10,'stoff'); mensch(VOR(PA,.10,.085),.10,1.03,.195,arml=((-.36,-.02,.50),(-.33,.25,.485)),haar='kurz',neig=.012)
+vorher=set(sc.collection.objects); stuhl(PA,.10,'stoff'); mensch(VOR(PA,.10,.085),.10,1.03,.195,arml=((-.36,-.02,.50),(-.33,.25,.485)),haar='kurz',neig=.012)
 stuhl(PB,-.06,'stoff'); mensch(VOR(PB,-.06,.085),-.06,.985,.165,m=('haut','hemd2'),armr=((.35,.0,.52),(.40,.22,.72)),haar='dutt',neig=-.022); strohhut(VOR(PB,-.06,.085),-.06,.985,-.022)
-vorher=set(sc.collection.objects); stuhl(PF,.13,'stofff',.085); frierende(VOR(PF,.13,.10),.13,1.0)
-for o in set(sc.collection.objects)-vorher: o.visible_camera=False   # Sie selbst kommt aus friolero_figur.jpg, von hier nur ihr Schatten im Sand
-# Glas mit Halm in ihrer Hand
-g=dreh([(.415,.275,.70)],VOR(PB,-.06,.085),-.06)[0]; rohr([(g[0],g[1],g[2]),(g[0]+.004,g[1],g[2]+.07),(g[0]+.008,g[1],g[2]+.13)],.034,'glas',16); rohr([(g[0],g[1],g[2]+.05),(g[0]+.05,g[1],g[2]+.21)],.005,'stange',6)
+stuhl(PF,.13,'stofff',.085); frierende(VOR(PF,.13,.10),.13,1.0)
+# Glas in ihrer Hand
+g=dreh([(.415,.275,.70)],VOR(PB,-.06,.085),-.06)[0]; rohr([(g[0],g[1],g[2]),(g[0]+.004,g[1],g[2]+.07),(g[0]+.008,g[1],g[2]+.13)],.034,'glas',16)
+# Die drei kommen aus Bildern (friolero_figur.py), von hier nur ihre Schatten im Sand
+for o in set(sc.collection.objects)-vorher: o.visible_camera=False
 schirm((-1.34,.66,0),(.07,-.10,.2))
 wa=obj([(-900,3.55,-.035),(900,3.55,-.035),(900,4000,-.035),(-900,4000,-.035)],[(0,1,2,3)],'wasser',False)
 # Kap in der Ferne

@@ -425,7 +425,7 @@ BILDER.sobremesa = { grund(p, C){
   for (let k = 0; k < 30; k++) { const f = r() * r(), w = r() * 6.28, a = 138 + 30 * f * Math.cos(w) * 1.3, b = 90 + 30 * f * Math.sin(w), q = 0.8 + r() * 1.7; fill(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, k % 3 ? C.braun : C.kruste); if (k % 3 === 0) line(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, C.braun, 0.5); }
 } };
 /* Wer friert, wenn andere baden gehen: Strandstühle von hinten, zwei Leute unterm Schirm, eine mit Mütze, Schal und dampfendem Becher.
-   Körper, Stoff und Schatten aus einer 3D-Szene (tools/bildwerk); alles steht dunkel vor der Sonne, Rot gehört nur ihr. */
+   Die drei aus erzeugten Bildern, Schirm, Kap und Licht im Sand aus einer 3D-Szene (tools/bildwerk). Die beiden sind ruhig und dunkel, Rot gehört nur ihr. */
 BILDER.friolero = { hz:88, sx:172, sy:56, grund(p, C){
   const { fill, dots, vier } = p, { hz, sx, sy } = BILDER.friolero, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), sr = 19, ufer = 127;
   const glanz = (x, y) => Math.exp(-(((x - sx) / 120) ** 2 + ((y - sy) / 62) ** 2));
@@ -460,24 +460,28 @@ vorn(p, C, t){
   for (const [x0, y0, h, w] of [[225, 61.6, 17, 0], [229.2, 61.2, 21, 0.8]]) { let l = '', q = ''; for (let i = 0; i <= 10; i++) { const u = i / 10, a = x0 + u * 2 + Math.sin(u * 5.4 - t * 1.7 + w) * 1.9 * bildS(u * 2.5), b = y0 - u * h, e = 1.2 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.14)) + 0.1; l += `${i ? 'L' : 'M'}${n1(a - e)} ${n1(b)}`; q = `L${n1(a + e)} ${n1(b)}` + q; } fill(l + q + 'z', C.creme); }
 },
 davor(p, C){
-  const { fill, dots, vier } = p, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), N = bNetz(V.t.fein, 206, 42, 82, 90, 1), k = (f, u, o, m = 0.86) => (a, b) => m * bildS((f(a, b) - u) / (o - u)), sb = [0, 0, 170, 32], lb = [18, 64, 156, 146], cb = [18, 90, 150, 146], sc = [230, 66, 268, 118], fb = [206, 74, 290, 132], st = [222, 92, 278, 126];
-  // Die anderen im Gegenlicht: erst dunkel, dann Punkte, wo Licht durchkommt oder streift
-  for (const q of [F.schirm, F.stange, F.leute, F.stoff, F.rohr, F.stroh]) { vier(q, C.tief); vier(q, C.tief, 0.35); }
+  const { fill, dots, vier } = p, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), N = bNetz(V.t.fein, 206, 42, 82, 90, 1), M = bNetz(V.t.paar, 8, 46, 140, 84, 1), k = (f, u, o, m = 0.86) => (a, b) => m * bildS((f(a, b) - u) / (o - u)), sb = [0, 0, 170, 32];
+  // Fläche in Farbe c, Schatten in Punkten aus d; w: Ausschnitt
+  const druck = (l, f, c, u, o, m, g, w, d = 'tief') => { vier(f, C.tief, 0.7); vier(f, C[c]); p.in4(f, () => dots(null, C[d], (a, b) => m * (1 - bildS((l(a, b) - u) / (o - u))), g, 0, w)); };
+  // Stoff der Stühle: dunkel, wo der Rücken anliegt, an den Rändern scheint die Sonne durch
+  const stoff = (l, f, streif, w) => { vier(f, C.tief); p.in4(f, () => dots(null, C.himmel, k(l, 0, 0.8), 2.2, 0, w)); p.in4(streif, () => { fill('M0 80H320V140H0z', C.tief); dots(null, C.creme, k(l, 0, 0.8), 2.2, 0, w); }); };
+  for (const q of [F.schirm, F.stange]) { vier(q, C.tief); vier(q, C.tief, 0.35); }
   p.in4(F.schirm, () => dots(null, C.himmel, k(L, 0.12, 0.8), 3, 0, sb)); p.in4(F.bahn, () => { fill('M0 0H170V32H0z', C.tief); dots(null, C.creme, k(L, 0.12, 0.8), 3, 0, sb); }); vier(F.stange, C.tief);
-  p.in4(F.leute, () => dots(null, C.glut, k(L, 0.15, 0.6), 2.2, 0, lb));
-  p.in4(F.stroh, () => dots(null, C.gelb, (a, b) => 0.25 + k(L, 0.08, 0.5, 0.65)(a, b), 2, 0, [94, 64, 134, 88])); vier(F.band, C.tief);
-  p.in4(F.stoff, () => dots(null, C.himmel, k(L, 0.1, 0.72), 2.4, 0, cb)); p.in4(F.streif, () => { fill('M10 80H160V160H10z', C.tief); dots(null, C.creme, k(L, 0.1, 0.72), 2.4, 0, cb); }); vier(F.rohr, C.tief);
-  vier(F.glas, C.gelb); p.in4(F.glas, () => dots(null, C.tief, (a, b) => 0.5 * bildS((152 - a) / 5), 1.6, 0, [140, 86, 160, 106]));
-  // Sie: volle Farbe, Schatten in Punkten; Rot gehört nur ihr
-  const druck = (f, c, u, o, m, g, w, d = 'tief') => { vier(f, C.tief, 0.7); vier(f, C[c]); p.in4(f, () => dots(null, C[d], (a, b) => m * (1 - bildS((N(a, b) - u) / (o - u))), g, 0, w)); };
-  druck(F.jacke, 'rot', 0.1, 0.62, 0.8, 1.9, fb); p.in4(F.jacke, () => dots(null, C.glut, k(N, 0.62, 1, 0.75), 1.9, 0, fb)); vier(F.naht, C.tief);
-  vier(F.fstoff, C.tief); p.in4(F.fstoff, () => dots(null, C.himmel, k(N, 0, 0.8), 2.2, 0, st)); p.in4(F.fstreif, () => { fill('M220 90H290V140H220z', C.tief); dots(null, C.creme, k(N, 0, 0.8), 2.2, 0, st); });
-  vier(F.frohr, C.tief);
-  druck(F.muetze, 'rot', 0.12, 0.7, 0.8, 1.7, [238, 48, 264, 72]); druck(F.bommel, 'creme', 0.15, 0.8, 0.85, 1.6, [244, 42, 258, 54], 'lila');
-  druck(F.schal, 'creme', 0.15, 0.7, 0.9, 1.7, sc, 'lila'); druck(F.becher, 'creme', 0.1, 0.6, 0.8, 1.6, [219, 62, 234, 77], 'lila'); druck(F.hand, 'haut', 0.12, 0.62, 0.8, 1.3, [213, 63, 225, 78]); vier(F.finger, C.tief);
+  // Die beiden anderen, ruhig: Blau, Haut und Stroh, tief im Schatten
+  druck(M, F.b_haut, 'haut', 0.25, 0.95, 0.92, 1.9, [8, 58, 150, 114]); druck(M, F.b_hemd, 'nacht', 0.2, 0.9, 0.9, 1.9, [8, 74, 76, 134]); p.in4(F.b_hemd, () => dots(null, C.himmel, k(M, 0.55, 1, 0.6), 1.9, 0, [8, 74, 76, 134])); vier(F.b_naht, C.tief);
+  druck(M, F.b_kleid, 'himmel', 0.2, 0.9, 0.85, 1.7, [84, 78, 136, 134]); vier(F.b_haar, C.tief); p.in4(F.b_haar, () => dots(null, C.braun, k(M, 0.2, 0.75), 1.6, 0, [28, 46, 128, 86]));
+  stoff(M, F.b_stoff, F.b_streif, [14, 92, 140, 126]); vier(F.b_rohr, C.tief);
+  druck(M, F.b_stroh, 'gelb', 0.2, 0.85, 0.85, 1.8, [90, 46, 136, 78]); vier(F.b_band, C.tief);
+  p.in4(F.b_glas, () => dots(null, C.creme, () => 0.62, 1.5, 0, [134, 62, 148, 84])); vier(F.b_glas, C.tief, 0.5); vier(F.b_tee, C.braun); p.in4(F.b_tee, () => dots(null, C.gelb, (a, b) => 0.2 + 0.7 * bildS((80 - b) / 14), 1.5, 0, [134, 62, 148, 84])); vier(F.b_halm, C.tief, 0.5); vier(F.b_halm, C.creme); druck(M, F.b_hand, 'haut', 0.05, 0.6, 0.7, 1.3, [134, 66, 150, 88]); vier(F.b_finger, C.tief);
+  // Sie: volle Farbe, Rot gehört nur ihr
+  const fb = [206, 74, 290, 132];
+  druck(N, F.a_jacke, 'rot', 0.1, 0.62, 0.8, 1.9, fb); p.in4(F.a_jacke, () => dots(null, C.glut, k(N, 0.62, 1, 0.75), 1.9, 0, fb)); vier(F.a_naht, C.tief);
+  stoff(N, F.a_stoff, F.a_streif, [222, 92, 278, 126]); vier(F.a_rohr, C.tief);
+  druck(N, F.a_muetze, 'rot', 0.12, 0.7, 0.8, 1.7, [238, 48, 264, 72]); druck(N, F.a_bommel, 'creme', 0.15, 0.8, 0.85, 1.6, [244, 42, 258, 54], 'lila');
+  druck(N, F.a_schal, 'creme', 0.15, 0.7, 0.9, 1.7, [230, 66, 268, 118], 'lila'); druck(N, F.a_becher, 'creme', 0.1, 0.6, 0.8, 1.6, [219, 62, 234, 77], 'lila'); druck(N, F.a_hand, 'haut', 0.12, 0.62, 0.8, 1.3, [213, 63, 225, 78]); vier(F.a_finger, C.tief);
   p.aus(143, 160);
 } };
 // Für Vorleseprogramme
 const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
   solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
-  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Abendsonne am Strand, drei Liegestühle von hinten. Zwei sitzen leicht bekleidet unterm Sonnenschirm, eine mit kaltem Getränk. Daneben sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };
+  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };

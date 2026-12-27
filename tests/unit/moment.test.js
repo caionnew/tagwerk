@@ -36,7 +36,7 @@ test('Vorlagen aus der 3D-Szene: Pfade sauber und im Bild, Lichtnetz vollständi
   for (const [id, v] of Object.entries(V)) {
     assert.ok(app.get('BILDER')[id], id);
     for (const [k, d] of Object.entries(v.f)) { assert.match(d, /^(M\d+ \d+l[-\d ]+z)+$/, `${id} ${k}`); assert.ok(code.includes('F.' + k), `${id}: ${k} wird nicht gezeichnet`); for (const [, x, y] of d.matchAll(/M(\d+) (\d+)l/g)) assert.ok(x <= 1280 && y <= 640, `${id} ${k}`); }
-    for (const [k, s] of Object.entries(v.t)) { let n = 0; for (const [, , z] of s.matchAll(/(\d)([a-z]*)/g)) n += z ? [...z].reduce((a, c) => a * 26 + c.charCodeAt(0) - 97, 0) : 1; const kasten = k === 'fein' ? [206, 42, 82, 90, 1] : []; assert.equal(n, k === 'fein' ? 82 * 90 : 12800, `${id} ${k}`); const f = app.get('bNetz')(s, ...kasten), w = [f(40, 90), f(200, 130), f(0, 0), f(320, 160)]; assert.ok(w.every(x => x >= 0 && x <= 1), `${id} ${k}: ${w}`); }
+    for (const [k, s] of Object.entries(v.t)) { let n = 0; for (const [, , z] of s.matchAll(/(\d)([a-z]*)/g)) n += z ? [...z].reduce((a, c) => a * 26 + c.charCodeAt(0) - 97, 0) : 1; const kasten = { fein:[206, 42, 82, 90, 1], paar:[8, 46, 140, 84, 1] }[k] || []; assert.equal(n, kasten.length ? kasten[2] * kasten[3] : 12800, `${id} ${k}`); const f = app.get('bNetz')(s, ...kasten), w = [f(40, 90), f(200, 130), f(0, 0), f(320, 160)]; assert.ok(w.every(x => x >= 0 && x <= 1), `${id} ${k}: ${w}`); }
   }
 });
 

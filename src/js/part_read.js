@@ -12,7 +12,7 @@ function openText(lang, id, mode, back){
   const t = textById(lang, id); if (!t) return;
   stopReading(); tonClose(S.text);
   S.text = { lang, id, back:back || null, hidden:(mode || textMode()) === 'listen', sents:textSentences(t.body), si:0, playing:false, slow:!!DB.settings.slowRead, picks:{}, qi:0, revealed:[], looked:[], quiz:false, tapped:null, t0:Date.now() };
-  tonOpen(S.text, t.body);
+  { const T = S.text; tonOpen(T, lang + ':' + id, t.body, flatSents(T).length, () => S.text === T); }
   goView('text');
   if (S.text.hidden) readPlay();
 }
@@ -38,7 +38,11 @@ function readPlay(how){
   const tok = ++readToken, tts = LANG[T.lang].tts;
   if (S.view === 'text') { render(); if (!T.quiz) followSentence(); }
   if (how !== 'tts' && T.tonWait) { T.tonWait.then(() => { if (tok === readToken && S.text === T && T.playing) readPlay(); }); return; }
-  if (how !== 'tts' && T.ton) { tonRun(T, tok); return; }
+  if (how !== 'tts' && T.ton) {
+    const show = () => { if (S.view === 'text') { render(); if (!T.quiz) followSentence(); } };
+    tonRun(T, (textById(T.lang, T.id) || {}).title || '', { live:() => tok === readToken && S.text === T && T.playing, step(){ T.startedAt = Date.now(); show(); }, end(){ readPlay(); }, lost(){ readPlay('tts'); }, halt(){ stopReading(); show(); } });
+    return;
+  }
   sayThen(list[T.si], tts, T.slow ? 0.72 : 0.92, () => {
     if (tok !== readToken || S.text !== T || !T.playing) return;
     clearTimeout(readTimer);

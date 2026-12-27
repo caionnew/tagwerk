@@ -1,8 +1,8 @@
 // Aufnahmen: Satzgrenzen (tools/tonschnitt.js), Ablauf mit nachgestellter Schnittstelle (tools/vertonen.js), Regie
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), os = require('os'), path = require('path');
 const { readWav, writeWav, cut, level, pauses, weight } = require('../../tools/tonschnitt.js');
-const { script, compare, main, jobs, ask } = require('../../tools/vertonen.js');
-const { REGIE, PROBE } = require('../../tools/regie.js');
+const { script, compare, main, jobs, bundles, ask } = require('../../tools/vertonen.js');
+const { REGIE, NACHERZAEHLEN, REIHEN, PROBE } = require('../../tools/regie.js');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp(), RATE = 8000;
 // „Sprache“: Ton mit schwankender Lautstärke, so lang, wie der Text erwarten lässt; Kommas werden kurze Pausen
@@ -32,7 +32,9 @@ test('WAV lesen und schreiben, Lautstärke angeglichen, Länge aus dem Datenstro
   assert.ok(Math.abs(rms(quiet) - rms(loud)) < 0.005); assert.equal(pauses(wav).list.length, 1);
 });
 test('Regie: jeder Lesetext hat Stimme und Ton, nichts Überzähliges, Zeichen nur vor vorhandenen Sätzen; die Probe gibt es', () => {
-  const all = jobs(app); assert.deepEqual(all.map(j => j.key).sort(), Object.keys(REGIE).sort());
+  const every = jobs(app), all = every.filter(j => j.kind === 'texte'); assert.deepEqual(all.map(j => j.key).sort(), Object.keys(REGIE).sort());
+  assert.equal(new Set(every.map(j => j.key)).size, every.length);
+  for (const [v, s] of [...Object.values(REIHEN), ...Object.values(NACHERZAEHLEN).flat()]) { assert.match(v, /^[A-Za-z][\w-]+$/); assert.ok(s.length > 5 && s.length < 80); }
   for (const j of all) {
     const [voice, style, marks] = REGIE[j.key]; assert.match(voice, /^[A-Za-z][\w-]+$/); assert.ok(style.length > 5 && style.length < 80, j.key);
     for (const [i, m] of Object.entries(marks || {})) { assert.ok(j.sentences[i], j.key); assert.match(m, /^<(short pause|long pause|chuckle|sigh|breath)>$/); }
@@ -48,15 +50,18 @@ test('Abgleich: Fehlendes und Dazugekommenes, Zahlen als Ziffer oder Wort zähle
   assert.equal(compare('En 1957 los vecinos acompañaron un ataúd.', 'En mil novecientos cincuenta y siete los vecinos acompañaron un ataúd.', 'es').share, 1);
 });
 // Nachgestellte Schnittstelle: antwortet mit „Sprache“ in der Form der Doku, der Abgleich mit dem Text selbst
-function fakeApi({ quotaAfter = Infinity, first = [], garble = '', rush = false } = {}){
-  const seen = [], all = jobs(app); let n = 0;
+function fakeApi({ quotaAfter = Infinity, first = [], garble = '', rush = false, solo = false } = {}){
+  const seen = [], every = jobs(app).map(u => ({ ...u, plain:u.sentences.join(' ').replace(/\s+/g, ' ') })); let n = 0;
+  // Welche Texte stecken in der Anfrage? Zeichen der Regie weg, dann vorn beginnend zuordnen
+  const inside = b => { let rest = b.input[0].content.map(c => c.text).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); const us = []; while (rest) { const u = every.find(x => rest.startsWith(x.plain)); assert.ok(u, rest.slice(0, 80)); us.push(u); rest = rest.slice(u.plain.length).trim(); } return us; };
   const reply = (status, j) => ({ ok:status < 400, status, text:async () => JSON.stringify(j) });
   const get = async (url, init) => {
     assert.match(url, /\/v1beta\/interactions$/); assert.equal(init.headers['x-goog-api-key'], 'geheim'); const b = JSON.parse(init.body); seen.push(b);
     if (first.length) return reply(...first.shift());
     if (b.model.endsWith('-tts')) {
       if (++n > quotaAfter) return reply(429, { error:{ code:'quota_exceeded', message:'Daily quota exceeded' } });
-      const j = all.find(x => [x.script, x.slow].includes(b.input[0].content[0].text)), hasty = rush && b.input[0].content[0].text === j.script; get.last = j;
+      if (solo && b.generation_config.speech_config.speakers) return reply(400, { error:{ code:'invalid_request', message:'Unknown name "language"' } });
+      const us = inside(b), j = { sentences:us.flatMap(u => u.sentences) }, hasty = rush && b.input[0].content[0].text === us[0].script; get.last = j; get.asked = (get.asked || []).concat([us.map(u => u.key)]);
       return reply(200, { status:'completed', steps:[{ type:'thought' }, { type:'model_output', content:[{ type:'audio', mime_type:'audio/wav', data:writeWav(speak(j.sentences, hasty ? { gap:0.02 } : {}).wav).toString('base64') }] }] });
     }
     return reply(200, { status:'completed', steps:[{ type:'model_output', content:[{ type:'text', text:garble || get.last.sentences.join(' ') }] }] });
@@ -65,20 +70,23 @@ function fakeApi({ quotaAfter = Infinity, first = [], garble = '', rush = false 
 }
 const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ton-'));
 const run = (d, args, api, log = []) => main(['--ziel', d, ...args], { GEMINI_API_KEY:' geheim\n' }, { app, fetch:api.get, wait:async () => {}, log:x => log.push(x), encode:(wav, f) => fs.writeFileSync(f, Buffer.from(String(wav.x.length))) });
+const order = d => (fs.existsSync(path.join(d, 'auftrag.json')) ? JSON.parse(fs.readFileSync(path.join(d, 'auftrag.json'), 'utf8')) : null);
 const index = d => JSON.parse(fs.readFileSync(path.join(d, 'index.json'), 'utf8'));
 test('Probe: vier Aufnahmen mit Satzanfängen, Stimme und Hash des Textes; ein zweiter Lauf nimmt nichts neu auf', async () => {
   const d = dir(), api = fakeApi(), r = await run(d, ['--probe'], api); assert.deepEqual([r.done, r.open], [4, 0]);
   const e = index(d).texte['sv:burken'], t = app.get('TEXTS').sv.find(x => x.id === 'burken');
   assert.equal(e.h, app.get('hash')(t.body)); assert.equal(e.t.length, app.get('textSentences')(t.body).flat().length + 1); assert.equal(e.p, 1); assert.ok(fs.existsSync(path.join(d, e.f)));
   assert.match(e.f, /^sv-burken\.[0-9a-f]{8}\.ogg$/);
-  const b = api.seen[0]; assert.equal(b.input[0].content[0].annotations[0].type, 'speech_metadata'); assert.equal(b.generation_config.speech_config[0].language, 'sv-SE'); assert.equal(b.response_format.type, 'audio');
+  // Je Sprache zwei Texte mit zwei Stimmen in einer Anfrage, jeder mit eigenem Ton
+  const b = api.seen[0], c = b.input[0].content; assert.equal(api.seen.length, 4); assert.deepEqual(c.map(x => [x.annotations[0].type, x.annotations[0].speaker, x.annotations[0].style]), [['speech_metadata', 'Anna', REGIE['sv:vasaforhoret'][1]], ['speech_metadata', 'Erik', REGIE['sv:burken'][1]]]);
+  assert.deepEqual(b.generation_config.speech_config.speakers.map(x => [x.speaker, x.voice, x.language]), [['Anna', 'Charon', 'sv-SE'], ['Erik', 'Kore', 'sv-SE']]); assert.equal(b.response_format.type, 'audio');
   assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /\| sv:burken \| Kore \|/);
   const again = fakeApi(); assert.equal((await run(d, ['--probe'], again)).done, 0); assert.equal(again.seen.length, 0);
 });
 test('Kontingent verbraucht: Fertiges bleibt, der Auftrag „alle“ bleibt offen, --weiter macht dort weiter und endet ohne Auftrag sofort', async () => {
-  const d = dir(), log = []; const r = await run(d, ['--alle'], fakeApi({ quotaAfter:3 }), log);
-  assert.deepEqual([r.done, r.open], [3, 45]); assert.match(r.stop, /Kontingent/); assert.ok(fs.existsSync(path.join(d, 'auftrag.json')));
-  assert.equal((await run(d, ['--weiter'], fakeApi())).done, 45); assert.ok(!fs.existsSync(path.join(d, 'auftrag.json')));
+  const d = dir(), log = []; const r = await run(d, ['--was', 'texte'], fakeApi({ quotaAfter:3 }), log);
+  assert.deepEqual([r.done, r.open], [6, 42]); assert.match(r.stop, /Kontingent/); assert.ok(fs.existsSync(path.join(d, 'auftrag.json')));
+  assert.equal((await run(d, ['--weiter'], fakeApi())).done, 42); assert.ok(!fs.existsSync(path.join(d, 'auftrag.json')));
   const none = fakeApi(); assert.equal((await run(d, ['--weiter'], none)).done, 0); assert.equal(none.seen.length, 0);
   assert.ok(!log.join('\n').includes('geheim'), 'der Schlüssel steht in keiner Meldung');
 });
@@ -96,14 +104,47 @@ test('Zu schnell gelesen, keine Satzgrenzen: der zweite Versuch bekommt Pausenze
   const asked = api.seen.filter(b => b.model.endsWith('-tts')).map(b => b.input[0].content[0].text); assert.equal(asked.length, 2);
   assert.equal(asked[1].match(/<short pause>/g).length, 21); assert.ok(index(d).texte['sv:burken'].t.length === 23);
 });
+test('Nacherzählen: drei Geschichten in einer Anfrage, danach drei Dateien mit eigenen Satzanfängen ab null; Reihen zu zweit und zu dritt', async () => {
+  const d = dir(), api = fakeApi(), r = await run(d, ['--was', 'nacherzaehlen'], api), T = app.get('TELL'); assert.deepEqual([r.done, r.open], [24, 0]);
+  assert.equal(api.seen.filter(b => b.model.endsWith('-tts')).length, 8);
+  for (const lang of ['sv', 'es']) for (const s of T[lang]) {
+    const e = index(d).texte[`${lang}:nz-${s.id}`]; assert.equal(e.h, app.get('hash')(s.s.join(' ')), s.id); assert.equal(e.t.length, s.s.length + 1); assert.equal(e.t[0], 0); assert.equal(e.p, 1, s.id);
+    // Länge der Datei passt zur letzten Zeit: abgeschnitten wird die Stille, nicht das letzte Wort
+    assert.ok(Math.abs(Number(fs.readFileSync(path.join(d, e.f), 'utf8')) / RATE - e.t[s.s.length]) < 0.05); assert.ok(e.t[s.s.length] - e.t[s.s.length - 1] > 1);
+  }
+  const b = bundles(jobs(app).filter(j => j.kind === 'reihen')); assert.ok(b.every(x => x.script.length < 5100 && new Set(x.units.map(u => u.pack)).size === 1)); assert.ok(b.some(x => x.units.length === 3)); assert.ok(b.length < 40, String(b.length));
+});
+test('Reihenfolge bei „Alles“: Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
+  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
+  const d = dir(); fs.writeFileSync(path.join(d, 'auftrag.json'), '{"umfang":"alle","leer":0,"fehl":{}}');
+  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:9 })); assert.equal(r.done, 26); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
+  await assert.rejects(run(dir(), ['--was', 'quatsch'], fakeApi()), /Unbekannter Umfang/);
+});
+test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft, ohne sie neu aufzunehmen', async () => {
+  const d = dir(), api = fakeApi(), mute = { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') ? api.get(u, i) : { ok:false, status:400, text:async () => '{"error":{"code":"x","message":"gestört"}}' }) };
+  await run(d, ['--neu', 'sv:burken'], mute); assert.equal(index(d).texte['sv:burken'].p, undefined);
+  // Zweiter Lauf: Die Probe hat burken schon, nimmt die anderen drei auf und lässt burken als Datei (Ogg) gegenhören
+  const later = fakeApi(), text = app.get('TEXTS').sv.find(t => t.id === 'burken').body, get = async (u, i) => { const b = JSON.parse(i.body), ogg = JSON.stringify(b.input).includes('audio/ogg'); return ogg ? { ok:true, status:200, text:async () => JSON.stringify({ steps:[{ type:'model_output', content:[{ type:'text', text:text.replace('tre burkar', 'fyra burkar').replace('hjälm', 'mössa') }] }] }) } : later.get(u, i); };
+  await run(d, ['--probe'], { get }); const e = index(d).texte['sv:burken']; assert.ok(e.p > 0.97 && e.p < 1); assert.deepEqual([e.miss, e.more], ['hjälm', 'mössa']);
+  assert.ok(!later.get.asked.flat().includes('sv:burken'));
+});
+test('Abgleich: „i dag“ und „idag“, „km/h“ und „kilometer i timmen“ sind dasselbe', () => {
+  assert.deepEqual(compare('Provet är i dag. Den gör 60 km/h i stället.', 'provet är idag den gör 60 kilometer i timmen istället', 'sv').miss, []);
+});
+test('Zwei Sprecher nicht angenommen: Es geht einzeln weiter, auch am nächsten Tag; ein gescheiterter Text kommt danach allein', async () => {
+  const d = dir(), api = fakeApi({ solo:true, quotaAfter:5 }), r = await run(d, ['--was', 'texte'], api); assert.equal(r.done, 4); assert.equal(order(d).solo, true);
+  assert.ok(api.get.asked.every(x => x.length === 1)); assert.equal(api.seen.filter(b => b.generation_config && b.generation_config.speech_config.speakers).length, 1, 'nur einmal probiert');
+  const next = fakeApi({ quotaAfter:2 }); await run(d, ['--weiter'], next); assert.ok(next.get.asked.every(x => x.length === 1));
+  const js = jobs(app).filter(j => j.kind === 'texte'), b = bundles(js, u => u.key === 'sv:burken'); assert.deepEqual(b.find(x => x.key === 'sv:burken').units.length, 1);
+  assert.equal(bundles(js).length, 25); assert.ok(bundles(js).filter(x => x.duo).every(x => x.units[0].voice !== x.units[1].voice && x.units[0].lang === x.units[1].lang));
+});
 test('Schlecht wiedererkannt: ein zweiter Versuch, danach mit Hinweis im Bericht', async () => {
   const d = dir(), api = fakeApi({ garble:'något helt annat' }); assert.equal((await run(d, ['--neu', 'sv:burken'], api)).done, 1);
   assert.equal(api.seen.filter(b => b.model.endsWith('-tts')).length, 2); assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /nicht gehört/);
 });
-const order = d => (fs.existsSync(path.join(d, 'auftrag.json')) ? JSON.parse(fs.readFileSync(path.join(d, 'auftrag.json'), 'utf8')) : null);
 test('Kontingent endet beim zweiten Versuch: Die erste Aufnahme bleibt, danach ist Schluss', async () => {
-  const d = dir(), api = fakeApi({ quotaAfter:1, garble:'något helt annat' }), r = await run(d, ['--alle'], api);
-  assert.equal(r.done, 1); assert.match(r.stop, /Kontingent/); assert.equal(Object.keys(index(d).texte).length, 1);
+  const d = dir(), api = fakeApi({ quotaAfter:1, garble:'något helt annat' }), r = await run(d, ['--was', 'texte'], api);
+  assert.equal(r.done, 2); assert.match(r.stop, /Kontingent/); assert.equal(Object.keys(index(d).texte).length, 2);
   assert.equal(api.seen.filter(b => b.model.endsWith('-tts')).length, 2, 'keine weitere Anfrage nach der Absage');
 });
 test('Kontingent des Abgleichs verbraucht: Es wird ohne ihn weiter aufgenommen und nicht je Text neu gefragt', async () => {
@@ -112,9 +153,10 @@ test('Kontingent des Abgleichs verbraucht: Es wird ohne ihn weiter aufgenommen u
 });
 test('Täglicher Lauf gibt auf: ein Text nach drei gescheiterten Tagen, der ganze Auftrag nach drei leeren Läufen', async () => {
   const d = dir(), bad = () => { const api = fakeApi(); return { get:async (u, i) => { const b = JSON.parse(i.body); const mute = b.model.endsWith('-tts') && b.input[0].content[0].text.includes('Inge Haugen'); return mute ? { ok:true, status:200, text:async () => JSON.stringify({ status:'completed', steps:[] }) } : api.get(u, i); }, seen:api.seen }; };
-  assert.equal((await run(d, ['--alle'], bad())).done, 47); assert.deepEqual(order(d).fehl, { 'sv:burken':1 });
-  await run(d, ['--weiter'], bad()); await run(d, ['--weiter'], bad()); assert.equal(order(d), null);
+  assert.equal((await run(d, ['--was', 'texte'], bad())).done, 46); assert.equal(order(d).fehl['sv:burken'], 1);
+  // Am nächsten Tag kommt er allein, der andere aus derselben Anfrage gelingt dann
+  await run(d, ['--weiter'], bad()); assert.deepEqual(order(d).fehl, { 'sv:burken':2 }); await run(d, ['--weiter'], bad()); assert.equal(order(d), null);
   assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /Aufgegeben nach 3 Tagen:\*\* sv:burken/);
-  const e = dir(), none = () => fakeApi({ quotaAfter:0 }); await run(e, ['--alle'], none()); await run(e, ['--weiter'], none()); await run(e, ['--weiter'], none()); assert.equal(order(e).leer, 3);
+  const e = dir(), none = () => fakeApi({ quotaAfter:0 }); await run(e, ['--was', 'texte'], none()); await run(e, ['--weiter'], none()); await run(e, ['--weiter'], none()); assert.equal(order(e).leer, 3);
   const last = none(); await run(e, ['--weiter'], last); assert.equal(last.seen.length, 0); assert.equal(order(e), null);
 });

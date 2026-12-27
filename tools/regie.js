@@ -57,6 +57,32 @@ const REGIE = {
   'es:ratonperez':['Leda', 'fairy-tale tone, playful'],
   'es:mate':['Rasalgethi', 'sociable, relaxed']
 };
+/* Nacherzählen (seit 26.12.52): kurze Geschichten, drei je Anfrage, denn gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag).
+   Was zusammen aufgenommen wird, hat eine Stimme und einen Ton, darum nach Stimmung sortiert: [Stimme, Ton, Kennungen]. */
+const NACHERZAEHLEN = {
+  sv:[['Gacrux', 'quiet suspense, thoughtful', ['gruva', 'ballong', 'gisslan']],
+    ['Achird', 'dry anecdotes, amused', ['viking', 'ran', 'kung']],
+    ['Iapetus', 'matter-of-fact, lightly surprised', ['balte', 'ubat', 'kamera']],
+    ['Aoede', 'light and curious, smiling', ['kaffe', 'skala', 'potatis']]],
+  es:[['Sulafat', 'warm anecdotes, amused', ['sodeto', 'novela', 'dali']],
+    ['Achird', 'dry irony, relaxed', ['codice', 'lijar', 'torero']],
+    ['Despina', 'attentive, quietly admiring', ['reiche', 'meninas', 'vacuna']],
+    ['Umbriel', 'relaxed storyteller, lightly ironic', ['korda', 'baler', 'ecuador']]]
+};
+// Reihen: ein Erzähler je Reihe, zwei Teile je Anfrage
+const REIHEN = {
+  'sv:palme':['Orus', 'restrained documentary, quiet tension'],
+  'sv:tvamammor':['Sulafat', 'tender and restrained'],
+  'sv:beredskap':['Alnilam', 'sober wartime documentary, close to people'],
+  'sv:hvad':['Callirrhoe', 'light and curious, wry'],
+  'sv:amerika':['Vindemiatrix', 'warm storyteller, unhurried'],
+  'es:los33':['Aoede', 'humane reportage, quiet urgency'],
+  'es:transistores':['Algieba', 'late-night radio, low and tense'],
+  'es:cuenca':['Charon', 'true-crime storyteller, measured'],
+  'es:guerracasa':['Despina', 'intimate, thoughtful'],
+  'es:guerralarga':['Schedar', 'history documentary, clear and restrained'],
+  'es:sefarad':['Gacrux', 'reflective, gently melancholy']
+};
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, PROBE };

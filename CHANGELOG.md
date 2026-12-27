@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.52
+**Aufnahmen auch fürs Nacherzählen und für die Reihen,** jede Reihe mit einem festen Erzähler.
+- **Mehr Text je Anfrage,** denn Google zählt ohne Kosten zehn Anfragen am Tag, keine Zeichen: drei Geschichten zum Nacherzählen, zwei Lesetexte mit zwei verschiedenen Stimmen, zwei bis drei Teile einer Reihe. Danach schneidet das Skript sie auseinander.
+- **Reihenfolge:** erst Nacherzählen, dann die übrigen Lesetexte (beide Sprachen im Wechsel), dann die Reihen. Ein Auftrag „Alle Lesetexte“, der schon läuft, macht von selbst mit allem weiter. Einzeln wählbar unter „Run workflow“.
+- **Bericht:** „idag“ statt „i dag“ gilt nicht mehr als Fehler, zu nicht gehörten Wörtern steht jetzt, was stattdessen gehört wurde, und Aufnahmen ohne Kontrolle werden nachgeprüft.
+- Beim Nacherzählen wechselt „Langsam“ das Tempo jetzt ohne Neubeginn des Satzes, wenn es eine Aufnahme gibt.
+
 ## 26.12.51
 **„Vertonen“: sparsamer mit dem Kontingent.** Drei Grenzfälle, beim Durchsehen gefunden:
 - Endete das Kontingent beim zweiten Versuch für einen Text, ging auch die erste, brauchbare Aufnahme verloren. Jetzt bleibt sie.

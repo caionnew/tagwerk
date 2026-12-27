@@ -1,4 +1,4 @@
-# Nimmt Lesetexte mit einer Computerstimme von Google auf (tools/vertonen.js) und veröffentlicht sie mit der App.
+# Nimmt Lesetexte, Nacherzählen und Reihen mit einer Computerstimme von Google auf (tools/vertonen.js) und veröffentlicht sie mit der App.
 # Einmalig: Schlüssel von aistudio.google.com/apikey unter Settings → Secrets and variables → Actions als GEMINI_API_KEY eintragen.
 # Starten: Actions → Vertonen → „Run workflow“. Anleitung: docs/INSTALL.md, „Aufnahmen“.
 # Die Dateien liegen im Zweig „ton“, der immer nur einen Commit hat: So wächst das Repo nicht mit jeder neuen Fassung, und Updates
@@ -10,10 +10,10 @@ on:
       umfang:
         description: Was aufnehmen?
         type: choice
-        options: ['Probe (vier Texte)', 'Alle Lesetexte']
-        default: 'Probe (vier Texte)'
+        options: ['Alles', 'Nur Nacherzählen', 'Nur Lesetexte', 'Nur Reihen', 'Probe (vier Lesetexte)']
+        default: 'Alles'
       neu:
-        description: 'Nur diese noch einmal, etwa sv:burken,es:mate (sonst leer lassen)'
+        description: 'Nur diese noch einmal, etwa sv:burken,es:nz-dali,sv:palme-2 (sonst leer lassen)'
         type: string
         default: ''
   # Reicht das Kontingent eines Tages nicht für alle, macht dieser Lauf am nächsten Tag weiter. Ohne offenen Auftrag endet er sofort.
@@ -52,8 +52,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = schedule ]; then set -- --weiter
           elif [ -n "$NEU" ]; then set -- --neu "$NEU"
-          elif [ "$UMFANG" = 'Alle Lesetexte' ]; then set -- --alle
-          else set -- --probe; fi
+          else case "$UMFANG" in
+            Alles) set -- --was alles;; *Nacherzählen) set -- --was nacherzaehlen;; 'Nur Lesetexte') set -- --was texte;; *Reihen) set -- --was reihen;; *) set -- --probe;;
+          esac; fi
           node tools/vertonen.js --ziel ton "$@"
       # Auch nach einem Abbruch sichern, was schon aufgenommen ist
       - if: always() && steps.offen.outputs.ja && steps.aufnehmen.outcome != 'skipped'

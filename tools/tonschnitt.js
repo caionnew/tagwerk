@@ -90,4 +90,9 @@ function level(wav){
   const g = Math.min(10 ** (-20 / 20) / Math.sqrt(e / Math.max(1, n) || 1), 10 ** (-1.5 / 20) / (peak || 1));
   return { rate:wav.rate, x:wav.x.map(v => v * g), w };
 }
-module.exports = { readWav, writeWav, pauses, cut, level, weight };
+// Ausschnitt für einen Text aus einer Aufnahme mit mehreren: Stille am Ende auf 0,2 s gekürzt. t: Satzanfänge der ganzen Aufnahme, n Sätze ab a
+function part(wav, t, a, n){
+  const from = Math.round(t[a] * wav.rate), x = wav.x.slice(from, Math.round(t[a + n] * wav.rate)), end = Math.min(x.length / wav.rate, pauses({ rate:wav.rate, x }).to + 0.2), r2 = v => Math.round(v * 100) / 100;
+  return { wav:{ rate:wav.rate, x:x.slice(0, Math.round(end * wav.rate)) }, t:[...t.slice(a, a + n).map(v => r2(v - t[a])), r2(end)] };
+}
+module.exports = { part, readWav, writeWav, pauses, cut, level, weight };

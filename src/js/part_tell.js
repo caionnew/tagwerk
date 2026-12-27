@@ -12,6 +12,11 @@ function tellNext(lang, not){
   return list.slice(from).concat(list.slice(0, from)).filter(x => x.id !== not).sort((a, b) => (at[a.id] || '').localeCompare(at[b.id] || ''))[0].id;
 }
 const newTell = (lang, id, text) => ({ lang, id, step:text ? 'write' : 'hear', text:text || '', old:!!text, plays:0, si:0, heard:0, playing:false, slow:!!DB.settings.slowRead, read:!canSpeak(), key:false, lt:null, cmp:null, t0:Date.now(), logged:false });
+// Geschichte öffnen; gibt es eine Aufnahme, lädt sie schon. Ohne Stimme auf dem Gerät macht erst sie das Hören möglich
+function tellStart(lang, id, text){
+  tonClose(S.tell); const T = S.tell = newTell(lang, id, text), s = tellStory(T).s;
+  tonOpen(T, `${lang}:nz-${id}`, s.join(' '), s.length, () => S.tell === T, () => { if (T.read && !T.plays && T.step === 'hear' && !canSpeak()) { T.read = false; if (S.view === 'tell') render(); } });
+}
 function tellKeep(){
   const T = S.tell; clearTimeout(tellSave); if (!T || S.view !== 'tell' || T.step === 'done') return;
   Object.assign(tellDB(T.lang), { id:T.id, text:T.text });
@@ -21,20 +26,26 @@ function tellAwake(on){
   if (!on) { try { if (tellWake) tellWake.release(); } catch (e) {} tellWake = null; return; }
   try { if (!tellWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (S.tell && S.tell.playing) tellWake = l; else l.release(); }).catch(() => {}); } catch (e) {}
 }
-function tellStop(){ tellAwake(false); tellToken++; clearTimeout(tellTimer); if (S.tell) S.tell.playing = false; try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
-function tellPlay(){
+function tellStop(){ tellAwake(false); tellToken++; clearTimeout(tellTimer); if (S.tell) { S.tell.playing = false; tonPause(S.tell); } try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
+// how 'tts': bei der Stimme des Geräts bleiben, auch wenn inzwischen eine Aufnahme da ist (wie readPlay)
+function tellPlay(how){
   const T = S.tell, s = tellStory(T).s;
   T.playing = true; tellAwake(true);
   const tok = ++tellToken, live = () => tok === tellToken && S.tell === T && T.playing;
   if (S.view === 'tell') render();
+  const end = () => { T.heard = s.length; T.si = 0; T.plays++; T.playing = false; tellAwake(false); render(); };
+  if (how !== 'tts' && T.tonWait) { T.tonWait.then(() => { if (live()) tellPlay(); }); return; }
+  if (how !== 'tts' && T.ton) {
+    tonRun(T, tellStory(T).t, { live, step(i){ T.heard = Math.max(T.heard, i); if (S.view === 'tell') render(); }, end, lost(){ tellPlay('tts'); }, halt(){ tellStop(); if (S.view === 'tell') render(); } });
+    return;
+  }
   sayThen(s[T.si], LANG[T.lang].tts, T.slow ? 0.72 : 0.92, () => {
     if (!live()) return;
     clearTimeout(tellTimer);
     tellTimer = setTimeout(() => {
       if (!live()) return;
       T.si++; T.heard = Math.max(T.heard, T.si);
-      if (T.si < s.length) { tellPlay(); return; }
-      T.si = 0; T.plays++; T.playing = false; tellAwake(false); render();
+      if (T.si < s.length) tellPlay('tts'); else end();
     }, 650);
   });
 }
@@ -117,7 +128,7 @@ function viewTell(){
   const seg = story.s.map((s, i) => `<i class="dp${T.playing && i === T.si ? ' on' : i < T.heard ? ' t' : ''}" style="--n:${s.split(' ').length}"></i>`).join('');
   const state = T.plays ? `${T.plays === 1 ? 'Einmal' : T.plays === 2 ? 'Zweimal' : `${T.plays}-mal`} gehört` : `${n} Sätze`;
   return head(T.read ? 'Zweimal lesen, dann aus dem Kopf aufschreiben' : 'Zweimal hören, dann aus dem Kopf aufschreiben') + (T.read
-    ? `<p class="nz-read" lang="${lang}">${linkWords(story.s.join(' '), lang)}</p>${canSpeak() && voiceFor(lang) ? '<p class="vocab"><button type="button" class="link" data-a="tellread">Lieber hören</button></p>' : ''}`
+    ? `<p class="nz-read" lang="${lang}">${linkWords(story.s.join(' '), lang)}</p>${T.ton || (canSpeak() && voiceFor(lang)) ? '<p class="vocab"><button type="button" class="link" data-a="tellread">Lieber hören</button></p>' : ''}`
     : `<div class="dplayer"><button type="button" class="pbtn play" data-a="tellplay" aria-label="${T.playing ? 'Pause' : 'Abspielen'}">${T.playing ? PICO.pause : PICO.play}</button><div class="dmid"><div class="dtrack">${seg}</div><p class="dsub"><span>${state}</span><button type="button" class="link" data-a="tellread">Lieber lesen</button></p></div><button type="button" class="pbtn" data-a="tellslow" aria-pressed="${T.slow}" aria-label="Langsam">${PICO.slow}</button></div>
       <p class="hint nz-how">Beim ersten Mal nur zuhören: Was passiert? Beim zweiten Mal auf die Wörter achten.</p>`)
     + bar(`<button type="button" class="ghost" data-a="tellother">${T.text.trim() ? 'Text verwerfen' : 'Andere Geschichte'}</button>`, `<button type="button" class="primary" data-a="tellwrite">${T.text ? 'Weiterschreiben' : 'Schreiben'}</button>`);
@@ -126,19 +137,19 @@ function tellCmd(a){
   const lang = S.lang;
   if (a === 'tell') {
     const d = tellDB(lang), keep = d.text && TELL[lang].some(x => x.id === d.id);
-    S.tell = newTell(lang, keep ? d.id : tellNext(lang), keep ? d.text : ''); goView('tell'); return;
+    tellStart(lang, keep ? d.id : tellNext(lang), keep ? d.text : ''); goView('tell'); return;
   }
   const T = S.tell, wt = $('#ttext'); if (!T) return;
   if (wt) T.text = wt.value;
   T.short = false;
   if (a === 'tellplay') { if (T.playing) { tellStop(); render(); } else tellPlay(); return; }
-  if (a === 'tellslow') { T.slow = !T.slow; DB.settings.slowRead = T.slow; save(); if (T.playing) { tellStop(); tellPlay(); } else render(); return; }
+  if (a === 'tellslow') { T.slow = !T.slow; DB.settings.slowRead = T.slow; save(); if (T.playing && T.ton && !T.ton.el.paused) { T.ton.el.playbackRate = tonRate(T); render(); } else if (T.playing) { tellStop(); tellPlay(); } else render(); return; }
   tellStop();
   if (a === 'tellread') T.read = !T.read;
   else if (a === 'tellkey') T.key = true;
   else if (a === 'tellhear') { T.step = 'hear'; T.si = 0; T.heard = 0; }
   else if (a === 'tellwrite' || a === 'tellback') { T.step = 'write'; T.old = false; }
-  else if (a === 'tellother' || a === 'tellnext') { tellKeepNone(T); S.tell = newTell(T.lang, tellNext(T.lang, T.id), ''); }
+  else if (a === 'tellother' || a === 'tellnext') { tellKeepNone(T); tellStart(T.lang, tellNext(T.lang, T.id), ''); }
   else if (a === 'tellcmp') {
     if (wTokens(T.text).length < 8) { T.short = true; render(); return; }
     T.cmp = tellCompare(T.lang, tellStory(T).s, T.text); T.step = 'done'; T.lt = null;

@@ -56,3 +56,15 @@ test('Aufnahme: passt der Text nicht mehr dazu, liest die Stimme des Geräts', a
   await expect.poll(() => page.evaluate(() => window.__said.length)).toBeGreaterThan(1);
   expect(files.filter(f => f.endsWith('.ogg'))).toHaveLength(0);
 });
+test('Aufnahme beim Nacherzählen: läuft durch, zählt als gehört, „Langsam“ ohne Neubeginn; ohne Stimme auf dem Gerät macht sie das Hören möglich', async ({ page }) => {
+  const story = app.get('TELL').sv[0], n = story.s.length, h = app.get('hash')(story.s.join(' '));
+  await page.addInitScript(fakes); await page.addInitScript(d => { window.__dur = d; delete window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { value:undefined, configurable:true }); }, n * 4);
+  await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte:{ ['sv:nz-' + story.id]:{ f:`sv-nz-${story.id}.0a0a0a0a.ogg`, h, t:[...Array(n + 1).keys()].map(i => i * 4), v:'Gacrux' } } } }) : r.fulfill({ contentType:'audio/ogg', body:'ton' })));
+  await seed(page, freshDB('sv')); await page.goto(APP);
+  await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tell]');
+  await page.click('[data-a=tellplay]'); await expect(page.locator('[data-a=tellplay]')).toHaveAttribute('aria-label', 'Pause');
+  await expect(page.locator('.dtrack .dp.on')).toHaveCount(1);
+  await page.click('[data-a=tellslow]'); expect(await page.evaluate(() => { const x = window.__ton.find(y => y.plays); return [x.plays, x.paused, x.playbackRate < 0.9]; })).toEqual([1, false, true]);
+  await expect(page.locator('.dsub')).toContainText('Einmal gehört', { timeout:10000 });
+  await expect(page.locator('.dtrack .dp.t')).toHaveCount(n);
+});

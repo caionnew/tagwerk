@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.60
+**Nicht in Suchmaschinen.** Die App bittet Google und andere, sie nicht aufzunehmen. Der Link funktioniert wie bisher.
+
 ## 26.12.59
 **Dialoge: zuhören, reagieren, eine Rolle übernehmen.** Zwei Gespräche je Sprache, gesprochen von zwei Stimmen. Du findest sie unter Üben, „Hören und Sprechen“, sobald ihre Aufnahmen da sind.
 - **Zuhören:** Der Text bleibt verborgen, danach kommen drei Fragen. Ein Dialog kann auch das Hörstück im Tagwerk sein.

@@ -9,6 +9,7 @@ test('Build: Version eingesetzt, Symbole gehasht und verlinkt, keine alten Namen
   const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'package.json'), 'utf8'));
   const html = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
   const sw = fs.readFileSync(path.join(OUT, 'sw.js'), 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/, 'private App: nicht in Suchmaschinen (docs/IDEEN.md, „Rechtliches“)');
   const man = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.webmanifest'), 'utf8'));
   assert.ok(html.includes(`APP_VERSION = '${pkg.version}'`));
   assert.ok(!html.includes("'@VERSION@'"));

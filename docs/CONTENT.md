@@ -186,6 +186,17 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
   - Kein Kasten: Der Grund ist die Karte, das Bild endet unten in Punkten (`weg`, `aus`). Dunkle Silhouetten brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe), sonst verschwinden sie.
   - Ein Gedanke je Bild, der das Wort erklärt (die Schnecke wird weniger, 18 Grad und trotzdem Schal), und ein Detail aus dem Land (rotes Haus, Glockengiebel, Rollläden, Timotej-Halm). Gestalten als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
   - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen.
+  - **Regeln für bessere Bilder (Entwurf vom 27.12., sein Urteil: Stil mit den Punkten gefällt, Details oft zu einfach):**
+    1. *Der Stil kommt aus dem Druck, nicht aus der Vorlage.* Farben, Raster, Kanten und Auslaufen sind überall gleich, egal woher die Form stammt.
+    2. *Ein Licht je Bild.* Eine Quelle, eine Richtung, und jedes Ding hat davon eine helle Seite, eine dunkle Seite und einen Schatten. Flächen ohne Licht sehen nach Baukasten aus (das alte Haus).
+    3. *Alles steht auf etwas.* Schatten am Boden, Spiegelung im Wasser, Leine am Pfahl. Nichts schwebt (der alte Kahn).
+    4. *Drei Ebenen:* vorn etwas Großes, in der Mitte die Hauptsache, hinten Ruhe. Vorn darf angeschnitten sein.
+    5. *Dinge richtig bauen, bevor sie gezeichnet werden:* echte Maße, echte Perspektive (Ecken, Fenster, Duchten, Planken). Was sich bauen lässt, kommt aus einer 3D-Szene (`tools/bildwerk`), nicht aus geratenen Kurven.
+    6. *Jede Punktfläche braucht einen Grund:* Schatten, Licht, Dunst oder Auslaufen. Ein Raster, das man nicht benennen kann, fliegt raus (das Wolkenband vor dem Mond).
+    7. *Ein Raster, eine Richtung.* Große Flächen 4, Dinge 2,6, Feines 2 bis 2,4; nie gedreht.
+    8. *Gleiche Farbe an gleicher Farbe bekommt eine Kontur* (weiße Tasse auf weißer Untertasse).
+    9. *Der Daumentest:* auf Kartenbreite (354 px) in zwei Sekunden zu erkennen, hell und dunkel. Was man dort nicht sieht, weglassen.
+    10. *Das Bild erklärt das Wort.* Mångata: Der Steg führt als Straße ins Mondlicht.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

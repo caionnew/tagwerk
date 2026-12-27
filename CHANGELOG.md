@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.66
+**Bild zu ‹friolero›:** Der Becher liegt jetzt richtig in der linken Hand, Henkel nach außen, Becher zum Körper, Daumen oben auf dem Henkel.
+
 ## 26.12.65
 **Hören: nur noch eine Stufe.** „Fortschritt“ zeigt je Sprache eine Zeile von A2+ bis C1 mit dem Anteil der Wörter, die du beim ersten Hören verstehst, statt einer Tabelle aus Text und Sprechweise. In der Stufe steckt beides, wie schon auf den Karten. Kostet dich schnelles Sprechen mehr als üblich, steht das in einem Satz darunter.
 **Bild zu ‹friolero›:** Der Becher wird am Henkel gehalten.

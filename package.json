@@ -1,6 +1,6 @@
 {
   "name": "tagwerk",
-  "version": "26.12.65",
+  "version": "26.12.66",
   "private": true,
   "description": "Offline-Lern-App für Schwedisch und Spanisch: Sätze mit FSRS-Wiederholung, Grammatik-Generatoren, Schreiben mit Textprofil. Ohne Konto, ohne KI.",
   "scripts": {

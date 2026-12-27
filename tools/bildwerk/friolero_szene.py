@@ -99,16 +99,18 @@ def frierende(at,rot,h=1.0):
             w=np.arctan2(P[...,1]+.12,P[...,0]); q=np.sqrt((P[...,0]/a)**2+((P[...,1]+.12)/b)**2); zz=z+.012*np.sin(w+1.2)-.05*(P[...,1]+.12); d1=np.sqrt(((q-1)*.115)**2+((P[...,2]-zz)*.92)**2)-k-.006*np.sin(w*5+P[...,2]*50); d=np.minimum(d,d1) if np.ndim(d)==0 else weich(d,d1,.008)
         return d-.005*rausch(P,55,9)
     koerper(schal,(-.26,-.32,sh-.08),(.26,.1,sh+.2),'schal',at,rot,.006)
-    # Becher am Henkel gehalten, linke Hand: Die Faust sitzt am Bügel, zwischen ihr und dem Becher bleibt Luft, der Daumen liegt oben auf
-    n=36; vs=[];fs=[]; pr=[(0,.862),(.050,.862),(.055,.876),(.060,1.012),(.055,1.012),(.050,.89),(0,.89)]; bx,by=-.556,.205; hx=bx+.134
+    # Becher in der linken Hand: Der Henkel zeigt nach außen zur Faust, der Becher zum Körper. Die Fingerspitzen kommen innen durch den Henkel,
+    # der Daumen liegt oben auf dem Henkel und zeigt zum Becher
+    n=36; vs=[];fs=[]; pr=[(0,.862),(.050,.862),(.055,.876),(.060,1.012),(.055,1.012),(.050,.89),(0,.89)]; hx,by=-.446,.205; bx=hx+.138
     for q,z in pr: vs+=[(bx+q*math.cos(k*6.2832/n),by+q*math.sin(k*6.2832/n),z) for k in range(n)]
     for a in range(len(pr)-1): fs+=[(a*n+k,a*n+(k+1)%n,(a+1)*n+(k+1)%n,(a+1)*n+k) for k in range(n)]
-    obj(dreh(vs,at,rot),fs,'becher'); rohr(dreh(kurve([(bx+.052,by,.990),(bx+.095,by,.994),(hx-.004,by,.975),(hx,by,.935),(hx-.008,by,.900),(bx+.095,by,.884),(bx+.050,by,.888)],6),at,rot),.0095,'becher')
+    obj(dreh(vs,at,rot),fs,'becher'); rohr(dreh(kurve([(bx-.052,by,.988),(bx-.095,by,.990),(hx+.006,by,.973),(hx,by,.935),(hx+.008,by,.900),(bx-.095,by,.884),(bx-.050,by,.888)],6),at,rot),.0095,'becher')
     def hand(P):
         d=9
-        for k in range(4): f=ell(P,(hx-.004-.002*k,by-.010,.963-.0195*k),(.034,.040,.0125)); d=f if k==0 else weich(d,f,.010)
-        d=weich(d,ell(P,(hx+.008,by-.012,.934),(.030,.038,.040)),.012); d=weich(d,kapsel(P,(-.434,.172,.815),(hx+.006,by-.012,.915),.040,.034)[0],.018)
-        return weich(d,kapsel(P,(hx+.006,by-.020,.968),(hx-.032,by-.014,1.004),.0135,.0115)[0],.008)
+        for k in range(4): f=ell(P,(hx+.006+.003*k,by-.012,.961-.0195*k),(.036-.002*k,.040,.0120)); d=f if k==0 else weich(d,f,.008)
+        d=weich(d,ell(P,(hx-.012,by-.010,.932),(.030,.038,.044)),.012); d=weich(d,kapsel(P,(-.434,.172,.815),(hx-.010,by-.012,.910),.040,.033)[0],.018)
+        d=weich(d,kapsel(P,(hx-.022,by-.022,.950),(hx-.004,by-.018,.992),.016,.0145)[0],.012)
+        return weich(d,kapsel(P,(hx-.004,by-.018,.994),(hx+.048,by-.008,1.006),.0140,.0115)[0],.006)
     koerper(hand,(-.56,.06,.75),(-.32,.32,1.05),'hand',at,rot,.004)
     # Schalende über der Lehne, Fransen
     N=30; vs=[]; fs=[]; bahn=kurve([(-.17,sh+.10),(-.30,sh+.085),(-.40,.818),(-.442,.76),(-.440,.66),(-.425,.55),(-.415,.45)],5)

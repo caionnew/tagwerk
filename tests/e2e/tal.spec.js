@@ -44,10 +44,10 @@ test('Spanisch: erst deutlich, nach der Lösung zum Vergleich wie unter Freunden
   await expect.poll(plays).toBeGreaterThan(0); const k = (await log())[0][0] / 10, cur = app.get('talParse')(app.get('ALLTAG').es[0][k][0], 'es').target;
   await page.fill('#answer', cur); await page.keyboard.press('Enter');
   const cmp = page.locator('.tal-s [data-a=talsay]'); await expect(cmp).toBeVisible(); await expect(page.locator('.tal-s')).toContainText('Unter Freunden');
-  const n = await plays(); await cmp.click(); await expect.poll(plays).toBe(n + 1); await expect(cmp).toHaveClass(/on/);
+  const n = await plays(); await cmp.click(); await expect(cmp).toHaveClass(/on/); await expect.poll(plays).toBe(n + 1);
   await page.click('[data-a=next]'); await expect.poll(async () => (await stored(page)).ear.es.t).toEqual([k]);
 });
-// Echter Ton: zwanzig Sätze zu 0,5 s, jeder so laut wie seine Nummer und bis zur Grenze durchgehend, damit jeder Rest vom Nachbarn auffällt
+// Echter Ton: zwanzig Sätze zu 1 s, jeder so laut wie seine Nummer und bis zur Grenze durchgehend, damit jeder Rest vom Nachbarn auffällt
 function stufenTon(n, sec, sr = 24000){
   const x = Buffer.alloc(44 + n * sec * sr * 2); x.write('RIFF', 0); x.writeUInt32LE(x.length - 8, 4); x.write('WAVEfmt ', 8); x.writeUInt32LE(16, 16); x.writeUInt16LE(1, 20); x.writeUInt16LE(1, 22); x.writeUInt32LE(sr, 24); x.writeUInt32LE(sr * 2, 28); x.writeUInt16LE(2, 32); x.writeUInt16LE(16, 34); x.write('data', 36); x.writeUInt32LE(x.length - 44, 40);
   for (let i = 0; i < n * sec * sr; i++) x.writeInt16LE((1 + Math.floor(i / (sec * sr))) * 1000, 44 + i * 2);
@@ -55,12 +55,12 @@ function stufenTon(n, sec, sr = 24000){
 }
 test('Der Ausschnitt ist ein eigener Ton: vom Satz danach ist nichts darin, und am Ende geht die Taste aus', async ({ page }) => {
   await page.addInitScript(() => { window.__wav = []; const mk = URL.createObjectURL.bind(URL); URL.createObjectURL = b => { if (b.type === 'audio/wav') window.__wav.push(b); return mk(b); }; });
-  const t = [...Array(21).keys()].map(i => i / 2), h = app.get('hash')(app.get('talText')('sv', 0));
-  await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte:{ 'sv:tal-1':{ f:'sv-tal-1.0a0a0a0a.ogg', h, t, v:'Zubenelgenubi' } } } }) : r.fulfill({ contentType:'audio/ogg', body:stufenTon(20, 0.5) })));
+  const t = [...Array(21).keys()], h = app.get('hash')(app.get('talText')('sv', 0));
+  await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte:{ 'sv:tal-1':{ f:'sv-tal-1.0a0a0a0a.ogg', h, t, v:'Zubenelgenubi' } } } }) : r.fulfill({ contentType:'audio/ogg', body:stufenTon(20, 1) })));
   await seed(page, freshDB('sv')); await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tal]');
   await expect.poll(() => page.evaluate(() => window.__wav.length)).toBeGreaterThan(0);
   const stufen = await page.evaluate(async () => { const v = new DataView(await window.__wav[0].arrayBuffer()), s = new Set(); for (let i = 44; i < v.byteLength; i += 2) s.add(Math.round(v.getInt16(i, true) / 1000)); return { s:[...s], sec:(v.byteLength - 44) / 48000 }; });
-  expect(stufen.s).toHaveLength(1); expect(stufen.sec).toBeCloseTo(0.5, 2);
+  expect(stufen.s).toHaveLength(1); expect(stufen.sec).toBeCloseTo(1, 2);
   const play = page.locator('.dplayer .pbtn.play'); await play.click(); await expect(play).toHaveClass(/on/); await expect(play).not.toHaveClass(/on/, { timeout:4000 });
 });

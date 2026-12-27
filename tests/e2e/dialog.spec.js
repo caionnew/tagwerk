@@ -1,7 +1,8 @@
 // Dialoge (part_dialog.js): zuhören und Fragen, reagieren, eigene Rolle, Nachsprechen; aus dem Tagwerk
 const { test, expect, APP, seed, richDB, stored } = require('./helpers'), { loadApp } = require('../helpers/load.js');
 const app = loadApp(), D = app.get('DIALOGE').sv.find(d => d.id === 'buss'), said = i => app.get('dlgLine')('sv', D, i).target, SECS = 40;
-// Tonelement mit eigener Uhr, zwanzigmal so schnell; merkt sich, ab wo gespielt wurde
+// Tonelement mit eigener Uhr, zwanzigmal so schnell; merkt sich, ab wo gespielt wurde. Abgespielt wird erst, wenn die Aufnahme zerlegt ist
+// (clipPart), auf GitHub merklich später: auf den Anfang immer warten (expect.poll)
 const fakes = () => {
   window.__from = [];
   window.Audio = class {
@@ -29,14 +30,14 @@ test('Zuhören: Text verborgen, Pause und weiter an derselben Zeile, danach die 
   for (const k of [1, 2]) { await page.click('[data-a=dlgpick][data-i="0"]'); await page.click('[data-a=dlgnext]'); if (k === 2) break; }
   await expect(page.locator('.tdone-h')).toHaveText('2 von 3 richtig.'); await expect(page.locator('.dl-all > li')).toHaveCount(10); await expect(page.locator('.dl-done')).toHaveText(/Zuhören/);
   await page.click('[data-a=dlgkeep] >> nth=0'); await expect(page.locator('.kadd.on')).toHaveCount(1);
-  await page.click('[data-a=dlgsay][data-i="7"]'); await expect.poll(async () => (await from(page)).pop()).toBe(28); await expect(page.locator('.speak.on')).toHaveCount(1); await expect(page.locator('.speak.on')).toHaveCount(0);
+  await page.click('[data-a=dlgsay][data-i="7"]'); await expect(page.locator('.speak.on')).toHaveCount(1); await expect.poll(async () => (await from(page)).pop()).toBe(28); await expect(page.locator('.speak.on')).toHaveCount(0);
   await page.waitForTimeout(400); const db = await stored(page), rec = db.used.texts['sv:dlg-buss']; expect(rec).toEqual({ best:2, n:1, last:day(Date.now()), heard:true }); expect(db.ear.sv.n).toBe(1); expect(db.own.sv.some(o => o.target === D.keep[0][0])).toBe(true);
 });
 test('Reagieren: hält vor deiner Zeile an, falsch zeigt den Grund und lässt noch einmal wählen, nur der erste Versuch zählt', async ({ page }) => {
   await start(page); await open(page); await page.click('[data-a=dlgstep][data-v=react]'); await page.click('[data-a=dlggo]');
   await expect(page.locator('[data-a=dlgre]')).toHaveCount(3); await expect(page.locator('.tq')).not.toContainText('genomblöt'); await page.click('[data-a=dlgpeek]'); await expect(page.locator('.tq .dl-src')).toContainText('genomblöt');
   await page.click('[data-a=dlgre][data-i="2"]'); await expect(page.locator('.tq-b.wrong .dl-why')).toHaveText(/passt zu einem Ort/); await expect(page.locator('[data-a=dlgnext]')).toHaveCount(0);
-  await page.click('[data-a=dlgre][data-i="0"]'); await expect(page.locator('.tq-b.right')).toHaveText(said(3)); expect((await from(page)).pop()).toBe(12);
+  await page.click('[data-a=dlgre][data-i="0"]'); await expect(page.locator('.tq-b.right')).toHaveText(said(3)); await expect.poll(async () => (await from(page)).pop()).toBe(12);
   for (const at of [5, 7]) { await page.click('[data-a=dlgnext]'); await page.waitForSelector('[data-a=dlgre]'); expect((await from(page)).pop()).toBe((at - 1) * 4); await page.click('[data-a=dlgre][data-i="0"]'); }
   await page.click('[data-a=dlgnext]'); await expect(page.locator('.tdone-h')).toHaveText('2 von 3 auf Anhieb.'); await expect(page.locator('.primary[data-a=dlgstep]')).toHaveText('Weiter: Deine Rolle');
   await page.waitForTimeout(400); expect((await stored(page)).used.texts['sv:dlg-buss']).toEqual({ r:2 });

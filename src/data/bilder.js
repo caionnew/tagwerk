@@ -57,12 +57,12 @@ function bFir(x, y, h, r){
 }
 // In gedrehten eigenen Koordinaten zeichnen
 const bAn = (p, x, y, a, s, f) => { p.x.save(); p.x.translate(x, y); p.x.rotate(a); p.x.scale(s, s); f(); p.x.restore(); };
-// Licht aus der Vorlage: ein Netz von 160 × 80 Werten, dazwischen gemittelt
-const bNetz = s => {
-  const v = new Uint8Array(12800); let n = 0;
+// Licht aus der Vorlage: ein Netz über den Ausschnitt x0 y0 w h mit Schritt st, dazwischen gemittelt; ohne Angaben 160 × 80 Werte fürs ganze Bild
+const bNetz = (s, x0 = 0, y0 = 0, w = 320, h = 160, st = 2) => {
+  const nx = w / st, ny = h / st, v = new Uint8Array(nx * ny); let n = 0;
   for (const [, z, k] of s.matchAll(/(\d)([a-z]*)/g)) { let m = 1; if (k) { m = 0; for (const c of k) m = m * 26 + c.charCodeAt(0) - 97; } v.fill(+z, n, n += m); }
-  const at = (i, j) => v[Math.max(0, Math.min(79, j)) * 160 + Math.max(0, Math.min(159, i))];
-  return (x, y) => { const a = x / 2 - 0.5, b = y / 2 - 0.5, i = Math.floor(a), j = Math.floor(b), u = a - i, w = b - j; return ((at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - w) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * w) / 9; };
+  const at = (i, j) => v[Math.max(0, Math.min(ny - 1, j)) * nx + Math.max(0, Math.min(nx - 1, i))];
+  return (x, y) => { const a = (x - x0) / st - 0.5, b = (y - y0) / st - 0.5, i = Math.floor(a), j = Math.floor(b), u = a - i, q = b - j; return ((at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - q) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * q) / 9; };
 };
 /* Haus, Schären, Fichten, Kahn und Steg stehen in einer 3D-Szene (tools/bildwerk); von dort kommen Umrisse, Spiegelung und wo Licht hinfällt.
    Himmel, Mond mit seiner Phase und die bewegte Straße aus Licht werden hier gerechnet. Der Steg führt als Straße ins Mondlicht. */
@@ -424,38 +424,58 @@ BILDER.sobremesa = { grund(p, C){
   bAn(p, 262, 36, 0.3, 1, () => { const d = 'M-22 -14L-4 -19L14 -13L24 2L12 9L16 18L-6 15L-18 17L-24 2z'; dots('M-18 -9L18 -9L28 7L14 24L-14 22z', C.tief, () => 0.55, 3, 0.2, [-30, -20, 34, 30]); fill(d, C.creme); line(d, C.tief, 0.8); line('M-4 -19L-8 -3L12 9M-8 -3L-24 2M-8 -3L-6 15M14 -13L4 -4', C.grau, 1); dots('M-8 -3L12 9L16 18L-6 15z', C.grau, () => 0.45, 2.4, 0.2, [-10, -5, 18, 20]); });
   for (let k = 0; k < 30; k++) { const f = r() * r(), w = r() * 6.28, a = 138 + 30 * f * Math.cos(w) * 1.3, b = 90 + 30 * f * Math.sin(w), q = 0.8 + r() * 1.7; fill(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, k % 3 ? C.braun : C.kruste); if (k % 3 === 0) line(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, C.braun, 0.5); }
 } };
-// Jemand, dem schnell kalt wird: Mütze, Schal bis zur Nase, und das Thermometer zeigt 18 Grad
-BILDER.friolero = { hinten:(p, C, t) => bKranz(p, C, 220, 58, 40, 16, 36, 126, t), grund(p, C){
-  bScheibe(p, C, 220, 58, 40);
-  const { fill, line, dots, x } = p;
-  // Mantel
-  x.save(); x.translate(12, 13); x.scale(0.93, 0.93);
-  const mantel = 'M50 162C50 138 62 124 86 118H158C182 124 194 138 194 162z'; fill(mantel, C.nacht); dots(mantel, C.himmel, (a, b) => 0.6 * bildS((a - 140) / 48) * 1, 3.2, 0.2);
-  // Gesicht zwischen Mütze und Schal
-  const kopf = 'M88 58H156C158.5 70 158 82 156 92C153 106 142 114 122 114C102 114 91 106 88 92C86 82 85.5 70 88 58z'; fill(kopf, C.haut); dots(kopf, C.glut, (a, b) => 0.85 * (bildG(a, 100, 7) + bildG(a, 144, 7)) * bildG(b, 88, 5), 2.4, 0.2, [86, 60, 158, 100]); dots(kopf, C.braun, (a, b) => 0.4 * bildS((104 - a) / 16), 2.6, 0.2, [86, 60, 158, 110]);
-  line('M100 71.5C104 69 109 69.5 112 72M132 72C135 69.5 140 69 144 71.5', C.tief, 2.2); line('M122 78C119.5 84 119.5 87.5 123.5 88', C.braun, 1.5);
-  // Strickmütze: Rippen, Muster, Bommel
-  const muetze = 'M84 56C84 28 100 14 122 14C144 14 160 28 160 56z', bund = 'M80 52C94 47.5 150 47.5 164 52C167 57 167 64 164 68C150 63.5 94 63.5 80 68C77 64 77 57 80 52z';
-  fill(muetze, C.rot); x.save(); x.clip(new Path2D(muetze)); for (let k = 0; k < 12; k++) { const a = 87 + k * 6.4; line(`M${n1(a)} 43l3.2 -5l3.2 5`, C.creme, 1.7); line(`M${n1(a)} 37l3.2 -5l3.2 5`, C.gelb, 1.7); } line('M80 26C100 21 144 21 164 26', C.creme, 1.7); x.restore(); dots(muetze, C.tief, (a, b) => 0.55 * bildS((106 - a) / 22), 2.6, 0.2, [82, 12, 162, 56]);
-  fill(bund, C.rot); dots(bund, C.tief, (a, b) => 0.25 + 0.4 * bildS((108 - a) / 24), 2.6, 0.2, [76, 46, 168, 70]); for (let k = 0; k < 17; k++) { const a = 82 + k * 5, q = Math.pow((a - 122) / 42, 2) * 4; line(`M${a} ${n1(49.5 + q)}V${n1(63 + q)}`, C.tief, 1, 0.8); }
-  for (let k = 0; k < 40; k++) { const w = k * 0.157, q = 9.5 + (k % 3) * 1.3; line(`M122 10L${n1(122 + q * Math.cos(w))} ${n1(10 + q * Math.sin(w))}`, C.creme, 1.9); } dots(bEl(122, 10, 11), C.grau, (a, b) => 0.7 * bildS((b - a + 116) / 16), 2.2, 0.2, [108, -4, 136, 24]);
-  // Schal: zwei Lagen bis zur Nase, Streifen, ein Ende mit Fransen
-  const s1 = 'M78 98C76 92 82 88 90 90C108 95 136 95 154 90C162 88 168 92 166 98C164 110 150 118 122 118C94 118 80 110 78 98z', s2 = 'M72 114C70 106 76 104 84 108C104 117 140 117 160 108C168 104 174 106 172 114C169 127 152 135 122 135C92 135 75 127 72 114z', s3 = 'M138 124L160 118C166 130 170 142 171 156L148 158C147 146 144 134 138 124z';
-  const streif = (d, n, x0, dx, k) => { x.save(); x.clip(new Path2D(d)); for (let q = 0; q < n; q++) { const a = x0 + q * dx, m = (a - 122) / 46; line(`M${n1(a - m * 5 - 3)} 84L${n1(a + m * 5 + 3)} 140`, q % 2 ? C.creme : C.rot, 4.5); } x.restore(); };
-  [[s2, 1], [s1, 0]].forEach(([d]) => { fill(d, C.gelb); streif(d, 10, 72, 11, 1); dots(d, C.tief, (a, b) => 0.5 * bildS((108 - a) / 30) + 0.45 * bildS((b - (d === s1 ? 108 : 126)) / 10), 2.6, 0.2, [68, 86, 176, 136]); line(d, C.tief, 1); });
-  fill(s3, C.gelb); x.save(); x.clip(new Path2D(s3)); for (let q = 0; q < 5; q++) line(`M130 ${130 + q * 8}L180 ${123 + q * 8}`, q % 2 ? C.creme : C.rot, 3.6); x.restore(); line(s3, C.tief, 1); for (let q = 0; q < 7; q++) line(`M${149 + q * 3.5} ${157.5 - q * 0.3}l${q % 2 ? 0.6 : -0.6} 5`, C.gelb, 1.5);
-  x.restore();
-  // Thermometer
-  bAn(p, 286, 4, 0, 1, () => { const d = 'M-9 26C-9 20.5 -5 17 0 17C5 17 9 20.5 9 26V104C13 107 15.5 111.5 15.5 117C15.5 126 9 132.5 0 132.5C-9 132.5 -15.5 126 -15.5 117C-15.5 111.5 -13 107 -9 104z'; dots(`M-5 32H14V108C18 111 21 116 21 122C21 131 14 138 5 138C-4 138 -11 131 -11 122z`, C.tief, () => 0.5, 3, 0.2, [-16, 26, 24, 140]); fill(d, C.creme); line(d, C.tief, 1.1); fill(bEl(0, 117, 10), C.rot); fill('M-3 117V62C-3 58 3 58 3 62V117z', C.rot); fill(bEl(-3.5, 113.5, 2.2), C.creme); for (let k = 0; k < 9; k++) line(`M${k % 2 ? 5 : 4} ${34 + k * 8}H9`, C.tief, k % 2 ? 0.8 : 1.3); });
-  x.font = `700 21px ${C.serif}`; x.textAlign = 'center'; x.fillStyle = C.tief; x.fillText('18°', 220, 65);
-  p.aus(138, 160);
+/* Wer friert, wenn andere baden gehen: Strandstühle von hinten, zwei Leute unterm Schirm, eine mit Mütze, Schal und dampfendem Becher.
+   Körper, Stoff und Schatten aus einer 3D-Szene (tools/bildwerk); alles steht dunkel vor der Sonne, Rot gehört nur ihr. */
+BILDER.friolero = { hz:88, sx:180, sy:56, grund(p, C){
+  const { fill, dots, vier } = p, { hz, sx, sy } = BILDER.friolero, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), sr = 19, ufer = 127;
+  const glanz = (x, y) => Math.exp(-(((x - sx) / 120) ** 2 + ((y - sy) / 62) ** 2));
+  // Himmel: Blau, Lila, Glut, um die Sonne Gelb
+  fill('M0 0H320V160H0z', C.nacht);
+  dots(null, C.himmel, (a, b) => b > hz ? 0 : 0.8 * bildS((b + 26) / 60) * (1 - bildS((b - 36) / 34)), 3.6);
+  dots(null, C.lila, (a, b) => b > hz + 2 ? 0 : 0.96 * bildG(b, 47, 17), 3.6);
+  dots(null, C.glut, (a, b) => b > hz + 2 ? 0 : Math.min(1, 0.9 * bildS((b - 34) / 46) + 0.75 * glanz(a, b)), 3.6);
+  dots(null, C.gelb, (a, b) => { const d = Math.hypot(a - sx, b - sy); return b > hz + 2 || d < sr - 1 ? 0 : 1.1 * Math.exp(-(d - sr) / 26); }, 3.6);
+  fill(bEl(sx, sy, sr), C.creme);
+  // Meer: Blau, zum Lichtweg hin Glut
+  fill(`M0 ${hz}H320V${ufer}H0z`, C.nacht);
+  dots(null, C.lila, (a, b) => b < hz + 1 || b > ufer ? 0 : 0.62 * (1 - bildS((b - hz) / 34)), 3, 0, [0, hz, 320, ufer]);
+  dots(null, C.glut, (a, b) => b < hz + 1 || b > ufer ? 0 : 0.95 * Math.exp(-Math.pow((a - sx) / (26 + (b - hz) * 1.1), 2)), 3, 0, [0, hz, 320, ufer]);
+  vier(F.kap, C.nacht); vier(F.kap, C.tief, 0.4); p.in4(F.kap, () => dots(null, C.lila, (a, b) => 0.55 * bildS((290 - a) / 80), 2.6, 0, [200, 60, 320, 92]));
+  // Sand: dunkel, Licht in Punkten
+  fill(`M0 ${ufer}H320V162H0z`, C.tief);
+  dots(null, C.lila, (a, b) => 0.7 * bildS((L(a, b) - 0.1) / 0.45), 2.8, 0, [0, ufer - 2, 320, 162]);
+  dots(null, C.haut, (a, b) => 0.9 * bildS((L(a, b) - 0.3) / 0.42) * (0.66 + 0.34 * Math.exp(-Math.pow((a - sx) / 90, 2))), 2.8, 0, [0, ufer - 2, 320, 162]);
+  p.aus(143, 160);
+  // Saum am Wasser
+  let z = `M0 ${ufer - 0.4}`, u = ''; for (let a = 0; a <= 320; a += 8) { const q = 1.1 * Math.sin(a * 0.05) + 0.7 * Math.sin(a * 0.13 + 1); z += `L${a} ${n1(ufer - 1.2 + q)}`; u = `L${a} ${n1(ufer + 0.3 + q + 0.7 * Math.sin(a * 0.09))}` + u; } fill(z + u + 'z', C.creme);
 },
-// Augen; alle sechs Sekunden ein Lidschlag
 vorn(p, C, t){
-  if (t % 6 > 5.85) return p.line('M108.5 87.5H113.5M137.5 87.5H142.5', C.tief, 1.7);
-  p.fill(bEl(111, 87.4, 2.5) + bEl(139.9, 87.4, 2.5), C.tief); p.fill(bEl(111.9, 86.5, 0.8) + bEl(140.8, 86.5, 0.8), C.creme);
+  const { fill } = p, { hz, sx } = BILDER.friolero, r = bildRnd(29);
+  for (let y = hz + 1.2, i = 0; y < 126; i++) {
+    const f = (y - hz) / 46, w = 9 + f * 24, n = 2 + Math.floor(r() * (1.8 + f * 2.4)), h = 0.45 + f * 0.7;
+    for (let q = 0; q < n; q++) { const c = sx + (r() + r() - 1) * w, l = (2.4 + r() * 7) * (0.6 + f), s = 0.5 + 0.5 * Math.sin(t * 1.9 + i * 1.3 + q * 2.1); fill(`M${n1(c - l)} ${n1(y)}Q${n1(c)} ${n1(y - h)} ${n1(c + l)} ${n1(y)}Q${n1(c)} ${n1(y + h)} ${n1(c - l)} ${n1(y)}z`, C.creme, t ? 0.3 + 0.7 * s : 1); }
+    y += 1.4 + f * 1.9;
+  }
+  // Dampf über dem Becher
+  for (const [x0, y0, h, w] of [[206, 79, 17, 0], [209.6, 78.6, 22, 0.8]]) { let l = '', q = ''; for (let i = 0; i <= 10; i++) { const u = i / 10, a = x0 + u * 2 + Math.sin(u * 5.4 - t * 1.7 + w) * 1.9 * bildS(u * 2.5), b = y0 - u * h, e = 1.2 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.14)) + 0.1; l += `${i ? 'L' : 'M'}${n1(a - e)} ${n1(b)}`; q = `L${n1(a + e)} ${n1(b)}` + q; } fill(l + q + 'z', C.creme); }
+},
+davor(p, C){
+  const { fill, dots, vier } = p, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), N = bNetz(V.t.fein, 196, 52, 104, 108, 1), k = (f, u, o, m = 0.86) => (a, b) => m * bildS((f(a, b) - u) / (o - u)), sb = [0, 0, 170, 32], lb = [18, 64, 156, 146], fb = [204, 88, 294, 154], sc = [204, 80, 284, 140], cb = [15, 90, 290, 152];
+  // Alles steht im Gegenlicht: erst dunkel, dann Punkte, wo Licht durchkommt oder streift
+  for (const q of [F.schirm, F.stange, F.leute, F.jacke, F.stoff, F.rohr, F.stroh, F.muetze, F.bommel, F.schal, F.becher]) { vier(q, C.tief); vier(q, C.tief, 0.35); }
+  p.in4(F.schirm, () => dots(null, C.himmel, k(L, 0.12, 0.8), 3, 0, sb)); p.in4(F.bahn, () => { fill('M0 0H170V32H0z', C.tief); dots(null, C.creme, k(L, 0.12, 0.8), 3, 0, sb); }); vier(F.stange, C.tief);
+  p.in4(F.leute, () => dots(null, C.glut, k(L, 0.15, 0.6), 2.2, 0, lb));
+  p.in4(F.stroh, () => dots(null, C.gelb, (a, b) => 0.25 + k(L, 0.08, 0.5, 0.65)(a, b), 2, 0, [94, 64, 134, 88])); vier(F.band, C.tief);
+  const druck = (f, c, u, o, m, g, w, d = 'tief') => { vier(f, C[c]); p.in4(f, () => dots(null, C[d], (a, b) => m * (1 - bildS((N(a, b) - u) / (o - u))), g, 0, w)); };
+  druck(F.jacke, 'rot', 0.1, 0.62, 0.8, 2, fb); p.in4(F.jacke, () => dots(null, C.glut, k(N, 0.45, 0.8, 0.75), 2, 0, fb)); vier(F.naht, C.tief);
+  const stoff = (a, b) => 0.86 * bildS(((a > 215 ? 2.3 * L(a, b) : L(a, b)) - 0.1) / 0.62);
+  p.in4(F.stoff, () => dots(null, C.himmel, stoff, 2.4, 0, cb)); p.in4(F.streif, () => { fill('M10 80H300V160H10z', C.tief); dots(null, C.creme, stoff, 2.4, 0, cb); });
+  vier(F.rohr, C.tief);
+  druck(F.muetze, 'rot', 0.1, 0.55, 0.8, 1.8, [240, 64, 266, 86]); druck(F.bommel, 'creme', 0.1, 0.55, 0.85, 1.8, [246, 56, 260, 68], 'lila'); druck(F.schal, 'creme', 0.12, 0.6, 0.92, 1.8, sc, 'lila'); p.in4(F.schal, () => dots(null, C.tief, (a, b) => 0.8 * bildS((0.24 - N(a, b)) / 0.2), 1.8, 0, sc)); druck(F.becher, 'creme', 0.1, 0.5, 0.8, 1.8, [196, 78, 214, 94], 'lila');
+  vier(F.glas, C.gelb); p.in4(F.glas, () => dots(null, C.tief, (a, b) => 0.5 * bildS((152 - a) / 5), 1.6, 0, [140, 86, 160, 106]));
+  p.aus(143, 160);
 } };
 // Für Vorleseprogramme
 const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
   solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
-  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Jemand mit Mütze und Schal bis zur Nase, das Thermometer zeigt 18 Grad.' };
+  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Abendsonne am Strand, drei Liegestühle von hinten. Zwei sitzen leicht bekleidet unterm Sonnenschirm, eine mit kaltem Getränk. Daneben sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };

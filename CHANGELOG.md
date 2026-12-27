@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.64
+**Bild zu ‹friolero› neu.** Abendsonne am Strand, drei Liegestühle von hinten: Zwei sitzen mit Sonnenhut und kaltem Getränk unterm Schirm, eine in Daunenjacke, Schal und Bommelmütze mit dampfendem Becher. Körper, Stoff und Schatten kommen wie bei Mångata aus einer 3D-Szene. (26.12.63 war ein Entwurf und ist entfallen.)
+
 ## 26.12.62
 **Zwei Antworten aus deinem Tagwerk, und was dahintersteckte.**
 - ‹först vid trettio› gilt jetzt für „erst mit dreißig“. Wer ‹med trettio› schreibt, bekommt gesagt, dass das Alter mit ‹vid› steht.

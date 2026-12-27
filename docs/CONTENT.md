@@ -189,10 +189,13 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     3. *Unser Druck:* Farben nur aus `BILD_INK`, Töne nur als Punkte (`dots`), nie als Verlauf oder Durchsichtigkeit, Formen mit klarer Kante. Kein Kasten: Der Grund ist die Karte, das Bild läuft in Punkten aus (`weg`, `aus`).
     4. *Nichts, was man für einen Fehler halten kann.* Kein Raster ohne benennbaren Grund (das Wolkenband vor dem Mond), keine falsch gebauten Dinge (Haus ohne Seiten, Kahn wie eine Schale).
     5. *Ein Detail aus dem Land,* das man benennen kann (Falunrot mit weißen Ecken, Rollläden, Gräte vom Mittagessen).
+    6. *Ein lautes Ding, der Rest ist leise.* Genau eines hebt sich ab (rotes Haus, helles Fenster, die eine in Rot), alles andere bleibt dunkel oder teilt sich zwei, drei verwandte Farben. Viele Farben gleich stark nebeneinander, jede mit Umriss, wirken wie Bausteine: so die verworfene Fassung von friolero mit sechs bunten Gestalten auf der Promenade („sehr geometrisch“, „Farbblöcke“). An der Menge glatter Fläche liegt es nicht, Mångata hat genauso viel.
+    7. *Körper, Stoff und Falten nicht aus Kurven von Hand,* sondern aus der 3D-Szene. Frei gezeichnete Menschen aus Rundstäben sehen nach Baukasten aus. Von Hand gehen klare Umrisse: Katze, Hahn, Tasse.
+  - **Ablauf:** Pointe in einem Satz, dann eine Probe neben allen alten Fassungen zeigen.
   - **Kommt auf das Bild an:**
     - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
     - *Boden und Tiefe:* nur bei räumlichen Bildern. Von oben, von vorn und als Einzelstück auf Papier (smultron) braucht es beides nicht. Vier Bauarten gehen: von vorn, von oben, Silhouette vor Hellem, Raum.
-    - *3D-Szene (`tools/bildwerk`):* nur, wo Perspektive, Spiegelung oder eine schwierige Oberfläche den Unterschied macht. Von dort kommen Umriss und Licht, nie das fertige Bild.
+    - *3D-Szene (`tools/bildwerk`):* wo Perspektive, Spiegelung, Körper oder Stoff den Unterschied machen. Von dort kommen Umriss und Licht, nie das fertige Bild.
     - *Kontur:* wo gleiche Farbe an gleicher liegt (weiße Tasse auf weißer Untertasse).
     - *Dunkle Silhouetten* brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe).
     - *Menschen* als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.

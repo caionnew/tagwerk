@@ -17,9 +17,11 @@ def pfad(m,eps,flaeche=6,glatt=0,loch=6):
         for i,x in enumerate(t): s+=x if i==0 or x[0]=='-' else ' '+x
         o.append(s+'z')
     return ''.join(o),n
-def netz(a,wo):
-    a=np.minimum(a,np.percentile(a[wo],99.6)); a=cv2.medianBlur((np.clip(a,0,1)*255).astype(np.uint8),7).astype(np.float32)/255; k=int(W/160); w=wo.astype(np.float32)
-    s=cv2.resize(a*w,(160,80),interpolation=cv2.INTER_AREA); g=cv2.resize(w,(160,80),interpolation=cv2.INTER_AREA); v=np.where(g>.02,s/np.maximum(g,.02),0); z=np.clip(np.round(v*9),0,9).astype(int).ravel()
+# kasten: feineres Netz für einen Ausschnitt, x y Breite Höhe und Schritt in Bildeinheiten; auf volle Helligkeit gestreckt; ohne ihn das ganze Bild alle zwei Einheiten
+def netz(a,wo,kasten=(0,0,320,160,2),glatt=7):
+    x0,y0,bw,bh,st=kasten; k=W//320; a=a[y0*k:(y0+bh)*k,x0*k:(x0+bw)*k]; wo=wo[y0*k:(y0+bh)*k,x0*k:(x0+bw)*k]; gr=(int(bw/st),int(bh/st))
+    o1=np.percentile(a[wo],99.6); a=np.minimum(a,o1); a=a if kasten[4]==2 else a/o1; a=cv2.medianBlur((np.clip(a,0,1)*255).astype(np.uint8),glatt).astype(np.float32)/255; w=wo.astype(np.float32)
+    s=cv2.resize(a*w,gr,interpolation=cv2.INTER_AREA); g=cv2.resize(w,gr,interpolation=cv2.INTER_AREA); v=np.where(g>.02,s/np.maximum(g,.02),0); z=np.clip(np.round(v*9),0,9).astype(int).ravel()
     o='';i=0
     while i<len(z):
         j=i

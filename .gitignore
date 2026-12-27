@@ -6,3 +6,4 @@ playwright-report/
 .DS_Store
 sicht/
 tools/ne_10m_admin_1_states_provinces.geojson
+__pycache__/

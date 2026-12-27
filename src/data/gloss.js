@@ -1,6 +1,7 @@
 /* Eingebautes Wörterbuch. Zeile: Form | Grundform (leer = gleich) | Deutsch */
 const GLOSS_RAW = {
-sv: `drunkna||ertrinken
+sv: `tokig||verrückt; bli tokig på = verrückt werden von
+drunkna||ertrinken
 hyresvärd||Vermieter (en-Wort)
 text||Text (en-Wort)
 innerstad||Innenstadt (en-Wort)
@@ -6166,7 +6167,11 @@ fullmåne||Vollmond (en-Wort)
 tilltagande||zunehmend
 avtagande||abnehmend
 `,
-es: `refugiado||Flüchtling
+es: `aparcar||parken
+enfadar||ärgern, verärgern; enfadarse = wütend werden
+malentendido||das Missverständnis (el malentendido)
+postre||der Nachtisch (el postre)
+refugiado||Flüchtling
 refugiados|refugiado|Flüchtlinge (Plural)
 conquista||Eroberung; erobert (conquistar)
 deseo||Wunsch; ich wünsche (desear)

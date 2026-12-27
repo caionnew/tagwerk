@@ -655,6 +655,7 @@ es anular: anulo anula anulamos, anulé anuló anularon, anule anulemos, anular�
 es anunciar: anuncio anuncia anunciamos, anuncié anunció anunciaron, anuncie anunciemos, anunciaré, anunciara, anunciado, anunciando, anuncia anunciad
 es añadir: añado añade añadimos, añadí añadió añadieron, añada añadamos, añadiré, añadiera, añadido, añadiendo, añade añadid
 es apagar: apago apaga apagamos, apagué apagó apagaron, apague apaguemos, apagaré, apagara, apagado, apagando, apaga apagad
+es aparcar: aparco aparca aparcamos, aparqué aparcó aparcaron, aparque aparquemos, aparcaré, aparcara, aparcado, aparcando, aparca aparcad
 es aparecer: aparezco aparece aparecemos, aparecí apareció aparecieron, aparezca aparezcamos, apareceré, apareciera, aparecido, apareciendo, aparece apareced
 es aplastar: aplasto aplasta aplastamos, aplasté aplastó aplastaron, aplaste aplastemos, aplastaré, aplastara, aplastado, aplastando, aplasta aplastad
 es aplaudir: aplaudo aplaude aplaudimos, aplaudí aplaudió aplaudieron, aplauda aplaudamos, aplaudiré, aplaudiera, aplaudido, aplaudiendo, aplaude aplaudid
@@ -897,6 +898,7 @@ es encender: enciendo enciende encendemos, encendí encendió encendieron, encie
 es encerrar: encierro encierra encerramos, encerré encerró encerraron, encierre encerremos, encerraré, encerrara, encerrado, encerrando, encierra encerrad
 es encoger: encojo encoge encogemos, encogí encogió encogieron, encoja encojamos, encogeré, encogiera, encogido, encogiendo, encoge encoged
 es encontrar: encuentro encuentra encontramos, encontré encontró encontraron, encuentre encontremos, encontraré, encontrara, encontrado, encontrando, encuentra encontrad
+es enfadar: enfado enfada enfadamos, enfadé enfadó enfadaron, enfade enfademos, enfadaré, enfadara, enfadado, enfadando, enfada enfadad
 es enfermar: enfermo enferma enfermamos, enfermé enfermó enfermaron, enferme enfermemos, enfermaré, enfermara, enfermado, enfermando, enferma enfermad
 es enfrentar: enfrento enfrenta enfrentamos, enfrenté enfrentó enfrentaron, enfrente enfrentemos, enfrentaré, enfrentara, enfrentado, enfrentando, enfrenta enfrentad
 es enfriarse: enfrío enfría enfriamos, enfrié enfrió enfriaron, enfríe enfriemos, enfriaré, enfriara, enfriado, enfriando, enfría enfriad

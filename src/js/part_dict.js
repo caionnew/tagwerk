@@ -75,12 +75,13 @@ const dictRunKey = (lang, ws) => (lang === 'es' ? ws.map(esLaut).join('').replac
 /* ----- Vergleich ----- */
 // Zielsatz gegen Getipptes. st: je Wort 2 gehört, 1 gehört, anders geschrieben, 0 nicht gehört. sp: Stellen zum Nachhören
 // { a, b (Wörter von bis), m (getippt), soft: höchstens fast richtig }, near: gleich gehört, anders geschrieben, extra: zu viel
-function dictAlign(text, typed, lang){
+// say (Alltagssprache, part_tal.js): Wort → so gesprochen. Wer das hinschreibt, hat gehört, was da war
+function dictAlign(text, typed, lang, say){
   const W = dictWords(text), own = W.map(w => dictNorm(w.core, lang)), T = [];
   let k = 0;
   dictNorm(W.map(w => w.core).join(' '), lang).split(' ').forEach(t => { const a = k; let s = own[k++] || ''; while (s !== t && s.length < t.length && k < own.length) s += own[k++]; T.push({ t, a, b:k - 1 }); });
   const Y = dictNorm(typed, lang).split(' ').filter(Boolean), nx = i => (T[i + 1] ? T[i + 1].t : '');
-  const q = T.map((x, i) => Y.map(y => dictEq(lang, x.t, y, nx(i))));
+  const q = T.map((x, i) => Y.map(y => { const e = dictEq(lang, x.t, y, nx(i)); return e < 2 && say && say.get(x.t) === y ? 2 : e; }));
   const pairs = lcsPairsW(T.length, Y.length, (i, j) => (q[i][j] ? 1000 + q[i][j] : 0));
   // Gleich gut passende Wörter lieber dicht beim nächsten gefundenen: „fui a ver a mi abuela“ gegen „visité a mi abuela“ ist eine Stelle
   for (let k = pairs.length - 2; k >= 0; k--) {
@@ -108,10 +109,10 @@ function dictAlign(text, typed, lang){
   return { st, sp, near, extra, n:W.length, heard:st.filter(Boolean).length };
 }
 // Stimmt, was in die Lücke kam? Mitgeschriebene Nachbarwörter stören nicht („va a hablar“ für das a)
-function dictHit(text, sp, typed, lang){
+function dictHit(text, sp, typed, lang, say){
   const W = dictWords(text);
   return [[0, 0], [1, 0], [0, 1], [1, 1], [2, 2]].some(([l, r]) => {
-    const lo = Math.max(0, sp.a - l), al = dictAlign(dictText(W, lo, sp.b + r), typed, lang);
+    const lo = Math.max(0, sp.a - l), al = dictAlign(dictText(W, lo, sp.b + r), typed, lang, say);
     return !al.extra.length && al.st.slice(sp.a - lo, sp.b - lo + 1).every(Boolean) && !al.sp.some(x => x.m);
   });
 }
@@ -124,8 +125,9 @@ const ES_WHY = { h:'Das h ist stumm.', bv:'b und v klingen gleich.', lly:'ll und
 const BEAT = ['', 'letzte', 'vorletzte', 'drittletzte', 'viertletzte'];
 const dictSayWhy = (w, say) => (w === 'är' ? '‹är› klingt im Satz oft wie ‹e› oder ‹ä›.' : `‹${w}› klingt im Satz meist wie ‹${say}›.`);
 // Gleich gehört, anders geschrieben
-function dictNearWhy(lang, W, x){
+function dictNearWhy(lang, W, x, talk){
   const w = W.slice(x.a, x.b + 1).map(z => z.core.toLowerCase()).join(' '), y = x.m, one = !/\s/.test(w + y);
+  if (talk && talk.get(dictNorm(w, lang)) === y) return `‹${w}› klingt im Gespräch wie ‹${y}›.`;
   if (one && deacc(w) === deacc(y)) return lang === 'sv' ? 'Achte auf å, ä und ö.' : /ñ/.test(w) && !/ñ/.test(y) ? '‹ñ› klingt wie nj.' : 'Achte auf die Akzente.';
   if (lang === 'sv' && one) {
     if (/^dem?$/.test(w) && /^(dem?|dom)$/.test(y)) return '‹de› und ‹dem› klingen beide wie ‹dom›. ‹de› steht als Subjekt und als Artikel, ‹dem› als Objekt.';
@@ -187,10 +189,11 @@ function earGroup(lang, W, i){
 }
 // DB.ear je Sprache: l Stufe, w Gruppe → [gehörte Wörter insgesamt, davon überhört]. Wenige Zahlen, ohne Löschfrist.
 function earLog(lang){ const E = DB.ear = DB.ear && typeof DB.ear === 'object' ? DB.ear : {}, L = E[lang] = E[lang] || {}; L.w = L.w || {}; return L; }
-function noteEar(lang, text, al){
+// talk: Alltagssprache zählt für „Was du überhörst“, aber nicht für die Stufe des Hördiktats, sie ist schwerer
+function noteEar(lang, text, al, talk){
   const W = dictWords(text), w = earLog(lang).w;
   W.forEach((_, i) => { const g = earGroup(lang, W, i), v = w[g] = w[g] || [0, 0]; v[0]++; if (!al.st[i]) v[1]++; });
-  noteHeard(lang, W.length, al.heard);
+  if (!talk) noteHeard(lang, W.length, al.heard);
 }
 function noteHeard(lang, n, k){ const L = earLog(lang), p = L.p = L.p || [0, 0]; p[0] += n; p[1] += k; }
 const earRows = lang => EAR[lang].map(([g, label]) => { const v = ((DB.ear && DB.ear[lang] && DB.ear[lang].w) || {})[g] || [0, 0]; return { g, label, n:v[0], k:v[1] }; }).filter(x => x.n);
@@ -242,14 +245,15 @@ function dictFill(lang, queue){
   const here = new Set(queue.map(ex => ex.id).filter(Boolean)), soon = addDays(today(), 3);
   queue.forEach((ex, i) => {
     if (ex.type !== 'dict' || ex.id) return;
-    const it = dictPick(lang, 1, x => here.has(x.id) || stOf(x.id).due <= soon)[0];
+    const it = talToday(lang) ? talPick(lang, 1)[0] : dictPick(lang, 1, x => here.has(x.id) || stOf(x.id).due <= soon)[0];
     if (it) ex.id = it.id; else queue[i] = ex.alt;
   });
 }
 // „Ohne Ton“: die Übung, die sonst an dieser Stelle stünde; ein zweiter Versuch wird zur Lücke
 function dictQuiet(ex){
   if (ex.alt) return ex.alt;
-  const it = itemById(ex.id); return { type:it.kind === 'order' ? 'tiles' : 'cloze', id:ex.id, requeue:true };
+  const it = itemById(ex.id); if (it.tal) return { type:'gen', gen:`spot_${it.lang}` };
+  return { type:it.kind === 'order' ? 'tiles' : 'cloze', id:ex.id, requeue:true };
 }
 const dictSelf = r => r.kind === 'dict' || (!!DB.settings.autoplay && !r.quiet);
 
@@ -258,9 +262,9 @@ const dictSelf = r => r.kind === 'dict' || (!!DB.settings.autoplay && !r.quiet);
 function dictCheck(r, ex, c){
   const item = itemById(ex.id), lang = r.lang;
   if (!dictNorm(c.input, lang)) return false;
-  if (c.dk) { const sp = c.dk.sp[c.dk.k]; sp.got = c.input.trim().slice(0, 80); sp.ok = dictHit(item.target, sp, c.input, lang) ? 1 : 0; return dictStep(r, ex, c); }
-  const al = c.al = dictAlign(item.target, c.input, lang);
-  if (!ex.requeue) noteEar(lang, item.target, al);
+  if (c.dk) { const sp = c.dk.sp[c.dk.k]; sp.got = c.input.trim().slice(0, 80); sp.ok = dictHit(item.target, sp, c.input, lang, item.say) ? 1 : 0; return dictStep(r, ex, c); }
+  const al = c.al = dictAlign(item.target, c.input, lang, item.say);
+  if (!ex.requeue) noteEar(lang, item.target, al, !!item.tal);
   if (dictFixable(al)) { c.dk = { first:c.input, k:-1, sp:al.sp.map(x => Object.assign({}, x)) }; return dictStep(r, ex, c); }
   c.result = al.sp.some(x => !x.soft) ? 'bad' : al.sp.length || al.near.length || al.extra.length ? 'near' : 'ok';
   return true;
@@ -287,8 +291,8 @@ function dictEnd(ex, c){
 // „Weiß ich nicht“ mit angefangenem Satz: was schon dasteht, wird trotzdem verglichen. Für die Stufe zählt, was fehlt, als überhört
 function dictPart(r, ex, c){
   if (ex.type !== 'dict' || c.dk) return;
-  const t = itemById(ex.id).target; if (dictNorm(c.input, r.lang)) c.al = dictAlign(t, c.input, r.lang);
-  if (!ex.requeue) noteHeard(r.lang, dictWords(t).length, c.al ? c.al.heard : 0);
+  const it = itemById(ex.id), t = it.target; if (dictNorm(c.input, r.lang)) c.al = dictAlign(t, c.input, r.lang, it.say);
+  if (!ex.requeue && !it.tal) noteHeard(r.lang, dictWords(t).length, c.al ? c.al.heard : 0);
 }
 // „Auflösen“ in der Lücke: Rest bleibt offen
 function dictGive(r, ex, c){ c.dk.sp.forEach(x => { if (x.ok == null) x.ok = 0; }); dictEnd(ex, c); finishAnswer(r, ex, c); }
@@ -307,13 +311,14 @@ const DP = { tok:0, ms:{ sv:200, es:180 }, head:null, who:'' };
 const dictSaid = (target, W, a, b) => (a <= 0 && b >= W.length - 1 ? target : W.slice(a, b + 1).map(w => w.raw).join(' ').replace(/[,;:–]+$/, ''));
 // Wörter von a bis b sprechen. Eine Aufnahme von Tatoeba spielt nur im Ganzen, einzelne Stellen spricht die Stimme
 function dictSpeak(item, a, b, rate, auto, who){
+  if (item.tal) { a = 0; b = Infinity; } // Aus der Aufnahme nur der ganze Satz: Wo seine Wörter liegen, ist nicht bekannt
   const W = dictWords(item.target), whole = a <= 0 && b >= W.length - 1, tok = ++DP.tok;
   const text = dictSaid(item.target, W, a, b);
   DP.who = who || '';
   const part = whole ? W.ch : dictWords(text).ch, mine = () => tok === DP.tok, lang = item.lang, from = whole ? 0 : a, to = whole ? W.length - 1 : b;
   const syl = W.slice(from, to + 1).reduce((n, w) => n + sylOf(lang, w.core), 0); let t0 = 0, words = 0, kind = '';
   const ev = {
-    start(k){ if (!mine()) return; t0 = performance.now(); kind = k; setTimeout(() => { if (mine() && !words) dictHead(from, to, (kind === 'native' && audioEl && audioEl.duration > 0 ? audioEl.duration * 1000 / audioEl.playbackRate : syl * DP.ms[lang] / rate), t0); }, 450); },
+    start(k, ms){ if (!mine()) return; t0 = performance.now(); kind = k; setTimeout(() => { if (mine() && !words) dictHead(from, to, ms || (kind === 'native' && audioEl && audioEl.duration > 0 ? audioEl.duration * 1000 / audioEl.playbackRate : syl * DP.ms[lang] / rate), t0); }, 450); },
     end(err){ if (!mine()) return; const ms = performance.now() - t0; if (!err && t0 && kind === 'tts' && syl > 3 && ms > 400) DP.ms[lang] = Math.max(110, Math.min(420, ms * rate / syl)); dictPaint(-1, false); },
     word(ci){ if (!mine()) return; words++; dictPaint(from + (part[shWordAt(text, ci)] || 0), true); }
   };
@@ -412,7 +417,7 @@ function dictBody(ex, c, lang){
     : gap ? W.map((_, i) => { const k = dk.sp.findIndex(z => inSp(z, i)); return k < 0 ? 't' : k === dk.k ? 'cur' : k < dk.k && dk.sp[k].ok ? 't' : k < dk.k ? 'miss' : 'open'; }) : W.map((_, i) => (i < n ? 't' : ''));
   // Nach der Lösung unter der Spur, wie viele Wörter beim ersten Mal ankamen; so bleibt der Abspieler auch gleich hoch
   const under = done ? (c.al ? (tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].heard(c.al.heard, W.length)}</span>` : `${c.al.heard} von ${plural(W.length, 'Wort', 'Wörtern')} gehört`) : '&nbsp;') : gap ? (sp.m ? `${ui('Du hattest', lang, c)} ${uiW(sp.m, lang, c)}` : tlTask(c, lang) && UI_TL[lang] ? `<span lang="${lang}">${UI_TL[lang].missing(sp.b - sp.a + 1)}</span>` : sp.b > sp.a ? `${sp.b - sp.a + 1} Wörter fehlen` : 'Ein Wort fehlt') : `<span class="dcount">${dictCount(n, W.length, lang, c)}</span>`, whole = gap ? `<button type="button" class="link" data-a="dall">${ui('Ganzer Satz', lang, c)}</button>` : !done && S.run.kind === 'daily' ? `<button type="button" class="link" data-a="tquiet">${ui('Ohne Ton', lang, c)}</button>` : '';
-  const nat = item.tat && item.tat.audio && !item.tat.audio.blocked ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : '';
+  const nat = item.tal ? `<span class="hintw">${kick('Alltagssprache', lang, c)}</span>` : item.tat && item.tat.audio && !item.tat.audio.blocked ? `<span class="hintw">${kick('echte Aufnahme', lang, c)}</span>` : '';
   const field = done ? dictDoneHtml(W, ex, c, lang) : gap ? dictGapHtml(W, dk, c, lang)
     : `<textarea id="answer" class="tw" lang="${lang}" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" aria-label="Was du hörst">${esc(c.input)}</textarea>`;
   return `<p class="kicker">${kick(kicker, lang, c)}${nat}${gap && dk.sp.length > 1 ? `<span class="hintw">${dk.k + 1}/${dk.sp.length}</span>` : ''}</p>
@@ -427,12 +432,14 @@ function dictSpotHtml(lang, id, W, x, kind){
   const lo = Math.max(0, x.a - 1), hi = Math.min(W.length - 1, x.b + 1), H = shHints(W.slice(lo, hi + 1).map(w => w.raw).join(' '), lang), w = dictText(W, x.a, x.b);
   if (lang === 'sv') for (let i = lo; i <= hi; i++) if (H.words[i - lo]) H.words[i - lo].say = i >= x.a && i <= x.b ? dictSay(lang, W[i].core.toLowerCase(), W[i + 1] && W[i + 1].core.toLowerCase()) : '';
   // Betonung nur, wo sie den Unterschied macht, Bögen nur, wo etwas zwischen den Wörtern verloren ging
-  const why = kind === 'near' ? dictNearWhy(lang, W, x) : dictSpotWhy(lang, W, x), arcs = !x.m || x.b > x.a || /^(Der Endkonsonant|Das r )/.test(why);
+  const why = kind === 'near' ? dictNearWhy(lang, W, x, (itemById(id) || {}).say) : dictSpotWhy(lang, W, x), arcs = !x.m || x.b > x.a || /^(Der Endkonsonant|Das r )/.test(why);
   const words = H.chunks.map((c, k) => { const i = lo + k, on = i >= x.a && i <= x.b, L = arcs && H.links[k] && (on || (i + 1 >= x.a && i + 1 <= x.b));
     const m = on ? Object.assign({}, H.words[k]) : {}; if (!x.ton) delete m.stress; delete m.sj; delete m.tj; if (!/^Das r /.test(why)) delete m.retro;
     const t = shWordHtml(c.core, m, false, false), gap = k === H.chunks.length - 1 ? '' : L ? `\u2060<span class="ph-l ${H.links[k] === 'es' ? 'ph-les' : 'ph-lrx'}"> </span>` : ' ';
     return `<span class="${on ? 'dw' : 'dn'}">${t}</span>${gap}`; }).join('');
-  const pair = x.m ? pairLabels(lang, { m:x.m, w:w.toLowerCase() }) : null, lab = pair && pair[0] !== pair[1] ? pair : null;
+  // Wer schreibt, wie es klingt (å, dom, cansao), braucht keine Bedeutung für „å“, die hieße hier „ach“
+  const talk = (itemById(id) || {}).say, asSaid = x.m && ((talk && talk.get(dictNorm(w, lang)) === x.m) || dictSay(lang, w.toLowerCase(), W[x.b + 1] && W[x.b + 1].core.toLowerCase()) === x.m);
+  const pair = x.m && !asSaid ? pairLabels(lang, { m:x.m, w:w.toLowerCase() }) : null, lab = pair && pair[0] !== pair[1] ? pair : null;
   const mine = x.m ? `<s class="w-extra" lang="${lang}">${esc(x.m)}</s>` : '', de = i => `<span class="dl" lang="de">${esc(lab[i])}</span>`;
   return `<li class="dspot">${canSpeak() ? `<button type="button" class="speak" data-a="dspot" data-id="${esc(id)}" data-k="${lo}" data-z="${hi}" data-text="${esc(dictSaid((itemById(id) || {}).target || '', W, lo, hi))}" aria-label="Stelle hören">${ICON}</button>` : ''}<div><p class="ds-t" lang="${lang}">${words}${mine && !lab ? ` ${mine}` : ''}</p>${lab ? `<p class="ds-m"><span>${mine} ${de(0)}</span> <span><span class="dw" lang="${lang}">${esc(w)}</span> ${de(1)}</span></p>` : ''}${why ? `<p class="ds-w">${ruleHtml(why, lang)}</p>` : ''}</div></li>`;
 }
@@ -448,7 +455,7 @@ function dictFeedback(r, ex, c, vrow){
   // Zweiter Versuch: was auch da nicht stimmte
   const again = !al && c.dk ? c.dk.sp.filter(x => !x.ok && x.got).map(x => Object.assign({}, x, { m:dictNorm(x.got, lang) })) : [];
   const src = item.tat ? `<p class="src">Quelle: Tatoeba${item.tat.owner ? ', ' + esc(item.tat.owner) : ''} (${esc(item.tat.license)})${item.tat.audio ? `. Aufnahme: ${item.tat.audio.attr ? `<a href="${esc(item.tat.audio.attr)}" target="_blank" rel="noopener">${esc(item.tat.audio.author)}</a>` : esc(item.tat.audio.author)}` : ''}</p>` : '';
-  return `${vrow}<p class="gloss" lang="de">${esc(item.de)}</p>${dictSpots(lang, ex.id, al ? al.sp : again, al ? al.near : [])}${src}`;
+  return `${vrow}<p class="gloss" lang="de">${esc(item.de)}</p>${talSaid(item)}${dictSpots(lang, ex.id, al ? al.sp : again, al ? al.near : [])}${src}`;
 }
 /* ----- Rundenende ----- */
 // Hörbild: jeder Satz eine Spur, Zeile für Zeile. Darunter die Sätze mit Stellen zum Nachhören, dann über alle Runden, was du überhörst

@@ -153,6 +153,7 @@ function pauseClip(){ if (audioEl) { try { audioEl.pause(); } catch (e) {} } }
 function playItem(item, rate, auto){ playItemEv(item, rate, null, auto); }
 // ev (optional, siehe speak): start('native' oder 'tts'), end(fehler), word(Zeichenposition, nur beim Vorlesen)
 function playItemEv(item, rate, ev, auto){
+  if (item && item.tal && talEntry(item.lang, item.tal.p)) { talPlay(item, rate, ev, auto); return; }
   if (item && item.tat && item.tat.audio && !item.tat.audio.blocked && navigator.onLine !== false) {
     try {
       stopSound();

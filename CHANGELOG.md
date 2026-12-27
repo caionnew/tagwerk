@@ -2,6 +2,14 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.53
+**Alltagssprache: Hördiktat, wie unter Freunden gesprochen.** Vorbereitet; erscheint unter „Hören und Sprechen“, sobald die Aufnahmen da sind.
+- 40 Sätze je Sprache, zwei Stimmen, schnell und verschliffen: ‹och› und ‹att› wie ‹å›, ‹de› und ‹dem› wie ‹dom›, ‹du› wie ‹ru›; ‹cansado› wie ‹cansao›, ‹para› wie ‹pa›. Dazu Wörter, die gleich klingen und anders geschrieben werden: ‹a ver› und ‹haber›, ‹tuvo› und ‹tubo›, ‹haya› und ‹halla›.
+- Du schreibst den Satz normal auf. Wer hinschreibt, was klingt, hat richtig gehört: fast richtig, mit Erklärung. Darunter steht, wie der Satz gesprochen war.
+- Jeden zweiten Tag kommt der Diktatsatz im Tagwerk von hier. Die Stufe des Hördiktats bleibt davon unberührt.
+- **Vorher ein Hörtest:** „Vertonen“ nimmt je Sprache sechs Sätze auf, jeden normal geschrieben und verschliffen geschrieben. Danach entscheidet sich, was die Stimme zu lesen bekommt, und erst dann kommen die 80 Sätze dran.
+- Hördiktat: Wer ‹å› für ‹att› schreibt, liest nicht mehr, dass ‹å› „ach“ heißt.
+
 ## 26.12.52
 **Aufnahmen auch fürs Nacherzählen und für die Reihen,** jede Reihe mit einem festen Erzähler.
 - **Mehr Text je Anfrage,** denn Google zählt ohne Kosten zehn Anfragen am Tag, keine Zeichen: drei Geschichten zum Nacherzählen, zwei Lesetexte mit zwei verschiedenen Stimmen, zwei bis drei Teile einer Reihe. Danach schneidet das Skript sie auseinander.

@@ -83,6 +83,33 @@ const REIHEN = {
   'es:guerralarga':['Schedar', 'history documentary, clear and restrained'],
   'es:sefarad':['Gacrux', 'reflective, gently melancholy']
 };
+/* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Der Text für die Stimme steht dort schon verschliffen („Va ska ru
+   göra“). min: Das zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht hier weniger Übereinstimmung. */
+const ALLTAG = {
+  sv:[['Zubenelgenubi', 'fast casual chat with a close friend, relaxed'], ['Leda', 'fast casual chat with a close friend, lively']],
+  es:[['Leda', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, relaxed']],
+  min:0.6,
+  // Erst nach dem Hörtest aufnehmen (sein Einwand, 27.12.: Verwirrt „å“ für „att“ die Stimme, oder verschleift sie von selbst?). Bis dahin
+  // lässt „Alles“ diese Sätze aus. Nach seiner Antwort: Schreibung in src/data/alltag.js anpassen, dann frei:true
+  frei:false
+};
+/* Hörtest dazu: derselbe Satz in mehreren Schreibungen hintereinander, eine Stimme. Nur zum Anhören im Chat, die App benutzt ihn nicht.
+   Je Satz: normal, dann mit üblichen gesprochenen Formen, im Schwedischen dann so weit wie möglich verschliffen. */
+const HOERTEST = {
+  voice:'Zubenelgenubi', style:'fast casual chat with a close friend, relaxed',
+  sv:[['Vad ska du göra i kväll?', 'Va ska du göra ikväll?', 'Va ska ru göra ikväll?'],
+    ['Jag orkar inte gå ut och handla nu.', 'Jag orkar inte gå ut å handla nu.', 'Ja orkar inte gå ut å handla nu.'],
+    ['Har du sett någon av dem?', 'Har du sett nån av dom?', 'Ha ru sett nån av dom?'],
+    ['Glöm inte att låsa när du går.', 'Glöm inte å låsa när du går.', 'Glöm inte å låsa när ru går.'],
+    ['De sa att de skulle komma vid sju.', 'Dom sa att dom skulle komma vid sju.', 'Dom sa att dom sku komma vid sju.'],
+    ['Det är något konstigt med bilen.', 'Det är nåt konstigt med bilen.', 'Det e nåt konstigt me bilen.']],
+  es:[['¿Qué ha pasado? Tienes mala cara.', '¿Qué ha pasao? Tienes mala cara.'],
+    ['Estoy cansado de decírselo.', 'Estoy cansao de decírselo.'],
+    ['No hay nada para cenar.', 'No hay na pa cenar.'],
+    ['He estado todo el fin de semana en el sofá.', 'He estao to el fin de semana en el sofá.'],
+    ['Se me ha olvidado el móvil.', 'Se me ha olvidao el móvil.'],
+    ['¿Dónde has dejado el coche?', '¿Dónde has dejao el coche?']]
+};
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, PROBE };

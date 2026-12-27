@@ -180,6 +180,8 @@ label.row{ cursor:pointer; }
 /* Schreibaufgabe bei „Fortgeschritten“: zielsprachig, darunter auf Wunsch deutsch */
 .de.wq{ color:var(--accent-ink); }
 .wq-de{ margin:-10px 0 16px; font-size:var(--fs-5); color:var(--muted); }
+.tal-s{ margin:8px 0 0; font-size:var(--fs-6); }
+.tal-s .lbl-s{ margin-right:4px; }
 .gloss{ color:var(--muted); margin:4px 0 0; font-size:var(--fs-6); }
 .cloze{ font-family:var(--serif); font-size:var(--fs-9); line-height:1.9; margin:0 0 12px; color:var(--accent-ink); }
 select, input[type="text"]{ width:100%; background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r-m); padding:11px 13px; font-size:var(--fs-6); }

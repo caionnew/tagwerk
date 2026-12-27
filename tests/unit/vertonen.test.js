@@ -51,9 +51,9 @@ test('Abgleich: Fehlendes und Dazugekommenes, Zahlen als Ziffer oder Wort zähle
 });
 // Nachgestellte Schnittstelle: antwortet mit „Sprache“ in der Form der Doku, der Abgleich mit dem Text selbst
 function fakeApi({ quotaAfter = Infinity, first = [], garble = '', rush = false, solo = false } = {}){
-  const seen = [], every = jobs(app).map(u => ({ ...u, plain:u.sentences.join(' ').replace(/\s+/g, ' ') })); let n = 0;
+  const seen = [], every = jobs(app).map(u => ({ ...u, said:u.script.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() })); let n = 0;
   // Welche Texte stecken in der Anfrage? Zeichen der Regie weg, dann vorn beginnend zuordnen
-  const inside = b => { let rest = b.input[0].content.map(c => c.text).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); const us = []; while (rest) { const u = every.find(x => rest.startsWith(x.plain)); assert.ok(u, rest.slice(0, 80)); us.push(u); rest = rest.slice(u.plain.length).trim(); } return us; };
+  const inside = b => { let rest = b.input[0].content.map(c => c.text).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); const us = []; while (rest) { const u = every.find(x => rest.startsWith(x.said)); assert.ok(u, rest.slice(0, 80)); us.push(u); rest = rest.slice(u.said.length).trim(); } return us; };
   const reply = (status, j) => ({ ok:status < 400, status, text:async () => JSON.stringify(j) });
   const get = async (url, init) => {
     assert.match(url, /\/v1beta\/interactions$/); assert.equal(init.headers['x-goog-api-key'], 'geheim'); const b = JSON.parse(init.body); seen.push(b);
@@ -78,8 +78,8 @@ test('Probe: vier Aufnahmen mit Satzanfängen, Stimme und Hash des Textes; ein z
   assert.equal(e.h, app.get('hash')(t.body)); assert.equal(e.t.length, app.get('textSentences')(t.body).flat().length + 1); assert.equal(e.p, 1); assert.ok(fs.existsSync(path.join(d, e.f)));
   assert.match(e.f, /^sv-burken\.[0-9a-f]{8}\.ogg$/);
   // Je Sprache zwei Texte mit zwei Stimmen in einer Anfrage, jeder mit eigenem Ton
-  const b = api.seen[0], c = b.input[0].content; assert.equal(api.seen.length, 4); assert.deepEqual(c.map(x => [x.annotations[0].type, x.annotations[0].speaker, x.annotations[0].style]), [['speech_metadata', 'Anna', REGIE['sv:vasaforhoret'][1]], ['speech_metadata', 'Erik', REGIE['sv:burken'][1]]]);
-  assert.deepEqual(b.generation_config.speech_config.speakers.map(x => [x.speaker, x.voice, x.language]), [['Anna', 'Charon', 'sv-SE'], ['Erik', 'Kore', 'sv-SE']]); assert.equal(b.response_format.type, 'audio');
+  const b = api.seen[0], c = b.input[0].content; assert.equal(api.seen.length, 4); assert.deepEqual(c.map(x => [x.annotations[0].type, x.annotations[0].speaker, x.annotations[0].style]), [['speech_metadata', 'Speaker1', REGIE['sv:vasaforhoret'][1]], ['speech_metadata', 'Speaker2', REGIE['sv:burken'][1]]]);
+  assert.deepEqual(b.generation_config.speech_config.speakers.map(x => [x.speaker, x.voice, x.language]), [['Speaker1', 'Charon', 'sv-SE'], ['Speaker2', 'Kore', 'sv-SE']]); assert.equal(b.response_format.type, 'audio');
   assert.match(fs.readFileSync(path.join(d, 'bericht.md'), 'utf8'), /\| sv:burken \| Kore \|/);
   const again = fakeApi(); assert.equal((await run(d, ['--probe'], again)).done, 0); assert.equal(again.seen.length, 0);
 });
@@ -114,10 +114,10 @@ test('Nacherzählen: drei Geschichten in einer Anfrage, danach drei Dateien mit 
   }
   const b = bundles(jobs(app).filter(j => j.kind === 'reihen')); assert.ok(b.every(x => x.script.length < 5100 && new Set(x.units.map(u => u.pack)).size === 1)); assert.ok(b.some(x => x.units.length === 3)); assert.ok(b.length < 40, String(b.length));
 });
-test('Reihenfolge bei „Alles“: Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
-  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
+test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache (sobald freigegeben), Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
+  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['hoertest', 'alltag', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
   const d = dir(); fs.writeFileSync(path.join(d, 'auftrag.json'), '{"umfang":"alle","leer":0,"fehl":{}}');
-  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:9 })); assert.equal(r.done, 26); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
+  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:11 })); assert.equal(r.done, 2 + 24 + 2); assert.equal(index(d).texte['sv:hoertest'].t.length, 19); assert.ok(!index(d).texte['sv:tal-1'], 'erst nach dem Hörtest'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
   await assert.rejects(run(dir(), ['--was', 'quatsch'], fakeApi()), /Unbekannter Umfang/);
 });
 test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft, ohne sie neu aufzunehmen', async () => {
@@ -127,6 +127,11 @@ test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft
   const later = fakeApi(), text = app.get('TEXTS').sv.find(t => t.id === 'burken').body, get = async (u, i) => { const b = JSON.parse(i.body), ogg = JSON.stringify(b.input).includes('audio/ogg'); return ogg ? { ok:true, status:200, text:async () => JSON.stringify({ steps:[{ type:'model_output', content:[{ type:'text', text:text.replace('tre burkar', 'fyra burkar').replace('hjälm', 'mössa') }] }] }) } : later.get(u, i); };
   await run(d, ['--probe'], { get }); const e = index(d).texte['sv:burken']; assert.ok(e.p > 0.97 && e.p < 1); assert.deepEqual([e.miss, e.more], ['hjälm', 'mössa']);
   assert.ok(!later.get.asked.flat().includes('sv:burken'));
+});
+test('Alltagssprache: die Stimme liest die gesprochene Schreibung, zwei Päckchen mit zwei Stimmen in einer Anfrage, ein Satz je Absatz', async () => {
+  const d = dir(), api = fakeApi(), r = await run(d, ['--was', 'alltag'], api), A = app.get('ALLTAG'); assert.deepEqual([r.done, r.open], [4, 0]);
+  const tts = api.seen.filter(b => b.model.endsWith('-tts')); assert.equal(tts.length, 2); assert.match(tts[0].input[0].content[0].text, /^Va ska ru göra ikväll\?\n\n<short pause> Jag orkar inte gå ut å handla nu\./);
+  for (const lang of ['sv', 'es']) A[lang].forEach((p, n) => { const e = index(d).texte[`${lang}:tal-${n + 1}`]; assert.equal(e.t.length, p.length + 1); assert.equal(e.h, app.get('hash')(app.get('talText')(lang, n))); });
 });
 test('Abgleich: „i dag“ und „idag“, „km/h“ und „kilometer i timmen“ sind dasselbe', () => {
   assert.deepEqual(compare('Provet är i dag. Den gör 60 km/h i stället.', 'provet är idag den gör 60 kilometer i timmen istället', 'sv').miss, []);

@@ -304,6 +304,7 @@ function restRowHtml(rest, mu, max, all){
   return `<button type="button" class="row mrest" data-a="toerr" aria-label="${esc(aria)}"><span class="txt">${mLine(`<span class="rt">${label}</span>`, `<span class="mval">${one ? pct(hi) : `${Math.round(lo * 100)}–${pct(hi)}`}</span>`)}${modelDotsHtml(rest, mu, max)}</span></button>`;
 }
 function viewExtra(){
+  if (!TON.list) tonList().then(() => { if (S.view === 'extra' && talReady(S.lang)) render(); });
   const lang = S.lang, L = LANG[lang];
   // Dienste mit Internet: Hinweis nur, wenn gerade keine Verbindung besteht (statt immer „(online)“)
   const net = d => navigator.onLine === false ? 'Braucht eine Internetverbindung' : d;
@@ -324,7 +325,7 @@ function viewExtra(){
   <h2 class="grp">Lesen und Hören</h2>
   <div class="rows">${row('texts', 'Lesetexte', `${TEXTS[lang].length} kurze Texte zum Lesen oder Hören, mit Fragen`, '', 'book')}${row('wiki', 'Wikipedia-Fundstück', net('Ein guter Artikel, zufällig gewählt'), '')}${postGot(lang).length ? row('ref', 'Postkarten', `${plural(postGot(lang).length, 'Karte', 'Karten')} von ${POST[lang].from}`, ' data-r="post"', 'post') : ''}</div>
   <h2 class="grp">Hören und Sprechen</h2>
-  <div class="rows">${row('form', 'Genau hinhören', genOk(`pair_${lang}`) ? 'Zwei Sätze, ein Laut Unterschied: Welcher war es?' : noHear, ` data-g="pair_${lang}"${genOk(`pair_${lang}`) ? '' : ' disabled'}`, 'pair')}${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
+  <div class="rows">${row('form', 'Genau hinhören', genOk(`pair_${lang}`) ? 'Zwei Sätze, ein Laut Unterschied: Welcher war es?' : noHear, ` data-g="pair_${lang}"${genOk(`pair_${lang}`) ? '' : ' disabled'}`, 'pair')}${row('dict', 'Hördiktat', !canHear ? noHear : seen < 3 ? later : `10 Sätze, ${dictSpan(dictLevel(lang))} je Satz`, off)}${talReady(lang) ? row('tal', 'Alltagssprache', `Unter Freunden: ‹${lang === 'sv' ? 'va ska ru göra?' : '¿qué ha pasao?'}›`, '', 'tell') : ''}${row('shadow', 'Nachsprechen', !canHear ? noHear : seen < 3 ? later : canRecord() ? 'Hören, mitsprechen, aufnehmen und vergleichen' : canListen() ? 'Mitsprechen und von der Spracherkennung prüfen lassen' : 'Hören und mitsprechen', off)}${row('radio', 'Hörrunde', !canSpeak() ? noHear : seen < 3 ? later : 'Geübte Sätze nebenbei hören', !canSpeak() || seen < 3 ? ' disabled' : '')}</div>
   <h2 class="grp">Schreiben und Sammeln</h2>
   <div class="rows">${row('write', 'Text schreiben', 'Ein paar Sätze, mit Auswertung')}${row('tell', 'Nacherzählen', 'Wahre Geschichte hören, aus dem Kopf aufschreiben, vergleichen')}${row('tat', 'Beispielsätze suchen', net('Echte Sätze aus Tatoeba'))}${row('own', 'Eigenen Satz eintragen', '')}</div>
   <h2 class="grp">Nachschlagen</h2>

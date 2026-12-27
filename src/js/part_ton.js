@@ -64,7 +64,7 @@ function tonRun(T, title, h){
 }
 // Hinweis unter „Stimmen“: was Aufnahme ist und dass kein Mensch liest
 function tonNote(){
-  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)), tell = ks.filter(k => k.startsWith('nz-')).length, part = ks.filter(k => /^(?!nz-).*-\d+$/.test(k)).length, text = ks.length - tell - part;
-  const has = [text ? plural(text, 'Lesetext', 'Lesetexte') : '', part ? plural(part, 'Teil', 'Teile') + ' von Reihen' : '', tell ? plural(tell, 'Geschichte', 'Geschichten') + ' zum Nacherzählen' : ''].filter(Boolean);
+  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)).filter(k => k !== 'hoertest'), tell = ks.filter(k => k.startsWith('nz-')).length, talk = ks.filter(k => k.startsWith('tal-')).length, part = ks.filter(k => /^(?!nz-|tal-).*-\d+$/.test(k)).length, text = ks.length - tell - part - talk;
+  const has = [text ? plural(text, 'Lesetext', 'Lesetexte') : '', part ? plural(part, 'Teil', 'Teile') + ' von Reihen' : '', tell ? plural(tell, 'Geschichte', 'Geschichten') + ' zum Nacherzählen' : '', talk ? `${talk * 20} Sätze Alltagssprache` : ''].filter(Boolean);
   return has.length ? `<p class="setl-n">Als Aufnahme, gelesen von Computerstimmen von Google: ${has.length > 1 ? has.slice(0, -1).join(', ') + ' und ' + has[has.length - 1] : has[0]}. Alles andere liest die Stimme des Geräts.</p>` : '';
 }

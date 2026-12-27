@@ -145,6 +145,10 @@ const TELL_DEMO = { sv:'År 1719 hittade gruvarbetare en död man nere i Falu gr
 const mockTon = p => { const app = require('../tests/helpers/load.js').loadApp(), h = app.get('hash'), split = app.get('textSentences');
   const texte = Object.fromEntries(app.get('TEXTS').sv.filter(t => ['burken', 'vasaforhoret'].includes(t.id)).map(t => ['sv:' + t.id, { f:t.id + '.ogg', h:h(t.body), t:split(t.body).flat().concat('').map((_, i) => i * 4) }]));
   return p.evaluate(x => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(JSON.stringify({ v:1, texte:x }))) : real(u, o)); }, texte); };
+const mockTal = p => { const app = require('../tests/helpers/load.js').loadApp(), h = app.get('hash')(app.get('talText')('sv', 0));
+  return p.evaluate(h => { const real = window.fetch; window.fetch = (u, o) => (String(u).includes('ton/index.json') ? Promise.resolve(new Response(JSON.stringify({ v:1, texte:{ 'sv:tal-1':{ f:'x.ogg', h, t:[...Array(21).keys()].map(i => i * 3) } } }))) : real(u, o)); }, h); };
+// Der erste Satz steht durch den festen Zufall fest; hingeschrieben, wie er klingt
+const typeTal = p => p.fill('#answer', 'Den filmen är värd å se');
 const mockLT = p => p.route('https://api.languagetool.org/**', r => r.fulfill({ headers:{ 'Access-Control-Allow-Origin':'*' }, json:{ matches:[] } }));
 const answer = text => async p => { await p.fill('#answer', text); await p.click('[data-a=check]'); };
 // Verbformen (seit 26.12.12): feste Aufgaben, so wie die App sie baut (immer das erste Subjekt), als Tagwerk; dazu Antworten je Muster
@@ -523,6 +527,9 @@ const SCENES = [
   // „Alles“: Frage und Antworten in der Zielsprache, Deutsch auf Tipp (seit 26.12.48)
   ['lesen-frage-fort', () => { const db = richDB('es'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=entierrotomate]'), click('[data-a=tquiz]')]],
   ['lesen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), p => p.locator('[data-a=textopen] >> nth=0').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
+  ['tal-frage', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]')]],
+  ['tal-geloest', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.waitForSelector('[data-a=tal]'), click('[data-a=tal]'), typeTal, click('[data-a=check]')]],
+  ['tal-liste', rich, [mockTal, click('[data-a=tab][data-v=extra]'), p => p.locator('[data-a=tal]').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 260))]],
   ['einstellungen-aufnahmen', rich, [mockTon, click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('.backbar button >> nth=0'), click('[data-a=tab][data-v=home]'), click('[data-a=settings]'), p => p.locator('.grp:text-is("Stimmen")').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90))]],
   ['lesen-frage-wort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('.tq-q [data-w="faran"]')]],
   ['lesen-frage-antwort', () => { const db = richDB('sv'); db.settings.niveau = 'fort'; return db; }, [click('[data-a=tab][data-v=extra]'), click('[data-a=texts]'), click('[data-a=textopen][data-id=vasaforhoret]'), click('[data-a=tquiz]'), click('[data-a=tpick][data-i="1"]')]],

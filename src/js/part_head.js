@@ -694,7 +694,7 @@ function buildBank(){
   // Niveau: angegeben in der sechsten Spalte (A2, B1, B2), sonst geschätzt
   ['sv', 'es'].forEach(lang => BANK[lang].forEach(it => { it.lvl = it.lvlTag || estLevel(lang, it.target); }));
 }
-const itemById = id => BANK.sv.find(i => i.id === id) || BANK.es.find(i => i.id === id);
+const itemById = id => BANK.sv.find(i => i.id === id) || BANK.es.find(i => i.id === id) || talItem(id);
 function trapMeta(lang, id){
   if (id === 'eigene') return { id, label:'Gesammelte Sätze', kind:'order', short:'', rule:'' };
   return TRAPS[lang].find(t => t.id === id);
@@ -1423,13 +1423,13 @@ function startRun(kind, opts){
       queue = items.slice(0, 8).map(data => ({ type:'gen', gen:'textgap_' + lang, data }));
     }
   }
-  else if (kind === 'dict') queue = dictPick(lang).map(i => ({ type:'dict', id:i.id }));
+  else if (kind === 'dict') queue = (opts && opts.tal ? talPick(lang, 10) : dictPick(lang)).map(i => ({ type:'dict', id:i.id }));
   else if (kind === 'extraNew') queue = pickNew(lang, (opts && opts.n) || size().newPer).map(exFor);
   if (!queue.length) { note(empty, 'warn'); render(); return; }
   if (S.run && !S.run.finished && S.run.kind === 'daily' && kind !== 'daily') S.dailyRun = S.run;
   if (kind === 'daily') S.dailyRun = null;
   S.notice = null;
-  S.run = { kind, lang, queue, idx:0, ok:0, bad:0, endless:kind === 'gen', gen:opts && opts.gen, trap:opts && opts.trap, vfk:(opts && opts.k) || undefined, text:opts && opts.text, wiki:opts && opts.body ? { body:opts.body, title:opts.title } : null, cur:null, wayBefore:wayKeys(), est0:estSnap(lang), clear0:clearSnap(lang), res:[], secs:0, combo:0, best:0 };
+  S.run = { kind, lang, queue, idx:0, ok:0, bad:0, endless:kind === 'gen', gen:opts && opts.gen, trap:opts && opts.trap, tal:!!(opts && opts.tal), vfk:(opts && opts.k) || undefined, text:opts && opts.text, wiki:opts && opts.body ? { body:opts.body, title:opts.title } : null, cur:null, wayBefore:wayKeys(), est0:estSnap(lang), clear0:clearSnap(lang), res:[], secs:0, combo:0, best:0 };
   S.view = 'run'; prepCur(); persistRun(); render(); window.scrollTo(0, 0);
 }
 // Zufallsauswahl ohne Wiederholung der letzten Runden: zuletzt Gewähltes kommt nach hinten, solange es genug anderes gibt

@@ -199,7 +199,8 @@ const ACTIONS = {
   'forms'(b, e, r, a){ const g = genIds(S.lang); if (g.length === 1) startRun('gen', { gen:g[0] }); else goView('pickGen'); },
   'gengo'(b, e, r, a){ startRun('gen', { gen:b.dataset.g }); },
   'dict'(b, e, r, a){ startRun('dict'); },
-  'again'(b, e, r, a){ if (r) { S.lang = r.lang; startRun(r.kind, { trap:r.trap, gen:r.gen, k:r.vfk, text:r.text, body:r.wiki && r.wiki.body, title:r.wiki && r.wiki.title }); } },
+  'tal'(b, e, r, a){ startRun('dict', { tal:true }); },
+  'again'(b, e, r, a){ if (r) { S.lang = r.lang; startRun(r.kind, { trap:r.trap, gen:r.gen, tal:r.tal, k:r.vfk, text:r.text, body:r.wiki && r.wiki.body, title:r.wiki && r.wiki.title }); } },
   // Verbformen: ein Muster üben (Rundenende, Themenblatt)
   'vfgo'(b, e, r, a){ const g = GENS[b.dataset.g]; if (!g) return; S.lang = g.lang; startRun('trap', { trap:g.trap, k:b.dataset.k }); },
   'check'(b, e, r, a){ check(); },
@@ -720,6 +721,8 @@ setTimeout(() => {
   if (n) { syncRestAll(); save(); note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
 }, 800);
 setTimeout(() => { refill('sv'); refill('es'); }, 1500);
+// Verzeichnis der Aufnahmen: Das Tagwerk muss beim Start wissen, ob es Sätze in Alltagssprache gibt
+setTimeout(tonList, 1800);
 // Tagesstand erst jetzt (seit 26.12.23): Er zählt deinen Wortschatz und braucht dafür die Verbformen, die sonst doch vor dem ersten Bild
 // entstünden (so von 24.106.0 bis 26.12.22, ein Viertel der Startzeit). Am Ende jeder Runde wird er ohnehin geschrieben.
 setTimeout(snapshot, 2200);

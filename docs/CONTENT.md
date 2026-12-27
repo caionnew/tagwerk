@@ -263,11 +263,22 @@ Quellen, soweit nachgeschlagen (26.12.): gruva [Fet-Mats](https://en.wikipedia.o
 Je Paar `[Art, Satz, Deutsch, Satz, Deutsch, eigener Hinweis]`. Regeln:
 
 - **Ein Wort, ein Laut:** Beide Sätze sind sonst gleich und beide im Alltag sagbar, einer darf nicht deutlich seltsamer sein (sonst rät man richtig, ohne zu hören).
-- **Der Unterschied steht in der Schreibung.** Nur dann spricht ihn auch die Computerstimme. Keine Gleichklänge (‹sätt, sett›; ‹tuvo, tubo›), nichts Verschliffenes (‹och› wie å: Das sagt die Stimme nicht), nichts, was nur in Spanien verschieden klingt (‹casa, caza›; ‹cayó, calló›).
+- **Der Unterschied steht in der Schreibung.** Nur dann spricht ihn auch die Computerstimme. Keine Gleichklänge (‹sätt, sett›; ‹tuvo, tubo›), nichts Verschliffenes (‹och› wie å: Das sagt die Stimme nicht, dafür gibt es „Alltagssprache“), nichts, was nur in Spanien verschieden klingt (‹casa, caza›; ‹cayó, calló›).
 - **Deutsch:** Beide Bedeutungen müssen sich sofort unterscheiden. Spanische dritte Person als „er“, der Hinweis nennt „er oder sie“.
 - **Hinweis** je Art in `PAIR_KIND`, höchstens zwei Sätze; ein eigener nur, wo die Art nicht passt. Leer, wenn der Unterschied offensichtlich ist.
 
 Tests: tests/unit/paare.test.js (ein Unterschied, kein Gleichklang, keine Dopplung).
+
+### Alltagssprache (`ALLTAG` in `src/data/alltag.js`, seit 26.12.53)
+
+Je Satz `[Satz mit {geschrieben|gesprochen}, Deutsch]`, 20 je Päckchen, höchstens zwölf Wörter. Regeln:
+
+- **Nur, was man wirklich so sagt,** quer durch das Land und ohne Milieu: å, dom, nån, nåt, mej, ru nach r und Vokal; -ao, pa, to, na. Kein ‹mu› für muy, kein Dialekt. ‹det› und ‹är› unverändert lassen: ‹de› läse die Stimme als dom.
+- **Oder ein Gleichklang, den der Satz entscheidet:** a ver, tuvo, haya, echo, cayó, si no und sino. Dann braucht es keine Klammer.
+- **Der Satz trägt allein:** Man muss ohne Vorgeschichte wissen, was gemeint ist.
+- Jede Änderung macht die Aufnahme des ganzen Päckchens ungültig. Neues als eigenes Päckchen anhängen, dazu eine Zeile unter `ALLTAG` in `tools/regie.js`.
+
+Tests: tests/unit/tal.test.js (jedes Wort nachschlagbar; wer das Gesprochene schreibt, hat nichts falsch).
 
 ### Umbauen (`src/js/forms.js`, seit 24.154.0)
 

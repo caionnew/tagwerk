@@ -345,7 +345,7 @@ function zurufFor(lang, ok, total, perfect){
 // Rundenende des Tagwerks aufheben, um es am selben Tag noch einmal anzusehen (seit 26.12.33, Tipp auf die Leiste der Tageskarte):
 // nur, was viewRunDone braucht, ohne die Aufgaben selbst, rund 6 KB je Sprache; der nächste Tag überschreibt es. Schätzungen,
 // Serie und „Morgen kommen …“ rechnet die Ansicht wie immer neu: Wer danach weiterübt, sieht den Stand von jetzt gegen den vor dem Tagwerk.
-const END_KEYS = ['lang', 'ok', 'bad', 'res', 'secs', 'best', 'est0', 'clear0', 'miles', 'crossed', 'month', 'post'];
+const END_KEYS = ['lang', 'ok', 'bad', 'res', 'secs', 'best', 'est0', 'clear0', 'miles', 'crossed', 'month', 'post', 'hoer'];
 function keepEnd(r){
   const o = {}; END_KEYS.forEach(k => { if (r[k] != null) o[k] = r[k]; });
   DB.tagEnd = Object.assign(DB.tagEnd && DB.tagEnd.d === today() ? DB.tagEnd : { d:today() }, { [r.lang]:o });
@@ -421,6 +421,7 @@ function viewRunDone(){
     ${kpis}${tomorrow ? '' : span}
     ${sk}${tomorrow}
     ${monthHtml(r.month)}
+    ${hearDoneHtml(r)}
     ${dictRoundHtml(r)}
     ${topicsHtml(r)}
     ${verbRoundHtml(r)}

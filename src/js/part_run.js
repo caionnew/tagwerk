@@ -81,6 +81,7 @@ function genFull(ex, c){
 const gapText = (t, lang, done) => (done ? linkWords(t, lang) : esc(t));
 function viewRun(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur, lang = r.lang, L = LANG[lang];
+  if (ex.type === 'hoer') return hearRunHtml(r, ex);
   const done = c.state === 'done';
   let body = '';
   if (ex.type === 'tiles') {

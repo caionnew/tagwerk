@@ -51,3 +51,33 @@ test('Regie nach der Matrix: jeder offene Lesetext hat genau ein Tempo, jede Spr
     const lv = k => new Set(PLAN[l][k].map(id => Math.floor(S[`${l}:${id}`]))); assert.ok(lv('ruhig').size > 1 && lv('normal').size > 1); assert.ok(!Object.keys(REGIE).some(k => /, (?:slow|natural|fast).*, (?:slow|natural|fast) /.test(REGIE[k][1])));
   }
 });
+// ----- Im Tagwerk -----
+// Alles geübt, zwei Lesetexte und die ersten zwei Teile einer Reihe aufgenommen, normales Tempo
+const setup = (more = '') => run(`(() => { globalThis.Audio = class { canPlayType(){ return 'probably'; } play(){ return Promise.resolve(); } pause(){} }; globalThis.fetch = () => Promise.reject(new Error('offline')); DB = freshDB(); S.run = null; S.lang = 'sv'; ['sv', 'es'].forEach(l => BANK[l].slice(0, 60).forEach((i, k) => { DB.st[i.id] = { ok:2, bad:0, alts:[], s:9, d:5, ivl:9, last:addDays(today(), -3), due:addDays(today(), k % 7 - 2), reps:4 }; }));
+  TON.list = {}; const rec = (l, id, b) => { TON.list[l + ':' + id] = { f:id + '.ogg', h:hash(b), t:[0, tonSyl(l, b) / TON_NORM[l]] }; };
+  ['vasaforhoret', 'burken'].forEach(id => rec('sv', id, TEXTS.sv.find(t => t.id === id).body)); ['lizarraga'].forEach(id => rec('es', id, TEXTS.es.find(t => t.id === id).body)); { const s = SERIES.sv.find(x => x.id === 'hvad'); [0, 1].forEach(i => rec('sv', 'hvad-' + (i + 1), s.parts[i].body)); } ${more} })()`);
+test('Hörstück im Tagwerk: alle zwei Tage, die Sprachen wechseln sich ab, nur mit Aufnahme; die Übungsformen und das Diktat machen Platz', () => {
+  setup(); assert.equal(run("hearDue('sv')"), true); assert.equal(run("hearDue('es')"), true);
+  const P = l => JSON.parse(run(`JSON.stringify((() => { const p = dailyPlan('${l}'); return { types:p.queue.map(x => x.type), forms:p.queue.filter(x => x.type === 'gen' && GENS[x.gen].daily).length, n:p.genN, lab:p.genLabels }; })())`));
+  let p = P('sv'); assert.equal(p.types.at(-1), 'hoer'); assert.equal(p.types.filter(t => t === 'hoer').length, 1); assert.ok(!p.types.includes('dict')); assert.equal(p.forms, 0); assert.equal(p.lab[0], 'Zuhören');
+  run("DB.ear = { sv:{ w:{}, z:today() } }"); assert.equal(run("hearDue('sv')"), false); assert.equal(run("hearDue('es')"), false, 'heute schon Schwedisch'); p = P('sv'); assert.ok(!p.types.includes('hoer')); assert.ok(p.forms > 0);
+  run("DB.ear = { sv:{ w:{}, z:addDays(today(), -1) }, es:{ w:{}, z:addDays(today(), -2) } }"); assert.equal(run("hearDue('sv')"), false); assert.equal(run("hearDue('es')"), true);
+  run("DB.ear = { sv:{ w:{}, z:addDays(today(), -2) }, es:{ w:{}, z:today() } }"); assert.equal(run("hearDue('sv')"), false); run("DB.ear.sv.z = addDays(today(), -3)"); assert.equal(run("hearDue('sv')"), true);
+  run('DB.ear = {}; TON.list = {}'); assert.equal(run("hearDue('sv')"), false, 'ohne Aufnahmen bleibt es beim Diktat');
+});
+test('Auswahl: was zur Hörstufe passt, eine begonnene Reihe zuerst, nichts zweimal; ist alles gehört, das am längsten Vergangene', () => {
+  setup(); const pool = () => [...run("hearPool('sv').map(t => t.id)")]; run('DB.ear = { sv:{ h:3, n:20, w:{} } }'); assert.equal(pool()[0], 'burken'); assert.ok(!pool().includes('hvad-2'), 'nur der nächste Teil');
+  run('DB.ear.sv.h = 4.2'); assert.equal(pool()[0], 'vasaforhoret'); run("DB.used.texts = { 'sv:hvad-1':{ best:3, n:1, last:addDays(today(), -4), heard:true } }; DB.ear.sv.h = 3.4"); assert.equal(pool()[0], 'hvad-2'); assert.ok(!pool().includes('hvad-1'));
+  run("['burken', 'vasaforhoret', 'hvad-1', 'hvad-2'].forEach((id, i) => { DB.used.texts['sv:' + id] = { best:3, n:1, last:addDays(today(), -[90, 70, 5, 5][i]), heard:true }; })"); assert.deepEqual(pool(), ['burken', 'vasaforhoret']);
+});
+test('Ablauf: bleibt die letzte Aufgabe, führt in den Leser und zurück, zählt nicht als Aufgabe; „Heute nicht“ und „Ohne Ton“ beenden das Tagwerk ohne sie', () => {
+  const start = () => { setup(); run("DB.ear = { sv:{ h:3, n:20, w:{} } }; document.querySelector = () => null; startRun('daily'); S.run.queue = S.run.queue.slice(0, 1).concat(S.run.queue.filter(x => x.type === 'hoer')); S.run.idx = 0;"); };
+  start(); assert.equal(run('S.run.queue[1].t'), 'burken'); run("S.run.queue.push({ type:'free', id:S.run.queue[0].id, requeue:true }); runStep(S.run)"); assert.equal(run('S.run.queue[S.run.idx].type'), 'free', 'erst der zweite Versuch'); assert.equal(run('S.run.queue.at(-1).type'), 'hoer');
+  run('runStep(S.run)'); const h = run('viewRun()'); assert.match(h, /Zum Schluss: zuhören/); assert.match(h, /Burken under taket/); assert.match(h, /B1/); assert.match(h, /data-a="hoergo"/); assert.doesNotMatch(h, /Trysil/, 'verrät nichts vom Text');
+  run("openText('sv', 'burken', 'listen', 'run'); { const T = S.text, t = textById('sv', 'burken'); T.quiz = true; t.q.forEach((_, k) => readCmd('tpick', { dataset:{ k:String(k), i:k ? '0' : '1' } })); T.qi = t.q.length; }");
+  const t = run('viewText()'); assert.match(t, /data-a="hoerdone">Weiter/); assert.doesNotMatch(t, /tnexttext/); assert.match(run("(S.view = 'run', viewRun())"), /Gehört, 2 von 3 Fragen richtig/);
+  const n = run('S.run.ok + S.run.bad'); run('hearLeave(S.run, false)'); assert.equal(run('S.view'), 'runDone'); assert.equal(run('S.run.ok + S.run.bad'), n); assert.equal(run('DB.ear.sv.z'), run('today()')); assert.match(run('viewRunDone()'), /Zugehört.*2 von 3 Fragen richtig/s); assert.equal(run('DB.done[today()]'), true);
+  assert.equal(run("DB.tagEnd.sv.hoer.t"), 'burken');
+  start(); run('runStep(S.run); hearLeave(S.run, true)'); assert.equal(run('S.view'), 'runDone'); assert.equal(run('DB.ear.sv.z'), undefined, 'morgen wieder'); assert.doesNotMatch(run('viewRunDone()'), /Zugehört/);
+  start(); run('S.run.quiet = true; runStep(S.run)'); assert.equal(run('S.view'), 'runDone');
+});

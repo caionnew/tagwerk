@@ -161,7 +161,8 @@ function viewText(){
   // Am Ende steht der Ausgang da, wo eben noch „Nächste Frage“ stand (seit 26.12.48): Der Pfeil oben ist dann mehrere Bildschirme weit weg.
   // Ein Wikipedia-Artikel hat keine Fragen, dort steht er beim Lesen immer, beim Hören nach dem letzten Satz
   const reveal = T.hidden && (veil || T.unveiled) && !done && !(W && T.listened);
-  const leave = finished || (W && !reveal) ? `<button type="button" class="ghost pnext" data-a="tab" data-v="${T.back || 'texts'}">Fertig</button>` : '';
+  // Aus dem Tagwerk geöffnet (part_hoer.js): zurück dorthin
+  const leave = finished && T.back === 'run' ? '<button type="button" class="primary pnext" data-a="hoerdone">Weiter</button>' : finished || (W && !reveal) ? `<button type="button" class="ghost pnext" data-a="tab" data-v="${T.back || 'texts'}">Fertig</button>` : '';
   const bar = `<div class="actionbar reader-bar"><div class="in">
       <button type="button" class="pbtn" data-a="treplay" aria-label="Satz noch einmal">${PICO.replay}</button>
       <button type="button" class="pbtn play${T.playing ? ' on' : ''}" data-a="tplayall" aria-label="${T.playing ? 'Pause' : !(T.hidden || answered) ? 'Vorlesen' : T.listened ? 'Von vorn hören' : 'Weiter hören'}">${T.playing ? PICO.pause : PICO.play}</button>
@@ -197,10 +198,10 @@ function viewText(){
       <p class="tdone-h">${score === t.q.length ? 'Alles verstanden.' : `${score} von ${t.q.length} richtig.`}</p>
       <p class="keep-h">Zum Merken</p>
       <div class="rows mt-8">${t.keep.map(([s, de], i) => { const has = own.has(lang + ':own:' + hash(s)); return `<div class="row static"><span class="txt"><span class="rt" lang="${lang}">${esc(s)}</span><span class="rd">${esc(de)}</span></span>${has ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="tkeep" data-k="${i}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`}</div>`; }).join('')}</div>
-      ${t.series ? '' : `<div class="btnrow"><button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button><button type="button" class="primary" data-a="tnexttext">Nächster Text</button></div>`}
-    </section>${t.series ? seriesEnd(t, lang) : ''}` : '';
+      ${t.series || T.back === 'run' ? '' : `<div class="btnrow"><button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button><button type="button" class="primary" data-a="tnexttext">Nächster Text</button></div>`}
+    </section>${t.series ? seriesEnd(t, lang, T.back === 'run') : ''}` : '';
   const sr = t.series && seriesById(lang, t.series);
-  return backBar(sr ? sr.title : 'Lesetexte', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
+  return backBar(T.back === 'run' ? 'Zuhören' : sr ? sr.title : 'Lesetexte', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
 }
 // Wikipedia-Fundstück: nur Artikel, die die Wikipedia-Gemeinschaft selbst ausgezeichnet hat (exzellent bzw. gut),
 // solche mit Bezug zum Kulturraum der Sprache zuerst, schon Gesehenes nicht noch einmal. Zufällig ist nur der

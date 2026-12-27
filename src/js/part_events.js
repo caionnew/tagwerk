@@ -240,6 +240,9 @@ const ACTIONS = {
   'dspot'(b, e, r, a){ const it = itemById(b.dataset.id); if (it) dictSpeak(it, Number(b.dataset.k), Number(b.dataset.z), 0.9, false, ''); },
   'speakItem'(b, e, r, a){ playItem(itemById(b.dataset.id)); },
   'speak'(b, e, r, a){ speak(b.dataset.text, b.dataset.lang); },
+  'hoergo'(b, e, r){ const ex = r && r.queue[r.idx]; if (ex && ex.type === 'hoer') openText(r.lang, ex.t, 'listen', 'run'); },
+  'hoerskip'(b, e, r){ if (r) hearLeave(r, true); },
+  'hoerdone'(b, e, r){ if (r) hearLeave(r, false); },
   // Verstehen auch verschliffen, nachsprechen deutlich: Spanisch nimmt die deutliche Fassung (docs/HOEREN.md)
   'shtal'(b, e, r){ const ids = [...new Set((r.res || []).map(x => String(x.id || '').replace(/d$/, '')).filter(x => /^tal-/.test(x)))].map(x => { const o = itemById(x + 'd'); return r.lang === 'es' && o && talEntry('es', o.tal.p, true) ? x + 'd' : x; }).slice(0, 8); if (!ids.length) return; shStart(r.lang, ids); shAutoHear(); goView('shadow'); },
   'talsay'(b){ const it = itemById(b.dataset.id); if (SND.text === it.id) { stopSound(); return; } talPlay(it, 0, null, false, it.id); },

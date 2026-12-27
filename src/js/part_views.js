@@ -172,7 +172,7 @@ function viewHome(){
     // Felder zu „Noch … Aufgaben“ passen
     od.queue.forEach((ex, i) => {
       if (i < od.idx) { if (!ex.requeue) { const m = marks[i]; got[got[m] != null ? m : 'done']++; } return; }
-      rest[ex.type === 'gen' || ex.type === 'dict' ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
+      rest[['gen', 'dict', 'hoer'].includes(ex.type) ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
     });
     const n = got.ok + got.near + got.bad + got.done;
     const bar = tagBar([[got.ok, 's-ok'], [got.near, 's-near'], [got.bad, 's-bad'], [got.done, 's-done'], [rest.due, 't-due t-open'], [rest.fresh, 't-new t-open'], [rest.gen, 't-gen t-open']], `${n} erledigt, noch ${left} offen`);

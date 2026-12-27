@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.58
+**Zuhören gehört jetzt zum Tagwerk.** Alle zwei bis drei Tage steht zum Schluss ein kurzer Text, nur zum Hören, mit seinen Fragen. Übst du beide Sprachen, wechseln sie sich ab.
+- Dafür entfallen an dem Tag die gemischten Übungen („Fehler finden“, „Umbauen“ und andere) und das Diktat. Wiederholungen, neue Sätze und die Übung des Tages bleiben.
+- Es kommt, was zu deiner Hörstufe passt und eine Aufnahme hat, höchstens zweieinhalb Minuten lang. Eine begonnene Reihe geht mit dem nächsten Teil weiter.
+- Die Fragen zählen für deine Hörstufe, nicht für das Ergebnis des Tagwerks. „Heute nicht“ beendet das Tagwerk ohne den Text, dann kommt morgen wieder einer. Mit „Ohne Ton“ entfällt er.
+
 ## 26.12.57
 **Auch die Reihen haben ihren Platz in der Matrix.** Jede Reihe bekommt für die Aufnahme ein Tempo, das zu ihrem Ton passt. Damit ist alles eingeplant, was noch aufgenommen wird. Die leichten schwedischen Reihen sprechen ruhig, normal und schnell und füllen so die Stufe B1.
 

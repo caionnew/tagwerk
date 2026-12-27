@@ -46,6 +46,16 @@ Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwi
 | Postkarten | B1/B2 | ruhig, persönlich | Aufnahme, je Absenderin eine eigene Stimme | Freude | nein |
 | Nachsprechen | geübte Sätze, Alltagssprache | immer ruhig (`SH_RATE`) | Gerät, Tatoeba, Aufnahme | sprechen | nein |
 
+## Im Tagwerk
+
+Seit 26.12.58, weil es ihm am meisten fehlte (858 freie Übersetzungen, 9 Hördiktate in 30 Tagen).
+
+- **An Tagen mit Hörstück** (`hearDue`) steht zum Schluss ein Lesetext oder der nächste Teil einer Reihe, nur gehört, mit seinen Fragen. Je Sprache alle zwei Tage, drei, wenn die andere Sprache heute schon eines hatte: Wer beide übt, hört etwa jeden Tag eines, abwechselnd.
+- **Dafür entfallen** an diesem Tag die gemischten Übungsformen und das Diktat. Die Übung des Tages und alle Wiederholungen bleiben. Das Tagwerk wird etwa zwei Minuten länger.
+- **Auswahl** (`hearPool`): nur mit Aufnahme, bis zweieinhalb Minuten, was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist.
+- **Ohne Druck:** zählt nicht zum Ergebnis des Tagwerks, wohl aber für h und g. „Heute nicht“ beendet das Tagwerk, dann kommt morgen wieder eines. „Ohne Ton“ lässt es weg.
+- **An den anderen Tagen** bleibt ein Diktatsatz, jeden zweiten Tag aus der Alltagssprache.
+
 ## Aussprache
 
 - **Verstehen auch verschliffen, sprechen deutlich.** Nach einer Runde Alltagssprache geht es mit denselben Sätzen ins Nachsprechen: auf Spanisch in der deutlichen Fassung („cansado“, nicht „cansao“), auf Schwedisch so, wie alle sprechen („å“ für att und och, „dom“ für de und dem), denn das ist dort die normale Aussprache.
@@ -66,7 +76,7 @@ Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwi
 
 ## Lücken, in dieser Reihenfolge
 
-1. **Dialoge** (Form „zwei reden“), zuerst zwei Felder je Sprache: leichte Sprache schnell und locker, schwerere Sprache ruhig. Zwei Sprecher in einer Anfrage gehen (`duo`). Erst Fragen, dann mitlesen, dann eine Rolle übernehmen: So wird aus Hören Sprechen.
+1. **Dialoge** (Form „zwei reden“), zuerst zwei Felder je Sprache: leichte Sprache schnell und locker, schwerere Sprache ruhig. Zwei Sprecher in einer Anfrage gehen (`duo`). Entwurf vom 27.12., ihm als Skizze zum Durchtippen gezeigt, sein Ja steht aus. Etwa acht Zeilen, drei Schritte, nach jedem kann man aufhören: **Zuhören** (Text verborgen, zwei bis drei Fragen), **Reagieren** (der Dialog hält an, drei korrekte Antworten, eine passt), **Deine Rolle** (deutscher Auftrag, damit der Dialog weitergehen kann; deine Zeile sprechen oder schreiben, danach das Original daneben). Sein Einwand vom 27.12.: Man kann alles Mögliche schreiben, und es kann richtig sein; zehntausend Fassungen vorherzusehen bringt nichts. Darum wird Schritt 3 nicht gewertet, sondern verglichen wie beim Nacherzählen: Unterschiede kräftig, dazu nur die sicheren Hinweise aus „Prüf mal“. Gewertet werden nur Schritt 1 und 2.
 2. **Nach den ersten Aufnahmen mit Tempo-Vorgabe:** Matrix messen. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
 3. **B1 ist dünn** (Lesetexte: Schwedisch 1, Spanisch 2; den Rest tragen vier Reihen). Kurze, leichte Texte, schnell gesprochen, füllen das Feld, das zu gutem Wortschatz und schwächerem Ohr passt.
 4. **C1 wie unter Freunden:** Umgangssprache mit schwerem Inhalt, als Dialog.

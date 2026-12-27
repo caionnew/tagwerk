@@ -259,7 +259,7 @@ const SIZES = {
   normal:{ label:'Normal', newPer:6, maxRev:20, gen:6 },
   lang:{ label:'Lang', newPer:10, maxRev:35, gen:8 }
 };
-const SECS = { tiles:30, cloze:25, free:45, gen:20, dict:30 };
+const SECS = { tiles:30, cloze:25, free:45, gen:20, dict:30, hoer:170 };
 const NAMES = ['anna','peter','lisa','jonas','juan','ana','pablo','madrid','göteborg','sverige','uppsala','lund','stockholm','norge','méxico','barcelona','berlín','colonia','sevilla','perú','chile','españa'];
 
 /* ---------- Hilfsfunktionen ---------- */
@@ -1300,7 +1300,9 @@ function topicTail(lang, id, want){
 // Tagwerk an wartende Sätze. Zwei Übungen bleiben immer.
 function planDrills(lang){
   const sz = size(), ft = focusTrap(lang), fg = focusGen(lang), g = fg || dayGen(lang), day = Math.floor(Date.now() / 86400000);
-  const fx = formIds(lang).filter(f => GENS[f].daily), nForm = fx.length ? Math.floor(sz.gen / 2) : 0, dict = !!nForm && dictDaily(lang);
+  const fx = formIds(lang).filter(f => GENS[f].daily), nForm = fx.length ? Math.floor(sz.gen / 2) : 0;
+  // An einem Tag mit Hörstück (part_hoer.js) macht die andere Hälfte dafür Platz, das Diktat auch: Beides ist Hören
+  const hoer = hearDue(lang), dict = !hoer && !!nForm && dictDaily(lang);
   /** @type {any[]} */
   const out = g ? Array.from({ length:sz.gen - nForm }, () => Object.assign({ type:'gen', gen:g }, fg && GENS[fg].makeFor ? { focus:ft } : {})) : [];
   // Ein Wort, das noch fehlt (Konnektor, Präposition), bekommt je Tagwerk einen dieser Plätze. word: zählt nicht als Übung des Tages (next)
@@ -1316,10 +1318,10 @@ function planDrills(lang){
   const n = due.length === fx.length ? slots : Math.min(slots, pool.length);
   const forms = pool.length ? Array.from({ length:n }, (_, i) => pool[i % pool.length]) : [];
   turn.forEach(f => { if (out.length + forms.length + (dict ? 1 : 0) < 2 && !forms.includes(f)) forms.push(f); });
-  forms.forEach(f => out.push(task(f)));
+  if (!hoer) forms.forEach(f => out.push(task(f)));
   // alt: was „Ohne Ton“ aus dem Diktat macht
   if (dict) out.push({ type:'dict', alt:task(cut || turn.find(f => !forms.includes(f)) || turn[0]) });
-  return { drills:out, gen:g, free:Math.max(0, sz.gen - out.length) };
+  return { drills:out, gen:g, free:hoer ? 0 : Math.max(0, sz.gen - out.length), hoer };
 }
 function dailyPlan(lang){
   const sz = size(), D = planDrills(lang), drills = D.drills;
@@ -1328,8 +1330,10 @@ function dailyPlan(lang){
   const base = due.map(exFor).concat(fresh.map(exFor));
   // Sätze (Wiederholungen und neue) und Übungen in einer Reihe, nach Thema gemischt
   const queue = spreadTopics(base.concat(drills));
+  if (D.hoer) queue.push({ type:'hoer' });
   const genLabels = [...new Set(drills.filter(x => x.gen).sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))].concat(drills.some(x => x.type === 'dict') ? 'Diktat' : []);
-  return { queue, due:due.length, fresh:fresh.length, gen:D.gen, genN:drills.length, genLabels };
+  if (D.hoer) genLabels.unshift('Zuhören');
+  return { queue, due:due.length, fresh:fresh.length, gen:D.gen, genN:drills.length + (D.hoer ? 1 : 0), genLabels };
 }
 // Zeitschätzung aus dem eigenen Tempo. DB.pace[sprache][übungsart]: Sekunden der letzten 20 ersten Versuche (ohne Pausen
 // über zwei Minuten). Ab 5 Werten einer Übungsart zählen sie selbst; ab 8 Werten insgesamt werden die Richtwerte (SECS)
@@ -1367,7 +1371,7 @@ function startRun(kind, opts){
   /** @type {any[]} */
   let queue = [];
   let empty = 'Dafür gibt es gerade nichts zu üben.';
-  if (kind === 'daily') { queue = dailyPlan(lang).queue; dictFill(lang, queue); }
+  if (kind === 'daily') { queue = dailyPlan(lang).queue; dictFill(lang, queue); hearFill(lang, queue); }
   else if (kind === 'quick') {
     // Seit 24.160.0 gemischt wie das Tagwerk: höchstens zwei Sätze je Thema. Nach dem Tagwerk sind die fälligen Sätze genau die
     // wartenden, und die liegen oft in wenigen Themen (pickFrom nimmt aus einem zuerst höchstens ein Viertel). Bis dahin kamen die sechs am längsten

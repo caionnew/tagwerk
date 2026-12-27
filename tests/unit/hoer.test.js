@@ -1,4 +1,4 @@
-// Hören aus einem Guss (part_hoer.js, tools/stufen.js, docs/HOEREN.md): Schwierigkeit aus Sprache und Vortrag, Hörstufe, Matrix, ein Tempo
+// Hören aus einem Guss (part_hoer.js, tools/stufen.js, docs/HOEREN.md): Schwierigkeit aus Sprache und Vortrag, Hörstufe, Anzeige, ein Tempo
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path'), { loadApp } = require('../helpers/load.js');
 const app = loadApp(), run = app.run, S = app.get('STUFEN'), near = (a, b, d = 0.011) => assert.ok(Math.abs(a - b) < d, `${a} statt ${b}`);
 test('Text: Handstufe als Anker, Merkmale entscheiden innerhalb', () => {
@@ -13,7 +13,7 @@ test('Vortrag: ein Fünftel langsamer eine halbe Stufe leichter, schneller schwe
   const at = q => run(`(() => { const t = TEXTS.sv.find(x => x.id === 'vasaforhoret'); TON.list = { 'sv:vasaforhoret':{ h:hash(t.body), t:[0, tonSyl('sv', t.body) / ${q} / TON_NORM.sv] } }; return [textLevel('sv', t, true), textLevel('sv', t, false), textScore('sv', t.id, t.body, true)].join(); })()`).split(','), v = S['sv:vasaforhoret'];
   [[0.84, 'B1+', -0.4], [1, 'B2', 0], [1.16, 'B2+', 0.4], [0.4, 'B1+', -0.5], [2, 'B2+', 0.75]].forEach(([q, l, d]) => { const x = at(q); assert.deepEqual(x.slice(0, 2), [l, 'B2']); near(Number(x[2]), v + d); });
   run('TON.list = {}'); assert.equal(run("textLevel('sv', TEXTS.sv.find(x => x.id === 'vasaforhoret'), true)"), 'B2');
-  // Schwerer Text ruhig und leichter Text schnell können gleich schwer sein, stehen aber in verschiedenen Feldern
+  // Schwerer Text ruhig und leichter Text schnell sind gleich schwer, im Hintergrund aber unterscheidbar
   assert.equal(run("(() => { const a = { s:4.25, v:-0.4 }, b = { s:3.45, v:0.4 }; return [hearFor('es', a).toFixed(2), hearFor('es', b).toFixed(2), hearCell(a), hearCell(b)].join(); })()"), '3.85,3.85,10,02');
 });
 test('Hörstufe: findet Sprache und Vortrag getrennt; Stand des alten Hördiktats zählt weiter', () => {
@@ -25,10 +25,21 @@ test('Hörstufe: findet Sprache und Vortrag getrennt; Stand des alten Hördiktat
   // Geratenes zählt nicht: ein Drittel richtig bei drei Möglichkeiten ist nichts verstanden
   run("DB.ear = { es:{ h:4, n:50, w:{} } }; hearNote('es', { s:4.2, v:0 }, 1 / 3, 1 / 3)"); assert.ok(run('DB.ear.es.h') < 3.95); assert.equal(run("DB.ear.es.c['11'].join()"), '1,0');
 });
-test('Matrix: erst ab zwölf Antworten, nach rechts und unten schwerer, geübte Felder kräftig', () => {
-  run("DB = freshDB(); DB.ear = { es:{ h:3.6, g:0.3, n:11, w:{}, c:{ '01':[5, 4.4] } } }"); assert.equal(run("hearMatrixHtml('es')"), ''); run('DB.ear.es.n = 40'); const h = run("hearMatrixHtml('es')");
-  assert.match(h, /Hören: B1\+/); assert.match(h, /aus 40 Antworten/); const p = [...h.matchAll(/<span>(\d+)<\/span>/g)].map(m => Number(m[1])); assert.equal(p.length, 12);
-  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) { if (k) assert.ok(p[r * 4 + k] < p[r * 4 + k - 1]); if (r) assert.ok(p[r * 4 + k] < p[r * 4 - 4 + k]); } assert.equal((h.match(/hm-on/g) || []).length, 1);
+test('„Hören“ in Fortschritt: eine Zeile nach der fertigen Stufe, erst ab zwölf Antworten; Text und Vortrag stehen nirgends getrennt', () => {
+  run("DB = freshDB(); DB.ear = { es:{ h:3.6, g:0.1, n:11, w:{}, s:{ 3:5 } } }"); assert.equal(run("hearLevelsHtml('es')"), ''); run('DB.ear.es.n = 40'); const h = run("hearLevelsHtml('es')");
+  assert.match(h, /Hören: B1\+/); assert.match(h, /aus 40 Antworten/); assert.deepEqual([...h.matchAll(/<th scope="col">([^<]+)/g)].map(m => m[1]), ['A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1']);
+  const p = [...h.matchAll(/">(\d+)<\/td>/g)].map(m => Number(m[1])); assert.equal(p.length, 6); p.forEach((x, k) => k && assert.ok(x < p[k - 1])); assert.equal((h.match(/<td class="on"/g) || []).length, 1); assert.doesNotMatch(h, /ruhig|schnell|Freunde/i);
+  // Dieselbe Stufe auf zwei Wegen zählt an derselben Stelle, im Hintergrund bleibt der Unterschied erhalten
+  run("DB.ear = { sv:{ h:3.8, n:20, w:{} } }; hearNote('sv', { s:4.2, v:-0.4 }, 1); hearNote('sv', { s:3.5, v:0.4 }, 1); hearNote('sv', { s:2.2, v:-0.3 }, 1)"); assert.equal(run('JSON.stringify(DB.ear.sv.s)'), '{"1":1,"3":2}'); assert.deepEqual([...run('Object.keys(DB.ear.sv.c)')].sort(), ['00', '02', '10']);
+});
+test('Schneller Vortrag: ein Satz nur, wenn er spürbar mehr kostet als üblich und genug davon dabei war', () => {
+  const at = (g, n, l = 'es') => run(`(() => { DB = freshDB(); DB.ear = { ${l}:{ h:3.7, g:${g}, n:64, w:{}, c:{ '01':[40, 36], '02':[${n - 1}, 5], '03':[1, 1] } } }; return hearLevelsHtml('${l}'); })()`);
+  const m = at(0.4, 12).match(/Schnelles Spanisch kostet dich mehr als üblich: Auf B1\+ verstehst du dann eher (\d+)\s% als (\d+)\s%/); assert.ok(m); assert.ok(Number(m[2]) - Number(m[1]) >= 5); assert.match(at(0.4, 12, 'sv'), /Schnelles Schwedisch/);
+  for (const [g, n] of [[0.4, 9], [0.1, 40], [-0.4, 40]]) assert.doesNotMatch(at(g, n), /kostet dich mehr/, `${g} ${n}`);
+});
+test('Bestand der Aufnahmen: gezählt nach der fertigen Stufe, dazu Geplantes und ob das Tempo getroffen ist', () => {
+  const { bestand } = require('../../tools/stufen.js'), t = app.get('TEXTS').sv.find(x => x.id === 'vargen'), secs = q => run(`tonSyl('sv', TEXTS.sv.find(x => x.id === 'vargen').body) / TON_NORM.sv / ${q}`), row = q => bestand(app, q ? { 'sv:vargen':{ t:[0, secs(q)] } } : {}).split('\n')[1];
+  assert.ok(t); assert.match(row(0), /noch nichts$/); assert.match(row(1.16), /1 von 1$/, 'schnell verlangt, schnell gelesen'); assert.match(row(1), /0 von 1$/); assert.equal((row(1).match(/(?<![+\d])1 \(\+/g) || []).length, 1);
 });
 test('Ein Tempo für die Stimme des Geräts: folgt der Hörstufe; kurze Sätze schneller, lange ruhiger; keine eigenen Zahlen in den Übungen', () => {
   run('DB = freshDB()'); const at = (h, f) => run(`(() => { DB.ear = { sv:{ h:${h}, n:20 } }; return ${f}; })()`);
@@ -43,7 +54,7 @@ test('Nacherzählen: Die Geschichte passt zur Hörstufe, der Vortrag zählt mit;
   let id = run("tellNext('es')"); const seen = new Set([id]); for (let i = 0; i < 11; i++) { id = run(`tellNext('es', '${id}')`); seen.add(id); } assert.equal(seen.size, 12);
   run("DB.ear.es.h = 3; { const s = TELL.es.find(x => x.id === tellNext('es')), b = s.s.join(' '); globalThis.wasId = s.id; TON.list['es:nz-' + s.id] = { h:hash(b), t:[0, 5] }; }"); assert.notEqual(run("tellNext('es')"), run('globalThis.wasId'), 'rasend schnell gesprochen ist sie nicht mehr die leichteste');
 });
-test('Regie nach der Matrix: jeder offene Lesetext hat genau ein Tempo, jede Sprachstufe mehrere', () => {
+test('Regie: jeder offene Lesetext hat genau ein Tempo, jede Sprachstufe mehrere', () => {
   const { PLAN, PLAN_REIHEN, REGIE } = require('../../tools/regie.js'), done = 'vasaforhoret tvattstugan pomperipossa offentlighet hoahoa burken barplockarna algtestet lizarraga entierrotomate irulegi sevendepueblo'.split(' ');
   for (const l of ['sv', 'es']) {
     const all = Object.values(PLAN[l]).flat(); assert.equal(new Set(all).size, all.length); assert.deepEqual([...app.get('TEXTS')[l]].map(t => t.id).filter(id => !all.includes(id) && !done.includes(id)), []);

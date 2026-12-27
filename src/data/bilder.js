@@ -426,7 +426,7 @@ BILDER.sobremesa = { grund(p, C){
 } };
 /* Wer friert, wenn andere baden gehen: Strandstühle von hinten, zwei Leute unterm Schirm, eine mit Mütze, Schal und dampfendem Becher.
    Körper, Stoff und Schatten aus einer 3D-Szene (tools/bildwerk); alles steht dunkel vor der Sonne, Rot gehört nur ihr. */
-BILDER.friolero = { hz:88, sx:180, sy:56, grund(p, C){
+BILDER.friolero = { hz:88, sx:176, sy:56, grund(p, C){
   const { fill, dots, vier } = p, { hz, sx, sy } = BILDER.friolero, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), sr = 19, ufer = 127;
   const glanz = (x, y) => Math.exp(-(((x - sx) / 120) ** 2 + ((y - sy) / 62) ** 2));
   // Himmel: Blau, Lila, Glut, um die Sonne Gelb
@@ -457,12 +457,12 @@ vorn(p, C, t){
     y += 1.4 + f * 1.9;
   }
   // Dampf über dem Becher
-  for (const [x0, y0, h, w] of [[206, 79, 17, 0], [209.6, 78.6, 22, 0.8]]) { let l = '', q = ''; for (let i = 0; i <= 10; i++) { const u = i / 10, a = x0 + u * 2 + Math.sin(u * 5.4 - t * 1.7 + w) * 1.9 * bildS(u * 2.5), b = y0 - u * h, e = 1.2 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.14)) + 0.1; l += `${i ? 'L' : 'M'}${n1(a - e)} ${n1(b)}`; q = `L${n1(a + e)} ${n1(b)}` + q; } fill(l + q + 'z', C.creme); }
+  for (const [x0, y0, h, w] of [[198.6, 77.4, 17, 0], [202.6, 77, 22, 0.8]]) { let l = '', q = ''; for (let i = 0; i <= 10; i++) { const u = i / 10, a = x0 + u * 2 + Math.sin(u * 5.4 - t * 1.7 + w) * 1.9 * bildS(u * 2.5), b = y0 - u * h, e = 1.2 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.14)) + 0.1; l += `${i ? 'L' : 'M'}${n1(a - e)} ${n1(b)}`; q = `L${n1(a + e)} ${n1(b)}` + q; } fill(l + q + 'z', C.creme); }
 },
 davor(p, C){
   const { fill, dots, vier } = p, V = BILD_VORLAGE.friolero, F = V.f, L = bNetz(V.t.licht), N = bNetz(V.t.fein, 196, 52, 104, 108, 1), k = (f, u, o, m = 0.86) => (a, b) => m * bildS((f(a, b) - u) / (o - u)), sb = [0, 0, 170, 32], lb = [18, 64, 156, 146], fb = [204, 88, 294, 154], sc = [204, 80, 284, 140], cb = [15, 90, 290, 152];
   // Alles steht im Gegenlicht: erst dunkel, dann Punkte, wo Licht durchkommt oder streift
-  for (const q of [F.schirm, F.stange, F.leute, F.jacke, F.stoff, F.rohr, F.stroh, F.muetze, F.bommel, F.schal, F.becher]) { vier(q, C.tief); vier(q, C.tief, 0.35); }
+  for (const q of [F.schirm, F.stange, F.leute, F.jacke, F.stoff, F.rohr, F.stroh, F.muetze, F.bommel, F.schal, F.becher, F.hand]) { vier(q, C.tief); vier(q, C.tief, 0.35); }
   p.in4(F.schirm, () => dots(null, C.himmel, k(L, 0.12, 0.8), 3, 0, sb)); p.in4(F.bahn, () => { fill('M0 0H170V32H0z', C.tief); dots(null, C.creme, k(L, 0.12, 0.8), 3, 0, sb); }); vier(F.stange, C.tief);
   p.in4(F.leute, () => dots(null, C.glut, k(L, 0.15, 0.6), 2.2, 0, lb));
   p.in4(F.stroh, () => dots(null, C.gelb, (a, b) => 0.25 + k(L, 0.08, 0.5, 0.65)(a, b), 2, 0, [94, 64, 134, 88])); vier(F.band, C.tief);
@@ -471,7 +471,8 @@ davor(p, C){
   const stoff = (a, b) => 0.86 * bildS(((a > 215 ? 2.3 * L(a, b) : L(a, b)) - 0.1) / 0.62);
   p.in4(F.stoff, () => dots(null, C.himmel, stoff, 2.4, 0, cb)); p.in4(F.streif, () => { fill('M10 80H300V160H10z', C.tief); dots(null, C.creme, stoff, 2.4, 0, cb); });
   vier(F.rohr, C.tief);
-  druck(F.muetze, 'rot', 0.1, 0.55, 0.8, 1.8, [240, 64, 266, 86]); druck(F.bommel, 'creme', 0.1, 0.55, 0.85, 1.8, [246, 56, 260, 68], 'lila'); druck(F.schal, 'creme', 0.12, 0.6, 0.92, 1.8, sc, 'lila'); p.in4(F.schal, () => dots(null, C.tief, (a, b) => 0.8 * bildS((0.24 - N(a, b)) / 0.2), 1.8, 0, sc)); druck(F.becher, 'creme', 0.1, 0.5, 0.8, 1.8, [196, 78, 214, 94], 'lila');
+  druck(F.muetze, 'rot', 0.1, 0.55, 0.8, 1.8, [240, 64, 266, 86]); druck(F.bommel, 'creme', 0.1, 0.55, 0.85, 1.8, [246, 56, 260, 68], 'lila'); druck(F.schal, 'creme', 0.12, 0.6, 0.92, 1.8, sc, 'lila'); p.in4(F.schal, () => dots(null, C.tief, (a, b) => 0.8 * bildS((0.24 - N(a, b)) / 0.2), 1.8, 0, sc)); druck(F.becher, 'creme', 0.1, 0.5, 0.8, 1.8, [194, 76, 212, 94], 'lila');
+  vier(F.hand, C.tief); p.in4(F.hand, () => dots(null, C.haut, k(N, 0.3, 0.75, 0.85), 1.6, 0, [204, 76, 218, 96]));
   vier(F.glas, C.gelb); p.in4(F.glas, () => dots(null, C.tief, (a, b) => 0.5 * bildS((152 - a) / 5), 1.6, 0, [140, 86, 160, 106]));
   p.aus(143, 160);
 } };

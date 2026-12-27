@@ -504,7 +504,7 @@ function viewProgress(){
   ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
   ${topicListHtml(lang)}
   ${errorWaysHtml(lang)}
-  ${hearMatrixHtml(lang)}
+  ${hearLevelsHtml(lang)}
   ${writingTrendHtml(lang)}
   ${(() => { const gl = (DB.genus && DB.genus[lang]) || {}, traps = Object.keys(gl).filter(w => gl[w].last === 0);
     return traps.length ? `<p class="legend below">Genus-Fallen: ${esc(traps.slice(0, 6).map(w => { const it = GENUS[lang].find(x => x[0] === w), g = gl[w].g || (it && it[1]); return g ? `${g} ${w}` : w; }).join(', '))}. <button type="button" class="link inl" data-a="form" data-g="genus_${lang}">Genus üben</button></p>` : ''; })()}

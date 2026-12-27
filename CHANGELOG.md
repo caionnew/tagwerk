@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.65
+**Hören: nur noch eine Stufe.** „Fortschritt“ zeigt je Sprache eine Zeile von A2+ bis C1 mit dem Anteil der Wörter, die du beim ersten Hören verstehst, statt einer Tabelle aus Text und Sprechweise. In der Stufe steckt beides, wie schon auf den Karten. Kostet dich schnelles Sprechen mehr als üblich, steht das in einem Satz darunter.
+**Bild zu ‹friolero›:** Der Becher wird am Henkel gehalten.
+**Hintergrund:** Neue Hörstücke werden nach der fertigen Stufe geplant (`node tools/stufen.js --bestand`).
+
 ## 26.12.64
 **Bild zu ‹friolero› neu.** Abendsonne am Strand, drei Liegestühle von hinten: Zwei sitzen mit Sonnenhut und kaltem Getränk unterm Schirm, eine in Daunenjacke, Schal und Bommelmütze mit dampfendem Becher. Körper, Stoff und Schatten kommen wie bei Mångata aus einer 3D-Szene. (26.12.63 war ein Entwurf und ist entfallen.)
 

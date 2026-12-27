@@ -306,7 +306,7 @@ Zehn Zeilen, abwechselnd gesprochen, die erste vom anderen, die letzte von dir. 
 - **Der Grund lehrt etwas:** am besten eine echte Verwechslung (ja und jo, ha råd und råd, me paso und me he pasado, dar largas), sonst, worauf der Satz antworten würde.
 - **Aus dem Auftrag folgt die Zeile,** aber nicht ihr Wortlaut. Alles, was der andere danach braucht, muss im Auftrag stehen.
 - **Die Lage verrät keine Antwort** auf eine Frage.
-- **Nur eine Achse schwer:** leichter Inhalt schnell und locker, schwerer ruhig.
+- **Nur eines von beidem schwer:** leichter Inhalt schnell und locker, schwerer ruhig.
 - Jede Änderung an `s` macht die Aufnahme ungültig. Zu einem neuen Dialog gehören eine Zeile unter `DIALOGE` in `tools/regie.js` (zwei verschiedene Stimmen, nie die der Postkarten), Bedeutungen in `hier.js` (`text:sv:dlg-<id>`) und `node tools/stufen.js --write`.
 
 Tests: tests/unit/dialog.test.js (Aufbau, jedes Wort nachschlagbar), tests/e2e/dialog.spec.js (Bedienung).

@@ -83,9 +83,9 @@ const REIHEN = {
   'es:guerralarga':['Schedar', 'history documentary, clear and restrained'],
   'es:sefarad':['Gacrux', 'reflective, gently melancholy']
 };
-/* Tempo je Lesetext (seit 26.12.56), die zweite Achse der Matrix in docs/HOEREN.md: Jede Sprachstufe soll ruhig, normal und schnell
-   vorkommen. Schwere Texte eher ruhig, leichte eher schnell, damit nur eine Achse schwer ist, dazu je Stufe Ausnahmen für später. Was hier
-   fehlt, ist schon aufgenommen (erste Runde, ohne Vorgabe). Was herauskam, zeigt node tools/stufen.js --matrix <Ordner mit index.json>. */
+/* Tempo je Lesetext (seit 26.12.56), Teil der Stufe (docs/HOEREN.md): Ruhig gelesen wird ein Text leichter, schnell gelesen schwerer.
+   Schwere Texte eher ruhig, leichte eher schnell, damit nur eines von beidem schwer ist, dazu je Stufe Ausnahmen für später. Was hier
+   fehlt, ist schon aufgenommen (erste Runde, ohne Vorgabe). Was herauskam, zeigt node tools/stufen.js --bestand <Ordner mit index.json>. */
 const TEMPO = { ruhig:'slow and very clearly articulated', normal:'natural pace', schnell:'fast, brisk natural pace' };
 const PLAN = {
   sv:{ ruhig:['samer', 'alvamyrdal', 'friskolor', 'miljonprogrammet', 'kiruna'], normal:['meankieli', 'nato', 'dagenh', 'kalleanka', 'almedalen'], schnell:['grannenslon', 'systembolaget', 'studentflak', 'vasaloppet', 'vargen'] },
@@ -108,7 +108,7 @@ const ALLTAG = {
   min:0.6
 };
 /* Dialoge (seit 26.12.59): eine Anfrage je Dialog mit zwei Sprechern, je Sprecher [Stimme, Ton, Ersatzstimme]. Leichte Gespräche schnell und
-   locker, schwere ruhig, damit nur eine Achse schwer ist (docs/HOEREN.md). Nie die Stimmen der Postkarten. min: wie bei der Alltagssprache. */
+   locker, schwere ruhig, damit nur eines von beidem schwer ist (docs/HOEREN.md). Nie die Stimmen der Postkarten. min: wie bei der Alltagssprache. */
 const DIALOGE = {
   'sv:buss':[['Laomedeia', 'on the phone with a close friend, fast and casual, teasing'], ['Zubenelgenubi', 'on the phone with a close friend, fast and casual, out of breath']],
   'sv:stugan':[['Sulafat', 'serious talk with her brother, calm, clearly articulated'], ['Iapetus', 'serious talk with his sister, calm, clearly articulated']],

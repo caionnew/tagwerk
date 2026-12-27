@@ -356,13 +356,12 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 .sq.fr{ outline:1.2px dashed var(--muted); outline-offset:-1px; }
 .cal .sel{ stroke:var(--ink); stroke-width:2; stroke-dasharray:none; }
 /* Lernminuten: Säulen zum Antippen (gestapelt nach Sprache), Durchschnitt gestrichelt, Pausetag gestrichelt wie im Kalender */
-/* Hören: Matrix aus Sprache und Vortrag (part_hoer.js). Je mehr du verstehst, desto voller die Farbe; noch nicht geübte Felder blasser Text */
-.hmat table{ border-collapse:separate; border-spacing:4px; table-layout:fixed; margin:-4px; width:calc(100% + 8px); }
-.hmat th{ font-size:var(--fs-3); font-weight:var(--fw-medium); color:var(--muted); vertical-align:bottom; line-height:1.25; padding:0 0 2px; }
-.hmat th[scope="row"]{ text-align:left; vertical-align:middle; padding:0; } .hmat th:first-child{ width:34px; }
-.hmat td{ height:44px; padding:0; text-align:center; border-radius:var(--r-s); font-variant-numeric:tabular-nums; color:var(--muted); background:color-mix(in srgb, var(--accent) calc((var(--p) - .3) * 62%), var(--surface)); box-shadow:inset 0 0 0 1px var(--line); }
-.hmat td.hm-on{ color:var(--ink); font-weight:var(--fw-semibold); }
-.hmat .legend{ margin:10px 0 0; }
+/* Hören: eine Zeile, je Stufe der Anteil, den du verstehst (part_hoer.js). Je mehr, desto voller die Farbe; noch nicht geübte Stufen blasser */
+.hlv table{ border-collapse:separate; border-spacing:4px; table-layout:fixed; margin:-4px; width:calc(100% + 8px); }
+.hlv th{ font-size:var(--fs-3); font-weight:var(--fw-medium); color:var(--muted); padding:0 0 2px; }
+.hlv td{ height:44px; padding:0; text-align:center; border-radius:var(--r-s); font-variant-numeric:tabular-nums; color:var(--muted); background:color-mix(in srgb, var(--accent) calc((var(--p) - .3) * 62%), var(--surface)); box-shadow:inset 0 0 0 1px var(--line); }
+.hlv td.on{ color:var(--ink); font-weight:var(--fw-semibold); }
+.hlv .lead-s{ margin:12px 0 0; } .hlv .legend{ margin:10px 0 0; }
 .mins .kpis.mk{ grid-template-columns:repeat(3, auto); justify-content:space-between; gap:16px; margin:0; padding:0; border-top:0; }
 .mprev{ margin:6px 0 0; line-height:1.5; }
 .mchart{ position:relative; display:flex; gap:3px; align-items:flex-end; margin-top:16px; }

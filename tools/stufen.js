@@ -4,7 +4,7 @@
    und Wortlänge. Geschichten zum Nacherzählen haben keine Handstufe, ihre folgt aus denselben Merkmalen. Was Stimme und Tempo dazutun,
    rechnet die App aus der Aufnahme (textDiff in part_hoer.js).
    node tools/stufen.js zeigt alle, mit --write schreibt es src/data/stufen.js. Nach neuen oder geänderten Texten laufen lassen.
-   --matrix <Ordner mit index.json der Aufnahmen> zählt die Felder aus Sprache und Vortrag. */
+   --bestand <Ordner mit index.json der Aufnahmen> zählt die Hörstücke je fertiger Stufe. */
 const fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '../src/data/stufen.js');
 const HAND = { A2:2, B1:3, B2:4, C1:5 }, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 function stufen(app){
@@ -25,23 +25,25 @@ function stufen(app){
   return out;
 }
 const file = o => `/* Schwierigkeit je Text, erzeugt von tools/stufen.js (dort erklärt), nicht von Hand ändern. 3 bis unter 4 ist B1, 4 bis unter 5 B2, ab 5 C1. */\n/** @type {Record<string, number>} */\nconst STUFEN = {\n${Object.entries(o).map(([k, v]) => `  '${k}':${v}`).join(',\n')}\n};\n`;
-/* Die Matrix aus Sprache und Vortrag: wie viele Aufnahmen in jedem Feld liegen, gemessen, dazu was die Regie noch vorhat */
-function matrix(app, texte){
-  const TEXTS = app.get('TEXTS'), SERIES = app.get('SERIES'), TELL = app.get('TELL'), TALK = app.get('DIALOGE'), S = app.get('STUFEN'), { PLAN, PLAN_REIHEN } = require('./regie.js'), rows = ['B1', 'B2', 'C1'], cols = ['ruhig', 'normal', 'schnell', 'Freunde'], out = [];
+/* Bestand nach der fertigen Stufe (Text und Vortrag zusammen, wie auf den Karten): aufgenommen und gemessen, in Klammern was die Regie noch
+   vorhat. Dazu, was man nur durch Hören lernt (Gespräche wie unter Freunden), und ob die Aufnahmen das verlangte Tempo treffen. */
+function bestand(app, texte){
+  const g = k => app.get(k), S = g('STUFEN'), LV = g('LEVELS'), { PLAN, PLAN_REIHEN } = require('./regie.js'), PACE = { ruhig:-0.4, normal:0, schnell:0.4 }, out = [`     ${LV.slice(1).map(l => l.padStart(9)).join('')}   Freunde   Tempo getroffen`];
   for (const lang of ['sv', 'es']) {
-    const m = rows.map(() => cols.map(() => [0, 0])), put = (k, body, more = 0) => { const e = texte[k], d = { s:S[k], v:0 }; if (!e) return false; d.v = more + app.get('paceShift')(app.get('tonTempo')(lang, body, e)); const c = app.get('hearCell')(d); m[c[0]][c[1]][0]++; return true; };
-    const plan = (P, k, id) => { const c = ['ruhig', 'normal', 'schnell'].findIndex(x => P[lang][x].includes(id)); if (c >= 0) m[Math.min(2, Math.floor(S[k]) - 3)][c][1]++; };
-    TEXTS[lang].forEach(t => { const k = `${lang}:${t.id}`; if (!put(k, t.body)) plan(PLAN, k, t.id); });
-    SERIES[lang].forEach(s => s.parts.forEach((p, i) => { const k = `${lang}:${s.id}-${i + 1}`; if (!put(k, p.body)) plan(PLAN_REIHEN, k, s.id); })); TELL[lang].forEach(s => put(`${lang}:nz-${s.id}`, s.s.join(' ')));
-    // Dialoge: Sprechweise und zweite Stimme zählen mit. Noch nicht aufgenommen: leichte wie unter Freunden, schwere ruhig geplant
-    TALK[lang].forEach(d => { const k = `${lang}:dlg-${d.id}`; if (!put(k, app.get('dlgBody')(lang, d), (app.get('STYLE')[d.style] || 0) + app.get('DLG_TWO'))) m[Math.min(2, Math.floor(S[k]) - 3)][d.style === 'klar' ? 0 : 3][1]++; });
-    out.push(`${lang.padEnd(4)}${cols.map(c => c.padStart(10)).join('')}`, ...rows.map((r, i) => r.padEnd(4) + m[i].map(([a, b]) => (b ? `${a} (+${b})` : String(a)).padStart(10)).join('')));
+    const n = LV.map(() => [0, 0]), fr = [0, 0], hit = [0, 0], show = ([a, b]) => (b ? `${a} (+${b})` : String(a)).padStart(9), take = (k, v, later) => { n[g('hearStep')(S[k] + v)][later]++; };
+    const put = (k, body, P, id, more = 0, plan) => {
+      const e = texte[k], want = P && Object.keys(PACE).find(x => P[lang][x].includes(id)); if (!e) { if (want || plan !== undefined) take(k, want ? PACE[want] : plan, 1); return false; }
+      const v = g('paceShift')(g('tonTempo')(lang, body, e)); take(k, v + more, 0); if (want) { hit[1]++; if (g('hearCell')({ s:4, v })[1] === String(Object.keys(PACE).indexOf(want))) hit[0]++; } return true;
+    };
+    g('TEXTS')[lang].forEach(t => put(`${lang}:${t.id}`, t.body, PLAN, t.id)); g('SERIES')[lang].forEach(s => s.parts.forEach((p, i) => put(`${lang}:${s.id}-${i + 1}`, p.body, PLAN_REIHEN, s.id))); g('TELL')[lang].forEach(s => put(`${lang}:nz-${s.id}`, s.s.join(' ')));
+    g('DIALOGE')[lang].forEach(d => { const more = (g('STYLE')[d.style] || 0) + g('DLG_TWO'), ok = put(`${lang}:dlg-${d.id}`, g('dlgBody')(lang, d), null, '', more, more + (d.style === 'klar' ? PACE.ruhig : PACE.schnell)); if (d.style !== 'klar') fr[ok ? 0 : 1]++; });
+    out.push(`${lang.padEnd(5)}${n.slice(1).map(show).join('')} ${show(fr)}   ${hit[1] ? `${hit[0]} von ${hit[1]}` : 'noch nichts'}`);
   }
   return out.join('\n');
 }
-module.exports = { stufen, matrix };
+module.exports = { stufen, bestand };
 if (require.main === module) {
-  const app = require('../tests/helpers/load.js').loadApp(), o = stufen(app), mi = process.argv.indexOf('--matrix');
-  if (mi > 0) console.log(matrix(app, JSON.parse(fs.readFileSync(path.join(process.argv[mi + 1], 'index.json'), 'utf8')).texte));
+  const app = require('../tests/helpers/load.js').loadApp(), o = stufen(app), mi = process.argv.indexOf('--bestand');
+  if (mi > 0) console.log(bestand(app, JSON.parse(fs.readFileSync(path.join(process.argv[mi + 1], 'index.json'), 'utf8')).texte));
   else if (process.argv.includes('--write')) { fs.writeFileSync(OUT, file(o)); console.log(`${Object.keys(o).length} Texte geschrieben`); } else for (const [k, v] of Object.entries(o)) console.log(String(v).padEnd(5), k);
 }

@@ -1,9 +1,9 @@
 /* ---------- Hören und Sprechen aus einem Guss (seit 26.12.56) ----------
    Konzept, Zahlen und alle Kombinationen: docs/HOEREN.md. Hier steht, was alle Hörübungen gemeinsam haben:
-   - zwei Achsen: Sprache (s: was gesagt wird) und Vortrag (v: Tempo und Sprechweise). Schwierigkeit = s + v, in Stufen des
-     Referenzrahmens (2 A2, 3 B1, 4 B2, 5 C1). Schwerer Text ruhig und leichter Text schnell können gleich schwer sein.
+   - eine Stufe aus zwei Zutaten: Sprache (s: was gesagt wird) und Vortrag (v: Tempo und Sprechweise). Schwierigkeit = s + v, in Stufen
+     des Referenzrahmens (2 A2, 3 B1, 4 B2, 5 C1). Gezeigt wird immer nur die Summe; getrennt sind die Zutaten nur im Hintergrund.
    - deine Werte je Sprache: h, wie viel du verstehst, und g, was schwerer Vortrag dich mehr kostet als üblich
-     (DB.ear[Sprache]: h, g, n Antworten, c Zählung je Feld der Matrix), gelernt aus jeder Antwort, die sich werten lässt
+     (DB.ear[Sprache]: h, g, n Antworten, s Antworten je fertiger Stufe, c je Paar aus Sprache und Vortrag), gelernt aus jeder Antwort, die sich werten lässt
    - ein Tempo für die Stimme des Geräts und ein „Langsam“
    Wer eine neue Hörübung baut, nimmt diese Funktionen und keine eigenen Zahlen. */
 const LEVELS = ['A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'];
@@ -48,25 +48,31 @@ function hearNote(lang, d, y, guess = 0, w = 1){
   // Ein Ausreißer (Lärm, abgelenkt) reißt die Stufe nicht um: je Antwort höchstens 0,05, anfangs mehr
   const top = 0.05 + 0.3 / (1 + n / 5), e = w * Math.max(-top, Math.min(top, (HEAR.K + HEAR.K0 / (1 + n / 5)) * (y - guess - (1 - guess) * hearP(h - hearFor(lang, d)))));
   L.h = r3(Math.max(2, Math.min(5.5, h + e * (1 - 0.4 * z)))); if (z) L.g = r3(Math.max(-0.6, Math.min(1, (L.g || 0) - HEAR.G * z * e))); L.n = n + 1; delete L.l; delete L.p;
-  // Feld der Matrix: Antworten und gehörter Anteil (bei Auswahlfragen ohne das Geratene)
+  // Antworten je fertiger Stufe; je Paar aus Sprache und Vortrag dazu der gehörte Anteil (bei Auswahlfragen ohne das Geratene)
+  const st = hearStep(d.s + d.v); L.s = L.s || {}; L.s[st] = (L.s[st] || 0) + 1;
   const C = L.c = L.c || {}, k = hearCell(d), c = C[k] = C[k] || [0, 0]; c[0]++; c[1] = Math.round((c[1] + Math.max(0, (y - guess) / (1 - guess))) * 100) / 100;
 }
 // Gezeigt wird die Stufe erst, wenn sie auf etwas beruht
 const hearShown = lang => { const L = earOf(lang); return L.h && L.n >= 12 ? levelName(L.h) : ''; };
-// Was am besten passt: der kleinste Abstand zu deiner Stufe. So ist möglichst nur eine Achse schwer: Zu einem schweren Text passt ruhiger
+// Was am besten passt: der kleinste Abstand zu deiner Stufe. So ist möglichst nur eines von beidem schwer: Zu einem schweren Text passt ruhiger
 // Vortrag, zu einem leichten schneller
 const hearFit = (lang, d) => Math.abs(hearFor(lang, d) - hearLvl(lang));
 
-/* ----- Matrix: Sprache mal Vortrag ----- */
-// Zeilen und Spalten mit dem Wert, für den die Schätzung gilt. Leichter als B1 zählt zu B1, damit die Matrix klein bleibt
-const HEAR_ROWS = [['B1', 3.25], ['B2', 4.25], ['C1', 5.25]], HEAR_COLS = [['ruhig', -0.4], ['normal', 0], ['schnell', 0.4], ['wie unter Freunden', 0.75]];
+/* ----- In „Fortschritt“: eine Zeile (seit 26.12.65, vorher eine Matrix aus Sprache und Vortrag) ----- */
+// Gezeigt wird nur die fertige Stufe, in der Text und Vortrag schon zusammengezählt sind, dieselbe wie auf den Karten. Leichteres zählt zu A2+
+const hearStep = v => Math.max(1, levelStep(v)), hearShare = (lang, k, more = 0) => hearP(hearLvl(lang) - 2.25 - k / 2 - more);
+// Im Hintergrund bleiben die Zutaten getrennt, sonst wäre nicht zu erkennen, woran es liegt. Erste Ziffer Sprache (B1, B2, C1), zweite
+// Vortrag (ruhig, normal, schnell, wie unter Freunden)
 const hearCell = d => `${d.s < 4 ? 0 : d.s < 5 ? 1 : 2}${d.v <= -0.15 ? 0 : d.v < 0.15 ? 1 : d.v < 0.6 ? 2 : 3}`;
-const hearGuess = (lang, r, k) => { const d = { s:HEAR_ROWS[r][1], v:HEAR_COLS[k][1] }; return hearP(hearLvl(lang) - hearFor(lang, d)); };
-function hearMatrixHtml(lang){
-  const L = earOf(lang), lv = hearShown(lang); if (!lv) return '';
-  const cell = (r, k) => { const p = hearGuess(lang, r, k), c = (L.c || {})[`${r}${k}`], n = c ? c[0] : 0; return `<td class="${n ? 'hm-on' : ''}" style="--p:${p.toFixed(2)}"><span>${Math.round(p * 100)}</span></td>`; };
-  return `<h2 class="grp">Hören: ${lv}</h2><section class="chart hmat"><table aria-label="Anteil der Wörter, die du beim ersten Hören verstehst, geschätzt"><thead><tr><th></th>${HEAR_COLS.map(([l]) => `<th scope="col">${l}</th>`).join('')}</tr></thead><tbody>${HEAR_ROWS.map(([l], r) => `<tr><th scope="row">${l}</th>${HEAR_COLS.map((_, k) => cell(r, k)).join('')}</tr>`).join('')}</tbody></table>
-    <p class="legend">Prozent der Wörter, die du beim ersten Hören verstehst, geschätzt aus ${plural(L.n, 'Antwort', 'Antworten')}. Kräftig: Felder, in denen du schon geantwortet hast.</p></section>`;
+// Ein Satz nur, wenn schneller Vortrag dich spürbar mehr kostet als üblich (g) und genug Schnelles dabei war
+function hearFastHtml(lang){
+  const L = earOf(lang), n = Object.entries(L.c || {}).reduce((a, [k, c]) => a + (k[1] > '1' ? c[0] : 0), 0), k = hearStep(L.h), a = hearShare(lang, k), b = hearShare(lang, k, L.g || 0);
+  return n >= 10 && a - b >= 0.05 ? `<p class="lead-s">Schnelles ${lang === 'es' ? 'Spanisch' : 'Schwedisch'} kostet dich mehr als üblich: Auf ${LEVELS[k]} verstehst du dann eher ${pct(b)} als ${pct(a)}. Die App wählt dafür leichtere Texte.</p>` : '';
+}
+function hearLevelsHtml(lang){
+  const L = earOf(lang), lv = hearShown(lang), ks = [1, 2, 3, 4, 5, 6]; if (!lv) return '';
+  return `<h2 class="grp">Hören: ${lv}</h2><section class="chart hlv"><table aria-label="Anteil der Wörter, die du beim ersten Hören verstehst, je Stufe geschätzt"><thead><tr>${ks.map(k => `<th scope="col">${LEVELS[k]}</th>`).join('')}</tr></thead><tbody><tr>${ks.map(k => { const p = hearShare(lang, k); return `<td class="${(L.s || {})[k] ? 'on' : ''}" style="--p:${p.toFixed(2)}">${Math.round(p * 100)}</td>`; }).join('')}</tr></tbody></table>
+    ${hearFastHtml(lang)}<p class="legend">Prozent der Wörter, die du beim ersten Hören verstehst, geschätzt aus ${plural(L.n, 'Antwort', 'Antworten')}. In der Stufe stecken Text und Tempo. Kräftig: Stufen, auf denen du schon geantwortet hast.</p></section>`;
 }
 
 /* ----- Stimme des Geräts ----- */

@@ -2,22 +2,21 @@
 
 Seit 26.12.56. Vorher hatte jede Hörübung ihre eigenen Zahlen: neun feste Tempi, fünf davon für „Langsam“, eine Stufe nur fürs Hördiktat, Texte mit einer Stufe, die vom Vortrag nichts wusste. Sein Wunsch vom 27.12.: ein zusammenhängender Ansatz für Stimmen, Tempo, Umgangssprache und Aussprache, aus einem Guss, mit allen Kombinationen, als Matrix. Wer hier etwas baut oder ändert, liest zuerst dieses Dokument.
 
-Code: `src/js/part_hoer.js` (Skala, Hörstufe, Matrix, Tempo), `tools/stufen.js` (Texte einstufen, Felder zählen), `tools/regie.js` (Stimmen, Ton, Tempo der Aufnahmen). Belege: [RESEARCH.md](RESEARCH.md), „Stufe eines Textes und Tempo“.
+Code: `src/js/part_hoer.js` (Skala, Hörstufe, Anzeige, Tempo), `tools/stufen.js` (Texte einstufen, Bestand zählen), `tools/regie.js` (Stimmen, Ton, Tempo der Aufnahmen). Belege: [RESEARCH.md](RESEARCH.md), „Stufe eines Textes und Tempo“.
 
-## Die zwei Achsen
+## Eine Stufe aus zwei Zutaten
 
-| | ruhig | normal | schnell | wie unter Freunden |
-|---|---|---|---|---|
-| **B1** | Einstieg | | leichte Sprache, schnell | „¿Qué ha pasao?“ |
-| **B2** | | | | |
-| **C1** | schwere Sprache, ruhig | | | Ziel |
+**Gezeigt wird immer nur eine Stufe,** auf den Karten, im Tagwerk und in „Fortschritt“. Wie etwas gesagt wird, steckt schon darin: Ein B2-Text, ruhig gelesen, heißt B1+, schnell gelesen B2+. Text und Tempo stehen nirgends als zwei Angaben nebeneinander. Sein Einwand vom 27.12. gegen die frühere Tabelle: Er dachte, die Sprechweise zähle bei der Stufe mit. Sie tat es, nur die Tabelle zeigte es anders.
 
 - **Sprache (s):** was gesagt wird. Wörter, Satzlänge, Thema. Bei Texten die Handstufe, innerhalb der Stufe verfeinert (`STUFEN`); bei einzelnen Sätzen zählt die Länge (`sayDiff`).
 - **Vortrag (v):** wie es gesagt wird. Tempo, gemessen in Silben je Sekunde mit allen Pausen, gegen normales Sprechen (`TON_NORM`), dazu die Sprechweise (`STYLE`): deutlich 0, locker +¼, verschliffen +½ Stufe.
-- **Schwierigkeit = s + v**, in Stufen des Referenzrahmens (2 A2, 3 B1, 4 B2, 5 C1; die obere Hälfte heißt B1+, B2+). Ein Fünftel schneller ist eine halbe Stufe schwerer. Langsamer hilft höchstens eine halbe Stufe, denn unbekannte Wörter bleiben unbekannt.
-- **Grundregel: möglichst nur eine Achse schwer.** Schwerer Text ruhig und leichter Text schnell sind gleich schwer und üben Verschiedenes. Beides zugleich kommt erst, wenn beides einzeln sitzt. Das ergibt sich von selbst, weil jede Übung nimmt, was zusammen zu deiner Stufe passt (`hearFit`).
+- **Stufe = s + v**, auf der Skala des Referenzrahmens (2 A2, 3 B1, 4 B2, 5 C1; die obere Hälfte heißt B1+, B2+). Ein Fünftel schneller ist eine halbe Stufe schwerer. Langsamer hilft höchstens eine halbe Stufe, denn unbekannte Wörter bleiben unbekannt.
 
-Zwei weitere Achsen ändern nicht die Stufe des Materials, sondern die Aufgabe:
+**Im Hintergrund bleiben die Zutaten getrennt** (`hearCell`, `g`), aus zwei Gründen: Ein schwerer Text ruhig übt Wörter, ein leichter schnell übt das Ohr, obwohl beide dieselbe Stufe haben. Und wer alle Wörter kennt, aber schnelles Spanisch nicht versteht, braucht leichtere Sprache im selben Tempo; mit einer einzigen Zahl wäre das nicht zu erkennen.
+
+**Grundregel: möglichst nur eines von beidem schwer.** Beides zugleich kommt erst, wenn beides einzeln sitzt. Das ergibt sich von selbst, weil jede Übung nimmt, was zusammen zu deiner Stufe passt (`hearFit`).
+
+Zwei Dinge kommen dazu:
 
 - **Form:** einer erzählt oder zwei reden. Zwei Stimmen, halbe Sätze, Rückfragen und Füllwörter machen Dialoge schwerer (+¼, `DLG_TWO`).
 - **Hilfe,** überall in derselben Reihenfolge: noch einmal hören, langsam hören, den Text sehen. Gewertet wird immer nur das erste Hören.
@@ -29,7 +28,7 @@ Je Sprache zwei Werte (`DB.ear`), getrennt für Schwedisch und Spanisch:
 - **h, deine Hörstufe** auf derselben Skala. Bei passender Schwierigkeit kommen beim ersten Hören etwa 87 % der Wörter an.
 - **g, was schwerer Vortrag dich mehr kostet als üblich.** Wer Texte gut versteht, aber schnelles Spanisch nicht, hat ein hohes g. Dann wählt die App bei schwerem Vortrag leichtere Sprache.
 
-Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwischen gehört und erwartet (`hearNote`). In „Fortschritt“ steht je Sprache die Matrix mit dem geschätzten Anteil je Feld (`hearMatrixHtml`), ab zwölf Antworten.
+Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwischen gehört und erwartet (`hearNote`). In „Fortschritt“ steht je Sprache eine Zeile von A2+ bis C1 mit dem geschätzten Anteil, den du verstehst (`hearLevelsHtml`), ab zwölf Antworten. Kostet schneller Vortrag spürbar mehr als üblich (mindestens fünf Prozentpunkte, mindestens zehn schnelle Stücke), sagt das ein Satz darunter (`hearFastHtml`).
 
 ## Welche Übung wo steht
 
@@ -85,35 +84,33 @@ Seit 26.12.59, zwei je Sprache (`src/data/dialoge.js`, `src/js/part_dialog.js`, 
 - **Tatoeba:** echte Menschen, wo es eine Aufnahme gibt; gilt als normales Tempo.
 - **Tempo des Geräts:** überall `voiceRate` (0,85 um A2+, 1 ab B2). **„Langsam“:** überall `VOICE_SLOW`, bei Aufnahmen `TON_SLOW`.
 
-## Aufnahmen nach der Matrix planen
+## Aufnahmen planen
 
-`TEMPO`, `PLAN` und `PLAN_REIHEN` in `tools/regie.js` geben jedem Lesetext und jeder Reihe ein Tempo, damit jede Sprachstufe ruhig, normal und schnell vorkommt. Vorgabe ist nicht Ergebnis: `node tools/stufen.js --matrix <Ordner mit index.json>` misst, was in welchem Feld liegt. Stand 27.12.: Die ersten 36 Aufnahmen ohne Vorgabe lagen fast alle bei B2, ruhig bis schnell; B1 und C1 waren leer oder fast leer. Mit Plan (aufgenommen + geplant): Schwedisch B1 7/6/5, B2 14/18/8, C1 2/1/1; Spanisch B1 0/5/2, B2 20/44/16, C1 4/2/0 (ruhig/normal/schnell). Leer bleiben die Spalte „wie unter Freunden“ bei allem, was länger als ein Satz ist, dazu Spanisch B1 ruhig und C1 schnell.
+Neue Hörstücke werden nach der **fertigen Stufe** geplant, nicht nach Sprache und Tempo getrennt. `TEMPO`, `PLAN` und `PLAN_REIHEN` in `tools/regie.js` geben jedem Lesetext und jeder Reihe ein Tempo; Vorgabe ist nicht Ergebnis. `node tools/stufen.js --bestand <Ordner mit index.json>` misst, was auf welcher Stufe liegt, und ob das verlangte Tempo getroffen ist.
 
 ## Was noch fehlt
 
-Stand 27.12., nach den ersten vier Dialogen. Gezählt mit `node tools/stufen.js --matrix <Ordner mit index.json>` (aufgenommen und geplant zusammen):
+Stand 27.12., aufgenommen und geplant zusammen (`--bestand`), ohne Alltagssprache und Postkarten:
 
-| | ruhig | normal | schnell | wie unter Freunden |
-|---|---|---|---|---|
-| **Schwedisch B1** | 7 | 6 | 5 | **1** |
-| **B2** | 15 | 18 | 8 | **0** |
-| **C1** | 2 | 1 | 1 | **0** |
-| **Spanisch B1** | **0** | 5 | 2 | **1** |
-| **B2** | 21 | 44 | 16 | **0** |
-| **C1** | 4 | 2 | **0** | **0** |
+| | A2+ | B1 | B1+ | B2 | B2+ | C1 | davon wie unter Freunden |
+|---|---|---|---|---|---|---|---|
+| **Schwedisch** | 6 | 10 | 14 | 17 | 11 | 6 | 1 |
+| **Spanisch** | 0 | 5 | 19 | 34 | 30 | 7 | 1 |
+
+Bis 26.12.64 zählte dieses Dokument Sprache und Vortrag als Tabelle und sah in jeder leeren Zelle eine Lücke. Nach der fertigen Stufe gezählt ist fast nichts davon eine: Dünn sind nur Spanisch bis B1 und C1 in beiden Sprachen. Extra gezählt wird „wie unter Freunden“, denn verschliffene Aussprache lernt man nur durch Hören, egal auf welcher Stufe.
 
 **Inhalte**, in dieser Reihenfolge:
 
-1. **Mehr Dialoge.** Zwei je Sprache reichen zum Ausprobieren. Richtwert etwa zehn je Sprache, davon die Hälfte leicht und schnell, drei B2 wie unter Freunden, zwei C1. Erst weiterschreiben, wenn er die ersten vier gehört hat. Themen, die noch fehlen: Arzt, Werkstatt oder Reklamation, Arbeit, Streit und Versöhnung, Smalltalk, Telefon mit einem Amt.
-2. **B1 bei den Lesetexten ist dünn** (Schwedisch 1, Spanisch 2; den Rest tragen vier Reihen). Kurze, leichte Texte, schnell gesprochen, passen zu gutem Wortschatz und schwächerem Ohr. Auf Spanisch auch zwei, drei ruhige.
-3. **C1 wie unter Freunden:** Umgangssprache mit schwerem Inhalt, als Dialog.
+1. **Mehr Dialoge.** Zwei je Sprache reichen zum Ausprobieren. Richtwert etwa zehn je Sprache, die meisten wie unter Freunden, zwei bis drei auf C1. Erst weiterschreiben, wenn er die ersten vier gehört hat. Themen, die noch fehlen: Arzt, Werkstatt oder Reklamation, Arbeit, Streit und Versöhnung, Smalltalk, Telefon mit einem Amt.
+2. **C1 zum Hören,** beide Sprachen: am ehesten als Dialog mit schwerem Inhalt im Alltagston, sonst B2-Texte schnell.
+3. **Spanisch bis B1:** vier bis sechs kurze, leichte Texte, zwei davon ruhig (dann A2+). Schwedisch braucht keine.
 4. **Fragen zu den Geschichten zum Nacherzählen.** 24 Aufnahmen gibt es schon, mit zwei bis drei Fragen wären sie auch Hörstücke für das Tagwerk.
 5. **Haltung hören** („Wie ist es gemeint?“, IDEEN.md, 6d): derselbe Satz ehrlich, genervt, ironisch.
 6. **Satzbank mit Aufnahmen:** Dann hängt das Hördiktat nicht mehr an der Stimme des Geräts.
 
 **Zu prüfen, sobald es Aufnahmen gibt:**
 
-- Wirkt die Tempo-Vorgabe? Matrix messen. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
+- Wirkt die Tempo-Vorgabe? `--bestand`, letzte Spalte. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
 - Klingen zwei Stimmen in einer Anfrage getrennt, und sitzen die Grenzen je Zeile? Der Bericht nennt die Abweichung („Satzgrenzen prüfen“).
 - Nimmt die Schnittstelle zwei Stimmen aus der größeren Bibliothek zusammen (`es-es-…`)? Sonst nimmt sie die Ersatzstimmen, dann steht das unter „Stimme“ im Bericht.
 - Lässt der Vortrag bei fünf Minuten in einer Anfrage nach?
@@ -126,5 +123,5 @@ Stand 27.12., nach den ersten vier Dialogen. Gezählt mit `node tools/stufen.js 
 - Schwierigkeit als `{ s, v }` angeben: `textDiff` für Texte, `sayDiff` für Sätze. Keine eigenen Tempi und Stufen (ein Test sucht danach).
 - Auswählen mit `hearFit`, zeigen mit `textLevel` oder `levelName`.
 - Lässt sich die Antwort werten: `hearNote`, nur beim ersten Hören, bei Auswahlfragen mit dem geratenen Anteil.
-- In die Tabelle oben eintragen und sagen, welches Feld der Matrix es füllt.
+- In die Tabelle oben eintragen. Dem Nutzer nur die fertige Stufe zeigen, nie Text und Tempo als zwei Angaben.
 - Reihenfolge der Hilfe einhalten: noch einmal, langsam, Text.

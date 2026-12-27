@@ -47,6 +47,9 @@ function bildStift(x){
   return S;
 }
 
+// Rahmen eines Umrisses aus einer Vorlage, in Einheiten: Punkte rechnen nur dort
+const bKasten = d => { let a = 999, b = 999, c = -999, e = -999; for (const m of d.split('M').slice(1)) { const n = m.match(/-?\d+/g).map(Number); let x = 0, y = 0; for (let i = 0; i < n.length; i += 2) { x += n[i]; y += n[i + 1]; a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); } } return [a / 4, b / 4, c / 4, e / 4]; };
+
 const BILDER = {};
 const bEl = (x, y, a, b = a) => `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0z`;
 // Fichte aus Aststufen, unregelmäßig
@@ -392,37 +395,43 @@ BILDER.merendar = { grund(p, C){
   bKind(p, C, 203, 65, 1.24, C.himmel, ['2.6 -5.6', '3.4 -.8', '-1.8 -5.4', '-5.4 -1.2'], ['3.6 -14.4', '6.6 -19.4', '2.4 -14', '5.6 -18.6'], true); bAn(p, 213.6, 39.6, -0.35, 1.25, () => { fill('M-3.6 -1.7H4.2C5.2 -1.7 5.2 1.7 4.2 1.7H-3.6C-4.8 1.7 -4.8 -1.7 -3.6 -1.7z', C.kruste); line('M-4 0H4.6', C.kaffee, 0.9); });
   p.aus(136, 160);
 } };
-// Nach dem Essen, von oben: Teller leer, Kaffee, Karten, Krümel; niemand steht auf
+/* Sitzen bleiben und reden: Lokal nach Feierabend, die Stühle stehen schon auf den Tischen, nur unter der letzten Lampe sitzen noch vier, der
+   Kellner wartet auf den Besen gestützt. Leute aus erzeugten Bildern, Raum, Stühle und Schatten aus einer 3D-Szene (tools/bildwerk). */
 BILDER.sobremesa = { grund(p, C){
-  const { fill, line, dots, x } = p, r = bildRnd(12);
-  const rand = (a, b) => bildS(a / 34) * bildS((320 - a) / 34) * (1 - bildS((b - 126) / 32));
-  dots(null, C.gelb, (a, b) => rand(a, b) * (0.5 + 0.42 * ((Math.floor((a + 8) / 32) + Math.floor((b + 10) / 32)) % 2)), 4);
-  const schatten = (d, bx) => dots(d, C.tief, () => 0.7, 3, 0.2, bx);
-  const teller = (cx, cy, q) => { schatten(bEl(cx + 6, cy + 7, q), [cx - q, cy - q, cx + q + 10, cy + q + 10]); fill(bEl(cx, cy, q), C.creme); line(bEl(cx, cy, q), C.tief, 0.9); line(bEl(cx, cy, q * 0.92), C.blau, 1.6); line(bEl(cx, cy, q * 0.68), C.grau, 0.9); dots(bEl(cx, cy, q * 0.68), C.grau, (a, b) => 0.5 * bildS((cx - a + cy - b) / q + 0.2), 2.6, 0.2, [cx - q, cy - q, cx + q, cy + q]); };
-  // Teller mit Melonenschalen, Kernen und Messer
-  teller(68, 62, 42);
-  [[62, 47, -0.35, 1], [66, 68, 0.5, 0.86]].forEach(([a, b, w, z]) => bAn(p, a, b, w, z, () => {
-    dots('M-23 -1C-22 14 -11 23 2 23C15 23 24 14 25 -1z', C.tief, () => 0.5, 2.6, 0.2, [-24, -2, 26, 24]);
-    const voll = 'M-24 -5C-23 9 -13 19 0 19C13 19 23 9 24 -5L20 -5.5C18 -1 13.5 0 11.5 -2.5C10 2.5 4 3.5 1.5 0C-1 4 -7.5 3 -9 -1.5C-12 0.5 -17.5 -1 -19.5 -5.5z';
-    fill(voll, C.gruen); x.save(); x.clip(new Path2D(voll)); fill('M-21.5 -8C-20.5 7.5 -11 16.5 0 16.5C11 16.5 20.5 7.5 21.5 -8z', C.creme); fill('M-19 -9C-18 6 -10 14 0 14C10 14 18 6 19 -9z', C.rot); x.restore(); line(voll, C.tief, 0.8);
-    [[-10, 5], [-4, 8.5], [3, 7], [9.5, 4.5], [-0.5, 4.5]].forEach(([q, v]) => fill(`M${q} ${v - 1.5}C${q + 1.3} ${v} ${q + 1} ${v + 1.6} ${q} ${v + 1.6}C${q - 1} ${v + 1.6} ${q - 1.3} ${v} ${q} ${v - 1.5}z`, C.tief));
-  }));
-  [[88, 38, 0.4], [94, 47, 1.2], [40, 80, 2]].forEach(([a, b, w]) => bAn(p, a, b, w, 1, () => fill('M-2 0C-1 -1.5 1.5 -1.3 2.2 0C1.2 1.2 -1 1.3 -2 0z', C.tief)));
-  bAn(p, 84, 88, 0.42, 1, () => { fill('M-6 -2H22C25 -2 25 2 22 2H-6C-8 2 -9 1.5 -12 1.5L-26 3.4C-28 3 -28 -0.5 -26 -1.5C-20 -4 -12 -3 -6 -2z', C.stahl); line('M-6 -2H22C25 -2 25 2 22 2H-6C-8 2 -9 1.5 -12 1.5L-26 3.4C-28 3 -28 -0.5 -26 -1.5C-20 -4 -12 -3 -6 -2z', C.tief, 0.7); });
-  // Zwei Kaffees
-  const kaffee = (cx, cy, w, voll) => { schatten(bEl(cx + 5, cy + 6, 21), [cx - 20, cy - 20, cx + 30, cy + 30]); fill(bEl(cx, cy, 21), C.creme); line(bEl(cx, cy, 21), C.tief, 0.8); line(bEl(cx, cy, 18.5), C.rot, 1); bAn(p, cx, cy, w, 1, () => { fill('M11 -2.5H18.5C21 -2.5 21 2.5 18.5 2.5H11z', C.creme); line('M11 -2.5H18.5C21 -2.5 21 2.5 18.5 2.5H11', C.tief, 0.7); }); fill(bEl(cx, cy, 12.5), C.creme); line(bEl(cx, cy, 12.5), C.tief, 0.8); if (voll) { fill(bEl(cx, cy, 10), C.kaffee); dots(bEl(cx, cy, 10), C.glut, (a, b) => 0.75 * bildS((Math.hypot(a - cx, b - cy) - 4) / 6), 2, 0.3, [cx - 11, cy - 11, cx + 11, cy + 11]); } else { dots(bEl(cx, cy, 10), C.grau, (a, b) => 0.7 * bildS((cx + cy - a - b + 6) / 16), 2, 0.3, [cx - 11, cy - 11, cx + 11, cy + 11]); line(`M${cx - 6} ${cy + 2}C${cx - 5} ${cy + 7} ${cx + 4} ${cy + 8} ${cx + 6} ${cy + 3}`, C.braun, 2); } };
-  kaffee(146, 34, 0.5, true); kaffee(268, 98, 2.4, false);
-  // Weinglas von oben mit Rest
-  schatten(bEl(208, 41, 16), [186, 20, 230, 64]); fill(bEl(200, 32, 16), C.creme, 0.75); fill(bEl(200, 32, 10.5), C.rot); dots(bEl(200, 32, 10.5), C.tief, (a, b) => 0.7 * bildS((a + b - 226) / 16), 2.2, 0.2, [188, 20, 212, 44]); line(bEl(200, 32, 16), C.tief, 0.9); line('M190 25C192 21.5 196 19.5 200 19.5', C.creme, 1.5);
-  // Karten: vier aufgedeckt, eine Münze, ein Kelch (eigene Zeichen)
-  const karte = (cx, cy, w, z) => bAn(p, cx, cy, w, 1, () => { fill('M-13 -19H13V19H-13z', C.creme); line('M-13 -19H13V19H-13z', C.tief, 0.8); line('M-10.5 -16.5H10.5V16.5H-10.5z', C.blau, 0.7); z(); });
-  dots('M176 82L238 70L250 116L190 128z', C.tief, () => 0.6, 3, 0.2);
-  karte(186, 96, -0.42, () => { [[0, -8.5], [0, 8.5]].forEach(([a, b]) => { fill(bEl(a, b, 5.6), C.gelb); line(bEl(a, b, 5.6), C.tief, 0.7); line(bEl(a, b, 3.2), C.glut, 1); }); });
-  karte(205, 91, -0.1, () => { fill('M-6 -10H6C6 -3 3.5 0 1.2 1V7L5 10H-5L-1.2 7V1C-3.5 0 -6 -3 -6 -10z', C.rot); line('M-6 -10H6C6 -3 3.5 0 1.2 1V7L5 10H-5L-1.2 7V1C-3.5 0 -6 -3 -6 -10z', C.tief, 0.7); });
-  karte(225, 93, 0.22, () => { fill(bEl(0, 0, 8.5), C.gelb); line(bEl(0, 0, 8.5), C.tief, 0.8); for (let k = 0; k < 12; k++) { const w = k * Math.PI / 6; line(`M${n1(4 * Math.cos(w))} ${n1(4 * Math.sin(w))}L${n1(7 * Math.cos(w))} ${n1(7 * Math.sin(w))}`, C.glut, 1); } fill(bEl(0, 0, 2.6), C.glut); });
-  // Serviette und Krümel
-  bAn(p, 262, 36, 0.3, 1, () => { const d = 'M-22 -14L-4 -19L14 -13L24 2L12 9L16 18L-6 15L-18 17L-24 2z'; dots('M-18 -9L18 -9L28 7L14 24L-14 22z', C.tief, () => 0.55, 3, 0.2, [-30, -20, 34, 30]); fill(d, C.creme); line(d, C.tief, 0.8); line('M-4 -19L-8 -3L12 9M-8 -3L-24 2M-8 -3L-6 15M14 -13L4 -4', C.grau, 1); dots('M-8 -3L12 9L16 18L-6 15z', C.grau, () => 0.45, 2.4, 0.2, [-10, -5, 18, 20]); });
-  for (let k = 0; k < 30; k++) { const f = r() * r(), w = r() * 6.28, a = 138 + 30 * f * Math.cos(w) * 1.3, b = 90 + 30 * f * Math.sin(w), q = 0.8 + r() * 1.7; fill(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, k % 3 ? C.braun : C.kruste); if (k % 3 === 0) line(`M${n1(a - q)} ${n1(b)}L${n1(a - q * 0.3)} ${n1(b - q)}L${n1(a + q)} ${n1(b - q * 0.4)}L${n1(a + q * 0.7)} ${n1(b + q * 0.8)}L${n1(a - q * 0.5)} ${n1(b + q * 0.7)}z`, C.braun, 0.5); }
+  const { fill, line, dots, vier } = p, V = BILD_VORLAGE.sobremesa, F = V.f, L = bNetz(V.t.licht), lx = 118, hell = (u, o, m = 0.9) => (a, b) => m * bildS((L(a, b) - u) / (o - u)), wo = [0, 0, 320, 88], un = [0, 110, 320, 162];
+  // Wand: Nachtblau, um die Lampe warm
+  fill('M0 0H320V162H0z', C.nacht);
+  const schein = (y, w, h) => (a, b) => Math.exp(-(((a - lx) / w) ** 2 + ((b - y) / h) ** 2));
+  dots(null, C.lila, (a, b) => 0.3 + 0.42 * bildS(L(a, b) / 0.26), 3.2, 0, wo); { const f = schein(60, 88, 44), q = schein(42, 44, 27); dots(null, C.glut, (a, b) => 1.02 * f(a, b) - 0.06, 3.2, 0, wo); dots(null, C.gelb, (a, b) => 0.98 * q(a, b) - 0.05, 3.2, 0, wo); }
+  // Fenster: Nacht, Mond, Rahmen
+  fill('M239.6 7.2H285.4V57.4H239.6z', C.tief); dots(null, C.himmel, (a, b) => 0.34 * bildS((b - 8) / 60), 2.4, 0, [240, 8, 285, 57]); fill('M276.5 12.5a6.2 6.2 0 1 0 5.2 9.6a5.2 5.2 0 0 1 -5.2 -9.6z', C.creme); [[246, 14], [254, 24], [247, 36], [268, 40], [279, 48]].forEach(([a, b]) => fill(bEl(a, b, 0.55), C.creme));
+  line('M237.8 5.8H287.2V58.8H237.8zM262.5 6V58.6M238 28H287', C.tief, 3.4); line('M237.8 5.8H287.2V58.8H237.8zM262.5 6V58.6M238 28H287', C.lila, 1.5);
+  // Fliesensockel: Raute in jeder Fliese, Licht und Schatten der Stühle darüber
+  fill('M0 86H320V114H0z', C.blau); for (let y = 0; y < 3; y++) for (let x = 0; x < 36; x++) { const a = x * 9, b = 86.4 + y * 9; fill(`M${n1(a + 4.5)} ${n1(b + 1.4)}L${n1(a + 7.6)} ${n1(b + 4.5)}L${n1(a + 4.5)} ${n1(b + 7.6)}L${n1(a + 1.4)} ${n1(b + 4.5)}z`, C.himmel); fill(bEl(a, b, 1.3), C.creme); }
+  dots(null, C.tief, (a, b) => 0.16 + 0.42 * (1 - bildS((L(a, b) - 0.08) / 0.3)), 2.4, 0, [0, 86, 320, 114]); dots(null, C.gelb, (a, b) => 0.5 * schein(90, 74, 30)(a, b) * bildS((L(a, b) - 0.12) / 0.2), 2.4, 0, [0, 86, 320, 114]); fill('M0 83.4H320V86.2H0z', C.tief); fill('M0 113H320V162H0z', C.tief);
+  // Boden: das Licht der Lampe und die Schatten der vier
+  dots(null, C.lila, hell(0.06, 0.3, 0.7), 2.8, 0, un); dots(null, C.braun, hell(0.16, 0.45, 0.95), 2.8, 0, un); dots(null, C.glut, hell(0.42, 0.85, 0.85), 2.8, 0, un);
+  // Tische mit Stühlen obendrauf
+  for (const q of [F.tisch, F.stuhl]) { vier(q, C.tief, 1); vier(q, C.tief); p.in4(q, () => dots(null, q === F.tisch ? C.braun : C.kruste, hell(0.3, 0.95, 0.8), 1.7, 0, [0, 62, 320, 140])); }
+  // Lampe
+  line('M118 0V6', C.tief, 1); vier(F.lampe, C.tief); vier(F.schein, C.creme); dots(null, C.gelb, (a, b) => 0.95 * Math.exp(-((Math.hypot((a - lx) / 1.5, b - 22) - 9) / 9)) * bildS((b - 22.5) / 3), 2.4, 0, [70, 20, 166, 60]);
+  // Der Kellner, im Halbdunkel
+  const K = bNetz(V.t.kellner, 228, 34, 44, 100, 1), N = bNetz(V.t.fein, 42, 58, 150, 92, 1);
+  const druck = (l, f, c, u, o, m, g, d = 'tief') => { vier(f, C.tief, 0.8); vier(f, C[c]); p.in4(f, () => dots(null, C[d], (a, b) => m * (1 - bildS((l(a, b) - u) / (o - u))), g, 0, bKasten(f))); };
+  for (const q of [F.k_hose, F.k_schuerze]) vier(q, C.lila, 1.5);
+  druck(K, F.k_hose, 'nacht', 0.2, 1, 0.95, 1.7); druck(K, F.k_stiel, 'kruste', 0.2, 0.9, 0.7, 1.3); druck(K, F.k_besen, 'gelb', 0.2, 0.9, 0.85, 1.4);
+  druck(K, F.k_hemd, 'creme', 0.25, 0.95, 0.9, 1.6, 'lila'); druck(K, F.k_schuerze, 'nacht', 0.1, 0.9, 0.9, 1.7); vier(F.k_naht, C.tief);
+  druck(K, F.k_haut, 'haut', 0.2, 0.8, 0.85, 1.2); druck(K, F.k_haar, 'grau', 0.1, 0.8, 0.7, 1.2); vier(F.k_zug, C.tief);
+  // Die vier am Tisch
+  vier(F.t_hose, C.tief); druck(N, F.t_stuhl, 'braun', 0.2, 0.9, 0.9, 2.2);
+  druck(N, F.t_blau, 'nacht', 0.1, 0.8, 0.85, 1.6); p.in4(F.t_blau, () => dots(null, C.himmel, (a, b) => 0.75 * bildS((N(a, b) - 0.5) / 0.45), 1.6, 0, bKasten(F.t_blau)));
+  druck(N, F.t_orange, 'glut', 0.15, 0.85, 0.85, 1.6); druck(N, F.t_oliv, 'gruen', 0.15, 0.85, 0.85, 1.6); druck(N, F.t_bord, 'rot', 0.15, 0.85, 0.9, 1.6); vier(F.t_naht, C.tief);
+  druck(N, F.t_haut, 'haut', 0.12, 0.7, 0.8, 1.2); druck(N, F.t_grau, 'grau', 0.1, 0.75, 0.75, 1.2); druck(N, F.t_braun, 'braun', 0.1, 0.75, 0.85, 1.2); vier(F.t_zug, C.tief);
+  druck(N, F.t_tuch, 'gelb', 0.05, 0.6, 0.75, 2, 'braun'); p.in4(F.t_tuch, () => dots(null, C.creme, (a, b) => 0.95 * bildS((N(a, b) - 0.72) / 0.22), 2, 0, bKasten(F.t_tuch))); druck(N, F.t_tasse, 'creme', 0.1, 0.8, 0.8, 1.2, 'lila');
+  p.aus(143, 160);
+},
+vorn(p, C, t){
+  const w = t * 1.9, a = 118 + 23 * Math.cos(w) + 5 * Math.sin(w * 2.3), b = 28 + 5.5 * Math.sin(w * 1.7) + 2 * Math.cos(w * 3.1), f = 0.35 + 0.65 * Math.abs(Math.sin(t * 13)); bAn(p, a, b, 0.5 * Math.sin(w), 1.5, () => p.fill(`M0 -.9Q${n1(-3.4 * f)} -3.6 ${n1(-3.2 * f)} -.2Q${n1(-2 * f)} 1.6 0 .8Q${n1(2 * f)} 1.6 ${n1(3.2 * f)} -.2Q${n1(3.4 * f)} -3.6 0 -.9z`, C.tief));
 } };
 /* Wer friert, wenn andere baden gehen: Strandstühle von hinten, zwei Leute unterm Schirm, eine mit Mütze, Schal und dampfendem Becher.
    Die drei aus erzeugten Bildern, Schirm, Kap und Licht im Sand aus einer 3D-Szene (tools/bildwerk). Die beiden sind ruhig und dunkel, Rot gehört nur ihr. */
@@ -484,4 +493,4 @@ davor(p, C){
 // Für Vorleseprogramme
 const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
   solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
-  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };
+  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Lokal spät am Abend, auf allen Tischen stehen schon die Stühle. Nur an einem Tisch unter der letzten Lampe sitzen noch vier Leute bei leeren Kaffeetassen und reden. Der Kellner wartet auf seinen Besen gestützt, vor dem Fenster steht der Mond.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };

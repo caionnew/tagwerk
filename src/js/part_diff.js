@@ -23,7 +23,7 @@ function diffSpots(lang, input, best){
   const pickW = (ws, a, b, no) => cores(ws.slice(a, b).filter((_, k) => !no.has(a + k)));
   const mine = r => pickW(I, r.b0, r.b1, split.i), want = r => pickW(B, r.a0, r.a1, split.b);
   const same = (x, y) => { const f = t => deacc(equiv(norm(t, lang), lang)); return !!x && !!y && f(x) === f(y); };
-  /** @type {{ m?:string, w?:string, at?:number, in?:number, order?:string[], move?:string, aux?:boolean, I?:string[], B?:string[], pre?:string[] }[]} */
+  /** @type {{ m?:string, w?:string, at?:number, in?:number, order?:string[], move?:string, aux?:boolean, I?:string[], B?:string[], pre?:string[], de?:string }[]} */
   const out = split.spot ? [split.spot] : [];
   const used = new Set();
   e.forEach((r, i) => {
@@ -157,6 +157,13 @@ function sharedMean(lang, x, y){
   const Y = all(y);
   return all(x).find(t => Y.includes(t)) || '';
 }
+// Welche Bedeutung eines Worts im deutschen Satz steht, wenn es nicht ohnehin die erste ist. Groß und klein zählt (Morgen, morgen), nur am Satzanfang nicht
+function meantIn(lang, w, de){
+  const e = de && !/\s/.test(w) && lookupWord(lang, w); if (!e || e.multi || !e.de) return '';
+  const D = diffWords(de).map(wordCore), has = t => { const x = t.replace(/^(der|die|das) /, ''); return x.length > 3 && !/\s/.test(x) && D.some((d, k) => d === x || (!k && d.toLowerCase() === x)); };
+  const segs = String(e.de).replace(FORM_NOTE, '').replace(/\s*\([^()]*\)/g, '').split(';').map(x => x.trim()).filter(x => x && !x.includes('='));
+  return segs.flatMap(x => x.split(',').map(y => y.trim())).find(has) || '';
+}
 // Was das Wörterbuch über eine Stelle weiß: de Bedeutung, lemma und forms bei Verben, phrase: eine Wendung
 function wordSense(lang, text, aux){
   const ws = String(text || '').split(' ').filter(w => w && w !== '…'), last = ws[ws.length - 1] || '';
@@ -280,7 +287,10 @@ function pairLabels(lang, s){
   // Dieselbe Bedeutung: Dann sagt nur das Übrige etwas (sin, sitt: eigener, en-Wort und eigenes, ett-Wort), sonst genau das
   const shared = !pa && !pb && !/\s/.test(s.m + s.w) && !form && sharedMean(lang, s.m, s.w);
   if (shared) return ['', `heißt beides „${shared}“`];
-  let da = pa || a.de, db = pb || b.de;
+  // Steht eine der Bedeutungen im deutschen Satz (Wie spät …: ‹tarde› = spät; Nachmittag), ist diese gemeint (seit 26.12.71)
+  const meant = (p, x, w) => { const t = p || x.forms.length ? '' : meantIn(lang, w, s.de); return t && !diffWords(x.de).some(y => wordCore(y) === t.replace(/^(der|die|das) /, '')) ? t : ''; };
+  const ga = meant(pa, a, s.m), gb = meant(pb, b, s.w);
+  let da = pa || ga || a.de, db = pb || gb || b.de;
   if (!da || (s.w && !db)) return null;
   // Ein Nomen gegen etwas anderes heißt meist: Das Wörterbuch kennt die Form nur als Nomen (suelo: der Boden, nicht von soler)
   if (isNoun(da) !== isNoun(db) && !((pa || pb).includes('(') && isNoun(a.de) === isNoun(b.de))) {
@@ -397,6 +407,7 @@ function fixInfo(lang, ex, c){
   const want = ex.type === 'cloze' ? clozeFix(ex, c) || clozeOf(ex).gap : c.best || (d && d.answers && d.answers[0]) || '';
   const norm0 = !!(c.why && c.why.kind === 'norm');
   const spots = typed && !c.gaveUp && !norm0 && c.input && (bad || (c.why && c.why.kind === 'vocab')) ? diffSpots(lang, c.input, want) : [];
+  spots.forEach(x => { x.de = d ? d.deLine || '' : item ? item.de : ''; });
   // Lücke: die Wörter davor, für Wörter, die im Vergleich etwas anderes heißen (comparePair)
   if (gap && spots.length) { const cz = d ? { target:d.prompt || '', pos:String(d.prompt || '').indexOf('___') } : clozeOf(ex); if (cz.pos > 0) spots.forEach(x => { x.pre = diffWords(cz.target.slice(0, cz.pos)); }); }
   // Umbauen: Fehlt eine geprüfte Anpassung, liegt der Fehler dort, und ihr Thema geht dem der Aufgabe vor (seit 26.12.7)
@@ -413,7 +424,8 @@ function fixInfo(lang, ex, c){
   const words = spots.flatMap(s => [s.m, s.w]).flatMap(x => String(x || '').split(/\s*…\s*/)).filter(x => x && !thin(lang, x) && (x.length >= 4 || !isFunc(lang, x.toLowerCase()))).map(x => x.toLowerCase())
     // Lange Wörter auch in der Grundform: Die Erklärung sagt reklambyrå, im Satz steht reklambyrån (seit 26.12.35)
     .flatMap(x => { const e = x.length >= 7 && !/ /.test(x) ? lookupWord(lang, x) : null; return e && e.l && e.l.length >= 6 ? [x, e.l.toLowerCase()] : [x]; });
-  const S0 = note.split(' ').reduce((a, w) => { const l = a.length - 1; if (l >= 0 && (!endsSentence(a[l]) || a[l].endsWith('…') || /(^| )(ugs|bzw|etw|jmd|z|B)\.$/.test(a[l]))) a[l] += ` ${w}`; else a.push(w); return a; }, []);
+  const inBrackets = t => t.split('(').length > t.split(')').length;
+  const S0 = note.split(' ').reduce((a, w) => { const l = a.length - 1; if (l >= 0 && (!endsSentence(a[l]) || inBrackets(a[l]) || a[l].endsWith('…') || /(^| )(ugs|bzw|etw|jmd|z|B)\.$/.test(a[l]))) a[l] += ` ${w}`; else a.push(w); return a; }, []);
   // Nur eine andere Form desselben Worts (kläderna statt kläder): Dann reicht es nicht, dass das Wort in einem Beispiel zu etwas anderem
   // vorkommt (sin systers kläder erklärt sin). Der Satz muss deine Form nennen oder die richtige für sich (seit 26.12.62; im Backup vom
   // 23.12. lag die Erklärung so bei 4 von 96 falschen Übersetzungen daneben)

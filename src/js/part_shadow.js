@@ -218,9 +218,9 @@ function shCtx(){
 }
 const shWake = c => { if (c && c.state === 'suspended' && c.resume) c.resume().catch(() => {}); };
 // Dekodieren ohne laufenden Audio-Kontext (keine Autoplay-Sperre)
-function shDecode(ab){
+function shDecode(ab, sr = 44100){
   return new Promise((res, rej) => {
-    const c = OAC ? new OAC(1, 1, 44100) : shCtx();
+    const c = OAC ? new OAC(1, 1, sr) : shCtx();
     if (!c) return rej(new Error('kein Audio'));
     try { const p = c.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); } catch (e) { rej(e); }
   });

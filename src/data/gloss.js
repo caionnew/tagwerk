@@ -7001,7 +7001,7 @@ esas|ese|diese (da, weiblich, Plural)
 vecina|vecino|Nachbarin
 aquel||jener
 tardamos|tardar|wir brauchten (Zeit); tardar en = brauchen, um
-hora||Stunde
+hora||Stunde; Uhrzeit; qué hora = wie spät; a qué hora = um wie viel Uhr; ya es hora = es ist Zeit
 fumar||rauchen
 llover||regnen
 confío|confiar|ich vertraue; confiar en = vertrauen

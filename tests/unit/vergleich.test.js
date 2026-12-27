@@ -86,7 +86,8 @@ test('Jeder typische Fehler der Satzbank bekommt einen Vergleich oder eine Erkl�
     assert.deepEqual(r.filter(x => !x[4]).map(x => x[1]), []);
     // Beschriftungen kurz genug für eine Zeile, ohne Wendungen aus dem Wörterbuch
     assert.deepEqual(r.filter(x => x[5].split('|').some(d => d.length > 48)).map(x => x[5]), []);
-    // Zielsprachige Auszeichnung immer geschlossen
+    // Zielsprachige Auszeichnung und Klammern immer geschlossen, auch mit „?“ in der Klammer
+    assert.deepEqual(r.filter(x => x[3].split('(').length !== x[3].split(')').length).map(x => x[3]), []);
     assert.deepEqual(r.filter(x => (x[3].match(/‹/g) || []).length !== (x[3].match(/›/g) || []).length).map(x => x[3]), []);
   }
 });
@@ -140,4 +141,11 @@ test('Aufbau: leeres Feld für Fehlendes und Überzähliges, lange Wörter unter
   assert.match(html([[['w', 'inte', 'andere Stelle']]]), /inte.*<dd>andere Stelle<\/dd>/);
   // Etwas ganz anderes statt des Satzes: kein Paar, das die Lösung wiederholt
   assert.deepEqual(run(`diffRows('sv', diffSpots('sv', 'zzz qqq', 'Hon har nu gått i pension'), true)`), []);
+});
+test('Welche Bedeutung gemeint ist, sagt der deutsche Satz: spät statt Nachmittag, seit statt dann', () => {
+  const rows = (lang, target, typed) => run(`(() => { DB = freshDB(); const ex = { type:'free', id:BANK['${lang}'].find(i => i.target === ${JSON.stringify(target)}).id }; S.run = { kind:'daily', lang:'${lang}', queue:[ex], idx:0, ok:0, bad:0, res:[], combo:0, best:0 };
+    S.run.cur = { input:${JSON.stringify(typed)}, state:'answer', hesitDone:true }; check(); const F = fixInfo('${lang}', ex, S.run.cur); return { r:F.rows.flat().map(x => x.slice(1).join(': ')), why:F.why }; })()`);
+  const h = rows('es', '¿Qué hora será?', 'Qué tarde será');
+  assert.deepEqual(h.r, ['tarde: spät', 'hora: wie spät (qué hora)']); assert.match(h.why, /Nach der Uhrzeit fragst du mit/);
+  assert.ok(rows('sv', 'Hon har forskat om havsströmmar på universitetet sedan 2018.', 'Hon har forskat om havsströmmar på universitetet från 2018.').r.includes('sedan: seit'));
 });

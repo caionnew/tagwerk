@@ -45,23 +45,39 @@ function talPick(lang, n){
   return pick.map(id => [id, talItem(id).target.length + Math.random() * 12]).sort((a, b) => a[1] - b[1]).map(x => talItem(x[0]));
 }
 /* ----- Ton: eine Datei je Päckchen, daraus der Satz von t[k] bis t[k+1] ----- */
-const TALP = { tok:0, files:{}, timer:null };
+const TALP = { tok:0, files:{}, timer:null, pcm:new Map(), cuts:new Map() };
 const clipLoad = e => TALP.files[e.f] = TALP.files[e.f] || tonBlob(e).then(b => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(b); return { el, t:e.t }; }).catch(err => { delete TALP.files[e.f]; throw err; });
-const talLoad = (lang, p, clear) => { const e = talEntry(lang, p, clear); return e ? clipLoad(e) : Promise.reject(new Error('keine Aufnahme')); };
+/* Jeder Ausschnitt ist ein eigener kleiner Ton (seit 26.12.71). Vorher lief die ganze Datei und wurde an der Grenze angehalten. Die Grenze
+   liegt richtig, in der Pause, aber der nächste Satz fängt schon 0,09 s danach an, und ein Handy hält oft später an: Dann klang sein
+   erstes Wort noch mit. Geht das Zerlegen nicht, läuft es wie früher, nur mit mehr Abstand: Vor jeder Grenze liegen mindestens 0,31 s
+   Pause (gemessen an 76 Sätzen). */
+const CLIP_SR = 24000, CLIP_EARLY = 0.28;
+const keepFew = (map, k, make, n) => { if (!map.has(k)) { map.set(k, make().catch(err => { map.delete(k); throw err; })); while (map.size > n) { const old = map.keys().next().value; map.get(old).then(x => { if (x.el) URL.revokeObjectURL(x.el.src); }).catch(() => {}); map.delete(old); } } return map.get(k); };
+const clipPcm = e => keepFew(TALP.pcm, e.f, () => tonBlob(e).then(b => b.arrayBuffer()).then(ab => shDecode(ab, CLIP_SR)).then(buf => buf.getChannelData(0)), 2);
+function wavBlob(x, sr){
+  const v = new DataView(new ArrayBuffer(44 + x.length * 2)), txt = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  txt(0, 'RIFF'); v.setUint32(4, 36 + x.length * 2, true); txt(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); txt(36, 'data'); v.setUint32(40, x.length * 2, true);
+  for (let i = 0; i < x.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return new Blob([v], { type:'audio/wav' });
+}
+// Satz i bis vor Satz j: el spielt von a bis b (Infinity: bis zum Ende), off: was zur Zeit in der ganzen Aufnahme fehlt
+const clipPart = (e, i, j) => keepFew(TALP.cuts, `${e.f}:${i}-${j}`, () => clipPcm(e).then(x => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(wavBlob(x.subarray(Math.round(e.t[i] * CLIP_SR), Math.round(e.t[j] * CLIP_SR)), CLIP_SR)); return { el, a:0, b:Infinity, off:e.t[i] }; }), 6)
+  .catch(() => clipLoad(e).then(({ el, t }) => ({ el, a:t[i], b:t[j] - (j < t.length - 1 ? CLIP_EARLY : 0.03), off:0 })));
+const talLoad = (lang, p, clear) => { const e = talEntry(lang, p, clear); return e ? clipLoad(e).then(x => { clipPcm(e).catch(() => {}); return x; }) : Promise.reject(new Error('keine Aufnahme')); };
 // Ausschnitt einer Aufnahme zu einem Satz: aus einem Päckchen oder aus einem Dialog (part_dialog.js). a, b in Sekunden
-const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : null, k = e && (item.tal ? item.tal.k : item.dlg.i); return e ? { e, a:e.t[k], b:e.t[k + 1] } : null; };
+const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : null, k = e && (item.tal ? item.tal.k : item.dlg.i); return e ? { e, k, a:e.t[k], b:e.t[k + 1] } : null; };
 // Wie playItemEv, nur aus der Aufnahme. Lädt sie nicht, liest ausnahmsweise die Stimme des Geräts den geschriebenen Satz
 // mark: Text der Taste, die dabei leuchtet, wenn es nicht die Lösung ist
 function talPlay(item, rate, ev, auto, mark){
   stopSound(); const tok = ++TALP.tok, slow = !!rate && rate < 0.8, off = soundOn(mark || item.target, slow);
   const end = err => { clearInterval(TALP.timer); off(); if (ev) ev.end(err); };
-  const c = clipOf(item); (c ? clipLoad(c.e) : Promise.reject(new Error('keine Aufnahme'))).then(({ el }) => {
+  const c = clipOf(item); (c ? clipPart(c.e, c.k, c.k + 1) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b }) => {
     if (tok !== TALP.tok) { off(); return; }
-    const a = c.a, b = c.b - 0.03; let on = false;
+    let on = false;
     clearInterval(TALP.timer); audioEl = el; el.onended = null; el.playbackRate = slow ? TON_SLOW : 1; el.currentTime = a;
     el.onpause = () => { if (el.paused && tok === TALP.tok && on) { on = false; end(false); } };
     return el.play().then(() => {
-      on = true; if (ev) ev.start('native', (b - a) * 1000 / el.playbackRate);
+      on = true; if (ev) ev.start('native', (c.b - c.a) * 1000 / el.playbackRate);
       TALP.timer = setInterval(() => { if (tok !== TALP.tok) { clearInterval(TALP.timer); return; } if (el.currentTime >= b || el.ended) { el.pause(); if (on) { on = false; end(false); } } }, 30);
     });
   }).catch(err => {

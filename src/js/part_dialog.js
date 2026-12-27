@@ -36,7 +36,7 @@ const newDlg = (lang, id, step, back) => ({ lang, id, step, back:back || 'dlgs',
 function dlgOpen(lang, id, back){
   const d = dlgById(lang, id); if (!d) return; dlgStop();
   const c = dlgRec(lang, d) || {}, step = back === 'run' || c.best == null ? 'hear' : c.r == null ? 'react' : c.me ? 'hear' : 'role';
-  S.dlg = newDlg(lang, id, step, back); const e = dlgEntry(lang, d); if (e) clipLoad(e).catch(() => {}); goView('dlg');
+  S.dlg = newDlg(lang, id, step, back); const e = dlgEntry(lang, d); if (e) clipPcm(e).catch(() => {}); goView('dlg');
 }
 let dlgTok = 0, dlgTimer = null;
 function dlgStop(){ dlgTok++; if (dlgTimer) { clearInterval(dlgTimer); clearTimeout(dlgTimer); dlgTimer = null; } tellAwake(false); const D = S.dlg; if (!D || !D.playing) return; D.playing = false; D.on = -1; pauseClip(); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
@@ -48,14 +48,15 @@ function dlgPlay(from, to, after){
   const end = () => { clearInterval(dlgTimer); D.playing = false; D.on = -1; D.at = to; D.max = Math.max(D.max, to); tellAwake(false); if (after) after(); dlgDraw(); };
   const dev = i => { if (!live()) return; if (i >= to) { end(); return; } line(i); sayThen(dlgLine(D.lang, d, i).target, LANG[D.lang].tts, D.slow ? VOICE_SLOW : voiceRate(D.lang), () => { if (live()) dlgTimer = setTimeout(() => dev(i + 1), 350); }); };
   D.playing = true; tellAwake(true); line(from);
-  (e ? clipLoad(e) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, t }) => {
-    if (!live()) return; let on = false;
-    audioEl = el; el.onended = null; el.playbackRate = D.slow ? TON_SLOW : 1; el.currentTime = t[from];
-    el.onpause = () => { if (on && el.paused && live()) { dlgStop(); dlgDraw(); } }; // von außen angehalten: Anruf, Kopfhörer
+  (e ? clipPart(e, from, to) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b, off }) => {
+    if (!live()) return; let on = false; const t = e.t;
+    audioEl = el; el.onended = null; el.playbackRate = D.slow ? TON_SLOW : 1; el.currentTime = a;
+    // Am Ende des Ausschnitts meldet der Browser auch eine Pause; sonst von außen angehalten: Anruf, Kopfhörer
+    el.onpause = () => { if (!on || !el.paused || !live()) return; if (el.ended) { on = false; end(); return; } dlgStop(); dlgDraw(); };
     return el.play().then(() => {
       if (!live()) return; on = true; clearInterval(dlgTimer);
       dlgTimer = setInterval(() => {
-        if (!live()) return; const now = el.currentTime; if (now >= t[to] - 0.03 || el.ended) { on = false; el.pause(); end(); return; }
+        if (!live()) return; const now = el.currentTime + off; if (el.currentTime >= b || el.ended) { on = false; el.pause(); end(); return; }
         let i = D.on; while (i < to - 1 && now >= t[i + 1] - 0.03) i++; if (i !== D.on) line(i);
       }, 40);
     });

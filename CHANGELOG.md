@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.71
+**Kein Rest vom nächsten Satz mehr.** Bei „Alltagssprache“, beim Nachsprechen und in den Dialogen konnte am Ende noch der Anfang des nächsten Satzes anklingen. Jeder Satz wird jetzt aus der Aufnahme herausgeschnitten, statt sie dort anzuhalten.
+**Der Vergleich zeigt die Bedeutung, um die es geht.** Hat ein Wort mehrere, zählt die aus dem deutschen Satz: ‹tarde› bei „Wie spät …“ heißt „spät“, nicht „Nachmittag“, und bei ‹hora› steht die Wendung ‹qué hora›.
+**Erklärungen brechen nicht mehr mitten in der Klammer ab,** wenn darin ein Frage- oder Ausrufezeichen steht. Betroffen waren sechs. „Wie spät es wohl ist?“ erklärt jetzt auch, warum nicht ‹tarde›, und nimmt ‹Me pregunto qué hora será› an.
+
 ## 26.12.70
 **Bild zu ‹sobremesa› neu.** Ein Lokal spät am Abend, die Stühle stehen schon auf den Tischen. Nur unter der letzten Lampe sitzen noch vier und reden, der Kellner wartet auf seinen Besen gestützt. Um die Lampe flattert eine Motte.
 

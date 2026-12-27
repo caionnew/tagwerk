@@ -59,3 +59,16 @@ test('Spanisch in zwei Fassungen: die passt, die zur Hörstufe passt; deutlich g
   assert.match(run(`talSaid(${it})`), /data-a="talsay" data-id="tal-es-0-2".*Unter Freunden.*<b>cansao<\/b>/); assert.match(run("talSaid(itemById('tal-es-0-2'))"), /Gesprochen.*<b>cansao<\/b>.*data-id="tal-es-0-2d".*Deutlich gesprochen/);
   assert.match(run("talSaid(itemById('tal-sv-0-5'))"), /Gesprochen.*<b>å<\/b> låsa/); assert.doesNotMatch(run("talSaid(itemById('tal-sv-0-5'))"), /talsay/);
 });
+test('Einatmen vor dem Satz fällt weg, ein leiser Anlaut bleibt (speechEdge)', () => {
+  const SR = 24000, edge = app.get('speechEdge'); let seed = 7; const zufall = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
+  // [Art, Dauer in s, Pegel]: Rauschen (Atem oder s), Stille, Stimme mit 140 Hz
+  const ton = (...T) => { const o = []; for (const [art, s, g] of T) for (let i = 0; i < s * SR; i++) o.push(art === 'still' ? zufall() * 1e-4 : g * (art === 'atem' ? zufall() : [1, 2, 3, 4].reduce((q, k) => q + Math.sin(2 * Math.PI * 140 * k * i / SR) / k, 0) / 2)); return Float32Array.from(o); };
+  const anfang = (text, ...T) => edge(ton(...T, ['stimme', 1, 0.3], ['still', 0.5]), SR, text)[0] / 100, nah = (x, y) => assert.ok(Math.abs(x - y) <= 0.04, `${x} statt ${y}`);
+  nah(anfang('Vad är det?', ['still', 0.1], ['atem', 0.3, 0.02], ['still', 0.15]), 0.53);
+  nah(anfang('Vad är det?', ['still', 0.1], ['atem', 0.15, 0.02]), 0.23);       // Atem geht direkt in die Stimme über
+  nah(anfang('Hon sa det.', ['still', 0.1], ['atem', 0.3, 0.02], ['still', 0.15]), 0.52);
+  nah(anfang('Ska vi gå?', ['still', 0.1], ['atem', 0.12, 0.03], ['still', 0.07]), 0.07); // s, Verschluss, a: gehört zum Wort
+  nah(anfang('No lo sé.', ['still', 0.1]), 0.08);
+  // Hinten bleibt ein kurzer Rest, ohne Sprache alles
+  assert.equal(edge(ton(['still', 0.1], ['stimme', 1, 0.3], ['still', 1]), SR, 'No')[1], 130); assert.deepEqual([...edge(ton(['still', 0.5]), SR, 'No')], [0, 50]);
+});

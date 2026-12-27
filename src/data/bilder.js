@@ -245,35 +245,26 @@ BILDER.tretar = { grund(p, C){
   x.font = `italic 600 15px ${C.serif}`; x.textAlign = 'center'; x.fillStyle = C.schrift;
   ['tår', 'påtår', 'tretår'].forEach((w, i) => { const [a, b] = O[i]; x.lineWidth = 5; x.lineJoin = 'round'; x.strokeStyle = C.papier; x.strokeText(w, a, b + 63); x.fillText(w, a, b + 63); });
 } };
-// Wetterhahn vor der aufgehenden Sonne, ein Glockengiebel, Dächer
-BILDER.madrugar = { hinten:(p, C, t) => bKranz(p, C, 232, 70, 64, 20, 44, 118, t), grund(p, C){
-  const { fill, line, dots, weg } = p;
-  bScheibe(p, C, 232, 70, 64); dots(bEl(232, 70, 64), C.glut, (a, b) => 0.95 * bildS((b - 48) / 80), 4, 0.4);
-  // Ferne Hügel im Dunst
-  dots('M0 112C34 98 70 100 104 108C140 96 176 98 210 108C250 98 286 102 320 110V160H0z', C.lila, (a, b) => 0.9 * (1 - bildS((b - 104) / 46)), 3.4, 0.2);
-  // Dächer mit Ziegelreihen, Licht von rechts
-  const ziegel = (d, x0, x1, y0, y1) => { p.x.save(); p.x.clip(new Path2D(d)); for (let y = y0, k = 0; y < y1; y += 5, k++) for (let a = x0 + (k % 2) * 3; a < x1; a += 6) line(`M${a} ${y}q3 3.4 6 0`, C.lila, 0.9, 0.85); p.x.restore(); };
-  const d1 = 'M-6 113L36 98L96 113V162H-6z', d2 = 'M74 128L128 113L186 129V162H74z';
-  weg(d1, C.tief, 134, 158); ziegel('M-6 113L36 98L96 113V127H-6z', -10, 100, 103, 126); line('M36 97.6L96 112.6', C.glut, 1.3);
-  fill('M56 88H66V108H56z', C.tief); fill('M54.5 86H67.5V89.5H54.5z', C.tief); line('M66.3 90V104', C.glut, 0.9);
-  fill('M20 121H28V131H20z', C.gelb); line('M24 121V131M20 126H28', C.tief, 0.8);
-  weg(d2, C.tief, 140, 159); ziegel('M74 128L128 113L186 129V141H74z', 70, 190, 118, 140); line('M128 112.6L186 128.6', C.glut, 1.3); 
-  // Glockengiebel: Wand mit zwei Bögen, durch die der Himmel scheint
-  const wand = 'M204 162V112H208V92H214C216 82 224 76 233 75L236 70H242L245 75C254 76 262 82 264 92H270V112H274V162z', bogen = (a, b, w, h) => `M${a - w} ${b}V${b - h}A${w} ${w} 0 0 1 ${a + w} ${b - h}V${b}z`;
-  weg(wand, C.tief, 138, 160); fill('M201 109.5H277V113.5H201zM205 90H273V93.5H205z', C.tief); line('M264.3 82C265.5 85 266 88 266.3 90M273.5 93.5V109M277.3 110V113.3M274.3 114V140', C.glut, 1.2);
-  [[225, 107.5], [253, 107.5]].forEach(([a, b]) => { const d = bogen(a, b, 7, 5); fill(d, C.gelb); dots(d, C.glut, (q, v) => 0.4 + 0.5 * bildS((v - 94) / 14), 3, 0.4, [a - 8, 94, a + 8, 109]); fill(`M${a - 5} ${b - 2.5}C${a - 3.8} ${b - 4} ${a - 3.4} ${b - 6} ${a - 3} ${b - 8}C${a - 2.6} ${b - 10} ${a - 1.5} ${b - 11} ${a} ${b - 11}C${a + 1.5} ${b - 11} ${a + 2.6} ${b - 10} ${a + 3} ${b - 8}C${a + 3.4} ${b - 6} ${a + 3.8} ${b - 4} ${a + 5} ${b - 2.5}z`, C.tief); fill(bEl(a, b - 1.9, 1), C.tief); line(`M${a} ${b - 13}V${b - 10}`, C.tief, 1.2); });
-  fill(bogen(239, 90, 4.5, 5), C.gelb); fill(bEl(211, 88.5, 1.8), C.tief); fill(bEl(267, 88.5, 1.8), C.tief);
-  // Wetterfahne: Stange, Kreuz, Pfeil, Hahn
-  bAn(p, -6, 5, 0, 1, () => {
-    line('M245 68V40', C.tief, 1.8); fill(bEl(245, 61, 2.2), C.tief); line('M234 55.5H256', C.tief, 1.3); fill(bEl(234, 55.5, 1.5), C.tief); fill(bEl(256, 55.5, 1.5), C.tief);
-    line('M212 46.5H276', C.tief, 1.8); fill('M203 46.5L214 41.5V51.5z', C.tief); fill('M272 46.5L279 41H285L279.5 46.5L285 52H279z', C.tief);
-    fill('M228.5 45C230 39 226 33 224.5 26C223.8 22.5 224 18.5 226 15.5L219 16.5L225 12.8C224.5 9.5 226 8.5 227.5 10C227.8 6.5 230 6 231 8.5C232.3 5.5 234.8 6.2 234.6 9.5C236.8 8.2 238.2 10 236.8 12.2C239.5 17 239 21.5 242.5 24.5C248 28.5 254 26.5 257 21C259.5 16 259 9.5 265.5 5.5C272 2 280 5.5 281 13C277 8.5 272.5 9.5 271.5 13.5C276.5 12 281 16.5 280.5 22.5C277.5 18.5 273.5 19 272 22.5C275.5 23.5 277 28 275 32C272.5 29 269.5 29.5 267.5 32C263 38.5 256.5 41.5 250.5 42.5L250 45z', C.tief);
-    fill('M225.5 17.5C223.5 19 222.8 22 224.2 23.5C226 23 226.8 20 226.5 18z', C.rot); fill('M224.7 12.9C224.2 9.5 226 8.5 227.5 10C227.8 6.5 230 6 231 8.5C232.3 5.5 234.8 6.2 234.6 9.5C236.8 8.2 238.2 10 236.8 12.2C233 10.8 228.5 10.8 224.7 12.9z', C.rot); fill(bEl(229.2, 14.5, 0.9), C.gelb);
-  });
-  // Mauersegler
-  [[122, 40, 1], [146, 27, 0.72], [100, 24, 0.6]].forEach(([a, b, s]) => bAn(p, a, b, -0.15, s, () => fill('M-13 -4C-7 -5 -3 -2.5 0 0C3 -2.5 8 -5.5 14 -4.5C9 -3 5 0 2.5 2.5L1 6L0 3.5L-1.5 6L-2 2.5C-4.5 -0.5 -8 -3 -13 -4z', C.vogel)));
+/* So früh auf, dass sogar der Hahn noch schläft: barfuß, die Schuhe in der Hand. Frau, Laterne, Hahn und Fass aus einem erzeugten Bild
+   (tools/bildwerk/madrugar_bild.py), Nacht, Dorf und das Licht der Laterne von hier. Es flackert: auf demselben Raster, nur größere Punkte. */
+BILDER.madrugar = { huegel:'M-2 74C20 66 44 62 70 64S120 84 160 78S230 52 268 54S310 62 322 66V162H-2z',
+  // Kasten um die Laterne, um ganze Schritte im Raster verschoben: Die Punkte liegen genau auf denen von grund
+  schein(p, C, f){
+    const { dots } = p, h = BILDER.madrugar.huegel, k0 = [51.6, 50, 232.4, 159.88], zu = b => 1 - bildS((b - 140) / 20), fleck = (w, y, k) => (a, b) => Math.exp(-(((a - 141) / w) ** 2 + ((b - y) / k) ** 2)) * zu(b);
+    if (f < 1) dots(h, C.braun, (a, b) => 1.1 * fleck(62, 138, 15)(a, b), 3.6); dots(h, C.glut, (a, b) => (b < 112 ? 0 : f * fleck(46, 139, 9)(a, b) - 0.06), 3.6, 0, k0);
+    dots(null, C.gelb, (a, b) => 0.85 * f * Math.exp(-Math.max(0, Math.hypot(a - 153, b - 86) - 8) / (13 * f)) - 0.02, 3.6, 0, k0);
+  },
+grund(p, C){
+  const { fill, line, dots } = p, h = BILDER.madrugar.huegel;
+  fill('M0 0H320V162H0z', C.nacht); dots(null, C.himmel, (a, b) => 0.7 * bildS((b - 6) / 74), 3.6); dots(null, C.lila, (a, b) => 1.1 * bildS((b - 46) / 34), 3.6);
+  [[24, 14, 0.9], [58, 30, 0.7], [92, 9, 1], [176, 12, 1], [208, 31, 0.8], [236, 10, 0.9], [270, 24, 0.7], [300, 12, 1], [12, 40, 0.6], [150, 26, 0.7]].forEach(([x, y, r]) => fill(bEl(x, y, r), C.creme));
+  // Dorf auf dem Hügel, kein Fenster hell; der Glockengiebel gehört zur Kirche
+  fill('M2 74V63.5L9.5 58.6L17 63.5V61.5L24.5 57L32 61V58.5L37.5 55.6V48.6C37.5 44 45 44 45 48.6V58.4L52 62V65.5L59 61.6L66 65.8V74z', C.tief); fill('M39.6 54V50.4A1.7 1.7 0 0 1 43 50.4V54z', C.himmel); line('M41.3 45V41.6M39.9 42.7H42.7', C.tief, 0.8); fill('M12.6 58.6H14.4V62H12.6z', C.tief);
+  fill(h, C.nacht); dots(h, C.tief, (a, b) => 0.72 - 0.3 * bildS((b - 96) / 40), 3.6);
+  BILDER.madrugar.schein(p, C, 0.9); p.aus(141, 160);
 },
-vorn:(p, C, t) => p.dots('M58 85C50 74 68 68 61 55C55 44 66 37 62 24L68 24C74 38 63 46 69 57C76 70 60 75 65 85z', C.lila, (a, b) => 0.62 * bildS((b - 22) / 44) * (1 + 0.45 * Math.sin(b / 5 + t * 1.6)), 2.6, 0.2, [46, 22, 80, 86]) };
+vorn:(p, C, t) => BILDER.madrugar.schein(p, C, t ? 1.13 + 0.07 * Math.sin(t * 7.3) + 0.05 * Math.sin(t * 11.9 + 1) : 1),
+davor(p, C){ bDruck(p, C, BILD_VORLAGE.madrugar); p.aus(141, 160); } };
 // Gasse nachts um drei: Balkone, eine Laterne, nasses Pflaster, eine Katze
 BILDER.madrugada = { grund(p, C){
   const { fill, line, dots } = p, r = bildRnd(17), lx = 118, ly = 52, vy = 104;
@@ -469,5 +460,5 @@ davor(p, C){
 } };
 // Für Vorleseprogramme
 const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
-  solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
+  solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Noch Nacht: Eine Frau schleicht barfuß mit einer Laterne an einem Hahn vorbei, die Schuhe in der Hand. Der Hahn schläft auf einem Fass und trägt eine Schlafmütze.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
   merendar:'Ein riesiges belegtes Brot liegt als Brücke über einer Schlucht, drei Kinder laufen darüber. Links dampft in der Sonne der Topf vom Mittagessen, rechts steht unter dem Mond der Topf fürs Abendessen, der Deckel ist noch zu.', sobremesa:'Lokal spät am Abend, auf allen Tischen stehen schon die Stühle. Nur an einem Tisch unter der letzten Lampe sitzen noch vier Leute bei leeren Kaffeetassen und reden. Der Kellner wartet auf seinen Besen gestützt, vor dem Fenster steht der Mond.', friolero:'Abendsonne am Strand, drei Strandstühle von hinten. Links sitzt ein Mann im T-Shirt, daneben eine Frau mit Sonnenhut und einem Glas Eistee. Rechts sitzt jemand in Daunenjacke, Schal und Bommelmütze und hält einen dampfenden Becher.' };

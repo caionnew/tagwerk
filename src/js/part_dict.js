@@ -316,7 +316,7 @@ function dictSpeak(item, a, b, rate, auto, who){
   const part = whole ? W.ch : dictWords(text).ch, mine = () => tok === DP.tok, lang = item.lang, from = whole ? 0 : a, to = whole ? W.length - 1 : b;
   const syl = W.slice(from, to + 1).reduce((n, w) => n + sylOf(lang, w.core), 0); let t0 = 0, words = 0, kind = '';
   const ev = {
-    start(k, ms){ if (!mine()) return; t0 = performance.now(); kind = k; setTimeout(() => { if (mine() && !words) dictHead(from, to, ms || (kind === 'native' && audioEl && audioEl.duration > 0 ? audioEl.duration * 1000 / audioEl.playbackRate : syl * DP.ms[lang] / rate), t0); }, 450); },
+    start(k, ms){ if (!mine()) return; t0 = performance.now(); kind = k; const head = () => { if (mine() && !words) dictHead(from, to, ms || (kind === 'native' && audioEl && audioEl.duration > 0 ? audioEl.duration * 1000 / audioEl.playbackRate : syl * DP.ms[lang] / rate), t0); }; if (k === 'native') head(); else setTimeout(head, 450); },
     end(err){ if (!mine()) return; const ms = performance.now() - t0; if (!err && t0 && kind === 'tts' && syl > 3 && ms > 400) DP.ms[lang] = Math.max(110, Math.min(420, ms * rate / syl)); dictPaint(-1, false); },
     word(ci){ if (!mine()) return; words++; dictPaint(from + (part[shWordAt(text, ci)] || 0), true); }
   };
@@ -334,13 +334,14 @@ function numSpeak(text, lang, rate){
     end(err){ if (tok !== DP.tok) return; const ms = performance.now() - t0; if (!err && t0 && syl > 3 && ms > 400) DP.ms[lang] = Math.max(110, Math.min(420, ms * rate / syl)); dictPaint(-1, false); },
     word(){} });
 }
-// Ohne Wortgrenzen keine Balken, die aufleuchten (sie lägen oft daneben), sondern ein Strich, der über die Spur läuft
+// Ohne Wortgrenzen keine Balken, die aufleuchten (sie lägen oft daneben), sondern ein Strich, der über die Spur läuft. Er beginnt immer beim
+// ersten Balken: Die Stimme des Geräts meldet erst nach 0,45 s keine Wörter, bis 26.12.72 setzte er dann mitten im Satz ein
 function dictHead(a, b, ms, t0){
   const P = document.querySelectorAll('.ex .dp'), box = P[a] && P[a].parentElement, left = ms - (performance.now() - t0);
   if (!box || !P[b] || !box.animate || calmMotion() || left < 200) return;
-  const x0 = P[a].offsetLeft, x1 = P[b].offsetLeft + P[b].offsetWidth, at = x0 + (x1 - x0) * (1 - left / ms), el = document.createElement('i');
+  const x0 = P[a].offsetLeft, x1 = P[b].offsetLeft + P[b].offsetWidth, el = document.createElement('i');
   el.className = 'dhead'; box.append(el); DP.head = el;
-  el.animate([{ transform:`translateX(${at.toFixed(1)}px)`, opacity:0 }, { opacity:1, offset:0.08 }, { transform:`translateX(${x1.toFixed(1)}px)`, opacity:1 }], { duration:left, easing:'linear', fill:'both' });
+  el.animate([{ transform:`translateX(${x0.toFixed(1)}px)`, opacity:0 }, { opacity:1, offset:0.08 }, { transform:`translateX(${x1.toFixed(1)}px)`, opacity:1 }], { duration:left, easing:'linear', fill:'both' });
 }
 const dictHere = () => { const r = S.run, ex = r && r.queue[r.idx]; return S.view === 'run' && ex && ex.type === 'dict' ? { r, ex, c:r.cur, item:itemById(ex.id) } : null; };
 // Der Satz, in der Lücke die Stelle mit den Wörtern links und rechts. from: ab diesem Wort; all: immer der ganze Satz

@@ -43,10 +43,11 @@ test('Reagieren: hält vor deiner Zeile an, falsch zeigt den Grund und lässt no
   await page.waitForTimeout(400); expect((await stored(page)).used.texts['sv:dlg-buss']).toEqual({ r:2 });
 });
 test('Deine Rolle: geschrieben oder gesprochen, Original daneben, kein Urteil; am Ende Nachsprechen aus der Aufnahme', async ({ page }) => {
-  await start(page); await open(page); await page.click('[data-a=dlgstep][data-v=role]'); await page.click('[data-a=dlggo]'); await expect(page.locator('.tq')).toContainText(D.cue[1]); await expect(page.locator('.tq')).not.toContainText('Förlåt');
+  await start(page); await open(page); await page.click('[data-a=dlgstep][data-v=role]'); await page.click('[data-a=dlggo]'); await expect.poll(async () => (await from(page)).pop()).toBe(0); await expect(page.locator('.tq')).toContainText(D.cue[1]); await expect(page.locator('.tq')).not.toContainText('Förlåt');
   await page.fill('#dtext', 'Förlåt, min buss kom aldrig.'); await page.waitForTimeout(500); await expect(page.locator('#dtext')).toHaveValue('Förlåt, min buss kom aldrig.');
   await page.click('[data-a=dlgorig]'); await expect(page.locator('.tq .nz-o')).toHaveText(said(1)); await expect(page.locator('.tq .nz-u')).toContainText('min buss kom aldrig'); await expect(page.locator('.tq .right, .tq .wrong')).toHaveCount(0);
-  for (let k = 1; k < 5; k++) { await page.click('[data-a=dlgnext]'); await page.click('[data-a=dlgorig]'); }
+  // Vor jeder eigenen Zeile klingt die davor, danach das Original
+  for (let k = 1; k < 5; k++) { await page.click('[data-a=dlgnext]'); await expect.poll(async () => (await from(page)).pop()).toBe(8 * k); await page.click('[data-a=dlgorig]'); await expect.poll(async () => (await from(page)).pop()).toBe(8 * k + 4); }
   await page.click('[data-a=dlgnext]'); await expect(page.locator('.dl-all .nz-u')).toHaveCount(1); await page.waitForTimeout(400); expect((await stored(page)).used.texts['sv:dlg-buss'].me).toBe(day(Date.now()));
   await page.click('[data-a=dlgsh]'); await expect(page.locator('#app')).toContainText('bussen kom aldrig'); await expect(page.locator('.gloss')).toHaveText(D.de[1]); await expect.poll(async () => (await from(page)).pop()).toBe(4);
 });

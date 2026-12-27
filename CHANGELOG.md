@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.73
+**Bild zu ‹madrugar› neu.** So früh auf, dass sogar der Hahn noch schläft: Eine Frau schleicht barfuß an ihm vorbei, die Schuhe in der Hand. Ihre Laterne flackert, im Dorf auf dem Hügel ist noch alles dunkel. Bisher stand hier ein Wetterhahn vor der aufgehenden Sonne.
+**Kein Einatmen mehr vor dem Satz.** Die schwedische Stimme holt vor vielen Sätzen hörbar Luft. Bei „Alltagssprache“ und in den Dialogen beginnt der Ton jetzt mit dem ersten Wort, und die lange Stille am Ende ist kürzer.
+**Der Strich im Abspieler beginnt beim ersten Balken.** Bisher erschien er erst nach einer halben Sekunde und dann mitten im Satz, bei kurzen Sätzen beim dritten Balken.
+**„Deine Rolle“ im Dialog:** Vor deiner Zeile klingt jetzt wirklich die davor. Bisher blieb es beim Start still, danach kam eine Zeile von vorher.
+
 ## 26.12.72
 **Bild zu ‹merendar› neu.** Drei Kinder laufen über ein riesiges belegtes Brot vom Mittag in den Abend: Links dampft der Topf in der Sonne, rechts wartet der andere unter dem Mond, der Deckel ist noch zu. Zum ersten Mal kommt ein ganzes Bild aus einer erzeugten Vorlage; gedruckt ist es in unseren Farben und Punkten, Himmel, Sonne, Mond und Dampf sind von hier.
 

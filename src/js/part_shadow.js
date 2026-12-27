@@ -256,9 +256,8 @@ function shPrefetch(){
   if (SH.nat[id] !== undefined) { shUseNative(); return; }
   SH.nat[id] = null;
   // Aus der Datei nur dieser Satz; sie gehört zur App und lässt sich immer vermessen
-  const cut = buf => { const d = buf.getChannelData(0), sr = buf.sampleRate; return clip ? d.subarray(Math.round(clip.a * sr), Math.round(clip.b * sr)) : d; };
-  (clip ? tonBlob(clip.e).then(b => b.arrayBuffer()) : fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); })).then(shDecode)
-    .then(buf => { const bins = shBinsFromPCM(cut(buf), buf.sampleRate), an = shAnalyze(bins, 0, 0); SH.nat[id] = an.nothing ? false : { bins, an }; shUseNative(); })
+  const pcm = clip ? clipCut(clip.e, clip.k, clip.k + 1, item.target).then(({ x }) => [x, CLIP_SR]) : fetch(item.tat.audio.url).then(r => { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then(ab => shDecode(ab)).then(buf => [buf.getChannelData(0), buf.sampleRate]);
+  pcm.then(([d, sr]) => { const bins = shBinsFromPCM(d, sr), an = shAnalyze(bins, 0, 0); SH.nat[id] = an.nothing ? false : { bins, an }; shUseNative(); })
     .catch(() => { SH.nat[id] = false; });
 }
 function shUseNative(){

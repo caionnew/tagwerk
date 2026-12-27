@@ -3,14 +3,14 @@
 Nur für Bilder, die räumlich sind (Regeln: docs/CONTENT.md, „Bild nur, wenn das Wort ein Bild ist“). Heraus kommt kein fertiges Bild, sondern `src/data/bildvorlagen.js`: Umrisse und ein grobes Lichtnetz. Farben, Punkte, Himmel, Mond und Bewegung macht weiter `src/data/bilder.js`.
 
     pip install bpy numpy opencv-python-headless scikit-image          # Blender als Python-Modul, kein Konto
-    mkdir -p /tmp/bildwerk/mangata /tmp/bildwerk/merendar /tmp/bildwerk/friolero /tmp/bildwerk/sobremesa
+    mkdir -p /tmp/bildwerk/mangata /tmp/bildwerk/merendar /tmp/bildwerk/friolero /tmp/bildwerk/sobremesa /tmp/bildwerk/madrugar
     cd tools/bildwerk
     python3 -I mangata_szene.py 1920 48 && python3 mangata_vorlage.py       # rund eine Minute
-    python3 merendar_bild.py                                         # ganzes erzeugtes Bild, wenige Sekunden
+    python3 merendar_bild.py && python3 madrugar_bild.py             # ganze erzeugte Bilder, wenige Sekunden
     python3 -I friolero_szene.py 1920 64 88 && python3 friolero_vorlage.py   # knapp zwei Minuten
     python3 -I sobremesa_szene.py 1920 64 && python3 sobremesa_vorlage.py    # rund drei Minuten
-    python3 eintragen.py mangata merendar friolero sobremesa        # immer alle nennen, die Datei wird neu geschrieben
-    node ../bilder.js mangata,merendar,friolero,sobremesa 2.6                # ansehen
+    python3 eintragen.py mangata merendar friolero sobremesa madrugar        # immer alle nennen, die Datei wird neu geschrieben
+    node ../bilder.js mangata,merendar,friolero,sobremesa,madrugar 2.6                # ansehen
 
 - `*_szene.py`: das Modell. Rechnet je Fläche eine Kennzahl und das Licht auf mattem Weiß.
 - `*_vorlage.py`: welche Flächen als Umriss mitkommen und wie genau. `vorlage.py`: gemeinsame Teile.
@@ -33,6 +33,12 @@ Der Prompt zu merendar (dreimal gelaufen, das dritte ist es):
 > Important, because it will be shown very small, about 6 cm wide on a phone, and printed in few flat colours with coarse dots: Two or three children, no more. Each child is about one third of the picture height, with a clear, readable pose. They do not overlap each other. The children stand out against a plain, calm background: dark against light or light against dark. Lunch and dinner are each shown by one single large, simple object or place, not by many small things. At most five things in the whole picture. The background consists of two or three large calm shapes, without small details. Nothing important near the edges or in the bottom sixth of the picture.
 >
 > Style: hand-painted poster, large clear shapes with dark outlines, few strong colours (night blue, warm red, orange, golden yellow, cream), strong light and shadow, natural bodies and movement. The painting fills the whole picture right to the edges, without any painted border or paper margin. No text, no numbers, no clocks, no logos, no halftone dots, no grain.
+
+Der Prompt zu madrugar (zweimal gelaufen, das zweite ist es); Vorgaben zur Größe und Stil wie oben, dazu: eine Person und ein Hahn, jeder mindestens ein Drittel der Höhe, der Hahn erkennbar im Tiefschlaf, eine einzige warme Lichtquelle, sonst Nachtblau:
+
+> Wide illustration, 16:9, about the Spanish word "madrugar": getting up very early, before everyone else. The idea: someone is up so early that even the rooster is still asleep. Find your own scene for this: who the person is, where they are, what they are about to do, how they get past the rooster, the viewpoint. Surprise me and avoid the most obvious solution. It should be funny at first glance, with charm rather than slapstick.
+
+Hier fiel der ganze Hintergrund weg (`saat` auch in Hügel, Boden und Scheune); Nacht, Dorf und Licht kommen aus `bilder.js`. Das Licht liegt zwischen `grund` und `davor`, damit es flackern kann. Ist die Figur zu hoch für 2:1, `schnitt` breiter nehmen als das Bild (1500 statt 1344).
 
 ## Menschen aus einem Bildmodell
 

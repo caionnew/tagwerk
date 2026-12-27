@@ -48,7 +48,7 @@ function dlgPlay(from, to, after){
   const end = () => { clearInterval(dlgTimer); D.playing = false; D.on = -1; D.at = to; D.max = Math.max(D.max, to); tellAwake(false); if (after) after(); dlgDraw(); };
   const dev = i => { if (!live()) return; if (i >= to) { end(); return; } line(i); sayThen(dlgLine(D.lang, d, i).target, LANG[D.lang].tts, D.slow ? VOICE_SLOW : voiceRate(D.lang), () => { if (live()) dlgTimer = setTimeout(() => dev(i + 1), 350); }); };
   D.playing = true; tellAwake(true); line(from);
-  (e ? clipPart(e, from, to) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b, off }) => {
+  (e ? clipPart(e, from, to, dlgLine(D.lang, d, from).target) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b, off }) => {
     if (!live()) return; let on = false; const t = e.t;
     audioEl = el; el.onended = null; el.playbackRate = D.slow ? TON_SLOW : 1; el.currentTime = a;
     // Am Ende des Ausschnitts meldet der Browser auch eine Pause; sonst von außen angehalten: Anruf, Kopfhörer
@@ -156,7 +156,7 @@ function dlgCmd(a, b){
   const n = d.s.length, me = 2 * D.k + 1, from = () => (D.k ? d.pick[D.k - 1].at + 1 : 0), top = sel => { render(); followSentence(sel || '.tq'); };
   if (ta && D.step === 'role') D.text[me] = ta.value;
   // Bis zu deiner Stelle abspielen, dann bist du dran
-  const lead = () => { if (D.step === 'react') dlgPlay(from(), d.pick[D.k].at, () => { if (!D.ask) D.enter = D.ask = true; }); else dlgPlay(me - 1, me); };
+  const lead = () => { if (D.step === 'react') dlgPlay(from(), d.pick[D.k].at, () => { if (!D.ask) D.enter = D.ask = true; }); else dlgPlay(2 * D.k, 2 * D.k + 1); }; // D.k kann sich seit dem Tippen geändert haben, me nicht
   if (a === 'dlgplay') {
     if (D.playing) { dlgStop(); render(); return; }
     if (D.step === 'hear') { dlgPlay(D.at >= n ? 0 : D.at, n, () => { if (!D.quiz && !D.end) { D.quiz = D.enter = true; setTimeout(() => { if (S.dlg === D && S.view === 'dlg') followSentence('.tq'); }, 0); } }); return; }

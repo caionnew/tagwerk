@@ -60,7 +60,10 @@ test('Der Ausschnitt ist ein eigener Ton: vom Satz danach ist nichts darin, und 
   await seed(page, freshDB('sv')); await page.goto(APP);
   await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=tal]');
   await expect.poll(() => page.evaluate(() => window.__wav.length)).toBeGreaterThan(0);
-  const stufen = await page.evaluate(async () => { const v = new DataView(await window.__wav[0].arrayBuffer()), s = new Set(); for (let i = 44; i < v.byteLength; i += 2) s.add(Math.round(v.getInt16(i, true) / 1000)); return { s:[...s], sec:(v.byteLength - 44) / 48000 }; });
+  const stufen = await page.evaluate(async () => { const v = new DataView(await window.__wav[0].arrayBuffer()), s = new Set(); for (let i = 44 + 960; i < v.byteLength; i += 2) s.add(Math.round(v.getInt16(i, true) / 1000)); return { s:[...s], sec:(v.byteLength - 44) / 48000 }; });
   expect(stufen.s).toHaveLength(1); expect(stufen.sec).toBeCloseTo(1, 2);
-  const play = page.locator('.dplayer .pbtn.play'); await play.click(); await expect(play).toHaveClass(/on/); await expect(play).not.toHaveClass(/on/, { timeout:4000 });
+  const play = page.locator('.dplayer .pbtn.play'); await play.click(); await expect(play).toHaveClass(/on/);
+  // Der Strich beginnt beim ersten Balken, nicht mitten im Satz
+  await expect(page.locator('.dhead')).toHaveCount(1); expect(await page.evaluate(() => document.querySelector('.dhead').getAnimations()[0].effect.getKeyframes()[0].transform)).toBe(`translateX(${await page.evaluate(() => document.querySelector('.ex .dp').offsetLeft)}px)`);
+  await expect(play).not.toHaveClass(/on/, { timeout:4000 });
 });

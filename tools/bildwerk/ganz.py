@@ -20,11 +20,12 @@ def himmel(im,saat,tol=5,mind=5000):
     v=cv2.morphologyEx((M[1:-1,1:-1]==0).astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(3,3)))
     n,l,st,_=cv2.connectedComponentsWithStats(v); return np.isin(l,[i for i in range(1,n) if st[i,4]>mind]).astype(np.uint8)
 # saat: Punkte im Himmel; fest, weg: Flächen, die sicher dazugehören oder nicht; licht(f,X,Y,maske): Licht nachstellen, Farben 0 bis 1,
-# X Y in Pixeln der Quelle; linien: feine Züge von Hand (Augen); ohne: Farben, die nicht vorkommen sollen,
+# X Y in Pixeln der Quelle; linien: feine Züge von Hand (Augen); tol, mind: wie weit der
+# Himmel um sich greift und ab wie vielen Pixeln ein Teil zählt; ohne: Farben, die nicht vorkommen sollen,
 # nicht: das nur in einer Fläche (Farben, Umriss); g: Punktabstand
-def drucke(id,bild,schnitt,saat,fest=(),weg=(),licht=None,linien=(),ohne='',nicht=(),g=1.7,satt=1.2,kontrast=1.1,linie=26,klein=40,eps=.8):
+def drucke(id,bild,schnitt,saat,fest=(),weg=(),licht=None,linien=(),ohne='',nicht=(),g=1.7,satt=1.2,kontrast=1.1,linie=26,klein=40,eps=.8,tol=5,mind=5000):
     ohne=ohne.split(); paar={k:[x for x in v.split() if x not in ohne] for k,v in PAAR.items() if k not in ohne}; namen=list(paar); n=len(namen)
-    x0,y0,w=schnitt; s=W/w; M=np.float32([[s,0,-x0*s],[0,s,-y0*s]]); q=cv2.imread(f'{HIER}/{bild}'); v0=himmel(q,saat)
+    x0,y0,w=schnitt; s=W/w; M=np.float32([[s,0,-x0*s],[0,s,-y0*s]]); q=cv2.imread(os.path.join(HIER,bild)); v0=himmel(q,saat,tol,mind)
     for p in fest: cv2.fillPoly(v0,[np.int32(p)],1)
     for p in weg: cv2.fillPoly(v0,[np.int32(p)],0)
     warp=lambda a,f:cv2.warpAffine(a,M,(W,H),flags=f,borderMode=cv2.BORDER_REPLICATE)

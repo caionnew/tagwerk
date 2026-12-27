@@ -60,9 +60,41 @@ function wavBlob(x, sr){
   for (let i = 0; i < x.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
   return new Blob([v], { type:'audio/wav' });
 }
-// Satz i bis vor Satz j: el spielt von a bis b (Infinity: bis zum Ende), off: was zur Zeit in der ganzen Aufnahme fehlt
-const clipPart = (e, i, j) => keepFew(TALP.cuts, `${e.f}:${i}-${j}`, () => clipPcm(e).then(x => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(wavBlob(x.subarray(Math.round(e.t[i] * CLIP_SR), Math.round(e.t[j] * CLIP_SR)), CLIP_SR)); return { el, a:0, b:Infinity, off:e.t[i] }; }), 6)
-  .catch(() => clipLoad(e).then(({ el, t }) => ({ el, a:t[i], b:t[j] - (j < t.length - 1 ? CLIP_EARLY : 0.03), off:0 })));
+/* Wo in einem Ausschnitt gesprochen wird, in Hundertsteln: [Anfang, Ende]. Die schwedische Stimme atmet vor den meisten Sätzen hörbar ein, 0,1
+   bis 0,7 s lang (gemessen an 40 Sätzen, seit 26.12.73 weggeschnitten). Laut kann der Atem sein wie ein s, aber er ist Rauschen, die Stimme
+   schwingt: Gesucht wird die erste Stelle, die sich nach 2,5 bis 13 ms wiederholt oder laut ist und wenig Nulldurchgänge hat (knarrend). Beginnt der Satz (text) stimmhaft (V, J, D, N, Vokal), fängt er
+   dort an. Bei H, S, K, T, P, F gehört ein Geräusch davor zum Wort; Atem ist es, wenn es länger als 0,22 s dauert oder eine Stille folgt. */
+function speechEdge(x, sr, text = ''){
+  const h = Math.round(sr / 100), n = Math.floor(x.length / h), p = [...Array(n).keys()].map(i => { let q = 0; for (let k = i * h; k < (i + 1) * h; k++) q += x[k] * x[k]; return 10 * Math.log10(q / h + 1e-9); });
+  const laut = p.slice().sort((a, b) => a - b)[Math.floor(n * 0.9)], w = Math.round(sr / 40), l1 = Math.round(sr / 400), l2 = Math.round(sr / 75);
+  const summt = i => {
+    const o = i * h; if (p[i] <= laut - 38 || o + w + l2 > x.length) return false;
+    if (p[i] > laut - 20) { let z = 0; for (let k = 1; k < 2 * h; k++) if (x[o + k] * x[o + k - 1] < 0) z++; if (z < 40) return true; }
+    let e0 = 1e-9; for (let k = 0; k < w; k++) e0 += x[o + k] * x[o + k];
+    for (let l = l1; l <= l2; l += 2) { let c = 0, e1 = 1e-9; for (let k = 0; k < w; k++) { c += x[o + k] * x[o + k + l]; e1 += x[o + k + l] * x[o + k + l]; } if (c > 0.6 * Math.sqrt(e0 * e1)) return true; }
+    return false;
+  };
+  let s = 0; while (s < n && !([0, 1, 2, 3].every(k => p[s + k] > laut - 8) || (summt(s) && summt(s + 1)))) s++;
+  if (s >= n) return [0, n];
+  let e = n - 1; while (e > s && p[e] < laut - 30) e--;
+  const back = (i, on) => { while (i > 0 && (p[i - 1] > laut - 38) === on) i--; return i; };
+  let a = s;
+  if (/^[^\p{L}]*[aeiouyåäöáéíóúvjdbgmnlr]/iu.test(text)) { while (a > 0 && s - a < 10 && p[a - 1] > laut - 20) a--; return [Math.max(0, a - 2), Math.min(n, e + 21)]; }
+  a = back(s, true);
+  for (;;) { const gap = back(a, false), v = back(gap, true); if (v === gap || a - gap >= 11 || gap - v >= 22) break; a = v; }
+  // Atem geht ohne Stille in das Wort über: an der leisesten Stelle kurz davor
+  if (s - a >= 25) { let m = s - 3; for (let i = s - 3; i >= Math.max(a, s - 20); i--) if (p[i] < p[m]) m = i; a = m; }
+  return [Math.max(0, a - 3), Math.min(n, e + 21)];
+}
+// Satz i bis vor Satz j, von der ersten bis zur letzten gesprochenen Stelle: x der Ton, from wo er in der Aufnahme beginnt (s)
+const clipCut = (e, i, j, text) => clipPcm(e).then(all => {
+  const at = Math.round(e.t[i] * CLIP_SR), y = all.subarray(at, Math.round(e.t[j] * CLIP_SR)), h = CLIP_SR / 100, [a, b] = speechEdge(y, CLIP_SR, text), x = y.slice(a * h, b * h);
+  for (let k = 0; k < 2 * h && k < x.length; k++) x[k] *= k / h / 2; // weich hinein, sonst knackt es
+  return { x, from:e.t[i] + a / 100 };
+});
+// el spielt von a bis b (Infinity: bis zum Ende), off: was zur Zeit in der ganzen Aufnahme fehlt, ms: wie lange gesprochen wird
+const clipPart = (e, i, j, text) => keepFew(TALP.cuts, `${e.f}:${i}-${j}`, () => clipCut(e, i, j, text).then(({ x, from }) => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(wavBlob(x, CLIP_SR)); return { el, a:0, b:Infinity, off:from, ms:x.length / CLIP_SR * 1000 - 200 }; }), 6)
+  .catch(() => clipLoad(e).then(({ el, t }) => ({ el, a:t[i], b:t[j] - (j < t.length - 1 ? CLIP_EARLY : 0.03), off:0, ms:(t[j] - t[i]) * 1000 })));
 const talLoad = (lang, p, clear) => { const e = talEntry(lang, p, clear); return e ? clipLoad(e).then(x => { clipPcm(e).catch(() => {}); return x; }) : Promise.reject(new Error('keine Aufnahme')); };
 // Ausschnitt einer Aufnahme zu einem Satz: aus einem Päckchen oder aus einem Dialog (part_dialog.js). a, b in Sekunden
 const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : null, k = e && (item.tal ? item.tal.k : item.dlg.i); return e ? { e, k, a:e.t[k], b:e.t[k + 1] } : null; };
@@ -71,13 +103,13 @@ const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang,
 function talPlay(item, rate, ev, auto, mark){
   stopSound(); const tok = ++TALP.tok, slow = !!rate && rate < 0.8, off = soundOn(mark || item.target, slow);
   const end = err => { clearInterval(TALP.timer); off(); if (ev) ev.end(err); };
-  const c = clipOf(item); (c ? clipPart(c.e, c.k, c.k + 1) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b }) => {
+  const c = clipOf(item); (c ? clipPart(c.e, c.k, c.k + 1, item.target) : Promise.reject(new Error('keine Aufnahme'))).then(({ el, a, b, ms }) => {
     if (tok !== TALP.tok) { off(); return; }
     let on = false;
     clearInterval(TALP.timer); audioEl = el; el.onended = null; el.playbackRate = slow ? TON_SLOW : 1; el.currentTime = a;
     el.onpause = () => { if (el.paused && tok === TALP.tok && on) { on = false; end(false); } };
     return el.play().then(() => {
-      on = true; if (ev) ev.start('native', (c.b - c.a) * 1000 / el.playbackRate);
+      on = true; if (ev) ev.start('native', ms / el.playbackRate);
       TALP.timer = setInterval(() => { if (tok !== TALP.tok) { clearInterval(TALP.timer); return; } if (el.currentTime >= b || el.ended) { el.pause(); if (on) { on = false; end(false); } } }, 30);
     });
   }).catch(err => {

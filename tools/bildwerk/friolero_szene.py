@@ -1,4 +1,4 @@
-# Friolero als 3D-Szene: Strandstühle von hinten in der tiefen Sonne, zwei Leute unterm Sonnenschirm, eine in Daunenjacke. Ausgabe: ids.png (Flächen), licht.png (Licht auf mattem Weiß)
+# Friolero als 3D-Szene: Strandstühle von hinten in der tiefen Sonne, zwei Leute unterm Sonnenschirm; die Frierende wirft nur Schatten. Ausgabe: ids.png (Flächen), licht.png (Licht auf mattem Weiß)
 import bpy, math, random, sys, json, addon_utils
 import numpy as np
 from mathutils import Vector
@@ -55,13 +55,13 @@ def stuhl(at,rot,sf,bauch=.05):
         rohr(T(kurve([(s*w,.36,0),(s*w,.02,.20),(s*w,-.13,.36),(s*w*.99,-.27,.72),(s*w*.93,-.292,.775),(s*w*.8,-.298,.79)])),.0125,'rohr'); rohr(T(kurve([(s*(w+.03),-.36,0),(s*(w+.03),-.2,.2),(s*(w+.03),.0,.41),(s*(w+.03),.05,.43),(s*(w+.03),.3,.43),(s*(w+.03),.36,.39),(s*(w+.03),.37,0)])),.0125,'rohr')
         vs=[]; [vs.append((s*(w+.03)+a,b,c)) for b in (.0,.33) for a in (-.028,.028) for c in (.44,.465)]; obj(T(vs),[(0,1,3,2),(4,6,7,5),(0,2,6,4),(1,5,7,3),(1,3,7,5),(0,4,6,2)],'holz',False)
     rohr(T([(-w*.82,-.298,.79),(w*.82,-.298,.79)]),.0125,'rohr'); rohr(T([(-w-.03,-.36,.012),(w+.03,-.36,.012)]),.0125,'rohr')
-    N,M=26,30; vs=[]; fs=[]; col=[]
+    N,M=26,36; vs=[]; fs=[]; col=[]
     for j in range(M+1):
         t=j/M; z=.24+t*.535; y=-.045-(z-.24)*.46
         for i in range(N+1):
             u=2*i/N-1; b=(1-u*u)*(bauch*math.sin(math.pi*min(1,t*.9+.12))+.012); f=.006*math.sin(u*9+t*5)*(1-abs(u)); vs.append((u*w*.985,y-b-f,z-(1-u*u)*.012*(t>.97)))
     for j in range(M):
-        for i in range(N): a=j*(N+1)+i; fs.append((a,a+1,a+N+2,a+N+1)); col.append(int((i*7//N)%2))
+        for i in range(N): a=j*(N+1)+i; fs.append((a,a+1,a+N+2,a+N+1)); col.append((M-1-j)*9//M%2)
     o=obj(T(vs),fs,[sf,sf+'2']); o.data.polygons.foreach_set('material_index',col)
 # --- Leute von hinten. Maße in Metern, Sitz bei z .24
 def kopf(P,h,neig=0): return weich(ell(P,(neig,-.06,h),(.076,.098,.108)),ell(P,(neig,-.035,h-.055),(.062,.085,.075)),.03)
@@ -99,19 +99,6 @@ def frierende(at,rot,h=1.0):
             w=np.arctan2(P[...,1]+.12,P[...,0]); q=np.sqrt((P[...,0]/a)**2+((P[...,1]+.12)/b)**2); zz=z+.012*np.sin(w+1.2)-.05*(P[...,1]+.12); d1=np.sqrt(((q-1)*.115)**2+((P[...,2]-zz)*.92)**2)-k-.006*np.sin(w*5+P[...,2]*50); d=np.minimum(d,d1) if np.ndim(d)==0 else weich(d,d1,.008)
         return d-.005*rausch(P,55,9)
     koerper(schal,(-.26,-.32,sh-.08),(.26,.1,sh+.2),'schal',at,rot,.006)
-    # Becher in der linken Hand: Der Henkel zeigt nach außen zur Faust, der Becher zum Körper. Die Fingerspitzen kommen innen durch den Henkel,
-    # der Daumen liegt oben auf dem Henkel und zeigt zum Becher
-    n=36; vs=[];fs=[]; pr=[(0,.862),(.050,.862),(.055,.876),(.060,1.012),(.055,1.012),(.050,.89),(0,.89)]; hx,by=-.446,.205; bx=hx+.138
-    for q,z in pr: vs+=[(bx+q*math.cos(k*6.2832/n),by+q*math.sin(k*6.2832/n),z) for k in range(n)]
-    for a in range(len(pr)-1): fs+=[(a*n+k,a*n+(k+1)%n,(a+1)*n+(k+1)%n,(a+1)*n+k) for k in range(n)]
-    obj(dreh(vs,at,rot),fs,'becher'); rohr(dreh(kurve([(bx-.052,by,.988),(bx-.095,by,.990),(hx+.006,by,.973),(hx,by,.935),(hx+.008,by,.900),(bx-.095,by,.884),(bx-.050,by,.888)],6),at,rot),.0095,'becher')
-    def hand(P):
-        d=9
-        for k in range(4): f=ell(P,(hx+.006+.003*k,by-.012,.961-.0195*k),(.036-.002*k,.040,.0120)); d=f if k==0 else weich(d,f,.008)
-        d=weich(d,ell(P,(hx-.012,by-.010,.932),(.030,.038,.044)),.012); d=weich(d,kapsel(P,(-.434,.172,.815),(hx-.010,by-.012,.910),.040,.033)[0],.018)
-        d=weich(d,kapsel(P,(hx-.022,by-.022,.950),(hx-.004,by-.018,.992),.016,.0145)[0],.012)
-        return weich(d,kapsel(P,(hx-.004,by-.018,.994),(hx+.048,by-.008,1.006),.0140,.0115)[0],.006)
-    koerper(hand,(-.56,.06,.75),(-.32,.32,1.05),'hand',at,rot,.004)
     # Schalende über der Lehne, Fransen
     N=30; vs=[]; fs=[]; bahn=kurve([(-.17,sh+.10),(-.30,sh+.085),(-.40,.818),(-.442,.76),(-.440,.66),(-.425,.55),(-.415,.45)],5)
     for i in range(N+1):
@@ -149,7 +136,8 @@ sand()
 PA=(-1.44,.10); PB=(-.68,.24); PF=(.98,-.10)
 stuhl(PA,.10,'stoff'); mensch(VOR(PA,.10,.085),.10,1.03,.195,arml=((-.36,-.02,.50),(-.33,.25,.485)),haar='kurz',neig=.012)
 stuhl(PB,-.06,'stoff'); mensch(VOR(PB,-.06,.085),-.06,.985,.165,m=('haut','hemd2'),armr=((.35,.0,.52),(.40,.22,.72)),haar='dutt',neig=-.022); strohhut(VOR(PB,-.06,.085),-.06,.985,-.022)
-stuhl(PF,.13,'stofff',.085); frierende(VOR(PF,.13,.10),.13,1.0)
+vorher=set(sc.collection.objects); stuhl(PF,.13,'stofff',.085); frierende(VOR(PF,.13,.10),.13,1.0)
+for o in set(sc.collection.objects)-vorher: o.visible_camera=False   # Sie selbst kommt aus friolero_figur.jpg, von hier nur ihr Schatten im Sand
 # Glas mit Halm in ihrer Hand
 g=dreh([(.415,.275,.70)],VOR(PB,-.06,.085),-.06)[0]; rohr([(g[0],g[1],g[2]),(g[0]+.004,g[1],g[2]+.07),(g[0]+.008,g[1],g[2]+.13)],.034,'glas',16); rohr([(g[0],g[1],g[2]+.05),(g[0]+.05,g[1],g[2]+.21)],.005,'stange',6)
 schirm((-1.34,.66,0),(.07,-.10,.2))

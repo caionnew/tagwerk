@@ -190,8 +190,7 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     4. *Nichts, was man für einen Fehler halten kann.* Kein Raster ohne benennbaren Grund (das Wolkenband vor dem Mond), keine falsch gebauten Dinge (Haus ohne Seiten, Kahn wie eine Schale).
     5. *Ein Detail aus dem Land,* das man benennen kann (Falunrot mit weißen Ecken, Rollläden, Gräte vom Mittagessen).
     6. *Ein lautes Ding, der Rest ist leise.* Genau eines hebt sich ab (rotes Haus, helles Fenster, die eine in Rot), alles andere bleibt dunkel oder teilt sich zwei, drei verwandte Farben. Viele Farben gleich stark nebeneinander, jede mit Umriss, wirken wie Bausteine: so die verworfene Fassung von friolero mit sechs bunten Gestalten auf der Promenade („sehr geometrisch“, „Farbblöcke“). An der Menge glatter Fläche liegt es nicht, Mångata hat genauso viel.
-    7. *Körper, Stoff und Falten nicht aus Kurven von Hand,* sondern aus der 3D-Szene. Frei gezeichnete Menschen aus Rundstäben sehen nach Baukasten aus. Von Hand gehen klare Umrisse: Katze, Hahn, Tasse.
-    8. *Haltung wie in echt, vor dem Zeigen selbst nachgemacht.* Welche Hand, wohin zeigt der Daumen, wo sitzt der Henkel (linke Hand: Henkel nach außen, Becher zum Körper, Daumen oben)? Bei friolero zweimal falsch, beide Male hat er es sofort gesehen.
+    7. *Menschen und Hände nie selbst bauen,* weder aus Kurven noch in 3D: erst wie ein Baukasten, dann hielt die Hand den Becher zweimal falsch. Sie kommen aus einem Bildmodell, das der Nutzer bedient: Der Prompt kommt von hier, er sucht das beste Bild aus und schickt es (friolero, 26.12.67; Prompt und Weg in tools/bildwerk/LIESMICH.md). Übernommen werden nur Umrisse und Licht, gedruckt wird wie immer. Als dunkle Silhouette ohne sichtbare Hände geht es auch aus der 3D-Szene. Von Hand gehen klare Umrisse: Katze, Hahn, Tasse.
   - **Ablauf:** Pointe in einem Satz, dann eine Probe neben allen alten Fassungen zeigen.
   - **Kommt auf das Bild an:**
     - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
@@ -202,7 +201,7 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     - *Menschen* als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
   - **Gestrichen,** weil es nicht stimmte: „drei bis fünf Farben“ (es sind sechs bis dreizehn; wichtig ist, dass zwei oder drei das Bild bestimmen und der Rest Akzent bleibt), „ein Licht je Bild“, „immer drei Ebenen“, „alles steht auf etwas“.
   - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen. Bewegte Ebene (`vorn`) klein halten, auf „Heute“ läuft sie zwölfmal je Sekunde; was davor steht, kommt nach `davor`.
-  - **Bildmodelle:** zurzeit keine, Gründe in ZURUECKGESTELLT.md.
+  - **Bildmodelle:** nur als Vorlage für Menschen (Punkt 7), nie als fertiges Bild; Gründe in ZURUECKGESTELLT.md.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

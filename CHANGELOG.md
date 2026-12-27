@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.67
+**Bild zu ‹friolero›:** Die Frierende ist neu, mit einer Hand, die den Becher wirklich hält. Umrisse und Licht kommen aus einem erzeugten Bild, gedruckt ist sie in unseren Punkten. Die Strandstühle haben jetzt alle Querstreifen.
+
 ## 26.12.66
 **Bild zu ‹friolero›:** Der Becher liegt jetzt richtig in der linken Hand, Henkel nach außen, Becher zum Körper, Daumen oben auf dem Henkel.
 

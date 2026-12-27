@@ -62,13 +62,13 @@ Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwi
 
 ## Aufnahmen nach der Matrix planen
 
-`TEMPO` und `PLAN` in `tools/regie.js` geben jedem Lesetext ein Tempo, damit jede Sprachstufe ruhig, normal und schnell vorkommt. Vorgabe ist nicht Ergebnis: `node tools/stufen.js --matrix <Ordner mit index.json>` misst, was in welchem Feld liegt. Stand 27.12.: Die ersten 36 Aufnahmen ohne Vorgabe lagen fast alle bei B2, ruhig bis schnell; B1 und C1 waren leer oder fast leer.
+`TEMPO`, `PLAN` und `PLAN_REIHEN` in `tools/regie.js` geben jedem Lesetext und jeder Reihe ein Tempo, damit jede Sprachstufe ruhig, normal und schnell vorkommt. Vorgabe ist nicht Ergebnis: `node tools/stufen.js --matrix <Ordner mit index.json>` misst, was in welchem Feld liegt. Stand 27.12.: Die ersten 36 Aufnahmen ohne Vorgabe lagen fast alle bei B2, ruhig bis schnell; B1 und C1 waren leer oder fast leer. Mit Plan (aufgenommen + geplant): Schwedisch B1 7/6/5, B2 14/18/8, C1 2/1/1; Spanisch B1 0/5/2, B2 20/44/16, C1 4/2/0 (ruhig/normal/schnell). Leer bleiben die Spalte „wie unter Freunden“ bei allem, was länger als ein Satz ist, dazu Spanisch B1 ruhig und C1 schnell.
 
 ## Lücken, in dieser Reihenfolge
 
 1. **Dialoge** (Form „zwei reden“), zuerst zwei Felder je Sprache: leichte Sprache schnell und locker, schwerere Sprache ruhig. Zwei Sprecher in einer Anfrage gehen (`duo`). Erst Fragen, dann mitlesen, dann eine Rolle übernehmen: So wird aus Hören Sprechen.
 2. **Nach den ersten Aufnahmen mit Tempo-Vorgabe:** Matrix messen. Wirkt „fast“ nicht, denselben Text mit anderer Stimme oder stärkerer Vorgabe.
-3. **B1 fehlt** bei den Texten fast ganz (Schwedisch 1, Spanisch 2 Lesetexte). Kurze, leichte Texte, schnell gesprochen, füllen das Feld, das zu gutem Wortschatz und schwächerem Ohr passt.
+3. **B1 ist dünn** (Lesetexte: Schwedisch 1, Spanisch 2; den Rest tragen vier Reihen). Kurze, leichte Texte, schnell gesprochen, füllen das Feld, das zu gutem Wortschatz und schwächerem Ohr passt.
 4. **C1 wie unter Freunden:** Umgangssprache mit schwerem Inhalt, als Dialog.
 5. **Haltung hören** („Wie ist es gemeint?“, IDEEN.md, 6d): derselbe Satz ehrlich, genervt, ironisch.
 6. **Satzbank mit Aufnahmen:** Dann hängt das Hördiktat nicht mehr an der Stimme des Geräts.

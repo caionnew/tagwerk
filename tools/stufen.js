@@ -27,11 +27,12 @@ function stufen(app){
 const file = o => `/* Schwierigkeit je Text, erzeugt von tools/stufen.js (dort erklärt), nicht von Hand ändern. 3 bis unter 4 ist B1, 4 bis unter 5 B2, ab 5 C1. */\n/** @type {Record<string, number>} */\nconst STUFEN = {\n${Object.entries(o).map(([k, v]) => `  '${k}':${v}`).join(',\n')}\n};\n`;
 /* Die Matrix aus Sprache und Vortrag: wie viele Aufnahmen in jedem Feld liegen, gemessen, dazu was die Regie noch vorhat */
 function matrix(app, texte){
-  const TEXTS = app.get('TEXTS'), SERIES = app.get('SERIES'), TELL = app.get('TELL'), S = app.get('STUFEN'), { PLAN } = require('./regie.js'), rows = ['B1', 'B2', 'C1'], cols = ['ruhig', 'normal', 'schnell', 'Freunde'], out = [];
+  const TEXTS = app.get('TEXTS'), SERIES = app.get('SERIES'), TELL = app.get('TELL'), S = app.get('STUFEN'), { PLAN, PLAN_REIHEN } = require('./regie.js'), rows = ['B1', 'B2', 'C1'], cols = ['ruhig', 'normal', 'schnell', 'Freunde'], out = [];
   for (const lang of ['sv', 'es']) {
     const m = rows.map(() => cols.map(() => [0, 0])), put = (k, body) => { const e = texte[k], d = { s:S[k], v:0 }; if (!e) return false; d.v = app.get('paceShift')(app.get('tonTempo')(lang, body, e)); const c = app.get('hearCell')(d); m[c[0]][c[1]][0]++; return true; };
-    TEXTS[lang].forEach(t => { const k = `${lang}:${t.id}`; if (put(k, t.body)) return; const c = ['ruhig', 'normal', 'schnell'].findIndex(x => PLAN[lang][x].includes(t.id)); if (c >= 0) m[Math.min(2, Math.floor(S[k]) - 3)][c][1]++; });
-    SERIES[lang].forEach(s => s.parts.forEach((p, i) => put(`${lang}:${s.id}-${i + 1}`, p.body))); TELL[lang].forEach(s => put(`${lang}:nz-${s.id}`, s.s.join(' ')));
+    const plan = (P, k, id) => { const c = ['ruhig', 'normal', 'schnell'].findIndex(x => P[lang][x].includes(id)); if (c >= 0) m[Math.min(2, Math.floor(S[k]) - 3)][c][1]++; };
+    TEXTS[lang].forEach(t => { const k = `${lang}:${t.id}`; if (!put(k, t.body)) plan(PLAN, k, t.id); });
+    SERIES[lang].forEach(s => s.parts.forEach((p, i) => { const k = `${lang}:${s.id}-${i + 1}`; if (!put(k, p.body)) plan(PLAN_REIHEN, k, s.id); })); TELL[lang].forEach(s => put(`${lang}:nz-${s.id}`, s.s.join(' ')));
     out.push(`${lang.padEnd(4)}${cols.map(c => c.padStart(10)).join('')}`, ...rows.map((r, i) => r.padEnd(4) + m[i].map(([a, b]) => (b ? `${a} (+${b})` : String(a)).padStart(10)).join('')));
   }
   return out.join('\n');

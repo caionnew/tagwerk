@@ -44,9 +44,10 @@ test('Nacherzählen: Die Geschichte passt zur Hörstufe, der Vortrag zählt mit;
   run("DB.ear.es.h = 3; { const s = TELL.es.find(x => x.id === tellNext('es')), b = s.s.join(' '); globalThis.wasId = s.id; TON.list['es:nz-' + s.id] = { h:hash(b), t:[0, 5] }; }"); assert.notEqual(run("tellNext('es')"), run('globalThis.wasId'), 'rasend schnell gesprochen ist sie nicht mehr die leichteste');
 });
 test('Regie nach der Matrix: jeder offene Lesetext hat genau ein Tempo, jede Sprachstufe mehrere', () => {
-  const { PLAN, REGIE } = require('../../tools/regie.js'), done = 'vasaforhoret tvattstugan pomperipossa offentlighet hoahoa burken barplockarna algtestet lizarraga entierrotomate irulegi sevendepueblo'.split(' ');
+  const { PLAN, PLAN_REIHEN, REGIE } = require('../../tools/regie.js'), done = 'vasaforhoret tvattstugan pomperipossa offentlighet hoahoa burken barplockarna algtestet lizarraga entierrotomate irulegi sevendepueblo'.split(' ');
   for (const l of ['sv', 'es']) {
     const all = Object.values(PLAN[l]).flat(); assert.equal(new Set(all).size, all.length); assert.deepEqual([...app.get('TEXTS')[l]].map(t => t.id).filter(id => !all.includes(id) && !done.includes(id)), []);
+    assert.deepEqual(Object.values(PLAN_REIHEN[l]).flat().sort(), [...app.get('SERIES')[l]].map(s => s.id).sort(), 'jede Reihe hat ein Tempo');
     const lv = k => new Set(PLAN[l][k].map(id => Math.floor(S[`${l}:${id}`]))); assert.ok(lv('ruhig').size > 1 && lv('normal').size > 1); assert.ok(!Object.keys(REGIE).some(k => /, (?:slow|natural|fast).*, (?:slow|natural|fast) /.test(REGIE[k][1])));
   }
 });

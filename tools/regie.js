@@ -91,7 +91,13 @@ const PLAN = {
   sv:{ ruhig:['samer', 'alvamyrdal', 'friskolor', 'miljonprogrammet', 'kiruna'], normal:['meankieli', 'nato', 'dagenh', 'kalleanka', 'almedalen'], schnell:['grannenslon', 'systembolaget', 'studentflak', 'vasaloppet', 'vargen'] },
   es:{ ruhig:['memoria', 'chile', 'lince', 'bolivia', 'marmenor', 'barcelona', 'once'], normal:['cholitas', 'campoamor', 'casco', 'uruguay', 'eccehomo', 'silbo', 'mate'], schnell:['flechas', 'diego', 'inocentes', 'desfile', 'hora', 'uvas', 'ratonperez'] }
 };
-for (const [lang, p] of Object.entries(PLAN)) for (const [k, ids] of Object.entries(p)) for (const id of ids) REGIE[`${lang}:${id}`][1] += ', ' + TEMPO[k];
+// Reihen bekommen ihr Tempo je Reihe, denn der Erzähler bleibt derselbe. Die drei leichten schwedischen füllen die Zeile B1
+const PLAN_REIHEN = {
+  sv:{ ruhig:['tvamammor', 'beredskap'], normal:['amerika', 'palme'], schnell:['hvad'] },
+  es:{ ruhig:['sefarad', 'guerracasa'], normal:['los33', 'guerralarga', 'cuenca'], schnell:['transistores'] }
+};
+const pace = (what, plan) => { for (const [lang, p] of Object.entries(plan)) for (const [k, ids] of Object.entries(p)) for (const id of ids) what[`${lang}:${id}`][1] += ', ' + TEMPO[k]; };
+pace(REGIE, PLAN); pace(REIHEN, PLAN_REIHEN);
 /* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Spanisch bekommt die Stimme verschliffen zu lesen („cansao“) und
    dazu eine zweite, deutliche Fassung; Schwedisch verschleift sie bei normaler Schreibung von selbst (Hörtest vom 27.12.). min: Das
    zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht bei den verschliffenen weniger Übereinstimmung. */
@@ -109,4 +115,4 @@ const POSTKARTEN = {
 };
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, PLAN_REIHEN, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE };

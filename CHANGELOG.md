@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.57
+**Auch die Reihen haben ihren Platz in der Matrix.** Jede Reihe bekommt für die Aufnahme ein Tempo, das zu ihrem Ton passt. Damit ist alles eingeplant, was noch aufgenommen wird. Die leichten schwedischen Reihen sprechen ruhig, normal und schnell und füllen so die Stufe B1.
+
 ## 26.12.56
 **Hören und Sprechen aus einem Guss.** Statt eigener Zahlen in jeder Übung gibt es jetzt zwei Achsen für alles: Sprache (was gesagt wird) und Vortrag (wie es gesagt wird). Das Konzept mit allen Kombinationen steht in `docs/HOEREN.md`.
 - **Eine Stufe statt Etiketten daneben:** B1, B1+, B2, B2+ oder C1 ergibt sich beim Hören aus Text und Vortrag. Ein B2-Text, ruhig gelesen, kann B1+ sein, eine leichte Geschichte, schnell erzählt, B2+. „Ruhig“ und „zügig“ aus 26.12.55 stehen nicht mehr extra da.

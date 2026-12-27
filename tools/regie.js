@@ -23,7 +23,7 @@ const REGIE = {
   'sv:systembolaget':['Callirrhoe', 'easy-going, wry'],
   'sv:miljonprogrammet':['Umbriel', 'reflective documentary, matter-of-fact'],
   'sv:dagenh':['Laomedeia', 'cheerful retelling, sense of occasion'],
-  'sv:kalleanka':['Leda', 'cosy, fond, slightly amused'],
+  'sv:kalleanka':['Autonoe', 'cosy, fond, slightly amused'],
   'sv:studentflak':['Zephyr', 'bright and energetic'],
   'sv:almedalen':['Sadaltager', 'knowledgeable, relaxed summer radio'],
   'sv:vargen':['Algenib', 'nature documentary, low and intent'],
@@ -54,7 +54,7 @@ const REGIE = {
   'es:lince':['Algenib', 'nature documentary, low and hopeful'],
   'es:cholitas':['Sadachbia', 'spirited, crowd excitement kept under control'],
   'es:campoamor':['Gacrux', 'dignified portrait, underlying urgency'],
-  'es:ratonperez':['Leda', 'fairy-tale tone, playful'],
+  'es:ratonperez':['Autonoe', 'fairy-tale tone, playful'],
   'es:mate':['Rasalgethi', 'sociable, relaxed']
 };
 /* Nacherzählen (seit 26.12.52): kurze Geschichten, drei je Anfrage, denn gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag).
@@ -86,8 +86,8 @@ const REIHEN = {
 /* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Der Text für die Stimme steht dort schon verschliffen („Va ska ru
    göra“). min: Das zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht hier weniger Übereinstimmung. */
 const ALLTAG = {
-  sv:[['Zubenelgenubi', 'fast casual chat with a close friend, relaxed'], ['Leda', 'fast casual chat with a close friend, lively']],
-  es:[['Leda', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, relaxed']],
+  sv:[['Zubenelgenubi', 'fast casual chat with a close friend, relaxed'], ['Laomedeia', 'fast casual chat with a close friend, lively']],
+  es:[['Laomedeia', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, relaxed']],
   min:0.6,
   // Erst nach dem Hörtest aufnehmen (sein Einwand, 27.12.: Verwirrt „å“ für „att“ die Stimme, oder verschleift sie von selbst?). Bis dahin
   // lässt „Alles“ diese Sätze aus. Nach seiner Antwort: Schreibung in src/data/alltag.js anpassen, dann frei:true
@@ -110,6 +110,16 @@ const HOERTEST = {
     ['Se me ha olvidado el móvil.', 'Se me ha olvidao el móvil.'],
     ['¿Dónde has dejado el coche?', '¿Dónde has dejao el coche?']]
 };
+/* Postkarten (seit 26.12.54): je Absenderin eine Stimme, die sonst nirgends liest (Test) und die ganze Geschichte über bleibt. Zuerst ein
+   Vorsprechen: zwei Stimmen lesen denselben erfundenen Kartentext, er sucht aus. Danach stimme eintragen und frei:true.
+   Zweiter Eintrag einer Stimme: Ersatz, falls die Schnittstelle die Kennung aus der größeren Bibliothek nicht annimmt (der Ersatz liest auch anderswo: Bliebe es dabei, dort tauschen). */
+const POSTKARTEN = {
+  frei:false,
+  sv:{ stimme:['Leda'], ton:'reading her own postcard to a friend, warm, a smile in the voice',
+    vorsprechen:{ stimmen:[['Leda'], ['Pulcherrima']], text:'Hej! Jag sitter på ett kafé vid hamnen och väntar på bussen. Det blåser så mycket att måsarna flyger baklänges. I morse köpte jag en kanelbulle, och innan jag hann betala hade en mås snott den. Kvinnan i kassan skrattade och gav mig en ny. Så nu vet jag: här äter man inomhus. Kram!' } },
+  es:{ stimme:['es-es-commercial-3', 'Zephyr'], ton:'reading her own postcard to a friend, warm, direct, a little dry',
+    vorsprechen:{ stimmen:[['es-es-commercial-3', 'Zephyr'], ['es-es-techagent-5', 'Laomedeia']], text:'¡Hola! Te escribo desde una terraza del puerto. Hace tanto viento que las servilletas salen volando y el camarero corre detrás de ellas. He pedido un café solo y me ha traído también un trozo de tortilla: «Para que no te lleve el viento». Creo que me voy a quedar un rato más. ¡Un abrazo!' } }
+};
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, PROBE };
+module.exports = { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, POSTKARTEN, PROBE };

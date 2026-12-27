@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.54
+**Postkarten mit eigener Stimme.** Elin und Marta bekommen je eine Stimme, die sonst nirgends in der App liest und die ganze Geschichte über bleibt.
+- **Zuerst ein Vorsprechen:** „Vertonen“ nimmt je Sprache zwei Stimmen mit demselben erfundenen Kartentext auf. Ist eine ausgesucht, kommen alle Karten dran, in jeder Fassung nach Jahreszeit. Für Marta stehen zwei Stimmen aus Spanien zur Wahl.
+- Die Taste unter der Karte spielt dann die Aufnahme, mit dem Gruß am Schluss. Noch einmal tippen hält sie an. Ohne Aufnahme liest wie bisher die Stimme des Geräts.
+- Der Bericht nennt Postkarten nur als Summe, ohne Orte und Wörter, damit er nichts von der Geschichte verrät.
+- „Vertonen“: „Nur …“ bricht ein laufendes „Alles“ nicht mehr ab, sondern zieht nur vor.
+
 ## 26.12.53
 **Alltagssprache: Hördiktat, wie unter Freunden gesprochen.** Vorbereitet; erscheint unter „Hören und Sprechen“, sobald die Aufnahmen da sind.
 - 40 Sätze je Sprache, zwei Stimmen, schnell und verschliffen: ‹och› und ‹att› wie ‹å›, ‹de› und ‹dem› wie ‹dom›, ‹du› wie ‹ru›; ‹cansado› wie ‹cansao›, ‹para› wie ‹pa›. Dazu Wörter, die gleich klingen und anders geschrieben werden: ‹a ver› und ‹haber›, ‹tuvo› und ‹tubo›, ‹haya› und ‹halla›.

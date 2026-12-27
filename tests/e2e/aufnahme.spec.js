@@ -68,3 +68,14 @@ test('Aufnahme beim Nacherzählen: läuft durch, zählt als gehört, „Langsam�
   await expect(page.locator('.dsub')).toContainText('Einmal gehört', { timeout:10000 });
   await expect(page.locator('.dtrack .dp.t')).toHaveCount(n);
 });
+test('Aufnahme auf der Postkarte: Die Taste spielt sie ab, noch einmal tippen hält an; ohne Aufnahme liest das Gerät', async ({ page }) => {
+  const card = app.get('POST').sv.story[0], day = '2026-12-20', text = app.get('postSaid')('sv', card, day), h = app.get('hash')(text);
+  await page.addInitScript(fakes); await page.addInitScript(() => { window.__dur = 60; });
+  await page.route('**/ton/**', r => (r.request().url().endsWith('index.json') ? r.fulfill({ json:{ v:1, texte:{ ['sv:pk-' + h]:{ f:`sv-pk-${h}.0a0a0a0a.ogg`, h, t:[0, 60], v:'Leda' } } } }) : r.fulfill({ contentType:'audio/ogg', body:'ton' })));
+  const db = freshDB('sv'); db.post = { sv:{ v:2, n:1, got:[{ id:card.id, d:day }] } };
+  await seed(page, db); await page.goto(APP); await page.waitForTimeout(2000);
+  await page.click('[data-a=tab][data-v=extra]'); await page.click('[data-a=ref][data-r=post]'); await page.click('.ptile');
+  const say = page.locator('[data-a=postsay]'), el = () => page.evaluate(() => { const x = window.__ton.find(y => y.plays); return x ? [x.plays, x.paused] : null; });
+  await say.click(); await expect.poll(el).toEqual([1, false]); expect(await page.evaluate(() => window.__said.length)).toBe(0);
+  await say.click(); await expect.poll(el).toEqual([1, true]); await expect(page.locator('.postpop .pcard')).toBeVisible();
+});

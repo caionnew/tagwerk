@@ -175,7 +175,7 @@ test('Jahreszeit nach dem Monat der Ankunft: Text und Vorlesen passen zusammen',
   assert.match(r.jul, /med gräs mellan brädorna/);
   assert.doesNotMatch(r.jul, /\{\}/);
   assert.doesNotMatch(r.deJul, /postde|Auf Deutsch/);
-  assert.match(r.deJul, /data-a="speak"[^>]*data-text="[^"]*med gräs mellan brädorna/);
+  assert.match(r.deJul, /data-a="postsay"[^>]*data-text="[^"]*med gräs mellan brädorna[^"]*Kram, Elin\./);
   assert.equal(r.map, 'w');
 });
 

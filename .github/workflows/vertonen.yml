@@ -1,4 +1,4 @@
-# Nimmt Lesetexte, Nacherzählen und Reihen mit einer Computerstimme von Google auf (tools/vertonen.js) und veröffentlicht sie mit der App.
+# Nimmt Postkarten, Lesetexte, Nacherzählen und Reihen mit einer Computerstimme von Google auf (tools/vertonen.js) und veröffentlicht sie mit der App.
 # Einmalig: Schlüssel von aistudio.google.com/apikey unter Settings → Secrets and variables → Actions als GEMINI_API_KEY eintragen.
 # Starten: Actions → Vertonen → „Run workflow“. Anleitung: docs/INSTALL.md, „Aufnahmen“.
 # Die Dateien liegen im Zweig „ton“, der immer nur einen Commit hat: So wächst das Repo nicht mit jeder neuen Fassung, und Updates
@@ -10,7 +10,7 @@ on:
       umfang:
         description: Was aufnehmen?
         type: choice
-        options: ['Alles', 'Nur Alltagssprache', 'Nur Nacherzählen', 'Nur Lesetexte', 'Nur Reihen', 'Probe (vier Lesetexte)']
+        options: ['Alles', 'Nur Postkarten', 'Nur Alltagssprache', 'Nur Nacherzählen', 'Nur Lesetexte', 'Nur Reihen', 'Probe (vier Lesetexte)']
         default: 'Alles'
       neu:
         description: 'Nur diese noch einmal, etwa sv:burken,es:nz-dali,sv:palme-2 (sonst leer lassen)'
@@ -53,7 +53,7 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ]; then set -- --weiter
           elif [ -n "$NEU" ]; then set -- --neu "$NEU"
           else case "$UMFANG" in
-            Alles) set -- --was alles;; *Alltagssprache) set -- --was alltag;; *Nacherzählen) set -- --was nacherzaehlen;; 'Nur Lesetexte') set -- --was texte;; *Reihen) set -- --was reihen;; *) set -- --probe;;
+            Alles) set -- --was alles;; *Postkarten) set -- --was postkarten;; *Alltagssprache) set -- --was alltag;; *Nacherzählen) set -- --was nacherzaehlen;; 'Nur Lesetexte') set -- --was texte;; *Reihen) set -- --was reihen;; *) set -- --probe;;
           esac; fi
           node tools/vertonen.js --ziel ton "$@"
       # Auch nach einem Abbruch sichern, was schon aufgenommen ist

@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), os = require('os'), path = require('path');
 const { readWav, writeWav, cut, level, pauses, weight } = require('../../tools/tonschnitt.js');
 const { script, compare, main, jobs, bundles, ask } = require('../../tools/vertonen.js');
-const { REGIE, NACHERZAEHLEN, REIHEN, PROBE } = require('../../tools/regie.js');
+const { REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, POSTKARTEN, PROBE } = require('../../tools/regie.js');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp(), RATE = 8000;
 // „Sprache“: Ton mit schwankender Lautstärke, so lang, wie der Text erwarten lässt; Kommas werden kurze Pausen
@@ -115,9 +115,9 @@ test('Nacherzählen: drei Geschichten in einer Anfrage, danach drei Dateien mit 
   const b = bundles(jobs(app).filter(j => j.kind === 'reihen')); assert.ok(b.every(x => x.script.length < 5100 && new Set(x.units.map(u => u.pack)).size === 1)); assert.ok(b.some(x => x.units.length === 3)); assert.ok(b.length < 40, String(b.length));
 });
 test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache (sobald freigegeben), Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
-  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['hoertest', 'alltag', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
+  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['hoertest', 'vorsprechen', 'postkarten', 'alltag', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
   const d = dir(); fs.writeFileSync(path.join(d, 'auftrag.json'), '{"umfang":"alle","leer":0,"fehl":{}}');
-  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:11 })); assert.equal(r.done, 2 + 24 + 2); assert.equal(index(d).texte['sv:hoertest'].t.length, 19); assert.ok(!index(d).texte['sv:tal-1'], 'erst nach dem Hörtest'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
+  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:13 })); assert.equal(r.done, 2 + 4 + 24 + 2); assert.ok(!Object.keys(index(d).texte).some(k => k.includes(':pk-')), 'Postkarten erst nach dem Vorsprechen'); assert.equal(index(d).texte['sv:hoertest'].t.length, 19); assert.ok(!index(d).texte['sv:tal-1'], 'erst nach dem Hörtest'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
   await assert.rejects(run(dir(), ['--was', 'quatsch'], fakeApi()), /Unbekannter Umfang/);
 });
 test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft, ohne sie neu aufzunehmen', async () => {
@@ -132,6 +132,36 @@ test('Alltagssprache: die Stimme liest die gesprochene Schreibung, zwei Päckche
   const d = dir(), api = fakeApi(), r = await run(d, ['--was', 'alltag'], api), A = app.get('ALLTAG'); assert.deepEqual([r.done, r.open], [4, 0]);
   const tts = api.seen.filter(b => b.model.endsWith('-tts')); assert.equal(tts.length, 2); assert.match(tts[0].input[0].content[0].text, /^Va ska ru göra ikväll\?\n\n<short pause> Jag orkar inte gå ut å handla nu\./);
   for (const lang of ['sv', 'es']) A[lang].forEach((p, n) => { const e = index(d).texte[`${lang}:tal-${n + 1}`]; assert.equal(e.t.length, p.length + 1); assert.equal(e.h, app.get('hash')(app.get('talText')(lang, n))); });
+});
+test('Postkarten: Stimmen, die sonst nirgends lesen; jede Fassung nach Jahreszeit; Bericht und Verzeichnis verraten weder Orte noch Wörter', async () => {
+  const others = new Set([...Object.values(REGIE), ...Object.values(NACHERZAEHLEN).flat(), ...Object.values(REIHEN), ...ALLTAG.sv, ...ALLTAG.es].map(x => x[0]));
+  for (const l of ['sv', 'es']) { assert.ok(!others.has(POSTKARTEN[l].stimme[0]), l); POSTKARTEN[l].vorsprechen.stimmen.forEach(v => assert.ok(!others.has(v[0]), v[0])); assert.ok(POSTKARTEN[l].vorsprechen.stimmen.some(v => v[0] === POSTKARTEN[l].stimme[0])); }
+  const d = dir(), api = fakeApi({ garble:'något helt annat' }), log = [], P = app.get('POST'), postSaid = app.get('postSaid'), hash = app.get('hash');
+  await run(d, ['--was', 'postkarten'], fakeApi()); assert.deepEqual(Object.keys(index(d).texte).sort(), ['es:vorsprechen-1', 'es:vorsprechen-2', 'sv:vorsprechen-1', 'sv:vorsprechen-2'], 'erst nur das Vorsprechen');
+  POSTKARTEN.frei = true; try { await run(d, ['--was', 'postkarten'], api, log); } finally { POSTKARTEN.frei = false; } const T = index(d).texte;
+  for (const l of ['sv', 'es']) for (const c of [...P[l].story, ...P[l].fests]) for (const m of ['01', '04', '07', '10']) assert.ok(T[`${l}:pk-${hash(postSaid(l, c, `2027-${m}-15`))}`], c.id);
+  const said = log.join(' ') + JSON.stringify(T) + fs.readFileSync(path.join(d, 'bericht.md'), 'utf8');
+  for (const c of [...P.sv.story, ...P.es.story]) assert.ok(!said.includes(c.place), c.id); assert.ok(!/"miss"|pk-\w+ \|/.test(said)); assert.match(said, /Postkarten: \d+ Fassungen/);
+});
+test('Postkarten: dieselbe Karte nie zweimal in einer Anfrage, zuerst die Fassungen des Monats', () => {
+  const P = app.get('POST'), said = app.get('postSaid'), key = (l, c, m) => `${l}:pk-${app.get('hash')(said(l, c, `2027-${String(m).padStart(2, '0')}-15`))}`;
+  const owner = {}; for (const l of ['sv', 'es']) for (const c of [...P[l].story, ...P[l].fests]) for (let m = 1; m <= 12; m++) owner[key(l, c, m)] = c.id;
+  for (const m of [1, 4, 8, 12]) {
+    const cards = jobs(app, m).filter(j => j.kind === 'postkarten'), order = cards.filter(j => j.lang === 'sv').map(j => j.key), n = P.sv.story.length + P.sv.fests.length;
+    P.sv.story.forEach(c => assert.ok(order.indexOf(key('sv', c, m)) < n, `${m}: ${c.id}`));
+    for (const b of bundles(cards)) { const ids = b.units.map(u => owner[u.key]); assert.equal(new Set(ids).size, ids.length); assert.ok(ids.every(Boolean)); }
+  }
+});
+test('„Nur …“ während „Alles“ offen ist: vorgezogen, danach geht „Alles“ weiter', async () => {
+  const d = dir(); await run(d, ['--was', 'alles'], fakeApi({ quotaAfter:1 })); assert.equal(order(d).umfang, 'alles');
+  await run(d, ['--was', 'postkarten'], fakeApi({ quotaAfter:1 })); assert.equal(order(d).umfang, 'postkarten'); assert.equal(order(d).danach, 'alles');
+  await run(d, ['--weiter'], fakeApi()); assert.equal(order(d).umfang, 'alles'); assert.ok(index(d).texte['es:vorsprechen-2']);
+  const e = dir(); await run(e, ['--was', 'postkarten'], fakeApi()); assert.ok(!fs.existsSync(path.join(e, 'auftrag.json')), 'ohne „Alles“ ist danach Schluss');
+});
+test('Stimme aus der größeren Bibliothek nicht angenommen: Ersatzstimme, ohne die Zwei-Sprecher-Form aufzugeben', async () => {
+  const api = fakeApi(), refuse = async (u, i) => { const s = JSON.parse(i.body).generation_config; return s && JSON.stringify(s).includes('es-es-') ? { ok:false, status:400, text:async () => '{"error":{"code":"invalid_request","message":"Unknown voice"}}' } : api.get(u, i); };
+  const d = dir(); await run(d, ['--was', 'alles'], { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') && api.seen.length > 9 ? { ok:false, status:429, text:async () => '{"error":{"code":"quota_exceeded","message":"daily"}}' } : refuse(u, i)) });
+  const T = index(d).texte; assert.equal(T['es:vorsprechen-1'].v, POSTKARTEN.es.vorsprechen.stimmen[0][1]); assert.equal(T['es:vorsprechen-2'].v, POSTKARTEN.es.vorsprechen.stimmen[1][1]); assert.notEqual(order(d).solo, true);
 });
 test('Abgleich: „i dag“ und „idag“, „km/h“ und „kilometer i timmen“ sind dasselbe', () => {
   assert.deepEqual(compare('Provet är i dag. Den gör 60 km/h i stället.', 'provet är idag den gör 60 kilometer i timmen istället', 'sv').miss, []);

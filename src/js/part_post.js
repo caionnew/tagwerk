@@ -50,6 +50,8 @@ function postSeason(map, d){
   return '';
 }
 const postText = (c, d) => (c.s ? c.text.replace('{}', postSeason(c.s, d)) : c.text);
+// Vorgelesen wird mit dem Gruß am Schluss
+const postSaid = (lang, c, d) => `${postText(c, d)} ${c.sign || POST[lang].sign}.`;
 const postImgOf = (c, d) => (c.imgs ? postSeason(c.imgs, d) : c.img);
 // Nach dem Tagwerk: kommt heute Post? Gibt die Kennung der Karte zurück oder null.
 function postAfterDaily(lang, t = today()){
@@ -166,9 +168,10 @@ function postcardHtml(lang, c, g, arrive){
 // Unter der Karte: umdrehen (vorn umgedreht tippt man auch aufs Bild) und vorlesen; der Satz zum Mitnehmen wie in Land & Leute.
 // Übersetzt wird nicht: Jedes Wort lässt sich antippen.
 function postCtlHtml(lang, c, g){
+  if (!TON.list) tonList();
   const owned = (DB.own[lang] || []).some(o => o.target === c.ex[0]), front = !!(S.postSide && S.postSide[c.id] === 'front');
   const add = owned ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="postadd" data-id="${c.id}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`;
-  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen" aria-pressed="${front}">${POST_FLIP}</button>${speakBtn(postText(c, g.d), lang)}</div>
+  return `<div class="pctlw"><div class="pctl"><button type="button" class="pflip" data-a="postflip" data-id="${c.id}" aria-label="Karte umdrehen" aria-pressed="${front}">${POST_FLIP}</button>${postSpeakBtn(lang, postSaid(lang, c, g.d))}</div>
     <div class="pex"><div class="pex-s"><span class="wordrow" lang="${lang}" data-here="post:${c.id}">${linkWords(c.ex[0], lang)}</span>${speakBtn(c.ex[0], lang)}</div><div class="pex-g"><span class="find-g">${esc(c.ex[1])}</span>${add}</div></div></div>`;
 }
 // Im Blatt nur die Leiste unter der Karte neu zeichnen: Das Blatt bleibt stehen, ohne erneutes Einblenden und mit seiner Scrollposition

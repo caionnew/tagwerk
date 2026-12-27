@@ -13,6 +13,7 @@ Mechanik und Datenformat: `src/js/part_post.js` (Kopfkommentar) und `src/data/po
 - **Bild:** gemeinfrei auf Commons (Maler in Schweden bis 1955, in Spanien bis 1945 gestorben, siehe Kopf von post.js), Dateiname exakt geprüft, MD5-Präfix per Test. Das Bild ist eine gekaufte Karte; der Text behauptet nie, es zeige das Heute.
 - **Gewicht w** je Etappe: Entfernung plus erzählter Grund (Aufenthalt, Wetter, Suche). Über die ganze Geschichte im Mittel etwa 1, lange Etappen dorthin, wo Spannung trägt (nach einem offenen Ende).
 - **Festkarten:** nur vom Fest und vom Tag, kein Ort, nichts aus der Handlung, nichts, was die Absenderin über den Empfänger weiß. Personen, die von Anfang an da sind (Mormor, Tomás), dürfen vorkommen.
+- **Aufnahme:** Neue Karten brauchen in `tools/regie.js` keinen Eintrag, jede Absenderin behält ihre Stimme (`POSTKARTEN`). Nach dem Veröffentlichen einmal „Vertonen“ → „Nur Postkarten“. Vorgelesen wird der Text samt Unterschrift. Orte und Wörter der Karten stehen nie in Berichten oder Meldungen.
 - **Lieferung in Kapiteln:** Kapitel 1 seit 24.115.0, Kapitel 2 seit 24.118.0. Ein neues Kapitel muss da sein, bevor jemand bei täglichem Üben das Ende des vorigen erreicht. Simuliert mit den Gewichten (Tagwerke nach dem Beginn bis zur letzten Karte): Kapitel 1 Median etwa 250, 1 % nach 90; Kapitel 2 Median etwa 650, 5 % nach 390, 1 % nach 320. Kapitel 3 also bis Herbst 2027.
 - **Keine Zeitangabe relativ zur vorigen Karte** („gestern“, „der Nachbar von gestern“): Dazwischen liegen für den Leser Wochen. Innerhalb einer Karte geht „gestern“.
 

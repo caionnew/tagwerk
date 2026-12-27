@@ -62,9 +62,23 @@ function tonRun(T, title, h){
   try { if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title, artist:'Tagwerk' }); } catch (e) {}
   const p = el.play(); if (p && p.then) p.then(step, e => { if (e && e.name === 'AbortError') return; back(); }); else step();
 }
+/* ----- Ein kurzer Text als Ganzes: Postkarten (seit 26.12.54) ----- */
+// Die Kennung folgt aus dem Text, denn jede Karte hat Fassungen je Jahreszeit. Noch einmal tippen hält an
+const postTon = (lang, text) => tonEntry(`${lang}:pk-${hash(text)}`, text);
+const postSpeakBtn = (lang, text) => (canSpeak() || postTon(lang, text) ? `<button type="button" class="speak" data-a="postsay" data-lang="${lang}" data-text="${esc(text)}" aria-label="Vorlesen">${ICON}</button>` : '');
+function postSay(lang, text){
+  const again = SND.text === text; stopSound(); if (again) return;
+  const off = soundOn(text), dev = () => { if (off.live()) { off(); speak(text, lang); } };
+  const got = tonList().then(() => { const e = postTon(lang, text); return e ? tonBlob(e) : null; });
+  Promise.race([got, new Promise(r => setTimeout(r, TON_WAIT))]).then(b => {
+    if (!b || !off.live()) { dev(); return; }
+    const el = audioEl = new Audio(), url = URL.createObjectURL(b), end = () => { off(); URL.revokeObjectURL(url); };
+    el.src = url; el.onended = end; el.onpause = () => { if (el.paused) end(); }; el.onerror = dev; return el.play();
+  }).catch(err => { if (err && err.name === 'AbortError') off(); else dev(); });
+}
 // Hinweis unter „Stimmen“: was Aufnahme ist und dass kein Mensch liest
 function tonNote(){
-  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)).filter(k => k !== 'hoertest'), tell = ks.filter(k => k.startsWith('nz-')).length, talk = ks.filter(k => k.startsWith('tal-')).length, part = ks.filter(k => /^(?!nz-|tal-).*-\d+$/.test(k)).length, text = ks.length - tell - part - talk;
-  const has = [text ? plural(text, 'Lesetext', 'Lesetexte') : '', part ? plural(part, 'Teil', 'Teile') + ' von Reihen' : '', tell ? plural(tell, 'Geschichte', 'Geschichten') + ' zum Nacherzählen' : '', talk ? `${talk * 20} Sätze Alltagssprache` : ''].filter(Boolean);
+  const ks = Object.keys(TON.list || {}).map(k => k.slice(3)).filter(k => !/^(hoertest|vorsprechen)/.test(k)), cards = ks.some(k => k.startsWith('pk-')), tell = ks.filter(k => k.startsWith('nz-')).length, talk = ks.filter(k => k.startsWith('tal-')).length, part = ks.filter(k => /^(?!nz-|tal-).*-\d+$/.test(k)).length, text = ks.filter(k => !k.startsWith('pk-')).length - tell - part - talk;
+  const has = [text ? plural(text, 'Lesetext', 'Lesetexte') : '', part ? plural(part, 'Teil', 'Teile') + ' von Reihen' : '', tell ? plural(tell, 'Geschichte', 'Geschichten') + ' zum Nacherzählen' : '', talk ? `${talk * 20} Sätze Alltagssprache` : '', cards ? 'die Postkarten' : ''].filter(Boolean);
   return has.length ? `<p class="setl-n">Als Aufnahme, gelesen von Computerstimmen von Google: ${has.length > 1 ? has.slice(0, -1).join(', ') + ' und ' + has[has.length - 1] : has[0]}. Alles andere liest die Stimme des Geräts.</p>` : '';
 }

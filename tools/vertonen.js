@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Nimmt Lesetexte, Geschichten zum Nacherzählen und Reihen mit der Gemini API auf (seit 26.12.50). Läuft auf GitHub (.github/workflows/vertonen.yml), geht aber auch am Rechner:
 //   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --probe        (vier Texte zum Anhören)
-//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: alltag, nacherzaehlen, texte, reihen)
+//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: postkarten, alltag, nacherzaehlen, texte, reihen)
 //   … --neu sv:burken,es:nz-dali,sv:palme-2                           (genau diese noch einmal)
 //   … --weiter                                                        (nur, wenn ein Auftrag offen ist, für den täglichen Lauf)
 // Ergebnis im Zielordner: je Text eine .ogg (Opus), index.json für die App (part_ton.js), bericht.md zum Nachlesen.
 // Der Schlüssel steht nur in der Umgebungsvariable, nie in Dateien oder Meldungen. Gesendet werden Texte, die im Repo öffentlich sind.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { readWav, writeWav, cut, level, part } = require('./tonschnitt.js');
-const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, PROBE } = require('./regie.js');
+const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, HOERTEST, POSTKARTEN, PROBE } = require('./regie.js');
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -91,6 +91,10 @@ async function record(job, opt){
     catch (e) {
       // Der zweite Versuch scheitert, etwa am Kontingent: Der erste ist bezahlt und besser als nichts
       if (best && best.t && e instanceof ApiError) { opt.log(`  kein zweiter Versuch (${e.code})`); opt.spent = e.code === 'quota_exceeded' ? e : opt.spent; break; }
+      // Stimme nicht angenommen: mit dem Ersatz noch einmal. job wird geändert, damit die richtige Stimme im Verzeichnis steht
+      if ((e.status === 400 || e.status === 404) && !/api.?key/i.test(e.message) && job.units.some(u => u.alt)) {
+        opt.log(`  ${e.message}; mit Ersatzstimme`); job.units = job.units.map(u => (u.alt ? { ...u, voice:u.alt, alt:'' } : u)); job.voice = job.units[0].voice; body = speechBody(job); n--; continue;
+      }
       if (e.status === 400 && job.duo && !/api.?key/i.test(e.message)) throw new ApiError(400, 'duo', e.message);
       // Kennt die Schnittstelle ein Feld nicht (mehr), ohne die beiden entbehrlichen weiterfragen
       if (e.status !== 400 || job.duo) throw e;
@@ -114,13 +118,14 @@ const Z_LIMIT = 2.2, GIVE_UP = 3;
 const pct = x => (x == null ? '' : `${(100 * x).toFixed(1).replace('.', ',')} %`);
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}`;
 function report(index, open, stop, lost = []){
-  const rows = Object.entries(index.texte).sort((a, b) => b[0].localeCompare(a[0]));
-  return `# Aufnahmen\n\n${rows.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
+  const all = Object.entries(index.texte).sort((a, b) => b[0].localeCompare(a[0])), rows = all.filter(([k]) => !k.includes(':pk-')), pk = all.filter(([k]) => k.includes(':pk-')).map(x => x[1]), heard = pk.filter(e => e.p != null).map(e => e.p);
+  const cards = pk.length ? `\n\nPostkarten: ${pk.length} Fassungen${heard.length ? `, wiedererkannt mindestens ${pct(Math.min(...heard))}` : ''}, mit Hinweis „Satzgrenzen prüfen“ ${pk.filter(e => e.z > Z_LIMIT).length}.` : '';
+  return `# Aufnahmen\n\n${all.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.${cards}\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
     rows.map(([k, e]) => `| ${k} | ${e.v} | ${mmss(e.t[e.t.length - 1])} | ${pct(e.p)} | ${[e.z > Z_LIMIT ? 'Satzgrenzen prüfen' : '', e.miss ? `nicht gehört: ${e.miss}${e.more ? `, dafür: ${e.more}` : ''}` : ''].filter(Boolean).join('; ')} |`).join('\n') + '\n';
 }
-/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Hörtest, Alltagssprache, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
+/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Hörtest, Vorsprechen, Postkarten, Alltagssprache, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
    pack: was dasselbe Kennzeichen hat, passt zusammen in eine Anfrage, höchstens max Stück. */
-function jobs(app){
+function jobs(app, month = new Date().getUTCMonth() + 1){
   const TEXTS = app.get('TEXTS'), TELL = app.get('TELL'), SERIES = app.get('SERIES'), split = app.get('textSentences'), hash = app.get('hash'), langs = Object.keys(LANGS);
   const slowMarks = paras => Object.fromEntries(paras.flat().map((_, i) => [i, '<short pause>']).slice(1));
   const unit = (kind, lang, id, body, paras, [voice, style, marks], more = {}) => ({ kind, key:`${lang}:${id}`, lang, id, voice, style, script:script(paras, marks), slow:script(paras, slowMarks(paras)), sentences:paras.flat(), h:hash(body), r:hash([MODEL, voice, style, JSON.stringify(marks || {})].join('|')), ...more });
@@ -129,15 +134,22 @@ function jobs(app){
   langs.forEach(l => TELL[l].forEach(x => need(tell.find(u => u.key === `${l}:nz-${x.id}`), `${l} ${x.id}`)));
   // Hörtest: ein Absatz je Fassung, eine Stimme (tools/regie.js)
   const trial = langs.map(lang => { const said = HOERTEST[lang].flat().map(s => [s]); return { ...unit('hoertest', lang, 'hoertest', HOERTEST[lang].flat().join('\n'), said, [HOERTEST.voice, HOERTEST.style, slowMarks(said)], { min:ALLTAG.min }) }; });
+  // Postkarten: jede Fassung nach Jahreszeit als ganzer Text, zuerst die des Monats, dann rückwärts (schon angekommene Karten). once: dieselbe
+  // Karte nie zweimal in einer Anfrage, denn fast gleiche Texte verwirren Vortrag und Schnitt. Die Kennung ist der Hash des Textes, und der Bericht nennt sie nur als Summe:
+  // Wer die Karten in der App erleben will, soll hier weder Orte noch Wörter lesen
+  const voiced = ([voice, alt]) => ({ voice, alt }), casting = langs.flatMap(lang => { const c = POSTKARTEN[lang]; return c.vorsprechen.stimmen.map((v, n) => ({ ...unit('vorsprechen', lang, `vorsprechen-${n + 1}`, c.vorsprechen.text, split(c.vorsprechen.text), [v[0], c.ton], { pack:`vor-${lang}`, max:2, duo:true }), ...voiced(v) })); });
+  const months = Array.from({ length:12 }, (_, i) => String((month + 11 - i) % 12 + 1).padStart(2, '0')), turns = ls => Array.from({ length:Math.max(...ls.map(x => x.length)) }, (_, i) => ls.map(x => x[i]).filter(Boolean)).flat();
+  const cards = turns(langs.map(lang => months.flatMap(m => [...app.get('POST')[lang].story, ...app.get('POST')[lang].fests].map(c => [app.get('postSaid')(lang, c, `2027-${m}-15`), c.id])).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i)
+    .map(([t, once]) => ({ ...unit('postkarten', lang, `pk-${hash(t)}`, t, split(t), [POSTKARTEN[lang].stimme[0], POSTKARTEN[lang].ton], { pack:`pk-${lang}`, max:20, once, many:true, secret:true }), ...voiced(POSTKARTEN[lang].stimme) }))));
   // Alltagssprache: gelesen wird die gesprochene Schreibung, verglichen die geschriebene
   const talk = langs.flatMap(lang => app.get('ALLTAG')[lang].map((p, n) => {
     const P = p.map(x => app.get('talParse')(x[0], lang)), said = P.map(x => [x.spoken]);
     return { ...unit('alltag', lang, `tal-${n + 1}`, app.get('talText')(lang, n), said, [...need(ALLTAG[lang][n], `Alltag ${lang} ${n + 1}`), slowMarks(said)], { pack:`tal-${lang}`, max:2, duo:true, min:ALLTAG.min }), sentences:P.map(x => x.target) };
   }));
   const texts = langs.map(lang => TEXTS[lang].map(t => unit('texte', lang, t.id, t.body, split(t.body), need(REGIE[`${lang}:${t.id}`], `${lang}:${t.id}`), { pack:`texte-${lang}`, max:2, duo:true })));
-  const mixed = Array.from({ length:Math.max(...texts.map(x => x.length)) }, (_, i) => texts.map(x => x[i]).filter(Boolean)).flat();
+  const mixed = turns(texts);
   const series = langs.flatMap(lang => SERIES[lang].flatMap(s => s.parts.map((p, i) => unit('reihen', lang, `${s.id}-${i + 1}`, p.body, split(p.body), need(REIHEN[`${lang}:${s.id}`], `${lang}:${s.id}`), { pack:`${lang}-${s.id}`, max:3 }))));
-  return [...trial, ...talk, ...tell, ...mixed, ...series];
+  return [...trial, ...casting, ...cards, ...talk, ...tell, ...mixed, ...series];
 }
 /* Eine Anfrage je Eintrag. Gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag), darum kommen mehrere Texte zusammen: mit derselben
    Stimme hintereinander, oder zwei Lesetexte mit zwei Stimmen (duo). Grenze gut fünf Minuten: Länger lässt der Vortrag womöglich nach, und
@@ -148,9 +160,9 @@ function bundles(list, alone = () => false){
   while (left.length) {
     const u = left.shift(), units = [u]; let size = u.script.length;
     if (u.pack && !alone(u)) for (let i = 0; i < left.length && units.length < u.max;) {
-      const x = left[i]; if (x.pack === u.pack && !alone(x) && size + x.script.length <= PACK_MAX && !(u.duo && x.voice === u.voice)) { size += x.script.length; units.push(left.splice(i, 1)[0]); } else i++;
+      const x = left[i]; if (x.pack === u.pack && !alone(x) && size + x.script.length <= PACK_MAX && !(u.duo && x.voice === u.voice) && !(x.once && units.some(y => y.once === x.once))) { size += x.script.length; units.push(left.splice(i, 1)[0]); } else i++;
     }
-    out.push(units.length === 1 ? single(u) : { units, duo:!!u.duo, min:u.min, key:units.map(x => x.key).join(' + '), lang:u.lang, voice:units.map(x => x.voice).filter((v, i, a) => a.indexOf(v) === i).join(' und '), style:u.style,
+    out.push(units.length === 1 ? single(u) : { units, duo:!!u.duo, min:u.min, alt:u.alt, key:units.map(x => x.key).join(' + '), lang:u.lang, voice:units.map(x => x.voice).filter((v, i, a) => a.indexOf(v) === i).join(' und '), style:u.style,
       script:units.map(x => x.script).join('\n\n<short pause> '), slow:units.map(x => x.slow).join('\n\n<short pause> '), sentences:units.flatMap(x => x.sentences) });
   }
   return out;
@@ -188,22 +200,26 @@ async function main(args, env, opt = {}){
   /* Offener Auftrag mit Gedächtnis, damit der tägliche Lauf nicht ewig dasselbe versucht (bezahlt kostete das jeden Tag):
      leer zählt Läufe hintereinander ohne eine einzige Aufnahme, fehl je Text die gescheiterten Tage. Beides endet bei drei; Von
      Hand gestartet fängt er neu an. leer steigt vor dem Lauf, so zählt auch einer, der abbricht. */
-  const whole = !!val('was') || flag('weiter'), order = flag('weiter') ? { leer:0, fehl:{}, ...JSON.parse(fs.readFileSync(ORDER, 'utf8')) } : { umfang:val('was'), leer:0, fehl:{} };
+  const whole = !!val('was') || flag('weiter'), before = val('was') && fs.existsSync(ORDER) ? JSON.parse(fs.readFileSync(ORDER, 'utf8')) : {}, order = flag('weiter') ? { leer:0, fehl:{}, ...JSON.parse(fs.readFileSync(ORDER, 'utf8')) } : { umfang:val('was'), leer:0, fehl:{} };
   // „alle“ hieß bis 26.12.51: alle Lesetexte. Ein solcher Auftrag läuft jetzt mit allem weiter
   if (order.umfang === 'alle') order.umfang = 'alles';
-  if (whole && !['alles', 'alltag', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
-  const scope = whole ? all.filter(j => (order.umfang === 'alles' ? j.kind !== 'alltag' || ALLTAG.frei : j.kind === order.umfang)) : [];
-  if (whole && order.leer >= GIVE_UP) { fs.rmSync(ORDER, { force:true }); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
+  // „Nur …“, während „Alles“ noch offen ist: vorziehen, danach geht es mit allem weiter
+  if (val('was') && order.umfang !== 'alles' && [before.umfang, before.danach].some(x => /^alles?$/.test(x || ''))) order.danach = 'alles';
+  const close = () => { if (order.danach) fs.writeFileSync(ORDER, JSON.stringify({ umfang:order.danach, leer:0, fehl:{}, ...(order.solo ? { solo:true } : {}) }) + '\n'); else fs.rmSync(ORDER, { force:true }); };
+  if (whole && !['alles', 'postkarten', 'alltag', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
+  // Solange keine Stimme ausgesucht ist, heißt „Nur Postkarten“: nur das Vorsprechen
+  const scope = whole ? all.filter(j => (j.kind === 'postkarten' ? POSTKARTEN.frei && ['alles', 'postkarten'].includes(order.umfang) : j.kind === 'vorsprechen' ? order.umfang === 'postkarten' && !POSTKARTEN.frei || order.umfang === 'alles' : order.umfang === 'alles' ? j.kind !== 'alltag' || ALLTAG.frei : j.kind === order.umfang)) : [];
+  if (whole && order.leer >= GIVE_UP) { close(); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
   const keep = () => fs.writeFileSync(ORDER, JSON.stringify(order) + '\n'), lost = j => whole && (order.fehl[j.key] || 0) >= GIVE_UP;
   if (whole) { order.leer++; keep(); }
   const list = again.length ? all.filter(j => again.includes(j.key)) : (whole ? scope : all.filter(j => PROBE.includes(j.key))).filter(j => !fresh(j) && !lost(j));
   const ctx = { key:env.GEMINI_API_KEY.trim(), log, fetch:opt.fetch, wait:opt.wait }; if (!ctx.fetch) delete ctx.fetch; if (!ctx.wait) delete ctx.wait;
   if (!opt.fetch || opt.voices) await voices(dir, ctx);
-  const save = stop => { const open = whole ? scope.filter(j => !fresh(j) && !lost(j)).length : list.length - done; if (whole) { if (done) order.leer = 0; keep(); } if (whole && !open) fs.rmSync(ORDER, { force:true });
+  const save = stop => { const open = whole ? scope.filter(j => !fresh(j) && !lost(j)).length : list.length - done; if (whole) { if (done) order.leer = 0; keep(); } if (whole && !open) close();
     fs.writeFileSync(INDEX, JSON.stringify(index) + '\n'); fs.writeFileSync(path.join(dir, 'bericht.md'), report(index, open, stop, whole ? scope.filter(lost).map(j => j.key) : [])); return open; };
   const miss = b => { failed++; if (whole) b.units.forEach(j => { order.fehl[j.key] = (order.fehl[j.key] || 0) + 1; }); };
   let done = 0, stop = '', failed = 0;
-  const todo = bundles(list, j => order.solo && j.duo || (order.fehl[j.key] || 0) > 0); log(`${list.length} ${list.length === 1 ? 'Text' : 'Texte'} aufzunehmen, ${todo.length} ${todo.length === 1 ? 'Anfrage' : 'Anfragen'}`);
+  const todo = bundles(list, j => order.solo && j.duo || (order.fehl[j.key] || 0) > (j.many ? 1 : 0)); log(`${list.length} ${list.length === 1 ? 'Text' : 'Texte'} aufzunehmen, ${todo.length} ${todo.length === 1 ? 'Anfrage' : 'Anfragen'}`);
   while (todo.length) {
     const j = todo.shift();
     if (j.duo && order.solo) { todo.unshift(...bundles(j.units, () => true)); continue; }
@@ -219,7 +235,7 @@ async function main(args, env, opt = {}){
         const f = `${u.lang}-${u.id}.${require('crypto').createHash('sha256').update(fs.readFileSync(tmp)).digest('hex').slice(0, 8)}.ogg`;
         if (old && old.f !== f) fs.rmSync(path.join(dir, old.f), { force:true });
         fs.renameSync(tmp, path.join(dir, f));
-        index.texte[u.key] = { f, h:u.h, t:cutOut.t, v:u.voice, r:u.r, z:b.z, ...heardOf(cmp) }; delete order.fehl[u.key]; done++;
+        index.texte[u.key] = { f, h:u.h, t:cutOut.t, v:u.voice, r:u.r, z:b.z, ...(u.secret ? (cmp ? { p:cmp.share } : {}) : heardOf(cmp)) }; delete order.fehl[u.key]; done++;
       }
       save(); log(`  ${mmss(b.secs)}, wiedererkannt ${b.cmp ? pct(b.cmp.share) : 'nicht geprüft'}`);
       if (ctx.spent) throw ctx.spent;
@@ -235,7 +251,7 @@ async function main(args, env, opt = {}){
   // Nachholen, was ohne Abgleich blieb (das prüfende Modell war besetzt oder sein Kontingent leer): die fertige Datei anhören lassen
   for (const u of all.filter(x => index.texte[x.key] && index.texte[x.key].p == null && fresh(x)).slice(0, 12)) {
     if (ctx.deaf) break;
-    try { const e = index.texte[u.key]; Object.assign(e, heardOf(compare(u.sentences.join(' '), parts(await ask(checkBody(fs.readFileSync(path.join(dir, e.f)), u.lang, 'audio/ogg'), ctx), 'text').map(x => x.text).join(' '), u.lang))); log(`${u.key} nachgeprüft: ${pct(e.p)}`); }
+    try { const e = index.texte[u.key]; Object.assign(e, (u.secret ? c => ({ p:c.share }) : heardOf)(compare(u.sentences.join(' '), parts(await ask(checkBody(fs.readFileSync(path.join(dir, e.f)), u.lang, 'audio/ogg'), ctx), 'text').map(x => x.text).join(' '), u.lang))); log(`${u.key} nachgeprüft: ${pct(e.p)}`); }
     catch (e) { if (!(e instanceof ApiError)) throw e; log(`${u.key} nicht nachgeprüft: ${e.message}`); ctx.deaf = true; }
   }
   const open = save(stop); if (stop) log(stop); log(`Fertig: ${done} aufgenommen, ${open} offen`);

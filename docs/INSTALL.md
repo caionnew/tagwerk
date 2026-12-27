@@ -73,7 +73,7 @@ printf '#!%s/bin/sh\nexec sh "$HOME/tagwerk/tools/einspielen.sh"\n' "$PREFIX" > 
 
 **Wenn „Pages“ rot ist:** unter Actions → Pages → „Run workflow“ einen neuen Lauf starten, oder einfach das nächste Update einspielen. „Re-run jobs“ bei einem fehlgeschlagenen Lauf funktioniert seit 24.11.1 ebenfalls.
 
-## Aufnahmen: Lesetexte, Nacherzählen, Reihen
+## Aufnahmen: Lesetexte, Postkarten, Nacherzählen, Reihen
 
 Einmalig, geht alles im Browser auf dem Handy:
 
@@ -84,7 +84,7 @@ Aufnehmen:
 
 3. „Actions“ → links „Vertonen“ → „Run workflow“. „Alles“ stehen lassen oder etwas auswählen, grüne Taste. „Probe“ nimmt nur vier Lesetexte auf.
 4. Ist der Lauf fertig (ein paar Minuten), veröffentlicht „Pages“ von selbst. Danach die App öffnen: Unter „Lesetexte“ stehen die Texte mit Aufnahme oben, mit dem Vermerk „Aufnahme“.
-5. Reicht das Kontingent des Tages nicht, geht es am nächsten Tag von selbst weiter, bis alles fertig ist.
+5. Reicht das Kontingent des Tages nicht, geht es am nächsten Tag von selbst weiter, bis alles fertig ist. „Nur …“ zieht etwas vor, der Rest folgt danach.
 
 Einen Text noch einmal aufnehmen: bei „Nur diese noch einmal“ seine Kennung eintragen, etwa `sv:burken`, `es:nz-dali` (Nacherzählen) oder `sv:palme-2` (Teil 2 einer Reihe). Was herauskam, steht auf der Seite des Laufs unter „Summary“. Ist „Vertonen“ rot, nennt die letzte Zeile des Schritts den Grund, etwa einen fehlenden Schlüssel.
 

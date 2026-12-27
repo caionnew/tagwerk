@@ -1,6 +1,6 @@
 /* ---------- Bilder zu Land & Leute zeichnen (seit 26.12.31) ---------- */
 // Szenen und Druckfarben in data/bilder.js. Der stehende Teil wird je Breite, Helligkeit und Mond einmal gezeichnet und aufgehoben
-// (höchstens acht), bewegt werden nur die Ebenen davor und dahinter: auf „Heute“ (live), zwölfmal je Sekunde, solange das Bild zu sehen ist.
+// (höchstens neun), bewegt werden nur die Ebenen davor und dahinter: auf „Heute“ (live), zwölfmal je Sekunde, solange das Bild zu sehen ist.
 const BILD_MEM = new Map();
 let bildRaf = 0, bildIO = null;
 const bildHtml = (id, live) => (BILDER[id] ? `<canvas class="kbild" data-bild="${id}"${live ? ' data-live="1"' : ''} role="img" aria-label="${esc(BILD_DESC[id])}"></canvas>` : '');
@@ -9,11 +9,12 @@ function bildInk(){
   return Object.assign({ art:k, serif:css.getPropertyValue('--serif').trim() || 'serif' }, BILD_INK[k]);
 }
 const bildAuf = (cv, w) => { cv.width = w; cv.height = w / 2; const x = cv.getContext('2d'); x.scale(w / 320, w / 320); return x; };
-function bildGrund(id, w, C){
-  const m = id === 'mangata' ? bildMond() : null, key = `${id}|${w}|${C.art}|${m ? `${m.lit.toFixed(2)},${Math.round(m.a / 4)}` : ''}`;
+// Stehende Ebene (grund oder davor), einmal gezeichnet
+function bildSteht(id, w, C, ebene){
+  const m = id === 'mangata' && ebene === 'grund' ? bildMond() : null, key = `${id}|${ebene}|${w}|${C.art}|${m ? `${m.lit.toFixed(2)},${Math.round(m.a / 4)}` : ''}`;
   let cv = BILD_MEM.get(key);
-  if (cv) BILD_MEM.delete(key); else { cv = document.createElement('canvas'); BILDER[id].grund(bildStift(bildAuf(cv, w)), C, m || undefined); }
-  BILD_MEM.set(key, cv); if (BILD_MEM.size > 8) BILD_MEM.delete(BILD_MEM.keys().next().value);
+  if (cv) BILD_MEM.delete(key); else { cv = document.createElement('canvas'); BILDER[id][ebene](bildStift(bildAuf(cv, w)), C, m || undefined); }
+  BILD_MEM.set(key, cv); if (BILD_MEM.size > 9) BILD_MEM.delete(BILD_MEM.keys().next().value);
   return cv;
 }
 function bildDraw(cv, C, t = 0){
@@ -21,8 +22,9 @@ function bildDraw(cv, C, t = 0){
   const x = cv.width === w ? cv.getContext('2d') : bildAuf(cv, w), p = bildStift(x);
   x.clearRect(0, 0, 320, 160);
   if (B.hinten) B.hinten(p, C, t);
-  x.drawImage(bildGrund(id, w, C), 0, 0, 320, 160);
+  x.drawImage(bildSteht(id, w, C, 'grund'), 0, 0, 320, 160);
   if (B.vorn) B.vorn(p, C, t);
+  if (B.davor) x.drawImage(bildSteht(id, w, C, 'davor'), 0, 0, 320, 160);
   cv.dataset.art = C.art;
 }
 // Nach jedem Zeichnen der Seite und jede Minute mit dem Himmel (skyRender): was noch leer ist oder die falschen Farben hat. Bilder weiter

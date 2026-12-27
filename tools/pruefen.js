@@ -13,7 +13,7 @@ const SPECS = {
   'part_online.js':'offline read', 'part_post.js':'postkarten', 'part_progress.js':'progress minutes behalten monate', 'part_radio.js':'radio', 'part_read.js':'read reihen', 'part_ref.js':'culture lookup',
   'part_reset.js':'backup', 'part_run.js':'rueckmeldung exercise runbar kopf', 'part_rundone.js':'summary etappe', 'part_series.js':'reihen', 'part_shadow.js':'shadow', 'part_sky.js':'himmel moment',
   'part_speech.js':'ton hoeren', 'part_start.js':'daylang tagwerklang', 'part_stats.js':'progress', 'part_text.js':'exercise', 'part_ton.js':'aufnahme read', 'part_tal.js':'tal dictation', 'part_dialog.js':'dialog', 'dialoge.js':'dialog', 'part_verb.js':'verben', 'part_verlauf.js':'verlauf', 'part_views.js':'offline popup wischen back storage niveau', 'part_write.js':'writing',
-  'bilder.js':'moment', 'content.js':'', 'fundstueck.js':'way', 'geo.js':'culture', 'gloss.js':'', 'hier.js':'', 'kultur.js':'culture', 'nachtrag.js':'', 'post.js':'postkarten', 'reihen.js':'reihen', 'terms.js':'', 'texte.js':'read'
+  'bilder.js':'moment', 'bildvorlagen.js':'moment', 'content.js':'', 'fundstueck.js':'way', 'geo.js':'culture', 'gloss.js':'', 'hier.js':'', 'kultur.js':'culture', 'nachtrag.js':'', 'post.js':'postkarten', 'reihen.js':'reihen', 'terms.js':'', 'texte.js':'read'
 };
 // Texte der Oberfläche, die ein Browser-Test erwartet und die es im Quelltext nicht mehr gibt: Zeichenketten und feste Stücke aus
 // regulären Ausdrücken und Vorlagen, die in der Fassung vorher standen und jetzt nirgends mehr. Der Test läuft dann mit, auch wenn SPECS

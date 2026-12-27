@@ -1,13 +1,14 @@
-# Bildwerk: Vorlage in 3D, Druck in den Farben der App
+# Bildwerk: Dinge in 3D bauen, Umrisse und Licht an die App geben
 
-Probe vom 27.12. (Mångata und Fika), noch nicht in der App. Regeln und Entscheidung: docs/CONTENT.md, „Bilder“.
+Nur für Bilder, die räumlich sind (Regeln: docs/CONTENT.md, „Bild nur, wenn das Wort ein Bild ist“). Heraus kommt kein fertiges Bild, sondern `src/data/bildvorlagen.js`: Umrisse und ein grobes Lichtnetz. Farben, Punkte, Himmel, Mond und Bewegung macht weiter `src/data/bilder.js`.
 
-    pip install bpy numpy opencv-python-headless      # Blender als Python-Modul, rechnet auf zwei Kernen in ein bis zwei Minuten
-    mkdir -p /tmp/bildwerk && cd /tmp/bildwerk
-    python3 -I <repo>/tools/bildwerk/mangata_szene.py 1920 48     # Flächen, Mondlicht, Fensterlicht, Spiegelung
-    PYTHONPATH=<repo>/tools/bildwerk python3 <repo>/tools/bildwerk/mangata_druck.py
+    pip install bpy numpy opencv-python-headless          # Blender als Python-Modul, kein Konto, kein Bildmodell
+    mkdir -p /tmp/bildwerk/mangata /tmp/bildwerk/merendar
+    cd tools/bildwerk
+    python3 -I mangata_szene.py 1920 48 && python3 mangata_vorlage.py       # rund eine Minute
+    python3 -I merendar_szene.py && python3 merendar_vorlage.py
+    python3 eintragen.py mangata merendar
+    node ../bilder.js mangata,merendar 2.6                # ansehen
 
-- `*_szene.py`: Szene in Blender. Gibt keine fertige Farbe aus, sondern je Fläche eine Kennzahl und das Licht auf mattem Weiß.
-- `druck.py`: Raster wie `dots` in src/data/bilder.js. `*_druck.py`: welche Druckfarbe wohin, Schatten und Licht als Punkte.
-- `auto.py`: derselbe Druck aus einem beliebigen Bild (Bildmodell, Foto). Rät die Flächen, `nur` hilft nach, wo zwei Farben sich ähneln.
-- Platz in der App: Flächen als PNG mit Kennzahlen 3 KB, Licht 1 bis 2 KB. Das fertige Bild wären 40 bis 60 KB je Helligkeit.
+- `*_szene.py`: das Modell. Rechnet je Fläche eine Kennzahl und das Licht auf mattem Weiß.
+- `*_vorlage.py`: welche Flächen als Umriss mitkommen und wie genau. `vorlage.py`: gemeinsame Teile.

@@ -1,11 +1,12 @@
 /* ---------- Bilder zu Land & Leute (seit 26.12.3, neu gezeichnet in 26.12.31) ---------- */
 // Gedruckt wie der Himmel der App: wenige Druckfarben, klare Formen, alle Töne im Punktraster (Punktgröße nach Helligkeit, wie Sonne und
 // Mond auf der Tageskarte). Grund ist die Karte selbst; nach unten löst sich jedes Bild in Punkte auf. Hell und Dunkel haben eigene
-// Druckfarben (BILD_INK). Raum 320 × 160. Ein Bild gehört zur Karte mit derselben id in kultur.js und hat bis zu drei Ebenen:
+// Druckfarben (BILD_INK). Raum 320 × 160. Ein Bild gehört zur Karte mit derselben id in kultur.js und hat bis zu vier Ebenen:
 //   hinten(p, C, t)  hinter dem Bild, bewegt (Sonnenkranz)
-//   grund(p, C, m)   das Bild, steht still und wird aufgehoben; m: Mond als { lit, a } für die mångata (Anteil hell, Winkel des Lichts
+//   grund(p, C, m)   das Bild, steht still und wird aufgehoben; Umrisse aus einer 3D-Szene stehen in data/bildvorlagen.js; m: Mond als { lit, a } für die mångata (Anteil hell, Winkel des Lichts
 //                    in Grad, 0 rechts, 90 oben), sonst Vollmond
 //   vorn(p, C, t)    davor, bewegt (Lichtstraße, Dampf, Lidschlag)
+//   davor(p, C)      ganz vorn, steht still und wird aufgehoben (Steg und Kahn vor der Lichtstraße)
 // t in Sekunden; steht das Bild, ist t = 0. Gezeichnet wird in part_bild.js.
 const bildRnd = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 const n1 = v => String(Math.round(v * 10) / 10);
@@ -17,17 +18,21 @@ const bildS = v => { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); 
 const bildG = (x, m, s) => Math.exp(-(x - m) * (x - m) / (2 * s * s));
 function bildStift(x){
   const P = d => (typeof d === 'string' ? new Path2D(d) : d);
+  const vm = f => { x.save(); x.scale(0.25, 0.25); f(); x.restore(); };
   const S = {
     x,
+    // Umriss aus einer Vorlage (Viertel der Einheit): füllen, mit w nur den Rand; in4: f zeichnet innerhalb
+    vier(d, c, w){ vm(() => { const q = P(d); if (w) { x.strokeStyle = c; x.lineWidth = w * 4; x.lineJoin = 'round'; x.stroke(q); } else { x.fillStyle = c; x.fill(q); } }); },
+    in4(d, f){ x.save(); x.scale(0.25, 0.25); x.clip(P(d)); x.scale(4, 4); f(); x.restore(); },
     fill(d, c, a = 1){ x.globalAlpha = a; x.fillStyle = c; x.fill(P(d)); x.globalAlpha = 1; },
     line(d, c, w = 1.2, a = 1){ x.globalAlpha = a; x.strokeStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.stroke(P(d)); x.globalAlpha = 1; },
     // Fläche, die nach unten ins Raster und dann ins Papier übergeht (von y0 bis y1)
     weg(d, c, y0, y1, g = 4){ x.save(); x.beginPath(); x.rect(0, -20, 320, y0 + 20); x.clip(); S.fill(d, c); x.restore(); S.dots(d, c, (a, b) => (b < y0 - g ? 0 : 1 - bildS((b - y0) / (y1 - y0))), g, 0, [0, y0 - g, 320, 162]); },
     // Zum Schluss: Alles bis y0 bleibt, darunter löst sich das ganze Bild in Punkte auf
-    aus(y0, y1, g = 4){ x.save(); x.globalCompositeOperation = 'destination-in'; S.dots(null, '#000', (a, b) => (b < y0 ? 1 : 0.95 * (1 - bildS((b - y0) / (y1 - y0)))), g, 0, [0, 0, 320, 162]); x.restore(); },
+    aus(y0, y1, g = 4){ x.save(); x.globalCompositeOperation = 'destination-in'; S.dots(null, '#000', (a, b) => (b < y0 ? 1 : 0.95 * (1 - bildS((b - y0) / (y1 - y0)))), g, 0, [0, y0 - g, 320, 162], y0); x.restore(); },
     // Raster: Punktgröße nach Ton (0 bis 1), auf Wunsch in einer Form
-    dots(d, c, f, g = 4, ang = 0, b = [0, 0, 320, 160]){
-      x.save(); if (d) x.clip(P(d)); x.fillStyle = c; x.beginPath();
+    dots(d, c, f, g = 4, ang = 0, b = [0, 0, 320, 160], voll = 0){
+      x.save(); if (d) x.clip(P(d)); x.fillStyle = c; x.beginPath(); if (voll) x.rect(-4, -4, 328, voll + 4);
       const co = Math.cos(ang), si = Math.sin(ang), dy = g * 0.866, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, R = Math.hypot(b[2] - b[0], b[3] - b[1]) / 2 + g, n = Math.ceil(R / dy), k = Math.ceil(R / g);
       for (let j = -n; j <= n; j++) for (let i = -k; i <= k; i++) {
         const u = i * g + (j & 1 ? g / 2 : 0), v = j * dy, px = cx + u * co - v * si, py = cy + u * si + v * co;
@@ -52,41 +57,52 @@ function bFir(x, y, h, r){
 }
 // In gedrehten eigenen Koordinaten zeichnen
 const bAn = (p, x, y, a, s, f) => { p.x.save(); p.x.translate(x, y); p.x.rotate(a); p.x.scale(s, s); f(); p.x.restore(); };
-BILDER.mangata = { grund(p, C, m = { lit:1, a:0 }){
-  const { fill, line, dots } = p, mx = 204, my = 42, mr = 25, hz = 89, r = bildRnd(11);
-  const zu = y => 1 - bildS((y - 122) / 38), strasse = (a, b) => Math.exp(-Math.pow((a - mx) / (7 + (b - hz) * 0.62), 2));
-  // Himmel: volle Farbe, zum Wasser hin aufgehellt; Hof um den Mond
-  fill(`M0 0H320V${hz + 33}H0z`, C.nacht); dots(null, C.nacht, (a, b) => b < hz + 30 ? 0 : zu(b), 4);
-  dots(null, C.himmel, (a, b) => b > hz ? 0 : 0.6 * Math.pow(b / hz, 2.6) * (0.45 + 0.55 * bildG(a, mx, 90)), 4);
-  dots(null, C.creme, (a, b) => { const d = Math.hypot(a - mx, b - my) / mr; return b > hz - 2 || d < 1.04 ? 0 : 0.36 * Math.exp(-(d - 1) / 0.42); }, 4);
-  for (let i = 0; i < 34; i++) { const a = r() * 320, b = r() * 66, q = r(); if (Math.hypot(a - mx, b - my) > 54) fill(bEl(a, b, 0.45 + q * q), C.creme, 0.55 + q * 0.45); }
-  // Mond in seiner Phase, Meere als feines Raster
+// Licht aus der Vorlage: ein Netz von 160 × 80 Werten, dazwischen gemittelt
+const bNetz = s => {
+  const v = new Uint8Array(12800); let n = 0;
+  for (const [, z, k] of s.matchAll(/(\d)([a-z]*)/g)) { let m = 1; if (k) { m = 0; for (const c of k) m = m * 26 + c.charCodeAt(0) - 97; } v.fill(+z, n, n += m); }
+  const at = (i, j) => v[Math.max(0, Math.min(79, j)) * 160 + Math.max(0, Math.min(159, i))];
+  return (x, y) => { const a = x / 2 - 0.5, b = y / 2 - 0.5, i = Math.floor(a), j = Math.floor(b), u = a - i, w = b - j; return ((at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - w) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * w) / 9; };
+};
+/* Haus, Schären, Fichten, Kahn und Steg stehen in einer 3D-Szene (tools/bildwerk); von dort kommen Umrisse, Spiegelung und wo Licht hinfällt.
+   Himmel, Mond mit seiner Phase und die bewegte Straße aus Licht werden hier gerechnet. Der Steg führt als Straße ins Mondlicht. */
+BILDER.mangata = { hz:76, mx:204, my:36, grund(p, C, m = { lit:1, a:0 }){
+  const { fill, dots, vier } = p, { hz, mx, my } = BILDER.mangata, V = BILD_VORLAGE.mangata, F = V.f, mr = 24, r = bildRnd(11), mond = bNetz(V.t.mond), licht = bNetz(V.t.licht);
+  // Himmel: zum Horizont heller; Hof um den Mond; Sterne
+  fill('M0 0H320V160H0z', C.nacht);
+  dots(null, C.himmel, (a, b) => b > hz ? 0 : 0.62 * Math.pow(b / hz, 2.4) * (0.45 + 0.55 * bildG(a, mx, 67)), 4);
+  dots(null, C.creme, (a, b) => { const d = Math.hypot(a - mx, b - my) / mr; return b > hz - 1 || d < 1.04 ? 0 : 0.36 * Math.exp(-(d - 1) / 0.42); }, 4);
+  for (let i = 0; i < 46; i++) { const a = r() * 320, b = Math.pow(r(), 1.3) * 58, q = r(); if (Math.hypot(a - mx, b - my) > 50) fill(bEl(a, b, 0.35 + 0.7 * q * q * q), C.creme, 0.6 + q * 0.4); }
+  // Mond in seiner Phase, die Meere an ihren Orten, Raster in derselben Richtung wie überall
   const k = 1 - 2 * m.lit;
   bAn(p, mx, my, -m.a * Math.PI / 180, 1, () => fill(`M0-${mr}a${mr} ${mr} 0 0 1 0 ${2 * mr}a${n1(Math.abs(k) * mr)} ${mr} 0 0 ${k > 0 ? 0 : 1} 0-${2 * mr}z`, C.creme));
-  const mar = [[-0.32, -0.38, 0.3], [0.18, -0.3, 0.22], [0.3, -0.02, 0.24], [0.62, -0.18, 0.12], [-0.55, 0.05, 0.34], [-0.18, 0.38, 0.2], [0.3, 0.34, 0.16]];
-  dots(bEl(mx, my, mr), C.himmel, (a, b) => { const u = (a - mx) / mr, v = (b - my) / mr; return 0.42 * mar.reduce((s, [q, w, z]) => Math.max(s, Math.exp(-((u - q) ** 2 + (v - w) ** 2) / (z * z))), 0); }, 2.1, 0.2, [mx - mr, my - mr, mx + mr, my + mr]);
-  // Dünnes Wolkenband vor dem Mond
-  dots(null, C.nacht, (a, b) => 0.95 * bildG(b, 55 + Math.sin(a / 26) * 1.6, 1.9) * bildS((a - 150) / 40) * bildS((262 - a) / 40), 2.2, 0, [150, 46, 264, 64]);
-  // Das Wasser: matter Schein
-  dots(null, C.himmel, (a, b) => b < hz + 1 ? 0 : 0.34 * strasse(a, b) * zu(b), 4);
-  // Schären: glatter Fels, Fichten, ein rotes Haus mit Licht
-  const wald = (list, d) => { list.forEach(([x, y, h]) => fill(bFir(x, y, h, r), C.tief)); fill(d, C.tief); };
-  wald([[4, 80, 38], [13, 80, 30], [21, 80, 43], [31, 80, 34], [40, 80, 25], [47, 81, 31], [57, 82, 20], [96, 84, 13], [103, 84.5, 9]], `M0 78C24 73 44 77 58 80C76 80 92 82 112 84C126 85 134 87 141 ${hz + 0.6}C96 ${hz + 2.4} 40 ${hz + 2.4} 0 ${hz + 2.4}z`);
-  wald([[320, 82, 30], [311, 83, 24], [303, 84, 16], [294, 85, 11]], `M320 81C304 82 290 84 272 ${hz + 0.4}C290 ${hz + 2} 306 ${hz + 2} 320 ${hz + 2}z`);
-  fill('M68 82V74.5L75.5 69.5L83 74.5V82z', C.rot); fill('M66 75.3L75.5 68.3L85 75.3L84.3 76.4L75.5 70.4L66.7 76.4z', C.tief); fill('M77.5 69V65.5H79.8V71z', C.tief); fill('M73.6 75.4H77.4V79.4H73.6z', C.gelb); line('M75.5 75.4V79.4M73.6 77.4H77.4', C.tief, 0.5);
-  dots(null, C.tief, (a, b) => b < hz + 1.5 ? 0 : 0.85 * bildS((hz + 13 - b) / 13) * bildS((128 - a) / 30), 3, 0, [0, hz, 130, hz + 14]);
-  fill(`M74 ${hz + 4}h3.4l-.6 6h-2z`, C.gelb, 0.55);
-},
-// Straße aus Lichtstrichen, zum Betrachter hin breiter; davor ein Kahn
-vorn(p, C, t){
-  const { fill, line } = p, r = bildRnd(29);
-  for (let y = 91.4, i = 0; y < 157; i++) {
-    const f = (y - 89) / 70, w = 5 + f * 34, n = 2 + Math.floor(r() * (1.6 + f * 2.6)), h = 0.55 + f * 1.25;
-    for (let q = 0; q < n; q++) { const c = 204 + (r() + r() - 1) * w * 1.05, l = (3 + r() * 9) * (0.55 + f * 1.5), s = 0.5 + 0.5 * Math.sin(t * 1.9 + i * 1.3 + q * 2.1); fill(`M${n1(c - l)} ${n1(y)}Q${n1(c)} ${n1(y - h)} ${n1(c + l)} ${n1(y)}Q${n1(c)} ${n1(y + h)} ${n1(c - l)} ${n1(y)}z`, C.creme, t ? 0.3 + 0.7 * s : 1); }
-    y += 1.9 + f * 2.7;
+  const mar = [[-0.3, -0.4, 0.27, 0.26], [0.13, -0.38, 0.2, 0.18], [0.33, -0.13, 0.24, 0.2], [0.63, -0.24, 0.13, 0.16], [0.52, 0.1, 0.16, 0.2], [-0.58, 0.02, 0.26, 0.44], [-0.24, 0.36, 0.2, 0.16], [-0.5, 0.36, 0.13, 0.13], [0.4, 0.22, 0.14, 0.13]];
+  dots(bEl(mx, my, mr * 0.97), C.himmel, (a, b) => { const u = (a - mx) / mr, v = (b - my) / mr; return 0.4 * mar.reduce((s, [q, w, y, z]) => Math.max(s, Math.exp(-Math.pow(((u - q) / y) ** 2 + ((v - w) / z) ** 2, 1.4))), 0); }, 2.4, 0, [mx - mr, my - mr, mx + mr, my + mr]);
+  // Wasser: matter Schein, darauf die Spiegelung
+  dots(null, C.himmel, (a, b) => b < hz + 1 ? 0 : 0.3 * Math.exp(-Math.pow((a - mx) / (12 + (b - hz) * 0.75), 2)), 4);
+  vier(F.spD, C.tief); vier(F.spD, C.tief, 0.5); vier(F.spR, C.rot); vier(F.spG, C.gelb);
+  // Land: alles dunkel, Mondlicht auf dem Fels blau, Fensterlicht gelb
+  const L = (a, b) => bildS((mond(a, b) - 0.35) / 0.55), W = (a, b) => Math.min(1, licht(a, b) * 1.25);
+  vier(F.land, C.tief); vier(F.land, C.tief, 0.4); p.in4(F.fels, () => { dots(null, C.himmel, (a, b) => 0.7 * L(a, b), 3, 0, [0, 80, 320, 118]); dots(null, C.gelb, (a, b) => 0.85 * bildS(W(a, b) * 1.1), 3, 0, [0, 80, 150, 118]); });
+  // Haus: rot, wo kein Licht hinkommt dunkel gerastert; Ecken und Rahmen weiß, Fenster hell
+  const matt = (a, b) => Math.max(0, 0.62 - 0.95 * W(a, b)), hb = [28, 48, 92, 88];
+  vier(F.rot, C.rot); p.in4(F.rot, () => dots(null, C.tief, matt, 2.6, 0, hb)); vier(F.weiss, C.creme); p.in4(F.weiss, () => dots(null, C.grau, (a, b) => 0.8 * matt(a, b), 2.2, 0, hb)); vier(F.dach, C.tief); vier(F.glas, C.gelb);
+  p.aus(136, 160);
+}, vorn(p, C, t){
+  const { fill } = p, { hz, mx } = BILDER.mangata, r = bildRnd(29);
+  // Straße aus Lichtstrichen, zum Betrachter hin breiter, bis das Bild ausläuft
+  for (let y = hz + 1.2, i = 0; y < 139; i++) {
+    const f = (y - hz) / 80, w = 4 + f * 36, n = 2 + Math.floor(r() * (1.6 + f * 2.8)), h = 0.45 + f * 1.15;
+    for (let q = 0; q < n; q++) { const c = mx + (r() + r() - 1) * w * 1.05, l = (2.4 + r() * 8) * (0.55 + f * 1.6), s = 0.5 + 0.5 * Math.sin(t * 1.9 + i * 1.3 + q * 2.1); fill(`M${n1(c - l)} ${n1(y)}Q${n1(c)} ${n1(y - h)} ${n1(c + l)} ${n1(y)}Q${n1(c)} ${n1(y + h)} ${n1(c - l)} ${n1(y)}z`, C.creme, t ? 0.3 + 0.7 * s : 1); }
+    y += 1.5 + f * 2.9;
   }
-  // Ein Kahn am Rand der Straße
-  fill('M150 117.5C158 121 176 121.2 188 117L184.5 122.5C174 125.5 162 125.3 154.5 122.7z', C.tief); line('M151 117.6C160 120.4 176 120.6 187 117.2', C.himmel, 0.7); line('M166 118.6L179 111.5', C.tief, 1);
+}, davor(p, C){
+  // Steg und Kahn: Holz blau, Schatten dunkel, zum Mond hin hell
+  const { dots, vier } = p, F = BILD_VORLAGE.mangata.f, M = bNetz(BILD_VORLAGE.mangata.t.mond), hb = [180, 104, 246, 160], bb = [58, 110, 136, 160];
+  vier(F.holz, C.himmel); p.in4(F.holz, () => { dots(null, C.tief, (a, b) => 0.95 * bildS((0.72 - M(a, b)) / 0.62), 2.6, 0, hb); dots(null, C.creme, (a, b) => 0.8 * bildS((M(a, b) - 0.5) / 0.4) * (1 - 0.75 * bildS((b - 98) / 40)), 2.6, 0, hb); }); vier(F.fuge, C.tief);
+  vier(F.boot, C.grau); p.in4(F.boot, () => dots(null, C.tief, (a, b) => 0.1 + 0.42 * bildS((0.55 - M(a, b)) / 0.5) * (0.35 + 0.65 * bildS((b - 124) / 18)), 2.4, 0, bb));
+  vier(F.innen, C.himmel); p.in4(F.innen, () => dots(null, C.tief, (a, b) => 0.3 + 0.65 * bildS((0.7 - M(a, b)) / 0.6), 2.4, 0, bb)); vier(F.kante, C.tief, 1.1); vier(F.kante, C.creme);
+  p.aus(136, 160);
 } };
 // Sonne wie auf der Tageskarte: Die Scheibe steht (gehört zum grund), der Strahlenkranz ist bewegt, seine Wellen laufen nach außen.
 // n Strahlen, weit: wie schnell sie ausklingen, unten: ab hier gegen den Boden aus
@@ -320,29 +336,61 @@ BILDER.trasnochar = { grund(p, C){
   }
   p.aus(118, 158);
 } };
-// Pan con chocolate am Nachmittag, die Uhr zeigt sechs
+// Wanduhr: rot, ohne Ziffern; h Stunde mit Bruchteil
+function bUhr(p, C, x, y, r, h){
+  const { fill, line, dots } = p, z = (w, a, b, d) => line(`M${n1(x + a * Math.sin(w))} ${n1(y - a * Math.cos(w))}L${n1(x + b * Math.sin(w))} ${n1(y - b * Math.cos(w))}`, C.tief, d);
+  dots(bEl(x + r * 0.13, y + r * 0.17, r), C.tief, () => 0.6, 2.6, 0, [x - r, y - r, x + 1.3 * r, y + 1.3 * r]);
+  fill(bEl(x, y, r), C.rot); line(bEl(x, y, r), C.tief, 0.9); fill(bEl(x, y, r * 0.82), C.creme); line(bEl(x, y, r * 0.82), C.tief, 0.8);
+  for (let k = 0; k < 12; k++) z(k * Math.PI / 6, r * (k % 3 ? 0.68 : 0.6), r * 0.74, k % 3 ? 0.9 : 1.7);
+  z(h * Math.PI / 6, -r * 0.1, r * 0.4, 2.3); z((h % 1) * 2 * Math.PI, -r * 0.12, r * 0.6, 1.4); fill(bEl(x, y, r * 0.075), C.rot);
+}
+// Schulkind im Profil, 27 hoch, Füße bei 0 0: Glieder als Striche, Ranzen in Farbe. g: [Knie, Fuß, Knie, Fuß], [Ellbogen, Hand, Ellbogen, Hand]
+function bKind(p, C, x, y, s, ranzen, bein, arm, zopf){
+  const { fill, line } = p, glied = (a, [k, f], w) => line(`M${a}L${k}L${f}`, C.tief, w);
+  bAn(p, x, y, 0, s, () => {
+    glied('-.4 -18', arm.slice(2), 2.1); glied('-.6 -10.5', bein.slice(2), 2.9);
+    fill('M-2.6 -19.4C-6 -20 -7.9 -18.6 -8 -16V-11.4C-8 -10 -7.2 -9.4 -6 -9.4H-2z', ranzen); line('M-8 -14H-3', C.tief, 0.7);
+    fill('M-2.9 -19.2C-1.2 -20.4 2 -20.2 2.9 -18.6C3.8 -16 3.6 -12.6 3 -9.4C1.4 -8.6 -1.8 -8.6 -3 -9.4C-3.6 -12.6 -3.7 -16.4 -2.9 -19.2z', C.tief);
+    glied('.6 -10.5', bein, 2.9); bein.filter((_, i) => i % 2).forEach(f => { const [a, b] = f.split(' ').map(Number); fill(`M${a - 1.3} ${b - 1.2}H${a + 1}C${a + 2.8} ${b - 0.8} ${a + 3.6} ${b + 0.2} ${a + 3.4} ${b + 0.9}H${a - 1.5}z`, C.tief); });
+    // Kopf: Stirn, Nase, Kinn; Haar hinten voller
+    fill('M-.8 -19.5L-.6 -21C-3.4 -21.8 -4.3 -24.6 -3.6 -27C-2.8 -29.6 .2 -30.6 2.6 -29.4C4.3 -28.5 4.9 -26.9 4.8 -25.6L5.9 -23.9C6 -23.4 5.3 -23.3 5 -23.2C5.1 -21.9 4.6 -20.8 2.8 -21L2.2 -19.4z', C.tief);
+    if (zopf) line('M-3.2 -26.5C-6.6 -27.5 -7.6 -24.6 -9.2 -23.4', C.tief, 2.2);
+    glied('.6 -18', arm, 2.1);
+  });
+}
+/* Zwischen dem späten Mittagessen und dem noch späteren Abendessen: Das Schokoladenbrot liegt als Brücke zwischen zwei Tischen, links halb drei,
+   rechts halb zehn, und die Kinder laufen hinüber. Das Brot kommt aus einer 3D-Szene (tools/bildwerk), alles andere ist gezeichnet. */
 BILDER.merendar = { grund(p, C){
-  const { fill, line, dots, weg } = p, r = bildRnd(9);
-  // Schräges Licht durchs Fenster
-  const S = 'M150 0L214 0L128 124H30zM226 0L282 0L214 124H146z'; dots(null, C.gelb, (a, b) => 0.3 * (1 - bildS((b - 104) / 26)) * bildS(a / 60) * bildS((330 - a) / 60), 4); dots(S, C.gelb, (a, b) => 0.72 * (1 - bildS((b - 60) / 70)) + 0.12, 4);
-  // Wanduhr
-  const ux = 58, uy = 40; dots(bEl(ux + 4, uy + 5, 27), C.tief, () => 0.55, 3, 0.2, [ux - 26, uy - 24, ux + 34, uy + 34]); fill(bEl(ux, uy, 27), C.rot); line(bEl(ux, uy, 27), C.tief, 1); fill(bEl(ux, uy, 22.5), C.creme); line(bEl(ux, uy, 22.5), C.tief, 0.9); for (let k = 0; k < 12; k++) { const w = k * Math.PI / 6, q = k % 3 ? 18.5 : 16.5; line(`M${n1(ux + q * Math.sin(w))} ${n1(uy - q * Math.cos(w))}L${n1(ux + 20.5 * Math.sin(w))} ${n1(uy - 20.5 * Math.cos(w))}`, C.tief, k % 3 ? 1 : 2); } line(`M${ux} ${uy + 11}V${uy}`, C.tief, 2.6); line(`M${ux} ${uy}V${uy - 15.5}`, C.tief, 1.7); fill(bEl(ux, uy, 2), C.rot);
-  // Tisch
-  weg('M0 124H320V162H0z', C.glut, 136, 159); fill('M0 124H320V127H0z', C.creme); line('M0 124H320M0 127.3H320', C.tief, 0.9);
-  // Schatten, lang und schräg
-  dots('M96 128H262L232 146H60zM268 128H296L262 148H234z', C.tief, (a, b) => 0.75 * (1 - bildS((b - 130) / 18)), 3, 0.2);
-  // Brot: unten, Schokolade, oben
-  const unten = 'M96 112C95 106 98 102 104 101H252C260 101 264 105 263 111C262 119 256 124 246 124H114C104 124 97 119 96 112z';
-  fill(unten, C.kruste); dots(unten, C.braun, (a, b) => 0.75 * bildS((b - 103) / 20), 2.8, 0.2); fill('M99 104C99 99 103 96 109 96H250C257 96 260 99 260 104C240 107 220 104 200 106C170 108 140 104 99 104z', C.creme); dots('M99 104C99 99 103 96 109 96H250C257 96 260 99 260 104C240 107 220 104 200 106C170 108 140 104 99 104z', C.gelb, () => 0.4, 2.2, 0.3); 
-  for (let k = 0; k < 6; k++) { const a = 106 + k * 26; fill(`M${a} 89H${a + 25}V99H${a}z`, C.kaffee); fill(`M${a + 3} 91H${a + 22}V96.5H${a + 3}z`, C.braun); line(`M${a + 3} 96.5V91H${a + 22}`, C.glut, 0.8); }
-  const oben = 'M92 84C90 66 108 55 134 52C168 48 210 48 238 54C258 58 269 70 267 84C266 90 260 92 254 91C200 88 150 89 106 92C98 92.5 93 90 92 84z';
-  fill(oben, C.kruste); dots(oben, C.braun, (a, b) => 0.85 * bildS((b - 60 - Math.pow((a - 180) / 90, 2) * 5) / 34), 2.8, 0.2); dots(oben, C.creme, (a, b) => 0.6 * bildG(b, 58 + Math.pow((a - 175) / 80, 2) * 7, 3.5) * bildG(a, 170, 46), 2.4, 0.2);
-  [[118, 0], [148, 1], [178, 2], [208, 3]].forEach(([a]) => { const d = `M${a} 78C${a + 6} 68 ${a + 18} 59 ${a + 34} 55C${a + 30} 63 ${a + 20} 73 ${a + 8} 81z`; fill(d, C.creme); dots(d, C.kruste, (q, v) => 0.5 + 0.4 * bildS((v - 58) / 20), 2.2, 0.3); line(`M${a} 78C${a + 6} 68 ${a + 18} 59 ${a + 34} 55`, C.braun, 1.2); });
-  // Abgebissen: rechts fehlt ein Stück
-  for (let k = 0; k < 9; k++) fill(bEl(84 - r() * 22, 121.5 - r() * 1.5, 0.7 + r() * 1.1), k % 3 ? C.kruste : C.kaffee);
-  // Milchglas
-  const glas = 'M268 66H300L296.5 121C296.3 123 295 124 293 124H275C273 124 271.7 123 271.5 121z', milch = 'M269.2 80C275 82 293 82 298.9 80L296.5 121C296.3 123 295 124 293 124H275C273 124 271.7 123 271.5 121z';
-  fill(glas, C.himmel, 0.25); fill(milch, C.creme); dots(milch, C.himmel, (a, b) => 0.65 * bildS((a - 281) / 17), 2.6, 0.2, [266, 78, 302, 126]); line(glas, C.tief, 1.1); fill(bEl(284, 80, 14.8, 1.8), C.creme); line('M273.5 72L276 112', C.creme, 1.4, 0.9); line(bEl(284, 66, 16, 2), C.tief, 0.9);
+  const { fill, line, dots, vier } = p, V = BILD_VORLAGE.merendar, F = V.f, licht = bNetz(V.t.licht);
+  // Die Wand geht von Nachmittag nach Nacht
+  dots(null, C.gelb, (a, b) => (0.86 - 0.5 * bildS((a - 70) / 160)) * bildS((a + 10) / 46) * (1 - bildS((b - 100) / 46)), 4);
+  dots(null, C.glut, (a, b) => 0.8 * bildG(a, 220, 44) * (1 - bildS((b - 100) / 46)), 4);
+  dots(null, C.nacht, (a, b) => 1.0 * bildS((a - 198) / 70) * (1 - 0.95 * bildS((b - 116) / 34)), 4);
+  [[262, 14], [312, 66], [254, 60], [310, 12], [247, 38]].forEach(([a, b], i) => fill(bEl(a, b, i % 2 ? 0.7 : 1), C.creme));
+  bUhr(p, C, 36, 36, 21, 14.5); bUhr(p, C, 284, 36, 21, 21.5);
+  // Tische mit kariertem Tuch, unten in Zipfeln
+  const tuch = (x0, x1, c) => { const d = `M${x0} 109H${x1}V112L${x1 + (x0 < 100 ? 3 : 0)} 162H${x0 - (x0 > 100 ? 3 : 0)}L${x0} 112z`; fill(d, C.creme); dots(d, c, (a, b) => { const u = Math.floor((a - x0 + 400) / 8) & 1, v = Math.floor((b - 109) / 8) & 1; return b < 111 ? 0 : u && v ? 0.95 : u || v ? 0.42 : 0; }, 2.6, 0, [x0 - 6, 106, x1 + 6, 162]); line(`M${x0 - (x0 > 100 ? 1 : 0)} 109H${x1 + (x0 < 100 ? 1 : 0)}`, C.tief, 1.6); };
+  tuch(-4, 84, C.rot); tuch(236, 324, C.blau);
+  // Links ist das Mittagessen vorbei: Gräte auf dem Teller, leeres Glas
+  const teller = x => { fill(`M${x - 23} 103.4H${x + 23}C${x + 18} 107.6 ${x + 10} 108.6 ${x} 108.6S${x - 18} 107.6 ${x - 23} 103.4z`, C.creme); line(`M${x - 23} 103.4H${x + 23}C${x + 18} 107.6 ${x + 10} 108.6 ${x} 108.6S${x - 18} 107.6 ${x - 23} 103.4z`, C.tief, 0.9); };
+  teller(28); line('M13 97.6C22 96.4 32 96.4 42 97.8', C.tief, 1.5); for (let k = 0; k < 6; k++) { const a = 18.5 + k * 3.7, h = 5 - Math.abs(k - 2) * 0.7; line(`M${n1(a)} 97L${n1(a + 1.8)} ${n1(97 - h)}M${n1(a)} 97L${n1(a + 1.8)} ${n1(97 + h * 0.85)}`, C.tief, 1); }
+  fill('M14.6 92.6C10 93 6.4 95.4 5 98.2C7.4 101 11 102.2 15 101.6C16.6 98.6 16.4 95.4 14.6 92.6z', C.tief); fill(bEl(10.4, 97, 1.1), C.creme); fill('M41 97.8L48.6 92.8C47.4 96 47.6 99.6 49 102.8z', C.tief);
+  // Rechts wartet das Abendessen: leerer Teller, Kerze
+  teller(278);
+  fill('M303 108.4V91.5H308.6V108.4z', C.creme); dots('M303 108.4V91.5H308.6V108.4z', C.grau, a => 0.75 * bildS((a - 304.5) / 4), 2, 0, [302, 90, 310, 110]); line('M303 108.4V91.5H308.6V108.4', C.tief, 0.8); line('M305.8 91.5V89', C.tief, 0.8);
+  dots(null, C.gelb, (a, b) => { const d = Math.hypot(a - 305.8, b - 84); return d < 4 ? 0 : 0.6 * Math.exp(-(d - 4) / 7); }, 3, 0, [272, 56, 322, 112]); fill('M305.8 78.4C308.9 82.6 309.2 85.4 307.6 87.6C306.6 88.8 305 88.8 304 87.6C302.4 85.4 302.9 82.6 305.8 78.4z', C.gelb); fill('M305.8 83C307.2 85.2 307.1 86.6 306.4 87.6H305.1C304.4 86.6 304.4 85.2 305.8 83z', C.creme);
+  fill('M260 90.4L261.4 102.8', C.tief);
+  // Brot: Kruste, Einschnitte, Krume, Schokolade
+  const L = (a, b) => licht(a, b), bb = [58, 60, 262, 114];
+  vier(F.alles, C.tief, 1); vier(F.alles, C.kruste); p.in4(F.alles, () => { dots(null, C.braun, (a, b) => 0.92 * bildS((0.86 - L(a, b)) / 0.62), 2.6, 0, bb); dots(null, C.gelb, (a, b) => 0.75 * bildS((L(a, b) - 0.8) / 0.16) * (1 - bildS((b - 84) / 8)), 2.6, 0, bb); });
+  vier(F.schnitt, C.creme); p.in4(F.schnitt, () => dots(null, C.kruste, (a, b) => 0.15 + 0.8 * bildS((0.84 - L(a, b)) / 0.4), 2.2, 0, bb)); vier(F.schnitt, C.braun, 0.5);
+  vier(F.krume, C.creme); p.in4(F.krume, () => dots(null, C.kruste, () => 0.3, 2.2, 0, bb)); vier(F.schoko, C.kaffee); vier(F.stueck, C.braun); vier(F.stueck, C.glut, 0.35);
+  // Drei auf dem Heimweg
+  bKind(p, C, 108, 66.4, 1.2, C.rot, ['5 -7', '3.6 -.8', '-3.4 -6', '-8.4 -4.6'], ['4.6 -14.6', '7.6 -17.6', '-4 -14', '-1 -11.6'], true);
+  bKind(p, C, 154, 64, 1.12, C.gruen, ['4.4 -7', '9.4 -4.4', '-1.6 -5.6', '-3 -.8'], ['-3.6 -14', '-6.6 -15.6', '4.4 -15', '7 -12.4']);
+  fill(bEl(177, 59, 4.1), C.creme); line(bEl(177, 59, 4.1), C.tief, 0.9); fill('M177 57.2L178.9 58.6L178.2 60.8H175.8L175.1 58.6z', C.tief);
+  bKind(p, C, 203, 65, 1.24, C.himmel, ['2.6 -5.6', '3.4 -.8', '-1.8 -5.4', '-5.4 -1.2'], ['3.6 -14.4', '6.6 -19.4', '2.4 -14', '5.6 -18.6'], true); bAn(p, 213.6, 39.6, -0.35, 1.25, () => { fill('M-3.6 -1.7H4.2C5.2 -1.7 5.2 1.7 4.2 1.7H-3.6C-4.8 1.7 -4.8 -1.7 -3.6 -1.7z', C.kruste); line('M-4 0H4.6', C.kaffee, 0.9); });
+  p.aus(136, 160);
 } };
 // Nach dem Essen, von oben: Teller leer, Kaffee, Karten, Krümel; niemand steht auf
 BILDER.sobremesa = { grund(p, C){
@@ -408,6 +456,6 @@ vorn(p, C, t){
   p.fill(bEl(111, 87.4, 2.5) + bEl(139.9, 87.4, 2.5), C.tief); p.fill(bEl(111.9, 86.5, 0.8) + bEl(140.8, 86.5, 0.8), C.creme);
 } };
 // Für Vorleseprogramme
-const BILD_DESC = { mangata:'Der Vollmond legt eine Straße aus Licht aufs Wasser, am Ufer Fichten und ein rotes Haus.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
+const BILD_DESC = { mangata:'Der Mond legt eine Straße aus Licht aufs Wasser, ein Steg führt darauf zu. Am Ufer Fichten, ein rotes Haus mit hellen Fenstern und ein Ruderboot.', kura:'Jemand sitzt mit einer Tasse in der Fensternische und schaut in die Dämmerung, ohne Licht.', gokotta:'Ein Kuckuck ruft auf einem Birkenast, hinter ihm geht die Sonne über dem Wald auf.', smultron:'Walderdbeeren, auf einen Grashalm gefädelt.',
   solkatt:'Eine Katze sitzt vor der Wand und schaut zu einem Lichtfleck hoch.', tretar:'Drei Tassen Kaffee von oben, beschriftet mit tår, påtår und tretår; die Zimtschnecke dazu wird weniger.', madrugar:'Ein Wetterhahn auf einem Glockengiebel vor der aufgehenden Sonne.', madrugada:'Eine leere Gasse tief in der Nacht, unter der Laterne sitzt eine Katze.', trasnochar:'Eine Hausfront mit geschlossenen Rollläden, nur in einem Fenster liest noch jemand.',
-  merendar:'Ein Brot mit Schokolade und ein Glas Milch, die Uhr zeigt sechs.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Jemand mit Mütze und Schal bis zur Nase, das Thermometer zeigt 18 Grad.' };
+  merendar:'Ein belegtes Brot mit Schokolade liegt als Brücke zwischen zwei Tischen, drei Schulkinder laufen darüber. Links zeigt die Uhr halb drei, rechts halb zehn.', sobremesa:'Ein Tisch von oben nach dem Essen: Melonenschalen, Kaffee, Karten, Krümel.', friolero:'Jemand mit Mütze und Schal bis zur Nase, das Thermometer zeigt 18 Grad.' };

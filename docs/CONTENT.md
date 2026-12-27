@@ -128,7 +128,7 @@ Eine Zeile pro Form: `Form|Grundform|Deutsch`. Verbformen der Generatoren erzeug
 | Datei | Inhalt |
 |---|---|
 | `src/data/kultur.js` | Land & Leute: Kategorie, Titel (Zielsprache), Text, Beispielsatz, optional Varianten mit Flagge, Karte und passende Lesetexte (`txt`) |
-| `src/data/bilder.js` | Bilder zu Land & Leute, gleiche `id` wie die Karte; Beschreibung in `BILD_DESC` |
+| `src/data/bilder.js` | Bilder zu Land & Leute, gleiche `id` wie die Karte; Beschreibung in `BILD_DESC`. Umrisse aus 3D-Szenen in `bildvorlagen.js` (erzeugt) |
 | `src/data/terms.js` | Grammatik- und App-Begriffe zum Antippen; Suchmuster als regulärer Ausdruck, Erklärung und Beispiel je Sprache |
 | `src/data/fundstueck.js` | Feste mit Datumsfunktion (bewegliche Feste über `easter()`), falsche Freunde, Begrüßungen |
 | `src/js/forms.js` | Genus-Wörter (`GENUS`, Träger in `GENUS_CARRY`, Stoffnamen in `GENUS_MASS`, Paare mit gleicher Endung und verschiedenem Genus für „Welches Wort passt?“ in `GENUS_PAIRS`), Fehler-finden-Rahmen, Umbauen, Uhrzeiten |
@@ -182,21 +182,22 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
 - **Karte nur, wenn sie etwas zeigt:** regionale Verteilung, die man sich über das Bild merkt. Länder, für die die Quellen nicht übereinstimmen, bleiben grau statt geraten.
 - **Zum Moment (seit 26.12.30, `KULTUR_WANN` in `part_moment.js`):** Eine Karte kann eine Bedingung haben (Uhrzeit, Wochentag, Datum, Sonne, Mond) und nennt dann den Grund über sich. Der Grund ist eine Tatsache in höchstens 34 Zeichen, kein Satz und nichts über das Wetter. Neue Karten brauchen keine Bedingung; nur wenn es einen Augenblick gibt, zu dem das Wort wirklich gehört.
 - **Bild nur, wenn das Wort ein Bild ist** (mångata ja, senast nein). Stil seit 26.12.31, dein Urteil über die erste Fassung (glatte bunte Flächen): sah nach Massenware aus. Jetzt wie ein Siebdruck in der Bildsprache der App:
-  - Farben nur aus `BILD_INK`, drei bis fünf je Bild. Töne nie als Verlauf oder Durchsichtigkeit, sondern als Punktraster (`dots`), Formen darauf mit klarer Kante.
-  - Kein Kasten: Der Grund ist die Karte, das Bild endet unten in Punkten (`weg`, `aus`). Dunkle Silhouetten brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe), sonst verschwinden sie.
-  - Ein Gedanke je Bild, der das Wort erklärt (die Schnecke wird weniger, 18 Grad und trotzdem Schal), und ein Detail aus dem Land (rotes Haus, Glockengiebel, Rollläden, Timotej-Halm). Gestalten als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
-  - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen.
-  - **Regeln für bessere Bilder (Entwurf vom 27.12., sein Urteil: Stil mit den Punkten gefällt, Details oft zu einfach):**
-    1. *Der Stil kommt aus dem Druck, nicht aus der Vorlage.* Farben, Raster, Kanten und Auslaufen sind überall gleich, egal woher die Form stammt.
-    2. *Ein Licht je Bild.* Eine Quelle, eine Richtung, und jedes Ding hat davon eine helle Seite, eine dunkle Seite und einen Schatten. Flächen ohne Licht sehen nach Baukasten aus (das alte Haus).
-    3. *Alles steht auf etwas.* Schatten am Boden, Spiegelung im Wasser, Leine am Pfahl. Nichts schwebt (der alte Kahn).
-    4. *Drei Ebenen:* vorn etwas Großes, in der Mitte die Hauptsache, hinten Ruhe. Vorn darf angeschnitten sein.
-    5. *Dinge richtig bauen, bevor sie gezeichnet werden:* echte Maße, echte Perspektive (Ecken, Fenster, Duchten, Planken). Was sich bauen lässt, kommt aus einer 3D-Szene (`tools/bildwerk`), nicht aus geratenen Kurven.
-    6. *Jede Punktfläche braucht einen Grund:* Schatten, Licht, Dunst oder Auslaufen. Ein Raster, das man nicht benennen kann, fliegt raus (das Wolkenband vor dem Mond).
-    7. *Ein Raster, eine Richtung.* Große Flächen 4, Dinge 2,6, Feines 2 bis 2,4; nie gedreht.
-    8. *Gleiche Farbe an gleicher Farbe bekommt eine Kontur* (weiße Tasse auf weißer Untertasse).
-    9. *Der Daumentest:* auf Kartenbreite (354 px) in zwei Sekunden zu erkennen, hell und dunkel. Was man dort nicht sieht, weglassen.
-    10. *Das Bild erklärt das Wort.* Mångata: Der Steg führt als Straße ins Mondlicht.
+  - **Muss** (nachgeprüft am 27.12. an allen zwölf Bildern: das trifft auf jedes zu, das ihm gefällt):
+    1. *Eine Pointe, die das Wort erklärt.* Ein Fenster ist noch hell (trasnochar), die Schnecke wird weniger (tretår), der Steg führt als Straße ins Mondlicht (mångata), das Brot ist die Brücke zwischen zwei Mahlzeiten (merendar). Prüfen: Könnte das Bild unter einem anderen Wort stehen? Dann ist es nur Dekoration. Zuerst die Pointe in einem Satz aufschreiben, dann zeichnen. Fika (Tasse, Kanne, Schnecke in schönem Licht) hatte keine: „fürchterlich und generisch“.
+    2. *In zwei Sekunden zu erkennen,* auf Kartenbreite (354 px), hell und dunkel. Klarer Umriss vor allem anderen.
+    3. *Unser Druck:* Farben nur aus `BILD_INK`, Töne nur als Punkte (`dots`), nie als Verlauf oder Durchsichtigkeit, Formen mit klarer Kante. Kein Kasten: Der Grund ist die Karte, das Bild läuft in Punkten aus (`weg`, `aus`).
+    4. *Nichts, was man für einen Fehler halten kann.* Kein Raster ohne benennbaren Grund (das Wolkenband vor dem Mond), keine falsch gebauten Dinge (Haus ohne Seiten, Kahn wie eine Schale).
+    5. *Ein Detail aus dem Land,* das man benennen kann (Falunrot mit weißen Ecken, Rollläden, Gräte vom Mittagessen).
+  - **Kommt auf das Bild an:**
+    - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
+    - *Boden und Tiefe:* nur bei räumlichen Bildern. Von oben, von vorn und als Einzelstück auf Papier (smultron) braucht es beides nicht. Vier Bauarten gehen: von vorn, von oben, Silhouette vor Hellem, Raum.
+    - *3D-Szene (`tools/bildwerk`):* nur, wo Perspektive, Spiegelung oder eine schwierige Oberfläche den Unterschied macht. Von dort kommen Umriss und Licht, nie das fertige Bild.
+    - *Kontur:* wo gleiche Farbe an gleicher liegt (weiße Tasse auf weißer Untertasse).
+    - *Dunkle Silhouetten* brauchen im Dunkeln etwas Helles hinter sich (Sonne, Himmel, Lampe).
+    - *Menschen* als Silhouette oder fast verdeckt, keine Gesichter im Comicstil. Wörter im Bild nur in der Zielsprache.
+  - **Gestrichen,** weil es nicht stimmte: „drei bis fünf Farben“ (es sind sechs bis dreizehn; wichtig ist, dass zwei oder drei das Bild bestimmen und der Rest Akzent bleibt), „ein Licht je Bild“, „immer drei Ebenen“, „alles steht auf etwas“.
+  - Beim Zeichnen: `node tools/bilder.js id 2.6`, immer hell und dunkel, danach in der Karte ansehen. Bewegte Ebene (`vorn`) klein halten, auf „Heute“ läuft sie zwölfmal je Sekunde; was davor steht, kommt nach `davor`.
+  - **Bildmodelle:** zurzeit keine, Gründe in ZURUECKGESTELLT.md.
 - **Quellen:** Regionalangaben aus dem DLE (Länderkürzel der Bedeutung) oder der RAE-Ortografía, Geschichte aus Fachliteratur. Im Text steht nur, was die Quelle trägt.
 
 ### Grammatik-Begriffe

@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.61
+**Zwei Bilder zu Land & Leute neu.**
+- **Mångata:** Ein Steg führt als Straße ins Mondlicht. Dazu ein richtiges Haus mit hellen Fenstern, ein Ruderboot an der Leine und Spiegelungen im Wasser. Der Strich vor dem Mond ist weg. Lichtstraße und Mondphase bewegen sich wie bisher.
+- **Merendar:** Das Schokoladenbrot liegt als Brücke zwischen Mittag- und Abendessen, drei Schulkinder laufen hinüber.
+
 ## 26.12.60
 **Nicht in Suchmaschinen.** Die App bittet Google und andere, sie nicht aufzunehmen. Der Link funktioniert wie bisher.
 

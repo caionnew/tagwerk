@@ -2,7 +2,7 @@
 import bpy, math, random, sys, addon_utils
 from mathutils import Vector, noise
 addon_utils.enable('cycles')
-HZY=76; OUT='/tmp/bildwerk/'; W=int(sys.argv[1]) if len(sys.argv)>1 else 640; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 32
+HZY=76; OUT='/tmp/bildwerk/mangata/'; W=int(sys.argv[1]) if len(sys.argv)>1 else 640; SPP=int(sys.argv[2]) if len(sys.argv)>2 else 32
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=SPP
 sc.render.resolution_x=W; sc.render.resolution_y=W//2; sc.view_settings.view_transform='Standard'
@@ -159,17 +159,6 @@ m=MAT['wasser']; nt=m.node_tree; nt.nodes.clear(); g=nt.nodes.new('ShaderNodeBsd
 tx=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.55,1.5,1); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=1.0; no.inputs['Detail'].default_value=2; bu=nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.10; bu.inputs['Distance'].default_value=.5
 nt.links.new(tx.outputs['Object'],mp.inputs[0]); nt.links.new(mp.outputs[0],no.inputs['Vector']); nt.links.new(no.outputs['Fac' if 'Fac' in no.outputs else 0],bu.inputs['Height']); nt.links.new(bu.outputs[0],g.inputs['Normal'])
 render('spiegel.png',1)
-# Mondstraße: helle Scheibe, im bewegten Wasser gespiegelt
-md=Vector((204-160,0,0)); 
-def scheibe():
-    D=900; px=D*36/30/320; me=bpy.data.meshes.new('m'); cx,cz,rr=(204-160)*px,(HZY-36)*px+3.1,24*px; n=64
-    me.from_pydata([(cx+rr*math.cos(i*6.2832/n),D-9.6,cz+rr*math.sin(i*6.2832/n)) for i in range(n)],[],[tuple(range(n))]); o=bpy.data.objects.new('m',me); sc.collection.objects.link(o); me.materials.append(mat('mondscheibe')); flach('mondscheibe',(1,1,1)); return o
-mo=scheibe(); cam.clip_end=5000
-for n in names:
-    if n!='wasser': flach(n,(0,0,0))
-bu.inputs['Strength'].default_value=.55; mp.inputs['Scale'].default_value=(.5,1.25,1); no.inputs['Detail'].default_value=3
-sc.cycles.pixel_filter_type='BLACKMAN_HARRIS'; sc.cycles.filter_width=1.2; render('strasse.png',48)
-bpy.data.objects.remove(mo)
 # 2 Licht auf mattem Weiß
 def weiss(n):
     m=MAT[n]; nt=m.node_tree; nt.nodes.clear(); d=nt.nodes.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(.8,.8,.8,1); o=nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(d.outputs[0],o.inputs[0])

@@ -126,7 +126,7 @@ function dlgRoleHtml(D, d){
   if (D.k < 0) return `<p class="lead-s dl-lead">Du bist ${esc(d.who[1])}. ${esc(d.who[0])} spricht, du antwortest, laut oder schriftlich. Bewertet wird nichts: Danach steht das Original neben deiner Fassung.</p>${dlgBar('', dlgBtn('dlggo', 'Los', true))}`;
   if (D.end) {
     const wrote = me.some(x => (D.text[x] || '').trim()), rest = dlgList(lang).filter(x => x.id !== d.id && !(dlgRec(lang, x) || {}).me);
-    return `<p class="lead-s nz-sum">${wrote ? 'Kräftig ist, was nur in einer der beiden Fassungen steht. Anders heißt nicht falsch.' : 'Das ganze Gespräch zum Nachlesen.'}</p>${dlgScript(D, d)}<h2 class="grp">Weiter üben</h2><div class="rows">${canSpeak() || dlgEntry(lang, d) ? row('dlgsh', 'Deine Zeilen nachsprechen', 'Mit Aussprachehilfen', '', 'shadow') : ''}${rest.length && D.back !== 'run' ? row('dlgopen', 'Nächster Dialog', rest[0].title, ` data-id="${rest[0].id}"`, 'dlg') : ''}</div>${dlgOut(D)}`;
+    return `<p class="lead-s nz-sum">${wrote ? 'Kräftig ist, was nur in einer der beiden Fassungen steht. Anders heißt nicht falsch.' : 'Das ganze Gespräch zum Nachlesen.'}</p>${dlgScript(D, d)}<h2 class="grp">Weiter üben</h2><div class="rows">${canSpeak() || dlgEntry(lang, d) ? row('dlgsh', 'Deine Zeilen nachsprechen', 'Mit Aussprachehilfen', '', 'shadow') : ''}${rest.length && !fromRun(D.back) ? row('dlgopen', 'Nächster Dialog', rest[0].title, ` data-id="${rest[0].id}"`, 'dlg') : ''}</div>${dlgOut(D)}`;
   }
   const P = dlgLine(lang, d, i), u = (D.text[i] || '').trim(), [mo, mu] = D.open && u ? tellMarks(P.target, u) : [new Set(), new Set()];
   return dlgPlayer(D, d, `<span>${D.playing ? `${esc(d.who[Math.max(0, D.on) % 2])} spricht …` : D.open ? 'Das Original' : 'Du bist dran'}</span>`) + `<section class="tq${D.enter ? ' enter' : ''}" data-here="text:${lang}:dlg-${d.id}"><div class="tq-head"><span>Zeile ${D.k + 1} von ${n}</span>${dlgDots(n, D.k, x => (x < D.k ? 'past' : ''))}</div>
@@ -138,7 +138,7 @@ function dlgRoleHtml(D, d){
 function viewDlg(){
   const D = S.dlg, d = D && dlgById(D.lang, D.id); if (!d) return backBar('Dialoge', 'dlgs') + '<p class="lead">Kein Dialog geöffnet.</p>';
   const lang = D.lang, c = dlgRec(lang, d) || {}, done = { hear:c.best != null, react:c.r != null, role:!!c.me };
-  const h = backBar(D.back === 'run' ? 'Zuhören' : 'Dialoge', D.back) + `<header class="rhero"><div class="tchips"><span class="tag">${esc(d.topic)}</span><span class="tag">${dlgLevel(lang, d)}</span></div><h1 class="rtitle" lang="${lang}">${hangLead(esc(d.title))}</h1>${D.quiz || D.k >= 0 ? '' : `<p class="hint dl-sit">${esc(d.sit)}</p>`}</header>
+  const h = backBar(fromRun(D.back) ? 'Zuhören' : 'Dialoge', D.back) + `<header class="rhero"><div class="tchips"><span class="tag">${esc(d.topic)}</span><span class="tag">${dlgLevel(lang, d)}</span></div><h1 class="rtitle" lang="${lang}">${hangLead(esc(d.title))}</h1>${D.quiz || D.k >= 0 ? '' : `<p class="hint dl-sit">${esc(d.sit)}</p>`}</header>
     <div class="seg3 dl-steps" role="radiogroup" aria-label="Schritt">${DLG_STEPS.map(([k, l]) => `<button type="button" role="radio" aria-checked="${D.step === k}" data-a="dlgstep" data-v="${k}"${done[k] ? ' class="dl-done"' : ''}>${l}${done[k] ? '<span class="sr-only">, erledigt</span>' : ''}</button>`).join('')}</div>
     ${D.step === 'hear' ? dlgHearHtml(D, d) : D.step === 'react' ? dlgReactHtml(D, d) : dlgRoleHtml(D, d)}`;
   D.enter = false; return h;
@@ -147,7 +147,10 @@ function viewDlg(){
 /* ----- Tippen ----- */
 function dlgCmd(a, b){
   if (a === 'dlgs') { goView('dlgs'); return; }
-  if (a === 'dlgopen') { dlgOpen(S.view === 'runDone' && S.run ? S.run.lang : S.lang, b.dataset.id); return; }
+  if (a === 'dlgopen') {
+    const end = b.dataset.back === 'runDone' && S.run; if (end) S.endY = window.scrollY;
+    dlgOpen(end ? S.run.lang : S.lang, b.dataset.id, end ? 'runDone' : null); return;
+  }
   const D = S.dlg, d = D && dlgById(D.lang, D.id), ta = $('#dtext'); if (!d) return;
   const n = d.s.length, me = 2 * D.k + 1, from = () => (D.k ? d.pick[D.k - 1].at + 1 : 0), top = sel => { render(); followSentence(sel || '.tq'); };
   if (ta && D.step === 'role') D.text[me] = ta.value;

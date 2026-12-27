@@ -89,6 +89,8 @@ test('Ablauf: bleibt die letzte Aufgabe, führt in den Leser und zurück, zählt
   const t = run('viewText()'); assert.match(t, /data-a="hoerdone">Weiter/); assert.doesNotMatch(t, /tnexttext/); assert.match(run("(S.view = 'run', viewRun())"), /Gehört, 2 von 3 Fragen richtig/);
   const n = run('S.run.ok + S.run.bad'); run('hearLeave(S.run, false)'); assert.equal(run('S.view'), 'runDone'); assert.equal(run('S.run.ok + S.run.bad'), n); assert.equal(run('DB.ear.sv.z'), run('today()')); assert.match(run('viewRunDone()'), /Zugehört.*2 von 3 Fragen richtig/s); assert.equal(run('DB.done[today()]'), true);
   assert.equal(run("DB.tagEnd.sv.hoer.t"), 'burken');
+  // Von der Auswertung in den Text und zurück (die Tasten selbst: tests/e2e/zuhoeren.spec.js)
+  assert.match(run('viewRunDone()'), /data-a="textopen" data-id="burken" data-back="runDone"/); run("openText('sv', 'burken', 'read', 'runDone')"); const v = run('viewText()'); assert.match(v, /data-a="tab" data-v="runDone"/); assert.match(v, /Zuhören/); assert.match(v, /Trysil/); assert.doesNotMatch(v, /data-v="texts"/);
   start(); run('runStep(S.run); hearLeave(S.run, true)'); assert.equal(run('S.view'), 'runDone'); assert.equal(run('DB.ear.sv.z'), undefined, 'morgen wieder'); assert.doesNotMatch(run('viewRunDone()'), /Zugehört/);
   start(); run('S.run.quiet = true; runStep(S.run)'); assert.equal(run('S.view'), 'runDone');
 });

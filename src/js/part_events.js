@@ -187,6 +187,8 @@ const ACTIONS = {
     S.notice = null;
     if (S.view === 'write' && S.write && S.write.text.trim()) saveDraft();
     if (S.view === 'tell') { tellKeep(); save(); }
+    // Zurück zur Auswertung: Die Runde bleibt, und zwar an der Stelle, von der man kam
+    if (b.dataset.v === 'runDone') { goView('runDone'); window.scrollTo(0, S.endY || 0); return; }
     if (r && r.finished) S.run = null;
     goView(b.dataset.v);
   },
@@ -263,7 +265,7 @@ const ACTIONS = {
   },
   'radio'(b, e, r, a){ startRadio(); },
   'texts'(b, e, r, a){ stopReading(); tonClose(S.text); S.text = null; goView('texts'); },
-  'textopen'(b, e, r, a){ openText(S.lang, b.dataset.id, null, b.dataset.back); },
+  'textopen'(b, e, r, a){ const end = b.dataset.back === 'runDone' && r; if (end) S.endY = window.scrollY; openText(end ? r.lang : S.lang, b.dataset.id, end ? 'read' : null, b.dataset.back); },
   'sopen'(b, e, r, a){ seriesCmd(b.dataset.a, b); },
   'kultcat'(b, e, r, a){ S.kultCat = b.dataset.c; render(); },
   'wiki'(b, e, r, a){ openWiki(); },

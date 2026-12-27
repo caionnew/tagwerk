@@ -56,4 +56,5 @@ test('Im Tagwerk: Karte, Zuhören, danach ist „Weiter“ der Hauptweg und das 
   for (let k = 0; k < 3; k++) { await page.click('[data-a=dlgpick][data-i="0"]'); await page.click('[data-a=dlgnext]'); }
   await expect(page.locator('.ghost[data-a=dlgstep][data-v=react]')).toBeVisible(); await page.click('.actionbar [data-a=hoerdone]'); await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt'); await expect(page.locator('#app')).toContainText('3 von 3 Fragen richtig');
   await page.click('[data-a=dlgopen]'); await expect(page.locator('.rtitle')).toHaveText('Strax framme');
+  await page.click('.backbar .x'); await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt');
 });

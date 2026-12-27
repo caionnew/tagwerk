@@ -123,7 +123,7 @@ function seriesHero(t, T){
 const seriesDate = t => (t.date ? `<p class="rdate">${esc(t.date)}</p>` : '');
 const seriesRecap = (t, lang) => (t.part > 0 && t.recap ? `<div class="sbisher"><p class="sbisher-k">Bisher</p>${tlOrDe(t.recap, lang, 'sbisher-t')}</div>` : '');
 // Nebenweg links, Hauptweg rechts; „Weiter“ reicht, darüber steht, was kommt (lange Beschriftungen brachen auf 360 px um)
-// plain: ohne die Wege weiter, im Tagwerk geht es mit der Taste unten weiter
+// plain: ohne die Wege weiter, im Tagwerk und von seiner Auswertung aus geht es mit der Taste unten zurück dorthin
 function seriesEnd(t, lang, plain){
   const s = seriesById(lang, t.series); if (!s) return '';
   const nx = s.parts[t.part + 1];

@@ -202,7 +202,7 @@ Der deutsche Satz ist die Aufgabe. Er muss so klingen, wie man es auf Deutsch sa
     | | Farben hell und dunkel, Punkte, Bewegung, Schatten, Schrift |
 
     Aus dem erzeugten Bild kommen nur Umrisse und Licht, nie das fertige Bild. Im Zweifel ein Prompt: Der kostet ihn zwei Minuten, eine misslungene Hand drei Runden.
-  - **Ablauf:** 1. Pointe in einem Satz, er sagt ja oder nein. 2. Braucht es Menschen oder Tiere: ein Prompt je Gruppe, er sucht das beste Bild aus. 3. Ausschneiden, drucken, Probe neben allen alten Fassungen. 4. Einbauen. Prompts und Handgriffe: tools/bildwerk/LIESMICH.md.
+  - **Ablauf:** 1. Ein Bild nach dem anderen: Von hier kommt der Vorschlag, welches, dazu das jetzige Bild mit markierten Schwächen und die neue Pointe in einem Satz. Er sagt ja oder nein, vorher wird nichts gebaut. 2. Braucht es Menschen oder Tiere: ein Prompt je Gruppe, er sucht das beste Bild aus. 3. Ausschneiden, drucken, Probe neben allen alten Fassungen. 4. Einbauen. Prompts und Handgriffe: tools/bildwerk/LIESMICH.md.
   - **Kommt auf das Bild an:**
     - *Licht:* nicht nötig. Katze, Tassen und Fassade kommen fast ohne aus. Gibt es Schatten, fallen alle in dieselbe Richtung.
     - *Boden und Tiefe:* nur bei räumlichen Bildern. Von oben, von vorn und als Einzelstück auf Papier (smultron) braucht es beides nicht. Vier Bauarten gehen: von vorn, von oben, Silhouette vor Hellem, Raum.

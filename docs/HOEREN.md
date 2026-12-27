@@ -55,7 +55,7 @@ Seit 26.12.58, weil es ihm am meisten fehlte (858 freie Übersetzungen, 9 Hördi
 - **An Tagen mit Hörstück** (`hearDue`) steht zum Schluss ein Lesetext, ein Dialog oder der nächste Teil einer Reihe, nur gehört, mit seinen Fragen. Je Sprache alle zwei Tage, drei, wenn die andere Sprache heute schon eines hatte: Wer beide übt, hört etwa jeden Tag eines, abwechselnd.
 - **Dafür entfallen** an diesem Tag die gemischten Übungsformen und das Diktat. Die Übung des Tages und alle Wiederholungen bleiben. Das Tagwerk wird etwa zwei Minuten länger.
 - **Auswahl** (`hearPool`): nur mit Aufnahme, bis zweieinhalb Minuten, was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist. Von einem Dialog gehört nur „Zuhören“ zum Tagwerk, die beiden anderen Schritte sind danach freiwillig.
-- **Ohne Druck:** zählt nicht zum Ergebnis des Tagwerks, wohl aber für h und g. „Heute nicht“ beendet das Tagwerk, dann kommt morgen wieder eines. „Ohne Ton“ lässt es weg.
+- **Ohne Druck:** zählt nicht zum Ergebnis des Tagwerks, wohl aber für h und g. „Heute nicht“ beendet das Tagwerk, dann kommt morgen wieder eines. „Ohne Ton“ lässt es weg. Von der Auswertung aus lässt sich das Stück noch einmal ansehen; „Zurück“ führt dorthin zurück (`back:'runDone'`), nicht in die Übersicht.
 - **An den anderen Tagen** bleibt ein Diktatsatz, jeden zweiten Tag aus der Alltagssprache.
 
 ## Dialoge

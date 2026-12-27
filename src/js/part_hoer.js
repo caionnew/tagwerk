@@ -128,8 +128,8 @@ function hearLeave(r, skip){
   if (!skip && d) { earLog(r.lang).z = today(); r.hoer = { t:ex.t, s:d.best, n:t.q.length }; }
   ex.got = 'done'; runStep(r);
 }
-// Am Rundenende: was du gehört hast, antippen führt zum Text
+// Am Rundenende: was du gehört hast, antippen führt zum Text, zum Nachlesen, und von dort zurück zur Auswertung (seit 26.12.69)
 function hearDoneHtml(r){
   const t = r.hoer && pieceById(r.lang, r.hoer.t); if (!t) return '';
-  return `<h2 class="grp">Zugehört</h2><div class="rows">${row(t.dlg ? 'dlgopen' : 'textopen', t.title, `${r.hoer.s} von ${r.hoer.n} Fragen richtig`, ` data-id="${esc(t.dlg ? t.dlg.id : t.id)}"`, t.dlg ? 'dlg' : 'book')}</div>`;
+  return `<h2 class="grp">Zugehört</h2><div class="rows">${row(t.dlg ? 'dlgopen' : 'textopen', t.title, `${r.hoer.s} von ${r.hoer.n} Fragen richtig`, ` data-id="${esc(t.dlg ? t.dlg.id : t.id)}" data-back="runDone"`, t.dlg ? 'dlg' : 'book')}</div>`;
 }

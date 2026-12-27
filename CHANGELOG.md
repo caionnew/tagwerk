@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.69
+**Zurück zur Auswertung.** Wer am Ende des Tagwerks unter „Zugehört“ den Text oder das Gespräch noch einmal öffnet, kommt mit „Zurück“ wieder zur Auswertung, an dieselbe Stelle. Vorher landete man bei den Lesetexten. Der Text öffnet sich dort zum Lesen, auch wenn „Nur hören“ eingestellt ist.
+
 ## 26.12.68
 **Bild zu ‹friolero›:** Auch die beiden anderen sind neu, nach einer erzeugten Vorlage: er im T-Shirt, sie mit Sonnenhut und Eistee.
 **Hintergrund:** Festgehalten, welche Teile eines Bilds aus einem Prompt kommen und welche hier gebaut werden (docs/CONTENT.md, „Wer macht was“).

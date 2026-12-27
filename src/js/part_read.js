@@ -8,6 +8,8 @@ function optionOrder(id, k, n){ const o = [...Array(n).keys()]; let h = parseInt
 // Lesen oder nur hören wird vor dem Öffnen gewählt (in der Übersicht) und gemerkt: Wer hören will, soll den Text vorher nicht sehen.
 const textMode = () => (DB.settings.textMode === 'listen' ? 'listen' : 'read');
 // back: wohin „zurück“ führt, wenn der Text nicht aus der Übersicht kommt (etwa aus Land & Leute)
+// 'run': das Hörstück im Tagwerk, 'runDone': noch einmal von der Auswertung aus. Beide Male führt der Weg dorthin zurück, nicht weiter
+const fromRun = back => back === 'run' || back === 'runDone';
 function openText(lang, id, mode, back){
   const t = textById(lang, id); if (!t) return;
   stopReading(); tonClose(S.text);
@@ -198,10 +200,10 @@ function viewText(){
       <p class="tdone-h">${score === t.q.length ? 'Alles verstanden.' : `${score} von ${t.q.length} richtig.`}</p>
       <p class="keep-h">Zum Merken</p>
       <div class="rows mt-8">${t.keep.map(([s, de], i) => { const has = own.has(lang + ':own:' + hash(s)); return `<div class="row static"><span class="txt"><span class="rt" lang="${lang}">${esc(s)}</span><span class="rd">${esc(de)}</span></span>${has ? '<span class="kadd on">✓ Im Tagwerk</span>' : `<button type="button" class="kadd" data-a="tkeep" data-k="${i}" aria-label="Satz ins Tagwerk übernehmen">Ins Tagwerk</button>`}</div>`; }).join('')}</div>
-      ${t.series || T.back === 'run' ? '' : `<div class="btnrow"><button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button><button type="button" class="primary" data-a="tnexttext">Nächster Text</button></div>`}
-    </section>${t.series ? seriesEnd(t, lang, T.back === 'run') : ''}` : '';
+      ${t.series || fromRun(T.back) ? '' : `<div class="btnrow"><button type="button" class="ghost" data-a="textgap" data-id="${t.id}">Lückentext üben</button><button type="button" class="primary" data-a="tnexttext">Nächster Text</button></div>`}
+    </section>${t.series ? seriesEnd(t, lang, fromRun(T.back)) : ''}` : '';
   const sr = t.series && seriesById(lang, t.series);
-  return backBar(T.back === 'run' ? 'Zuhören' : sr ? sr.title : 'Lesetexte', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
+  return backBar(fromRun(T.back) ? 'Zuhören' : sr ? sr.title : 'Lesetexte', T.back || 'texts') + hero + (sr ? seriesRecap(t, lang) : '') + article + gate + (T.quiz ? `<h2 class="grp">Verstanden?</h2>` : '') + quiz + after + looked + bar;
 }
 // Wikipedia-Fundstück: nur Artikel, die die Wikipedia-Gemeinschaft selbst ausgezeichnet hat (exzellent bzw. gut),
 // solche mit Bezug zum Kulturraum der Sprache zuerst, schon Gesehenes nicht noch einmal. Zufällig ist nur der

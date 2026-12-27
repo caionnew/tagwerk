@@ -409,6 +409,9 @@ const SCENES = [
   ['fehler-zeitform', runDB('sv', 'free', 'Kirurgen som patienten har att tacka för sitt liv är numera pensionerad.'), [click('[data-a=daily]'), answer('Kirurgen som patienten har att tacka för sitt liv är nu i pension')]],
   ['fehler-woerter', runDB('sv', 'free', 'Det tar tid att lära sig att spela fiol ordentligt.'), [click('[data-a=daily]'), answer('Det tar tid att lära sig spelar fiol rätt')]],
   ['fehler-sin', runDB('sv', 'free', 'Hennes debattartikel väckte stor uppmärksamhet i hela landet.'), [click('[data-a=daily]'), answer('Sin debattartikel väckte stor uppmärksamhet i hela landet')]],
+  // Bildschirmfotos vom 27.12.: Alter mit „med“, bestimmte Form möglich, aber unüblich
+  ['fehler-alter', runDB('sv', 'free', 'Han tog körkort först när han var trettio, efter fyra misslyckade uppkörningar.'), [click('[data-a=daily]'), answer('Han tog körkort först med trettio efter fyra misslyckade uppkörningar')]],
+  ['fast-bestimmt', runDB('sv', 'free', 'Lisa lånar ofta sin systers kläder.'), [click('[data-a=daily]'), answer('Lisa lånar ofta kläderna av sin syster')]],
   ['fehler-stellen', runDB('sv', 'free', 'Alla är här, så nu sätter vi igång med årsmötet.'), [click('[data-a=daily]'), answer('Alla är här alltså börjar vi med årsmötet')]],
   ['fehler-luecke', runDB('sv', 'cloze', 'Kan du duka bordet medan jag gör klart såsen?'), [click('[data-a=daily]'), answer('täcka')]],
   ['tagwerk-fehler', fehlerDB, [click('[data-a=daily]'), answerFehler, click('.trow >> nth=0'), p => p.waitForTimeout(900)]],

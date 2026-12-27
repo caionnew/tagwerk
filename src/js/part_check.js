@@ -156,6 +156,13 @@ function svAgreeWhy(input, best){
   }
   return '';
 }
+// Das Alter wie im Deutschen mit „mit“ (seit 26.12.62): „först med trettio“ statt „först vid trettio“ oder „när han var trettio“
+const SV_AGE = /^(tio|elva|tolv|tretton|fjorton|femton|sexton|sjutton|arton|nitton|(tjugo|trettio|fyrtio|femtio|sextio|sjuttio|åttio|nittio)(ett|en|två|tre|fyra|fem|sex|sju|åtta|nio)?|hundra)$/;
+function svAgeWhy(input, best){
+  const I = diffWords(input).map(altKey), B = diffWords(best).map(altKey), k = I.findIndex((w, i) => w === 'med' && SV_AGE.test(I[i + 1] || '') && (!I[i + 2] || I[i + 2] === 'år' || isFunc('sv', I[i + 2])));
+  if (k < 0 || B.some((w, i) => w === 'med' && B[i + 1] === I[k + 1]) || !B.some((w, i) => (w === 'vid' || w === 'var' || w === 'som') && String(B[i + 1] || '').startsWith(I[k + 1]))) return '';
+  return `Beim Alter steht „vid“, nicht „med“: „vid ${I[k + 1]}“ oder „när … var ${I[k + 1]}“.`;
+}
 // Lücke falsch beantwortet (seit 24.129.0): die richtige Füllung, die deiner Antwort am nächsten ist (c.best: „om ett par dagar“ zu
 // „om en par dagar“), wenn es nicht die erste ist, sonst ''. Sie steht dann in der Lücke und wird vorgelesen; die erste steht als
 // „Auch richtig“ darunter. Vorher stand immer die erste da („om några dagar“), und der Unterschied wirkte größer, als er war.
@@ -729,6 +736,7 @@ function check(){
     if (j.res === 'near' && ex.type === 'gen' && ex.data.vf && verbOther(ex.data.vf, c.input)) j = { res:'bad' };
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:exNorm(ex) } }; }
+    if (j.res === 'bad' && ex.type === 'free') { const text = softWhy(itemById(ex.id), c.input); if (text) j = { res:'near', why:{ kind:'soft', text } }; }
     // Konnektoren (seit 26.12.41): Was in den Satz passt, aber etwas anderes heißt als im Deutschen (när statt så fort), ist fast richtig.
     // Mit offener Auswahl gelöst ebenso.
     const pickT = ex.type === 'gen' && ex.data.tip === 'Auswahl';
@@ -780,7 +788,7 @@ function check(){
       }
       // en oder ett vor dem Nomen, sonst alles richtig: beim Namen genannt (beim Übersetzen und in Lücken); beim Übersetzen auch das
       // Adjektiv nach är (seit 24.138.0: „området“ ist ein ett-Wort: området … är känt)
-      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best) || (ex.type === 'free' ? svAgreeWhy(c.input, best) : '');
+      if (res === 'bad' && r.lang === 'sv' && (ex.type === 'free' || ex.type === 'cloze')) c.refl = svArtWhy(c.input, best) || (ex.type === 'free' ? svAgreeWhy(c.input, best) || svAgeWhy(c.input, best) : '');
       // Ganzer Satz getippt: fehlt nur ein Reflexivpronomen, sagt der Hinweis, was das Verb ohne es bedeutet; steht im si-Satz
       // Subjuntivo statt Konditional (oder umgekehrt), nennt er das. c.refl heißt aus alten Ständen so: der konkrete, benannte Fehler.
       if (res === 'bad' && r.lang === 'es' && ex.type !== 'cloze' && !(ex.type === 'gen' && ex.data.gap)) {
@@ -958,6 +966,11 @@ function noteHist(st, pre, e){
   else if (e.g === 1 && e.i != null) { st.h0 = pre; st.h = [e]; }
   pruneHist(st, e.d);
 }
+// Grammatisch möglich, aber nicht, was man hier sagt („fast:“ in der Satzbank): der Grund, sonst ''. Zählt als fast richtig
+function softWhy(item, input){
+  const s = ((item && item.soft) || []).find(([t]) => { const j = judgeX(input, [t], item.lang, { de:item.de }); return j && j.res !== 'bad'; });
+  return s ? s[1] : '';
+}
 // Gilt eine gespeicherte Eingabe heute? Dieselbe Prüfung wie beim Üben (check), ohne Rückmeldung
 function rejudgeEntry(item, e){
   /** @type {any} */
@@ -970,6 +983,7 @@ function rejudgeEntry(item, e){
   }
   let j = judgeX(e.i, answersFor(ex), item.lang, judgeOpts(ex));
   if (j && j.res === 'bad' && otherNorm(ex)) { const o = judgeX(e.i, otherAnswers(ex), item.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near' }; }
+  if (j && j.res === 'bad' && ex.type === 'free' && softWhy(item, e.i)) j = { res:'near' };
   return j ? j.res : 'bad';
 }
 // Die geübte Form (seit 24.160.0): Fehlt der nächsten richtigen Fassung, was der Satz übt, steht unter der Lösung die Fassung damit.
@@ -1146,6 +1160,7 @@ function roundWhy(lang, ex, c){
     if (k === 'typo') return { why:'Tippfehler' };
     if (k === 'pick') return { why:'Mit der Auswahl gelöst' };
     if (k === 'cue') return { why:`‹${String(c.input).trim()}› ist auch richtig, gesucht war ‹${ex.data.answers[0]}›` };
+    if (k === 'soft') return { why:c.why.text };
     if (k === 'loose') return { why:`‹${String(c.input).trim()}› heißt „${c.why.mean}“` };
     if (k === 'vocab') return { cmp:fixInfo(lang, ex, c).rows };
     return { why:lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.' };

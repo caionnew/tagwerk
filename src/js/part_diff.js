@@ -404,7 +404,7 @@ function fixInfo(lang, ex, c){
   const own = part || (d ? (d.trap && trapMeta(lang, d.trap) ? d.trap : (TRAPS[lang].find(t => t.gen === ex.gen) || {}).id || '') : item && !['eigene', 'lesen'].includes(item.trap) ? item.trap : '');
   const found = bad ? spots.length <= 3 && spots.map(s => spotTopic(lang, s, want)).find(Boolean) : '';
   const named = c.refl && !c.kollok ? c.refl : '';
-  const byName = !named ? '' : lang === 'sv' ? (/^„[^“]+“ ist ein (en|ett)-Wort: (en|ett) /.test(named) ? 'genus' : 'species') : c.cond ? 'condicional' : /fehlt: /.test(named) ? 'reflexivo' : '';
+  const byName = !named ? '' : lang === 'sv' ? (/^„[^“]+“ ist ein (en|ett)-Wort: (en|ett) /.test(named) ? 'genus' : /^Beim Alter/.test(named) ? '' : 'species') : c.cond ? 'condicional' : /fehlt: /.test(named) ? 'reflexivo' : '';
   // Lag der Fehler im geprüften Teil? Sonst gehört die Erklärung des Satzes nicht dazu, außer sie nennt dein Wort (täcka heißt zudecken)
   // Steht darunter die geübte Form (aimFor), gehört die Erklärung dazu: Sie sagt, was sie heißt
   const outside = !c.aim && !part && !!(!!c.keyOk || !!c.posOk || (c.kind === 'vocab' && !c.vocabTopic) || c.kind === 'spell');
@@ -414,7 +414,14 @@ function fixInfo(lang, ex, c){
     // Lange Wörter auch in der Grundform: Die Erklärung sagt reklambyrå, im Satz steht reklambyrån (seit 26.12.35)
     .flatMap(x => { const e = x.length >= 7 && !/ /.test(x) ? lookupWord(lang, x) : null; return e && e.l && e.l.length >= 6 ? [x, e.l.toLowerCase()] : [x]; });
   const S0 = note.split(' ').reduce((a, w) => { const l = a.length - 1; if (l >= 0 && (!endsSentence(a[l]) || a[l].endsWith('…') || /(^| )(ugs|bzw|etw|jmd|z|B)\.$/.test(a[l]))) a[l] += ` ${w}`; else a.push(w); return a; }, []);
-  const names = t => { const N = ' ' + t.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' '; return words.some(w => N.includes(' ' + w + ' ')); };
+  // Nur eine andere Form desselben Worts (kläderna statt kläder): Dann reicht es nicht, dass das Wort in einem Beispiel zu etwas anderem
+  // vorkommt (sin systers kläder erklärt sin). Der Satz muss deine Form nennen oder die richtige für sich (seit 26.12.62; im Backup vom
+  // 23.12. lag die Erklärung so bei 4 von 96 falschen Übersetzungen daneben)
+  const formOnly = spots.length > 0 && spots.every(s => s.m && s.w && !/\s/.test(s.m + s.w) && sameWord(lang, s.m, s.w)), mineW = spots.map(s => String(s.m || '').toLowerCase());
+  const names = t => {
+    const N = ' ' + t.toLowerCase().replace(/[^\p{L}]+/gu, ' ') + ' '; if (!words.some(w => N.includes(' ' + w + ' '))) return false;
+    return !formOnly || mineW.some(w => N.includes(' ' + w + ' ')) || [...noteMark(lang, t, itemText(item)).matchAll(/‹([^›]*)›/g)].some(m => words.includes(m[1].toLowerCase()));
+  };
   // „Auch …“ und „Oder …“ schließen an den Satz davor an
   const hits = !outside || !words.length ? '' : S0.filter((t, k) => names(t) || (S0[k + 1] && names(S0[k + 1]) && /^(Auch|Oder|Aber|Sonst|Dann)\b/.test(S0[k + 1]))).join(' ');
   const why = !bad ? '' : c.gaveUp ? note : named || (outside ? hits || prepPhrase(lang, spots) : note);

@@ -337,3 +337,24 @@ test('Schwedisch: „behöver“ für „müssen“ gilt wie „måste“, nicht
   assert.equal(a.best, 'Vi behöver flytta mötet till nästa vecka.');
   assert.doesNotMatch(text(a.fb).split('Auch richtig')[0], /måste/);
 });
+
+// Bildschirmfotos vom 27.12.
+test('Alter wie im Deutschen mit „med“: vid gilt, med wird erklärt; kläderna ist möglich, aber nicht das Übliche', () => {
+  const alter = item('sv', 'Han tog körkort först när han var trettio, efter fyra misslyckade uppkörningar.');
+  assert.equal(answer(alter, 'free', 'Han tog körkort först vid trettio, efter fyra misslyckade uppkörningar').result, 'ok');
+  const a = answer(alter, 'free', 'Han tog körkort först med trettio efter fyra misslyckade uppkörningar');
+  assert.equal(a.result, 'bad'); assert.match(a.best, /först vid trettio,/); assert.match(text(a.fb), /Beim Alter steht vid, nicht med: vid trettio oder när … var trettio/);
+  const why = (i, b) => run(`svAgeWhy(${JSON.stringify(i)}, ${JSON.stringify(b)})`);
+  assert.equal(why('Han bor med trettio andra', 'Han bor med trettio andra personer'), ''); assert.equal(why('Han kom med tio vänner', 'Han kom vid tio med vänner'), '', 'kein Alter'); assert.match(why('Hon flyttade med sjutton år', 'Hon flyttade när hon var sjutton'), /„vid sjutton“/);
+  const lisa = item('sv', 'Lisa lånar ofta sin systers kläder.'), b = answer(lisa, 'free', 'Lisa lånar ofta kläderna av sin syster');
+  assert.equal(b.result, 'near'); assert.match(text(b.fb), /kläderna meint bestimmte Kleider/); assert.doesNotMatch(text(b.fb), /Subjekt/); assert.equal(b.again, null);
+  assert.equal(run(`rejudgeEntry(itemById(${JSON.stringify(lisa.id)}), { t:'f', i:'Lisa lånar ofta kläderna av sin syster' })`), 'near');
+  assert.equal(answer(lisa, 'free', 'Lisa lånar ofta kläder av hennes syster').result, 'bad');
+  assert.ok(!lisa.alts.some(x => /kläderna/.test(x)), 'kein Muster unter „Auch richtig“');
+});
+test('Nur die Form war falsch: Die Erklärung handelt davon und nicht von etwas, das stimmte', () => {
+  const frage = item('sv', 'Han frågar om jag också vill komma.'), a = answer(frage, 'free', 'Han frågar om jag också vill kommer');
+  assert.equal(a.result, 'bad'); assert.doesNotMatch(text(a.fb), /Im Nebensatz steht/); assert.match(text(a.fb), /kommer/);
+  // Nennt sie die richtige Form für sich, bleibt sie stehen
+  const tarde = item('es', 'Estoy harto de que siempre llegues tarde.'), b = answer(tarde, 'free', 'Estoy harto de que siempre llegas tarde'); assert.match(text(b.fb), /folgt der Subjuntivo: llegues/);
+});

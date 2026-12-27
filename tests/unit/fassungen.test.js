@@ -72,7 +72,7 @@ test('„sinn:“ und „still:“ in der Satzbank treffen eine geltende Fassung
     const has = (t, f) => run(`(' ' + norm(${JSON.stringify(t)}, '${l}') + ' ').includes(' ' + norm(${JSON.stringify(f)}, '${l}') + ' ')`), L = () => [it.target, ...it.alts];
     for (const x of it.sense || []) { n++; assert.equal(x.length, 2, `${it.target}: ${x}`); assert.ok(x[1].length <= 30, x[1]); assert.ok(L().some(t => has(t, x[0])), `${it.target}: „sinn: ${x[0]}“ trifft keine Fassung`); }
     for (const x of it.mute || []) { n++; assert.ok(it.alts.some(t => has(t, x)), `${it.target}: „still: ${x}“ trifft keine Fassung`); assert.ok(all(l, it.target).every(y => !has(y.text, x)), x); }
-    assert.ok(!it.alts.some(t => /^(sinn|still|falsch|nicht):/.test(t)), it.target);
+    assert.ok(!it.alts.some(t => /^(sinn|still|falsch|fast|nicht):/.test(t)), it.target);
   }
   assert.ok(n > 90, String(n));
   const a = fb('sv', 'Museet byggs om just nu.', 'free', 'Museet ombyggs just nu.'); assert.equal(a.result, 'ok');

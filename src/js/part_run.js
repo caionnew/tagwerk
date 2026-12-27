@@ -366,6 +366,7 @@ function feedbackHtml(r, ex, c){
   else if (c.result === 'near' && c.why && c.why.kind === 'hesit') out += `<p class="expl">Zählt als fast richtig, mit dem Hinweis auf <span class="tlw" lang="${lang}">${esc(c.why.typed)}</span>.</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'pick') out += '<p class="expl">Mit der Auswahl gelöst, zählt als fast richtig.</p>';
   else if (c.result === 'near' && c.why && c.why.kind === 'cue') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> ist auch richtig. Gesucht war hier <span class="tlw" lang="${lang}">${esc(ex.data.answers[0])}</span>.</p>`;
+  else if (c.result === 'near' && c.why && c.why.kind === 'soft') out += `<p class="expl">${ruleHtml(c.why.text, lang)}</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'loose') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> passt in den Satz, heißt aber „${esc(c.why.mean)}“.</p>`;
   else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
   if (c.result === 'bad') {

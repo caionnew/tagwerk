@@ -90,8 +90,9 @@ test('Zahl der Übungen: offen sechs wie bisher; was sitzt, fällt aus oder komm
   r = load({ spot_sv:[20, 0, 1], trans_sv:[20, 0, 2], time_sv:[20, 0, 1] }); assert.equal(r.gens.length, 2); assert.equal(r.gens[0], 'trans_sv'); assert.equal(r.free, 4);
   // Jeden dritten Tag wieder
   r = load({ spot_sv:OPEN, trans_sv:[20, 0, 3], time_sv:[20, 0, 1] }, { voice:true }); assert.deepEqual(r.gens.slice().sort(), ['dict', 'spot_sv', 'trans_sv']);
-  // „Genau hinhören“ (26.12.44) reiht sich ein, nur mit Stimme und ohne dass es mehr werden
-  r = load({ tempus:OPEN, spot_sv:[12, 8, 1], trans_sv:[12, 8, 2], time_sv:[20, 0, 1], pair_sv:[12, 8, 3] }, { voice:true }); assert.deepEqual(r.gens, ['tempus', 'tempus', 'tempus', 'pair_sv', 'trans_sv', 'dict']);
+  // „Genau hinhören“ (26.12.44) reiht sich ein, nur mit Stimme und ohne dass es mehr werden. Jeden fünften Tag weicht die zweitbeste (formOut)
+  const bleibt = run('Math.floor(Date.now() / 86400000) % 5') ? 'trans_sv' : 'spot_sv';
+  r = load({ tempus:OPEN, spot_sv:[12, 8, 1], trans_sv:[12, 8, 2], time_sv:[20, 0, 1], pair_sv:[12, 8, 3] }, { voice:true }); assert.deepEqual(r.gens, ['tempus', 'tempus', 'tempus', 'pair_sv', bleibt, 'dict']);
   r = load({ tempus:OPEN, spot_sv:OPEN, trans_sv:OPEN, time_sv:OPEN, pair_sv:[12, 8, 9] }); assert.ok(!r.gens.includes('pair_sv')); assert.equal(r.gens.length, 6);
   // Kontrolle nach vier Wochen
   r = load({ np:[20, 0, 28], spot_sv:[20, 0, 1], trans_sv:[20, 0, 1], time_sv:[20, 0, 1] }, { voice:true }); assert.deepEqual(r.gens, ['np', 'np', 'np', 'dict']);

@@ -33,10 +33,7 @@ function main(){
   const now = changed.length ? git('ls-files', '-co', '--exclude-standard', 'src').split('\n').filter(f => f && fs.existsSync(path.join(ROOT, f))).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n') : '';
   const gone = fs.readdirSync(e2e).filter(f => f.endsWith('.spec.js')).map(f => [f.replace('.spec.js', ''), goneTexts(fs.readFileSync(path.join(e2e, f), 'utf8'), old, now)]).filter(x => x[1].length);
   const specs = [...new Set([...gone.map(x => x[0]), ...(src.length ? ['smoke', 'layout'] : []), ...own, ...src.flatMap(f => (SPECS[f] || '').split(' ').filter(Boolean))])].sort();
-  // Nur geänderte Einheitstests, in denen neue Zeilen mit dem heutigen Tag rechnen: an fünf Tagen
-  // hintereinander ab dem 40., kurz nach Mitternacht (in UTC noch der Tag davor). Fünf, weil die Planung Regeln wie „jeden fünften Tag“ hat (28.12.)
-  const dated = files.filter(f => /^tests\/unit\/.*\.test\.js$/.test(f) && fs.existsSync(path.join(ROOT, f))).filter(f => /^\+.*(today\(|addDays|new Date|\b20\d\d-\d\d-\d\d)/m.test(git('diff', 'origin/main', '--', f)) || !git('ls-files', f).trim());
-  console.log(`Geändert: ${src.join(', ') || 'keine Quelldatei'}\nBrowser-Tests: ${all ? 'alle' : specs.join(', ') || 'keine'}\nIn 40 Tagen: ${dated.map(f => path.basename(f, '.test.js')).join(', ') || 'nicht nötig'}`);
+  console.log(`Geändert: ${src.join(', ') || 'keine Quelldatei'}\nBrowser-Tests: ${all ? 'alle' : specs.join(', ') || 'keine'}`);
   if (gone.length) console.log(`Erwartet Text, den es nicht mehr gibt:\n${gone.map(([f, t]) => `  ${f}: ${t.map(x => `„${x}“`).join(', ')}`).join('\n')}`);
   if (process.argv.includes('--liste')) return 0;
   // tests: Ausgabe nur, wenn etwas scheitert
@@ -47,10 +44,8 @@ function main(){
   };
   const cr = '/opt/pw-browsers', dir = !process.env.CHROMIUM_PATH && fs.existsSync(cr) ? fs.readdirSync(cr).find(d => /^chromium-\d+$/.test(d)) : '';
   const env = Object.assign({ FONTCONFIG_FILE:path.join(ROOT, 'tools', 'ci-schriften.conf') }, dir ? { CHROMIUM_PATH:`${cr}/${dir}/chrome-linux64/chrome` } : {});
-  let ok = step('Build', process.execPath, ['tools/build.js']) && step('Einheitstests mit ESLint und Typprüfung', process.execPath, ['tools/unit.js', '--test-reporter=tap'], { TZ:'Europe/Berlin' });
+  let ok = step('Build', process.execPath, ['tools/build.js']) && step('Einheitstests mit ESLint und Typprüfung', process.execPath, ['tools/unit.js', '--test-reporter=tap']);
   if (all || specs.length) ok = step('Browser-Tests', 'npx', ['playwright', 'test', '--project=chromium', ...(all ? [] : specs.map(s => `tests/e2e/${s}.spec.js`))], env) && ok;
-  const am = [40, 41, 42, 43, 44].map(n => `--am=${new Date(Date.now() + n * 864e5).toISOString().slice(0, 10)}`);
-  if (dated.length) ok = step('Einheitstests in 40 Tagen', process.execPath, ['tools/kalender.js', ...dated, ...am]) && ok;
   console.log(`${ok ? 'Alles gut' : 'Nicht liefern'}, zusammen ${sec(t0)}.`);
   return ok ? 0 : 1;
 }

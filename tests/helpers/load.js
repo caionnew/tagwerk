@@ -1,5 +1,6 @@
 // Lädt die App-Quellen ohne Browser in eine VM. Oberflächenfunktionen werden durch leere Platzhalter ersetzt,
 // damit Logik (Generatoren, Auswahl, Prüfung, Statistik) direkt testbar ist.
+require('./uhr.js');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { ORDER } = require('../../tools/build.js');
 const SRC = path.join(__dirname, '..', '..', 'src');

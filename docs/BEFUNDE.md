@@ -9,7 +9,7 @@ Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus 
 - **Alle 80 spanischen Sätze,** je sechsmal (zwei Modelle, drei Tempi; `tools/gegenhoeren.py`): drei misslungen, seitdem in `TAL_AUS` gesperrt. Außer llamao noch „igual, haz lo“ (6 von 6 „igualazo“, die beiden a sind eines von 0,13 s) und deutlich „postre“ (6 von 6 „postro“ oder „posto“; zweiter Formant am Ende 1100 statt 1700 Hz, also ein o).
 - **Falscher Verdacht:** sitio wird in beiden Fassungen als sido gehört, das t ist im Klangbild aber da. „Haya sido“ ist für die Modelle nur wahrscheinlicher. Darum entscheidet nie das Werkzeug allein.
 - **Der Abgleich beim Vertonen hilft hier nicht:** Das Päckchen mit „postro“ hatte 100 % wiedererkannt, das Modell schreibt, was gemeint ist. Die beiden verschliffenen spanischen Päckchen waren am 28.12. noch gar nicht abgeglichen.
-- **Nicht neu aufgenommen:** Zwei von 40 verschliffenen Sätzen fehlen, 15 andere mit -ao bleiben. Eine neue Aufnahme hätte andere Fehler und müsste erst wieder gegengehört werden.
+- **Neu aufgenommen seit 26.12.80** (deine Entscheidung; zuerst dagegen, weil eine neue Aufnahme andere Fehler haben kann und die Sperre nur für die alte Datei gilt): beide Fassungen von `es:tal-2`. Verschliffen „lively“ statt „relaxed“, denn das erste Päckchen kam mit „lively“ ohne Fehler; deutlich „clearly articulated“. Danach gegenhören, siehe [IDEEN.md](IDEEN.md).
 - **Schwedisch nicht beurteilt:** Die Modelle verstehen schnelles Schwedisch zu schlecht, und es gibt keine deutliche Fassung zum Vergleich. Am ehesten verdächtig: „på lördag“ (sv, zweites Päckchen).
 
 ## Satzbank gegengelesen und die Januar-Fragen vorgezogen (28.12., Backup vom 28.12.), erledigt in 26.12.77

@@ -100,11 +100,12 @@ const pace = (what, plan) => { for (const [lang, p] of Object.entries(plan)) for
 pace(REGIE, PLAN); pace(REIHEN, PLAN_REIHEN);
 /* Alltagssprache (seit 26.12.53): je Päckchen aus ALLTAG eine Stimme. Spanisch bekommt die Stimme verschliffen zu lesen („cansao“) und
    dazu eine zweite, deutliche Fassung; Schwedisch verschleift sie bei normaler Schreibung von selbst (Hörtest vom 27.12.). min: Das
-   zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht bei den verschliffenen weniger Übereinstimmung. */
+   zweite Modell schreibt „dom“ und „de“ durcheinander, darum reicht bei den verschliffenen weniger Übereinstimmung. Spanisch, zweites
+   Päckchen: mit „relaxed“ verschluckte die Stimme llamao, deutlich sagte sie postro (28.12.), darum seit 26.12.80 neu mit anderem Ton. */
 const ALLTAG = {
   sv:[['Zubenelgenubi', 'fast casual chat with a close friend, relaxed'], ['Laomedeia', 'fast casual chat with a close friend, lively']],
-  es:[['Laomedeia', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, relaxed']],
-  deutlich:{ es:[['Laomedeia', 'friendly, clear and unhurried'], ['Zubenelgenubi', 'friendly, clear and unhurried']] },
+  es:[['Laomedeia', 'fast casual chat with a close friend, lively'], ['Zubenelgenubi', 'fast casual chat with a close friend, lively']],
+  deutlich:{ es:[['Laomedeia', 'friendly, clear and unhurried'], ['Zubenelgenubi', 'friendly, unhurried, clearly articulated']] },
   min:0.6
 };
 /* Dialoge (seit 26.12.59): eine Anfrage je Dialog mit zwei Sprechern, je Sprecher [Stimme, Ton, Ersatzstimme]. Leichte Gespräche schnell und

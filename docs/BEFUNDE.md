@@ -2,6 +2,32 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Satzbank gegengelesen und die Januar-Fragen vorgezogen (28.12., Backup vom 28.12.), erledigt in 26.12.77
+
+**Vorab-Prüfung, siebter Durchgang** (die nächsten 50 neuen Sätze je Sprache in seiner Reihenfolge, Schwedisch bis Rang 56, Spanisch bis Rang 63): Von 579 eigenen Fassungen galten 255 als falsch (44 %, in 86 der 100 Sätze mindestens eine). 196 davon sind richtig und gelten jetzt, 16 zählen als fast richtig mit Grund (`fast:`: Kom in! ohne „doch“, nog statt säkert), 43 bleiben falsch. Gut 700 erzeugte Fassungen gelesen, drei ausgeschlossen.
+
+- **Zwei allgemeine Regeln:** „A mí me molesta“ gilt überall wie „Me molesta“ (`ES_AMI` in norm, nur Verben wie gustar in der dritten Person), ‹timma› wie ‹timme›.
+- **Quer durch die Satzbank:** De golpe neben De repente, släcka lyset, la aldea neben el pueblo, estoy contento de que neben me alegro de que. `tools/quer.js es` brach bisher ab (das Wort constructor traf eine eingebaute Eigenschaft), jetzt läuft es.
+
+**Seine gespeicherten falschen Antworten** (170 seit dem 10.12.): 9 waren richtig oder fast richtig (5 %; am 20.12. waren es 11 %) und zählen nach dem Update neu, etwa tal vid bröllopsmiddagen, Se fracturó la pierna, din anställningsintervju med reklambyrån. Der Rest sind echte Fehler.
+
+**Jede Wiederholung zurückgerechnet** (375 Sätze, 1 868 Antworten), letzte 30 Tage:
+
+| Lage | fällig | gewusst | erwartet |
+|---|---|---|---|
+| Zuletzt gewusst | 541 | 85 % | 89 % |
+| Nach einem Fehler | 323 | 71 % | 80 % |
+| Erstmals frei | 290 | 54 % | 91 % |
+
+- **Schwedisch ist beim ersten freien Versuch nicht schwächer (Berichtigung).** 44 von 69 gegen 25 von 54 Fehlschläge (`DB.ff`) vergleichen Ungleiches: Darin stecken Antworten, die später doch galten (17 schwedische, 11 spanische), und die schwedischen Sätze waren länger (8,8 gegen 7,3 Wörter). Je Wort: Schwedisch 93,1 %, Spanisch 91,6 %. Alle ersten Versuche: 59 % von 180 und 57 % von 161.
+- **Es ist die Länge:** bis 5 Wörter 87 % (Schwedisch) und 78 % (Spanisch), ab 12 Wörtern 5 von 31.
+- **Schwedisch hakt es nach einem Fehler:** seit dem 14.12. 61 % von 76 (Spanisch 70 % von 43). Von 95 freien Fehlern seit dem 10.12. liegen 65 in 26 Sätzen, die mindestens zweimal danebengingen (Spanisch 35 von 64 in 15).
+- **Oft ist es derselbe Fehler:** Scheitert ein schwedischer Satz noch einmal, steht in 17 von 35 Fällen dasselbe falsche Wort da (hade ingen märkt dreimal, vann lagen dreimal, vill kommer, har gått i pension förra året), auf Spanisch in 2 von 10. Daraus die Idee „Derselbe Fehler“ in IDEEN.md.
+- **lag:** fünfmal in zwei Wochen lagen und laget verwechselt (en lag Gesetz, ett lag Mannschaft); steht jetzt in beiden Erklärungen.
+- **Gefestigtes:** nach 20 und mehr Tagen 9 von 10 gewusst (erwartet 8,9), seit dem 24.12. nur drei Fälle. Bis zum 31.1. werden 148 fällig, die Vorhersage (15 oder 26 Fehler) entscheidet sich erst dann.
+- **Fehlschläge je neuem Satz** in den ersten 14 Tagen: Schwedisch 0,95 (23. bis 30.11.), 0,83, 0,81; Spanisch 1,44, dann 1,06 (nur 18 Sätze, dazwischen kaum neue). Richtung wie simuliert (1,1 auf 0,8), die Mengen sind klein.
+- **Ruhend:** 23 schwedische (am 23.12.: 11) und 17 spanische (17). **Tageszeit:** ab 20 Uhr 17 von 22 richtig, davor 60 von 69; fünf Tage, sagt noch nichts. **Schwerpunkt der Woche:** erst eine volle Woche, noch nicht zu beurteilen.
+
 ## Langzeit: was passiert, wenn alles einmal dran war (Frage vom 28.12.), erledigt in 26.12.76
 
 **Frage:** Kommen die Geschichten im Tagwerk nacheinander, bis alle durch sind, und dann ist Schluss? Und alles andere? Nachgerechnet mit `tools/langzeit.js` (neu): ganze Tagwerke mit laufender Uhr ab dem Backup vom 27.12., alle Aufnahmen vorhanden, täglich beide Sprachen.

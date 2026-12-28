@@ -11,7 +11,7 @@ function gaps(lang, only, app = loadApp()){
   const raw = app.run(`JSON.stringify((() => { const L = ${JSON.stringify(lang)}, lem = w => lemmaOf(L, w) || deacc(w);
     const small = w => isFunc(L, w) || PREPS[L].has(w) || ALSO_SMALL[L].has(w) || ALSO_SMALL[L].has(deacc(w)) || ALSO_ART[L].has(w);
     const split = t => diffWords(t).map(w => wordCore(w).toLowerCase()).filter(Boolean);
-    const gloss = {}, G = l => gloss[l] || (gloss[l] = (e => (e ? String(e.de).toLowerCase() : ''))(lookupWord(L, l)));
+    const gloss = Object.create(null), G = l => gloss[l] || (gloss[l] = (e => (e ? String(e.de).toLowerCase() : ''))(lookupWord(L, l)));
     return BANK[L].filter(i => !i.tat && !i.own).map(i => { const made = new Set(i.made || []), own = [i.target].concat(i.alts.filter(a => !made.has(a)));
       return { de:i.de, trap:i.trap, target:i.target, T:split(i.target), forms:own.map(t => { const W = split(t); return { t, W, l:W.map(lem), s:W.map(small) }; }), all:[i.target].concat(i.alts).map(t => ' ' + split(t).map(lem).join(' ') + ' '), g:Object.fromEntries(own.flatMap(split).map(w => [lem(w), G(lem(w)) || G(w)])) }; }); })())`);
   const items = JSON.parse(raw);

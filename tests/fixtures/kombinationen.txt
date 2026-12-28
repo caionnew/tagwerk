@@ -758,15 +758,22 @@ För första gången på många år var alla syskonen tillsammans.
 # sv inversion | Där jag växte upp finns det inga affärer längre.
 Där jag växte upp finns det inte några affärer kvar.
 Där jag har vuxit upp finns det inte några affärer kvar.
+Där jag är uppvuxen finns det inte några affärer kvar.
 Där jag har vuxit upp finns det inte några affärer längre.
+Där jag är uppvuxen finns det inte några affärer längre.
 Där jag växte upp finns inga affärer kvar.
 Där jag har vuxit upp finns inga affärer kvar.
+Där jag är uppvuxen finns inga affärer kvar.
 Där jag har vuxit upp finns det inga affärer kvar.
+Där jag är uppvuxen finns det inga affärer kvar.
 Det finns inga affärer längre där jag har vuxit upp.
 Där jag växte upp finns inga butiker längre.
 Där jag har vuxit upp finns inga butiker längre.
+Där jag är uppvuxen finns inga butiker längre.
 Där jag har vuxit upp finns inga affärer längre.
+Där jag är uppvuxen finns inga affärer längre.
 Där jag har vuxit upp finns det inga butiker längre.
+Där jag är uppvuxen finns det inga butiker längre.
 # sv inversion | Naturligtvis har ingen erkänt att det var han.
 Självklart har ingen medgett att det var han.
 # sv inversion | Mot alla förväntningar vann laget till slut matchen.
@@ -1038,6 +1045,9 @@ Igår stötte jag på en gammal kompis.
 Jag har aldrig någonsin sett den filmen.
 # sv tempus | När jag var barn bodde jag i Uppsala.
 Som barn så bodde jag i Uppsala.
+# sv tempus | När kom du fram?
+Hur dags kom du?
+Hur dags kom du hit?
 # sv tempus | Jag har redan tränat tre gånger den här veckan.
 Jag har redan varit och tränat tre gånger denna vecka.
 # sv tempus | Han har fortfarande inte svarat mig.
@@ -1312,6 +1322,10 @@ Det hänger på hur mycket det kostar.
 # sv prep | Kan du påminna mig om att köpa mjölk?
 Kan du påminna mig att jag ska köpa mjölk?
 Kan du påminna mig att jag måste köpa mjölk?
+# sv prep | Han är trött på att pendla varje dag.
+Han är less på att pendla varenda dag.
+Han har tröttnat på att pendla varenda dag.
+Han har fått nog av att pendla varenda dag.
 # sv prep | Har du vant dig vid det nya jobbet än?
 Har du redan vant dig vid nya jobbet?
 Har du hunnit vänja dig vid ditt nya jobb än?
@@ -1324,8 +1338,12 @@ Har du hunnit vänja dig vid det nya jobbet ännu?
 Har du hunnit vänja dig vid nya jobbet ännu?
 Har du hunnit vänja dig vid nya jobbet än?
 Har du hunnit vänja dig vid nya jobbet?
+Har du hunnit vänja dig vid nya arbetet?
+Har du hunnit vänja dig vid ditt nya jobb?
+Har du hunnit vänja dig vid det nya arbetet?
 Har du vant dig vid nya jobbet ännu?
 Har du vant dig vid nya jobbet?
+Har du vant dig vid nya arbetet?
 # sv prep | Får jag be dig om en tjänst?
 Kan jag be om en tjänst?
 Skulle jag kunna be om en tjänst?
@@ -1335,6 +1353,8 @@ Jag struntar i vad människor säger.
 Det spelar ingen roll vad människor säger.
 Det gör mig detsamma vad människor säger.
 Det spelar ingen roll för mig vad människor säger.
+Det kvittar vad människor säger.
+Det är mig likgiltigt vad människor säger.
 # sv prep | Hon var besviken på filmen.
 Hon blev besviken över filmen.
 # sv prep | Hon skilde sig från sin man förra året.
@@ -1868,13 +1888,18 @@ Den här vyn är det vackraste som jag någonsin sett i mitt liv.
 Den här utsikten är det vackraste som jag någonsin sett i mitt liv.
 Den utsikten är det vackraste som jag någonsin har sett.
 Den utsikten är det vackraste som jag någonsin sett.
+Den utsikten är det vackraste som jag har sett i hela mitt liv.
 Utsikten här är det vackraste som jag någonsin har sett.
 Utsikten här är det vackraste som jag någonsin sett.
+Utsikten här är det vackraste som jag har sett i hela mitt liv.
 Denna utsikt är det vackraste som jag någonsin har sett.
 Denna utsikt är det vackraste som jag någonsin sett.
+Denna utsikt är det vackraste som jag har sett i hela mitt liv.
 Den här vyn är det vackraste som jag någonsin har sett.
 Den här vyn är det vackraste som jag någonsin sett.
+Den här vyn är det vackraste som jag har sett i hela mitt liv.
 Den här utsikten är det vackraste som jag någonsin sett.
+Den här utsikten är det vackraste som jag har sett i hela mitt liv.
 Den här utsikten är det finaste jag har sett.
 Den här utsikten är det finaste jag har sett i mitt liv.
 Den utsikten är det finaste jag har sett i mitt liv.
@@ -1897,13 +1922,18 @@ Den här vyn är det finaste jag någonsin sett i mitt liv.
 Den här utsikten är det finaste jag någonsin sett i mitt liv.
 Den utsikten är det finaste jag någonsin har sett.
 Den utsikten är det finaste jag någonsin sett.
+Den utsikten är det finaste jag har sett i hela mitt liv.
 Utsikten här är det finaste jag någonsin har sett.
 Utsikten här är det finaste jag någonsin sett.
+Utsikten här är det finaste jag har sett i hela mitt liv.
 Denna utsikt är det finaste jag någonsin har sett.
 Denna utsikt är det finaste jag någonsin sett.
+Denna utsikt är det finaste jag har sett i hela mitt liv.
 Den här vyn är det finaste jag någonsin har sett.
 Den här vyn är det finaste jag någonsin sett.
+Den här vyn är det finaste jag har sett i hela mitt liv.
 Den här utsikten är det finaste jag någonsin sett.
+Den här utsikten är det finaste jag har sett i hela mitt liv.
 Den här utsikten är det vackraste jag har sett i mitt liv.
 Den utsikten är det vackraste jag har sett i mitt liv.
 Den utsikten är det finaste som jag har sett i mitt liv.
@@ -1945,16 +1975,25 @@ Den här utsikten är det finaste som jag någonsin har sett i mitt liv.
 Den utsikten är det vackraste jag någonsin sett.
 Den utsikten är det finaste som jag någonsin sett.
 Den utsikten är det finaste som jag någonsin har sett.
+Den utsikten är det finaste som jag har sett i hela mitt liv.
+Den utsikten är det vackraste jag har sett i hela mitt liv.
 Utsikten här är det vackraste jag någonsin sett.
 Utsikten här är det finaste som jag någonsin sett.
 Utsikten här är det finaste som jag någonsin har sett.
+Utsikten här är det finaste som jag har sett i hela mitt liv.
+Utsikten här är det vackraste jag har sett i hela mitt liv.
 Denna utsikt är det vackraste jag någonsin sett.
 Denna utsikt är det finaste som jag någonsin sett.
 Denna utsikt är det finaste som jag någonsin har sett.
+Denna utsikt är det finaste som jag har sett i hela mitt liv.
+Denna utsikt är det vackraste jag har sett i hela mitt liv.
 Den här vyn är det vackraste jag någonsin sett.
 Den här vyn är det finaste som jag någonsin sett.
 Den här vyn är det finaste som jag någonsin har sett.
+Den här vyn är det finaste som jag har sett i hela mitt liv.
+Den här vyn är det vackraste jag har sett i hela mitt liv.
 Den här utsikten är det finaste som jag någonsin sett.
+Den här utsikten är det finaste som jag har sett i hela mitt liv.
 # sv species | Halva kören saknades på genrepet på grund av influensan.
 Halva kören saknades vid genrepet på grund av influensa.
 Hälften av kören saknades vid genrepet på grund av influensa.
@@ -1973,9 +2012,21 @@ Hälften av kören var frånvarande på generalrepetitionen på grund av influen
 Halva kören var frånvarande på generalrepetitionen på grund av influensa.
 Hälften av kören saknades på genrepet på grund av influensa.
 Hälften av kören saknades på generalrepetitionen på grund av influensa.
+Hälften av kören var inte med på generalrepetitionen på grund av influensa.
 Hälften av kören saknades under genrepet på grund av influensa.
+Hälften av kören var inte med på genrepet på grund av influensa.
+Hälften av kören var frånvarande vid genrepet på grund av influensa.
+Hälften av kören missade genrepet på grund av influensa.
+Hälften av kören var frånvarande vid generalrepetitionen på grund av influensa.
+Hälften av kören missade generalrepetitionen på grund av influensa.
 Halva kören saknades på generalrepetitionen på grund av influensa.
+Halva kören var inte med på generalrepetitionen på grund av influensa.
 Halva kören saknades under genrepet på grund av influensa.
+Halva kören var inte med på genrepet på grund av influensa.
+Halva kören var frånvarande vid genrepet på grund av influensa.
+Halva kören missade genrepet på grund av influensa.
+Halva kören var frånvarande vid generalrepetitionen på grund av influensa.
+Halva kören missade generalrepetitionen på grund av influensa.
 Hälften av kören var borta på genrepet på grund av influensan.
 Hälften av kören var borta på generalrepetitionen på grund av influensan.
 Halva kören var borta på generalrepetitionen på grund av influensan.
@@ -1986,15 +2037,40 @@ Hälften av kören var frånvarande på genrepet på grund av influensan.
 Hälften av kören var frånvarande på generalrepetitionen på grund av influensan.
 Halva kören var frånvarande på generalrepetitionen på grund av influensan.
 Hälften av kören saknades på generalrepetitionen på grund av influensan.
+Hälften av kören var inte med på generalrepetitionen på grund av influensan.
 Hälften av kören saknades under genrepet på grund av influensan.
+Hälften av kören var inte med på genrepet på grund av influensan.
+Hälften av kören var frånvarande vid genrepet på grund av influensan.
+Hälften av kören missade genrepet på grund av influensan.
+Hälften av kören var frånvarande vid generalrepetitionen på grund av influensan.
+Hälften av kören missade generalrepetitionen på grund av influensan.
+Halva kören var inte med på generalrepetitionen på grund av influensan.
 # sv species | Själva operationen tog bara tjugo minuter, men återhämtningen tog flera månader.
 Själva operationen varade bara tjugo minuter, men återhämtningen tog månader.
+Själva operationen varade bara tjugo minuter, men tillfrisknandet tog månader.
+Själva operationen varade bara tjugo minuter, men konvalescensen tog månader.
+Själva operationen varade bara tjugo minuter, men det tog månader att återhämta sig.
 Operationen i sig tog bara tjugo minuter, men återhämtningen tog månader.
 Operationen i sig tog endast tjugo minuter, men återhämtningen tog månader.
+Operationen i sig tog endast tjugo minuter, men tillfrisknandet tog månader.
+Operationen i sig tog endast tjugo minuter, men konvalescensen tog månader.
+Operationen i sig tog endast tjugo minuter, men det tog månader att återhämta sig.
+Operationen i sig tog bara tjugo minuter, men tillfrisknandet tog månader.
+Operationen i sig tog bara tjugo minuter, men konvalescensen tog månader.
+Operationen i sig tog bara tjugo minuter, men det tog månader att återhämta sig.
 Själva operationen tog endast tjugo minuter, men återhämtningen tog månader.
+Själva operationen tog endast tjugo minuter, men tillfrisknandet tog månader.
+Själva operationen tog endast tjugo minuter, men konvalescensen tog månader.
+Själva operationen tog endast tjugo minuter, men det tog månader att återhämta sig.
 Själva operationen varade endast tjugo minuter, men återhämtningen tog månader.
+Själva operationen varade endast tjugo minuter, men tillfrisknandet tog månader.
+Själva operationen varade endast tjugo minuter, men konvalescensen tog månader.
+Själva operationen varade endast tjugo minuter, men det tog månader att återhämta sig.
 Själva operationen varade bara tjugo minuter, men återhämtningen varade i flera månader.
 Själva operationen varade bara tjugo minuter, men återhämtningen varade i månader.
+Själva operationen varade bara tjugo minuter, men tillfrisknandet tog flera månader.
+Själva operationen varade bara tjugo minuter, men konvalescensen tog flera månader.
+Själva operationen varade bara tjugo minuter, men det tog flera månader att återhämta sig.
 Operationen i sig tog bara tjugo minuter, men återhämtningen varade i flera månader.
 Operationen i sig tog endast tjugo minuter, men återhämtningen varade i flera månader.
 Själva operationen tog endast tjugo minuter, men återhämtningen varade i flera månader.
@@ -2004,6 +2080,18 @@ Operationen i sig tog endast tjugo minuter, men återhämtningen varade i månad
 Själva operationen tog endast tjugo minuter, men återhämtningen varade i månader.
 Själva operationen varade endast tjugo minuter, men återhämtningen varade i månader.
 Operationen i sig tog endast tjugo minuter, men återhämtningen tog flera månader.
+Operationen i sig tog endast tjugo minuter, men tillfrisknandet tog flera månader.
+Operationen i sig tog endast tjugo minuter, men konvalescensen tog flera månader.
+Operationen i sig tog endast tjugo minuter, men det tog flera månader att återhämta sig.
+Operationen i sig tog bara tjugo minuter, men tillfrisknandet tog flera månader.
+Operationen i sig tog bara tjugo minuter, men konvalescensen tog flera månader.
+Operationen i sig tog bara tjugo minuter, men det tog flera månader att återhämta sig.
+Själva operationen tog endast tjugo minuter, men tillfrisknandet tog flera månader.
+Själva operationen tog endast tjugo minuter, men konvalescensen tog flera månader.
+Själva operationen tog endast tjugo minuter, men det tog flera månader att återhämta sig.
+Själva operationen varade endast tjugo minuter, men tillfrisknandet tog flera månader.
+Själva operationen varade endast tjugo minuter, men konvalescensen tog flera månader.
+Själva operationen varade endast tjugo minuter, men det tog flera månader att återhämta sig.
 # sv species | Den ena brodern blev fiskare, den andra flyttade till Göteborg och läste juridik.
 Den ene brodern blev fiskare, den andre flyttade till Göteborg och läste juridik.
 Den ene brodern blev fiskare, den andre flyttade till Göteborg och studerade juridik.
@@ -2097,15 +2185,20 @@ Ett sånt oväder har vi inte sett här på decennier.
 Vi har inte upplevt ett sånt oväder här på decennier.
 Ett sånt oväder har vi inte varit med om här på årtionden.
 Ett sånt oväder har vi inte varit med om här på flera årtionden.
+Ett sånt oväder har vi inte varit med om här på flera decennier.
 Ett sånt oväder har vi inte haft här på årtionden.
 Ett sånt oväder har vi inte haft här på flera årtionden.
+Ett sånt oväder har vi inte haft här på flera decennier.
 Ett sånt oväder har vi inte sett här på årtionden.
 Ett sånt oväder har vi inte sett här på flera årtionden.
+Ett sånt oväder har vi inte sett här på flera decennier.
 Ett sånt oväder har vi inte upplevt här på flera årtionden.
 Ett sånt oväder har vi inte upplevt på flera årtionden här.
 Vi har inte upplevt ett sånt oväder här på flera årtionden.
 Ett sånt oväder har vi inte upplevt på årtionden här.
 Vi har inte upplevt ett sånt oväder här på årtionden.
+Vi har inte upplevt ett sånt oväder här på flera decennier.
+Ett sånt oväder har vi inte upplevt här på flera decennier.
 Ett sådant oväder har vi inte varit med om här på decennier.
 Sådant oväder har vi inte varit med om här på decennier.
 Ett sådant oväder har vi inte haft här på decennier.
@@ -2117,17 +2210,25 @@ Sådant oväder har vi inte upplevt här på decennier.
 Ett sådant oväder har vi inte varit med om här på flera årtionden.
 Sådant oväder har vi inte varit med om här på flera årtionden.
 Sådant oväder har vi inte varit med om här på årtionden.
+Sådant oväder har vi inte varit med om här på flera decennier.
+Ett sådant oväder har vi inte varit med om här på flera decennier.
 Ett sådant oväder har vi inte haft här på flera årtionden.
 Sådant oväder har vi inte haft här på flera årtionden.
 Sådant oväder har vi inte haft här på årtionden.
+Sådant oväder har vi inte haft här på flera decennier.
+Ett sådant oväder har vi inte haft här på flera decennier.
 Ett sådant oväder har vi inte sett här på flera årtionden.
 Sådant oväder har vi inte sett här på flera årtionden.
 Sådant oväder har vi inte sett här på årtionden.
+Sådant oväder har vi inte sett här på flera decennier.
+Ett sådant oväder har vi inte sett här på flera decennier.
 Ett sådant oväder har vi inte upplevt på flera årtionden här.
 Sådant oväder har vi inte upplevt på flera årtionden här.
 Vi har inte upplevt ett sådant oväder här på flera årtionden.
 Sådant oväder har vi inte upplevt här på flera årtionden.
 Sådant oväder har vi inte upplevt på årtionden här.
+Vi har inte upplevt ett sådant oväder här på flera decennier.
+Sådant oväder har vi inte upplevt här på flera decennier.
 # sv species | Allt bagage måste röntgas före avgång, även handbagaget.
 Allt bagage ska röntgas före avgången, även handbagaget.
 Allt bagage måste skannas före avgången, även handbagaget.
@@ -2728,6 +2829,10 @@ Vi blev tvungna att skjuta upp resan därför att min dotter hade fått feber.
 Innan du skickar iväg ansökan behöver du fylla i alla fält.
 # sv modal | Jo, det stämmer!
 Jo då, det är sant!
+# sv modal | Det är väl inte så farligt.
+Det är ju inte hela världen.
+Det är ju inte så illa.
+Det är ju inte så allvarligt.
 # sv modal | Jag sa ju det!
 Jag har ju sagt det till dig!
 # sv modal | Hon har nog glömt det.
@@ -3196,6 +3301,12 @@ Renoveringen av den gamla stationsbyggnaden har pågått i mer än två år.
 Vi reser till fjällen varje påsk.
 # sv framtid | Jag skulle vilja beställa en kaffe.
 Jag skulle gärna vilja ha en kaffe.
+Jag skulle gärna vilja ha en kopp kaffe.
+Jag skulle vilja ha en kopp kaffe.
+Jag skulle gärna vilja beställa en kopp kaffe.
+Jag skulle gärna vilja beställa kaffe.
+Jag vill gärna beställa en kopp kaffe.
+Jag vill gärna beställa kaffe.
 # sv framtid | Jag tänker ta ett sabbatsår nästa år.
 Jag planerar att ta ett friår nästa år.
 Jag ska ta ett friår nästa år.
@@ -3408,6 +3519,7 @@ Regeringen bör inte dra ut på pensionsreformen längre.
 # sv passiv | Dörrarna stängs när konserten börjar.
 Man stänger dörrarna när konserten startar.
 Dörrarna kommer att stängas när konserten startar.
+Dörrarna stängs då konserten startar.
 # sv passiv | Maten serveras klockan sex.
 Middagen serveras vid sex.
 Middagen serveras kl. sex.
@@ -3418,6 +3530,7 @@ Fakturan måste vara betald senast fredag.
 Räkningen måste vara betald senast fredag.
 Fakturan måste vara betald senast på fredag.
 Fakturan måste betalas till fredag.
+Fakturan måste betalas innan fredag.
 # sv passiv | Lagen antogs efter en lång debatt.
 Lagen blev antagen efter lång debatt.
 Lagen blev antagen efter lång diskussion.
@@ -3646,12 +3759,18 @@ Vilken sorts glass äter du helst?
 # sv vergleich | Han tjänar mindre än sin fru.
 Han tjänar mindre pengar än hans fru.
 Han tjänar sämre än hans fru.
+Han har lägre lön än hans fru.
 Han tjänar mindre pengar än sin hustru.
 Han tjänar sämre än sin hustru.
 Han tjänar inte lika mycket som sin hustru.
 Han tjänar inte så mycket som sin hustru.
+Han har lägre lön än sin hustru.
 Han tjänar mindre pengar än frun.
 Han tjänar sämre än frun.
+Han har lägre lön än frun.
+Han tjänar mindre pengar än vad hans fru gör.
+Han tjänar sämre än vad hans fru gör.
+Han har lägre lön än vad hans fru gör.
 # sv vergleich | Det finns allt färre bokhandlar.
 Det finns färre och färre bokaffärer.
 Det blir allt färre bokaffärer.
@@ -4547,11 +4666,198 @@ Fiket ligger närmare stationen än man tror när man tittar på kartan.
 # sv relativ | Deckaren som du lånade ut till mig var spännande ända till sista sidan.
 Deckaren du lånade mig var spännande ända till sista sidan.
 Deckaren du lånade mig var spännande ända till slutet.
+Deckaren du lånade mig var spännande till slutet.
+Deckaren du lånade mig var spännande fram till slutet.
+Deckaren du lånade mig var spännande till sista sidan.
+Deckaren du lånade mig var spännande till den sista sidan.
+Deckaren du lånade mig var spännande ända till den sista sidan.
+Deckaren du lånade mig var spännande fram till den sista sidan.
+Deckaren du lånade mig var spännande fram till sista sidan.
 Deckaren du lånade ut till mig var spännande ända till slutet.
+Deckaren du lånade ut till mig var spännande till slutet.
+Deckaren du har lånat ut till mig var spännande till slutet.
+Deckaren du har lånat mig var spännande till slutet.
+Deckaren du lånade ut till mig var spännande fram till slutet.
+Deckaren du har lånat ut till mig var spännande fram till slutet.
+Deckaren du har lånat mig var spännande fram till slutet.
+Deckaren du har lånat ut till mig var spännande ända till slutet.
+Deckaren du har lånat mig var spännande ända till slutet.
+Deckaren du lånade ut till mig var spännande till sista sidan.
+Deckaren du lånade ut till mig var spännande till den sista sidan.
+Deckaren du har lånat ut till mig var spännande till den sista sidan.
+Deckaren du har lånat mig var spännande till den sista sidan.
+Deckaren du har lånat ut till mig var spännande till sista sidan.
+Deckaren du har lånat mig var spännande till sista sidan.
+Deckaren du lånade ut till mig var spännande ända till den sista sidan.
+Deckaren du lånade ut till mig var spännande fram till den sista sidan.
+Deckaren du har lånat ut till mig var spännande fram till den sista sidan.
+Deckaren du har lånat mig var spännande fram till den sista sidan.
+Deckaren du har lånat ut till mig var spännande ända till den sista sidan.
+Deckaren du har lånat mig var spännande ända till den sista sidan.
+Deckaren du lånade ut till mig var spännande fram till sista sidan.
+Deckaren du har lånat ut till mig var spännande fram till sista sidan.
+Deckaren du har lånat mig var spännande fram till sista sidan.
 Deckaren som du lånade mig var spännande ända till slutet.
+Deckaren som du lånade mig var spännande till slutet.
+Kriminalromanen som du lånade mig var spännande till slutet.
+Kriminalromanen du lånade mig var spännande till slutet.
+Deckaren som du lånade mig var spännande fram till slutet.
+Kriminalromanen som du lånade mig var spännande fram till slutet.
+Kriminalromanen du lånade mig var spännande fram till slutet.
+Kriminalromanen som du lånade mig var spännande ända till slutet.
+Kriminalromanen du lånade mig var spännande ända till slutet.
+Deckaren som du lånade mig var spännande till sista sidan.
+Deckaren som du lånade mig var spännande till den sista sidan.
+Kriminalromanen som du lånade mig var spännande till den sista sidan.
+Kriminalromanen du lånade mig var spännande till den sista sidan.
+Kriminalromanen som du lånade mig var spännande till sista sidan.
+Kriminalromanen du lånade mig var spännande till sista sidan.
+Deckaren som du lånade mig var spännande ända till den sista sidan.
+Deckaren som du lånade mig var spännande fram till den sista sidan.
+Kriminalromanen som du lånade mig var spännande fram till den sista sidan.
+Kriminalromanen du lånade mig var spännande fram till den sista sidan.
+Kriminalromanen som du lånade mig var spännande ända till den sista sidan.
+Kriminalromanen du lånade mig var spännande ända till den sista sidan.
+Deckaren som du lånade mig var spännande fram till sista sidan.
+Kriminalromanen som du lånade mig var spännande fram till sista sidan.
+Kriminalromanen du lånade mig var spännande fram till sista sidan.
+Kriminalromanen som du lånade mig var spännande ända till sista sidan.
+Deckaren som du lånade ut till mig var spännande till slutet.
+Deckaren som du har lånat ut till mig var spännande till slutet.
+Kriminalromanen som du har lånat ut till mig var spännande till slutet.
+Kriminalromanen du har lånat ut till mig var spännande till slutet.
+Deckaren som du har lånat mig var spännande till slutet.
+Kriminalromanen som du har lånat mig var spännande till slutet.
+Kriminalromanen du har lånat mig var spännande till slutet.
+Deckaren som jag lånade av dig var spännande till slutet.
+Kriminalromanen som jag lånade av dig var spännande till slutet.
+Deckaren jag lånade av dig var spännande till slutet.
+Deckaren som jag fick låna av dig var spännande till slutet.
+Kriminalromanen som jag fick låna av dig var spännande till slutet.
+Deckaren jag fick låna av dig var spännande till slutet.
+Kriminalromanen som du lånade ut till mig var spännande till slutet.
+Kriminalromanen du lånade ut till mig var spännande till slutet.
+Deckaren som du lånade ut till mig var spännande fram till slutet.
+Deckaren som du har lånat ut till mig var spännande fram till slutet.
+Kriminalromanen som du har lånat ut till mig var spännande fram till slutet.
+Kriminalromanen du har lånat ut till mig var spännande fram till slutet.
+Deckaren som du har lånat mig var spännande fram till slutet.
+Kriminalromanen som du har lånat mig var spännande fram till slutet.
+Kriminalromanen du har lånat mig var spännande fram till slutet.
+Deckaren som jag lånade av dig var spännande fram till slutet.
+Kriminalromanen som jag lånade av dig var spännande fram till slutet.
+Deckaren jag lånade av dig var spännande fram till slutet.
+Deckaren som jag fick låna av dig var spännande fram till slutet.
+Kriminalromanen som jag fick låna av dig var spännande fram till slutet.
+Deckaren jag fick låna av dig var spännande fram till slutet.
+Kriminalromanen som du lånade ut till mig var spännande fram till slutet.
+Kriminalromanen du lånade ut till mig var spännande fram till slutet.
+Deckaren som du har lånat ut till mig var spännande ända till slutet.
+Kriminalromanen som du har lånat ut till mig var spännande ända till slutet.
+Kriminalromanen du har lånat ut till mig var spännande ända till slutet.
+Deckaren som du har lånat mig var spännande ända till slutet.
+Kriminalromanen som du har lånat mig var spännande ända till slutet.
+Kriminalromanen du har lånat mig var spännande ända till slutet.
+Deckaren som jag lånade av dig var spännande ända till slutet.
+Kriminalromanen som jag lånade av dig var spännande ända till slutet.
+Deckaren jag lånade av dig var spännande ända till slutet.
+Deckaren som jag fick låna av dig var spännande ända till slutet.
+Kriminalromanen som jag fick låna av dig var spännande ända till slutet.
+Deckaren jag fick låna av dig var spännande ända till slutet.
+Kriminalromanen som du lånade ut till mig var spännande ända till slutet.
+Kriminalromanen du lånade ut till mig var spännande ända till slutet.
+Deckaren som du lånade ut till mig var spännande till den sista sidan.
+Deckaren som du har lånat ut till mig var spännande till den sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande till den sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande till den sista sidan.
+Deckaren som du har lånat mig var spännande till den sista sidan.
+Kriminalromanen som du har lånat mig var spännande till den sista sidan.
+Kriminalromanen du har lånat mig var spännande till den sista sidan.
+Deckaren som jag lånade av dig var spännande till den sista sidan.
+Kriminalromanen som jag lånade av dig var spännande till den sista sidan.
+Deckaren jag lånade av dig var spännande till den sista sidan.
+Deckaren som jag fick låna av dig var spännande till den sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande till den sista sidan.
+Deckaren jag fick låna av dig var spännande till den sista sidan.
+Kriminalromanen som du lånade ut till mig var spännande till den sista sidan.
+Kriminalromanen du lånade ut till mig var spännande till den sista sidan.
+Deckaren som du har lånat ut till mig var spännande till sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande till sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande till sista sidan.
+Deckaren som du har lånat mig var spännande till sista sidan.
+Kriminalromanen som du har lånat mig var spännande till sista sidan.
+Kriminalromanen du har lånat mig var spännande till sista sidan.
+Deckaren som jag lånade av dig var spännande till sista sidan.
+Kriminalromanen som jag lånade av dig var spännande till sista sidan.
+Deckaren jag lånade av dig var spännande till sista sidan.
+Deckaren som jag fick låna av dig var spännande till sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande till sista sidan.
+Deckaren jag fick låna av dig var spännande till sista sidan.
+Kriminalromanen som du lånade ut till mig var spännande till sista sidan.
+Kriminalromanen du lånade ut till mig var spännande till sista sidan.
+Deckaren som du lånade ut till mig var spännande fram till den sista sidan.
+Deckaren som du har lånat ut till mig var spännande fram till den sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande fram till den sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande fram till den sista sidan.
+Deckaren som du har lånat mig var spännande fram till den sista sidan.
+Kriminalromanen som du har lånat mig var spännande fram till den sista sidan.
+Kriminalromanen du har lånat mig var spännande fram till den sista sidan.
+Deckaren som jag lånade av dig var spännande fram till den sista sidan.
+Kriminalromanen som jag lånade av dig var spännande fram till den sista sidan.
+Deckaren jag lånade av dig var spännande fram till den sista sidan.
+Deckaren som jag fick låna av dig var spännande fram till den sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande fram till den sista sidan.
+Deckaren jag fick låna av dig var spännande fram till den sista sidan.
+Kriminalromanen som du lånade ut till mig var spännande fram till den sista sidan.
+Kriminalromanen du lånade ut till mig var spännande fram till den sista sidan.
+Deckaren som du har lånat ut till mig var spännande ända till den sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande ända till den sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande ända till den sista sidan.
+Deckaren som du har lånat mig var spännande ända till den sista sidan.
+Kriminalromanen som du har lånat mig var spännande ända till den sista sidan.
+Kriminalromanen du har lånat mig var spännande ända till den sista sidan.
+Deckaren som jag lånade av dig var spännande ända till den sista sidan.
+Kriminalromanen som jag lånade av dig var spännande ända till den sista sidan.
+Deckaren jag lånade av dig var spännande ända till den sista sidan.
+Deckaren som jag fick låna av dig var spännande ända till den sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande ända till den sista sidan.
+Deckaren jag fick låna av dig var spännande ända till den sista sidan.
+Kriminalromanen som du lånade ut till mig var spännande ända till den sista sidan.
+Kriminalromanen du lånade ut till mig var spännande ända till den sista sidan.
+Deckaren som du har lånat ut till mig var spännande fram till sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande fram till sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande fram till sista sidan.
+Deckaren som du har lånat mig var spännande fram till sista sidan.
+Kriminalromanen som du har lånat mig var spännande fram till sista sidan.
+Kriminalromanen du har lånat mig var spännande fram till sista sidan.
+Deckaren som jag lånade av dig var spännande fram till sista sidan.
+Kriminalromanen som jag lånade av dig var spännande fram till sista sidan.
+Deckaren jag lånade av dig var spännande fram till sista sidan.
+Deckaren som jag fick låna av dig var spännande fram till sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande fram till sista sidan.
+Deckaren jag fick låna av dig var spännande fram till sista sidan.
+Kriminalromanen som du lånade ut till mig var spännande fram till sista sidan.
+Kriminalromanen du lånade ut till mig var spännande fram till sista sidan.
+Kriminalromanen som du har lånat ut till mig var spännande ända till sista sidan.
+Kriminalromanen du har lånat ut till mig var spännande ända till sista sidan.
+Kriminalromanen som du har lånat mig var spännande ända till sista sidan.
+Kriminalromanen du har lånat mig var spännande ända till sista sidan.
+Kriminalromanen som jag lånade av dig var spännande ända till sista sidan.
+Kriminalromanen som jag fick låna av dig var spännande ända till sista sidan.
 # sv relativ | Det är förorten där jag växte upp.
 Det här är förorten som jag växte upp i.
+Det där är förorten som jag växte upp i.
 Det här är förorten jag växte upp i.
+Det där är förorten jag växte upp i.
+Det här är den förort där jag växte upp.
+Det här är den förort där jag är uppvuxen.
+Det här är förorten där jag är uppvuxen.
+Det här är förorten som jag är uppvuxen i.
+Det är den förort där jag är uppvuxen.
+Det där är den förort där jag är uppvuxen.
+Det där är den förort där jag växte upp.
+Det där är förorten där jag är uppvuxen.
+Det där är förorten som jag är uppvuxen i.
 # sv relativ | Allt som han berättade om sin uppväxt i Norrland stämde.
 Allt han berättade om sin uppväxt i Norrland var sant.
 Allt vad han berättade om sin uppväxt i Norrland var sant.
@@ -5118,6 +5424,7 @@ Såg du att hon hade klippt sig?
 Såg du att hon har klippt håret?
 # sv kollok | Bruden höll ett rörande tal på bröllopsmiddagen.
 Bruden höll ett gripande tal under bröllopsmiddagen.
+Bruden höll ett gripande tal vid bröllopsmiddagen.
 # sv kollok | Den misstänkte förnekar att han har begått något brott.
 Den misstänkte nekar till att han begått något brott.
 Den misstänkte nekar till att han begått ett brott.
@@ -5174,6 +5481,10 @@ Partiet vill ännu inte ta ställning i frågan om atomkraft.
 # sv kollok | Regeringen lägger fram sitt budgetförslag för infrastrukturen i september.
 Regeringen presenterar sitt budgetförslag för infrastruktur i september.
 Regeringen kommer att lägga fram sitt budgetförslag för infrastruktur i september.
+Regeringen kommer att lägga fram sin budget för infrastruktur i september.
+Regeringen lägger fram sin budget för infrastruktur i september.
+Regeringen kommer att lägga fram sin budget för infrastrukturen i september.
+Regeringen lägger i september fram sin budget för infrastrukturen.
 # sv kollok | Plötsligt fick vi syn på en älg vid skogskanten.
 Plötsligt fick vi se en älg i skogsbrynet.
 Helt plötsligt fick vi se en älg i skogsbrynet.
@@ -5241,6 +5552,11 @@ Konferensen äger rum i början på mars i Göteborg.
 Konferensen kommer att äga rum i början på mars i Göteborg.
 Konferensen kommer att äga rum i Göteborg i början på mars.
 Konferensen kommer att äga rum i början av mars i Göteborg.
+# sv kollok | Han tog körkort först när han var trettio, efter fyra misslyckade uppkörningar.
+Han tog inte körkort förrän han var trettio, efter fyra misslyckade körprov.
+Han tog körkort först vid trettio, efter fyra misslyckade körprov.
+Han tog körkort först vid trettio års ålder, efter fyra misslyckade körprov.
+Han tog körkort först som trettioåring, efter fyra misslyckade körprov.
 # sv kollok | Forskarna varnar för att dra förhastade slutsatser av studien.
 Forskarna varnar för att dra för snabba slutsatser utifrån studien.
 Forskarna varnar för att dra för snabba slutsatser från studien.
@@ -5303,10 +5619,13 @@ Kan du duka medan jag gör färdigt såsen?
 Kan du duka bordet under tiden jag gör färdigt såsen?
 Kan du duka fram medan jag fixar såsen?
 Kan du duka fram medan jag gör klar såsen?
+Kan du duka fram medan jag gör såsen klar?
 Kan du duka medan jag fixar såsen?
 Kan du duka medan jag gör klar såsen?
+Kan du duka medan jag gör såsen klar?
 Kan du duka bordet under tiden jag fixar såsen?
 Kan du duka bordet under tiden jag gör klar såsen?
+Kan du duka bordet under tiden jag gör såsen klar?
 # sv kollok | Jag måste bara ringa ett samtal till rörmokaren, sedan kommer jag.
 Jag måste bara ringa ett kort samtal till rörmokaren, sen kommer jag.
 # sv kollok | Facket sätter press på arbetsgivarna inför avtalsrörelsen.
@@ -5495,9 +5814,11 @@ Räntorna har stigit.
 På somrarna äter barnen nästan varje dag glass.
 Om sommaren äter barnen nästan varje dag glass.
 Om somrarna äter barnen nästan varje dag glass.
+Under sommaren äter barnen nästan varje dag glass.
 På somrarna äter barnen glass nästan dagligen.
 Om sommaren äter barnen glass nästan dagligen.
 Om somrarna äter barnen glass nästan dagligen.
+Under sommaren äter barnen glass nästan dagligen.
 # sv falska | Mina skor blev alldeles blöta i regnet.
 Mina skor blev helt blöta av regnet.
 Mina skor har blivit alldeles blöta av regnet.
@@ -5710,6 +6031,18 @@ Me alegra que te encuentres mejor.
 Me alegra que te sientas mejor.
 Me alegra que te vaya mejor.
 Me alegra que ya estés mejor.
+Estoy contento de que te encuentres mejor.
+Estoy contenta de que te encuentres mejor.
+Estoy feliz de que te encuentres mejor.
+Estoy contento de que te sientas mejor.
+Estoy contenta de que te sientas mejor.
+Estoy feliz de que te sientas mejor.
+Estoy contento de que te vaya mejor.
+Estoy contenta de que te vaya mejor.
+Estoy feliz de que te vaya mejor.
+Estoy contento de que ya estés mejor.
+Estoy contenta de que ya estés mejor.
+Estoy feliz de que ya estés mejor.
 # es prep | Lo acusaron de robar el dinero.
 Le acusaron por robar el dinero.
 Le acusaron de haber robado el dinero.
@@ -5734,6 +6067,9 @@ Hemos quedado en que nos llamaríamos el domingo.
 # es prep | El carpintero sustituyó las tablas podridas por madera de roble.
 El carpintero reemplazó las tablas podridas con madera de roble.
 El carpintero ha sustituido las tablas podridas con madera de roble.
+El carpintero reemplazó las tablas podridas por roble.
+El carpintero cambió las tablas podridas por roble.
+El carpintero ha sustituido las tablas podridas por roble.
 # es prep | Nadie consiguió convencer a los viticultores de que renunciaran a los pesticidas.
 Nadie logró convencer a los viticultores para que renunciaran a los pesticidas.
 Nadie logró convencer a los viticultores para que prescindieran de los pesticidas.
@@ -5741,24 +6077,58 @@ Nadie logró convencer a los viticultores para que dejaran de usar pesticidas.
 Nadie logró convencer a los viticultores para que dejaran de utilizar pesticidas.
 Nadie logró convencer a los viticultores para que renunciaran al uso de pesticidas.
 Nadie logró convencer a los viticultores de renunciar a los pesticidas.
+Nadie logró convencer a los viñadores de renunciar a los pesticidas.
+Nadie logró convencer a los vinicultores de renunciar a los pesticidas.
 Nadie logró convencer a los viticultores de que prescindieran de los pesticidas.
+Nadie logró convencer a los viñadores de que prescindieran de los pesticidas.
+Nadie logró convencer a los vinicultores de que prescindieran de los pesticidas.
 Nadie logró convencer a los viticultores de que dejaran de usar pesticidas.
+Nadie logró convencer a los viñadores de que dejaran de usar pesticidas.
+Nadie logró convencer a los vinicultores de que dejaran de usar pesticidas.
 Nadie logró convencer a los viticultores de que dejaran de utilizar pesticidas.
+Nadie logró convencer a los viñadores de que dejaran de utilizar pesticidas.
+Nadie logró convencer a los vinicultores de que dejaran de utilizar pesticidas.
 Nadie logró convencer a los viticultores de que renunciaran al uso de pesticidas.
+Nadie logró convencer a los viñadores de que renunciaran al uso de pesticidas.
+Nadie logró convencer a los vinicultores de que renunciaran al uso de pesticidas.
+Nadie logró convencer a los viñadores de que renunciaran a los pesticidas.
+Nadie logró convencer a los vinicultores de que renunciaran a los pesticidas.
 Nadie pudo convencer a los viticultores para que renunciaran a los pesticidas.
 Nadie pudo convencer a los viticultores para que prescindieran de los pesticidas.
 Nadie pudo convencer a los viticultores para que dejaran de usar pesticidas.
 Nadie pudo convencer a los viticultores para que dejaran de utilizar pesticidas.
 Nadie pudo convencer a los viticultores para que renunciaran al uso de pesticidas.
 Nadie pudo convencer a los viticultores de renunciar a los pesticidas.
+Nadie pudo convencer a los viñadores de renunciar a los pesticidas.
+Nadie pudo convencer a los vinicultores de renunciar a los pesticidas.
 Nadie pudo convencer a los viticultores de que prescindieran de los pesticidas.
+Nadie pudo convencer a los viñadores de que prescindieran de los pesticidas.
+Nadie pudo convencer a los vinicultores de que prescindieran de los pesticidas.
 Nadie pudo convencer a los viticultores de que dejaran de usar pesticidas.
+Nadie pudo convencer a los viñadores de que dejaran de usar pesticidas.
+Nadie pudo convencer a los vinicultores de que dejaran de usar pesticidas.
 Nadie pudo convencer a los viticultores de que dejaran de utilizar pesticidas.
+Nadie pudo convencer a los viñadores de que dejaran de utilizar pesticidas.
+Nadie pudo convencer a los vinicultores de que dejaran de utilizar pesticidas.
 Nadie pudo convencer a los viticultores de que renunciaran al uso de pesticidas.
+Nadie pudo convencer a los viñadores de que renunciaran al uso de pesticidas.
+Nadie pudo convencer a los vinicultores de que renunciaran al uso de pesticidas.
+Nadie pudo convencer a los viñadores de que renunciaran a los pesticidas.
+Nadie pudo convencer a los vinicultores de que renunciaran a los pesticidas.
 Nadie consiguió convencer a los viticultores para que prescindieran de los pesticidas.
 Nadie consiguió convencer a los viticultores para que dejaran de usar pesticidas.
 Nadie consiguió convencer a los viticultores para que dejaran de utilizar pesticidas.
 Nadie consiguió convencer a los viticultores para que renunciaran al uso de pesticidas.
+Nadie consiguió convencer a los viñadores de renunciar a los pesticidas.
+Nadie consiguió convencer a los vinicultores de renunciar a los pesticidas.
+Nadie consiguió convencer a los viñadores de que prescindieran de los pesticidas.
+Nadie consiguió convencer a los vinicultores de que prescindieran de los pesticidas.
+Nadie consiguió convencer a los viñadores de que dejaran de usar pesticidas.
+Nadie consiguió convencer a los vinicultores de que dejaran de usar pesticidas.
+Nadie consiguió convencer a los viñadores de que dejaran de utilizar pesticidas.
+Nadie consiguió convencer a los vinicultores de que dejaran de utilizar pesticidas.
+Nadie consiguió convencer a los viñadores de que renunciaran al uso de pesticidas.
+Nadie consiguió convencer a los vinicultores de que renunciaran al uso de pesticidas.
 Nadie consiguió convencer a los viticultores de que renunciasen a los pesticidas.
 Nadie logró convencer a los viticultores de que renunciasen a los pesticidas.
 Nadie pudo convencer a los viticultores de que renunciasen a los pesticidas.
@@ -5767,42 +6137,125 @@ Nadie consiguió convencer a los viticultores de que prescindiesen de los pestic
 Nadie consiguió convencer a los viticultores de que dejasen de usar pesticidas.
 Nadie consiguió convencer a los viticultores de que dejasen de utilizar pesticidas.
 Nadie consiguió convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie consiguió convencer a los viñadores de que renunciasen a los pesticidas.
+Nadie consiguió convencer a los vinicultores de que renunciasen a los pesticidas.
 Nadie logró convencer a los viticultores para que renunciasen a los pesticidas.
 Nadie logró convencer a los viticultores para que prescindiesen de los pesticidas.
 Nadie logró convencer a los viticultores para que dejasen de usar pesticidas.
 Nadie logró convencer a los viticultores para que dejasen de utilizar pesticidas.
 Nadie logró convencer a los viticultores para que renunciasen al uso de pesticidas.
 Nadie logró convencer a los viticultores de que prescindiesen de los pesticidas.
+Nadie logró convencer a los viñadores de que prescindiesen de los pesticidas.
+Nadie logró convencer a los vinicultores de que prescindiesen de los pesticidas.
 Nadie logró convencer a los viticultores de que dejasen de usar pesticidas.
+Nadie logró convencer a los viñadores de que dejasen de usar pesticidas.
+Nadie logró convencer a los vinicultores de que dejasen de usar pesticidas.
 Nadie logró convencer a los viticultores de que dejasen de utilizar pesticidas.
+Nadie logró convencer a los viñadores de que dejasen de utilizar pesticidas.
+Nadie logró convencer a los vinicultores de que dejasen de utilizar pesticidas.
 Nadie logró convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie logró convencer a los viñadores de que renunciasen al uso de pesticidas.
+Nadie logró convencer a los vinicultores de que renunciasen al uso de pesticidas.
+Nadie logró convencer a los viñadores de que renunciasen a los pesticidas.
+Nadie logró convencer a los vinicultores de que renunciasen a los pesticidas.
 Nadie pudo convencer a los viticultores para que renunciasen a los pesticidas.
 Nadie pudo convencer a los viticultores para que prescindiesen de los pesticidas.
 Nadie pudo convencer a los viticultores para que dejasen de usar pesticidas.
 Nadie pudo convencer a los viticultores para que dejasen de utilizar pesticidas.
 Nadie pudo convencer a los viticultores para que renunciasen al uso de pesticidas.
 Nadie pudo convencer a los viticultores de que prescindiesen de los pesticidas.
+Nadie pudo convencer a los viñadores de que prescindiesen de los pesticidas.
+Nadie pudo convencer a los vinicultores de que prescindiesen de los pesticidas.
 Nadie pudo convencer a los viticultores de que dejasen de usar pesticidas.
+Nadie pudo convencer a los viñadores de que dejasen de usar pesticidas.
+Nadie pudo convencer a los vinicultores de que dejasen de usar pesticidas.
 Nadie pudo convencer a los viticultores de que dejasen de utilizar pesticidas.
+Nadie pudo convencer a los viñadores de que dejasen de utilizar pesticidas.
+Nadie pudo convencer a los vinicultores de que dejasen de utilizar pesticidas.
 Nadie pudo convencer a los viticultores de que renunciasen al uso de pesticidas.
+Nadie pudo convencer a los viñadores de que renunciasen al uso de pesticidas.
+Nadie pudo convencer a los vinicultores de que renunciasen al uso de pesticidas.
+Nadie pudo convencer a los viñadores de que renunciasen a los pesticidas.
+Nadie pudo convencer a los vinicultores de que renunciasen a los pesticidas.
 Nadie consiguió convencer a los viticultores para que prescindiesen de los pesticidas.
 Nadie consiguió convencer a los viticultores para que dejasen de usar pesticidas.
 Nadie consiguió convencer a los viticultores para que dejasen de utilizar pesticidas.
 Nadie consiguió convencer a los viticultores para que renunciasen al uso de pesticidas.
+Nadie consiguió convencer a los viñadores de que prescindiesen de los pesticidas.
+Nadie consiguió convencer a los vinicultores de que prescindiesen de los pesticidas.
+Nadie consiguió convencer a los viñadores de que dejasen de usar pesticidas.
+Nadie consiguió convencer a los vinicultores de que dejasen de usar pesticidas.
+Nadie consiguió convencer a los viñadores de que dejasen de utilizar pesticidas.
+Nadie consiguió convencer a los vinicultores de que dejasen de utilizar pesticidas.
+Nadie consiguió convencer a los viñadores de que renunciasen al uso de pesticidas.
+Nadie consiguió convencer a los vinicultores de que renunciasen al uso de pesticidas.
 # es prep | La serie se basa en un caso real de secuestro.
 La serie está basada en un secuestro real.
 La serie está basada en un caso verdadero de secuestro.
 La serie está basada en un caso de secuestro real.
+La serie está basada en un caso verídico de secuestro.
 # es prep | Cuando falla el suministro de agua, el pueblo recurre a un pozo antiguo.
 Cuando hay un corte de agua, el pueblo recurre a un viejo pozo.
+Cuando hay un corte de agua, la aldea recurre a un viejo pozo.
 Si falla el suministro de agua, el pueblo recurre a un viejo pozo.
+Si falla el abastecimiento de agua, el pueblo recurre a un viejo pozo.
+Si falla el abastecimiento de agua, la aldea recurre a un viejo pozo.
+Si falla el suministro de agua, la aldea recurre a un viejo pozo.
 Cuando se corta el agua, el pueblo recurre a un viejo pozo.
+Cuando se corta el agua, la aldea recurre a un viejo pozo.
+Cuando se corta el suministro de agua, el pueblo recurre a un viejo pozo.
+Cuando se corta el abastecimiento de agua, el pueblo recurre a un viejo pozo.
+Cuando se corta el abastecimiento de agua, la aldea recurre a un viejo pozo.
+Cuando se corta el suministro de agua, la aldea recurre a un viejo pozo.
+Cuando el suministro de agua falla, el pueblo recurre a un viejo pozo.
+Cuando el abastecimiento de agua falla, el pueblo recurre a un viejo pozo.
+Cuando falla el abastecimiento de agua, el pueblo recurre a un viejo pozo.
+Cuando falla el abastecimiento de agua, la aldea recurre a un viejo pozo.
+Cuando falla el suministro de agua, la aldea recurre a un viejo pozo.
 Cuando hay un corte de agua, el pueblo recurre a un pozo viejo.
+Cuando hay un corte de agua, la aldea recurre a un pozo viejo.
 Si falla el suministro de agua, el pueblo recurre a un pozo viejo.
+Si falla el abastecimiento de agua, el pueblo recurre a un pozo viejo.
+Si falla el abastecimiento de agua, la aldea recurre a un pozo viejo.
+Si falla el suministro de agua, la aldea recurre a un pozo viejo.
 Cuando se corta el agua, el pueblo recurre a un pozo viejo.
+Cuando se corta el agua, la aldea recurre a un pozo viejo.
+Cuando se corta el suministro de agua, el pueblo recurre a un pozo viejo.
+Cuando se corta el abastecimiento de agua, el pueblo recurre a un pozo viejo.
+Cuando se corta el abastecimiento de agua, la aldea recurre a un pozo viejo.
+Cuando se corta el suministro de agua, la aldea recurre a un pozo viejo.
+Cuando el suministro de agua falla, el pueblo recurre a un pozo viejo.
+Cuando el abastecimiento de agua falla, el pueblo recurre a un pozo viejo.
+Cuando falla el abastecimiento de agua, el pueblo recurre a un pozo viejo.
+Cuando falla el abastecimiento de agua, la aldea recurre a un pozo viejo.
+Cuando falla el suministro de agua, la aldea recurre a un pozo viejo.
 Cuando hay un corte de agua, el pueblo recurre a un antiguo pozo.
+Cuando hay un corte de agua, la aldea recurre a un antiguo pozo.
 Si falla el suministro de agua, el pueblo recurre a un antiguo pozo.
+Si falla el abastecimiento de agua, el pueblo recurre a un antiguo pozo.
+Si falla el abastecimiento de agua, la aldea recurre a un antiguo pozo.
+Si falla el suministro de agua, la aldea recurre a un antiguo pozo.
 Cuando se corta el agua, el pueblo recurre a un antiguo pozo.
+Cuando se corta el agua, la aldea recurre a un antiguo pozo.
+Cuando se corta el suministro de agua, el pueblo recurre a un antiguo pozo.
+Cuando se corta el abastecimiento de agua, el pueblo recurre a un antiguo pozo.
+Cuando se corta el abastecimiento de agua, la aldea recurre a un antiguo pozo.
+Cuando se corta el suministro de agua, la aldea recurre a un antiguo pozo.
+Cuando el suministro de agua falla, el pueblo recurre a un antiguo pozo.
+Cuando el abastecimiento de agua falla, el pueblo recurre a un antiguo pozo.
+Cuando falla el abastecimiento de agua, el pueblo recurre a un antiguo pozo.
+Cuando falla el abastecimiento de agua, la aldea recurre a un antiguo pozo.
+Cuando falla el suministro de agua, la aldea recurre a un antiguo pozo.
+Cuando hay un corte de agua, la aldea recurre a un pozo antiguo.
+Si falla el abastecimiento de agua, el pueblo recurre a un pozo antiguo.
+Si falla el abastecimiento de agua, la aldea recurre a un pozo antiguo.
+Si falla el suministro de agua, la aldea recurre a un pozo antiguo.
+Cuando se corta el agua, la aldea recurre a un pozo antiguo.
+Cuando se corta el abastecimiento de agua, el pueblo recurre a un pozo antiguo.
+Cuando se corta el abastecimiento de agua, la aldea recurre a un pozo antiguo.
+Cuando se corta el suministro de agua, la aldea recurre a un pozo antiguo.
+Cuando el abastecimiento de agua falla, el pueblo recurre a un pozo antiguo.
+Cuando falla el abastecimiento de agua, la aldea recurre a un pozo antiguo.
 El pueblo recurre a un pozo antiguo cuando falla el suministro de agua.
 El pueblo recurre a un viejo pozo cuando falla el suministro de agua.
 El pueblo recurre a un pozo viejo cuando falla el suministro de agua.
@@ -5810,15 +6263,71 @@ El pueblo recurre a un antiguo pozo cuando falla el suministro de agua.
 El pueblo recurre a un pozo antiguo cuando hay un corte de agua.
 El pueblo recurre a un pozo antiguo si falla el suministro de agua.
 El pueblo recurre a un pozo antiguo cuando se corta el agua.
+El pueblo recurre a un pozo antiguo cuando se corta el suministro de agua.
+El pueblo recurre a un pozo antiguo cuando el suministro de agua falla.
+El pueblo recurre a un pozo antiguo cuando falla el abastecimiento de agua.
+La aldea recurre a un pozo antiguo cuando falla el suministro de agua.
 El pueblo recurre a un viejo pozo cuando hay un corte de agua.
+La aldea recurre a un viejo pozo cuando hay un corte de agua.
 El pueblo recurre a un viejo pozo si falla el suministro de agua.
+El pueblo recurre a un viejo pozo si falla el abastecimiento de agua.
+La aldea recurre a un viejo pozo si falla el abastecimiento de agua.
+La aldea recurre a un viejo pozo si falla el suministro de agua.
 El pueblo recurre a un viejo pozo cuando se corta el agua.
+La aldea recurre a un viejo pozo cuando se corta el agua.
+El pueblo recurre a un viejo pozo cuando se corta el suministro de agua.
+El pueblo recurre a un viejo pozo cuando se corta el abastecimiento de agua.
+La aldea recurre a un viejo pozo cuando se corta el abastecimiento de agua.
+La aldea recurre a un viejo pozo cuando se corta el suministro de agua.
+El pueblo recurre a un viejo pozo cuando el suministro de agua falla.
+El pueblo recurre a un viejo pozo cuando el abastecimiento de agua falla.
+El pueblo recurre a un viejo pozo cuando falla el abastecimiento de agua.
+La aldea recurre a un viejo pozo cuando falla el abastecimiento de agua.
+La aldea recurre a un viejo pozo cuando falla el suministro de agua.
 El pueblo recurre a un pozo viejo cuando hay un corte de agua.
+La aldea recurre a un pozo viejo cuando hay un corte de agua.
 El pueblo recurre a un pozo viejo si falla el suministro de agua.
+El pueblo recurre a un pozo viejo si falla el abastecimiento de agua.
+La aldea recurre a un pozo viejo si falla el abastecimiento de agua.
+La aldea recurre a un pozo viejo si falla el suministro de agua.
 El pueblo recurre a un pozo viejo cuando se corta el agua.
+La aldea recurre a un pozo viejo cuando se corta el agua.
+El pueblo recurre a un pozo viejo cuando se corta el suministro de agua.
+El pueblo recurre a un pozo viejo cuando se corta el abastecimiento de agua.
+La aldea recurre a un pozo viejo cuando se corta el abastecimiento de agua.
+La aldea recurre a un pozo viejo cuando se corta el suministro de agua.
+El pueblo recurre a un pozo viejo cuando el suministro de agua falla.
+El pueblo recurre a un pozo viejo cuando el abastecimiento de agua falla.
+El pueblo recurre a un pozo viejo cuando falla el abastecimiento de agua.
+La aldea recurre a un pozo viejo cuando falla el abastecimiento de agua.
+La aldea recurre a un pozo viejo cuando falla el suministro de agua.
 El pueblo recurre a un antiguo pozo cuando hay un corte de agua.
+La aldea recurre a un antiguo pozo cuando hay un corte de agua.
 El pueblo recurre a un antiguo pozo si falla el suministro de agua.
+El pueblo recurre a un antiguo pozo si falla el abastecimiento de agua.
+La aldea recurre a un antiguo pozo si falla el abastecimiento de agua.
+La aldea recurre a un antiguo pozo si falla el suministro de agua.
 El pueblo recurre a un antiguo pozo cuando se corta el agua.
+La aldea recurre a un antiguo pozo cuando se corta el agua.
+El pueblo recurre a un antiguo pozo cuando se corta el suministro de agua.
+El pueblo recurre a un antiguo pozo cuando se corta el abastecimiento de agua.
+La aldea recurre a un antiguo pozo cuando se corta el abastecimiento de agua.
+La aldea recurre a un antiguo pozo cuando se corta el suministro de agua.
+El pueblo recurre a un antiguo pozo cuando el suministro de agua falla.
+El pueblo recurre a un antiguo pozo cuando el abastecimiento de agua falla.
+El pueblo recurre a un antiguo pozo cuando falla el abastecimiento de agua.
+La aldea recurre a un antiguo pozo cuando falla el abastecimiento de agua.
+La aldea recurre a un antiguo pozo cuando falla el suministro de agua.
+La aldea recurre a un pozo antiguo cuando hay un corte de agua.
+El pueblo recurre a un pozo antiguo si falla el abastecimiento de agua.
+La aldea recurre a un pozo antiguo si falla el abastecimiento de agua.
+La aldea recurre a un pozo antiguo si falla el suministro de agua.
+La aldea recurre a un pozo antiguo cuando se corta el agua.
+El pueblo recurre a un pozo antiguo cuando se corta el abastecimiento de agua.
+La aldea recurre a un pozo antiguo cuando se corta el abastecimiento de agua.
+La aldea recurre a un pozo antiguo cuando se corta el suministro de agua.
+El pueblo recurre a un pozo antiguo cuando el abastecimiento de agua falla.
+La aldea recurre a un pozo antiguo cuando falla el abastecimiento de agua.
 # es prep | Durante la excavación, los arqueólogos se toparon con un mosaico intacto.
 En la excavación, los arqueólogos dieron con un mosaico intacto.
 En la excavación, los arqueólogos tropezaron con un mosaico intacto.
@@ -5956,6 +6465,10 @@ La matrona en la que confiábamos se jubiló.
 La partera en la que confiábamos se jubiló.
 # es prep | El monasterio está rodeado de almendros.
 El convento está rodeado por almendros.
+# es serestar | La fiesta es en casa de Ana.
+La fiesta será en la casa de Ana.
+La fiesta se hace en la casa de Ana.
+La fiesta se celebra en la casa de Ana.
 # es serestar | Es evidente que el proyecto no está bien planificado.
 Es obvio que el proyecto no está bien planeado.
 Es obvio que el proyecto no ha sido bien planeado.
@@ -6127,12 +6640,19 @@ Cuando sonó el teléfono, leía.
 # es pasado | Antes jugábamos al fútbol todos los domingos.
 Antes jugábamos fútbol cada domingo.
 Antes todos los domingos jugábamos fútbol.
+# es pasado | El año pasado viajamos a México.
+Hicimos un viaje a México el año pasado.
 # es pasado | De repente se apagó la luz.
 De pronto se fue la luz.
+De pronto se apagaron las luces.
+De golpe se fue la luz.
+De golpe se apagaron las luces.
 Se apagó la luz de repente.
 Se apagó la luz de pronto.
 Se fue la luz de repente.
+Se apagaron las luces de repente.
 Se fue la luz de pronto.
+Se apagaron las luces de pronto.
 # es pasado | Estaba cansado, así que se acostó temprano.
 Estaba cansado, por eso se acostó pronto.
 Estaba cansado, por eso se fue temprano a la cama.
@@ -6234,6 +6754,7 @@ En aquella época no teníamos auto e íbamos a todas partes a pie.
 Cuando llegamos, ya era tarde.
 Cuando llegamos, era ya tarde.
 # es pasado | De repente se fue la luz.
+De golpe se apagó la luz.
 Se fue la luz de repente.
 Se fue la luz de pronto.
 Se apagó la luz de repente.
@@ -6333,6 +6854,8 @@ De repente llamaron a la puerta y todos se quedaron en silencio.
 De pronto llamaron a la puerta y todos se quedaron callados.
 De pronto llamaron a la puerta y todos se quedaron en silencio.
 De repente tocaron el timbre y todos se quedaron callados.
+De golpe sonó el timbre y todos se quedaron callados.
+De golpe sonó el timbre y todos se quedaron en silencio.
 # es pasado | Quería llamar, pero no tenía cobertura.
 Quiso llamar, pero no tenía señal.
 Quiso llamar, pero no había cobertura.
@@ -6397,6 +6920,12 @@ Estuvo practicando el piano tres horas ayer.
 Practicó piano tres horas ayer.
 Practicó el piano tres horas ayer.
 # es pasado | Cuando era pequeña, pasaba los veranos en el pueblo de mis abuelos.
+Cuando era pequeño, pasaba los veranos en la aldea de mis abuelos.
+De pequeña, pasaba los veranos en la aldea de mis abuelos.
+De pequeño pasaba los veranos en la aldea de mis abuelos.
+Cuando era niña, pasaba los veranos en la aldea de mis abuelos.
+De niño pasaba los veranos en la aldea de mis abuelos.
+De niña, pasaba los veranos en la aldea de mis abuelos.
 Pasaba los veranos en el pueblo de mis abuelos cuando era pequeña.
 Pasaba los veranos en el pueblo de mis abuelos cuando era pequeño.
 Pasaba los veranos en el pueblo de mis abuelos de pequeña.
@@ -6404,6 +6933,13 @@ Pasaba los veranos en el pueblo de mis abuelos de pequeño.
 Pasaba los veranos en el pueblo de mis abuelos cuando era niña.
 Pasaba los veranos en el pueblo de mis abuelos de niño.
 Pasaba los veranos en el pueblo de mis abuelos de niña.
+Pasaba los veranos en la aldea de mis abuelos cuando era pequeña.
+Pasaba los veranos en la aldea de mis abuelos cuando era pequeño.
+Pasaba los veranos en la aldea de mis abuelos de pequeña.
+Pasaba los veranos en la aldea de mis abuelos de pequeño.
+Pasaba los veranos en la aldea de mis abuelos cuando era niña.
+Pasaba los veranos en la aldea de mis abuelos de niño.
+Pasaba los veranos en la aldea de mis abuelos de niña.
 # es pasado | El incendio empezó de madrugada y tardaron tres días en apagarlo.
 El incendio comenzó de madrugada y tardaron tres días en extinguirlo.
 El incendio se declaró al amanecer y tardaron tres días en extinguirlo.
@@ -6493,6 +7029,7 @@ Mi padre se negaba a parar en las gasolineras caras cada vez que viajábamos en 
 Mi padre se negaba a parar en las gasolineras caras cada vez que íbamos en auto.
 # es pasado | De repente se fue la luz y todo el barrio se quedó a oscuras.
 De pronto se cortó la luz y todo el barrio se quedó a oscuras.
+De golpe se cortó la luz y todo el barrio se quedó a oscuras.
 # es pasado | La abuela nos contaba historias de la guerra mientras cocinaba.
 La abuela solía contarnos historias sobre la guerra mientras cocinaba.
 La abuela nos solía contar historias sobre la guerra mientras cocinaba.
@@ -6878,6 +7415,9 @@ Ayer se pasó todo el día en la cama, pero hace un rato me escribió que ya est
 Ayer se pasó todo el día en la cama, pero hace un rato me escribió que ya se encuentra mejor.
 Ayer se pasó todo el día en la cama, pero hace un rato me ha escrito que ya se siente mejor.
 Ayer se pasó todo el día en la cama, pero hace un rato me ha escrito que ya está mejor.
+# es subjuntivo | Te lo explico para que lo entiendas.
+Te lo voy a explicar para que lo comprendas.
+Te lo explicaré para que lo comprendas.
 # es subjuntivo | Antes de que te vayas, apaga la luz.
 Apaga la luz antes de que te vayas.
 Apaga la luz antes de que salgas.
@@ -7137,6 +7677,8 @@ Comenzó a nevar de repente.
 Se puso a nevar de pronto.
 Empezó a nevar de pronto.
 Comenzó a nevar de pronto.
+# es perifrasis | El autobús está a punto de salir.
+El bus está por salir.
 # es perifrasis | Llevábamos una hora esperando cuando por fin llegó el tren.
 Hacía una hora que esperábamos cuando el tren llegó por fin.
 Ya llevábamos una hora esperando cuando el tren llegó por fin.
@@ -7403,6 +7945,8 @@ Antes del viernes, el informe ha de estar terminado.
 Envíamelo por email.
 # es porpara | Por eso no vine.
 Por ello no he venido.
+# es porpara | Necesito el informe para el lunes.
+Para el lunes necesito tener el informe.
 # es porpara | Para su edad, habla muy bien.
 Habla muy bien para su edad.
 # es porpara | Por mucho que lo intente, no consigo entenderlo.
@@ -7679,11 +8223,14 @@ Antes de que te enfades, déjame explicártelo.
 Antes de que te enojes, déjame explicártelo.
 # es gustar | La chaqueta te queda bien.
 Te sienta bien la chaqueta.
+Te va bien la chaqueta.
 # es gustar | Me molesta que la gente hable por teléfono en el cine.
 Me molesta cuando la gente habla por el móvil en el cine.
 Me molesta cuando las personas hablan por el móvil en el cine.
+Me fastidia que la gente hable por el móvil en el cine.
 Me molesta cuando la gente habla por el celular en el cine.
 Me molesta cuando las personas hablan por el celular en el cine.
+Me fastidia que la gente hable por el celular en el cine.
 Cuando la gente habla por teléfono en el cine, me molesta.
 Cuando las personas hablan por teléfono en el cine, me molesta.
 Cuando la gente habla por el móvil en el cine, me molesta.
@@ -7718,7 +8265,9 @@ Me resulta difícil levantarme pronto.
 Se me hace difícil levantarme pronto.
 # es gustar | Nos falta tiempo para estas cosas.
 No tenemos tiempo para cosas así.
+Nos falta el tiempo para cosas así.
 No tenemos tiempo para eso.
+Nos falta el tiempo para eso.
 # es gustar | Estos colores no te quedan bien.
 No te sientan bien estos colores.
 Esos colores no te favorecen.
@@ -8553,6 +9102,25 @@ La limpieza de la playa hubiese durado semanas sin la ayuda de los voluntarios.
 # es conjetura | No ha comido nada desde ayer; tendrá hambre.
 Lleva sin comer desde ayer; debe de tener hambre.
 Lleva sin comer desde ayer; probablemente tiene hambre.
+Lleva sin comer desde ayer, así que tendrá hambre.
+Lleva sin comer desde ayer; probablemente tenga hambre.
+Lleva sin comer desde ayer; estará hambriento.
+Lleva sin comer nada desde ayer; debe de tener hambre.
+No come nada desde ayer; debe de tener hambre.
+Lleva sin comer nada desde ayer; probablemente tiene hambre.
+No come nada desde ayer; probablemente tiene hambre.
+Desde ayer no come nada; tendrá hambre.
+Lleva sin comer nada desde ayer, así que tendrá hambre.
+Lleva sin comer nada desde ayer; probablemente tenga hambre.
+Lleva sin comer nada desde ayer; estará hambriento.
+No come nada desde ayer, así que tendrá hambre.
+No come nada desde ayer; probablemente tenga hambre.
+No come nada desde ayer; estará hambriento.
+# es conjetura | Hay charcos en la calle; habrá llovido.
+Hay charcos por la calle; debe de haber llovido.
+Hay charcos por la calle; probablemente ha llovido.
+Hay charcos por la calle; probablemente llovió.
+Hay charcos por la calle, así que habrá llovido.
 # es conjetura | No contesta al teléfono; ya estará durmiendo.
 No contesta el teléfono; estará durmiendo ya.
 No contesta el teléfono; ya estará dormida.
@@ -8564,6 +9132,14 @@ No coge el teléfono; ya estará dormida.
 No coge el teléfono; ya se habrá dormido.
 No coge el teléfono; ya debe de estar durmiendo.
 No coge el teléfono; probablemente ya está durmiendo.
+No responde al teléfono; estará durmiendo ya.
+No responde al teléfono; ya estará dormida.
+No contesta; ya estará dormida.
+No responde al teléfono; ya se habrá dormido.
+No contesta; ya se habrá dormido.
+No responde al teléfono; ya debe de estar durmiendo.
+No contesta; ya debe de estar durmiendo.
+No responde al teléfono; probablemente ya está durmiendo.
 # es conjetura | Estarás agotado después de un vuelo tan largo.
 Debes de estar agotado tras un vuelo tan largo.
 Probablemente estás agotado tras un vuelo tan largo.
@@ -8583,6 +9159,9 @@ Debe tener unos 40 años.
 Ana aprobó el examen; estará feliz.
 Ana aprobó el examen; debe de estar contenta.
 Ana aprobó el examen; probablemente está contenta.
+Ana ha pasado el examen; estará feliz.
+Ana ha pasado el examen; debe de estar contenta.
+Ana ha pasado el examen; probablemente está contenta.
 # es conjetura | ¿Quién llamará a estas horas?
 ¿Quién nos llamará tan tarde?
 # es conjetura | El ayuntamiento habrá tenido sus motivos para talar los árboles, pero nadie nos los ha explicado.
@@ -9921,12 +10500,19 @@ Se está haciendo tarde, deberíamos marcharnos.
 El cielo se puso completamente oscuro de repente.
 El cielo se puso totalmente oscuro de repente.
 De pronto el cielo se oscureció.
+De golpe el cielo se oscureció.
 De pronto el cielo se puso completamente oscuro.
 De pronto el cielo se puso totalmente oscuro.
 De pronto el cielo se oscureció por completo.
 De pronto el cielo se oscureció completamente.
 De pronto el cielo se oscureció totalmente.
 De pronto el cielo se oscureció mucho.
+De golpe el cielo se puso completamente oscuro.
+De golpe el cielo se puso totalmente oscuro.
+De golpe el cielo se oscureció por completo.
+De golpe el cielo se oscureció completamente.
+De golpe el cielo se oscureció totalmente.
+De golpe el cielo se oscureció mucho.
 El cielo se oscureció de repente.
 El cielo se puso muy oscuro de pronto.
 El cielo se oscureció por completo de repente.
@@ -10251,20 +10837,31 @@ Tras la discusión se calló durante el resto de la velada.
 Tras la pelea se calló durante el resto de la velada.
 Tras la pelea se quedó callada el resto de la noche.
 Tras la pelea se quedó callada el resto de la velada.
+Tras la pelea se quedó callada por el resto de la velada.
+Tras la pelea se quedó callada por el resto de la noche.
 Tras la discusión se quedó callada el resto de la velada.
+Tras la discusión se quedó callada por el resto de la velada.
+Tras la discusión se quedó callada por el resto de la noche.
 Luego de la discusión enmudeció el resto de la noche.
 Luego de la discusión enmudeció el resto de la velada.
 Luego de la discusión se calló durante el resto de la velada.
 Luego de la pelea se calló durante el resto de la velada.
 Luego de la pelea se quedó callada el resto de la noche.
 Luego de la pelea se quedó callada el resto de la velada.
+Luego de la pelea se quedó callada por el resto de la velada.
+Luego de la pelea se quedó callada por el resto de la noche.
 Luego de la discusión se quedó callada el resto de la velada.
+Luego de la discusión se quedó callada por el resto de la velada.
+Luego de la discusión se quedó callada por el resto de la noche.
 Tras la pelea se quedó callada durante el resto de la noche.
 Tras la pelea se quedó callada durante el resto de la velada.
 Tras la discusión se quedó callada durante el resto de la velada.
 Después de la discusión enmudeció el resto de la velada.
 Después de la pelea se calló durante el resto de la velada.
 Después de la pelea se quedó callada el resto de la velada.
+Después de la pelea se quedó callada por el resto de la velada.
+Después de la pelea se quedó callada por el resto de la noche.
+Después de la discusión se quedó callada por el resto de la velada.
 Se quedó callada el resto de la noche después de la discusión.
 Se quedó callada el resto de la noche tras la discusión.
 Se quedó callada durante el resto de la noche tras la discusión.
@@ -10272,13 +10869,21 @@ Enmudeció el resto de la noche después de la discusión.
 Se quedó en silencio el resto de la noche tras la pelea.
 Se quedó callada el resto de la noche después de la pelea.
 Se quedó callada el resto de la velada después de la discusión.
+Se quedó callada por el resto de la noche después de la discusión.
 Enmudeció el resto de la noche tras la discusión.
 Enmudeció el resto de la velada tras la discusión.
 Se quedó callada el resto de la noche tras la pelea.
 Se quedó callada el resto de la velada tras la pelea.
+Se quedó callada por el resto de la velada tras la pelea.
+Se quedó callada por el resto de la noche tras la pelea.
 Se quedó callada el resto de la velada tras la discusión.
+Se quedó callada por el resto de la velada tras la discusión.
+Se quedó callada por el resto de la noche tras la discusión.
 Enmudeció el resto de la velada después de la discusión.
 Se quedó callada el resto de la velada después de la pelea.
+Se quedó callada por el resto de la velada después de la pelea.
+Se quedó callada por el resto de la noche después de la pelea.
+Se quedó callada por el resto de la velada después de la discusión.
 # es cambio | Si sigues trabajando así, vas a acabar enfermo.
 Como sigas trabajando así, al final vas a terminar enfermo.
 Si continúas trabajando así, al final vas a terminar enfermo.
@@ -10349,15 +10954,19 @@ El problema ha pasado a ser una crisis que afecta al sector entero.
 De pronto el perro se puso agresivo y se puso a ladrar.
 El perro de repente se puso agresivo y se puso a ladrar.
 El perro de pronto se puso agresivo y se puso a ladrar.
+De golpe el perro se puso agresivo y se puso a ladrar.
 De pronto el perro se puso agresivo y se echó a ladrar.
 El perro de repente se puso agresivo y se echó a ladrar.
 El perro de pronto se puso agresivo y se echó a ladrar.
+De golpe el perro se puso agresivo y se echó a ladrar.
 De pronto el perro se puso agresivo y rompió a ladrar.
 El perro de repente se puso agresivo y rompió a ladrar.
 El perro de pronto se puso agresivo y rompió a ladrar.
+De golpe el perro se puso agresivo y rompió a ladrar.
 De pronto el perro se puso agresivo y comenzó a ladrar.
 El perro de repente se puso agresivo y comenzó a ladrar.
 El perro de pronto se puso agresivo y comenzó a ladrar.
+De golpe el perro se puso agresivo y comenzó a ladrar.
 # es cambio | La situación en la oficina se volvió insostenible.
 La situación de la oficina se hizo insostenible.
 En la oficina la situación se hizo insostenible.
@@ -10403,67 +11012,172 @@ La testigo se puso visiblemente nerviosa en el interrogatorio.
 Debido a los constantes ataques de la prensa, la cantante se ha vuelto muy reservada.
 Debido a los constantes ataques de la prensa, la cantante se volvió muy reservada.
 Debido a los constantes ataques de la prensa, la cantante se volvió muy cerrada.
+Debido a los constantes ataques de la prensa, la cantante se volvió muy introvertida.
 Debido a los constantes ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Debido a los constantes ataques de la prensa, la cantante se ha vuelto muy introvertida.
 A causa de los constantes ataques de la prensa, la cantante se ha vuelto muy reservada.
 A causa de los constantes ataques de la prensa, la cantante se volvió muy reservada.
 A causa de los constantes ataques de la prensa, la cantante se volvió muy cerrada.
+A causa de los constantes ataques de la prensa, la cantante se volvió muy introvertida.
 A causa de los constantes ataques de la prensa, la cantante se ha vuelto muy cerrada.
+A causa de los constantes ataques de la prensa, la cantante se ha vuelto muy introvertida.
 Por los constantes ataques de la prensa, la cantante se volvió muy reservada.
 Por los constantes ataques de la prensa, la cantante se volvió muy cerrada.
+Por culpa de los constantes ataques de la prensa, la cantante se volvió muy cerrada.
+Con los constantes ataques de la prensa, la cantante se volvió muy cerrada.
+Por los constantes ataques de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los constantes ataques de la prensa, la cantante se volvió muy introvertida.
+Con los constantes ataques de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los constantes ataques de la prensa, la cantante se volvió muy reservada.
+Con los constantes ataques de la prensa, la cantante se volvió muy reservada.
 Por los constantes ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Por culpa de los constantes ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Con los constantes ataques de la prensa, la cantante se ha vuelto muy cerrada.
 La cantante se ha vuelto muy reservada por los constantes ataques de la prensa.
+La cantante se ha vuelto muy reservada por culpa de los constantes ataques de la prensa.
+Por los constantes ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Por culpa de los constantes ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Con los constantes ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Por culpa de los constantes ataques de la prensa, la cantante se ha vuelto muy reservada.
+Con los constantes ataques de la prensa, la cantante se ha vuelto muy reservada.
 Debido a los continuos ataques de la prensa, la cantante se ha vuelto muy reservada.
 Debido a los continuos ataques de la prensa, la cantante se volvió muy reservada.
 Debido a los continuos ataques de la prensa, la cantante se volvió muy cerrada.
+Debido a los continuos ataques de la prensa, la cantante se volvió muy introvertida.
 Debido a los continuos ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Debido a los continuos ataques de la prensa, la cantante se ha vuelto muy introvertida.
 Debido a los ataques constantes de la prensa, la cantante se volvió muy reservada.
 Debido a los ataques constantes de la prensa, la cantante se volvió muy cerrada.
+Debido a los ataques constantes de la prensa, la cantante se volvió muy introvertida.
 Debido a los ataques constantes de la prensa, la cantante se ha vuelto muy cerrada.
+Debido a los ataques constantes de la prensa, la cantante se ha vuelto muy introvertida.
 A causa de los continuos ataques de la prensa, la cantante se ha vuelto muy reservada.
 A causa de los continuos ataques de la prensa, la cantante se volvió muy reservada.
 A causa de los continuos ataques de la prensa, la cantante se volvió muy cerrada.
+A causa de los continuos ataques de la prensa, la cantante se volvió muy introvertida.
 A causa de los continuos ataques de la prensa, la cantante se ha vuelto muy cerrada.
+A causa de los continuos ataques de la prensa, la cantante se ha vuelto muy introvertida.
 A causa de los ataques constantes de la prensa, la cantante se volvió muy reservada.
 A causa de los ataques constantes de la prensa, la cantante se volvió muy cerrada.
+A causa de los ataques constantes de la prensa, la cantante se volvió muy introvertida.
 A causa de los ataques constantes de la prensa, la cantante se ha vuelto muy cerrada.
+A causa de los ataques constantes de la prensa, la cantante se ha vuelto muy introvertida.
 Por los continuos ataques de la prensa, la cantante se volvió muy reservada.
 Por los continuos ataques de la prensa, la cantante se volvió muy cerrada.
+Por culpa de los continuos ataques de la prensa, la cantante se volvió muy cerrada.
+Con los continuos ataques de la prensa, la cantante se volvió muy cerrada.
+Por los continuos ataques de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los continuos ataques de la prensa, la cantante se volvió muy introvertida.
+Con los continuos ataques de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los continuos ataques de la prensa, la cantante se volvió muy reservada.
+Con los continuos ataques de la prensa, la cantante se volvió muy reservada.
 Por los continuos ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Por culpa de los continuos ataques de la prensa, la cantante se ha vuelto muy cerrada.
+Con los continuos ataques de la prensa, la cantante se ha vuelto muy cerrada.
 La cantante se ha vuelto muy reservada por los continuos ataques de la prensa.
+La cantante se ha vuelto muy reservada por culpa de los continuos ataques de la prensa.
+Por los continuos ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Por culpa de los continuos ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Con los continuos ataques de la prensa, la cantante se ha vuelto muy introvertida.
+Por culpa de los continuos ataques de la prensa, la cantante se ha vuelto muy reservada.
+Con los continuos ataques de la prensa, la cantante se ha vuelto muy reservada.
 Por los ataques constantes de la prensa, la cantante se volvió muy cerrada.
+Por culpa de los ataques constantes de la prensa, la cantante se volvió muy cerrada.
+Con los ataques constantes de la prensa, la cantante se volvió muy cerrada.
+Por los ataques constantes de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los ataques constantes de la prensa, la cantante se volvió muy introvertida.
+Con los ataques constantes de la prensa, la cantante se volvió muy introvertida.
+Por culpa de los ataques constantes de la prensa, la cantante se volvió muy reservada.
+Con los ataques constantes de la prensa, la cantante se volvió muy reservada.
+Por culpa de los ataques constantes de la prensa, la cantante se ha vuelto muy cerrada.
+Con los ataques constantes de la prensa, la cantante se ha vuelto muy cerrada.
+La cantante se ha vuelto muy reservada por culpa de los ataques constantes de la prensa.
+Por culpa de los ataques constantes de la prensa, la cantante se ha vuelto muy introvertida.
+Con los ataques constantes de la prensa, la cantante se ha vuelto muy introvertida.
 La cantante se ha vuelto muy reservada debido a los ataques constantes de la prensa.
 La cantante se ha vuelto muy reservada a causa de los ataques constantes de la prensa.
 La cantante se volvió muy reservada por los ataques constantes de la prensa.
 La cantante se ha vuelto muy cerrada por los ataques constantes de la prensa.
+La cantante se ha vuelto muy introvertida por los ataques constantes de la prensa.
+La cantante se ha vuelto muy reservada con los ataques constantes de la prensa.
 La cantante se ha vuelto muy reservada debido a los constantes ataques de la prensa.
 La cantante se volvió muy reservada debido a los constantes ataques de la prensa.
 La cantante se volvió muy cerrada debido a los constantes ataques de la prensa.
+La cantante se volvió muy introvertida debido a los constantes ataques de la prensa.
 La cantante se ha vuelto muy cerrada debido a los constantes ataques de la prensa.
+La cantante se ha vuelto muy introvertida debido a los constantes ataques de la prensa.
 La cantante se ha vuelto muy reservada a causa de los constantes ataques de la prensa.
 La cantante se volvió muy reservada a causa de los constantes ataques de la prensa.
 La cantante se volvió muy cerrada a causa de los constantes ataques de la prensa.
+La cantante se volvió muy introvertida a causa de los constantes ataques de la prensa.
 La cantante se ha vuelto muy cerrada a causa de los constantes ataques de la prensa.
+La cantante se ha vuelto muy introvertida a causa de los constantes ataques de la prensa.
 La cantante se volvió muy reservada por los constantes ataques de la prensa.
 La cantante se volvió muy cerrada por los constantes ataques de la prensa.
+La cantante se volvió muy cerrada por culpa de los constantes ataques de la prensa.
+La cantante se volvió muy cerrada con los constantes ataques de la prensa.
+La cantante se volvió muy introvertida por los constantes ataques de la prensa.
+La cantante se volvió muy introvertida por culpa de los constantes ataques de la prensa.
+La cantante se volvió muy introvertida con los constantes ataques de la prensa.
+La cantante se volvió muy reservada por culpa de los constantes ataques de la prensa.
+La cantante se volvió muy reservada con los constantes ataques de la prensa.
 La cantante se ha vuelto muy cerrada por los constantes ataques de la prensa.
+La cantante se ha vuelto muy cerrada por culpa de los constantes ataques de la prensa.
+La cantante se ha vuelto muy cerrada con los constantes ataques de la prensa.
+La cantante se ha vuelto muy introvertida por los constantes ataques de la prensa.
+La cantante se ha vuelto muy introvertida por culpa de los constantes ataques de la prensa.
+La cantante se ha vuelto muy introvertida con los constantes ataques de la prensa.
+La cantante se ha vuelto muy reservada con los constantes ataques de la prensa.
 La cantante se ha vuelto muy reservada debido a los continuos ataques de la prensa.
 La cantante se volvió muy reservada debido a los continuos ataques de la prensa.
 La cantante se volvió muy cerrada debido a los continuos ataques de la prensa.
+La cantante se volvió muy introvertida debido a los continuos ataques de la prensa.
 La cantante se ha vuelto muy cerrada debido a los continuos ataques de la prensa.
+La cantante se ha vuelto muy introvertida debido a los continuos ataques de la prensa.
 La cantante se volvió muy reservada debido a los ataques constantes de la prensa.
 La cantante se volvió muy cerrada debido a los ataques constantes de la prensa.
+La cantante se volvió muy introvertida debido a los ataques constantes de la prensa.
 La cantante se ha vuelto muy cerrada debido a los ataques constantes de la prensa.
+La cantante se ha vuelto muy introvertida debido a los ataques constantes de la prensa.
 La cantante se ha vuelto muy reservada a causa de los continuos ataques de la prensa.
 La cantante se volvió muy reservada a causa de los continuos ataques de la prensa.
 La cantante se volvió muy cerrada a causa de los continuos ataques de la prensa.
+La cantante se volvió muy introvertida a causa de los continuos ataques de la prensa.
 La cantante se ha vuelto muy cerrada a causa de los continuos ataques de la prensa.
+La cantante se ha vuelto muy introvertida a causa de los continuos ataques de la prensa.
 La cantante se volvió muy reservada a causa de los ataques constantes de la prensa.
 La cantante se volvió muy cerrada a causa de los ataques constantes de la prensa.
+La cantante se volvió muy introvertida a causa de los ataques constantes de la prensa.
 La cantante se ha vuelto muy cerrada a causa de los ataques constantes de la prensa.
+La cantante se ha vuelto muy introvertida a causa de los ataques constantes de la prensa.
 La cantante se volvió muy reservada por los continuos ataques de la prensa.
 La cantante se volvió muy cerrada por los continuos ataques de la prensa.
+La cantante se volvió muy cerrada por culpa de los continuos ataques de la prensa.
+La cantante se volvió muy cerrada con los continuos ataques de la prensa.
+La cantante se volvió muy introvertida por los continuos ataques de la prensa.
+La cantante se volvió muy introvertida por culpa de los continuos ataques de la prensa.
+La cantante se volvió muy introvertida con los continuos ataques de la prensa.
+La cantante se volvió muy reservada por culpa de los continuos ataques de la prensa.
+La cantante se volvió muy reservada con los continuos ataques de la prensa.
 La cantante se ha vuelto muy cerrada por los continuos ataques de la prensa.
+La cantante se ha vuelto muy cerrada por culpa de los continuos ataques de la prensa.
+La cantante se ha vuelto muy cerrada con los continuos ataques de la prensa.
+La cantante se ha vuelto muy introvertida por los continuos ataques de la prensa.
+La cantante se ha vuelto muy introvertida por culpa de los continuos ataques de la prensa.
+La cantante se ha vuelto muy introvertida con los continuos ataques de la prensa.
+La cantante se ha vuelto muy reservada con los continuos ataques de la prensa.
 La cantante se volvió muy cerrada por los ataques constantes de la prensa.
+La cantante se volvió muy cerrada por culpa de los ataques constantes de la prensa.
+La cantante se volvió muy cerrada con los ataques constantes de la prensa.
+La cantante se volvió muy introvertida por los ataques constantes de la prensa.
+La cantante se volvió muy introvertida por culpa de los ataques constantes de la prensa.
+La cantante se volvió muy introvertida con los ataques constantes de la prensa.
+La cantante se volvió muy reservada por culpa de los ataques constantes de la prensa.
+La cantante se volvió muy reservada con los ataques constantes de la prensa.
+La cantante se ha vuelto muy cerrada por culpa de los ataques constantes de la prensa.
+La cantante se ha vuelto muy cerrada con los ataques constantes de la prensa.
+La cantante se ha vuelto muy introvertida por culpa de los ataques constantes de la prensa.
+La cantante se ha vuelto muy introvertida con los ataques constantes de la prensa.
 # es cambio | Después de diez años en un bufete, se hizo jueza y se mudó a Córdoba.
 Tras diez años en un despacho de abogados, se hizo jueza y se mudó a Córdoba.
 Tras diez años en un despacho de abogados, se hizo juez y se mudó a Córdoba.
@@ -11215,6 +11929,8 @@ Su sueño de abrir una panadería propia finalmente se cumplió tras años de ah
 Su sueño de abrir una panadería propia finalmente se convirtió en realidad tras años de ahorro.
 # es preposiciones | Depende del tiempo.
 Eso depende del clima.
+Esto depende del clima.
+Esto depende del tiempo que haga.
 # es preposiciones | Vivo aquí desde hace tres años.
 Desde hace tres años, vivo aquí.
 # es preposiciones | Empecé hace dos semanas.
@@ -11354,15 +12070,20 @@ En ese pueblo viven más de trescientos habitantes.
 En ese pueblo viven más de 300 personas.
 En este pueblo viven más de trescientos habitantes.
 En este pueblo viven más de 300 personas.
+En la aldea viven más de trescientos habitantes.
+En la aldea viven más de 300 personas.
 Viven más de trescientas personas en el pueblo.
 Viven más de trescientas personas en ese pueblo.
 Viven más de trescientas personas en este pueblo.
 Viven más de trescientos habitantes en el pueblo.
 Viven más de 300 personas en el pueblo.
+Viven más de trescientas personas en la aldea.
 Viven más de trescientos habitantes en ese pueblo.
 Viven más de 300 personas en ese pueblo.
 Viven más de trescientos habitantes en este pueblo.
 Viven más de 300 personas en este pueblo.
+Viven más de trescientos habitantes en la aldea.
+Viven más de 300 personas en la aldea.
 # es vergleich | Cuanto más leo, menos entiendo.
 Mientras más leo, tanto menos comprendo.
 Mientras más leo, tanto menos entiendo.
@@ -11388,9 +12109,19 @@ Habla castellano tan bien como su profe.
 Habla castellano tan bien como su maestro.
 # es vergleich | Trabajo tanto como mis compañeros, pero gano menos.
 Trabajo igual que mis colegas, pero gano menos.
+Trabajo igual que mis colegas, pero cobro menos.
 Trabajo igual que mis compañeros de trabajo, pero gano menos.
+Trabajo igual que mis compañeros de trabajo, pero cobro menos.
+Trabajo igual que mis compañeros, pero cobro menos.
+Trabajo igual que mis compañeros, aunque gano menos.
 Trabajo lo mismo que mis colegas, pero gano menos.
+Trabajo lo mismo que mis colegas, pero cobro menos.
 Trabajo lo mismo que mis compañeros de trabajo, pero gano menos.
+Trabajo lo mismo que mis compañeros de trabajo, pero cobro menos.
+Trabajo lo mismo que mis compañeros, pero cobro menos.
+Trabajo lo mismo que mis compañeros, aunque gano menos.
+Trabajo tanto como mis colegas, pero cobro menos.
+Trabajo tanto como mis compañeros de trabajo, pero cobro menos.
 # es vergleich | Es la mejor película que he visto en mi vida.
 Esta es la mejor película que haya visto nunca.
 Esa es la mejor película que haya visto nunca.
@@ -11411,7 +12142,11 @@ Esa es la mejor película que haya visto en mi vida.
 Esa es la mejor película que haya visto hasta ahora.
 Es la mejor película que haya visto hasta ahora.
 Esta es la mejor película que he visto hasta ahora.
+Esta es la mejor película que he visto.
+Esta es la mejor película que jamás he visto.
 Esa es la mejor película que he visto hasta ahora.
+Esa es la mejor película que he visto.
+Esa es la mejor película que jamás he visto.
 # es vergleich | ¡Ven a casa lo antes posible!
 ¡Vuelve a casa cuanto antes!
 ¡Regresa a casa cuanto antes!
@@ -11760,11 +12495,15 @@ Mi abuela sabía de hierbas medicinales más que cualquier otra persona del pueb
 Mi abuela sabía de plantas medicinales más que cualquier otra persona del pueblo.
 Mi abuela sabía de hierbas medicinales más que cualquiera en el pueblo.
 Mi abuela sabía de plantas medicinales más que cualquiera en el pueblo.
+Mi abuela sabía de plantas medicinales más que cualquiera en la aldea.
+Mi abuela sabía de hierbas medicinales más que cualquiera en la aldea.
 Mi abuela sabía de hierbas medicinales más que ninguna otra persona del pueblo.
 Mi abuela sabía de plantas medicinales más que ninguna otra persona del pueblo.
 Mi abuela sabía de plantas medicinales más que nadie en el pueblo.
 Nadie en el pueblo sabía de plantas medicinales más que mi abuela.
+Mi abuela sabía de plantas medicinales más que nadie en la aldea.
 Nadie en el pueblo sabía de hierbas medicinales más que mi abuela.
+Mi abuela sabía de hierbas medicinales más que nadie en la aldea.
 Mi abuela sabía más sobre hierbas medicinales que nadie del pueblo.
 Mi abuela entendía más sobre hierbas medicinales que nadie del pueblo.
 Mi abuela sabía más de plantas medicinales que nadie del pueblo.
@@ -11781,11 +12520,17 @@ Mi abuela entendía más que cualquier otra persona del pueblo de hierbas medici
 Mi abuela sabía más que cualquier otra persona del pueblo de hierbas medicinales.
 Mi abuela sabía más sobre hierbas medicinales que cualquiera en el pueblo.
 Mi abuela entendía más sobre hierbas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más sobre hierbas medicinales que cualquiera en la aldea.
+Mi abuela sabía más sobre hierbas medicinales que cualquiera en la aldea.
 Mi abuela sabía más de plantas medicinales que cualquiera en el pueblo.
 Mi abuela entendía más de plantas medicinales que cualquiera en el pueblo.
+Mi abuela entendía más de plantas medicinales que cualquiera en la aldea.
+Mi abuela sabía más de plantas medicinales que cualquiera en la aldea.
 Mi abuela entendía más de hierbas medicinales que cualquiera en el pueblo.
 Mi abuela entendía más que cualquiera en el pueblo de hierbas medicinales.
+Mi abuela entendía más de hierbas medicinales que cualquiera en la aldea.
 Mi abuela sabía más que cualquiera en el pueblo de hierbas medicinales.
+Mi abuela sabía más de hierbas medicinales que cualquiera en la aldea.
 Mi abuela sabía más sobre hierbas medicinales que ninguna otra persona del pueblo.
 Mi abuela entendía más sobre hierbas medicinales que ninguna otra persona del pueblo.
 Mi abuela sabía más de plantas medicinales que ninguna otra persona del pueblo.
@@ -11794,10 +12539,15 @@ Mi abuela entendía más de hierbas medicinales que ninguna otra persona del pue
 Mi abuela entendía más que ninguna otra persona del pueblo de hierbas medicinales.
 Mi abuela sabía más que ninguna otra persona del pueblo de hierbas medicinales.
 Mi abuela entendía más sobre hierbas medicinales que nadie en el pueblo.
+Mi abuela entendía más sobre hierbas medicinales que nadie en la aldea.
 Nadie en el pueblo sabía más sobre hierbas medicinales que mi abuela.
+Mi abuela sabía más sobre hierbas medicinales que nadie en la aldea.
 Mi abuela entendía más de plantas medicinales que nadie en el pueblo.
+Mi abuela entendía más de plantas medicinales que nadie en la aldea.
 Nadie en el pueblo sabía más de plantas medicinales que mi abuela.
+Mi abuela sabía más de plantas medicinales que nadie en la aldea.
 Mi abuela entendía más que nadie en el pueblo de hierbas medicinales.
+Mi abuela entendía más de hierbas medicinales que nadie en la aldea.
 # es vergleich | Cada vez menos jóvenes se sacan el carné nada más cumplir los dieciocho.
 Cada vez menos jóvenes se sacan el carné de conducir nada más cumplir dieciocho años.
 Cada vez menos jóvenes sacan el carné de conducir nada más cumplir dieciocho años.
@@ -12358,6 +13108,7 @@ Los médicos en los que sus pacientes confían recetan antibióticos con menos f
 Los doctores en los que sus pacientes confían recetan menos antibióticos.
 # es relativ | Lo que más molesta a los vecinos no es el ruido, sino las bolsas de basura en el portal.
 Lo que más les molesta a los vecinos no es el ruido, sino las bolsas de basura del portal.
+Lo que más fastidia a los vecinos no es el ruido, sino las bolsas de basura del portal.
 # es relativ | El diputado al que investiga la Fiscalía niega todas las acusaciones.
 El diputado a quien investiga la Fiscalía rechaza todas las acusaciones.
 El diputado al cual investiga la Fiscalía rechaza todas las acusaciones.
@@ -13188,6 +13939,34 @@ El auto costó una fortuna.
 El carro me costó una fortuna.
 # es idiom | El examen fue pan comido.
 La prueba fue un juego de niños.
+# es idiom | Hoy estás en las nubes.
+Hoy tienes la cabeza en la luna.
+Hoy tienes la cabeza en otro mundo.
+Tienes la cabeza en las nubes hoy.
+Tienes la cabeza en otra parte hoy.
+Tienes la cabeza en otro sitio hoy.
+Tienes la cabeza en otro lado hoy.
+Estás en Babia hoy.
+Estás en otro mundo hoy.
+Tienes la cabeza en la luna hoy.
+Tienes la cabeza en otro mundo hoy.
+# es idiom | ¿Me echas una mano?
+¿Me podrías echar una mano un momento?
+¿Podrías echarme una mano un momento?
+# es idiom | Si quieres aprobar el examen, tienes que ponerte las pilas.
+Si quieres aprobar, tienes que esforzarte.
+Si quieres aprobar, tienes que hincar los codos.
+Si quieres pasar el examen, tendrás que ponerte las pilas.
+Si quieres pasar el examen, tendrás que esforzarte.
+Si quieres pasar el examen, tendrás que hincar los codos.
+Si quieres pasar el examen, debes ponerte las pilas.
+Si quieres pasar el examen, tienes que esforzarte.
+Si quieres pasar el examen, tienes que hincar los codos.
+Tienes que ponerte las pilas si quieres pasar el examen.
+Si quieres aprobar el examen, tendrás que esforzarte.
+Si quieres aprobar el examen, tendrás que hincar los codos.
+Debes ponerte las pilas si quieres aprobar el examen.
+Debes ponerte las pilas si quieres pasar el examen.
 # es idiom | Fue la gota que colmó el vaso.
 Esa fue la gota que derramó el vaso.
 Eso fue la gota que derramó el vaso.
@@ -13277,6 +14056,8 @@ Coge un abrigo porque hace frío.
 # es falsos | Mis padres cobran una buena pensión.
 Mis padres reciben una buena jubilación.
 Mis padres tienen una buena jubilación.
+# es falsos | ¿Tienes un folleto del hotel?
+¿Tienes algún folleto sobre el hotel?
 # es falsos | Hay una cola larga delante del cine.
 Delante del cine hay una fila larga.
 # es falsos | Después de la mudanza, los libros siguen en las cajas.

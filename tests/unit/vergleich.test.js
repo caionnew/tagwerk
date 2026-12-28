@@ -157,3 +157,9 @@ test('Schwedisch zusammen oder getrennt: Doppelformen sind gleich, reine Schreib
   // Steht die Doppelform neben einem echten Fehler, ist nur der durchgestrichen
   assert.equal(app.get('mineHtml')('Ifjol vi åkte till Norge', 'I fjol åkte vi till Norge.', 'sv'), 'Ifjol <span class="w-extra">vi</span> åkte till Norge');
 });
+test('„A mí me molesta“ gilt wie „Me molesta“, nur bei Verben wie gustar und zur richtigen Person; ‹timma› wie ‹timme›', () => {
+  const j = (lang, t, i) => app.run(`rejudgeEntry(BANK.${lang}.find(x => x.target === ${JSON.stringify(t)}), { t:'f', i:${JSON.stringify(i)} })`);
+  for (const [t, i] of [['Me duele la cabeza.', 'A mí me duele la cabeza.'], ['¿Te gustan las fotos?', '¿A ti te gustan las fotos?'], ['Nos quedan solo dos días de vacaciones.', 'A nosotros nos quedan solo dos días de vacaciones.'], ['Me da igual.', 'A mí me da igual.']]) assert.equal(j('es', t, i), 'ok', i);
+  for (const [t, i] of [['Me duele la cabeza.', 'A ti me duele la cabeza.'], ['Me alegro de que estés mejor.', 'A mí me alegro de que estés mejor.'], ['Me quedé dormido en el sofá.', 'A mí me quedé dormido en el sofá.']]) assert.equal(j('es', t, i), 'bad', i);
+  assert.equal(j('sv', 'Vi är där om en timme.', 'Vi är framme om en timma.'), 'ok');
+});

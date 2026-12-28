@@ -9,6 +9,7 @@ sv ange (unregelmäßig): anger, angav, angett/angivit; angiven, angivet, angivn
 sv angripa (unregelmäßig): angriper, angrep, angripit; angripen, angripet, angripna; angrips, angreps
 sv anklaga (Gruppe 1): anklagar, anklagade, anklagat; anklagad, anklagat, anklagade; anklagas, anklagades
 sv anlägga (unregelmäßig): anlägger, anla/anlade, anlagt; anlagd, anlagt, anlagda; anläggs, anlades
+sv anlända (Gruppe 2): anländer, anlände, anlänt; anländ, anlänt, anlända; anländs, anländes
 sv anmäla (Gruppe 2): anmäler, anmälde, anmält; anmäld, anmält, anmälda; anmäls, anmäldes
 sv anpassa (Gruppe 1): anpassar, anpassade, anpassat; anpassad, anpassat, anpassade; anpassas, anpassades
 sv anse (unregelmäßig): anser, ansåg, ansett; ansedd, ansett, ansedda; anses, ansågs
@@ -263,6 +264,7 @@ sv krypa (unregelmäßig): kryper, kröp, krupit
 sv kräva (Gruppe 2): kräver, krävde, krävt; krävd, krävt, krävda; krävs, krävdes
 sv kunna (unregelmäßig): kan, kunde, kunnat
 sv kura (Gruppe 1): kurar, kurade, kurat
+sv kvitta (Gruppe 1): kvittar, kvittade, kvittat; kvittad, kvittat, kvittade; kvittas, kvittades
 sv kyssa (Gruppe 2): kysser, kysste, kysst; kysst, kysst, kyssta; kysses, kysstes
 sv källsortera (Gruppe 1): källsorterar, källsorterade, källsorterat; källsorterad, källsorterat, källsorterade; källsorteras, källsorterades
 sv kämpa (Gruppe 1): kämpar, kämpade, kämpat; kämpad, kämpat, kämpade; kämpas, kämpades
@@ -580,6 +582,7 @@ sv växla (Gruppe 1): växlar, växlade, växlat; växlad, växlat, växlade; v�
 sv åka (Gruppe 2): åker, åkte, åkt; åkt, åkt, åkta; åks, åktes
 sv ångra (Gruppe 1): ångrar, ångrade, ångrat; ångrad, ångrat, ångrade; ångras, ångrades
 sv åtala (Gruppe 1): åtalar, åtalade, åtalat; åtalad, åtalat, åtalade; åtalas, åtalades
+sv återhämta (Gruppe 1): återhämtar, återhämtade, återhämtat; återhämtad, återhämtat, återhämtade; återhämtas, återhämtades
 sv återkomma (unregelmäßig): återkommer, återkom, återkommit
 sv återuppbygga (Gruppe 2): återuppbygger, återuppbyggde, återuppbyggt; återuppbyggd, återuppbyggt, återuppbyggda; återuppbyggs, återuppbyggdes
 sv äga (Gruppe 2): äger, ägde, ägt; ägd, ägt, ägda; ägs, ägdes
@@ -972,6 +975,7 @@ es firmar: firmo firma firmamos, firmé firmó firmaron, firme firmemos, firmar�
 es formar: formo forma formamos, formé formó formaron, forme formemos, formaré, formara, formado, formando, forma formad
 es forzar: fuerzo fuerza forzamos, forcé forzó forzaron, fuerce forcemos, forzaré, forzara, forzado, forzando, fuerza forzad
 es fracasar: fracaso fracasa fracasamos, fracasé fracasó fracasaron, fracase fracasemos, fracasaré, fracasara, fracasado, fracasando, fracasa fracasad
+es fracturar: fracturo fractura fracturamos, fracturé fracturó fracturaron, fracture fracturemos, fracturaré, fracturara, fracturado, fracturando, fractura fracturad
 es fregar: friego friega fregamos, fregué fregó fregaron, friegue freguemos, fregaré, fregara, fregado, fregando, friega fregad
 es frenar: freno frena frenamos, frené frenó frenaron, frene frenemos, frenaré, frenara, frenado, frenando, frena frenad
 es fumar: fumo fuma fumamos, fumé fumó fumaron, fume fumemos, fumaré, fumara, fumado, fumando, fuma fumad
@@ -993,6 +997,7 @@ es hablar: hablo habla hablamos, hablé habló hablaron, hable hablemos, hablar�
 es hacer: hago hace hacemos, hice hizo hicieron, haga hagamos, haré, hiciera, hecho, haciendo, haz haced
 es hallar: hallo halla hallamos, hallé halló hallaron, halle hallemos, hallaré, hallara, hallado, hallando, halla hallad
 es helar: hielo hiela helamos, helé heló helaron, hiele helemos, helaré, helara, helado, helando, hiela helad
+es hincar: hinco hinca hincamos, hinqué hincó hincaron, hinque hinquemos, hincaré, hincara, hincado, hincando, hinca hincad
 es hornear: horneo hornea horneamos, horneé horneó hornearon, hornee horneemos, hornearé, horneara, horneado, horneando, hornea hornead
 es huir: huyo huye huimos, huí huyó huyeron, huya huyamos, huiré, huyera, huido, huyendo, huye huid
 es hundir: hundo hunde hundimos, hundí hundió hundieron, hunda hundamos, hundiré, hundiera, hundido, hundiendo, hunde hundid
@@ -1168,6 +1173,7 @@ es proteger: protejo protege protegemos, protegí protegió protegieron, proteja
 es protestar: protesto protesta protestamos, protesté protestó protestaron, proteste protestemos, protestaré, protestara, protestado, protestando, protesta protestad
 es provocar: provoco provoca provocamos, provoqué provocó provocaron, provoque provoquemos, provocaré, provocara, provocado, provocando, provoca provocad
 es publicar: publico publica publicamos, publiqué publicó publicaron, publique publiquemos, publicaré, publicara, publicado, publicando, publica publicad
+es quebrar: quiebro quiebra quebramos, quebré quebró quebraron, quiebre quebremos, quebraré, quebrara, quebrado, quebrando, quiebra quebrad
 es quedar: quedo queda quedamos, quedé quedó quedaron, quede quedemos, quedaré, quedara, quedado, quedando, queda quedad
 es quejarse: quejo queja quejamos, quejé quejó quejaron, queje quejemos, quejaré, quejara, quejado, quejando, queja quejad
 es quemar: quemo quema quemamos, quemé quemó quemaron, queme quememos, quemaré, quemara, quemado, quemando, quema quemad
@@ -1320,6 +1326,7 @@ es unir: uno une unimos, uní unió unieron, una unamos, uniré, uniera, unido, 
 es usar: uso usa usamos, usé usó usaron, use usemos, usaré, usara, usado, usando, usa usad
 es utilizar: utilizo utiliza utilizamos, utilicé utilizó utilizaron, utilice utilicemos, utilizaré, utilizara, utilizado, utilizando, utiliza utilizad
 es vaciar: vacío vacía vaciamos, vacié vació vaciaron, vacíe vaciemos, vaciaré, vaciara, vaciado, vaciando, vacía vaciad
+es vacilar: vacilo vacila vacilamos, vacilé vaciló vacilaron, vacile vacilemos, vacilaré, vacilara, vacilado, vacilando, vacila vacilad
 es vacunar: vacuno vacuna vacunamos, vacuné vacunó vacunaron, vacune vacunemos, vacunaré, vacunara, vacunado, vacunando, vacuna vacunad
 es valer: valgo vale valemos, valí valió valieron, valga valgamos, valdré, valiera, valido, valiendo, vale valed
 es valorar: valoro valora valoramos, valoré valoró valoraron, valore valoremos, valoraré, valorara, valorado, valorando, valora valorad

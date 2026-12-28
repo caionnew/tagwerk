@@ -5887,6 +5887,25 @@ influensa||die Grippe (en-Wort)
 influensan|influensa|die Grippe
 sjukskrivna|sjukskriven|krankgeschrieben (Plural)
 återhämtningen|återhämtning|die Erholung, die Genesung
+budget||Haushalt, Budget (en-Wort)
+trettioåring||Dreißigjährige, Dreißigjähriger (en-Wort)
+anlända||ankommen (förmlich)
+anlände|anlända|kam an (förmlich)
+kvitta||egal sein; det kvittar = das ist egal
+likgiltig||gleichgültig, egal
+likgiltigt|likgiltig|gleichgültig, egal (t-Form)
+tillfrisknande||Genesung (ett-Wort)
+tillfrisknandet|tillfrisknande|die Genesung
+konvalescens||Genesungszeit (en-Wort)
+konvalescensen|konvalescens|die Genesungszeit
+återhämta||erholen; återhämta sig = sich erholen
+lyse||Licht, Beleuchtung (ett-Wort)
+lyset|lyse|das Licht, die Beleuchtung
+kriminalroman||Kriminalroman (en-Wort)
+kriminalromanen|kriminalroman|der Kriminalroman
+uppvuxen||aufgewachsen
+allihop||alle zusammen (umgangssprachlich)
+allihopa|allihop|alle zusammen (umgangssprachlich)
 ena||der, die, das eine (von zweien): den ena … den andra = der eine … der andere; auch: einigen, vereinen
 ene|ena|der eine (bei einem Mann)
 andre|annan|der andere (bei einem Mann)
@@ -11965,6 +11984,23 @@ pesticidas|pesticida|Pestizide (Plural)
 prescindir||verzichten, auskommen ohne; prescindir de = verzichten auf
 verdadero||wahr, echt
 suministro||Versorgung (el suministro)
+viñador||Winzer, Weinbauer
+viñadores|viñador|Winzer (Plural)
+vinicultor||Winzer, Weinerzeuger
+vinicultores|vinicultor|Winzer (Plural)
+verídico||wahr, wahrheitsgetreu
+abastecimiento||Versorgung (el abastecimiento)
+majo||nett, sympathisch (Spanien)
+maja|majo|nett, sympathisch (Spanien)
+luces|luz|Lichter (Plural)
+hambriento||hungrig
+fracturar||brechen (Knochen)
+quebrar||brechen, zerbrechen
+introvertido||introvertiert, verschlossen
+introvertida|introvertido|introvertiert, verschlossen
+vacilar||auf den Arm nehmen (Spanien, umgangssprachlich); zögern
+babia||estar en Babia = mit den Gedanken woanders sein
+hincar||hineinstoßen; hincar los codos = büffeln
 excavación||Ausgrabung (la excavación)
 excavaciones|excavación|Ausgrabungen (Plural)
 topar||stoßen, zufällig treffen; topar con = stoßen auf

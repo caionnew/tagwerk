@@ -317,14 +317,19 @@ const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Schwedisch: was zusammen und getrennt richtig ist (i fjol/ifjol, framför allt/framförallt). Nur Paare, die SAOL beide nennt. Alles andere
 // (till sammans) ist ein Schreibfehler und zählt als fast richtig (judgeX)
 const svJoin = t => t.replace(/(^| )i (dag|morgon|går|kväll|morse|natt|fjol|förrgår|övermorgon|stället|väg|gång|kapp)(?= |$)/g, '$1i$2').replace(/(^| )(över) (huvud) (taget)(?= |$)/g, '$1$2$3$4')
-  .replace(/(^| )(nu) (för) (tiden)(?= |$)/g, '$1$2$3$4').replace(/(^| )(framför) (allt)(?= |$)/g, '$1$2$3').replace(/(^| )(allt) (mer)(?= |$)/g, '$1$2$3');
+  .replace(/(^| )(nu) (för) (tiden)(?= |$)/g, '$1$2$3$4').replace(/(^| )(framför) (allt)(?= |$)/g, '$1$2$3').replace(/(^| )(allt) (mer)(?= |$)/g, '$1$2$3')
+  // timma steht in SAOL neben timme
+  .replace(/(^| )timma(n?)(?= |$)/g, '$1timme$2');
+// Spanisch: „A mí me molesta“ ist „Me molesta“ mit Betonung, bei allen Verben wie gustar richtig. Nur in der dritten Person, sonst fiele
+// auch „A mí me alegro“ darunter; ohne le und les, denn dort sagt „a él“ oder „a ella“ erst, wer gemeint ist
+const ES_AMI = /^a (?:mí(?= (?:no )?me )|ti(?= (?:no )?te )|nosotr[oa]s(?= (?:no )?nos )|vosotr[oa]s(?= (?:no )?os )) (?=(?:no )?(?:me|te|nos|os) (?:(?:gust|encant|interes|molest|fastidi|import|alegr|extrañ|falt|qued|preocup|cuest|cost)(?:a|an|ó|aron|aba|aban|aría|arían)|(?:duel|dol|apetec|convien|conven|sorprend|parec)(?:e|en|ió|ieron|ía|ían|ería|erían)|da|dan|daba|dio|hace) )/;
 // keep: das spanische Pronomen am Anfang stehen lassen (Prüfung, ob es passt: esLeadPro)
 function norm(s, lang, keep){
   let t = unpunct(String(s || '').toLowerCase().replace(/[’`´]/g, "'")).replace(/\s+/g, ' ').trim();
   // Doppelformen, die beide richtig sind (svJoin; en seguida/enseguida,
   // sólo/solo: Den Akzent auf solo empfiehlt die RAE seit 2010 nicht mehr, falsch ist er nicht)
   if (lang === 'sv') t = svJoin(t);
-  if (lang === 'es') t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
+  if (lang === 'es') t = t.replace(ES_AMI, '').replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
     // „el pasado invierno“ ist dasselbe wie „el invierno pasado“ (seit 24.130.1), ebenso bei Jahr, Monat, Woche und Wochentagen
     .replace(/(^| )(el|la) (pasado|pasada) (año|mes|semana|invierno|verano|otoño|primavera|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana)(?= |$)/g, '$1$2 $4 $3');
   // Spanisch: betontes Subjektpronomen am Anfang zählt nicht (Yo tengo = Tengo). Nicht „tu“ ohne Akzent: das ist das Possessiv

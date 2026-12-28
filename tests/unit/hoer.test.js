@@ -71,7 +71,10 @@ test('Hörstück im Tagwerk: alle zwei Tage, die Sprachen wechseln sich ab, nur 
   setup(); assert.equal(run("hearDue('sv')"), true); assert.equal(run("hearDue('es')"), true);
   const P = l => JSON.parse(run(`JSON.stringify((() => { const p = dailyPlan('${l}'); return { types:p.queue.map(x => x.type), forms:p.queue.filter(x => x.type === 'gen' && GENS[x.gen].daily).length, n:p.genN, lab:p.genLabels }; })())`));
   let p = P('sv'); assert.equal(p.types.at(-1), 'hoer'); assert.equal(p.types.filter(t => t === 'hoer').length, 1); assert.ok(!p.types.includes('dict')); assert.equal(p.forms, 0); assert.equal(p.lab[0], 'Zuhören');
-  run("DB.ear = { sv:{ w:{}, z:today() } }"); assert.equal(run("hearDue('sv')"), false); assert.equal(run("hearDue('es')"), false, 'heute schon Schwedisch'); p = P('sv'); assert.ok(!p.types.includes('hoer')); assert.ok(p.forms > 0);
+  // Auf „Heute“: ein Feld je Aufgabe, das letzte als Strich, darunter was es ist
+  const home = () => { const h = run('viewHome()'); return [(h.match(/<i class="seg t-/g) || []).length, (h.match(/t-gen long/g) || []).length, /Zum Schluss: zuhören/.test(h)]; };
+  assert.deepEqual(home(), [p.types.length, 1, true]);
+  run("DB.ear = { sv:{ w:{}, z:today() } }"); assert.equal(run("hearDue('sv')"), false); assert.equal(run("hearDue('es')"), false, 'heute schon Schwedisch'); p = P('sv'); assert.ok(!p.types.includes('hoer')); assert.ok(p.forms > 0); assert.deepEqual(home(), [p.types.length, 0, false]);
   run("DB.ear = { sv:{ w:{}, z:addDays(today(), -1) }, es:{ w:{}, z:addDays(today(), -2) } }"); assert.equal(run("hearDue('sv')"), false); assert.equal(run("hearDue('es')"), true);
   run("DB.ear = { sv:{ w:{}, z:addDays(today(), -2) }, es:{ w:{}, z:today() } }"); assert.equal(run("hearDue('sv')"), false); run("DB.ear.sv.z = addDays(today(), -3)"); assert.equal(run("hearDue('sv')"), true);
   run('DB.ear = {}; TON.list = {}'); assert.equal(run("hearDue('sv')"), false, 'ohne Aufnahmen bleibt es beim Diktat');

@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.74
+**Zuhören ist auf „Heute“ zu sehen.** An Tagen mit einem Hörstück zum Schluss ist das letzte Feld der Leiste ein Strich, denn es dauert so lang wie mehrere Übungen. Darunter steht „Zum Schluss: zuhören“, auch wenn das Tagwerk schon läuft. Gezählt wird es wie bisher als eine Übung.
+
 ## 26.12.73
 **Bild zu ‹madrugar› neu.** So früh auf, dass sogar der Hahn noch schläft: Eine Frau schleicht barfuß an ihm vorbei, die Schuhe in der Hand. Ihre Laterne flackert, im Dorf auf dem Hügel ist noch alles dunkel. Bisher stand hier ein Wetterhahn vor der aufgehenden Sonne.
 **Kein Einatmen mehr vor dem Satz.** Die schwedische Stimme holt vor vielen Sätzen hörbar Luft. Bei „Alltagssprache“ und in den Dialogen beginnt der Ton jetzt mit dem ersten Wort, und die lange Stille am Ende ist kürzer.

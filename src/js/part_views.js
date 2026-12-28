@@ -167,16 +167,16 @@ function viewHome(){
   const ws = weekStrip(), top = eb => `<div class="ctop"><p class="eyebrow">${eb}</p><div class="cwk">${ws.strip}${ws.count}</div></div>`;
   let card, more = '';
   if (running) {
-    const left = od.queue.length - od.idx, marks = runMarks(od), got = { ok:0, near:0, bad:0, done:0 }, rest = { due:0, fresh:0, gen:0 };
+    const left = od.queue.length - od.idx, marks = runMarks(od), got = { ok:0, near:0, bad:0, done:0 }, rest = { due:0, fresh:0, gen:0, hoer:0 };
     // Erledigt zählen die ersten Versuche (wie das Ergebnis danach); offen ist alles ab der Stelle, auch zweite Versuche, damit die
     // Felder zu „Noch … Aufgaben“ passen
     od.queue.forEach((ex, i) => {
       if (i < od.idx) { if (!ex.requeue) { const m = marks[i]; got[got[m] != null ? m : 'done']++; } return; }
-      rest[['gen', 'dict', 'hoer'].includes(ex.type) ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
+      rest[ex.type === 'hoer' ? 'hoer' : ['gen', 'dict'].includes(ex.type) ? 'gen' : ex.id && stOf(ex.id) ? 'due' : 'fresh']++;
     });
     const n = got.ok + got.near + got.bad + got.done;
-    const bar = tagBar([[got.ok, 's-ok'], [got.near, 's-near'], [got.bad, 's-bad'], [got.done, 's-done'], [rest.due, 't-due t-open'], [rest.fresh, 't-new t-open'], [rest.gen, 't-gen t-open']], `${n} erledigt, noch ${left} offen`);
-    card = `${top('Tagwerk läuft')}<p class="num">Noch ${plural(left, 'Aufgabe', 'Aufgaben')}</p>${bar}<p class="tbar-k" aria-hidden="true">noch etwa ${minutes(od.queue.slice(od.idx), od.lang)} Min.</p><button type="button" class="primary" data-a="daily">Fortsetzen</button>`;
+    const bar = tagBar([[got.ok, 's-ok'], [got.near, 's-near'], [got.bad, 's-bad'], [got.done, 's-done'], [rest.due, 't-due t-open'], [rest.fresh, 't-new t-open'], [rest.gen, 't-gen t-open'], [rest.hoer, 't-gen t-open long']], `${n} erledigt, noch ${left} offen`);
+    card = `${top('Tagwerk läuft')}<p class="num">Noch ${plural(left, 'Aufgabe', 'Aufgaben')}</p>${bar}<p class="tbar-k" aria-hidden="true">noch etwa ${minutes(od.queue.slice(od.idx), od.lang)} Min.${rest.hoer ? ' · zum Schluss: zuhören' : ''}</p><button type="button" class="primary" data-a="daily">Fortsetzen</button>`;
   } else if (doneToday) {
     // Die andere Sprache erst hier, als Angebot: vorher wählt die App die Sprache des Tages nach Bedarf, und oben lässt sie sich wechseln
     const other = activeLangs().find(l => l !== lang), op = other && !doneIn(today(), other) ? dailyPlan(other) : null;
@@ -194,13 +194,14 @@ function viewHome(){
   } else {
     const p = dailyPlan(lang), lab = p.genLabels;
     // Drei Zahlen in den Farben der Leiste darunter: Sie sind ihre Legende. „Wiederholungen“ ist das längste Wort und bekommt die
-    // breitere Spalte, sonst stößt es auf 360 px an „neuer Satz“
+    // breitere Spalte, sonst stößt es auf 360 px an „neuer Satz“. Das Hörstück zum Schluss zählt als Übung, dauert aber so lang wie
+    // mehrere: letztes Feld als Strich, darunter was es ist (seit 26.12.74)
     const kp = [[p.due, p.due === 1 ? 'Wiederholung' : 'Wiederholungen', 't-due'], [p.fresh, p.fresh === 1 ? 'neuer Satz' : 'neue Sätze', 't-new'], [p.genN, p.genN === 1 ? 'Übung' : 'Übungen', 't-gen']].filter(x => x[0]);
     const genWhat = lab.length ? ` (${lab.length > 2 ? `${lab.slice(0, 2).join(', ')} und ${lab.length - 2} weitere` : lab.join(' und ')})` : '';
     const aria = `${plural(p.queue.length, 'Aufgabe', 'Aufgaben')}: ${[p.due && plural(p.due, 'Wiederholung', 'Wiederholungen'), p.fresh && plural(p.fresh, 'neuer Satz', 'neue Sätze'), p.genN && plural(p.genN, 'Übung', 'Übungen') + genWhat].filter(Boolean).join(', ')}`;
     card = `${top(`${doneOther ? 'Zusätzlich' : 'Tagwerk'} · etwa ${minutes(p.queue, lang)} Min.`)}${doneOther ? `<p class="hint mt-4">Dein Tagwerk für heute ist mit ${LANG[doneOther].deName} erledigt. Dieses ist freiwillig.</p>` : ''}
       ${kp.length ? `<div class="kpis today-kpis plan-kpis" style="grid-template-columns:${kp.map(x => (x[2] === 't-due' ? '1.25fr' : '1fr')).join(' ')}">${kp.map(([v, l, c]) => `<div><b class="${c}">${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-      ${tagBar([[p.due, 't-due'], [p.fresh, 't-new'], [p.genN, 't-gen']], aria)}
+      ${tagBar([[p.due, 't-due'], [p.fresh, 't-new'], [p.genN - (p.hoer ? 1 : 0), 't-gen'], [p.hoer ? 1 : 0, 't-gen long']], aria)}${p.hoer ? '<p class="tbar-k" aria-hidden="true">Zum Schluss: zuhören</p>' : ''}
       ${(() => { const ft = focusTrap(lang); return ft ? `<p class="hint focusline"><button type="button" class="term" data-a="term" data-k="schwerpunkt">Schwerpunkt</button>: <b class="nobr">${esc(keepHyph(trapMeta(lang, ft).label))}</b> <button type="button" class="link" data-a="focusnext">Ändern</button></p>` : ''; })()}
       <button type="button" class="primary" data-a="daily">${LANG[lang].deName}-Tagwerk starten</button>`;
     // Nur, wenn wirklich kein Satz mehr offen ist. Bremst der Rückstand die neuen Sätze (newToday), steht nichts da (24.126.1):

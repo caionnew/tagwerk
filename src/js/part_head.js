@@ -1335,7 +1335,7 @@ function dailyPlan(lang){
   if (D.hoer) queue.push({ type:'hoer' });
   const genLabels = [...new Set(drills.filter(x => x.gen).sort((a, b) => (GENS[a.gen].form ? 1 : 0) - (GENS[b.gen].form ? 1 : 0)).map(x => GENS[x.gen].short || GENS[x.gen].label))].concat(drills.some(x => x.type === 'dict') ? 'Diktat' : []);
   if (D.hoer) genLabels.unshift('Zuhören');
-  return { queue, due:due.length, fresh:fresh.length, gen:D.gen, genN:drills.length + (D.hoer ? 1 : 0), genLabels };
+  return { queue, due:due.length, fresh:fresh.length, gen:D.gen, genN:drills.length + (D.hoer ? 1 : 0), genLabels, hoer:D.hoer };
 }
 // Zeitschätzung aus dem eigenen Tempo. DB.pace[sprache][übungsart]: Sekunden der letzten 20 ersten Versuche (ohne Pausen
 // über zwei Minuten). Ab 5 Werten einer Übungsart zählen sie selbst; ab 8 Werten insgesamt werden die Richtwerte (SECS)

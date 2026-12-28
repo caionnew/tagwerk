@@ -453,7 +453,7 @@ button.row.toggle::after{ display:none; }
 .today .plan-kpis{ margin:2px 0 12px; padding-top:0; }
 .plan-kpis .t-due{ color:var(--accent-ink); } .plan-kpis .t-new{ color:var(--ink); } .plan-kpis .t-gen{ color:var(--t-gen); }
 .tbar{ display:flex; gap:3px; margin:0 0 16px; }
-.tbar.d1{ gap:2px; } .tbar.d2{ gap:1px; }
+.tbar.d1{ gap:2px; } .tbar.d2{ gap:1px; } .tbar .seg.long{ flex-grow:3; min-width:14px; }
 .seg.t-due{ background:var(--accent-ink); } .seg.t-new{ background:var(--ink); } .seg.t-gen{ background:var(--t-gen); } .seg.t-open{ opacity:.35; }
 .today-kpis + .tbar{ margin-top:-6px; }
 .today .num + .tbar{ margin-top:12px; }

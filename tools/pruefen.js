@@ -32,7 +32,9 @@ function main(){
   const old = changed.map(f => { return git('ls-tree', 'origin/main', f).trim() ? git('show', `origin/main:${f}`) : ''; }).join('\n');
   const now = changed.length ? git('ls-files', '-co', '--exclude-standard', 'src').split('\n').filter(f => f && fs.existsSync(path.join(ROOT, f))).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n') : '';
   const gone = fs.readdirSync(e2e).filter(f => f.endsWith('.spec.js')).map(f => [f.replace('.spec.js', ''), goneTexts(fs.readFileSync(path.join(e2e, f), 'utf8'), old, now)]).filter(x => x[1].length);
-  const specs = [...new Set([...gone.map(x => x[0]), ...(src.length ? ['smoke', 'layout'] : []), ...own, ...src.flatMap(f => (SPECS[f] || '').split(' ').filter(Boolean))])].sort();
+  // Geänderte Testhilfe: alle Browser-Tests, die sie laden (28.12.: Die feste Uhr der Einheitstests galt unbemerkt auch für sie)
+  const helped = files.filter(f => /^tests\/(helpers|e2e)\/(?!.*\.spec\.)/.test(f)).flatMap(f => fs.readdirSync(e2e).filter(s => s.endsWith('.spec.js') && fs.readFileSync(path.join(e2e, s), 'utf8').includes(`/${path.basename(f, '.js')}`)).map(s => s.replace('.spec.js', '')));
+  const specs = [...new Set([...helped, ...gone.map(x => x[0]), ...(src.length ? ['smoke', 'layout'] : []), ...own, ...src.flatMap(f => (SPECS[f] || '').split(' ').filter(Boolean))])].sort();
   console.log(`Geändert: ${src.join(', ') || 'keine Quelldatei'}\nBrowser-Tests: ${all ? 'alle' : specs.join(', ') || 'keine'}`);
   if (gone.length) console.log(`Erwartet Text, den es nicht mehr gibt:\n${gone.map(([f, t]) => `  ${f}: ${t.map(x => `„${x}“`).join(', ')}`).join('\n')}`);
   if (process.argv.includes('--liste')) return 0;

@@ -314,12 +314,16 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+// Schwedisch: was zusammen und getrennt richtig ist (i fjol/ifjol, framför allt/framförallt). Nur Paare, die SAOL beide nennt. Alles andere
+// (till sammans) ist ein Schreibfehler und zählt als fast richtig (judgeX)
+const svJoin = t => t.replace(/(^| )i (dag|morgon|går|kväll|morse|natt|fjol|förrgår|övermorgon|stället|väg|gång|kapp)(?= |$)/g, '$1i$2').replace(/(^| )(över) (huvud) (taget)(?= |$)/g, '$1$2$3$4')
+  .replace(/(^| )(nu) (för) (tiden)(?= |$)/g, '$1$2$3$4').replace(/(^| )(framför) (allt)(?= |$)/g, '$1$2$3').replace(/(^| )(allt) (mer)(?= |$)/g, '$1$2$3');
 // keep: das spanische Pronomen am Anfang stehen lassen (Prüfung, ob es passt: esLeadPro)
 function norm(s, lang, keep){
   let t = unpunct(String(s || '').toLowerCase().replace(/[’`´]/g, "'")).replace(/\s+/g, ' ').trim();
-  // Doppelformen, die beide richtig sind (seit 24.130.0 auch i stället/istället, över huvud taget/överhuvudtaget; en seguida/enseguida,
+  // Doppelformen, die beide richtig sind (svJoin; en seguida/enseguida,
   // sólo/solo: Den Akzent auf solo empfiehlt die RAE seit 2010 nicht mehr, falsch ist er nicht)
-  if (lang === 'sv') t = t.replace(/\bi (dag|morgon|går|kväll|morse|natt)\b/g, 'i$1').replace(/\bi stället\b/g, 'istället').replace(/(^| )över huvud taget(?= |$)/g, '$1överhuvudtaget');
+  if (lang === 'sv') t = svJoin(t);
   if (lang === 'es') t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
     // „el pasado invierno“ ist dasselbe wie „el invierno pasado“ (seit 24.130.1), ebenso bei Jahr, Monat, Woche und Wochentagen
     .replace(/(^| )(el|la) (pasado|pasada) (año|mes|semana|invierno|verano|otoño|primavera|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana)(?= |$)/g, '$1$2 $4 $3');

@@ -433,6 +433,14 @@ function judgeX(input, answers, lang, opt){
   if (answers.some(a => deacc(E(norm(a, lang))) === deacc(ne))) return { res:'near', why:{ kind:'accent' } };
   // „Tu eres …“: das Pronomen tú ohne Akzent. Fast richtig wie jeder fehlende Akzent (norm lässt „tu“ stehen, es ist sonst das Possessiv).
   if (lang === 'es' && /^tu /.test(n) && answers.some(a => E(norm(a, lang)) === E(norm(String(input).replace(/(^|[¿¡\s])tu(?=\s)/i, '$1tú'), lang)))) return { res:'near', why:{ kind:'accent' } };
+  // Schwedisch: alles stimmt, nur zusammen oder getrennt ist falsch (till sammans, hem ifrån). Fast richtig wie ein Tippfehler (seit 26.12.75)
+  if (o.typo && lang === 'sv') for (const ans of answers) {
+    const B = norm(ans, lang).split(' '), A = n.split(' '); if (A.join('') !== B.join('')) continue;
+    let i = 0; while (A[i] === B[i]) i++;
+    let a = i + 1, b = i + 1; const len = (L, k) => L.slice(i, k).join('').length;
+    while (len(A, a) !== len(B, b)) if (len(A, a) < len(B, b)) a++; else b++;
+    return { res:'near', why:{ kind:'soft', text:`${b > i + 1 ? 'Getrennt geschrieben' : 'Zusammengeschrieben'}: ‹${B.slice(i, b).join(' ')}›.` } };
+  }
   if (o.typo) {
     const protect = new Set(o.protect.flatMap(p => deacc(norm(p, lang)).split(' ')));
     const A = deacc(ne).split(' ');
@@ -1103,7 +1111,9 @@ function keepCombo(r, ex, c){
   r.combo = c.combo0 + 1; r.best = Math.max(r.best || 0, r.combo); c.combo = r.combo;
 }
 function mineHtml(typed, target, lang){
-  const Y = String(typed).split(/\s+/).filter(Boolean), yb = Y.map(w => deacc(norm(w, lang)));
+  // „I fjol“ ist für norm ein Wort (svJoin): hier auch, sonst wäre es neben der Lösung „I fjol …“ durchgestrichen
+  const W = String(typed).split(/\s+/).filter(Boolean), Y = []; for (let i = 0; i < W.length;) { let k = Math.min(3, W.length - i); while (k > 1 && norm(W.slice(i, i + k).join(' '), lang).includes(' ')) k--; Y.push(W.slice(i, i + k).join(' ')); i += k; }
+  const yb = Y.map(w => deacc(norm(w, lang)));
   const tb = norm(target, lang).split(' ').filter(Boolean).map(deacc);
   const keep = new Array(Y.length).fill(false);
   lcsPairs(yb, tb, (x, y) => !!x && x === y).forEach(([i]) => { keep[i] = true; });

@@ -84,7 +84,7 @@ function lev(a, b){
 function mistake(input, answers, lang, tested, lexical, phrase){
   // „i morgon“ zieht norm zu einem Wort zusammen, „i … morgon“ nicht; getrennt verglichen ist „invigs i äntligen morgon“ ein
   // Stellungsfehler wie jeder andere (seit 24.129.0, vorher fand sich das nur, wenn eine andere Fassung zufällig passte)
-  const toks = x => { const t = norm(x, lang); return (lang === 'sv' ? t.replace(/\bi(dag|morgon|går|kväll|morse|natt)\b/g, 'i $1') : t).split(' ').filter(Boolean); };
+  const toks = x => { const t = norm(x, lang); return (lang === 'sv' ? t.replace(/\bi(dag|morgon|går|kväll|morse|natt|fjol|förrgår|övermorgon)\b/g, 'i $1') : t).split(' ').filter(Boolean); };
   const words = x => toks(x).map(deacc);
   const A = words(input); if (!A.length) return null;
   // Als Mehrfachmenge: „Este agua está …“ statt „Esta agua está …“ hat „esta“ (aus está) nur einmal, gesucht ist es zweimal

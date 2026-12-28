@@ -21,8 +21,7 @@ function dictWords(text){
 // Zusammen oder getrennt ist beides richtig (i dag, idag), sonst zählt jedes Wort, wie es zu hören war: kein Synonym, keine andere Folge
 function dictNorm(s, lang){
   const t = unpunct(String(s || '').toLowerCase().replace(/[’`´]/g, "'")).replace(/\s+/g, ' ').trim();
-  return lang === 'sv' ? t.replace(/(^| )i (dag|morgon|går|kväll|morse|natt)(?= |$)/g, '$1i$2').replace(/(^| )i stället(?= |$)/g, '$1istället').replace(/(^| )över huvud taget(?= |$)/g, '$1överhuvudtaget')
-    : t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo');
+  return lang === 'sv' ? svJoin(t) : t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo');
 }
 // Schwedisch: im Satz anders gesprochen als geschrieben. Zu SV_SAY (Nachsprechen) kommen die Wörter, die am Ende einen Laut verlieren.
 const DICT_SAY = Object.assign({ det:'de', jag:'ja', vad:'va', med:'me', mycket:'mycke', är:'e' }, SV_SAY);

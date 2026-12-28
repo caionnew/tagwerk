@@ -149,3 +149,11 @@ test('Welche Bedeutung gemeint ist, sagt der deutsche Satz: spät statt Nachmitt
   assert.deepEqual(h.r, ['tarde: spät', 'hora: wie spät (qué hora)']); assert.match(h.why, /Nach der Uhrzeit fragst du mit/);
   assert.ok(rows('sv', 'Hon har forskat om havsströmmar på universitetet sedan 2018.', 'Hon har forskat om havsströmmar på universitetet från 2018.').r.includes('sedan: seit'));
 });
+test('Schwedisch zusammen oder getrennt: Doppelformen sind gleich, reine Schreibfehler fast richtig mit Erklärung', () => {
+  const J = (typed, sol) => JSON.parse(JSON.stringify(app.get('judgeX')(typed, [].concat(sol), 'sv', {})));
+  for (const [a, b] of [['Ifjol åkte vi till Norge', 'I fjol åkte vi till Norge.'], ['Han kom iförrgår', 'Han kom i förrgår.'], ['Framförallt skogen', 'Framför allt skogen.'], ['Nu för tiden jobbar hon', 'Nuförtiden jobbar hon.'], ['Vi sätter i gång', 'Vi sätter igång.']]) { assert.equal(J(a, b).res, 'ok', a); assert.equal(J(b, a).res, 'ok', b); }
+  assert.deepEqual(J('Vi bodde till sammans i fem år', ['Vi levde ihop i fem år.', 'Vi bodde tillsammans i fem år.']), { res:'near', why:{ kind:'soft', text:'Zusammengeschrieben: ‹tillsammans›.' } });
+  assert.equal(J('Vi kom försent', 'Vi kom för sent.').why.text, 'Getrennt geschrieben: ‹för sent›.'); assert.equal(J('Vi bodde till sammans i sex år', 'Vi bodde tillsammans i fem år.').res, 'bad');
+  // Steht die Doppelform neben einem echten Fehler, ist nur der durchgestrichen
+  assert.equal(app.get('mineHtml')('Ifjol vi åkte till Norge', 'I fjol åkte vi till Norge.', 'sv'), 'Ifjol <span class="w-extra">vi</span> åkte till Norge');
+});

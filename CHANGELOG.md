@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.75
+**‹Ifjol› gilt wie ‹i fjol›.** Zusammen und getrennt sind jetzt auch gleich: ‹i förrgår›, ‹i övermorgon›, ‹i väg›, ‹i gång›, ‹i kapp›, ‹framför allt›, ‹nu för tiden› und ‹allt mer›. Bisher ging das nur bei ‹i dag›, ‹i stället› und wenigen anderen.
+**Nur falsch zusammen- oder getrennt geschrieben zählt als fast richtig.** ‹Till sammans› war bisher ganz falsch. Jetzt steht darunter „Zusammengeschrieben: ‹tillsammans›“.
+**„… also fangen wir jetzt mit der Jahresversammlung an“:** ‹så vi sätter igång … nu› gilt jetzt auch. Fehlt nur ‹nu›, ist es fast richtig, mit dem Hinweis, wo es steht.
+
 ## 26.12.74
 **Zuhören ist auf „Heute“ zu sehen.** An Tagen mit einem Hörstück zum Schluss ist das letzte Feld der Leiste ein Strich, denn es dauert so lang wie mehrere Übungen. Darunter steht „Zum Schluss: zuhören“, auch wenn das Tagwerk schon läuft. Gezählt wird es wie bisher als eine Übung.
 

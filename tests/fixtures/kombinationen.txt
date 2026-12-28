@@ -819,7 +819,6 @@ När kontraktet väl hade skrivits under ångrade flera medlemmar sig.
 När avtalet väl hade skrivits under ångrade flera medlemmar sig.
 När kontraktet väl var underskrivet ångrade flera medlemmar sig.
 # sv inversion | Inte förrän i fjol fick kvinnorna i klubben samma ersättning som männen.
-Inte förrän ifjol fick kvinnorna i föreningen samma ersättning som männen.
 Först förra året fick kvinnorna i föreningen samma ersättning som männen.
 Inte förrän förra året fick kvinnorna i föreningen samma ersättning som männen.
 # sv inversion | Aldrig har jag träffat någon som är så nyfiken på allt.
@@ -3075,7 +3074,6 @@ Han väntade två timmar på oss utan att beklaga sig.
 Han väntade två timmar på oss utan att gnälla.
 # sv tid | Nuförtiden jobbar många hemifrån.
 Numera jobbar många hemma.
-Nu för tiden jobbar många hemma.
 Idag jobbar många hemma.
 # sv tid | I helgen är jag hos mina föräldrar, men på måndag är jag tillbaka.
 I helgen är jag hemma hos mina föräldrar, men på måndag kommer jag tillbaka.
@@ -4612,17 +4610,14 @@ Skulderna var ett ämne som man i familjen aldrig talade om.
 # sv relativ | Barn vars föräldrar har separerat behöver framför allt stabilitet.
 Barn vars föräldrar har skilt sig behöver framför allt trygghet.
 Barn vars föräldrar har skilt sig behöver först och främst stabilitet.
-Barn vars föräldrar har skilt sig behöver framförallt stabilitet.
 Barn vars föräldrar har skilt sig behöver främst stabilitet.
 Barn vars föräldrar har skilt sig behöver i första hand stabilitet.
 Barn vars föräldrar har gått isär behöver framför allt trygghet.
 Barn vars föräldrar har gått isär behöver först och främst stabilitet.
-Barn vars föräldrar har gått isär behöver framförallt stabilitet.
 Barn vars föräldrar har gått isär behöver främst stabilitet.
 Barn vars föräldrar har gått isär behöver i första hand stabilitet.
 Barn vars föräldrar separerat behöver framför allt trygghet.
 Barn vars föräldrar separerat behöver först och främst stabilitet.
-Barn vars föräldrar separerat behöver framförallt stabilitet.
 Barn vars föräldrar separerat behöver främst stabilitet.
 Barn vars föräldrar separerat behöver i första hand stabilitet.
 # sv relativ | Trakten dit de flyttade är känd för sina fjällsjöar.
@@ -5221,8 +5216,21 @@ Min svärfar blev pensionär förra året och nu seglar han i skärgården.
 Efter fem år ihop gjorde de slut förra sommaren.
 # sv kollok | Alla är här, så nu sätter vi igång med årsmötet.
 Alla är på plats, så nu kör vi igång med årsmötet.
+Alla är på plats, så nu kör vi igång årsmötet.
 Alla är på plats, så nu börjar vi årsmötet.
 Alla är på plats, så nu startar vi årsmötet.
+Alla är på plats, så nu sätter vi igång årsmötet.
+Alla är på plats, så vi sätter nu igång årsmötet.
+Alla är på plats, så vi sätter nu igång med årsmötet.
+Alla har kommit, så nu kör vi igång med årsmötet.
+Alla har kommit, så nu kör vi igång årsmötet.
+Alla är här, så nu kör vi igång årsmötet.
+Alla har kommit, så nu börjar vi årsmötet.
+Alla har kommit, så nu startar vi årsmötet.
+Alla har kommit, så nu sätter vi igång årsmötet.
+Alla har kommit, så vi sätter nu igång årsmötet.
+Alla har kommit, så vi sätter nu igång med årsmötet.
+Alla är här, så vi sätter nu igång årsmötet.
 # sv kollok | Kommunen måste vidta åtgärder mot den ökande trafiken.
 Kommunen måste sätta in åtgärder mot den växande trafiken.
 Kommunen måste sätta in åtgärder mot den ökade trafiken.

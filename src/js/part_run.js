@@ -101,7 +101,7 @@ function viewRun(){
     const item = itemById(ex.id), cz = clozeOf(ex);
     const pos = cz.pos;
     // Zwei zur Wahl (ser/estar): in der Lücke; Grundform als Hinweis darüber
-    const h = item.hint.replace(/[()]/g, '').trim(), ask = gapChoice(item).join(' / '), hintTxt = !h || ask ? '' : `Grundform: ${h}`;
+    const h = ex.sp ? '' : item.hint.replace(/[()]/g, '').trim(), ask = ex.sp ? '' : gapChoice(item).join(' / '), hintTxt = !h || ask ? '' : `Grundform: ${h}`;
     const field = done ? gapDone(c, clozeFix(ex, c) || cz.gap, lang) : gapInput(c, lang, ask);
     // Feste Wendung beim ersten Kontakt: das wörtliche Bild als Hinweis, danach nicht mehr (dann ist es Abruf)
     const lit = !ex.requeue && !stOf(item.id) ? literalOf(item) : '';

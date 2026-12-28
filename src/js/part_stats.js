@@ -189,7 +189,8 @@ function recordAnswer(lang, ex, c, good){
   // Stimmt der geprüfte Teil (keyOk), lag der Fehler außerhalb des Themas:
   // „cajas“ richtig, „quedan“ statt „están“ falsch belastet „Falsche Freunde“ nicht (bis 24.113.0 schon, wenn der Fehler ein Funktionswort war)
   const otherNormForm = !!(c.why && c.why.kind === 'norm');
-  const trap = dict ? null : c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
+  // Lücke an der Stelle eines wiederholten Fehlers (part_again.js): sagt nur dann etwas über das Thema, wenn sie den geübten Teil trifft
+  const trap = dict || (ex.sp && !ex.sp.k) ? null : c.partTrap || exTrap(ex), topicOk = (good && !otherNormForm) || (k === 'vocab' && !topicHit) || k === 'spell' || !!c.posOk || (!!c.keyOk && !otherNormForm);
   if (trap) { add('p:' + trap, topicOk); blockAdd(lang, trap, topicOk); }
   if (type) add('t:' + type, good);
   // Je Übungsart (seit 24.174.0) auch das Thema (x:Übungsart|Thema, gewertet wie die Übungsart) und die Art des Fehlers als Anzahl
@@ -197,7 +198,7 @@ function recordAnswer(lang, ex, c, good){
   if (type && trap && trap !== 'eigene') add('x:' + type + '|' + trap, good);
   const fk = k || (!good && typed && c.gaveUp && !dict ? 'gave' : null);
   if (type && fk) L['f:' + type + '|' + fk] = (L['f:' + type + '|' + fk] || 0) + 1;
-  if (!dict) wordClassAdd(lang, ex, c, topicOk, k, trap, add);
+  if (!dict) wordClassAdd(lang, ex, c, ex.sp ? good : topicOk, k, trap, add);
   if (trap && c.wasSeen === false && (ex.type === 'cloze' || ex.type === 'tiles')) { noteFirst(lang, ex.id, trap, topicOk); stairStep(lang, itemById(ex.id), topicOk); }
   if (type === 'free') noteWords(L, lang, ex, c, good);
   const h = new Date().getHours(); day.h = day.h || {}; day.h[h] = (day.h[h] || 0) + 1;

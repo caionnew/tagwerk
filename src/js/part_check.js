@@ -506,6 +506,7 @@ function judgeOpts(ex){
 // Der geprüfte Teil einer Aufgabe: Lückenwort, Schlüsselwort der Grammatik oder die knifflige Stelle im Satz
 function testedPart(ex){
   if (ex.type === 'gen') { const d = ex.data; return d.gap || d.kind === 'time' ? d.answers : (d.key || []); }
+  if (ex.sp) return clozeOf(ex).ok;
   const it = ex.id ? itemById(ex.id) : null;
   return it ? (it.gapAlts.length ? it.gapAlts : it.gap ? [it.gap] : []) : [];
 }
@@ -536,6 +537,7 @@ function normOf(item, text){
 // ok: Lückenformen, die gelten; other: die Formen der anderen Norm (fast richtig).
 // pos: Stelle der Lücke. Im Satz der anderen Norm dort, wo sie im Zielsatz steht (gleicher Anfang), sonst das erste Vorkommen.
 function clozeOf(ex){
+  if (ex.sp) { const g = ex.sp.g, f = againFills(itemById(ex.id), ex.sp.q); return { target:ex.sp.q.replace('___', () => g), gap:g, pos:ex.sp.q.indexOf('___'), ok:g ? [g].concat(f.filter(x => x !== g)) : f, other:[] }; }
   const item = itemById(ex.id), n = exNorm(ex), o = otherNorm(ex);
   let target = item.target, gap = item.gap, pos = gapPos(target, gap);
   if (n && normOf(item, target) === o) {
@@ -567,6 +569,7 @@ function answersFor(ex){
   if (ex.type === 'gen') return ex.data.answers;
   const item = itemById(ex.id);
   const st = stOf(item.id), o = otherNorm(ex), keep = x => !o || normOf(item, x) !== o;
+  if (ex.sp) return clozeOf(ex).ok;
   if (ex.type === 'cloze') return (item.gapAlts.length ? clozeOf(ex).ok : [item.gap]).concat(((st && st.gapAlts) || []).filter(keep));
   const list = [item.target].concat(item.alts, (st && st.alts) || []).filter(keep);
   if (ex.type !== 'free' || item.lang !== 'sv') return list;
@@ -689,7 +692,7 @@ function slipSuspect(ex, input, lang){
 // Satzbank mit dem Hinweis „ser/estar“ oder „por/para“ (gapChoice) verhalten sich genauso.
 const gapChoice = item => (item.hint.includes('/') ? item.hint.replace(/[()]/g, '').split('/').map(x => x.trim()) : []);
 function offChoice(ex, input, lang){
-  const g = ex.type === 'gen' ? ex.data : null, own = ex.type === 'cloze' ? gapChoice(itemById(ex.id)) : [];
+  const g = ex.type === 'gen' ? ex.data : null, own = ex.type === 'cloze' && !ex.sp ? gapChoice(itemById(ex.id)) : [];
   const d = g || { gap:true, among:own.length ? own : null };
   if (!d.gap || !d.among) return null;
   const n = t => deacc(norm(t, lang)), w = n(input), W = w.split(' ');
@@ -742,6 +745,7 @@ function check(){
     if (!j) return;
     // Verbformen: Ohne Akzent eine andere Form desselben Verbs (hablo statt habló) ist die falsche Form, kein fehlender Akzent
     if (j.res === 'near' && ex.type === 'gen' && ex.data.vf && verbOther(ex.data.vf, c.input)) j = { res:'bad' };
+    if (j.res === 'bad' && ex.sp) j = againJudge(ex, c.input);
     // Form der anderen Norm (perdí bei „wie in Spanien“): fast richtig, zählt beim Thema aber als Fehler (recordAnswer)
     if (j.res === 'bad' && otherNorm(ex)) { const o = judgeX(c.input, otherAnswers(ex), r.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near', why:{ kind:'norm', norm:exNorm(ex) } }; }
     if (j.res === 'bad' && ex.type === 'free') { const text = softWhy(itemById(ex.id), c.input); if (text) j = { res:'near', why:{ kind:'soft', text } }; }
@@ -767,7 +771,7 @@ function check(){
       if (h) { c.hesit = Object.assign(h, { input:c.input }); c.hesitDone = true; if (!off) slipCount('hes'); save(); kbHold(); render(); return; }
     }
     const res = j.res;
-    c.result = res; c.why = j.why; markSeen(c, ex.id);
+    c.result = res; c.why = j.why; markSeen(c, ex.id); againOff(ex, c);
     if (res !== 'ok') {
       // Erzeugte Aufgaben: bei falscher Antwort die Standardlösung zeigen (passend zur Erklärung und zum Vorlesen).
       // Satzbank: die richtige Fassung, die deiner Antwort am nächsten ist, damit die Korrektur klein bleibt.
@@ -909,7 +913,7 @@ function giveUp(){
   if (c.dk && !c.dk.re) { dictGive(r, r.queue[r.idx], c); return; }
   dictPart(r, r.queue[r.idx], c);
   // Auch „Weiß ich nicht“: Vorher fehlte das hier, ein aufgegebener fälliger Satz zählte als neuer Satz und nicht als Rückfall
-  c.result = 'bad'; c.gaveUp = true; c.state = 'done'; markSeen(c, r.queue[r.idx].id);
+  c.result = 'bad'; c.gaveUp = true; c.state = 'done'; markSeen(c, r.queue[r.idx].id); againOff(r.queue[r.idx], c);
   if (!r.queue[r.idx].requeue) r.combo = 0;
   answered(r, c); kbHold(); render(); scrollFb();
 }
@@ -935,7 +939,7 @@ function replayHist(st, h, step){
     z.reps = r0 + (good ? 1 : 0);
     if (good && e.t !== 'f' && r0 < fa && z.reps >= fa) { z.ivl = 1; z.due = addDays(e.d, 1); if (!z.rw) z.fp = 1; }
     if (e.t === 'f') { delete z.fp; delete z.rw; }
-    if (good) { z.ok++; delete z.w; } else { z.bad++; z.w = 1; if (e.l) z.lapses++; }
+    if (good) { z.ok++; if (!e.s) delete z.w; } else { z.bad++; z.w = 1; if (e.l) z.lapses++; }
   }
   return Object.assign(z, card);
 }
@@ -985,11 +989,13 @@ function rejudgeEntry(item, e){
   const ex = { type:{ c:'cloze', f:'free', t:'tiles' }[e.t], id:item.id };
   if (!ex.type) return 'bad';
   if (e.n) ex.norm = e.n;
+  if (typeof e.s === 'string') ex.sp = { q:e.s, g:'' };
   if (ex.type === 'tiles') {
     const keys = [item.target].concat(item.alts).map(tileKey).concat((stOf(item.id) && stOf(item.id).tileAlts) || []);
     return keys.includes(String(e.i).toLowerCase()) ? 'ok' : 'bad';
   }
   let j = judgeX(e.i, answersFor(ex), item.lang, judgeOpts(ex));
+  if (j && j.res === 'bad' && ex.sp) j = againJudge(ex, e.i);
   if (j && j.res === 'bad' && otherNorm(ex)) { const o = judgeX(e.i, otherAnswers(ex), item.lang, judgeOpts(ex)); if (o && o.res !== 'bad') j = { res:'near' }; }
   if (j && j.res === 'bad' && ex.type === 'free' && softWhy(item, e.i)) j = { res:'near' };
   return j ? j.res : 'bad';
@@ -1066,7 +1072,8 @@ function selfAccept(){
     const st = DB.st[ex.id] || (DB.st[ex.id] = { ok:0, bad:0, alts:[], due:today() });
     const add = (key, v) => { st[key] = st[key] || []; if (!st[key].includes(v)) st[key].push(v); };
     if (ex.type === 'free') add('alts', c.input.trim());
-    if (ex.type === 'cloze') add('gapAlts', c.input.trim());
+    if (ex.sp) add('alts', ex.sp.q.replace('___', () => c.input.trim()));
+    else if (ex.type === 'cloze') add('gapAlts', c.input.trim());
     if (ex.type === 'tiles') add('tileAlts', c.input.toLowerCase());
   }
   c.result = 'ok'; c.accepted = true; keepCombo(r, ex, c); next();
@@ -1247,8 +1254,8 @@ function next(){
         if (ex.type === 'free') { delete st.fp; delete st.rw; }
         if (!good && c.wasSeen) st.lapses = (st.lapses || 0) + 1;
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
-        if (good) delete st.w; else st.w = 1;
-        if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}, c.wasSeen && !c.wasDue ? { u:1 } : {}));
+        if (good && !ex.sp) delete st.w; else st.w = 1;
+        if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}, c.wasSeen && !c.wasDue ? { u:1 } : {}, ex.sp ? { s:good ? 1 : ex.sp.q } : {}));
         if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }
         if (c.wasDue && wasMature) logDay(r.lang, Object.assign({ revM:1, revMOk:good ? 1 : 0 }, mixed ? {} : { revMR:R0 }));
         DB.st[ex.id] = st;
@@ -1257,7 +1264,7 @@ function next(){
         // Zweiter Versuch: meist die Lücke. Stimmte sie beim Übersetzen schon (keyOk), lag der Fehler woanders;
         // die Lücke prüfte dann nichts, und der verbesserte Rest stünde schon da. Dann noch einmal der ganze Satz.
         // Form der anderen Norm: auch gleich noch einmal, als Lücke mit derselben Norm. Erst der zweite Abruf nach der Korrektur setzt sie fest.
-        if (!good || (c.why && c.why.kind === 'norm')) r.queue.push(Object.assign({ type:item.kind === 'order' ? 'tiles' : ex.type === 'free' && c.keyOk && !c.gaveUp ? 'free' : 'cloze', id:ex.id, requeue:true }, ex.norm ? { norm:ex.norm } : {}));
+        if (!good || (c.why && c.why.kind === 'norm')) r.queue.push(Object.assign({ type:item.kind === 'order' ? 'tiles' : ex.type === 'free' && c.keyOk && !c.gaveUp ? 'free' : 'cloze', id:ex.id, requeue:true }, ex.norm ? { norm:ex.norm } : {}, ex.sp ? { type:'cloze', sp:ex.sp } : {}));
       }
     }
     if (ex.type === 'dict' && counts && !good) r.queue.push(dictAgain(ex, c));

@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 28. Dezember 2026 (nach 26.12.77)
+Stand: 28. Dezember 2026 (nach 26.12.78)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -14,11 +14,10 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 
 **Was am meisten bringt, Stand 28.12.** (Durchsicht der ganzen App, Zahlen in [BEFUNDE.md](BEFUNDE.md#langzeit-was-passiert-wenn-alles-einmal-dran-war-frage-vom-2812-erledigt-in-261276)):
 
-1. **Derselbe Fehler (A−):** Geht ein Satz zweimal mit demselben falschen Wort daneben, kommt er beim nächsten Mal als Lücke an genau dieser Stelle, danach wieder frei. Nach dem zweiten Fehler steht dabei, dass es derselbe war („wie am 23.12.“). Trifft 17 von 35 schwedischen Wiederholungsfehlern, und dort liegen zwei Drittel der freien Fehler. Verwandt mit Idee 17 und „Umgangenes als Lücke“; am besten eine gemeinsame Lösung.
-2. **Satzbank weiter gegenlesen (A):** Fahrplan 1. Gut 40 % natürlicher Fassungen neuer Sätze galten auch im siebten Durchgang noch als falsch, bei seinen eigenen Antworten sind es noch 5 %.
-3. **Start auf dem Handy messen (B, vorher C+):** Fahrplan 10. Größe der Seite seit dem 19.12.: 2,9 → 4,1 MB.
-4. **FSRS auf seine Daten einstellen (A−):** Ende Januar, Fahrplan 3.
-5. **Lange Sätze beim ersten freien Versuch (B, erst simulieren):** ab 12 Wörtern gelingen 5 von 31. Zuerst nur die zweite Satzhälfte frei, die erste steht da? Vorher prüfen, ob es mehr bringt als die Lücken in der „zweiten Leiter“ (RESEARCH.md).
+1. **Satzbank weiter gegenlesen (A):** Fahrplan 1. Gut 40 % natürlicher Fassungen neuer Sätze galten auch im siebten Durchgang noch als falsch, bei seinen eigenen Antworten sind es noch 5 %.
+2. **Start auf dem Handy messen (B, vorher C+):** Fahrplan 10. Größe der Seite seit dem 19.12.: 2,9 → 4,1 MB.
+3. **FSRS auf seine Daten einstellen (A−):** Ende Januar, Fahrplan 3.
+4. **Lange Sätze beim ersten freien Versuch (B, erst simulieren):** ab 12 Wörtern gelingen 5 von 31. Zuerst nur die zweite Satzhälfte frei, die erste steht da? Vorher prüfen, ob es mehr bringt als die Lücken in der „zweiten Leiter“ (RESEARCH.md).
 
 Neue Sätze und Reihen sind nicht dringend, siehe unten. Bilder ruhen auf seinen Wunsch.
 
@@ -225,7 +224,7 @@ Umgesetzt: Aufleuchten nach dem Tagwerk, Bilder als Halbton-Druck (26.12.31); La
     - **Damals und heute:** ein Satz aus den ersten Tagen, den du damals falsch hattest und heute gefestigt hast. Braucht Monate an Daten, ab dem Frühjahr 2027 sinnvoll.
     - **Balken bis zur nächsten Etappe am Rundenende:** Den Abstand nennt schon der Ausschnitt aus „Dein Weg“ („noch 15“); Fortschritt hat den Balken.
 16. **Deine letzten Fehler im Themenblatt, auch auf Fortschritt (C+).** Am Rundenende stehen sie seit 24.68 beim Thema. Überall bräuchte es ein dauerhaftes Protokoll falscher Antworten je Thema; erst, wenn sich das Aufklappen am Rundenende bewährt.
-17. **Hartnäckige Sätze anders üben (B+, vorher B−).** Ab vier Fehlversuchen erst die Lücke statt des ganzen Satzes, mit der Regel davor. Inzwischen häufen sie sich: 24 spanische Sätze tragen 59 % deiner spanischen Satzfehler (Analyse vom 10.12., Punkt 3).
+17. **Hartnäckige Sätze anders üben (B+, vorher B−).** Ab vier Fehlversuchen erst die Lücke statt des ganzen Satzes, mit der Regel davor. Inzwischen häufen sie sich: 24 spanische Sätze tragen 59 % deiner spanischen Satzfehler (Analyse vom 10.12., Punkt 3). Seit 26.12.78 kommt ein Satz, der zweimal an derselben Stelle danebenging, einmal als Lücke genau dort (part_again.js); erst mit einem Backup Ende Januar ansehen, was übrig bleibt (Einträge mit `s` in `st.h`: Wie oft sitzt der nächste freie Versuch? Vorher nach einem Fehler 61 % auf Schwedisch, 70 % auf Spanisch).
 19. **Ziel-Behaltensquote 85 statt 90 % (C+).** Abstände etwa 1,9-mal so lang, deutlich weniger Wiederholungen, dafür 5 Punkte mehr vergessen. Erst, wenn die Regel aus 18 zu wenige neue Sätze lässt.
 20. **Wiederholungen der nächsten Tage, geprüft am 3.12.** Die Vorschau rechnet wie das Tagwerk: Obergrenze, je Thema zuerst ein Viertel, Wartendes bleibt fällig, Falsches kommt meist am nächsten Tag wieder, neue Sätze nach dem Rückstand. Nachgespielt mit dem Planer der App (je Profil 150 bis 200 Läufe über sieben Tage) liegt sie auf weniger als eine Wiederholung genau, in einem schwedischen Profil an Rückstandstagen 2 bis 3 zu hoch. Neue Sätze je Tag und die letzten sieben Tage daneben sind seit 24.127.0 da. Offen:
    - **Neue Sätze mit ihrem Thema simulieren (C+).** Im Lauf zählen sie zu keinem Thema und stoßen nie an die Grenze je Thema; daher die 2 bis 3 zu viel, wenn sich der Rückstand auf wenige Themen ballt.

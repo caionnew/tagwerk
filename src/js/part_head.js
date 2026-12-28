@@ -1196,7 +1196,8 @@ function dayGen(lang){
   return top(g.filter(x => genDone(x) && genWait(x) >= GEN_KEEP), genWait)
     || top(g.filter(x => !genDone(x) && genWait(x) >= GEN_GAP), x => genWait(x) * genNeed(x));
 }
-const exFor = item => ({ type:stage(item), id:item.id });
+// Zweimal an derselben Stelle falsch übersetzt: diese Stelle als Lücke (part_again.js), danach wieder der ganze Satz
+const exFor = item => { const type = stage(item), sp = type === 'free' ? againGap(item) : null; return sp ? { type:'cloze', id:item.id, sp } : { type, id:item.id }; };
 // Grammatikthema einer Aufgabe. Eigene und Tatoeba-Sätze haben keins und zählen je für sich.
 function taskTopic(ex){
   if (ex.id) { const it = itemById(ex.id); return it && it.trap && it.trap !== 'eigene' ? it.trap : 'eigene:' + ex.id; }

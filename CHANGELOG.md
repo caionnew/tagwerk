@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.78
+**Geht ein Satz zweimal an derselben Stelle daneben, kommt er beim nächsten Mal als Lücke genau dort.** Aus „Mot alla förväntningar vann lagen …“ wird „Mot alla förväntningar vann ___ matchen till slut“. Der Rest steht so da, wie du ihn geschrieben hast, wenn er stimmte. Sitzt die Lücke, folgt nach ein paar Tagen wieder der ganze Satz, sonst kommt sie noch einmal.
+**Beim Thema** zählt so eine Lücke nur, wenn sie den Teil trifft, den der Satz übt.
+
 ## 26.12.77
 **Rund 280 richtige Übersetzungen mehr.** Die nächsten 50 neuen Sätze je Sprache sind gegengelesen, dazu deine letzten falschen Antworten: ‹tal vid bröllopsmiddagen›, ‹din anställningsintervju med reklambyrån›, ‹Se fracturó la pierna› und andere gelten jetzt. Betroffene Sätze rechnet die App nach dem Update neu.
 **Fast richtig mit Grund:** Fehlt nur ein „doch“ oder steht ‹nog› für „bestimmt“, sagt die App das, statt die Antwort ganz falsch zu nennen.

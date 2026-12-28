@@ -86,19 +86,30 @@ const sentRate = (lang, words) => Math.round(Math.max(0.85, Math.min(1.1, 1 + (h
    Aufgabe { type:'hoer', t:Kennung }, immer die letzte. Sie zeigt nur eine Karte; gehört und gefragt wird im gewohnten Leser
    (part_read.js, „Nur hören“), der mit T.back 'run' hierher zurückführt. Das Ergebnis steht dort (DB.used.texts), am Tagwerk ändert es
    nichts: Zugehört ist zugehört. DB.ear[Sprache].z: Tag des letzten Hörstücks. */
-const HEAR_GAP = 2, HEAR_MAX = 150, HEAR_AGAIN = 60;
+const HEAR_GAP = 2, HEAR_MAX = 150, HEAR_AGAIN = 60, SERIES_AGAIN = 180;
 const textDur = e => e.t[e.t.length - 1] - e.t[0], fmtDur = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-// Was in Frage kommt: Texte und Dialoge mit Aufnahme bis zweieinhalb Minuten, noch nicht gehört, von einer Reihe nur der nächste Teil. Ist alles
-// gehört, das am längsten Vergangene. Zuerst, was zur Hörstufe passt; eine begonnene Reihe geht vor, eine neue fängt nicht so leicht an
+// Eine fertige Reihe noch einmal: ein halbes Jahr nach dem letzten Teil wieder von vorn, dann Teil für Teil. on: Der erste Teil ist neuer als
+// der letzte, es läuft also schon; weiter geht es, wo das Datum zurückspringt. Ein einzeln nachgelesener Teil fängt nichts an
+function seriesAgain(lang, s){
+  const seen = (DB.used && DB.used.texts) || {}, d = s.parts.map((_, i) => (seen[`${lang}:${partId(s, i)}`] || {}).last || ''), on = d[0] > d[d.length - 1];
+  if (!on && !(dayDiff(today(), d.reduce((m, x) => (x > m ? x : m))) >= SERIES_AGAIN)) return null;
+  return { t:partText(s, on ? d.findIndex((x, i) => i > 0 && x < d[i - 1]) : 0), on };
+}
+// Was in Frage kommt: Texte und Dialoge mit Aufnahme bis zweieinhalb Minuten, noch nicht gehört, von einer Reihe nur der nächste Teil. Für
+// Reihen gilt die Grenze nicht: Ein Teil, der ein paar Sekunden zu lang ist, hielte sonst alle nach ihm auf (La guerra larga ab Teil 10).
+// Ist alles gehört, das am längsten Vergangene, dann auch fertige Reihen (seriesAgain), eine laufende vor allem anderen. Zuerst, was zur
+// Hörstufe passt; eine begonnene Reihe geht vor, eine neue fängt nicht so leicht an
 function hearPool(lang){
-  const seen = (DB.used && DB.used.texts) || {}, ok = t => { const e = tonEntry(`${lang}:${t.id}`, t.body); return !!e && textDur(e) <= HEAR_MAX; };
+  const seen = (DB.used && DB.used.texts) || {}, ok = t => { const e = tonEntry(`${lang}:${t.id}`, t.body); return !!e && (!!t.series || textDur(e) <= HEAR_MAX); };
   const all = TEXTS[lang].map(t => ({ t, plus:0 }));
   seriesList(lang).forEach(s => { const st = seriesState(lang, s); if (!st.all) all.push({ t:partText(s, st.next), plus:st.n ? (dayDiff(today(), st.last) <= 21 ? -0.4 : 0) : 0.2 }); });
   DIALOGE[lang].forEach(d => { if (dlgEntry(lang, d)) all.push({ t:dlgText(lang, d), plus:0 }); });
   const can = all.filter(x => ok(x.t)), last = t => (seen[`${lang}:${t.id}`] || {}).last || '', fresh = can.filter(x => !last(x.t));
   const far = x => hearFit(lang, pieceDiff(lang, x.t)) + x.plus;
   if (fresh.length) return fresh.sort((a, b) => far(a) - far(b)).map(x => x.t);
-  return can.filter(x => dayDiff(today(), last(x.t)) >= HEAR_AGAIN).sort((a, b) => last(a.t).localeCompare(last(b.t))).map(x => x.t);
+  const old = can.filter(x => dayDiff(today(), last(x.t)) >= HEAR_AGAIN).map(x => ({ t:x.t, on:false }));
+  seriesList(lang).forEach(s => { const a = seriesState(lang, s).all && seriesAgain(lang, s); if (a && ok(a.t)) old.push(a); });
+  return old.sort((a, b) => +b.on - +a.on || last(a.t).localeCompare(last(b.t))).map(x => x.t);
 }
 // Ist heute einer dran? Zwei Tage Abstand, drei, wenn heute schon die andere Sprache einen hatte: So wechseln sie sich ab
 function hearDue(lang){

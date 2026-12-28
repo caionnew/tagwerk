@@ -6,17 +6,26 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 24. Dezember 2026 (nach 26.12.14)
+Stand: 28. Dezember 2026 (nach 26.12.76)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
 ## Lagebild
 
+**Was am meisten bringt, Stand 28.12.** (Durchsicht der ganzen App, Zahlen in [BEFUNDE.md](BEFUNDE.md#langzeit-was-passiert-wenn-alles-einmal-dran-war-frage-vom-2812-erledigt-in-261276)):
+
+1. **Satzbank weiter gegenlesen (A):** Fahrplan 1. Im Dezember galten 28 seiner Antworten erst als falsch und nach einem Update als richtig.
+2. **Schwedisch frei übersetzen (A−):** Der erste freie Versuch misslingt in 44 von 69 Fällen, auf Spanisch in 25 von 54. Mit dem Backup um den 7. Januar klären, woran es liegt (Formen, Wortwahl, zu strenge Prüfung), erst dann bauen.
+3. **Start auf dem Handy messen (B, vorher C+):** Fahrplan 10. Größe der Seite seit dem 19.12.: 2,9 → 4,1 MB.
+4. **FSRS auf seine Daten einstellen (A−):** Ende Januar, Fahrplan 3.
+
+Neue Sätze und Reihen sind nicht dringend, siehe unten. Bilder ruhen auf seinen Wunsch.
+
 - **Inhalte (Stand 26.12.43):** 854 schwedische und 927 spanische Sätze, davon 528 bzw. 566 auf B2, in 24 bzw. 27 Themen (je 4 davon Wortschatz); 23 bzw. 25 Lesetexte. Seit 26.12.14 hat auch „Adjektivendungen & bestimmte Form“ Sätze (53), bis dahin das schwedische Thema mit der höchsten Fehlerquote und ohne einen Satz. Jeder Satz hat eine Erklärung. Die Grammatikthemen für B2/C1 sind vollständig (24.41 bis 24.43: Verbalperiphrasen, Subjuntivo im Satzgefüge, Pluralklassen, Modalpartikeln, Redewendungen).
 - **Übungen:** fast alles da. Seit 26.12.12 üben die Verbformen Muster (25 spanische, 13 schwedische), mit Formenreihe, Erklärung und einer zweiten Aufgabe nach jedem Fehler; Schwedisch hat damit erstmals eine Übung nur für die Formen. Seit 26.12.13 üben die Zahlen fünf Größen in 34 Sätzen je Sprache, mit Jahreszahlen, bei „Fortgeschritten“ vor allem zum Hören (vorher 13 bis 99 in einem Satz). „Fehler finden“ ist seit 24.45 bis 24.48 eine echte Prüfaufgabe: Richtige Sätze sind dabei, Formfehler werden verbessert, und welche Fehlerart kommt, richtet sich nach deinen Fehlern. Seit 24.146.0 kommen dazu 265 neue typische Fehler aus der Satzbank: 178 Aufgaben aus echten Sätzen im Schwedischen und 248 im Spanischen (vorher 40 und 119), in 14 bzw. 15 Fehlerarten (vorher je 9); Wortstellung, Zeiten, ser/estar und por/para mischen Generator und echte Sätze.
 - **Stufe misst die App (seit 24.173.0):** Die Leiter je Thema zählt den ersten freien Versuch mit, ungemessene Themen beginnen beim Stand der gemessenen, die Einstellung sagt nur noch, wie viel der Aufgabe in der Zielsprache steht (RESEARCH.md).
 - **Prüfqualität bleibt wichtig, ist bei deinen Antworten aber nicht mehr der Engpass** (20.12.: 9 von 82 gespeicherten falschen Antworten waren richtig, der Rest echte Fehler, meist Formen; BEFUNDE.md). Jede falsche „Falsch“-Wertung kostet Zeit und Vertrauen. Generatoren (24.37) und Satzbank (24.38) sind durchgesehen, die Alternativen noch einmal am 5.12. (24.130.0: gleichwertige Wörter mit `tools/gleichwertig.js`, jeder Satz frei übersetzt und gegen die Prüfung gehalten); falsch bewertete Antworten meldest du direkt. Mit „Meine ist auch richtig“ hast du bis zum 10.12. keine Antwort angenommen (`st.alts` im Backup leer); seit dem 6.12. galten trotzdem mindestens 14 richtige Antworten als falsch. Seit 24.134.0 prüft die App gespeicherte falsche Antworten der letzten 30 Tage nach jedem Update neu und rechnet den Satz neu, wenn eine jetzt gilt; Screenshots helfen weiter, damit die Alternativen dazukommen.
-- **Wenn die B2-Sätze aufgebraucht sind,** bleibt der Nachschub von Tatoeba, ohne Erklärung je Satz und ohne geprüfte Alternativen. Dann bringen neue kuratierte Satzblöcke mehr als neue Funktionen. Schwedisch ist zuerst so weit: bei „Normal“ und einem Tagwerk am Tag rechnerisch Anfang Juni 2027 (558 Sätze auf B1/B2, nach Paket 9, etwa 3 neue je Sprache und Tag), Spanisch Mitte Juni (642).
+- **Wenn die B2-Sätze aufgebraucht sind,** bleibt der Nachschub von Tatoeba, ohne Erklärung je Satz und ohne geprüfte Alternativen. Dann bringen neue kuratierte Satzblöcke mehr als neue Funktionen. Schwedisch ist zuerst so weit: im Dezember kamen täglich 2,7 neue schwedische und 2,0 spanische Sätze dazu, damit reichen die 660 bis etwa Ende August 2027 und die 754 bis Januar 2028 (`tools/bestand.js` rechnet vorsichtiger mit wachsenden Wiederholungen: über zwei Jahre).
 - **Browser-Tests** laufen in Chromium und Firefox, beide verbindlich. Firefox hat keine Spracherkennung; was darauf aufbaut, kommt bei dir nicht an.
 
 ## Fahrplan

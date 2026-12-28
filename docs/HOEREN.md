@@ -54,9 +54,10 @@ Seit 26.12.58, weil es ihm am meisten fehlte (858 freie Übersetzungen, 9 Hördi
 
 - **An Tagen mit Hörstück** (`hearDue`) steht zum Schluss ein Lesetext, ein Dialog oder der nächste Teil einer Reihe, nur gehört, mit seinen Fragen. Je Sprache alle zwei Tage, drei, wenn die andere Sprache heute schon eines hatte: Wer beide übt, hört etwa jeden Tag eines, abwechselnd.
 - **Dafür entfallen** an diesem Tag die gemischten Übungsformen und das Diktat. Die Übung des Tages und alle Wiederholungen bleiben. Das Tagwerk wird etwa zwei Minuten länger.
-- **Auswahl** (`hearPool`): nur mit Aufnahme, bis zweieinhalb Minuten, was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist. Von einem Dialog gehört nur „Zuhören“ zum Tagwerk, die beiden anderen Schritte sind danach freiwillig.
+- **Auswahl** (`hearPool`): nur mit Aufnahme, einzelne Texte bis zweieinhalb Minuten (für Reihen gilt die Grenze seit 26.12.76 nicht: Ein zu langer Teil hielte alle nach ihm auf), was am besten zur Hörstufe passt, eine begonnene Reihe zuerst. Nichts zweimal, bis alles gehört ist. Von einem Dialog gehört nur „Zuhören“ zum Tagwerk, die beiden anderen Schritte sind danach freiwillig.
 - **Ohne Druck:** zählt nicht zum Ergebnis des Tagwerks, wohl aber für h und g. „Heute nicht“ beendet das Tagwerk, dann kommt morgen wieder eines. „Ohne Ton“ lässt es weg. Von der Auswertung aus lässt sich das Stück noch einmal ansehen; „Zurück“ führt dorthin zurück (`back:'runDone'`), nicht in die Übersicht.
-- **An den anderen Tagen** bleibt ein Diktatsatz, jeden zweiten Tag aus der Alltagssprache.
+- **Wenn alles gehört ist** (mit allen Aufnahmen täglich geübt: Schwedisch Ende März 2027, Spanisch Anfang Juni), kommt das am längsten Vergangene wieder: Texte und Dialoge nach 60 Tagen, fertige Reihen nach einem halben Jahr von vorn, Teil für Teil (`seriesAgain`, seit 26.12.76).
+- **An den anderen Tagen** bleibt ein Diktatsatz, jeder zweite aus der Alltagssprache, je Sprache gezählt (`talTurn`). Nicht nach dem Kalendertag: Hörstücke kommen selbst alle zwei Tage, und so bekam bis 26.12.75 eine Sprache nie Alltagssprache.
 
 ## Dialoge
 

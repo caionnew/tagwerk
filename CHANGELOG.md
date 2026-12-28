@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.76
+**Reihen zum Zuhören bleiben nicht mehr stecken.** Teile über zweieinhalb Minuten ließ das Tagwerk aus, und damit auch alle danach. „La guerra larga“ wäre so nach Teil 9 stehen geblieben.
+**Fertige Reihen kommen wieder,** ein halbes Jahr nach dem letzten Teil, von vorn und Teil für Teil. Neues geht immer vor.
+**Alltagssprache in beiden Sprachen.** Jeder zweite Diktatsatz im Tagwerk ist jetzt Alltagssprache. Bisher traf es bei täglichem Üben immer dieselbe Sprache, die andere bekam nie einen.
+**„Themen dieser Runde“:** Bei Gleichstand steht das Thema mit der höheren geschätzten Fehlerquote oben, vorher galt die Reihenfolge der Runde.
+
 ## 26.12.75
 **‹Ifjol› gilt wie ‹i fjol›.** Zusammen und getrennt sind jetzt auch gleich: ‹i förrgår›, ‹i övermorgon›, ‹i väg›, ‹i gång›, ‹i kapp›, ‹framför allt›, ‹nu för tiden› und ‹allt mer›. Bisher ging das nur bei ‹i dag›, ‹i stället› und wenigen anderen.
 **Nur falsch zusammen- oder getrennt geschrieben zählt als fast richtig.** ‹Till sammans› war bisher ganz falsch. Jetzt steht darunter „Zusammengeschrieben: ‹tillsammans›“.

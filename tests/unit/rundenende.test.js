@@ -17,6 +17,12 @@ test('Themen: nach Thema gruppiert, Fehler zuerst, erzeugte Aufgaben nach Genera
   assert.equal(tps[0].bad, 2);
   assert.deepEqual(tps.map(t => t.key).slice(1).sort(), [tb, app.run(`(TRAPS.sv.find(t => t.gen === 'genus_sv') || { id:'genus_sv' }).id`)].sort());
 });
+test('Themen bei Gleichstand: die höhere geschätzte Fehlerquote zuerst', () => {
+  const ids = traps.slice(0, 3), quote = { [ids[0]]:0.1, [ids[1]]:0.4, [ids[2]]:0.2 };
+  run(ids.map(t => ({ id:byTrap(t)[0].id, good:true })));
+  assert.deepEqual(val('roundTopics(S.run)').map(t => t.key), ids, 'ohne Schätzung wie in der Runde');
+  assert.deepEqual(val(`roundTopics(S.run, t => (${JSON.stringify(quote)})[t.key])`).map(t => t.key), [ids[1], ids[2], ids[0]]);
+});
 test('Fehler bündeln: nur wenn ein Thema mit mindestens zwei Fehlern klar vorn liegt', () => {
   const [a1, a2] = byTrap(ta), [b1, b2] = byTrap(tb);
   run([{ id:a1.id, good:false }, { id:a2.id, good:false }, { id:b1.id, good:false }, { id:b2.id, good:true }]);

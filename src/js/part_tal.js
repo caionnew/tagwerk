@@ -126,5 +126,6 @@ function talSaid(item){
   if (item.tal.d) return o ? line('Unter Freunden', said, true) : '';
   return (said ? line('Gesprochen', said, false) : '') + (o ? line('Deutlich gesprochen', '', true) : '');
 }
-// Jeden zweiten Tag kommt der Diktatsatz des Tagwerks von hier
-const talToday = lang => Math.floor(Date.now() / 86400000) % 2 === 0 && talReady(lang);
+// Jeder zweite Diktatsatz des Tagwerks kommt von hier, je Sprache gezählt (DB.ear[Sprache].q: Der letzte war von hier). Bis 26.12.75 hing es am
+// geraden Tag. Hörstücke kommen auch alle zwei Tage und ersetzen das Diktat: Wer täglich übt, bekam in einer Sprache nur Alltagssprache, in der anderen nie
+function talTurn(lang){ if (!talReady(lang)) return false; const L = earLog(lang); L.q = L.q ? 0 : 1; return !!L.q; }

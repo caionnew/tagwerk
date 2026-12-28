@@ -2,7 +2,8 @@
 // Aus part_views.js ausgelagert in 24.170.0.
 // Themen der Runde: je Thema ein Punkt pro Aufgabe (erster Versuch). Sätze nach ihrem Thema, erzeugte Aufgaben nach Generator.
 // Ein Fehler neben richtig gesetztem Thema (off) zählt wie in den Fehlerquellen nicht als Fehler des Themas: Ring statt Punkt.
-function roundTopics(r){
+// Reihenfolge: Fehler im Thema, andere Fehler, Zahl der Aufgaben; bei Gleichstand die höhere geschätzte Fehlerquote (rate), sonst wie in der Runde
+function roundTopics(r, rate = t => 0){
   const lang = r.lang, map = new Map();
   (r.res || []).forEach(x => {
     let key, label, trap = null;
@@ -17,7 +18,7 @@ function roundTopics(r){
     t.list.push(x);
     map.set(key, t);
   });
-  return [...map.values()].sort((a, b) => b.bad - a.bad || b.off - a.off || b.dots.length - a.dots.length);
+  return [...map.values()].sort((a, b) => b.bad - a.bad || b.off - a.off || b.dots.length - a.dots.length || rate(b) - rate(a));
 }
 // Nach einer fehlerfreien Übungsrunde: das Thema klar über deinem Schnitt (clearSet) mit der höchsten Schätzung, das in der Runde
 // nicht vorkam. Noch eine Runde vom selben bringt dann am wenigsten. Ohne solches Thema kein Vorschlag.
@@ -159,7 +160,7 @@ function estInnerHtml(r, t){
   return `<${tag}${at ? ` type="button" ${at}` : ''} class="tdest" aria-label="${esc(capFirst(e.aria))}"><span class="txt">${e.line(false)}${e.strip}</span></${tag}>`;
 }
 function topicsHtml(r){
-  const tps = roundTopics(r), lang = r.lang;
+  const lang = r.lang, M = topicModel(lang), tps = roundTopics(r, t => { const x = modelX(M, modelIdOf(t)); return x ? x.mean : -1; });
   if (!tps.length) return '';
   if (tps.length === 1) return oneTopicHtml(r, tps[0]);
   // Fehler bündeln: Hakt es mindestens zweimal im selben Thema, ist das der nächste Schritt (andere Sätze, gleiche Regel)
@@ -172,7 +173,7 @@ function topicsHtml(r){
   const dot = d => `<i class="d-${d}"></i>`;
   // Alle Themen, die mit Fehlern zuerst (seit 26.12.20). Vorher standen fünf da und „und 6 weitere Themen ohne Fehler“ als Link:
   // weder gezeigt noch weg. Ein Tagwerk hat 9 bis 16 Themen.
-  const ft = r.kind === 'trap' ? null : focusTrap(lang), M = topicModel(lang), cl = clearSet(lang);
+  const ft = r.kind === 'trap' ? null : focusTrap(lang), cl = clearSet(lang);
   // Antippen klappt die Aufgaben des Themas auf (eins auf einmal); darin Regel und Üben
   // Rechts wie in der Themenliste die geschätzte Fehlerquote, davor statt des Pfeils ihre Veränderung durch diese Runde. Beides steht
   // seit 26.12.21 in der Zeile der Punkte: Neben dem Namen nahm es ihm die Breite, und lange Namen brachen um.

@@ -242,7 +242,7 @@ function dictFill(lang, queue){
   const here = new Set(queue.map(ex => ex.id).filter(Boolean)), soon = addDays(today(), 3);
   queue.forEach((ex, i) => {
     if (ex.type !== 'dict' || ex.id) return;
-    const it = talToday(lang) ? talPick(lang, 1)[0] : dictPick(lang, 1, x => here.has(x.id) || stOf(x.id).due <= soon)[0];
+    const it = talTurn(lang) ? talPick(lang, 1)[0] : dictPick(lang, 1, x => here.has(x.id) || stOf(x.id).due <= soon)[0];
     if (it) ex.id = it.id; else queue[i] = ex.alt;
   });
 }

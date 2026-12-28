@@ -84,6 +84,17 @@ test('Auswahl: was zur Hörstufe passt, eine begonnene Reihe zuerst, nichts zwei
   run('DB.ear.sv.h = 4.2'); assert.equal(pool()[0], 'vasaforhoret'); run("DB.used.texts = { 'sv:hvad-1':{ best:3, n:1, last:addDays(today(), -4), heard:true } }; DB.ear.sv.h = 3.4"); assert.equal(pool()[0], 'hvad-2'); assert.ok(!pool().includes('hvad-1'));
   run("['burken', 'vasaforhoret', 'hvad-1', 'hvad-2'].forEach((id, i) => { DB.used.texts['sv:' + id] = { best:3, n:1, last:addDays(today(), -[90, 70, 5, 5][i]), heard:true }; })"); assert.deepEqual(pool(), ['burken', 'vasaforhoret']);
 });
+test('Auf Dauer: ein langer Teil hält seine Reihe nicht auf; fertige Reihen kommen nach einem halben Jahr von vorn, Teil für Teil', () => {
+  const pool = () => [...run("hearPool('sv').map(t => t.id)")], at = o => run(`Object.entries(${JSON.stringify(o)}).forEach(([k, d]) => { DB.used.texts['sv:' + k] = { best:3, n:1, last:addDays(today(), -d), heard:true }; })`);
+  // Eine Reihe mit vier Teilen, alle aufgenommen; Teil 2 dauert drei Minuten, ein Lesetext ebenso
+  setup("SERIES.sv.find(x => x.id === 'hvad').parts.forEach((p, i) => rec('sv', 'hvad-' + (i + 1), p.body)); TON.list['sv:hvad-2'].t[1] = 180; TON.list['sv:burken'].t[1] = 180; DB.used.texts = {};");
+  at({ 'hvad-1':2 }); assert.equal(pool()[0], 'hvad-2'); assert.ok(!pool().includes('burken'), 'einzelne Texte bis zweieinhalb Minuten');
+  at({ vasaforhoret:70, 'hvad-1':185, 'hvad-2':183, 'hvad-3':181, 'hvad-4':179 }); assert.deepEqual(pool(), ['vasaforhoret'], 'noch kein halbes Jahr');
+  at({ 'hvad-1':186, 'hvad-2':184, 'hvad-3':182, 'hvad-4':180 }); assert.deepEqual(pool(), ['hvad-1', 'vasaforhoret']);
+  at({ 'hvad-1':2 }); assert.deepEqual(pool(), ['hvad-2', 'vasaforhoret']); at({ 'hvad-1':4, 'hvad-2':2 }); assert.equal(pool()[0], 'hvad-3'); at({ 'hvad-3':1 }); assert.equal(pool()[0], 'hvad-4');
+  at({ 'hvad-1':6, 'hvad-2':4, 'hvad-3':2, 'hvad-4':0 }); assert.deepEqual(pool(), ['vasaforhoret'], 'wieder durch');
+  at({ 'hvad-1':300, 'hvad-2':298, 'hvad-3':10, 'hvad-4':294 }); assert.deepEqual(pool(), ['vasaforhoret'], 'ein einzelner Teil nachgelesen fängt nichts an');
+});
 test('Ablauf: bleibt die letzte Aufgabe, führt in den Leser und zurück, zählt nicht als Aufgabe; „Heute nicht“ und „Ohne Ton“ beenden das Tagwerk ohne sie', () => {
   const start = () => { setup(); run("DB.ear = { sv:{ h:3, n:20, w:{} } }; document.querySelector = () => null; startRun('daily'); S.run.queue = S.run.queue.slice(0, 1).concat(S.run.queue.filter(x => x.type === 'hoer')); S.run.idx = 0;"); };
   start(); assert.equal(run('S.run.queue[1].t'), 'burken'); run("S.run.queue.push({ type:'free', id:S.run.queue[0].id, requeue:true }); runStep(S.run)"); assert.equal(run('S.run.queue[S.run.idx].type'), 'free', 'erst der zweite Versuch'); assert.equal(run('S.run.queue.at(-1).type'), 'hoer');

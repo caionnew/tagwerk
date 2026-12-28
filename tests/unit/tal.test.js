@@ -72,3 +72,10 @@ test('Einatmen vor dem Satz fällt weg, ein leiser Anlaut bleibt (speechEdge)', 
   // Hinten bleibt ein kurzer Rest, ohne Sprache alles
   assert.equal(edge(ton(['still', 0.1], ['stimme', 1, 0.3], ['still', 1]), SR, 'No')[1], 130); assert.deepEqual([...edge(ton(['still', 0.5]), SR, 'No')], [0, 50]);
 });
+// Bis 26.12.75 hing es am geraden Tag, Hörstücke auch: In einer Sprache kam nie Alltagssprache, in der anderen nur
+test('Im Tagwerk: jedes zweite Diktat ist Alltagssprache, je Sprache gezählt, ohne Aufnahme keines', () => {
+  const a = loadApp(), turns = l => JSON.parse(a.run(`JSON.stringify([1, 2, 3, 4].map(() => talTurn('${l}')))`));
+  assert.deepEqual(turns('sv'), [false, false, false, false]);
+  a.run("globalThis.Audio = class { canPlayType(){ return 'probably'; } }; globalThis.fetch = () => {}; TON.list = {}; ['sv', 'es'].forEach(l => { TON.list[talKey(l, 0)] = { f:'x', h:hash(talText(l, 0)), t:Array.from({ length:21 }, (_, i) => i) }; })");
+  assert.deepEqual(turns('sv'), [true, false, true, false]); assert.equal(a.run("talTurn('es')"), true); assert.equal(a.run("talTurn('sv')"), true); assert.equal(a.run("talTurn('es')"), false);
+});

@@ -2,6 +2,18 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Langzeit: was passiert, wenn alles einmal dran war (Frage vom 28.12.), erledigt in 26.12.76
+
+**Frage:** Kommen die Geschichten im Tagwerk nacheinander, bis alle durch sind, und dann ist Schluss? Und alles andere? Nachgerechnet mit `tools/langzeit.js` (neu): ganze Tagwerke mit laufender Uhr ab dem Backup vom 27.12., alle Aufnahmen vorhanden, täglich beide Sprachen.
+
+- **Hängen geblieben:** „La guerra larga“ nach Teil 9. Teil 10 ist auf 2:33 geschätzt, die Grenze war 2:30, und von einer Reihe kommt immer nur der nächste Teil. Teil 10 bis 29 wären nie gekommen.
+- **Ausgeschlossen:** Hörstücke kommen alle zwei Tage und ersetzen das Diktat, die Alltagssprache kam an geraden Tagen. In 90 Tagen ohne Pause: eine Sprache 45-mal Alltagssprache, die andere nie. Er übt täglich (43 von 43 Tagen). Regel daraus: Was im Tagwerk abwechselt, zählt je Sprache, nie nach dem Kalendertag.
+- **Zu Ende:** Fertige Reihen kamen nicht wieder; nach allem Neuen blieben nur 23 und 25 Lesetexte im Kreis. Jetzt kommen sie nach einem halben Jahr von vorn.
+- **Nach der Änderung:** Neues zum Hören auf Schwedisch bis Tag 89, auf Spanisch bis Tag 160 (vorher 116), nichts bleibt ungehört. Diktate in einem Jahr je Sprache zur Hälfte Alltagssprache (97 und 97, 93 und 92).
+- **Ohne Ende:** alle erzeugten Übungen (was sitzt, seltener; längste Pause 28 Tage), Gruß, Himmel und Feste (aus dem Datum gerechnet). **Land & Leute:** 33 und 35 Karten an rund 150 Tagen im Jahr, falsche Freunde 25 und 22 an rund 75.
+- **Endlich:** Postkarten, zwei Kapitel, im Mittel rund 650 Tagwerke, danach wartet die Geschichte; jede Festkarte kommt nur einmal (IDEEN.md, Charakter und Ton, 1). Nacherzählen: 12 je Sprache, dann die am längsten vergangene; nur unter „Üben“.
+- **Speicher:** 223 KB am 27.12.; das Fehlerprotokoll wächst um 2,2 KB am Tag, wird aber nach 120 Tagen zu Wochensummen, das Tagesprotokoll nach 400 Tagen zu Monaten. Es bleibt bei etwa 1 MB nach drei Jahren. Alle 309 Aufnahmen sind etwa 45 MB, sie liegen nicht in diesem Speicher, sondern im Cache des Browsers.
+
 ## Was wird nicht trainiert? (deine Frage vom 26.12.), Vergleichen erledigt in 26.12.43
 
 **Gesucht** wurden Bauarten in allen 810 und 883 Sätzen (auch: steht sie in der Lücke?) und in den Übungen, ohne Lesetexte.

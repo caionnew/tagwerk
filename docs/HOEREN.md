@@ -75,6 +75,7 @@ Seit 26.12.59, zwei je Sprache (`src/data/dialoge.js`, `src/js/part_dialog.js`, 
 
 - **Verstehen auch verschliffen, sprechen deutlich.** Nach einer Runde Alltagssprache geht es mit denselben Sätzen ins Nachsprechen: auf Spanisch in der deutlichen Fassung („cansado“, nicht „cansao“), auf Schwedisch so, wie alle sprechen („å“ für att und och, „dom“ für de und dem), denn das ist dort die normale Aussprache.
 - **Dieselben Zeichen beim Hören und beim Sprechen:** Was im Hördiktat als überhört erklärt wird (å, verschluckter Vokal, verschmolzenes r), steht im Nachsprechen über dem Wort (`shHints`, `dictNearWhy` nutzen dieselben Regeln).
+- **Misslungenes fällt weg** (seit 26.12.79). Verschliffen heißt schwer zu hören, nicht falsch: Klingt ein Wort wie ein anderes (llamao wie llevado), steht der Satz in `TAL_AUS` (`part_tal.js`, je Datei) und kommt nur in der anderen Fassung. Nach jeder neuen Aufnahme der Alltagssprache `tools/gegenhoeren.py` laufen lassen, denn die Sperre gilt nur für die alte Datei; ein Verdacht zählt erst, wenn der Klang ihn bestätigt.
 - **Das Original wird vermessen,** auch die Aufnahme der Alltagssprache (`shClip`): Tempo und Pausen im Vergleich zu deiner Aufnahme.
 - **Kein Urteil über einzelne Laute.** Das bräuchte einen Dienst mit Schlüssel im Betrieb (IDEEN.md, 6d) oder eine Spracherkennung auf dem Gerät (offen).
 

@@ -22,6 +22,11 @@ function talItem(id){
   return TAL_ITEMS.get(id);
 }
 const talEntry = (lang, p, clear) => { const e = tonEntry(talKey(lang, p, clear), talText(lang, p, clear)); return e && e.t.length === ALLTAG[lang][p].length + 1 ? e : null; };
+/* Nicht jeder Satz einer Aufnahme taugt (seit 26.12.79): Mal klingt ein Wort wie ein anderes. Dann kommt er nur in der anderen Fassung. Je Datei,
+   denn eine neue Aufnahme hat andere Fehler. Gefunden mit tools/gegenhoeren.py, am Klang nachgemessen: igual, haz lo wie igualazo und llamao
+   wie llevado; deutlich postre wie postro. */
+const TAL_AUS = { 'es-tal-2.6ee135f9.ogg':[14, 15], 'es-tald-2.baa8bbb1.ogg':[13] };
+const talHas = (lang, p, k, clear) => { const e = talEntry(lang, p, clear); return !!e && !(TAL_AUS[e.f] || []).includes(k); };
 const talPacks = lang => ALLTAG[lang].map((_, p) => p).filter(p => talEntry(lang, p));
 const talReady = lang => tonCan() && talPacks(lang).length > 0;
 // Deutlich beim ersten Hören ganz verstanden: DB.ear[Sprache].t, je Satz eine Zahl
@@ -33,14 +38,14 @@ function talDiff(item){
   const d = sayDiff(dictWords(item.target).length, e ? tonTempo(item.lang, talText(item.lang, x.p, true), e) : 1, x.d ? 'klar' : item.lang === 'es' ? 'frei' : 'locker'); if (known) d.s -= 0.5; return d;
 }
 // Derselbe Satz in der anderen Fassung, wenn es sie gibt
-const talOther = item => { const x = item.tal, id = `tal-${item.lang}-${x.p}-${x.k}${x.d ? '' : 'd'}`; return talEntry(item.lang, x.p, !x.d) ? talItem(id) : null; };
+const talOther = item => { const x = item.tal, id = `tal-${item.lang}-${x.p}-${x.k}${x.d ? '' : 'd'}`; return talHas(item.lang, x.p, x.k, !x.d) ? talItem(id) : null; };
 // n Sätze, zuletzt gehörte nicht, von kurz nach lang
 function talPick(lang, n){
   const mem = DB.used.recentPick = DB.used.recentPick || {}, slot = 'tal_' + lang, recent = mem[slot] || [];
-  const all = talPacks(lang).flatMap(p => ALLTAG[lang][p].map((_, k) => `tal-${lang}-${p}-${k}`)), fresh = shuffle(all.filter(id => !recent.includes(id)));
+  const all = talPacks(lang).flatMap(p => ALLTAG[lang][p].map((_, k) => (talHas(lang, p, k) || talHas(lang, p, k, true) ? `tal-${lang}-${p}-${k}` : '')).filter(Boolean)), fresh = shuffle(all.filter(id => !recent.includes(id)));
   const out = fresh.concat(recent.filter(id => all.includes(id))).slice(0, n);
   mem[slot] = [...recent.filter(id => !out.includes(id)), ...out].slice(-Math.max(0, all.length - n));
-  const got = new Set(earLog(lang).t || []), pick = out.map(id => { const x = talItem(id).tal, d = !got.has(talNum(x)) && talEntry(lang, x.p, true) && talItem(id + 'd'); return d && hearFit(lang, talDiff(d)) < hearFit(lang, talDiff(talItem(id))) ? id + 'd' : id; });
+  const got = new Set(earLog(lang).t || []), pick = out.map(id => { const x = talItem(id).tal; if (!talHas(lang, x.p, x.k)) return id + 'd'; const d = !got.has(talNum(x)) && talHas(lang, x.p, x.k, true) && talItem(id + 'd'); return d && hearFit(lang, talDiff(d)) < hearFit(lang, talDiff(talItem(id))) ? id + 'd' : id; });
   pick.forEach(id => talLoad(lang, talItem(id).tal.p, talItem(id).tal.d).catch(() => {}));
   return pick.map(id => [id, talItem(id).target.length + Math.random() * 12]).sort((a, b) => a[1] - b[1]).map(x => talItem(x[0]));
 }

@@ -79,3 +79,17 @@ test('Im Tagwerk: jedes zweite Diktat ist Alltagssprache, je Sprache gezählt, o
   a.run("globalThis.Audio = class { canPlayType(){ return 'probably'; } }; globalThis.fetch = () => {}; TON.list = {}; ['sv', 'es'].forEach(l => { TON.list[talKey(l, 0)] = { f:'x', h:hash(talText(l, 0)), t:Array.from({ length:21 }, (_, i) => i) }; })");
   assert.deepEqual(turns('sv'), [true, false, true, false]); assert.equal(a.run("talTurn('es')"), true); assert.equal(a.run("talTurn('sv')"), true); assert.equal(a.run("talTurn('es')"), false);
 });
+// llamao klang wie llevado, deutlich postre wie postro (seine Meldung vom 28.12.)
+test('Misslungene Stellen einer Aufnahme: Der Satz kommt nur in der anderen Fassung, ohne Vergleich damit; eine neue Aufnahme ist frei davon', () => {
+  const a = loadApp(), r = a.run, AUS = a.get('TAL_AUS'), t = JSON.stringify([...Array(21).keys()].map(i => i * 3)), pick = () => JSON.parse(r("JSON.stringify(talPick('es', 40).map(i => i.id))"));
+  for (const [f, ks] of Object.entries(AUS)) { const m = /^(sv|es)-tald?-(\d)\.[0-9a-f]{8}\.ogg$/.exec(f); assert.ok(m, f); for (const k of ks) assert.ok(a.get('ALLTAG')[m[1]][m[2] - 1][k], `${f} ${k}`); }
+  const files = Object.keys(AUS), name = d => files.find(f => f.startsWith(`es-tal${d ? 'd' : ''}-2.`)), load = (plain, clear) => r(`DB = freshDB(); S.lang = 'es'; TON.list = {}; [0, 1].forEach(p => [false, true].forEach(d => { if (d && ${JSON.stringify(clear)} === null) return; TON.list[talKey('es', p, d)] = { f:p ? (d ? ${JSON.stringify(clear)} : ${JSON.stringify(plain)}) : 'x', h:hash(talText('es', p, d)), t:${t} }; }));`);
+  assert.equal(a.get('itemById')('tal-es-1-15').target, 'Hasta ahora no ha llamado nadie.'); assert.equal(a.get('itemById')('tal-es-1-13').target, '¿Te vas a acabar el postre?');
+  load(name(false), name(true));
+  // Hohe Hörstufe will alles wie unter Freunden, niedrige alles deutlich: Die gesperrte Fassung kommt in keinem Fall
+  for (const h of [2, 5.5]) { r(`DB.ear = { es:{ h:${h}, n:20 } }; DB.used.recentPick = {}`); const ids = pick(); assert.equal(ids.length, 40); for (const x of ['tal-es-1-14d', 'tal-es-1-15d', 'tal-es-1-13']) assert.ok(ids.includes(x), `${h}: ${x}`); }
+  assert.equal(r("talOther(itemById('tal-es-1-15d'))"), null); assert.equal(r("talSaid(itemById('tal-es-1-15d'))"), ''); assert.equal(r("talOther(itemById('tal-es-1-13'))"), null); assert.equal(r("talOther(itemById('tal-es-1-1d')).id"), 'tal-es-1-1');
+  // Ohne die deutliche Fassung fehlt der Satz ganz
+  load(name(false), null); const left = pick(); assert.equal(left.length, 38); assert.ok(!left.some(x => /^tal-es-1-1[45]/.test(x)));
+  load('es-tal-2.00000000.ogg', name(true)); r('DB.ear = { es:{ h:5.5, n:20 } }'); assert.ok(pick().includes('tal-es-1-15'));
+});

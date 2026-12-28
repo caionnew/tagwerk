@@ -2,6 +2,16 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Alltagssprache gegengehört (Screenshot vom 28.12.: „llamao“ klingt falsch), erledigt in 26.12.79
+
+**Seine Meldung stimmt.** Er schrieb „he llevado“; zwei freie Spracherkennungen (Whisper small, Parakeet v3) hören in 5 von 6 Läufen auch llevado, in der deutlichen Fassung in 6 von 6 llamado. Am Klang: Das m ist nur 20 ms lang und ohne das nasale Summen, aus „ao“ wurde ein einziger Laut von 0,1 s.
+
+- **Alle 80 spanischen Sätze,** je sechsmal (zwei Modelle, drei Tempi; `tools/gegenhoeren.py`): drei misslungen, seitdem in `TAL_AUS` gesperrt. Außer llamao noch „igual, haz lo“ (6 von 6 „igualazo“, die beiden a sind eines von 0,13 s) und deutlich „postre“ (6 von 6 „postro“ oder „posto“; zweiter Formant am Ende 1100 statt 1700 Hz, also ein o).
+- **Falscher Verdacht:** sitio wird in beiden Fassungen als sido gehört, das t ist im Klangbild aber da. „Haya sido“ ist für die Modelle nur wahrscheinlicher. Darum entscheidet nie das Werkzeug allein.
+- **Der Abgleich beim Vertonen hilft hier nicht:** Das Päckchen mit „postro“ hatte 100 % wiedererkannt, das Modell schreibt, was gemeint ist. Die beiden verschliffenen spanischen Päckchen waren am 28.12. noch gar nicht abgeglichen.
+- **Nicht neu aufgenommen:** Zwei von 40 verschliffenen Sätzen fehlen, 15 andere mit -ao bleiben. Eine neue Aufnahme hätte andere Fehler und müsste erst wieder gegengehört werden.
+- **Schwedisch nicht beurteilt:** Die Modelle verstehen schnelles Schwedisch zu schlecht, und es gibt keine deutliche Fassung zum Vergleich. Am ehesten verdächtig: „på lördag“ (sv, zweites Päckchen).
+
 ## Satzbank gegengelesen und die Januar-Fragen vorgezogen (28.12., Backup vom 28.12.), erledigt in 26.12.77
 
 **Vorab-Prüfung, siebter Durchgang** (die nächsten 50 neuen Sätze je Sprache in seiner Reihenfolge, Schwedisch bis Rang 56, Spanisch bis Rang 63): Von 579 eigenen Fassungen galten 255 als falsch (44 %, in 86 der 100 Sätze mindestens eine). 196 davon sind richtig und gelten jetzt, 16 zählen als fast richtig mit Grund (`fast:`: Kom in! ohne „doch“, nog statt säkert), 43 bleiben falsch. Gut 700 erzeugte Fassungen gelesen, drei ausgeschlossen.

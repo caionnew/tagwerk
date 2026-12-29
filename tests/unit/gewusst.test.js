@@ -180,3 +180,28 @@ test('Feste Auswahl (ser oder estar, por oder para, den/det/de): etwas ganz ande
   // Ort eines Ereignisses: Auch das Futur ist ser
   assert.equal(play(gen('genSerEstar()', '/^La fiesta/'), 'es', ['será']).steps[0].result, 'ok');
 });
+
+test('„Doch gewusst“ auch nach „fast richtig“: zählt als richtig, ohne Zurücknehmen bleibt es fast richtig, die Serie bleibt', () => {
+  const input = 'La construcion del aeropuerto nuevo costó más de mil millones de euros';
+  const plain = play(FREE, 'es', [input], 'next');
+  assert.equal(plain.steps[0].result, 'near');
+  assert.match(plain.steps[0].view, /data-a="knew" aria-pressed="false"/);
+  assert.ok(plain.after.res.near);
+  const knew = play(FREE, 'es', [input], 'knew,next');
+  assert.match(knew.knew.view, /<span class="verdict v-ok">Doch gewusst<\/span>/);
+  assert.doesNotMatch(knew.knew.view, /data-a="accept"/);
+  assert.ok(knew.after.res.good && !knew.after.res.near);
+  assert.deepEqual([knew.after.ok, knew.after.combo, knew.after.slips.knew, knew.after.slips.knewNear], [1, 4, 1, 1]);
+  const back = play(FREE, 'es', [input], 'knew,knew,next');
+  assert.ok(back.after.res.near);
+  assert.deepEqual([back.knew.combo, back.knew.best, back.after.combo], [4, 4, 4]);
+});
+
+test('Kein „Doch gewusst“, wo „fast richtig“ dein eigener Schritt war', () => {
+  const can = c => run(`canKnow(${JSON.stringify(c)})`);
+  assert.equal(can({ result:'near', why:{ kind:'accent' } }), true);
+  assert.equal(can({ result:'near', why:{ kind:'pick' } }), false);
+  assert.equal(can({ result:'near', why:{ kind:'hesit' } }), false);
+  assert.equal(can({ result:'near', dk:{ re:false } }), false);
+  assert.equal(can({ result:'ok' }), false);
+});

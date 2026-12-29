@@ -349,6 +349,8 @@ const SCENES = [
   ['aufgabe-falsch', rich, [click('[data-a=daily]'), answerWrong]],
   // „Doch gewusst“ gedrückt (seit 24.162.0): Urteil grün, Rückmeldung bleibt, darunter „Meine ist auch richtig“; dazu bei „Fortgeschritten“
   ['aufgabe-gewusst', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
+  // Nach „fast richtig“ (seit 26.12.81) dieselbe Taste
+  ['aufgabe-fast', runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.'), [click('[data-a=daily]'), answer('La reunion se puso tensa cuando salió el tema de los sueldos')]],
   ['aufgabe-gewusst-fort', () => { const db = runDB('es', 'free', 'La reunión se puso tensa cuando salió el tema de los sueldos.')(); db.settings.niveau = 'fort'; return db; }, [click('[data-a=daily]'), answer('La sesión se puso tenso cuando salió el tema de los sueldo'), click('[data-a=knew]')]],
   // Bestimmtheit mit Sätzen (seit 26.12.14): Lücke mit Grundform als Hinweis, frei übersetzt mit zwei Fehlern, Themenblatt mit vier Punkten
   ['bestimmt-luecke-falsch', runDB('sv', 'cloze', 'Vårt nyrenoverade kök stod under vatten i två veckor efter vattenläckan.'), [click('[data-a=daily]'), answer('nyrenoverat')]],

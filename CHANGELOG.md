@@ -2,6 +2,9 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 26.12.81
+**„Doch gewusst“ gibt es jetzt auch bei „Fast richtig“,** etwa wenn die Autokorrektur einen Akzent entfernt oder einen Tippfehler hineingesetzt hat. Die Antwort zählt dann ganz als richtig und der Satz kommt erst so spät wieder wie nach einem Richtig. Nicht angeboten wird es, wenn du mit der Auswahl gelöst, „Hinweis gebraucht“ getippt oder im Diktat noch einmal gehört hast. Beim Tippfehler steht nicht mehr „zählt als richtig“: Das stimmte nur halb, der Satz wurde wie „fast richtig“ geplant.
+
 ## 26.12.80
 **Das zweite spanische Päckchen der Alltagssprache wird neu aufgenommen,** in beiden Fassungen und mit lebhafterem Ton. Die Stimme hatte darin ‹llamao› verschluckt und ‹postro› statt ‹postre› gesagt. Bis die neue Aufnahme da ist, bleibt die alte, ohne die misslungenen Stellen.
 

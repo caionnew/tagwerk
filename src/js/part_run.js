@@ -178,10 +178,9 @@ function viewRun(){
     actions = ex.type === 'gen' && ex.data.kind === 'spot' && !c.fixing ? `${giveup}<button type="button" class="ghost wide" data-a="spotnone">${ui('Kein Fehler', lang, c)}</button>`
       : ex.type === 'gen' && ['genus', 'pair'].includes(ex.data.kind) ? giveup : `${ex.type === 'tiles' ? `<button type="button" class="ghost" data-a="resetTiles"${ex.picked.length ? '' : ' disabled'}>${ui('Zurücksetzen', lang, c)}</button>` : giveup}<button type="button" class="primary" data-a="check">${ui(c.hesit ? 'Trotzdem prüfen' : 'Prüfen', lang, c)}</button>`;
   } else {
-    // „Doch gewusst“ (seit 24.162.0) nach jeder falschen Antwort, außer nach „Weiß ich nicht“: ein Schalter, die Rückmeldung bleibt
+    // „Doch gewusst“ (seit 24.162.0) nach jeder falschen, seit 26.12.81 auch nach einer fast richtigen Antwort (canKnow): ein Schalter, die Rückmeldung bleibt
     // stehen (knewToggle). Vorher stand hier „Meine ist auch richtig“; das kommt jetzt erst danach, als Verweis in der Rückmeldung.
-    const canKnow = c.result === 'bad' && !c.gaveUp;
-    actions = `${canKnow ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
+    actions = `${canKnow(c) ? `<button type="button" class="ghost knew" data-a="knew" aria-pressed="${c.knew ? 'true' : 'false'}">${c.knew ? '✓ ' : ''}${ui('Doch gewusst', lang, c)}</button>` : ''}<button type="button" class="primary" data-a="next">${ui('Weiter', lang, c)}</button>`;
   }
   body = retryChip(r, ex, body).replace('<div class="ex-a">', `${kbSpacer(ex)}<div class="ex-a">`);
   return runBar(r) + `<section class="ex${done ? ' done' : ''}${done && c.enter ? ' ink' : ''}">${body}<div id="fb" class="${done ? 'fb-' + c.result + (c.gaveUp ? ' fb-gave' : '') + (c.enter ? ' enter' : '') : ''}" aria-live="polite">${done ? feedbackHtml(r, ex, c) : c.hesit ? hesitHtml(c, lang) : ''}</div></section><div class="actionbar"><div class="in">${actions}</div></div>`;
@@ -288,7 +287,7 @@ function feedbackHtml(r, ex, c){
   const lang = r.lang;
   const near = lang === 'sv' ? 'Achte auf å, ä und ö.' : 'Achte auf die Akzente.';
   // Form der anderen Norm: richtiges Spanisch, nur nicht gefragt. „Fast richtig“ hieße, an der Form fehle etwas.
-  const pill = c.knew && c.result === 'bad' ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? normVerdict(c.why.norm) : c.dk && !c.dk.re ? 'Beim zweiten Hören' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
+  const pill = c.knew ? verdictPill('v-ok', 'Doch gewusst', lang, c) : c.result === 'ok' ? verdictPill('v-ok', 'Richtig', lang, c) : c.result === 'near' ? verdictPill('v-mid', c.why && c.why.kind === 'norm' ? normVerdict(c.why.norm) : c.dk && !c.dk.re ? 'Beim zweiten Hören' : 'Fast richtig', lang, c) : verdictPill('v-bad', c.gaveUp ? 'Lösung' : 'Falsch', lang, c);
   const combo = c.combo >= 3 && (c.combo === 3 || c.combo % 5 === 0) ? `<span class="combo">${comboText(c.combo, lang, c)}</span>` : '';
   // Bei Lücken steht rechts der Knopf zum Vorlesen; Urteil und Serie brechen links davon um.
   // Wann der Satz wiederkommt, steht nicht da (bis 24.106: „übermorgen wieder“): Planung, die beim Lernen nicht hilft.
@@ -368,7 +367,7 @@ function feedbackHtml(r, ex, c){
   else if (c.result === 'near' && c.why && c.why.kind === 'cue') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> ist auch richtig. Gesucht war hier <span class="tlw" lang="${lang}">${esc(ex.data.answers[0])}</span>.</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'soft') out += `<p class="expl">${ruleHtml(c.why.text, lang)}</p>`;
   else if (c.result === 'near' && c.why && c.why.kind === 'loose') out += `<p class="expl"><span class="tlw" lang="${lang}">${esc(c.input.trim())}</span> passt in den Satz, heißt aber „${esc(c.why.mean)}“.</p>`;
-  else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler, zählt als richtig.' : near}</p>`;
+  else if (c.result === 'near') out += `<p class="expl">${c.why && c.why.kind === 'typo' ? 'Nur ein Tippfehler.' : near}</p>`;
   if (c.result === 'bad') {
     // Umbauen mit mehreren Anpassungen: was schon stimmt und was fehlt, als Liste zum Abhaken
     if (ex.type === 'gen' && c.parts && c.parts.ok.length + c.parts.miss.length > 1) out += `<p class="pchk">${c.parts.ok.map(t => `<span class="pc-ok">${esc(keepHyph(t))}</span>`).join('')}${c.parts.miss.map(t => `<span class="pc-miss">${esc(keepHyph(t))}</span>`).join('')}</p>`;

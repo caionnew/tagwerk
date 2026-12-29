@@ -1094,12 +1094,16 @@ function slipOffer(ex, c, lang){
 // selbst kostet nichts. Gezählt wird erst bei „Weiter“ (next), als richtig; deine Fassung kommt nicht zu den Lösungen (dafür
 // „Meine ist auch richtig“, das erst jetzt erscheint). Die Selbstauskunft gilt (CLAUDE.md). Bis 24.161.0 „Vertippt“: nur bei
 // genau einer anderen Stelle und gleich weiter.
+// Seit 26.12.81 auch nach „fast richtig“ (die Autokorrektur macht aus einem Wort leicht einen Tippfehler oder nimmt den Akzent, und
+// „fast“ plant den Satz früher wieder). Nicht, wo die Wertung dein eigener Schritt war: mit der Auswahl gelöst, „Hinweis gebraucht“,
+// im Diktat beim zweiten Hören.
+const canKnow = c => !c.gaveUp && (c.result === 'bad' || (c.result === 'near' && !(c.why && /^(pick|hesit)$/.test(c.why.kind)) && !(c.dk && !c.dk.re)));
 function knewToggle(){
   const r = S.run, ex = r && r.queue[r.idx], c = r && r.cur;
-  if (!c || c.state !== 'done' || c.result !== 'bad' || c.gaveUp) return;
+  if (!c || c.state !== 'done' || !canKnow(c)) return;
   c.knew = !c.knew;
-  // Serie: wie bei einer richtigen Antwort weiter, beim Zurücknehmen wieder bei null
-  if (!ex.requeue && c.combo0 != null) {
+  // Serie: wie bei einer richtigen Antwort weiter, beim Zurücknehmen wieder bei null. „Fast richtig“ hält sie ohnehin
+  if (c.result === 'bad' && !ex.requeue && c.combo0 != null) {
     if (c.knew) { c.comboBest0 = r.best || 0; keepCombo(r, ex, c); }
     else { r.combo = 0; c.combo = 0; if (c.comboBest0 != null) r.best = c.comboBest0; }
   }
@@ -1192,8 +1196,10 @@ function next(){
   const r = S.run, ex = r.queue[r.idx], c = r.cur;
   if (c && c.state === 'done') {
     // „Doch gewusst“ (knewToggle): zählt als richtig. Das Thema der Aufgabe bekommt die Antwort, nicht das der fehlenden Anpassung
-    // (Umbauen). Zähler: knew immer, slip dazu, wenn genau eine Stelle anders war (wie „Vertippt“ bis 24.161.0, für die Durchsicht).
-    if (c.knew && c.result === 'bad') {
+    // (Umbauen). Zähler: knew immer, slip dazu, wenn genau eine Stelle anders war (wie „Vertippt“ bis 24.161.0, für die Durchsicht),
+    // knewNear, wenn es vorher „fast richtig“ war.
+    if (c.knew && canKnow(c)) {
+      if (c.result === 'near') slipCount('knewNear');
       c.result = 'ok'; c.why = Object.assign({ kind:'knew' }, c.slipPair ? { typed:c.slipPair[0], want:c.slipPair[1] } : {}); delete c.partTrap;
       slipCount('knew'); if (c.slipPair) slipCount('slip');
     }

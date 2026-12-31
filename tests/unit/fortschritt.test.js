@@ -94,8 +94,8 @@ test('Themenliste: Schätzung aus dem Fehlermodell, Streifen mit Bereich, Achse,
   // Zahlen aus dem Screenshot vom 24.11. (alles von heute, also ohne Vergessen); bis 24.70 stand 5 von 13 unten
   run(`DB = freshDB(); DB.clear = {}; DB.tlog = { [today()]: { sv: { 'p:bisats': [37, 8], 'p:inversion': [73, 7], 'p:species': [13, 5], 'p:tid': [20, 0], 'p:passiv': [2, 1], 't:gap': [145, 21] } } };`);
   const M = run(`topicModel('sv')`), html = run(`topicListHtml('sv')`);
-  const rows = [...html.matchAll(/data-t="(\w+)" data-z="1" class="mrow[^"]*"[^>]*>.*?<span class="mpct(?: cl)?">(\d+)\u00a0%<\/span>.*?<i class="m95" style="left:([\d.]+)%; width:([\d.]+)%"><\/i><i class="m50" style="left:([\d.]+)%; width:([\d.]+)%"><\/i><i class="mmu" style="left:([\d.]+)%"><\/i><i class="mdot" style="left:([\d.]+)%"><\/i>/g)]
-    .map(m => ({ id:m[1], p:+m[2], lo:+m[3], w:+m[4], dot:+m[8], mu:+m[7] }));
+  const rows = [...html.matchAll(/data-t="(\w+)" data-z="1" class="mrow[^"]*"[^>]*>.*?<span class="mpct(?: cl)?">(\d+)\u00a0%<\/span>.*?<i class="m95" style="left:([\d.]+)%; width:([\d.]+)%"><\/i><i class="m50" style="left:([\d.]+)%; width:([\d.]+)%"><\/i><i class="mdot" style="left:([\d.]+)%"><\/i><i class="mmu" style="left:([\d.]+)%"><\/i>/g)]
+    .map(m => ({ id:m[1], p:+m[2], lo:+m[3], w:+m[4], dot:+m[7], mu:+m[8] }));
   // Reihenfolge und Zahlen wie im Modell; unter 3 Aufgaben (2 von passiv) kein eigener Eintrag, sondern unter „Noch ohne Schätzung“
   assert.deepEqual(rows.map(r => r.id), M.topics.filter(x => x.n >= 3).map(x => x.id));
   assert.match(text(html), /Noch ohne Schätzung: .*s\u2011Passiv/);

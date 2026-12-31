@@ -471,7 +471,7 @@ const modelScale = (list, mu) => { const top = Math.max(mu, ...list.map(x => x.h
 // nur um 0,4 Punkte, dann sitzt der Punkt etwas außermittig im Ring (bis 26.12.19 gleich groß und darunter, also meist unsichtbar)
 function modelStripHtml(x, mu, max, prev){
   const f = v => Math.min(1, v / max) * 100, at = v => `${f(v).toFixed(1)}%`, span = (a, b) => `left:${at(a)}; width:${(f(b) - f(a)).toFixed(1)}%`;
-  return `<span class="mstrip" aria-hidden="true"><i class="m95" style="${span(x.lo, x.hi)}"></i><i class="m50" style="${span(x.lo50, x.hi50)}"></i><i class="mmu" style="left:${at(mu)}"></i>${prev == null ? '' : `<i class="mring" style="left:${at(prev)}"></i>`}<i class="mdot${prev == null ? '' : ' now'}" style="left:${at(x.mean)}"></i></span>`;
+  return `<span class="mstrip" aria-hidden="true"><i class="m95" style="${span(x.lo, x.hi)}"></i><i class="m50" style="${span(x.lo50, x.hi50)}"></i>${prev == null ? '' : `<i class="mring" style="left:${at(prev)}"></i>`}<i class="mdot${prev == null ? '' : ' now'}" style="left:${at(x.mean)}"></i><i class="mmu" style="left:${at(mu)}"></i></span>`;
 }
 // Übrige Themen auf Heute (seit 24.139.0): je Thema nur die Schätzung als kleiner Punkt, auf derselben Skala und mit demselben
 // Schnitt wie die Streifen darüber; ohne Bereiche, die stünden bei zehn und mehr Themen übereinander. Dicht beieinander werden

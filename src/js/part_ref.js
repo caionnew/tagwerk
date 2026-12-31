@@ -186,11 +186,12 @@ function topicTrendHtml(lang, trap, enter){
   // Säulen: höchstens 10 Einheiten breit, bei vielen Stellen schmaler
   const nMax = Math.max(1, ...pts.map(p => p.n)), bw = Math.min(10, (PC.W - PC.L - PC.R) / Math.max(1, n - 1) * 0.6), hv = v => v / nMax * TV.H;
   let inner = pts.map((p, i) => (p.n ? `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${(base - hv(p.n)).toFixed(1)}" width="${bw.toFixed(1)}" height="${hv(p.n).toFixed(1)}" rx="1.5" class="vb"/>${p.k ? `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${(base - hv(p.k)).toFixed(1)}" width="${bw.toFixed(1)}" height="${hv(p.k).toFixed(1)}" rx="1.5" class="vk"/>` : ''}` : '')).join('');
-  runsOf(pts, p => p.mu != null).forEach(idx => { if (idx.length > 1) inner += `<path d="${linePath(idx, idx.map(i => pts[i].mu), X, Y)}" class="pcl l-mu"/>`; });
   runsOf(pts, p => p.mean != null).forEach(idx => {
     const lv = stackLevels(pts, idx, [p => p.lo50, p => p.hi50 - p.lo50]);
     inner += `<path d="${bandPath(idx, lv[1], lv[2], X, Y)}" class="pca a-bad"/><path d="${linePath(idx, idx.map(i => pts[i].mean), X, Y)}" class="pcl l-bad"/>`;
   });
+  // Der Schnitt zuletzt: Liegt die Schätzung darauf, bleibt er über Linie und Band zu sehen
+  runsOf(pts, p => p.mu != null).forEach(idx => { if (idx.length > 1) inner += `<path d="${linePath(idx, idx.map(i => pts[i].mu), X, Y)}" class="pcl l-mu"/>`; });
   const cells = [{ v:pts.map(p => (p.mean == null ? null : pct(p.mean))), key:'lk l-bad', label:'Schätzung' },
     { v:pts.map(p => (p.lo50 == null ? null : `${Math.round(p.lo50 * 100)}–${pct(p.hi50)}`)), key:'sq k-bad', label:'50-%-Bereich' },
     { v:pts.map(p => (p.mu == null ? null : pct(p.mu))), key:'lk l-mu', label:'dein Schnitt' },

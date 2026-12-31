@@ -163,3 +163,11 @@ test('Verlauf über Jahre: Stützstellen bis zum Quartal, höchstens 20; je Them
   const h = text(run('topicSheetHtml(S.pop)')), mon = run(`(() => { const x = dateOf(mondayOf(addDays(today(), -400))); return MONTHS_FULL[x.getMonth()] + ' ' + x.getFullYear(); })()`);
   assert.match(h, new RegExp(`Seit ${mon} \\d+ von \\d+ falsch .*Verlauf seit ${mon}`));
 });
+
+test('Themenblatt: Der Schnitt liegt über der Schätzung, im Verlauf und im Balken, auch wenn beide gleich sind', () => {
+  setup(40);
+  const h = app.run(`topicNumbersHtml('sv', 'inversion')`);
+  assert.ok(h.indexOf('pcl l-mu') > h.indexOf('pcl l-bad"') && h.indexOf('pcl l-bad"') >= 0, 'Verlauf: gestrichelter Schnitt nach Band und Linie gezeichnet');
+  const s = app.run(`modelStripHtml({ lo:0.1, hi:0.4, lo50:0.15, hi50:0.25, mean:0.2 }, 0.2, 0.5)`);
+  assert.ok(s.indexOf('class="mmu"') > s.indexOf('class="mdot"'), 'Balken: Strich des Schnitts nach dem Punkt gezeichnet');
+});

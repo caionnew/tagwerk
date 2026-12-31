@@ -1081,8 +1081,8 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 /* Verlauf im Themenblatt: Rahmen wie im Sprach-Tab; Schnitt gestrichelt, Aufgaben je Abschnitt als Säulen, Fehler rot von unten */
 .tpchart .pcsvg{ margin-top:4px; }
 .tpchart .pcvals{ row-gap:8px; }
-.pcsvg .l-mu{ stroke:var(--ink); stroke-opacity:.45; stroke-width:1.2; stroke-dasharray:3 3; }
-.lk.l-mu{ border-top:1.5px dashed color-mix(in srgb, var(--ink) 45%, transparent); }
+.pcsvg .l-mu{ stroke:var(--ink); stroke-opacity:.75; stroke-width:1.4; stroke-dasharray:3 3; }
+.lk.l-mu{ border-top:1.5px dashed color-mix(in srgb, var(--ink) 75%, transparent); }
 .pcsvg .vb{ fill:var(--ink); opacity:.13; }
 .pcsvg .vk{ fill:var(--bad); opacity:.7; }
 .pcv .k-vol{ background:linear-gradient(to top, color-mix(in srgb, var(--bad) 75%, var(--surface)) 0 45%, color-mix(in srgb, var(--ink) 16%, var(--surface)) 45%); }
@@ -1150,7 +1150,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 .mstrip .m95{ opacity:.22; }
 .mstrip .m50{ opacity:.45; }
 .mstrip .mmu, .mkey .mk-mu{ width:2px; border-radius:var(--r-mark); background:var(--ink); opacity:.45; }
-.mstrip .mmu{ top:-2px; bottom:-2px; margin-left:-1px; }
+.mstrip .mmu{ top:-3px; bottom:-3px; margin-left:-1px; opacity:.75; }
 .mstrip .mdot, .mkey .mk-dot{ width:10px; height:10px; border-radius:50%; background:var(--bad); }
 .mstrip .mdot{ top:1px; margin-left:-5px; box-shadow:0 0 0 2px var(--surface); }
 .mstrip .mpt{ top:3px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:var(--bad); opacity:.55; }

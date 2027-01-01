@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.9
+**„Fortschritt“ ist neu geordnet, in Gruppen und überall von heute zurück bis zum Anfang.** In „Alle“ stehen die beiden Sprachen gleich unter der Serie statt nach gut zwei Bildschirmen. Darunter folgt „Gewohnheit“ mit Kalender, Lernzeit und Uhrzeit, dann „Auf lange Sicht“ mit „Jahr für Jahr“ und „Dein Weg“.
+**Im Sprach-Tab** heißen die Gruppen „Sätze und Wörter“, „Grammatik und Fehler“ und „Hören und Schreiben“. „Jahr für Jahr“ steht ganz am Ende, denn es fasst zusammen, was darüber einzeln steht. Die Fehlerquote hat eine eigene Überschrift, vorher stand sie unter „Themen“.
+**Wischen vergleicht die Sprachen:** Von Schwedisch zu Spanisch bleibt derselbe Abschnitt an seiner Stelle stehen, auch wenn die Seiten verschieden lang sind.
+**Außerdem:** Der Browser-Test, der bei 27.1.8 auf GitHub in Firefox rot war, hängt nicht mehr davon ab, wie schnell dort der Ton läuft. An der App lag es nicht.
+
 ## 27.1.8
 **„Genau hinhören“ bekommt Aufnahmen.** Die Stimme des Geräts spricht jedes Wort so deutlich, dass die Übung zu leicht war. Künftig lesen zwei Stimmen je Sprache die Sätze im Tempo des Alltags. Nach der Antwort hörst du beide Sätze in derselben Stimme. Aufgenommen wird mit dem nächsten täglichen Lauf von „Vertonen“, du musst nichts starten.
 **Gespielt wird nur, was eindeutig ist:** Ein freies Programm prüft nach jeder Aufnahme, ob in beiden Sätzen eines Paars zu hören ist, welcher es ist. Alles andere liest weiter dein Gerät, auch wenn eine Aufnahme nicht lädt.

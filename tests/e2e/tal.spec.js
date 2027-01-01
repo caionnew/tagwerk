@@ -62,8 +62,18 @@ test('Der Ausschnitt ist ein eigener Ton: vom Satz danach ist nichts darin, und 
   await expect.poll(() => page.evaluate(() => window.__wav.length)).toBeGreaterThan(0);
   const stufen = await page.evaluate(async () => { const v = new DataView(await window.__wav[0].arrayBuffer()), s = new Set(); for (let i = 44 + 960; i < v.byteLength; i += 2) s.add(Math.round(v.getInt16(i, true) / 1000)); return { s:[...s], sec:(v.byteLength - 44) / 48000 }; });
   expect(stufen.s).toHaveLength(1); expect(stufen.sec).toBeCloseTo(1, 2);
-  const play = page.locator('.dplayer .pbtn.play'); await play.click(); await expect(play).toHaveClass(/on/);
+  // Mitgeschrieben statt hingeschaut: Ohne Tonausgabe, wie auf GitHub, spielt Firefox die ganze Sekunde in 10 bis 30 ms ab, und der Strich
+  // war oft schon weg, bevor der Test nachsah (rot am 1.1.2027)
+  const play = page.locator('.dplayer .pbtn.play'); await expect(play).not.toHaveClass(/\bon\b/, { timeout:4000 });
+  await page.evaluate(() => { window.__l = []; const btn = document.querySelector('.dplayer .pbtn.play'); let on = false;
+    new MutationObserver(ms => {
+      if (btn.classList.contains('on') !== on) { on = !on; window.__l.push(on ? 'Taste an' : 'Taste aus'); }
+      for (const m of ms) for (const e of m.addedNodes) if (e.className === 'dhead') window.__l.push([e.getAnimations()[0].effect.getKeyframes()[0].transform, document.querySelector('.ex .dp').offsetLeft]);
+    }).observe(document.querySelector('.dplayer'), { childList:true, subtree:true, attributes:true, attributeFilter:['class'] }); });
+  await play.click();
+  const log = () => page.evaluate(() => window.__l);
+  await expect.poll(async () => (await log()).at(-1), { timeout:4000 }).toBe('Taste aus');
+  const l = await log(); expect(l).toHaveLength(3); expect(l[0]).toBe('Taste an');
   // Der Strich beginnt beim ersten Balken, nicht mitten im Satz
-  await expect(page.locator('.dhead')).toHaveCount(1); expect(await page.evaluate(() => document.querySelector('.dhead').getAnimations()[0].effect.getKeyframes()[0].transform)).toBe(`translateX(${await page.evaluate(() => document.querySelector('.ex .dp').offsetLeft)}px)`);
-  await expect(play).not.toHaveClass(/on/, { timeout:4000 });
+  expect(l[1][0]).toBe(`translateX(${l[1][1]}px)`);
 });

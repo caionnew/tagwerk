@@ -118,7 +118,7 @@ const klarTagwerk = () => klarRunDB('sv', 'bisats', 'inversion');
 const answerKlar = p => answerOnly(p, topicItems('sv', 'bisats'));
 // Im Themenblatt bis zu einer Zwischenüberschrift scrollen (Anfang des Texts, etwa „Verlauf seit …“)
 const popTo = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.pop .pop-sub')].find(x => x.textContent.startsWith(t)), e = (document.querySelector('.popin') || document.querySelector('.pop')); if (h && e) e.scrollTop += h.getBoundingClientRect().top - e.getBoundingClientRect().top - 12; }, text);
-const toHead = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === t); if (h) h.scrollIntoView({ block:'start' }); }, text);
+const toHead = text => p => p.evaluate(t => { const h = [...document.querySelectorAll('.sec, .grp')].find(x => x.textContent === t); if (h) h.scrollIntoView({ block:'start' }); }, text);
 const toFind = p => p.evaluate(() => document.querySelector('.find').scrollIntoView({ block:'end' }));
 // Nomen tauschen: das typische Versehen, nur das Nomen ersetzt und den Rest stehen gelassen
 const swapNaive = async p => { const src = await p.textContent('.ex .de'), a = await p.textContent('.ex .de b'), b = await p.textContent('.vocab .swapto'); await p.fill('#answer', src.trim().replace(a.trim(), b.trim())); await p.click('[data-a=check]'); };
@@ -225,20 +225,20 @@ const SCENES = [
   ['fortschritt-sprache', rich, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]')]],
   // 24.160.0: Sprachen-Kachel mit dem Zuwachs an gefestigten Sätzen seit dem Tagesstand vor 7 Tagen
   ['sprachen-kachel', () => { const db = rich(), d = new Date(FIXED_NOW - 7 * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; db.snap = Object.assign({}, db.snap, { [ds]:{ sv:{ n:70, m:18, k:62 } } }); return db; },
-    [click('[data-a=tab][data-v=progress]'), toHead('Sprachen')]],
+    [click('[data-a=tab][data-v=progress]')]],
   // Fehlerquoten auf Heute nach dem Tagwerk (wie im Screenshot vom 24.11.); im Sprach-Tab die Themenliste mit Pfeilen (zehn Wochen
   // Protokoll), die Karte „Wie du Fehler machst“ und das Themenblatt auf „Deine Zahlen“
-  ['heute-fehlerquoten', doneDB, [p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Höchste Fehlerquoten'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  ['heute-fehlerquoten', doneDB, [p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Höchste Fehlerquoten'); if (h) h.scrollIntoView({ block:'start' }); })]],
   // 24.139.0: übrige Themen als Punkte, Achse, Pfeile (zehn Wochen Protokoll), ein klares Thema auf Platz 4, Weg zur Themenliste
   ['heute-fehlerquoten-lang', long, [toHead('Höchste Fehlerquoten')]],
   ['heute-fehlerquoten-klar', klar4DB, [toHead('Höchste Fehlerquoten')]],
   ['heute-alle-fehlerquoten', long, [click('[data-a=toerr]')]],
-  ['themenliste', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Themen'); if (h) h.scrollIntoView({ block:'start' }); })]],
-  ['themenliste-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); }), p => p.evaluate(() => window.scrollBy(0, -360))]],
-  ['fehler-karte', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
-  ['fehler-wortart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=e]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=wcopen][data-t=prep]') || document.querySelector('[data-a=wcopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  ['themenliste', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Themen'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  ['themenliste-unten', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); }), p => p.evaluate(() => window.scrollBy(0, -360))]],
+  ['fehler-karte', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  ['fehler-wortart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=e]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=wcopen][data-t=prep]') || document.querySelector('[data-a=wcopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   // Übungsart klappt auf wie Wortart (seit 24.174.0)
-  ['fehler-uebungsart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=t]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=etopen][data-t=free]') || document.querySelector('[data-a=etopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
+  ['fehler-uebungsart', long, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=errtab][data-t=t]'), p => p.evaluate(() => { const b = document.querySelector('[data-a=etopen][data-t=free]') || document.querySelector('[data-a=etopen]'); if (b) b.click(); }), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Wie du Fehler machst'); if (h) h.scrollIntoView({ block:'start' }); })]],
   // Wiederholungen und neue Sätze (seit 24.127.0): letzte und nächste sieben Tage, dazu ein angetippter Tag
   ['wiederholungen', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Wiederholungen und neue Sätze')]],
   ['wiederholungen-tag', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=5'), toHead('Wiederholungen und neue Sätze')]],

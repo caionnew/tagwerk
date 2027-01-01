@@ -2,6 +2,20 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Was steht wo im „Fortschritt“? (Frage vom 1.1.2027), erledigt in 27.1.9
+
+Gemessen am 20.1.2027 und 15.6.2028 auf 412 × 800: „Alle“ 3,5 bis 4 Bildschirme, eine Sprache 4,9 bis 5,5, mit sieben bis neun gleichrangigen kleinen Überschriften hintereinander.
+
+- **„Jahr für Jahr“ (C+ → A−):** In „Alle“ stand es zwischen den letzten 14 und den letzten 60 Tagen, in der Sprache vor den Karten, deren Werte es zusammenfasst (Behalten, Fehlerquote). Jetzt überall in der letzten Gruppe; vor „Dein Weg“, weil der allein anderthalb Bildschirme lang ist.
+- **Die Sprachen in „Alle“ (C → A−):** Was du kannst, kam nach gut zwei Bildschirmen Fleiß. Die beiden Kacheln sind auch der Weg in die Sprach-Tabs und stehen jetzt direkt unter der Serie, im ersten Bild.
+- **Reihenfolge in der Sprache (B+):** Im Kern gut (Sätze, Plan, Fehler, Hören) und geblieben. Die Karte zur Fehlerquote hing ohne eigenen Namen unter „Themen“; jetzt steht erst der Schnitt, dann die Themen.
+- **Gruppen mit Überschrift (A−) statt nur umsortiert (B+):** Umsortiert allein sieht man die Ordnung beim Scrollen nicht. Die Überschriften kosten je Sprache knapp 200 px, in „Alle“ 63.
+- **Wischen zwischen den Sprachen (B− → A−):** Die Seite blieb auf derselben Höhe stehen, nicht beim selben Abschnitt; ab den Themen waren das bis zu 490 px Unterschied.
+
+## CI vom 1.1.2027 (Firefox, Ausschnitt als eigener Ton), behoben in 27.1.9
+
+Dreimal rot bei 27.1.8, an der App lag es nicht. Nachgestellt mit Firefox 162: Ohne Tonausgabe, wie auf den Rechnern von GitHub, spielt er die ganze Sekunde in 10 bis 30 ms ab (Chromium braucht auch dort 1,07 s). Der Strich war oft schon weg, bevor der Test nachsah, seit es den Test gibt (26.12.73); er lief also durch Glück grün. Jetzt schreibt er mit, wann Taste und Strich kommen und gehen. 10 von 10 Läufen grün, vorher hier unter Last 2 von 12 rot.
+
 ## „Genau hinhören“ mit Aufnahmen: Lässt sich prüfen, was gesagt wurde? (1.1.2027), erledigt in 27.1.8
 
 Seine Beobachtung: Die Übung ist leicht, weil die Stimme des Geräts sehr deutlich spricht. Natürliche Stimmen sind schwerer, versprechen sich aber, und hier hängt alles an einem Laut. Abschreiben lassen hilft nicht: Aus „Llego tarde“ macht das Modell „Llevo tarde“, erkennt aber trotzdem sicher, welcher der beiden Sätze es ist.

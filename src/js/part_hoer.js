@@ -72,7 +72,7 @@ function hearFastHtml(lang){
 function hearLevelsHtml(lang){
   const L = earOf(lang), lv = hearShown(lang), ks = [1, 2, 3, 4, 5, 6]; if (!lv) return '';
   const sn = snapAgoAt(lang, 30), ago = sn && sn.s.hl ? sn : null;
-  return `<h2 class="grp">Hören: ${lv}${ago && levelName(ago.s.hl) !== lv ? `, vor ${ago.d} Tagen ${levelName(ago.s.hl)}` : ''}</h2><section class="chart hlv"><table aria-label="Anteil der Wörter, die du beim ersten Hören verstehst, je Stufe geschätzt"><thead><tr>${ks.map(k => `<th scope="col">${LEVELS[k]}</th>`).join('')}</tr></thead><tbody><tr>${ks.map(k => { const p = hearShare(lang, k); return `<td class="${(L.s || {})[k] ? 'on' : ''}" style="--p:${p.toFixed(2)}">${Math.round(p * 100)}</td>`; }).join('')}</tr></tbody></table>
+  return `<h3 class="grp">Hören: ${lv}${ago && levelName(ago.s.hl) !== lv ? `, vor ${ago.d} Tagen ${levelName(ago.s.hl)}` : ''}</h3><section class="chart hlv"><table aria-label="Anteil der Wörter, die du beim ersten Hören verstehst, je Stufe geschätzt"><thead><tr>${ks.map(k => `<th scope="col">${LEVELS[k]}</th>`).join('')}</tr></thead><tbody><tr>${ks.map(k => { const p = hearShare(lang, k); return `<td class="${(L.s || {})[k] ? 'on' : ''}" style="--p:${p.toFixed(2)}">${Math.round(p * 100)}</td>`; }).join('')}</tr></tbody></table>
     ${hearFastHtml(lang)}<p class="legend">Prozent der Wörter, die du beim ersten Hören verstehst, geschätzt aus ${plural(L.n, 'Antwort', 'Antworten')}. In der Stufe stecken Text und Tempo. Kräftig: Stufen, auf denen du schon geantwortet hast.</p></section>`;
 }
 

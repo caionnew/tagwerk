@@ -48,9 +48,9 @@ test('Ein Name je Sache: „Höchste Fehlerquoten“ auf Heute, „Themen“ und
   // Heute zeigt Quoten, keine Behauptung „Quelle“ (seit 24.74); im Sprach-Tab eine Themenliste (seit 24.75 statt Raster und
   // Reiter „Thema“) und die Karte „Wie du Fehler machst“
   assert.equal((all.match(/<h2 class="grp">Höchste Fehlerquoten<\/h2>/g) || []).length, 1);
-  assert.equal((all.match(/<h2 class="grp" id="themen">Themen<\/h2>/g) || []).length, 1);
-  assert.ok((all.match(/<h2 class="grp">Wie du Fehler machst<\/h2>/g) || []).length <= 1, 'ohne genug Daten fehlt die Karte, sonst einmal');
-  assert.doesNotMatch(all, /<h2 class="grp">Fehler<\/h2>|class="tgrid"/);
+  assert.equal((all.match(/<h(\d) class="(?:grp|sec)" id="themen">Themen<\/h\1>/g) || []).length, 1);
+  assert.ok((all.match(/<h3 class="grp">Wie du Fehler machst<\/h3>/g) || []).length <= 1, 'ohne genug Daten fehlt die Karte, sonst einmal');
+  assert.doesNotMatch(all, /class="(?:grp|sec)">Fehler<\/h|class="tgrid"/);
   assert.doesNotMatch(all, /Fehlerquelle/);
 });
 
@@ -133,7 +133,7 @@ test('Fortschritt: „Jahr für Jahr“ erst ab dem zweiten Jahr, „Wann du üb
   run(`S.ptab = 'all'; S.view = 'progress'`);
   const p = run('viewProgress()');
   // Eigene Karte nach den Lernminuten, 24 Stunden als Säulen; nur um 7 und 21 Uhr geübt: das Fenster beginnt bei 7
-  assert.match(p, /<h2 class="grp">Wann du übst<\/h2><div class="chart"><svg class="hours"/);
+  assert.match(p, /<h3 class="grp">Wann du übst<\/h3><div class="chart"><svg class="hours"/);
   assert.equal((p.match(/<rect [^>]*class="hb/g) || []).length, 24);
   assert.ok(p.indexOf('Lernminuten') < p.indexOf('Wann du übst'));
   assert.match(text(p), /Am häufigsten zwischen 7 und 9 Uhr, letzte 60 Tage\./);

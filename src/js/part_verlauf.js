@@ -251,7 +251,7 @@ function progressChart(lang){
   S.pcEnter = false;
   const seg = tabs.length > 1 ? `<div class="minseg pcseg" role="radiogroup" aria-label="Ansicht">${tabs.map(([k, l]) => `<button type="button" role="radio" aria-checked="${tab === k}" data-a="pctab" data-t="${k}">${l}</button>`).join('')}</div>` : '';
   const rangeSeg = D.long ? `<div class="seg2 pcr" role="radiogroup">${[[false, 'Letztes Jahr'], [true, 'Seit Beginn']].map(([v, l]) => `<button type="button" role="radio" aria-checked="${!!D.all === v}" data-a="pcrange" data-v="${v ? 1 : 0}">${l}</button>`).join('')}</div>` : '';
-  return `<h2 class="grp">Verlauf</h2>${rangeSeg}<div class="chart pcchart">${seg}${body}</div>`;
+  return `<h3 class="grp">Verlauf</h3>${rangeSeg}<div class="chart pcchart">${seg}${body}</div>`;
 }
 
 // Antippen und Ziehen zeigt die Werte eines Tages (Verlauf und Fehlerquote im Sprach-Tab, seit 24.140.0 auch der Verlauf im Themenblatt);

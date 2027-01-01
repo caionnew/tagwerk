@@ -21,7 +21,7 @@ const OUT = path.join(__dirname, '..', 'docs', 'screenshots');
   const click = sel => p => p.click(sel);
   await shot('heute', richDB('sv'), []);
   // Themenliste mit Veränderungspfeilen: zehn Wochen Protokoll (longDB), ein Thema klar über dem Schnitt
-  await shot('fortschritt', longDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('h2.grp')].find(x => x.textContent === 'Themen'); h.scrollIntoView({ block:'start' }); window.scrollBy(0, -8); })]);
+  await shot('fortschritt', longDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), p => p.evaluate(() => { const h = [...document.querySelectorAll('.grp')].find(x => x.textContent === 'Themen'); h.scrollIntoView({ block:'start' }); window.scrollBy(0, -8); })]);
   await shot('schreiben', richDB('sv'), [click('[data-a=tab][data-v=extra]'), click('[data-a=write]'), p => p.fill('#wtext', 'Idag jag jobbar hemma. Jag tycker att det är skönt eftersom jag slipper bussen. Igår har jag ätit lunch med en kollega. Hon säger att hon kommer inte på festen.'), click('[data-a=weval]'), p => p.evaluate(() => document.querySelector('.wprof').scrollIntoView())]);
   await shot('land-und-leute', freshDB('es'), [click('[data-a=tab][data-v=extra]'), click('[data-a=ref][data-r=kultur]'), p => p.evaluate(() => [...document.querySelectorAll('.kcard')].find(c => c.querySelector('svg.map')).scrollIntoView())], 'light');
   await browser.close();

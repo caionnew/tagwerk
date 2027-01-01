@@ -9,9 +9,9 @@ test('Überblick: Kalender beginnt bei heute, Tageszeit und Etappen', async ({ p
   expect(Math.abs(sc.left - sc.max)).toBeLessThanOrEqual(1);
   // Tageszeit als eigene Karte: die Verteilung über den Tag, dazu der Satz mit den häufigsten Stunden
   await expect(page.locator('svg.hours')).toBeVisible();
-  await expect(page.locator('h2.grp', { hasText:'Wann du übst' })).toHaveCount(1);
+  await expect(page.locator('.grp', { hasText:'Wann du übst' })).toHaveCount(1);
   // Erstes Jahr: kein „Jahr für Jahr“, die Kopfkarte hat dieselben Zahlen. Bis Anfang Februar liegen die 40 Tage in zwei Jahren
-  await expect(page.locator('h2.grp', { hasText:'Jahr für Jahr' })).toHaveCount(dayStr(40).slice(0, 4) === dayStr(0).slice(0, 4) ? 0 : 1);
+  await expect(page.locator('.grp', { hasText:'Jahr für Jahr' })).toHaveCount(dayStr(40).slice(0, 4) === dayStr(0).slice(0, 4) ? 0 : 1);
   await expect(page.locator('.wrail .wl').first()).toBeVisible();
   await expect(page.locator('.wrail .wl-next').first()).toBeVisible();
 });
@@ -22,7 +22,7 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   await page.click('[data-a=ptab][data-t=sv]');
   await expect(page.locator('.kpis div')).toHaveCount(3);
   await expect(page.locator('.tgrid')).toHaveCount(0);
-  await expect(page.locator('h2.grp', { hasText:/^Themen$/ })).toHaveCount(1);
+  await expect(page.locator('.grp', { hasText:/^Themen$/ })).toHaveCount(1);
   const rows = page.locator('.mrow[data-z="1"]');
   expect(await rows.count()).toBeGreaterThanOrEqual(4);
   // Jede Zeile hat eine Pfeilstelle; Pfeile und Quoten stehen genau untereinander, auch neben der rot hinterlegten Quote
@@ -37,8 +37,8 @@ test('Sprachreiter: Kennzahlen, Themenliste mit Pfeilen in einer Spalte, Karte �
   const ly = await page.evaluate(() => { const c = document.querySelector('.mrow[data-z="1"]').closest('.chart'), k = c.querySelector('.mkey'), a = c.querySelector('.maxis'); return { k:k.getBoundingClientRect().top, a:a.getBoundingClientRect().bottom, inside:c.contains(k) }; });
   expect(ly.inside).toBe(true); expect(ly.k).toBeGreaterThanOrEqual(ly.a - 1);
   // Karte „Wie du Fehler machst“: Übungsart und Wortart als Schätzung mit Streifen; Wortart aufklappbar mit Themen
-  await expect(page.locator('h2.grp', { hasText:'Wie du Fehler machst' })).toHaveCount(1);
-  await expect(page.locator('h2.grp', { hasText:/^Fehler$/ })).toHaveCount(0);
+  await expect(page.locator('.grp', { hasText:'Wie du Fehler machst' })).toHaveCount(1);
+  await expect(page.locator('.grp', { hasText:/^Fehler$/ })).toHaveCount(0);
   const card = page.locator('.errseg').locator('xpath=..');
   await expect(card.locator('.mstrip').first()).toBeVisible();
   await page.click('[data-a=errtab][data-t=e]');
@@ -106,8 +106,8 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über de
   const db = richDB('sv'); db.gen = { np:{ ok:2, bad:1, recent:[1, 0, 1] }, textgap_sv:{ ok:9, bad:3, recent:[1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0] } };
   await seed(page, db);
   await page.goto(APP);
-  await expect(page.locator('h2.grp', { hasText:'Höchste Fehlerquoten' })).toHaveCount(1);
-  await expect(page.locator('h2.grp', { hasText:'Fehlerquelle' })).toHaveCount(0);
+  await expect(page.locator('.grp', { hasText:'Höchste Fehlerquoten' })).toHaveCount(1);
+  await expect(page.locator('.grp', { hasText:'Fehlerquelle' })).toHaveCount(0);
   // Seit 24.140.0 nur Themen über dem Schnitt: zwei (Inversion liegt mit 20 % darunter und steht bei den Punkten)
   const rows = page.locator('.row.mrowh');
   await expect(rows).toHaveCount(2);
@@ -134,7 +134,7 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über de
   await page.click('[data-a=tab][data-v=extra]');
   await page.click('[data-a=pickTopic]');
   // Oben dieselben drei wie auf Heute, in derselben Reihenfolge, nicht doppelt; erzeugte Themen ohne Balken und ohne Generator-Quote
-  await expect(page.locator('h2.grp >> nth=0')).toHaveText('Höchste Fehlerquoten');
+  await expect(page.locator('.grp >> nth=0')).toHaveText('Höchste Fehlerquoten');
   expect(await page.locator('.rows >> nth=0').locator('.rt').allTextContents()).toEqual(names);
   // Adjektivendungen haben seit 26.12.14 Sätze und darum einen Balken, noch ist keiner geübt
   await expect(page.locator('.row.bars[data-t=species]')).toHaveCount(1);
@@ -154,7 +154,7 @@ test('Heute „Höchste Fehlerquoten“ mit Schätzung und Bereich, nur über de
 test('Heute „Höchste Fehlerquoten“: übrige Themen als Punkte auf derselben Skala, Achse, Weg zur Themenliste', async ({ page }) => {
   await seed(page, longDB('sv'));
   await page.goto(APP);
-  const card = page.locator('h2.grp:text-is("Höchste Fehlerquoten") + .rows');
+  const card = page.locator('.grp:text-is("Höchste Fehlerquoten") + .rows');
   await expect(card.locator('.row.mrowh')).toHaveCount(3);
   const rest = card.locator('.row.mrest');
   await expect(rest).toHaveCount(1);
@@ -182,7 +182,7 @@ test('Heute „Höchste Fehlerquoten“: übrige Themen als Punkte auf derselben
 test('Heute „Höchste Fehlerquoten“: ein Thema klar über Schnitt auf Platz 4 steht mit oben, auch in „Thema üben“', async ({ page }) => {
   await seed(page, klar4DB());
   await page.goto(APP);
-  const card = page.locator('h2.grp:text-is("Höchste Fehlerquoten") + .rows'), rows = card.locator('.row.mrowh');
+  const card = page.locator('.grp:text-is("Höchste Fehlerquoten") + .rows'), rows = card.locator('.row.mrowh');
   await expect(rows).toHaveCount(4);
   const names = await rows.locator('.rt').allTextContents();
   expect(names[3]).toMatch(/^Inversion/);

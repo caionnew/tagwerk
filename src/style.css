@@ -88,6 +88,9 @@ body.has-actions .wrap{ display:flex; flex-direction:column; min-height:calc(100
 .today{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:20px 18px; margin:0 0 8px; --t-gen:color-mix(in srgb, var(--accent-ink) 50%, var(--muted)); }
 .num{ font-size:var(--fs-12); font-weight:var(--fw-bold); letter-spacing:-0.015em; line-height:1.15; margin:0; }
 .breakdown{ color:var(--muted); font-size:var(--fs-5); margin:6px 0 16px; }
+/* Gruppe von Abschnitten im Fortschritt (seit 27.1.9); der erste Abschnitt rückt an sie heran */
+.sec{ font-size:var(--fs-9); font-weight:var(--fw-bold); margin:36px 4px 12px; }
+.sec + .grp{ margin-top:12px; }
 .grp{ font-size:var(--fs-4); font-weight:var(--fw-semibold); color:var(--muted); margin:24px 4px 8px; }
 .hint{ color:var(--muted); font-size:var(--fs-4); margin:10px 0 0; }
 .src{ color:var(--muted); font-size:var(--fs-3); margin:12px 0 0; }

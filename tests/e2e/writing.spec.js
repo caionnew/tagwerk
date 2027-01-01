@@ -19,7 +19,7 @@ test('Text mit typischen Fehlern: Profil, vier Hinweise, Archiv, Verlauf', async
   await page.click('.backbar [data-a=tab]');
   await page.click('[data-a=tab][data-v=progress]');
   await page.click('[data-a=ptab][data-t=sv]');
-  await expect(page.locator('h2.grp', { hasText:'Schreiben' })).toBeVisible();
+  await expect(page.locator('.sec, .grp', { hasText:/^Schreiben$/ })).toBeVisible();
 });
 test('Wörter zum Einbauen: fünf Grundformen, „Andere Wörter“ tauscht sie und lässt den Text stehen', async ({ page }) => {
   const db = richDB('sv'); Object.keys(db.st).forEach((k, i) => { db.st[k].ivl = i % 2 ? 3 : 30; });

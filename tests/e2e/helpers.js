@@ -123,7 +123,8 @@ async function answerOnly(page, right){
 }
 // Profil vor dem ersten Laden setzen (nur einmal pro Seite, damit Neuladen den Stand behält)
 async function seed(page, db){
-  await page.addInitScript(([k, v]) => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, v); } }, [KEY, JSON.stringify(db)]);
+  // Ein Firefox über FIREFOX_PATH ruft das auch auf der leeren Seite davor auf, dort gibt es keinen Speicher
+  await page.addInitScript(([k, v]) => { if (!location.protocol.startsWith('http')) return; if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem(k, v); } }, [KEY, JSON.stringify(db)]);
 }
 // Beantwortet die aktuelle Aufgabe absichtlich falsch oder unvollständig, egal welcher Typ
 async function answerWrong(page){

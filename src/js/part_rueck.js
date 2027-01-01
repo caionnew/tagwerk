@@ -248,9 +248,9 @@ function yearsHtml(){
   let cmp = '';
   if (ys[0].y === cy && ys[0].days) {
     const py = spanPrev(cy), p = spanSum(`${py}-01-01`, `${py}${today().slice(4)}`), w = v => (meas === 'secs' ? fmtMin(v) : v.toLocaleString('de-DE')).replace(/ /g, '\u00a0');
-    if (p.days) cmp = `<p class="legend">Bis ${fmtDayShort(today()).replace(' ', '\u00a0')}: ${w(ys[0][meas])} in\u00a0${cy}, ${w(p[meas])} in\u00a0${py}.</p>`;
+    if (p.days) cmp = `<p class="legend">Bis ${fmtDayShort(today()).replace(' ', '\u00a0')}: ${nobr(`${w(ys[0][meas])} in ${cy},`)} ${nobr(`${w(p[meas])} in ${py}.`)}</p>`;
   }
-  return `<h2 class="grp" id="jahre">Jahr für Jahr</h2><div class="chart yrs">${seg}<div class="yr-ax" aria-hidden="true"><span>${MONTHS.map(m => `<i>${m[0]}</i>`).join('')}</span></div>${ys.map(Y => yearRow(Y, meas, max)).join('')}${cmp}${langKey('')}</div>`;
+  return `<h3 class="grp" id="jahre">Jahr für Jahr</h3><div class="chart yrs">${seg}<div class="yr-ax" aria-hidden="true"><span>${MONTHS.map(m => `<i>${m[0]}</i>`).join('')}</span></div>${ys.map(Y => yearRow(Y, meas, max)).join('')}${cmp}${langKey('')}</div>`;
 }
 // Im Sprach-Tab das Können am Ende jedes Jahrs untereinander; das laufende ab der vierten Woche, vorher stünde zweimal dasselbe da
 function yearSkillHtml(lang){
@@ -261,7 +261,7 @@ function yearSkillHtml(lang){
   const ef = errFrom(lang), n = v => (v ? v.toLocaleString('de-DE') : '–'), q = v => (v == null ? '–' : pct(v));
   const data = rows.map(y => { const end = y === cy ? t : `${y}-12-31`, s = standAt(lang, end) || {}; return [y, n(s.m), n(s.a), n(s.w), q(ef && end >= ef ? errAt(lang, end) : null), q(retOver(lang, `${y}-01-01`, end))]; });
   const keep = [1, 2, 3, 4, 5].filter(i => data.some(r => r[i] !== '–')), head = ['', termBtn('gefestigt', 'gefestigt'), termBtn('verankert', 'verankert'), 'Wörter', 'Fehler', 'Behalten'];
-  return `<h2 class="grp">Jahr für Jahr</h2><div class="chart"><table class="dt ys"><thead><tr><th scope="col"><span class="sr-only">Stand am Jahresende</span></th>${keep.map(i => `<th scope="col">${head[i]}</th>`).join('')}</tr></thead><tbody>${data.map(r => `<tr><th scope="row">${r[0] === cy ? 'heute' : r[0]}</th>${keep.map(i => `<td>${r[i]}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="legend">Sätze, Wörter und Fehlerquote am Jahresende${keep.includes(5) ? ', Behalten über das Jahr' : ''}.</p></div>`;
+  return `<h3 class="grp">Jahr für Jahr</h3><div class="chart"><table class="dt ys"><thead><tr><th scope="col"><span class="sr-only">Stand am Jahresende</span></th>${keep.map(i => `<th scope="col">${head[i]}</th>`).join('')}</tr></thead><tbody>${data.map(r => `<tr><th scope="row">${r[0] === cy ? 'heute' : r[0]}</th>${keep.map(i => `<td>${r[i]}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="legend">Sätze, Wörter und Fehlerquote am Jahresende${keep.includes(5) ? ', Behalten über das Jahr' : ''}.</p></div>`;
 }
 
 /* ---------- Das Blatt ---------- */

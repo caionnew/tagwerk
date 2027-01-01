@@ -7,7 +7,7 @@ test('Je Monat ohne Wischen, Jahr für Jahr mit einer Zeile je Jahr; das Blatt b
   await page.goto(APP);
   await page.click('[data-a=tab][data-v=progress]');
   await page.click('[data-a=ptab][data-t=all]');
-  await expect(page.locator('h2.grp', { hasText:/^Lernzeit$/ })).toHaveCount(1);
+  await expect(page.locator('.grp', { hasText:/^Lernzeit$/ })).toHaveCount(1);
   await expect(page.locator('.mins .mchart .mc')).toHaveCount(14);
   await page.click('[data-a=minmode][data-v=m]');
   await expect(page.locator('.mins .mchart .mc')).toHaveCount(12);

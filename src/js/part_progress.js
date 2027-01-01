@@ -155,7 +155,7 @@ function minutesHtml(){
   // Je Monat nach acht Wochen (seit 24.144.0; vorher gab es die Lernzeit über Monate nur als „Stärkster Monat“ in „Jahr für Jahr“)
   const canM = !!first && dayDiff(today(), first) >= 56, mo = canM ? monthStats() : [], modeM = canM && S.minMode === 'm';
   const mseg = canM ? `<div class="seg2 pcr" role="radiogroup" aria-label="Zeitraum">${[['d', 'Letzte 14 Tage'], ['m', 'Je Monat']].map(([v, l]) => `<button type="button" role="radio" aria-checked="${(modeM ? 'm' : 'd') === v}" data-a="minmode" data-v="${v}">${l}</button>`).join('')}</div>` : '';
-  if (modeM) return `<h2 class="grp">Lernzeit</h2>${mseg}<div class="chart mins">${monthsHtml(mo)}</div>`;
+  if (modeM) return `<h3 class="grp">Lernzeit</h3>${mseg}<div class="chart mins">${monthsHtml(mo)}</div>`;
   const data = minSpan().map(x => Object.assign(x, { pre:!!first && x.key < first, act:Object.fromEntries(MIN_LANGS.map(l => [l, actOf(x.days, l)])) }));
   if (!data.some(x => minTasks(x) > 0) && !Object.keys(DB.log).some(k => MIN_LANGS.some(l => (dayLog(k, l).secs || 0) > 0))) return '';
   const sel = minPicked(data), t = today();
@@ -181,7 +181,7 @@ function minutesHtml(){
   const free = streakData().free, freeKey = data.some(x => !x.pre && free.has(x.key) && !minTasks(x)) ? '<span><i class="sq c0 fr"></i>Pausetag</span>' : '';
   const key = none ? '' : activeLangs().length > 1 ? `<p class="legend keyrow mkey"><span><i class="sq m-sv"></i>Schwedisch</span><span><i class="sq m-es"></i>Spanisch</span>${avgKey}${freeKey}</p>` : avgKey || freeKey ? `<p class="legend keyrow mkey">${avgKey}${freeKey}</p>` : '';
   const unm = data.some(x => minTasks(x) > 0 && !minSecs(x)) ? '<p class="legend">„–“: geübt, noch ohne Zeitmessung.</p>' : '';
-  return `<h2 class="grp">${canM ? 'Lernzeit' : 'Lernzeit, letzte 14 Tage'}</h2>${mseg}<div class="chart mins">
+  return `<h3 class="grp">${canM ? 'Lernzeit' : 'Lernzeit, letzte 14 Tage'}</h3>${mseg}<div class="chart mins">
     <div class="kpis mk">${kp.map(([v, lab]) => `<div><b>${v}</b><span>${lab}</span></div>`).join('')}</div>
     ${prevTxt ? `<p class="legend mprev">${prevTxt}</p>` : ''}
     ${ch}${key}${unm}
@@ -388,6 +388,18 @@ function matureGain(lang){
   for (let k = 7; k <= 10; k++) { const x = DB.snap && DB.snap[addDays(t, -k)]; if (x && x[lang] && x[lang].m != null) return { d:matureCount(lang) - x[lang].m, days:k }; }
   return null;
 }
+/* ----- Gliederung (seit 27.1.9) -----
+   Abschnitte einer Seite stehen in Gruppen, von heute zurück bis zum Anfang: erst der Stand, dann die letzten Wochen, zuletzt die Jahre, in
+   „Alle“ wie in jeder Sprache. Eine Gruppe mit nur einem Abschnitt trägt dessen Namen, eine leere fehlt. */
+function secHtml(title, ...parts){
+  const p = parts.filter(Boolean); if (!p.length) return '';
+  return p.length === 1 ? p[0].replace('<h3 class="grp"', '<h2 class="sec"').replace('</h3>', '</h2>') : `<h2 class="sec">${title}</h2>${p.join('')}`;
+}
+// Nomen mit zuletzt falschem Genus, eine Zeile unter „Wie du Fehler machst“
+function genusTraps(lang){
+  const gl = (DB.genus && DB.genus[lang]) || {}, traps = Object.keys(gl).filter(w => gl[w].last === 0);
+  return traps.length ? `<p class="legend below">Genus-Fallen: ${esc(traps.slice(0, 6).map(w => { const it = GENUS[lang].find(x => x[0] === w), g = gl[w].g || (it && it[1]); return g ? `${g} ${w}` : w; }).join(', '))}. <button type="button" class="link inl" data-a="form" data-g="genus_${lang}">Genus üben</button></p>` : '';
+}
 function viewProgress(){
   const tab = S.ptab || 'all';
   const lang = tab === 'all' ? S.lang : tab, L = LANG[lang];
@@ -427,16 +439,12 @@ function viewProgress(){
     <p class="breakdown">Längste Serie: ${plural(sd.longest, 'Tag', 'Tage')}.</p>
     ${firstDate ? `<div class="kpis k4"><div><b>${tot.dayCount.toLocaleString('de-DE')}</b><span>${tot.dayCount === 1 ? 'Übungstag' : 'Übungstage'}</span></div><div><b>${tw.toLocaleString('de-DE')}</b><span>${tw === 1 ? 'Tagwerk' : 'Tagwerke'}</span></div><div><b>${tot.n.toLocaleString('de-DE')}</b><span>${tot.n === 1 ? 'Aufgabe' : 'Aufgaben'}</span></div><div><b>${bigTime(tot.secs)[0]}</b><span>${bigTime(tot.secs)[1]}</span></div></div>${activeLangs().length > 1 ? `<p class="kmeta"><span>Tagwerke:</span>${activeLangs().map(l => `<span class="kmi"><i class="sq rl-${l}-sq"></i>${LANG[l].deName} ${tagwerkCount(l).toLocaleString('de-DE')}</span>`).join('')}</p>` : ''}<p class="kmeta">seit ${firstDate.getDate()}. ${MONTHS[firstDate.getMonth()]} ${firstDate.getFullYear()}</p>` : ''}
   </section>
-  <h2 class="grp">Übungstage</h2>
+  ${summary ? `<div class="langsums${(summary.match(/class="langsum"/g) || []).length === 1 ? ' one' : ''}">${summary}</div>` : ''}
+  ${secHtml('Gewohnheit', `<h3 class="grp">Übungstage</h3>
   <div class="chart">${cal.svg}
     <p class="legend calleg"><span><i class="sq ds"></i>Tagwerk Schwedisch</span><span><i class="sq de"></i>Tagwerk Spanisch</span><span><i class="sq db"></i>beide Sprachen</span><span><i class="sq pb"></i>nur etwas geübt</span><span><i class="sq c0 fr"></i>Pausetag, Serie hält</span></p>
-    ${S.calDay ? dayCard(S.calDay) : `<p class="legend chint">${cal.first ? `${cal.active.toLocaleString('de-DE')} von ${cal.total.toLocaleString('de-DE')} Tagen geübt.` : 'Noch keine Übungstage.'}</p>`}</div>
-  ${minutesHtml()}
-  ${yearsHtml()}
-  ${hoursHtml()}
-
-  ${summary ? `<h2 class="grp">Sprachen</h2><div class="langsums${(summary.match(/class="langsum"/g) || []).length === 1 ? ' one' : ''}">${summary}</div>` : ''}
-  ${wayHtml()}`;
+    ${S.calDay ? dayCard(S.calDay) : `<p class="legend chint">${cal.first ? `${cal.active.toLocaleString('de-DE')} von ${cal.total.toLocaleString('de-DE')} Tagen geübt.` : 'Noch keine Übungstage.'}</p>`}</div>`, minutesHtml(), hoursHtml())}
+  ${secHtml('Auf lange Sicht', yearsHtml(), wayHtml())}`;
   }
   return `${head}${noticeHtml()}
   <section class="today">
@@ -451,20 +459,15 @@ function viewProgress(){
         ${(() => { const nl = newLeft(lang); return `<div><b>${nl.left.toLocaleString('de-DE')}</b><span>neue Sätze übrig${nl.reach ? `, ${nl.reach}` : ''}</span></div>`; })()}
       </div>`; })() : ''}
   </section>
-  ${progressChart(lang)}
-  ${yearSkillHtml(lang)}
-  ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>${retHtml(lang, ret, rev30, revOk30, pLow, rh.lage)}` : ''}
-  <h2 class="grp">Wiederholungen und neue Sätze</h2>
+  ${secHtml('Sätze und Wörter', progressChart(lang),
+    ret != null ? `<h3 class="grp">Behalten, letzte 30 Tage</h3>${retHtml(lang, ret, rev30, revOk30, pLow, rh.lage)}` : '',
+    `<h3 class="grp">Wiederholungen und neue Sätze</h3>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
-  ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
-  ${anhiebHtml(lang)}
-  ${topicListHtml(lang)}
-  ${errorWaysHtml(lang)}
-  ${hearLevelsHtml(lang)}
-  ${writingTrendHtml(lang)}
-  ${(() => { const gl = (DB.genus && DB.genus[lang]) || {}, traps = Object.keys(gl).filter(w => gl[w].last === 0);
-    return traps.length ? `<p class="legend below">Genus-Fallen: ${esc(traps.slice(0, 6).map(w => { const it = GENUS[lang].find(x => x[0] === w), g = gl[w].g || (it && it[1]); return g ? `${g} ${w}` : w; }).join(', '))}. <button type="button" class="link inl" data-a="form" data-g="genus_${lang}">Genus üben</button></p>` : ''; })()}
-  ${collected.length ? `<h2 class="grp">Gesammelte Sätze (${collected.length})</h2><div class="rows">${collected.slice().reverse().slice(0, S.colAll ? 9999 : 5).map(o => `<div class="row static"><span class="txt"><span class="rt" lang="${lang}">${esc(o.target)}</span><span class="rd">${esc(o.de)}</span></span><button type="button" class="link${S.armed === 'del:' + o.id ? ' armed' : ''}" data-a="coldel" data-id="${o.id}">${S.armed === 'del:' + o.id ? 'Wirklich entfernen?' : 'Entfernen'}</button>${S.armed === 'del:' + o.id ? '<span class="armnote">Der Lernstand geht verloren.</span>' : ''}</div>`).join('')}</div>${collected.length > 5 ? `<div class="btnrow"><button type="button" class="ghost" data-a="colall">${S.colAll ? 'Weniger anzeigen' : `Alle ${collected.length} anzeigen`}</button></div>` : ''}` : ''}
+  ${forecastHtml(fc, pastDays(lang, fc[0].ds))}`)}
+  ${secHtml('Grammatik und Fehler', anhiebHtml(lang), errTrendHtml(lang), topicListHtml(lang), errorWaysHtml(lang) + genusTraps(lang))}
+  ${secHtml('Hören und Schreiben', hearLevelsHtml(lang), writingTrendHtml(lang))}
+  ${secHtml('Auf lange Sicht', yearSkillHtml(lang))}
+  ${collected.length ? `<h3 class="grp">Gesammelte Sätze (${collected.length})</h3><div class="rows">${collected.slice().reverse().slice(0, S.colAll ? 9999 : 5).map(o => `<div class="row static"><span class="txt"><span class="rt" lang="${lang}">${esc(o.target)}</span><span class="rd">${esc(o.de)}</span></span><button type="button" class="link${S.armed === 'del:' + o.id ? ' armed' : ''}" data-a="coldel" data-id="${o.id}">${S.armed === 'del:' + o.id ? 'Wirklich entfernen?' : 'Entfernen'}</button>${S.armed === 'del:' + o.id ? '<span class="armnote">Der Lernstand geht verloren.</span>' : ''}</div>`).join('')}</div>${collected.length > 5 ? `<div class="btnrow"><button type="button" class="ghost" data-a="colall">${S.colAll ? 'Weniger anzeigen' : `Alle ${collected.length} anzeigen`}</button></div>` : ''}` : ''}
 
 `;
 }

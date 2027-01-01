@@ -556,12 +556,12 @@ function errTrendHtml(lang){
   const extra = a ? `, ${dayDiff(z.ds, a.ds) >= 27 ? 'vor 4 Wochen' : `am ${pcDate(a.ds)}`} ${then}` : '';
   const D = { pts, cells, span:dayDiff(z.ds, pts[0].ds) };
   const dots = [{ y:pts.map(p => (p.mu == null ? null : Y(p.mu))), cls:'d-bad' }];
-  return `<div class="chart erchart"><p class="pcstat"><b>${pct(z.mu)}</b> ${termBtn('schaetzung', 'Fehlerquote')}${extra}</p>`
+  return `<h3 class="grp">Fehlerquote</h3><div class="chart erchart"><p class="pcstat"><b>${pct(z.mu)}</b> ${termBtn('schaetzung', 'im Schnitt')}${extra}</p>`
     + pcSvg(D, inner, grid, dots, `Fehlerquote im Schnitt deiner Themen im Verlauf: jetzt ${pct(z.mu)}`, 'ercsvg') + pcCells(D) + '</div>';
 }
 function topicListHtml(lang){
   // id: Ziel der übrigen Themen auf Heute (toerr)
-  const M = topicModel(lang), C = topicChange(lang), cl = clearSet(lang), head = '<h2 class="grp" id="themen">Themen</h2>' + errTrendHtml(lang);
+  const M = topicModel(lang), C = topicChange(lang), cl = clearSet(lang), head = '<h3 class="grp" id="themen">Themen</h3>';
   const est = M.fitted ? M.topics.filter(x => x.n >= MODEL.MIN_N) : [], known = new Set(est.map(x => x.id));
   const rest = topicIds(lang).filter(id => !known.has(id) && trapMeta(lang, id));
   const restLine = rest.length ? `<p class="legend">${est.length ? 'Noch ohne Schätzung' : 'Regel und Beispiele'}: ${rest.map((id, i) => nobr(`<button type="button" class="link inl" data-a="topic" data-t="${id}">${esc(keepHyph(trapLabel(lang, id)))}</button>${focusTag(lang, id) ? ' (Schwerpunkt)' : ''}${i < rest.length - 1 ? ',' : '.'}`)).join(' ')}</p>` : '';
@@ -634,7 +634,7 @@ function errorWaysHtml(lang){
   const hard = hardSentences(lang), T = typeModel(lang), W = rateModel(lang, 'w');
   const types = T.fitted ? T.topics.filter(x => x.n >= MODEL.MIN_N && ERR_TYPES[x.id]) : [];
   const classes = W.fitted ? W.topics.filter(x => x.n >= MODEL.MIN_N && WC_LABEL[x.id]) : [];
-  const head = '<h2 class="grp">Wie du Fehler machst</h2>';
+  const head = '<h3 class="grp">Wie du Fehler machst</h3>';
   if (!types.length && !classes.length && !hard.length) return '';
   // Reiter ohne Daten fehlen (Wortart erst mit Schätzungen, seit 24.112.0 statt der Fehlerarten als Anzahl); „Sätze“ immer
   const tabs = [['t', 'Übungsart', types.length], ['e', 'Wortart', classes.length], ['s', 'Sätze', 1]].filter(x => x[2]);
@@ -673,7 +673,7 @@ function hoursHtml(){
   const best = hourPeak(h);
   const bars = h.map((v, i) => `<rect x="${i * 13 + 1}" y="${H - 14 - Math.max(v ? 2 : 0, v / max * (H - 18))}" width="11" height="${Math.max(v ? 2 : 0, v / max * (H - 18))}" rx="2" class="${i === best || i === (best + 1) % 24 ? 'hb hi' : 'hb'}"/>`).join('');
   const ticks = [0, 6, 12, 18].map(i => `<text x="${i * 13 + 1}" y="${H - 2}">${i}</text>`).join('') + `<text x="${W}" y="${H - 2}" text-anchor="end">24</text>`;
-  return `<h2 class="grp">Wann du übst</h2><div class="chart"><svg class="hours" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufgaben nach Uhrzeit"><line x1="0" x2="${W}" y1="${H - 13}" y2="${H - 13}" class="axis"/>${bars}${ticks}</svg><p class="legend">Am häufigsten zwischen ${best} und ${(best + 2) % 24} Uhr, letzte\u00a060\u00a0Tage.</p></div>`;
+  return `<h3 class="grp">Wann du übst</h3><div class="chart"><svg class="hours" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufgaben nach Uhrzeit"><line x1="0" x2="${W}" y1="${H - 13}" y2="${H - 13}" class="axis"/>${bars}${ticks}</svg><p class="legend">Am häufigsten zwischen ${best} und ${(best + 2) % 24} Uhr, letzte\u00a060\u00a0Tage.</p></div>`;
 }
 // Verschiedene Wörter (Grundformen) in deinen Sätzen
 function vocabCount(lang){

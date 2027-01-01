@@ -1,10 +1,10 @@
 // Browser-Tests gegen dist/ (vorher: npm run build), ausgeliefert über einen lokalen Server wie auf GitHub Pages:
 // mit Service Worker, eigenem Speicher je Test und echtem Neuladen. Handygröße wie ein typisches Android-Gerät.
 // Eigenes Chromium: CHROMIUM_PATH=/pfad/zu/chrome npm run test:e2e
-// Zusätzlich Firefox: PW_FIREFOX=1 npx playwright test --project=firefox (vorher: npx playwright install firefox)
+// Zusätzlich Firefox: PW_FIREFOX=1 npx playwright test --project=firefox (vorher: npx playwright install firefox), eigener: FIREFOX_PATH=…
 const { defineConfig } = require('@playwright/test');
 const chromium = { name:'chromium', use:{ browserName:'chromium', launchOptions:process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {} } };
-const firefox = { name:'firefox', use:{ browserName:'firefox' } };
+const firefox = { name:'firefox', use:{ browserName:'firefox', ...(process.env.FIREFOX_PATH ? { channel:'moz-firefox', launchOptions:{ executablePath:process.env.FIREFOX_PATH } } : {}) } };
 module.exports = defineConfig({
   testDir:'tests/e2e',
   timeout:60000,

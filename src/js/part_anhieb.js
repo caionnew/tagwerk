@@ -68,7 +68,7 @@ function anhiebHtml(lang){
     const idx = pts.map((_, i) => i), lv = stackLevels(pts, idx, [o => o.lo, o => o.hi - o.lo]);
     more = pcSvg(D, `<path d="${bandPath(idx, lv[1], lv[2], X, Y)}" class="pca a-y"/><path d="${linePath(idx, pts.map(o => o.p), X, Y)}" class="pcl l-md"/>`, grid, [{ y:pts.map(o => Y(o.p)), cls:'d-a' }], `Neue B2-Sätze auf Anhieb richtig je Monat, geschätzt: jetzt ${pct(z.p)}`, 'anhsvg') + pcCells(D);
   }
-  return `<h2 class="grp">Neue Sätze auf Anhieb</h2><div class="chart anhc"><p class="pcstat"><b>${pct(z.p)}</b> ${termBtn('anhieb', 'richtig auf B2')}${then}</p>${more}</div>`;
+  return `<h3 class="grp">Neue Sätze auf Anhieb</h3><div class="chart anhc"><p class="pcstat"><b>${pct(z.p)}</b> ${termBtn('anhieb', 'richtig auf B2')}${then}</p>${more}</div>`;
 }
 /* ----- Im Rückblick: Wert am Ende und, im Jahr, davor ----- */
 // { x, y }: x der letzte Monat davor oder der erste im Zeitraum, wenn er mindestens zwei Monate zurückliegt; unter 10 neuen Sätzen null

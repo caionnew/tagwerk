@@ -104,6 +104,14 @@ function swipeFree(t){
   }
   return true;
 }
+// Im Fortschritt bleibt beim Wischen derselbe Abschnitt stehen (seit 27.1.9), so lassen sich die Sprachen vergleichen. Gibt es ihn drüben
+// nicht, gilt der nächste darüber, sonst der Anfang der Seite. „Hören: B1“ und „Hören: A2+“ sind derselbe
+const secKeys = () => [...document.querySelectorAll('#app .sec, #app .grp')].map(h => ({ k:h.textContent.replace(/[:(].*/, '').trim(), y:h.getBoundingClientRect().top }));
+const secMark = () => (window.scrollY < 80 ? null : secKeys().filter(x => x.y < window.innerHeight * 0.4).reverse());
+function secBack(m){
+  const now = m && secKeys(), a = now && m.find(x => now.some(y => y.k === x.k));
+  if (a) window.scrollBy(0, now.find(y => y.k === a.k).y - a.y); else window.scrollTo(0, 0);
+}
 function swipeHint(to, side){
   let h = $('.swipehint');
   if (!h) { h = document.createElement('div'); h.setAttribute('aria-hidden', 'true'); document.body.append(h); }
@@ -143,7 +151,7 @@ function swipeEnd(ts, cancel){
     app.style.transition = calm ? 'none' : 'transform .2s var(--ease), opacity .2s var(--ease)'; app.style.transform = ''; app.style.opacity = '';
     return;
   }
-  const sign = s.dx < 0 ? -1 : 1, go = () => (S.view === 'progress' ? setPtab(s.to) : setLang(s.to));
+  const sign = s.dx < 0 ? -1 : 1, go = () => { if (S.view !== 'progress') { setLang(s.to); return; } const m = secMark(); setPtab(s.to); secBack(m); };
   if (calm) { app.style.transition = 'none'; app.style.transform = ''; app.style.opacity = ''; go(); return; }
   // Hinaus in Wischrichtung, die neue Sprache kommt von der anderen Seite herein
   app.style.transition = 'transform .14s ease-in, opacity .14s ease-in'; app.style.transform = `translateX(${sign * s.w * 0.5}px)`; app.style.opacity = '0';

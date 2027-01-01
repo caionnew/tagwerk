@@ -52,22 +52,23 @@ test('Fehlerprotokoll älter als 120 Tage: Zahlen wandern in Wochensummen, der V
   after.forEach((v, i) => { if (v != null && before[i] != null) assert.ok(Math.abs(v - before[i]) < 0.03, `Stelle ${i}`); });
 });
 
-test('Themen: Karte mit Fehlerquote über die Zeit, Vergleich mit vor 4 Wochen; ohne drei Schätzungen keine Karte', () => {
+test('Fehlerquote: eigene Karte über den Themen, Vergleich mit vor 4 Wochen; ohne drei Schätzungen keine Karte', () => {
   setup(40);
-  const h = run(`topicListHtml('sv')`);
-  assert.match(h, /<h2 class="grp" id="themen">Themen<\/h2><div class="chart erchart">/);
-  assert.match(text(h), /^Themen \d+\s% Fehlerquote ?, vor 4 Wochen (\d+–)?\d+\s% (Heute|\S+) \d+\s% Schnitt \d+–\d+\s% 50-%-Bereich /);
-  assert.match(h, /data-k="schaetzung">Fehlerquote<\/button>/);
+  const h = run(`errTrendHtml('sv')`);
+  assert.match(h, /^<h3 class="grp">Fehlerquote<\/h3><div class="chart erchart">/);
+  assert.match(run(`topicListHtml('sv')`), /^<h3 class="grp" id="themen">Themen<\/h3><div class="chart"><div class="erows">/);
+  assert.match(text(h), /^Fehlerquote \d+\s% im Schnitt ?, vor 4 Wochen (\d+–)?\d+\s% (Heute|\S+) \d+\s% Schnitt \d+–\d+\s% 50-%-Bereich$/);
+  assert.match(h, /data-k="schaetzung">im Schnitt<\/button>/);
   assert.match(h, /id="ercsvg"/);
   const mu = run(`topicModel('sv').mu`);
-  assert.match(text(h), new RegExp(`^Themen ${Math.round(mu * 100)}\\s% Fehlerquote`));
+  assert.match(text(h), new RegExp(`^Fehlerquote ${Math.round(mu * 100)}\\s% im Schnitt`));
   setup(1);
-  assert.doesNotMatch(run(`topicListHtml('sv')`), /erchart/, 'zwei Tage, zwei Schätzungen');
+  assert.equal(run(`errTrendHtml('sv')`), '', 'zwei Tage, zwei Schätzungen');
 });
 
 // Vergleich mit vor 4 Wochen (seit 24.161.0): unsicherer Schnitt damals (50-%-Bereich über 3,5 Punkte) als Bereich, sonst als Zahl
 test('Themen: vor 4 Wochen als Bereich, solange der Schnitt damals unsicher war', () => {
-  const head = () => text(run(`topicListHtml('sv')`)).match(/vor 4 Wochen ([^%]+%)/)[1];
+  const head = () => text(run(`errTrendHtml('sv')`)).match(/vor 4 Wochen ([^%]+%)/)[1];
   const back = () => run(`(() => { const H = errHistory('sv'), z = H.pts[H.pts.length - 1]; return H.pts.find(p => dayDiff(z.end, p.end) <= 28 && p.mu != null); })()`);
   setup(32);
   let a = back();

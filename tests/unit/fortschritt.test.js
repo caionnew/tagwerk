@@ -26,11 +26,17 @@ test('Überblick: 81 Minuten statt „1 Stunden“, Sprachkarte nennt „heute g
 });
 
 // Seit 24.160.0: Zuwachs an gefestigten Sätzen statt „heute geübt“ (das zeigt der Kalender darüber), gegen den Tagesstand vor 7 bis 10 Tagen
+test('Gliederung: Gruppe mit Überschrift über ihren Abschnitten, allein trägt der Abschnitt sie selbst, eine leere Gruppe fehlt', () => {
+  const sec = (...p) => run(`secHtml('Gruppe', ${p.map(x => JSON.stringify(x)).join(', ')})`), a = '<h3 class="grp" id="a">A</h3><p>eins</p>', b = '<h3 class="grp">B</h3><p>zwei</p>';
+  assert.equal(sec(a, '', b), `<h2 class="sec">Gruppe</h2>${a}${b}`);
+  assert.equal(sec('', a), '<h2 class="sec" id="a">A</h2><p>eins</p>');
+  assert.equal(sec('', ''), '');
+});
 test('Sprachkarte: Zuwachs an gefestigten Sätzen in 7 Tagen, sonst der nächste Tagesstand bis 10 Tage zurück', () => {
   const tile = (back, m) => { run(`(() => { DB = freshDB(); const t = today(); DB.log = { [t]: { sv: { n: 30, secs: 600, rev: 12, revOk: 11 } } }; DB.done = { [t]: true }; DB.st = {};
     BANK.sv.slice(0, 20).forEach((i, k) => { DB.st[i.id] = { ok: 3, bad: 0, alts: [], s: 30, d: 5, ivl: k < 12 ? 30 : 3, last: t, due: addDays(t, 3), reps: 3 }; });
     DB.snap = ${back} ? { [addDays(t, -${back})]: { sv: { n: 15, m: ${m}, k: 14 } } } : {}; S.view = 'progress'; S.ptab = 'all'; })()`);
-    return text(run('viewProgress()')).match(/Sprachen Schwedisch (.*?) Dein Weg/)[1]; };
+    return text(run('viewProgress()')).match(/seit \d+\. \S+(?: \d{4})? Schwedisch (.*?) Gewohnheit/)[1]; };
   assert.match(tile(7, 5), /^12 gefestigte Sätze \+7 in 7 Tagen Behalten 92[\u00a0 ]%$/);
   assert.match(tile(9, 12), /^12 gefestigte Sätze ±0 in 9 Tagen /);
   assert.match(tile(8, 14), /^12 gefestigte Sätze −2 in 8 Tagen /);
@@ -308,7 +314,7 @@ test('Themenliste und Karte „Wie du Fehler machst“: Legende unter der Grafik
   assert.match(html, /aria-label="Adjektivendungen[^"]*, klar über Schnitt(, Schwerpunkt der Woche)?"/);
   // Karte: Übungsart vorgewählt, sobald drei Übungsarten Daten haben, auch unter 8 Fehlern
   html = run(`errorWaysHtml('sv')`);
-  assert.match(html, /^<h2 class="grp">Wie du Fehler machst<\/h2>/);
+  assert.match(html, /^<h3 class="grp">Wie du Fehler machst<\/h3>/);
   assert.ok(html.includes('aria-checked="true" data-a="errtab" data-t="t"'));
   // „Wortart“ erst mit Schätzungen je Wortart (w:), hier keine
   assert.deepEqual([...html.matchAll(/data-a="errtab" data-t="(\w)"/g)].map(m => m[1]), ['t', 's']);
@@ -419,8 +425,8 @@ test('Sprach-Tab: neue Sätze übrig mit Reichweite; Lernminuten erklären den g
   const end = run(`(() => { const d = dateOf(addDays(today(), Math.round(${left} / (57 / 20)))); return MONTHS_FULL[d.getMonth()] + ' ' + d.getFullYear(); })()`);
   assert.ok(p.includes(`${left.toLocaleString('de-DE')} neue Sätze übrig, bis etwa ${end}`), p.slice(0, 200));
   // Weniger als 14 Tage Daten oder keine neuen Sätze: ohne Reichweite
-  setup(10, 3); assert.match(text(run('viewProgress()')), /neue Sätze übrig Verlauf/);
-  setup(20, 0); assert.match(text(run('viewProgress()')), /neue Sätze übrig Verlauf/);
+  setup(10, 3); assert.match(text(run('viewProgress()')), /neue Sätze übrig Sätze und Wörter Verlauf/);
+  setup(20, 0); assert.match(text(run('viewProgress()')), /neue Sätze übrig Sätze und Wörter Verlauf/);
   assert.equal(run(`(() => { const x = Object.assign({}, newLeft('sv')); return x.reach; })()`), '');
   // Viel Tempo: Tage und Wochen statt eines Monats
   const l2 = setup(20, 120), d2 = Math.round(l2 / (19 * 120 / 20)); assert.equal(run(`newLeft('sv').reach`), `für etwa ${d2} Tage`);

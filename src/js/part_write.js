@@ -232,7 +232,7 @@ function writingTrendHtml(lang){
   const val = [['Wörter pro Satz', x => x.m.avg, 1], ['Zeitformen pro Text', x => x.m.tenses.length, 1], ['Nebensätze pro Text', x => x.m.subs, 1], ['LIX', x => x.m.lix, 0]];
   const rows = val.map(([l, f, dec]) => { const a = avg(first, f), b = avg(last, f); return `<div><b>${b.toFixed(dec).replace('.', ',')}</b><span>${l}</span><span class="${b > a + 0.05 ? 'up' : 'dim'}">anfangs ${a.toFixed(dec).replace('.', ',')}</span></div>`; }).join('');
   const total = list.reduce((s, x) => s + x.m.words, 0);
-  return `<h2 class="grp">Schreiben</h2><div class="chart"><div class="kpis k4">${rows}</div><p class="legend">${list.length} Texte, zusammen ${total.toLocaleString('de-DE')} Wörter.</p></div>`;
+  return `<h3 class="grp">Schreiben</h3><div class="chart"><div class="kpis k4">${rows}</div><p class="legend">${list.length} Texte, zusammen ${total.toLocaleString('de-DE')} Wörter.</p></div>`;
 }
 function archiveHtml(lang){
   const list = (DB.texts || []).filter(x => x.lang === lang).slice().reverse();

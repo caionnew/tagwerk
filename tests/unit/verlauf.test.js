@@ -59,7 +59,7 @@ test('Monotone Kurven: Steigung null an Extremstellen, harmonisches Mittel sonst
 test('Verlauf: drei Reiter, Sätze vorgewählt; Kopfzeile mit Zuwachs; Werte unter dem Diagramm sind der Stand jetzt', () => {
   setup();
   const h = run(`progressChart('sv')`);
-  assert.match(h, /<h2 class="grp">Verlauf<\/h2>/);
+  assert.match(h, /<h3 class="grp">Verlauf<\/h3>/);
   assert.deepEqual([...h.matchAll(/data-a="pctab" data-t="(\w)"/g)].map(x => x[1]), ['s', 'w', 'g']);
   assert.match(h, /aria-checked="true" data-a="pctab" data-t="s">Sätze/);
   assert.match(text(h), /^Verlauf Sätze Wörter Gedächtnis [+−]?\d+ gefestigt, \+\d+ geübt in 30 Tagen Heute /);
@@ -114,7 +114,7 @@ test('Verlauf: ohne Wortstände kein Reiter Wörter; unter einer Woche kein Verl
   app.run(`S.ptab = 'sv'; S.view = 'progress'`);
   const p = run('viewProgress()');
   assert.doesNotMatch(p, /Stand der Sätze|distline/);
-  assert.equal((p.match(/<h2 class="grp">Verlauf<\/h2>/g) || []).length, 1);
+  assert.equal((p.match(/<h3 class="grp">Verlauf<\/h3>/g) || []).length, 1);
 });
 
 test('Verlauf: kurzer Verlauf vergleicht mit dem Anfang („seit …“), langer bietet Letztes Jahr und Seit Beginn', () => {

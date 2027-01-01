@@ -4,6 +4,13 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 
 ## Geprüft und zurückgestellt
 
+- **„Fortschritt“ unterteilen, andere Wege (1.1.2027; gebaut in 27.1.9: Gruppen mit Überschrift auf einer Seite):**
+  - *„Jahr für Jahr“ als dritter Reiter der Lernzeit* (B): kürzer, aber versteckt, und es zeigt auch Aufgaben und gefestigte Sätze. In der Sprache ginge es nicht.
+  - *Eigener Reiter „Jahre“ neben Alle, SV und ES* (B−): mischt Sprache und Zeitraum in einem Schalter; im ersten Jahr fast leer.
+  - *Unterreiter je Sprache (Sätze, Grammatik, Hören)* (B−): drei kurze Seiten statt einer langen, dafür mit Kopf, Verlauf und unterer Leiste vier Schalter übereinander, und Hören sähe man kaum noch. Wieder ansehen, wenn eine Sprache über sieben Bildschirme wächst.
+  - *Sprungmarken oben* (C+): Die Zeile wäre nur oben zu sehen, wo man sie am wenigsten braucht; mitlaufend nähme sie dauernd Platz.
+  - *Gruppen zum Zuklappen* (C+): Nach dem Zuklappen sieht man eine Veränderung nicht mehr, und gerade die zeigt die Seite.
+
 - **Zurücksetzen sichern, andere Wege (25.12.; gebaut in 26.12.34: Blatt, Backup-Taste, sieben Tage wiederherstellbar):**
   - *Bestätigung eintippen oder warten müssen* (C): hält auf, und wer es ernst meint, kommt trotzdem nicht zurück.
   - *Die Zeile weiter von „Backup einspielen“ wegrücken* (C+): mit dem Blatt kaum noch wichtig.

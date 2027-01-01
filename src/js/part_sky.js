@@ -162,13 +162,16 @@ function skyLayer(){
 // so bleibt beim Wechsel der Reiter der obere Rand gleich (seit 24.169.2; vorher Üben und Fortschritt insgesamt nur zu 40 %).
 function skyZone(){
   if (!SKY) return;
-  const s = SKY.el.style, mode = SKY.el.dataset.mode, y = window.scrollY || 0, far = '700px';
+  const s = SKY.el.style, mode = SKY.el.dataset.mode, far = '700px';
+  // In der Aufgabe hängt nichts an der Lage: nicht danach fragen, sonst ordnet der Browser die Seite zweimal an
+  if (mode === 'strip') { s.removeProperty('--sky-t2'); s.setProperty('--sky-t0', '0px'); s.setProperty('--sky-t1', far); return; }
+  const y = window.scrollY || 0;
   const z = mode === 'home' ? $('#app .hello') : mode === 'tab' ? [...document.querySelectorAll('#app h1, #app h2, #app .notice, #app .row, #app section')].filter(e => e.getBoundingClientRect().height)[0] : null;
   // Auf „Heute“ endet der Himmel unter der Tageskarte (--sky-t2, seit 24.171.0): Die Karte ist kürzer geworden, die Überschrift
   // darunter lag sonst noch im Himmel (hell 4,4 : 1). Sonst blendet er über die untere Hälfte der Ebene aus.
   const hero = mode === 'home' && $('#app .today.hero');
   if (hero) s.setProperty('--sky-t2', `${Math.round(hero.getBoundingClientRect().bottom + y + 24)}px`); else s.removeProperty('--sky-t2');
-  if (mode === 'strip' || !z) { s.setProperty('--sky-t0', '0px'); s.setProperty('--sky-t1', far); return; }
+  if (!z) { s.setProperty('--sky-t0', '0px'); s.setProperty('--sky-t1', far); return; }
   const r = z.getBoundingClientRect();
   s.setProperty('--sky-t0', `${Math.round(r.top + y)}px`); s.setProperty('--sky-t1', mode === 'home' ? `${Math.round(r.bottom + y)}px` : far);
 }
@@ -184,17 +187,23 @@ function skyTopMix(a, b, bg){
 }
 function skyTopColor(){
   const root = document.documentElement;
-  return skyTopMix(root.style.getPropertyValue('--sk1'), root.style.getPropertyValue('--sk2'), getComputedStyle(root).getPropertyValue('--bg').trim());
+  return skyTopMix(root.style.getPropertyValue('--sk1'), root.style.getPropertyValue('--sk2'), rootVar('--bg'));
 }
+// Farben aus style.css (--bg, --accent) hängen nur an hell oder dunkel: einmal gelesen statt bei jedem Zeichnen. getComputedStyle
+// rechnet gleich nach dem Zeichnen die Stile der ganzen Seite, und ein neuer Wert an der Wurzel macht das sofort wieder ungültig;
+// darum setzt varTo nur, was sich geändert hat (seit 27.1.14)
+const ROOT_VARS = {};
+function rootVar(name){ const k = name + matchMedia('(prefers-color-scheme: dark)').matches + (document.documentElement.dataset.theme || ''); return ROOT_VARS[k] || (ROOT_VARS[k] = getComputedStyle(document.documentElement).getPropertyValue(name).trim()); }
+const varTo = (el, name, v) => { if (el.style.getPropertyValue(name) !== String(v)) el.style.setProperty(name, v); };
 function skyRender(tick){
   const lang = document.body.dataset.lang || S.lang, now = Date.now(), st = skyState(now, lang, today()), el = skyLayer();
-  const bg = hexRgb((getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#F3F5F4').padEnd(7, '0'));
+  const bg = hexRgb((rootVar('--bg') || '#F3F5F4').padEnd(7, '0'));
   const root = document.documentElement;
-  root.dataset.sky = lum(bg) < 0.2 ? 'dark' : 'light';
-  st.c.forEach((c, i) => root.style.setProperty(`--sk${i + 1}`, skyTint(c, bg)));
+  const tone = lum(bg) < 0.2 ? 'dark' : 'light'; if (root.dataset.sky !== tone) root.dataset.sky = tone;
+  st.c.forEach((c, i) => varTo(root, `--sk${i + 1}`, skyTint(c, bg)));
   syncThemeColor();
   el.dataset.mode = S.view === 'home' ? 'home' : FOCUS_VIEWS.includes(S.view) ? 'strip' : 'tab';
-  el.style.setProperty('--au', st.aurora.toFixed(2)); el.style.setProperty('--fog', st.fog);
+  varTo(el, '--au', st.aurora.toFixed(2)); varTo(el, '--fog', st.fog);
   SKY.st = st;
   // Lage von Gruß oder Überschrift jedes Mal neu (nach dem Laden der Schrift oder einem Hinweis kann sie sich verschoben haben)
   skyZone();
@@ -205,7 +214,7 @@ function skyRender(tick){
   const p = skyProgress(lang), prev = SKY.lastP[lang] != null ? SKY.lastP[lang] : 0;
   const cv = deco.querySelector('.sky-art'), art = st.sun || !!st.lake;
   cv.classList.toggle('on', art);
-  SKY.acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+  SKY.acc = rootVar('--accent');
   // Glut: im nächsten Bild auf den neuen Stand, damit der Übergang greift; Funken, wenn das Tagwerk geschafft ist (nach dem Wachsen)
   // oder an Feuer- und Funkenabenden
   const sparks = st.fest === 'fire' || st.fest === 'spark' || p >= 1;
@@ -516,12 +525,13 @@ function skyFlare(lang){
   const calm = on => { if (SKY && SKY.el) SKY.el.classList.toggle('hold', on); }; calm(true);
   let t0 = 0, mask = null;
   const step = now => {
-    if (!t0) { t0 = now; mask = flareMask(cv, W, H, cv.width, cv.height, au); }
+    // Die Aussparung der Schrift erst nach dem ersten Bild des Ergebnisses, nicht davor; gebraucht wird sie ab dem Stempel
+    if (!t0) { t0 = now; setTimeout(() => { if (cv.isConnected) mask = flareMask(cv, W, H, cv.width, cv.height, au); }, 0); }
     const t = (now - t0) / 1000;
     // Wer weitergeht, nimmt es nicht mit
     if (t > FLARE.end || S.view !== 'runDone') { calm(false); auBuf.im = auBuf.sum = solBuf.P = null; return cv.remove(); }
     // Vor dem Stempel ist nichts zu sehen und nichts zu rechnen; danach jedes Bild, das der Bildschirm hergibt
-    if (t > FLARE.wait) flareDraw(x, kind, W, H, t, dark, st, seed, mask);
+    if (t > FLARE.wait && mask) flareDraw(x, kind, W, H, t, dark, st, seed, mask);
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

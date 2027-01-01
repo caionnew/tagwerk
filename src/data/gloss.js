@@ -12073,7 +12073,7 @@ puesta|poner|gestellt, gelegt (Partizip, weiblich); puesta de sol = Sonnenunterg
 
 /* Aus den Generator-Daten erzeugte Einträge (Substantive, Adjektive, Verbformen) */
 const SV_VERB_DE = { äta:'essen', dricka:'trinken', skriva:'schreiben', läsa:'lesen', se:'sehen', gå:'gehen', komma:'kommen', göra:'machen', ta:'nehmen', köpa:'kaufen', träffa:'treffen', springa:'laufen, rennen', flyga:'fliegen', simma:'schwimmen', vinna:'gewinnen', glömma:'vergessen', ringa:'anrufen', hitta:'finden', sjunga:'singen', få:'bekommen; dürfen', sova:'schlafen', åka:'fahren' };
-let GLOSS = { sv:{}, es:{} }, GLOSS_FORMS = null;
+let GLOSS = { sv:{}, es:{} }, GLOSS_FORMS = null, GLOSS_RUN = null;
 // Verben, deren Formen glossForms erzeugt hat: sv [Infinitiv, Gruppe], es [Infinitiv, Grundform] (für tools/verbformen.js)
 let GLOSS_VERBS = { sv:[], es:[] };
 // v: gebeugte Verbform (nicht Partizip); über solche Einträge führt lookupWord keine Mehrzahl zurück (comes ist nicht come)
@@ -12094,9 +12094,13 @@ function glossPut(lang, form, lemma, de, gen, v){
   y[2].split(' / ').forEach(w => { if (!what.includes(w)) what.push(w); });
   cur.de = `${x[1]} (${what.join(' / ')})`;
 }
+// Gelesen wird das Wörterbuch beim ersten Zugriff (seit 27.1.14): Das erste Bild braucht es nicht
 function buildGloss(){
+  const late = {}; ['sv', 'es'].forEach(l => Object.defineProperty(late, l, { enumerable:true, get(){ glossRead(); return GLOSS[l]; } }));
+  GLOSS = /** @type {any} */ (late); GLOSS_FORMS = null;
+}
+function glossRead(){
   GLOSS = { sv:{}, es:{} };
-  GLOSS_FORMS = null;
   const put = glossPut;
   ['sv', 'es'].forEach(lang => GLOSS_RAW[lang].split('\n').forEach(line => {
     const p = line.split('|');
@@ -12144,22 +12148,24 @@ function buildGloss(){
   [['veintiuno', ''], ['veintiún', 'veintiuno'], ['veintiuna', 'veintiuno']].forEach(([w, l]) => put('es', w, l, '21', true));
   Object.entries(SV_PRES).forEach(([inf, pres]) => put('sv', pres, inf, `${SV_VERB_DE[inf] || ''} (Präsens)`, true));
 }
-// Verbformen beider Sprachen erst beim ersten Nachschlagen (lookupWord, formWhy, Statistik): rund 20 000 Einträge, die den Start
-// sonst um gut 25 ms verzögern würden. Einträge von Hand und die übrigen erzeugten stehen schon da.
-function glossForms(){
-  if (GLOSS_FORMS === GLOSS) return;
-  GLOSS_FORMS = GLOSS;
-  GLOSS_VERBS = { sv:[], es:[] };
+// Verbformen beider Sprachen (rund 20 000 Einträge) nach dem ersten Bild in Häppchen (part_pause.js) oder, wenn lookupWord, formWhy
+// oder die Statistik früher fragen, der Rest am Stück. Einträge von Hand und die übrigen erzeugten stehen schon da.
+function glossRun(){ void GLOSS.sv; if (!GLOSS_RUN || GLOSS_RUN.g !== GLOSS) GLOSS_RUN = { g:GLOSS, ...inSteps(glossSteps) }; return GLOSS_RUN; }
+function glossForms(){ if (GLOSS_FORMS !== GLOSS) glossRun().all(); }
+function* glossSteps(){
+  const verbsOf = GLOSS_VERBS = { sv:[], es:[] };
   const put = glossPut;
   // Schwedisch: Formen der Verben des Wörterbuchs (svConj, verbformen.js); die Gruppe aus den Formen, die schon dastehen (svGroup)
   const svForms = new Map();
-  Object.entries(GLOSS.sv).forEach(([k, e]) => { if (!e.l) return; const l = e.l.toLowerCase(); if (!svForms.has(l)) svForms.set(l, new Set()); svForms.get(l).add(k); });
-  Object.entries(GLOSS.sv).forEach(([inf, e]) => {
+  let n = 0;
+  for (const [k, e] of Object.entries(GLOSS.sv)) { if (!(++n % 200)) yield; if (!e.l) continue; const l = e.l.toLowerCase(); if (!svForms.has(l)) svForms.set(l, new Set()); svForms.get(l).add(k); }
+  for (const [inf, e] of Object.entries(GLOSS.sv)) {
+    if (!(++n % 20)) yield;
     // Verben der Übungsformen (SV_VERB_DE) mit ihrer ganzen Bedeutung, wie ihre Formen schon dastehen (fick = bekommen; dürfen)
     const mean = e.l ? '' : e.gen ? (SV_VERB_DE[inf] && svVerbMeaning(inf, e.de) ? e.de : '') : svVerbMeaning(inf, e.de);
     const g = mean ? svGroup(inf, svForms.get(inf) || new Set()) : -1, c = g >= 0 && svConj(inf, g);
-    if (!c) return;
-    GLOSS_VERBS.sv.push([inf, g]);
+    if (!c) continue;
+    verbsOf.sv.push([inf, g]);
     const acc = formAcc();
     acc.add(c.pres, 'Präsens');
     c.past.forEach(f => acc.add(f, 'Präteritum'));
@@ -12170,21 +12176,23 @@ function glossForms(){
     if (c.passSup) acc.add(c.passSup, 'Passiv, Supinum');
     if (c.impv && c.impv !== inf) acc.add(c.impv, 'Imperativ');
     acc.put('sv', inf, mean);
-  });
+  }
   // Spanisch: alle einfachen Formen (esConj, verbformen.js) der Verben aus den Übungsformen und aller Verben des Wörterbuchs.
   // Rückbezügliche Verben (quejarse) nur, wenn das Verb ohne se fehlt; dann mit der Bedeutung und als Grundform die Form mit se.
   const TENSE_DE = { pres:'Präsens', indef:'Indefinido', imp:'Imperfecto', subj:'Subjuntivo', fut:'Futur', cond:'Konditional', ra:'Imperfecto de subjuntivo', se:'Imperfecto de subjuntivo' };
   const verbs = new Map();
   Object.keys(IRR_ES).forEach(v => verbs.set(v, { lemma:v, de:IRR_ES[v][0], fix:true }));
   REG_ES.forEach(([v, de]) => verbs.set(v, { lemma:v, de, fix:true }));
-  Object.entries(GLOSS.es).forEach(([k, e]) => {
-    if (e.gen || e.l || !esVerbEntry(k, e.de)) return;
+  for (const [k, e] of Object.entries(GLOSS.es)) {
+    if (!(++n % 100)) yield;
+    if (e.gen || e.l || !esVerbEntry(k, e.de)) continue;
     const inf = k.replace(/(ar|er|ir|ír)se$/, '$1'), cur = verbs.get(inf);
     if (inf === k ? !(cur && cur.fix) : !cur) verbs.set(inf, { lemma:k, de:e.de });
-  });
+  }
   const first = de => de.split(';')[0].trim();
-  verbs.forEach(({ lemma, de }, inf) => {
-    GLOSS_VERBS.es.push([inf, lemma]);
+  for (const [inf, { lemma, de }] of verbs) {
+    if (!(++n % 4)) yield;
+    verbsOf.es.push([inf, lemma]);
     const c = esConj(inf), refl = lemma !== inf, r = !refl && GLOSS.es[inf + 'se'];
     // Bedeutet die Form mit se etwas anderes (llamar, llamarse), steht das dabei: „anrufen; llamarse = heißen (Präsens, yo)“
     const other = r && !r.gen && !r.l && first(r.de).replace(/^sich /, '') !== first(de) ? `; ${inf}se = ${first(r.de)}` : '';
@@ -12197,7 +12205,8 @@ function glossForms(){
     if (c.impv[0]) acc.add(c.impv[0], 'Imperativ, tú');
     if (c.impv[1]) acc.add(c.impv[1], 'Imperativ, vosotros');
     acc.put('es', lemma, mean);
-  });
+  }
+  GLOSS_FORMS = GLOSS;
   // Formen eines Verbs erst sammeln, dann je Form ein Eintrag mit allen Angaben: „sprechen (Subjuntivo, yo / Subjuntivo, él …)“
   function formAcc(){
     const m = new Map();

@@ -6,6 +6,8 @@
 //   node tools/sicht.js                         alle Ansichten, 390×844, hell und dunkel
 //   node tools/sicht.js --beide                 dazu 411×923 (seit 24.169.1 nur auf Wunsch: unterschied sich selten, kostete die Hälfte)
 //   node tools/sicht.js --vs origin/main        dazu Vergleich mit origin/main
+//   node tools/sicht.js --fassungen 27.1.5,27.1.9 --nur heute   alte Versionen und die jetzige nebeneinander, mit Version beschriftet (fürs Liefern);
+//                                               eine Version ohne diese Ansicht fehlt im Bild. Ein Git-Stand geht auch
 //   node tools/sicht.js --nur heute,aufgabe     nur diese Ansichten
 //   node tools/sicht.js --ganz                  ganze Seite statt nur Bildschirmhöhe
 //   node tools/sicht.js --niveau fort           alle Ansichten mit dieser Zielsprache (grund, mittel, fort = Inhalte, Mehr, Alles)
@@ -21,7 +23,7 @@ const { chromium } = require('@playwright/test');
 const { dayStr, freshDB, richDB, longDB, yearsDB, jahreDB, klarRunDB, klar4DB, topicItems, answerOnly, answerWrong, fakeVoice, speechWav, fakeMicArgs, hash, pressDead } = require('../tests/e2e/helpers.js');
 const ROOT = path.join(__dirname, '..'), OUT = path.join(ROOT, 'sicht');
 const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
-const VS = arg('--vs'), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
+const VS = arg('--vs'), FASS = (arg('--fassungen') || '').split(',').filter(Boolean), ONLY = arg('--nur'), FULL = process.argv.includes('--ganz'), NIV = arg('--niveau');
 const SIZES = process.argv.includes('--beide') ? [[390, 844], [411, 923]] : [[390, 844]], SCHEMES = ['light', 'dark'];
 
 // Fester Tag für Testdaten (in Node) und App (im Browser)
@@ -201,7 +203,8 @@ const SCENES = [
   // Leiste nach dem Tagwerk als Taste zum Rundenende (seit 26.12.33)
   ['heute-ergebnis', endDB, []],
   ['ergebnis-wieder', endDB, [click('.tagres')]],
-  ['heute-nachtraeglich', fixDB, [p => p.waitForTimeout(1200)]],
+  // Der Hinweis kommt aus der Vorarbeit in der Pause (part_pause.js), also warten, bis er dasteht
+  ['heute-nachtraeglich', fixDB, [p => p.locator('.notice').waitFor()]],
   ['heute-ruht', restDB, []],
   // Nichts fällig (seit 26.12.28): neue Sätze und Übungen; ist alles eingeführt, nur Übungen
   ['heute-nichts', freeDB(false), []],
@@ -690,9 +693,24 @@ async function tour(browser, html, dir, label){
 function buildRef(ref){
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tagwerk-vs-'));
   execFileSync('git', ['worktree', 'add', '--detach', '-q', tmp, ref], { cwd:ROOT });
+  // Der Build braucht seit 27.1.14 einen Parser aus node_modules
+  fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(tmp, 'node_modules'));
   try { execFileSync('node', ['tools/build.js'], { cwd:tmp, env:{ ...process.env, OUT_DIR:'dist' }, stdio:'ignore' }); fs.cpSync(path.join(tmp, 'dist'), path.join(OUT, '.vs-dist'), { recursive:true }); }
   finally { execFileSync('git', ['worktree', 'remove', '--force', tmp], { cwd:ROOT }); }
   return path.join(OUT, '.vs-dist', 'index.html');
+}
+
+// „27.1.9“ → Commit dieser Version (die Nachricht beginnt mit ihr), sonst der Git-Stand selbst; dazu, welche Version dort steht
+function refOf(x){
+  const c = /^\d+\.\d+\.\d+$/.test(x) ? execFileSync('git', ['log', 'HEAD', '-1', '--format=%H', `--grep=^${x.replace(/\./g, '\\.')}:`], { cwd:ROOT, encoding:'utf8' }).trim() : x;
+  if (!c) throw new Error(`Version ${x} steht in keinem Commit`);
+  return { ref:c, v:JSON.parse(execFileSync('git', ['show', `${c}:package.json`], { cwd:ROOT, encoding:'utf8' })).version };
+}
+// Alle Fassungen einer Ansicht in einer Reihe, höchstens 1600 px breit, damit man sie auf dem Handy noch lesen kann
+async function row(browser, cols, out){
+  const w = Math.min(390, Math.floor(1600 / cols.length) - 16), page = await browser.newPage({ viewport:{ width:cols.length * (w + 16) + 8, height:300 }, deviceScaleFactor:2 });
+  await page.setContent(`<style>body{margin:0;background:#888;font:600 16px system-ui;display:flex;gap:16px;padding:12px}figure{margin:0}figcaption{color:#fff;padding:0 0 8px}img{display:block;width:${w}px}</style>${cols.map(([v, f]) => `<figure><figcaption>${v}</figcaption><img src="data:image/png;base64,${fs.readFileSync(f).toString('base64')}"></figure>`).join('')}`);
+  fs.mkdirSync(path.dirname(out), { recursive:true }); await page.screenshot({ path:out, fullPage:true }); await page.close();
 }
 
 async function compare(browser, a, b, out, label){
@@ -739,6 +757,13 @@ async function druck(browser, html){
   const browser = await chromium.launch(LAUNCH);
   BASE = sha(depKey(shoot.toString() + settle.toString()), browser.version(), FULL, NIV || '', WAIT);
   const now = await tour(browser, path.join(ROOT, 'dist', 'index.html'), OUT, 'jetzt');
+  if (FASS.length) {
+    const old = [];
+    for (const x of FASS) { const { ref, v } = refOf(x), dir = path.join(OUT, v); await tour(browser, buildRef(ref), dir, v); fs.rmSync(path.join(OUT, '.vs-dist'), { recursive:true, force:true }); old.push([v, dir]); }
+    const mine = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+    for (const f of now) await row(browser, old.map(([v, d]) => [v, path.join(d, path.basename(f))]).filter(([, p]) => fs.existsSync(p)).concat([[mine, f]]), path.join(OUT, 'fassungen', path.basename(f)));
+    console.log(`Nebeneinander in sicht/fassungen/: ${now.map(f => path.basename(f)).join(', ')}`);
+  }
   if (VS) {
     const before = await tour(browser, buildRef(VS), path.join(OUT, 'vorher'), `vorher (${VS})`);
     const changed = [];

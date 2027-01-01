@@ -4,10 +4,18 @@ const CACHE = 'tagwerk-dev';
 const PICS = 'tagwerk-bilder';
 // Aufnahmen der Lesetexte (seit 26.12.50): füllt die App selbst (part_ton.js), hier nur vor dem Aufräumen geschützt
 const TON = 'tagwerk-ton';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
-// Am Browser-Zwischenspeicher vorbei laden: GitHub Pages erlaubt ihn 10 Minuten, sonst landen beim Update alte Dateien im neuen Cache
+const ASSETS = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+// Am Browser-Zwischenspeicher vorbei laden: GitHub Pages erlaubt ihn 10 Minuten, sonst landen beim Update alte Dateien im neuen Cache.
+// Die Seite nur einmal, als „./“ (bis 27.1.13 lud jede neue Version sie dreimal), und nur, wenn sie zu dieser Datei gehört: Verteilt GitHub
+// die neue Seite später als sw.js, scheitert die Installation, und der Browser versucht es beim nächsten Öffnen noch einmal
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache:'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const page = await fetch(`./?${CACHE}`, { cache:'reload' });
+    if (!page.ok || !(await page.clone().text()).includes(`content="${CACHE}"`)) throw new Error('Seite gehört nicht zu dieser Version');
+    const c = await caches.open(CACHE); await c.put('./', page);
+    await c.addAll(ASSETS.map(u => new Request(u, { cache:'reload' })));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PICS && k !== TON).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -25,12 +33,14 @@ self.addEventListener('fetch', e => {
   }
   // Online-Dienste (Tatoeba, LanguageTool, Wiktionary, Audio) nie zwischenspeichern
   if (url.origin !== self.location.origin || url.pathname.includes('/ton/')) return;
-  e.respondWith(caches.match(req, { ignoreSearch:true }).then(hit => {
-    // Im Hintergrund beim Server nachfragen (kurz, mit ETag), statt dem Browser-Zwischenspeicher zu glauben
-    const net = fetch(req.url, { cache:'no-cache', credentials:'same-origin' }).then(res => {
-      if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
-      return res;
-    }).catch(() => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
-    return hit || net;
-  }));
+  // Aus dem eigenen Speicher, ohne Nachfragen: Eine neue Version meldet sich über diese Datei hier, nach der der Browser bei jedem Öffnen
+  // fragt. Bis 27.1.13 schrieb jeder Start die ganze Seite (4 MB) neu in den Speicher, auch wenn sich nichts geändert hatte. Fehlt etwas
+  // (der Browser hat den Speicher geräumt), kommt es aus dem Netz und wieder hinein
+  const key = req.mode === 'navigate' || url.pathname.endsWith('/index.html') ? './' : req;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE), hit = await c.match(key, { ignoreSearch:true });
+    if (hit) return hit;
+    const res = await fetch(req); if (res.ok) await c.put(key, res.clone());
+    return res;
+  })());
 });

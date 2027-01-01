@@ -8,7 +8,7 @@ function loadApp({ voices = false, exclude = ['js/part_events.js'] } = {}){
   const speech = voices ? { getVoices:() => [{ lang:'sv-SE' }, { lang:'es-ES' }], speak(){}, cancel(){} } : undefined;
   const Utter = voices ? function(){} : undefined;
   const sandbox = {
-    console, Math, Date, URL, setTimeout:() => 0, clearTimeout(){},
+    console, Math, Date, URL, performance, setTimeout:() => 0, clearTimeout(){},
     window:{ scrollTo(){}, speechSynthesis:speech, SpeechSynthesisUtterance:Utter, matchMedia:() => ({ matches:false, addEventListener(){} }) },
     speechSynthesis:speech, SpeechSynthesisUtterance:Utter,
     document:{ getElementById:() => null, querySelector:() => null, querySelectorAll:() => [], addEventListener(){}, documentElement:{ classList:{ add(){}, remove(){} }, scrollHeight:0 } },

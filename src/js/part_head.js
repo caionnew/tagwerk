@@ -316,7 +316,9 @@ const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 // Schwedisch: was zusammen und getrennt richtig ist (i fjol/ifjol, framför allt/framförallt). Nur Paare, die SAOL beide nennt. Alles andere
 // (till sammans) ist ein Schreibfehler und zählt als fast richtig (judgeX)
-const svJoin = t => t.replace(/(^| )i (dag|morgon|går|kväll|morse|natt|fjol|förrgår|övermorgon|stället|väg|gång|kapp)(?= |$)/g, '$1i$2').replace(/(^| )(över) (huvud) (taget)(?= |$)/g, '$1$2$3$4')
+// (erst nachsehen, ob es überhaupt etwas zu tun gibt: in neun von zehn Sätzen nicht)
+const SV_JOIN = /(?:^| )(?:i |över huvud |nu för |framför |allt |timma)/;
+const svJoin = t => !SV_JOIN.test(t) ? t : t.replace(/(^| )i (dag|morgon|går|kväll|morse|natt|fjol|förrgår|övermorgon|stället|väg|gång|kapp)(?= |$)/g, '$1i$2').replace(/(^| )(över) (huvud) (taget)(?= |$)/g, '$1$2$3$4')
   .replace(/(^| )(nu) (för) (tiden)(?= |$)/g, '$1$2$3$4').replace(/(^| )(framför) (allt)(?= |$)/g, '$1$2$3').replace(/(^| )(allt) (mer)(?= |$)/g, '$1$2$3')
   // timma steht in SAOL neben timme
   .replace(/(^| )timma(n?)(?= |$)/g, '$1timme$2');
@@ -329,7 +331,7 @@ function norm(s, lang, keep){
   // Doppelformen, die beide richtig sind (svJoin; en seguida/enseguida,
   // sólo/solo: Den Akzent auf solo empfiehlt die RAE seit 2010 nicht mehr, falsch ist er nicht)
   if (lang === 'sv') t = svJoin(t);
-  if (lang === 'es') t = t.replace(ES_AMI, '').replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
+  if (lang === 'es') t = t.replace(ES_AMI, ''); if (lang === 'es' && /en seguida|sólo|pasad[oa]/.test(t)) t = t.replace(/(^| )en seguida(?= |$)/g, '$1enseguida').replace(/(^| )sólo(?= |$)/g, '$1solo')
     // „el pasado invierno“ ist dasselbe wie „el invierno pasado“ (seit 24.130.1), ebenso bei Jahr, Monat, Woche und Wochentagen
     .replace(/(^| )(el|la) (pasado|pasada) (año|mes|semana|invierno|verano|otoño|primavera|lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana)(?= |$)/g, '$1$2 $4 $3');
   // Spanisch: betontes Subjektpronomen am Anfang zählt nicht (Yo tengo = Tengo). Nicht „tu“ ohne Akzent: das ist das Possessiv
@@ -364,7 +366,7 @@ function gapPos(target, gap){
 // gemeinsamen Folge abweichen. Alternativen mit höchstens zwei geänderten Stellen, deren Bereiche sich nicht berühren
 // (auch nicht angrenzen), gelten auch zusammen: „lyfta frågan på mötet“ und „ta upp frågan under mötet“ ergeben
 // „lyfta frågan under mötet“. Was eine Alternative zusammen ändert, bleibt zusammen (la sesión … tensa).
-const altKey = w => punctKey(w.toLowerCase());
+const altKey = perWord(w => punctKey(w.toLowerCase()));
 // Bereiche [a0, a1) in A, ersetzt durch [b0, b1) aus B (A, B: Schlüssel der Wörter). Gleicher Anfang und gleiches Ende
 // gehören immer zur längsten gemeinsamen Folge; gerechnet wird nur die Mitte.
 function altEdits(A, B){
@@ -431,16 +433,21 @@ function altCombos(target, alts){
 }
 // Subjuntivo auf -se wie auf -ra: lloviese wie lloviera. Erkannt werden nur Formen, die esPastSubjForms aus einem Verb
 // des Wörterbuchs bildet: nicht ahora, para, era. Die Formen auf -ra aller Verben einmal je Wörterbuch.
-let RA_FORMS = null;
-function esRaForms(){
+let RA_FORMS = null, RA_RUN = null;
+function raRun(){ void GLOSS.es; if (!RA_RUN || RA_RUN.g !== GLOSS) RA_RUN = { g:GLOSS, ...inSteps(raSteps) }; return RA_RUN; }
+function esRaForms(){ if (!RA_FORMS || RA_FORMS.g !== GLOSS) raRun().all(); return RA_FORMS.set; }
+function* raSteps(){
   glossForms();
-  if (RA_FORMS && RA_FORMS.g === GLOSS) return RA_FORMS.set;
-  const set = new Set();
+  const set = new Set(); let n = 0;
   // Nomen auf -ar und -er stehen mit Artikel im Wörterbuch (das Paar, el par): Aus par würde sonst para
-  new Set(Object.entries(GLOSS.es).filter(([, e]) => e.l || !/^(der|die|das) /.test(e.de)).map(([k, e]) => (e.l || k).replace(/(ar|er|ir)se$/, '$1')).filter(x => /^[a-zñ]+(ar|er|ir)$/.test(x)))
-    .forEach(inf => esPastSubjForms(inf).slice(0, 6).forEach(f => set.add(f)));
+  const verbs = new Set();
+  for (const [k, e] of Object.entries(GLOSS.es)) {
+    if (!(++n % 200)) yield;
+    if (!e.l && /^(der|die|das) /.test(e.de)) continue;
+    const x = (e.l || k).replace(/(ar|er|ir)se$/, '$1'); if (/^[a-zñ]+(ar|er|ir)$/.test(x)) verbs.add(x);
+  }
+  for (const inf of verbs) { if (!(++n % 20)) yield; esPastSubjForms(inf).slice(0, 6).forEach(f => set.add(f)); }
   RA_FORMS = { g:GLOSS, set };
-  return set;
 }
 function esSeForm(w){
   const m = /^([^\p{L}]*)(\p{L}+?)ra(s|mos|is|n)?([^\p{L}]*)$/u.exec(w);
@@ -461,9 +468,9 @@ function esSeVariants(s){
 // der Vergleich übergeht Satzzeichen, das Komma also auch. Nicht: indirekte Frage (No sé si viene), Hervorhebung (Fue entonces
 // cuando …), de vez en cuando, en cuanto a, mientras tanto, como si; Diskursmarker vorn (sin embargo, por eso, en cambio).
 const ES_SUB = ['si', 'cuando', 'aunque', 'mientras', 'en cuanto', 'hasta que', 'desde que', 'antes de que', 'después de que', 'ya que', 'puesto que',
-  'siempre que', 'cada vez que', 'a menos que', 'por mucho que', 'por más que', 'aun si', 'incluso si', 'aun cuando', 'incluso cuando'];
+  'siempre que', 'cada vez que', 'a menos que', 'por mucho que', 'por más que', 'aun si', 'incluso si', 'aun cuando', 'incluso cuando'].map(x => x.split(' '));
 const ES_TIME_ADV = ['ayer', 'hoy', 'mañana', 'anoche', 'anteayer', 'ahora', 'finalmente', 'últimamente', 'de repente', 'de pronto',
-  'al final', 'al principio', 'por fin', 'a veces', 'de niño', 'de niña', 'de pequeño', 'de pequeña', 'de joven'];
+  'al final', 'al principio', 'por fin', 'a veces', 'de niño', 'de niña', 'de pequeño', 'de pequeña', 'de joven'].map(x => x.split(' '));
 const ES_TIME_N = new Set(['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'sábados', 'domingo', 'domingos', 'día', 'días', 'semana',
   'semanas', 'mes', 'meses', 'año', 'años', 'verano', 'invierno', 'otoño', 'primavera', 'noche', 'noches', 'mañana', 'mañanas', 'tarde', 'tardes',
   'mediodía', 'fin']);
@@ -473,7 +480,7 @@ const ES_DET = new Set(['el', 'la', 'los', 'las', 'mi', 'tu', 'su', 'mis', 'tus'
 const ES_FRONT_PREP = new Set(['tras', 'durante', 'con', 'en', 'a', 'por', 'sin', 'para', 'según', 'desde', 'gracias', 'pese', 'debido']);
 const ES_FRONT_NOT = ['sin embargo', 'por eso', 'por lo tanto', 'por tanto', 'por un lado', 'por otro lado', 'por una parte', 'por otra parte',
   'en fin', 'en cambio', 'en resumen', 'en primer lugar', 'en segundo lugar', 'a ver', 'a lo mejor', 'con todo', 'desde luego', 'por lo visto',
-  'es decir', 'o sea', 'en mi vida', 'en la vida', 'en toda mi vida', 'en tu vida', 'en su vida', 'antes de que se me olvide'];
+  'es decir', 'o sea', 'en mi vida', 'en la vida', 'en toda mi vida', 'en tu vida', 'en su vida', 'antes de que se me olvide'].map(x => x.split(' '));
 // Satzglieder verbunden mit y, pero, o: Eine Angabe vorn gilt oft nur für das erste (La semana pasada perdí … y esta mañana …)
 const ES_COORD = new Set(['y', 'e', 'pero', 'o', 'u', 'ni', 'sino']);
 // Steht im übrigen Teil ein Nebensatz, gehört die Angabe vielleicht zu ihm (Lucía ha dado la presentación que preparó la semana pasada)
@@ -542,7 +549,7 @@ function esReorder(s, keepCap){
   // Nur ein Aussagesatz: am Ende höchstens ein Punkt, innen nur Kommas
   if (P.some(p => p.pre) || !['', '.'].includes(P[n - 1].post) || P.slice(0, -1).some(p => p.post && !/^,$/.test(p.post))) return [];
   const commas = P.slice(0, -1).map((p, k) => (p.post ? k : -1)).filter(k => k >= 0);
-  const starts = (k, list) => list.map(x => x.split(' ')).find(x => x.every((w, i) => low[k + i] === w));
+  const starts = (k, list) => list.find(x => x.every((w, i) => low[k + i] === w));
   const cap = (w, up) => (up || !keepCap(w) ? caseFirst(w, up) : w);
   const join = (front, back, comma) => {
     const f = front.map(w => wordParts(w).core), b = back.map(w => wordParts(w).core);
@@ -635,27 +642,36 @@ function esReorder(s, keepCap){
 // was in jeder steht, fehlt nicht.
 function altGrid(target, alts){
   if (alts.length < 2) return [];
-  const own = [target].concat(alts).map(s => s.split(/\s+/)), K = own.map(w => w.map(altKey)), heads = new Map(), tails = new Map(), seam = new Map(), most = {}, out = [];
-  const count = ks => ks.reduce((c, k) => { c[k] = (c[k] || 0) + 1; return c; }, {}), N = K.map(count);
-  N.forEach(c => Object.keys(c).forEach(k => { most[k] = Math.max(most[k] || 0, c[k]); }));
-  const must = Object.keys(N[0]).filter(k => N.every(c => c[k]));
-  K.forEach((ks, r) => { for (let i = 1; i < ks.length; i++) {
-    const p = ks.slice(0, i).join(' '), x = ks.slice(i).join(' ');
-    const at = ks[i - 1] + ' ' + ks[i]; seam.set(at, (seam.get(at) || []).concat(wordParts(own[r][i - 1]).post));
-    if (!heads.has(p)) heads.set(p, { w:own[r].slice(0, i), end:own[r][ks.length - 1], tails:new Map() });
-    heads.get(p).tails.set(x, own[r].slice(i));
-    if (!tails.has(x)) tails.set(x, new Set()); tails.get(x).add(p);
-  } });
-  const last = p => p.slice(p.lastIndexOf(' ') + 1), first = x => x.split(' ', 1)[0], seen = new Set();
-  heads.forEach((P, p) => { if (P.tails.size < 2) return; P.tails.forEach((_, x) => tails.get(x).forEach(q => { if (q === p) return; const Q = heads.get(q); P.tails.forEach((w, y) => {
-    if (first(y) === first(x) || Q.tails.has(y) || seen.has(q + ' ' + y) || !seam.has(last(q) + ' ' + first(y))) return;
-    seen.add(q + ' ' + y);
-    if (endsSentence(Q.w[Q.w.length - 1]) !== endsSentence(P.w[P.w.length - 1])) return;
-    const c = count((q + ' ' + y).split(' ')); if (Object.keys(c).some(k => c[k] > most[k]) || must.some(k => !c[k])) return;
+  const own = [target].concat(alts).map(s => s.split(/\s+/)), K = own.map(w => w.map(altKey)), heads = new Map(), tails = new Map(), ids = new Map(), out = [];
+  // Anfänge und Enden als Nummern statt als Text (seit 27.1.14): gleicher Anfang, gleiche Nummer
+  const no = k => { let v = ids.get(k); if (!v) ids.set(k, v = ids.size + 1); return v; };
+  K.forEach((ks, r) => { const n = ks.length, X = new Array(n); let p = 0;
+    for (let i = n - 1, x = 0; i > 0; i--) X[i] = x = no(`${ks[i]}>${x}`);
+    for (let i = 1; i < n; i++) {
+      p = no(`${p}<${ks[i - 1]}`);
+      const x = X[i]; let P = heads.get(p), T = tails.get(x);
+      if (!P) heads.set(p, P = { r, i, tails:new Map() }); P.tails.set(x, r);
+      if (!T) tails.set(x, T = new Set()); T.add(p);
+    } });
+  // Erst wenn es etwas zu prüfen gibt: welche Wörter an einer Naht stehen dürfen, wie oft jedes vorkommt, welche nie fehlen
+  const seen = new Set(), count = ks => ks.reduce((c, k) => { c[k] = (c[k] || 0) + 1; return c; }, {}); let R = null;
+  const rules = () => { const seam = new Map(), most = {}, N = K.map(count);
+    K.forEach((ks, r) => { for (let i = 1; i < ks.length; i++) { const at = ks[i - 1] + ' ' + ks[i]; if (!seam.has(at)) seam.set(at, []); seam.get(at).push(wordParts(own[r][i - 1]).post); } });
+    N.forEach(c => Object.keys(c).forEach(k => { most[k] = Math.max(most[k] || 0, c[k]); }));
+    return { seam, most, must:Object.keys(N[0]).filter(k => N.every(c => c[k])) }; };
+  heads.forEach((P, p) => { if (P.tails.size < 2) return; P.tails.forEach((rx, x) => tails.get(x).forEach(q => { if (q === p) return; const Q = heads.get(q); P.tails.forEach((ry, y) => {
+    const y0 = K[ry][P.i]; if (y0 === K[rx][P.i] || Q.tails.has(y)) return;
+    if (!R) R = rules();
+    const qk = K[Q.r].slice(0, Q.i), ks = qk.concat(K[ry].slice(P.i)), full = ks.join(' '), at = R.seam.get(qk[qk.length - 1] + ' ' + y0);
+    if (seen.has(full) || !at) return;
+    seen.add(full);
+    const qw = own[Q.r].slice(0, Q.i), w = own[ry].slice(P.i);
+    if (endsSentence(qw[qw.length - 1]) !== endsSentence(own[P.r][P.i - 1])) return;
+    const c = count(ks); if (Object.keys(c).some(k => c[k] > R.most[k]) || R.must.some(k => !c[k])) return;
     // Das Satzzeichen am Ende kommt vom Anfang: Er sagt, ob es eine Frage ist
     // An der Naht bleibt das Zeichen vom Anfang, wenn es dort in einer Fassung steht, sonst gilt deren (… tierras, nicht desprendimiento, de)
-    const z = wordParts(w[w.length - 1]), n = wordParts(Q.w[Q.w.length - 1]), at = seam.get(last(q) + ' ' + first(y));
-    out.push([...Q.w.slice(0, -1), n.pre + n.core + (at.includes(n.post) ? n.post : at[0]), ...w.slice(0, -1), z.pre + z.core + wordParts(Q.end).post].join(' '));
+    const z = wordParts(w[w.length - 1]), n = wordParts(qw[qw.length - 1]), end = own[Q.r];
+    out.push([...qw.slice(0, -1), n.pre + n.core + (at.includes(n.post) ? n.post : at[0]), ...w.slice(0, -1), z.pre + z.core + wordParts(end[end.length - 1]).post].join(' '));
   }); })); });
   return out;
 }
@@ -696,46 +712,59 @@ function altsFill(lang, target, gaps, own, not, marks){
   }
   return { alts, gapAlts, made };
 }
+// Die Sätze der App entstehen einmal je Start; danach kommen nur die eigenen und die aus dem Nachschub neu dazu (seit 27.1.14)
+const BANK_APP = { sv:null, es:null };
+function bankApp(lang){
+  const out = [];
+  TRAPS[lang].forEach(tr => {
+    const raw = CONTENT[lang][tr.id];
+    if (!raw) return;
+    raw.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+      const p = line.split('|').map(x => x.trim());
+      if (p.length < 2) return;
+      const [de, target, gap = '', hint = '', alts = '', level = '', note = ''] = p;
+      // Niveau: angegeben in der sechsten Spalte (A2, B1, B2), sonst geschätzt
+      // Norm (Perfecto/Indefinido): „ES:he perdido/LA:perdí“ in der Lücke. ES gilt nur für Spanien, LA nur für Lateinamerika,
+      // eine Form ohne Zeichen für beide. Ein Satz mit solchen Formen fragt bei jeder Aufgabe eine der beiden Normen ab (exNorm).
+      const marks = {};
+      const gaps = gap ? gap.split('/').map(x => x.trim()).filter(Boolean).map(x => { const m = /^(ES|LA):\s*(.+)$/.exec(x); if (!m) return x; marks[norm(m[2], lang)] = m[1].toLowerCase(); return m[2]; }) : [];
+      // Alternativen; „nicht:“ davor heißt: Diese erzeugte Fassung ist falsch (siehe altsMade). „falsch:“ davor: ein typischer Fehler,
+      // der nur in der Lücke abweicht (wörtlich übersetztes Verb: göra ett beslut); daraus wird „Fehler finden“ (bankSpotsWrong, Feste Verbindungen und Relativsätze)
+      const own = [], tags = { nicht:[], falsch:[], fast:[], sinn:[], still:[] };
+      if (alts) alts.split(';;').forEach(x => { x = x.trim(); if (!x) return; const k = x.indexOf(':'), T = k > 0 && Object.hasOwn(tags, x.slice(0, k)) ? tags[x.slice(0, k)] : null; if (T) T.push(x.slice(k + 1).trimStart()); else own.push(x); });
+      // „fast:“ davor: grammatisch möglich, aber nicht, was man hier sagt; gilt als fast richtig, dahinter „= Grund“
+      const soft = tags.fast.map(x => { const k = x.indexOf(' = '); return [x.slice(0, k).trim(), x.slice(k + 3).trim()]; });
+      // „sinn:“ davor: die Lesart eines Teils, wo der deutsche Satz mehrere zulässt (viel los: viele Leute, viel zu tun); steht unter „Auch richtig“. „still:“ davor: ein Teil, der gilt,
+      // dort aber nicht als Muster erscheint (selten, steif oder eine Spur daneben)
+      const sense = tags.sinn.map(x => x.split(' = ').map(y => y.trim()));
+      // Alternativen samt erzeugten Fassungen und Lückenfüllungen erst beim ersten Zugriff: Beim Start braucht sie kaum ein Satz
+      let got = null;
+      const fill = () => got || (got = altsFill(lang, target, gaps, own, tags.nicht, marks));
+      out.push({ id:lang + ':' + hash(target), lang, trap:tr.id, kind:tr.kind === 'order' ? 'order' : 'form', de, target, gap:gaps[0] || '', hint, not:tags.nicht, wrong:tags.falsch, soft, sense, mute:tags.still, lvl:{ A2:1, B1:2, B2:3 }[level] || estLevel(lang, target), note, norms:Object.keys(marks).length ? marks : null,
+        get alts(){ return fill().alts; }, get gapAlts(){ return fill().gapAlts; }, get made(){ return fill().made; } });
+    });
+  });
+  return out;
+}
 function buildBank(){
   BANK = { sv:[], es:[] };
   ['sv', 'es'].forEach(lang => {
-    TRAPS[lang].forEach(tr => {
-      const raw = CONTENT[lang][tr.id];
-      if (!raw) return;
-      raw.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
-        const p = line.split('|').map(x => x.trim());
-        if (p.length < 2) return;
-        const [de, target, gap = '', hint = '', alts = '', level = '', note = ''] = p;
-        // Norm (Perfecto/Indefinido): „ES:he perdido/LA:perdí“ in der Lücke. ES gilt nur für Spanien, LA nur für Lateinamerika,
-        // eine Form ohne Zeichen für beide. Ein Satz mit solchen Formen fragt bei jeder Aufgabe eine der beiden Normen ab (exNorm).
-        const marks = {};
-        const gaps = gap ? gap.split('/').map(x => x.trim()).filter(Boolean).map(x => { const m = /^(ES|LA):\s*(.+)$/.exec(x); if (!m) return x; marks[norm(m[2], lang)] = m[1].toLowerCase(); return m[2]; }) : [];
-        // Alternativen; „nicht:“ davor heißt: Diese erzeugte Fassung ist falsch (siehe altsMade). „falsch:“ davor: ein typischer Fehler,
-        // der nur in der Lücke abweicht (wörtlich übersetztes Verb: göra ett beslut); daraus wird „Fehler finden“ (bankSpotsWrong, Feste Verbindungen und Relativsätze)
-        const altRaw = alts ? alts.split(';;').map(x => x.trim()).filter(Boolean) : [];
-        const own = altRaw.filter(x => !/^(nicht|falsch|fast|sinn|still):/.test(x)), not = altRaw.filter(x => /^nicht:/.test(x)).map(x => x.replace(/^nicht:\s*/, ''));
-        const wrong = altRaw.filter(x => /^falsch:/.test(x)).map(x => x.replace(/^falsch:\s*/, ''));
-        // „fast:“ davor: grammatisch möglich, aber nicht, was man hier sagt; gilt als fast richtig, dahinter „= Grund“
-        const soft = altRaw.filter(x => /^fast:/.test(x)).map(x => { const k = x.indexOf(' = '); return [x.slice(5, k).trim(), x.slice(k + 3).trim()]; });
-        // „sinn:“ davor: die Lesart eines Teils, wo der deutsche Satz mehrere zulässt (viel los: viele Leute, viel zu tun); steht unter „Auch richtig“. „still:“ davor: ein Teil, der gilt,
-        // dort aber nicht als Muster erscheint (selten, steif oder eine Spur daneben)
-        const mute = altRaw.filter(x => /^still:/.test(x)).map(x => x.replace(/^still:\s*/, ''));
-        const sense = altRaw.filter(x => /^sinn:/.test(x)).map(x => x.replace(/^sinn:\s*/, '').split(' = ').map(y => y.trim()));
-        const item = { id:lang + ':' + hash(target), lang, trap:tr.id, kind:tr.kind === 'order' ? 'order' : 'form', de, target, gap:gaps[0] || '', hint, not, wrong, soft, sense, mute, lvlTag:{ A2:1, B1:2, B2:3 }[level] || 0, note, norms:Object.keys(marks).length ? marks : null };
-        // Alternativen samt erzeugten Fassungen und Lückenfüllungen erst beim ersten Zugriff: Beim Start braucht sie kaum ein Satz
-        let got = null;
-        const fill = () => got || (got = altsFill(lang, target, gaps, own, not, marks));
-        Object.defineProperties(item, { alts:{ get:() => fill().alts, enumerable:true }, gapAlts:{ get:() => fill().gapAlts, enumerable:true }, made:{ get:() => fill().made, enumerable:true } });
-        BANK[lang].push(item);
-      });
-    });
-    (DB.own[lang] || []).forEach(o => BANK[lang].push({ id:o.id, lang, trap:'eigene', kind:'order', de:o.de, target:o.target, gap:'', gapAlts:[], hint:'', alts:[], own:true }));
-    (DB.tat[lang] || []).forEach(o => BANK[lang].push({ id:o.id, lang, trap:o.trap, kind:'order', de:o.de, target:o.target, gap:'', gapAlts:[], hint:'', alts:[], own:o.trap === 'eigene' && !o.auto, tat:o }));
+    BANK[lang] = (BANK_APP[lang] || (BANK_APP[lang] = bankApp(lang))).slice();
+    (DB.own[lang] || []).forEach(o => BANK[lang].push({ id:o.id, lang, trap:'eigene', kind:'order', de:o.de, target:o.target, gap:'', gapAlts:[], hint:'', alts:[], own:true, lvl:estLevel(lang, o.target) }));
+    (DB.tat[lang] || []).forEach(o => BANK[lang].push({ id:o.id, lang, trap:o.trap, kind:'order', de:o.de, target:o.target, gap:'', gapAlts:[], hint:'', alts:[], own:o.trap === 'eigene' && !o.auto, tat:o, lvl:estLevel(lang, o.target) }));
   });
-  // Niveau: angegeben in der sechsten Spalte (A2, B1, B2), sonst geschätzt
-  ['sv', 'es'].forEach(lang => BANK[lang].forEach(it => { it.lvl = it.lvlTag || estLevel(lang, it.target); }));
 }
-const itemById = id => BANK.sv.find(i => i.id === id) || BANK.es.find(i => i.id === id) || talItem(id) || dlgItem(id);
+// Verzeichnis der Satzbank (seit 27.1.14): Satz je Kennung, und je Thema und Stufe die Sätze der App. Entsteht neu, wenn die Satzbank
+// wächst (eigene Sätze, Nachschub); vorher suchte jeder Aufruf alle 1 800 Sätze durch
+const bankDir = { sv:null, es:null };
+function bankIdx(lang){
+  const B = BANK[lang], x = bankDir[lang];
+  if (x && x.b === B && x.n === B.length) return x;
+  const ids = new Map(), groups = new Map();
+  B.forEach(i => { if (!ids.has(i.id)) ids.set(i.id, i); if (i.own || i.tat || !i.trap) return; const g = groups.get(i.trap) || new Map(), l = itemLvl(i); if (!groups.has(i.trap)) groups.set(i.trap, g); if (!g.has(l)) g.set(l, []); g.get(l).push(i); });
+  return (bankDir[lang] = { b:B, n:B.length, ids, groups });
+}
+const itemById = id => bankIdx('sv').ids.get(id) || bankIdx('es').ids.get(id) || talItem(id) || dlgItem(id);
 function trapMeta(lang, id){
   if (id === 'eigene') return { id, label:'Gesammelte Sätze', kind:'order', short:'', rule:'' };
   return TRAPS[lang].find(t => t.id === id);
@@ -1059,7 +1088,7 @@ const LVL_LABEL = { 1:'A2', 2:'B1', 3:'B2' };
 // die leichtere (partikel hat kein B1: dort heißt die Sprosse B1 A2). So bleibt die Leiter in Bewegung, wenn eine Stufe aufgebraucht
 // ist (viele Themen haben nur 1 bis 5 B1-Sätze). Ein Satz im ersten Kontakt ist hier noch neu: Sein Lernstand entsteht erst danach.
 function topicLvls(lang){
-  const v = {}; BANK[lang].forEach(i => { if (!i.own && !i.tat && i.trap && !stOf(i.id)) (v[i.trap] = v[i.trap] || new Set()).add(itemLvl(i)); });
+  const v = {}; bankIdx(lang).groups.forEach((g, trap) => g.forEach((L, lvl) => { if (L.some(i => !stOf(i.id))) (v[trap] = v[trap] || new Set()).add(lvl); }));
   return v;
 }
 const nearestLvl = (have, want) => (!have || !have.size ? want : [...have].sort((a, b) => Math.abs(a - want) - Math.abs(b - want) || a - b)[0]);
@@ -1086,7 +1115,7 @@ function stairFor(lang){
 // Gemessene Stufe einer Sprache (seit 24.173.0, statt der Einstellung): Mittel der Stufen, auf denen neue Sätze ihrer Themen kommen,
 // als „grund“ (um A2), „mittel“ (um B1) oder „fort“ (um B2). Danach richten sich Lesetexte und Länge der Sätze von Tatoeba.
 function measuredNiv(lang){
-  const sx = stairFor(lang), ids = TRAPS[lang].map(t => t.id).filter(id => sx[id] && BANK[lang].some(i => i.trap === id && !i.own && !i.tat));
+  const sx = stairFor(lang), ids = TRAPS[lang].map(t => t.id).filter(id => sx[id] && bankIdx(lang).groups.has(id));
   if (!ids.length) return 'mittel';
   const m = ids.reduce((a, id) => a + RUNGS[sx[id].r].lvl, 0) / ids.length;
   return m >= 2.5 ? 'fort' : m >= 1.5 ? 'mittel' : 'grund';

@@ -203,10 +203,15 @@ function spotAlign(words, full){
   const pairs = lcsPairs(b.map(K), a.map(K)), wi = new Set(pairs.map(p => p[0])), ai = new Set(pairs.map(p => p[1]));
   return { wrong:b.map((_, i) => i).filter(i => !wi.has(i)), right:a.map((_, i) => i).filter(i => !ai.has(i)), same:false };
 }
-function bankSpotsWrong(lang){
-  const out = [], K = x => punctKey(x).toLowerCase();
-  BANK[lang].forEach(it => {
-    if (SPOT_NO_WRONG.includes(it.trap) || it.tat || it.own || !it.wrong || !it.wrong.length) return;
+const WRONG_SPOTS = new WeakMap();
+const bankSpotsWrong = lang => BANK[lang].flatMap(wrongSpots);
+// Fertig gerechnet je Satz; in der Pause nach dem Start Satz für Satz (spotSteps), denn hier entstehen alle Fassungen eines Satzes
+function* spotSteps(lang){ for (const it of BANK[lang]) if (it.wrong && it.wrong.length) { wrongSpots(it); yield; } bankSpots(lang); }
+function wrongSpots(it){
+  if (SPOT_NO_WRONG.includes(it.trap) || it.tat || it.own || !it.wrong || !it.wrong.length) return [];
+  let out = WRONG_SPOTS.get(it);
+  if (!out) {
+    WRONG_SPOTS.set(it, out = []); const K = x => punctKey(x).toLowerCase();
     it.wrong.forEach(w => {
       const b = w.split(' ');
       // Die nächste richtige Fassung: wenigste Änderungen, eine Vertauschung zählt als eine, bei Gleichstand der Zielsatz. Eintippen
@@ -231,7 +236,7 @@ function bankSpotsWrong(lang){
       const fix = best.swapped ? null : [...new Set((best.fix || []).concat(cands.filter(c => c !== best && c.near && c.al.wrong.join() === key && c.fix).flatMap(c => c.fix)))];
       out.push(withTrap(it.trap, () => spotData(it.de, b, al.wrong, full, it.note, it.trap, fix)));
     });
-  });
+  }
   return out;
 }
 // Aus Auswahlaufgaben (Präpositionen, Konnektoren): Eine der falschen Optionen steht im Satz. Diese Listen haben genau eine richtige Option,

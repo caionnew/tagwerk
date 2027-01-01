@@ -9,8 +9,9 @@ module.exports = defineConfig({
   testDir:'tests/e2e',
   timeout:60000,
   fullyParallel:true,
-  // Mindestens zwei Browser gleichzeitig (Vorgabe wäre die Hälfte der Kerne, auf zwei Kernen also einer): 1:50 statt 3:40 Minuten
-  workers:process.env.CI ? undefined : Math.max(2, Math.ceil(require('os').cpus().length / 2)),
+  // Ein Browser je Kern, mindestens zwei (Vorgabe wäre die Hälfte der Kerne): auf zwei Kernen 1:50 statt 3:40 Minuten, mit mehr als einem
+  // je Kern wird es nicht schneller (27.1.14). GitHub hat vier Kerne, bis 27.1.13 liefen dort nur zwei Browser
+  workers:Math.max(2, require('os').availableParallelism()),
   // Bei GitHub darf ein Test zweimal neu anlaufen: Ein Wackler unter Last ist keine Meldung wert, ein Fehler scheitert dreimal
   retries:process.env.CI ? 2 : 0,
   reporter:process.env.CI ? 'github' : 'list',

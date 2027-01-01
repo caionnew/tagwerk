@@ -195,10 +195,15 @@ function topicsHtml(r){
 }
 // Bonus „Eigener Satz“: ein Ausdruck aus der Runde in einem selbst formulierten Satz. Bei Sätzen mit Lücke ist es die Lücke
 // (der Grammatikpunkt), sonst das Inhaltswort, das in der ganzen Satzbank am seltensten vorkommt (Alltagswörter fallen so weg).
+const WORD_FREQ = { sv:null, es:null };
+function wordFreq(lang){
+  const B = BANK[lang], x = WORD_FREQ[lang]; if (x && x.b === B) return x.m;
+  const m = new Map(); B.forEach(i => new Set(wTokens(i.target).map(w => lemmaOf(lang, w) || w)).forEach(b => m.set(b, (m.get(b) || 0) + 1)));
+  WORD_FREQ[lang] = { b:B, m }; return m;
+}
 function bonusCands(r){
   const lang = r.lang, res = (r.res || []).filter(x => x.id);
-  const freq = new Map();
-  BANK[lang].forEach(i => new Set(wTokens(i.target).map(w => lemmaOf(lang, w) || w)).forEach(b => freq.set(b, (freq.get(b) || 0) + 1)));
+  const freq = wordFreq(lang);
   const fq = w => freq.get(lemmaOf(lang, w) || w) || 0;
   const skip = w => w.length < 4 || W_STOP.has(w) || W_SUBS[lang].includes(w) || W_CONN[lang].includes(w) || isFunc(lang, w) || NAMES.includes(w);
   const seen = new Set(), all = [];

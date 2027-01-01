@@ -750,7 +750,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { tel
 // Seit 24.172.0 die Farbe am oberen Rand des Himmels (skyTopColor), damit die Statusleiste des Handys in ihn übergeht
 function syncThemeColor(){
   try {
-    const c = skyTopColor() || getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    const c = skyTopColor() || rootVar('--bg');
     if (c) document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); if (m.getAttribute('content') !== c) m.setAttribute('content', c); });
   } catch (e) {}
 }
@@ -781,20 +781,26 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 restoreRun();
 syncThemeColor();
 if (!handleLaunch()) render(); else if (S.view === 'own') render();
-// Verbformen des Wörterbuchs nach dem ersten Bild erzeugen, nicht davor (sonst beim ersten Nachschlagen)
-// Danach (seit 24.134.0) gespeicherte falsche Antworten gegen die Alternativen dieser Version prüfen, einmal je Version
-setTimeout(() => {
-  glossForms();
+// Nach dem ersten Bild, in Häppchen (part_pause.js): zuerst die Verbformen des Wörterbuchs. Danach (seit 24.134.0) gespeicherte falsche
+// Antworten gegen die Alternativen dieser Version prüfen, einmal je Version. Dann, was sonst mitten in der Runde stockt: „Fehler finden“ aus der Satzbank,
+// die deutschen Wörter für die Erklärungen. Dann der Tagesstand (erst jetzt seit 26.12.23): Er zählt deinen Wortschatz und braucht
+// dafür die Verbformen, die sonst doch vor dem ersten Bild entstünden. Am Ende jeder Runde wird er ohnehin geschrieben.
+// Zuletzt zwei Verzeichnisse für die Rückmeldung und das Rundenende
+// Wie lange das erste Bild auf diesem Gerät braucht, die letzten 30 Starts mit Version (seit 27.1.14): steht nur im Backup. Auf dem Rechner
+// gemessen sagt es wenig über ein Handy
+function startTook(){
+  const f = performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0]; if (!f) return;
+  DB.used = DB.used || {}; DB.used.start = (Array.isArray(DB.used.start) ? DB.used.start : []).concat([[APP_VERSION, Math.round(f.startTime)]]).slice(-30); save();
+}
+const once = f => ({ step(){ f(); return true; } });
+setTimeout(() => inRest([glossRun(), once(() => {
   applyNachtrag();
   const n = rejudgeStored();
   if (n) { syncRestAll(); save(); note(`${plural(n, 'frühere Antwort gilt', 'frühere Antworten gelten')} nach dem Update als richtig.`, 'ok'); if (S.view !== 'run') render(); }
-}, 800);
+}), raRun(), inSteps(() => spotSteps(S.lang)), DE_RUN, inSteps(() => spotSteps(S.lang === 'es' ? 'sv' : 'es')), once(snapshot), once(() => svFormsOf('vara')), once(() => wordFreq(S.lang)), once(startTook)]), 100);
 setTimeout(() => { refill('sv'); refill('es'); }, 1500);
 // Verzeichnis der Aufnahmen: Das Tagwerk muss beim Start wissen, ob es Sätze in Alltagssprache gibt
 setTimeout(tonList, 1800);
-// Tagesstand erst jetzt (seit 26.12.23): Er zählt deinen Wortschatz und braucht dafür die Verbformen, die sonst doch vor dem ersten Bild
-// entstünden (so von 24.106.0 bis 26.12.22, ein Viertel der Startzeit). Am Ende jeder Runde wird er ohnehin geschrieben.
-setTimeout(snapshot, 2200);
 if (canSpeak()) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => { if (S.view === 'extra' || S.view === 'settings') render(); }; }
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   // Nach einem Update: Hinweis, sobald die neue Version bereitsteht (nicht beim allerersten Installieren)

@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.14
+**Keine Hänger mehr nach dem Start und in der Runde:** Kurz nach dem Öffnen antwortete die App knapp eine halbe Sekunde nicht, und je Runde stockte einmal „Weiter“ und einmal „Prüfen“. Diese Vorarbeit läuft jetzt in kleinen Stücken, wenn das Handy gerade nichts zu tun hat. Das längste Warten bei „Weiter“ sinkt von 0,7 auf 0,1 Sekunden (gemessen mit gebremstem Rechner).
+**Start:** In Firefox steht das erste Bild rund ein Fünftel früher.
+**Updates laden nur noch 1,2 MB:** Bisher holte die App jede neue Version bis zu dreimal, zusammen 4 MB, und schrieb die ganze Seite bei jedem Öffnen neu in den Speicher.
+**Startzeit im Backup:** Die App merkt sich die letzten 30 Startzeiten dieses Geräts. Sie stehen nur im Backup.
+**Tests und Werkzeuge:** Einheitstests ein Drittel schneller, Browser-Tests auf GitHub auf vier Rechner verteilt, Node 26, Playwright 1.66 mit aktuellem Firefox. Neu: `tools/tempo.js` misst Hänger alt gegen neu, `tools/liefern.js` prüft und verpackt ein Update, `npm run sicht -- --fassungen` legt alte Versionen nebeneinander.
+
 ## 27.1.13
 **Neues App-Symbol:** Ring und Welle bleiben, jetzt deutlich größer und in den Farben der App, Gelb für Spanisch und Blau für Schwedisch gleich stark. Auf einem Handy, auf dem Tagwerk schon installiert ist, erscheint es erst nach dem Neuinstallieren (docs/INSTALL.md, „Neues Symbol“).
 **Alle Entwürfe im Repo:** `design/icons/README.md` sagt, welches Symbol wann eingebaut war und warum, mit dem allerersten (å und ñ auf zwei Farben) und den zehn Entwürfen beider Runden samt Noten.

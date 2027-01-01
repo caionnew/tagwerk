@@ -470,13 +470,17 @@ function mergedHtml(typed, want, lang){
 // das Wort, und im Deutschen der App (Satzbank, Bedeutungen) kommt es nicht vor. Was es in beiden Sprachen gibt (man, den, es), gehört
 // dazu, wenn es im Satz der Aufgabe steht und zwischen oder neben erkannten Wörtern. Anführungszeichen um so eine Stelle entfallen.
 let DE_WORDS = null, DE_SAID = null;
-function deKnown(){
-  if (DE_WORDS) return DE_WORDS;
-  DE_WORDS = new Set(); DE_SAID = new Set();
-  const add = (t, said) => String(t || '').toLowerCase().split(/[^\p{L}]+/u).forEach(w => { if (!w) return; DE_WORDS.add(w); if (said) DE_SAID.add(w); });
-  ['sv', 'es'].forEach(l => { BANK[l].forEach(i => add(i.de, true)); Object.values(GLOSS[l]).forEach(e => { if (!e.gen) add(String(e.de || '').split(';').map(x => x.split('=').pop()).join(' ').replace(/\([^()]*\)/g, ' ')); }); });
+const DE_RUN = inSteps(deSteps);
+function deKnown(){ if (!DE_WORDS) DE_RUN.all(); return DE_WORDS; }
+function* deSteps(){
+  const all = new Set(), saidOnly = new Set(); let n = 0;
+  const add = (t, said) => String(t || '').toLowerCase().split(/[^\p{L}]+/u).forEach(w => { if (!w) return; all.add(w); if (said) saidOnly.add(w); });
+  for (const l of ['sv', 'es']) {
+    for (const i of BANK[l]) { if (!(++n % 30)) yield; add(i.de, true); }
+    for (const e of Object.values(GLOSS[l])) { if (!(++n % 60)) yield; if (!e.gen) add(String(e.de || '').split(';').map(x => x.split('=').pop()).join(' ').replace(/\([^()]*\)/g, ' ')); }
+  }
   'heißt meist auch nur nicht wörtlich gehoben umgangssprachlich reflexiv betont hängt steht stehen folgt verlangt gehört bleibt richtet zeigt weglassbar bzw etwa statt'.split(' ').forEach(w => add(w, true));
-  return DE_WORDS;
+  DE_WORDS = all; DE_SAID = saidOnly;
 }
 // Kleine Wörter, die es im Deutschen nicht gibt, aber in Namen und Begriffen vorkommen (La Mancha, Imperfecto de subjuntivo): neben
 // einem erkannten Wort gehören sie dazu, allein nur, wenn sie im Satz der Aufgabe stehen

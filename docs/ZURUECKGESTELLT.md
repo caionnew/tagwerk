@@ -291,6 +291,15 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
   - *Erst veröffentlichen, wenn auch die Browser-Tests grün sind* (B−): 11 statt 2 Minuten bis zur neuen Version; die roten Läufe waren bisher meist zu strenge Tests, nicht Fehler der App.
   - *Quelltext nach TypeScript umschreiben, echte Module* (D): Die Typprüfung liest das JavaScript auch so; 348 Verbindungen zwischen den Dateien aufzutrennen brächte Risiko und nichts Sichtbares.
   - *Daten je Sprache aufteilen und nachladen* (D): Die App lädt gepackt 1,1 MB, einmal je Version; nach dem Umbau des Starts ist das Profil flach.
+- **Technik, Durchsicht vom 1.1.2027 (Zahlen in BEFUNDE.md, „Tempo und Technik“):**
+  - *Skript als eigene Datei, damit der Browser es übersetzt aufhebt* (D für Firefox): 374 statt 394 ms, im Rahmen der Streuung. In Chromium ein Drittel schneller, aber dort läuft die App nicht. Kostet zwei Dateien, die zur selben Version passen müssen.
+  - *Voll minifizieren mit esbuild* (C): 5 Prozentpunkte kleiner als ohne Kommentare, dafür unlesbare Ausgabe und ein Paket mehr.
+  - *Umzug auf Vite, Svelte oder Ähnliches* (D): Der Build dauert unter einer Sekunde, und die App rechnet beim Start 60 ms; es gibt nichts, was ein Framework schneller machte.
+  - *IndexedDB statt localStorage* (D): Ein Stand nach drei Jahren (0,8 MB) speichert auf dem Rechner in rund 10 ms. Erst ab etwa 3 MB wieder ansehen.
+  - *`<dialog>` und Popover API statt eigener Blätter* (C+): gäbe Fokus und Zurück teils geschenkt, aber `sheetHtml`, `popOver` und `popClose` können mehr (zwei übereinander, Griff zum Ziehen) und sind durchgetestet. Nur, wenn die Blätter ohnehin umgebaut werden.
+  - *View Transitions* (C+): Firefox kann sie seit 144. Die Bewegungen der App sind schon da und feiner gesteuert; ein Austausch wäre unsichtbar.
+  - *Temporal statt Datumstexte* (C): Firefox kann es, Safari noch nicht überall. Die App rechnet mit „JJJJ-MM-TT“, das ist für Lerntage genau richtig.
+  - *Fester Weg am Service Worker vorbei (`addRoutes`)* (B, geht noch nicht): spart in Firefox bis zu einer Viertelsekunde Anlauf, Firefox kann es noch nicht (Bug 1855580). Wieder ansehen, wenn er es kann.
 - **Neubau oder Framework (D, geprüft am 22.11.).** Für eine Person offline trägt der Aufbau aus Vorlagen und einer Datei; die Tests sichern ihn. Aufräumen statt umbauen.
 - **Üben umbauen (C, geprüft am 22.11.).** 16 Einträge in 5 Gruppen sind lang, aber klar gegliedert.
 - **Säulen wachsen beim Öffnen von „Fortschritt“ (D).** Bewegung ohne Handlung; bei täglicher Nutzung nur Wartezeit.

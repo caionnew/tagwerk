@@ -2,6 +2,29 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Tempo und Technik (Runde vom 1.1.2027), erledigt in 27.1.14
+
+„Mach mal eine Runde Speedups und Optimierungen, bezogen auf alles.“ Alles alt gegen neu auf demselben Rechner (zwei Kerne), Zeiten in Chromium vierfach gebremst (`tools/tempo.js`).
+
+| | 27.1.13 | 27.1.14 |
+|---|---|---|
+| Nach dem Start am längsten ohne Antwort | 430 ms | 74 ms |
+| „Weiter“, längstes | 705 ms | 96 ms |
+| „Prüfen“, längstes | 378 ms | 123 ms |
+| Erstes Bild, Firefox 162, warm, ungebremst | 367 ms | 300 ms |
+| Neue Version laden | bis zu 3 × 1,4 MB | 1,2 MB |
+| Jeder weitere Start schreibt | 4,1 MB | nichts |
+| Einheitstests | 114 s | 76 s |
+
+- **Die Hänger waren Vorarbeit am falschen Ort (A):** 0,8 s nach dem ersten Bild die Verbformen, bei der ersten Rückmeldung die deutschen Wörter, beim ersten „Fehler finden“ alle Fassungen von 553 der 1.781 Sätze. Das letzte hatte das Raster aus 27.1.11 fast verdoppelt, unbemerkt. Jetzt in Häppchen (`part_pause.js`), fertig nach 2 s, gebremst nach 6 s. Im Leerlauf rechnet die App nichts (0,1 % eines Kerns), das war schon so.
+- **Woraus der Start in Firefox besteht** (kalt, Browser neu gestartet, rund 1,1 s): 0,45 s Browser und Service Worker, 0,2 s für 4 MB Transport, 0,25 s Übersetzen, 0,15 s die App. Ohne Service Worker kämen die ersten Bytes 0,25 s früher, dafür ginge nichts offline.
+- **Skript als eigene Datei (Fahrplan 10 bis 27.1.13): verworfen.** In Firefox 374 statt 394 ms, in Chromium 317 statt 481. Firefox hebt ein übersetztes Skript nicht auf, wenn es aus dem Speicher des Service Workers kommt; auch über den Speicher des Browsers (`force-cache`) waren es nur 344.
+- **Weitere Varianten in Firefox, warm:** nur ohne Leerraum und Kommentare 369, große Texte aus dem Skript herausgelöst 361 bis 380. Kommentare weg ist geblieben, der Rest lohnt den Umbau nicht.
+- **Ergebnisse unverändert, geprüft:** Fassungen, Wörterbuch, „Fehler finden“, Tagespläne und Stufen Zeichen für Zeichen gleich; 294 Ansichten hell und dunkel gleich bis auf Versionsnummer und eine Abspielstelle. Update von 27.1.13 mit offenem Tagwerk in Chromium und Firefox durchgespielt, auch mit neuer `sw.js` und noch alter Seite.
+- **Einheitstests:** Ein Test erzeugte 48 s lang künstliche Sprache mit 8000 Werten je Sekunde; 1000 genügen (10 s). Der Rest kommt aus schnelleren Grundfunktionen der App. Verworfen: das übersetzte Skript zwischen den Testprozessen teilen (45 ms je Datei für zwölf Zeilen).
+- **Browser-Tests:** Bilddichte 1, ohne Service Worker, drei oder vier Browser auf zwei Kernen: alles gleich schnell (50 bis 57 s für 28 Tests). Je Test ist gut eine halbe Sekunde Anlauf, der Rest echter Ablauf. Auf GitHub hilft nur mehr nebeneinander: vier Kerne statt zwei benutzt, je Browser zwei Rechner, Einheitstests für main nur noch einmal. Erwartet sind dort 3 bis 4 statt 11 Minuten, gemessen ist es noch nicht.
+- **Stand der Technik:** Node 22 → 26 (22 endet am 30.4.2027, 26 läuft bis April 2029; hier mit 26 geprüft, gleiche Ausgabe Byte für Byte), Playwright 1.63 → 1.66 (bringt Firefox 162, den aktuellen), ESLint 10.17. TypeScript 7.1 war aktuell. Was nicht kommt und warum: [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md#bewusst-nicht).
+
 ## Präsens für die Zukunft („… al final acabas enfermo“, 1.1.2027), behoben in 27.1.12
 
 - **Suchlauf:** jede Fassung mit Futur (fut, ir a, ska, kommer att) einmal ins Präsens gesetzt: In 93 von 147 Sätzen zählte das als falsch. 34 davon sind Lücken, 29 sind Vermutungen und bleiben, der Rest hat eine andere Bedeutung (Absicht, „sollen“) oder ist kein richtiger Satz.

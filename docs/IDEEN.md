@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 1. Januar 2027 (nach 27.1.13)
+Stand: 1. Januar 2027 (nach 27.1.14)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -15,7 +15,7 @@ Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im A
 **Was am meisten bringt, Stand 28.12.** (Durchsicht der ganzen App, Zahlen in [BEFUNDE.md](BEFUNDE.md#langzeit-was-passiert-wenn-alles-einmal-dran-war-frage-vom-2812-erledigt-in-261276)):
 
 1. **Satzbank weiter gegenlesen (A):** Fahrplan 1. Gut 40 % natürlicher Fassungen neuer Sätze galten auch im siebten Durchgang noch als falsch, bei seinen eigenen Antworten sind es noch 5 %.
-2. **Start auf dem Handy messen (B, vorher C+):** Fahrplan 10. Größe der Seite seit dem 19.12.: 2,9 → 4,1 MB.
+2. **Startzeiten vom Handy lesen (B):** Fahrplan 10, sobald ein Backup ab 27.1.14 da ist.
 3. **FSRS auf seine Daten einstellen (A−):** Ende Januar, Fahrplan 3.
 4. **Lange Sätze beim ersten freien Versuch (B, erst simulieren):** ab 12 Wörtern gelingen 5 von 31. Zuerst nur die zweite Satzhälfte frei, die erste steht da? Vorher prüfen, ob es mehr bringt als die Lücken in der „zweiten Leiter“ (RESEARCH.md).
 
@@ -48,7 +48,7 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
     2. Zeitstrahl, weitere Bilder (B).
     3. Hörunterscheidung, spanische Betonung (B, unter „Hören und Sprechen“).
    Dazwischen auf Wunsch das nächste Reihen-Paket (zuletzt Spanisch in 26.12.8, Schwedisch ist dran, REIHEN.md). Visuelles Flair: der Himmel über Stockholm und Madrid, umgesetzt in 24.169.0.
-10. **Start auf dem Handy messen (C+, aus der technischen Durchsicht vom 19.12., Zahlen in [BEFUNDE.md](BEFUNDE.md#technische-durchsicht-vom-1912-erledigt-in-241700)).** Bei vierfach gedrosselter CPU gehen 700 bis 800 ms von 1,2 s ans Lesen und Übersetzen der 2,9 MB großen Seite, nicht an die App. Erst auf deinem Handy messen (Firefox, installierte App: Zeit bis zum ersten Bild, kalt und warm). Lohnt es, das Skript als eigene Datei auszuliefern, damit der Browser es übersetzt zwischenspeichert; der Service Worker hält dann zwei Dateien statt einer.
+10. **Startzeiten vom Handy lesen (B, seit 27.1.14 ohne dein Zutun):** Die App merkt sich die letzten 30 Zeiten bis zum ersten Bild, mit Version, und legt sie ins Backup (`DB.used.start`). Mit dem nächsten Backup ansehen. Liegt der Median unter 1,5 s, ist das Thema erledigt. Darüber lohnt der eine große Hebel, der noch bleibt: Reihen, Lesetexte und Wörterbuch (1,3 von 3,7 MB) hinter das erste Bild stellen, rund ein Viertel der Startzeit ohne den Browser selbst, aber Eingriffe an vielen Stellen. Skript als eigene Datei ist geprüft und verworfen: In Firefox bringt es nichts ([BEFUNDE.md](BEFUNDE.md#tempo-und-technik-runde-vom-112027-erledigt-in-27114)).
 11. **„2 falsch“ auf „Heute“ antippbar (B−, aus dem Umbau von „Heute“ am 19.12.):** zeigt, in welchen Themen die Fehler des heutigen Tagwerks lagen (aus `tlog`). Das Rundenende zeigt sie, danach sind sie weg. Nur, wenn es auch woanders gebraucht wird; eine Erklärung der Leiste per Antippen bewusst nicht.
 12. **Sprachwechsel als kleine Reise (B−, aus den Ideen vom 19.12.):** Beim Tippen auf SV/ES blenden Karte und Liste kurz über (wie beim Wischen), statt hart zu springen; der Himmel gleitet schon. Nur, wenn es das Tippen nicht träge macht.
 

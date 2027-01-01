@@ -28,7 +28,7 @@ Siehe [docs/INSTALL.md](docs/INSTALL.md). Kurz: Die sechs Dateien aus `dist/` au
 
 ## Entwickeln
 
-Voraussetzung: Node.js 20 oder neuer.
+Voraussetzung: Node.js 22 oder neuer.
 
 ```bash
 npm install                 # Entwicklungswerkzeuge (Playwright, ESLint, Kartenwerkzeuge)
@@ -38,10 +38,12 @@ npx playwright install chromium
 npm run test:e2e            # Browser-Tests in Handygröße über lokalen Server
 npm run serve               # lokal unter http://localhost:8080 ansehen
 npm run sicht -- --vs origin/main   # Bildschirmfotos aller Ansichten, vorher/nachher
+npm run sicht -- --fassungen 27.1.5,27.1.9 --nur heute   # alte Versionen und die jetzige in einem Bild
+node tools/tempo.js --vs origin/main   # Hänger messen: erstes Bild, Prüfen, Weiter, alt gegen neu
 npm run sicht -- --niveau fort      # dieselben Ansichten mit Zielsprache „Alles“ (Feld heißt noch niveau)
 ```
 
-Eigenes Chromium statt Download: `CHROMIUM_PATH=/pfad/zu/chrome npm run test:e2e`. Zusätzlich in Firefox: `npx playwright install firefox`, dann `PW_FIREFOX=1 npx playwright test --project=firefox`, ein eigener mit `FIREFOX_PATH=/pfad/zu/firefox` (Nachsprechen mit vorgetäuschtem Mikrofon nur in Chromium). Die CI prüft Chromium und Firefox in zwei Jobs; beide müssen grün sein.
+Eigenes Chromium statt Download: `CHROMIUM_PATH=/pfad/zu/chrome npm run test:e2e`. Zusätzlich in Firefox: `npx playwright install firefox`, dann `PW_FIREFOX=1 npx playwright test --project=firefox`, ein eigener mit `FIREFOX_PATH=/pfad/zu/firefox` (Nachsprechen mit vorgetäuschtem Mikrofon nur in Chromium). Die CI prüft Chromium und Firefox, je auf zwei Rechner verteilt; alle vier Jobs müssen grün sein.
 
 Weitere Befehle: `npm run icons -- <name>` erzeugt die App-Symbole aus einem Entwurf in `design/icons/`, `npm run geo` erzeugt die Kartendaten neu, `npm run screenshots` die Bilder oben, `npm run lint` die ESLint-Prüfung allein, `node tools/vielfalt.js` die Abwechslung neuer Sätze gegenüber `origin/main`, `node tools/kombinationen.js` die erzeugten Fassungen (Kombinationen von Alternativen, -se zu -ra), `node tools/reihe.js es guerralarga 23` prüft neue Teile einer Reihe (Wörterbuch, Antwortlängen, Fragen zu früheren Teilen, Verbformen), `node tools/themen-etappen.js` simuliert die Themen-Etappen, `python3 tools/fsrs_reference.py` die FSRS-Referenz (braucht `pip install fsrs==6.3.3`).
 

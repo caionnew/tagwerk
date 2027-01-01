@@ -16,8 +16,12 @@ test('Bis zum ersten Bild entstehen keine Verbformen; der Tagesstand kommt danac
   assert.match(app.run('viewHome()'), /data-a="daily"/);
   assert.equal(app.run('GLOSS_FORMS === GLOSS'), false, 'Etwas vor dem ersten Bild schlägt ein Wort nach (lookupWord, glossForms)');
   assert.equal(app.run('!!(DB.snap && DB.snap[today()])'), false);
-  // Danach: der Tagesstand mit Wortschatz wie bisher
-  assert.match(EV, /setTimeout\(snapshot, \d+\);/);
-  app.run('snapshot()');
+  // Danach, in Häppchen: Verbformen, Fassungen, deutsche Wörter und zuletzt der Tagesstand mit Wortschatz. Nach jedem ist Platz für einen Tipp
+  const wait = []; app.run('globalThis').requestIdleCallback = f => wait.push(f); app.run('globalThis').setTimeout = f => wait.push(f);
+  app.run('globalThis').performance = { now:() => performance.now(), getEntriesByName:() => [{ startTime:812.4 }] }; app.run('DB.used = { start:Array.from({ length:30 }, () => ["27.1.0", 900]) }');
+  app.run(between('function startTook(', 'setTimeout(() => { refill'));
+  let n = 0; while (wait.length) { wait.shift()(); n++; }
+  assert.deepEqual(JSON.parse(app.run('JSON.stringify([DB.used.start.length, DB.used.start[29][1], DB.used.start[0][1]])')), [30, 812, 900], 'Startzeit dieses Geräts, höchstens 30');
+  assert.ok(n > 10, `${n} Häppchen`); assert.ok(app.run('BANK_SPOTS_SV && BANK_SPOTS_ES && DE_WORDS && RA_FORMS'), 'In der Runde bleibt nichts zu bauen');
   assert.ok(app.run('DB.snap[today()].sv.w') > 100); assert.equal(app.run('GLOSS_FORMS === GLOSS'), true);
 });

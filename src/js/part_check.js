@@ -39,9 +39,9 @@ const KIN_EQUIV = { sv:{ mor:'mamma', mors:'mammas', far:'pappa', fars:'pappas' 
 // spazieren gehen: ta oder gå en promenad (auch på promenad) gilt wie promenera, in jeder Zeit. Dazwischen höchstens zwei Wörter
 // (tar vi, tar aldrig, tog han ofta). Steht ein Satzadverb erst hinter „en promenad“, bleibt der Satz, wie er ist: Das ist die falsche Stellung.
 const PROMENERA = { tar:'promenerar', går:'promenerar', tog:'promenerade', gick:'promenerade', tagit:'promenerat', gått:'promenerat', ta:'promenera', gå:'promenera' };
+const WORD_EQUIV = Object.fromEntries(['sv', 'es'].map(l => [l, new Map(Object.entries({ ...KIN_EQUIV[l], ...NUM_EQUIV[l] }).map(([k, v]) => [k, String(v)]))]));
 function equiv(t, lang){
-  const N = NUM_EQUIV[lang] || {}, K = KIN_EQUIV[lang] || {}, own = (o, w) => Object.prototype.hasOwnProperty.call(o, w);
-  let x = t.split(' ').map(w => (own(N, w) ? String(N[w]) : own(K, w) ? K[w] : w)).join(' ');
+  const W = WORD_EQUIV[lang]; let x = W ? t.split(' ').map(w => { const e = W.get(w); return e === undefined ? w : e; }).join(' ') : t;
   if (lang === 'sv') {
     x = x.replace(/\barbet(a|ar|ade|at)\b/g, 'jobb$1').replace(/\b(m|d|s)ej\b/g, '$1ig').replace(/\bmail(et|en|a|ar|ade|at)?\b/g, 'mejl$1')
       .replace(/\bsen dess\b/g, 'sedan dess').replace(/\b(för \S+ \S+) sen\b/g, '$1 sedan').replace(/^sen /, 'sedan ')

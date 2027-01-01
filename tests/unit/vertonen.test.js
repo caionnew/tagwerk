@@ -4,7 +4,8 @@ const { readWav, writeWav, cut, level, pauses, weight } = require('../../tools/t
 const { script, compare, main, jobs, bundles, ask } = require('../../tools/vertonen.js');
 const { REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE } = require('../../tools/regie.js');
 const { loadApp } = require('../helpers/load.js');
-const app = loadApp(), RATE = 8000;
+// 1000 Werte je Sekunde statt 8000 (seit 27.1.14): Gemessen wird je 10 ms, und aus 48 s Rechenzeit werden 10
+const app = loadApp(), RATE = 1000;
 // „Sprache“: Ton mit schwankender Lautstärke, so lang, wie der Text erwarten lässt; Kommas werden kurze Pausen
 function speak(sentences, { gap = 0.45, comma = 0.18, per = 0.065 } = {}){
   const out = [], starts = []; let t = 0;

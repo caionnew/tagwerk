@@ -25,7 +25,9 @@ function calCell(ds, x, y, c, rx, { free, act = '', pre = '', state = '' }){
   if (pre) return `<rect ${at} class="c0 pre"/>`;
   const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es, ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
   const lang = kind === 'd' ? (ts && te ? 'b' : ts ? 's' : te ? 'e' : sv && es ? 'b' : sv ? 's' : 'e') : sv && es ? 'b' : sv ? 's' : es ? 'e' : '';
-  if (kind === 'd' && lang === 'b') return `<g ${tap.trim()}><rect class="ds" ${at}/><path class="de" d="M${f(x + c)} ${f(y + rx / 2)}V${f(y + c - rx)}Q${f(x + c)} ${f(y + c)} ${f(x + c - rx)} ${f(y + c)}H${f(x + rx / 2)}Z"/>${act ? `<rect class="ov${state}" ${at}/>` : ''}</g>`;
+  // Die Diagonale trifft die runden Ecken bei 45 Grad (q vom Rand); sonst ragt das Orange als Spitze über die Ecke
+  const q = rx * (1 - Math.SQRT1_2), arc = (X, Y) => `A${rx} ${rx} 0 0 1 ${f(X)} ${f(Y)}`;
+  if (kind === 'd' && lang === 'b') return `<g ${tap.trim()}><rect class="ds" ${at}/><path class="de" d="M${f(x + c - q)} ${f(y + q)}${arc(x + c, y + rx)}V${f(y + c - rx)}${arc(x + c - rx, y + c)}H${f(x + rx)}${arc(x + q, y + c - q)}Z"/>${act ? `<rect class="ov${state}" ${at}/>` : ''}</g>`;
   return `<rect ${tap}${at} class="${kind ? kind + lang : 'c0'}${free.has(ds) && !n ? ' fr' : ''}${state}"/>`;
 }
 function calendarSvg(){
@@ -48,14 +50,16 @@ function calendarSvg(){
       const n = dayPracticed(ds, 'sv') || dayPracticed(ds, 'es'), x = w * step, y = top + k * step;
       // Heute zählt erst, wenn geübt wurde: Der Tag läuft noch (wie in den Lernminuten)
       if (first && ds >= first && (ds !== t || n)) { total++; if (n) active++; }
-      // Jahreswechsel: eine Stufe zwischen dem 31. Dezember und dem 1. Januar
-      if (ds.endsWith('-01-01') && ds > (first || ds)) { const l = x - gap / 2, o = y - gap / 2; out += `<path class="cy" d="M${l} ${H}V${o}H${l + step}V${top - gap / 2}"/>`; }
+      // Jahreswechsel: eine Stufe zwischen dem 31. Dezember und dem 1. Januar, ab dem 7. Januar, wenn auf beiden Seiten überall Tage stehen.
+      // Vorher hing am 1. Januar 2027 ein graues L am Kästchen von heute. Ist Neujahr ein Montag, ist es eine gerade Linie
+      if (ds.endsWith('-01-01') && ds > (first || ds) && addDays(ds, 6) <= t) { const l = x - gap / 2; out += `<path class="cy" d="M${l} ${H}V${k ? `${y - gap / 2}H${l + step}V` : ''}${top - gap / 2}"/>`; }
       out += calCell(ds, x, y, cell, 3, { free, act:'calday', pre:first && ds < first ? 'pre' : '', state:`${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}` });
     }
   }
   const days = ['Mo', 'Mi', 'Fr'].map((l, i) => `<text x="0" y="${top + i * 2 * step + cell - 2}">${l}</text>`).join('');
+  // Je 1 px Luft links, rechts und unten: Der Rand um heute, um den gewählten Tag und um „nur etwas geübt“ war dort abgeschnitten
   return {
-    svg:`<div class="calwrap"><svg class="cal cal-days" width="20" height="${H}" viewBox="0 0 20 ${H}" aria-hidden="true">${days}</svg><div class="calscroll" id="calscroll"><svg class="cal" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Übungstage">${out}</svg></div></div>`,
+    svg:`<div class="calwrap"><svg class="cal cal-days" width="20" height="${H}" viewBox="0 0 20 ${H}" aria-hidden="true">${days}</svg><div class="calscroll" id="calscroll"><svg class="cal" width="${W + 2}" height="${H + 1}" viewBox="-1 0 ${W + 2} ${H + 1}" role="img" aria-label="Übungstage">${out}</svg></div></div>`,
     active, total, first, scrollable:since > 20
   };
 }

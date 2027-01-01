@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.10
+**Kalender „Übungstage“:** Am 1. Januar hing ein graues L am Kästchen von heute. Das war die Linie zwischen 2026 und 2027; sie kommt jetzt erst am 7. Januar, wenn auf beiden Seiten überall Tage stehen. Der Jahreswechsel steht ab dem ersten Montag im Januar als „Jan 27“ darüber.
+**Ränder nicht mehr abgeschnitten:** Der helle Rand um heute war in der letzten Spalte rechts und sonntags auch unten abgeschnitten, im Monatsblatt ebenso der Rand um den gewählten Tag. Bei geteilten Kästchen ragt das Orange nicht mehr als kleine Spitze über die runden Ecken.
+
 ## 27.1.9
 **„Fortschritt“ ist neu geordnet, in Gruppen und überall von heute zurück bis zum Anfang.** In „Alle“ stehen die beiden Sprachen gleich unter der Serie statt nach gut zwei Bildschirmen. Darunter folgt „Gewohnheit“ mit Kalender, Lernzeit und Uhrzeit, dann „Auf lange Sicht“ mit „Jahr für Jahr“ und „Dein Weg“.
 **Im Sprach-Tab** heißen die Gruppen „Sätze und Wörter“, „Grammatik und Fehler“ und „Hören und Schreiben“. „Jahr für Jahr“ steht ganz am Ende, denn es fasst zusammen, was darüber einzeln steht. Die Fehlerquote hat eine eigene Überschrift, vorher stand sie unter „Themen“.

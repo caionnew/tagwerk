@@ -76,10 +76,15 @@ test('Jahreswechsel: Am 1. Januar steht das alte Jahr da, auch vor dem ersten Ü
   setup(47, '2027-01-01');
   assert.match(text(run('yearsHtml()')), /^Jahr für Jahr .* 2026 43 Tage/); assert.doesNotMatch(run('yearsHtml()'), /data-k="2027"/);
   assert.match(run('monthRecap()'), /data-k="2026"[\s\S]*data-k="2026-12"/);
-  // Kalender: „Jan 27“ in der ersten vollen Januarwoche am Rand, nicht abgeschnitten; eine Stufe zwischen den Jahren
+  // Kalender: „Jan 27“ in der ersten vollen Januarwoche am Rand, nicht abgeschnitten
   clock('2027-01-05'); let svg = run('calendarSvg().svg');
-  assert.match(svg, /<text x="\d+" text-anchor="end" y="9">Jan 27<\/text>/); assert.equal((svg.match(/class="cy"/g) || []).length, 1);
-  clock('2026-12-31'); assert.doesNotMatch(run('calendarSvg().svg'), /class="cy"/);
+  assert.match(svg, /<text x="\d+" text-anchor="end" y="9">Jan 27<\/text>/);
+  // Die Stufe zwischen den Jahren erst, wenn sie ganz zwischen Tagen liegt (am 1.1.2027 hing sie als graues L am Kästchen von heute)
+  const line = d => { clock(d); return [...run('calendarSvg().svg').matchAll(/class="cy" d="([^"]+)"/g)].map(m => m[1].replace(/[^A-Z]/g, '')); };
+  for (const d of ['2026-12-31', '2027-01-01', '2027-01-06']) assert.deepEqual(line(d), [], d);
+  for (const d of ['2027-01-07', '2027-03-01', '2028-01-01']) assert.deepEqual(line(d), ['MVHV'], d);
+  // Neujahr 2029 ist ein Montag: gerade Linie, kein Strich über dem Kästchen
+  assert.deepEqual(line('2029-01-06'), ['MVHV', 'MVHV']); assert.deepEqual(line('2029-01-07'), ['MVHV', 'MVHV', 'MV']);
 });
 
 test('Rückblick-Blatt: Jahr und Monat mit Vergleich, Stand vorher und danach, Blättern nur, wo es etwas gibt', () => {

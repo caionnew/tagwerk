@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.2
+**Die Zurück-Geste führt aus dem Hörtext wieder an dieselbe Stelle im Tagwerk-Ende.** Vorher sprang die Seite an den Anfang; der Pfeil in der App machte es schon richtig.
+**Für die Entwicklung:** Zwei Browser-Tests erwarten nach dem Jahreswechsel auch Daten mit Jahreszahl.
+
 ## 27.1.1
 **Die Rückblicke auf „Heute“ und am Rundenende nennen dieselben Zahlen.** Neu gefestigt waren im Dezember an einer Stelle 132 Sätze, an der anderen 138. Jetzt zählen beide die erstmals gefestigten Sätze, wie „Jahr für Jahr“, und dieselben Übungstage.
 **Außerdem:** Die Jahreszeile am Rundenende nennt die gefestigten Sätze, steht ohne Kasten im Kasten und endet nicht mehr auf „Min..“. „2.297 Aufgaben“ hat auf „Heute“ den Tausenderpunkt.

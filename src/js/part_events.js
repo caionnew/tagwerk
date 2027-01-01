@@ -681,6 +681,9 @@ function inAppBack(){
 }
 window.addEventListener('resize', tabResize);
 window.addEventListener('resize', kbResize); kbMeasure();
+// Die App setzt die Scrollstelle selbst, etwa zurück im Tagwerk-Ende. Ohne „manual“ setzt der Browser nach der Geste die Stelle
+// seines Verlaufseintrags darüber, also meist den Seitenanfang.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('popstate', () => {
   navArmed = false;
   // Nichts mehr zurückzunehmen (alter Eintrag nach Neustart oder Tab-Wechsel): wie der Browser weiter zurück, also die App verlassen

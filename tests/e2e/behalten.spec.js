@@ -21,7 +21,7 @@ test('Behalten: Zeile statt Absatz, Wochen zum Wischen ab der jüngsten, Woche a
   await expect.poll(() => strip.evaluate(e => e.scrollWidth - e.clientWidth - e.scrollLeft)).toBeLessThan(2);
   expect(await strip.evaluate(e => e.scrollWidth > e.clientWidth)).toBe(true);
   const head = card.locator('.rtdet .dc-h');
-  await expect(head).toHaveText(/^Seit \d+\. \S+$/);
+  await expect(head).toHaveText(/^Seit \d+\. \S+( \d{4})?$/);
   await expect(card.locator('.rtdet tbody th')).toContainText(['Frei übersetzt', 'Lücke, Wortkästchen']);
   const week = card.locator('[data-a=rtpick]').nth(-2);
   await week.click();

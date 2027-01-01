@@ -216,7 +216,7 @@ test('Themenblatt „Deine Zahlen“: Verlauf seit Beginn zum Antippen, Einblend
   await expect(svg).toHaveClass(/inview/);
   const b = await svg.boundingBox();
   await page.mouse.click(b.x + b.width * 0.3, b.y + b.height * 0.4);
-  await expect(date).toHaveText(/^\d+\.(\s\S+)?–\d+\. \S+$/);
+  await expect(date).toHaveText(/^\d+\.(\s\S+)?–\d+\. \S+( \d{4})?$/);
   await expect(pop.locator('.pcx')).toHaveClass(/on/);
   expect(await vals.allTextContents()).not.toEqual(before);
   // Säulen: so viele wie Abschnitte mit Aufgaben, alle unter der Linie

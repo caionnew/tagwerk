@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Nimmt Lesetexte, Dialoge, Geschichten zum Nacherzählen und Reihen mit der Gemini API auf (seit 26.12.50). Läuft auf GitHub (.github/workflows/vertonen.yml), geht aber auch am Rechner:
 //   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --probe        (vier Texte zum Anhören)
-//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: postkarten, alltag, dialoge, nacherzaehlen, texte, reihen)
+//   GEMINI_API_KEY=… node tools/vertonen.js --ziel ton --was alles    (was es schon gibt, bleibt; auch: postkarten, alltag, paare, dialoge, nacherzaehlen, texte, reihen)
 //   … --neu sv:burken,es:nz-dali,sv:palme-2                           (genau diese noch einmal)
 //   … --weiter                                                        (nur, wenn ein Auftrag offen ist, für den täglichen Lauf)
 // Ergebnis im Zielordner: je Text eine .ogg (Opus), index.json für die App (part_ton.js), bericht.md zum Nachlesen.
 // Der Schlüssel steht nur in der Umgebungsvariable, nie in Dateien oder Meldungen. Gesendet werden Texte, die im Repo öffentlich sind.
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const { readWav, writeWav, cut, level, part } = require('./tonschnitt.js');
-const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE } = require('./regie.js');
+const { MODEL, CHECK, LANGS, REGIE, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PAARE, PROBE } = require('./regie.js');
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -127,7 +127,7 @@ function report(index, open, stop, lost = []){
   return `# Aufnahmen\n\n${all.length} Aufnahmen, noch offen: ${open}.${stop ? `\n\n**Angehalten:** ${stop}` : ''}${lost.length ? `\n\n**Aufgegeben nach ${GIVE_UP} Tagen:** ${lost.join(', ')}` : ''}\n\n„Wiedererkannt“ sagt, wie viele Wörter des Textes ein zweites Modell in der Aufnahme hört. Unter 94 % oder mit Hinweis lohnt sich das Anhören.${cards}\n\n| Text | Stimme | Länge | Wiedererkannt | Hinweis |\n|---|---|---|---|---|\n` +
     rows.map(([k, e]) => `| ${k} | ${e.v} | ${mmss(e.t[e.t.length - 1])} | ${pct(e.p)} | ${[e.z > Z_LIMIT ? 'Satzgrenzen prüfen' : '', e.miss ? `nicht gehört: ${e.miss}${e.more ? `, dafür: ${e.more}` : ''}` : ''].filter(Boolean).join('; ')} |`).join('\n') + '\n';
 }
-/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Alltagssprache, Dialoge, Postkarten, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
+/* Alles, was es aufzunehmen gibt, in der Reihenfolge, in der es drankommt: Alltagssprache, Satzpaare, Dialoge, Postkarten, Nacherzählen, Lesetexte (beide Sprachen im Wechsel), Reihen.
    pack: was dasselbe Kennzeichen hat, passt zusammen in eine Anfrage, höchstens max Stück. */
 function jobs(app, month = new Date().getUTCMonth() + 1){
   const TEXTS = app.get('TEXTS'), TELL = app.get('TELL'), SERIES = app.get('SERIES'), split = app.get('textSentences'), hash = app.get('hash'), langs = Object.keys(LANGS);
@@ -153,10 +153,15 @@ function jobs(app, month = new Date().getUTCMonth() + 1){
     const cast = need(DIALOGE[`${lang}:${d.id}`], `Dialog ${lang}:${d.id}`).map(([voice, style, alt]) => ({ voice, style, alt })), P = d.s.map(x => app.get('talParse')(x, lang)), said = P.map(x => [x.spoken]);
     return { ...unit('dialoge', lang, `dlg-${d.id}`, app.get('dlgRaw')(d), said, [names(cast.map(c => c.voice)), names(cast.map(c => c.style))]), turns:said.flat(), cast, alt:cast.some(c => c.alt) ? names(cast.map(c => c.alt || c.voice)) : '', min:DIALOGE.min, sentences:P.map(x => x.target) };
   })));
+  // Satzpaare: eine Anfrage je Stimme, darin die Gruppen als eigene Dateien; je Datei erst ein Satz jedes Paars, dann die anderen (parSents).
+  // Abgespielt wird nur, was danach tools/hoerprobe.py erkannt hat: Das Modell von Google schreibt, was gemeint ist, nicht, was klingt
+  const twins = turns(langs.map(lang => need(PAARE[lang], `Satzpaare ${lang}`).flatMap(([voice, style, alt], v) => Array.from({ length:Math.ceil(app.get('PAIRS')[lang].length / app.get('PAR_G')) }, (_, g) => {
+    const list = app.get('parSents')(lang, g), said = list.map(x => [x]); return unit('paare', lang, app.get('parKey')(lang, v + 1, g).slice(3), list.join('\n'), said, [voice, style, slowMarks(said)], { pack:`par-${lang}-${v}`, max:9, min:PAARE.min, alt });
+  }))));
   const texts = langs.map(lang => TEXTS[lang].map(t => unit('texte', lang, t.id, t.body, split(t.body), need(REGIE[`${lang}:${t.id}`], `${lang}:${t.id}`), { pack:`texte-${lang}`, max:2, duo:true })));
   const mixed = turns(texts);
   const series = langs.flatMap(lang => SERIES[lang].flatMap(s => s.parts.map((p, i) => unit('reihen', lang, `${s.id}-${i + 1}`, p.body, split(p.body), need(REIHEN[`${lang}:${s.id}`], `${lang}:${s.id}`), { pack:`${lang}-${s.id}`, max:3 }))));
-  return [...talk, ...dialogs, ...cards, ...tell, ...mixed, ...series];
+  return [...talk, ...twins, ...dialogs, ...cards, ...tell, ...mixed, ...series];
 }
 /* Eine Anfrage je Eintrag. Gezählt werden Anfragen, nicht Zeichen (ohne Kosten zehn am Tag), darum kommen mehrere Texte zusammen: mit derselben
    Stimme hintereinander, oder zwei Lesetexte mit zwei Stimmen (duo). Grenze gut fünf Minuten: Länger lässt der Vortrag womöglich nach, und
@@ -213,7 +218,7 @@ async function main(args, env, opt = {}){
   // „Nur …“, während „Alles“ noch offen ist: vorziehen, danach geht es mit allem weiter
   if (val('was') && order.umfang !== 'alles' && [before.umfang, before.danach].some(x => /^alles?$/.test(x || ''))) order.danach = 'alles';
   const close = () => { if (order.danach) fs.writeFileSync(ORDER, JSON.stringify({ umfang:order.danach, leer:0, fehl:{}, ...(order.solo ? { solo:true } : {}) }) + '\n'); else fs.rmSync(ORDER, { force:true }); };
-  if (whole && !['alles', 'postkarten', 'alltag', 'dialoge', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
+  if (whole && !['alles', 'postkarten', 'alltag', 'paare', 'dialoge', 'nacherzaehlen', 'texte', 'reihen'].includes(order.umfang)) throw new Error(`Unbekannter Umfang: ${order.umfang}`);
   const scope = whole ? all.filter(j => order.umfang === 'alles' || j.kind === order.umfang) : [];
   if (whole && order.leer >= GIVE_UP) { close(); log(`${GIVE_UP}-mal hintereinander nichts aufgenommen, Auftrag beendet. Grund steht im letzten Lauf davor.`); return { done:0, open:0 }; }
   const keep = () => fs.writeFileSync(ORDER, JSON.stringify(order) + '\n'), lost = j => whole && (order.fehl[j.key] || 0) >= GIVE_UP;

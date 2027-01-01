@@ -333,6 +333,11 @@ function numSpeak(text, lang, rate){
     end(err){ if (tok !== DP.tok) return; const ms = performance.now() - t0; if (!err && t0 && syl > 3 && ms > 400) DP.ms[lang] = Math.max(110, Math.min(420, ms * rate / syl)); dictPaint(-1, false); },
     word(){} });
 }
+// Dasselbe mit einer Aufnahme (Satzpaare, seit 27.1.8): Ihre Dauer ist bekannt
+function numClip(item, rate, auto){
+  const tok = ++DP.tok; DP.who = ''; dictPaint(-1, false);
+  talPlay(item, rate, { start(_, ms){ if (tok === DP.tok && ms) dictHead(0, 0, ms, performance.now()); }, end(){ if (tok === DP.tok) dictPaint(-1, false); }, word(){} }, auto);
+}
 // Ohne Wortgrenzen keine Balken, die aufleuchten (sie lägen oft daneben), sondern ein Strich, der über die Spur läuft. Er beginnt immer beim
 // ersten Balken: Die Stimme des Geräts meldet erst nach 0,45 s keine Wörter, bis 26.12.72 setzte er dann mitten im Satz ein
 function dictHead(a, b, ms, t0){

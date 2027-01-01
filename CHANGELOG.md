@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.8
+**„Genau hinhören“ bekommt Aufnahmen.** Die Stimme des Geräts spricht jedes Wort so deutlich, dass die Übung zu leicht war. Künftig lesen zwei Stimmen je Sprache die Sätze im Tempo des Alltags. Nach der Antwort hörst du beide Sätze in derselben Stimme. Aufgenommen wird mit dem nächsten täglichen Lauf von „Vertonen“, du musst nichts starten.
+**Gespielt wird nur, was eindeutig ist:** Ein freies Programm prüft nach jeder Aufnahme, ob in beiden Sätzen eines Paars zu hören ist, welcher es ist. Alles andere liest weiter dein Gerät, auch wenn eine Aufnahme nicht lädt.
+**„Sitzt“ zählt für die Aufnahmen neu,** sonst käme die Übung wegen der leichten Fassung nur alle vier Wochen. Deine bisherigen Antworten bleiben gespeichert.
+**Außerdem:** „¿Vienes solo?“ und „¿Viene solo?“ klingen wirklich gleich und sind ersetzt. In der verschliffenen Alltagssprache kommt auch „Hasta ahora no ha llamado nadie“ nur noch deutlich: Es klang wie „no llamó“, das hatte 27.1.7 übersehen. Sätze mit „Está …“ verlieren ihr leises e am Anfang nicht mehr.
+
 ## 27.1.7
 **Neue Statistik: neue Sätze auf Anhieb.** Im Sprach-Tab steht, wie oft dir ein Satz gelingt, den du noch nie gesehen hast. Das misst die Grammatik ohne das Gedächtnis. Gezählt wird das seit November, ab dem dritten Monat kommt eine Kurve dazu. Der Rückblick nennt den Wert je Monat und im Jahr vorher und danach.
 **Umgerechnet auf B2:** Der gezählte Anteil allein führt in die Irre, denn wirst du besser, bekommst du schwerere Sätze. Die App rechnet darum Stufe und Thema heraus und zeigt dazu, wie genau die Schätzung ist.

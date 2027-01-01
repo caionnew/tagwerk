@@ -218,14 +218,14 @@ const topicIds = lang => TRAPS[lang].map(t => t.id).concat(BANK[lang].some(i => 
 // Anteil richtig eines erzeugten Bereichs (0 bis 1): die letzten bis zu 50 Aufgaben, ohne diese Liste alle bisherigen.
 // Erst ab 10 Aufgaben, sonst null: Eine Quote aus drei Versuchen wäre Scheingenauigkeit.
 function genRate(g){
-  const st = DB.gen[g] || { ok:0, bad:0 }, n = st.ok + st.bad, rc = st.recent || [];
+  const st = DB.gen[g] || { ok:0, bad:0 }, n = st.ok + st.bad, rc = genRecent(g);
   if (rc.length >= 10) return rc.reduce((a, x) => a + x, 0) / rc.length;
   return n >= 10 ? st.ok / n : null;
 }
 // Stand eines erzeugten Bereichs in Worten für „Grammatik-Training“ (nur dieser Generator): ab 10 Aufgaben als Anteil,
 // darunter als Anzahl („3 Aufgaben, 2 richtig“). „Thema üben“ zeigt dagegen das ganze Thema aus dem Fehlermodell.
 function genStatText(g){
-  const st = DB.gen[g] || { ok:0, bad:0 }, n = st.ok + st.bad, rc = st.recent || [], r = genRate(g), a = genLast(g);
+  const st = DB.gen[g] || { ok:0, bad:0 }, n = st.ok + st.bad, rc = genRecent(g), r = genRate(g), a = genLast(g);
   if (genDone(g)) return `Sitzt, zuletzt ${pct(genOkN(a) / a.length)} richtig (letzte ${a.length})`;
   if (r != null) return rc.length >= 10 ? `Zuletzt ${pct(r)} richtig (letzte ${rc.length})` : `Bisher ${pct(r)} richtig`;
   return n ? `${plural(n, 'Aufgabe', 'Aufgaben')}, ${st.ok} richtig` : 'Noch nicht geübt';
@@ -576,7 +576,7 @@ function render(){
       stopSound();
       setTimeout(() => {
         if (S.run !== run || run.queue[run.idx] !== ex || run.cur.state !== 'answer' || selfPlays(run, ex) !== how) return;
-        if (how === 'item') dictPlay({ all:true, auto:true }); else numSpeak(ex.data.say, run.lang, voiceRate(run.lang));
+        if (how === 'item') dictPlay({ all:true, auto:true }); else if (ex.data.kind === 'pair') pairSay(ex.data, run.lang, voiceRate(run.lang), true); else numSpeak(ex.data.say, run.lang, voiceRate(run.lang));
       }, 400);
     }
   }

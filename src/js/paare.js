@@ -1,7 +1,7 @@
 /* ---------- Genau hinhören (seit 26.12.44) ----------
    Zwei Sätze, die sich nur um einen Laut unterscheiden und etwas anderes heißen (Jag hyr en båt, Jag hör en båt). Man hört einen und
    tippt an, was er heißt; danach stehen beide zum Vergleichen da. Nur Unterschiede, die man an der Schreibung sieht: Sie spricht auch
-   die Computerstimme sicher aus. Gleichklänge (sätt und sett, tuvo und tubo) und Verschliffenes (och wie å) gehören nicht hierher:
+   die Stimme des Geräts sicher aus. Gleichklänge (sätt und sett, tuvo und tubo, Vienes solo und Viene solo) und Verschliffenes (och wie å) gehören nicht hierher:
    Das eine hört niemand, das andere macht die Stimme nicht. Auch nichts, was nur in einem Teil Spaniens klingt (casa und caza).
    Je Paar: [Art, Satz, Deutsch, Satz, Deutsch, eigener Hinweis]. PAIR_KIND: Hinweis nach einem Fehler, '' = keiner. */
 const PAIR_KIND = {
@@ -86,7 +86,7 @@ const PAIRS = {
     ['n', 'Tiene razón.', 'Er hat recht.', 'Tienen razón.', 'Sie haben recht.'],
     ['n', 'Está en casa.', 'Er ist zu Hause.', 'Están en casa.', 'Sie sind zu Hause.'],
     ['s', '¿Comes carne?', 'Isst du Fleisch?', '¿Come carne?', 'Isst er Fleisch?'],
-    ['s', '¿Vienes solo?', 'Kommst du allein?', '¿Viene solo?', 'Kommt er allein?'],
+    ['s', '¿Vienes en coche?', 'Kommst du mit dem Auto?', '¿Viene en coche?', 'Kommt er mit dem Auto?'],
     ['s', '¿Sabes nadar?', 'Kannst du schwimmen?', '¿Sabe nadar?', 'Kann er schwimmen?'],
     ['s', 'Lo veo mañana.', 'Ich sehe ihn morgen.', 'Los veo mañana.', 'Ich sehe sie morgen.', '‹lo› ist einer, ‹los› sind mehrere.'],
     ['rr', 'Siempre hay un pero.', 'Es gibt immer ein Aber.', 'Siempre hay un perro.', 'Es ist immer ein Hund da.'],
@@ -120,14 +120,41 @@ const PAIRS = {
     ['w', 'Está abierto.', 'Es ist offen.', 'Está cubierto.', 'Es ist bedeckt.']
   ]
 };
-// Jedes Paar einmal (rep), welcher der beiden Sätze klingt und wie die Antworten stehen, entscheidet der Zufall
+/* ----- Aufnahmen (seit 27.1.8) -----
+   Die Stimme des Geräts spricht jedes Wort so deutlich, dass die Übung zu leicht ist. Darum lesen, wo es sie gibt, zwei Stimmen je Sprache
+   die Sätze im Tempo des Alltags. Hier hängt alles an einem Laut, und auch diese Stimmen versprechen sich: Gespielt wird ein Paar nur, wenn
+   tools/hoerprobe.py an beiden Aufnahmen gehört hat, welcher Satz welcher ist (ok im Verzeichnis). Sonst liest das Gerät.
+   Eine Datei je Stimme und Gruppe zu 14 Paaren: erst von jedem Paar ein Satz, dann die anderen, so stehen die beiden nie nebeneinander und
+   die Stimme betont den Unterschied nicht. Schlüssel sv:par-2-1: Stimme 2, Gruppe 1. */
+const PAR_G = 14, PAR_V = 2;
+const parSize = (lang, g) => Math.min(PAR_G, PAIRS[lang].length - g * PAR_G);
+// Stelle des Satzes side (0 der erste, 1 der zweite) von Paar i in seiner Datei
+const parPos = (lang, i, side) => { const n = i % PAR_G; return side === n % 2 ? n : parSize(lang, Math.floor(i / PAR_G)) + n; };
+const parSents = (lang, g) => { const m = parSize(lang, g), out = []; for (let n = 0; n < m; n++) [0, 1].forEach(side => { out[parPos(lang, g * PAR_G + n, side)] = PAIRS[lang][g * PAR_G + n][side ? 3 : 1]; }); return out; };
+const parKey = (lang, v, g) => `${lang}:par-${v}-${g + 1}`;
+const parEntry = (lang, v, g) => { const e = tonEntry(parKey(lang, v, g), parSents(lang, g).join('\n')); return e && Array.isArray(e.ok) && e.t.length === 2 * parSize(lang, g) + 1 ? e : null; };
+// Stimmen, in denen Paar i geprüft ist
+const parVoices = (lang, i) => Array.from({ length:PAR_V }, (_, v) => v + 1).filter(v => { const e = parEntry(lang, v, Math.floor(i / PAR_G)); return !!e && e.ok.includes(i % PAR_G); });
+const parReady = lang => !!TON.list && tonCan() && PAIRS[lang].some((_, i) => parVoices(lang, i).length);
+// Ein Satz als Ausschnitt für talPlay (part_tal.js), wie einer aus der Alltagssprache
+const parItem = (lang, i, side, v) => ({ lang, target:PAIRS[lang][i][side ? 3 : 1], par:{ i, side, v } });
+const parClip = item => { const { i, side, v } = item.par, e = parEntry(item.lang, v, Math.floor(i / PAR_G)); return e ? { e, k:parPos(item.lang, i, side) } : null; };
+// Der gehörte Satz einer Aufgabe, wenn er eine Aufnahme hat. Ist sie inzwischen weg oder neu (offenes Tagwerk), liest das Gerät
+const parSaid = (d, lang) => { const it = d && d.v ? parItem(lang, d.i, d.side, d.v) : null; return it && it.target === d.say && parClip(it) ? it : null; };
+
+// Jedes Paar einmal (rep), welcher der beiden Sätze klingt und wie die Antworten stehen, entscheidet der Zufall. Ohne Stimme auf dem Gerät
+// nur Paare mit Aufnahme
 function genPair(lang){
-  const i = Math.floor(Math.random() * PAIRS[lang].length), [k, a, da, b, db, own] = PAIRS[lang][i], one = Math.random() < 0.5, both = [{ t:a, de:da }, { t:b, de:db }];
-  const said = both[one ? 0 : 1], other = both[one ? 1 : 0];
-  return { kind:'pair', rep:`${lang}-paar-${i}`, say:said.t, full:said.t, deLine:said.de, other, options:Math.random() < 0.5 ? both : both.slice().reverse(), answers:[said.t], label:'Was heißt der Satz?', trap:'laute', note:own || PAIR_KIND[lang][k] };
+  const dev = canSpeak() && !!voiceFor(lang), all = PAIRS[lang].map((_, i) => i), rec = parReady(lang) ? all.filter(i => parVoices(lang, i).length) : [], i = pick(!dev && rec.length ? rec : all);
+  const [k, a, da, b, db, own] = PAIRS[lang][i], side = Math.random() < 0.5 ? 0 : 1, both = [{ t:a, de:da }, { t:b, de:db }], said = both[side], other = both[1 - side], vs = rec.includes(i) ? parVoices(lang, i) : [];
+  return Object.assign({ kind:'pair', rep:`${lang}-paar-${i}`, say:said.t, full:said.t, deLine:said.de, other, options:Math.random() < 0.5 ? both : both.slice().reverse(), answers:[said.t], label:'Was heißt der Satz?', trap:'laute', note:own || PAIR_KIND[lang][k] }, vs.length ? { i, side, v:pick(vs) } : {});
 }
+// Abspielen: aus der Aufnahme, sonst die Stimme des Geräts; der Strich läuft über dieselbe Spur
+function pairSay(d, lang, rate, auto){ const it = parSaid(d, lang); if (it) numClip(it, rate, auto); else numSpeak(d.say, lang, rate); }
+// Datei schon holen, wenn die Aufgabe entsteht: Sonst wartet das erste Abspielen auf das Netz
+function pairLoad(d, lang){ const it = parSaid(d, lang), c = it && parClip(it); if (c) clipPcm(c.e).catch(() => {}); }
 Object.assign(GENS, Object.fromEntries(['sv', 'es'].map(lang => [`pair_${lang}`, { lang, form:true, daily:true, hear:true, label:'Genau hinhören', make:() => genPair(lang),
-  avail:() => canSpeak() && !!voiceFor(lang), unavail:`Dafür braucht es eine ${lang === 'sv' ? 'schwedische' : 'spanische'} Stimme auf dem Gerät.` }])));
+  avail:() => (canSpeak() && !!voiceFor(lang)) || parReady(lang), unavail:`Dafür braucht es eine ${lang === 'sv' ? 'schwedische' : 'spanische'} Stimme auf dem Gerät.` }])));
 // „Ohne Ton“: stattdessen eine Aufgabe ohne Hören
 const pairQuiet = lang => ({ type:'gen', gen:`spot_${lang}` });
 // Die Wörter, in denen sich die beiden Sätze unterscheiden, kräftig
@@ -143,6 +170,8 @@ function pairBody(d, c, lang, quietBtn){
 }
 // Rückmeldung: beide Sätze untereinander, der gehörte zuerst, jeder mit seiner Taste
 function pairFb(d, lang, bad){
-  const li = (t, u, de) => `<li>${speakBtn(t, lang)}<span class="pr-t"><span class="pr-s" lang="${lang}">${pairMark(t, u)}</span><span class="pr-de">${esc(de)}</span></span></li>`;
-  return `<ul class="prs">${li(d.full, d.other.t, d.deLine)}${li(d.other.t, d.full, d.other.de)}</ul>${bad && d.note ? `<p class="expl">${ruleHtml(d.note, lang)}</p>` : ''}`;
+  // Mit Aufnahme beide in derselben Stimme: Vergleichen soll man den Laut, nicht die Sprecher
+  const it = parSaid(d, lang), btn = (t, side) => (it ? `<button type="button" class="speak" data-a="parsay" data-i="${d.i}" data-s="${side}" data-v="${d.v}" data-text="${esc(t)}" aria-label="Vorlesen">${ICON}</button>` : speakBtn(t, lang));
+  const li = (t, u, de, side) => `<li>${btn(t, side)}<span class="pr-t"><span class="pr-s" lang="${lang}">${pairMark(t, u)}</span><span class="pr-de">${esc(de)}</span></span></li>`;
+  return `<ul class="prs">${li(d.full, d.other.t, d.deLine, d.side)}${li(d.other.t, d.full, d.other.de, 1 - d.side)}</ul>${bad && d.note ? `<p class="expl">${ruleHtml(d.note, lang)}</p>` : ''}`;
 }

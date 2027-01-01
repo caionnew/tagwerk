@@ -125,4 +125,12 @@ const POSTKARTEN = {
 };
 // Die Probe: je Sprache ein trockener Spaß und eine ernstere Geschichte, zwei Stimmen, damit sich die Sprachen vergleichen lassen
 const PROBE = ['sv:burken', 'sv:vasaforhoret', 'es:entierrotomate', 'es:lizarraga'];
-module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, PLAN_REIHEN, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PROBE };
+/* Satzpaare für „Genau hinhören“ (seit 27.1.8): zwei Stimmen je Sprache, eine Frau und ein Mann, [Stimme, Ton, Ersatzstimme]. Im Tempo des
+   Alltags, denn zu deutlich gesprochen ist die Übung zu leicht (seine Meldung vom 1.1.2027). Nicht „clearly“ dazuschreiben. Was dabei
+   unkenntlich wird, hält tools/hoerprobe.py zurück. */
+const PAARE = {
+  sv:[['Despina', 'quick everyday chat with a friend, relaxed, offhand'], ['Umbriel', 'quick everyday chat with a friend, relaxed, offhand']],
+  es:[['es-es-commercial-3', 'quick everyday chat with a friend, relaxed, offhand', 'Despina'], ['es-es-concierge-4', 'quick everyday chat with a friend, relaxed, offhand', 'Umbriel']],
+  min:0.6
+};
+module.exports = { MODEL, CHECK, LANGS, REGIE, PLAN, PLAN_REIHEN, NACHERZAEHLEN, REIHEN, ALLTAG, DIALOGE, POSTKARTEN, PAARE, PROBE };

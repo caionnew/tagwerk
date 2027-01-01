@@ -10,7 +10,7 @@ on:
       umfang:
         description: Was aufnehmen?
         type: choice
-        options: ['Alles', 'Nur Postkarten', 'Nur Alltagssprache', 'Nur Dialoge', 'Nur Nacherzählen', 'Nur Lesetexte', 'Nur Reihen', 'Probe (vier Lesetexte)']
+        options: ['Alles', 'Nur Postkarten', 'Nur Alltagssprache', 'Nur Satzpaare', 'Nur Dialoge', 'Nur Nacherzählen', 'Nur Lesetexte', 'Nur Reihen', 'Probe (vier Lesetexte)']
         default: 'Alles'
       neu:
         description: 'Nur diese noch einmal, etwa sv:burken,es:nz-dali,sv:palme-2 (sonst leer lassen)'
@@ -25,12 +25,14 @@ concurrency: { group: vertonen, cancel-in-progress: false }
 jobs:
   vertonen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 220
     env: { GH_TOKEN: '${{ github.token }}' }
     steps:
       - id: offen
         run: |
-          if [ "${{ github.event_name }}" != schedule ] || gh api "repos/${{ github.repository }}/contents/auftrag.json?ref=ton" >/dev/null 2>&1; then echo "ja=1" >> "$GITHUB_OUTPUT"; else echo "Kein offener Auftrag."; fi
+          # Satzpaare ohne Hörprobe (zuletzt nicht geglückt): noch einmal, auch ohne offenen Auftrag
+          offen=$(gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/index.json?ref=ton" 2>/dev/null | jq '[.texte | to_entries[] | select(.key | contains(":par-")) | select(.value.ok | not)] | length' 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" != schedule ] || gh api "repos/${{ github.repository }}/contents/auftrag.json?ref=ton" >/dev/null 2>&1 || [ "${offen:-0}" -gt 0 ]; then echo "ja=1" >> "$GITHUB_OUTPUT"; else echo "Kein offener Auftrag."; fi
       - if: steps.offen.outputs.ja
         uses: actions/checkout@v7
       - if: steps.offen.outputs.ja
@@ -53,9 +55,20 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ]; then set -- --weiter
           elif [ -n "$NEU" ]; then set -- --neu "$NEU"
           else case "$UMFANG" in
-            Alles) set -- --was alles;; *Postkarten) set -- --was postkarten;; *Alltagssprache) set -- --was alltag;; *Dialoge) set -- --was dialoge;; *Nacherzählen) set -- --was nacherzaehlen;; 'Nur Lesetexte') set -- --was texte;; *Reihen) set -- --was reihen;; *) set -- --probe;;
+            Alles) set -- --was alles;; *Postkarten) set -- --was postkarten;; *Alltagssprache) set -- --was alltag;; *Satzpaare) set -- --was paare;; *Dialoge) set -- --was dialoge;; *Nacherzählen) set -- --was nacherzaehlen;; 'Nur Lesetexte') set -- --was texte;; *Reihen) set -- --was reihen;; *) set -- --probe;;
           esac; fi
           node tools/vertonen.js --ziel ton "$@"
+      # „Genau hinhören“: Hört ein freies Modell in beiden Aufnahmen eines Paars, welcher Satz es ist? Nur dann spielt die App sie ab
+      # (tools/hoerprobe.py). Scheitert der Schritt, liest weiter das Gerät, und der nächste Lauf versucht es noch einmal
+      - if: always() && steps.offen.outputs.ja && steps.aufnehmen.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          n=$(jq '[.texte | to_entries[] | select(.key | contains(":par-")) | select(.value.ok | not)] | length' ton/index.json 2>/dev/null || echo 0)
+          if [ "${n:-0}" -eq 0 ]; then echo "Keine neuen Satzpaare."; exit 0; fi
+          python3 -m pip install --break-system-packages -q numpy onnxruntime
+          mkdir -p /tmp/modell && curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 | tar -xj -C /tmp/modell
+          python3 tools/hoerprobe.py ton /tmp/modell
       # Auch nach einem Abbruch sichern, was schon aufgenommen ist
       - if: always() && steps.offen.outputs.ja && steps.aufnehmen.outcome != 'skipped'
         run: |

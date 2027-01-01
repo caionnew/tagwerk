@@ -1285,6 +1285,7 @@ function next(){
       if (good) g.ok++; else g.bad++;
       // Mit der Auswahl gelöst oder etwas anderes gesagt: noch nicht aus dem Kopf gewusst, also kein Schritt zu „sitzt“
       g.recent = (g.recent || []).concat(good && !(ex.data.tip === 'Auswahl' && (c.tip || (c.why && /^(loose|cue)$/.test(c.why.kind)))) ? 1 : 0).slice(-50); if (!ex.word) g.d = today(); if (ex.data.tip === 'Auswahl') g.o = 1;
+      if (ex.data.v) g.rt = (g.rt || []).concat(good ? 1 : 0).slice(-50);
       if (ex.data.unit) wordNote(r.lang, ex, c, good);
       if (ex.data.kind === 'genus') {
         DB.genus = DB.genus || {}; const gl = DB.genus[r.lang] = DB.genus[r.lang] || {};

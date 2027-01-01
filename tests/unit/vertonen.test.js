@@ -115,10 +115,10 @@ test('Nacherzählen: drei Geschichten in einer Anfrage, danach drei Dateien mit 
   const b = bundles(jobs(app).filter(j => j.kind === 'reihen')); assert.ok(b.every(x => x.script.length < 5100 && new Set(x.units.map(u => u.pack)).size === 1)); assert.ok(b.some(x => x.units.length === 3)); assert.ok(b.length < 40, String(b.length));
 });
 const CARDS = bundles(jobs(app).filter(j => j.kind === 'postkarten')).length;
-test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache, Dialoge, Postkarten, Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
-  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['alltag', 'dialoge', 'postkarten', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
+test('Reihenfolge bei „Alles“: Hörtest, Alltagssprache, Satzpaare, Dialoge, Postkarten, Nacherzählen, dann Lesetexte in beiden Sprachen im Wechsel, dann Reihen; ein alter Auftrag „alle“ läuft damit weiter', async () => {
+  const k = jobs(app).map(j => j.kind); assert.deepEqual([...new Set(k)], ['alltag', 'paare', 'dialoge', 'postkarten', 'nacherzaehlen', 'texte', 'reihen']); assert.equal(k.lastIndexOf('nacherzaehlen') + 1, k.indexOf('texte'));
   const d = dir(); fs.writeFileSync(path.join(d, 'auftrag.json'), '{"umfang":"alle","leer":0,"fehl":{}}');
-  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:3 + 4 + CARDS + 8 + 1 })); assert.equal(r.done, 6 + 4 + jobs(app).filter(j => j.kind === 'postkarten').length + 24 + 2); assert.equal(index(d).texte['sv:tal-1'].t.length, 21); assert.ok(index(d).texte['es:tald-2'] && !index(d).texte['sv:tald-1'], 'deutliche Fassung nur auf Spanisch'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
+  const r = await run(d, ['--weiter'], fakeApi({ quotaAfter:3 + 4 + 4 + CARDS + 8 + 1 })); assert.equal(r.done, 6 + 16 + 4 + jobs(app).filter(j => j.kind === 'postkarten').length + 24 + 2); assert.equal(index(d).texte['sv:tal-1'].t.length, 21); assert.ok(index(d).texte['es:tald-2'] && !index(d).texte['sv:tald-1'], 'deutliche Fassung nur auf Spanisch'); assert.ok(index(d).texte['es:nz-dali'] && index(d).texte['sv:barplockarna'] && index(d).texte['sv:vasaforhoret']); assert.equal(order(d).umfang, 'alles');
   await assert.rejects(run(dir(), ['--was', 'quatsch'], fakeApi()), /Unbekannter Umfang/);
 });
 test('Ohne Abgleich gebliebene Aufnahmen werden beim nächsten Lauf nachgeprüft, ohne sie neu aufzunehmen', async () => {
@@ -133,6 +133,11 @@ test('Alltagssprache: die Stimme liest die gesprochene Schreibung, zwei Päckche
   const d = dir(), api = fakeApi(), r = await run(d, ['--was', 'alltag'], api), A = app.get('ALLTAG'); assert.deepEqual([r.done, r.open], [6, 0]);
   const tts = api.seen.filter(b => b.model.endsWith('-tts')); assert.equal(tts.length, 3); const text = k => tts[k].input[0].content[0].text; assert.match(text(0), /^Vad ska du göra i kväll\?\n\n<short pause> Jag orkar inte gå ut och handla nu\./); assert.match(text(1), /Estoy cansao de decírselo/); assert.match(text(2), /Estoy cansado de decírselo/);
   for (const lang of ['sv', 'es']) A[lang].forEach((p, n) => { const e = index(d).texte[`${lang}:tal-${n + 1}`]; assert.equal(e.t.length, p.length + 1); assert.equal(e.h, app.get('hash')(app.get('talText')(lang, n))); });
+});
+test('Satzpaare: eine Anfrage je Stimme, acht Dateien je Sprache, ein Satz je Absatz; gleich nach der Alltagssprache', async () => {
+  const J = jobs(app), P = J.filter(x => x.kind === 'paare'), B = bundles(P); assert.equal(P.length, 16); assert.equal(B.length, 4); assert.ok(B.every(b => b.script.length <= 4900 && b.units.length === 4 && !b.duo));
+  assert.equal(new Set(B.map(b => b.voice)).size, 4); assert.deepEqual([...new Set(J.map(x => x.kind))].slice(0, 2), ['alltag', 'paare']);
+  P.forEach(u => { assert.equal(u.script.replace(/<short pause> /g, ''), u.sentences.join('\n\n')); assert.equal(u.h, app.get('hash')(u.sentences.join('\n'))); assert.doesNotMatch(u.style, /clear/); });
 });
 test('Postkarten: Stimmen, die sonst nirgends lesen; jede Fassung nach Jahreszeit; Bericht und Verzeichnis verraten weder Orte noch Wörter', async () => {
   const others = new Set([...Object.values(REGIE), ...Object.values(NACHERZAEHLEN).flat(), ...Object.values(REIHEN), ...ALLTAG.sv, ...ALLTAG.es, ...Object.values(DIALOGE).filter(Array.isArray).flat()].flatMap(x => [x[0], x[2]]).filter(x => typeof x === 'string'));
@@ -172,7 +177,7 @@ test('„Nur …“ während „Alles“ offen ist: vorgezogen, danach geht „A
 });
 test('Stimme aus der größeren Bibliothek nicht angenommen: Ersatzstimme, ohne die Zwei-Sprecher-Form aufzugeben', async () => {
   const api = fakeApi(), refuse = async (u, i) => { const s = JSON.parse(i.body).generation_config; return s && JSON.stringify(s).includes('es-es-') ? { ok:false, status:400, text:async () => '{"error":{"code":"invalid_request","message":"Unknown voice"}}' } : api.get(u, i); };
-  const d = dir(); await run(d, ['--was', 'alles'], { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') && api.seen.length > 19 ? { ok:false, status:429, text:async () => '{"error":{"code":"quota_exceeded","message":"daily"}}' } : refuse(u, i)) });
+  const d = dir(); await run(d, ['--was', 'alles'], { get:async (u, i) => (JSON.parse(i.body).model.endsWith('-tts') && api.seen.length > 27 ? { ok:false, status:429, text:async () => '{"error":{"code":"quota_exceeded","message":"daily"}}' } : refuse(u, i)) });
   const T = index(d).texte, v = Object.keys(T).filter(k => k.startsWith('es:pk-')).map(k => T[k].v); assert.ok(v.length && v.every(x => x === POSTKARTEN.es.stimme[1])); assert.notEqual(order(d).solo, true);
 });
 test('Abgleich: „i dag“ und „idag“, „km/h“ und „kilometer i timmen“ sind dasselbe', () => {

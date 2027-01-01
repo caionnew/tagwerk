@@ -73,6 +73,12 @@ test('Einatmen vor dem Satz fällt weg, ein leiser Anlaut bleibt (speechEdge)', 
   assert.equal(edge(ton(['still', 0.1], ['stimme', 1, 0.3], ['still', 1]), SR, 'No')[1], 130); assert.deepEqual([...edge(ton(['still', 0.5]), SR, 'No')], [0, 50]);
 });
 // Bis 26.12.75 hing es am geraden Tag, Hörstücke auch: In einer Sprache kam nie Alltagssprache, in der anderen nur
+test('„Está …“: das leise e vor dem s bleibt dran; bei anderen Vokalen beginnt der Satz weiter mit dem Klang', () => {
+  // 0,3 s Stille, 40 ms leises e, 80 ms Zischen, 30 ms Stille, dann laut
+  const sr = 24000, x = new Float32Array(sr), put = (a, b, f) => { for (let i = Math.round(a * sr); i < b * sr; i++) x[i] = f(i); }; let s = 1; const rnd = () => ((s = s * 16807 % 2147483647) / 2147483647 - 0.5);
+  put(0.3, 0.34, i => 0.012 * Math.sin(i * 0.1) * Math.sin((i - 0.3 * sr) / (0.04 * sr) * Math.PI)); put(0.34, 0.42, () => 0.05 * rnd()); put(0.45, 0.8, i => 0.4 * Math.sin(i * 0.05) + 0.1 * Math.sin(i * 0.1));
+  const e = app.get('speechEdge'), es = e(x, sr, 'Está en casa.')[0], a = e(x, sr, 'Ahora en casa.')[0]; assert.ok(es <= 31, `Está ab ${es}`); assert.ok(a > es, `Ahora ab ${a}`);
+});
 test('Im Tagwerk: jedes zweite Diktat ist Alltagssprache, je Sprache gezählt, ohne Aufnahme keines', () => {
   const a = loadApp(), turns = l => JSON.parse(a.run(`JSON.stringify([1, 2, 3, 4].map(() => talTurn('${l}')))`));
   assert.deepEqual(turns('sv'), [false, false, false, false]);

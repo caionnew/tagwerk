@@ -24,8 +24,8 @@ function talItem(id){
 const talEntry = (lang, p, clear) => { const e = tonEntry(talKey(lang, p, clear), talText(lang, p, clear)); return e && e.t.length === ALLTAG[lang][p].length + 1 ? e : null; };
 /* Nicht jeder Satz einer Aufnahme taugt (seit 26.12.79): Mal klingt ein Wort wie ein anderes. Dann kommt er nur in der anderen Fassung. Je Datei,
    denn eine neue Aufnahme hat andere Fehler. Gefunden mit tools/gegenhoeren.py, am Klang nachgemessen. Aufnahme vom 1.1.2027: echao wie echo (nach dem ch nur ein o,
-   also „Ich tue …“ statt „Ich habe … getan“); die vom 27.12. hatte drei andere, die deutliche ist jetzt ohne Fund. */
-const TAL_AUS = { 'es-tal-2.531abbdd.ogg':[6] };
+   also „Ich tue …“ statt „Ich habe … getan“) und ha llamao wie llamó; die vom 27.12. hatte drei andere, die deutliche ist jetzt ohne Fund. */
+const TAL_AUS = { 'es-tal-2.531abbdd.ogg':[6, 15] };
 const talHas = (lang, p, k, clear) => { const e = talEntry(lang, p, clear); return !!e && !(TAL_AUS[e.f] || []).includes(k); };
 const talPacks = lang => ALLTAG[lang].map((_, p) => p).filter(p => talEntry(lang, p));
 const talReady = lang => tonCan() && talPacks(lang).length > 0;
@@ -84,7 +84,8 @@ function speechEdge(x, sr, text = ''){
   let e = n - 1; while (e > s && p[e] < laut - 30) e--;
   const back = (i, on) => { while (i > 0 && (p[i - 1] > laut - 38) === on) i--; return i; };
   let a = s;
-  if (/^[^\p{L}]*[aeiouyåäöáéíóúvjdbgmnlr]/iu.test(text)) { while (a > 0 && s - a < 10 && p[a - 1] > laut - 20) a--; return [Math.max(0, a - 2), Math.min(n, e + 21)]; }
+  // Estaba, Es, Espere: Das kurze e vor s klingt kaum, es gehört wie ein Geräusch zum Wort (seit 27.1.8, sonst hieße es „stá“)
+  if (/^[^\p{L}]*(?!es(?![aeiouáéíóú]))[aeiouyåäöáéíóúvjdbgmnlr]/iu.test(text)) { while (a > 0 && s - a < 10 && p[a - 1] > laut - 20) a--; return [Math.max(0, a - 2), Math.min(n, e + 21)]; }
   a = back(s, true);
   for (;;) { const gap = back(a, false), v = back(gap, true); if (v === gap || a - gap >= 11 || gap - v >= 22) break; a = v; }
   // Atem geht ohne Stille in das Wort über: an der leisesten Stelle kurz davor
@@ -101,8 +102,8 @@ const clipCut = (e, i, j, text) => clipPcm(e).then(all => {
 const clipPart = (e, i, j, text) => keepFew(TALP.cuts, `${e.f}:${i}-${j}`, () => clipCut(e, i, j, text).then(({ x, from }) => { const el = new Audio(); el.preload = 'auto'; el.src = URL.createObjectURL(wavBlob(x, CLIP_SR)); return { el, a:0, b:Infinity, off:from, ms:x.length / CLIP_SR * 1000 - 200 }; }), 6)
   .catch(() => clipLoad(e).then(({ el, t }) => ({ el, a:t[i], b:t[j] - (j < t.length - 1 ? CLIP_EARLY : 0.03), off:0, ms:(t[j] - t[i]) * 1000 })));
 const talLoad = (lang, p, clear) => { const e = talEntry(lang, p, clear); return e ? clipLoad(e).then(x => { clipPcm(e).catch(() => {}); return x; }) : Promise.reject(new Error('keine Aufnahme')); };
-// Ausschnitt einer Aufnahme zu einem Satz: aus einem Päckchen oder aus einem Dialog (part_dialog.js). a, b in Sekunden
-const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : null, k = e && (item.tal ? item.tal.k : item.dlg.i); return e ? { e, k, a:e.t[k], b:e.t[k + 1] } : null; };
+// Ausschnitt einer Aufnahme zu einem Satz: aus einem Päckchen, aus einem Dialog (part_dialog.js) oder aus einem Satzpaar (paare.js). a, b in Sekunden
+const clipOf = item => { const e = !item ? null : item.tal ? talEntry(item.lang, item.tal.p, item.tal.d) : item.dlg ? dlgEntry(item.lang, item.dlg.d) : item.par ? (parClip(item) || {}).e : null, k = e && (item.tal ? item.tal.k : item.dlg ? item.dlg.i : parClip(item).k); return e ? { e, k, a:e.t[k], b:e.t[k + 1] } : null; };
 // Wie playItemEv, nur aus der Aufnahme. Lädt sie nicht, liest ausnahmsweise die Stimme des Geräts den geschriebenen Satz
 // mark: Text der Taste, die dabei leuchtet, wenn es nicht die Lösung ist
 function talPlay(item, rate, ev, auto, mark){

@@ -2,6 +2,16 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## „Genau hinhören“ mit Aufnahmen: Lässt sich prüfen, was gesagt wurde? (1.1.2027), erledigt in 27.1.8
+
+Seine Beobachtung: Die Übung ist leicht, weil die Stimme des Geräts sehr deutlich spricht. Natürliche Stimmen sind schwerer, versprechen sich aber, und hier hängt alles an einem Laut. Abschreiben lassen hilft nicht: Aus „Llego tarde“ macht das Modell „Llevo tarde“, erkennt aber trotzdem sicher, welcher der beiden Sätze es ist.
+
+- **Verfahren:** Whisper large-v3-turbo bewertet beide Sätze gegen beide Töne. Bestanden, wenn sich ln P(A) − ln P(B) zwischen den Tönen um mindestens 5 unterscheidet und beide Töne zum Paar passen (≥ −18; fremder Ton liegt unter −22). Der Vergleich zweier Töne rechnet heraus, welcher Satz dem Modell geläufiger ist.
+- **Gemessen** an allen 103 Paaren mit fünf freien Stimmen (Piper) in zwei Tempi: erkannt 96 % (sv), 83 % (es). Sagt eine Stimme zweimal denselben Satz, kommt das Paar in 3 bis 4 % der Fälle durch.
+- **Der ganze Weg** mit freien Stimmen statt Google (aufnehmen, schneiden, Opus, hörproben): 0 von 30 absichtlichen Versprechern durchgelassen, 149 von 176 richtigen Paaren erkannt (sv 78 von 84, es 71 von 92). Am ehesten fällt durch, was nur die Betonung trennt (hablo, habló); das liest dann das Gerät.
+- **Nebenbei gefunden:** „¿Vienes solo?“ und „¿Viene solo?“ sind in allen fünf Stimmen gleich (Unterschied 0,1), das s verschmilzt: ersetzt. Der Zuschnitt schnitt bei „Está …“ bis zu 0,12 s ab, weil das kurze e kaum klingt: behoben.
+- **Warum „Le he echao“ gesperrt ist (seine Frage):** nicht, weil es verschliffen ist, sondern weil es ein anderer richtiger Satz wurde. In der verschliffenen Aufnahme passt „Le echo demasiada sal“ um 8,3 besser als „Le he echado …“ (rund 4 000-mal), in der deutlichen ist es umgekehrt (7,6). Alle 40 verschliffenen Sätze mit dem besseren Modell nachgehört: Auch „no ha llamado nadie“ klingt eher wie „no llamó nadie“ (5,2; deutlich 13,3 andersherum), seit 27.1.8 gesperrt. „¿Te has enterado de lo de Marta?“ verliert das „de“, bleibt aber: Daraus wird kein anderer Satz.
+
 ## Neue Sätze auf Anhieb: Was die Zahl taugt (1.1.2027), erledigt in 27.1.7
 
 Die Frage vorab: Die Leiter je Thema hält den Anteil richtiger erster Kontakte von selbst um 79 %. Sagt er dann überhaupt etwas? Simuliert mit der echten Satzbank, Auswahl, Leiter und Zählung und einem Lernenden, dessen Können bekannt ist (`tools/anhieb.js`, 100 Läufe je Fall, sieben Monate).

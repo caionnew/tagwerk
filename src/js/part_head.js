@@ -1195,7 +1195,10 @@ const formIds = lang => Object.keys(GENS).filter(g => GENS[g].lang === lang && G
 // ist die geglättete Fehlerquote (ohne Antworten ein Viertel), und keine kommt öfter als jeden dritten Tag. Rechnung: tools/erledigt.js
 // Steht keine Kontrolle an und keine offene bereit, null: Dann hat der Tag keine (seit 26.12.29, planDrills).
 const GEN_WIN = 20, GEN_MIN = 15, GEN_SURE = 0.9, GEN_KEEP = 28, GEN_GAP = 3;
-const genLast = g => (((DB.gen[g] || {}).recent) || []).slice(-GEN_WIN), genOkN = a => a.reduce((x, y) => x + y, 0);
+// „Genau hinhören“ mit Aufnahmen ist schwerer als mit der Stimme des Geräts (seit 27.1.8): Seine Antworten zählen dafür eigens (rt), sonst gälte
+// die Übung als gekonnt und käme nur alle vier Wochen
+const genRecent = g => { const x = DB.gen[g] || {}; return (/^pair_/.test(g) && parReady(GENS[g].lang) ? x.rt : x.recent) || []; };
+const genLast = g => genRecent(g).slice(-GEN_WIN), genOkN = a => a.reduce((x, y) => x + y, 0);
 const genDone = g => { const a = genLast(g); return a.length >= GEN_MIN && genOkN(a) / a.length >= GEN_SURE; };
 // Tage seit dem letzten Mal (d, seit 26.12.28); ohne Tag so, als läge es eine Kontrolle zurück
 const genWait = g => { const d = (DB.gen[g] || {}).d; return d ? Math.max(0, dayDiff(today(), d)) : GEN_KEEP; };
@@ -1304,7 +1307,7 @@ const newToday = (max, wait) => (max > 0 ? Math.max(1, max - Math.ceil(wait / NE
 // Solange ein Teil der Uhrzeiten noch keine zehn Antworten hat (seit 26.12.27: das Datum), macht die Form nur an zwei von vier Tagen Platz (je zwei am Stück, damit es auch bei täglich wechselnder Sprache stimmt);
 // sonst käme Neues darin alle fünf Tage dran, weil Uhrzeiten und Zahlen schon sitzen.
 function formOut(fx, day){
-  const rate = f => { const a = (DB.gen[f] && DB.gen[f].recent) || []; return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
+  const rate = f => { const a = genRecent(f); return a.length >= 10 ? a.reduce((x, y) => x + y, 0) / a.length : 0.5; };
   // Bei gleicher Quote weicht, was am kürzesten her ist (fx kommt nach Wartezeit)
   const rank = fx.slice().reverse().sort((a, b) => rate(b) - rate(a));
   return rank[(day % 5 === 0 || (timeYoung(rank[0]) && day % 4 > 1)) && rank.length > 1 ? 1 : 0];
@@ -1546,6 +1549,7 @@ function prepCur(){
   if (r.quiet && ex.type === 'dict') ex = r.queue[r.idx] = dictQuiet(ex);
   if (r.quiet && ex.type === 'gen' && GENS[ex.gen].hear) ex = r.queue[r.idx] = pairQuiet(r.lang);
   if (ex.type === 'gen' && !ex.data) ex.data = makeFresh(ex.gen, ex.focus);
+  if (ex.type === 'gen' && ex.data.kind === 'pair') pairLoad(ex.data, r.lang);
   // Nach „Ohne Ton“ für den Rest der Runde keine Hörvarianten, auch nicht bei der Wiederholung einer falschen Aufgabe
   if (r.quiet && ex.type === 'gen') timeQuiet(ex.data);
   exNorm(ex);

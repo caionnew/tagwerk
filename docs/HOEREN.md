@@ -34,7 +34,7 @@ Jede Antwort, die sich werten lässt, schiebt beide Werte um den Unterschied zwi
 
 | Übung | Sprache | Vortrag | Stimme | Aufgabe | zählt für h und g |
 |---|---|---|---|---|---|
-| Genau hinhören | leicht | normal | Gerät | einen Laut unterscheiden | nein, misst einzelne Laute |
+| Genau hinhören | leicht | Tempo des Alltags | Aufnahme, zwei je Sprache, wo die Hörprobe beide Sätze erkennt; sonst Gerät | einen Laut unterscheiden | nein, misst einzelne Laute |
 | Hördiktat | Satzlänge nach h | kurze Sätze schneller, lange ruhiger (`sentRate`) | Gerät, Tatoeba | aufschreiben | ja |
 | Alltagssprache | leicht | Spanisch deutlich oder verschliffen, was besser passt; Schwedisch locker | Aufnahme | aufschreiben | ja |
 | Lesetexte und Reihen, „Nur hören“ | B1 bis C1 | nach Plan in der Regie | Aufnahme, sonst Gerät | Fragen beantworten | ja, beim ersten Mal ohne Aufdecken |
@@ -75,7 +75,7 @@ Seit 26.12.59, zwei je Sprache (`src/data/dialoge.js`, `src/js/part_dialog.js`, 
 
 - **Verstehen auch verschliffen, sprechen deutlich.** Nach einer Runde Alltagssprache geht es mit denselben Sätzen ins Nachsprechen: auf Spanisch in der deutlichen Fassung („cansado“, nicht „cansao“), auf Schwedisch so, wie alle sprechen („å“ für att und och, „dom“ für de und dem), denn das ist dort die normale Aussprache.
 - **Dieselben Zeichen beim Hören und beim Sprechen:** Was im Hördiktat als überhört erklärt wird (å, verschluckter Vokal, verschmolzenes r), steht im Nachsprechen über dem Wort (`shHints`, `dictNearWhy` nutzen dieselben Regeln).
-- **Misslungenes fällt weg** (seit 26.12.79). Verschliffen heißt schwer zu hören, nicht falsch: Klingt ein Wort wie ein anderes (llamao wie llevado), steht der Satz in `TAL_AUS` (`part_tal.js`, je Datei) und kommt nur in der anderen Fassung. Nach jeder neuen Aufnahme der Alltagssprache `tools/gegenhoeren.py` laufen lassen, denn die Sperre gilt nur für die alte Datei; ein Verdacht zählt erst, wenn der Klang ihn bestätigt.
+- **Misslungenes fällt weg** (seit 26.12.79). Verschliffen heißt schwer zu hören, nicht falsch: Klingt ein Satz wie ein anderer, den es auch gibt („Le he echao“ wie „Le echo“, also „ich tue“ statt „ich habe getan“), lernt man aus der Auflösung etwas Falsches: Man hat richtig gehört und bekommt einen Fehler. Dann steht der Satz in `TAL_AUS` (`part_tal.js`, je Datei) und kommt nur in der anderen Fassung. Nach jeder neuen Aufnahme der Alltagssprache `tools/gegenhoeren.py` laufen lassen, denn die Sperre gilt nur für die alte Datei; ein Verdacht zählt erst, wenn der Klang ihn bestätigt. Seit 27.1.8 genügt dafür `tools/hoerprobe.py --frage`: Passt der andere Satz um 5 oder mehr besser (ln, also 150-mal), wird gesperrt.
 - **Das Original wird vermessen,** auch die Aufnahme der Alltagssprache (`shClip`): Tempo und Pausen im Vergleich zu deiner Aufnahme.
 - **Kein Urteil über einzelne Laute.** Das bräuchte einen Dienst mit Schlüssel im Betrieb (IDEEN.md, 6d) oder eine Spracherkennung auf dem Gerät (offen).
 

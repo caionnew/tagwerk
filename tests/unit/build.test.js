@@ -29,3 +29,11 @@ test('Build: Version eingesetzt, Symbole gehasht und verlinkt, keine alten Namen
   assert.match(sw, /const CACHE = 'tagwerk-[\d.]+-[0-9a-f]{8}';/);
   fs.rmSync(OUT, { recursive:true, force:true });
 });
+
+test('App-Symbol: AKTIV gibt es als Entwurf, und jeder Entwurf steht in design/icons/README.md', () => {
+  const dir = path.join(__dirname, '..', '..', 'design', 'icons'), md = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
+  const names = fs.readdirSync(dir).filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4)), active = fs.readFileSync(path.join(dir, 'AKTIV'), 'utf8').trim();
+  assert.ok(names.includes(active), active);
+  for (const n of names) assert.ok(md.includes('`' + n + '`'), n + ' fehlt in README.md');
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.png'))) assert.ok(md.includes('`' + f + '`'), f + ' fehlt in README.md');
+});

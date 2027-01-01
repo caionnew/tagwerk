@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.13
+**Neues App-Symbol:** Ring und Welle bleiben, jetzt deutlich größer und in den Farben der App, Gelb für Spanisch und Blau für Schwedisch gleich stark. Auf einem Handy, auf dem Tagwerk schon installiert ist, erscheint es erst nach dem Neuinstallieren (docs/INSTALL.md, „Neues Symbol“).
+**Alle Entwürfe im Repo:** `design/icons/README.md` sagt, welches Symbol wann eingebaut war und warum, mit dem allerersten (å und ñ auf zwei Farben) und den zehn Entwürfen beider Runden samt Noten.
+
 ## 27.1.12
 **Präsens für die Zukunft:** „Si sigues trabajando así, al final acabas enfermo“ zählte als falsch, obwohl man das genau so sagt. Jetzt gilt das Präsens in 34 weiteren Sätzen, in denen es wie im Deutschen für die Zukunft steht (La boda se celebra en …, I sommar hyr vi en husbil …), und umgekehrt das Futur in 38 Sätzen, in denen bisher nur das Präsens galt (Nos veremos mañana, Vi ska åka till Göteborg i morgon).
 **Nicht überall:** Bei Vermutungen („Er wird wohl Hunger haben“) bleibt das Futur nötig, sonst wird aus der Vermutung eine Feststellung.

@@ -226,7 +226,7 @@ Feste Stufen stehen als Variablen in `:root` (`src/style.css`), neue Regeln nehm
 
 ## App-Symbol
 
-`design/icons/*.svg` sind Entwürfe auf 512 × 512 mit dem Motiv im inneren Kreis (80 %, sichere Zone für Masken). `tools/icons.js` rendert den in `design/icons/AKTIV` genannten Entwurf zu `public/icon-192.png` und `icon-512.png` (rund, Ecken durchsichtig, `purpose: any`) und `icon-maskable-512.png` (randlos, `purpose: maskable`). Farben aus der App: Blau `#1D5689`, Safran `#E3A21A`, Papier `#F3F5F4`.
+`design/icons/*.svg` sind Entwürfe auf 512 × 512 mit dem Motiv im inneren Kreis (80 %, sichere Zone für Masken). `tools/icons.js` rendert den in `design/icons/AKTIV` genannten Entwurf zu `public/icon-192.png` und `icon-512.png` (rund, Ecken durchsichtig, `purpose: any`) und `icon-maskable-512.png` (randlos, `purpose: maskable`). Farben seit 27.1.13 aus dem dunklen Modus: Grund `#151D1A`, Blau `#6FAEE6`, Safran `#F0B33D`. Was wann eingebaut war, beide Runden mit Noten: `design/icons/README.md`.
 
 ## Bewegung
 

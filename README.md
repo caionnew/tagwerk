@@ -54,7 +54,7 @@ src/
   data/               Inhalte: Satzbank, Wörterbuch, Begriffe, Feste, Land & Leute, Kartendaten
   js/                 Logik: Generatoren, Übungsformen, Wiederholung, Prüfung, Statistik, Schreiben, Ansichten
 public/               Manifest, Service Worker, Symbole (aus design/icons/, siehe tools/icons.js)
-design/icons/         Entwürfe für das App-Symbol als SVG; AKTIV nennt den verwendeten
+design/icons/         App-Symbol: alle Entwürfe als SVG und ihre Geschichte (README.md); AKTIV nennt den verwendeten
 tools/                Build, ESLint-Prüfung, lokaler Server, Sichtprüfung, Symbole, Kartendaten, FSRS-Referenz, Bildschirmfotos, einspielen.sh (Updates per Termux)
 tests/
   unit/               Node-Tests ohne Browser

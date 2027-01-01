@@ -12,6 +12,7 @@ Du übernimmst die Weiterentwicklung meiner Sprachlern-App „Tagwerk“. Antwor
   - docs/IDEEN.md: Lagebild, Fahrplan und alle lohnenden Ideen mit Noten. Was umgesetzt ist, kommt dort heraus.
   - docs/BEFUNDE.md: Analysen, Proben und Durchsichten mit Zahlen, nach Datum, und was daraus wurde.
   - docs/ZURUECKGESTELLT.md: geprüft und zurückgestellt, bewusst nicht, mit Noten und Gründen.
+  - design/icons/README.md (App-Symbol: was wann eingebaut war, alle Entwürfe mit Noten).
   - docs/ARCHITECTURE.md (Aufbau, Module, Speicherformat, Gestaltungssystem), docs/CONTENT.md (Inhaltsformat, Regeln für Texte und Generatoren), docs/RESEARCH.md (Studien und eigene Festlegungen), docs/INSTALL.md, CHANGELOG.md.
   - Lies vor der Arbeit IDEEN.md und die obersten Einträge im CHANGELOG, dann die Teile der übrigen Doku, die die Aufgabe berührt.
 - Mein Lernstand liegt im localStorage unter „tagwerk-offline-v1“ und darf nie verloren gehen. Änderungen am Datenformat immer abwärtskompatibel: Alte Stände und alte Backups müssen weiter laden, auch mit offenem Tagwerk.

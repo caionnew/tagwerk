@@ -7,9 +7,19 @@ function snapshotExtra(snap){
     const v = vocabCount(l), sp = spanQuartiles(l);
     snap[l].w = v.all; snap[l].wf = v.firm;
     if (sp) snap[l].sp = sp;
+    // Hörstufe (seit 27.1.6): DB.ear kennt nur den Wert von jetzt, hier entsteht ihr Verlauf für den Rückblick
+    if (hearShown(l)) snap[l].hl = Math.round(earOf(l).h * 100) / 100;
     const t = {};
     BANK[l].forEach(i => { const st = stOf(i.id); if (st && (st.ivl || 0) >= MATURE && i.trap) t[i.trap] = (t[i.trap] || 0) + 1; });
     snap[l].t = t;
+  });
+}
+// Beim ersten Start mit 27.1.6: Die Hörstufe ändert sich nur durch Antworten, also gilt der Wert von jetzt auch für den letzten Tagesstand
+// davor. Ohne ihn hätte das Jahr, in dem der Verlauf beginnt, kein „vorher“
+function seedHear(){
+  ['sv', 'es'].forEach(l => {
+    const ds = Object.keys(DB.snap || {}).filter(d => DB.snap[d][l]).sort(), last = ds.filter(d => d < today()).pop();
+    if (last && hearShown(l) && !ds.some(d => DB.snap[d][l].hl)) DB.snap[last][l].hl = Math.round(earOf(l).h * 100) / 100;
   });
 }
 // Stand von vor etwa 30 Tagen (25 bis 40 Tage zurück), falls vorhanden

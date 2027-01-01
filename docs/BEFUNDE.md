@@ -2,6 +2,16 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Was im Fortschritt noch fehlt, Graphen, Tabellen und Bewegung (Frage vom 1.1.2027), erledigt in 27.1.6
+
+Durchgesehen: „Fortschritt“ ganz (Alle, SV, ES) am 20.1.2027 und 15.6.2028 mit einem Profil wie deinem, in den Breiten 320, 360, 390 und 412, und jede Bewegung in Einzelbildern.
+
+- **Was verloren ging (A−):** Von allem, was die App misst, hatte nur die Hörstufe keinen Verlauf. Minuten je Tag und Uhrzeiten hatten einen, aber mit Verfallsdatum (400 und 120 Tage). Jetzt bleibt beides, für rund 3 KB im Jahr samt Hörstufe (Minuten je Sprache und Monat 62 Zeichen, dazu je Monat bis zu 24 Stundenzahlen).
+- **Tage im Blatt (A−):** Im Kalender antippbar, im Rückblick dieselben Kacheln nicht. Jetzt dieselbe Karte an beiden Stellen.
+- **Bewegung (C → B+):** Die neuen Teile aus 27.1.4 und 27.1.5 hatten keine. Die Regel bleibt: nur als Antwort auf eine Handlung, einmal, um 0,2 s. Neu bewegt sich, was sonst springt und dabei den Zusammenhang verliert: Säulen beim Umschalten, Inhalt beim Blättern. Der Kalender füllt sich einmal in Zeitrichtung, 0,4 s beim Monat.
+- **Kein Fehler:** „Behalten je Woche“ steht im Browser an der jüngsten Woche; die falsche Stelle gab es nur in ganzseitigen Aufnahmen.
+- **Gefunden und behoben:** „im Aufbau“ brach bei 390 px und schmaler in zwei Zeilen, sobald es verankerte Sätze gibt; „1.537 24 %“ las sich in „Jahr für Jahr“ wie eine Zahl; das Blatt ließ sich am 1. Januar in ein leeres Jahr blättern.
+
 ## Karte und Blatt am Monats- und Jahreswechsel auf „Heute“ (Frage vom 1.1.2027), erledigt in 27.1.5
 
 Anlass war „Minuten je Tag, höchstens 18“: Maximum oder Grenze? Danach alles durchgesehen, was am 31.12., 1.1., 1.2. und im Januar 2028 auf „Heute“ steht, in echter Bildschirmgröße und mit derselben Frage: Versteht man es, ohne nachzudenken?

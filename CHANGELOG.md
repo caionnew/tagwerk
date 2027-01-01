@@ -2,6 +2,13 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.6
+**Deine Hörstufe bekommt ein Gedächtnis.** Die App kannte bisher nur die Stufe von heute. Ab jetzt steht sie in jedem Tagesstand, und der Rückblick zeigt sie vorher und danach. Der heutige Wert zählt auch für deinen letzten Tag davor, damit 2027 einen Anfang hat. Im Sprach-Tab steht daneben, wo du vor etwa 30 Tagen warst, wenn sich die Stufe geändert hat.
+**Minuten je Tag und Übungszeiten bleiben erhalten.** Bisher wären die Minuten je Tag nach 400 Tagen und die Uhrzeiten nach 120 Tagen verschwunden. „Minuten je Tag“ gibt es damit auch in alten Monaten, und der Rückblick sagt, zu welcher Zeit du meistens geübt hast.
+**Im Rückblick sind die Tage eines Monats antippbar,** mit derselben Karte wie im Kalender. Von dort und von den Lernminuten führt „Ganzer Dezember“ in den Monat. Seitlich wischen blättert zum Monat oder Jahr davor und danach.
+**Bewegung, wo sie etwas zeigt:** Beim Umschalten in „Jahr für Jahr“ wachsen die Säulen von der alten zur neuen Höhe, bei der Lernzeit vom Boden. Beim Blättern kommt der Inhalt aus der Richtung, in die es geht. Der Kalender füllt sich beim Öffnen einmal Woche für Woche. Bei „Bewegung reduzieren“ steht alles sofort da.
+**Außerdem:** Vor dem ersten Üben im neuen Jahr blättert der Rückblick nicht mehr in ein leeres Blatt. Die vier Werte unter „Verlauf“ brechen auf schmaleren Handys nicht mehr um, und die Spalten von „Jahr für Jahr“ im Sprach-Tab haben gleichmäßig Abstand. „Schwerpunkt“ steht in der Themenliste bündig, wenn es in die zweite Zeile rutscht.
+
 ## 27.1.5
 **Die Karte auf „Heute“ zum Monats- und Jahreswechsel sagt, was sie zählt.** „Dein Dezember“ und „Dein Jahr 2026“ nennen Tage, Stunden und wieder die gefestigten Sätze, die in 27.1.4 fehlten. Statt der Säulen ohne Erklärung stehen die Tage des Monats als Kacheln da, wie im Wochenstreifen darunter. Am Rundenende steht das Jahr genauso.
 **Im Rückblick kommt zuerst, was du kannst:** der Stand vorher und danach, Themen, die klar besser geworden sind, und der hart erarbeitete Satz. Säulen, Übungstage und Aufgaben stehen darunter.

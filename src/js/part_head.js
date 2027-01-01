@@ -856,6 +856,17 @@ function logDay(lang, f){
 // Sekunden, neue und gefestigte Sätze, dazu die Übungstage), die Etappen bis dahin stehen vorher in DB.way. So behalten
 // „Dein Weg“, die Gesamtzahlen und „Jahr für Jahr“ nach mehr als einem Jahr ihren Anfang. Seit 24.141.0 auch die Zahlen zum Behalten
 // (Wiederholungen, gewusst, gefestigt, frei übersetzt, erwartet), damit sie nach Jahren noch je Monat vorliegen.
+// Seit 27.1.6 je Sprache auch die Minuten je Tag (q: zwei Zeichen zur Basis 36 je Tag, höchstens 1295): „Minuten je Tag“ im Rückblick und die
+// Tageskarte kennen sie weiter, rund 1,5 KB im Jahr.
+const qPut = (q, i, v) => { const s = (q || '').padEnd(62, '0'); return s.slice(0, i * 2) + Math.min(1295, v).toString(36).padStart(2, '0') + s.slice(i * 2 + 2); };
+const qGet = (q, i) => (q ? parseInt(q.slice(i * 2, i * 2 + 2), 36) || 0 : 0);
+const qSum = q => (q ? q.match(/../g).reduce((a, x) => a + parseInt(x, 36), 0) : 0);
+// Sekunden eines Tages je Sprache, auch aus den Monatssummen (dort auf Minuten gerundet)
+function daySecs(ds, l){
+  if (DB.log[ds]) return dayLog(ds, l).secs || 0;
+  const M = DB.logArch && DB.logArch.m && DB.logArch.m[ds.slice(0, 7)];
+  return M && M[l] ? qGet(M[l].q, Number(ds.slice(8)) - 1) * 60 : 0;
+}
 const ARCH_KEYS = ['n', 'secs', 'fresh', 'mat', 'rev', 'revOk', 'revM', 'revMOk', 'revR', 'revF', 'revFOk', 'revFR', 'revMR', 'lg'];
 function pruneLog(){
   const keys = Object.keys(DB.log).sort();
@@ -871,7 +882,7 @@ function pruneLog(){
       const i = Number(k.slice(8)) - 1, p = (M.p || '').padEnd(31, '0');
       M.p = p.slice(0, i) + (sv && es ? 'b' : sv ? 's' : 'e') + p.slice(i + 1);
     }
-    ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = logSum(a[f], x[f]); }); });
+    ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (!x.n && !x.secs) return; const a = M[l] = M[l] || {}; ARCH_KEYS.forEach(f => { if (x[f]) a[f] = logSum(a[f], x[f]); }); if (x.secs >= 30) a.q = qPut(a.q, Number(k.slice(8)) - 1, Math.round(x.secs / 60)); });
     delete DB.log[k];
   }
 }

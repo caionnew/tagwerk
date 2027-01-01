@@ -398,7 +398,7 @@ function viewRunDone(){
     ${postDoneHtml(r)}
     ${kpis}${tomorrow ? '' : span}
     ${sk}${tomorrow}
-    ${monthHtml(r.month)}
+    ${monthHtml(r.month, !r.stamped)}
     ${hearDoneHtml(r)}
     ${dictRoundHtml(r)}
     ${topicsHtml(r)}

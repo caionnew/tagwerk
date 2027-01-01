@@ -256,7 +256,7 @@ function progressChart(lang){
 
 // Antippen und Ziehen zeigt die Werte eines Tages (Verlauf und Fehlerquote im Sprach-Tab, seit 24.140.0 auch der Verlauf im Themenblatt);
 // Pfeiltasten gehen Punkt für Punkt. Ohne neues Rendern: nur Fadenkreuz und Zahlen.
-function armVerlauf(){ document.querySelectorAll('svg[data-pc]').forEach(armChart); document.querySelectorAll('.pcsvg.enter, .sbar.enter').forEach(armReveal); }
+function armVerlauf(){ document.querySelectorAll('svg[data-pc]').forEach(armChart); document.querySelectorAll('.pcsvg.enter, .sbar.enter, .cal.enter').forEach(armReveal); }
 // Einblenden erst, wenn es ins Bild kommt (seit 24.140.0): Verlauf und Stand liegen im Themenblatt meist unter dem Rand, dort lief die
 // Bewegung ungesehen ab. Bis dahin pausiert; ohne IntersectionObserver gleich.
 function armReveal(el){

@@ -64,7 +64,7 @@ function yearList(){
 /* ---------- Können: Stand, Fehlerquote, Behalten ---------- */
 // Bestand am Ende eines Tages: heute gerechnet, sonst der letzte Tagesstand davor (compactSnaps behält Sonntage und Monatsenden)
 function standAt(lang, ds){
-  if (ds >= today()) { const v = vocabCount(lang); return { m:matureCount(lang), a:anchoredCount(lang), w:v.all }; }
+  if (ds >= today()) { const v = vocabCount(lang); return { m:matureCount(lang), a:anchoredCount(lang), w:v.all, hl:hearShown(lang) ? earOf(lang).h : null }; }
   const d = Object.keys(DB.snap || {}).filter(k => k <= ds && DB.snap[k][lang]).sort().pop();
   return d ? DB.snap[d][lang] : null;
 }
@@ -142,36 +142,41 @@ function yearRow(Y, meas, max){
   const m = max || Math.max(1, ...Y.m.map(o => (o ? both(o, meas) : 0)));
   return spanRow(Y.y, Y.y, Y.days, miniBars(Y.m.map(o => o && { sv:o.sv[meas], es:o.es[meas] }), m), YEAR_MEAS[meas][1](Y[meas]), `${YEAR_MEAS[meas][0]} ${YEAR_MEAS[meas][1](Y[meas]).join(' ')}`);
 }
-// Minuten je Tag eines Monats; null, wenn Tage schon aus dem Protokoll gefallen sind
+// Minuten je Tag eines Monats; null, wenn Tage vor 27.1.6 aus dem Protokoll gefallen sind (ohne Minuten je Tag, qPut)
 function monthDays(ym){
   const a = spanFrom(ym), n = Number(spanTo(ym).slice(8)), first = lifeTotals().first || a, t = today();
-  if (DB.logArch && DB.logArch.m && DB.logArch.m[ym]) return null;
-  return Array.from({ length:n }, (_, i) => { const ds = addDays(a, i); return ds < first || ds > t ? null : { sv:dayLog(ds, 'sv').secs || 0, es:dayLog(ds, 'es').secs || 0 }; });
+  const M = DB.logArch && DB.logArch.m && DB.logArch.m[ym]; if (M && ['sv', 'es'].some(l => M[l] && qSum(M[l].q) * 60 < 0.8 * (M[l].secs || 0) - 120)) return null;
+  return Array.from({ length:n }, (_, i) => { const ds = addDays(a, i); return ds < first || ds > t ? null : { sv:daySecs(ds, 'sv'), es:daySecs(ds, 'es') }; });
 }
 // Die Tage eines Monats als Kacheln in einer Reihe, dieselben wie im Wochenstreifen darunter auf „Heute“
-function dayRow(ym){
+function dayRow(ym, enter){
   const first = lifeTotals().first || spanFrom(ym), free = streakData().free, n = Number(spanTo(ym).slice(8)), W = 31 * 11 - 2;
-  return `<svg class="cal dayrow" viewBox="0 0 ${W} 9" aria-hidden="true">${CAL_DEFS}${Array.from({ length:n }, (_, i) => { const ds = addDays(spanFrom(ym), i); return ds < first ? '' : calCell(ds, i * 11, 0, 9, 2.4, { free }); }).join('')}</svg>`;
+  return `<svg class="cal dayrow${enter ? ' enter' : ''}" viewBox="0 0 ${W} 9" aria-hidden="true">${CAL_DEFS}<g class="cr">${Array.from({ length:n }, (_, i) => { const ds = addDays(spanFrom(ym), i); return ds < first ? '' : calCell(ds, i * 11, 0, 9, 2.4, { free }); }).join('')}</g></svg>`;
 }
 // Ein Zeitraum in drei Zahlen, antippen öffnet das Blatt: auf „Heute“ am Monats- und Jahreswechsel und am Rundenende (seit 27.1.5; in 27.1.4
 // standen dort Säulen ohne Angabe, was sie zählen, und nichts zum Können). Ist die Satzbank durch und nichts neu gefestigt, die Aufgaben
-function recapRow(k, s, pic){
+function recapRow(k, s, pic, enter){
   const [v, u] = timeParts(s.secs), de = x => x.toLocaleString('de-DE'), name = isYear(k) ? `Dein Jahr ${k}` : `Dein ${MONTHS_FULL[Number(k.slice(5)) - 1]}`;
   const facts = [[de(s.days), s.days === 1 ? 'Tag' : 'Tage'], [v, u === 'Min.' ? (v === '1' ? 'Minute' : 'Minuten') : 'Stunden'], s.mat ? [de(s.mat), `${s.mat === 1 ? 'Satz' : 'Sätze'} gefestigt`] : [de(s.n), s.n === 1 ? 'Aufgabe' : 'Aufgaben']];
-  return `<button type="button" class="rcr" data-a="span" data-k="${k}"><span class="rcr-t">${name}</span><span class="rcr-f">${facts.map(([b, l]) => `<span><b>${b}</b> ${l}</span>`).join(' ')}</span>${pic ? dayRow(k) : ''}</button>`;
+  return `<button type="button" class="rcr" data-a="span" data-k="${k}"><span class="rcr-t">${name}</span><span class="rcr-f">${facts.map(([b, l]) => `<span><b>${b}</b> ${l}</span>`).join(' ')}</span>${pic ? dayRow(k, enter) : ''}</button>`;
 }
 // Kalender eines Zeitraums in derselben Kodierung wie „Übungstage“. Monat: Wochen als Zeilen; Jahr: Wochen als Spalten, auf einen Blick.
-// W: Breite im Blatt; ohne sie (Rundenende) der Monat in kleineren Kacheln
-function spanCal(k, W = 0){
+// W: Breite im Blatt; ohne sie (Rundenende) der Monat in kleineren Kacheln. sel: gewählter Tag, im Blatt sind die Tage eines Monats
+// antippbar. enter: füllt sich einmal Woche für Woche (armReveal, style.css)
+function spanCal(k, W = 0, { sel = null, enter = false } = {}){
   const a = spanFrom(k), b = spanTo(k), first = lifeTotals().first || a, t = today(), free = streakData().free;
   const pos = ds => (ds < first || ds > t ? 'pre' : ''), f = v => +v.toFixed(2);
   let out = CAL_DEFS;
   if (!isYear(k)) {
     const cell = W ? 24 : 20, step = cell + 4, top = 16, lead = (dateOf(a).getDay() + 6) % 7, n = Number(b.slice(8));
     out += ['M', 'D', 'M', 'D', 'F', 'S', 'S'].map((w, i) => `<text x="${i * step + cell / 2}" y="10" text-anchor="middle">${w}</text>`).join('');
-    for (let i = 0; i < n; i++) { const ds = addDays(a, i), p = lead + i; out += calCell(ds, (p % 7) * step, top + Math.floor(p / 7) * step, cell, 4, { free, pre:pos(ds) }); }
+    for (let r = 0; r < Math.ceil((lead + n) / 7); r++) {
+      out += `<g class="cr" style="--i:${r}">`;
+      for (let p = Math.max(lead, r * 7); p < Math.min(lead + n, r * 7 + 7); p++) { const ds = addDays(a, p - lead); out += calCell(ds, (p % 7) * step, top + r * step, cell, 4, { free, act:W ? 'spday' : '', pre:pos(ds), state:`${W && ds === t ? ' now' : ''}${ds === sel ? ' sel' : ''}` }); }
+      out += '</g>';
+    }
     const w = 7 * step - 4, h = top + Math.ceil((lead + n) / 7) * step - 4;
-    return `<svg class="cal mcal" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Übungstage im ${ymName(k)}">${out}</svg>`;
+    return `<svg class="cal mcal${enter ? ' enter' : ''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Übungstage im ${ymName(k)}">${out}</svg>`;
   }
   // Ab der Woche des ersten Übungstags, wenn er in dieses Jahr fällt: Wenige Wochen bekommen größere Kacheln statt eines leeren Jahrs.
   // Ein ganzes Jahr steht in zwei Halbjahren untereinander; in einer Reihe wären die Kacheln 5 px groß und die Farben Rauschen.
@@ -180,15 +185,17 @@ function spanCal(k, W = 0){
   const step = Math.min(16, (W + 2) / cols), gap = step > 14 ? 3 : 2, cell = step - gap, rx = step > 14 ? 3 : 2.4, top = 14, rowH = top + 7 * step + 6;
   parts.forEach(([x0, x1], r) => {
     const mon = mondayOf(x0), weeks = wk(x0, x1), y0 = r * rowH; let last = -1;
+    out += `<g class="cr" style="--i:${r}">`;
     for (let w = 0; w < weeks; w++) {
       const x = w * step, mo = dateOf(addDays(mon, w * 7 + 6)).getMonth();
       if (mo !== last && (w || dateOf(addDays(mon, 13)).getMonth() === mo) && x + 20 <= weeks * step) out += `<text x="${f(x)}" y="${f(y0 + 9)}">${MONTHS[mo]}</text>`;
       last = mo;
       for (let d = 0; d < 7; d++) { const ds = addDays(mon, w * 7 + d); if (ds < x0 || ds > x1) continue; out += calCell(ds, f(x), f(y0 + top + d * step), f(cell), rx, { free, pre:pos(ds) }); }
     }
+    out += '</g>';
   });
   const w = f(Math.max(...parts.map(q => wk(q[0], q[1]))) * step - gap), h = f(parts.length * rowH - 6 - gap);
-  return `<svg class="cal ycal" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Übungstage ${k}">${out}</svg>`;
+  return `<svg class="cal ycal${enter ? ' enter' : ''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Übungstage ${k}">${out}</svg>`;
 }
 // Säulen je Monat wie bei den Lernminuten: Bahn ab 0, Wert darüber; ein Strich zeigt denselben Monat im Jahr davor. Antippen öffnet den Monat.
 // list: { ym, pre, sv, es } (secs), was: Sekunden ein Jahr davor je Monat oder null
@@ -258,6 +265,13 @@ function yearSkillHtml(lang){
 }
 
 /* ---------- Das Blatt ---------- */
+// Wann geübt wurde: die zwei häufigsten Stunden eines Zeitraums aus Fehlerprotokoll und Monatssummen; unter 50 Aufgaben null
+function spanHours(a, b){
+  const h = new Array(24).fill(0), add = H => Object.keys(H || {}).forEach(k => { h[Number(k)] += H[k]; });
+  Object.keys(DB.tlog || {}).forEach(d => { if (d >= a && d <= b) add(DB.tlog[d].h); });
+  Object.entries(DB.hrs || {}).forEach(([ym, H]) => { if (ym >= a.slice(0, 7) && ym <= b.slice(0, 7)) add(H); });
+  return h.reduce((x, y) => x + y, 0) >= 50 ? hourPeak(h) : null;
+}
 const SPAN_TOP = 6;
 // Die höchste Etappe je Art und Sprache (500 gefestigte Sätze, nicht dazu 100, 200, 300), die sechs wichtigsten (WAY_PRIO), das Jüngste oben wie in „Dein Weg“
 function spanMiles(k){
@@ -270,11 +284,13 @@ function spanSheetHtml(P){
   const k = P.k, yr = isYear(k), now = spanNow(k), a = spanFrom(k), b = now ? today() : spanTo(k), s = spanSum(a, b);
   const first = lifeTotals().first || a, from = first > a ? first : a, name = yr ? k : ymName(k);
   const nav = (to, ok, d, l) => `<button type="button" class="iconbtn" data-a="span" data-k="${to}" aria-label="${l}"${ok ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
-  const lbl = x => (yr ? x : ymName(x)), head = `<div class="sp-h"><p class="pop-h">${name}${now ? ' <span class="dim">bisher</span>' : ''}</p>${nav(spanPrev(k), spanPrev(k) >= first.slice(0, k.length), 'M15 5l-7 7 7 7', lbl(spanPrev(k)))}${nav(spanNext(k), !now, 'M9 5l7 7-7 7', lbl(spanNext(k)))}</div>`;
+  // Nach vorn nur, wo schon etwas steht: Am 1. Januar ist das neue Jahr vor dem ersten Üben leer
+  const nx = spanNext(k), fwd = !now && (!spanNow(nx) || spanSum(spanFrom(nx), today()).days > 0);
+  const lbl = x => (yr ? x : ymName(x)), head = `<div class="sp-h"><p class="pop-h">${name}${now ? ' <span class="dim">bisher</span>' : ''}</p>${nav(spanPrev(k), spanPrev(k) >= first.slice(0, k.length), 'M15 5l-7 7 7 7', lbl(spanPrev(k)))}${nav(nx, fwd, 'M9 5l7 7-7 7', lbl(nx))}</div>`;
   const foot = yr ? '' : `<span class="poplinks"><button type="button" class="link" data-a="span" data-k="${k.slice(0, 4)}">Ganzes Jahr ${k.slice(0, 4)}</button></span>`;
   // Heute zählt erst, wenn geübt wurde: Der Tag läuft noch (wie im Kalender)
   const span = dayDiff(b, from) + (b === today() && !dayPracticed(b, 'sv') && !dayPracticed(b, 'es') ? 0 : 1), run = longestRun(a, b);
-  if (!s.days) return sheetHtml('spanpop', `Rückblick ${name}`, `${head}${spanCal(k, 326)}<p class="legend">Nicht geübt.</p>`, foot);
+  if (!s.days) return sheetHtml('spanpop', `Rückblick ${name}`, `${head}${spanCal(k, 326)}<p class="legend">${now ? 'Noch nicht geübt.' : 'Nicht geübt.'}</p>`, foot);
   // Vergleich: das Jahr davor; beim Monat der davor und derselbe im Jahr davor. Läuft der Zeitraum noch, bis zum selben Tag
   const cut = x => { const e = spanTo(x); if (!now) return e; const d = yr ? `${x}${b.slice(4)}` : `${x}-${b.slice(8)}`; return d < e ? d : e; };
   const cmp = (yr ? [spanPrev(k)] : [spanPrev(k), `${Number(k.slice(0, 4)) - 1}${k.slice(4)}`]).map(x => ({ x, t:yr ? x : x.slice(0, 4) === k.slice(0, 4) || x === spanPrev(k) ? MONTHS_FULL[Number(x.slice(5)) - 1] : `${MONTHS[Number(x.slice(5)) - 1]} ${x.slice(0, 4)}`, s:spanSum(spanFrom(x), cut(x)) })).filter(c => c.s.days);
@@ -288,16 +304,17 @@ function spanSheetHtml(P){
   const upTo = notes ? `<p class="legend sp-cut">${notes}</p>` : '';
   // Wenige Wochen (das erste Jahr, ein Monat): Kalender links, Zahlen daneben
   const side = !yr || dayDiff(spanTo(k), from) < 7 * 11;
-  const top = !side ? `${spanCal(k, 326)}<div class="kpis sp-k">${stats}</div>${upTo}` : `<div class="sp-m">${spanCal(k, 326)}<div class="sp-k">${stats}</div></div>${upTo}`;
+  const day = !yr && P.day && P.day.startsWith(k) ? P.day : null, hp = spanHours(a, b), when = hp == null ? '' : `<p class="legend sp-when">Am häufigsten zwischen ${hp} und ${(hp + 2) % 24} Uhr.</p>`;
+  const top = !side ? `${spanCal(k, 326, { enter:P.enter })}<div class="kpis sp-k">${stats}</div>${upTo}` : `<div class="sp-m">${spanCal(k, 326, { sel:day, enter:P.enter })}<div class="sp-k">${stats}</div></div>${upTo}${day ? dayCard(day, true) : ''}`;
   // Säulen: im Jahr je Monat mit dem Strich für das Jahr davor, im Monat je Tag
   let bars = '';
   if (yr) {
     const data = monthStats(), by = Object.fromEntries(data.map(o => [o.ym, o])), was = secsByYm(data), i0 = k === first.slice(0, 4) ? Math.min(6, Number(first.slice(5, 7)) - 1) : 0, list = MONTHS.slice(i0).map((_, j) => { const ym = `${k}-${String(i0 + j + 1).padStart(2, '0')}`; return by[ym] || { ym, pre:true, sv:{ secs:0 }, es:{ secs:0 } }; });
-    if (s.secs) bars = `<p class="pop-sub sp-tick"><span>Stunden je Monat</span>${list.some(o => was[o.ym]) ? `<span><i class="rexpk"></i>${spanPrev(k)}</span>` : ''}</p>${monthChart(list, { was, h:64, years:false })}`;
+    if (s.secs) bars = `<p class="pop-sub sp-tick"><span>Stunden je Monat</span>${list.some(o => was[o.ym]) ? `<span><i class="rexpk"></i>${spanPrev(k)}</span>` : ''}</p>${monthChart(list, { was, h:64, years:false })}${when}`;
   } else {
     // Über der höchsten Säule steht ihr Wert („Minuten je Tag, höchstens 18“ war zu raten, Frage vom 1.1.2027)
     const d = monthDays(k), day = d && d.map(x => (x ? x.sv + x.es : 0)), top = d ? Math.max(...day) : 0;
-    if (top >= 30) bars = `<p class="pop-sub">Minuten je Tag</p><div class="yd-max" aria-hidden="true"><span style="left:${((day.indexOf(top) + 0.5) / d.length * 100).toFixed(1)}%">${Math.round(top / 60)}</span></div>${miniBars(d, Math.max(600, top), ' yd big')}<div class="yd-ax" aria-hidden="true">${d.map((_, i) => `<i>${i % 7 ? '' : i + 1}</i>`).join('')}</div>`;
+    if (top >= 30) bars = `<p class="pop-sub">Minuten je Tag</p><div class="yd-max" aria-hidden="true"><span style="left:${((day.indexOf(top) + 0.5) / d.length * 100).toFixed(1)}%">${Math.round(top / 60)}</span></div>${miniBars(d, Math.max(600, top), ' yd big')}<div class="yd-ax" aria-hidden="true">${d.map((_, i) => `<i>${i % 7 ? '' : i + 1}</i>`).join('')}</div>${when}`;
   }
   // Je Sprache: was getan, und der Stand vorher und nachher
   const langs = ['sv', 'es'].filter(l => s[l].n || s[l].secs || s[l].tw), n0 = v => (v ? de(v) : '–');
@@ -309,7 +326,7 @@ function spanSheetHtml(P){
   const err = l => { const ef = errFrom(l); if (!ef || b < ef) return '–'; const e0 = addDays(a, -1) > ef ? addDays(a, -1) : ef; return arrow(yr && dayDiff(b, e0) >= 56 ? errAt(l, e0) : null, errAt(l, b), pct); };
   const table = (rows, lab) => `<table class="dt yt"><thead><tr><th scope="col">${lab}</th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
   // Können vor Fleiß, wie bei den Etappen (WAY_PRIO): erst der Stand, dann Themen und Satz, danach Säulen und was du dafür getan hast
-  const known = row(termBtn('gefestigt', 'Gefestigt'), stand('m', true)) + row(termBtn('verankert', 'Verankert'), stand('a', true)) + row('Wörter', stand('w')) + row('Fehlerquote', err);
+  const known = row(termBtn('gefestigt', 'Gefestigt'), stand('m', true)) + row(termBtn('verankert', 'Verankert'), stand('a', true)) + row('Wörter', stand('w')) + row('Fehlerquote', err) + row('Hören', l => arrow(st0[l] && st0[l].hl, st1[l] && st1[l].hl, levelName));
   const standHtml = known ? table(known, langs.some(l => st0[l]) ? `Vorher → ${now ? 'heute' : 'danach'}` : now ? 'Heute' : yr ? 'Am Jahresende' : 'Am Monatsende') : '';
   const doneHtml = table(row('Übungstage', l => (s[l].noDays ? '–' : n0(s[l].days))) + row('Tagwerke', l => n0(s[l].tw)) + row('Aufgaben', l => n0(s[l].n)) + row('Lernzeit', l => (s[l].secs ? `${tm(s[l].secs)}\u00a0${unit}` : '–')) + row('Neue Sätze', l => n0(s[l].fresh)) + row('Behalten', l => { const r = retOver(l, a, b); return r == null ? '–' : pct(r); }), 'Geübt');
   // Themen, die sich klar bewegt haben (nur im Jahr)
@@ -332,7 +349,9 @@ function monthRecap(){
   if (Number(t.slice(8)) > 7 || shown >= t.slice(0, 7)) return '';
   const pm = prevYm(t.slice(0, 7)), py = spanPrev(t.slice(0, 4)), m = spanSum(spanFrom(pm), spanTo(pm)), Y = shown < `${t.slice(0, 4)}-01` ? yearList().find(x => x.y === py && x.days) : null;
   if (!m.days && !Y) return '';
-  return `<section class="chart recap" aria-label="Rückblick">${Y ? recapRow(py, Y) : ''}${m.days ? recapRow(pm, m, true) : ''}</section>`;
+  // Die Tage füllen sich beim ersten Mal, danach stehen sie da
+  const enter = S.recapIn !== t; S.recapIn = t;
+  return `<section class="chart recap" aria-label="Rückblick">${Y ? recapRow(py, Y) : ''}${m.days ? recapRow(pm, m, true, enter) : ''}</section>`;
 }
 // Monatsbilanz beim ersten Tagwerk eines Monats, einmal je Monat; einmal im Jahr dazu das Vorjahr
 function monthCard(){
@@ -351,7 +370,7 @@ function monthCard(){
   if (s && s.days) out.year = { y:Number(py) };
   return out;
 }
-function monthHtml(mo){
+function monthHtml(mo, enter){
   if (!mo) return '';
   const Y = mo.year && yearList().find(x => x.y === String(mo.year.y)), year = Y ? recapRow(Y.y, Y) : '';
   // Vormonat ohne Übung: nur das Vorjahr
@@ -360,7 +379,7 @@ function monthHtml(mo){
   const kp = [[mo.tw, mo.tw === 1 ? 'Tagwerk' : 'Tagwerke'], [g ? `+${g}` : 0, two ? 'gefestigt, beide Sprachen' : 'neu gefestigt'], [mo.et, mo.et === 1 ? 'Etappe' : 'Etappen']];
   return `<section class="month" aria-label="Rückblick ${MONTHS_FULL[M - 1]}"><p class="mile-eb">Dein ${MONTHS_FULL[M - 1]}</p>
     <div class="kpis month-kpis">${kp.map(([v, l]) => `<div><b>${esc(String(v))}</b><span>${l}</span></div>`).join('')}</div>
-    ${spanCal(mo.ym)}
+    ${spanCal(mo.ym, 0, { enter })}
     <p class="legend">${mo.days} von ${nDays} Tagen geübt. <button type="button" class="link inl" data-a="span" data-k="${mo.ym}">Ganzer Rückblick</button></p>
     ${year ? `<div class="month-year">${year}</div>` : ''}</section>`;
 }

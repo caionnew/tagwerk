@@ -250,6 +250,8 @@ const SCENES = [
   ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'), toHead('Lernzeit')]],
   ['jahr-fuer-jahr', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Jahr für Jahr')]],
   ...[['jahr', '2025'], ['jahr-unten', '2025', 1], ['bisher', '2026'], ['monat', '2026-10'], ['erstes', '2023']].map(([n, k, low]) => [`rueckblick-${n}`, () => hardDB(), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), openSpan(k), ...(low ? [p => p.evaluate(() => { const e = document.querySelector('.popin'); e.scrollTop = e.scrollHeight; })] : [])]]),
+  // 27.1.6: ein Tag des Monats angetippt
+  ['rueckblick-tag', () => hardDB(), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), openSpan('2026-10'), click('#pop [data-a=spday][data-d="2026-10-15"]')]],
   ['koennen-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Jahr für Jahr')]],
   ['verlauf-seit-beginn', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=pcrange][data-v="1"]'), toHead('Verlauf')]],
   ['heute-januar', () => jahreDB('sv'), [], '2027-01-01T14:00:00'],

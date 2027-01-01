@@ -70,10 +70,13 @@ test('Kalender und Übungstage nach mehr als 400 Tagen: jeder Tag behält seine 
   const cal = J('calendarSvg()'), days = 600 - 60;
   assert.equal(cal.active, days);
   assert.equal(cal.total, 600 - (app.run(`lifeTotals().first`) === d(600) ? 0 : 1));
-  // Ein alter Tag im Kalender: Sprache und Tagwerk, keine Zahlen mehr
-  assert.match(J(`dayCard('${d(597)}')`), /Geübt: Schwedisch mit Tagwerk, Spanisch mit Tagwerk\./);
-  assert.match(J(`dayCard('${d(599)}')`), /Geübt: Schwedisch mit Tagwerk\./);
-  assert.match(J(`dayCard('${d(595)}')`), /Geübt: Schwedisch\./);
+  // Ein alter Tag im Kalender: Sprache, Minuten (seit 27.1.6) und Tagwerk, keine weiteren Zahlen
+  assert.match(J(`dayCard('${d(597)}')`), /Geübt: Schwedisch\u00a010\u00a0Min\. mit Tagwerk, Spanisch\u00a010\u00a0Min\. mit Tagwerk\./);
+  assert.match(J(`dayCard('${d(599)}')`), /Geübt: Schwedisch\u00a010\u00a0Min\. mit Tagwerk\./);
+  assert.match(J(`dayCard('${d(595)}')`), /Geübt: Schwedisch\u00a010\u00a0Min\.</);
+  // Vor 27.1.6 gefasst, ohne Minuten je Tag: nur Sprache und Tagwerk
+  app.run(`Object.values(DB.logArch.m).forEach(M => { ['sv', 'es'].forEach(l => { if (M[l]) delete M[l].q; }); })`);
+  assert.match(J(`dayCard('${d(597)}')`), /Geübt: Schwedisch mit Tagwerk, Spanisch mit Tagwerk\./); assert.match(J(`dayCard('${d(595)}')`), /Geübt: Schwedisch\./);
   // Monate, die vor 24.143.0 gefasst wurden (ohne Zeichen je Tag): Tage mit Tagwerk gelten als geübt, in der Sprache des Tagwerks
   app.run(`Object.values(DB.logArch.m).forEach(M => { delete M.p; })`);
   assert.deepEqual([P(597, 'sv'), P(597, 'es'), P(595, 'sv'), P(596, 'es')], [true, true, false, true]);

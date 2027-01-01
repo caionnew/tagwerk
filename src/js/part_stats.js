@@ -359,8 +359,16 @@ function pruneTlog(){
         v[0] += L[k][0]; v[1] += L[k][1];
       });
     });
+    // Übungszeiten (seit 27.1.6): Aufgaben je Stunde als Summe des Monats, sonst wären sie nach 120 Tagen weg
+    if (day.h) { DB.hrs = DB.hrs || {}; const H = DB.hrs[d.slice(0, 7)] = DB.hrs[d.slice(0, 7)] || {}; Object.keys(day.h).forEach(k => { H[k] = (H[k] || 0) + day.h[k]; }); }
     delete DB.tlog[d];
   });
+}
+// Das Fenster von zwei Stunden mit den meisten Aufgaben (h: 24 Zahlen). Bei Gleichstand das, das mit einer geübten Stunde beginnt: nur um
+// 7 Uhr geübt heißt „zwischen 7 und 9 Uhr“, nicht „6 und 8“
+function hourPeak(h){
+  let best = 0, bestSum = -1; for (let i = 0; i < 24; i++) { const sum = h[i] + h[(i + 1) % 24]; if (sum > bestSum || (sum === bestSum && h[i] > h[best])) { bestSum = sum; best = i; } }
+  return best;
 }
 // Themen-Etappen: Die Fehlerquote eines Themas ist deutlich und belastbar gesunken,
 // gegenüber jeder früheren Zeit, nicht nur gegenüber dem Anfang. Gezählt wie in den Fehlerquellen (nur erste Versuche;
@@ -662,11 +670,10 @@ function hoursHtml(){
   Object.keys(DB.tlog || {}).forEach(d => { if (dayDiff(t, d) >= 60 || !DB.tlog[d].h) return; days++; Object.keys(DB.tlog[d].h).forEach(k => { h[k] += DB.tlog[d].h[k]; }); });
   if (days < 5) return '';
   const max = Math.max(1, ...h), W = 24 * 13, H = 54;
-  // Bei Gleichstand das Fenster, das mit einer geübten Stunde beginnt: nur um 7 Uhr geübt heißt „zwischen 7 und 9 Uhr“, nicht „6 und 8“
-  let best = 0, bestSum = -1; for (let i = 0; i < 24; i++) { const sum = h[i] + h[(i + 1) % 24]; if (sum > bestSum || (sum === bestSum && h[i] > h[best])) { bestSum = sum; best = i; } }
+  const best = hourPeak(h);
   const bars = h.map((v, i) => `<rect x="${i * 13 + 1}" y="${H - 14 - Math.max(v ? 2 : 0, v / max * (H - 18))}" width="11" height="${Math.max(v ? 2 : 0, v / max * (H - 18))}" rx="2" class="${i === best || i === (best + 1) % 24 ? 'hb hi' : 'hb'}"/>`).join('');
   const ticks = [0, 6, 12, 18].map(i => `<text x="${i * 13 + 1}" y="${H - 2}">${i}</text>`).join('') + `<text x="${W}" y="${H - 2}" text-anchor="end">24</text>`;
-  return `<h2 class="grp">Wann du übst</h2><div class="chart"><svg class="hours" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufgaben nach Uhrzeit"><line x1="0" x2="${W}" y1="${H - 13}" y2="${H - 13}" class="axis"/>${bars}${ticks}</svg><p class="legend">Am häufigsten zwischen ${best} und ${(best + 2) % 24} Uhr, letzte 60 Tage.</p></div>`;
+  return `<h2 class="grp">Wann du übst</h2><div class="chart"><svg class="hours" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aufgaben nach Uhrzeit"><line x1="0" x2="${W}" y1="${H - 13}" y2="${H - 13}" class="axis"/>${bars}${ticks}</svg><p class="legend">Am häufigsten zwischen ${best} und ${(best + 2) % 24} Uhr, letzte\u00a060\u00a0Tage.</p></div>`;
 }
 // Verschiedene Wörter (Grundformen) in deinen Sätzen
 function vocabCount(lang){

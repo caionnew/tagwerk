@@ -1,6 +1,6 @@
 // Wischen zwischen den Sprachen, Ansicht im Fortschritt oben rechts, Ring um „Heute“ und gleitende Markierung (24.172.0).
 // Wischen mit echten Touch-Ereignissen über das Chrome-Protokoll, darum nur in Chromium.
-const { test, expect, APP, seed, richDB, answerWrong, dayStr } = require('./helpers');
+const { test, expect, APP, seed, richDB, jahreDB, answerWrong, dayStr } = require('./helpers');
 test.use({ hasTouch:true });
 async function swipe(page, x0, y0, x1, y1, steps = 10, pause = 12){
   const cdp = await page.context().newCDPSession(page);
@@ -124,4 +124,34 @@ test('Statusleiste des Handys in der Farbe am oberen Rand des Himmels, nicht im 
     expect(m.metas.length).toBeGreaterThan(0);
     for (const [c, media] of m.metas) { expect(c, scheme).toMatch(/^#[0-9a-f]{6}$/); expect(c.toLowerCase(), scheme).not.toBe(m.bg.toLowerCase()); expect(media).toBeNull(); }
   }
+});
+test('Rückblick: seitwärts wischen blättert, am Ende und vom Rand aus nicht; ein Tag öffnet seine Karte, abwärts schließt', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Touch über das Chrome-Protokoll');
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  await seed(page, jahreDB('sv'));
+  await page.goto(APP);
+  await page.click('[data-a=tab][data-v=progress]');
+  await page.click('[data-a=ptab][data-t=all]');
+  await page.locator('.yrs .yr').first().click();
+  const pop = page.locator('#pop .pop'), title = pop.locator('.sp-h .pop-h'), next = pop.locator('.sp-h .iconbtn').last();
+  await expect(next).toBeDisabled();
+  const t0 = await title.innerText();
+  await page.waitForTimeout(700);
+  const box = await pop.boundingBox(), y = box.y + box.height / 2;
+  // Nach links käme das nächste Jahr, das gibt es noch nicht
+  await swipe(page, 300, y, 120, y + 4); await expect(title).toHaveText(t0);
+  await swipe(page, 10, y, 200, y + 4); await expect(title).toHaveText(t0);
+  await swipe(page, 120, y, 300, y + 4); await expect(title).not.toHaveText(t0);
+  const t1 = await title.innerText();
+  // Zu kurz und langsam: federt zurück
+  await swipe(page, 260, y, 225, y + 2, 8, 90); await expect(title).toHaveText(t1);
+  expect(await pop.locator('.popin').evaluate(e => e.style.transform)).toBe('');
+  // Ein Monat daraus: ein Tag, dann ein zweiter Tipp
+  await pop.locator('.mc[data-k$="-03"]').click();
+  const day = pop.locator('.mcal [data-a=spday]').nth(9);
+  await day.click(); await expect(pop.locator('.dcard')).toHaveCount(1);
+  await day.click(); await expect(pop.locator('.dcard')).toHaveCount(0);
+  await page.waitForTimeout(450);
+  const top = (await pop.boundingBox()).y; await swipe(page, 200, top + 12, 204, top + 300); await expect(pop).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

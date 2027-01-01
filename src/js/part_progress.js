@@ -16,11 +16,11 @@ function fmtMin(secs, minsOnly){
   return Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '');
 }
 // Ein Tag im Kalender, überall gleich (Übungstage, Rückblick, Monatsbilanz): Form = Einsatz (gefüllt: Tagwerk, Umriss: etwas geübt,
-// gestrichelt: Pausetag), Farbe = Sprache, beide Sprachen geteilt. act: antippbar, state: Klassen für heute und gewählt.
+// gestrichelt: Pausetag), Farbe = Sprache, beide Sprachen geteilt. act: antippbar (Name der Aktion), state: Klassen für heute und gewählt.
 // Geteilter Rand für „an beiden Sprachen etwas geübt“: oben links Schwedisch, unten rechts Spanisch (wie die gefüllte Kachel)
 const CAL_DEFS = '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>';
-function calCell(ds, x, y, c, rx, { free, act = false, pre = '', state = '' }){
-  const at = `x="${x}" y="${y}" width="${c}" height="${c}" rx="${rx}"`, tap = act && !pre ? `data-a="calday" data-d="${ds}" ` : '', f = v => +v.toFixed(2);
+function calCell(ds, x, y, c, rx, { free, act = '', pre = '', state = '' }){
+  const at = `x="${x}" y="${y}" width="${c}" height="${c}" rx="${rx}"`, tap = act && !pre ? `data-a="${act}" data-d="${ds}" ` : '', f = v => +v.toFixed(2);
   // Vor dem ersten Übungstag blass wie bei Lernminuten und Behalten (seit 24.144.0; vorher grau wie „nicht geübt“)
   if (pre) return `<rect ${at} class="c0 pre"/>`;
   const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es, ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
@@ -50,7 +50,7 @@ function calendarSvg(){
       if (first && ds >= first && (ds !== t || n)) { total++; if (n) active++; }
       // Jahreswechsel: eine Stufe zwischen dem 31. Dezember und dem 1. Januar
       if (ds.endsWith('-01-01') && ds > (first || ds)) { const l = x - gap / 2, o = y - gap / 2; out += `<path class="cy" d="M${l} ${H}V${o}H${l + step}V${top - gap / 2}"/>`; }
-      out += calCell(ds, x, y, cell, 3, { free, act:true, pre:first && ds < first ? 'pre' : '', state:`${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}` });
+      out += calCell(ds, x, y, cell, 3, { free, act:'calday', pre:first && ds < first ? 'pre' : '', state:`${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}` });
     }
   }
   const days = ['Mo', 'Mi', 'Fr'].map((l, i) => `<text x="0" y="${top + i * 2 * step + cell - 2}">${l}</text>`).join('');
@@ -135,7 +135,8 @@ function errLine(rows){
 function detailCard(title, sub, rows, empty, extra){
   return `<div class="dcard" aria-live="polite"><p class="dc-h">${title}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${rows.length ? actTable(rows) + errLine(rows) : `<p class="dc-n">${empty}</p>`}${extra || ''}</div>`;
 }
-function dayCard(ds){
+// sheet: im Rückblick-Blatt, das den Monat schon zeigt; sonst führt ein Verweis dorthin (seit 27.1.6)
+function dayCard(ds, sheet){
   const rows = MIN_LANGS.filter(l => dayPracticed(ds, l)).map(l => ({ l, a:actOf([ds], l) })).map(r => Object.assign(r, { tw:r.a.tw > 0 }));
   const rel = relDay(ds), hours = rows.length ? hourSpans(DB.tlog && DB.tlog[ds] && DB.tlog[ds].h) : '';
   const title = rel ? rel[0].toUpperCase() + rel.slice(1) : fmtDayLong(ds);
@@ -143,9 +144,10 @@ function dayCard(ds){
   const empty = ds === today() ? 'Noch nicht geübt.' : streakData().free.has(ds) ? 'Pausetag, die Serie lief weiter.' : 'Nicht geübt.';
   // Etappen dieses Tages, wie in „Dein Weg“
   const ms = wayEvents().done.filter(e => e.d === ds);
-  const extra = ms.length ? `<ul class="dc-m">${ms.map(e => `<li><i class="sq rl-${e.l || 'x'}-sq" aria-hidden="true"></i>${esc(e.t)}${e.l ? ` <span class="wl-lang">${LANG[e.l].deName}</span>` : ''}</li>`).join('')}</ul>` : '';
-  // Über 400 Tage zurück gibt es nur noch Sprache und Tagwerk, keine Zahlen des Tages
-  if (archDay(ds)) return detailCard(title, sub, [], `Geübt: ${rows.map(r => `${LANG[r.l].deName}${doneIn(ds, r.l) ? ' mit Tagwerk' : ''}`).join(', ')}.`, extra);
+  const go = sheet || !spanSum(spanFrom(ds.slice(0, 7)), spanTo(ds.slice(0, 7))).days ? '' : `<button type="button" class="link dc-go" data-a="span" data-k="${ds.slice(0, 7)}">Ganzer ${MONTHS_FULL[Number(ds.slice(5, 7)) - 1]}</button>`;
+  const extra = (ms.length ? `<ul class="dc-m">${ms.map(e => `<li><i class="sq rl-${e.l || 'x'}-sq" aria-hidden="true"></i>${esc(e.t)}${e.l ? ` <span class="wl-lang">${LANG[e.l].deName}</span>` : ''}</li>`).join('')}</ul>` : '') + go;
+  // Über 400 Tage zurück gibt es nur noch Sprache, Tagwerk und (seit 27.1.6) Minuten
+  if (archDay(ds)) return detailCard(title, sub, [], `Geübt: ${rows.map(r => `${LANG[r.l].deName}${daySecs(ds, r.l) ? `\u00a0${daySecs(ds, r.l) / 60}\u00a0Min.` : ''}${doneIn(ds, r.l) ? ' mit Tagwerk' : ''}`).join(', ')}`.replace(/\.?$/, '.'), extra);
   return detailCard(title, sub, rows, empty, extra);
 }
 function minutesHtml(){

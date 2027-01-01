@@ -65,7 +65,10 @@ test('Tageskarte: Titel, Datum und Uhrzeit, Tabelle je Sprache, Quadrat wie im K
 test('Heute noch nicht geübt: Karte von heute sagt es', () => {
   const d = db(); delete d.log[T]; delete d.tlog[T]; delete d.done[T]; delete d.doneLang[T];
   app.setDB(d); run('buildBank(); S.minDay = null');
-  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /^Heute [^,]+, \d+\. \S+ Noch nicht geübt\.$/);
+  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /^Heute [^,]+, \d+\. \S+ Noch nicht geübt\. Ganzer Dezember$/);
+  // Im Rückblick-Blatt und in einem Monat ohne Übung kein Verweis dorthin
+  assert.doesNotMatch(run(`dayCard(${JSON.stringify(T)}, true)`), /data-a="span"/);
+  app.setDB({ st:{}, log:{}, done:{}, doneLang:{} }); assert.doesNotMatch(run(`dayCard(${JSON.stringify(T)})`), /data-a="span"/);
 });
 test('Kein Wochenumschalter; ohne Lernzeit kein Abschnitt', () => {
   setup();
@@ -160,14 +163,14 @@ test('Nur gelesen zählt als geübt: Tageskarte, Kennzahl, Kalender; unter einer
   const d = db(); delete d.tlog[T]; delete d.done[T]; delete d.doneLang[T];
   d.log[T] = { sv:{ secs:148 } };
   app.setDB(d); run('buildBank(); S.minDay = null; S.calDay = null');
-  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Min\. Aufgaben richtig neu Schwedisch 2 0 – 0$/);
+  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Min\. Aufgaben richtig neu Schwedisch 2 0 – 0 Ganzer Dezember$/);
   assert.match(text(run('minutesHtml()')), /13 von 14 Tagen geübt/, '13 Tage plus heute, ohne den Pausetag');
   let c = run('calendarSvg()');
   assert.equal(c.total - c.active, 1, 'nur der Pausetag fehlt');
   assert.match(c.svg, new RegExp(`data-d="${T}"[^>]*class="ps now"`), 'Rand wie „nur etwas geübt“');
   d.log[T] = { sv:{ secs:20 } };
   app.setDB(d); run('buildBank(); S.minDay = null; S.calDay = null');
-  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Noch nicht geübt\.$/);
+  assert.match(text(run(`dayCard(${JSON.stringify(T)})`)), /Noch nicht geübt\. Ganzer Dezember$/);
   assert.match(text(run('minutesHtml()')), /12 von 13 Tagen geübt/);
   c = run('calendarSvg()');
   assert.equal(c.total - c.active, 1);

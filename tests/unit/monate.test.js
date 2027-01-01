@@ -104,7 +104,9 @@ test('Rückblick-Blatt: Jahr und Monat mit Vergleich, Stand vorher und danach, B
   assert.match(h, /data-k="2027">Ganzes Jahr 2027</); assert.match(h, /Minuten je Tag<\/p><div class="yd-max" aria-hidden="true"><span style="left:[\d.]+%">45<\/span>/, 'das Maximum steht über seiner Säule');
   assert.match(text(sheet('2027-08')), /August 2027 bisher .*Verglichen bis zum 14\. des Monats\./);
   assert.match(sheet('2025-02'), /data-k="2025-01" aria-label="Januar 2025" disabled/);
-  // Ein gefasster Monat hat keine Minuten je Tag mehr, sonst alles
+  // Ein gefasster Monat kennt seine Minuten je Tag (seit 27.1.6); früher gefasst fehlen sie, sonst steht alles da
+  assert.match(sheet('2025-06'), /Minuten je Tag/); assert.match(text(sheet('2025-06')), /Übungstage 27/);
+  run(`['sv', 'es'].forEach(l => { if (DB.logArch.m['2025-06'][l]) delete DB.logArch.m['2025-06'][l].q; })`);
   assert.doesNotMatch(sheet('2025-06'), /Minuten je Tag/); assert.match(text(sheet('2025-06')), /Übungstage 27/);
 });
 
@@ -114,7 +116,7 @@ test('Erstes Jahr: wenige Wochen in großen Kacheln, Säulen erst ab Juli, kein 
   const h = run(`spanSheetHtml({ type:'span', k:'2026' })`);
   assert.match(h, /class="sp-m"><svg class="cal ycal"/); assert.match(text(h), /43 von 47 Tagen geübt/); assert.doesNotMatch(h, /<small>/);
   assert.equal((h.match(/class="mc pre"/g) || []).length, 4); assert.match(text(h), /Am Jahresende Schwedisch Spanisch Gefestigt 30/);
-  assert.match(text(run(`spanSheetHtml({ type:'span', k:'2027' })`)), /2027 bisher .*Nicht geübt\./);
+  assert.match(text(run(`spanSheetHtml({ type:'span', k:'2027' })`)), /2027 bisher .*Noch nicht geübt\./);
 });
 
 test('Vorher und danach: Fehlendes zählt als 0, wenn es vorher schon einen Stand gab; ohne Neues die Aufgaben', () => {
@@ -194,4 +196,67 @@ test('Kalender: kein Monatsname in der ersten Spalte, wenn eine Woche später de
     const svg = run('calendarSvg().svg'), xs = [...svg.matchAll(/<text x="(\d+)" y="9">/g)].map(m => Number(m[1]));
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] >= 32, `${n}: ${JSON.stringify(xs)}`);
   }
+});
+
+test('Minuten je Tag bleiben, wenn Tage aus dem Protokoll fallen; ein nur halb bekannter Monat zeigt keine Säulen', () => {
+  setup(900, '2027-08-14');
+  const was = raw('2025-06-01', '2025-06-30', "d => Math.round((d.sv ? d.sv.secs : 0) / 60) + Math.round((d.es ? d.es.secs : 0) / 60)"), got = run("monthDays('2025-06')").reduce((a, x) => a + (x.sv + x.es) / 60, 0);
+  assert.equal(got, was); assert.ok(was > 500);
+  // Zwei Zeichen je Tag, höchstens 1295 Minuten; rund 1,5 KB im Jahr
+  assert.deepEqual(run("[qGet(qPut('', 30, 5000), 30), qGet(qPut(qPut('', 0, 36), 1, 7), 0), qGet(qPut(qPut('', 0, 36), 1, 7), 1), qGet(undefined, 3), qPut('', 4, 9).length, qSum(qPut(qPut('', 0, 36), 1, 7))]"), [1295, 36, 7, 0, 62, 43]);
+  // Der Monat, in dem 27.1.6 kam: die erste Hälfte ohne Minuten je Tag
+  run("(() => { const M = DB.logArch.m['2025-06']; ['sv', 'es'].forEach(l => { M[l].q = '0'.repeat(30) + M[l].q.slice(30); }); })()");
+  assert.equal(run("monthDays('2025-06')"), null);
+  // Der laufende Übergang (ein Teil im Protokoll, ein Teil in der Summe) stimmt auf die Minute
+  const ym = run('Object.keys(DB.log).sort()[0]').slice(0, 7), all = raw(`${ym}-01`, `${ym}-31`, 'd => (d.sv ? d.sv.secs : 0) + (d.es ? d.es.secs : 0)');
+  assert.ok(run(`!!DB.logArch.m['${ym}']`)); assert.equal(run(`monthDays('${ym}')`).reduce((a, x) => a + x.sv + x.es, 0), all);
+});
+
+test('Übungszeiten: nach 120 Tagen als Summe je Monat; der Rückblick nennt die zwei häufigsten Stunden', () => {
+  setup(300, '2027-08-14');
+  run("DB.tlog = {}; for (let k = 300; k >= 1; k--) DB.tlog[addDays(today(), -k)] = { sv:{}, h:k > 200 ? { 21:12 } : { 7:10, 8:4 } }; globalThis.H0 = 0; Object.values(DB.tlog).forEach(d => Object.values(d.h).forEach(n => { H0 += n; }))");
+  assert.deepEqual(run("[spanHours('2026-11-01', '2026-11-30'), spanHours('2027-07-01', '2027-07-31')]"), [21, 7]);
+  run('pruneTlog()');
+  assert.ok(run('Object.keys(DB.tlog).length') <= 121);
+  assert.equal(run('Object.values(DB.hrs).concat(Object.values(DB.tlog).map(d => d.h)).reduce((a, h) => a + Object.values(h).reduce((x, y) => x + y, 0), 0)'), run('H0'), 'keine Aufgabe geht verloren');
+  assert.equal(run("spanHours('2026-11-01', '2026-11-30')"), 21); assert.equal(run("spanHours('2027-07-01', '2027-07-31')"), 7);
+  assert.match(text(run("spanSheetHtml({ type:'span', k:'2026-11' })")), /Am häufigsten zwischen 21 und 23 Uhr\./);
+  // Zu wenig für eine Aussage; alte Stände ohne DB.hrs
+  run('DB.hrs = { \'2026-11\':{ 7:20 } }'); assert.equal(run("spanHours('2026-11-01', '2026-11-30')"), null); run('delete DB.hrs'); assert.equal(run("spanHours('2026-11-01', '2026-11-30')"), null);
+});
+
+test('Hörstufe: ab zwölf Antworten im Tagesstand, im Rückblick als Stufe vorher und danach', () => {
+  setup(200, '2027-08-14');
+  run("DB.ear = { sv:{ h:3.6, n:80, s:{} }, es:{ h:3.1, n:5, s:{} } }; DB.snap = { '2027-06-30':{ sv:{ n:300, m:120, w:500, hl:3.1 }, es:{ n:90, m:30, w:200 } }, '2027-07-31':{ sv:{ n:320, m:150, w:540, hl:3.55 }, es:{ n:99, m:40, w:220 } } }");
+  const snap = run('(() => { const s = { sv:{ n:1 }, es:{ n:1 } }; snapshotExtra(s); return s; })()'); assert.equal(snap.sv.hl, 3.6); assert.ok(!('hl' in snap.es), 'zu wenige Antworten');
+  assert.match(text(run("spanSheetHtml({ type:'span', k:'2027-07' })")), /Hören B1 → B1\+ –/);
+  run("DB.snap['2027-07-31'].sv.hl = 3.2"); assert.match(text(run("spanSheetHtml({ type:'span', k:'2027-07' })")), /Hören B1 –/);
+  run("Object.values(DB.snap).forEach(s => { delete s.sv.hl; })"); assert.doesNotMatch(text(run("spanSheetHtml({ type:'span', k:'2027-07' })")), /Hören/, 'vor 27.1.6 nichts bekannt: keine Zeile');
+});
+
+test('Hörstufe beim ersten Start mit 27.1.6: einmal für den letzten Tagesstand vor heute, danach nie wieder', () => {
+  setup(60, '2027-01-02');
+  run("DB.ear = { sv:{ h:3.214, n:80, s:{} }, es:{ h:3.1, n:5, s:{} } }; DB.snap = { '2026-12-30':{ sv:{ n:300 }, es:{ n:90 } }, '2026-12-31':{ sv:{ n:301 } }, '2027-01-02':{ sv:{ n:302 } } }; seedHear()");
+  const hl = () => run("Object.fromEntries(Object.entries(DB.snap).map(([d, s]) => [d, [s.sv && s.sv.hl, s.es && s.es.hl].map(x => x || 0)]))");
+  assert.deepEqual(hl(), { '2026-12-30':[0, 0], '2026-12-31':[3.21, 0], '2027-01-02':[0, 0] });
+  run('DB.ear.sv.h = 4; seedHear()'); assert.deepEqual(hl()['2026-12-31'], [3.21, 0]); assert.deepEqual(hl()['2026-12-30'], [0, 0]);
+  run('DB.snap = {}; seedHear(); delete DB.snap; delete DB.ear; seedHear()');
+});
+
+test('Am 1. Januar vor dem ersten Üben: nach vorn geht es noch nicht, danach schon', () => {
+  setup(60, '2027-01-01');
+  const h = k => run(`spanSheetHtml({ type:'span', k:'${k}' })`);
+  assert.match(h('2026'), /aria-label="2027" disabled/); assert.match(h('2026-12'), /aria-label="Januar 2027" disabled/); assert.match(text(h('2027-01')), /Noch nicht geübt\./);
+  run("DB.log['2027-01-01'] = { sv:{ n:10, secs:600 } }");
+  assert.doesNotMatch(h('2026'), /aria-label="2027" disabled/); assert.doesNotMatch(h('2026-12'), /aria-label="Januar 2027" disabled/); assert.match(h('2027'), /aria-label="2028" disabled/);
+});
+
+test('Tage im Monat sind antippbar, im Jahr nicht; die Karte des gewählten Tags steht unter dem Kalender', () => {
+  setup(100, '2027-08-14');
+  const days = h => (h.match(/data-a="spday"/g) || []).length;
+  let h = run("spanSheetHtml({ type:'span', k:'2027-07' })"); assert.equal(days(h), 31); assert.doesNotMatch(h, /class="dcard"/);
+  assert.equal(days(run("spanSheetHtml({ type:'span', k:'2027-08' })")), 14, 'Kommendes nicht');
+  h = run("spanSheetHtml({ type:'span', k:'2027-07', day:'2027-07-08' })"); assert.match(text(h), /Donnerstag, 8\. Juli Sprache Min\./); assert.doesNotMatch(h, /Ganzer Juli/); assert.ok(h.indexOf('dcard') < h.indexOf('Minuten je Tag'));
+  assert.doesNotMatch(run("spanSheetHtml({ type:'span', k:'2027-06', day:'2027-07-08' })"), /dcard/, 'ein anderer Monat'); assert.equal(days(run("spanSheetHtml({ type:'span', k:'2027' })")), 0);
+  assert.equal(days(run("spanCal('2027-07')")), 0, 'am Rundenende nur ein Bild');
 });

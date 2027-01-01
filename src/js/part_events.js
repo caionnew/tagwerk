@@ -34,6 +34,23 @@ function dayAnim(open, where, switched){
   if (pill) pill.animate([{ backgroundColor:'transparent' }, { backgroundColor:getComputedStyle(pill).backgroundColor }], { duration:MOTION.base, easing:MOTION.ease });
 }
 function saveDraft(){ if (!S.write) return; DB.draft = DB.draft || {}; DB.draft[S.write.lang] = { prompt:S.write.prompt, text:S.write.text, id:S.write.id, extra:S.write.extra }; save(); }
+// Säulen wachsen von der Höhe, die sie vor dem Umschalten hatten (old, je Bahn und Sprache), sonst vom Boden (seit 27.1.6): So sieht man, was
+// sich ändert, statt zwei Bilder zu vergleichen
+const barHeights = sel => [...document.querySelectorAll(sel)].map(t => Object.fromEntries([...t.querySelectorAll('i')].map(i => [i.className, i.getBoundingClientRect().height])));
+function barsGrow(sel, old){
+  if (calmMotion()) return;
+  document.querySelectorAll(sel).forEach((t, n) => t.querySelectorAll('i').forEach(i => {
+    const h = i.getBoundingClientRect().height, h0 = (old && old[n] && old[n][i.className]) || 0; if (!i.animate || Math.abs(h - h0) < 0.5) return;
+    i.animate([{ height:`${h0.toFixed(1)}px` }, { height:`${h.toFixed(1)}px` }], { duration:MOTION.base + 60, easing:MOTION.ease });
+  }));
+}
+// Im Rückblick blättern: Der Inhalt kommt aus der Richtung, in die es geht; zwischen Jahr und Monat von unten (hinein) oder oben (heraus)
+function spanSlide(from, to){
+  const inn = document.querySelector('#pop .pop .popin'); if (!inn || !inn.animate || calmMotion()) return;
+  const d = from.length === to.length ? `translateX(${to > from ? 16 : -16}px)` : `translateY(${to.length > from.length ? 10 : -10}px)`;
+  // Die Pfeile bleiben stehen: Wer weiterblättert, tippt noch einmal auf dieselbe Stelle
+  inn.querySelectorAll(':scope > :not(.sp-h), .sp-h .pop-h').forEach(x => x.animate([{ opacity:.2, transform:d }, { opacity:1, transform:'none' }], { duration:MOTION.base, easing:MOTION.ease }));
+}
 // Neue Schreibaufgabe: eigene Kennung fürs Archiv, Extra-Aufgabe (falls gewünscht) und Wörter zum Einbauen (Grundform, gebeugt zählt auch)
 function newWrite(lang, prompt, text, keep){
   return Object.assign({ lang, prompt, text:text || '', copied:false, lt:null, prof:null, id:'w' + Date.now().toString(36), extra:DB.settings.wextra === false ? '' : pickExtra(lang) }, suggWords(lang), keep || {});
@@ -151,7 +168,15 @@ document.addEventListener('touchstart', e => {
 document.addEventListener('touchmove', e => {
   const d = popDrag;
   if (!d) return;
-  const t = e.touches[0], dy = t.clientY - d.y0;
+  const t = e.touches[0], dy = t.clientY - d.y0, dx = t.clientX - d.x0;
+  // Im Rückblick blättert seitliches Wischen (seit 27.1.6), nicht vom Rand aus (Zurück-Geste des Systems)
+  if (!d.on && d.inn && S.pop && S.pop.type === 'span' && (d.side || Math.abs(dx) > Math.abs(dy))) {
+    if (d.x0 < 24 || d.x0 > window.innerWidth - 24) { popDrag = null; return; }
+    if (!d.side && (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.6)) return;
+    e.preventDefault(); d.side = true; d.dx = dx; d.to = spanArrow(dx); d.ts = e.timeStamp;
+    if (!calmMotion()) { const x = d.to ? Math.max(-60, Math.min(60, dx * 0.4)) : Math.max(-14, Math.min(14, dx * 0.12)); d.inn.style.transition = 'none'; d.inn.style.transform = `translateX(${x.toFixed(1)}px)`; d.inn.style.opacity = String(d.to ? 1 - Math.min(0.5, Math.abs(dx) / 240) : 1); }
+    return;
+  }
   if (!d.on) {
     // Nach oben, im gescrollten Inhalt oder zur Seite (Verlauf zum Ziehen): nicht das Blatt
     if (dy < 0 || (d.inn && d.inn.scrollTop > 0) || Math.abs(t.clientX - d.x0) > Math.max(6, dy)) { popDrag = null; return; }
@@ -165,16 +190,24 @@ document.addEventListener('touchmove', e => {
   d.p.style.transform = `translateY(${d.dy}px)`;
   const ov = [...document.querySelectorAll('.popov')].pop(); if (ov) ov.style.opacity = String(Math.max(0.2, 1 - d.dy / 400));
 }, { passive:false });
-const popDrop = cancel => {
+// Der Pfeil im Kopf des Blatts, zu dem eine Wischrichtung gehört: nach links gewischt kommt das Spätere; null am Anfang und am Ende
+const spanArrow = dx => { const b = document.querySelectorAll('#pop .pop .sp-h .iconbtn')[dx < 0 ? 1 : 0]; return b && !b.disabled ? b : null; };
+const popDrop = (cancel, ts) => {
   const d = popDrag; popDrag = null;
+  if (d && d.side) {
+    const go = !cancel && d.to && (Math.abs(d.dx) > 70 || (Math.abs(d.dx) > 30 && Math.abs(d.dx) / Math.max(1, ts - d.t) > 0.45));
+    if (go) { d.to.click(); return; }
+    d.inn.style.transition = calmMotion() ? 'none' : 'transform var(--dur-2) var(--ease), opacity var(--dur-2) var(--ease)'; d.inn.style.transform = ''; d.inn.style.opacity = '';
+    return;
+  }
   if (!d || !d.on) return;
   const fast = d.dy > 24 && d.v > 0.6;
   if (!cancel && d.v > -0.1 && (d.dy > 80 || fast)) { popClose(d.dy); return; }
   d.p.style.transition = 'transform var(--dur-2) var(--ease)'; d.p.style.transform = '';
   const ov = [...document.querySelectorAll('.popov')].pop(); if (ov) ov.style.opacity = '';
 };
-document.addEventListener('touchend', () => popDrop(false));
-document.addEventListener('touchcancel', () => popDrop(true));
+document.addEventListener('touchend', e => popDrop(false, e.timeStamp));
+document.addEventListener('touchcancel', e => popDrop(true, e.timeStamp));
 // Der weiche Rand folgt dem Scrollen, der Bildschirmgröße und Bildern, die später kommen (Postkarte)
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('popin')) popEdge(); }, { capture:true, passive:true });
 document.addEventListener('load', e => { if (S.pop && e.target.closest && e.target.closest('.pop')) popEdge(); }, true);
@@ -442,11 +475,18 @@ const ACTIONS = {
   'ref'(b, e, r, a){ S.ref = b.dataset.r; S.kultCat = null; S.refFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'extra'; goView('ref'); },
   // Rückblick (part_rueck.js): Blatt öffnen; im Blatt blättern tauscht nur den Inhalt und beginnt oben
   'span'(b){
-    if (S.pop && S.pop.type === 'span') { S.pop.k = b.dataset.k; const inn = document.querySelector('.pop .popin'); if (inn) inn.scrollTop = 0; }
-    else S.pop = { type:'span', k:b.dataset.k };
-    renderPopup();
+    const k = b.dataset.k, P = S.pop && S.pop.type === 'span' ? S.pop : null, was = P && P.k;
+    if (P) { P.k = k; P.day = null; const inn = document.querySelector('#pop .pop .popin'); if (inn) inn.scrollTop = 0; } else S.pop = { type:'span', k, enter:true };
+    renderPopup(); S.pop.enter = false; if (was) spanSlide(was, k);
   },
-  'yrtab'(b){ S.yrTab = b.dataset.k; render(); const el = /** @type {HTMLElement} */ (document.querySelector(`[data-a=yrtab][data-k="${S.yrTab}"]`)); if (el) el.focus({ preventScroll:true }); },
+  // Ein Tag im Monat: seine Karte darunter, ein zweiter Tipp schließt sie (wie im Kalender)
+  'spday'(b){
+    const P = S.pop, had = P.day; P.day = had === b.dataset.d ? null : b.dataset.d; renderPopup();
+    const c = document.querySelector('#pop .pop .dcard'); if (!c) return;
+    if (!calmMotion() && c.animate) c.animate(had ? [{ opacity:.3 }, { opacity:1 }] : [{ opacity:0, transform:'translateY(6px)' }, { opacity:1, transform:'none' }], { duration:had ? MOTION.fast : MOTION.base, easing:MOTION.ease });
+    const inn = c.closest('.popin'), dy = c.getBoundingClientRect().bottom + 12 - inn.getBoundingClientRect().bottom; if (dy > 0) inn.scrollBy({ top:dy, behavior:calmMotion() ? 'auto' : 'smooth' });
+  },
+  'yrtab'(b){ const old = barHeights('.yrs .yb > span'); S.yrTab = b.dataset.k; render(); barsGrow('.yrs .yb > span', old); const el = /** @type {HTMLElement} */ (document.querySelector(`[data-a=yrtab][data-k="${S.yrTab}"]`)); if (el) el.focus({ preventScroll:true }); },
   'wayfold'(b, e, r, a){
     const y = b.dataset.y; S.wayOpen = Object.assign({}, S.wayOpen, { [y]:!(S.wayOpen && S.wayOpen[y]) }); S.wayAnim = S.wayOpen[y] ? y : null; render(); const el = document.querySelector(`[data-a=wayfold][data-y="${y}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
   },
@@ -562,7 +602,7 @@ const ACTIONS = {
   'rtpick'(b, e, r, a){
     S.rtWeek = S.rtWeek === b.dataset.k ? null : b.dataset.k; render(); const d = $('.rtdet'); if (d && d.animate && !calmMotion()) d.animate([{ opacity:0.3 }, { opacity:1 }], { duration:MOTION.fast, easing:MOTION.ease });
   },
-  'minmode'(b, e, r, a){ S.minMode = b.dataset.v; S.minDay = null; render(); },
+  'minmode'(b, e, r, a){ S.minMode = b.dataset.v; S.minDay = null; render(); barsGrow('.mins .mcb'); },
   'mpick'(b, e, r, a){
     const was = S.minDay; S.minDay = was === b.dataset.k ? null : b.dataset.k; render(); dayAnim(S.minDay, 'mins', !!was); cardIntoView(S.minDay, 'mins');
   },
@@ -605,7 +645,7 @@ document.addEventListener('click', e => {
   if (!b || b.disabled) return;
   const a = b.dataset.a;
   if (a !== 'coldel') S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'postsay', 'span', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva', 'export', 'resetgo'].includes(a)) { S.pop = null; renderPopup(); }
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'postsay', 'span', 'spday', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva', 'export', 'resetgo'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   const fn = ACTIONS[a];
   if (fn) fn(b, e, r, a);
@@ -723,6 +763,7 @@ S.lang = dayLang(); DB.settings.lang = S.lang; save();
 // Erreichte Etappen festhalten, bevor Tagesstände und Fehlerprotokoll ausgedünnt werden (Daten bleiben so stabil)
 persistWay();
 seedHard();
+seedHear();
 pruneTlog();
 compactSnaps();
 // Den Browser bitten, die Daten dauerhaft zu behalten und nicht bei Speicherknappheit zu löschen

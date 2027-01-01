@@ -201,7 +201,7 @@ function focusRowHtml(lang){
   return `<button type="button" class="row" data-a="trapgo" data-l="${lang}" data-t="${fw.trap}"><span class="txt"><span class="rt">Schwerpunkt der Woche: ${esc(keepHyph(trapLabel(lang, fw.trap)))}</span><span class="rd">${week}. ${fw.n ? '10 weitere' : '10 Aufgaben'} üben</span></span></button>`;
 }
 // Kennzeichen am Thema in Listen (Rundenende, Themenliste in Fortschritt)
-const focusTag = (lang, trap) => (trap && trap === focusTrap(lang) ? ' <span class="mfocus">Schwerpunkt</span>' : '');
+const focusTag = (lang, trap) => (trap && trap === focusTrap(lang) ? '\u2002<span class="mfocus">Schwerpunkt</span>' : '');
 function todayHtml(lang){
   const x = dayLog(today(), lang);
   if (!x.n) return '';
@@ -424,7 +424,7 @@ function sheetOf(P){
 let popKey = '', popNow = null;
 function renderPopup(dy = 0){
   const el = document.getElementById('pop'), P = S.pop, was = popNow, old = el && el.querySelector('.pop');
-  const key = P ? `${P.type}|${P.trap || P.k || P.w || ''}` : '', same = !!old && key === popKey;
+  const key = P ? (P.type === 'span' ? 'span' : `${P.type}|${P.trap || P.k || P.w || ''}`) : '', same = !!old && key === popKey;
   const back = !!old && !!was && !!P && was.back === P, onTop = !!old && !!P && !!was && P.back === was, body = old && old.querySelector('.popin');
   if (was && body) was.y = body.scrollTop;
   if (el) {
@@ -588,7 +588,7 @@ function render(){
     el.scrollLeft = el.scrollWidth - el.clientWidth - (S[k] || 0);
     el.addEventListener('scroll', () => { S[k] = Math.max(0, el.scrollWidth - el.clientWidth - el.scrollLeft); }, { passive:true });
   });
-  if (S.view === 'progress') armVerlauf();
+  if (['progress', 'home', 'runDone'].includes(S.view)) armVerlauf();
   if (S.view === 'runDone') armPost();
   if (S.view === 'runDone' && S.run) { if (!S.run.stamped && S.run.kind === 'daily') skyFlare(S.run.lang); S.run.stamped = true; }
   if (S.view === 'home' && S.justDone) S.justDone = null;

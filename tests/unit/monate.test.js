@@ -87,19 +87,21 @@ test('Rückblick-Blatt: Jahr und Monat mit Vergleich, Stand vorher und danach, B
   run(`DB.snap = { '2026-12-31':{ sv:{ n:400, m:200, a:0, w:700 } }, '2026-06-30':{ sv:{ n:300, m:120, w:500 } }, '2025-12-31':{ sv:{ n:90, m:40, w:210 } } }`);
   const sheet = k => run(`spanSheetHtml({ type:'span', k:'${k}' })`), D = (a, b) => raw(a, b, '() => 1');
   let h = sheet('2026');
-  assert.match(text(h), new RegExp(`^2026 .* ${D('2026-01-01', '2026-12-31')} von 365 Tagen 2025: ${D('2025-01-01', '2025-12-31')}`));
-  assert.match(text(h), /Gefestigt 40 → 200/); assert.match(text(h), /Wörter 210 → 700/); assert.doesNotMatch(text(h), /Verankert/, 'leere Zeile fehlt');
+  assert.match(text(h), new RegExp(`^2026 .* ${D('2026-01-01', '2026-12-31')} von 365 Tagen geübt 2025: ${D('2025-01-01', '2025-12-31')}`));
+  assert.match(text(h), /Vorher → danach Schwedisch Spanisch Gefestigt 40 → 200/); assert.match(text(h), /Wörter 210 → 700/); assert.doesNotMatch(text(h), /Verankert/, 'leere Zeile fehlt');
+  // Können vor Fleiß: der Stand steht vor den Säulen und vor Übungstagen und Aufgaben
+  const at = t => { const i = text(h).indexOf(t); assert.ok(i >= 0, t); return i; }; assert.ok(at('Vorher → danach') < at('Stunden je Monat') && at('Stunden je Monat') < at('Geübt Schwedisch'));
   assert.equal((h.match(/data-a="span" data-k="2026-\d\d"/g) || []).length, 12);
   // Zwei Halbjahre untereinander, 365 Tage
   assert.equal((h.match(/<svg class="cal ycal"[\s\S]*?<\/svg>/)[0].match(/<rect /g) || []).length, 365);
   // Laufendes Jahr: bis zum selben Tag verglichen, kein Blättern nach vorn
   h = sheet('2027');
-  assert.match(text(h), /2027 bisher/); assert.match(text(h), new RegExp(`von 225 Tagen 2026: ${D('2026-01-01', '2026-08-14')}`)); assert.match(text(h), /Verglichen bis zum 14\. August\./);
+  assert.match(text(h), /2027 bisher/); assert.match(text(h), new RegExp(`von 225 Tagen geübt 2026: ${D('2026-01-01', '2026-08-14')}`)); assert.match(text(h), /Verglichen bis zum 14\. August\./);
   assert.match(h, /data-k="2028" aria-label="2028" disabled/); assert.doesNotMatch(h, /data-k="2026" aria-label="2026" disabled/);
   // Monat: der davor und derselbe im Vorjahr; erster Monat ohne Blättern zurück
   h = sheet('2027-06');
-  assert.match(text(h), new RegExp(`${D('2027-06-01', '2027-06-30')} von 30 Tagen Mai: ${D('2027-05-01', '2027-05-31')} Jun 2026: ${D('2026-06-01', '2026-06-30')}`));
-  assert.match(h, /data-k="2027">Ganzes Jahr 2027</); assert.match(text(h), /Minuten je Tag, höchstens 45/);
+  assert.match(text(h), new RegExp(`${D('2027-06-01', '2027-06-30')} von 30 Tagen geübt Mai: ${D('2027-05-01', '2027-05-31')} Jun 2026: ${D('2026-06-01', '2026-06-30')}`));
+  assert.match(h, /data-k="2027">Ganzes Jahr 2027</); assert.match(h, /Minuten je Tag<\/p><div class="yd-max" aria-hidden="true"><span style="left:[\d.]+%">45<\/span>/, 'das Maximum steht über seiner Säule');
   assert.match(text(sheet('2027-08')), /August 2027 bisher .*Verglichen bis zum 14\. des Monats\./);
   assert.match(sheet('2025-02'), /data-k="2025-01" aria-label="Januar 2025" disabled/);
   // Ein gefasster Monat hat keine Minuten je Tag mehr, sonst alles
@@ -110,9 +112,18 @@ test('Erstes Jahr: wenige Wochen in großen Kacheln, Säulen erst ab Juli, kein 
   setup(47, '2027-01-01');
   run(`DB.snap = { '2026-12-31':{ sv:{ n:120, m:30, w:210 } } }`);
   const h = run(`spanSheetHtml({ type:'span', k:'2026' })`);
-  assert.match(h, /class="sp-m"><svg class="cal ycal"/); assert.match(text(h), /43 von 47 Tagen/); assert.doesNotMatch(h, /<small>/);
-  assert.equal((h.match(/class="mc pre"/g) || []).length, 4); assert.match(text(h), /Stand am Jahresende Gefestigt 30/);
+  assert.match(h, /class="sp-m"><svg class="cal ycal"/); assert.match(text(h), /43 von 47 Tagen geübt/); assert.doesNotMatch(h, /<small>/);
+  assert.equal((h.match(/class="mc pre"/g) || []).length, 4); assert.match(text(h), /Am Jahresende Schwedisch Spanisch Gefestigt 30/);
   assert.match(text(run(`spanSheetHtml({ type:'span', k:'2027' })`)), /2027 bisher .*Nicht geübt\./);
+});
+
+test('Vorher und danach: Fehlendes zählt als 0, wenn es vorher schon einen Stand gab; ohne Neues die Aufgaben', () => {
+  setup(80, '2027-02-02');
+  run(`DB.snap = { '2026-12-31':{ sv:{ n:60, m:0 } }, '2027-01-31':{ sv:{ n:120, m:40, a:2, w:300 } } }`);
+  const h = text(run(`spanSheetHtml({ type:'span', k:'2027-01' })`));
+  assert.match(h, /Vorher → danach .*Gefestigt 0 → 40 .*Verankert 0 → 2 .*Wörter 300 /, 'Wörter kannte der alte Stand nicht'); assert.match(h, /\d+ neu gefestigt/);
+  run(`Object.values(DB.log).forEach(x => { delete x.sv.mat; })`);
+  assert.match(text(run('monthRecap()')), /^Dein Jahr 2026 .* Aufgaben Dein Januar 28 Tage [\d,]+ Stunden \d+ Aufgaben$/); assert.doesNotMatch(text(run(`spanSheetHtml({ type:'span', k:'2027-01' })`)), /neu gefestigt/);
 });
 
 test('Hart erarbeitet: je Monat der Satz mit den meisten Fehlversuchen, aus früheren Monaten nachgetragen', () => {
@@ -154,7 +165,7 @@ test('Längste Serie läuft über Neujahr; Bilanz im Januar auch ohne Übung im 
   app.run(`DB = freshDB(); DB.used = {}; DB.log = { '2026-03-04':{ sv:{ n:30, secs:3000, mat:2 } } }; DB.done = {};`);
   const m = run('monthCard()');
   assert.equal(m.year.y, 2026); assert.equal(m.days, 0);
-  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /^Dein Jahr 2026 1 Tag 50 Min\.$/);
+  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /^Dein Jahr 2026 1 Tag 50 Minuten 2 Sätze gefestigt$/);
 });
 
 test('Achsen über Jahre: jeder Jahreswechsel an seiner Stelle, Anfang und Ende nur mit Abstand dazu', () => {

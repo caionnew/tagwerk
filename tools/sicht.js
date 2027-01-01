@@ -253,6 +253,7 @@ const SCENES = [
   ['koennen-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Jahr für Jahr')]],
   ['verlauf-seit-beginn', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=pcrange][data-v="1"]'), toHead('Verlauf')]],
   ['heute-januar', () => jahreDB('sv'), [], '2027-01-01T14:00:00'],
+  ['heute-februar', () => jahreDB('sv'), [], '2027-02-01T14:00:00'],
   ['kalender-januar', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')], '2027-01-05T14:00:00'],
   ['ende-januar', () => shortRun(jahreDB('sv'), '2027-01-01'), [click('[data-a=daily]'), p => answerAll(p), p => p.evaluate(() => document.querySelector('.month').scrollIntoView({ block:'start' }))], '2027-01-01T14:00:00'],
   ['kalender-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')]],

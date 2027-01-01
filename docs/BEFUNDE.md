@@ -2,6 +2,14 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Karte und Blatt am Monats- und Jahreswechsel auf „Heute“ (Frage vom 1.1.2027), erledigt in 27.1.5
+
+Anlass war „Minuten je Tag, höchstens 18“: Maximum oder Grenze? Danach alles durchgesehen, was am 31.12., 1.1., 1.2. und im Januar 2028 auf „Heute“ steht, in echter Bildschirmgröße und mit derselben Frage: Versteht man es, ohne nachzudenken?
+
+- **Karte auf „Heute“ (B− → A−):** Die kleinen Säulen zeigten beim Jahr Stunden je Monat, beim Monat Minuten je Tag, ohne es zu sagen; in „Jahr für Jahr“ erklären es Reiter und Monatsbuchstaben, hier stand nichts. Gefestigte Sätze fehlten seit 27.1.4. Jetzt drei Zahlen mit Einheit und die Tage als Kacheln.
+- **Blatt (B+ → A−):** Die ganze erste Bildschirmseite war Fleiß, das Können kam nach zweimal Scrollen. Jetzt umgekehrt, wie bei der Rangfolge der Etappen. Die Aufgaben standen oben und gleich darunter noch einmal je Sprache; oben steht jetzt, was neu gefestigt ist.
+- **Geprüft und verworfen:** das Jahr als zwölf Reihen Tageskacheln auf „Heute“ (B): hübsch, aber 120 px hoch über dem Tagwerk, und das Blatt zeigt dasselbe größer.
+
 ## Monate und Jahre, besonders am Jahreswechsel (Frage vom 1.1.2027), erledigt in 27.1.4
 
 Deine Frage: Ist zufriedenstellend, was zu Jahren und Monaten kommt, auch nach mehreren Jahren? Durchgesehen mit einem Profil wie deinem (Beginn 15.11.2026, beide Sprachen, Sommerpausen, Satzbank nach gut einem Jahr durch) am 1.1. und 20.1.2027, 3.1.2028 und 14.8.2031. **Urteil: Die Zahlen stimmten, aber vergleichen ließ sich nichts, und mit jedem Jahr wurde es nur länger.**

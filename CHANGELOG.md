@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.5
+**Die Karte auf „Heute“ zum Monats- und Jahreswechsel sagt, was sie zählt.** „Dein Dezember“ und „Dein Jahr 2026“ nennen Tage, Stunden und wieder die gefestigten Sätze, die in 27.1.4 fehlten. Statt der Säulen ohne Erklärung stehen die Tage des Monats als Kacheln da, wie im Wochenstreifen darunter. Am Rundenende steht das Jahr genauso.
+**Im Rückblick kommt zuerst, was du kannst:** der Stand vorher und danach, Themen, die klar besser geworden sind, und der hart erarbeitete Satz. Säulen, Übungstage und Aufgaben stehen darunter.
+**„Minuten je Tag“:** Der Wert des längsten Tags steht jetzt über seiner Säule, statt „höchstens 18“ in der Überschrift.
+
 ## 27.1.4
 **Rückblick auf jedes Jahr und jeden Monat.** Ein Blatt zeigt den Zeitraum als Kalender, daneben Übungstage, Stunden und Aufgaben mit dem Zeitraum davor, je Sprache den Stand vorher und nachher, die Etappen und den Satz, der dich die meisten Anläufe gekostet hat. Im Jahr kommen die Themen dazu, bei denen sich die Fehlerquote klar bewegt hat. Was noch läuft, wird bis zum selben Tag verglichen. Du kommst hin über „Jahr für Jahr“, einen Monat in „Lernzeit“, die Zeile auf „Heute“ zum Monatsanfang und das Rundenende.
 **„Jahr für Jahr“ steht in einer Karte:** je Jahr eine Zeile mit zwölf Monatssäulen, gleiche Monate untereinander, umschaltbar auf Aufgaben und gefestigte Sätze. Sie steht jetzt gleich nach der Lernzeit und schon am 1. Januar, bevor du geübt hast. Im Tab der Sprache steht darunter, was du am Ende jedes Jahres konntest.

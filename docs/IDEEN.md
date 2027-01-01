@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 1. Januar 2027 (nach 27.1.4)
+Stand: 1. Januar 2027 (nach 27.1.5)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 

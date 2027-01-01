@@ -425,7 +425,16 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 #app .cloze input.gapin:focus{ outline:none; background:var(--accent-soft); }
 #app .cloze input.gapin[readonly]{ min-width:0;  background:transparent; border-style:solid; }
 .sol [data-a="lookup"], .cloze [data-a="lookup"]{ cursor:pointer; border-radius:var(--r-mark); }
-.recap{ --yl:82px; margin:0 0 14px; padding:6px 16px; }
+.recap{ margin:0 0 14px; padding:5px 16px; }
+.rcr{ position:relative; display:block; width:calc(100% + 16px); margin:0 -8px; padding:9px 26px 10px 8px; border:0; border-radius:var(--r-s); background:none; color:var(--ink); text-align:left; }
+.rcr::after{ content:''; position:absolute; right:11px; top:17px; width:7px; height:7px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:rotate(45deg); }
+.rcr + .rcr{ margin-top:1px; }
+.rcr-t{ display:block; font-size:var(--fs-6); font-weight:var(--fw-bold); line-height:1.3; }
+.rcr-f{ display:flex; flex-wrap:wrap; gap:0 14px; margin-top:2px; font-size:var(--fs-4); color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.45; }
+.rcr-f span{ white-space:nowrap; }
+.rcr-f b{ color:var(--ink); font-weight:var(--fw-semibold); }
+.cal.dayrow{ width:calc(100% + 18px); margin-top:8px; }
+.dayrow rect, .dayrow g{ cursor:inherit; }
 .minseg{ display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); padding:2px; margin:0 0 8px; }
 .minseg button{ border:0; background:none; border-radius:var(--r-pill); padding:5px 11px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
 .minseg button[aria-checked="true"]{ background:var(--accent-soft); color:var(--accent-ink); }
@@ -852,7 +861,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 @media (prefers-reduced-motion: reduce){ .stamp.seal.draw .sl{ stroke-dashoffset:0; animation:none; } }
 .mile, .month{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:12px 14px 10px; margin:12px 0 14px; }
 .month{ margin-top:16px; }
-.month-year{ margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:var(--fs-5); }
+.month-year{ margin:10px 0 0; padding-top:4px; border-top:1px solid var(--line); }
 .mile-eb{ font-size:var(--fs-4); color:var(--muted); font-weight:var(--fw-semibold); margin:0 0 4px; }
 .mile .mile-eb + .msents, .mile .mr-x + .mile-eb, .mrail + .mile-eb{ margin-top:10px; }
 .mrail{ list-style:none; margin:2px 0 4px; padding:0; }
@@ -1535,14 +1544,15 @@ section.ex #fb:empty{ display:none; }
 .yb > .no{ background:none; }
 .yb i{ display:block; flex:none; width:100%; }
 .yb.yd{ gap:1.5px; } .yb.yd > span{ border-radius:0; }
-.yb.big{ height:56px; margin-top:8px; }
+.yb.big{ height:56px; }
+.yd-max{ position:relative; height:16px; margin-top:4px; font-size:var(--fs-1); line-height:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.yd-max span{ position:absolute; top:0; transform:translateX(-50%); }
 .yd-ax{ display:flex; gap:1.5px; margin-top:3px; }
 .yd-ax i{ flex:1; min-width:0; font-style:normal; font-size:var(--fs-1); line-height:14px; color:var(--muted); white-space:nowrap; }
 .yr-ax{ display:grid; grid-template-columns:58px minmax(0, 1fr) 54px 7px; gap:10px; margin:4px 0 0; }
 .yr-ax > span{ grid-column:2; display:flex; gap:3px; }
 .yr-ax i{ flex:1; font-style:normal; text-align:center; font-size:var(--fs-1); line-height:14px; color:var(--muted); }
 .yrs .legend{ margin-top:8px; line-height:1.5; }
-.recap .mile-eb{ margin:4px 0 0; }
 /* Können je Jahr im Sprach-Tab: Jahre untereinander, schmal genug für fünf Spalten */
 .dt.ys{ margin-top:0; }
 .dt.ys th, .dt.ys td{ padding-left:8px; }
@@ -1562,9 +1572,10 @@ section.ex #fb:empty{ display:none; }
 .sp-k b{ font-size:var(--fs-9); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap; }
 .sp-k span{ font-size:var(--fs-3); color:var(--muted); line-height:1.3; }
 .sp-k small{ font-size:var(--fs-2); color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.35; }
-.kpis.sp-k{ margin-top:12px; }
+.kpis.sp-k{ grid-template-columns:repeat(3, auto); justify-content:space-between; gap:14px; margin-top:12px; }
 .legend.sp-cut{ margin-top:6px; line-height:1.5; }
-.spanpop .dt.yt{ margin-top:16px; }
+.spanpop .dt.yt{ margin-top:18px; } .spanpop .dt.yt thead th:first-child{ color:var(--muted); }
+.legend.sp-why{ margin:0; line-height:1.5; }
 .sp-tick{ display:flex; justify-content:space-between; }
 .sp-tick .rexpk{ vertical-align:middle; margin-right:6px; }
 .spanpop .dt.yt td{ font-size:var(--fs-4); }
@@ -1577,12 +1588,11 @@ section.ex #fb:empty{ display:none; }
 .sp-way{ margin:6px 0 0; font-size:var(--fs-4); }
 @media (max-width:380px){
   .dt.ys th, .dt.ys td{ padding-left:5px; font-size:var(--fs-4); } .dt.ys thead th{ padding-left:5px; font-size:var(--fs-1); }
-  .spanpop .dt.yt td, .spanpop .dt.yt th{ padding-left:8px; font-size:var(--fs-3); } .spanpop .dt.yt th[scope="row"]{ padding-left:0; }
+  .spanpop .dt.yt td, .spanpop .dt.yt th{ padding-left:8px; font-size:var(--fs-3); } .spanpop .dt.yt th[scope="row"], .spanpop .dt.yt thead th:first-child{ padding-left:0; white-space:normal; }
   .kpis.sp-k span{ font-size:var(--fs-2); }
 }
 @media (max-width:345px){ .dt.ys th:nth-child(4), .dt.ys td:nth-child(4){ display:none; } }
 /* Je Sprache: Sprachen als Spalten mit Farbfeld */
-.dt.yt .yt-end th[colspan]{ padding:14px 0 0; text-align:left; font-weight:var(--fw-semibold); color:var(--ink); }
 .dt.yt{ margin-top:12px; }
 .dt.yt thead th{ font-size:var(--fs-3); color:var(--ink); font-weight:var(--fw-semibold); }
 .dt.yt thead .sq{ width:9px; height:9px; margin:0 5px 0 0; vertical-align:0; }
@@ -2020,8 +2030,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
 button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
-.tagres, .mrow, button.yr, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
-button.tagres:active, button.row:not([disabled]):active, label.row:active, button.mrow:active, button.yr:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
+.tagres, .mrow, button.yr, button.rcr, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
+button.tagres:active, button.row:not([disabled]):active, label.row:active, button.mrow:active, button.yr:active, button.rcr:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
 .link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
 /* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */

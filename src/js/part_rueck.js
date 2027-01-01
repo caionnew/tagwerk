@@ -148,9 +148,17 @@ function monthDays(ym){
   if (DB.logArch && DB.logArch.m && DB.logArch.m[ym]) return null;
   return Array.from({ length:n }, (_, i) => { const ds = addDays(a, i); return ds < first || ds > t ? null : { sv:dayLog(ds, 'sv').secs || 0, es:dayLog(ds, 'es').secs || 0 }; });
 }
-function monthRow(ym, s){
-  const d = monthDays(ym) || [], max = Math.max(600, ...d.map(x => (x ? x.sv + x.es : 0)));
-  return spanRow(ym, MONTHS_FULL[Number(ym.slice(5)) - 1], s.days, miniBars(d, max, ' yd'), timeParts(s.secs));
+// Die Tage eines Monats als Kacheln in einer Reihe, dieselben wie im Wochenstreifen darunter auf „Heute“
+function dayRow(ym){
+  const first = lifeTotals().first || spanFrom(ym), free = streakData().free, n = Number(spanTo(ym).slice(8)), W = 31 * 11 - 2;
+  return `<svg class="cal dayrow" viewBox="0 0 ${W} 9" aria-hidden="true">${CAL_DEFS}${Array.from({ length:n }, (_, i) => { const ds = addDays(spanFrom(ym), i); return ds < first ? '' : calCell(ds, i * 11, 0, 9, 2.4, { free }); }).join('')}</svg>`;
+}
+// Ein Zeitraum in drei Zahlen, antippen öffnet das Blatt: auf „Heute“ am Monats- und Jahreswechsel und am Rundenende (seit 27.1.5; in 27.1.4
+// standen dort Säulen ohne Angabe, was sie zählen, und nichts zum Können). Ist die Satzbank durch und nichts neu gefestigt, die Aufgaben
+function recapRow(k, s, pic){
+  const [v, u] = timeParts(s.secs), de = x => x.toLocaleString('de-DE'), name = isYear(k) ? `Dein Jahr ${k}` : `Dein ${MONTHS_FULL[Number(k.slice(5)) - 1]}`;
+  const facts = [[de(s.days), s.days === 1 ? 'Tag' : 'Tage'], [v, u === 'Min.' ? (v === '1' ? 'Minute' : 'Minuten') : 'Stunden'], s.mat ? [de(s.mat), `${s.mat === 1 ? 'Satz' : 'Sätze'} gefestigt`] : [de(s.n), s.n === 1 ? 'Aufgabe' : 'Aufgaben']];
+  return `<button type="button" class="rcr" data-a="span" data-k="${k}"><span class="rcr-t">${name}</span><span class="rcr-f">${facts.map(([b, l]) => `<span><b>${b}</b> ${l}</span>`).join(' ')}</span>${pic ? dayRow(k) : ''}</button>`;
 }
 // Kalender eines Zeitraums in derselben Kodierung wie „Übungstage“. Monat: Wochen als Zeilen; Jahr: Wochen als Spalten, auf einen Blick.
 // W: Breite im Blatt; ohne sie (Rundenende) der Monat in kleineren Kacheln
@@ -272,7 +280,9 @@ function spanSheetHtml(P){
   const cmp = (yr ? [spanPrev(k)] : [spanPrev(k), `${Number(k.slice(0, 4)) - 1}${k.slice(4)}`]).map(x => ({ x, t:yr ? x : x.slice(0, 4) === k.slice(0, 4) || x === spanPrev(k) ? MONTHS_FULL[Number(x.slice(5)) - 1] : `${MONTHS[Number(x.slice(5)) - 1]} ${x.slice(0, 4)}`, s:spanSum(spanFrom(x), cut(x)) })).filter(c => c.s.days);
   const stat = (v, l, f) => `<div><b>${v}</b><span>${l}</span>${cmp.map(c => `<small>${c.t}: ${f(c.s)}</small>`).join('')}</div>`, de = v => v.toLocaleString('de-DE');
   const unit = s.secs < 3570 ? 'Min.' : 'Std.', tm = x => (unit === 'Min.' ? de(Math.round(x / 60)) : hrsTxt(x));
-  const stats = [stat(de(s.days), `von ${plural(span, 'Tag', 'Tagen')}`, x => de(x.days)), stat(tm(s.secs), unit === 'Min.' ? 'Minuten' : 'Stunden', x => tm(x.secs)), stat(de(s.n), s.n === 1 ? 'Aufgabe' : 'Aufgaben', x => de(x.n))].join('');
+  // Zuletzt das Können; ist die Satzbank durch und nichts mehr neu gefestigt, die Aufgaben
+  const grew = s.mat || cmp.some(c => c.s.mat), stats = [stat(`${de(s.days)} von ${de(span)}`, `${span === 1 ? 'Tag' : 'Tagen'} geübt`, x => de(x.days)), stat(tm(s.secs), unit === 'Min.' ? 'Minuten' : 'Stunden', x => tm(x.secs)),
+    grew ? stat(de(s.mat), 'neu gefestigt', x => de(x.mat)) : stat(de(s.n), s.n === 1 ? 'Aufgabe' : 'Aufgaben', x => de(x.n))].join('');
   // Die längste Serie gilt für beide Sprachen zusammen; eine aus dem Vorjahr zählt weiter
   const notes = [now && cmp.length ? `Verglichen bis zum ${yr ? fmtDayShort(b).replace(' ', '\u00a0') : `${Number(b.slice(8))}. des Monats`}.` : '', yr && run > 1 ? `Längste Serie: ${plural(run, 'Tag', 'Tage')}.` : ''].filter(Boolean).join(' ');
   const upTo = notes ? `<p class="legend sp-cut">${notes}</p>` : '';
@@ -283,31 +293,33 @@ function spanSheetHtml(P){
   let bars = '';
   if (yr) {
     const data = monthStats(), by = Object.fromEntries(data.map(o => [o.ym, o])), was = secsByYm(data), i0 = k === first.slice(0, 4) ? Math.min(6, Number(first.slice(5, 7)) - 1) : 0, list = MONTHS.slice(i0).map((_, j) => { const ym = `${k}-${String(i0 + j + 1).padStart(2, '0')}`; return by[ym] || { ym, pre:true, sv:{ secs:0 }, es:{ secs:0 } }; });
-    bars = `<p class="pop-sub sp-tick"><span>Stunden je Monat</span>${list.some(o => was[o.ym]) ? `<span><i class="rexpk"></i>${spanPrev(k)}</span>` : ''}</p>${monthChart(list, { was, h:64, years:false })}`;
+    if (s.secs) bars = `<p class="pop-sub sp-tick"><span>Stunden je Monat</span>${list.some(o => was[o.ym]) ? `<span><i class="rexpk"></i>${spanPrev(k)}</span>` : ''}</p>${monthChart(list, { was, h:64, years:false })}`;
   } else {
-    const d = monthDays(k), max = d && Math.max(600, ...d.map(x => (x ? x.sv + x.es : 0)));
-    if (d && s.secs) bars = `<p class="pop-sub">Minuten je Tag, höchstens ${Math.round(Math.max(...d.map(x => (x ? x.sv + x.es : 0))) / 60)}</p>${miniBars(d, max, ' yd big')}<div class="yd-ax" aria-hidden="true">${d.map((_, i) => `<i>${i % 7 ? '' : i + 1}</i>`).join('')}</div>`;
+    // Über der höchsten Säule steht ihr Wert („Minuten je Tag, höchstens 18“ war zu raten, Frage vom 1.1.2027)
+    const d = monthDays(k), day = d && d.map(x => (x ? x.sv + x.es : 0)), top = d ? Math.max(...day) : 0;
+    if (top >= 30) bars = `<p class="pop-sub">Minuten je Tag</p><div class="yd-max" aria-hidden="true"><span style="left:${((day.indexOf(top) + 0.5) / d.length * 100).toFixed(1)}%">${Math.round(top / 60)}</span></div>${miniBars(d, Math.max(600, top), ' yd big')}<div class="yd-ax" aria-hidden="true">${d.map((_, i) => `<i>${i % 7 ? '' : i + 1}</i>`).join('')}</div>`;
   }
   // Je Sprache: was getan, und der Stand vorher und nachher
   const langs = ['sv', 'es'].filter(l => s[l].n || s[l].secs || s[l].tw), n0 = v => (v ? de(v) : '–');
-  const row = (lab, f, always) => { const v = langs.map(f); return always || v.some(x => x !== '–') ? `<tr><th scope="row">${lab}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>` : ''; };
+  const row = (lab, f) => { const v = langs.map(f); return v.some(x => x !== '–') ? `<tr><th scope="row">${lab}</th>${v.map(x => `<td>${x}</td>`).join('')}</tr>` : ''; };
   const st0 = Object.fromEntries(langs.map(l => [l, standAt(l, addDays(a, -1))])), st1 = Object.fromEntries(langs.map(l => [l, standAt(l, b)]));
-  const fromTo = (x, y, f) => (y == null ? '–' : x == null || f(x) === f(y) || !x ? f(y) : `${f(x).replace(/\u00a0%$/, '')} → ${f(y)}`);
-  const stand = key => l => fromTo(st0[l] && st0[l][key], st1[l] && st1[l][key], n0);
-  const err = l => { const ef = errFrom(l); if (!ef || b < ef) return '–'; const e0 = addDays(a, -1) > ef ? addDays(a, -1) : ef; return fromTo(yr && dayDiff(b, e0) >= 56 ? errAt(l, e0) : null, errAt(l, b), pct); };
-  const table = `<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl</span></th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${
-    row('Übungstage', l => (s[l].noDays ? '–' : n0(s[l].days))) + row('Tagwerke', l => n0(s[l].tw)) + row('Aufgaben', l => n0(s[l].n)) + row('Lernzeit', l => (s[l].secs ? `${tm(s[l].secs)}\u00a0${unit}` : '–')) + row('Neue Sätze', l => n0(s[l].fresh)) + row('Behalten', l => { const r = retOver(l, a, b); return r == null ? '–' : pct(r); })
-  }</tbody><tbody class="yt-end"><tr><th scope="rowgroup" colspan="${langs.length + 1}">${!langs.some(l => st0[l]) ? (now ? 'Stand heute' : yr ? 'Stand am Jahresende' : 'Stand am Monatsende') : now ? 'Stand vorher und heute' : 'Stand vorher und danach'}</th></tr>${
-    row(termBtn('gefestigt', 'Gefestigt'), stand('m'), true) + row(termBtn('verankert', 'Verankert'), stand('a')) + row('Wörter', stand('w')) + row('Fehlerquote', err)
-  }</tbody></table>`;
+  // „40 → 88“: vorher und danach. Gab es vorher schon einen Stand, zählt Fehlendes als 0 („0 → 40“), nur bei Wörtern nicht: Alte Stände kennen sie nicht
+  const arrow = (x, y, f) => (y == null ? '–' : x == null || f(x) === f(y) ? f(y) : `${f(x).replace(/\u00a0%$/, '')} → ${f(y)}`);
+  const stand = (key, zero) => l => { const x = st0[l], y = st1[l]; if (!y || (!y[key] && !(x && x[key]))) return '–'; return arrow(x ? (x[key] != null ? x[key] : zero ? 0 : null) : null, y[key] || 0, de); };
+  const err = l => { const ef = errFrom(l); if (!ef || b < ef) return '–'; const e0 = addDays(a, -1) > ef ? addDays(a, -1) : ef; return arrow(yr && dayDiff(b, e0) >= 56 ? errAt(l, e0) : null, errAt(l, b), pct); };
+  const table = (rows, lab) => `<table class="dt yt"><thead><tr><th scope="col">${lab}</th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  // Können vor Fleiß, wie bei den Etappen (WAY_PRIO): erst der Stand, dann Themen und Satz, danach Säulen und was du dafür getan hast
+  const known = row(termBtn('gefestigt', 'Gefestigt'), stand('m', true)) + row(termBtn('verankert', 'Verankert'), stand('a', true)) + row('Wörter', stand('w')) + row('Fehlerquote', err);
+  const standHtml = known ? table(known, langs.some(l => st0[l]) ? `Vorher → ${now ? 'heute' : 'danach'}` : now ? 'Heute' : yr ? 'Am Jahresende' : 'Am Monatsende') : '';
+  const doneHtml = table(row('Übungstage', l => (s[l].noDays ? '–' : n0(s[l].days))) + row('Tagwerke', l => n0(s[l].tw)) + row('Aufgaben', l => n0(s[l].n)) + row('Lernzeit', l => (s[l].secs ? `${tm(s[l].secs)}\u00a0${unit}` : '–')) + row('Neue Sätze', l => n0(s[l].fresh)) + row('Behalten', l => { const r = retOver(l, a, b); return r == null ? '–' : pct(r); }), 'Geübt');
   // Themen, die sich klar bewegt haben (nur im Jahr)
   const mv = yr ? langs.flatMap(l => topicMoves(l, a, b)) : [], dot = l => `<i class="sq rl-${l || 'x'}-sq" aria-hidden="true"></i>`;
-  const move = (lab, list) => (list.length ? `<p class="pop-sub">${lab}</p><ul class="sp-l">${list.slice(0, SPAN_TOP).map(x => `<li>${dot(x.l)}<button type="button" class="term" data-a="topic" data-l="${x.l}" data-t="${x.id}" data-z="1">${esc(keepHyph(trapLabel(x.l, x.id)))}</button><span>${Math.round(x.a * 100)} → ${pct(x.b)}</span></li>`).join('')}</ul>` : '');
-  const moves = move('Klar weniger Fehler, erste und letzte 13 Wochen', mv.filter(x => x.b < x.a).sort((x, y) => x.b / x.a - y.b / y.a)) + move('Klar mehr Fehler, erste und letzte 13 Wochen', mv.filter(x => x.b > x.a).sort((x, y) => y.b / y.a - x.b / x.a));
+  const move = (lab, list) => (list.length ? `<p class="pop-sub">${lab}</p><p class="legend sp-why">Fehlerquote in den ersten und den letzten 13 Wochen</p><ul class="sp-l">${list.slice(0, SPAN_TOP).map(x => `<li>${dot(x.l)}<button type="button" class="term" data-a="topic" data-l="${x.l}" data-t="${x.id}" data-z="1">${esc(keepHyph(trapLabel(x.l, x.id)))}</button><span>${Math.round(x.a * 100)} → ${pct(x.b)}</span></li>`).join('')}</ul>` : '');
+  const moves = move('Klar besser geworden', mv.filter(x => x.b < x.a).sort((x, y) => x.b / x.a - y.b / y.a)) + move('Klar schlechter geworden', mv.filter(x => x.b > x.a).sort((x, y) => y.b / y.a - x.b / x.a));
   const hard = langs.map(l => ({ l, h:hardOf(l, k) })).filter(x => x.h).map(({ l, h }) => `<div class="ms"><span class="txt"><span class="rt wordrow" lang="${l}">${linkWordsIn(h.it.target, l)}</span><span class="rd">${esc(h.it.de)}</span><span class="ms-tag">${timesWord(h.bad)} falsch, dann gefestigt</span></span>${speakBtn(h.it.target, l)}</div>`).join('');
   const M = spanMiles(k), more = M.n - M.top.length;
   const miles = M.n ? `<p class="pop-sub">${M.n === 1 ? 'Etappe' : `${M.n} Etappen`}</p><ul class="sp-l">${M.top.map(e => `<li>${dot(e.l)}<span class="sp-t">${esc(e.t)}${e.l ? ` <span class="wl-lang">${LANG[e.l].deName}</span>` : ''}</span><span>${fmtDayShort(e.d).replace(/\. (\S{3})\S*$/, '. $1')}</span></li>`).join('')}</ul>${more > 0 ? '<button type="button" class="link sp-way" data-a="toway">Alle in „Dein Weg“</button>' : ''}` : '';
-  return sheetHtml('spanpop', `Rückblick ${name}`, `${head}${top}${bars}${table}${moves}${hard ? `<p class="pop-sub">Hart erarbeitet</p><div class="msents">${hard}</div>` : ''}${miles}`, foot);
+  return sheetHtml('spanpop', `Rückblick ${name}`, `${head}${top}${standHtml}${moves}${hard ? `<p class="pop-sub">Hart erarbeitet</p><div class="msents">${hard}</div>` : ''}${bars}${doneHtml}${miles}`, foot);
 }
 // Wörter zum Nachschlagen mit der Sprache des Satzes: Das Blatt zeigt beide Sprachen
 const linkWordsIn = (text, l) => linkWords(text, l).replace(/data-a="lookup"/g, `data-a="lookup" data-l="${l}"`);
@@ -320,7 +332,7 @@ function monthRecap(){
   if (Number(t.slice(8)) > 7 || shown >= t.slice(0, 7)) return '';
   const pm = prevYm(t.slice(0, 7)), py = spanPrev(t.slice(0, 4)), m = spanSum(spanFrom(pm), spanTo(pm)), Y = shown < `${t.slice(0, 4)}-01` ? yearList().find(x => x.y === py && x.days) : null;
   if (!m.days && !Y) return '';
-  return `<section class="chart recap" aria-label="Rückblick"><p class="mile-eb">Rückblick</p>${Y ? yearRow(Y, 'secs') : ''}${m.days ? monthRow(pm, m) : ''}</section>`;
+  return `<section class="chart recap" aria-label="Rückblick">${Y ? recapRow(py, Y) : ''}${m.days ? recapRow(pm, m, true) : ''}</section>`;
 }
 // Monatsbilanz beim ersten Tagwerk eines Monats, einmal je Monat; einmal im Jahr dazu das Vorjahr
 function monthCard(){
@@ -341,7 +353,7 @@ function monthCard(){
 }
 function monthHtml(mo){
   if (!mo) return '';
-  const Y = mo.year && yearList().find(x => x.y === String(mo.year.y)), year = Y ? `<p class="mile-eb">Dein Jahr</p>${yearRow(Y, 'secs')}` : '';
+  const Y = mo.year && yearList().find(x => x.y === String(mo.year.y)), year = Y ? recapRow(Y.y, Y) : '';
   // Vormonat ohne Übung: nur das Vorjahr
   if (!mo.days) return year ? `<section class="month" aria-label="Rückblick ${Y.y}">${year}</section>` : '';
   const M = Number(mo.ym.slice(5)), nDays = Number(spanTo(mo.ym).slice(8)), g = mo.gain.sv + mo.gain.es, two = mo.gain.sv && mo.gain.es;

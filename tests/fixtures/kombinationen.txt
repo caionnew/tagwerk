@@ -9,6 +9,7 @@ Eftersom jag inte känner mig bra stannar jag hemma.
 Eftersom jag inte mår så bra stannar jag hemma.
 # sv bisats | Vi tar en promenad om det inte regnar.
 Vi går en promenad ifall det inte regnar.
+Vi ska ta en promenad ifall det inte regnar.
 # sv bisats | Hon är ledsen eftersom hennes pojkvän inte har ringt henne.
 Hon är ledsen för att hennes pojkvän inte har ringt till henne.
 Hon är ledsen för att hennes pojkvän inte ringde henne.
@@ -21,6 +22,7 @@ Hoppas du snart mår bättre.
 Hoppas du snart blir bättre.
 Hoppas du blir bättre snart.
 Hoppas du snart känner dig bättre.
+Hoppas du snart kommer att må bättre.
 # sv bisats | Fast han jobbar mycket har han aldrig stress.
 Trots att han arbetar mycket har han aldrig stress.
 Han har aldrig stress fast han arbetar mycket.
@@ -814,6 +816,7 @@ När jag kommer hem så lagar jag middag.
 När jag har kommit hem så lagar jag middag.
 När jag har kommit hem så lagar jag mat.
 När jag har kommit hem lagar jag middag.
+När jag har kommit hem ska jag laga mat.
 # sv inversion | Vanligtvis dricker jag inte kaffe.
 Normalt dricker jag inget kaffe.
 I vanliga fall dricker jag inget kaffe.
@@ -2001,12 +2004,15 @@ Vår lilla dotter börjar i skolan den här hösten.
 Vår lilla dotter ska börja skolan till hösten.
 Vår lilla flicka börjar skolan till hösten.
 Vår lilla tjej börjar skolan till hösten.
+Vår lilla dotter ska börja i skolan till hösten.
 Vår lilla dotter ska börja skolan nu i höst.
 Vår lilla dotter ska börja skolan den här hösten.
 Vår lilla flicka börjar skolan nu i höst.
 Vår lilla flicka börjar skolan den här hösten.
 Vår lilla tjej börjar skolan nu i höst.
 Vår lilla tjej börjar skolan den här hösten.
+Vår lilla dotter ska börja i skolan nu i höst.
+Vår lilla dotter ska börja i skolan den här hösten.
 # sv species | De gamla husen vid hamnen ska rivas.
 De gamla husen i hamnen ska rivas ner.
 De gamla husen i hamnen kommer att rivas ner.
@@ -2104,7 +2110,10 @@ Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsbruket
 Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsnäringen.
 Detta lagförslag kommer att ha långtgående konsekvenser för hela skogsindustrin.
 Detta lagförslag kommer att få långtgående konsekvenser för hela skogsnäringen.
+Det här lagförslaget får långtgående konsekvenser för hela skogsnäringen.
 Detta lagförslag kommer att få långtgående konsekvenser för hela skogsindustrin.
+Det här lagförslaget får långtgående konsekvenser för hela skogsindustrin.
+Det här lagförslaget får långtgående konsekvenser för hela skogsbruket.
 Detta lagförslag får långtgående följder för hela skogsnäringen.
 Detta lagförslag får långtgående följder för hela skogsindustrin.
 Detta lagförslag kommer att få omfattande följder för hela skogsnäringen.
@@ -2119,8 +2128,17 @@ Detta lagförslag kommer att ha långtgående följder för hela skogsnäringen.
 Detta lagförslag kommer att ha långtgående följder för hela skogsindustrin.
 Det här lagförslaget kommer att ha stora konsekvenser för hela skogsnäringen.
 Det här lagförslaget kommer att ha stora konsekvenser för hela skogsindustrin.
+Det här lagförslaget får långtgående följder för hela skogsnäringen.
+Detta lagförslag får omfattande följder för hela skogsnäringen.
+Det här lagförslaget får långtgående följder för hela skogsindustrin.
+Detta lagförslag får omfattande följder för hela skogsindustrin.
+Det här lagförslaget får omfattande följder för hela skogsbruket.
+Det lagförslaget får långtgående följder för hela skogsbruket.
+Det lagförslaget får omfattande följder för hela skogsbruket.
+Detta lagförslag får omfattande konsekvenser för hela skogsbruket.
 Detta lagförslag kommer att ha stora följder för hela skogsbruket.
 Detta lagförslag kommer att ha stora konsekvenser för hela skogsbruket.
+Det här lagförslaget får omfattande konsekvenser för hela skogsbruket.
 Det här lagförslaget kommer att ha stora följder för hela skogsbruket.
 Det här lagförslaget kommer att ha stora följder för hela skogsnäringen.
 Det här lagförslaget kommer att ha stora följder för hela skogsindustrin.
@@ -2130,39 +2148,65 @@ De lärlingarna som inte har klarat gesällprovet får göra om det i augusti.
 De lärlingarna som inte har klarat gesällprovet får ta om det i augusti.
 De lärlingarna som inte har klarat gesällprovet får ta om provet i augusti.
 De lärlingarna som inte har klarat gesällprovet får göra det igen i augusti.
+De lärlingarna som inte har klarat gesällprovet kommer att få göra det igen i augusti.
 De lärlingarna som inte har klarat gesällprovet får göra om provet i augusti.
+De lärlingarna som inte har klarat gesällprovet kommer att få göra om provet i augusti.
+De lärlingarna som inte har klarat gesällprovet kommer att få göra om det i augusti.
 De lärlingarna som inte klarade gesällprovet får ta om det i augusti.
 De lärlingarna som inte blev godkända på gesällprovet får ta om det i augusti.
 De lärlingarna som inte blev godkända på gesällprovet får ta om provet i augusti.
 De lärlingarna som inte klarade gesällprovet får ta om provet i augusti.
 De lärlingarna som inte blev godkända på gesällprovet får göra om det i augusti.
 De lärlingarna som inte blev godkända på gesällprovet får göra det igen i augusti.
+De lärlingarna som inte blev godkända på gesällprovet kommer att få göra det igen i augusti.
 De lärlingarna som inte blev godkända på gesällprovet får göra om provet i augusti.
+De lärlingarna som inte blev godkända på gesällprovet kommer att få göra om provet i augusti.
+De lärlingarna som inte blev godkända på gesällprovet kommer att få göra om det i augusti.
 De lärlingarna som inte klarade gesällprovet får göra det igen i augusti.
+De lärlingarna som inte klarade gesällprovet kommer att få göra det igen i augusti.
 De lärlingarna som inte klarade gesällprovet får göra om provet i augusti.
+De lärlingarna som inte klarade gesällprovet kommer att få göra om provet i augusti.
+De lärlingarna som inte klarade gesällprovet kommer att få göra om det i augusti.
 Lärlingarna som inte har klarat gesällprovet får göra om det i augusti.
 Lärlingarna som inte har klarat gesällprovet får ta om det i augusti.
 Lärlingarna som inte har klarat gesällprovet får ta om provet i augusti.
 Lärlingarna som inte har klarat gesällprovet får göra det igen i augusti.
+Lärlingarna som inte har klarat gesällprovet kommer att få göra det igen i augusti.
 Lärlingarna som inte har klarat gesällprovet får göra om provet i augusti.
+Lärlingarna som inte har klarat gesällprovet kommer att få göra om provet i augusti.
+Lärlingarna som inte har klarat gesällprovet kommer att få göra om det i augusti.
 Lärlingarna som inte klarade gesällprovet får ta om det i augusti.
 Lärlingarna som inte blev godkända på gesällprovet får ta om det i augusti.
 Lärlingarna som inte blev godkända på gesällprovet får ta om provet i augusti.
 Lärlingarna som inte klarade gesällprovet får ta om provet i augusti.
 Lärlingarna som inte blev godkända på gesällprovet får göra om det i augusti.
 Lärlingarna som inte blev godkända på gesällprovet får göra det igen i augusti.
+Lärlingarna som inte blev godkända på gesällprovet kommer att få göra det igen i augusti.
 Lärlingarna som inte blev godkända på gesällprovet får göra om provet i augusti.
+Lärlingarna som inte blev godkända på gesällprovet kommer att få göra om provet i augusti.
+Lärlingarna som inte blev godkända på gesällprovet kommer att få göra om det i augusti.
 Lärlingarna som inte klarade gesällprovet får göra det igen i augusti.
+Lärlingarna som inte klarade gesällprovet kommer att få göra det igen i augusti.
 Lärlingarna som inte klarade gesällprovet får göra om provet i augusti.
+Lärlingarna som inte klarade gesällprovet kommer att få göra om provet i augusti.
+Lärlingarna som inte klarade gesällprovet kommer att få göra om det i augusti.
 De lärlingar som inte har klarat gesällprovet får ta om det i augusti.
 De lärlingar som inte har klarat gesällprovet får ta om provet i augusti.
 De lärlingar som inte har klarat gesällprovet får göra det igen i augusti.
+De lärlingar som inte har klarat gesällprovet kommer att få göra det igen i augusti.
 De lärlingar som inte har klarat gesällprovet får göra om provet i augusti.
+De lärlingar som inte har klarat gesällprovet kommer att få göra om provet i augusti.
+De lärlingar som inte har klarat gesällprovet kommer att få göra om det i augusti.
 De lärlingar som inte blev godkända på gesällprovet får ta om det i augusti.
 De lärlingar som inte blev godkända på gesällprovet får ta om provet i augusti.
 De lärlingar som inte klarade gesällprovet får ta om provet i augusti.
 De lärlingar som inte blev godkända på gesällprovet får göra det igen i augusti.
+De lärlingar som inte blev godkända på gesällprovet kommer att få göra det igen i augusti.
 De lärlingar som inte blev godkända på gesällprovet får göra om provet i augusti.
+De lärlingar som inte blev godkända på gesällprovet kommer att få göra om provet i augusti.
+De lärlingar som inte blev godkända på gesällprovet kommer att få göra om det i augusti.
+De lärlingar som inte klarade gesällprovet kommer att få göra det igen i augusti.
+De lärlingar som inte klarade gesällprovet kommer att få göra om provet i augusti.
 # sv species | Den här utsikten är det vackraste jag någonsin har sett.
 Den här utsikten är det vackraste som jag har sett.
 Den här utsikten är det vackraste som jag har sett i mitt liv.
@@ -3134,8 +3178,11 @@ Vi har beslutat att börja med renoveringen i vår.
 Vi har bestämt att börja med renoveringen i vår.
 Vi bestämde oss för att börja med renoveringen i vår.
 Vi har bestämt oss för att vi ska börja renovera i vår.
+Vi har bestämt oss för att vi börjar renovera i vår.
 Vi har beslutat att vi ska börja renovera i vår.
+Vi har beslutat att vi börjar renovera i vår.
 Vi bestämde oss för att vi ska börja renovera i vår.
+Vi bestämde oss för att vi börjar renovera i vår.
 # sv partikel | Mötet ställdes in eftersom ordföranden hade blivit sjuk.
 Eftersom ordföranden blev sjuk ställdes mötet in.
 Mötet blev inställt eftersom ordföranden blev sjuk.
@@ -3240,6 +3287,7 @@ Vi kan ju inte bara sticka!
 Eftersom du ju ändå ska in till stan kan du skjutsa mig.
 Eftersom du ju ändå åker in till stan kan du skjutsa mig.
 Eftersom du ju ändå ska åka till stan kan du skjutsa mig.
+Eftersom du ju ändå åker till stan kan du skjutsa mig.
 # sv modal | Det kunde du väl ha sagt!
 Det kunde du ju ha berättat!
 Det kunde du ju ha sagt till mig!
@@ -3303,6 +3351,7 @@ Du har väl inte glömt bort att vi vattnar grannarnas blommor så länge de är
 Du har väl inte glömt bort att vi vattnar grannarnas blommor medan de är i utlandet?
 Du har väl inte glömt bort att vi ska vattna grannarnas blommor så länge de är i utlandet?
 Du har väl inte glömt bort att vi ska vattna blommorna åt grannarna medan de är i utlandet?
+Du har väl inte glömt bort att vi vattnar blommorna åt grannarna medan de är i utlandet?
 # sv modal | Vi har ju redan förklarat för hyresvärden att vattenskadan i köket inte är vårt fel.
 Vi har ju redan förklarat för hyresvärden att fuktskadan i köket inte beror på oss.
 # sv modal | Hon kommer nog att ångra sig när hon ser hur dyr reparationen blir.
@@ -3348,6 +3397,7 @@ Ring bara om jag ska skjutsa dig till tågstationen i morgon bitti.
 Ring bara om du vill att jag ska köra dig till stationen i morgon bitti.
 Ring bara om du vill att jag kör dig till stationen i morgon bitti.
 Ring mig bara om du vill att jag ska skjutsa dig till stationen i morgon bitti.
+Ring mig bara om du vill att jag skjutsar dig till stationen i morgon bitti.
 Ring mig bara om du vill att jag ska skjutsa dig till tågstationen i morgon bitti.
 # sv modal | Eftersom flytten nu en gång är bestämd får vi göra det bästa av situationen.
 Eftersom flytten nu en gång är beslutad får vi göra det bästa av läget.
@@ -3568,6 +3618,7 @@ Om två veckor ska jag börja på mitt nya arbete.
 Om två veckor ska jag börja på min nya tjänst.
 Om två veckor tillträder jag mitt nya jobb.
 Om två veckor tillträder jag mitt nya arbete.
+Jag ska börja på mitt nya arbete om två veckor.
 Om två veckor tillträder jag min nya anställning.
 # sv tid | Utställningen är öppen till slutet av mars.
 Utställningen är öppen fram till och med slutet av mars.
@@ -3648,25 +3699,37 @@ Inför julen är det alltid mycket som händer här.
 # sv tid | Jag hör av mig om några dagar, så fort jag vet mer.
 Jag hör av mig om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet mer.
+Jag ska höra av mig om ett par dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet mer.
 Jag återkommer om ett par dagar, så snart som jag vet mer.
 Jag återkommer om ett par dagar när jag vet mer.
 Jag hör av mig om ett par dagar, så snart som jag vet mer.
+Jag ska höra av mig om ett par dagar, så snart som jag vet mer.
+Jag ska höra av mig om ett par dagar när jag vet mer.
+Jag ska höra av mig om ett par dagar, så fort jag vet mer.
 Jag återkommer om några dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så snart jag vet något mer.
 Jag hör av mig om ett par dagar, så snart jag vet något mer.
+Jag ska höra av mig om ett par dagar, så snart jag vet något mer.
+Jag ska höra av mig om några dagar, så snart jag vet mer.
 Jag återkommer om ett par dagar, så fort jag vet något mer.
 Jag återkommer om ett par dagar, så snart som jag vet något mer.
 Jag återkommer om ett par dagar när jag vet något mer.
 Jag återkommer om några dagar, så snart som jag vet mer.
 Jag återkommer om några dagar när jag vet mer.
 Jag hör av mig om ett par dagar, så snart som jag vet något mer.
+Jag ska höra av mig om ett par dagar, så snart som jag vet något mer.
 Jag hör av mig om ett par dagar när jag vet något mer.
+Jag ska höra av mig om ett par dagar när jag vet något mer.
+Jag ska höra av mig om ett par dagar, så fort jag vet något mer.
+Jag ska höra av mig om några dagar, så snart som jag vet mer.
+Jag ska höra av mig om några dagar när jag vet mer.
 Jag hör av mig om några dagar, så fort jag vet något mer.
 Jag hör av mig om några dagar, så snart jag vet något mer.
 Jag återkommer om några dagar, så fort jag vet något mer.
 Jag hör av mig om några dagar, så snart som jag vet något mer.
 Jag hör av mig om några dagar när jag vet något mer.
+Jag ska höra av mig om några dagar, så fort jag vet något mer.
 # sv tid | För över hundra år sedan fanns det bara skog här.
 För mer än hundra år sen fanns det bara skog här.
 För mer än hundra år sen fanns det endast skog här.
@@ -3696,8 +3759,13 @@ För över hundra år sedan var här bara skog.
 För över hundra år sen var här bara skog.
 För mer än hundra år sedan var här bara skog.
 # sv tid | Vi ses på torsdag nästa vecka.
+Vi ska ses nästa vecka på torsdag.
 Vi ses torsdag i nästa vecka.
+Vi ska ses torsdag i nästa vecka.
+Vi ska ses torsdag nästa vecka.
 Vi träffas på torsdag i nästa vecka.
+Vi ska ses på torsdag i nästa vecka.
+Vi ska ses nästa torsdag.
 # sv tid | Vi bodde på Gotland i tre år innan vi flyttade till Skåne.
 Vi bodde tre år på Gotland innan vi flyttade ner till Skåne.
 Vi bodde i tre år på Gotland innan vi flyttade ner till Skåne.
@@ -3776,6 +3844,8 @@ Jag skulle gärna vilja beställa en kopp kaffe.
 Jag skulle gärna vilja beställa kaffe.
 Jag vill gärna beställa en kopp kaffe.
 Jag vill gärna beställa kaffe.
+# sv framtid | Hon ska bli läkare.
+Hon kommer att bli doktor.
 # sv framtid | Jag tänker ta ett sabbatsår nästa år.
 Jag planerar att ta ett friår nästa år.
 Jag ska ta ett friår nästa år.
@@ -3783,11 +3853,14 @@ Jag har tänkt ta ett friår nästa år.
 Jag har planer på att ta ett friår nästa år.
 # sv framtid | Om vi inte skyndar oss kommer vi att missa sista bussen.
 Om vi inte skyndar oss kommer vi missa den sista bussen.
+Skyndar vi oss inte missar vi den sista bussen.
+Om vi inte skyndar oss så missar vi den sista bussen.
 # sv framtid | Du behöver inte gå upp tidigt i morgon.
 Du måste inte stiga upp tidigt i morgon.
 Du måste inte stiga upp i morgon bitti.
 Du behöver inte stiga upp i morgon bitti.
 Du måste inte gå upp i morgon bitti.
+Du kommer inte att behöva gå upp i morgon bitti.
 # sv framtid | Det lär bli varmare igen i morgon.
 Det blir nog varmare i morgon igen.
 Det kommer nog att bli varmare i morgon igen.
@@ -3858,6 +3931,8 @@ Hon skulle egentligen redan vara där.
 # sv framtid | Om det fungerar får vi se.
 Huruvida det funkar får vi se.
 Huruvida det går vägen får vi se.
+# sv framtid | Enligt prognosen kommer arbetslösheten att öka under våren.
+Enligt prognosen ökar arbetslösheten i vår.
 # sv framtid | Patienter får inte äta något efter midnatt före operationen.
 Patienterna får inte äta någonting efter midnatt före operationen.
 Patienterna får inte äta någonting efter midnatt dagen före operationen.
@@ -3873,6 +3948,7 @@ Patienter får inte äta efter midnatt innan operationen.
 # sv framtid | Regeringen ska presentera sitt förslag till nya skatteregler i september.
 Regeringen kommer att lägga fram sitt förslag om nya skatteregler i september.
 Regeringen ska lägga fram sitt förslag om nya skatteregler i september.
+Regeringen lägger fram sitt förslag om nya skatteregler i september.
 Regeringen presenterar sitt förslag till nya skatteregler i september.
 # sv framtid | Det lär finnas över hundra arter av orkidéer på ön.
 Det ska finnas över hundra orkidéarter på ön.
@@ -3947,6 +4023,7 @@ Enligt väderprognosen ska det snöa mycket i fjällen i morgon.
 Enligt väderprognosen ska det snöa mycket i bergen i morgon.
 Enligt väderprognosen kommer det att snöa mycket i bergen i morgon.
 Enligt väderprognosen ska det snöa kraftigt i bergen i morgon.
+Enligt väderprognosen snöar det kraftigt i bergen i morgon.
 # sv framtid | Du behöver inte svara direkt, tänk på saken i lugn och ro.
 Du behöver inte svara med en gång, tänk igenom det i lugn och ro.
 Du behöver inte svara genast, tänk igenom det i lugn och ro.
@@ -3956,9 +4033,12 @@ Du behöver inte svara på en gång, fundera på saken i lugn och ro.
 # sv framtid | I sommar ska vi hyra en husbil och köra längs norrlandskusten.
 I sommar ska vi hyra husbil och åka längs norrlandskusten.
 Vi ska hyra en husbil i sommar och åka längs norrlandskusten.
+Vi hyr en husbil i sommar och åker längs norrlandskusten.
 # sv framtid | Byggarbetet vid den nya stationen ska börja först nästa vår.
 Bygget av den nya stationen ska inte börja förrän nästa vår.
 Bygget av den nya stationen ska starta först nästa vår.
+Bygget av den nya stationen börjar först nästa vår.
+Bygget av den nya stationen börjar inte förrän nästa vår.
 # sv framtid | Du kunde väl ha varnat mig för att bron var avstängd.
 Du hade kunnat varna mig om att bron var avstängd.
 Du kunde ju ha varnat mig om att bron var avstängd.
@@ -3984,7 +4064,15 @@ Om räntan fortsätter stiga kommer många bostadsrättsföreningar behöva höj
 Om räntan fortsätter stiga kommer många bostadsrättsföreningar behöva höja avgifterna.
 Om räntorna fortsätter stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
 Om räntan fortsätter stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter stiga behöver många bostadsrättsföreningar höja månadsavgifterna.
+Om räntan fortsätter stiga måste många bostadsrättsföreningar höja månadsavgifterna.
+Om räntorna fortsätter stiga behöver många bostadsrättsföreningar höja månadsavgifterna.
+Om räntorna fortsätter stiga måste många bostadsrättsföreningar höja månadsavgifterna.
 Om räntan fortsätter stiga kommer många bostadsrättsföreningar att behöva höja avgifterna.
+Om räntan fortsätter stiga behöver många bostadsrättsföreningar höja avgifterna.
+Om räntan fortsätter stiga måste många bostadsrättsföreningar höja avgifterna.
+Om räntorna fortsätter stiga behöver många bostadsrättsföreningar höja avgifterna.
+Om räntorna fortsätter stiga måste många bostadsrättsföreningar höja avgifterna.
 Om räntorna fortsätter att stiga kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
 Om räntorna fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
 Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar behöva höja månadsavgifterna.
@@ -4001,8 +4089,14 @@ Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att be
 Om räntorna fortsätter att öka kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
 Om räntan fortsätter att öka kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
 Om räntan fortsätter att stiga kommer många bostadsrättsföreningar att behöva höja månadsavgifterna.
+Om räntan fortsätter att stiga behöver många bostadsrättsföreningar höja månadsavgifterna.
+Om räntan fortsätter att stiga måste många bostadsrättsföreningar höja månadsavgifterna.
+Om räntorna fortsätter att stiga behöver många bostadsrättsföreningar höja månadsavgifterna.
+Om räntorna fortsätter att stiga måste många bostadsrättsföreningar höja månadsavgifterna.
 Om räntan fortsätter att gå upp kommer många bostadsrättsföreningar att behöva höja avgifterna.
 Om räntan fortsätter att öka kommer många bostadsrättsföreningar att behöva höja avgifterna.
+Om räntan fortsätter att stiga behöver många bostadsrättsföreningar höja avgifterna.
+Om räntan fortsätter att stiga måste många bostadsrättsföreningar höja avgifterna.
 # sv framtid | Från och med nästa vecka måste alla besökare visa legitimation.
 Alla besökare måste visa legitimation från nästa vecka.
 Från nästa vecka ska alla besökare visa legitimation.
@@ -4066,14 +4160,24 @@ Man förväntar sig att priserna ska fortsätta att stiga.
 Man förväntar sig att priserna ska fortsätta att öka.
 Man förväntar sig att priserna ska fortsätta att gå upp.
 Man förväntar sig att priserna fortsätter att öka.
+Man förväntar sig att priserna kommer att fortsätta att öka.
 Man förväntar sig att priserna fortsätter att gå upp.
+Man förväntar sig att priserna kommer att fortsätta att gå upp.
+Man förväntar sig att priserna kommer att fortsätta att stiga.
+Man förväntar sig att priserna kommer att fortsätta stiga.
 Det förväntas att priserna ska fortsätta att öka.
 Man räknar med att priserna ska fortsätta att öka.
 Det förväntas att priserna ska fortsätta att gå upp.
 Man räknar med att priserna ska fortsätta att gå upp.
 Man räknar med att priserna ska fortsätta att stiga.
 Man räknar med att priserna fortsätter att öka.
+Man räknar med att priserna kommer att fortsätta att öka.
+Det förväntas att priserna kommer att fortsätta att öka.
 Man räknar med att priserna fortsätter att gå upp.
+Man räknar med att priserna kommer att fortsätta att gå upp.
+Det förväntas att priserna kommer att fortsätta att gå upp.
+Man räknar med att priserna kommer att fortsätta att stiga.
+Man räknar med att priserna kommer att fortsätta stiga.
 Priserna förväntas fortsätta stiga.
 Det förväntas att priserna ska fortsätta stiga.
 Priserna väntas fortsätta att stiga.
@@ -6055,14 +6159,21 @@ Det finns dagar då jag inte öppnar någon enda nyhetssida.
 # sv relativ | På sin dödsbädd sa farfar något som jag aldrig kommer att glömma.
 På sin dödsbädd sade farfar något jag aldrig kommer att glömma.
 På sin dödsbädd sade farfar något jag aldrig kommer glömma.
+På sin dödsbädd sade farfar något jag aldrig glömmer.
 På sin dödsbädd sa farfar något jag aldrig kommer glömma.
 På sin dödsbädd sa morfar något jag aldrig kommer glömma.
 På sin dödsbädd sade morfar något jag aldrig kommer glömma.
 På sin dödsbädd sa morfar något jag aldrig kommer att glömma.
+På sin dödsbädd sa morfar något jag aldrig glömmer.
 På sin dödsbädd sade morfar något jag aldrig kommer att glömma.
+På sin dödsbädd sade morfar något jag aldrig glömmer.
+På sin dödsbädd sa farfar något jag aldrig glömmer.
 På sin dödsbädd sade farfar något som jag aldrig kommer glömma.
+På sin dödsbädd sade farfar något som jag aldrig glömmer.
 På sin dödsbädd sa morfar något som jag aldrig kommer glömma.
 På sin dödsbädd sade morfar något som jag aldrig kommer glömma.
+På sin dödsbädd sa morfar något som jag aldrig glömmer.
+På sin dödsbädd sade morfar något som jag aldrig glömmer.
 # sv relativ | Plattformen där de falska nyheterna spreds har nu stängts ner.
 Plattformen som de falska nyheterna spreds på har nu stängts av.
 Plattformen som de falska nyheterna spreds på har nu stängts ned.
@@ -6370,6 +6481,7 @@ Kan du duka bordet under tiden jag gör klar såsen?
 Kan du duka bordet under tiden jag gör såsen klar?
 # sv kollok | Jag måste bara ringa ett samtal till rörmokaren, sedan kommer jag.
 Jag måste bara ringa ett kort samtal till rörmokaren, sen kommer jag.
+Jag ringer bara till rörmokaren, sen kommer jag.
 # sv kollok | Facket sätter press på arbetsgivarna inför avtalsrörelsen.
 Facket sätter tryck på arbetsgivarna före avtalsrörelsen.
 Fackförbundet sätter tryck på arbetsgivarna före avtalsrörelsen.
@@ -6704,10 +6816,15 @@ Sådana växter har nu blivit väldigt ovanliga.
 Sådana växter har nu blivit mycket sällsynta.
 # sv falska | Kan du ge mig ett råd om hur jag ska förbereda mig?
 Kan du ge mig något råd om hur jag bör förbereda mig?
+Kan du ge mig något råd om hur jag förbereder mig?
 Kan du ge mig råd om hur jag bör förbereda mig?
+Kan du ge mig råd om hur jag förbereder mig?
 Kan du ge mig några tips om hur jag bör förbereda mig?
+Kan du ge mig några tips om hur jag förbereder mig?
 Kan du råda mig hur jag bör förbereda mig?
+Kan du råda mig hur jag förbereder mig?
 Kan du ge mig ett tips om hur jag bör förbereda mig?
+Kan du ge mig ett tips om hur jag förbereder mig?
 # sv falska | På hotellet bad jag om en extra kudde.
 På hotellet har jag bett om en kudde till.
 På hotellet frågade jag efter en kudde till.
@@ -6809,7 +6926,12 @@ Min mor går i pension till våren och drömmer om att resa runt i världen.
 Min mor går i pension i vår och drömmer om att resa runt jorden.
 Min mor går i pension i vår och drömmer om att resa runt i världen.
 Min mamma går i pension till våren och drömmer om att resa runt jorden.
+Min mamma ska gå i pension till våren och drömmer om att resa runt jorden.
 Min mamma går i pension till våren och drömmer om att resa runt i världen.
+Min mamma ska gå i pension till våren och drömmer om att resa runt i världen.
+Min mamma ska gå i pension till våren och drömmer om att resa jorden runt.
+Min mamma ska gå i pension i vår och drömmer om att resa runt jorden.
+Min mamma ska gå i pension i vår och drömmer om att resa runt i världen.
 # sv falska | Gardinerna i sovrummet är sydda av tjockt tyg som stänger ute ljuset.
 Gardinerna i sovrummet är gjorda av tjockt tyg som håller ute ljuset.
 Gardinerna i sovrummet är av tjockt tyg som håller ute ljuset.
@@ -7378,10 +7500,19 @@ La conferencia se celebrará en el ayuntamiento, que están renovando.
 La conferencia se celebrará en el ayuntamiento, que se está renovando.
 La conferencia tiene lugar en el ayuntamiento, que están renovando.
 La conferencia tiene lugar en el ayuntamiento, que se está renovando.
+La conferencia tendrá lugar en el ayuntamiento, que están renovando.
+La conferencia va a ser en el ayuntamiento, que están renovando.
+La conferencia se va a celebrar en el ayuntamiento, que están renovando.
+La conferencia tendrá lugar en el ayuntamiento, que se está renovando.
+La conferencia va a ser en el ayuntamiento, que se está renovando.
+La conferencia se va a celebrar en el ayuntamiento, que se está renovando.
 La conferencia es en el ayuntamiento, que ahora está en obras.
 La conferencia será en el ayuntamiento, que ahora está en obras.
 La conferencia se celebrará en el ayuntamiento, que ahora está en obras.
 La conferencia tiene lugar en el ayuntamiento, que ahora está en obras.
+La conferencia tendrá lugar en el ayuntamiento, que ahora está en obras.
+La conferencia va a ser en el ayuntamiento, que ahora está en obras.
+La conferencia se va a celebrar en el ayuntamiento, que ahora está en obras.
 # es serestar | La sala estaba llena cuando llegamos.
 Cuando llegamos, la sala estaba llena.
 Cuando llegamos, el salón estaba lleno.
@@ -7402,6 +7533,7 @@ Mañana los resultados se publicarán.
 Mañana los resultados se publican.
 Se publicarán los resultados mañana.
 Se publican los resultados mañana.
+Se van a publicar los resultados mañana.
 # es serestar | Está despierta desde hace horas.
 Ya lleva despierta varias horas.
 Desde hace horas, está despierta.
@@ -8780,6 +8912,8 @@ Es una lástima que la biblioteca esté cerrada los domingos.
 Échale un vistazo a mi propuesta cuando tengas un momento.
 Échale un vistazo a mi propuesta cuando tengas un rato.
 Mira mi propuesta cuando tengas un momento.
+# es subjuntivo | Firmaremos el contrato, a no ser que el abogado encuentre alguna cláusula abusiva.
+Firmamos el contrato, salvo que el abogado encuentre alguna cláusula abusiva.
 # es subjuntivo | El hecho de que no conteste no significa que esté enfadado.
 Que no responda no significa que esté enfadado.
 Que no responda no quiere decir que esté enfadado.
@@ -8796,7 +8930,10 @@ El hecho de que no conteste no quiere decir que esté enojado.
 Antes de que me olvide, la oficina está cerrada el lunes.
 Antes de que me olvide, el lunes la oficina está cerrada.
 Antes de que me olvide, la oficina estará cerrada el lunes.
+Antes de que me olvide, la oficina va a estar cerrada el lunes.
+Antes de que se me olvide, la oficina va a estar cerrada el lunes.
 Antes de que me olvide, el lunes está cerrada la oficina.
+Antes de que me olvide, el lunes la oficina va a estar cerrada.
 # es subjuntivo | Está claro que la empresa necesita más ingenieros.
 Es evidente que la compañía necesita más ingenieros.
 Es evidente que a la empresa le hacen falta más ingenieros.
@@ -9324,19 +9461,29 @@ Si te hace falta el coche, con gusto te lo presto.
 Si te hace falta el carro, con gusto te lo presto.
 Si te hace falta el auto, con gusto te lo presto.
 Si te hace falta el coche, te lo presto encantado.
+Si te hace falta el coche, te lo dejaré sin problema.
+Si te hace falta el coche, te lo prestaré sin problema.
+Si te hace falta el coche, te lo prestaré con gusto.
 Si necesitas el carro, te lo dejo sin problema.
 Si necesitas el carro, te lo dejo con gusto.
 Si necesitas el carro, te lo dejo con mucho gusto.
 Si necesitas el carro, te lo dejo encantado.
 Si necesitas el carro, te lo presto encantado.
+Si necesitas el carro, te lo dejaré sin problema.
+Si necesitas el carro, te lo prestaré sin problema.
+Si necesitas el carro, te lo prestaré con gusto.
 Si necesitas el auto, te lo dejo sin problema.
 Si necesitas el auto, te lo dejo con gusto.
 Si necesitas el auto, te lo dejo con mucho gusto.
 Si necesitas el auto, te lo dejo encantado.
 Si necesitas el auto, te lo presto encantado.
+Si necesitas el auto, te lo dejaré sin problema.
+Si necesitas el auto, te lo prestaré sin problema.
+Si necesitas el auto, te lo prestaré con gusto.
 Si necesitas el coche, te lo presto con mucho gusto.
 Si necesitas el carro, te lo presto con mucho gusto.
 Si necesitas el auto, te lo presto con mucho gusto.
+Si necesitas el coche, te lo prestaré con mucho gusto.
 Te lo dejo sin problema si necesitas el coche.
 Te lo presto sin problema si necesitas el coche.
 Te lo dejo sin problema si te hace falta el coche.
@@ -9354,6 +9501,9 @@ Te lo dejo encantado si necesitas el coche.
 Con gusto te lo presto si necesitas el carro.
 Con gusto te lo presto si necesitas el auto.
 Te lo presto encantado si necesitas el coche.
+Te lo dejaré sin problema si necesitas el coche.
+Te lo prestaré sin problema si necesitas el coche.
+Te lo prestaré con gusto si necesitas el coche.
 Te lo presto sin problema si te hace falta el coche.
 Te lo presto sin problema si te hace falta el carro.
 Te lo presto sin problema si te hace falta el auto.
@@ -9366,19 +9516,29 @@ Con gusto te lo presto si te hace falta el coche.
 Con gusto te lo presto si te hace falta el carro.
 Con gusto te lo presto si te hace falta el auto.
 Te lo presto encantado si te hace falta el coche.
+Te lo dejaré sin problema si te hace falta el coche.
+Te lo prestaré sin problema si te hace falta el coche.
+Te lo prestaré con gusto si te hace falta el coche.
 Te lo dejo sin problema si necesitas el carro.
 Te lo dejo con gusto si necesitas el carro.
 Te lo dejo con mucho gusto si necesitas el carro.
 Te lo dejo encantado si necesitas el carro.
 Te lo presto encantado si necesitas el carro.
+Te lo dejaré sin problema si necesitas el carro.
+Te lo prestaré sin problema si necesitas el carro.
+Te lo prestaré con gusto si necesitas el carro.
 Te lo dejo sin problema si necesitas el auto.
 Te lo dejo con gusto si necesitas el auto.
 Te lo dejo con mucho gusto si necesitas el auto.
 Te lo dejo encantado si necesitas el auto.
 Te lo presto encantado si necesitas el auto.
+Te lo dejaré sin problema si necesitas el auto.
+Te lo prestaré sin problema si necesitas el auto.
+Te lo prestaré con gusto si necesitas el auto.
 Te lo presto con mucho gusto si necesitas el coche.
 Te lo presto con mucho gusto si necesitas el carro.
 Te lo presto con mucho gusto si necesitas el auto.
+Te lo prestaré con mucho gusto si necesitas el coche.
 # es pronombres | Ya se lo he explicado tres veces y sigue sin entenderlo.
 Ya se lo expliqué tres veces y todavía no lo entiende.
 Se lo expliqué tres veces ya, y todavía no lo entiende.
@@ -9457,6 +9617,8 @@ En cuanto pueda, te lo traigo.
 En cuanto pueda, te lo llevaré.
 Cuando pueda, te lo llevo.
 En cuanto pueda, te lo traeré.
+En cuanto pueda, te lo voy a llevar.
+En cuanto pueda, te lo voy a traer.
 # es pronombres | Si necesitas las llaves, te las dejo aquí.
 Si te hacen falta las llaves, te las dejo acá.
 Si te hacen falta las llaves, te las dejaré aquí.
@@ -9669,6 +9831,8 @@ Para pasar la noche en el refugio van a necesitar sacos de dormir.
 Para pasar la noche en el refugio os van a hacer falta sacos de dormir.
 Para pasar la noche en el refugio les van a hacer falta sacos de dormir.
 Para pasar la noche en el refugio les hacen falta sacos de dormir.
+Para pasar la noche en el refugio necesitáis sacos de dormir.
+Para pasar la noche en el refugio necesitan sacos de dormir.
 # es gustar | Tu prima me cayó genial desde el primer momento.
 Tu prima me cayó muy bien desde el primer instante.
 # es gustar | Nos sorprende que nunca hayas estado en Granada, con lo cerca que vives.
@@ -9681,40 +9845,63 @@ Esta semana te toca a ti sacar la basura y lavar los platos.
 # es gustar | Os conviene reservar con antelación, porque en agosto se llena todo.
 Les conviene reservar pronto, porque en agosto se llena todo.
 Les conviene reservar pronto, porque en agosto está todo lleno.
+Les conviene reservar pronto, porque en agosto estará todo lleno.
 Deberían reservar pronto, porque en agosto se llena todo.
 Deberían reservar pronto, porque en agosto está todo lleno.
+Deberían reservar pronto, porque en agosto estará todo lleno.
+Os conviene reservar pronto, porque en agosto estará todo lleno.
 Les conviene reservar con antelación, ya que en agosto se llena todo.
 Les conviene reservar con antelación, ya que en agosto está todo lleno.
+Les conviene reservar con antelación, ya que en agosto estará todo lleno.
 Deberían reservar con antelación, ya que en agosto se llena todo.
 Deberían reservar con antelación, ya que en agosto está todo lleno.
+Deberían reservar con antelación, ya que en agosto estará todo lleno.
 Os conviene reservar con antelación, ya que en agosto está todo lleno.
+Os conviene reservar con antelación, ya que en agosto estará todo lleno.
 Les conviene reservar con antelación, puesto que en agosto se llena todo.
 Les conviene reservar con antelación, puesto que en agosto está todo lleno.
+Les conviene reservar con antelación, puesto que en agosto estará todo lleno.
 Deberían reservar con antelación, puesto que en agosto se llena todo.
 Deberían reservar con antelación, puesto que en agosto está todo lleno.
+Deberían reservar con antelación, puesto que en agosto estará todo lleno.
 Os conviene reservar con antelación, puesto que en agosto está todo lleno.
+Os conviene reservar con antelación, puesto que en agosto estará todo lleno.
 Les conviene reservar con antelación, porque en agosto está todo lleno.
 Les conviene reservar pronto, ya que en agosto está todo lleno.
 Les conviene reservar pronto, puesto que en agosto está todo lleno.
 Les conviene reservar con tiempo, ya que en agosto está todo lleno.
 Les conviene reservar con tiempo, puesto que en agosto está todo lleno.
 Les conviene reservar pronto, ya que en agosto se llena todo.
+Les conviene reservar pronto, ya que en agosto estará todo lleno.
 Les conviene reservar pronto, puesto que en agosto se llena todo.
+Les conviene reservar pronto, puesto que en agosto estará todo lleno.
 Les conviene reservar con tiempo, ya que en agosto se llena todo.
+Les conviene reservar con tiempo, ya que en agosto estará todo lleno.
 Les conviene reservar con tiempo, puesto que en agosto se llena todo.
+Les conviene reservar con tiempo, puesto que en agosto estará todo lleno.
+Les conviene reservar con antelación, porque en agosto estará todo lleno.
 Deberían reservar con antelación, porque en agosto está todo lleno.
 Deberían reservar pronto, ya que en agosto está todo lleno.
 Deberían reservar pronto, puesto que en agosto está todo lleno.
 Deberían reservar con tiempo, ya que en agosto está todo lleno.
 Deberían reservar con tiempo, puesto que en agosto está todo lleno.
 Deberían reservar pronto, ya que en agosto se llena todo.
+Deberían reservar pronto, ya que en agosto estará todo lleno.
 Deberían reservar pronto, puesto que en agosto se llena todo.
+Deberían reservar pronto, puesto que en agosto estará todo lleno.
 Deberían reservar con tiempo, ya que en agosto se llena todo.
+Deberían reservar con tiempo, ya que en agosto estará todo lleno.
 Deberían reservar con tiempo, puesto que en agosto se llena todo.
+Deberían reservar con tiempo, puesto que en agosto estará todo lleno.
+Deberían reservar con antelación, porque en agosto estará todo lleno.
 Os conviene reservar pronto, ya que en agosto está todo lleno.
 Os conviene reservar pronto, puesto que en agosto está todo lleno.
 Os conviene reservar con tiempo, ya que en agosto está todo lleno.
 Os conviene reservar con tiempo, puesto que en agosto está todo lleno.
+Os conviene reservar pronto, ya que en agosto estará todo lleno.
+Os conviene reservar pronto, puesto que en agosto estará todo lleno.
+Os conviene reservar con tiempo, ya que en agosto estará todo lleno.
+Os conviene reservar con tiempo, puesto que en agosto estará todo lleno.
 Deberíais reservar con antelación, porque en agosto se llena todo.
 Deberíais reservar con antelación, ya que en agosto se llena todo.
 Deberíais reservar con antelación, puesto que en agosto se llena todo.
@@ -9722,36 +9909,51 @@ Deberíais reservar con antelación, porque en agosto está todo lleno.
 Deberíais reservar con tiempo, porque en agosto está todo lleno.
 Deberíais reservar con tiempo, ya que en agosto se llena todo.
 Deberíais reservar con tiempo, puesto que en agosto se llena todo.
+Deberíais reservar con antelación, porque en agosto estará todo lleno.
 Les conviene reservar con tiempo, porque en agosto está todo lleno.
 Deberían reservar con tiempo, porque en agosto está todo lleno.
 Os conviene reservar con tiempo, porque en agosto se llena todo.
+Os conviene reservar con tiempo, porque en agosto estará todo lleno.
 Deberíais reservar pronto, ya que en agosto se llena todo.
 Deberíais reservar pronto, puesto que en agosto se llena todo.
 Deberíais reservar pronto, porque en agosto se llena todo.
+Deberíais reservar pronto, porque en agosto estará todo lleno.
 Ya que en agosto se llena todo, os conviene reservar con antelación.
 Puesto que en agosto se llena todo, os conviene reservar con antelación.
 Ya que en agosto se llena todo, os conviene reservar pronto.
 Puesto que en agosto se llena todo, os conviene reservar pronto.
 Ya que en agosto se llena todo, les conviene reservar con antelación.
 Ya que en agosto está todo lleno, les conviene reservar con antelación.
+Ya que en agosto estará todo lleno, les conviene reservar con antelación.
 Ya que en agosto se llena todo, deberían reservar con antelación.
 Ya que en agosto está todo lleno, deberían reservar con antelación.
+Ya que en agosto estará todo lleno, deberían reservar con antelación.
 Ya que en agosto está todo lleno, os conviene reservar con antelación.
+Ya que en agosto estará todo lleno, os conviene reservar con antelación.
 Puesto que en agosto se llena todo, les conviene reservar con antelación.
 Puesto que en agosto está todo lleno, les conviene reservar con antelación.
+Puesto que en agosto estará todo lleno, les conviene reservar con antelación.
 Puesto que en agosto se llena todo, deberían reservar con antelación.
 Puesto que en agosto está todo lleno, deberían reservar con antelación.
+Puesto que en agosto estará todo lleno, deberían reservar con antelación.
 Puesto que en agosto está todo lleno, os conviene reservar con antelación.
+Puesto que en agosto estará todo lleno, os conviene reservar con antelación.
 Ya que en agosto está todo lleno, les conviene reservar pronto.
 Puesto que en agosto está todo lleno, les conviene reservar pronto.
 Ya que en agosto se llena todo, les conviene reservar pronto.
+Ya que en agosto estará todo lleno, les conviene reservar pronto.
 Puesto que en agosto se llena todo, les conviene reservar pronto.
+Puesto que en agosto estará todo lleno, les conviene reservar pronto.
 Ya que en agosto está todo lleno, deberían reservar pronto.
 Puesto que en agosto está todo lleno, deberían reservar pronto.
 Ya que en agosto se llena todo, deberían reservar pronto.
+Ya que en agosto estará todo lleno, deberían reservar pronto.
 Puesto que en agosto se llena todo, deberían reservar pronto.
+Puesto que en agosto estará todo lleno, deberían reservar pronto.
 Ya que en agosto está todo lleno, os conviene reservar pronto.
 Puesto que en agosto está todo lleno, os conviene reservar pronto.
+Ya que en agosto estará todo lleno, os conviene reservar pronto.
+Puesto que en agosto estará todo lleno, os conviene reservar pronto.
 Ya que en agosto se llena todo, deberíais reservar con antelación.
 Puesto que en agosto se llena todo, deberíais reservar con antelación.
 Ya que en agosto se llena todo, deberíais reservar pronto.
@@ -12233,6 +12435,7 @@ Me he dado cuenta demasiado tarde de que me había equivocado de tren.
 Me he dado cuenta demasiado tarde de que me había subido al tren equivocado.
 # es reflexivo | No te preocupes, ya se me ocurrirá algo.
 Tranquilo, ya se me va a ocurrir algo.
+No te preocupes, seguro que se me va a ocurrir algo.
 Tranquilo, ya algo se me ocurrirá.
 # es reflexivo | Se nos olvidó por completo su cumpleaños.
 Olvidamos completamente su cumpleaños.
@@ -12832,6 +13035,12 @@ Como sigas trabajando de esta manera, te vas a poner enfermo.
 Como sigas trabajando de esta manera, al final vas a acabar enfermo.
 Como sigas trabajando de esta manera, acabarás enfermo.
 Como sigas trabajando de esta manera, terminarás enfermo.
+Como sigas trabajando así, acabas enfermo.
+Como sigas trabajando así, terminas enfermo.
+Como sigas trabajando así, al final acabas enfermo.
+Como sigas trabajando así, al final terminas enfermo.
+Como sigas trabajando así, te pones enfermo.
+Como sigas trabajando así, al final te pones enfermo.
 Si continúas trabajando así, al final vas a enfermar.
 Si continúas trabajando así, acabarás enfermándote.
 Si continúas trabajando de esta manera, vas a terminar enfermo.
@@ -12841,15 +13050,25 @@ Si continúas trabajando de esta manera, te vas a poner enfermo.
 Si continúas trabajando de esta manera, al final vas a acabar enfermo.
 Si continúas trabajando de esta manera, acabarás enfermo.
 Si continúas trabajando de esta manera, terminarás enfermo.
+Si continúas trabajando así, acabas enfermo.
+Si continúas trabajando así, terminas enfermo.
+Si continúas trabajando así, al final acabas enfermo.
+Si continúas trabajando así, al final terminas enfermo.
+Si continúas trabajando así, te pones enfermo.
+Si continúas trabajando así, al final te pones enfermo.
 Si sigues trabajando así, al final acabarás enfermándote.
 Si sigues trabajando de esta manera, al final te vas a poner enfermo.
 Si sigues trabajando de esta manera, al final acabarás enfermo.
 Si sigues trabajando de esta manera, al final terminarás enfermo.
 Si sigues trabajando de esta manera, al final te pondrás enfermo.
 Si sigues trabajando de esta manera, al final acabarás enfermándote.
+Si sigues trabajando de esta manera, al final acabas enfermo.
+Si sigues trabajando de esta manera, al final terminas enfermo.
+Si sigues trabajando de esta manera, al final te pones enfermo.
 Si sigues trabajando de esta manera, te pondrás enfermo.
 Si sigues trabajando de esta manera, al final vas a enfermar.
 Si sigues trabajando de esta manera, acabarás enfermándote.
+Si sigues trabajando de esta manera, te pones enfermo.
 Si sigues trabajando de esta manera, vas a acabar enfermo.
 Si sigues trabajando de esta manera, vas a ponerte enfermo.
 Si sigues trabajando así, vas a enfermar.
@@ -12878,6 +13097,12 @@ Te vas a poner enfermo si sigues trabajando de esta manera.
 Al final vas a acabar enfermo si sigues trabajando de esta manera.
 Acabarás enfermo si sigues trabajando de esta manera.
 Terminarás enfermo si sigues trabajando de esta manera.
+Acabas enfermo si sigues trabajando así.
+Terminas enfermo si sigues trabajando así.
+Al final acabas enfermo si sigues trabajando así.
+Al final terminas enfermo si sigues trabajando así.
+Te pones enfermo si sigues trabajando así.
+Al final te pones enfermo si sigues trabajando así.
 Al final vas a terminar enfermo si continúas trabajando así.
 Vas a terminar enfermo si continúas trabajando así.
 Al final vas a terminar enfermo si continúas trabajando de esta manera.
@@ -12902,15 +13127,25 @@ Te vas a poner enfermo si continúas trabajando de esta manera.
 Al final vas a acabar enfermo si continúas trabajando de esta manera.
 Acabarás enfermo si continúas trabajando de esta manera.
 Terminarás enfermo si continúas trabajando de esta manera.
+Acabas enfermo si continúas trabajando así.
+Terminas enfermo si continúas trabajando así.
+Al final acabas enfermo si continúas trabajando así.
+Al final terminas enfermo si continúas trabajando así.
+Te pones enfermo si continúas trabajando así.
+Al final te pones enfermo si continúas trabajando así.
 Al final acabarás enfermándote si sigues trabajando así.
 Al final te vas a poner enfermo si sigues trabajando de esta manera.
 Al final acabarás enfermo si sigues trabajando de esta manera.
 Al final terminarás enfermo si sigues trabajando de esta manera.
 Al final te pondrás enfermo si sigues trabajando de esta manera.
 Al final acabarás enfermándote si sigues trabajando de esta manera.
+Al final acabas enfermo si sigues trabajando de esta manera.
+Al final terminas enfermo si sigues trabajando de esta manera.
+Al final te pones enfermo si sigues trabajando de esta manera.
 Te pondrás enfermo si sigues trabajando de esta manera.
 Al final vas a enfermar si sigues trabajando de esta manera.
 Acabarás enfermándote si sigues trabajando de esta manera.
+Te pones enfermo si sigues trabajando de esta manera.
 Vas a acabar enfermo si sigues trabajando de esta manera.
 Vas a ponerte enfermo si sigues trabajando de esta manera.
 Vas a enfermar si sigues trabajando así.
@@ -13706,6 +13941,8 @@ Con los ladridos del caniche de mi vecina acabaré volviéndome loco.
 Con los ladridos del caniche de mi vecina terminaré volviéndome loco.
 Con los ladridos del caniche de mi vecina me estoy volviendo loca.
 Con los ladridos del caniche de mi vecina acabaré volviéndome loca.
+Con los ladridos del caniche de mi vecina me vuelvo loco.
+Con los ladridos del caniche de mi vecina me vuelvo loca.
 Con los ladridos del caniche de la vecina terminaré volviéndome loca.
 # es cambio | Tras años de ahorro, su sueño de abrir una panadería propia se hizo realidad.
 Después de años ahorrando, su sueño de abrir una panadería propia se hizo realidad.
@@ -14041,6 +14278,8 @@ No se preocupen por mí, sé cuidarme solo perfectamente.
 # es preposiciones | En la final, el equipo se enfrentará al campeón del año pasado.
 El equipo se enfrentará al campeón del año pasado en la final.
 El equipo se enfrentará con el campeón del año pasado en la final.
+El equipo se enfrenta al campeón del año pasado en la final.
+El equipo se enfrenta con el campeón del año pasado en la final.
 # es preposiciones | Llama al fontanero antes de que la fuga inunde todo el sótano.
 Llama al plomero antes de que la fuga inunde el sótano entero.
 Antes de que la fuga inunde todo el sótano, llama al fontanero.
@@ -15386,61 +15625,126 @@ La médica de familia, a quien acude toda la comarca, se jubila el año que vien
 La médica de familia, a quien acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a quien acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a quien acude toda la comarca, va a jubilarse el próximo año.
+La doctora de familia, a quien acude toda la comarca, se jubilará el próximo año.
+La doctora de familia, a quien acude toda la comarca, se va a jubilar el próximo año.
 La médica de familia, a quien acude toda la comarca, va a jubilarse el próximo año.
+La médica de familia, a quien acude toda la comarca, se jubilará el próximo año.
+La médica de familia, a quien acude toda la comarca, se va a jubilar el próximo año.
 La doctora de familia, a quien acude toda la comarca, se jubila el año que viene.
 La doctora de familia, a quien acude toda la comarca, va a jubilarse el año que viene.
+La doctora de familia, a quien acude toda la comarca, se jubilará el año que viene.
+La doctora de familia, a quien acude toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a quien acude toda la comarca, va a jubilarse el año que viene.
+La médica de familia, a quien acude toda la comarca, se jubilará el año que viene.
+La médica de familia, a quien acude toda la comarca, se va a jubilar el año que viene.
 La médica de cabecera, a quien acude toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a quien acude toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a quien acude toda la comarca, va a jubilarse el próximo año.
+La doctora de cabecera, a quien acude toda la comarca, se jubilará el próximo año.
+La doctora de cabecera, a quien acude toda la comarca, se va a jubilar el próximo año.
 La médica de cabecera, a quien acude toda la comarca, va a jubilarse el próximo año.
+La médica de cabecera, a quien acude toda la comarca, se jubilará el próximo año.
+La médica de cabecera, a quien acude toda la comarca, se va a jubilar el próximo año.
 La doctora de cabecera, a quien acude toda la comarca, se jubila el año que viene.
 La doctora de cabecera, a quien acude toda la comarca, va a jubilarse el año que viene.
+La doctora de cabecera, a quien acude toda la comarca, se jubilará el año que viene.
+La doctora de cabecera, a quien acude toda la comarca, se va a jubilar el año que viene.
 La médica de cabecera, a quien acude toda la comarca, va a jubilarse el año que viene.
+La médica de cabecera, a quien acude toda la comarca, se jubilará el año que viene.
+La médica de cabecera, a quien acude toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a la que va toda la comarca, se jubila el año que viene.
 La médica de familia, a la que va toda la comarca, se jubila el próximo año.
 La doctora de familia, a la que va toda la comarca, se jubila el próximo año.
 La doctora de familia, a la que va toda la comarca, va a jubilarse el próximo año.
+La doctora de familia, a la que va toda la comarca, se jubilará el próximo año.
+La doctora de familia, a la que va toda la comarca, se va a jubilar el próximo año.
 La médica de familia, a la que va toda la comarca, va a jubilarse el próximo año.
+La médica de familia, a la que va toda la comarca, se jubilará el próximo año.
+La médica de familia, a la que va toda la comarca, se va a jubilar el próximo año.
 La doctora de familia, a la que va toda la comarca, se jubila el año que viene.
 La doctora de familia, a la que va toda la comarca, va a jubilarse el año que viene.
+La doctora de familia, a la que va toda la comarca, se jubilará el año que viene.
+La doctora de familia, a la que va toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a la que va toda la comarca, va a jubilarse el año que viene.
+La médica de familia, a la que va toda la comarca, se jubilará el año que viene.
+La médica de familia, a la que va toda la comarca, se va a jubilar el año que viene.
 La médica de cabecera, a la que va toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a la que va toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a la que va toda la comarca, va a jubilarse el próximo año.
+La doctora de cabecera, a la que va toda la comarca, se jubilará el próximo año.
+La doctora de cabecera, a la que va toda la comarca, se va a jubilar el próximo año.
 La médica de cabecera, a la que va toda la comarca, va a jubilarse el próximo año.
+La médica de cabecera, a la que va toda la comarca, se jubilará el próximo año.
+La médica de cabecera, a la que va toda la comarca, se va a jubilar el próximo año.
 La doctora de cabecera, a la que va toda la comarca, se jubila el año que viene.
 La doctora de cabecera, a la que va toda la comarca, va a jubilarse el año que viene.
+La doctora de cabecera, a la que va toda la comarca, se jubilará el año que viene.
+La doctora de cabecera, a la que va toda la comarca, se va a jubilar el año que viene.
 La médica de cabecera, a la que va toda la comarca, va a jubilarse el año que viene.
+La médica de cabecera, a la que va toda la comarca, se jubilará el año que viene.
+La médica de cabecera, a la que va toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a la que acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a la que acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a la cual acude toda la comarca, se jubila el próximo año.
 La doctora de familia, a la cual acude toda la comarca, va a jubilarse el próximo año.
+La doctora de familia, a la cual acude toda la comarca, se jubilará el próximo año.
+La doctora de familia, a la cual acude toda la comarca, se va a jubilar el próximo año.
 La doctora de familia, a la que acude toda la comarca, va a jubilarse el próximo año.
+La doctora de familia, a la que acude toda la comarca, se jubilará el próximo año.
+La doctora de familia, a la que acude toda la comarca, se va a jubilar el próximo año.
 La médica de familia, a la cual acude toda la comarca, se jubila el próximo año.
 La médica de familia, a la cual acude toda la comarca, va a jubilarse el próximo año.
+La médica de familia, a la cual acude toda la comarca, se jubilará el próximo año.
+La médica de familia, a la cual acude toda la comarca, se va a jubilar el próximo año.
 La médica de familia, a la que acude toda la comarca, va a jubilarse el próximo año.
+La médica de familia, a la que acude toda la comarca, se jubilará el próximo año.
+La médica de familia, a la que acude toda la comarca, se va a jubilar el próximo año.
 La doctora de familia, a la que acude toda la comarca, se jubila el año que viene.
 La doctora de familia, a la cual acude toda la comarca, se jubila el año que viene.
 La doctora de familia, a la cual acude toda la comarca, va a jubilarse el año que viene.
+La doctora de familia, a la cual acude toda la comarca, se jubilará el año que viene.
+La doctora de familia, a la cual acude toda la comarca, se va a jubilar el año que viene.
 La doctora de familia, a la que acude toda la comarca, va a jubilarse el año que viene.
+La doctora de familia, a la que acude toda la comarca, se jubilará el año que viene.
+La doctora de familia, a la que acude toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a la cual acude toda la comarca, se jubila el año que viene.
 La médica de familia, a la cual acude toda la comarca, va a jubilarse el año que viene.
+La médica de familia, a la cual acude toda la comarca, se jubilará el año que viene.
+La médica de familia, a la cual acude toda la comarca, se va a jubilar el año que viene.
 La médica de familia, a la que acude toda la comarca, va a jubilarse el año que viene.
+La médica de familia, a la que acude toda la comarca, se jubilará el año que viene.
+La médica de familia, a la que acude toda la comarca, se va a jubilar el año que viene.
 La doctora de cabecera, a la que acude toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a la cual acude toda la comarca, se jubila el próximo año.
 La doctora de cabecera, a la cual acude toda la comarca, va a jubilarse el próximo año.
+La doctora de cabecera, a la cual acude toda la comarca, se jubilará el próximo año.
+La doctora de cabecera, a la cual acude toda la comarca, se va a jubilar el próximo año.
 La doctora de cabecera, a la que acude toda la comarca, va a jubilarse el próximo año.
+La doctora de cabecera, a la que acude toda la comarca, se jubilará el próximo año.
+La doctora de cabecera, a la que acude toda la comarca, se va a jubilar el próximo año.
 La médica de cabecera, a la cual acude toda la comarca, se jubila el próximo año.
 La médica de cabecera, a la cual acude toda la comarca, va a jubilarse el próximo año.
+La médica de cabecera, a la cual acude toda la comarca, se jubilará el próximo año.
+La médica de cabecera, a la cual acude toda la comarca, se va a jubilar el próximo año.
 La médica de cabecera, a la que acude toda la comarca, va a jubilarse el próximo año.
+La médica de cabecera, a la que acude toda la comarca, se jubilará el próximo año.
+La médica de cabecera, a la que acude toda la comarca, se va a jubilar el próximo año.
 La doctora de cabecera, a la cual acude toda la comarca, se jubila el año que viene.
 La doctora de cabecera, a la cual acude toda la comarca, va a jubilarse el año que viene.
+La doctora de cabecera, a la cual acude toda la comarca, se jubilará el año que viene.
+La doctora de cabecera, a la cual acude toda la comarca, se va a jubilar el año que viene.
 La doctora de cabecera, a la que acude toda la comarca, va a jubilarse el año que viene.
+La doctora de cabecera, a la que acude toda la comarca, se jubilará el año que viene.
+La doctora de cabecera, a la que acude toda la comarca, se va a jubilar el año que viene.
 La médica de cabecera, a la cual acude toda la comarca, va a jubilarse el año que viene.
+La médica de cabecera, a la cual acude toda la comarca, se jubilará el año que viene.
+La médica de cabecera, a la cual acude toda la comarca, se va a jubilar el año que viene.
 La doctora de familia, a la cual acude todo el barrio, se jubilará el año que viene.
 La médica de familia, a la que va toda la zona, se jubila el próximo año.
 La doctora de cabecera, a la que va toda la zona, se jubila el próximo año.
+La médica de cabecera, a la que va toda la zona, se jubilará el año que viene.
+La médica de familia, a la cual acude todo el barrio, se jubila el año que viene.
+La médica de familia, a la cual acude todo el barrio, se va a jubilar el año que viene.
 La médica de cabecera, a la que va toda la zona, se jubila el año que viene.
 La médica de cabecera, a la que acude toda la zona, se jubila el próximo año.
 La médica de familia, a la que acude toda la zona, se jubila el próximo año.
@@ -15592,8 +15896,10 @@ Era un tiempo en el que nadie hablaba de depresión posparto.
 # es relativ | El bosque por el que corremos cada mañana tendrá que dejar paso a una urbanización.
 El bosque por el cual corremos todas las mañanas tendrá que dejar paso a una urbanización.
 El bosque por el cual corremos cada mañana va a dejar paso a una urbanización.
+El bosque por el cual corremos cada mañana tiene que dejar paso a una urbanización.
 El bosque por donde corremos todas las mañanas tendrá que dejar paso a una urbanización.
 El bosque por donde corremos cada mañana va a dejar paso a una urbanización.
+El bosque por donde corremos cada mañana tiene que dejar paso a una urbanización.
 # es relativ | La testigo cuyo testimonio decidió el caso vive hoy con un nombre falso.
 La testigo cuya declaración decidió el caso vive hoy bajo un nombre falso.
 La testigo cuyo testimonio resolvió el caso vive hoy bajo un nombre falso.
@@ -15607,7 +15913,9 @@ La hija del panadero, quien estudia en Madrid, vuelve al pueblo todos los verano
 La hija del panadero, la cual estudia en Madrid, regresa al pueblo todos los veranos para la cosecha.
 # es relativ | Las solicitudes de beca que lleguen después del 15 de marzo no se tendrán en cuenta.
 Las solicitudes de beca que se reciban después del 15 de marzo no serán tenidas en cuenta.
+Las solicitudes de beca que se reciban después del 15 de marzo no se tienen en cuenta.
 Las solicitudes de beca que lleguen luego del 15 de marzo no serán tenidas en cuenta.
+Las solicitudes de beca que lleguen luego del 15 de marzo no se tienen en cuenta.
 # es relativ | El tertuliano habló de cosas de las que no tenía ni idea.
 El tertuliano habló de cosas de las cuales no sabía nada.
 El tertuliano habló sobre cosas de las cuales no sabía nada.
@@ -15713,25 +16021,50 @@ Mi bisabuelo, que todavía cultiva su huerto, cumplirá noventa años el mes pr�
 Mi bisabuelo, quien aún cultiva su huerto, cumplirá noventa años el mes próximo.
 Mi bisabuelo, quien aún cultiva su huerto, cumplirá noventa años el mes que viene.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el próximo mes.
+Mi bisabuelo, que aún cultiva su huerto, va a cumplir noventa años el próximo mes.
 Mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años el próximo mes.
 Mi bisabuelo, que sigue cultivando su huerto, cumple noventa años el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerto, va a cumplir noventa años el próximo mes.
 Mi bisabuelo, quien todavía cultiva su huerto, cumple noventa años el próximo mes.
+Mi bisabuelo, quien todavía cultiva su huerto, va a cumplir noventa años el próximo mes.
 Mi bisabuelo, quien aún cultiva su huerto, cumple noventa años el próximo mes.
+Mi bisabuelo, quien aún cultiva su huerto, va a cumplir noventa años el próximo mes.
 Mi bisabuelo, quien sigue cultivando su huerta, cumplirá noventa años el próximo mes.
+Mi bisabuelo, que todavía cultiva su huerto, va a cumplir noventa años el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerta, cumple noventa años el próximo mes.
 El mes que viene mi bisabuelo, que aún cultiva su huerto, cumple noventa años.
+El mes que viene mi bisabuelo, que aún cultiva su huerto, va a cumplir noventa años.
 El mes que viene mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años.
 El mes que viene mi bisabuelo, que sigue cultivando su huerto, cumple noventa años.
+El mes que viene mi bisabuelo, que sigue cultivando su huerto, va a cumplir noventa años.
 El mes que viene mi bisabuelo, quien todavía cultiva su huerto, cumple noventa años.
+El mes que viene mi bisabuelo, quien todavía cultiva su huerto, va a cumplir noventa años.
 El mes que viene mi bisabuelo, quien aún cultiva su huerto, cumple noventa años.
+El mes que viene mi bisabuelo, quien aún cultiva su huerto, va a cumplir noventa años.
 El mes que viene mi bisabuelo, quien sigue cultivando su huerta, cumplirá noventa años.
+El mes que viene mi bisabuelo, que todavía cultiva su huerto, va a cumplir noventa años.
+El mes que viene mi bisabuelo, que sigue cultivando su huerta, cumple noventa años.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa años el mes próximo.
+Mi bisabuelo, que aún cultiva su huerto, va a cumplir noventa años el mes próximo.
+Mi bisabuelo, que aún cultiva su huerto, va a cumplir noventa años el mes que viene.
 Mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa años el mes próximo.
+Mi bisabuelo, quien todavía cultiva su huerto, va a cumplir noventa años el mes próximo.
 Mi bisabuelo, que sigue cultivando su huerto, cumple noventa años el mes próximo.
+Mi bisabuelo, que sigue cultivando su huerto, va a cumplir noventa años el mes próximo.
+Mi bisabuelo, que sigue cultivando su huerto, va a cumplir noventa años el mes que viene.
+Mi bisabuelo, quien todavía cultiva su huerto, va a cumplir noventa años el mes que viene.
 Mi bisabuelo, quien aún cultiva su huerto, cumple noventa años el mes próximo.
+Mi bisabuelo, quien aún cultiva su huerto, va a cumplir noventa años el mes próximo.
 Mi bisabuelo, quien sigue cultivando su huerta, cumplirá noventa años el mes próximo.
+Mi bisabuelo, que todavía cultiva su huerto, va a cumplir noventa años el mes próximo.
+Mi bisabuelo, que sigue cultivando su huerta, cumple noventa años el mes próximo.
+Mi bisabuelo, quien aún cultiva su huerto, va a cumplir noventa años el mes que viene.
 Mi bisabuelo, quien aún cultiva su huerto, cumple noventa el próximo mes.
 Mi bisabuelo, quien sigue cultivando su huerto, cumple noventa años el mes que viene.
+Mi bisabuelo, quien sigue cultivando su huerta, cumple noventa años el mes que viene.
 Mi bisabuelo, quien todavía trabaja su huerto, va a cumplir noventa años el próximo mes.
+Mi bisabuelo, quien sigue cultivando su huerta, cumple noventa años el próximo mes.
+Mi bisabuelo, quien sigue cultivando su huerta, cumple noventa años el mes próximo.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa el mes que viene.
 Mi bisabuelo, que aún cultiva su huerto, cumple noventa el mes próximo.
 Mi bisabuelo, que todavía trabaja su huerto, va a cumplir noventa años el mes que viene.
@@ -15742,10 +16075,16 @@ Mi bisabuelo, que sigue cultivando su huerta, cumplirá noventa el próximo mes.
 Mi bisabuelo, que sigue cultivando su huerto, cumple noventa el próximo mes.
 Mi bisabuelo, quien todavía cultiva su huerto, cumple noventa el próximo mes.
 Mi bisabuelo, quien sigue cultivando su huerta, cumplirá noventa el próximo mes.
+Mi bisabuelo, que todavía cultiva su huerto, va a cumplir noventa el próximo mes.
+Mi bisabuelo, que sigue cultivando su huerta, cumple noventa el próximo mes.
 Mi bisabuelo, que todavía cultiva su huerta, cumplirá noventa años el mes que viene.
+Mi bisabuelo, que todavía cultiva su huerta, cumple noventa años el mes que viene.
 Mi bisabuelo, que aún cultiva su huerta, cumplirá noventa años el mes que viene.
+Mi bisabuelo, que aún cultiva su huerta, cumple noventa años el mes que viene.
 Mi bisabuelo, quien todavía cultiva su huerta, cumplirá noventa años el mes que viene.
+Mi bisabuelo, quien todavía cultiva su huerta, cumple noventa años el mes que viene.
 Mi bisabuelo, quien aún cultiva su huerta, cumplirá noventa años el mes que viene.
+Mi bisabuelo, quien aún cultiva su huerta, cumple noventa años el mes que viene.
 # es kollok | Me hace mucha ilusión volver a ver a mis primos lejanos.
 Me hace muchísima ilusión ver de nuevo a mis primos lejanos.
 Me hace muchísima ilusión reencontrarme con mis primos lejanos.
@@ -15869,15 +16208,18 @@ Tenemos que tener presente que el plazo de preinscripción finaliza el lunes.
 Tenemos que tener presente que el plazo de inscripción previa vence el lunes.
 Tenemos que tener presente que el plazo de inscripción previa acaba el lunes.
 Tenemos que tener presente que el plazo de inscripción previa finaliza el lunes.
+Tenemos que tener presente que el plazo de preinscripción terminará el lunes.
 Hay que tener presente que el plazo de preinscripción finaliza el lunes.
 Se debe tener presente que el plazo de preinscripción finaliza el lunes.
 Se debe tener presente que el plazo de preinscripción termina el lunes.
 Se debe tener presente que el plazo de inscripción previa vence el lunes.
 Se debe tener presente que el plazo de inscripción previa acaba el lunes.
 Se debe tener presente que el plazo de inscripción previa finaliza el lunes.
+Se debe tener presente que el plazo de preinscripción terminará el lunes.
 Hay que tener presente que el plazo de inscripción previa vence el lunes.
 Hay que tener presente que el plazo de inscripción previa acaba el lunes.
 Hay que tener presente que el plazo de inscripción previa finaliza el lunes.
+Hay que tener presente que el plazo de preinscripción terminará el lunes.
 Hay que tomar en cuenta que el plazo de preinscripción acaba el lunes.
 Tenemos que tomar en cuenta que el plazo de preinscripción acaba el lunes.
 Hay que tomar en cuenta que el plazo para la preinscripción acaba el lunes.
@@ -15889,10 +16231,12 @@ Tenemos que tomar en cuenta que el plazo de preinscripción finaliza el lunes.
 Tenemos que tomar en cuenta que el plazo de inscripción previa vence el lunes.
 Tenemos que tomar en cuenta que el plazo de inscripción previa acaba el lunes.
 Tenemos que tomar en cuenta que el plazo de inscripción previa finaliza el lunes.
+Tenemos que tomar en cuenta que el plazo de preinscripción terminará el lunes.
 Hay que tomar en cuenta que el plazo de preinscripción finaliza el lunes.
 Hay que tomar en cuenta que el plazo de inscripción previa vence el lunes.
 Hay que tomar en cuenta que el plazo de inscripción previa acaba el lunes.
 Hay que tomar en cuenta que el plazo de inscripción previa finaliza el lunes.
+Hay que tomar en cuenta que el plazo de preinscripción terminará el lunes.
 Hay que considerar que el plazo de preinscripción acaba el lunes.
 Tenemos que considerar que el plazo de preinscripción acaba el lunes.
 Tenemos que tener en cuenta que el plazo de preinscripción acaba el lunes.
@@ -15916,29 +16260,36 @@ Tenemos que considerar que el plazo de preinscripción finaliza el lunes.
 Tenemos que considerar que el plazo de inscripción previa vence el lunes.
 Tenemos que considerar que el plazo de inscripción previa acaba el lunes.
 Tenemos que considerar que el plazo de inscripción previa finaliza el lunes.
+Tenemos que considerar que el plazo de preinscripción terminará el lunes.
 Hay que considerar que el plazo de preinscripción finaliza el lunes.
 Hay que considerar que el plazo de inscripción previa vence el lunes.
 Hay que considerar que el plazo de inscripción previa acaba el lunes.
 Hay que considerar que el plazo de inscripción previa finaliza el lunes.
+Hay que considerar que el plazo de preinscripción terminará el lunes.
 Tenemos que tener en cuenta que el plazo de preinscripción finaliza el lunes.
 Tenemos que tener en cuenta que el plazo de inscripción previa vence el lunes.
 Tenemos que tener en cuenta que el plazo de inscripción previa acaba el lunes.
 Tenemos que tener en cuenta que el plazo de inscripción previa finaliza el lunes.
+Tenemos que tener en cuenta que el plazo de preinscripción terminará el lunes.
 Se debe tener en cuenta que el plazo de preinscripción finaliza el lunes.
 Se debe tomar en cuenta que el plazo de preinscripción finaliza el lunes.
 Se debe considerar que el plazo de preinscripción finaliza el lunes.
 Se debe tener en cuenta que el plazo de inscripción previa vence el lunes.
 Se debe tener en cuenta que el plazo de inscripción previa acaba el lunes.
 Se debe tener en cuenta que el plazo de inscripción previa finaliza el lunes.
+Se debe tener en cuenta que el plazo de preinscripción terminará el lunes.
 Se debe tomar en cuenta que el plazo de inscripción previa vence el lunes.
 Se debe tomar en cuenta que el plazo de inscripción previa acaba el lunes.
 Se debe tomar en cuenta que el plazo de inscripción previa finaliza el lunes.
+Se debe tomar en cuenta que el plazo de preinscripción terminará el lunes.
 Se debe considerar que el plazo de inscripción previa vence el lunes.
 Se debe considerar que el plazo de inscripción previa acaba el lunes.
 Se debe considerar que el plazo de inscripción previa finaliza el lunes.
+Se debe considerar que el plazo de preinscripción terminará el lunes.
 Hay que tener en cuenta que el plazo para la preinscripción termina el lunes.
 Hay que tener en cuenta que el plazo para la preinscripción vence el lunes.
 Hay que tener en cuenta que el plazo para la preinscripción finaliza el lunes.
+Hay que tener en cuenta que el plazo para la preinscripción terminará el lunes.
 # es kollok | La aseguradora llevó a cabo una reestructuración profunda.
 La aseguradora realizó una profunda reestructuración.
 La compañía de seguros llevó a cabo una profunda reestructuración.
@@ -16111,12 +16462,15 @@ Los estudiantes no atendían a la explicación del teorema.
 # es kollok | Si no reservas ahora, corres el riesgo de quedarte sin entradas para el estreno.
 Si no reservas ya, corres el riesgo de quedarte sin boletos para el estreno.
 Si no reservas ahora, te arriesgas a quedarte sin boletos para el estreno.
+Si no reservas ahora, correrás el riesgo de quedarte sin boletos para el estreno.
 Corres el riesgo de quedarte sin entradas para el estreno si no reservas ahora.
 Corres el riesgo de quedarte sin entradas para el estreno si no reservas ya.
 Corres el riesgo de quedarte sin boletos para el estreno si no reservas ahora.
 Te arriesgas a quedarte sin entradas para el estreno si no reservas ahora.
+Correrás el riesgo de quedarte sin entradas para el estreno si no reservas ahora.
 Corres el riesgo de quedarte sin boletos para el estreno si no reservas ya.
 Te arriesgas a quedarte sin boletos para el estreno si no reservas ahora.
+Correrás el riesgo de quedarte sin boletos para el estreno si no reservas ahora.
 # es kollok | Con este acuerdo, los dos países dan un paso decisivo hacia la paz.
 Con este acuerdo, ambos países dan un paso clave hacia la paz.
 Los dos países dan un paso decisivo hacia la paz con este acuerdo.
@@ -16129,16 +16483,25 @@ Durante la clase de anatomía he tomado apuntes en la tablet.
 # es kollok | Todavía no he hecho la maleta y el tren nocturno sale en una hora.
 Aún no he hecho las maletas y el tren nocturno sale en una hora.
 Aún no he hecho las maletas y el tren nocturno sale dentro de una hora.
+Aún no he hecho las maletas y el tren nocturno saldrá en una hora.
 Todavía no he hecho las maletas y el tren nocturno sale dentro de una hora.
+Todavía no he hecho las maletas y el tren nocturno saldrá en una hora.
 Aún no he empacado y el tren nocturno sale en una hora.
 Aún no he empacado y el tren nocturno sale dentro de una hora.
+Aún no he empacado y el tren nocturno saldrá en una hora.
 Aún no he hecho la maleta y el tren nocturno sale dentro de una hora.
 Aún no he preparado la maleta y el tren nocturno sale dentro de una hora.
 Aún no he preparado las maletas y el tren nocturno sale dentro de una hora.
 Aún no he preparado la maleta y el tren nocturno sale en una hora.
+Aún no he preparado la maleta y el tren nocturno saldrá en una hora.
 Aún no he preparado las maletas y el tren nocturno sale en una hora.
+Aún no he preparado las maletas y el tren nocturno saldrá en una hora.
+Aún no he hecho la maleta y el tren nocturno saldrá en una hora.
 Todavía no he empacado y el tren nocturno sale dentro de una hora.
+Todavía no he empacado y el tren nocturno saldrá en una hora.
 Todavía no he preparado las maletas y el tren nocturno sale dentro de una hora.
+Todavía no he preparado la maleta y el tren nocturno saldrá en una hora.
+Todavía no he preparado las maletas y el tren nocturno saldrá en una hora.
 Aún no he hecho las maletas y el tren de noche sale dentro de una hora.
 Todavía no he preparado las maletas y el tren de noche sale dentro de una hora.
 Todavía no he hecho las maletas y el tren de noche sale en una hora.
@@ -16240,13 +16603,27 @@ La semana pasada mi prima dio a luz a mellizos por cesárea.
 La semana pasada mi prima tuvo gemelos por cesárea.
 # es kollok | Tienes que hacer un esfuerzo si quieres aprobar estadística.
 Tienes que esforzarte si quieres aprobar el examen de estadística.
+Tendrás que esforzarte si quieres aprobar el examen de estadística.
+Vas a tener que esforzarte si quieres aprobar el examen de estadística.
 Tienes que ponerte las pilas si quieres aprobar el examen de estadística.
+Tendrás que ponerte las pilas si quieres aprobar el examen de estadística.
+Vas a tener que ponerte las pilas si quieres aprobar el examen de estadística.
 Te tienes que esforzar si quieres aprobar el examen de estadística.
 Debes esforzarte si quieres aprobar el examen de estadística.
+Tendrás que hacer un esfuerzo si quieres aprobar el examen de estadística.
+Vas a tener que hacer un esfuerzo si quieres aprobar el examen de estadística.
+Tendrás que esforzarte si quieres aprobar estadística.
+Vas a tener que esforzarte si quieres aprobar estadística.
+Tendrás que ponerte las pilas si quieres aprobar estadística.
+Vas a tener que ponerte las pilas si quieres aprobar estadística.
+Tendrás que esforzarte si quieres pasar estadística.
+Vas a tener que esforzarte si quieres pasar estadística.
 Tienes que hacer un esfuerzo si quieres pasar estadística.
 Tienes que ponerte las pilas si quieres pasar estadística.
 Te tienes que esforzar si quieres pasar estadística.
 Debes esforzarte si quieres pasar estadística.
+Tendrás que hacer un esfuerzo si quieres pasar estadística.
+Vas a tener que hacer un esfuerzo si quieres pasar estadística.
 Si quieres aprobar estadística, debes esforzarte.
 Si quieres aprobar el examen de estadística, debes esforzarte.
 Si quieres pasar estadística, debes esforzarte.
@@ -16604,10 +16981,14 @@ La ceremonia de fin de curso se celebra en el auditorio de la escuela.
 La ceremonia de fin de curso se celebra en el salón de actos del instituto.
 La ceremonia de graduación será en el auditorio de la escuela.
 La ceremonia de fin de curso se celebrará en el auditorio de la escuela.
+La graduación es en el auditorio de la escuela.
+La ceremonia de graduación es en el auditorio de la escuela.
+La graduación tiene lugar en el auditorio de la escuela.
 La graduación se celebrará en el salón de actos del instituto.
 La graduación se celebra en el salón de actos del instituto.
 La graduación se celebrará en el auditorio de la escuela.
 La ceremonia de graduación tendrá lugar en el salón de actos del colegio.
+La ceremonia de graduación tiene lugar en el salón de actos del instituto.
 # es falsos | Para mi cumpleaños, mi abuela me preparó una tarta de chocolate con nata.
 Para mi cumpleaños, mi abuela me horneó un pastel de chocolate con crema.
 Para mi cumpleaños, mi abuela me ha hecho una tarta de chocolate con nata.
@@ -16645,21 +17026,29 @@ El director de orquesta se inclinó profundamente ante el público al final de l
 El director de orquesta se inclinó profundamente ante el público al acabar la ópera.
 # es falsos | Mañana tengo cita con el dentista a primera hora, así que llegaré más tarde.
 Tengo cita en el dentista mañana a primera hora, así que llegaré después.
+Tengo cita en el dentista mañana a primera hora, así que llego más tarde.
 Mañana tengo cita en el dentista a primera hora, así que llegaré después.
 Mañana por la mañana tengo cita en el dentista, por eso llegaré después.
 Mañana por la mañana tengo cita en el dentista, por eso llegaré más tarde.
+Mañana tengo cita en el dentista a primera hora, así que llego más tarde.
 Tengo cita con el dentista mañana a primera hora, así que llegaré después.
 Tengo hora con el dentista mañana a primera hora, así que llegaré después.
 Tengo hora en el dentista mañana a primera hora, así que llegaré después.
 Tengo hora con el dentista mañana a primera hora, así que llegaré más tarde.
+Tengo hora con el dentista mañana a primera hora, así que llego más tarde.
 Tengo hora en el dentista mañana a primera hora, así que llegaré más tarde.
+Tengo hora en el dentista mañana a primera hora, así que llego más tarde.
+Tengo cita con el dentista mañana a primera hora, así que llego más tarde.
 Mañana tengo hora con el dentista a primera hora, así que llegaré después.
 Mañana por la mañana tengo hora con el dentista, por eso llegaré después.
 Mañana tengo hora en el dentista a primera hora, así que llegaré después.
 Mañana por la mañana tengo hora en el dentista, por eso llegaré después.
 Mañana por la mañana tengo cita con el dentista, por eso llegaré después.
 Mañana por la mañana tengo hora con el dentista, por eso llegaré más tarde.
+Mañana tengo hora con el dentista a primera hora, así que llego más tarde.
 Mañana por la mañana tengo hora en el dentista, por eso llegaré más tarde.
+Mañana tengo hora en el dentista a primera hora, así que llego más tarde.
+Mañana por la mañana tengo cita con el dentista, por eso llego más tarde.
 Mañana tengo cita con el dentista, por la mañana, así que vendré más tarde.
 Mañana tengo cita en el dentista, por la mañana, así que vendré más tarde.
 Tengo cita con el dentista mañana por la mañana, así que vendré más tarde.

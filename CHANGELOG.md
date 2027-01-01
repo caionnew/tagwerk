@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.12
+**Präsens für die Zukunft:** „Si sigues trabajando así, al final acabas enfermo“ zählte als falsch, obwohl man das genau so sagt. Jetzt gilt das Präsens in 34 weiteren Sätzen, in denen es wie im Deutschen für die Zukunft steht (La boda se celebra en …, I sommar hyr vi en husbil …), und umgekehrt das Futur in 38 Sätzen, in denen bisher nur das Präsens galt (Nos veremos mañana, Vi ska åka till Göteborg i morgon).
+**Nicht überall:** Bei Vermutungen („Er wird wohl Hunger haben“) bleibt das Futur nötig, sonst wird aus der Vermutung eine Feststellung.
+
 ## 27.1.11
 **„Me cuesta cada vez más levantarme temprano“ zählte als falsch,** obwohl es richtig ist. „Me cuesta cada vez más madrugar“ und „Cada vez me cuesta más levantarme temprano“ galten schon, nur beides zusammen nicht.
 **Derselbe Fehler steckte in 376 Sätzen.** Die App setzt solche Hälften jetzt selbst zusammen, wenn beide in geltenden Fassungen stehen. Dadurch gelten rund 2.700 richtige Übersetzungen mehr, jede neue ist gelesen. Was dabei falsch herauskam, etwa „Simhallen är stängt“, zählt weiter als falsch.

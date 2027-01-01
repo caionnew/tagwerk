@@ -53,3 +53,13 @@ test('Die geschärften Sätze: mit der Zeitangabe gilt die andere Zeitform nicht
     assert.equal(judge(l, t, good, nm), 'ok', good); assert.equal(judge(l, t, bad, nm), 'bad', bad);
   }
 });
+
+// Gemeldet am 1.1.2027: „… al final acabas enfermo“ zählte als falsch. Präsens und Futur gelten beide, wo man beide sagt (docs/CONTENT.md)
+test('Zukunft: Präsens und Futur gelten beide, in einer Vermutung nur das Futur', () => {
+  const judge = (l, de, s) => { const it = BANK[l].find(x => x.de === de); assert.ok(it, de); return app.get('judgeX')(s, answersFor({ type:'free', id:it.id }), l).res; };
+  for (const s of ['acabas enfermo', 'vas a acabar enfermo', 'acabarás enfermo']) assert.equal(judge('es', 'Wenn du so weiterarbeitest, wirst du am Ende noch krank.', 'Si sigues trabajando así, al final ' + s), 'ok', s);
+  for (const s of ['Nos vemos mañana', 'Nos veremos mañana']) assert.equal(judge('es', 'Wir sehen uns morgen.', s), 'ok', s);
+  for (const s of ['I sommar hyr vi en husbil och kör längs norrlandskusten', 'I sommar ska vi hyra en husbil och köra längs norrlandskusten']) assert.equal(judge('sv', 'Diesen Sommer mieten wir ein Wohnmobil und fahren die Küste Norrlands entlang.', s), 'ok', s);
+  assert.notEqual(judge('es', 'Es klingelt. Das wird wohl der Postbote sein.', 'Llaman a la puerta. Es el cartero.'), 'ok');
+  assert.notEqual(judge('es', 'Wenn du so weiterarbeitest, wirst du am Ende noch krank.', 'Si sigues trabajando así, al final acabaste enfermo'), 'ok');
+});

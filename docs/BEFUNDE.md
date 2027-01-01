@@ -2,6 +2,12 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Präsens für die Zukunft („… al final acabas enfermo“, 1.1.2027), behoben in 27.1.12
+
+- **Suchlauf:** jede Fassung mit Futur (fut, ir a, ska, kommer att) einmal ins Präsens gesetzt: In 93 von 147 Sätzen zählte das als falsch. 34 davon sind Lücken, 29 sind Vermutungen und bleiben, der Rest hat eine andere Bedeutung (Absicht, „sollen“) oder ist kein richtiger Satz.
+- **Gegenrichtung:** Sätze mit Zukunft im Deutschen, in denen nur das Präsens galt: 38 ergänzt.
+- **Ergebnis:** 497 Fassungen mehr in 70 Sätzen, alle gelesen.
+
 ## Richtige Antwort als falsch gewertet („Me cuesta cada vez más levantarme temprano“, 1.1.2027), behoben in 27.1.11
 
 - **Ursache:** Kombiniert wurden nur Änderungen, die sich nicht berühren. „Me cuesta cada vez más“ und „levantarme temprano“ stoßen aneinander, also galt jede Hälfte nur in ihrer eigenen Fassung. Die Erklärung darunter nannte „me cuesta“ sogar als richtig.

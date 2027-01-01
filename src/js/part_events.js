@@ -440,6 +440,10 @@ const ACTIONS = {
   'topic'(b, e, r, a){ openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); },
   'toptab'(b, e, r, a){ if (S.pop && S.pop.type === 'topic') { S.pop.enter = b.dataset.t === 'num' && S.pop.tab !== 'num'; S.pop.tab = b.dataset.t; const inn = document.querySelector('.popin'); if (inn) inn.scrollTop = 0; renderPopup(); } },
   'ref'(b, e, r, a){ S.ref = b.dataset.r; S.kultCat = null; S.refFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'extra'; goView('ref'); },
+  'yearfold'(b){
+    const y = b.dataset.y; S.yearOpen = Object.assign({}, S.yearOpen, { [y]:b.getAttribute('aria-expanded') !== 'true' }); render();
+    const el = /** @type {HTMLElement} */ (document.querySelector(`[data-a=yearfold][data-y="${y}"]`)); if (el) el.focus({ preventScroll:true });
+  },
   'wayfold'(b, e, r, a){
     const y = b.dataset.y; S.wayOpen = Object.assign({}, S.wayOpen, { [y]:!(S.wayOpen && S.wayOpen[y]) }); S.wayAnim = S.wayOpen[y] ? y : null; render(); const el = document.querySelector(`[data-a=wayfold][data-y="${y}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
   },

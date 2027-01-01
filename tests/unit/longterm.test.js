@@ -34,7 +34,8 @@ test('Jahr für Jahr: Übungstage, längste Serie, je Sprache Aufgaben', () => {
   assert.ok(ys.length >= 5);
   const full = ys.find(y => !y.current && y.days >= 365);
   assert.ok(full, 'ein volles Jahr');
-  assert.equal(full.run, full.days);
+  // Die Serie läuft über Neujahr weiter: Am Jahresende steht der Stand vom 31.12., nicht nur die Tage dieses Jahres
+  assert.equal(full.run, app.run(`dayDiff('${full.y}-12-31', addDays(today(), -${DAYS})) + 1`));
   assert.equal(full.sv.n + full.es.n, full.n);
   assert.ok(app.run('yearsHtml()').includes('Jahr für Jahr'));
 });

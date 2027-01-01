@@ -293,6 +293,8 @@ function mileHtml(r){
 // Monatsbilanz beim ersten Tagwerk eines Monats: drei Zahlen und der Vormonat als Kalender in derselben Kodierung wie „Übungstage“
 function monthHtml(mo){
   if (!mo) return '';
+  // Vormonat ohne Übung: nur das Vorjahr
+  if (!mo.days && mo.year) return `<section class="month" aria-label="Rückblick ${mo.year.y}"><p class="mile-eb">Dein Jahr ${mo.year.y}</p><p class="legend">${spanText(mo.year).replace(/^an/, 'An')}</p></section>`;
   const [Y, M] = mo.ym.split('-').map(Number), first = `${mo.ym}-01`, nDays = new Date(Y, M, 0).getDate(), lead = (dateOf(first).getDay() + 6) % 7;
   const cell = 20, gap = 4, step = cell + gap, top = 16, free = streakData().free;
   let out = ['M', 'D', 'M', 'D', 'F', 'S', 'S'].map((w, i) => `<text x="${i * step + cell / 2}" y="10" text-anchor="middle">${w}</text>`).join('') + '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>';

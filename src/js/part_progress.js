@@ -26,7 +26,7 @@ function spanTotals(prefix){
 }
 // „an 31 Tagen geübt, 2.297 Aufgaben, …“ mit genau einem Punkt am Ende, auch nach „Min.“ (mat: Zahl; fehlt in gespeicherten
 // Rundenenden vor 27.1.1)
-const spanText = s => `an ${plural(s.days, 'Tag', 'Tagen')} geübt, ${s.n.toLocaleString('de-DE')} Aufgaben${s.secs ? `, ${fmtMin(s.secs)}` : ''}${s.mat ? `, ${plural(s.mat, 'Satz', 'Sätze')} neu gefestigt` : ''}`.replace(/\.?$/, '.');
+const spanText = s => `an ${plural(s.days, 'Tag', 'Tagen')} geübt, ${s.n.toLocaleString('de-DE')} Aufgaben${s.secs ? `, ${fmtMin(s.secs).replace(/ /g, '\u00a0')}` : ''}${s.mat ? `, ${plural(s.mat, 'Satz', 'Sätze')} neu gefestigt` : ''}`.replace(/\.?$/, '.');
 function calendarSvg(){
   const t = today(), first = lifeTotals().first;
   const since = first ? Math.floor(dayDiff(mondayOf(t), mondayOf(first)) / 7) + 1 : 1;
@@ -156,15 +156,15 @@ function dayCard(ds){
 // (aus den Zeichen je Tag, sonst unbekannt) und Tagwerke; lückenlos vom ersten Monat bis jetzt
 function monthStats(){
   const first = lifeTotals().first; if (!first) return [];
-  const by = {}, L = () => ({ secs:0, n:0, fresh:0, days:0, tw:0 }), M = ym => by[ym] = by[ym] || { ym, days:0, sv:L(), es:L() };
+  const by = {}, L = () => ({ secs:0, n:0, fresh:0, mat:0, days:0, tw:0 }), M = ym => by[ym] = by[ym] || { ym, days:0, sv:L(), es:L() };
   Object.keys(DB.log).forEach(d => {
     const o = M(d.slice(0, 7)); let any = false;
-    ['sv', 'es'].forEach(l => { if (!dayPracticed(d, l)) return; any = true; const x = dayLog(d, l), a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.days++; });
+    ['sv', 'es'].forEach(l => { if (!dayPracticed(d, l)) return; any = true; const x = dayLog(d, l), a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.mat += x.mat || 0; a.days++; });
     if (any) o.days++;
   });
   Object.entries((DB.logArch && DB.logArch.m) || {}).forEach(([ym, A]) => {
     const o = M(ym); o.days += A.days || 0;
-    ['sv', 'es'].forEach(l => { const x = A[l] || {}, a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; if (A.p) a.days += [...A.p].filter(c => c === 'b' || c === (l === 'sv' ? 's' : 'e')).length; else a.noDays = true; });
+    ['sv', 'es'].forEach(l => { const x = A[l] || {}, a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.mat += x.mat || 0; if (A.p) a.days += [...A.p].filter(c => c === 'b' || c === (l === 'sv' ? 's' : 'e')).length; else a.noDays = true; });
   });
   Object.keys(DB.done || {}).forEach(d => { const o = DB.done[d] && by[d.slice(0, 7)]; if (o) ['sv', 'es'].forEach(l => { if (doneIn(d, l)) o[l].tw++; }); });
   const out = [], end = today().slice(0, 7);
@@ -192,9 +192,13 @@ function monthChart(data, sel, avg){
 }
 function monthDetail(o){
   const langs = ['sv', 'es'].filter(l => o[l].secs || o[l].n || o[l].tw);
-  const rows = langs.map(l => { const a = o[l]; return `<tr><th scope="row"><i class="sq ${a.tw ? 'd' : 'p'}${l === 'sv' ? 's' : 'e'}" aria-hidden="true"></i>${LANG[l].deName}</th><td>${a.noDays ? '–' : a.days}</td><td>${a.tw || '–'}</td><td>${a.secs ? hrsTxt(a.secs) : '–'}</td><td>${a.fresh || '–'}</td></tr>`; }).join('');
+  // Seit 27.1.3 Sprachen als Spalten wie in „Jahr für Jahr“, mit Aufgaben und neu gefestigt
+  const v = n => (n ? n.toLocaleString('de-DE') : '–');
+  /** @type {[string, (a:any) => string][]} */
+  const table = [['Übungstage', a => (a.noDays ? '–' : v(a.days))], ['Tagwerke', a => v(a.tw)], ['Aufgaben', a => v(a.n)], ['Stunden', a => (a.secs ? hrsTxt(a.secs) : '–')], ['Neue Sätze', a => v(a.fresh)], ['Neu gefestigt', a => v(a.mat)]];
+  const rows = table.map(([lab, f]) => `<tr><th scope="row">${lab}</th>${langs.map(l => `<td>${f(o[l])}</td>`).join('')}</tr>`).join('');
   const sub = o.days ? `${plural(o.days, 'Übungstag', 'Übungstage')}${o.ym === today().slice(0, 7) ? ', der Monat läuft noch' : ''}` : '';
-  return `<div class="dcard" aria-live="polite"><p class="dc-h">${ymName(o.ym)}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${rows ? `<table class="dt"><thead><tr><th scope="col"><span class="sr-only">Sprache</span></th><th scope="col">Tage</th><th scope="col">Tagwerke</th><th scope="col">Std.</th><th scope="col">neu</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="dc-n">Nicht geübt.</p>'}</div>`;
+  return `<div class="dcard" aria-live="polite"><p class="dc-h">${ymName(o.ym)}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${langs.length ? `<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl</span></th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : '<p class="dc-n">Nicht geübt.</p>'}</div>`;
 }
 function monthsHtml(data){
   const t = today().slice(0, 7), first = data[0].ym;

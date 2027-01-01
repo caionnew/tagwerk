@@ -14,7 +14,7 @@ interface Zustand {
   // Heute, Postkarten, Reihen, Lesen, Nachsprechen, Schreiben, Radio
   greetAnim?: any; postSide?: any; postTab?: any; series?: any; text?: any; wikiErr?: any; shadow?: any; write?: any; tell?: any; dlg?: any; radio?: any;
   // Fortschritt: Reiter, aufgeklappte Teile, gewählte Tage und Wochen, Stelle beim Scrollen
-  ptab?: any; errTab?: any; etOpen?: any; wcOpen?: any; colAll?: any; pcAll?: any; pcEnter?: any; pcTab?: any; wayAnim?: any; wayOpen?: any;
+  ptab?: any; errTab?: any; etOpen?: any; wcOpen?: any; colAll?: any; pcAll?: any; pcEnter?: any; pcTab?: any; wayAnim?: any; wayOpen?: any; yearOpen?: any;
   calDay?: any; fcDay?: any; minDay?: any; minMode?: any; moMonth?: any; rtWeek?: any; calScroll?: any; moScroll?: any; rtScroll?: any;
   // Nachschlagen, eigene Sätze, gesammelte Sätze, Einstellungen
   ref?: any; refFrom?: any; kultCat?: any; own?: any; findOpen?: any; tat?: any; settingsFrom?: any;

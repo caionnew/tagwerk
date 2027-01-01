@@ -2,6 +2,12 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.3
+**Die längste Serie eines Jahres zählt über Neujahr weiter.** Bisher hätte die Karte 2027 am 1. Januar „1“ gezeigt.
+**Der Jahresrückblick geht nicht mehr verloren,** wenn du im Dezember nicht geübt hast. Im Januar stehen Dezember und Vorjahr auf „Heute“ in einer Karte nebeneinander.
+**„Jahr für Jahr“ zeigt Können:** je Jahr gefestigte und verankerte Sätze, Wörter, Fehlerquote und Behalten. Ältere Jahre sind zugeklappt.
+**Lernzeit je Monat:** Der angetippte Monat nennt auch Aufgaben und neu gefestigte Sätze.
+
 ## 27.1.2
 **Die Zurück-Geste führt aus dem Hörtext wieder an dieselbe Stelle im Tagwerk-Ende.** Vorher sprang die Seite an den Anfang; der Pfeil in der App machte es schon richtig.
 **Für die Entwicklung:** Zwei Browser-Tests erwarten nach dem Jahreswechsel auch Daten mit Jahreszahl.

@@ -2,14 +2,19 @@
 const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'tell', 'dlgs', 'dlg', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
 const linkWords = (text, lang) => String(text).split(' ').map(w => /[A-Za-zÀ-ÿ0-9]/.test(w) ? `<span data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>` : esc(w)).join(' ');
 function monthRecap(){
-  const t = today(), day = Number(t.slice(8, 10));
+  const t = today(), day = Number(t.slice(8, 10)), shown = (DB.used && DB.used.monthShown) || '';
   // Nach dem ersten Tagwerk des Monats steht die Bilanz am Rundenende (monthCard); hier dann nicht noch einmal
-  if (day > 7 || (DB.used && (DB.used.monthShown || '') >= t.slice(0, 7))) return '';
-  const y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7));
-  const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
-  const line = (label, t) => (t.days ? `<p class="recap"><b>${label}:</b> ${spanText(Object.assign({}, t, { mat:t.mat.sv + t.mat.es }))}</p>` : '');
-  const month = line(MONTHS_FULL[pm - 1], spanTotals(`${py}-${String(pm).padStart(2, '0')}`));
-  return month && (m === 1 ? line(`Dein Jahr ${y - 1}`, spanTotals(String(y - 1))) : '') + month;
+  if (day > 7 || shown >= t.slice(0, 7)) return '';
+  const y = Number(t.slice(0, 4)), pm = prevYm(t.slice(0, 7)), mon = MONTHS_FULL[Number(pm.slice(5)) - 1];
+  const flat = s => Object.assign({}, s, { mat:s.mat.sv + s.mat.es });
+  const m = flat(spanTotals(pm));
+  // Das Vorjahr, solange dieses Jahr noch keine Bilanz hatte, auch ohne Übung im Dezember
+  const Y = shown < `${y}-01` ? flat(spanTotals(String(y - 1))) : null;
+  if (!Y || !Y.days) return m.days ? `<p class="recap"><b>${mon}:</b> ${spanText(m)}</p>` : '';
+  const cols = (m.days ? [[mon, m]] : []).concat([[String(y - 1), Y]]);
+  /** @type {[string, (s:any) => string][]} */
+  const rows = [['Übungstage', s => s.days.toLocaleString('de-DE')], ['Aufgaben', s => s.n.toLocaleString('de-DE')], ['Lernzeit', s => (s.secs ? nobr(`${hrsTxt(s.secs)} Std.`) : '–')], ['Neu gefestigt', s => (s.mat ? s.mat.toLocaleString('de-DE') : '–')]];
+  return `<div class="recap"><table class="dt yt rc"><thead><tr><th scope="col"><span class="sr-only">Rückblick</span></th>${cols.map(([h]) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([lab, f]) => `<tr><th scope="row">${lab}</th>${cols.map(([, s]) => `<td>${f(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 // Sprachschalter als Kürzel (seit 24.171.0; vorher „Svenska“ und „Español“ als große Pille links): steht rechts neben dem Zahnrad,
 // auf „Heute“ in der Zeile des Grußes. Vorgelesen wird der Name der Sprache.

@@ -5,6 +5,7 @@
 //   node tools/kombinationen.js --write     (schreibt die Liste neu)
 //   node tools/kombinationen.js             (zeigt sie, mit Zählung)
 //   node tools/kombinationen.js --gekoppelt (Alternativen, die zwei unabhängige Stellen zugleich ändern, während eine allein nicht gilt)
+//   node tools/kombinationen.js --raster    (weitere Kandidaten zum Lesen: gestützt durch zwei Fassungen, aber die Nahtstelle ist neu)
 const fs = require('fs'), path = require('path');
 const { loadApp } = require('../tests/helpers/load.js');
 const FILE = path.join(__dirname, '..', 'tests', 'fixtures', 'kombinationen.txt');
@@ -46,9 +47,31 @@ function coupled(app = loadApp()){
   }));
   return out;
 }
+// Raster mit neuer Naht: Gelten p x, p y und q x für mindestens zwei Paare (p, x), ist q y oft richtig (… más complicado | levantarme
+// temprano), aber nicht so sicher, dass die App es selbst bildet (altGrid in part_head.js). Gute von Hand eintragen.
+function gridded(app = loadApp(), least = 2){
+  const G = k => app.get(k), BANK = G('BANK'), out = [], key = w => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '');
+  ['sv', 'es'].forEach(lang => BANK[lang].forEach(it => {
+    const own = it.alts.slice(0, it.alts.length - (it.made || []).length).concat(it.target), ex = { type:'free', id:it.id, norm:'es' }, P = new Map(), E = new Map(), cand = new Map();
+    own.forEach(s => { const w = s.split(/\s+/), k = w.map(key); for (let i = 1; i < w.length; i++) {
+      const p = k.slice(0, i).join(' '), x = k.slice(i).join(' ');
+      if (!P.has(p)) P.set(p, { t:w.slice(0, i).join(' '), e:new Map() }); P.get(p).e.set(x, w.slice(i).join(' '));
+      if (!E.has(x)) E.set(x, new Set()); E.get(x).add(p);
+    } });
+    P.forEach((v, p) => v.e.forEach((_, x) => E.get(x).forEach(q => { if (q !== p) v.e.forEach((t, y) => {
+      if (x.split(' ')[0] === y.split(' ')[0] || P.get(q).e.has(y)) return;
+      const s = P.get(q).t + ' ' + t; if (!cand.has(s)) cand.set(s, new Set()); cand.get(s).add(p + '|' + x);
+    }); })));
+    const bad = s => G('judgeX')(s, G('answersFor')(ex), lang, G('judgeOpts')(ex)).res === 'bad' && !(G('otherNorm')(ex) && (G('judgeX')(s, G('otherAnswers')(ex), lang, G('judgeOpts')(ex)) || {}).res !== 'bad');
+    const found = [...cand].filter(([s, by]) => by.size >= least && bad(s)).map(([s]) => s);
+    if (found.length) out.push(`# ${lang} | ${it.de} | ${it.target}`, ...found);
+  }));
+  return out;
+}
 module.exports = { listing, coupled, FILE };
 
 if (require.main === module && process.argv.includes('--gekoppelt')) console.log(coupled().join('\n'));
+else if (require.main === module && process.argv.includes('--raster')) console.log(gridded().join('\n'));
 else if (require.main === module) {
   const text = listing(), heads = text.split('\n').filter(l => l.startsWith('# '));
   const count = lang => ({ sentences:heads.filter(l => l.startsWith(`# ${lang} `)).length, made:0 });

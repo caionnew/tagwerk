@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.11
+**„Me cuesta cada vez más levantarme temprano“ zählte als falsch,** obwohl es richtig ist. „Me cuesta cada vez más madrugar“ und „Cada vez me cuesta más levantarme temprano“ galten schon, nur beides zusammen nicht.
+**Derselbe Fehler steckte in 376 Sätzen.** Die App setzt solche Hälften jetzt selbst zusammen, wenn beide in geltenden Fassungen stehen. Dadurch gelten rund 2.700 richtige Übersetzungen mehr, jede neue ist gelesen. Was dabei falsch herauskam, etwa „Simhallen är stängt“, zählt weiter als falsch.
+
 ## 27.1.10
 **Kalender „Übungstage“:** Am 1. Januar hing ein graues L am Kästchen von heute. Das war die Linie zwischen 2026 und 2027; sie kommt jetzt erst am 7. Januar, wenn auf beiden Seiten überall Tage stehen. Der Jahreswechsel steht ab dem ersten Montag im Januar als „Jan 27“ darüber.
 **Ränder nicht mehr abgeschnitten:** Der helle Rand um heute war in der letzten Spalte rechts und sonntags auch unten abgeschnitten, im Monatsblatt ebenso der Rand um den gewählten Tag. Bei geteilten Kästchen ragt das Orange nicht mehr als kleine Spitze über die runden Ecken.

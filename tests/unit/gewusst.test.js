@@ -98,13 +98,13 @@ test('„Doch gewusst“: bleibt stehen, grün, zurücknehmbar; zählt bei „We
 test('„Doch gewusst“ bei jeder falschen Antwort, auch bei mehreren Stellen, Auswahl und Lücke; nicht nach „Weiß ich nicht“', () => {
   const offered = (ex, input, lang = 'es') => assert.match(play(ex, lang, [input, input]).steps.pop().view, /data-a="knew"/, input);
   // Zwei Stellen, Wort abgeschnitten, zu früh geprüft: bis 24.161.0 ohne „Vertippt“
-  offered(FREE, 'La obra del aeropuerto nuevo costó más de mil millones de dólares');
+  offered(FREE, 'La obra del aeropuerto viejo costó más de mil millones de dólares');
   offered(FREE, 'La construcción del aeropuerto nuevo costó más de mil mill');
   offered(FREE, 'La construcción del');
   offered({ type:'cloze', id:FLUG.id }, 'mil miles');
   const r = play(FREE, 'es', ['La construcción del aeropuerto nuevo costó más de mil millones de dólares'], 'knew,next');
   assert.equal(r.after.slips.slip, 1);
-  const two = play(FREE, 'es', ['La obra del aeropuerto nuevo costó más de mil millones de dólares'], 'knew,next');
+  const two = play(FREE, 'es', ['La obra del aeropuerto viejo costó más de mil millones de dólares'], 'knew,next');
   assert.deepEqual([two.after.ok, two.after.slips.knew, two.after.slips.slip || 0], [1, 1, 0], 'zwei Stellen: gewusst, aber nicht als Vertippen gezählt');
   // Auswahl (Genus): verrutscht
   const g = run(`(() => { DB = freshDB(); const d = GENS.genus_sv.make(); const ex = { type:'gen', gen:'genus_sv', data:d };

@@ -629,12 +629,42 @@ function esReorder(s, keepCap){
   }
   return out;
 }
-// Erzeugte Fassungen eines Satzes: Kombinationen, dann -se zu jeder Fassung mit -ra. Ohne Doppelte, ohne „nicht:“,
+// Raster (seit 27.1.11): Gelten „p x“, „p y“ und „q x“, gilt auch „q y“ (Me cuesta cada vez más madrugar; Cada vez me cuesta más madrugar /
+// levantarme temprano → Me cuesta cada vez más levantarme temprano). altCombos sieht das nicht, wenn die Änderungen aneinanderstoßen.
+// Damit kein Unsinn entsteht: Die Nahtstelle kommt so in einer geltenden Fassung vor, kein Wort öfter als in allen Fassungen, und
+// was in jeder steht, fehlt nicht.
+function altGrid(target, alts){
+  if (alts.length < 2) return [];
+  const own = [target].concat(alts).map(s => s.split(/\s+/)), K = own.map(w => w.map(altKey)), heads = new Map(), tails = new Map(), seam = new Map(), most = {}, out = [];
+  const count = ks => ks.reduce((c, k) => { c[k] = (c[k] || 0) + 1; return c; }, {}), N = K.map(count);
+  N.forEach(c => Object.keys(c).forEach(k => { most[k] = Math.max(most[k] || 0, c[k]); }));
+  const must = Object.keys(N[0]).filter(k => N.every(c => c[k]));
+  K.forEach((ks, r) => { for (let i = 1; i < ks.length; i++) {
+    const p = ks.slice(0, i).join(' '), x = ks.slice(i).join(' ');
+    const at = ks[i - 1] + ' ' + ks[i]; seam.set(at, (seam.get(at) || []).concat(wordParts(own[r][i - 1]).post));
+    if (!heads.has(p)) heads.set(p, { w:own[r].slice(0, i), end:own[r][ks.length - 1], tails:new Map() });
+    heads.get(p).tails.set(x, own[r].slice(i));
+    if (!tails.has(x)) tails.set(x, new Set()); tails.get(x).add(p);
+  } });
+  const last = p => p.slice(p.lastIndexOf(' ') + 1), first = x => x.split(' ', 1)[0], seen = new Set();
+  heads.forEach((P, p) => { if (P.tails.size < 2) return; P.tails.forEach((_, x) => tails.get(x).forEach(q => { if (q === p) return; const Q = heads.get(q); P.tails.forEach((w, y) => {
+    if (first(y) === first(x) || Q.tails.has(y) || seen.has(q + ' ' + y) || !seam.has(last(q) + ' ' + first(y))) return;
+    seen.add(q + ' ' + y);
+    if (endsSentence(Q.w[Q.w.length - 1]) !== endsSentence(P.w[P.w.length - 1])) return;
+    const c = count((q + ' ' + y).split(' ')); if (Object.keys(c).some(k => c[k] > most[k]) || must.some(k => !c[k])) return;
+    // Das Satzzeichen am Ende kommt vom Anfang: Er sagt, ob es eine Frage ist
+    // An der Naht bleibt das Zeichen vom Anfang, wenn es dort in einer Fassung steht, sonst gilt deren (… tierras, nicht desprendimiento, de)
+    const z = wordParts(w[w.length - 1]), n = wordParts(Q.w[Q.w.length - 1]), at = seam.get(last(q) + ' ' + first(y));
+    out.push([...Q.w.slice(0, -1), n.pre + n.core + (at.includes(n.post) ? n.post : at[0]), ...w.slice(0, -1), z.pre + z.core + wordParts(Q.end).post].join(' '));
+  }); })); });
+  return out;
+}
+// Erzeugte Fassungen eines Satzes: Kombinationen und Raster, dann -se zu jeder Fassung mit -ra. Ohne Doppelte, ohne „nicht:“,
 // ohne Fassungen, die Formen beider Normen mischen (he perdido … salí).
 const ES_RA = /\p{L}ra(s|mos|is|n)?(?!\p{L})/u;
 function altsMade(lang, target, alts, not, marks){
   const se = s => (lang === 'es' && ES_RA.test(s) ? esSeVariants(s) : []);
-  const own = [target].concat(alts), combos = altCombos(target, alts), ownSe = own.map(se);
+  const own = [target].concat(alts), combos = altCombos(target, alts).concat(altGrid(target, alts)), ownSe = own.map(se);
   if (!combos.length && !ownSe.some(x => x.length) && lang !== 'es') return [];
   const key = s => norm(s, lang), seen = new Set(own.map(key)), bad = new Set(not.map(key)), out = [];
   const add = s => {

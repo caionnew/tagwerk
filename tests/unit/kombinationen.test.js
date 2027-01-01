@@ -45,6 +45,23 @@ test('Kombination: Was eine Alternative zusammen ändert, bleibt zusammen; berü
   assert.deepEqual(combos('Ayer fui al cine con mi hermano.', ['Anoche fui al teatro con mi hermana.', 'Ayer fui al cine con mi primo.']), []);
 });
 
+test('Raster: Gelten p x, p y und q x, gilt auch q y; ohne fremde Naht, doppelte oder fehlende Wörter', () => {
+  // Gemeldet am 1.1.2027: beide Hälften galten in anderen Fassungen, zusammen zählte es als falsch
+  const es = item('es', 'Cada vez se me hace más difícil madrugar.');
+  for (const s of ['Me cuesta cada vez más levantarme temprano', 'Cada vez me cuesta más levantarme pronto', 'Me resulta cada vez más difícil madrugar']) assert.equal(judge(es, s), 'ok', s);
+  for (const s of ['Me cuesta más levantarme temprano cada día', 'Me cuesta cada vez más difícil madrugar', 'Cada vez se me cuesta más madrugar']) assert.equal(judge(es, s), 'bad', s);
+  const grid = (t, a) => [...app.get('altGrid')(t, a)];
+  assert.deepEqual(grid('Cada vez se me hace más difícil madrugar.', ['Cada vez me cuesta más madrugar.', 'Cada vez me cuesta más levantarme temprano.', 'Me cuesta cada vez más madrugar.']), ['Me cuesta cada vez más levantarme temprano.']);
+  // Die Naht „solo las“ steht in keiner Fassung; zweimal „ya“ auch nicht
+  assert.deepEqual(grid('Ya se lo he dicho.', ['Ya se lo dije.', 'Se lo he dicho ya.']), []);
+  // Ob es eine Frage ist, sagt der Anfang
+  assert.ok(grid('Stäng av lampan, tack.', ['Stäng av ljuset, tack.', 'Kan du stänga av ljuset?', 'Kan du stänga av lampan?']).every(s => /^Kan/.test(s) === /\?$/.test(s)));
+  // Geschlecht: simhallen ist stängd, badhuset stängt
+  const sv = item('sv', 'Badhuset är stängt tills vidare på grund av renovering.');
+  assert.equal(judge(sv, 'Simhallen är stängd tills vidare på grund av renovering'), 'ok');
+  assert.notEqual(judge(sv, 'Simhallen är stängt tills vidare på grund av renovering'), 'ok');
+});
+
 test('Kombination: Großschreibung und Satzzeichen wie in einem geschriebenen Satz', () => {
   assert.ok(item('es', '¿Las llaves? Me las dejé en casa.').made.includes('¿Las llaves? Las he dejado en casa.'));
   assert.ok(item('es', '¿Lo de agosto? Se lo comenté a la jefa esta mañana y no puso pegas.').made.includes('¿Lo de agosto? Esta mañana se lo dije a la jefa y no puso pegas.'));
@@ -52,7 +69,7 @@ test('Kombination: Großschreibung und Satzzeichen wie in einem geschriebenen Sa
   // Das Komma vor einer angehängten Stelle bleibt (… la madrugada, más o menos)
   assert.ok(item('es', 'Cuando sonó la alarma, serían más o menos las cuatro de la madrugada.').made.includes('Cuando saltó la alarma, serían las cuatro de la madrugada, más o menos.'));
   for (const lang of ['sv', 'es']) for (const it of BANK[lang]) for (const s of it.made || []) {
-    assert.match(s, /^[¿¡"„«]*\p{Lu}/u, s);
+    assert.match(s, /^[¿¡"„«]*[\p{Lu}\d]/u, s);
     assert.doesNotMatch(s, /[,;:][.!?]$|\s[,.;:!?]|[,;:]{2}/, s);
   }
 });

@@ -2,6 +2,13 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Richtige Antwort als falsch gewertet („Me cuesta cada vez más levantarme temprano“, 1.1.2027), behoben in 27.1.11
+
+- **Ursache:** Kombiniert wurden nur Änderungen, die sich nicht berühren. „Me cuesta cada vez más“ und „levantarme temprano“ stoßen aneinander, also galt jede Hälfte nur in ihrer eigenen Fassung. Die Erklärung darunter nannte „me cuesta“ sogar als richtig.
+- **Umfang:** dieselbe Lücke in 376 von 1.781 Sätzen. Jetzt gelten 2.696 Fassungen mehr, keine ist weggefallen. 306 davon sind von Hand eingetragen, den Rest bildet die neue Regel; alle neuen gelesen, 116 waren falsch und stehen mit `nicht:` in den Alternativen.
+- **Gegenprobe:** Ein Suchlauf nach Erklärungen mit „Auch: …“, deren Beispiel in keiner Fassung steht, gab 24 Treffer. Neun davon sind mögliche Übersetzungen, alle gelten; der Rest sind Regeln und andere Beispiele.
+- **Offen:** `node tools/kombinationen.js --raster` nennt weitere Kandidaten mit neuer Nahtstelle. Die mit mehrfacher Stütze sind in zwei Runden gelesen; durch die neuen Fassungen kommen immer wieder einzelne dazu, am besten nach dem nächsten Satzpaket wieder ansehen.
+
 ## Was steht wo im „Fortschritt“? (Frage vom 1.1.2027), erledigt in 27.1.9
 
 Gemessen am 20.1.2027 und 15.6.2028 auf 412 × 800: „Alle“ 3,5 bis 4 Bildschirme, eine Sprache 4,9 bis 5,5, mit sieben bis neun gleichrangigen kleinen Überschriften hintereinander.

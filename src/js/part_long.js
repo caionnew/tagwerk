@@ -355,8 +355,8 @@ function yearStats(){
   const by = {};
   Object.keys(DB.log || {}).forEach(d => {
     const y = d.slice(0, 4), Y = by[y] = by[y] || { y, days:0, done:0, secs:0, n:0, sv:{ fresh:0, mat:0, secs:0, n:0 }, es:{ fresh:0, mat:0, secs:0, n:0 }, months:{} };
-    let any = false;
-    ['sv', 'es'].forEach(l => { const x = dayLog(d, l); if (x.n) any = true; ['fresh', 'mat', 'secs', 'n'].forEach(k => { Y[l][k] += x[k] || 0; }); Y.secs += x.secs || 0; Y.n += x.n || 0; });
+    const any = dayPracticed(d, 'sv') || dayPracticed(d, 'es');
+    ['sv', 'es'].forEach(l => { const x = dayLog(d, l); ['fresh', 'mat', 'secs', 'n'].forEach(k => { Y[l][k] += x[k] || 0; }); Y.secs += x.secs || 0; Y.n += x.n || 0; });
     if (any) { Y.days++; const m = d.slice(5, 7); Y.months[m] = (Y.months[m] || 0) + (dayLog(d, 'sv').secs || 0) + (dayLog(d, 'es').secs || 0); }
   });
   const AM = (DB.logArch && DB.logArch.m) || {};

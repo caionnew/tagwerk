@@ -180,11 +180,12 @@ test('Monatsbilanz: beim ersten Tagwerk des Monats, einmal; danach keine Monatsz
   fixClock(app, 2026, 12, 3);
   assert.equal(J('today()'), '2026-12-03');
   const log = {}, done = {};
-  for (let d = 1; d <= 30; d++) { const k = `2026-11-${String(d).padStart(2, '0')}`; if (d % 4 === 0) continue; log[k] = { sv:{ n:20, secs:600, mc:d } }; if (d % 2) done[k] = true; }
+  for (let d = 1; d <= 30; d++) { const k = `2026-11-${String(d).padStart(2, '0')}`; if (d % 4 === 0) continue; log[k] = { sv:{ n:120, secs:600, mc:d, mat:1 } }; if (d % 2) done[k] = true; }
   app.run(`DB.log = ${JSON.stringify(log)}; DB.done = ${JSON.stringify(done)}; DB.done['2026-12-03'] = true; DB.used = {};`);
   assert.match(app.run('monthRecap()'), /November:/);
+  assert.match(text(app.run('monthRecap()')), /an 23 Tagen geübt, 2\.760 Aufgaben, 3 Std\. 50 Min\., 23 Sätze neu gefestigt\./);
   const m = J('monthCard()');
-  assert.equal(m.ym, '2026-11'); assert.equal(m.days, 23); assert.equal(m.tw, Object.keys(done).length); assert.equal(m.gain.sv, 30);
+  assert.equal(m.ym, '2026-11'); assert.equal(m.days, 23); assert.equal(m.tw, Object.keys(done).length); assert.equal(m.gain.sv, 23);
   assert.equal(J('monthCard()'), null, 'nur einmal je Monat');
   assert.equal(app.run('monthRecap()'), '', 'Heute zeigt die Zeile danach nicht mehr');
   const h = app.run(`monthHtml(${JSON.stringify(m)})`);
@@ -198,10 +199,10 @@ test('Monatsbilanz: beim ersten Tagwerk des Monats, einmal; danach keine Monatsz
 test('Monatsbilanz im Januar: dazu das Vorjahr in einer Zeile', () => {
   const { app, J } = setup();
   fixClock(app, 2027, 1, 2);
-  app.run(`DB.log = { '2026-03-04':{ es:{ n:30, secs:900 } }, '2026-12-10':{ sv:{ n:20, secs:600 } } }; DB.done = { '2026-12-10':true, '2027-01-02':true };`);
+  app.run(`DB.log = { '2026-03-04':{ es:{ n:30, secs:3000, mat:2 } }, '2026-12-10':{ sv:{ n:20, secs:540, mat:1 } } }; DB.done = { '2026-12-10':true, '2027-01-02':true };`);
   const m = J('monthCard()');
-  assert.equal(m.ym, '2026-12'); assert.deepEqual(m.year, { y:2026, days:2, n:50, secs:1500 });
-  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /Dein Jahr 2026: an 2 Tagen geübt, 50 Aufgaben/);
+  assert.equal(m.ym, '2026-12'); assert.deepEqual(m.year, { y:2026, days:2, n:50, secs:3540, mat:3 });
+  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /Dein Jahr 2026: an 2 Tagen geübt, 50 Aufgaben, 59 Min\., 3 Sätze neu gefestigt\.$/);
 });
 
 test('Tageskarte im Kalender nennt die Etappen dieses Tages', () => {

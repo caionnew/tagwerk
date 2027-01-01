@@ -6,21 +6,10 @@ function monthRecap(){
   // Nach dem ersten Tagwerk des Monats steht die Bilanz am Rundenende (monthCard); hier dann nicht noch einmal
   if (day > 7 || (DB.used && (DB.used.monthShown || '') >= t.slice(0, 7))) return '';
   const y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7));
-  const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y, prefix = `${py}-${String(pm).padStart(2, '0')}-`;
-  let days = 0, n = 0, secs = 0, mat = 0;
-  Object.keys(DB.log).filter(k => k.startsWith(prefix)).forEach(k => {
-    let any = false;
-    ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (x.n) { any = true; n += x.n; } secs += x.secs || 0; mat += x.mat || 0; });
-    if (any) days++;
-  });
-  if (!n) return '';
-  let yearLine = '';
-  if (m === 1) {
-    let yd = 0, yn = 0, ys = 0, ym = 0;
-    Object.keys(DB.log).filter(k => k.startsWith(`${y - 1}-`)).forEach(k => { let any = false; ['sv', 'es'].forEach(l => { const x = dayLog(k, l); if (x.n) { any = true; yn += x.n; } ys += x.secs || 0; ym += x.mat || 0; }); if (any) yd++; });
-    if (yd) yearLine = `<p class="recap"><b>Dein Jahr ${y - 1}:</b> an ${plural(yd, 'Tag', 'Tagen')} geübt, ${yn.toLocaleString('de-DE')} Aufgaben${ys ? `, ${fmtMin(ys)}` : ''}${ym ? `, ${plural(ym, 'Satz', 'Sätze')} neu gefestigt` : ''}.</p>`;
-  }
-  return yearLine + `<p class="recap"><b>${MONTHS_FULL[pm - 1]}:</b> an ${plural(days, 'Tag', 'Tagen')} geübt, ${n} Aufgaben${secs ? `, ${fmtMin(secs)}` : ''}${mat ? `, ${plural(mat, 'Satz', 'Sätze')} neu gefestigt` : ''}.</p>`;
+  const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
+  const line = (label, t) => (t.days ? `<p class="recap"><b>${label}:</b> ${spanText(Object.assign({}, t, { mat:t.mat.sv + t.mat.es }))}</p>` : '');
+  const month = line(MONTHS_FULL[pm - 1], spanTotals(`${py}-${String(pm).padStart(2, '0')}`));
+  return month && (m === 1 ? line(`Dein Jahr ${y - 1}`, spanTotals(String(y - 1))) : '') + month;
 }
 // Sprachschalter als Kürzel (seit 24.171.0; vorher „Svenska“ und „Español“ als große Pille links): steht rechts neben dem Zahnrad,
 // auf „Heute“ in der Zeile des Grußes. Vorgelesen wird der Name der Sprache.

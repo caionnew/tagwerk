@@ -850,6 +850,7 @@ html[data-sky="light"] .sky-glut b{ background:#FF9A3C; box-shadow:0 0 5px 1px r
 @media (prefers-reduced-motion: reduce){ .stamp.seal.draw .sl{ stroke-dashoffset:0; animation:none; } }
 .mile, .month{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:12px 14px 10px; margin:12px 0 14px; }
 .month{ margin-top:16px; }
+.month-year{ margin:10px 0 0; padding-top:10px; border-top:1px solid var(--line); font-size:var(--fs-5); }
 .mile-eb{ font-size:var(--fs-4); color:var(--muted); font-weight:var(--fw-semibold); margin:0 0 4px; }
 .mile .mile-eb + .msents, .mile .mr-x + .mile-eb, .mrail + .mile-eb{ margin-top:10px; }
 .mrail{ list-style:none; margin:2px 0 4px; padding:0; }

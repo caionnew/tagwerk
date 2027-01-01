@@ -14,6 +14,19 @@ function fmtMin(secs, minsOnly){
   if (m < 60 || minsOnly) return m.toLocaleString('de-DE') + ' Min.';
   return Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '');
 }
+// Ein Monat („2026-12“) oder Jahr („2026“) in Zahlen, für die Rückblicke auf „Heute“ und am Rundenende: eine Rechnung, damit
+// beide dasselbe sagen. Neu gefestigt zählt wie in „Jahr für Jahr“ die erstmals gefestigten Sätze (Protokoll mat).
+function spanTotals(prefix){
+  const s = { days:0, n:0, secs:0, mat:{ sv:0, es:0 } };
+  Object.keys(DB.log || {}).filter(d => d.startsWith(prefix + '-')).forEach(d => {
+    if (dayPracticed(d, 'sv') || dayPracticed(d, 'es')) s.days++;
+    ['sv', 'es'].forEach(l => { const x = dayLog(d, l); s.n += x.n || 0; s.secs += x.secs || 0; s.mat[l] += x.mat || 0; });
+  });
+  return s;
+}
+// „an 31 Tagen geübt, 2.297 Aufgaben, …“ mit genau einem Punkt am Ende, auch nach „Min.“ (mat: Zahl; fehlt in gespeicherten
+// Rundenenden vor 27.1.1)
+const spanText = s => `an ${plural(s.days, 'Tag', 'Tagen')} geübt, ${s.n.toLocaleString('de-DE')} Aufgaben${s.secs ? `, ${fmtMin(s.secs)}` : ''}${s.mat ? `, ${plural(s.mat, 'Satz', 'Sätze')} neu gefestigt` : ''}`.replace(/\.?$/, '.');
 function calendarSvg(){
   const t = today(), first = lifeTotals().first;
   const since = first ? Math.floor(dayDiff(mondayOf(t), mondayOf(first)) / 7) + 1 : 1;

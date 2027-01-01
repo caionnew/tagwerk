@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.1
+**Die Rückblicke auf „Heute“ und am Rundenende nennen dieselben Zahlen.** Neu gefestigt waren im Dezember an einer Stelle 132 Sätze, an der anderen 138. Jetzt zählen beide die erstmals gefestigten Sätze, wie „Jahr für Jahr“, und dieselben Übungstage.
+**Außerdem:** Die Jahreszeile am Rundenende nennt die gefestigten Sätze, steht ohne Kasten im Kasten und endet nicht mehr auf „Min..“. „2.297 Aufgaben“ hat auf „Heute“ den Tausenderpunkt.
+
 ## 26.12.82
 **Dein Schnitt bleibt neben der geschätzten Fehlerquote sichtbar.** Im Themenblatt unter „Deine Zahlen“ lag die Schätzung samt Bereich über der gestrichelten Linie des Schnitts, im Balken darüber der Punkt über seinem Strich. Der Schnitt liegt jetzt obenauf und ist kräftiger, auch wenn beide Werte gleich sind. Derselbe Balken auf „Heute“ und in der Themenliste zeigt den Strich ebenso.
 

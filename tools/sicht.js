@@ -250,6 +250,8 @@ const SCENES = [
   ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'), toHead('Lernzeit')]],
   ['jahr-fuer-jahr', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Jahr für Jahr')]],
   ...[['jahr', '2025'], ['jahr-unten', '2025', 1], ['bisher', '2026'], ['monat', '2026-10'], ['erstes', '2023']].map(([n, k, low]) => [`rueckblick-${n}`, () => hardDB(), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), openSpan(k), ...(low ? [p => p.evaluate(() => { const e = document.querySelector('.popin'); e.scrollTop = e.scrollHeight; })] : [])]]),
+  // 27.1.7: neue Sätze auf Anhieb, erst als Zahl, ab dem dritten Monat als Kurve
+  ...[['zwei', 2], ['kurve', 9]].map(([n, k]) => [`anhieb-${n}`, () => { const d = jahreDB('es'); d.first = { es:Object.fromEntries(Array.from({ length:k }, (_, i) => [`2026-${String(12 - k + i).padStart(2, '0')}`, { 'serestar:3':[10 + i, Math.max(2, 6 - (i >> 1))], 'porpara:2':[14, 4], 'pasado:1':[20 - i, 3] }])) }; return d; }, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=es]'), toHead('Neue Sätze auf Anhieb')]]),
   // 27.1.6: ein Tag des Monats angetippt
   ['rueckblick-tag', () => hardDB(), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), openSpan('2026-10'), click('#pop [data-a=spday][data-d="2026-10-15"]')]],
   ['koennen-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Jahr für Jahr')]],

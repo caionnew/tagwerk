@@ -457,6 +457,7 @@ function viewProgress(){
   <h2 class="grp">Wiederholungen und neue Sätze</h2>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>
   ${forecastHtml(fc, pastDays(lang, fc[0].ds))}
+  ${anhiebHtml(lang)}
   ${topicListHtml(lang)}
   ${errorWaysHtml(lang)}
   ${hearLevelsHtml(lang)}

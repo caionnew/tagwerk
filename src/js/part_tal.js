@@ -23,9 +23,9 @@ function talItem(id){
 }
 const talEntry = (lang, p, clear) => { const e = tonEntry(talKey(lang, p, clear), talText(lang, p, clear)); return e && e.t.length === ALLTAG[lang][p].length + 1 ? e : null; };
 /* Nicht jeder Satz einer Aufnahme taugt (seit 26.12.79): Mal klingt ein Wort wie ein anderes. Dann kommt er nur in der anderen Fassung. Je Datei,
-   denn eine neue Aufnahme hat andere Fehler. Gefunden mit tools/gegenhoeren.py, am Klang nachgemessen: igual, haz lo wie igualazo und llamao
-   wie llevado; deutlich postre wie postro. */
-const TAL_AUS = { 'es-tal-2.6ee135f9.ogg':[14, 15], 'es-tald-2.baa8bbb1.ogg':[13] };
+   denn eine neue Aufnahme hat andere Fehler. Gefunden mit tools/gegenhoeren.py, am Klang nachgemessen. Aufnahme vom 1.1.2027: echao wie echo (nach dem ch nur ein o,
+   also „Ich tue …“ statt „Ich habe … getan“); die vom 27.12. hatte drei andere, die deutliche ist jetzt ohne Fund. */
+const TAL_AUS = { 'es-tal-2.531abbdd.ogg':[6] };
 const talHas = (lang, p, k, clear) => { const e = talEntry(lang, p, clear); return !!e && !(TAL_AUS[e.f] || []).includes(k); };
 const talPacks = lang => ALLTAG[lang].map((_, p) => p).filter(p => talEntry(lang, p));
 const talReady = lang => tonCan() && talPacks(lang).length > 0;

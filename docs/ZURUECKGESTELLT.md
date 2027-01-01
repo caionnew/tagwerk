@@ -112,7 +112,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
   - **Gefestigt je Thema im Verlauf (B):** Die Tagesstände haben die Zahl je Thema schon (`snap.t`), ein zweiter Reiter im Diagramm wäre wenig Aufwand. Lohnt, wenn Themen über Monate gefestigt werden; jetzt stünde fast überall eine flache Linie bei 0 bis 3.
   - **Punkt gleitet beim Öffnen vom Schnitt zur Schätzung (C+):** zeigte schön, wie die Antworten die Schätzung vom Schnitt wegziehen, läse sich aber wie eine Veränderung über die Zeit.
   - **Wahrscheinlichkeit über dem Schnitt als Anzeige mit den Schwellen 60 und 90 % (B, schon am 26.11.):** bleibt eine Zeile der Tabelle.
-  - **„Neue Sätze beim ersten Mal richtig“ je Thema ([Fahrplan](IDEEN.md#danach), B+):** gehört als Zeile in diese Tabelle oder als eigener Abschnitt darunter, sobald zwei Monate Daten da sind.
+  - **„Neue Sätze auf Anhieb“ je Thema (C, vorher B+; gerechnet am 1.1.2027):** Auf ein Thema kommen fünf bis sechs neue Sätze im Monat, das sind ±17 Prozentpunkte allein vom Zufall. Umgesetzt ist es je Sprache (27.1.7).
 - **„Höchste Fehlerquoten“: wie viele Zeilen (geprüft am 13.12.; umgesetzt in 24.140.0: bis zu drei über dem Schnitt, dazu jedes klar darüber).** Deine Frage: fest drei?
   - **Fest drei (bis 24.139) (B−):** stellte auch ein Thema unter dem Schnitt als „höchste“ dar, und lagen alle gleich, waren die drei Zufall der Reihenfolge.
   - **Nur klar über Schnitt (B):** genau das, wonach die App handelt, und stabil durch die Hysterese; aber oft wochenlang leer (eine neue Schwäche kommt im Median nach 27 Tagen dazu), und der kurze Weg zum Üben fehlte.
@@ -161,7 +161,7 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
   - **Untere Wilson-Grenze (B):** robust, aber die Reihenfolge widerspricht öfter den Prozent daneben.
   - **Fehler über der eigenen Quote (B):** wo Üben am meisten Fehler spart; eine neue, schwer greifbare Zahl, und die Liste wird leer, wenn alles gleich gut ist.
   - **Bereinigt nach Übungsart (C+):** fachlich am saubersten (Inversion kommt oft als Wortkästchen, Adjektive als getippte Lücke), braucht aber ein neues Feld Thema × Übungsart im Speicher und 30 Tage Daten.
-- **Wochenbilanz zum Schwerpunkt (C+, vorher B−).** Ersetzt durch „neue Sätze beim ersten Mal richtig“ ([Fahrplan](IDEEN.md#danach)): gleiche Übungsform und Stufe statt wechselnder Übungsarten.
+- **Wochenbilanz zum Schwerpunkt (C+, vorher B−).** Ersetzt durch „Neue Sätze auf Anhieb“ (27.1.7): gleiche Übungsform und Stufe statt wechselnder Übungsarten.
 - **Andere Hauptzahl statt „gefestigt“ (geprüft am 20.11.).** „Gefestigt“ bleibt: ehrlicher Bestand dessen, was dauerhaft sitzt, auch wenn die Zahl allein wenig erklärt und in den ersten drei Wochen bauartbedingt 0 ist.
   - **Bezugsgröße „97 von 529“ (B−):** zeigt der Balken „Stand der Sätze“ schon.
   - **Behalten als Hauptzahl (B−):** misst Qualität, nicht Fortschritt, und liegt planmäßig um 90 %. Steht als Zeile darunter.

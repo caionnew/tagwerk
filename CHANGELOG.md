@@ -2,6 +2,11 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.7
+**Neue Statistik: neue Sätze auf Anhieb.** Im Sprach-Tab steht, wie oft dir ein Satz gelingt, den du noch nie gesehen hast. Das misst die Grammatik ohne das Gedächtnis. Gezählt wird das seit November, ab dem dritten Monat kommt eine Kurve dazu. Der Rückblick nennt den Wert je Monat und im Jahr vorher und danach.
+**Umgerechnet auf B2:** Der gezählte Anteil allein führt in die Irre, denn wirst du besser, bekommst du schwerere Sätze. Die App rechnet darum Stufe und Thema heraus und zeigt dazu, wie genau die Schätzung ist.
+**Alltagssprache:** Die neue spanische Aufnahme ist gegengehört. „Le he echao demasiada sal“ klingt darin wie „Le echo …“ und kommt nur noch deutlich gesprochen. Die drei Sätze, die in der alten Aufnahme misslungen waren, sind wieder in beiden Fassungen da.
+
 ## 27.1.6
 **Deine Hörstufe bekommt ein Gedächtnis.** Die App kannte bisher nur die Stufe von heute. Ab jetzt steht sie in jedem Tagesstand, und der Rückblick zeigt sie vorher und danach. Der heutige Wert zählt auch für deinen letzten Tag davor, damit 2027 einen Anfang hat. Im Sprach-Tab steht daneben, wo du vor etwa 30 Tagen warst, wenn sich die Stufe geändert hat.
 **Minuten je Tag und Übungszeiten bleiben erhalten.** Bisher wären die Minuten je Tag nach 400 Tagen und die Uhrzeiten nach 120 Tagen verschwunden. „Minuten je Tag“ gibt es damit auch in alten Monaten, und der Rückblick sagt, zu welcher Zeit du meistens geübt hast.

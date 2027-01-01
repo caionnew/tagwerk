@@ -285,3 +285,22 @@ test('Reiter in Fortschritt folgt der Sprache von Heute, Farbe passt', async ({ 
   await page.click('[data-a=tab][data-v=progress]');
   expect(await state()).toEqual({ body:'sv', tab:'all' });
 });
+
+test('Neue Sätze auf Anhieb: Kurve zum Antippen, Begriff dazu, nichts ragt über den Rand', async ({ page }) => {
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  const db = richDB('sv'), now = new Date(); db.first = { sv:{} };
+  for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); db.first.sv[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`] = { 'bisats:3':[12, 2 + i], 'prep:2':[8, 1] }; }
+  await page.setViewportSize({ width:360, height:780 });
+  await seed(page, db); await page.goto(APP);
+  await page.click('[data-a=tab][data-v=progress]'); await page.click('[data-a=ptab][data-t=sv]');
+  const card = page.locator('.anhc'); await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.pcstat')).toContainText('richtig auf B2');
+  const last = await card.locator('.pcdate').innerText(), box = await card.locator('#anhsvg').boundingBox();
+  await page.mouse.click(box.x + box.width * 0.35, box.y + box.height / 2);
+  await expect(card.locator('.pcdate')).not.toHaveText(last);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+  expect(await card.evaluate(c => Math.max(...[...c.querySelectorAll('.pcv span')].map(s => s.getBoundingClientRect().right)) - c.getBoundingClientRect().right)).toBeLessThanOrEqual(0);
+  await card.locator('.term').click();
+  await expect(page.locator('#pop .pop')).toContainText('Neu auf Anhieb');
+  expect(errors).toEqual([]);
+});

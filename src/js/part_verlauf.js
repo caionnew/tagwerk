@@ -140,7 +140,7 @@ function linearGrid(max, Y){
 // sonst eine je Reihe (vier im Themenblatt in zwei Spalten, die Zahlen sind dort breiter).
 function pcCells(D){
   const lastI = D.pts.length - 1;
-  return `<div class="pcvals" style="--n:${D.cols || D.cells.length}"><p class="pcdate">${esc(D.pts[lastI].label || pcDate(D.pts[lastI].ds))}</p>${D.cells.map((c, j) => `<div class="pcv"><b data-pv="${j}">${esc(c.v[lastI] == null ? '–' : c.v[lastI])}</b><span><i class="${c.key}" aria-hidden="true"></i>${c.label}</span></div>`).join('')}</div>`;
+  return `<div class="pcvals" style="--n:${D.cols || D.cells.length}"><p class="pcdate">${esc(D.pts[lastI].label || pcDate(D.pts[lastI].ds))}</p>${D.cells.map((c, j) => `<div class="pcv"><b data-pv="${j}">${esc(c.v[lastI] == null ? '–' : c.v[lastI])}</b><span>${c.key ? `<i class="${c.key}" aria-hidden="true"></i>` : ''}${c.label}</span></div>`).join('')}</div>`;
 }
 const termBtn = (k, t) => `<button type="button" class="term" data-a="term" data-k="${k}">${t}</button>`;
 // Veränderung: gegen den Punkt etwa 30 Tage zurück, bei kürzerem Verlauf gegen den Anfang

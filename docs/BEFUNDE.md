@@ -2,6 +2,20 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Neue Sätze auf Anhieb: Was die Zahl taugt (1.1.2027), erledigt in 27.1.7
+
+Die Frage vorab: Die Leiter je Thema hält den Anteil richtiger erster Kontakte von selbst um 79 %. Sagt er dann überhaupt etwas? Simuliert mit der echten Satzbank, Auswahl, Leiter und Zählung und einem Lernenden, dessen Können bekannt ist (`tools/anhieb.js`, 100 Läufe je Fall, sieben Monate).
+
+| Anteil der Läufe, in denen Monat 7 über Monat 1 liegt | ohne Fortschritt (soll 50 %) | mit Fortschritt (0,4 Logit je Quartal) |
+|---|---|---|
+| gezählt, alle Stufen | 20 % (sv), 9 % (es) | 77 %, 60 % |
+| gezählt, nur B2 | 42 %, 35 % | 89 %, 67 % |
+| geschätzt, Stufe und Thema herausgerechnet | 62 %, 45 % | 95 %, 98 % |
+
+- **Der gezählte Anteil ist irreführend (D):** Er fällt ohne jede Veränderung, im Spanischen von 75 auf 64 %, weil leichte Sätze zuerst aufgebraucht sind. Der Anteil an B2-Sätzen steigt aus demselben Grund von selbst.
+- **Das Modell (A−)** trifft das wahre Können im Mittel auf 2 bis 4,5 Punkte, sein 50-%-Bereich enthält es in 46 bis 61 % der Fälle. Auch wenn A2 und B1 in Wahrheit viel näher an B2 oder weiter davon weg liegen als angenommen, bleibt die Richtung richtig.
+- **Aufnahme `es:tal-2` gegengehört** (neu seit 1.1.): deutlich ohne Fund, verschliffen drei Verdachte. „he echao“ klingt wie „echo“: nach dem ch ein einziger Laut von 0,12 s mit erstem Formant höchstens 465 Hz, das a in „demasiada“ derselben Aufnahme hat 560 bis 660, in der deutlichen Fassung sind es nach dem ch 615 und dann ein o. Gesperrt. „he hecho“ wie „echo“ und „todo mojado“ wie „to mojao“ sind normales Zusammenziehen.
+
 ## Was im Fortschritt noch fehlt, Graphen, Tabellen und Bewegung (Frage vom 1.1.2027), erledigt in 27.1.6
 
 Durchgesehen: „Fortschritt“ ganz (Alle, SV, ES) am 20.1.2027 und 15.6.2028 mit einem Profil wie deinem, in den Breiten 320, 360, 390 und 412, und jede Bewegung in Einzelbildern.

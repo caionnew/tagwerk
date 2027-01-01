@@ -83,7 +83,9 @@ test('Im Tagwerk: jedes zweite Diktat ist Alltagssprache, je Sprache gezählt, o
 test('Misslungene Stellen einer Aufnahme: Der Satz kommt nur in der anderen Fassung, ohne Vergleich damit; eine neue Aufnahme ist frei davon', () => {
   const a = loadApp(), r = a.run, AUS = a.get('TAL_AUS'), t = JSON.stringify([...Array(21).keys()].map(i => i * 3)), pick = () => JSON.parse(r("JSON.stringify(talPick('es', 40).map(i => i.id))"));
   for (const [f, ks] of Object.entries(AUS)) { const m = /^(sv|es)-tald?-(\d)\.[0-9a-f]{8}\.ogg$/.exec(f); assert.ok(m, f); for (const k of ks) assert.ok(a.get('ALLTAG')[m[1]][m[2] - 1][k], `${f} ${k}`); }
-  const files = Object.keys(AUS), name = d => files.find(f => f.startsWith(`es-tal${d ? 'd' : ''}-2.`)), load = (plain, clear) => r(`DB = freshDB(); S.lang = 'es'; TON.list = {}; [0, 1].forEach(p => [false, true].forEach(d => { if (d && ${JSON.stringify(clear)} === null) return; TON.list[talKey('es', p, d)] = { f:p ? (d ? ${JSON.stringify(clear)} : ${JSON.stringify(plain)}) : 'x', h:hash(talText('es', p, d)), t:${t} }; }));`);
+  // Die Sperre selbst an ausgedachten Dateien: So prüft der Test sie auch, wenn eine Fassung gerade ohne Fund ist
+  r("TAL_AUS['es-tal-2.11111111.ogg'] = [14, 15]; TAL_AUS['es-tald-2.11111111.ogg'] = [13]");
+  const name = d => `es-tal${d ? 'd' : ''}-2.11111111.ogg`, load = (plain, clear) => r(`DB = freshDB(); S.lang = 'es'; TON.list = {}; [0, 1].forEach(p => [false, true].forEach(d => { if (d && ${JSON.stringify(clear)} === null) return; TON.list[talKey('es', p, d)] = { f:p ? (d ? ${JSON.stringify(clear)} : ${JSON.stringify(plain)}) : 'x', h:hash(talText('es', p, d)), t:${t} }; }));`);
   assert.equal(a.get('itemById')('tal-es-1-15').target, 'Hasta ahora no ha llamado nadie.'); assert.equal(a.get('itemById')('tal-es-1-13').target, '¿Te vas a acabar el postre?');
   load(name(false), name(true));
   // Hohe Hörstufe will alles wie unter Freunden, niedrige alles deutlich: Die gesperrte Fassung kommt in keinem Fall

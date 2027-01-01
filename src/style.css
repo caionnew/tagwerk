@@ -401,8 +401,8 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 .rtsub{ margin:2px 0 0; font-size:var(--fs-4); color:var(--muted); line-height:1.45; }
 .rtscroll{ overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 -4px; padding:0 4px; }
 .rtscroll::-webkit-scrollbar{ display:none; }
-.rtchart .mcb{ position:relative; }
-.rtchart .rexp{ position:absolute; left:0; right:0; height:2px; margin-bottom:-1px; background:var(--ink); opacity:.7; }
+.rtchart .mcb, .moc .mcb{ position:relative; }
+.rexp{ position:absolute; left:0; right:0; height:2px; margin-bottom:-1px; background:var(--ink); opacity:.7; }
 .rexpk{ display:inline-block; width:14px; height:2px; background:var(--ink); opacity:.7; }
 .rtdet{ margin-top:14px; padding-top:12px; border-top:1px solid var(--line); }
 .rtt{ margin-top:6px; }
@@ -413,8 +413,9 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 .rtt tbody td{ font-weight:var(--fw-medium); }
 .rtt tr.rt-sum td{ font-weight:var(--fw-bold); }
 .legend.rtmore{ margin-top:4px; }
-/* Lernzeit je Monat (seit 24.144.0): wie die Lernminuten, über zwölf Monate zum Wischen (rtscroll), Jahreswechsel mit Strich */
+/* Lernzeit je Monat (seit 24.144.0): wie die Lernminuten, seit 27.1.4 höchstens zwölf Monate, Jahreswechsel mit Strich; .low im Rückblick */
 .moc .mc.mon::before{ top:17px; }
+.moc.low .mcb{ height:64px; }
 .sq.ps{ box-sizing:border-box; background:transparent; border:1.6px solid var(--sv); }
 .sq.pe{ box-sizing:border-box; background:transparent; border:1.6px solid var(--es); }
 .m-sv{ display:block; width:100%; background:var(--sv); } .sq.m-sv{ background:var(--sv); }
@@ -424,7 +425,7 @@ button.al-r[aria-expanded="true"]::after{ transform:translateY(-2px) rotate(135d
 #app .cloze input.gapin:focus{ outline:none; background:var(--accent-soft); }
 #app .cloze input.gapin[readonly]{ min-width:0;  background:transparent; border-style:solid; }
 .sol [data-a="lookup"], .cloze [data-a="lookup"]{ cursor:pointer; border-radius:var(--r-mark); }
-.recap{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-m); padding:11px 14px; font-size:var(--fs-5); margin:0 0 14px; }
+.recap{ --yl:82px; margin:0 0 14px; padding:6px 16px; }
 .minseg{ display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-pill); padding:2px; margin:0 0 8px; }
 .minseg button{ border:0; background:none; border-radius:var(--r-pill); padding:5px 11px; font-size:var(--fs-3); font-weight:var(--fw-semibold); color:var(--muted); }
 .minseg button[aria-checked="true"]{ background:var(--accent-soft); color:var(--accent-ink); }
@@ -541,6 +542,7 @@ body.has-pop, html:has(body.has-pop){ overscroll-behavior-y:none; }
 /* Diagramme */
 .pcsvg{ display:block; width:100%; height:auto; margin:10px 0 4px; overflow:visible; touch-action:pan-y; cursor:crosshair; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; border-radius:var(--r-mark); }
 .pcsvg .gl{ stroke:var(--line); stroke-width:1; }
+.pcsvg .yr0{ stroke:var(--ink); stroke-opacity:.22; stroke-width:1; }
 .pcsvg text{ font-family:var(--sans); font-size:var(--fs-1); fill:var(--muted); }
 .pcsvg .yl{ text-anchor:end; }
 .pcsvg .xl{ fill:var(--faint); }
@@ -1470,6 +1472,7 @@ section.ex #fb:empty{ display:none; }
 /* Geteilter Rand im HTML (Legende, Wochenleiste): Verlauf mit harter Kante, innen per Maske ausgespart, also durchsichtig auf jedem Hintergrund */
 .sq.pb, .wk.pb i{ box-sizing:border-box; border:0; padding:1.6px; background:linear-gradient(135deg, var(--sv) 50%, var(--es) 50%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
 .cal .ov{ fill:transparent; }
+.cal .cy{ fill:none; stroke:var(--muted); stroke-width:1; }
 /* Dein Weg als Gleisplan */
 .wleg{ margin:0 0 6px; }
 .sq.rl-sv-sq{ background:var(--sv); } .sq.rl-x-sq{ background:var(--muted); } .sq.rl-es-sq{ background:var(--es); }
@@ -1520,18 +1523,67 @@ section.ex #fb:empty{ display:none; }
 
 @keyframes wayIn{ from{ opacity:0; transform:translateY(-4px); } }
 
-/* Jahr für Jahr */
-.ygrid{ display:grid; gap:10px; }
-.ycard{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-l); padding:14px 16px; }
-.y-h{ display:flex; align-items:center; gap:10px; width:100%; padding:0; border:0; background:none; color:var(--ink); font:inherit; font-weight:var(--fw-bold); font-size:var(--fs-8); text-align:left; cursor:pointer; }
-.y-h svg{ width:18px; height:18px; margin-left:auto; fill:none; stroke:var(--muted); stroke-width:2; }
-.y-h[aria-expanded="true"] svg{ transform:rotate(180deg); }
-.y-sum{ font-size:var(--fs-4); font-weight:var(--fw-regular); color:var(--muted); }
+/* Jahr für Jahr (seit 27.1.4, part_rueck.js): eine Zeile je Zeitraum, antippbar: Name und Übungstage, Säulen, Summe. Das Raster ist in
+   „Jahr für Jahr“, auf „Heute“ und am Rundenende dasselbe, darum stehen gleiche Monate untereinander */
+.yr{ display:grid; grid-template-columns:var(--yl, 58px) minmax(0, 1fr) 54px 7px; align-items:center; gap:10px; width:calc(100% + 16px); margin:0 -8px; padding:9px 8px; border:0; border-radius:var(--r-s); background:none; color:var(--ink); text-align:left; }
+.yr::after{ content:''; width:7px; height:7px; border-top:2px solid var(--faint); border-right:2px solid var(--faint); transform:translateX(-3px) rotate(45deg); }
+.yr b{ display:block; font-size:var(--fs-6); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; line-height:1.25; }
+.yr-y span, .yr-t span{ display:block; font-size:var(--fs-2); color:var(--muted); line-height:1.3; white-space:nowrap; }
+.yr-t{ text-align:right; }
+.yb{ display:flex; align-items:flex-end; gap:3px; height:36px; }
+.yb > span{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; gap:1px; background:var(--bg); border-radius:var(--r-mark); overflow:hidden; }
+.yb > .no{ background:none; }
+.yb i{ display:block; flex:none; width:100%; }
+.yb.yd{ gap:1.5px; } .yb.yd > span{ border-radius:0; }
+.yb.big{ height:56px; margin-top:8px; }
+.yd-ax{ display:flex; gap:1.5px; margin-top:3px; }
+.yd-ax i{ flex:1; min-width:0; font-style:normal; font-size:var(--fs-1); line-height:14px; color:var(--muted); white-space:nowrap; }
+.yr-ax{ display:grid; grid-template-columns:58px minmax(0, 1fr) 54px 7px; gap:10px; margin:4px 0 0; }
+.yr-ax > span{ grid-column:2; display:flex; gap:3px; }
+.yr-ax i{ flex:1; font-style:normal; text-align:center; font-size:var(--fs-1); line-height:14px; color:var(--muted); }
+.yrs .legend{ margin-top:8px; line-height:1.5; }
+.recap .mile-eb{ margin:4px 0 0; }
+/* Können je Jahr im Sprach-Tab: Jahre untereinander, schmal genug für fünf Spalten */
+.dt.ys{ margin-top:0; }
+.dt.ys th, .dt.ys td{ padding-left:8px; }
+.dt.ys th[scope="row"]{ padding-left:0; font-variant-numeric:tabular-nums; }
+.dt.ys thead th{ padding-left:8px; }
+/* Rückblick-Blatt */
+.sp-h{ display:flex; align-items:center; gap:2px; margin:0 -8px 6px 0; }
+.sp-h .pop-h{ flex:1; min-width:0; margin:0; font-size:var(--fs-11); }
+.sp-h .iconbtn svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.sp-h .iconbtn[disabled]{ opacity:.3; cursor:default; }
+.ycal rect, .ycal g{ cursor:default; }
+.cal.ycal{ width:100%; max-width:400px; } .sp-m .cal.ycal{ width:auto; max-width:100%; }
+.sp-m{ display:flex; align-items:flex-start; gap:22px; }
+.sp-m .mcal, .sp-m .ycal{ flex:0 1 auto; min-width:0; margin:4px 0 0; }
+.sp-m .sp-k{ flex:none; display:grid; gap:12px; padding-top:2px; }
+.sp-k div{ display:flex; flex-direction:column; gap:1px; }
+.sp-k b{ font-size:var(--fs-9); font-weight:var(--fw-bold); font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap; }
+.sp-k span{ font-size:var(--fs-3); color:var(--muted); line-height:1.3; }
+.sp-k small{ font-size:var(--fs-2); color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.35; }
+.kpis.sp-k{ margin-top:12px; }
+.legend.sp-cut{ margin-top:6px; line-height:1.5; }
+.spanpop .dt.yt{ margin-top:16px; }
+.sp-tick{ display:flex; justify-content:space-between; }
+.sp-tick .rexpk{ vertical-align:middle; margin-right:6px; }
+.spanpop .dt.yt td{ font-size:var(--fs-4); }
+.spanpop .pop-sub{ margin-top:18px; }
+.sp-l{ list-style:none; margin:6px 0 0; padding:0; font-size:var(--fs-4); font-variant-numeric:tabular-nums; }
+.sp-l li{ display:flex; align-items:baseline; gap:8px; padding:4px 0; }
+.sp-l li > span:last-child{ margin-left:auto; flex:none; color:var(--muted); white-space:nowrap; }
+.sp-l .sq{ flex:none; width:9px; height:9px; margin:0; border-radius:50%; align-self:center; }
+.sp-l .term{ min-width:0; text-align:left; }
+.sp-way{ margin:6px 0 0; font-size:var(--fs-4); }
+@media (max-width:380px){
+  .dt.ys th, .dt.ys td{ padding-left:5px; font-size:var(--fs-4); } .dt.ys thead th{ padding-left:5px; font-size:var(--fs-1); }
+  .spanpop .dt.yt td, .spanpop .dt.yt th{ padding-left:8px; font-size:var(--fs-3); } .spanpop .dt.yt th[scope="row"]{ padding-left:0; }
+  .kpis.sp-k span{ font-size:var(--fs-2); }
+}
+@media (max-width:345px){ .dt.ys th:nth-child(4), .dt.ys td:nth-child(4){ display:none; } }
+/* Je Sprache: Sprachen als Spalten mit Farbfeld */
 .dt.yt .yt-end th[colspan]{ padding:14px 0 0; text-align:left; font-weight:var(--fw-semibold); color:var(--ink); }
-.kpis.yk{ margin-top:10px; padding-top:10px; }
-/* Jahr für Jahr als Tabelle (seit 24.144.0): Sprachen als Spalten mit Farbfeld */
 .dt.yt{ margin-top:12px; }
-.dt.yt.rc{ margin:0; }
 .dt.yt thead th{ font-size:var(--fs-3); color:var(--ink); font-weight:var(--fw-semibold); }
 .dt.yt thead .sq{ width:9px; height:9px; margin:0 5px 0 0; vertical-align:0; }
 .dt.yt tbody th[scope="row"]{ font-weight:var(--fw-regular); color:var(--muted); }
@@ -1601,6 +1653,8 @@ section.ex #fb:empty{ display:none; }
 /* Unter den Zahlen, je in eigener Zeile: Tagwerke nach Sprache, Startdatum. Gleiche Schrift, gleichmäßige Abstände */
 .kmeta{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; margin:14px 0 0; font-size:var(--fs-4); line-height:1.45; color:var(--muted); font-variant-numeric:tabular-nums; }
 .kmeta + .kmeta{ margin-top:4px; }
+/* Mit vierstelligen Zahlen noch in einer Zeile (nach Jahren brach „Spanisch 1.284“ allein um) */
+.kmeta:has(.kmi){ column-gap:10px; font-size:var(--fs-3); }
 .kmi{ display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
 .kmeta .sq{ margin:0; width:10px; height:10px; }
 .today-kpis{ margin-bottom:18px; }
@@ -1966,8 +2020,8 @@ body[data-lang="es"] .pcard, body[data-lang="es"] .ptimg{ --pacc:#845500; --ptin
 button:is(.speak, .ch, .chip, .micbtn, .pflip, .pbtn, .x:not(.xt)):not([disabled]):is(:active, .pressed), .shstep:active i{ transform:scale(var(--press-s)); transition-duration:calc(var(--dur-1) / 2); }
 button:is(.tile, .primary, .ghost, .genus-o, .tq-b, .kadd, .pchip, .wchip, .shhint, .rep, .go, .tipbtn, .wf-b):not([disabled]):is(:active, .pressed){ transform:scale(var(--press-m)); transition-duration:calc(var(--dur-1) / 2); }
 button.tcard:active, button.langsum:active{ transform:scale(var(--press-l)); }
-.tagres, .mrow, button.y-h, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
-button.tagres:active, button.row:not([disabled]):active, label.row:active, button.mrow:active, button.y-h:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
+.tagres, .mrow, button.yr, button.al-r, .tdest, .vfr, button.mc, button.shlane, .iconbtn, .x.xt, .pickbtn, button.mr-b, .bottomnav button, [role="radio"]{ transition:background-color var(--dur-2) var(--ease); }
+button.tagres:active, button.row:not([disabled]):active, label.row:active, button.mrow:active, button.yr:active, .fbrule:active, button.al-r:active, .tdest:active, .vfr:active, button.mc:active, button.shlane:active, .iconbtn:active, .x.xt:active, .pickbtn:active, button.mr-b:active, .bottomnav button:not([aria-current]):is(:active, .pressed), [role="radio"]:not([aria-checked="true"]):active{ background-color:var(--press); transition-duration:0s; }
 .link, .term, .sw-w, .kick-tl, .weekstrip, .wkc, :where([data-a="lookup"], a, summary){ transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
 .link:is(:active, .pressed), .term:active, .sw-w:not([disabled]):active, .kick-tl:active, .weekstrip:active, .wkc:active, .veil:active, a:active, summary:active, [data-a="lookup"]:not(.wchip):active{ background-color:color-mix(in srgb, var(--accent) 18%, transparent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); border-radius:var(--r-mark); transition-duration:0s; }
 /* Eigene Gestalt, eigene Antwort: Der Balken eines Wortes im Hördiktat hebt sich wie beim Abspielen, ein Tag im Kalender blasst ab */

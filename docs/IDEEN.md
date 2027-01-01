@@ -6,7 +6,7 @@ Was als Nächstes kommt: Lagebild, Fahrplan und alle lohnenden, noch nicht umges
 - [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md): geprüft und zurückgestellt, bewusst nicht.
 - Konzept, Formen und Themen der Reihen in [REIHEN.md](REIHEN.md#konzept-formen-und-themen), Themen für weitere Lesetexte in [CONTENT.md](CONTENT.md#lesetexte-themen-für-später); Leitlinien und die Liste der geschriebenen Texte ebenda.
 
-Stand: 28. Dezember 2026 (nach 26.12.80)
+Stand: 1. Januar 2027 (nach 27.1.4)
 
 Bewertet nach: Wirkung aufs Lernen auf fortgeschrittenem Niveau, wie oft es im Alltag greift (täglich im Tagwerk oder selten), Passung zu den Grundsätzen (offline, ohne KI, ohne Spielerei), Aufwand und Fehlerrisiko.
 
@@ -39,7 +39,8 @@ Die Arbeit geht in die Inhalte, Schwedisch zuerst. Beauftragt am 13.12.: die Vor
 4. **Was sitzt, seltener:** erledigt in 26.12.28 (Übung des Tages) und 26.12.29 (tägliche Formen, Zahl der Übungen); [BEFUNDE.md](BEFUNDE.md).
 5. **Hartnäckige Sätze auf dem eigenen Stand (Idee 17, B−, vorher B).** Seit 24.135.0 ruhen hartnäckige Sätze über dem Stand ihres Themas und beginnen danach mit Lücken; seit 24.173.0 sinkt dieser Stand auch nach misslungenen ersten freien Versuchen, es ruhen also mehr. Offen für die übrigen: ab drei Fehlschlägen erst die Lücke mit der Regel, dann frei. Herabgestuft: Nach der Simulation vom 20.12. bringen Lücken dem freien Übersetzen wenig (RESEARCH.md, „Zweite Leiter“). Vorher die Alternativen prüfen: Bei 9 deiner 24 hartnäckigen spanischen Sätze fehlten sie.
 6. **Fehlerquote nach Übungsform (B).** Die Kurve getrennt für frei und Lücke oder auf eine feste Mischung gewichtet (direkte Standardisierung), damit sie nicht steigt, nur weil mehr frei übersetzt wird.
-7. **Behalten vor dem Protokoll (C+, später):** Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig).
+7. **Behalten vor dem Protokoll (C+, später):** Monatssäulen aus den Monatssummen (gesammelt seit 24.141.0, frühestens Ende 2027 nötig). Je Jahr und Monat steht die Quote seit 27.1.4 im Rückblick.
+7a. **Was nach 120 und 400 Tagen verloren geht (C+, entscheiden bis Mitte März und Dezember 2027):** die Tageszeit je Tag (nach 120 Tagen, die ersten Mitte März) und die Minuten je Tag (nach 400 Tagen, die ersten im Dezember). Als Monatssumme je Stunde und zwei Zeichen je Tag kostete beides rund 2 KB im Jahr. Gewinn: „Wann du übst“ je Jahr und „Minuten je Tag“ auch in alten Monaten. Nur, wenn du das im Rückblick vermisst.
 8. **Offen aus der Durchsicht vom 28.11.** (Gründe in [BEFUNDE.md](BEFUNDE.md#durchsicht-vom-2811)): Eigennamen an einer Stelle (B−); Tagwerk-Ende kürzen (B−); LanguageTool beim Übersetzen (B−, deine Entscheidung); Vorgaben für alle Speicherfelder in `freshDB` (C+); Zeilenformat der Satzbank (C+); lange Vorlagenzeilen in den Ansichten (C+, seit 24.170.0 auf vier Dateien verteilt). Benannte Verwechslungen im Schwedischen stehen unten als Idee 4.
 
 9. **Neue Übungen, beauftragt am 19.12.** („wie von dir bewertet, Richtung mehr und besserer Content“; Zahlen und Begründung in [BEFUNDE.md](BEFUNDE.md)). Erledigt: Umbauen ohne Selbstverrat und Genus überall (24.165.0), Zeitstrahl (24.166.0), Feinschliff daran (24.167.0), „werden“ (24.168.0), si-Satz wirklich → unwirklich (24.175.0), Verneinen mit ingen oder inte … någon und Imperativ mit Pronomen (26.12.7). Als Nächstes in dieser Reihenfolge, jeweils mit Bewertung unter „Inhalte und Niveau“:
@@ -113,7 +114,6 @@ Umgesetzt: Aufleuchten nach dem Tagwerk, Bilder als Halbton-Druck (26.12.31); La
    - **Fragen zu den Lesetexten bei „Fortgeschritten“: erledigt (26.12.48).** 144 Fragen mit je drei Antworten in der Zielsprache, „Auf Deutsch“ je Frage, auch bei den Reihen. Seit 26.12.49 Wörter zum Nachschlagen: in der Frage immer, in den Antworten nach der Wahl.
    - **Deutsch unter Beispielsätzen erst auf Tipp, bei „Fortgeschritten“ (C+).** Fundstück, Land & Leute, Beispiele in der Grammatik: erst selbst verstehen. Kostet überall einen Tipp, und die deutsche Zeile ist klein und leicht zu überspringen.
    - **Kopfzeile des Fundstücks (C).** „Snart i Sverige · i morgon“; die spanische Fassung („en el mundo hispanohablante“) wird lang.
-   - **Titel des Monatsrückblicks (C).** „Din november“, „Tu noviembre“; einmal im Monat.
    - **Kategorien der Lesetexte (C).** Natur, Historia; kleine Etiketten, kaum Nutzen.
    - **Kürzel im Kalender (C, angehalten, alle Varianten am 28.11. gezeigt).** Die Woche auf „Heute“ hat keine Kürzel und bekommt keine; die Kalender mit beiden Sprachen bleiben deutsch (deine Entscheidung vom 28.11.). Falls doch einmal: zwei Buchstaben, klein (må ti on, lu ma mi), drei werden im Jahreskalender abgeschnitten.
    - **Eigener Schalter statt Niveau (D).** Noch eine Einstellung; das Niveau beschreibt schon, wie viel man versteht.
@@ -223,7 +223,6 @@ Umgesetzt: Aufleuchten nach dem Tagwerk, Bilder als Halbton-Druck (26.12.31); La
 14. **Nachschub nach Worthäufigkeit (B−, vorher B+).** Hilft erst, wenn die eingebauten Sätze aufgebraucht sind und der Nachschub läuft; kuratierte B2/C1-Sätze bringen mehr. Braucht eine frei lizenzierte Häufigkeitsliste.
 15. **Etappen, geprüft am 21.11., nicht gewählt (je B).**
     - **Persönliche Bestwerte:** meiste Aufgaben an einem Tag. Belohnt eher Menge als Können und kann zu Druck werden. Die längste Serie steht seit 27.11. unter [„Geprüft und zurückgestellt“](ZURUECKGESTELLT.md) (C+).
-    - **Damals und heute:** ein Satz aus den ersten Tagen, den du damals falsch hattest und heute gefestigt hast. Braucht Monate an Daten, ab dem Frühjahr 2027 sinnvoll.
     - **Balken bis zur nächsten Etappe am Rundenende:** Den Abstand nennt schon der Ausschnitt aus „Dein Weg“ („noch 15“); Fortschritt hat den Balken.
 16. **Deine letzten Fehler im Themenblatt, auch auf Fortschritt (C+).** Am Rundenende stehen sie seit 24.68 beim Thema. Überall bräuchte es ein dauerhaftes Protokoll falscher Antworten je Thema; erst, wenn sich das Aufklappen am Rundenende bewährt.
 17. **Hartnäckige Sätze anders üben (B+, vorher B−).** Ab vier Fehlversuchen erst die Lücke statt des ganzen Satzes, mit der Regel davor. Inzwischen häufen sie sich: 24 spanische Sätze tragen 59 % deiner spanischen Satzfehler (Analyse vom 10.12., Punkt 3). Seit 26.12.78 kommt ein Satz, der zweimal an derselben Stelle danebenging, einmal als Lücke genau dort (part_again.js); erst mit einem Backup Ende Januar ansehen, was übrig bleibt (Einträge mit `s` in `st.h`: Wie oft sitzt der nächste freie Versuch? Vorher nach einem Fehler 61 % auf Schwedisch, 70 % auf Spanisch).

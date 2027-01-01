@@ -1,6 +1,6 @@
 // Fortschritt mit sechs (für die Pfeile zehn) Wochen Daten: Kalender, Etappen, Kennzahlen, Themenliste, Karte „Wie du Fehler machst“,
 // Themenblatt mit „Deine Zahlen“; dazu „Höchste Fehlerquoten“ auf Heute und „Thema üben“.
-const { test, expect, APP, seed, richDB, longDB, klar4DB } = require('./helpers');
+const { dayStr, test, expect, APP, seed, richDB, longDB, klar4DB } = require('./helpers');
 test('Überblick: Kalender beginnt bei heute, Tageszeit und Etappen', async ({ page }) => {
   await seed(page, richDB('sv'));
   await page.goto(APP);
@@ -10,8 +10,8 @@ test('Überblick: Kalender beginnt bei heute, Tageszeit und Etappen', async ({ p
   // Tageszeit als eigene Karte: die Verteilung über den Tag, dazu der Satz mit den häufigsten Stunden
   await expect(page.locator('svg.hours')).toBeVisible();
   await expect(page.locator('h2.grp', { hasText:'Wann du übst' })).toHaveCount(1);
-  // Erstes Jahr: kein „Jahr für Jahr“, die Kopfkarte hat dieselben Zahlen
-  await expect(page.locator('h2.grp', { hasText:'Jahr für Jahr' })).toHaveCount(0);
+  // Erstes Jahr: kein „Jahr für Jahr“, die Kopfkarte hat dieselben Zahlen. Bis Anfang Februar liegen die 40 Tage in zwei Jahren
+  await expect(page.locator('h2.grp', { hasText:'Jahr für Jahr' })).toHaveCount(dayStr(40).slice(0, 4) === dayStr(0).slice(0, 4) ? 0 : 1);
   await expect(page.locator('.wrail .wl').first()).toBeVisible();
   await expect(page.locator('.wrail .wl-next').first()).toBeVisible();
 });

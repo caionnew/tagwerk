@@ -27,17 +27,13 @@ test('Zeit: Fließtext „5 Std. 7 Min.“, in einer Karte mit Summe in Minuten 
   assert.equal(run('fmtMin(307 * 60, true)'), '307 Min.');
   assert.equal(run('fmtMin(2000 * 60, true)'), '2.000 Min.');
   assert.equal(run('fmtMin(20)'), 'unter 1 Min.');
-  // Jahr für Jahr: 426 Minuten oben, die Sprachen und der stärkste Monat darunter in Minuten
+  // Rückblick (seit 27.1.4): Steht oben „7,1 Stunden“, stehen die Sprachen darunter auch in Stunden, sonst alle in Minuten
   const d = base();
   for (let k = 40; k >= 0; k--) { d.log[ds(k)] = { sv:{ n:20, secs:450 }, es:k % 4 ? undefined : { n:10, secs:300 } }; if (!d.log[ds(k)].es) delete d.log[ds(k)].es; d.done[ds(k)] = true; }
-  // „Jahr für Jahr“ erst ab dem zweiten Jahr: ein Tag im Vorjahr
-  d.log[ds(400)] = { sv:{ n:5, secs:120 } };
+  d.log[ds(400)] = { sv:{ n:5, secs:120 }, es:{ n:5, secs:60 } };
   setDB(d);
-  const y = text(run('yearsHtml()'));
-  const sum = y.match(/(\d+) Minuten gelernt/);
-  assert.ok(sum, y);
-  assert.doesNotMatch(y, /Std\./, 'Summe in Minuten, also Teile auch');
-  assert.match(y, /Schwedisch .*\d+ Min\./);
+  assert.match(text(run(`spanSheetHtml({ type:'span', k:today().slice(0, 4) })`)), /6,0 Stunden .*Lernzeit 5,1 Std\. 0,9 Std\./);
+  assert.match(text(run(`spanSheetHtml({ type:'span', k:'${ds(400).slice(0, 4)}' })`)), /3 Minuten .*Lernzeit 2 Min\. 1 Min\./);
   // Dein Weg: „noch 3 Std. 10 Min.“ mit Punkt
   assert.doesNotMatch(run('wayHtml()'), /\d Min(?!\.)\b/);
 });
@@ -133,7 +129,7 @@ test('Fortschritt: „Jahr für Jahr“ erst ab dem zweiten Jahr, „Wann du üb
   setDB(d);
   assert.equal(run('yearsHtml()'), '', 'ein Jahr: dieselben Zahlen stehen in der Kopfkarte');
   d.log[ds(400)] = { sv:{ n:5, secs:120 } }; setDB(d);
-  assert.match(text(run('yearsHtml()')), /^Jahr für Jahr \d{4} bisher/);
+  assert.match(text(run('yearsHtml()')), /^Jahr für Jahr Lernzeit Aufgaben Gefestigt J F M A M J J A S O N D \d{4} \d+ Tage/);
   run(`S.ptab = 'all'; S.view = 'progress'`);
   const p = run('viewProgress()');
   // Eigene Karte nach den Lernminuten, 24 Stunden als Säulen; nur um 7 und 21 Uhr geübt: das Fenster beginnt bei 7

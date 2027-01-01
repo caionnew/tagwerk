@@ -1,21 +1,6 @@
 /* ---------- Ansichten ---------- */
 const FOCUS_VIEWS = ['run', 'runDone', 'radio', 'texts', 'series', 'text', 'shadow', 'write', 'tell', 'dlgs', 'dlg', 'own', 'tat', 'pickTopic', 'pickGen', 'settings', 'ref'];
 const linkWords = (text, lang) => String(text).split(' ').map(w => /[A-Za-zÀ-ÿ0-9]/.test(w) ? `<span data-a="lookup" data-w="${esc(wordCore(w))}">${esc(w)}</span>` : esc(w)).join(' ');
-function monthRecap(){
-  const t = today(), day = Number(t.slice(8, 10)), shown = (DB.used && DB.used.monthShown) || '';
-  // Nach dem ersten Tagwerk des Monats steht die Bilanz am Rundenende (monthCard); hier dann nicht noch einmal
-  if (day > 7 || shown >= t.slice(0, 7)) return '';
-  const y = Number(t.slice(0, 4)), pm = prevYm(t.slice(0, 7)), mon = MONTHS_FULL[Number(pm.slice(5)) - 1];
-  const flat = s => Object.assign({}, s, { mat:s.mat.sv + s.mat.es });
-  const m = flat(spanTotals(pm));
-  // Das Vorjahr, solange dieses Jahr noch keine Bilanz hatte, auch ohne Übung im Dezember
-  const Y = shown < `${y}-01` ? flat(spanTotals(String(y - 1))) : null;
-  if (!Y || !Y.days) return m.days ? `<p class="recap"><b>${mon}:</b> ${spanText(m)}</p>` : '';
-  const cols = (m.days ? [[mon, m]] : []).concat([[String(y - 1), Y]]);
-  /** @type {[string, (s:any) => string][]} */
-  const rows = [['Übungstage', s => s.days.toLocaleString('de-DE')], ['Aufgaben', s => s.n.toLocaleString('de-DE')], ['Lernzeit', s => (s.secs ? nobr(`${hrsTxt(s.secs)} Std.`) : '–')], ['Neu gefestigt', s => (s.mat ? s.mat.toLocaleString('de-DE') : '–')]];
-  return `<div class="recap"><table class="dt yt rc"><thead><tr><th scope="col"><span class="sr-only">Rückblick</span></th>${cols.map(([h]) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([lab, f]) => `<tr><th scope="row">${lab}</th>${cols.map(([, s]) => `<td>${f(s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-}
 // Sprachschalter als Kürzel (seit 24.171.0; vorher „Svenska“ und „Español“ als große Pille links): steht rechts neben dem Zahnrad,
 // auf „Heute“ in der Zeile des Grußes. Vorgelesen wird der Name der Sprache.
 const langSeg = () => `<div class="langseg" role="radiogroup" aria-label="Sprache">${['sv', 'es'].map(k => `<button type="button" role="radio" aria-checked="${S.lang === k}" data-a="lang" data-l="${k}" lang="${k}" aria-label="${LANG[k].name}">${k.toUpperCase()}</button>`).join('')}</div>`;
@@ -411,6 +396,7 @@ function popupHtml(){
 function sheetOf(P){
   if (P.type === 'topic') return topicSheetHtml(P);
   if (P.type === 'term') return termSheetHtml(P);
+  if (P.type === 'span') return spanSheetHtml(P);
   if (P.type === 'post') return postSheetHtml(P);
   if (P.type === 'himmel') return skySheetHtml(P);
   if (P.type === 'uvas') return uvasSheetHtml(P);
@@ -597,7 +583,7 @@ function render(){
   if (S.run && S.run.cur) { S.run.cur.enter = false; S.run.cur.intro = false; }
   // Kalender und Behalten je Woche: die jüngste Woche im Bild, die Stelle bleibt beim Antippen. Seit 24.143.0 vom rechten Rand aus
   // gemerkt: Nach einer Größenänderung (Drehen, Schriftgröße) stand sonst eine andere Woche am Rand.
-  [['#calscroll', 'calScroll'], ['#rtscroll', 'rtScroll'], ['#moscroll', 'moScroll']].forEach(([sel, k]) => {
+  [['#calscroll', 'calScroll'], ['#rtscroll', 'rtScroll']].forEach(([sel, k]) => {
     const el = $(sel); if (!el) return;
     el.scrollLeft = el.scrollWidth - el.clientWidth - (S[k] || 0);
     el.addEventListener('scroll', () => { S[k] = Math.max(0, el.scrollWidth - el.clientWidth - el.scrollLeft); }, { passive:true });

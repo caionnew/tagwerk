@@ -241,7 +241,8 @@ Ideen, die geprüft und (noch) nicht gewählt wurden, mit Note und Grund, und wa
 - **Etappen, weitere Varianten (geprüft am 21.11.).**
   - **„Kurz davor“ auf Heute (C+):** Nähe zum Ziel spornt an, lenkt aber vor dem Üben auf Zahlen statt auf die Sätze.
   - **Ein Satz von dir zur Etappe (C+):** ein Tagebuch-Schritt nach jeder Etappe; wird schnell lästig.
-  - **Jahresrückblick als Geschichte (C+):** Die Monatsbilanz im Januar hat eine Zeile zum Vorjahr; mehr erst nach einem ganzen Jahr.
+  - **Jahresrückblick als Geschichte (C+):** Seiten zum Durchtippen wie bei Musikdiensten. Umgesetzt ist seit 27.1.4 ein Blatt, das alles auf einmal zeigt und das ganze Jahr über da ist.
+  - **Rückblick, weitere Varianten (geprüft am 1.1.2027).** Aufsummierte Linie je Jahr wie in Lauf-Apps (B): schön, sagt aber dasselbe wie der Satz „Bis 14. August: … in 2031, … in 2030“ und die Zeilen darüber. Jahre als Spalten (B−): nach vier Jahren wird gewischt. Farbstufen je Monat statt Säulen (B−): platzsparender, aber die Sprachen gingen verloren und Längen vergleicht man genauer als Farben. Bestwerte wie der längste Tag (C+): belohnt Menge, und Minuten je Tag gibt es nur 400 Tage zurück. Jahresziel in Stunden (C−): Druck ohne Lernwert. Bild zum Teilen (C): kein Bedarf.
   - **Nächste Etappe im Kopf von Heute (C):** Heute ist schon voll, und „Dein Weg“ zeigt sie.
   - **Eigener Bildschirm vor der Zusammenfassung (C):** ein Tippen mehr, unterbricht.
   - **Abzeichen-Sammlung (C):** „Dein Weg“ ist schon die Sammlung, mit Datum.

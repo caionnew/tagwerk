@@ -440,10 +440,13 @@ const ACTIONS = {
   'topic'(b, e, r, a){ openTopic(b.dataset.l || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || S.lang, b.dataset.t, b.dataset.z ? 'num' : 'rule'); },
   'toptab'(b, e, r, a){ if (S.pop && S.pop.type === 'topic') { S.pop.enter = b.dataset.t === 'num' && S.pop.tab !== 'num'; S.pop.tab = b.dataset.t; const inn = document.querySelector('.popin'); if (inn) inn.scrollTop = 0; renderPopup(); } },
   'ref'(b, e, r, a){ S.ref = b.dataset.r; S.kultCat = null; S.refFrom = ['home', 'extra', 'progress'].includes(S.view) ? S.view : 'extra'; goView('ref'); },
-  'yearfold'(b){
-    const y = b.dataset.y; S.yearOpen = Object.assign({}, S.yearOpen, { [y]:b.getAttribute('aria-expanded') !== 'true' }); render();
-    const el = /** @type {HTMLElement} */ (document.querySelector(`[data-a=yearfold][data-y="${y}"]`)); if (el) el.focus({ preventScroll:true });
+  // Rückblick (part_rueck.js): Blatt öffnen; im Blatt blättern tauscht nur den Inhalt und beginnt oben
+  'span'(b){
+    if (S.pop && S.pop.type === 'span') { S.pop.k = b.dataset.k; const inn = document.querySelector('.pop .popin'); if (inn) inn.scrollTop = 0; }
+    else S.pop = { type:'span', k:b.dataset.k };
+    renderPopup();
   },
+  'yrtab'(b){ S.yrTab = b.dataset.k; render(); const el = /** @type {HTMLElement} */ (document.querySelector(`[data-a=yrtab][data-k="${S.yrTab}"]`)); if (el) el.focus({ preventScroll:true }); },
   'wayfold'(b, e, r, a){
     const y = b.dataset.y; S.wayOpen = Object.assign({}, S.wayOpen, { [y]:!(S.wayOpen && S.wayOpen[y]) }); S.wayAnim = S.wayOpen[y] ? y : null; render(); const el = document.querySelector(`[data-a=wayfold][data-y="${y}"]`); if (el && el.scrollIntoView) el.scrollIntoView({ block:'nearest' });
   },
@@ -523,7 +526,7 @@ const ACTIONS = {
   'lookup'(b, e, r, a){
     const w = (b.dataset.w || '').trim(); if (!w || /^\d+$/.test(w)) return;
     const under = S.pop;
-    const lang = (under && under.lang) || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
+    const lang = b.dataset.l || (under && under.lang) || ((S.view === 'run' || S.view === 'runDone') && S.run && S.run.lang) || (S.view === 'write' && S.write && S.write.lang) || (S.view === 'text' && S.text && S.text.lang) || (S.view === 'shadow' && S.shadow && S.shadow.lang) || S.lang;
     const sent = S.view === 'text' && b.closest('.rs-s[data-i]');
     if (S.view === 'text' && S.text && S.text.looked && !S.text.looked.includes(w)) { S.text.looked.push(w); setTimeout(render, 0); }
     // Für Lesetext-Lücken merken (nur eingebaute Texte, Wikipedia-Fundstücke haben keine feste Kennung)
@@ -559,10 +562,7 @@ const ACTIONS = {
   'rtpick'(b, e, r, a){
     S.rtWeek = S.rtWeek === b.dataset.k ? null : b.dataset.k; render(); const d = $('.rtdet'); if (d && d.animate && !calmMotion()) d.animate([{ opacity:0.3 }, { opacity:1 }], { duration:MOTION.fast, easing:MOTION.ease });
   },
-  'minmode'(b, e, r, a){ S.minMode = b.dataset.v; S.minDay = null; S.moMonth = null; S.moScroll = null; render(); },
-  'mopick'(b, e, r, a){
-    const was = S.moMonth; S.moMonth = was === b.dataset.k ? null : b.dataset.k; render(); const d = $('.mins .dcard'); if (d && d.animate && !calmMotion()) d.animate([{ opacity:0.3 }, { opacity:1 }], { duration:MOTION.fast, easing:MOTION.ease });
-  },
+  'minmode'(b, e, r, a){ S.minMode = b.dataset.v; S.minDay = null; render(); },
   'mpick'(b, e, r, a){
     const was = S.minDay; S.minDay = was === b.dataset.k ? null : b.dataset.k; render(); dayAnim(S.minDay, 'mins', !!was); cardIntoView(S.minDay, 'mins');
   },
@@ -605,7 +605,7 @@ document.addEventListener('click', e => {
   if (!b || b.disabled) return;
   const a = b.dataset.a;
   if (a !== 'coldel') S.armed = null;
-  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'postsay', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva', 'export', 'resetgo'].includes(a)) { S.pop = null; renderPopup(); }
+  if (S.pop && !['popclose', 'popext', 'popweb', 'lookup', 'speak', 'postsay', 'span', 'topic', 'toptab', 'term', 'postflip', 'postadd', 'uva', 'export', 'resetgo'].includes(a)) { S.pop = null; renderPopup(); }
   const r = S.run;
   const fn = ACTIONS[a];
   if (fn) fn(b, e, r, a);
@@ -722,6 +722,7 @@ if (restBoot.n && !S.notice) note(`${plural(restBoot.n, 'schwerer Satz ruht', 's
 S.lang = dayLang(); DB.settings.lang = S.lang; save();
 // Erreichte Etappen festhalten, bevor Tagesstände und Fehlerprotokoll ausgedünnt werden (Daten bleiben so stabil)
 persistWay();
+seedHard();
 pruneTlog();
 compactSnaps();
 // Den Browser bitten, die Daten dauerhaft zu behalten und nicht bei Speicherknappheit zu löschen

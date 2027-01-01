@@ -228,14 +228,16 @@ function rateHistory(lang, from, band){
   });
   return { step, pts };
 }
-// Schnitt über alle Themen an einem Tag (für „Jahr für Jahr“)
+// Schnitt über alle Themen an einem Tag (für die Rückblicke). Was älter ist als 20 Halbwertszeiten, wiegt unter einem Millionstel und bleibt weg;
+// gemerkt wie in rateHistory, denn vergangene Tage ändern sich nicht mehr.
 function errAt(lang, end){
-  const acc = {};
-  const add = (d, L) => { if (!L || d > end) return; const w = Math.pow(2, -dayDiff(end, d) / MODEL.H); Object.keys(L).forEach(k => { if (!k.startsWith('p:') || !Array.isArray(L[k])) return; const x = acc[k] = acc[k] || { id:k.slice(2), n:0, k:0 }; x.n += w * L[k][0]; x.k += w * L[k][1]; }); };
+  const acc = {}, from = addDays(end, -20 * MODEL.H); let cn = 0, ck = 0;
+  const add = (d, L) => { if (!L || d > end || d < from) return; const w = Math.pow(2, -dayDiff(end, d) / MODEL.H); Object.keys(L).forEach(k => { if (!k.startsWith('p:') || !Array.isArray(L[k])) return; const x = acc[k] = acc[k] || { id:k.slice(2), n:0, k:0 }; x.n += w * L[k][0]; x.k += w * L[k][1]; cn += L[k][0]; ck += L[k][1]; }); };
   Object.keys(DB.tweek || {}).forEach(mon => add(addDays(mon, 3), DB.tweek[mon][lang]));
   Object.keys(DB.tlog || {}).forEach(d => add(d, DB.tlog[d] && DB.tlog[d][lang]));
-  const F = fitPrior(Object.values(acc));
-  return F.fitted ? F.mu : null;
+  const mk = `at|${lang}|${end}|${cn}|${ck}`;
+  if (errMemo[mk] === undefined) { const F = fitPrior(Object.values(acc)); errMemo[mk] = F.fitted ? F.mu : null; }
+  return errMemo[mk];
 }
 // Dein Schnitt über alle Themen (Themenliste im Sprach-Tab), mit 50-%-Bereich
 const errHistory = lang => rateHistory(lang, null, true);

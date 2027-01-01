@@ -30,6 +30,9 @@ const fixedDate = (fn, t = FIXED_NOW) => { const R = Date; global.Date = class e
 const pad = n => String(n).padStart(2, '0'), now = new Date(FIXED_NOW);
 const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const rich = () => richDB('sv'), long = () => longDB('sv');
+// Drei Jahre, dazu je Sprache ein Satz, der nach vielen Fehlversuchen gefestigt wurde; ein Zeitraum im Blatt ohne Umweg geöffnet
+const hardDB = () => { const db = jahreDB('sv'), id = l => Object.keys(db.st).filter(k => k.startsWith(l))[40]; db.hard = { sv:{ '2025-05':[id('sv'), 7], '2026-10':[id('sv'), 4] }, es:{ '2025-09':[id('es'), 5] } }; return db; };
+const openSpan = k => p => p.evaluate(v => { const b = document.createElement('button'); b.dataset.a = 'span'; b.dataset.k = v; document.body.append(b); b.click(); b.remove(); }, k);
 // Acht Wochen Wiederholungen im Tageslog: Behalten je Woche und die geübten Tage links in „Wiederholungen und neue Sätze“
 const retDB = () => { const db = rich(); for (let k = 1; k <= 56; k++) { const d = new Date(FIXED_NOW - k * 86400000), ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, r = 16 + (k % 6);
   db.log[ds] = Object.assign({}, db.log[ds]); db.log[ds].sv = Object.assign({}, db.log[ds].sv, { rev:r, revOk:Math.round(r * (k > 28 ? 0.94 : k > 7 ? 0.87 : 0.74)), fresh:k % 4 ? 5 : 2 }); } return db; };
@@ -242,11 +245,16 @@ const SCENES = [
   ['wiederholungen-plan', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('.fchart .mc >> nth=9'), toHead('Wiederholungen und neue Sätze')]],
   ['behalten', retDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   // 24.141.0: mit Übungsform und „erwartet“, eine Woche angetippt, über 30 Wochen zum Wischen
-  // 24.144.0: drei Jahre Nutzung, Lernzeit je Monat (ein Monat angetippt), Jahr für Jahr als Tabelle, Kalender seit Beginn (24.143.0)
-  ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'),
-    // Antippen ohne Scrollen durch Playwright: sonst stand je nach Lauf eine Spalte weiter links am Rand
-    p => p.evaluate(() => { const b = document.querySelectorAll('[data-a=mopick]'); b[b.length - 2].click(); }), toHead('Lernzeit')]],
+  // 24.144.0: drei Jahre Nutzung, Kalender seit Beginn (24.143.0); 27.1.4: Lernzeit je Monat ohne Wischen, Jahr für Jahr in Zeilen, das
+  // Rückblick-Blatt (Jahr, unterer Teil, Monat, erstes Jahr), das Können je Jahr, „Heute“, Kalender und Rundenende am Jahreswechsel
+  ['lernzeit-monate', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), click('[data-a=minmode][data-v=m]'), toHead('Lernzeit')]],
   ['jahr-fuer-jahr', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Jahr für Jahr')]],
+  ...[['jahr', '2025'], ['jahr-unten', '2025', 1], ['bisher', '2026'], ['monat', '2026-10'], ['erstes', '2023']].map(([n, k, low]) => [`rueckblick-${n}`, () => hardDB(), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), openSpan(k), ...(low ? [p => p.evaluate(() => { const e = document.querySelector('.popin'); e.scrollTop = e.scrollHeight; })] : [])]]),
+  ['koennen-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Jahr für Jahr')]],
+  ['verlauf-seit-beginn', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=pcrange][data-v="1"]'), toHead('Verlauf')]],
+  ['heute-januar', () => jahreDB('sv'), [], '2027-01-01T14:00:00'],
+  ['kalender-januar', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')], '2027-01-05T14:00:00'],
+  ['ende-januar', () => shortRun(jahreDB('sv'), '2027-01-01'), [click('[data-a=daily]'), p => answerAll(p), p => p.evaluate(() => document.querySelector('.month').scrollIntoView({ block:'start' }))], '2027-01-01T14:00:00'],
   ['kalender-jahre', () => jahreDB('sv'), [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=all]'), toHead('Übungstage')]],
   ['behalten-neu', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), toHead('Behalten, letzte 30 Tage')]],
   ['behalten-woche', retNewDB, [click('[data-a=tab][data-v=progress]'), click('[data-a=ptab][data-t=sv]'), click('[data-a=rtpick] >> nth=-2'), toHead('Behalten, letzte 30 Tage')]],

@@ -345,86 +345,11 @@ function wayHtml(){
     <ol class="wrail">${html}</ol>
   </div>`;
 }
-// Jahr für Jahr: Übungstage, Zeit, Aufgaben, längste Serie, stärkster Monat, je Sprache neue und gefestigte Sätze
+// Längste Serie in einem Zeitraum (Rückblick, part_rueck.js)
 function longestRun(from, to){
   // Vom ersten Tagwerk an zählen: Eine Serie aus dem Vorjahr läuft an Neujahr weiter (bis 27.1.2 begann sie bei 1)
   const first = Object.keys(DB.done || {}).filter(d => DB.done[d]).sort()[0];
   let best = 0;
   streakWalk(first && first < from ? first : from, to, (d, c) => { if (d >= from) best = Math.max(best, c); });
   return best;
-}
-function yearStats(){
-  const by = {};
-  Object.keys(DB.log || {}).forEach(d => {
-    const y = d.slice(0, 4), Y = by[y] = by[y] || { y, days:0, done:0, secs:0, n:0, sv:{ fresh:0, mat:0, secs:0, n:0 }, es:{ fresh:0, mat:0, secs:0, n:0 }, months:{} };
-    const any = dayPracticed(d, 'sv') || dayPracticed(d, 'es');
-    ['sv', 'es'].forEach(l => { const x = dayLog(d, l); ['fresh', 'mat', 'secs', 'n'].forEach(k => { Y[l][k] += x[k] || 0; }); Y.secs += x.secs || 0; Y.n += x.n || 0; });
-    if (any) { Y.days++; const m = d.slice(5, 7); Y.months[m] = (Y.months[m] || 0) + (dayLog(d, 'sv').secs || 0) + (dayLog(d, 'es').secs || 0); }
-  });
-  const AM = (DB.logArch && DB.logArch.m) || {};
-  Object.keys(AM).forEach(ym => {
-    const y = ym.slice(0, 4), Y = by[y] = by[y] || { y, days:0, done:0, secs:0, n:0, sv:{ fresh:0, mat:0, secs:0, n:0 }, es:{ fresh:0, mat:0, secs:0, n:0 }, months:{} }, M = AM[ym];
-    Y.days += M.days || 0;
-    ['sv', 'es'].forEach(l => { const x = M[l] || {}; ['fresh', 'mat', 'secs', 'n'].forEach(k => { Y[l][k] += x[k] || 0; }); Y.secs += x.secs || 0; Y.n += x.n || 0; Y.months[ym.slice(5)] = (Y.months[ym.slice(5)] || 0) + (x.secs || 0); });
-  });
-  Object.keys(DB.done || {}).forEach(d => { if (DB.done[d] && by[d.slice(0, 4)]) by[d.slice(0, 4)].done++; });
-  const t = today();
-  return Object.values(by).filter(Y => Y.days).sort((a, b) => b.y - a.y).map(Y => {
-    const end = Y.y === t.slice(0, 4) ? t : `${Y.y}-12-31`;
-    const top = Object.entries(Y.months).sort((a, b) => b[1] - a[1])[0];
-    return Object.assign(Y, { run:longestRun(`${Y.y}-01-01`, end), topMonth:top ? Number(top[0]) - 1 : null, topSecs:top ? top[1] : 0, current:Y.y === t.slice(0, 4) });
-  });
-}
-// Können je Jahr (seit 27.1.3): Bestand am Jahresende aus dem letzten Tagesstand des Jahres (compactSnaps behält Monatsenden)
-function yearEndSnap(lang, y){
-  const d = Object.keys(DB.snap || {}).filter(k => k.startsWith(y + '-') && DB.snap[k][lang]).sort().pop();
-  return d ? DB.snap[d][lang] : null;
-}
-// Fehlerquote nach vier Wochen im Jahr und an seinem Ende (dasselbe Modell wie „Fehlerquote“); erst ab acht Wochen
-// Abstand beide Werte
-function yearErr(lang, y){
-  const days = Object.keys(DB.tweek || {}).filter(k => DB.tweek[k][lang]).map(k => addDays(k, 3))
-    .concat(Object.keys(DB.tlog || {}).filter(k => DB.tlog[k] && DB.tlog[k][lang])).filter(d => d.startsWith(y + '-')).sort();
-  if (!days.length) return '–';
-  const t = today(), end = y === t.slice(0, 4) ? t : `${y}-12-31`, early = addDays(days[0], 27);
-  const b = errAt(lang, end); if (b == null) return '–';
-  const a = dayDiff(end, early) >= 56 ? errAt(lang, early) : null;
-  return a == null ? pct(b) : `${Math.round(a * 100)} → ${pct(b)}`;
-}
-// Behalten: nur Sätze, die beim letzten Mal saßen (Lagen lg wie in „Behalten“). Ab sechs Monaten die ersten drei gegen die
-// letzten drei, sonst das ganze Jahr; unter 30 Wiederholungen keine Quote
-function yearRet(lang, y){
-  const by = {}, add = (ym, x) => { if (!x || !x.rev || !x.lg) return; const m = by[ym] = by[ym] || [0, 0]; m[0] += x.rev - x.lg[0] - x.lg[3]; m[1] += (x.revOk || 0) - x.lg[1] - x.lg[4]; };
-  Object.entries((DB.logArch && DB.logArch.m) || {}).forEach(([ym, M]) => { if (ym.startsWith(y + '-')) add(ym, M[lang]); });
-  Object.keys(DB.log || {}).filter(d => d.startsWith(y + '-')).forEach(d => add(d.slice(0, 7), dayLog(d, lang)));
-  const ms = Object.keys(by).sort();
-  const q = list => { const [n, ok] = list.reduce((a, k) => [a[0] + by[k][0], a[1] + by[k][1]], [0, 0]); return n >= 30 ? ok / n : null; };
-  if (ms.length >= 6) { const a = q(ms.slice(0, 3)), b = q(ms.slice(-3)); if (a != null && b != null) return `${Math.round(a * 100)} → ${pct(b)}`; }
-  const all = q(ms); return all == null ? '–' : pct(all);
-}
-function yearsHtml(){
-  // Erst ab dem zweiten Jahr: Im ersten stünden dieselben Zahlen wie in der Kopfkarte (Übungstage, Minuten, Serie, Tagwerke je Sprache)
-  const ys = yearStats(); if (ys.length < 2) return '';
-  // Das laufende Jahr offen, ältere zugeklappt; in seinen ersten 30 Übungstagen auch das Vorjahr offen
-  const isOpen = (Y, i) => { const o = (S.yearOpen || {})[Y.y]; return o != null ? o : i === 0 || (i === 1 && ys[0].days < 30); };
-  const card = (Y, i) => {
-    const open = isOpen(Y, i), head = `<button type="button" class="y-h" data-a="yearfold" data-y="${Y.y}" aria-expanded="${open}"><span>${Y.y}${Y.current ? ' <span class="dim">bisher</span>' : ''}</span>${open ? '' : `<span class="y-sum">${plural(Y.days, 'Übungstag', 'Übungstage')}</span>`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
-    if (!open) return `<div class="ycard">${head}</div>`;
-    const langs = ['sv', 'es'].filter(l => Y[l].n);
-    return `<div class="ycard">${head}
-      <div class="kpis yk"><div><b>${Y.days}</b><span>Übungstage${Y.done ? `, ${Y.done} mit Tagwerk` : ''}</span></div><div><b>${bigTime(Y.secs)[0]}</b><span>${bigTime(Y.secs)[1]} gelernt</span></div><div><b>${Y.run}</b><span>${Y.run === 1 ? 'Tag' : 'Tage'} längste Serie</span></div></div>
-      ${(inMin => {
-        // Seit 24.144.0 eine Tabelle, Sprachen als Spalten: vorher je Sprache eine Textzeile („274 Tagwerke, 0 neue Sätze, 0 gefestigt,
-        // 6.538 Aufgaben, 52 Std. 32 Min.“), schwer zu vergleichen, und Nullen standen als Zahl da
-        const v = n => (n ? n.toLocaleString('de-DE') : '–'), tm = secs => (!secs ? '–' : inMin ? `${Math.round(secs / 60).toLocaleString('de-DE')} Min.` : `${hrsTxt(secs)} Std.`);
-        const row = (lab, f) => `<tr><th scope="row">${lab}</th>${langs.map(l => `<td>${f(l)}</td>`).join('')}</tr>`;
-        return `<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl</span></th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${
-          row('Tagwerke', l => v(tagwerkCount(l, Y.y + '-01-01', Y.y + '-12-31'))) + row('Neue Sätze', l => v(Y[l].fresh)) + row('Neu gefestigt', l => v(Y[l].mat)) + row('Aufgaben', l => v(Y[l].n)) + row('Lernzeit', l => tm(Y[l].secs))
-        }</tbody><tbody class="yt-end"><tr><th scope="rowgroup" colspan="${langs.length + 1}">${Y.current ? 'Stand heute' : 'Stand am Jahresende'}</th></tr>${
-          [['Gefestigt', 'm'], ['Verankert', 'a'], ['Wörter', 'w']].map(([lab, k]) => row(lab, l => { const s = yearEndSnap(l, Y.y); return s && s[k] != null ? s[k].toLocaleString('de-DE') : '–'; })).join('')
-          + row('Fehlerquote', l => yearErr(l, Y.y)) + row('Behalten', l => yearRet(l, Y.y))
-        }</tbody></table>` + (Y.topMonth != null && Y.days >= 20 ? `<p class="legend mt-8">Stärkster Monat: ${MONTHS_FULL[Y.topMonth]} mit ${fmtMin(Y.topSecs, inMin)}</p>` : '');
-      })(bigTime(Y.secs)[1] !== 'Stunden')}</div>`;
-  };
-  return `<h2 class="grp">Jahr für Jahr</h2><div class="ygrid">${ys.map(card).join('')}</div>`;
 }

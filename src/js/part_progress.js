@@ -1,4 +1,5 @@
-// Fortschritt (viewProgress): Lernzeit und Kalender, Minuten je Tag und Monat, Vorschau der Wiederholungen, Behalten je Woche.
+// Fortschritt (viewProgress): Lernzeit und Kalender, Minuten je Tag, Vorschau der Wiederholungen, Behalten je Woche. Monate und Jahre
+// stehen seit 27.1.4 in part_rueck.js.
 // Aus part_views.js ausgelagert in 24.170.0.
 // Lernzeit als Kennzahl, Zahl groß, Einheit darunter: bis 10 Stunden in Minuten („81 Minuten“, nie „1 Stunden“),
 // dann Stunden mit einer Nachkommastelle, ab 100 Stunden ganz
@@ -14,19 +15,19 @@ function fmtMin(secs, minsOnly){
   if (m < 60 || minsOnly) return m.toLocaleString('de-DE') + ' Min.';
   return Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : '');
 }
-// Ein Monat („2026-12“) oder Jahr („2026“) in Zahlen, für die Rückblicke auf „Heute“ und am Rundenende: eine Rechnung, damit
-// beide dasselbe sagen. Neu gefestigt zählt wie in „Jahr für Jahr“ die erstmals gefestigten Sätze (Protokoll mat).
-function spanTotals(prefix){
-  const s = { days:0, n:0, secs:0, mat:{ sv:0, es:0 } };
-  Object.keys(DB.log || {}).filter(d => d.startsWith(prefix + '-')).forEach(d => {
-    if (dayPracticed(d, 'sv') || dayPracticed(d, 'es')) s.days++;
-    ['sv', 'es'].forEach(l => { const x = dayLog(d, l); s.n += x.n || 0; s.secs += x.secs || 0; s.mat[l] += x.mat || 0; });
-  });
-  return s;
+// Ein Tag im Kalender, überall gleich (Übungstage, Rückblick, Monatsbilanz): Form = Einsatz (gefüllt: Tagwerk, Umriss: etwas geübt,
+// gestrichelt: Pausetag), Farbe = Sprache, beide Sprachen geteilt. act: antippbar, state: Klassen für heute und gewählt.
+// Geteilter Rand für „an beiden Sprachen etwas geübt“: oben links Schwedisch, unten rechts Spanisch (wie die gefüllte Kachel)
+const CAL_DEFS = '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>';
+function calCell(ds, x, y, c, rx, { free, act = false, pre = '', state = '' }){
+  const at = `x="${x}" y="${y}" width="${c}" height="${c}" rx="${rx}"`, tap = act && !pre ? `data-a="calday" data-d="${ds}" ` : '', f = v => +v.toFixed(2);
+  // Vor dem ersten Übungstag blass wie bei Lernminuten und Behalten (seit 24.144.0; vorher grau wie „nicht geübt“)
+  if (pre) return `<rect ${at} class="c0 pre"/>`;
+  const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es, ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
+  const lang = kind === 'd' ? (ts && te ? 'b' : ts ? 's' : te ? 'e' : sv && es ? 'b' : sv ? 's' : 'e') : sv && es ? 'b' : sv ? 's' : es ? 'e' : '';
+  if (kind === 'd' && lang === 'b') return `<g ${tap.trim()}><rect class="ds" ${at}/><path class="de" d="M${f(x + c)} ${f(y + rx / 2)}V${f(y + c - rx)}Q${f(x + c)} ${f(y + c)} ${f(x + c - rx)} ${f(y + c)}H${f(x + rx / 2)}Z"/>${act ? `<rect class="ov${state}" ${at}/>` : ''}</g>`;
+  return `<rect ${tap}${at} class="${kind ? kind + lang : 'c0'}${free.has(ds) && !n ? ' fr' : ''}${state}"/>`;
 }
-// „an 31 Tagen geübt, 2.297 Aufgaben, …“ mit genau einem Punkt am Ende, auch nach „Min.“ (mat: Zahl; fehlt in gespeicherten
-// Rundenenden vor 27.1.1)
-const spanText = s => `an ${plural(s.days, 'Tag', 'Tagen')} geübt, ${s.n.toLocaleString('de-DE')} Aufgaben${s.secs ? `, ${fmtMin(s.secs).replace(/ /g, '\u00a0')}` : ''}${s.mat ? `, ${plural(s.mat, 'Satz', 'Sätze')} neu gefestigt` : ''}`.replace(/\.?$/, '.');
 function calendarSvg(){
   const t = today(), first = lifeTotals().first;
   const since = first ? Math.floor(dayDiff(mondayOf(t), mondayOf(first)) / 7) + 1 : 1;
@@ -34,29 +35,24 @@ function calendarSvg(){
   const weeks = Math.max(17, since);
   const cell = 13, gap = 3, top = 14, step = cell + gap;
   const start = addDays(mondayOf(t), -7 * (weeks - 1)), free = streakData().free;
-  // Geteilter Rand für „an beiden Sprachen etwas geübt“: oben links Schwedisch, unten rechts Spanisch (wie die gefüllte Kachel)
-  let out = '<defs><linearGradient id="calpb" x1="0" y1="0" x2="1" y2="1"><stop offset=".5" style="stop-color:var(--sv)"/><stop offset=".5" style="stop-color:var(--es)"/></linearGradient></defs>', active = 0, total = 0, lastMonth = -1;
+  const W = weeks * step - gap, H = top + 7 * step - gap;
+  let out = CAL_DEFS, active = 0, total = 0, lastMonth = -1;
   for (let w = 0; w < weeks; w++) {
     const dw = dateOf(addDays(start, w * 7)), mo = dw.getMonth();
     // Beginnt der Monat erst eine Woche nach dem linken Rand, kein Name in der ersten Spalte: sonst standen „JulAug“ ineinander
-    if (mo !== lastMonth) { if (w || weeks < 2 || dateOf(addDays(start, 7)).getMonth() === mo) out += `<text x="${w * step}" y="9">${MONTHS[mo]}${mo === 0 ? ' ' + String(dw.getFullYear()).slice(2) : ''}</text>`; lastMonth = mo; }
+    // Ganz rechts endet der Name am Rand, statt abgeschnitten zu sein: „Jan 27“ stand in der ersten Januarwoche als „Ja“ da
+    if (mo !== lastMonth) { if (w || weeks < 2 || dateOf(addDays(start, 7)).getMonth() === mo) out += `<text ${w >= weeks - 2 && weeks > 4 ? `x="${W}" text-anchor="end"` : `x="${w * step}"`} y="9">${MONTHS[mo]}${mo === 0 ? ' ' + String(dw.getFullYear()).slice(2) : ''}</text>`; lastMonth = mo; }
     for (let k = 0; k < 7; k++) {
       const ds = addDays(start, w * 7 + k);
       if (ds > t) continue;
-      const sv = dayPracticed(ds, 'sv'), es = dayPracticed(ds, 'es'), n = sv || es;
+      const n = dayPracticed(ds, 'sv') || dayPracticed(ds, 'es'), x = w * step, y = top + k * step;
       // Heute zählt erst, wenn geübt wurde: Der Tag läuft noch (wie in den Lernminuten)
       if (first && ds >= first && (ds !== t || n)) { total++; if (n) active++; }
-      // Form = Einsatz (gefüllt: Tagwerk, Umriss: etwas geübt, gestrichelt: Pausetag), Farbe = Sprache, beide Sprachen geteilt
-      const ts = doneIn(ds, 'sv'), te = doneIn(ds, 'es'), kind = DB.done[ds] ? 'd' : n ? 'p' : '';
-      const x = w * step, y = top + k * step, lang = kind === 'd' ? (ts && te ? 'b' : ts ? 's' : te ? 'e' : sv && es ? 'b' : sv ? 's' : 'e') : sv && es ? 'b' : sv ? 's' : es ? 'e' : '';
-      const state = `${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}`;
-      if (kind === 'd' && lang === 'b') out += `<g data-a="calday" data-d="${ds}"><rect class="ds" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3"/><path class="de" d="M${x + cell} ${y + 1.5}V${y + cell - 3}Q${x + cell} ${y + cell} ${x + cell - 3} ${y + cell}H${x + 1.5}Z"/><rect class="ov${state}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3"/></g>`;
-      // Vor dem ersten Übungstag blass wie bei Lernminuten und Behalten (seit 24.144.0; vorher grau wie „nicht geübt“)
-      else if (first && ds < first) out += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" class="c0 pre"/>`;
-      else out += `<rect data-a="calday" data-d="${ds}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" class="${kind ? kind + lang : 'c0'}${free.has(ds) && !n ? ' fr' : ''}${state}"/>`;
+      // Jahreswechsel: eine Stufe zwischen dem 31. Dezember und dem 1. Januar
+      if (ds.endsWith('-01-01') && ds > (first || ds)) { const l = x - gap / 2, o = y - gap / 2; out += `<path class="cy" d="M${l} ${H}V${o}H${l + step}V${top - gap / 2}"/>`; }
+      out += calCell(ds, x, y, cell, 3, { free, act:true, pre:first && ds < first ? 'pre' : '', state:`${ds === t ? ' now' : ''}${S.calDay === ds ? ' sel' : ''}` });
     }
   }
-  const W = weeks * step - gap, H = top + 7 * step - gap;
   const days = ['Mo', 'Mi', 'Fr'].map((l, i) => `<text x="0" y="${top + i * 2 * step + cell - 2}">${l}</text>`).join('');
   return {
     svg:`<div class="calwrap"><svg class="cal cal-days" width="20" height="${H}" viewBox="0 0 20 ${H}" aria-hidden="true">${days}</svg><div class="calscroll" id="calscroll"><svg class="cal" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Übungstage">${out}</svg></div></div>`,
@@ -151,68 +147,6 @@ function dayCard(ds){
   // Über 400 Tage zurück gibt es nur noch Sprache und Tagwerk, keine Zahlen des Tages
   if (archDay(ds)) return detailCard(title, sub, [], `Geübt: ${rows.map(r => `${LANG[r.l].deName}${doneIn(ds, r.l) ? ' mit Tagwerk' : ''}`).join(', ')}.`, extra);
   return detailCard(title, sub, rows, empty, extra);
-}
-// Lernzeit je Monat (seit 24.144.0): Protokoll und Monatssummen zusammen, je Sprache Sekunden, Aufgaben, neue Sätze, Übungstage
-// (aus den Zeichen je Tag, sonst unbekannt) und Tagwerke; lückenlos vom ersten Monat bis jetzt
-function monthStats(){
-  const first = lifeTotals().first; if (!first) return [];
-  const by = {}, L = () => ({ secs:0, n:0, fresh:0, mat:0, days:0, tw:0 }), M = ym => by[ym] = by[ym] || { ym, days:0, sv:L(), es:L() };
-  Object.keys(DB.log).forEach(d => {
-    const o = M(d.slice(0, 7)); let any = false;
-    ['sv', 'es'].forEach(l => { if (!dayPracticed(d, l)) return; any = true; const x = dayLog(d, l), a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.mat += x.mat || 0; a.days++; });
-    if (any) o.days++;
-  });
-  Object.entries((DB.logArch && DB.logArch.m) || {}).forEach(([ym, A]) => {
-    const o = M(ym); o.days += A.days || 0;
-    ['sv', 'es'].forEach(l => { const x = A[l] || {}, a = o[l]; a.secs += x.secs || 0; a.n += x.n || 0; a.fresh += x.fresh || 0; a.mat += x.mat || 0; if (A.p) a.days += [...A.p].filter(c => c === 'b' || c === (l === 'sv' ? 's' : 'e')).length; else a.noDays = true; });
-  });
-  Object.keys(DB.done || {}).forEach(d => { const o = DB.done[d] && by[d.slice(0, 7)]; if (o) ['sv', 'es'].forEach(l => { if (doneIn(d, l)) o[l].tw++; }); });
-  const out = [], end = today().slice(0, 7);
-  for (let ym = first.slice(0, 7); ym <= end; ym = nextYm(ym)) out.push(by[ym] || M(ym));
-  return out;
-}
-const nextYm = ym => { const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5)); return m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; };
-const prevYm = ym => { const y = Number(ym.slice(0, 4)), m = Number(ym.slice(5)); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; };
-const ymName = ym => `${MONTHS_FULL[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}`;
-// Stunden kurz: unter 10 mit einer Stelle hinter dem Komma
-const hrsTxt = secs => { const h = secs / 3600; return h >= 9.95 ? Math.round(h).toLocaleString('de-DE') : h.toFixed(1).replace('.', ','); };
-function monthChart(data, sel, avg){
-  const H = 96, t = today().slice(0, 7), hrs = data.map(o => o.pre ? 0 : (o.sv.secs + o.es.secs) / 3600), max = Math.max(1, ...hrs);
-  const seg = (o, l) => (o[l].secs ? `<i class="m-${l}" style="height:${Math.max(3, o[l].secs / 3600 / max * H).toFixed(1)}px"></i>` : '');
-  const cols = data.map((o, i) => {
-    const m = Number(o.ym.slice(5)), jan = m === 1 && i ? ' mon' : '', lab = `<span class="mcl">${m === 1 ? o.ym.slice(0, 4) : MONTHS[m - 1]}</span>`;
-    if (o.pre) return `<span class="mc pre${jan}" aria-hidden="true"><span class="mcv"></span><span class="mcb"></span>${lab}</span>`;
-    const h = hrs[i], val = h >= 0.05 ? hrsTxt(h * 3600) : '';
-    return `<button type="button" class="mc${o.ym === sel ? ' sel' : ''}${o.ym === t ? ' now' : ''}${jan}" data-a="mopick" data-k="${o.ym}" aria-pressed="${o.ym === sel}" aria-label="${ymName(o.ym)}: ${h >= 0.05 ? fmtMin(h * 3600) : 'nicht geübt'}"><span class="mcv">${val}</span><span class="mcb">${seg(o, 'es')}${seg(o, 'sv')}</span>${lab}</button>`;
-  }).join('');
-  const i0 = Math.max(0, data.findIndex(o => !o.pre)), left = i0 ? `left:calc(${i0} * (100% + 3px) / ${data.length});` : '';
-  const line = avg ? `<span class="mavg" style="${left}top:${(17 + (1 - avg / max) * H).toFixed(1)}px" aria-hidden="true"></span>` : '';
-  const chart = `<div class="mchart moc" role="group" aria-label="Lernzeit je Monat"${data.length > 12 ? ` style="width:${(data.length / 9.5 * 100).toFixed(2)}%"` : ''}>${line}${cols}</div>`;
-  return data.length > 12 ? `<div class="rtscroll" id="moscroll">${chart}</div>` : chart;
-}
-function monthDetail(o){
-  const langs = ['sv', 'es'].filter(l => o[l].secs || o[l].n || o[l].tw);
-  // Seit 27.1.3 Sprachen als Spalten wie in „Jahr für Jahr“, mit Aufgaben und neu gefestigt
-  const v = n => (n ? n.toLocaleString('de-DE') : '–');
-  /** @type {[string, (a:any) => string][]} */
-  const table = [['Übungstage', a => (a.noDays ? '–' : v(a.days))], ['Tagwerke', a => v(a.tw)], ['Aufgaben', a => v(a.n)], ['Stunden', a => (a.secs ? hrsTxt(a.secs) : '–')], ['Neue Sätze', a => v(a.fresh)], ['Neu gefestigt', a => v(a.mat)]];
-  const rows = table.map(([lab, f]) => `<tr><th scope="row">${lab}</th>${langs.map(l => `<td>${f(o[l])}</td>`).join('')}</tr>`).join('');
-  const sub = o.days ? `${plural(o.days, 'Übungstag', 'Übungstage')}${o.ym === today().slice(0, 7) ? ', der Monat läuft noch' : ''}` : '';
-  return `<div class="dcard" aria-live="polite"><p class="dc-h">${ymName(o.ym)}</p>${sub ? `<p class="dc-s">${sub}</p>` : ''}${langs.length ? `<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl</span></th>${langs.map(l => `<th scope="col"><i class="sq rl-${l}-sq" aria-hidden="true"></i>${LANG[l].deName}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>` : '<p class="dc-n">Nicht geübt.</p>'}</div>`;
-}
-function monthsHtml(data){
-  const t = today().slice(0, 7), first = data[0].ym;
-  // Mindestens sechs Plätze, davor blass wie bei den Lernminuten
-  let pad = data.slice(); while (pad.length < 6) { const ym = prevYm(pad[0].ym); pad.unshift({ ym, pre:true, days:0, sv:{ secs:0 }, es:{ secs:0 } }); }
-  const sel = S.moMonth && data.some(o => o.ym === S.moMonth) ? S.moMonth : null;
-  const total = data.reduce((a, o) => a + o.sv.secs + o.es.secs, 0);
-  // Schnitt über volle Monate: ohne den laufenden und ohne einen angefangenen ersten
-  const full = data.filter(o => o.ym !== t && !(o.ym === first && lifeTotals().first.slice(8) !== '01'));
-  const avg = full.length >= 2 ? full.reduce((a, o) => a + o.sv.secs + o.es.secs, 0) / full.length / 3600 : 0;
-  const act = data.filter(o => o.sv.secs + o.es.secs > 0 || o.days > 0).length;
-  const kp = [[hrsTxt(total), `Stunden seit ${MONTHS[Number(first.slice(5)) - 1]} ${first.slice(0, 4)}`], [`${act} von ${data.length}`, 'Monaten geübt'], [avg ? hrsTxt(avg * 3600) : '–', 'Stunden pro Monat']];
-  const key = `<p class="legend keyrow mkey">${activeLangs().length > 1 ? '<span><i class="sq m-sv"></i>Schwedisch</span><span><i class="sq m-es"></i>Spanisch</span>' : ''}${avg ? '<span><i class="mavgk"></i>Schnitt pro Monat</span>' : ''}</p>`;
-  return `<div class="kpis mk">${kp.map(([v, lab]) => `<div><b>${v}</b><span>${lab}</span></div>`).join('')}</div>${monthChart(pad, sel, avg)}${key.includes('<span>') ? key : ''}${sel ? monthDetail(data.find(o => o.ym === sel)) : ''}`;
 }
 function minutesHtml(){
   const first = lifeTotals().first;
@@ -494,12 +428,13 @@ function viewProgress(){
   <h2 class="grp">Übungstage</h2>
   <div class="chart">${cal.svg}
     <p class="legend calleg"><span><i class="sq ds"></i>Tagwerk Schwedisch</span><span><i class="sq de"></i>Tagwerk Spanisch</span><span><i class="sq db"></i>beide Sprachen</span><span><i class="sq pb"></i>nur etwas geübt</span><span><i class="sq c0 fr"></i>Pausetag, Serie hält</span></p>
-    ${S.calDay ? dayCard(S.calDay) : `<p class="legend chint">${cal.first ? `${cal.active} von ${cal.total} Tagen geübt.` : 'Noch keine Übungstage.'}</p>`}</div>
+    ${S.calDay ? dayCard(S.calDay) : `<p class="legend chint">${cal.first ? `${cal.active.toLocaleString('de-DE')} von ${cal.total.toLocaleString('de-DE')} Tagen geübt.` : 'Noch keine Übungstage.'}</p>`}</div>
   ${minutesHtml()}
+  ${yearsHtml()}
   ${hoursHtml()}
 
   ${summary ? `<h2 class="grp">Sprachen</h2><div class="langsums${(summary.match(/class="langsum"/g) || []).length === 1 ? ' one' : ''}">${summary}</div>` : ''}
-  ${wayHtml()}${yearsHtml()}`;
+  ${wayHtml()}`;
   }
   return `${head}${noticeHtml()}
   <section class="today">
@@ -515,6 +450,7 @@ function viewProgress(){
       </div>`; })() : ''}
   </section>
   ${progressChart(lang)}
+  ${yearSkillHtml(lang)}
   ${ret != null ? `<h2 class="grp">Behalten, letzte 30 Tage</h2>${retHtml(lang, ret, rev30, revOk30, pLow, rh.lage)}` : ''}
   <h2 class="grp">Wiederholungen und neue Sätze</h2>
   <p class="lead-s grp-lead">Sätze je Tag, links geübt, rechts geplant.</p>

@@ -112,13 +112,23 @@ function pcSvg(D, inner, grid, dots, label, id = 'pcsvg'){
   const { W, H, L, R, B } = PC, n = D.pts.length, X = i => L + (n === 1 ? 0 : i / (n - 1)) * (W - L - R);
   const lastI = n - 1, longAx = D.span > 300;
   let ax = '';
-  [0, Math.floor(lastI / 2), lastI].filter((v, i, a) => a.indexOf(v) === i).forEach((i, j, a) => {
-    const anchor = j === 0 ? 'start' : j === a.length - 1 ? 'end' : 'middle', x = dateOf(D.pts[i].ds);
+  // Über Jahre (seit 27.1.4) steht jeder Jahreswechsel mit seinem Jahr an der Achse statt eines Datums in der Mitte; Anfang und Ende bleiben,
+  // wo sie keinem Jahr zu nahe kommen. Ab acht Jahren jedes zweite.
+  const X1 = W - R, yrs = [];
+  if (longAx) for (let y = Number(D.pts[0].ds.slice(0, 4)) + 1; y <= Number(D.pts[lastI].ds.slice(0, 4)); y++) {
+    const j = D.pts.findIndex(p => p.ds >= `${y}-01-01`), p0 = D.pts[j - 1], p1 = D.pts[j]; if (!p0) continue;
+    yrs.push({ y, x:X(j - 1) + (X(j) - X(j - 1)) * dayDiff(`${y}-01-01`, p0.ds) / Math.max(1, dayDiff(p1.ds, p0.ds)) });
+  }
+  const few = yrs.length > 7 ? 2 : 1; let gy = '';
+  yrs.forEach((v, i) => { gy += `<line x1="${v.x.toFixed(1)}" x2="${v.x.toFixed(1)}" y1="${PC.T}" y2="${H - B + 4}" class="yr0"/>`; if ((yrs.length - 1 - i) % few === 0 && v.x < X1 - 8) ax += `<text x="${v.x.toFixed(1)}" y="${H - 5}" class="xl" text-anchor="middle">${v.y}</text>`; });
+  const ends = [0, lastI].filter(i => !yrs.some(v => Math.abs(v.x - X(i)) < (i ? 66 : 62)));
+  (yrs.length ? ends : [0, Math.floor(lastI / 2), lastI]).filter((v, i, a) => a.indexOf(v) === i).forEach((i, j, a) => {
+    const anchor = i === 0 ? 'start' : i === lastI ? 'end' : 'middle', x = dateOf(D.pts[i].ds);
     ax += `<text x="${X(i).toFixed(1)}" y="${H - 5}" class="xl" text-anchor="${anchor}">${longAx ? `${MONTHS[x.getMonth()]} ${x.getFullYear()}` : `${x.getDate()}. ${MONTHS[x.getMonth()]}`}</text>`;
   });
   const cross = `<g class="pcx" aria-hidden="true"><line x1="${X(lastI)}" x2="${X(lastI)}" y1="${PC.T}" y2="${H - B}"/>${dots.map((d, s) => (d.y[lastI] == null ? '' : `<circle data-s="${s}" class="${d.cls}" cx="${X(lastI).toFixed(1)}" cy="${d.y[lastI].toFixed(1)}" r="3.5"/>`)).join('')}</g>`;
   const json = { w:W, x:D.pts.map((p, i) => +X(i).toFixed(1)), d:D.pts.map(p => p.label || pcDate(p.ds, longAx)), p:dots.map(d => d.y.map(y => (y == null ? null : +y.toFixed(1)))), v:D.cells.map(c => c.v) };
-  return `<svg viewBox="0 0 ${W} ${H}" class="pcsvg${(S.pcEnter && id === 'pcsvg') || D.enter ? ' enter' : ''}" id="${id}" tabindex="0" role="img" aria-label="${esc(label)}" data-pc="${esc(JSON.stringify(json))}">${grid}<g class="pcd">${inner}</g>${ax}${cross}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="pcsvg${(S.pcEnter && id === 'pcsvg') || D.enter ? ' enter' : ''}" id="${id}" tabindex="0" role="img" aria-label="${esc(label)}" data-pc="${esc(JSON.stringify(json))}">${grid}<g class="pcd">${inner}</g>${gy}${ax}${cross}</svg>`;
 }
 function linearGrid(max, Y){
   const st = niceStep(max), top = Math.ceil(max / st) * st;

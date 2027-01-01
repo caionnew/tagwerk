@@ -30,13 +30,14 @@ test('Kalender nach fünf Jahren: seit dem ersten Tag, so viele Übungstage wie 
   assert.ok((cal.svg.match(/data-a="calday"/g) || []).length > 5 * 365);
 });
 test('Jahr für Jahr: Übungstage, längste Serie, je Sprache Aufgaben', () => {
-  const ys = J('yearStats()');
+  const ys = J('yearList()'), cy = J('today().slice(0, 4)');
   assert.ok(ys.length >= 5);
-  const full = ys.find(y => !y.current && y.days >= 365);
+  const full = ys.find(y => y.y !== cy && y.days >= 365);
   assert.ok(full, 'ein volles Jahr');
   // Die Serie läuft über Neujahr weiter: Am Jahresende steht der Stand vom 31.12., nicht nur die Tage dieses Jahres
-  assert.equal(full.run, app.run(`dayDiff('${full.y}-12-31', addDays(today(), -${DAYS})) + 1`));
-  assert.equal(full.sv.n + full.es.n, full.n);
+  assert.equal(app.run(`longestRun('${full.y}-01-01', '${full.y}-12-31')`), app.run(`dayDiff('${full.y}-12-31', addDays(today(), -${DAYS})) + 1`));
+  const s = J(`spanSum('${full.y}-01-01', '${full.y}-12-31')`);
+  assert.equal(s.sv.n + s.es.n, full.n); assert.equal(s.n, full.n); assert.equal(s.days, full.days);
   assert.ok(app.run('yearsHtml()').includes('Jahr für Jahr'));
 });
 test('Tagesstände: die letzten 120 Tage täglich, ältere nur Sonntage und Monatsenden; Speicher bleibt klein', () => {

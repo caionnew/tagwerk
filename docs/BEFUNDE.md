@@ -2,6 +2,17 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Monate und Jahre, besonders am Jahreswechsel (Frage vom 1.1.2027), erledigt in 27.1.4
+
+Deine Frage: Ist zufriedenstellend, was zu Jahren und Monaten kommt, auch nach mehreren Jahren? Durchgesehen mit einem Profil wie deinem (Beginn 15.11.2026, beide Sprachen, Sommerpausen, Satzbank nach gut einem Jahr durch) am 1.1. und 20.1.2027, 3.1.2028 und 14.8.2031. **Urteil: Die Zahlen stimmten, aber vergleichen ließ sich nichts, und mit jedem Jahr wurde es nur länger.**
+
+- **Jahr für Jahr (C → A−):** je Jahr eine zugeklappte Tabelle mit den Sprachen als Spalten. Die Frage ist aber Jahr gegen Jahr. Jetzt eine Zeile je Jahr mit zwölf Säulen auf gemeinsamer Skala; zehn Jahre passen auf einen Bildschirm. Das Können steht je Jahr untereinander im Sprach-Tab.
+- **Lernzeit je Monat (C+ → A−):** nach fünf Jahren 58 Säulen zum Wischen und kein Vergleich mit demselben Monat im Vorjahr. Jetzt zwölf Monate mit Strich für das Jahr davor.
+- **Jahreswechsel (B− → A−):** Am 1. Januar fehlte „Jahr für Jahr“ bis zum ersten Üben; die Tabelle auf „Heute“ hatte keinen Titel und führte nirgends hin; drei Tage standen neben einem ganzen Jahr. Jetzt führt eine Zeile ins Blatt, und verglichen wird bis zum selben Tag.
+- **Neu, das Blatt je Zeitraum (A−):** Kalender, Stand vorher und danach, klar bewegte Themen, Etappen, „Hart erarbeitet“.
+- **Kleinigkeiten:** „Jan 27“ im Kalender abgeschnitten, „1573 von 1733“, „25 → 25 %“, Achsen über Jahre ohne Jahreswechsel.
+- **Tempo mit fünf Jahren Daten** (Rechner, das Handy ist vier- bis fünfmal langsamer): Überblick 95 → 45 ms, Sprach-Tab 43 → 56 ms (die neue Tabelle), das Blatt 15 bis 55 ms. Stand 674 KB.
+
 ## Alltagssprache gegengehört (Screenshot vom 28.12.: „llamao“ klingt falsch), erledigt in 26.12.79
 
 **Seine Meldung stimmt.** Er schrieb „he llevado“; zwei freie Spracherkennungen (Whisper small, Parakeet v3) hören in 5 von 6 Läufen auch llevado, in der deutlichen Fassung in 6 von 6 llamado. Am Klang: Das m ist nur 20 ms lang und ohne das nasale Summen, aus „ao“ wurde ein einziger Laut von 0,1 s.

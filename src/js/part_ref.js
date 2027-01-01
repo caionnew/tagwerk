@@ -36,7 +36,8 @@ function openTopic(lang, trap, tab){
   let examples;
   if (tr.kind === 'gen' && tr.gen) examples = Array.from({ length:3 }, () => { const d = GENS[tr.gen].make(); return { target:d.full || d.answers[0], de:d.deLine || d.clock || (d.ds ? dateDe(d) : d.dig) || (d.num != null ? String(d.num) : '') || (d.gap ? '' : d.prompt) || '' }; });
   else examples = topicExamples(lang, trap);
-  S.pop = { type:'topic', lang, trap, examples, err:typicalError(lang, trap), tab:tab || 'rule', enter:tab === 'num' };
+  const back = S.pop && S.pop.type === 'span' ? S.pop : null; // aus dem Rückblick: danach wieder dorthin
+  S.pop = { type:'topic', back, lang, trap, examples, err:typicalError(lang, trap), tab:tab || 'rule', enter:tab === 'num' };
   renderPopup();
 }
 // Am Zeitstrahl (seit 24.167.0): dieselben Bilder wie in der Übung, mit der Lösung im Bild und der Bedeutung darunter

@@ -14,8 +14,8 @@ interface Zustand {
   // Heute, Postkarten, Reihen, Lesen, Nachsprechen, Schreiben, Radio
   greetAnim?: any; postSide?: any; postTab?: any; series?: any; text?: any; wikiErr?: any; shadow?: any; write?: any; tell?: any; dlg?: any; radio?: any;
   // Fortschritt: Reiter, aufgeklappte Teile, gewählte Tage und Wochen, Stelle beim Scrollen
-  ptab?: any; errTab?: any; etOpen?: any; wcOpen?: any; colAll?: any; pcAll?: any; pcEnter?: any; pcTab?: any; wayAnim?: any; wayOpen?: any; yearOpen?: any;
-  calDay?: any; fcDay?: any; minDay?: any; minMode?: any; moMonth?: any; rtWeek?: any; calScroll?: any; moScroll?: any; rtScroll?: any;
+  ptab?: any; errTab?: any; etOpen?: any; wcOpen?: any; colAll?: any; pcAll?: any; pcEnter?: any; pcTab?: any; wayAnim?: any; wayOpen?: any; yrTab?: any;
+  calDay?: any; fcDay?: any; minDay?: any; minMode?: any; rtWeek?: any; calScroll?: any; rtScroll?: any;
   // Nachschlagen, eigene Sätze, gesammelte Sätze, Einstellungen
   ref?: any; refFrom?: any; kultCat?: any; own?: any; findOpen?: any; tat?: any; settingsFrom?: any;
 }
@@ -30,7 +30,7 @@ interface Daten {
   // Laufendes Tagwerk und Ergebnis von heute
   run?: any; tagRes?: any; tagEnd?: any; dayLang?: any; doneLang?: any; done: any; draft?: any; focus?: any; words?: any; tell?: any;
   // Protokoll, Tagesstände, Summen
-  log: any; logArch?: any; snap?: any; tlog?: any; tweek?: any; tblk?: any; first?: any; ff?: any; pace?: any; texts?: any;
+  log: any; logArch?: any; snap?: any; tlog?: any; tweek?: any; tblk?: any; first?: any; ff?: any; hard?: any; pace?: any; texts?: any;
   // Leitern, Etappen, Themen
   stair?: any; stairBase?: any; nivS?: any; clear?: any; etap?: any; way?: any;
   // Einzelne Übungen

@@ -47,7 +47,7 @@ test('Erstes Tagwerk im Monat: Vormonat als Bilanz mit Kalender, danach nicht no
   await page.click('[data-a=daily]');
   for (let k = 0; k < 80 && await page.$('.runbar'); k++) { await answerWrong(page); await page.click('[data-a=next]'); }
   await expect(page.locator('.month')).toBeVisible();
-  await expect(page.locator('.month .mile-eb')).toContainText('Dein ');
+  await expect(page.locator('.month .mile-eb').first()).toContainText('Dein '); // im Januar steht „Dein Jahr“ darunter
   expect(await page.locator('.month .mcal rect').count()).toBeGreaterThanOrEqual(28);
   await expect(page.locator('.month .month-kpis b')).toHaveCount(3);
   // Neu gezeichnet bleibt sie, ein zweites Tagwerk (andere Sprache) zeigt sie nicht mehr

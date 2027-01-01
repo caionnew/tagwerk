@@ -1,63 +1,170 @@
-// Statistiken über Jahre, Teil 2 (24.144.0): Lernzeit je Monat neben den letzten 14 Tagen, „Jahr für Jahr“ als Tabelle,
-// Kalender vor dem ersten Übungstag blass.
+// Statistiken über Monate und Jahre (24.144.0, neu geordnet in 27.1.4, part_rueck.js): Lernzeit je Monat, Jahr für Jahr, Rückblick-Blatt,
+// Kalender am Jahreswechsel.
 const test = require('node:test'), assert = require('node:assert/strict');
 const { loadApp } = require('../helpers/load.js');
 const app = loadApp();
 const run = code => { const v = app.run(code); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-// 500 Tage: Schwedisch täglich 30 Min., Spanisch jeden zweiten Tag 15 Min., jeder zehnte Tag Pause; danach wie in der App gefasst
-function setup(days){
-  app.run(`(() => { DB = freshDB(); DB.doneLang = {}; S.minMode = null; S.moMonth = null;
-    for (let k = ${days}; k >= 1; k--) { if (k % 10 === 0) continue; const d = addDays(today(), -k), L = { sv:{ n:20, secs:1800, fresh:2 } };
+// Uhr auf einen festen Tag stellen: Hier geht es um Jahreswechsel
+const clock = ds => { const [y, m, d] = ds.split('-').map(Number); app.run(`globalThis.__RD = globalThis.__RD || Date; globalThis.Date = class extends __RD { constructor(...a){ if (a.length) super(...a); else super(${y}, ${m - 1}, ${d}, 12); } static now(){ return new __RD(${y}, ${m - 1}, ${d}, 12).getTime(); } };`); };
+// days Tage bis gestern: Schwedisch täglich 30 Min., Spanisch jeden zweiten Tag 15 Min., jeder zehnte Tag Pause; RAW hält alle Tage, DB ist
+// danach wie in der App gefasst
+function setup(days, day = '2026-12-29'){
+  clock(day);
+  app.run(`(() => { DB = freshDB(); DB.doneLang = {}; S.minMode = null; S.yrTab = null;
+    for (let k = ${days}; k >= 1; k--) { if (k % 10 === 0) continue; const d = addDays(today(), -k), L = { sv:{ n:20, secs:1800, fresh:2, mat:1 } };
       if (k % 2) L.es = { n:10, secs:900, fresh:1 }; DB.log[d] = L; DB.done[d] = true; DB.doneLang[d] = { sv:true }; }
-    pruneLog(); })()`);
+    globalThis.RAW = JSON.parse(JSON.stringify(DB.log)); pruneLog(); })()`);
 }
+const raw = (a, b, f) => run(`Object.keys(RAW).filter(d => d >= '${a}' && d <= '${b}').reduce((s, d) => s + (${f})(RAW[d]), 0)`);
 
-test('Lernzeit je Monat: Protokoll und Monatssummen zusammen, lückenlos vom ersten Monat bis jetzt', () => {
+test('Je Monat: Protokoll und Monatssummen zusammen, lückenlos vom ersten Monat bis jetzt', () => {
   setup(500);
   const mo = run('monthStats()'), first = run('lifeTotals().first');
-  assert.equal(mo[0].ym, first.slice(0, 7)); assert.equal(mo[mo.length - 1].ym, run('today().slice(0, 7)'));
+  assert.equal(mo[0].ym, first.slice(0, 7)); assert.equal(mo[mo.length - 1].ym, '2026-12');
   for (let i = 1; i < mo.length; i++) assert.equal(mo[i].ym, run(`nextYm('${mo[i - 1].ym}')`));
-  // Summen wie in den Rohdaten: 450 Übungstage, Schwedisch je 30 Min., Spanisch an den ungeraden Tagen je 15 Min.
-  const days = mo.reduce((a, o) => a + o.days, 0), sv = mo.reduce((a, o) => a + o.sv.secs, 0), es = mo.reduce((a, o) => a + o.es.secs, 0);
-  assert.equal(days, 450); assert.equal(sv, 450 * 1800); assert.equal(es, 250 * 900);
-  // Übungstage je Sprache auch in gefassten Monaten (Zeichen je Tag), Tagwerke aus DB.done
-  assert.equal(mo.reduce((a, o) => a + o.sv.days, 0), 450); assert.equal(mo.reduce((a, o) => a + o.es.days, 0), 250);
-  assert.equal(mo.reduce((a, o) => a + o.sv.tw, 0), 450); assert.equal(mo.reduce((a, o) => a + o.es.tw, 0), 0);
+  assert.equal(mo.reduce((a, o) => a + o.days, 0), 450);
+  assert.equal(mo.reduce((a, o) => a + o.sv.secs, 0), 450 * 1800); assert.equal(mo.reduce((a, o) => a + o.es.secs, 0), 250 * 900);
 });
 
-test('Lernzeit je Monat: Umschalter nach acht Wochen, Säulen in Stunden, Schnitt über volle Monate, Monat antippen', () => {
+test('Zeitraum: genau auch über gefasste Monate, bis zum selben Tag im Vorjahr', () => {
+  setup(900, '2027-08-14');
+  assert.ok(run('Object.keys(DB.logArch.m).length') > 10);
+  // Der älteste Tag im Protokoll liegt vor dem 14.8.2026, der Monat davor ist teils gefasst
+  for (const [a, b] of [['2026-01-01', '2026-08-14'], ['2027-01-01', '2027-08-14'], ['2026-01-01', '2026-12-31'], ['2026-07-01', '2026-07-31'], ['2025-11-01', '2025-11-30']]) {
+    const s = run(`spanSum('${a}', '${b}')`);
+    assert.deepEqual([s.days, s.secs, s.n, s.sv.days, s.es.days, s.sv.tw, s.mat], [raw(a, b, '() => 1'), raw(a, b, 'L => L.sv.secs + (L.es ? 900 : 0)'), raw(a, b, 'L => 20 + (L.es ? 10 : 0)'), raw(a, b, '() => 1'), raw(a, b, 'L => (L.es ? 1 : 0)'), raw(a, b, '() => 1'), raw(a, b, '() => 1')], `${a} bis ${b}`);
+  }
+});
+
+test('Lernzeit je Monat: nach acht Wochen; höchstens zwölf Monate, darüber ein Strich für das Jahr davor; der laufende gegen den letzten', () => {
   setup(50);
   assert.doesNotMatch(run('minutesHtml()'), /data-a="minmode"/, 'unter acht Wochen nur die 14 Tage');
   assert.match(text(run('minutesHtml()')), /^Lernzeit, letzte 14 Tage/);
-  setup(500);
+  // Drei Monate: sechs Plätze, der Januar mit der Jahreszahl, kein „– Stunden pro Monat“, solange es keinen Schnitt gibt
+  setup(66, '2027-01-20'); run(`S.minMode = 'm'`);
   let h = run('minutesHtml()');
-  assert.match(h, /<h2 class="grp">Lernzeit<\/h2><div class="seg2 pcr" role="radiogroup" aria-label="Zeitraum"><button type="button" role="radio" aria-checked="true" data-a="minmode" data-v="d">Letzte 14 Tage<\/button><button type="button" role="radio" aria-checked="false" data-a="minmode" data-v="m">Je Monat<\/button><\/div>/);
-  run(`S.minMode = 'm'`);
-  h = run('minutesHtml()');
-  const mo = run('monthStats()'), total = (450 * 1800 + 250 * 900) / 3600;
-  assert.match(text(h), new RegExp(`^Lernzeit Letzte 14 Tage Je Monat ${Math.round(total)} Stunden seit \\S+ \\d{4} ${mo.filter(o => o.days).length} von ${mo.length} Monaten geübt [\\d,]+ Stunden pro Monat`));
-  // Mehr als zwölf Monate: zum Wischen, 9,5 Säulen im Bild; Januar mit der Jahreszahl und Strich davor
-  assert.match(h, new RegExp(`<div class="rtscroll" id="moscroll"><div class="mchart moc" role="group" aria-label="Lernzeit je Monat" style="width:${(mo.length / 9.5 * 100).toFixed(2)}%">`));
-  assert.match(h, /class="mc mon" data-a="mopick" data-k="\d{4}-01"[^>]*>.*?<span class="mcl">\d{4}<\/span>/);
-  // Schnitt über volle Monate (nicht den laufenden, nicht einen angefangenen ersten)
-  const full = mo.filter((o, i) => i > 0 && i < mo.length - 1), avg = full.reduce((a, o) => a + o.sv.secs + o.es.secs, 0) / full.length / 3600;
-  assert.match(text(h), new RegExp(`${run(`hrsTxt(${avg * 3600})`)} Stunden pro Monat`));
-  assert.match(h, /<span><i class="mavgk"><\/i>Schnitt pro Monat<\/span>/);
-  // Ein Monat angetippt: Übungstage, je Sprache Tage, Tagwerke, Stunden, neue Sätze
-  const o = mo[mo.length - 2];
-  run(`S.moMonth = '${o.ym}'`);
-  const card = text(run('minutesHtml()')).split(run(`ymName('${o.ym}')`))[1];
-  assert.match(card, new RegExp(`^ ${o.days} Übungstage Zahl Schwedisch Spanisch Übungstage ${o.sv.days} ${o.es.days} Tagwerke ${o.sv.tw} – Aufgaben ${o.sv.n} ${o.es.n} Stunden ${run(`hrsTxt(${o.sv.secs})`)} ${run(`hrsTxt(${o.es.secs})`)} Neue Sätze ${o.sv.fresh} ${o.es.fresh} Neu gefestigt – –`));
-  assert.equal(run('hrsTxt(3600 * 52.4)'), '52'); assert.equal(run('hrsTxt(3600 * 3.26)'), '3,3');
+  assert.equal((h.match(/class="mc pre"/g) || []).length, 3); assert.match(h, /data-k="2027-01"[^>]*>.*?<span class="mcl">2027<\/span>/); assert.doesNotMatch(h, /rexp|Stunden pro Monat/);
+  assert.match(text(h), /Januar bisher [\d\sA-Za-z.]+, im Dezember bis zum 20\. [\d\sA-Za-z.]+\./); assert.doesNotMatch(h, /\.\.</);
+  // 17 Monate: zwölf Säulen, kein Wischen, Striche, Jahreswechsel
+  setup(500); run(`S.minMode = 'm'`); h = run('minutesHtml()');
+  assert.match(h, /aria-checked="true" data-a="minmode" data-v="m">Je Monat</);
+  const ks = [...h.matchAll(/data-a="span" data-k="(\d{4}-\d\d)"/g)].map(m => m[1]);
+  assert.equal(ks.length, 12); assert.deepEqual([ks[0], ks[11]], ['2026-01', '2026-12']); assert.doesNotMatch(h, /rtscroll|mavg"/);
+  // Ab August 2025 geübt: fünf der zwölf Monate haben einen Strich (August bis Dezember)
+  assert.equal((h.match(/class="rexp"/g) || []).length, 5); assert.match(text(h), /ein Jahr davor/);
+  const win = raw('2026-01-01', '2026-12-31', 'L => L.sv.secs + (L.es ? 900 : 0)'), all = raw('2000-01-01', '2099-01-01', 'L => L.sv.secs + (L.es ? 900 : 0)');
+  assert.match(text(h), new RegExp(`${run(`hrsTxt(${win})`)} Stunden in zwölf Monaten [\\d,]+ Stunden pro Monat ${run(`hrsTxt(${all})`)} Stunden seit Aug 2025`));
+  assert.equal(run('hrsTxt(3600 * 52.4)'), '52'); assert.equal(run('hrsTxt(3600 * 3.26)'), '3,3'); assert.deepEqual(run('timeParts(600)'), ['10', 'Min.']);
 });
 
-test('Jahr für Jahr als Tabelle: Sprachen als Spalten, Nullen als Strich', () => {
+test('Jahr für Jahr: eine Zeile je Jahr, zwölf Plätze auf gemeinsamer Skala, fairer Vergleich bis zum selben Tag', () => {
+  setup(900, '2027-08-14');
+  const h = run('yearsHtml()'), rows = [...h.matchAll(/class="yr" data-a="span" data-k="(\d{4})".*?<\/button>/g)];
+  assert.deepEqual(rows.map(r => r[1]), ['2027', '2026', '2025']);
+  rows.forEach(r => assert.equal((r[0].match(/<span class="yb".*?<\/span><span class="yr-t">/)[0].match(/<span class="no">|<span><i|<span><\/span>/g) || []).length, 12));
+  assert.equal((rows[0][0].match(/class="no"/g) || []).length, 4, 'September bis Dezember noch leer');
+  const T = v => run(`fmtMin(${v})`).replace(/\./g, '\\.'), f = 'L => L.sv.secs + (L.es ? 900 : 0)';
+  assert.match(text(h), new RegExp(`Bis 14\\. August: ${T(raw('2027-01-01', '2027-08-14', f))} in 2027, ${T(raw('2026-01-01', '2026-08-14', f))} in 2026\\.`));
+  // Andere Zahl: Aufgaben und gefestigte Sätze
+  run(`S.yrTab = 'n'`); assert.match(text(run('yearsHtml()')), /2026 \d+ Tage [\d.]+ Aufgaben/);
+  run(`S.yrTab = 'mat'`); assert.match(text(run('yearsHtml()')), /2026 \d+ Tage \d+ Sätze/);
+});
+
+test('Jahreswechsel: Am 1. Januar steht das alte Jahr da, auch vor dem ersten Üben; im ersten Jahr nichts', () => {
+  setup(40, '2026-12-29'); assert.equal(run('yearsHtml()'), '');
+  setup(47, '2027-01-01');
+  assert.match(text(run('yearsHtml()')), /^Jahr für Jahr .* 2026 43 Tage/); assert.doesNotMatch(run('yearsHtml()'), /data-k="2027"/);
+  assert.match(run('monthRecap()'), /data-k="2026"[\s\S]*data-k="2026-12"/);
+  // Kalender: „Jan 27“ in der ersten vollen Januarwoche am Rand, nicht abgeschnitten; eine Stufe zwischen den Jahren
+  clock('2027-01-05'); let svg = run('calendarSvg().svg');
+  assert.match(svg, /<text x="\d+" text-anchor="end" y="9">Jan 27<\/text>/); assert.equal((svg.match(/class="cy"/g) || []).length, 1);
+  clock('2026-12-31'); assert.doesNotMatch(run('calendarSvg().svg'), /class="cy"/);
+});
+
+test('Rückblick-Blatt: Jahr und Monat mit Vergleich, Stand vorher und danach, Blättern nur, wo es etwas gibt', () => {
+  setup(900, '2027-08-14');
+  run(`DB.snap = { '2026-12-31':{ sv:{ n:400, m:200, a:0, w:700 } }, '2026-06-30':{ sv:{ n:300, m:120, w:500 } }, '2025-12-31':{ sv:{ n:90, m:40, w:210 } } }`);
+  const sheet = k => run(`spanSheetHtml({ type:'span', k:'${k}' })`), D = (a, b) => raw(a, b, '() => 1');
+  let h = sheet('2026');
+  assert.match(text(h), new RegExp(`^2026 .* ${D('2026-01-01', '2026-12-31')} von 365 Tagen 2025: ${D('2025-01-01', '2025-12-31')}`));
+  assert.match(text(h), /Gefestigt 40 → 200/); assert.match(text(h), /Wörter 210 → 700/); assert.doesNotMatch(text(h), /Verankert/, 'leere Zeile fehlt');
+  assert.equal((h.match(/data-a="span" data-k="2026-\d\d"/g) || []).length, 12);
+  // Zwei Halbjahre untereinander, 365 Tage
+  assert.equal((h.match(/<svg class="cal ycal"[\s\S]*?<\/svg>/)[0].match(/<rect /g) || []).length, 365);
+  // Laufendes Jahr: bis zum selben Tag verglichen, kein Blättern nach vorn
+  h = sheet('2027');
+  assert.match(text(h), /2027 bisher/); assert.match(text(h), new RegExp(`von 225 Tagen 2026: ${D('2026-01-01', '2026-08-14')}`)); assert.match(text(h), /Verglichen bis zum 14\. August\./);
+  assert.match(h, /data-k="2028" aria-label="2028" disabled/); assert.doesNotMatch(h, /data-k="2026" aria-label="2026" disabled/);
+  // Monat: der davor und derselbe im Vorjahr; erster Monat ohne Blättern zurück
+  h = sheet('2027-06');
+  assert.match(text(h), new RegExp(`${D('2027-06-01', '2027-06-30')} von 30 Tagen Mai: ${D('2027-05-01', '2027-05-31')} Jun 2026: ${D('2026-06-01', '2026-06-30')}`));
+  assert.match(h, /data-k="2027">Ganzes Jahr 2027</); assert.match(text(h), /Minuten je Tag, höchstens 45/);
+  assert.match(text(sheet('2027-08')), /August 2027 bisher .*Verglichen bis zum 14\. des Monats\./);
+  assert.match(sheet('2025-02'), /data-k="2025-01" aria-label="Januar 2025" disabled/);
+  // Ein gefasster Monat hat keine Minuten je Tag mehr, sonst alles
+  assert.doesNotMatch(sheet('2025-06'), /Minuten je Tag/); assert.match(text(sheet('2025-06')), /Übungstage 27/);
+});
+
+test('Erstes Jahr: wenige Wochen in großen Kacheln, Säulen erst ab Juli, kein Vergleich, „Stand am Jahresende“', () => {
+  setup(47, '2027-01-01');
+  run(`DB.snap = { '2026-12-31':{ sv:{ n:120, m:30, w:210 } } }`);
+  const h = run(`spanSheetHtml({ type:'span', k:'2026' })`);
+  assert.match(h, /class="sp-m"><svg class="cal ycal"/); assert.match(text(h), /43 von 47 Tagen/); assert.doesNotMatch(h, /<small>/);
+  assert.equal((h.match(/class="mc pre"/g) || []).length, 4); assert.match(text(h), /Stand am Jahresende Gefestigt 30/);
+  assert.match(text(run(`spanSheetHtml({ type:'span', k:'2027' })`)), /2027 bisher .*Nicht geübt\./);
+});
+
+test('Hart erarbeitet: je Monat der Satz mit den meisten Fehlversuchen, aus früheren Monaten nachgetragen', () => {
+  setup(47, '2027-01-01');
+  const ids = run(`BANK.sv.slice(0, 4).map(i => i.id)`);
+  run(`(() => { const [a, b, c, d] = ${JSON.stringify(ids)}; DB.st = { [a]:{ matured:true, ivl:30, last:'2026-12-20', bad:4, ok:5 }, [b]:{ matured:true, ivl:30, last:'2026-12-22', bad:6, ok:5 }, [c]:{ matured:true, ivl:30, last:'2026-12-21', bad:2 }, [d]:{ matured:false, ivl:3, last:'2026-12-21', bad:9 } }; delete DB.hard; seedHard(); })()`);
+  assert.deepEqual(run('DB.hard'), { sv:{ '2026-12':[ids[1], 6] } });
+  run(`seedHard(); noteHard('sv', '${ids[2]}', 2); noteHard('sv', '${ids[2]}', 3); noteHard('sv', '${ids[3]}', 5); noteHard('sv', 'sv:own:x', 9)`);
+  assert.deepEqual(run(`DB.hard.sv['2027-01']`), [ids[3], 5]);
+  assert.match(text(run(`spanSheetHtml({ type:'span', k:'2026' })`)), /Hart erarbeitet .* sechsmal falsch, dann gefestigt/);
+  assert.equal(run(`hardOf('sv', '2026').bad`), 6); assert.equal(run(`hardOf('es', '2026')`), null);
+});
+
+test('Klar bewegte Themen: erste gegen letzte 13 Wochen, ab einem halben Jahr, nur bei 99 % Sicherheit', () => {
+  clock('2027-12-31');
+  const fill = (from, n) => run(`(() => { DB = freshDB(); DB.tlog = {}; DB.tweek = {}; for (let k = 0; k < ${n}; k++) { const d = addDays('${from}', k), early = k < ${n} / 2; DB.tlog[d] = { sv:{ 'p:tempus':[2, early ? k % 2 : k % 10 ? 0 : 1], 'p:prep':[2, k % 3 ? 0 : 1], 'p:tid':[1, early ? 1 : 0].map((v, i) => (k % 14 ? 0 : v)) } }; } pruneTlog(); })()`);
+  fill('2027-01-01', 365);
+  const mv = run(`topicMoves('sv', '2027-01-01', '2027-12-31')`);
+  assert.deepEqual(mv.map(x => x.id), ['tempus'], 'Präpositionen gleich, Zeitangaben zu wenige'); assert.ok(mv[0].a > 0.2 && mv[0].b < 0.1);
+  fill('2027-08-01', 120); assert.deepEqual(run(`topicMoves('sv', '2027-01-01', '2027-12-31')`), []);
+});
+
+test('Im Sprach-Tab das Können je Jahr untereinander, das laufende erst ab Ende Januar', () => {
+  setup(900, '2027-01-10');
+  run(`DB.snap = { '2025-12-31':{ sv:{ n:90, m:40, w:210 } }, '2026-12-31':{ sv:{ n:400, m:1200, a:12, w:700 } } }`);
+  assert.match(text(run(`yearSkillHtml('sv')`)), /gefestigt verankert Wörter 2026 1\.200 12 700 2025 40 – 210/);
+  clock('2027-02-01'); assert.match(text(run(`yearSkillHtml('sv')`)), /heute /);
+  assert.equal(run(`yearSkillHtml('es')`), '');
+  // Behalten: nur was beim letzten Mal saß
+  run(`DB = freshDB(); for (let m = 1; m <= 6; m++) DB.log['2026-0' + m + '-05'] = { sv:{ rev:50, revOk:40, lg:[10, 5, 0, 0, 0, 0] } };`);
+  assert.equal(run(`retOver('sv', '2026-01-01', '2026-12-31')`), 210 / 240); assert.equal(run(`retOver('es', '2026-01-01', '2026-12-31')`), null);
+});
+
+test('Längste Serie läuft über Neujahr; Bilanz im Januar auch ohne Übung im Dezember', () => {
   setup(500);
-  const y = run('yearsHtml()');
-  assert.match(y, /<table class="dt yt"><thead><tr><th scope="col"><span class="sr-only">Zahl<\/span><\/th><th scope="col"><i class="sq rl-sv-sq" aria-hidden="true"><\/i>Schwedisch<\/th><th scope="col"><i class="sq rl-es-sq" aria-hidden="true"><\/i>Spanisch<\/th><\/tr><\/thead>/);
-  assert.match(text(y), /Tagwerke \d+ – Neue Sätze \d+ \d+ Neu gefestigt – – Aufgaben [\d.]+ [\d.]+ Lernzeit \d+ Std\. \d+ Std\./);
-  assert.doesNotMatch(text(y), /\b0 neue Sätze|, 0 gefestigt/);
+  run(`DB.done = {}; for (let k = 40; k >= -3; k--) DB.done[addDays('2026-01-01', -k)] = true;`);
+  assert.equal(run(`longestRun('2026-01-01', '2026-01-03')`), 43);
+  clock('2027-01-02');
+  app.run(`DB = freshDB(); DB.used = {}; DB.log = { '2026-03-04':{ sv:{ n:30, secs:3000, mat:2 } } }; DB.done = {};`);
+  const m = run('monthCard()');
+  assert.equal(m.year.y, 2026); assert.equal(m.days, 0);
+  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /^Dein Jahr 2026 1 Tag 50 Min\.$/);
+});
+
+test('Achsen über Jahre: jeder Jahreswechsel an seiner Stelle, Anfang und Ende nur mit Abstand dazu', () => {
+  const ax = (from, to, step) => { clock(to); return run(`(() => { const pts = []; for (let d = '${from}'; d <= '${to}'; d = addDays(d, ${step})) pts.push({ ds:d }); return pcSvg({ pts, span:dayDiff('${to}', '${from}'), cells:[] }, '', '', [], 'x'); })()`); };
+  const lab = svg => [...svg.matchAll(/class="xl"[^>]*>([^<]+)</g)].map(m => m[1]).sort();
+  let s = ax('2026-11-15', '2031-08-14', 7);
+  assert.equal((s.match(/class="yr0"/g) || []).length, 5); assert.deepEqual(lab(s), ['2027', '2028', '2029', '2030', '2031']);
+  s = ax('2026-08-01', '2027-08-01', 7); assert.deepEqual(lab(s), ['2027', 'Aug 2026', 'Jul 2027']);
+  s = ax('2026-11-15', '2037-02-01', 28); assert.ok(lab(s).length <= 7, lab(s).join());
+  s = ax('2026-11-15', '2027-01-20', 3); assert.doesNotMatch(s, /yr0/); assert.equal(lab(s).length, 3);
 });
 
 test('Kalender: vor dem ersten Übungstag blass und nicht antippbar', () => {
@@ -76,29 +183,4 @@ test('Kalender: kein Monatsname in der ersten Spalte, wenn eine Woche später de
     const svg = run('calendarSvg().svg'), xs = [...svg.matchAll(/<text x="(\d+)" y="9">/g)].map(m => Number(m[1]));
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] >= 32, `${n}: ${JSON.stringify(xs)}`);
   }
-});
-
-test('Jahr für Jahr: Serie läuft über Neujahr, Stand und Fehlerquote je Jahr', () => {
-  setup(500);
-  // Ohne Lücke seit 40 Tagen vor Neujahr: Das Jahr danach zählt die Tage davor mit
-  run(`DB.done = {}; for (let k = 40; k >= -3; k--) DB.done[addDays('2026-01-01', -k)] = true;`);
-  assert.equal(run(`longestRun('2026-01-01', '2026-01-03')`), 43);
-  run(`DB.snap = { '2026-03-31':{ sv:{ n:50, m:20, a:1, w:300 } }, '2026-06-30':{ sv:{ n:80, m:1200, a:3, w:900 } } }`);
-  assert.equal(run(`yearEndSnap('sv', '2026').m`), 1200);
-  assert.equal(run(`yearErr('es', '2026')`), '–');
-});
-
-test('Rückblick im Januar: Dezember und Vorjahr nebeneinander; ohne Dezember bleibt das Jahr', () => {
-  app.run(`DB = freshDB(); DB.used = {}; DB.log = { '2025-03-04':{ sv:{ n:30, secs:3000, mat:2 } } };`);
-  const day = run('today()'), y = Number(day.slice(0, 4));
-  app.run(`DB.log = { '${y - 1}-03-04':{ sv:{ n:30, secs:3000, mat:2 } } }; DB.done = {};`);
-  const m = run('monthCard()');
-  assert.equal(m.year.y, y - 1); assert.equal(m.days, 0);
-  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /^Dein Jahr \d{4} An 1 Tag geübt/);
-});
-
-test('Jahr für Jahr, Behalten: nur was beim letzten Mal saß, die ersten gegen die letzten drei Monate', () => {
-  app.run(`DB = freshDB(); for (let m = 1; m <= 6; m++) DB.log['2026-0' + m + '-05'] = { sv:{ rev:50, revOk:m < 4 ? 40 : 45, lg:[10, 5, 0, 0, 0, 0] } };`);
-  assert.equal(run(`yearRet('sv', '2026')`), '88 → 100\u00a0%');
-  assert.equal(run(`yearRet('es', '2026')`), '–');
 });

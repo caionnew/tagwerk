@@ -182,8 +182,9 @@ test('Monatsbilanz: beim ersten Tagwerk des Monats, einmal; danach keine Monatsz
   const log = {}, done = {};
   for (let d = 1; d <= 30; d++) { const k = `2026-11-${String(d).padStart(2, '0')}`; if (d % 4 === 0) continue; log[k] = { sv:{ n:120, secs:600, mc:d, mat:1 } }; if (d % 2) done[k] = true; }
   app.run(`DB.log = ${JSON.stringify(log)}; DB.done = ${JSON.stringify(done)}; DB.done['2026-12-03'] = true; DB.used = {};`);
-  assert.match(app.run('monthRecap()'), /November:/);
-  assert.match(text(app.run('monthRecap()')), /an 23 Tagen geübt, 2\.760 Aufgaben, 3 Std\. 50 Min\., 23 Sätze neu gefestigt\./);
+  // Seit 27.1.4 eine Zeile wie in „Jahr für Jahr“, die den Rückblick öffnet
+  assert.match(text(app.run('monthRecap()')), /^Rückblick (2026 23 Tage 3,8 Std\. )?November 23 Tage 3,8 Std\.$/);
+  assert.match(app.run('monthRecap()'), /data-a="span" data-k="2026-11"/);
   const m = J('monthCard()');
   assert.equal(m.ym, '2026-11'); assert.equal(m.days, 23); assert.equal(m.tw, Object.keys(done).length); assert.equal(m.gain.sv, 23);
   assert.equal(J('monthCard()'), null, 'nur einmal je Monat');
@@ -201,8 +202,10 @@ test('Monatsbilanz im Januar: dazu das Vorjahr in einer Zeile', () => {
   fixClock(app, 2027, 1, 2);
   app.run(`DB.log = { '2026-03-04':{ es:{ n:30, secs:3000, mat:2 } }, '2026-12-10':{ sv:{ n:20, secs:540, mat:1 } } }; DB.done = { '2026-12-10':true, '2027-01-02':true };`);
   const m = J('monthCard()');
-  assert.equal(m.ym, '2026-12'); assert.deepEqual(m.year, { y:2026, days:2, n:50, secs:3540, mat:3 });
-  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /Dein Jahr 2026: an 2 Tagen geübt, 50 Aufgaben, 59 Min\., 3 Sätze neu gefestigt\.$/);
+  assert.equal(m.ym, '2026-12'); assert.deepEqual(m.year, { y:2026 });
+  assert.match(text(app.run(`monthHtml(${JSON.stringify(m)})`)), /Ganzer Rückblick Dein Jahr 2026 2 Tage 59 Min\.$/);
+  // Ein gespeichertes Rundenende aus 27.1.3 (mit den Zahlen des Jahres) zeichnet dasselbe
+  assert.match(text(app.run(`monthHtml(${JSON.stringify(Object.assign({}, m, { year:{ y:2026, days:2, n:50, secs:3540, mat:3 } }))})`)), /Dein Jahr 2026 2 Tage 59 Min\.$/);
 });
 
 test('Tageskarte im Kalender nennt die Etappen dieses Tages', () => {
@@ -250,7 +253,7 @@ test('Nach mehr als 400 Übungstagen: Anfang, Daten und Zählung bleiben', () =>
   assert.equal(J('DB.logArch.first'), ds(404));
   assert.deepEqual([J("archSum('days')"), J("archSum('n', 'sv')"), J("archSum('secs')"), J("archSum('n', 'es')")], [5, 50, 1500, 0]);
   // Gesamtzahlen und „Jahr für Jahr“ zählen die herausgefallenen Tage mit
-  assert.equal(J('yearStats()').reduce((a, Y) => a + Y.days, 0), 405);
+  assert.equal(J('yearList()').reduce((a, Y) => a + Y.days, 0), 405);
   const after = J('wayEvents().done').map(e => [e.d, e.t]);
   assert.deepEqual(after, before, 'gleiche Etappen mit gleichem Datum');
   assert.deepEqual(after.slice(0, 3), [[ds(404), 'Erster Übungstag'], [ds(395), '10 Übungstage'], [ds(395), '100 Aufgaben']]);

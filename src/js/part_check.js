@@ -1262,7 +1262,7 @@ function next(){
         if (good) st.ok = (st.ok || 0) + 1; else st.bad = (st.bad || 0) + 1;
         if (good && !ex.sp) delete st.w; else st.w = 1;
         if (hist) noteHist(st, pre, Object.assign({ d:today(), g, t:ex.type[0] }, !good && c.input && !c.gaveUp ? { i:String(c.input).trim().slice(0, 240) } : {}, ex.norm ? { n:ex.norm } : {}, !good && c.wasSeen ? { l:1 } : {}, c.wasSeen && !c.wasDue ? { u:1 } : {}, ex.sp ? { s:good ? 1 : ex.sp.q } : {}));
-        if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); }
+        if (!st.matured && st.ivl >= MATURE) { st.matured = true; logDay(r.lang, { mat:1 }); noteHard(r.lang, ex.id, st.bad || 0); }
         if (c.wasDue && wasMature) logDay(r.lang, Object.assign({ revM:1, revMOk:good ? 1 : 0 }, mixed ? {} : { revMR:R0 }));
         DB.st[ex.id] = st;
         if (r.res && r.res.length) Object.assign(r.res[r.res.length - 1], { ivl:st.ivl, pivl:oldIvl });
@@ -1333,24 +1333,6 @@ function crossedIn(r, th){
   return (r.res || []).filter(x => x.id && x.ivl != null && (x.pivl || 0) < th && x.ivl >= th && !seen.has(x.id) && seen.add(x.id))
     .map(x => ({ id:x.id, ivl:x.ivl, bad:(DB.st[x.id] && DB.st[x.id].bad) || 0, lapses:(DB.st[x.id] && DB.st[x.id].lapses) || 0 }))
     .sort((a, b) => b.bad - a.bad || b.lapses - a.lapses);
-}
-// Monatsbilanz beim ersten Tagwerk eines Monats: der Vormonat in drei Zahlen und als Kalender. Einmal je Monat;
-// danach verschwindet auch die Monatszeile auf „Heute“. Einmal im Jahr dazu das Vorjahr in einer Zeile.
-function monthCard(){
-  const t = today(), ym = t.slice(0, 7);
-  DB.used = DB.used || {};
-  if ((DB.used.monthShown || '') >= ym) return null;
-  if (Object.keys(DB.done || {}).some(d => DB.done[d] && d.slice(0, 7) === ym && d < t)) return null;
-  const [Y, M] = ym.split('-').map(Number), pm = M === 1 ? `${Y - 1}-12` : `${Y}-${String(M - 1).padStart(2, '0')}`;
-  const m = spanTotals(pm), s = (DB.used.monthShown || '') < `${Y}-01` ? spanTotals(String(Y - 1)) : null;
-  // Das Vorjahr auch ohne Übung im Dezember oder Januar: beim ersten Tagwerk, das im neuen Jahr eine Bilanz zeigen kann
-  if (!m.days && !(s && s.days)) return null;
-  DB.used.monthShown = ym;
-  const tw = Object.keys(DB.done || {}).filter(d => DB.done[d] && d.slice(0, 7) === pm).length;
-  /** @type {any} */
-  const out = { ym:pm, tw, days:m.days, gain:m.mat, et:wayEvents().done.filter(e => e.d.slice(0, 7) === pm).length };
-  if (s && s.days) out.year = { y:Y - 1, days:s.days, n:s.n, secs:s.secs, mat:s.mat.sv + s.mat.es };
-  return out;
 }
 /* ---------- Vibration als leise Rückmeldung (Android) ---------- */
 function buzz(kind){

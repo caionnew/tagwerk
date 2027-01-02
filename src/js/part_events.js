@@ -84,6 +84,16 @@ document.addEventListener('pointerdown', e => {
   if (b && !b.disabled) { pressedEl = b; b.classList.add('pressed'); }
 }, { passive:true });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, unpress, { passive:true }));
+/* Kein verschluckter Mausklick (seit 27.1.15): Liest die App vor, zeichnet sie bei jeder Zeile neu. Fällt das zwischen Drücken und
+   Loslassen, gibt es die gedrückte Taste nicht mehr, und der Browser meldet keinen Klick. Dann bekommt ihn ihr Nachfolger an
+   derselben Stelle. Ein Finger braucht das nicht: Dort entsteht der Klick erst beim Abheben. */
+let mouseBtn = null;
+const btnKey = b => JSON.stringify(Object.assign({}, b.dataset));
+document.addEventListener('mousedown', e => { mouseBtn = e.button === 0 ? e.target.closest('[data-a]') : null; }, true);
+document.addEventListener('mouseup', e => {
+  const old = mouseBtn, b = old && !old.isConnected && e.target.closest('[data-a]'); mouseBtn = null;
+  if (b && btnKey(b) === btnKey(old)) b.click();
+}, true);
 // Sprache wählen (Schalter oben, Wischen): gilt als Wahl für heute; Fortschritt: Ansicht Alle, SV oder ES, SV und ES setzen die Sprache
 function setLang(l){ S.lang = l; DB.settings.lang = S.lang; DB.dayLang = { d:today(), l:S.lang, manual:true }; S.notice = null; save(); render(); }
 function setPtab(t){ S.ptab = t; if (t !== 'all') { S.lang = t; DB.settings.lang = t; save(); } S.calDay = null; S.minDay = null; S.fcDay = null; S.rtWeek = null; S.rtScroll = null; render(); }

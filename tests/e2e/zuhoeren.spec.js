@@ -34,8 +34,9 @@ test('Tagwerk mit Hörstück: Karte nach dem zweiten Versuch, Aufnahme läuft bi
   await expect(page.locator('.done-h')).toHaveText('Tagwerk erledigt'); await expect(page.locator('#app')).toContainText('Zugehört'); await expect(page.locator('#app')).toContainText('3 von 3 Fragen richtig');
   await page.waitForTimeout(400); const db = await stored(page); expect(db.ear.sv.z).toBe(day(Date.now())); expect(db.ear.sv.n).toBe(1); expect(db.run).toBe(null);
   // Von der Auswertung in den Text und zurück, an dieselbe Stelle, mit dem Pfeil und mit „Zurück“ des Handys (seit 26.12.69)
-  // Niedriges Fenster, damit die Auswertung an jedem Tag gescrollt ist, nicht nur mit Monatsbilanz
-  await page.setViewportSize({ width:412, height:600 });
+  // Sehr niedriges Fenster, damit die Auswertung an jedem Tag länger ist als die Seite: Ohne Monatsbilanz passt sie ganz in 600 px, der Test
+  // war deshalb nur am Monatsersten grün (bis 2.1.2027)
+  await page.setViewportSize({ width:412, height:400 });
   const back = page.locator('[data-a=textopen]'); await back.evaluate(e => e.scrollIntoView({ block:'center' })); const y = await page.evaluate(() => scrollY);
   expect(y).toBeGreaterThan(20);
   for (const how of [() => page.click('.backbar .x'), () => page.goBack()]) {

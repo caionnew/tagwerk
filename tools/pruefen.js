@@ -48,6 +48,10 @@ function main(){
   const env = Object.assign({ FONTCONFIG_FILE:path.join(ROOT, 'tools', 'ci-schriften.conf') }, dir ? { CHROMIUM_PATH:`${cr}/${dir}/chrome-linux64/chrome` } : {});
   let ok = step('Build', process.execPath, ['tools/build.js']) && step('Einheitstests mit ESLint und Typprüfung', process.execPath, ['tools/unit.js', '--test-reporter=tap']);
   if (all || specs.length) ok = step('Browser-Tests', 'npx', ['playwright', 'test', '--project=chromium', ...(all ? [] : specs.map(s => `tests/e2e/${s}.spec.js`))], env) && ok;
+  // Geänderte Browser-Tests auch am nächsten Monatsersten und mitten im Monat (TAG, tests/e2e/helpers.js): Am 1.1.2027 war einer nur grün,
+  // weil die Monatsbilanz dastand, und am 2. rot
+  const d = new Date(), days = own.length ? [[d.getMonth() + 1, 1], [d.getMonth() + 1, 10]].map(([m, k]) => new Date(Date.UTC(d.getFullYear(), m, k)).toISOString().slice(0, 10)) : [];
+  for (const day of days) ok = step(`Geänderte Browser-Tests am ${day}`, 'npx', ['playwright', 'test', '--project=chromium', ...own.map(s => `tests/e2e/${s}.spec.js`)], { ...env, TAG:day }) && ok;
   console.log(`${ok ? 'Alles gut' : 'Nicht liefern'}, zusammen ${sec(t0)}.`);
   return ok ? 0 : 1;
 }

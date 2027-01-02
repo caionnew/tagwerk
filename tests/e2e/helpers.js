@@ -1,6 +1,11 @@
 // Gemeinsame Hilfen für die Browser-Tests: App-Adresse, Startprofile, Fehlererfassung, Aufgaben beantworten.
 const path = require('path'), fs = require('fs');
 const base = require('@playwright/test');
+// TAG=2027-02-01 stellt alle Browser-Tests auf diesen Tag, hier und auf der Seite; Uhrzeit wie jetzt. Die Uhr läuft normal weiter. Muss vor
+// der App-Hilfe stehen (tests/helpers/load.js), die Date weiterreicht. Tests mit eigener Uhr (page.clock) behalten ihre
+const shiftDate = off => { if (globalThis.Date.tag || globalThis.__pwClock) return; const R = Date; globalThis.Date = class Date extends R { constructor(...a){ if (a.length) super(...a); else super(R.now() + off); } static now(){ return R.now() + off; } }; globalThis.Date.tag = true; };
+const DAY_OFF = process.env.TAG ? (t => { const [y, m, d] = process.env.TAG.split('-').map(Number), x = new Date(t); x.setFullYear(y, m - 1, d); return x.getTime() - t.getTime(); })(new Date()) : 0;
+if (DAY_OFF) shiftDate(DAY_OFF);
 const APP = 'http://127.0.0.1:4173/'; // tools/serve.js, gestartet von playwright.config.js
 const KEY = 'tagwerk-offline-v1';
 // Gleiche Kennung wie in der App: Sprache + djb2-Hash des Zielsatzes
@@ -177,6 +182,9 @@ const fakeMicArgs = wav => ['--use-fake-ui-for-media-stream', '--use-fake-device
 // Workers nicht, und eine Route im Kontext leitet das Neuladen am Service Worker vorbei (Offline-Start schlug so fehl, CI am 29.11.).
 // Tests mit Bild setzen eine eigene Route und schalten den Service Worker ab (postkarten.spec.js).
 const test = base.test.extend({
+  context:async ({ context }, use) => { if (DAY_OFF) await context.addInitScript(shiftDate, DAY_OFF); await use(context); },
+  // Auch für Tests, die sich selbst ein zweites Gerät öffnen
+  browser:[async ({ browser }, use) => { if (DAY_OFF) { const make = browser.newContext; browser.newContext = async (...a) => { const c = await make.apply(browser, a); await c.addInitScript(shiftDate, DAY_OFF); return c; }; } await use(browser); }, { scope:'worker' }],
   page:async ({ page, browserName }, use) => {
     if (browserName === 'chromium') await page.context().route('https://upload.wikimedia.org/**', r => r.abort());
     const errors = [];

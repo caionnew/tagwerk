@@ -2,6 +2,10 @@
 
 Versionen entsprechen der Cache-Version des Service Workers. Ab 24.0.0 setzt der Build sie automatisch. Seit 26.12.1 heißen sie Jahr.Monat.Nummer im Monat (26.12.1 ist die erste Version im Dezember 2026 nach diesem Schema), vorher 24.x.y.
 
+## 27.1.15
+**Kein verschluckter Mausklick beim Vorlesen:** Liest die App vor, zeichnet sie bei jeder Zeile neu. Fiel das genau zwischen Drücken und Loslassen der Maustaste, geschah nichts. Mit dem Finger kam der Tipp in Chromium auch vorher immer an.
+**Tests:** Der rote Lauf zu 27.1.14 kam von einem Test, der nur am Monatsersten grün war. Browser-Tests lassen sich jetzt auf jeden Tag stellen (`TAG=2027-02-01`), und geänderte laufen vor jeder Lieferung auch an zwei anderen Tagen.
+
 ## 27.1.14
 **Keine Hänger mehr nach dem Start und in der Runde:** Kurz nach dem Öffnen antwortete die App knapp eine halbe Sekunde nicht, und je Runde stockte einmal „Weiter“ und einmal „Prüfen“. Diese Vorarbeit läuft jetzt in kleinen Stücken, wenn das Handy gerade nichts zu tun hat. Das längste Warten bei „Weiter“ sinkt von 0,7 auf 0,1 Sekunden (gemessen mit gebremstem Rechner).
 **Start:** In Firefox steht das erste Bild rund ein Fünftel früher.

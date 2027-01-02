@@ -109,15 +109,16 @@ test('Tagwerk-Ende: alle Themen mit Punkten, Quote und Veränderung, auch nach e
   const det = page.locator('.tdet');
   await expect(det).toHaveCount(1);
   await expect(det.locator('.rk-s').first()).not.toBeEmpty();
-  // Zeile und aufgeklapptes Thema: Komma unter Komma in beiden Spalten, auch schmal (26.12.36)
-  for (const w of [412, 340]) { await page.setViewportSize({ width:w, height:860 }); for (const s of ['.rc-a', '.rc-b']) expect(await commas(page, s), `${s} bei ${w} px`).toBeLessThan(1); }
-  await page.setViewportSize({ width:412, height:860 });
+  // Zuerst das Scrollen: Ein schmaleres Fenster mittendrin hält es an (bis 2.1.2027 war der Test deshalb ab und zu rot)
   // Ganz im Bild über den Knöpfen, oder (wenn länger als der Platz) der Kopf oben am Bildrand (intoView: 70 px). Geprüft am Kopf,
   // nicht an der Liste: Ein langer Themenname bricht um („Adjektivendungen & bestimmte Form“, Kopf 68 statt 46 px), dann beginnt
   // die Liste bei 138 px. Bis 24.128.1 hieß es „Liste ab höchstens 130 px“, und die CI scheiterte, wenn dieses Thema mit vielen
   // Aufgaben vorn stand.
   const inView = () => expect.poll(() => page.evaluate(() => { const d = document.querySelector('.tdet').getBoundingClientRect(), h = document.querySelector('.trow.open').getBoundingClientRect(), bar = document.querySelector('.actionbar').getBoundingClientRect(); return h.top >= 0 && (d.bottom <= bar.top || h.top <= 80); })).toBe(true);
   await inView();
+  // Zeile und aufgeklapptes Thema: Komma unter Komma in beiden Spalten, auch schmal (26.12.36)
+  for (const w of [412, 340]) { await page.setViewportSize({ width:w, height:860 }); for (const s of ['.rc-a', '.rc-b']) expect(await commas(page, s), `${s} bei ${w} px`).toBeLessThan(1); }
+  await page.setViewportSize({ width:412, height:860 });
   await first.click();
   await expect(page.locator('.tdet')).toHaveCount(0);
   // Deine Antwort je Übungsart, in allen Themen: Welche Aufgaben die Runde bringt und welche vorn steht, ist zufällig (am 25.11.

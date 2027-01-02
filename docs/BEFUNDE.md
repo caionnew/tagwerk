@@ -2,6 +2,13 @@
 
 Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus umgesetzt wurde. Offenes daraus steht im Fahrplan in [IDEEN.md](IDEEN.md#fahrplan), Zurückgestelltes in [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md). Bis zum 13.12. stand all das in IDEEN.md.
 
+## Roter Lauf zu 27.1.14 (2.1.2027), behoben in 27.1.15
+
+- **`zuhoeren.spec.js`, in beiden Browsern dreimal rot:** kein Fehler der App. Der Test braucht eine Auswertung, die länger ist als das Fenster. In 600 px Höhe ist sie das nur am Monatsersten, mit der Monatsbilanz; geschrieben wurde die Zeile am 1. Januar. Jetzt 400 px. Verglichen an zehn Tagen: 27.1.13 und 27.1.14 zeigen jeweils dieselbe Auswertung.
+- **Damit das nicht wieder zufällig auffällt:** `TAG=JJJJ-MM-TT npx playwright test` stellt alle Browser-Tests auf einen Tag, `tools/pruefen.js` lässt geänderte auch am nächsten Monatsersten und am Zehnten danach laufen. Alle Tests einmal am 4.1.2027 (Montag), 1.2.2027, 24.12.2027 und 29.2.2028 in Chromium: drei Tage ganz grün, an Heiligabend einer rot (nächster Punkt).
+- **`summary.spec.js`, ab und zu rot (2 von 24 Wiederholungen):** nicht der Tag, sondern der Test. Er machte das Fenster schmaler, während die App noch zum aufgeklappten Thema scrollte, und das hält das Scrollen an. Ohne das saß das Thema in 50 von 50 Läufen richtig. Jetzt prüft er zuerst das Scrollen: 24 von 24.
+- **`dialog.spec.js`, in Firefox einmal rot, dann grün („Erwartet 16, bekommen 12“):** ein echter Fehler, seit es Dialoge gibt. Der Ton fehlte nicht, der Klick fehlte: Zeichnet die App zwischen Drücken und Loslassen neu, meldet der Browser mit der Maus keinen Klick. Nachgestellt mit 20-facher Wiedergabe in 4 von 14, 2 von 14 und 5 von 16 Läufen, mit 27.1.13 ebenso. Mit dem Finger kam der Klick in Chromium in 5 von 5 Versuchen an; Firefox mit Finger ließ sich hier nicht nachstellen. Jetzt bekommt ihn der Nachfolger der Taste (part_events.js): 40 von 40 gut.
+
 ## Tempo und Technik (Runde vom 1.1.2027), erledigt in 27.1.14
 
 „Mach mal eine Runde Speedups und Optimierungen, bezogen auf alles.“ Alles alt gegen neu auf demselben Rechner (zwei Kerne), Zeiten in Chromium vierfach gebremst (`tools/tempo.js`).
@@ -22,7 +29,7 @@ Analysen, Proben und Durchsichten mit Zahlen, die neuesten oben, und was daraus 
 - **Weitere Varianten in Firefox, warm:** nur ohne Leerraum und Kommentare 369, große Texte aus dem Skript herausgelöst 361 bis 380. Kommentare weg ist geblieben, der Rest lohnt den Umbau nicht.
 - **Ergebnisse unverändert, geprüft:** Fassungen, Wörterbuch, „Fehler finden“, Tagespläne und Stufen Zeichen für Zeichen gleich; 294 Ansichten hell und dunkel gleich bis auf Versionsnummer und eine Abspielstelle. Update von 27.1.13 mit offenem Tagwerk in Chromium und Firefox durchgespielt, auch mit neuer `sw.js` und noch alter Seite.
 - **Einheitstests:** Ein Test erzeugte 48 s lang künstliche Sprache mit 8000 Werten je Sekunde; 1000 genügen (10 s). Der Rest kommt aus schnelleren Grundfunktionen der App. Verworfen: das übersetzte Skript zwischen den Testprozessen teilen (45 ms je Datei für zwölf Zeilen).
-- **Browser-Tests:** Bilddichte 1, ohne Service Worker, drei oder vier Browser auf zwei Kernen: alles gleich schnell (50 bis 57 s für 28 Tests). Je Test ist gut eine halbe Sekunde Anlauf, der Rest echter Ablauf. Auf GitHub hilft nur mehr nebeneinander: vier Kerne statt zwei benutzt, je Browser zwei Rechner, Einheitstests für main nur noch einmal. Erwartet sind dort 3 bis 4 statt 11 Minuten, gemessen ist es noch nicht.
+- **Browser-Tests:** Bilddichte 1, ohne Service Worker, drei oder vier Browser auf zwei Kernen: alles gleich schnell (50 bis 57 s für 28 Tests). Je Test ist gut eine halbe Sekunde Anlauf, der Rest echter Ablauf. Auf GitHub hilft nur mehr nebeneinander: vier Kerne statt zwei benutzt, je Browser zwei Rechner, Einheitstests für main nur noch einmal. Gemessen am ersten Lauf danach: 3:06 statt 11 Minuten.
 - **Stand der Technik:** Node 22 → 26 (22 endet am 30.4.2027, 26 läuft bis April 2029; hier mit 26 geprüft, gleiche Ausgabe Byte für Byte), Playwright 1.63 → 1.66 (bringt Firefox 162, den aktuellen), ESLint 10.17. TypeScript 7.1 war aktuell. Was nicht kommt und warum: [ZURUECKGESTELLT.md](ZURUECKGESTELLT.md#bewusst-nicht).
 
 ## Präsens für die Zukunft („… al final acabas enfermo“, 1.1.2027), behoben in 27.1.12

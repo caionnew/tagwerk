@@ -91,3 +91,17 @@ test('Feste Leisten: Die Taste ist gedrückt, sobald der Finger aufsetzt, und l�
   await page.locator('.actionbar .ghost').dispatchEvent('pointerdown', touch); await expect(go).not.toHaveClass(/pressed/); await expect(page.locator('.actionbar .ghost')).toHaveClass(/pressed/);
   await page.locator('.actionbar .ghost').dispatchEvent('pointerup', touch); await expect(page.locator('.pressed')).toHaveCount(0);
 });
+
+test('Zeichnet die App zwischen Drücken und Loslassen neu, kommt der Klick trotzdem an, einmal, und nur bei derselben Taste', async ({ page }) => {
+  await open(page);
+  const redraw = (from = '', to = '') => page.evaluate(([a, b]) => { const t = document.querySelector('#tabs'); t.innerHTML = t.innerHTML.replace(a, b); }, [from, to]);
+  await page.evaluate(() => { window.__hits = []; document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) window.__hits.push(b.dataset.v); }, true); });
+  const box = await page.locator('#tabs [data-v=extra]').boundingBox(), hits = () => page.evaluate(() => window.__hits.splice(0));
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(200); expect(await hits()).toEqual(['extra']);
+  await page.click('#tabs [data-v=home]'); await hits(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await redraw(); await page.mouse.up(); await page.waitForTimeout(200); expect(await hits()).toEqual(['extra']); await expect(page.locator('#tabs [data-v=extra]')).toHaveAttribute('aria-current', 'page');
+  // Steht dort inzwischen eine andere Taste, war sie nicht gemeint
+  await page.click('#tabs [data-v=home]'); await hits(); await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down(); await redraw('data-v="extra"', 'data-v="progress"'); await page.mouse.up(); await page.waitForTimeout(200); expect(await hits()).toEqual([]);
+});
